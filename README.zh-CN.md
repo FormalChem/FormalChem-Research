@@ -121,6 +121,17 @@
 
 ---
 
+## `papers/` —— arXiv 投稿级稿件（15 篇）
+
+[`papers/`](papers/) 收录上述 15 项前沿猜想工作各一篇已编译的完整稿件：**共 15 个 PDF、506 页**，
+每篇在同一目录内附带 LaTeX 源文件（`main.tex`、参考文献、配图源文件或绘图数据）。每个包单独用
+`tectonic` 即可复现编译，不含任何 TeX 构建中间产物。这里是论文成稿，不是 Lean 形式化层——
+形式化套件位于 `Papers/` 与 `Conjectures/`。
+
+逐篇页数、以及每篇自述的范围与未决边界，见索引 [`papers/README.md`](papers/README.md)。
+
+---
+
 ## `vendor/`
 
 [`vendor/openai-math-persistence/`](vendor/openai-math-persistence/) 是一个只读、Apache-2.0 的有界持久性证明底座，
