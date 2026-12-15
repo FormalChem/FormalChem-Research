@@ -30,7 +30,7 @@
 | **Vassena** | 稀疏多项式引擎、9 条回退射线证书、4 个叶证书、$(G_{\mathrm{red}}\,p).\det = \mathfrak{c}_6\,p$、34 面 / 17 射线对称递归树装配与带 / 非带互补拆分 | `VassenaPolyEngine.lean` (1,073)<br>`VassenaRayCerts16D.lean` (581)<br>`VassenaLeafCerts16D.lean` (567)<br>`VassenaHalfTree16D.lean` (376) | `7d67c844`<br>`d3cebd1d`<br>`0678aaa1` |
 | **Vassena** | 64 分片纯内核带多项式证书 $D_0^+ + W_0(P_6 - 6N_6) \ge 0$（1,710,855 项展开，0 负项）与最终无条件装配 | `VassenaBandFast*`、`VassenaBandShard00..63.lean`、`VassenaBandCert16D.lean`、`VassenaConj31.lean`<br>`vassena_conjecture_3_1` | `77324b9f`<br>`8e679ace` |
 
-> **公理依赖**：全部 85 个导入证明模块中，84 个逐文件显式声明 `set_option autoImplicit false`（`VassenaBandFastSemantics.lean` 亦已实测通过 `-DautoImplicit=false -DrelaxedAutoImplicit=false` 独立编译），19 个核心模块另逐文件显式声明 `set_option relaxedAutoImplicit false`；经 `./scripts/verify_axioms.sh` 传递闭包检查，`joshi_nguyen_conjecture_9_1_iff` 与 `vassena_conjecture_3_1` 等全部顶层定理仅依赖 `[propext, Classical.choice, Quot.sound]`。
+> **公理依赖**：全部 85 个导入证明模块中，84 个逐文件显式声明 `set_option autoImplicit false`（`VassenaBandFastSemantics.lean` 亦已实测通过 `-DautoImplicit=false -DrelaxedAutoImplicit=false` 独立编译），19 个核心模块另逐文件显式声明 `set_option relaxedAutoImplicit false`；经 Lean 内核传递公理审计（`Lean.collectAxioms` / `#print axioms`），`joshi_nguyen_conjecture_9_1_iff` 与 `vassena_conjecture_3_1` 等全部顶层定理仅依赖 `[propext, Classical.choice, Quot.sound]`。
 
 ---
 
@@ -263,20 +263,19 @@ for mod in VassenaBandCert16D VassenaConj31; do
   lake env lean -j 2 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$OUT/${mod}.olean" "$BASE/${mod}.lean"
 done
 
-# 5. 审计 Joshi–Nguyen 完整充要定理的传递公理（仅允许 propext / Classical.choice / Quot.sound）
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.EnzymeCRNT.JoshiNguyenConj91Full \
-  Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi_nguyen_conjecture_9_1_iff
-
-# 6. 审计 Vassena 完整猜想定理的传递公理
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.EnzymeCRNT.VassenaConj31 \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1 \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_eigenvalue \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_R_uPlus_ge_N6
+# 5. 直接通过 Lean 内核审计全部顶层定理的传递公理（仅允许 propext / Classical.choice / Quot.sound；
+# 上游核心仓辅助脚本 ./scripts/verify_axioms.sh 未随本归档携带）
+lake env lean --stdin <<'EOF'
+import Conjectures.EnzymeCRNT.JoshiNguyenConj91Full
+import Conjectures.EnzymeCRNT.VassenaConj31
+#print axioms Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi_nguyen_conjecture_9_1_iff
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_eigenvalue
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_R_uPlus_ge_N6
+EOF
 ```
 
-**关于 `VassenaBandFastGen.lean`（207 行）**：该文件仅作为历史参考保留，**不作为可复现构建步骤——请勿在干净检出中运行 `lean --run VassenaBandFastGen.lean`**（缺少辅助脚本 `generate_band_runners.py`）。可复现验证流程严格限定为上述第 1–6 步：直接编译已提交的全部 85 个 Lean 证明模块并运行 `./scripts/verify_axioms.sh`。`VassenaBandFastGen.lean` 不被任何证明模块 `import`，因此有意不产生 `.olean` 产物；其中 4 个 `partial def` 辅助函数完全位于证明依赖闭包之外，不进入 `vassena_conjecture_3_1` 的传递公理与可信基底。上述第 2–4 步编译的 85 个导入模块对应 85 个 `.olean`，均经校验严格新于对应 `.lean` 源文件（85/85）。
+**关于 `VassenaBandFastGen.lean`（207 行）**：该文件仅作为历史参考保留，**不作为可复现构建步骤——请勿在干净检出中运行 `lean --run VassenaBandFastGen.lean`**（缺少辅助脚本 `generate_band_runners.py`）。可复现验证流程严格限定为上述第 1–5 步：直接编译已提交的全部 85 个 Lean 证明模块并运行 `lake env lean --stdin` `#print axioms` 审计。`VassenaBandFastGen.lean` 不被任何证明模块 `import`，因此有意不产生 `.olean` 产物；其中 4 个 `partial def` 辅助函数完全位于证明依赖闭包之外，不进入 `vassena_conjecture_3_1` 的传递公理与可信基底。上述第 2–4 步编译的 85 个导入模块对应 85 个 `.olean`，均经校验严格新于对应 `.lean` 源文件（85/85）。
 
 ---
 

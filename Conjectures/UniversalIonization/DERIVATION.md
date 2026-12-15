@@ -1,6 +1,6 @@
 # Universal Non-Asymptotic Atomic Ionization Bounds via Elementary Cosine Sum-of-Squares Certificates: Complete Mathematical Derivation
 
-This document provides a self-contained, GitHub-renderable mathematical derivation accompanying the companion manuscript [`paper/main.tex`](paper/main.tex) and the nine Lean 4 modules in `Conjectures/UniversalIonization/` (`Conjecture-UniversalIonization`, domain `QuantumChemistry`, registered in [`formalization.yaml`](../../formalization.yaml#L2090-L2177)). Every algebraic step, rational enclosure, and kernel-checked certificate is anchored to its exact Lean 4 fully qualified name (FQN) and source location.
+This document provides a self-contained, GitHub-renderable mathematical derivation accompanying the companion manuscript [`paper/main.tex`](paper/main.tex) and the nine Lean 4 modules in `Conjectures/UniversalIonization/` (`Conjecture-UniversalIonization`, domain `QuantumChemistry`, registered in [`formalization.yaml`](../../formalization.yaml#L1019-L1107)). Every algebraic step, rational enclosure, and kernel-checked certificate is anchored to its exact Lean 4 fully qualified name (FQN) and source location.
 
 ---
 
@@ -727,7 +727,7 @@ The top-level module [`MainTheorems.lean`](MainTheorems.lean) performs three exa
 
 ## 5. Complete Verified Theorem Index
 
-The tables below index all **62 registered declarations** from [`formalization.yaml`](../../formalization.yaml#L2090-L2177), grouped by defining module. Every declaration has been audited under the `standard_only` axiom profile.
+The tables below index all **62 registered declarations** from [`formalization.yaml`](../../formalization.yaml#L1019-L1107), grouped by defining module. Every declaration has been audited under the `standard_only` axiom profile.
 
 ### 5.1 `Conjectures.UniversalIonization.IntervalArith` (6 declarations — Unconditional)
 

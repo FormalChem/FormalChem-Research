@@ -26,7 +26,7 @@ A comparator challenge is therefore a single compact file that states the claim 
 
 Each challenge lives in `ComparatorChallenges/<ChallengeSlug>/` or as a standalone `ComparatorChallenges/<ChallengeSlug>.lean`.
 
-1. **Minimal imports.** Lean core and Mathlib only, plus—when genuinely essential—audited `ChemPaperLib` definitions with zero axioms. No proof-engineering helpers, no custom tactics, no non-standard axioms.
+1. **Minimal imports.** Lean core and Mathlib only, plus—when genuinely essential—audited `Chemlib` definitions with zero axioms. No proof-engineering helpers, no custom tactics, no non-standard axioms.
 2. **Explicit physical assumptions.** Every empirical or regime assumption (mass action, Butler–Volmer kinetics, site conservation, mean-field interaction, ideal-solution chemical potential) appears as a typed parameter or assumption structure in the challenge signature. A solution must satisfy the exact universally quantified statement without strengthening hypotheses or specializing parameters.
 3. **Zero-`sorry` solutions.** Every claimed solution compiles against the challenge statement with zero `sorry`. A challenge file may include a proved witness; a proof of the general target belongs in a separate file. The independent semantic-audit records are archived read-only in [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md).
 

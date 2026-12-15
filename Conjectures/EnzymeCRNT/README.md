@@ -100,16 +100,17 @@ for mod in VassenaBandCert16D VassenaConj31; do
   lake env lean -j 2 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$OUT/${mod}.olean" "$BASE/${mod}.lean"
 done
 
-# 5. Run transitive axiom audits on all top-level theorems
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.EnzymeCRNT.JoshiNguyenConj91Full \
-  Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi_nguyen_conjecture_9_1_iff
-
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.EnzymeCRNT.VassenaConj31 \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1 \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_eigenvalue \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_R_uPlus_ge_N6
+# 5. Inspect transitive axioms on all top-level theorems directly via Lean
+# (must report only [propext, Classical.choice, Quot.sound]; ./scripts/verify_axioms.sh
+# is an optional wrapper from the upstream FormalChem core repo and is not bundled here)
+lake env lean --stdin <<'EOF'
+import Conjectures.EnzymeCRNT.JoshiNguyenConj91Full
+import Conjectures.EnzymeCRNT.VassenaConj31
+#print axioms Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi_nguyen_conjecture_9_1_iff
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_eigenvalue
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_R_uPlus_ge_N6
+EOF
 ```
 
 *Note on `VassenaBandFastGen.lean`:* Retained only as historical reference and not imported by any proof module; do not run `lean --run VassenaBandFastGen.lean` during clean verification.

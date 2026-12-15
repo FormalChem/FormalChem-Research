@@ -139,10 +139,11 @@ for mod in LyapunovInstability CycleNetwork MatrixLifting LyapunovLifting JoshiN
     -o ".lake/build/lib/lean/Conjectures/EnzymeCRNT/${mod}.olean" \
     "Conjectures/EnzymeCRNT/${mod}.lean"
 done
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.EnzymeCRNT.CycleNetwork \
-  Conjectures.EnzymeCRNT.CycleNetwork.cycleNetwork_existsUnique_posEquilibrium
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.EnzymeCRNT.JoshiNguyenConj91 \
-  Conjectures.EnzymeCRNT.JoshiNguyenConj91.joshi_nguyen_conjecture_9_1_sufficiency
+# Inspect transitive axioms directly via Lean (must be standard axioms only)
+lake env lean --stdin <<'EOF'
+import Conjectures.EnzymeCRNT.CycleNetwork
+import Conjectures.EnzymeCRNT.JoshiNguyenConj91
+#print axioms Conjectures.EnzymeCRNT.CycleNetwork.cycleNetwork_existsUnique_posEquilibrium
+#print axioms Conjectures.EnzymeCRNT.JoshiNguyenConj91.joshi_nguyen_conjecture_9_1_sufficiency
+EOF
 ```

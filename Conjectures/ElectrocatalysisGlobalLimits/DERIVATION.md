@@ -1,6 +1,6 @@
 # Strict Global Kinetic–Thermodynamic Limits in Nonequilibrium Multi-Step Electrocatalysis: Complete Mathematical Derivation
 
-This document provides a complete, self-contained mathematical derivation accompanying [paper/main.tex](paper/main.tex) and the six Lean 4 modules in `Conjectures/ElectrocatalysisGlobalLimits/`: [Core.lean](Core.lean), [CompatOER.lean](CompatOER.lean), [SabatierLSR.lean](SabatierLSR.lean), [TafelNoGo.lean](TafelNoGo.lean), [NonlinearCO2RR.lean](NonlinearCO2RR.lean), and the top-level audit index [Statement.lean](Statement.lean). Every analytical step is explicitly anchored to its machine-checked Lean 4 declaration registered in [formalization.yaml](../../formalization.yaml#L2179-L2240) (51 verified theorems, compiled on Lean `v4.36.0` with standard axioms only and zero `sorry`).
+This document provides a complete, self-contained mathematical derivation accompanying [paper/main.tex](paper/main.tex) and the six Lean 4 modules in `Conjectures/ElectrocatalysisGlobalLimits/`: [Core.lean](Core.lean), [CompatOER.lean](CompatOER.lean), [SabatierLSR.lean](SabatierLSR.lean), [TafelNoGo.lean](TafelNoGo.lean), [NonlinearCO2RR.lean](NonlinearCO2RR.lean), and the top-level audit index [Statement.lean](Statement.lean). Every analytical step is explicitly anchored to its machine-checked Lean 4 declaration registered in [formalization.yaml](../../formalization.yaml#L1108-L1169) (51 verified theorems, compiled on Lean `v4.36.0` with standard axioms only and zero `sorry`).
 
 ## Executive Summary
 
@@ -792,7 +792,7 @@ $$
 
 ## 5. Complete Verified Theorem Index
 
-All 51 declarations below are registered under `Conjecture-ElectrocatalysisGlobalLimits` in [formalization.yaml](../../formalization.yaml#L2179-L2240) within the namespace `Conjectures.ElectrocatalysisGlobalLimits.Statement`.
+All 51 declarations below are registered under `Conjecture-ElectrocatalysisGlobalLimits` in [formalization.yaml](../../formalization.yaml#L1108-L1169) within the namespace `Conjectures.ElectrocatalysisGlobalLimits.Statement`.
 
 ### 5.1 Core Foundations & Four-Step OER Compatibility Bridge (8 Declarations)
 

@@ -626,7 +626,7 @@ Combining $E_{\mathrm{HF}} \ge E_{\mathrm{ref}} - 10{,}000/Z^2$, $E_0 \le E_{\ma
 
 ## 5. Complete Verified Theorem Index (All 149 Declarations)
 
-Every declaration registered under `Conjecture-Muller-AtomicQ2-PowerThreshold` in [`formalization.yaml`](../../formalization.yaml#L1645-L1809) is indexed below, grouped by module and mathematical role. All 149 declarations compile under the `standard_only` axiom profile (`{propext, Classical.choice, Quot.sound}`; the two algebraic ring identities marked `propext` use `propext` alone).
+Every declaration registered under `Conjecture-Muller-AtomicQ2-PowerThreshold` in [`formalization.yaml`](../../formalization.yaml#L574-L738) is indexed below, grouped by module and mathematical role. All 149 declarations compile under the `standard_only` axiom profile (`{propext, Classical.choice, Quot.sound}`; the two algebraic ring identities marked `propext` use `propext` alone).
 
 ### 5.1 `Conjectures.MullerQ2Atomic.MullerQ2ShellMechanism` (28 Theorems)
 

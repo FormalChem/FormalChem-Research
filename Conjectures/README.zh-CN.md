@@ -36,7 +36,7 @@
 
 开放陈述的通用政策见 [`AI-POLICY.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/zh-CN/AI-POLICY.md)，生命周期词汇见 [`docs/zh-CN/architecture.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/zh-CN/architecture.md)。
 
-**什么不该放在这里。** 已有发表证明的定理属于**地基**而非开放问题，即使它还没被形式化。这类条目应放入 `ChemPaperLib/<Domain>/`（`kind: core_library`）；若重点是给外部一个可重新证明的最小陈述，则放入 [`ComparatorChallenges/`](../ComparatorChallenges/README.zh-CN.md)（`kind: comparator`）。`kind: conjecture` 标识猜想路线，`status` 记录形式化状态；已证明或反驳的条目可登记为 `proved`。
+**什么不该放在这里。** 已有发表证明的定理属于**地基**而非开放问题，即使它还没被形式化。这类条目应放入上游核心库 `FormalChem/<Domain>/`（`kind: core_library`）；若重点是给外部一个可重新证明的最小陈述，则放入 [`ComparatorChallenges/`](../ComparatorChallenges/README.zh-CN.md)（`kind: comparator`）。`kind: conjecture` 标识猜想路线，`status` 记录形式化状态；已证明或反驳的条目可登记为 `proved`。
 
 ---
 
@@ -45,8 +45,8 @@
 ### 文件与命名
 
 - 独立陈述通常写在 `Conjectures/<ProblemSlug>.lean`；需要域内辅助定义时写在 `Conjectures/<ProblemSlug>/Statement.lean`。套件可在各自模块中陈述并证明结果，`Conjectures/Mohar/` 即如此。
-- 可导入 Mathlib 与 `ChemPaperLib` 中的稳定定义，依赖应尽量轻，以便外部读者直接看清断言。
-- 开放猜想**绝不**作为 `axiom` 出现在 `ChemPaperLib/Megatheorems/`。
+- 可导入 Mathlib 与 `Chemlib` 中的稳定定义，依赖应尽量轻，以便外部读者直接看清断言。
+- 开放猜想**绝不**作为 `axiom` 出现在 `Chemlib/Megatheorems/`。
 
 ### 状态词汇
 

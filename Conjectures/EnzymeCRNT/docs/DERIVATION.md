@@ -283,16 +283,15 @@ for mod in VassenaBandCert16D VassenaConj31; do
   lake env lean -j 2 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$OUT/${mod}.olean" "$BASE/${mod}.lean"
 done
 
-# Audit transitive axioms (must be strictly [propext, Classical.choice, Quot.sound])
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.EnzymeCRNT.JoshiNguyenConj91Full \
-  Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi_nguyen_conjecture_9_1_iff
-
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.EnzymeCRNT.VassenaConj31 \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1 \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_eigenvalue \
-  Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_R_uPlus_ge_N6
+# Audit transitive axioms directly via Lean (must be strictly [propext, Classical.choice, Quot.sound])
+lake env lean --stdin <<'EOF'
+import Conjectures.EnzymeCRNT.JoshiNguyenConj91Full
+import Conjectures.EnzymeCRNT.VassenaConj31
+#print axioms Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi_nguyen_conjecture_9_1_iff
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_eigenvalue
+#print axioms Conjectures.EnzymeCRNT.VassenaConj31.vassena_conjecture_3_1_R_uPlus_ge_N6
+EOF
 ```
 
 *Note:* `VassenaBandFastGen.lean` (207 lines) is retained solely as historical reference outside the proof dependency closure; it is not imported by any proof module and should not be executed during clean verification.

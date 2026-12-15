@@ -358,15 +358,10 @@ $$\rho = \frac{R}{1-R}$$
 
 复现条件（`verify.sh` 由脚本自身路径定位仓库根，可在仓库内任意目录调用）：
 
-**在本归档中可直接运行的复现（纯 Python，无外部脚手架）：**
+**Python 精确证书脚本前置条件（非标准库/非全量打包）：**
 
-```
-# 精确证书：全 n、全维 m = 3
-cd Conjectures/RefinedBMV/all_n_cubic_complete && python3 -B verify_all_n.py --workers 4
-
-# 精确证书：四谱三角形（含角点）
-cd Conjectures/RefinedBMV/assault_e55_4spec_corner && python3 -B verify_full_4spec.py --workers 2 --summary corner_summary.json
-```
+> - `all_n_cubic_complete/verify_all_n.py` 需要外部依赖 `python-flint`（标准库之外；已预装 `python-flint` 时可在 `Conjectures/RefinedBMV/all_n_cubic_complete/` 目录运行 `python3 -B verify_all_n.py --workers 4`）。
+> - `assault_e55_4spec_corner/verify_full_4spec.py` 依赖原始工作区中的辅助模块（`grid_margin`）及大型原始证书包（`corner_certificates.jsonl.gz`、`certificates.jsonl.gz`），这些未随本归档打包，因此仅保留脚本源码与汇总日志 `corner_summary.json` / `verify_full_4spec.log` 作为历史复现记录，不能在干净归档中直接执行。
 
 **历史原始工作区复现条件（需原始工程的串行构建脚手架 `scripts/build_queue.sh`、`scripts/verify_axioms.sh`，未随本归档携带）：**
 
