@@ -179,7 +179,7 @@ private theorem hFeature_pair {p q : ℝ} (hp : 0 < p) (hq : 0 < q) (m n : ℕ) 
   congr 2
   all_goals try congr 1
   all_goals field_simp
-  all_goals ring
+  ring
 
 -- The involution x ↦ a/(cx) exchanges the two terms in the Jacobian of cx−a/x.
 private theorem reciprocal_gauss {a c : ℝ} (ha : 0 < a) (hc : 0 < c) :

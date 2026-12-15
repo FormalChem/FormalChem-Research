@@ -595,7 +595,7 @@ private theorem interval_primitive (g : ℝ → ℝ) (hg : Continuous g) (R : �
       (hg.intervalIntegrable (μ:=volume) (-s) s)]
   simp_rw [he]
   convert! (hP R).sub ((hP (-R)).comp R (hasDerivAt_id R).neg) using 1
-  all_goals first | rfl | simp
+  simp
 
 private theorem ball_projection_deriv (v : Space) (R : ℝ) (hR : 0 < R) (g : ℝ → ℝ) (hg : Continuous g) :
     HasDerivAt (fun r => ∫ x in Metric.ball (0:Space) r, g (inner ℝ x v))
@@ -615,7 +615,7 @@ private theorem ball_projection_deriv (v : Space) (R : ℝ) (hR : 0 < R) (g : �
   apply HasDerivAt.congr_of_eventuallyEq _ (Filter.eventually_of_mem (Ioi_mem_nhds hR) hp)
   convert! (((hasDerivAt_id R).pow 2).mul (interval_primitive G hG R) |>.sub
     (interval_primitive H hH R)).const_mul Real.pi using 1
-  all_goals first | rfl | (change _ = Real.pi * ((2 * R ^ (2-1) * 1 * _) + R^2 * (G R + G (-R)) - (H R + H (-R))); dsimp [H,G]; ring)
+  (change _ = Real.pi * ((2 * R ^ (2-1) * 1 * _) + R^2 * (G R + G (-R)) - (H R + H (-R))); dsimp [H,G]; ring)
 
 
 abbrev UnitSphere := Metric.sphere (0:Space) 1
