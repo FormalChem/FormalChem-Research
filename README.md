@@ -135,7 +135,7 @@ Minimal-import classical statements an external reader can re-prove without `che
 ## `papers/` — arXiv-ready manuscripts (18)
 
 [`papers/`](papers/) holds a compiled manuscript for each frontier conjecture development above:
-**18 PDFs, 576 pages in total**, each with its LaTeX sources (`main.tex`, bibliography, figure
+**18 PDFs, 577 pages in total**, each with its LaTeX sources (`main.tex`, bibliography, figure
 sources or plot data) in the same directory. Every package builds on its own with `tectonic` and
 carries no TeX build intermediates. This is the typeset output, not the Lean layer — the
 formalization suites live in `Papers/` and `Conjectures/`.
