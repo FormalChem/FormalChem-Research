@@ -1,0 +1,117 @@
+{
+  "package": "WP-5C",
+  "milestone": "5C-1",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "build_env": "CRNT_BUILD_SLOTS=8 CRNT_LAKE_JOBS=1 CRNT_LEAN_THREADS=2; wall & peak RSS via /usr/bin/time -v",
+  "measurement_date": "2026-12-13",
+  "machine_note": "CPU/RAM only; measurements taken on the shared build queue of this worktree",
+  "int_kernel_measured": {
+    "description": "Mathlib-free pure-Init integer tensor-Bernstein checker (M1IntCore prototype), decide +kernel, zero axioms. Each check = allNonnegT(Bernstein) && recon(Bernstein)==target on a (d+1)x(d+1) integer tensor at coeff scale 2^48.",
+    "startup_floor": {
+      "file": "bench/Smoke.lean",
+      "checks": 1,
+      "wall_s": 3.38,
+      "peak_rss_KiB": 841712,
+      "peak_rss_GiB": 0.8027,
+      "axioms": "empty"
+    },
+    "core_module": {
+      "file": "proto/M1IntCore.lean",
+      "wall_s": 3.21,
+      "peak_rss_KiB": 842020,
+      "peak_rss_GiB": 0.8030,
+      "selftest_axioms": "empty",
+      "forbidden_scan": "clean"
+    },
+    "shard_surrogate_deg8": {
+      "file": "bench/ShardD8.lean",
+      "panels": 17,
+      "checks_per_panel": 3,
+      "total_checks": 51,
+      "coeff_bits": 48,
+      "wall_s": 40.00,
+      "peak_rss_KiB": 908060,
+      "peak_rss_GiB": 0.8660,
+      "per_check_s": 0.7214,
+      "axioms": "empty"
+    },
+    "shard_surrogate_deg10": {
+      "file": "bench/ShardD10.lean",
+      "panels": 17,
+      "checks_per_panel": 3,
+      "total_checks": 51,
+      "coeff_bits": 48,
+      "wall_s": 49.11,
+      "peak_rss_KiB": 1040596,
+      "peak_rss_GiB": 0.9924,
+      "per_check_s": 0.9000,
+      "axioms": "empty"
+    }
+  },
+  "mathlib_import_floor": {
+    "source": "stage5_probe_5c0_sos_lean/PROBE_5C0_RESULT.json (real /usr/bin/time -v)",
+    "import_Mathlib_wall_s": 10.11,
+    "import_Mathlib_rss_KiB": 6820020,
+    "import_PerdewSunSchurPSD_M1MellinAPI_wall_s": 7.24,
+    "import_PerdewSunSchurPSD_M1MellinAPI_rss_KiB": 6830352,
+    "import_rss_GiB": 6.513,
+    "note": "Any module that proves a Real inequality (M1IntSoundness and the final glue) must import Mathlib. Mathlib-free Int shards avoid this floor and stay under 1 GiB."
+  },
+  "exact_cover_status": {
+    "degree2_stage4_existing": {
+      "source": "stage4_track_4a1_lean_hermite/summary.json (committed, directed-rounding Rat at Q=2^160, validated offline)",
+      "witness": "e40_210s60rk25pad rank-7 MellinCertSpec",
+      "goal": "1.09985",
+      "exact_cost_fraction": "66922250284741897557090145566164454646029897456197/60847228810955011271841753858048000000000000000000",
+      "ceiling_decimal": "1.099840561231",
+      "N_panels": 17047,
+      "taylor_panels": 15816,
+      "direct_panels": 1231,
+      "subleaves": 48780,
+      "unique_exp_nodes": 1269554,
+      "tail_slabs": 9,
+      "heaviest_shard": {"panels": 1354, "subleaves": 1760, "weight": 137160},
+      "stage4_shard_status": "timeout (5 panel decisions in 299 s under Rat)"
+    },
+    "degree8_10_int_bernstein": {
+      "status": "NOT_GENERATED",
+      "reason": "Probe 5C-0 projects a degree-8-10 Int-Bernstein cover of this reduced inequality at ~150-400 macro-panels, but that estimate is MODEL-BASED (Chebyshev sup-error panel-count model), not an actual generated cover. Stage 4's cover.py is a degree-2 directed-rounding engine; a validated degree-8-10 exact integer-Bernstein cover with baked directed-rounding exp/power enclosures is a new engine that was not built this session.",
+      "projected_panels_model": "150-400"
+    }
+  },
+  "end_to_end_projection": {
+    "formula": "projected_total_wall = ceil(N_shards / P_slots) * measured_heaviest_shard_wall + measured_core_and_soundness_wall + estimated_final_glue_wall",
+    "measured_heaviest_shard_wall_s": 49.11,
+    "measured_core_wall_s": 3.21,
+    "P_slots_conservative": 1,
+    "P_slots_available": 8,
+    "soundness_bridge_wall_s": "UNMEASURED (M1IntSoundness not built)",
+    "final_glue_wall_s": "UNMEASURED (not built)",
+    "projection_A_degree2_real_cover": {
+      "N_panels": 17047,
+      "checks_per_panel_est": 2,
+      "per_check_s_est": 0.4,
+      "pure_kernel_s_est": 13638,
+      "pure_kernel_h_est": 3.8,
+      "verdict": "NO-GO: far exceeds the 45-minute gate even before soundness/glue; this is the only cover that actually exists for the witness"
+    },
+    "projection_B_degree8_10_projected_cover": {
+      "N_panels_model": 200,
+      "N_shards_model": 12,
+      "checks_per_panel": 3,
+      "per_check_s_deg10": 0.90,
+      "shard_pure_kernel_s": 589,
+      "wall_P_slots_1_s": 589,
+      "wall_P_slots_8_shards_only_s": 98,
+      "note": "This scenario WOULD fit the 45-minute resource gate for the Int kernel alone, but it is contingent on (a) the ungenerated degree-8-10 cover and (b) the unbuilt soundness bridge + glue; it is a projection, not a measured result."
+    }
+  },
+  "resource_caps": {
+    "int_shard_rss_cap_GiB": 2.0,
+    "int_shard_rss_measured_GiB": 0.9924,
+    "int_shard_rss_pass": true,
+    "mathlib_glue_rss_cap_GiB": 7.8,
+    "mathlib_glue_rss_floor_GiB": 6.513,
+    "mathlib_glue_rss_headroom_pass": true
+  }
+}

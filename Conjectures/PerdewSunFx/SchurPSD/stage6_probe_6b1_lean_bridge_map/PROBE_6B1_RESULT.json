@@ -1,0 +1,312 @@
+{
+  "probe": "6B-1",
+  "title": "Pure Lean 4.34.1 continuous-analysis bridge map for the Stage-5/6 degree-12 complex-contact Laguerre-Mellin certificate",
+  "status": "blueprint_complete_not_implemented",
+  "scope": {
+    "target_theorem": "-E_x[gamma] <= C * integral rho^(4/3), C <= 1.0924064020593627 (F_x <= 1.1739668870905156)",
+    "certificate_source": "stage5_track_5a_push/record_cert.json (127 Hermitian blocks, degree 12, c0 = 0.3651108198712893, slowest Yukawa ray 1/256)",
+    "modifies_signed_off_modules": false,
+    "files_created": [
+      "BRIDGE_BLUEPRINT.md",
+      "PROBE_6B1_RESULT.json",
+      ".gitignore"
+    ],
+    "lean_files_created": 0
+  },
+  "constraints_verified": {
+    "signed_off_module_count": 34,
+    "signed_off_modules_touched": 0,
+    "verify_all_registration_guard": "lean/verify_all.sh step 0 fails on any .lean file in lean/PerdewSunSchurPSD/ absent from its modules array; therefore the new tree lives in a sibling directory lean/PerdewSunSchurPSD6/",
+    "lakefile_edits_required": 0,
+    "build_recipe": "lake env lean -o .lake/build/lib/lean/PerdewSunSchurPSD6/<Module>.olean <source>.lean from the repository root; .lake/build/lib/lean is already on LEAN_PATH",
+    "forbidden_construct_policy": "zero sorry, zero native_decide, zero ofReduceBool, axioms subset of {propext, Classical.choice, Quot.sound}"
+  },
+  "module_dag": {
+    "namespace": "PerdewSunSchurPSD6",
+    "source_dir": "attempts/Conjectures/W4_PerdewSunNewTools/lean/PerdewSunSchurPSD6",
+    "module_count": 14,
+    "estimated_public_theorems": 211,
+    "modules": [
+      {
+        "name": "S6Phase",
+        "pillar": 1,
+        "imports": ["PerdewSunSchurPSD.M1MellinAPI"],
+        "purpose": "complex Mellin phasor defined as Complex.exp of (omega * log t * I); real/imag decomposition, reciprocity under t -> 1/t, multiplicativity, unit modulus",
+        "estimated_theorems": 9,
+        "key_declarations": ["phase", "phase_re", "phase_im", "phase_mul", "phase_reciprocal", "phase_norm"]
+      },
+      {
+        "name": "S6ComplexGram",
+        "pillar": 1,
+        "imports": ["S6Phase"],
+        "purpose": "complex Gram H = V*V over Fin rank with Hermitian/PSD/real-form lemmas, complex block kernel, reciprocity cBlock_symm via conjugation rather than cos-evenness, dilation covariance, contact constant c0C",
+        "estimated_theorems": 16,
+        "key_declarations": ["CBlock", "H", "cBlockKernel", "herm_gram", "psd_gram", "cBlock_symm", "cBlock_scale", "c0C", "c0C_nonneg"]
+      },
+      {
+        "name": "S6ComplexSchur",
+        "pillar": 1,
+        "imports": ["S6ComplexGram"],
+        "purpose": "complex Schur-PSD pairing through SchurPSDDuality.schur_psd_integral_nonneg, contact PSD theorem on the truncation S_n, countable-trace global form",
+        "estimated_theorems": 13,
+        "key_declarations": ["complex_contact_psd_on_truncation", "complex_contact_bound_countable_trace", "real_of_complex_reduction"]
+      },
+      {
+        "name": "S6SlowRay",
+        "pillar": 1,
+        "imports": ["S6ComplexGram"],
+        "purpose": "isolated rank-1 negative off-diagonal contact v0*v1 = -2^-18 on the slowest Yukawa ray y1 = 1/256, with exact diagonal cost 2^-30 and dominance over faster rates for u >= 768",
+        "estimated_theorems": 11,
+        "key_declarations": ["slowRay", "slowRay_contact", "slowRay_diag_cost", "yukawaPhi_monoOn", "slowRay_dominates"]
+      },
+      {
+        "name": "S6Laguerre",
+        "pillar": 2,
+        "imports": ["PerdewSunSchurPSD.M1ContactBridge"],
+        "purpose": "generalized Laguerre d! L_d^(1/2) as a polynomial recursion for all d, replacing the d <= 4 case split of hermiteLaguerre; degree bound, derivative step, monomial majorant",
+        "estimated_theorems": 19,
+        "key_declarations": ["lag", "lag_step", "lag_hasDerivAt", "lag_deg", "lag_compat", "lag_coeff_bound", "lagAbs", "lagAbs_decay"]
+      },
+      {
+        "name": "S6GaussianMoment",
+        "pillar": 2,
+        "imports": ["S6Laguerre"],
+        "purpose": "Gaussian moment cos-integral for arbitrary order via differentiation under the integral, no d <= 4 restriction",
+        "estimated_theorems": 16,
+        "key_declarations": ["gaussMoment", "gauss_int", "gaussMoment_deriv", "gaussian_moment_cos"]
+      },
+      {
+        "name": "S6HankelPair",
+        "pillar": 2,
+        "imports": ["S6GaussianMoment"],
+        "purpose": "3D Fourier/Hankel identities: single contact d <= 6 and pair d+e <= 12 with s = pq/(p+q) and weights (s/p)^d (s/q)^e, complex-amplitude versions",
+        "estimated_theorems": 21,
+        "key_declarations": ["hermite_fourier_six", "hermite_pair_fourier", "pair_order_collapse", "complex_pair_kernel"]
+      },
+      {
+        "name": "S6TruncationSet",
+        "pillar": 3,
+        "imports": ["S6ComplexSchur"],
+        "purpose": "truncation S_n bookkeeping, AM-GM diagonal contact L/(ab) <= (a^4+b^4)/2, unit heat-kernel mass, contact bound c0 * integral rho^(4/3)",
+        "estimated_theorems": 18,
+        "key_declarations": ["contact_amgm", "heat_mass", "contact_uniform"]
+      },
+      {
+        "name": "S6YukawaUniform",
+        "pillar": 3,
+        "imports": ["S6TruncationSet", "S6HankelPair"],
+        "purpose": "single-Yukawa Newton domination in L1(S_n x S_n) and uniform-in-epsilon Fourier dominated convergence for pairs, covering both v != w and the confluent v = w double pole",
+        "estimated_theorems": 22,
+        "key_declarations": ["yukawa_single_limit", "yukawa_pair_limit_offdiag", "yukawa_pair_limit_diag", "yukawa_newton_domination"]
+      },
+      {
+        "name": "S6TailSlab",
+        "pillar": 4,
+        "imports": ["S6Laguerre", "S6ComplexGram"],
+        "purpose": "negative direct tail plus tail slab: divide by t*u > 0, explicit A0/t bound for a > 0, absorption for a = 0, residual <= 0 for u >= U",
+        "estimated_theorems": 17,
+        "key_declarations": ["residual", "DirectTailNegative", "tailSlab"]
+      },
+      {
+        "name": "S6SmallScale",
+        "pillar": 4,
+        "imports": ["S6Laguerre", "S6GaussianMoment"],
+        "purpose": "small-scale region t in (0, t0], u in (0, U]: residual <= 0 through Laguerre absolute majorants and weight-ratio bounds",
+        "estimated_theorems": 15,
+        "key_declarations": ["smallScale", "smallScale_majorant"]
+      },
+      {
+        "name": "S6ChebyshevLobatto",
+        "pillar": 4,
+        "imports": ["S6Laguerre"],
+        "purpose": "degree-16 tensor DCT-I enclosure with nodal-polynomial remainder bound proved from Polynomial degree facts (Chebyshev API not used)",
+        "estimated_theorems": 13,
+        "key_declarations": ["nodes", "dctEnclosure", "nodalPolynomial_bound", "interpolation_remainder"]
+      },
+      {
+        "name": "S6CompactInterior",
+        "pillar": 4,
+        "imports": ["S6ChebyshevLobatto", "S6TailSlab", "S6SmallScale"],
+        "purpose": "rational box replay and soundness: CompactInteriorOK is a pure Prop over Rat with Decidable instances, so Step 6B-2 discharges it by decide +kernel",
+        "estimated_theorems": 13,
+        "key_declarations": ["S6Box", "replayBox", "replayTree", "replaySlabs", "CompactInteriorOK", "compactInterior_sound"]
+      },
+      {
+        "name": "S6Assembly",
+        "pillar": 4,
+        "imports": ["S6CompactInterior", "S6YukawaUniform", "S6ComplexSchur", "S6SlowRay"],
+        "purpose": "interface theorem CompactInteriorOK -> GlobalExchangeBound, plus the countable-trace form; this is the hook for Step 6B-2 with zero glue",
+        "estimated_theorems": 8,
+        "key_declarations": ["ReducedOK", "TailOK", "SmallScaleOK", "global_exchange_bound", "global_exchange_bound_countable"]
+      }
+    ]
+  },
+  "init_shard_hook": {
+    "pattern_reference": "attempts/Conjectures/W4_PerdewSunNewTools/m1_push_1174/CompactCertificate.lean",
+    "pattern_mechanics": "pure Init.Data.Rat data (Rect, Slab, List Nat prefix trees, replaySlabs) with theorems proved by 'by decide +kernel' under set_option maxRecDepth 100000 and maxHeartbeats 0",
+    "bridge_contract": "S6CompactInterior exposes CompactInteriorOK as a decidable Prop over Rat data; compactInterior_sound is the single analytic theorem that converts it into a real inequality; S6Assembly consumes only CompactInteriorOK plus the three analytic region predicates",
+    "glue_needed_in_6b2": "none beyond 'theorem cover : CompactInteriorOK spec := by decide +kernel' and instance-of-certificate data"
+  },
+  "live_verification": {
+    "toolchain": "leanprover/lean4:v4.34.1 (lake project at repository root, Mathlib rev v4.34.1)",
+    "probe_location": "temporary directory outside the repository; probe files not committed",
+    "lemma_names_checked": [
+      "Complex.exp_re",
+      "Complex.exp_im",
+      "Complex.exp_ofReal_mul_I",
+      "Complex.exp_ofReal_mul_I_re",
+      "Complex.exp_ofReal_mul_I_im",
+      "Complex.ofReal_cos",
+      "Complex.ofReal_sin",
+      "Complex.ofReal_log",
+      "Complex.ofReal_exp",
+      "Complex.ofReal_cpow",
+      "Complex.mul_re",
+      "Complex.mul_im",
+      "Complex.normSq_apply",
+      "Complex.ext",
+      "Real.cos_sub",
+      "Real.sin_sub",
+      "Real.log_mul",
+      "Real.log_inv",
+      "Real.rpow_def_of_pos",
+      "Real.abs_cos_le_one",
+      "Real.cos_neg",
+      "Polynomial.hasDerivAt",
+      "Polynomial.derivative",
+      "Polynomial.derivative_mul",
+      "Polynomial.derivative_pow",
+      "Polynomial.derivative_C",
+      "Polynomial.derivative_X",
+      "Polynomial.derivative_add",
+      "Polynomial.derivative_sub",
+      "Polynomial.derivative_one",
+      "Polynomial.natDegree_mul_le",
+      "Polynomial.natDegree_add_le",
+      "Polynomial.natDegree_sub_le",
+      "Polynomial.natDegree_C",
+      "Polynomial.natDegree_X",
+      "Polynomial.natDegree_derivative_le",
+      "Polynomial.natDegree_le_iff_coeff_eq_zero",
+      "Polynomial.Chebyshev.T",
+      "GaussianFourier.integral_cexp_neg_mul_sq_norm_add",
+      "GaussianFourier.integrable_cexp_neg_mul_sq_norm_add",
+      "GaussianFourier.integral_cexp_neg_mul_sq_norm_add_of_euclideanSpace",
+      "integrableOn_rpow_mul_exp_neg_mul_sq",
+      "integrable_fun_norm_addHaar",
+      "integral_fun_norm_addHaar",
+      "tendsto_integral_filter_of_dominated_convergence",
+      "hasDerivAt_integral_of_dominated_loc_of_deriv_le",
+      "Integrable.mul_bdd",
+      "integral_mono_ae",
+      "integral_mono_of_nonneg",
+      "integral_indicator",
+      "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+      "IsCompact.exists_isMinOn",
+      "IsCompact.exists_forall_le'"
+    ],
+    "names_confirmed_absent": [
+      "Complex.cpow_def_of_pos (module Mathlib.Analysis.SpecialFunctions.Complex.Cpow does not exist; use Complex.cpow_def_of_ne_zero in Mathlib/Analysis/SpecialFunctions/Pow/Complex.lean)",
+      "IsCompact.exists_forall_le (only exists_isMinOn and exists_forall_le' in Mathlib/Topology/Order/Compact.lean)",
+      "Polynomial.Chebyshev.mul_T",
+      "Polynomial.taylor_eval",
+      "Real.Gamma_natCast",
+      "any Laguerre polynomial in Mathlib 4.34.1"
+    ],
+    "kernel_checked_feasibility_lemmas": [
+      "lag_one : lag 1 = C (3/2) - X",
+      "lag_step : (lag (d+1)).eval z = (3/2 + d - z) * (lag d).eval z + z * (lag d).derivative.eval z",
+      "lag_hasDerivAt : HasDerivAt (fun z => (lag d).eval z) ((lag d).derivative.eval z) z",
+      "lag_deg : (lag d).natDegree <= d",
+      "phase_re : (exp ((omega*log t) * I) * (R + J*I)).re = R*cos(omega*log t) - J*sin(omega*log t)",
+      "phase_im : same with R*sin + J*cos",
+      "log_inv_mellin : cos(omega*log t^-1) = cos(omega*log t)"
+    ],
+    "probe_exit_status": "success (only an unused-variable linter warning)"
+  },
+  "memory_measurements": {
+    "rule": "single Lean process RssAnon < 4 GiB",
+    "samples": [
+      {
+        "import_set": "import Mathlib",
+        "max_rss_mib": 6646,
+        "peak_rss_anon_mib": 1337
+      },
+      {
+        "import_set": "targeted: Gaussian.GaussianIntegral, Gaussian.FourierTransform, Analysis.Complex.Log, Calculus.Deriv.Polynomial, Constructions.HaarToSphere, Integral.DominatedConvergence, IntervalIntegral.FundThmCalculus, Trigonometric.Complex",
+        "max_rss_mib": 3031,
+        "peak_rss_anon_mib": 2037
+      },
+      {
+        "import_set": "import PerdewSunSchurPSD.M1ContactBridge (transitively import Mathlib)",
+        "max_rss_mib": 7420,
+        "peak_rss_anon_mib": 2362
+      }
+    ],
+    "conclusion": "peak RssAnon stays at 1.3-2.4 GiB because the olean bulk is file-backed mmap; the 4 GiB rule is met even for modules importing the signed-off tree, but must never be spent on compiling Mathlib modules"
+  },
+  "risks": [
+    {
+      "id": "R1",
+      "severity": "high",
+      "description": "Roughly 70 private analysis lemmas in M1ContactBridge (gauss_int, gaussian_moment_cos, yukawa_fourier_damped_limit, yPair_ft_lt, yPair_ft_diag, heat_mass, heat_resolvent) cannot be imported and must be restated",
+      "mitigation": "budget ~40 percent of 6B-1 effort in S6GaussianMoment and S6YukawaUniform"
+    },
+    {
+      "id": "R2",
+      "severity": "high",
+      "description": "Complex kernel reciprocity cBlock_symm cannot reuse modMode_inv; it needs phase_reciprocal plus Complex.conj_re",
+      "mitigation": "prove cBlock_symm before any integral in S6ComplexGram"
+    },
+    {
+      "id": "R3",
+      "severity": "high",
+      "description": "Confluent Yukawa double pole v = w in complex form; the signed-off real code has only yPair_ft_diag",
+      "mitigation": "separate derivative-of-resolvent theorem in S6YukawaUniform"
+    },
+    {
+      "id": "R4",
+      "severity": "medium",
+      "description": "Degree-12 composite order: product of orders d and e must collapse to a single Laguerre order d+e after reciprocal-Gaussian convolution",
+      "mitigation": "prove the convolution identity first in S6HankelPair"
+    },
+    {
+      "id": "R5",
+      "severity": "medium",
+      "description": "Chebyshev-Lobatto remainder has no ready Mathlib API (Polynomial.Chebyshev.mul_T absent); nodal bound 2^-15 must be proved from degree facts",
+      "mitigation": "avoid the Chebyshev API; prove interpolation_remainder directly"
+    },
+    {
+      "id": "R6",
+      "severity": "medium",
+      "description": "Heartbeat blow-up: the signed-off trig_psd already needs 700000 heartbeats; complex blocks multiply terms",
+      "mitigation": "small per-block ranks, lemma splitting, per-theorem heartbeat limits"
+    },
+    {
+      "id": "R7",
+      "severity": "medium",
+      "description": "Build time: import cost alone is 5-12 s per module; elaboration adds minutes",
+      "mitigation": "parallel builds along DAG order with the existing CRNT_BUILD_SLOTS convention"
+    },
+    {
+      "id": "R8",
+      "severity": "low",
+      "description": "The S_n exhaustion to {rho > 0} and the identification of a locally trace-class contraction with CountableFiniteTraceRDM remain paper-level",
+      "mitigation": "keep as explicit not_run; do not strengthen the Lean statement"
+    }
+  ],
+  "acceptance_criteria_6b1": [
+    "all 14 modules compile with lake env lean, zero sorry, zero native_decide, zero ofReduceBool",
+    "print axioms on every public theorem yields a subset of {propext, Classical.choice, Quot.sound}",
+    "S6Assembly.global_exchange_bound hypotheses are exactly the rational cover predicate plus the three region certificates",
+    "CompactInteriorOK is decidable on Rat data so Step 6B-2 needs no glue",
+    "the 34 signed-off modules and lean/verify_all.sh still pass unchanged",
+    "measured RssAnon recorded per module, all below 4 GiB"
+  ],
+  "not_run": [
+    "no module of the blueprint was implemented in this probe",
+    "no continuum inequality was kernel-checked",
+    "no modification of lean/PerdewSunSchurPSD, lakefile.toml, lean-toolchain or verify_all.sh",
+    "no git commit or push"
+  ]
+}

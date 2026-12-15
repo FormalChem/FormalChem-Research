@@ -1,0 +1,1174 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,margin=4pt]{caption}
+\usepackage[colorlinks=true,linkcolor=LinkNavy,citecolor=CiteTeal,urlcolor=LinkNavy]{hyperref}
+
+\definecolor{LinkNavy}{HTML}{1B365D}
+\definecolor{CiteTeal}{HTML}{00665C}
+\definecolor{SoftRule}{HTML}{CBD5E1}
+
+\linespread{1.0}
+\allowdisplaybreaks
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+% Theorem environments: Main Theorems 1-3 & Conjecture 1 keep global numbering;
+% section-level results are numbered within sections.
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{mainconjecture}{Conjecture}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation shortcuts
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\CP}{\mathbb{C}P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\UEG}{\mathrm{UEG}}
+\newcommand{\Dirac}{\mathrm{Dirac}}
+\newcommand{\LE}{\mathrm{LE}}
+\newcommand{\WS}{\mathrm{WS}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\pospart}[1]{\left[#1\right]_+}
+\newcommand{\us}{\_\allowbreak}
+\newcommand{\leanid}[1]{\texttt{\footnotesize #1}}
+
+% Single-point backfill targets for the PerdewSunSchurPSD6 bridge module metrics
+% (public theorems, source lines, peak resident memory in MiB). These three
+% values are updated in one place only; the manuscript never hard-codes them.
+\newcommand{\BridgeThmCount}{730}
+\newcommand{\BridgeLineCount}{15{,}399}
+\newcommand{\BridgePeakRss}{1{,}285.9}
+
+\title{\textbf{Hermitian Laguerre--Mellin Schur--PSD Duality, Computer-Assisted Proof of the Exchange Bounds $F_x < 1.174$ and $C < 0.867\cdot 2^{1/3}$, and Lean~4 Formalization}}
+
+\author{Keqin Hu\thanks{Oasis Era. Email: \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}. \textbf{AI-Assisted Research Disclosure:} Large-language-model systems from the Gemini, Claude, and GPT families contributed collaboratively to mathematical derivation, semidefinite certificate optimization, Lean~4 formalization, and independent numerical and formal verification. The sole human author (Keqin Hu) directed the research program, audited all claims, and assumes full authorship responsibility for the mathematical statements, proofs, and software artifacts.}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Perdew--Sun tight exchange bound program asks how closely the exact Hartree--Fock exchange energy of any spin-polarized fermionic one-particle reduced density matrix $0 \preceq \gamma \preceq I$ on $L^2(\R^3)$ obeys $-E_x[\gamma] \le F_x C_{\Dirac}\int_{\R^3}\rho(x)^{4/3}\dd x$ near the sharp one-orbital Lane--Emden constant $C_1 \approx 1.0918171858$ ($F_{x,1} \approx 1.173334$). Alongside the separate pointwise SCAN local enhancement inequality $F_x(\mathbf{r}) \le 1.174$, we explicitly distinguish three closely spaced global thresholds: the wider decimal global comparison threshold $F_x \le 1.174$ ($C_{\mathrm{PS}} := 1.174\,C_{\Dirac} \approx 1.0924372145$) adopted in this work (motivated by the SCAN / Perdew--Ruzsinszky--Sun--Burke 2014 enhancement-factor discussion), the stricter unpolarized decimal threshold $0.867$ ($C_{0.867} := 0.867\cdot 2^{1/3} \approx 1.0923515503$) of Perdew--Sun (2022) and Crisostomo et al.\ (2023), and the sharp one-orbital constant $C_1$. Scalar density-only relaxations encounter an insurmountable barrier on the uniform electron gas at the Wigner--Seitz bathtub value $C_{\WS} = \frac{3}{4}(4\pi/3)^{1/3} \approx 1.208994 > C_1$. We show that restoring a single operator-cone consequence of $0 \preceq \gamma \preceq I$---the Schur product positivity $P(x,y) = |\gamma(x,y)|^2 \succeq 0$---breaks this barrier and yields four principal results:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt,topsep=4pt]
+\item \emph{Computer-assisted proof of the global $F_x < 1.174$ exchange bound and of the stricter unpolarized threshold $C < 0.867\cdot 2^{1/3}$:} Combining scale-covariant Hermitian Laguerre--Mellin ($E_6$, pair degree~12) and Yukawa Schur--PSD blocks with a phase-independent complex contact ($c_0 = \sum |V_{r,0}|^2$) and an isolated rank-one negative slowest Yukawa off-diagonal contact ($-2^{-18}$, diagonal cost $2^{-30}$ absorbed into $c_0$), we certify for \emph{every} locally trace-class $0 \preceq \gamma \preceq I$ on $L^2(\R^3)$ with $\int \rho^{4/3}\dd x < \infty$:
+\[
+  -E_x[\gamma] \le C_{\mathrm{cert}}\int_{\R^3}\rho(x)^{4/3}\dd x,
+  \quad C_{\mathrm{cert}} \le 1.0922910772332 < C_{0.867},
+  \quad F_x \le 1.173842951963 < 1.174,
+\]
+which lies strictly below \emph{both} comparison thresholds: $C_{0.867} - C_{\mathrm{cert}} \ge 6.0473\times 10^{-5}$ and $C_{\mathrm{PS}} - C_{\mathrm{cert}} \ge 1.4613\times 10^{-4}$, certified by two exact rational cubic tests with signs \texttt{cube\_sign\_0867 = -1} (the $\pi$-free comparison $1000^3C_{\mathrm{cert}}^3 < 2\cdot 867^3 = 1{,}303{,}428{,}726$) and \texttt{cube\_sign\_1174 = -1} (using a two-sided 32-term Machin enclosure of $\pi$). This closes $99.70\%$ of the Lewin--Lieb--Seiringer gap to $C_1$ and leaves only $4.739\times 10^{-4}$ to the sharp one-orbital constant $C_1$. Equivalently $C_{\mathrm{cert}}/2^{1/3} \le 0.866952002528 < 0.867$ in spin-unpolarized normalization. This global integral bound does not imply pointwise local SCAN bounds $F_x(\mathbf{r}) \le 1.174$. Complete continuum coverage on $(0,1]\times[0,\infty)$ is verified by a standalone C++17 x86-64 SSE2 directed-rounding (\texttt{FE\_UPWARD}) box cover under both conservative ($463{,}961$ leaves, $211.20\,\mathrm{s}$) and standard ($418{,}296$ leaves, $126.88\,\mathrm{s}$) remainder constants (also rejecting 3/3 perturbed certificates), reinforced by 192-bit \texttt{Arb} audits of all 66 Hermitian PSD blocks, 20 Hankel identities, 9 extreme corners, and $2{,}496$ marginal subcells ($700$ enclosing full subcells and $1{,}796$ shrunk to radius $2^{-28}$ of half-width; 0 violations).
+\item \emph{Lean~4.34.1 formalization across 34 modules (402/402 audited theorems):} With zero \texttt{sorry}, zero \texttt{native\_decide}, and transitive axioms strictly confined to \texttt{[propext, Classical.choice, Quot.sound]}, we verify inside the Lean~4 kernel: the real-coefficient (\texttt{Fin 3} radial order, pair order $\le 4$) Mellin--Schur--PSD master framework, contact-term and Fatou extensions, and an unconditional pure-kernel all-density bound $C \le 1.141033081649$ for all finite-rank and countable finite-trace (\texttt{Summable occ}) 1-RDMs; the finite-rank 13-atom bounded-density bound $-E_x \le 1.038715\,\rho_{\max}^{1/3}\int\rho$ (giving $C \le 1.038715 < 1.039$, $F_x < 1.1163$ on uniform domains) and a 19-atom low-contrast inhomogeneous subclass bound $< C_{\mathrm{PS}}$; continuous 3D method obstructions (asymmetric two-droplet fixed-$\mu$ obstruction $> 1.093136$ and constant-contact operator-spectral obstruction) together with a core-tangent counter-obstruction strictly certifying $< 1.092011 < C_{\mathrm{PS}}$; and arbitrary-degree Legendre Gram identities $P_n(\langle\hat x,\hat y\rangle)$ for localized angular Schur--PSD duality. A second, additive 14-module \emph{continuous-analysis bridge} (\leanid{PerdewSunSchurPSD6}, \BridgeThmCount{} public theorems, \BridgeLineCount{} source lines, peak resident memory \BridgePeakRss\,MiB) additionally kernel-checks the analytic soundness chain behind the degree-12 certificate: complex Hermitian Laguerre--Mellin and Yukawa positivity, the isolated negative slowest-ray contact, canonical direct-column splitting, per-band cutoff-doubling tail slabs, the one-sided small-scale strip, and a physical-panel degree-16 Chebyshev--Lobatto DCT-I envelope with iterated Rolle, exact monic Lobatto nodal polynomial, complex Cauchy $17$th-derivative transfer, and finite-coefficient tail and small-scale bounds, together with six unconditional global witness theorems. Passing from abstract locally trace-class contractions to finite-trace countable models and replaying the 66-block certificate itself inside the kernel remain well-defined future formalization steps; we quantify the latter with a 20-cover ($116{,}080$-leaf, 43-prototype-module) pure-Lean cover scaling study and a four-tier kernel-replay feasibility gate measured on the real single-block (width-4, rank-7, Yukawa-free) Taylor--Bernstein probe, both of which exceed the available compilation budget and therefore leave the pure-Lean all-density record at $C \le 1.141033081649$.
+\item \emph{Beyond-M1 localized angular certification and non-spherical rank-two geometry:} Pairing the Lean-verified localized angular dual with exact rational $\mathrm{LDL}^\top$ factorizations across 113 angular channels and 160-bit tensor / 256-bit main \texttt{Arb} quadrature certifies all five concentric-shell profiles (\texttt{Lane} $N=2,3,4$ and $p_0$ $N=8,64$) strictly below $C_{\mathrm{PS}}$ (upward-rounded $1.073311$--$1.092179$, $F_x \le 1.173722$). For non-spherical rank-two states, we prove sharp separated-droplet attainment ($= C_1$), a conformal $S^3$ box-constrained Aubin--Talenti bound ($\le 1.073695 < C_1$), a uniform-ball hedgehog-beats-Ising theorem ($\frac{11}{12} < \frac{\pi^2}{10}$), and universal analytic bounds $\frac{2163}{2000}C_1$ (refined via $\CP^{N-1}$ spectral reduction to $\frac{5397}{5000}C_1$).
+\item \emph{Empirical 3D quantum-chemistry benchmark:} Across 258 distinct verified single-spin 1-RDMs spanning five physical axes in PySCF~2.15.1 (dual exchange routes agreeing to $1.65\times 10^{-15}$, dual DFT grids to $3.06\times 10^{-7}$, and 51/51 genuinely complex broken-TRS states audited in 60-digit \texttt{Decimal}), every state lies strictly below $C_1$ (global maximum $1.088398$ on compressed $\mathrm{H}_2$ at $R = 0.5\,\text{\AA}$).
+\end{enumerate}
+We maintain a strict trust-boundary separation between Lean~4 kernel-verified theorems and C++17/\texttt{Arb} computer-assisted proofs, and formulate the \emph{Convex Schur--PSD Exchange Conjecture} targeting the remaining $4.74\times 10^{-4}$ gap down to $C_1$.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{The Perdew--Sun Exchange Conjecture and the Scalar Barrier}
+
+Let $\gamma$ be a self-adjoint trace-class one-particle reduced density matrix (1-RDM) on $L^2(\R^3)$ representing a single spin channel ($q=1$) of a fermionic system, so that the Pauli exclusion principle reads
+\begin{equation}
+  0 \preceq \gamma \preceq I, \qquad \gamma = \sum_{j} \lambda_j \lvert \phi_j \rangle\langle \phi_j \rvert, \qquad 0 \le \lambda_j \le 1,
+\end{equation}
+where $\{\phi_j\}$ is an orthonormal system in $L^2(\R^3)$ and $\sum_j \lambda_j = \Tr(\gamma) < \infty$. Its single-particle density, exchange-hole kernel, and exact Hartree--Fock exchange energy magnitude are defined respectively by
+\begin{equation}
+  \rho(x) := \gamma(x,x) = \sum_j \lambda_j |\phi_j(x)|^2, \qquad
+  P(x,y) := |\gamma(x,y)|^2, \qquad
+  -E_x[\gamma] := \frac{1}{2}\iint_{\R^3\times\R^3}\frac{|\gamma(x,y)|^2}{|x-y|}\dd x\dd y.
+\end{equation}
+In density functional theory (DFT) and mathematical physics, a central problem is to determine the sharp universal constant $C_x$ in the local-density exchange inequality
+\begin{equation}\label{eq:exchange-bound}
+  -E_x[\gamma] \le C_x \int_{\R^3} \rho(x)^{4/3}\dd x,
+\end{equation}
+equivalently parameterized by the dimensionless enhancement factor $F_x := C_x / C_{\Dirac}$ relative to Dirac's spin-polarized uniform electron gas (UEG) exchange constant~\cite{Dirac1930}:
+\begin{equation}
+  C_{\Dirac} := \frac{3}{4}\left(\frac{6}{\pi}\right)^{1/3} = \left(\frac{81}{32\pi}\right)^{1/3} \approx 0.9305257363.
+\end{equation}
+For a spin-unpolarized system ($q=2$) with total density $\rho_{\mathrm{tot}} = \rho_\uparrow + \rho_\downarrow$ and equal spin channels $\rho_\uparrow = \rho_\downarrow = \frac{1}{2}\rho_{\mathrm{tot}}$, summing the two channels scales by $2 \cdot (1/2)^{4/3} = 2^{-1/3}$, leaving $F_x$ invariant while multiplying $C_x$ by $2^{-1/3}$ ($C_{\Dirac}^{\mathrm{unpol}} = \frac{3}{4}(3/\pi)^{1/3} \approx 0.7385587664$). Throughout this paper we work in the spin-polarized ($q=1$) normalization unless stated otherwise.
+
+A lower bound on $C_x$ is provided by rank-one states ($N=1$, $\gamma = |\phi\rangle\langle\phi|$, $\rho = |\phi|^2$, $\int\rho = 1$), where $-E_x[\gamma]$ equals the classical Coulomb self-energy
+\begin{equation}
+  D(\rho,\rho) := \frac{1}{2}\iint_{\R^3\times\R^3}\frac{\rho(x)\rho(y)}{|x-y|}\dd x\dd y.
+\end{equation}
+By the Lane--Emden ($n=3$ polytrope) variational problem solved in Lieb and Oxford~\cite{LiebOxford1981} (Appendix~A),
+\begin{equation}\label{eq:lane-emden-c1}
+  C_1 := \sup_{\substack{\rho \ge 0,\; \int \rho = 1}} \frac{D(\rho,\rho)}{\int_{\R^3} \rho(x)^{4/3}\dd x} = 1.091817185786\ldots,
+  \qquad F_{x,1} := \frac{C_1}{C_{\Dirac}} = 1.1733336792\ldots.
+\end{equation}
+Note that for the \emph{full indirect} (exchange-correlation) energy of correlated $N$-electron wavefunctions, Lieb and Oxford~\cite{LiebOxford1981} showed that even $N=2$ correlated states exceed $1.234$ (indeed, a radial antipodal pair distribution on an annulus $[1/8,1]$ gives $(D-P)/I_{4/3} \approx 1.19661 > C_1$), so general Lieb--Oxford bounds cannot approach $C_1$: Lieb--Oxford~\cite{LiebOxford1981} established $C_{\mathrm{LO}} \le 1.68$, Benguria--Bley--Loss~\cite{BenguriaBleyLoss2012} introduced gradient-assisted indirect-energy bounds, Lewin--Lieb--Seiringer~\cite{LewinLiebSeiringer2022} improved the pure $\int\rho^{4/3}$ indirect constant to $1.5765$, and P\'alsson~\cite{Palsson2026} recently broke the ion-sphere value ($C_{\mathrm{LO}} < 1.4508$) via charge-level screening balls.
+
+For \emph{pure Hartree--Fock exchange}, however, Perdew and Sun~\cite{PerdewSun2022} and Crisostomo et al.~\cite{CrisostomoEtAl2023} proposed a tight exchange bound near $C_1$, following earlier exchange enhancement-factor analyses by Perdew, Ruzsinszky, Sun, and Burke~\cite{PerdewRuzsinszkySunBurke2014}. Because three closely spaced global numerical thresholds---and a fourth distinct pointwise local inequality---arise across this literature, we distinguish them explicitly throughout this paper (Table~\ref{tab:thresholds}):
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=2pt,topsep=3pt]
+\item \emph{Global enhancement threshold $F_x \le 1.174$ (comparison threshold adopted in this work):}
+\begin{equation}\label{eq:perdew-sun-conj}
+  F_x \le 1.174 \quad \Longleftrightarrow \quad C_x \le C_{\mathrm{PS}} := \frac{1174}{1000}\, C_{\Dirac} = 1.0924372144738434\ldots
+\end{equation}
+(equivalently $C_{\mathrm{PS}}/2^{1/3} = 0.8670679917\ldots$ in spin-unpolarized normalization). This wider decimal global comparison threshold is adopted in this work, motivated by the SCAN and Perdew--Ruzsinszky--Sun--Burke~\cite{PerdewRuzsinszkySunBurke2014} enhancement-factor discussion (rather than being the exact decimal constant written in Perdew--Sun~\cite{PerdewSun2022}). This global inequality is \emph{strictly established} by Theorem~\ref{thm:m1}(b), with $C_{\mathrm{cert}} \le 1.092291077234 < C_{\mathrm{PS}}$ and $F_x \le 1.173842951963 < 1.174$ (margin $C_{\mathrm{PS}} - C_{\mathrm{cert}} \ge 1.4613\times 10^{-4}$, \texttt{cube\_sign\_1174 = -1}).
+\item \emph{Exact unpolarized decimal threshold $0.867$:} Perdew and Sun~\cite{PerdewSun2022} (Eq.~(34); cf.\ Eq.~(19)) and Crisostomo et al.~\cite{CrisostomoEtAl2023} (Eq.~(36)) write the unpolarized constant as the exact decimal $0.867$, which corresponds in spin-polarized normalization to
+\begin{equation}\label{eq:c0867}
+  C_{0.867} := 0.867 \cdot 2^{1/3} = 1.0923515502588550\ldots \qquad \bigl(F_x = C_{0.867}/C_{\Dirac} = 1.1739079400\ldots\bigr).
+\end{equation}
+Because $C_{0.867}$ lies $8.566\times 10^{-5}$ below $C_{\mathrm{PS}}$, this stricter decimal threshold is the more demanding of the two, and it too is \emph{strictly reached} by our certificate: $C_{\mathrm{cert}}/2^{1/3} \le 0.866952002528 < 0.867$ (verified in exact rational arithmetic via $2(867/1000)^3 - C_{\mathrm{cert}}^3 > 0$, certificate sign \texttt{cube\_sign\_0867 = -1}, leaving a certified margin $C_{0.867} - C_{\mathrm{cert}} \ge 6.0473\times 10^{-5}$ in spin-polarized units, or $4.7997\times 10^{-5}$ unpolarized).
+\item \emph{Sharp one-orbital constant $C_1$ and pointwise SCAN inequality:} The sharp one-orbital (two-electron spin-unpolarized) constant $C_1 = 1.091817185786\ldots$ ($F_{x,1} = 1.1733336792\ldots$, unpolarized $0.8665758746\ldots$) is likewise \emph{not yet reached} (remaining gap $4.739\times 10^{-4}$). Furthermore, the SCAN meta-GGA pointwise local enhancement condition $F_x(\mathbf{r}) \le 1.174$ on the local exchange energy density is a \emph{distinct pointwise inequality}, not implied by a global integral bound~\eqref{eq:exchange-bound}.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Exact comparison of the global $F_x = 1.174$ comparison threshold adopted in this work (motivated by~\cite{PerdewRuzsinszkySunBurke2014}), the exact unpolarized $0.867$ threshold of Perdew--Sun~\cite{PerdewSun2022} (Eq.~(34)) and Crisostomo et al.~\cite{CrisostomoEtAl2023} (Eq.~(36)), and $C_1$ against our certified all-density bound $C_{\mathrm{cert}}$ (Theorem~\ref{thm:m1}(b)). All values are exact to the shown digits except $C_{\mathrm{cert}}$ entries, which are strict upward-rounded ceilings.}
+\label{tab:thresholds}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Threshold / inequality & $C$ ($q=1$) & $C/2^{1/3}$ ($q=2$) & $F_x$ & Status in this work \\
+\midrule
+Global $F_x \le 1.174$ ($C_{\mathrm{PS}}$, cf.~\cite{PerdewRuzsinszkySunBurke2014}) & $1.0924372145$ & $0.8670680$ & $1.1740000$ & \textbf{Strictly proved} (margin $1.461\times 10^{-4}$) \\
+\textbf{Our certificate $C_{\mathrm{cert}}$ (Thm.~\ref{thm:m1}(b))} & $\mathbf{\le 1.0922910773}$ & $\mathbf{\le 0.8669520026}$ & $\mathbf{\le 1.1738430}$ & \textbf{C++17 + 192-bit Arb verified} \\
+Unpolarized $0.867$~\cite{PerdewSun2022,CrisostomoEtAl2023} & $1.0923515503$ & $0.8670000$ & $1.1739079$ & \textbf{Strictly proved} (margin $6.047\times 10^{-5}$) \\
+Sharp one-orbital Lane--Emden ($C_1$) & $1.0918171858$ & $0.8665759$ & $1.1733337$ & Not yet reached (gap $4.739\times 10^{-4}$) \\
+SCAN pointwise local $F_x(\mathbf{r}) \le 1.174$ & \multicolumn{3}{c}{\emph{Pointwise local energy-density bound}} & Distinct (not implied globally) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Crisostomo et al.~\cite{CrisostomoEtAl2023} highlighted the two-spatial-orbital case (rank two per spin channel, four spin-paired electrons) as the first open non-trivial test of these tight exchange bounds. On the rigorous upper-bound side, Lewin, Lieb, and Seiringer~\cite{LewinLiebSeiringer2022} proved the landmark exchange-specific bound $C_x \le 1.2490$ ($F_x \le 1.3423$) using only the scalar marginal and pointwise properties $0 \le P(x,y) \le \rho(x)\rho(y)$ and $\int P(x,y)\dd y \le \rho(x)$. Recently, Ye~Li~\cite{Li2026} improved the all-rank exchange constant to $C_x \le 1.2097$ ($F_x \le 1.3000$; five-channel rational certificate $1.209609507$).
+
+\paragraph{The scalar barrier.}
+Why did previous all-rank exchange proofs stall near $1.21$--$1.25$? A simple calculation on the uniform electron gas ($\rho(x) \equiv \rho_0$) exposes a fundamental structural obstruction. If one retains only the scalar constraints
+\begin{equation}\label{eq:scalar-constraints}
+  0 \le P(x,y) \le \rho(x)\rho(y), \qquad \int_{\R^3} P(x,y)\dd y \le \rho(x),
+\end{equation}
+then for $\rho \equiv 1$ the optimal exchange hole is the indicator of the Wigner--Seitz ball of radius $R_{\WS} = (3/(4\pi))^{1/3} \approx 0.620350$, giving the exact scalar linear-program (bathtub) optimum
+\begin{equation}\label{eq:bathtub-wall}
+  C_{\WS} = 2\pi \int_0^{R_{\WS}} r\dd r = \pi R_{\WS}^2 = \frac{3}{4}\left(\frac{4\pi}{3}\right)^{1/3} \approx 1.2089939686 \quad (F_x \approx 1.299259),
+\end{equation}
+which exceeds $C_1$ by $+10.7\%$. Consequently, \emph{no} proof that forgets the operator structure of $0 \preceq \gamma \preceq I$ beyond~\eqref{eq:scalar-constraints}---including charge-level screening balls or pointwise Fefferman--de la Llave ball relaxations---can ever beat $1.208994$, let alone reach $1.092437$.
+
+\paragraph{The operator-positive breakthrough.}
+The central mathematical observation of this work is that $0 \preceq \gamma \preceq I$ implies a clean, convex operator inequality on the exchange-hole kernel $P(x,y) = |\gamma(x,y)|^2 = (\gamma \odot \bar{\gamma})(x,y)$ via the Schur product theorem:
+\begin{equation}\label{eq:schur-psd}
+  \iint_{\R^3\times\R^3} P(x,y)\,g(x)\overline{g(y)}\dd x\dd y \ge 0
+  \qquad \text{for every } g \text{ with } \int_{\R^3}\rho(x)\lvert g(x)\rvert^2\dd x < \infty,
+\end{equation}
+i.e.\ $P$ is a positive-semidefinite \emph{quadratic form} with form domain $\{g : \int\rho\lvert g\rvert^2 < \infty\}$, of form bound $\le 1$ by the marginal constraint $\int P(x,y)\dd y \le \rho(x)$ together with symmetry $P(x,y) = P(y,x)$ (Schur's test, as detailed in Remark~\ref{rem:schur-test}). Equivalently---and this is the form actually used in the analytic estimates of Appendix~\ref{app:analytic-proofs}---on every spatial-scale truncation $S_n := \{x \in \R^3 : \lvert x\rvert \le n,\; n^{-1} \le \rho(x)^{1/3} \le n\}$ the compressed kernel $P|_{S_n\times S_n}$ is a bounded positive-semidefinite integral operator on $L^2(S_n)$. Stating the constraint at the level of quadratic forms rather than as an integral operator on $L^2(\R^3)$ is essential for full generality: it retains singular orbitals such as $\phi \propto \lvert x\rvert^{-1}\1_{\lvert x\rvert<1}$, for which $\rho \notin L^2(\R^3)$ and $\lvert\gamma\rvert^2$ fails to define a bounded operator on $L^2(\R^3)$, while every truncated compression remains a legitimate bounded PSD operator.
+Adding the single convex conic constraint~\eqref{eq:schur-psd} to~\eqref{eq:scalar-constraints} replaces the non-convex maximization of $-E_x[\gamma]$ over $\{0 \preceq \gamma \preceq I, \gamma(x,x)=\rho(x)\}$ by a \emph{convex relaxation}: the resulting semidefinite program (SDP) maximizes over all symmetric kernels $P$ satisfying the box, marginal and positivity constraints, a set that strictly contains the exchange holes $\{|\gamma(x,y)|^2\}$, so its optimal value can only exceed the true exchange supremum, and its dual admits explicit positive-semidefinite (PSD) operator witnesses $F \succeq 0$. Imposing $P \succeq 0$ alone collapses the UEG upper bound from $1.208994$ down to $1.038715$ (strictly below $C_1$ by $0.0531$), drops all tested multi-electron radial densities strictly below $C_1$, and---when lifted to scale-covariant Hermitian Laguerre--Mellin and Yukawa kernels with a complex contact term---certifies the global single-spin bounds $F_x \le 1.173843 < 1.174$ and $C \le 1.092291077234 < C_{0.867} < C_{\mathrm{PS}}$ across \emph{arbitrary} 3D non-uniform densities.
+
+\subsection{Statements of the Main Theorems and Conjecture}
+
+We now state our three main theorems and the overarching convex conjecture. Throughout, we maintain a strict trust-boundary separation between theorems verified end-to-end inside the Lean~4.34.1 proof assistant (Section~\ref{sec:lean}, 34 modules, 402/402 public theorems) and computer-assisted continuum bounds verified by our standalone C++17 directed-rounding and 192-bit/256-bit \texttt{Arb} checkers.
+
+\begin{maintheorem}[All-Density Hermitian Laguerre--Mellin Schur--PSD Bound]\label{thm:m1}
+Let $\gamma$ be any locally trace-class self-adjoint operator on $L^2(\R^3)$ with $0 \preceq \gamma \preceq I$, density $\rho(x) = \gamma(x,x) \ge 0$, local inverse length scale $a(x) := \rho(x)^{1/3}$, and exchange-hole kernel $P(x,y) = |\gamma(x,y)|^2$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=3pt]
+\item \emph{Scale-covariant master duality and pure-Lean all-density bound \textup{(Lean~4.34.1 kernel verified for finite-rank and countable finite-trace models)}.} Let $\alpha > 0$, $c_0 \ge 0$, and $g : [0,\infty) \to [0,\infty)$ satisfy $\int_0^\infty u^2 g(u)\dd u < \infty$, and let $F_M : [0,\infty)^3 \to \R$ be symmetric and scale-covariant ($F_M(sa,sb,r/s) = s F_M(a,b,r)$ for all $s > 0$) such that on every spatial-scale truncation $S_n := \{x \in \R^3 : |x| \le n,\; n^{-1} \le a(x) \le n\}$ ($n > 0$), $F(x,y) := F_M(a(x), a(y), |x-y|)$ satisfies the truncated pairing inequality $\iint_{S_n^2} F(x,y)P(x,y)\dd x\dd y \ge -c_0 \int_{S_n} \rho(x)^{4/3}\dd x$. Inside Lean~4 (\leanid{M1MellinAPI} and \leanid{M1ContactBridge}, theorem \leanid{mellin\us contact\us psd\us on\us truncation}, lines 1367--1373), this truncated pairing inequality is proved unconditionally for every \leanid{FiniteRankRDM} and every real-coefficient Hermite--Laguerre block with \texttt{Fin 3} radial orders (pair order up to~$4$) together with Yukawa and Bochner--Mellin modulations. If the two-variable slice inequality
+\begin{equation}\label{eq:mellin-slice}
+  2\theta^3\left(\frac{1}{2u} + F_M(1,\theta,u) - \frac{\alpha}{2}(1+\theta)\right) \le g(u) + \theta^7 g(\theta u)
+\end{equation}
+holds for all $(\theta, u) \in (0,1]\times(0,\infty)$, then passing to the truncation limit $S_n \uparrow \{\rho > 0\}$ yields the global exchange-energy bound in extended nonnegative reals $[0,\infty]$ (and in $\R$ whenever $\rho^{4/3} \in L^1(\R^3)$):
+\begin{equation}\label{eq:mellin-master-bound}
+  -E_x[\gamma] \le \left(\alpha + c_0 + 4\pi \int_0^\infty u^2 g(u)\dd u\right)\int_{\R^3} \rho(x)^{4/3}\dd x,
+\end{equation}
+proved inside Lean~4 for every \leanid{FiniteRankRDM} (\leanid{m1\us mellin\us contact\us bound\us ennreal}, \leanid{M1ContactBridge.lean:1628}, with real-valued version at line~1659) and extended via Fatou's lemma to every \leanid{CountableFiniteTraceRDM} requiring \texttt{Summable occ}, i.e., finite total trace (\leanid{m1\us mellin\us contact\us bound\us countable\us trace}, \leanid{M1ContactBridge.lean:1797}).
+Instantiating~\eqref{eq:mellin-master-bound} with an explicit 4-width, rank-3 Gaussian--Mellin kernel ($c_0 = 0$, $37$ radial knots) and a 2,912-leaf kernel-checked interval cover proves end-to-end inside Lean~4.34.1 (\leanid{M1MellinCertified}, zero external oracles) that for all \leanid{FiniteRankRDM} and \leanid{CountableFiniteTraceRDM}:
+\begin{equation}\label{eq:m1-pure-lean}
+  -E_x[\gamma] \le \frac{1141033081649}{10^{12}}\int_{\R^3}\rho(x)^{4/3}\dd x = 1.141033081649\int_{\R^3}\rho(x)^{4/3}\dd x.
+\end{equation}
+Identifying an abstract locally trace-class contraction $0 \preceq \gamma \preceq I$ (which need not have finite total trace globally) with the finite-trace countable-orbital model via spatial exhaustion and spectral decomposition is a standard paper-level step not yet formalized in Lean~4.
+
+\item \emph{Computer-assisted proof of the global $F_x < 1.174$ bound and of the stricter unpolarized threshold $C < 0.867\cdot 2^{1/3}$ \textup{(C++17 directed-rounding + 192-bit \texttt{Arb} certified)}.} There exists an explicit exact-rational 66-block Hermitian PSD (all rank-deficient) Laguerre--Mellin ($E_6$, pair degree~12, 12 Gaussian widths) and Yukawa (14 rates, slowest rate $1/256$) certificate (\texttt{record\_cert\_0867.json}, $222$ factor rows, $357{,}850$ entries, $61$ complex Hermitian blocks, $1{,}997$ radial knots; all rational fields dyadic except the Gaussian decay exponent \texttt{blocks[1].parameter} $= \beta = 3/10$ in $e^{-\beta(\log\theta)^2}$, corresponding to frequency variance $2\beta = 3/5$) with $\alpha = 51216721760025/2^{46} \approx 0.727833391921$, phase-independent complex contact $c_0 = 54960601249252262339985/2^{77} \approx 0.363698750461$, and isolated rank-one negative slowest Yukawa off-diagonal contact $-2^{-18}$ (diagonal cost $2^{-30}$ included in $c_0$), whose complete continuum slice inequality on $(0,1]\times[0,\infty)$ is certified by a standalone C++17 x86-64 SSE2 directed-rounding (\texttt{FE\_UPWARD}) box cover under both conservative ($463{,}961$ leaves, $211.20\,\mathrm{s}$) and standard ($418{,}296$ leaves, $126.88\,\mathrm{s}$) remainder constants (also rejecting 3/3 perturbed certificates), and audited in 192-bit \texttt{Arb} across all 66 Hermitian PSD blocks, 20 Hankel identities, 9 extreme corners, and $2{,}496$ marginal subcells ($700$ full-subcell, $1{,}796$ radius-$2^{-28}$; 0 violations). For every locally trace-class $0 \preceq \gamma \preceq I$ on $L^2(\R^3)$ with $\int_{\R^3}\rho(x)^{4/3}\dd x < \infty$,
+\begin{equation}\label{eq:m1-certified}
+  \begin{aligned}
+    -E_x[\gamma] &\le C_{\mathrm{cert}}\int_{\R^3}\rho(x)^{4/3}\dd x, \\
+    C_{\mathrm{cert}} &:= \frac{362975969851102926448794717490187945021870615858801403}{332306998946228968225951765070086144000000000000000000},
+  \end{aligned}
+\end{equation}
+with strictly upward-rounded ceilings $C_{\mathrm{cert}} \le 1.0922910772331839 \le 1.092291077234 < C_{0.867} < C_{\mathrm{PS}}$, unpolarized ratio $C_{\mathrm{cert}}/2^{1/3} \le 0.866952002528 < 0.867$, and global enhancement factor
+\begin{equation}\label{eq:m1-fx-certified}
+  F_x \le \frac{C_{\mathrm{cert}}}{C_{\Dirac}} \le 1.1738429519625831 \le 1.173842951963 < 1.174.
+\end{equation}
+Two exact rational cubic tests---$1000^3C_{\mathrm{cert}}^3 - 2\cdot 867^3 < 0$ (\texttt{cube\_sign\_0867 = -1}; the exact difference is the rational $-216463.047733\ldots$, independent of $\pi$, with $2\cdot 867^3 = 1{,}303{,}428{,}726$) and $81\cdot 1174^3 - 32\pi_{\mathrm{hi}}\cdot 1000^3 C_{\mathrm{cert}}^3 > 0$ with a two-sided 32-term Machin enclosure $\pi_{\mathrm{lo}} < \pi < \pi_{\mathrm{hi}}$ (\texttt{cube\_sign\_1174 = -1})---establish certified margins $C_{0.867} - C_{\mathrm{cert}} \ge 6.0473 \times 10^{-5} > 0$ and $C_{\mathrm{PS}} - C_{\mathrm{cert}} \ge 1.4613 \times 10^{-4} > 0$, and close $99.70\%$ of the gap between Lewin--Lieb--Seiringer ($1.2490$) and $C_1$ ($1.091817$). As detailed in Table~\ref{tab:thresholds}, only the sharp one-orbital constant $C_1$ (gap $4.739\times 10^{-4}$) and the pointwise local SCAN inequalities $F_x(\mathbf{r}) \le 1.174$ are not established by~\eqref{eq:m1-certified}--\eqref{eq:m1-fx-certified}.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Lean-4-Verified Uniform, Bounded-Density, and Low-Contrast Bounds]\label{thm:m2}
+Let $\gamma$ be any finite-rank self-adjoint operator on $L^2(\R^3)$ with $0 \preceq \gamma \preceq I$ (formalized as \leanid{FiniteRankRDM} in Lean~4.34.1).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=3pt]
+\item \emph{Bounded-density and uniform-domain bound ($C \le 1.038715$).} If $0 \le \rho(x) \le \rho_{\max}$ almost everywhere for some $\rho_{\max} > 0$, then the 13-atom positive rational spectral witness $(\alpha = 9/13, \{(k_m, w_m)\}_{m=1}^{13})$ in Table~\ref{tab:m2-atoms} yields (\leanid{M2UniformCertified})
+\begin{equation}\label{eq:m2-bound}
+  -E_x[\gamma] \le C_{\mathrm{unif}}^{*}\,\rho_{\max}^{1/3}\int_{\R^3}\rho(x)\dd x,
+  \qquad C_{\mathrm{unif}}^{*} \le \frac{1038715}{1000000} < \frac{1039}{1000},
+\end{equation}
+giving a uniform-domain / $\rho_{\max}^{1/3}\int\rho$-normalized enhancement factor $F_x^{\mathrm{unif}} := C_{\mathrm{unif}}^{*}/C_{\Dirac} \le 1.116267 < 11163/10000 \ll 1.174$. Crucially, for general bounded densities the denominator in~\eqref{eq:m2-bound} is $\rho_{\max}^{1/3}\int\rho$ rather than $\int\rho^{4/3}$, so $1.116267$ applies strictly in that normalization and does not conflict with non-uniform states having larger $\int\rho^{4/3}$-normalized enhancement such as the hydrogen $1s$ orbital ($F_x(\mathrm{H}\,1s) = (20/27)\pi^{1/3}/C_{\Dirac} \approx 1.16588$, for which $\rho_{\max}^{1/3}\int\rho > \int\rho^{4/3}$). In particular, for any measurable finite-volume domain $\Omega \subset \R^3$ and any uniform-density state $\rho = \rho_0\1_\Omega$---\emph{without assuming translation invariance of $\gamma$}---one has $\rho_{\max}^{1/3}\int\rho = \int\rho^{4/3}$ and hence $-E_x[\gamma] \le 1.038715 \int_{\R^3}\rho^{4/3}\dd x$ ($F_x \le 1.116267$), strictly below $C_1$ by more than $0.0531$.
+\item \emph{Low-contrast inhomogeneous subclass ($< C_{\mathrm{PS}}$).} Using a 19-atom, 75-cell rational Bernstein certificate (\leanid{M2ContrastData}--\leanid{M2LowContrast}), for every finite-rank $0 \preceq \gamma \preceq I$ with $\rho^{4/3}, \rho^2 \in L^1(\R^3)$, total mass $M := \int_{\R^3}\rho$, $Q_\rho := \int_{\R^3}\rho^2$, and $I := \int_{\R^3}\rho^{4/3}$ satisfying $M^2 Q_\rho \le \frac{11678097}{10000000} I^3$, one has $-E_x[\gamma] < C_{\mathrm{PS}} I$ whenever $I > 0$ (and $\le$ in the degenerate $\rho = 0$ case).
+\end{enumerate}
+Both~(a) and~(b) are verified end-to-end inside Lean~4.34.1 for \leanid{FiniteRankRDM} without external oracles; extending~(a) to general trace-class operators $0 \preceq \gamma \preceq I$ via spectral truncation and Fatou's lemma is a standard paper-level corollary not formalized in Lean~4.
+\end{maintheorem}
+
+\begin{maintheorem}[Non-Spherical Rank-Two Exchange Geometry]\label{thm:m3}
+Let $\gamma = |\phi_1\rangle\langle\phi_1| + |\phi_2\rangle\langle\phi_2|$ be any spin-polarized rank-two orthogonal projection on $L^2(\R^3)$ (no spherical symmetry assumed), with total mass $\int\rho = 2$, finite Coulomb energy $D(\rho,\rho) < \infty$, and $I_{4/3}[\rho] = \int \rho^{4/3}\dd x < \infty$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=3pt]
+\item \emph{Exact Pauli--Bloch and $\CP^{N-1}$ identities \textup{(Lean~4 verified)}.} Defining the unit Bloch field $n : \{\rho > 0\} \to S^2$ via $n = (2\operatorname{Re}(\phi_1\overline{\phi_2}), 2\operatorname{Im}(\phi_1\overline{\phi_2}), |\phi_1|^2 - |\phi_2|^2)/\rho$, one has $|n|=1$, $\int\rho n = 0$, and
+\begin{equation}\label{eq:bloch-identity-intro}
+  -E_x[\gamma] = \frac{1}{2}D(\rho,\rho) + \frac{1}{2}\sum_{j=1}^3 D(\rho n_j,\rho n_j).
+\end{equation}
+\item \emph{Sharp separated-droplet theorem and attainment \textup{(Lean~4 kernel reduction unconditional; $C_1$ bound modulo scalar Lane--Emden)}.} If $\rho$ is supported on measurable sets $E_1, E_2 \subset \R^3$ of unit mass ($\int_{E_i}\rho = 1$), diameters $\operatorname{diam}(E_i) \le d_i$, and separation $\operatorname{dist}(E_1, E_2) \ge g$ satisfying $2/g \le 1/d_1 + 1/d_2$, then
+\begin{equation}
+  -E_x[\gamma] \le D(\1_{E_1}\rho, \1_{E_1}\rho) + D(\1_{E_2}\rho, \1_{E_2}\rho) \le C_1 \int_{\R^3}\rho(x)^{4/3}\dd x,
+\end{equation}
+with exact equality attained by two disjoint translated unit-mass Lane--Emden droplets.
+\item \emph{Birman--Schwinger spectral bound, conformal $S^3$ box bound, and hedgehog obstruction.} With $B_\rho := 2\pi \rho^{1/3}(-\Delta)^{-1}\rho^{1/3}$, every rank-two projection obeys
+\begin{equation}\label{eq:bs-intro}
+  -E_x[\gamma] \le \frac{1}{2}D(\rho,\rho) + \frac{1}{2}\nu_{\perp,\rho^{1/3}}(B_\rho)\,I_{4/3}[\rho].
+\end{equation}
+For the conformal Aubin--Talenti bubble $\rho(x) = \pi^{-2}(2/(1+|x|^2))^3$, retaining $|n|=1$ on $S^3$ improves the bare spectral bound $1.194883$ down to $1.07369402 < \sqrt{32/27} \le C_1$. Conversely, on the uniform unit ball ($\rho_0 = 3/(2\pi)$), the radial hedgehog $n(x) = x/|x|$ achieves $0.959579$, strictly exceeding every balanced two-valued Ising state ($\le 0.945911$, governed by $\frac{11}{12} < \frac{\pi^2}{10}$).
+\item \emph{Universal analytic non-spherical rank-two bound.} For \emph{every} non-spherical spin-polarized rank-two projection $\gamma$ on $L^2(\R^3)$,
+\begin{equation}\label{eq:m3-universal}
+  -E_x[\gamma] \le \frac{2163}{2000}\,C_1 \int_{\R^3}\rho(x)^{4/3}\dd x \approx 1.18080029\int_{\R^3}\rho(x)^{4/3}\dd x
+\end{equation}
+(Lean~4 algebraic core and 3-subinterval Bernstein quartic verified; refined via $\CP^{N-1}$ degree-7 Bernstein reduction to $\frac{5397}{5000}C_1 \approx 1.17850747$).
+\end{enumerate}
+\end{maintheorem}
+
+Theorem~\ref{thm:m1}(b) settles both global comparison inequalities---$F_x < 1.174$ ($C < C_{\mathrm{PS}} = 1.174\,C_{\Dirac}$) and the stricter unpolarized $C < C_{0.867} = 0.867\cdot 2^{1/3}$---in the single-spin channel by computer-assisted proof (while leaving open the sharp one-orbital constant $C_1$), bracketing the true supremum of the pairwise Schur--PSD cone within $[C_1, C_{\mathrm{cert}}] \subset [1.091817185786,\allowbreak\, 1.092291077234]$ (width $4.739\times 10^{-4}$). Motivated by Theorem~\ref{thm:m2}, our radial SDP benchmarks across ten densities, and our beyond-M1 concentric-shell certificates (Section~\ref{sec:m1-benchmarks}), we propose a strictly stronger convex sharpening targeting $C_1$ itself:
+
+\begin{mainconjecture}[Convex Schur--PSD Exchange Conjecture]\label{conj:schur-psd}
+Over all nonnegative densities $\rho \in L^1(\R^3) \cap L^{4/3}(\R^3)$ ($\rho \not\equiv 0$) and all measurable symmetric kernels $P : \R^3 \times \R^3 \to \R$,
+\begin{equation}
+  \sup_{\rho \ge 0}\;\sup\left\{\frac{\frac{1}{2}\iint_{\R^3\times\R^3}\frac{P(x,y)}{|x-y|}\dd x\dd y}{\int_{\R^3}\rho(x)^{4/3}\dd x} \;\middle|\; P \succeq 0,\;\; 0 \le P(x,y) \le \rho(x)\rho(y),\;\; \int_{\R^3}P(x,y)\dd y \le \rho(x)\right\} = C_1.
+\end{equation}
+\end{mainconjecture}
+
+Table~\ref{tab:master-landscape} and Figure~\ref{fig:bounds-landscape} place our results within the complete landscape of rigorous exchange bounds and physical benchmarks.
+
+\begin{table}[tbp]
+\centering
+\caption{Overview of spin-polarized ($q=1$) exchange constants $C = -E_x[\gamma]/\int\rho^{4/3}\dd x$ and enhancement factors $F_x = C/C_{\Dirac}$ ($C_{\Dirac} = \frac{3}{4}(6/\pi)^{1/3} \approx 0.930526$). All reported upper bounds are strictly upward-rounded at the displayed decimal place; the comparison thresholds $C_{\mathrm{PS}}$ and $C_{0.867}$, the sharp constant $C_1$, and the empirical PySCF maximum are displayed as the corresponding exact constants rounded to the displayed precision.}
+\label{tab:master-landscape}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Result / Benchmark & $C$ & $F_x$ & Domain & Verification \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Arbitrary 3D non-uniform densities (strict upward-rounded upper bounds)}} \\
+Lewin--Lieb--Seiringer (2022)~\cite{LewinLiebSeiringer2022} & $1.2490$ & $1.3423$ & All $0 \preceq \gamma \preceq I$ & Analytic \\
+Ye~Li (2026)~\cite{Li2026} & $1.2097$ & $1.3000$ & All $0 \preceq \gamma \preceq I$ & Rational cert. \\
+Theorem~\ref{thm:m3}(d) (universal rank-2) & $1.180801$ & $1.268961$ & Arbitrary rank-2 & Analytic + Lean~4 core \\
+Theorem~\ref{thm:m1}(a) pure Lean all-density & $1.141034$\textsuperscript{*} & $1.226225$ & Finite-trace $\gamma$ & Lean~4.34.1 ($2{,}912$ leaves) \\
+Real-coefficient contact-kernel refinement & $1.093741$ & $1.175401$ & All $0 \preceq \gamma \preceq I$ & C++17 interval ($82{,}783$ leaves) \\
+Complex Hermitian ($F_x < 1.175$) certificate & $1.093357$ & $1.174989$ & All $0 \preceq \gamma \preceq I$ & C++17 interval ($263{,}986$ leaves) \\
+Warm-start Laguerre--Mellin ($E_6$) certificate & $1.092643$ & $1.174221$ & All $0 \preceq \gamma \preceq I$ & C++17 interval ($319{,}924$ leaves) \\
+First sub-$C_{\mathrm{PS}}$ degree-12 contact & $1.092407$ & $1.173967$ & All $0 \preceq \gamma \preceq I$ & C++17 ($486{,}060$ leaves) + Arb \\
+\textbf{Theorem~\ref{thm:m1}(b) unpolarized $0.867$ crossing} & \textbf{1.092292}\textsuperscript{*} & \textbf{1.173843} & \textbf{All $0 \preceq \gamma \preceq I$} & \textbf{C++17 ($463{,}961$ leaves) + Arb} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Literature thresholds, sharp attainment, and empirical maximum}} \\
+Global $F_x = 1.174$ ($C_{\mathrm{PS}}$, cf.~\cite{PerdewRuzsinszkySunBurke2014}) & $1.092437$ & $1.174000$ & Comparison bound & Certified by Thm.~\ref{thm:m1}(b) \\
+Unpolarized $0.867$ ($C_{0.867}$)~\cite{PerdewSun2022,CrisostomoEtAl2023} & $1.092352$ & $1.173908$ & Slightly stricter target & Certified by Thm.~\ref{thm:m1}(b) ($6.05\times 10^{-5}$) \\
+Sharp $N=1$ Lane--Emden ($C_1$)~\cite{LiebOxford1981} & $1.091817$ & $1.173334$ & $N=1$ \& Thm.~\ref{thm:m3}(b) & Sharp (attained) \\
+PySCF 258-state max ($\mathrm{H}_2$, $R=0.5\,\text{\AA}$) & $1.088398$ & $1.169659$ & 5-axis 3D QC scan & Dual-route / dual-grid \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Structured subclasses and uniform / bounded-density regime}} \\
+Scalar bathtub wall $C_{\WS}$ (no PSD) & $1.208994$ & $1.299259$ & Scalar LP on UEG & Exact \\
+Asymmetric two-droplet counter-obstruction & $1.092011$ & $1.173542$ & Core-halo cloud & Lean~4.34.1 (\leanid{TwoDropletUpper}) \\
+Five concentric shells ($N=2\text{--}64$) & $\le 1.092179$ & $\le 1.173722$ & Radial profiles & 160/256-bit Arb + $\mathrm{LDL}^\top$ \\
+\textbf{Theorem~\ref{thm:m2}(a) 13-atom Schur--PSD} & \textbf{1.038715}\textsuperscript{$\dagger$} & \textbf{1.116267}\textsuperscript{$\dagger$} & \textbf{Uniform $\rho_0\1_\Omega$\textsuperscript{$\dagger$}} & \textbf{Lean~4.34.1 (finite-rank)} \\
+Tiled-cube projection (Prop.~\ref{prop:tiled-cube}) & $0.941156$ & $1.011424$ & Uniform $\rho_0$ (no TI) & Exact lower bound \\
+Dirac Fermi sea~\cite{Dirac1930} & $0.930526$ & $1.000000$ & Translation-inv.\ UEG & Exact \\
+\bottomrule
+\multicolumn{5}{@{}p{0.96\textwidth}@{}}{\scriptsize \textsuperscript{*}Full 12-decimal upward upper bounds (Table~\ref{tab:m1-certs}): $1.141033081649$ for Theorem~\ref{thm:m1}(a) and $1.092291077234$ ($16$-decimal $1.0922910772331839$) for Theorem~\ref{thm:m1}(b). \textsuperscript{$\dagger$}For arbitrary bounded densities $0 \le \rho \le \rho_{\max}$, \leanid{M2UniformCertified} proves $-E_x[\gamma] \le 1.038715\,\rho_{\max}^{1/3}\int\rho$ ($F_x^{\mathrm{unif}} \le 1.116267$ in the $\rho_{\max}^{1/3}\int\rho$ normalization, not $\int\rho^{4/3}$ in general); this coincides with $-E_x[\gamma]/\int\rho^{4/3} \le 1.038715$ specifically on uniform-density domains $\rho = \rho_0\1_\Omega$ (without translation invariance).}
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bounds_landscape.pdf}
+\caption{Landscape of spin-polarized ($q=1$) exchange constants $C = -E_x[\gamma]/\int\rho^{4/3}\dd x$ (bottom axis) and enhancement factors $F_x = C/C_{\Dirac}$ (top axis). Top panel: arbitrary 3D non-uniform densities, tracing the progression from Lewin--Lieb--Seiringer ($1.2490$) and Ye~Li ($1.2097$) through our pure Lean~4.34.1 kernel record ($\le 1.141034$, exact $1.141033081649$) and successive C++17 continuum certificates down to our final degree-12 complex-contact Hermitian Laguerre--Mellin bound $C \le 1.092291077234 < C_{0.867} < C_{\mathrm{PS}}$ ($F_x \le 1.173843 < 1.174$), closing $99.70\%$ of the LLS--$C_1$ gap. Bottom panel: uniform-density regime, where the Lean-4-verified 13-atom Schur--PSD certificate ($C \le 1.038715$ on uniform domains, and $-E_x \le 1.038715\,\rho_{\max}^{1/3}\int\rho$ for bounded densities) lies strictly below $C_1$ despite non-translation-invariant tiled-cube projections ($0.941156$) exceeding the Dirac Fermi sea ($0.930526$). Inset: zoom resolving $C_1 < C_{\mathrm{cert}} < C_{0.867} = 0.867\cdot 2^{1/3} < C_{\mathrm{PS}}$ and confirming the certified margins $6.05\times 10^{-5}$ below $C_{0.867}$ and $1.46\times 10^{-4}$ below $C_{\mathrm{PS}}$.}
+\label{fig:bounds-landscape}
+\end{figure}
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:m2} develops convex Schur--PSD operator duality, establishes the tiled-cube lower bound, and proves Theorem~\ref{thm:m2} (both the 13-atom uniform-domain bound and the 19-atom low-contrast inhomogeneous subclass). Section~\ref{sec:m1} presents the scale-covariant Mellin--Schur--PSD framework, the complex-contact Hermitian Laguerre--Mellin ($E_6$) + Yukawa breakthrough certifying Theorem~\ref{thm:m1}(b), the localized angular beyond-M1 certification of five concentric-shell profiles, continuous method obstructions and their counter-obstruction, and the structural diagnosis of the residual $4.74\times 10^{-4}$ gap to $C_1$. Section~\ref{sec:m3} proves Theorem~\ref{thm:m3} on non-spherical rank-two geometry. Section~\ref{sec:lean} documents the 34-module, 402-theorem Lean~4.34.1 formalization, delineates verification trust boundaries, describes the additive 14-module continuous-analysis bridge, reports the 20-cover pure-Lean scaling study and the four-tier kernel-replay feasibility gate, and presents the calibrated 258-state 3D PySCF quantum-chemistry scan. Section~\ref{sec:discussion} outlines open directions. Appendix~\ref{app:analytic-proofs} supplies self-contained analytic derivations of the heat-kernel $\varepsilon \downarrow 0$ contact limit and the 1D/2D Chebyshev--Lobatto Cauchy interpolation, Lebesgue norm, and correlated node-uncertainty bounds, and Appendix~\ref{app:m1-spec} records the exact spectral basis, rational parameters, artifact map, and deterministic replay commands.
+
+% ============================================================================
+\section{Convex Schur--PSD Operator Duality and Uniform / Low-Contrast Certification}
+\label{sec:m2}
+% ============================================================================
+
+\subsection{From the Fermionic Operator Cone to Convex Schur--PSD Duality}
+
+Let $\gamma = \sum_{j=1}^N \lambda_j |\phi_j\rangle\langle\phi_j|$ be a finite-rank self-adjoint operator on $L^2(\R^3)$ with $0 \le \lambda_j \le 1$ and orthonormal orbitals $\{\phi_j\}_{j=1}^N \subset L^2(\R^3)$. Its kernel $\gamma(x,y) = \sum_{j=1}^N \lambda_j \phi_j(x)\overline{\phi_j(y)}$ satisfies $\gamma(x,x) = \rho(x) \ge 0$, and the exchange-hole kernel $P(x,y) = |\gamma(x,y)|^2$ obeys three fundamental structural properties:
+
+\begin{lemma}[Schur--PSD Operator Properties of the Exchange Hole]\label{lem:schur-props}
+For every finite-rank $0 \preceq \gamma \preceq I$ on $L^2(\R^3)$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+\item \emph{Pointwise box constraint:} $0 \le P(x,y) \le \rho(x)\rho(y)$ for all $x,y \in \R^3$.
+\item \emph{Marginal bound:} $\int_{\R^3} P(x,y)\dd y = \sum_{j=1}^N \lambda_j^2 |\phi_j(x)|^2 \le \rho(x)$ for all $x \in \R^3$, with equality for projections ($\lambda_j \in \{0,1\}$).
+\item \emph{Operator positivity (Schur product):} For every measurable test function $g : \R^3 \to \C$ such that $\phi_j\overline{\phi_l}g \in L^1(\R^3)$ for all $j,l$,
+\begin{equation}\label{eq:schur-rank1}
+  \iint_{\R^3\times\R^3} P(x,y)\,g(x)\overline{g(y)}\dd x\dd y
+  = \sum_{j,l=1}^N \lambda_j \lambda_l \left|\int_{\R^3}\phi_j(x)\overline{\phi_l(x)}\,g(x)\dd x\right|^2 \ge 0.
+\end{equation}
+More generally, if $F(x,y) = \int_\Omega w(\omega)\,\operatorname{Re}\bigl(g_\omega(x)\overline{g_\omega(y)}\bigr)\dd\mu(\omega)$ with $w \ge 0$ and the joint integrand is in $L^1(\mu \otimes \mathrm{Leb}_{\R^6})$, then $\iint_{\R^3\times\R^3} F(x,y)P(x,y)\dd x\dd y \ge 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Property~(i) follows directly from Cauchy--Schwarz:
+\[
+  |\gamma(x,y)| \le \sum_{j=1}^N \bigl(\sqrt{\lambda_j}|\phi_j(x)|\bigr)\bigl(\sqrt{\lambda_j}|\phi_j(y)|\bigr) \le \rho(x)^{1/2}\rho(y)^{1/2}.
+\]
+Expanding $P(x,y) = \gamma(x,y)\overline{\gamma(x,y)} = \sum_{j,l=1}^N \lambda_j\lambda_l \bigl(\phi_j(x)\overline{\phi_l(x)}\bigr)\overline{\bigl(\phi_j(y)\overline{\phi_l(y)}\bigr)}$ and integrating over $y$ using orthonormality $\int \overline{\phi_j(y)}\phi_l(y)\dd y = \delta_{jl}$ yields $\int P(x,y)\dd y = \sum_j \lambda_j^2 |\phi_j(x)|^2 \le \sum_j \lambda_j |\phi_j(x)|^2 = \rho(x)$, proving~(ii). Multiplying the same expansion by $g(x)\overline{g(y)}$ and integrating over $(x,y)$ via Fubini immediately gives~\eqref{eq:schur-rank1}, and integrating~\eqref{eq:schur-rank1} against $w(\omega)\dd\mu(\omega)$ yields the integral superposition statement in~(iii).
+\end{proof}
+
+\begin{remark}[Schur-Test Form Bound]\label{rem:schur-test}
+Another Schur product consequence of $0 \preceq \gamma \preceq I$ is $\gamma \odot (I - \bar{\gamma}) \succeq 0$, which on a discrete lattice gives $P \preceq \diag(\rho)$. In the continuum limit, however, $\iint \psi(x)P(x,y)\overline{\psi(y)}\dd x\dd y \le \int \rho(x)|\psi(x)|^2\dd x$ is already implied by $P \ge 0$, symmetry, and the marginal bound $\int P(x,y)\dd y \le \rho(x)$ via Schur's test ($|\langle\psi, P\psi\rangle| \le \int \rho|\psi|^2$). Thus the genuinely new continuum operator constraint introduced by $0 \preceq \gamma \preceq I$ at the pairwise level is $P \succeq 0$.
+\end{remark}
+
+Lemma~\ref{lem:schur-props} immediately produces a general weak-duality upper bound for arbitrary densities:
+
+\begin{lemma}[General Schur--PSD Exchange Duality]\label{lem:general-dual}
+Let $\lambda : \R^3 \to [0,\infty)$ and $F : \R^3 \times \R^3 \to \R$ be measurable such that the integrals below are absolutely convergent and $\iint_{\R^3\times\R^3} F(x,y)P(x,y)\dd x\dd y \ge 0$. Then
+\begin{equation}\label{eq:general-dual}
+  -E_x[\gamma] \le \int_{\R^3}\lambda(x)\rho(x)\dd x + \iint_{\R^3\times\R^3}\rho(x)\rho(y)\pospart{\frac{1}{2|x-y|} + F(x,y) - \frac{\lambda(x)+\lambda(y)}{2}}\dd x\dd y.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\eta(x,y) := \pospart{\frac{1}{2|x-y|} + F(x,y) - \frac{\lambda(x)+\lambda(y)}{2}} \ge 0$. Since $0 \le P(x,y) \le \rho(x)\rho(y)$,
+\begin{align*}
+  \left(\frac{1}{2|x-y|} + F(x,y)\right) P(x,y)
+  &\le \frac{\lambda(x)+\lambda(y)}{2}P(x,y) + \eta(x,y)P(x,y) \\
+  &\le \frac{\lambda(x)+\lambda(y)}{2}P(x,y) + \rho(x)\rho(y)\eta(x,y).
+\end{align*}
+Integrating over $\R^3 \times \R^3$, using $\iint F P \ge 0$, symmetry $P(x,y)=P(y,x)$, and $\int P(x,y)\dd y \le \rho(x)$ gives $\frac{1}{2}\iint (\lambda(x)+\lambda(y))P(x,y)\dd x\dd y = \int \lambda(x)(\int P(x,y)\dd y)\dd x \le \int \lambda(x)\rho(x)\dd x$, yielding~\eqref{eq:general-dual}.
+\end{proof}
+
+Before certifying an upper bound in the uniform-density regime, we record an important structural fact showing that $C_{\Dirac} = 0.930526$ is \emph{not} the supremum of $-E_x[\gamma]/\int\rho^{4/3}\dd x$ among uniform-density projections once translation invariance is dropped:
+
+\begin{proposition}[Non-Translation-Invariant Exceedance of the Dirac Fermi Sea]\label{prop:tiled-cube}
+Let $\Omega_L = [0,L)^3$ be partitioned into $N = L^3$ unit cubes $\{Q_j\}_{j=1}^N$ ($L \in \N$) and define the disjoint orthonormal orbitals $\phi_j := \1_{Q_j}$. Then $\gamma_L = \sum_{j=1}^N |\phi_j\rangle\langle\phi_j|$ satisfies $\gamma_L^2 = \gamma_L$, has strictly uniform density $\rho(x) = \1_{\Omega_L}(x)$, and achieves exchange constant
+\begin{equation}
+  \frac{-E_x[\gamma_L]}{\int_{\R^3}\rho(x)^{4/3}\dd x} = D(\1_{[0,1]^3}, \1_{[0,1]^3}) = 0.94115632\ldots > C_{\Dirac} = 0.93052574\ldots
+\end{equation}
+($F_x = 1.011424$). More generally, tiling $\R^3$ by congruent space-filling cells (such as body-centered cubic Kelvin truncated octahedra) pushes the uniform-density projection constant closer to the unit-volume ball self-energy $\frac{3}{5}(\frac{4\pi}{3})^{1/3} \approx 0.967195$.
+\end{proposition}
+
+\begin{proof}
+Because the supports $Q_j$ are pairwise disjoint, $\phi_j$ are orthonormal, $\gamma_L(x,y) = \sum_j \1_{Q_j}(x)\1_{Q_j}(y)$, $\rho = \1_{\Omega_L}$, and $-E_x[\gamma_L] = N\, D(\1_{[0,1]^3}, \1_{[0,1]^3})$ while $\int\rho^{4/3} = N$. Exact evaluation of the unit-cube Coulomb self-energy yields $D(\1_{[0,1]^3},\1_{[0,1]^3}) = 0.94115632\ldots > C_{\Dirac}$.
+\end{proof}
+
+Independent finite-lattice tests on discrete 1D rings ($M=8,12$) and 3D $3^3$ lattices ($M=27$) comparing cutting-plane Schur--PSD SDPs against complex Stiefel manifold optimization confirm both sides of this picture: on uniform discrete lattices, true non-translation-invariant projections strictly beat the discrete Fermi sea (e.g., $3.450521$ vs.\ $3.346531$ on $3^3$, $N=6$), while the Schur--PSD relaxation closes $78.42\%$--$100\%$ of the gap between the scalar LP and the multi-start numerical projection optimum ($78.42\%$ on 1D $M=8, N=3$; $0.000\%$--$0.007\%$ residual gap on 1D $N=2$ rings and $0.29\%$--$1.36\%$ on $N=3,4,6$ systems).
+
+\subsection{Spherical-Average Bochner Kernels and Proof of Theorem~\ref{thm:m2}}
+
+For bounded densities $0 \le \rho(x) \le \rho_{\max}$, we specialize Lemma~\ref{lem:general-dual} to a constant Lagrange multiplier $\lambda(x) \equiv \alpha s$ and a translation-invariant radial Bochner kernel $F(x,y) = s f(s|x-y|)$ with length-scale parameter $s := \rho_{\max}^{1/3}$.
+
+\begin{lemma}[Radial Spherical-Shell Bochner Positivity]\label{lem:sinc-bochner}
+For every $k > 0$ and all $x,y \in \R^3$,
+\begin{equation}\label{eq:sinc-sphere}
+  \frac{\sin(k|x-y|)}{k|x-y|} = \frac{1}{4\pi}\int_{S^2} \cos\bigl(k\langle \omega, x-y\rangle\bigr)\dd\sigma(\omega)
+  = \frac{1}{4\pi}\int_{S^2} e^{ik\langle \omega, x-y\rangle}\dd\sigma(\omega),
+\end{equation}
+where $\sigma$ is the surface measure on the unit sphere $S^2 \subset \R^3$. Consequently, for any finite family of positive parameters $\{(k_m,w_m)\}_{m=1}^M \subset (0,\infty)^2$ and any $s > 0$, the rescaled kernel
+\begin{equation}
+  F(x,y) := s \sum_{m=1}^M w_m \frac{\sin(s k_m |x-y|)}{s k_m |x-y|}
+\end{equation}
+satisfies $\iint_{\R^3\times\R^3} F(x,y)P(x,y)\dd x\dd y \ge 0$ for every finite-rank $0 \preceq \gamma \preceq I$.
+\end{lemma}
+
+\begin{proof}
+Fix $v = k(x-y) \in \R^3$ and consider the ball integral $B(R) := \int_{|z|<R}\cos\langle z,v\rangle\dd z$. Aligning the first coordinate axis with $v$ and integrating over two-dimensional slices perpendicular to $v$ yields $B(R) = \int_{-R}^R \pi(R^2-t^2)\cos(t|v|)\dd t$, whose derivative at $R=1$ is $B'(1) = 2\pi\int_{-1}^1 \cos(t|v|)\dd t = 4\pi\,\mathrm{sinc}(|v|)$. On the other hand, in spherical coordinates $B'(1) = \int_{S^2}\cos\langle \omega, v\rangle\dd\sigma(\omega)$, establishing the real part of~\eqref{eq:sinc-sphere}; oddness of $\sin(t|v|)$ gives zero imaginary part. Applying Lemma~\ref{lem:schur-props}(iii) to the plane-wave test functions $g_\omega(x) = e^{is k_m \langle \omega, x\rangle}$ and summing over $m=1,\dots,M$ yields $\iint F P \ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:m2}]
+Set $s := \rho_{\max}^{1/3} > 0$, define $f(r) := \sum_{m=1}^M w_m \frac{\sin(k_m r)}{k_m r}$ and $h(r) := \frac{1}{2r} + f(r) - \alpha$, and put
+\[q(r) := r h(r) = \frac{1}{2} - \alpha r + \sum_{m=1}^M \frac{w_m}{k_m}\sin(k_m r).\]
+By Lemma~\ref{lem:sinc-bochner}, the rescaled kernel $F(x,y) = s f(s|x-y|)$ satisfies $\iint F P \ge 0$, and $\frac{1}{2|x-y|} + s f(s|x-y|) - \alpha s = s\, h(s|x-y|)$. Since $q(r) \le \frac{1}{2} + \sum_m \frac{w_m}{k_m} - \alpha r \le 0$ for every $r \ge R_{\mathrm{cut}} := (\frac{1}{2} + \sum_m w_m/k_m)/\alpha$, $\pospart{h(r)}$ has compact support in $[0, R_{\mathrm{cut}}]$ with $r^2\pospart{h(r)} = r\pospart{q(r)} \in L^1(0,\infty)$. Substituting $\rho(y) \le \rho_{\max}$ inside the second term of~\eqref{eq:general-dual} and changing variables $z = s(y-x)$ ($\dd y = \rho_{\max}^{-1}\dd z$) gives
+\begin{align}
+  -E_x[\gamma]
+  &\le \alpha s \int_{\R^3}\rho(x)\dd x + \int_{\R^3}\rho(x)\left(\int_{\R^3}\rho_{\max}\,s\,\pospart{h(s|x-y|)}\dd y\right)\dd x \nonumber \\
+  &= \left(\alpha + 4\pi \int_0^{R_{\mathrm{cut}}} r\pospart{q(r)}\dd r\right)\rho_{\max}^{1/3}\int_{\R^3}\rho(x)\dd x.
+\end{align}
+For a uniform-density state $\rho = \rho_0\1_\Omega$ ($|\Omega|<\infty$), $\rho_{\max} = \rho_0$ and $\rho_{\max}^{1/3}\int\rho = \int\rho^{4/3}$. Extending part~(a) from finite-rank (\leanid{FiniteRankRDM}, as formalized in Lean~4) to arbitrary trace-class $0 \preceq \gamma \preceq I$ follows as a paper-level corollary by monotone convergence of $\rho_n \uparrow \rho \le \rho_{\max}$ and Fatou's lemma applied to $\gamma_n(x,y) \to \gamma(x,y)$ a.e.
+
+For part~(b), instead of bounding $\rho(y) \le \rho_{\max}$, we apply Young's convolution inequality to the pair integral,
+\[\iint_{\R^3\times\R^3} \rho(x)\rho(y)\,s\,\pospart{h(s|x-y|)}\dd x\dd y \le s^{-2} B_{\mathrm{rad}} \int_{\R^3}\rho(x)^2\dd x,\]
+where $B_{\mathrm{rad}} := 4\pi \int_0^\infty r \pospart{q(r)}\dd r$, obtaining for every $s > 0$ (without assuming any pointwise $L^\infty$ bound on $\rho$)
+\begin{equation}\label{eq:l2-cost}
+  -E_x[\gamma] \le \alpha M s + B_{\mathrm{rad}} Q_\rho s^{-2},
+  \qquad M := \int_{\R^3}\rho, \quad Q_\rho := \int_{\R^3}\rho^2.
+\end{equation}
+Optimizing over $s > 0$ gives $-E_x[\gamma] \le \frac{3}{2^{2/3}}\alpha^{2/3} B_{\mathrm{rad}}^{1/3} (M^2 Q_\rho)^{1/3}$, formalized end-to-end in \leanid{SchurPSDL2Cost} and \leanid{M2LowContrast}.
+\end{proof}
+
+\subsection{The 13-Atom Uniform and 19-Atom Low-Contrast Rational Certificates}
+\label{sec:m2-cert}
+
+The dual problem $\inf_{\alpha, w_m \ge 0} \bigl[\alpha + 4\pi \int_0^\infty r[q(r)]_+\dd r\bigr]$ is solved via cutting-plane LP and rationalized to $\alpha = 9/13$ with $M=13$ positive rational spectral atoms $(k_m, w_m)$ (Table~\ref{tab:m2-atoms}), yielding analytic cutoff $R_{\mathrm{cut}} \approx 5.476589 < 6$. Partitioning $[0,6]$ into 91 dyadic cells and bounding $q$ on each cell via degree-8 midpoint Taylor--Bernstein enclosures (with exact weighted moments $\int_a^b r B_{i,8}((r-a)/h)\dd r = \frac{h}{9}(a + h\frac{i+1}{10})$ and certified trigonometric range reduction) yields $\int_0^6 r[q(r)]_+\dd r \le 27566142717/10^{12}$ and
+\begin{equation}
+  C_{\mathrm{unif}}^{*} \le \frac{337582068881795477622041325139887}{325000000000000000000000000000000} \approx 1.03871406 < \frac{1038715}{1000000} < \frac{1039}{1000},
+\end{equation}
+with uniform-domain / $\rho_{\max}^{1/3}\int\rho$ enhancement factor $F_x^{\mathrm{unif}} \le 1.116267 < 11163/10000 \ll 1.174$. As illustrated in Figure~\ref{fig:m2-certificate}, constructive interference creates a genuine secondary positive lobe near $r \approx 2.0793$ ($q \approx 1.68\times 10^{-4}$), captured rigorously across three dyadic cells before vanishing identically for $r \ge 267/128$.
+
+Similarly, optimizing~\eqref{eq:l2-cost} for the low-contrast constant $\alpha^{2/3} B_{\mathrm{rad}}^{1/3}$ produces a 19-atom, 75-cell rational Bernstein certificate (\leanid{M2ContrastData}, \leanid{decide +kernel} with zero axioms) certifying $\int_0^\infty r[q(r)]_+\dd r \le 27460309417/10^{12}$, which proves $-E_x[\gamma] < C_{\mathrm{PS}} I$ for all finite-rank 1-RDMs obeying $M^2 Q_\rho \le \frac{11678097}{10000000} I^3$ (strict positive cubic margin $\approx 8.314\times 10^{-9}$, formalized in \leanid{M2LowContrast}).
+
+\begin{table}[tbp]
+\centering
+\caption{Exact rational spectral parameters of the 13-atom Schur--PSD dual certificate ($\alpha = 9/13$) proving Theorem~\ref{thm:m2}(a).}
+\label{tab:m2-atoms}
+\small
+\begin{tabular}{@{}rcc@{\qquad}rcc@{\qquad}rcc@{}}
+\toprule
+$m$ & $k_m$ & $w_m$ & $m$ & $k_m$ & $w_m$ & $m$ & $k_m$ & $w_m$ \\
+\midrule
+1 & $259/30$ & $24/7$  & 6  & $393/16$  & $39/8$   & 11 & $1109/29$ & $21/10$ \\
+2 & $191/15$ & $27/4$  & 7  & $425/16$  & $125/19$ & 12 & $373/9$   & $29/19$ \\
+3 & $175/11$ & $79/14$ & 8  & $863/30$  & $104/19$ & 13 & $501/11$  & $4/9$   \\
+4 & $221/12$ & $147/17$& 9  & $859/27$  & $48/7$   &    &           &         \\
+5 & $680/31$ & $175/17$& 10 & $1098/31$ & $54/13$  &    &           &         \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_m2_ueg_certificate.pdf}
+\caption{The Lean-4-verified 13-atom Schur--PSD uniform-domain dual certificate ($\alpha = 9/13$). (a)~Dual Bochner kernel $f_{\mathrm{dual}}(r) = \sum_{m=1}^{13} w_m \frac{\sin(k_m r)}{k_m r}$ versus the shifted Coulomb kernel $\frac{1}{2r}-\frac{9}{13}$ and its cancellation target; the deep negative trough near $r \approx 0.2092$ ($f_{\mathrm{dual}} \approx -1.6265$) cancels the bulk of the short-range Coulomb peak. Inset: the 13 rational spectral atoms $(k_m,w_m)$. (b)~Radial positive-part integrand $r[q(r)]_+$ compared against the scalar Wigner--Seitz bathtub ($C_{\WS} = 1.2090$), together with the analytic cutoff $R_{\mathrm{cut}} = 5.4766$. Inset: zoom on the genuine secondary positive lobe near $r \approx 2.0793$ ($q \approx 1.68\times 10^{-4}$), captured across three dyadic cells before vanishing identically for $r \ge 267/128$.}
+\label{fig:m2-certificate}
+\end{figure}
+
+% ============================================================================
+\section{Scale-Covariant Mellin--Schur--PSD Duality and Sub-\texorpdfstring{$C_{\mathrm{PS}}$}{C\_PS} Certification}
+\label{sec:m1}
+% ============================================================================
+
+\subsection{Scale-Covariant Pseudodifferential Kernels, Complex Contact, and Laguerre--Yukawa Basis}
+
+Fixed-scale Bochner kernels $F(x,y) = f(|x-y|)$ fail on strongly non-uniform 3D densities because a frequency tuned to a dense atomic core ($a(x) = \rho(x)^{1/3} \gg 1$) cannot cancel the Coulomb tail in a diffuse valence shell ($a(x) \ll 1$). To preserve both operator positivity $F \succeq 0$ and exact $\rho^{1/3}$ scale covariance across arbitrary densities, we introduce \emph{scale-covariant pseudodifferential PSD kernels} parameterized by $a(x) := \rho(x)^{1/3}$:
+\begin{equation}\label{eq:scale-covariant-general}
+  F(x,y) = F_M\bigl(a(x), a(y), |x-y|\bigr) := \sum_{b} \operatorname{Re}\frac{1}{(2\pi)^3}\int_{\R^3} \bigl\langle \Psi_b(a(x), k),\, \Psi_b(a(y), k)\bigr\rangle\, e^{i\langle k, x-y\rangle}\dd k,
+\end{equation}
+where each fixed-frequency Mellin feature vector obeys $\Psi_\omega(sa, sk) = s^{-1+i\omega}\Psi_\omega(a, k)$ (with $\omega = 0$ for unmodulated blocks and Gaussian mixtures over $\omega \sim \mathcal{N}(0, 2\beta)$ for Gaussian-modulated blocks). The unimodular scaling phase $s^{i\omega}$ cancels identically in the Hermitian Gram inner product $\langle \Psi_\omega(sa,sk), \Psi_\omega(sb,sk)\rangle = s^{-2}\langle \Psi_\omega(a,k), \Psi_\omega(b,k)\rangle$, preserving exact homogeneity $F_M(sa, sb, r/s) = s\,F_M(a,b,r)$ for all $s > 0$, while off-diagonal pairings acquire the relative dilation phase $(b/a)^{i\omega} = \theta^{i\omega}$.
+
+Our initial pure-Lean and contact-free Gaussian--Mellin certificates used real radial features
+\[\psi_p(a,k) = \1_{a>0}\,a^{-2}p^{-5/2}\|k\|\exp\!\left(-\frac{\|k\|^2}{2a^2 p^2}\right),\]
+whose unnormalized 3D Lebesgue Fourier integral (formalized in \leanid{M1AllDensityMaster}, lines 138--174) evaluates to $\int_{\R^3}\psi_p(a,k)\psi_q(b,k)\cos\langle k, x-y\rangle\dd k = \frac{3\pi^{3/2}}{2}\,K_{p,q}(a,b,|x-y|)$, equivalently $\frac{3}{16\pi^{3/2}}\,K_{p,q}(a,b,|x-y|)$ under the $(2\pi)^{-3}$ inverse Fourier convention of~\eqref{eq:scale-covariant-general} (with the positive scalar absorbed into the Gram weights), where
+\begin{equation}\label{eq:gauss-mellin-kernel}
+  K_{p,q}(a,b,r) := (ab)^{-2}\left(\frac{2v}{pq}\right)^{5/2}\left(1 - \frac{vr^2}{3}\right)\exp\!\left(-\frac{vr^2}{2}\right),
+  \qquad v := \bigl((ap)^{-2} + (bq)^{-2}\bigr)^{-1},
+\end{equation}
+which proved $C \le 1.141033081649$ inside Lean~4.34.1 (\leanid{M1MellinCertified}) and $C \le 1.095257300638$ in our initial contact-free C++17 relaxation, leaving a $0.00282$ gap above $C_{\mathrm{PS}}$. Closing and crossing $C_{\mathrm{PS}}$ required three structural upgrades to the dual spectral cone:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=2pt]
+\item \emph{Phase-independent complex contact column ($c_0$):} Augmenting every spectral feature vector with the constant momentum mode $a(x)^{-1}$ introduces a singular diagonal contact term $c_0 a(x)^{-2}\delta(x-y)$ alongside smooth off-diagonal cross-terms. For a Hermitian block $H_b = V_b^* V_b$ with unitary dilation modulation $D_b(a) = a^{i\omega_b}$ (for \texttt{cos} blocks, or a Gaussian mixture $\omega \sim \mathcal{N}(0,2\beta)$ yielding $e^{-\beta\log^2(b/a)}$ for \texttt{gau} blocks), the diagonal contact cost is purely phase-independent:
+\begin{equation}\label{eq:complex-contact}
+  c_0 := \sum_{b,r} \bigl|V_b[r,0]\bigr|^2 \ge 0.
+\end{equation}
+On any truncated set $S_n = \{|x|\le n,\, 1/n \le a(x) \le n\}$, Fourier heat damping $e^{-\varepsilon|k|^2}$ pairs positively with $P = |\gamma|^2 \succeq 0$, its $(0,0)$ contact term is bounded by $c_0 \int_{S_n}\rho^{4/3}\dd x$ (since $|a(x)^{-1}a(y)^{-1} P(x,y)| \le a(x)^2 a(y)^2 \le \frac{1}{2}(a(x)^4+a(y)^4)$ and the heat kernel has unit mass), and letting $\varepsilon \downarrow 0$ yields $-\iint_{S_n^2} F_{\mathrm{off}}\,P \le c_0 \int_{S_n}\rho^{4/3}\dd x$ by dominated convergence (full proof in Appendix~\ref{app:analytic-proofs}). Crucially, absorbing the short-range positive kernel peak directly into $c_0$ collapses the radial hat integral $4\pi\int u h(u)\dd u$ by three orders of magnitude---from $0.3675$ (initial contact-free relaxation, $h_{\max} = 172.5$) down to $7.5893\times 10^{-4}$ (final degree-12 complex-contact certificate, $h(0) = 0.4944$; Figure~\ref{fig:m1-dual}(a)).
+\item \emph{High-order Hermitian Laguerre--Mellin ($E_6$, pair degree~12) and Yukawa ($Y$) blocks:} Each \texttt{E} block pairs the contact column $a^{-1}$ with radial Laguerre--Gaussian features $a^{-1}(|k|^2/(4a^2 p))^k e^{-|k|^2/(4a^2 p)}$ for $k \in \{0,\dots,6\}$ across $12$ positive dyadic widths spanning $p_1 = 858{,}993{,}459/2^{34} \approx 0.049999999988$ ($< 0.05$) through $p_{12} = 800$, while each \texttt{Y} block pairs $a^{-1}$ with Yukawa resolvent features $a^{-1}y_j^2/(y_j^2 + |k|^2/a^2)$ across $14$ sorted rates $y_1 = 1/256 < \dots < y_{14} = 500$. Every two-sided pairing carries the prefactor $a^{-1}b^{-1}$, which equals $\theta^{-1}$ on the normalized slice $(a,b) = (1,\theta)$ with separation $u = |x-y|$. Factoring out $a^{-1}b^{-1} = \theta^{-1}$ and taking the $(2\pi)^{-3}$ 3D inverse Fourier transform (matching \texttt{point\_arb.py:82--125}, \texttt{lift\_arb.py:129--131}, and \texttt{verify\_m1\_laguerre.cpp:323--388}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Pairing \texttt{E} feature $(p,k)$ at $a=1$ with $(q,l)$ at $b=\theta$ sets $s := p(q\theta^2)/(p+q\theta^2)$ and contributes the closed-form Laguerre--Hankel factor
+\[
+  \left(\frac{s}{\pi}\right)^{3/2}\left(\frac{s}{p}\right)^k \left(\frac{s}{q\theta^2}\right)^l (k+l)!\,L_{k+l}^{(1/2)}(s u^2)\,e^{-s u^2}
+\]
+of pair degree $k+l \le 12$, while the two single-contact pairings give $(p/\pi)^{3/2} k!\,L_k^{(1/2)}(pu^2)e^{-pu^2}$ ($s=p$) and $(q\theta^2/\pi)^{3/2} l!\,L_l^{(1/2)}(q\theta^2 u^2)e^{-q\theta^2 u^2}$ ($s=q\theta^2$); summing over all modulated \texttt{E} blocks defines the smooth envelope $A(\theta,u)$.
+\item Pairing \texttt{Y} features (carrying the $(4\pi u)^{-1}$ 3D Yukawa inverse Fourier normalization) yields $u^{-1}B(\theta,u)$, where $B(\theta,u)$ sums the single-contact terms $(4\pi)^{-1} y_i^2 e^{-y_i u}$ and $(4\pi)^{-1} (y_j\theta)^2 e^{-y_j\theta u}$ together with the pair terms $(4\pi)^{-1} \frac{y_i^2(y_j\theta)^2}{y_i + y_j\theta}\int_0^1 u\,e^{-u((1-v)y_i + v y_j\theta)}\dd v$.
+\end{itemize}
+Restoring the two-sided prefactor $a^{-1}b^{-1} = \theta^{-1}$ gives the exact off-diagonal slice kernel
+\begin{equation}\label{eq:foff-ab-identity}
+  F_{\mathrm{off}}(1,\theta,u) = \frac{1}{\theta}A(\theta,u) + \frac{1}{\theta u}B(\theta,u) = \frac{u A(\theta,u) + B(\theta,u)}{\theta u}
+\end{equation}
+(and $F_{\mathrm{off}}(a,b,r) = a\,F_{\mathrm{off}}(1, b/a, ar)$ by homogeneity). Because the radial 3D Fourier transform is even in $k$, taking $k \mapsto -k$ removes the spatial sine in $k\cdot(x-y)$ while retaining the Mellin sine $\sin(\omega\log(b/a))\operatorname{Im}(H_b)$, giving genuinely non-symmetric off-diagonal scale couplings while preserving exact continuum PSD reciprocity $\operatorname{Re}[D(a)^* H_b D(b)]$.
+\item \emph{Isolated rank-one negative slowest Yukawa off-diagonal contact and separate slab tail:} The slowest decay rate $y_1 = 1/256$ enters exclusively through a single real ray $[1/32768, -1/8, 0, \dots, 0]$ in the unmodulated \texttt{Y/base} block, contributing positive diagonal cost $(2^{-15})^2 = 2^{-30}$ inside $c_0$ and exact negative off-diagonal coefficient $-2^{-18} = -1/262144$ in both orientations. For $u \ge 768$, this slowest Yukawa term dominates all faster-decaying terms in the \emph{unscaled direct contact} channel (\texttt{negative\_direct\_tail}), certifying a strictly negative envelope $\Delta_{\mathrm{direct}}(\theta, u)/e^{-y_1 u} \le -4.629142\times 10^{-12} < 0$ for that channel alone; all remaining smooth, scaled-contact, and pair tail terms for $u \ge 768$ (including the explicit directed-rounding $A_0/\theta$ unscaled single-contact upper bound for $\theta_{\mathrm{lo}} > 0$) are rigorously bounded separately across all 67 radial tail slabs (66 regular $\theta$-slabs plus 1 small-scale slab) by \texttt{tail\_slab} (dividing $\theta(1-\alpha(1+\theta)u)+2(uA+B)$ by $\theta u$, with SSE2 upward-rounded maximum ratio $\le 0.240834 < 1$ and minimum margin $\ge 0.552555$).
+\end{enumerate}
+
+\subsection{The Symmetric Majorant Reduction and the Singular-Orbital Subtlety}
+
+Setting $\lambda(x) := \alpha a(x)$ and $h(u) := u g(u)$, for any $a \ge b > 0$ with $\theta := b/a \in (0,1]$ and $u := a|x-y| > 0$, substituting~\eqref{eq:foff-ab-identity} ($2\theta^3 u\,F_{\mathrm{off}}(1,\theta,u) = 2\theta^2(uA+B)$) into the slice inequality~\eqref{eq:mellin-slice} yields the exact residual verified by \texttt{point\_arb.py} and \texttt{verify\_m1\_laguerre.cpp}:
+\begin{equation}\label{eq:slice-residual}
+  \begin{aligned}
+    \mathcal{R}(\theta,u)
+    &:= \theta^3\bigl(1 - \alpha(1+\theta)u\bigr) + 2\theta^3 u\,F_{\mathrm{off}}(1,\theta,u) - h(u) - \theta^6 h(\theta u) \\
+    &\phantom{:}= \theta^2\Bigl[\theta\bigl(1 - \alpha(1+\theta)u\bigr) + 2\bigl(u A(\theta,u) + B(\theta,u)\bigr)\Bigr] - h(u) - \theta^6 h(\theta u) \le 0,
+  \end{aligned}
+\end{equation}
+equivalently $K_{\mathrm{dual}}(x,y) := \alpha(a+b) + [a^7 g(ar) + b^7 g(br)]/(a^3 b^3) - 2 F_{\mathrm{off}}(x,y) \ge 1/|x-y|$ for $r = |x-y| > 0$. Pairing $K_{\mathrm{dual}} \ge |x-y|^{-1}$ with $\frac{1}{2}P(x,y)$ on $S_n^2$, applying $P \le \rho(x)\rho(y)$ on the nonnegative hat terms, adding the contact bound $-\iint_{S_n^2} F_{\mathrm{off}} P \le c_0\int_{S_n}\rho^{4/3}$, and letting $S_n \uparrow \{\rho > 0\}$ monotonically establishes~\eqref{eq:mellin-master-bound} for arbitrary locally trace-class $0 \preceq \gamma \preceq I$ with finite $\int\rho^{4/3}\dd x$ (no $\rho \in L^2$ or radial symmetry needed). Note that this argument uses pointwise majorization ($r > 0$) paired with $P \succeq 0$ rather than Loewner dominance of $K_{\mathrm{dual}} - |x-y|^{-1}$ on signed functions; Loewner positivity of that signed difference is neither verified nor required anywhere in this work.
+
+\begin{remark}[Singular-Orbital Bochner-Integral Subtlety]\label{rem:bochner-counterexample}
+Formalizing Theorem~\ref{thm:m1}(a) in Lean~4 revealed a measure-theoretic pitfall in the naive real-valued statement. For the rank-one state with radial orbital $\phi(x) := \sqrt{3/(16\pi)}\,|x|^{-9/8}\1_{|x|<1}$, we have $\int\rho = 1$ and $\rho^{6/5} \in L^1(\R^3)$ so $0 < D(\rho,\rho) < \infty$ by Hardy--Littlewood--Sobolev~\cite{Lieb1983}, yet $\rho^{4/3} \propto |x|^{-3}\1_{|x|<1} \notin L^1(\R^3)$. Because Mathlib's real Bochner integral returns $0$ on non-integrable functions, the real inequality without $\rho^{4/3} \in L^1$ would be literally false. Our Lean~4 master theorems therefore state the unconditional bound in $[0,\infty]$ (\texttt{ENNReal}) and require $\rho^{4/3} \in L^1(\R^3)$ in the real-valued version.
+\end{remark}
+
+\subsection{Computer-Assisted Certification of Theorem~\ref{thm:m1}(b) and Certificate Hierarchy}
+
+Our final degree-12 complex-contact certificate \texttt{record\_cert\_0867.json} (initialized from our warm-start Laguerre--Mellin certificate $C \le 1.092642142799$ and refined by 53 Nesterov--Todd blended-pricing steps to the trained cost $1.092252782370$, whose $9{,}499{,}976$-point holdout carries zero positive deficit) contains 66 exact-rational Hermitian PSD blocks (all rank-deficient; 49 \texttt{E}: 1~\texttt{base}, 1~\texttt{gau} with exact non-dyadic decay exponent $\beta = 3/10$ in $e^{-\beta(\log\theta)^2}$, corresponding to frequency variance $2\beta = 3/5$, 47~\texttt{cos}; 17 \texttt{Y}: 1~\texttt{base}, 16~\texttt{cos}; $222$ factor rows, $357{,}850$ retained Gram entries, $61$ complex blocks; all other rational fields dyadic) and $1{,}997$ dyadic radial knots on $[0, 1024]$ ($h(0) \approx 0.494417$, $h(1024) = 0$). Its exact cost decomposes into $\alpha \approx 0.727833391921$, $c_0 \approx 0.363698750461$, and hat cost $4\pi\int u h\dd u \approx 0.0007589349$, yielding the exact rational upper bound $C_{\mathrm{cert}}$ in~\eqref{eq:m1-certified} ($C_{\mathrm{cert}} \le 1.0922910772331839 \le 1.092291077234$, $C_{\mathrm{cert}}/2^{1/3} \le 0.866952002528 < 0.867$, $F_x \le 1.1738429519625831 \le 1.173842951963 < 1.174$).
+
+Deterministic replay (\texttt{bash replay.sh verify}, total post-compilation wall time $389.64\,\mathrm{s}$ on 2 CPU threads) executes the following independent checks:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=2pt]
+\item \emph{Exact rational objective and two exact cubic tests, one of them $\pi$-free:} The $0.867$ test is a $\pi$-free exact integer/rational cubic comparison: in exact integer arithmetic the auditor proves $1000^3 C_{\mathrm{cert}}^3 - 2\cdot 867^3 < 0$ (\texttt{cube\_sign\_0867 = -1}), with $2\cdot 867^3 = 1{,}303{,}428{,}726$ and exact rational difference $-216463.047733\ldots$, independent of $\pi$. Only the $F_x < 1.174$ test uses $\pi$: with 32 alternating Machin terms per $\arctan$ the auditor brackets $\pi_{\mathrm{lo}} < \pi < \pi_{\mathrm{hi}}$ and proves in exact integer arithmetic $81\cdot 1174^3 - 32\pi_{\mathrm{hi}}\cdot 1000^3 C_{\mathrm{cert}}^3 > 0$ (\texttt{cube\_sign\_1174 = -1}). Together they certify $C_{0.867} - C_{\mathrm{cert}} \ge 6.0473\times 10^{-5}$ and $C_{\mathrm{PS}} - C_{\mathrm{cert}} \ge 1.4613\times 10^{-4}$.
+\item \emph{Standalone C++17 x86-64 SSE2 directed-rounding continuum covers:} Compiled with \texttt{-frounding-math -fno-fast-math -ffp-contract=off}, \texttt{verify\_m1\_laguerre.cpp} checks \texttt{FE\_UPWARD}/\texttt{FE\_DOWNWARD} and absence of FTZ/DAZ bits at startup, routes all arithmetic through inline SSE2 instructions (\texttt{asm volatile} \texttt{addsd}/\texttt{mulsd}/\texttt{divsd}/\texttt{sqrtsd}), and a disassembly audit of the binary confirms \textbf{zero FMA, zero x87, and zero external transcendental or \texttt{sqrt} symbols} ($38$ hardware \texttt{sqrtsd} out of $19{,}322$ instructions). The verifier closes small $\theta \in (0, 2^{-21}]$ analytically ($h$ floor $2^{-48} \approx 3.5527\times 10^{-15}$) and large $u \ge 768$ via \texttt{negative\_direct\_tail} (unscaled direct contact, certified envelope $\le -4.629142\times 10^{-12}$) plus 67-slab \texttt{tail\_slab} (66 regular $\theta$-slabs plus 1 small-scale slab, bounding all remaining smooth, scaled-contact, and pair terms with SSE2 max ratio $\le 0.240834 < 1$ and min margin $\ge 0.552555$), and certifies complete continuum coverage $\mathcal{R}(\theta,u) \le 0$ across all 66 $\theta$-slabs via degree-16 Chebyshev--Lobatto tensor interpolation (self-contained Cauchy remainder, Lebesgue norm, and correlated node-uncertainty proofs in Appendix~\ref{app:analytic-proofs}) under \emph{both} conservative DCT remainder constants (\texttt{c/4, 136}: $16{,}832$ evaluated / $9{,}764$ accepted panels, $1{,}471{,}706$ polynomial boxes visited, \textbf{$463{,}961$ compact-cover leaves}, $211.20\,\mathrm{s}$) and standard DCT constants (\texttt{c/2, 24}: $8{,}900$ evaluated / $5{,}798$ accepted panels, $1{,}327{,}491$ boxes, \textbf{$418{,}296$ leaves}, $126.88\,\mathrm{s}$).
+\item \emph{Five independent exact-rational and 192-bit \texttt{Arb} (\texttt{python-flint}) audits:} (i)~\texttt{hermitian\_psd} confirms exact dyadic $H_b = V_b^* V_b$ PSD factorizations across all 66 blocks plus non-real sesquilinear and 3D spectral quadratic-form nonnegativity; (ii)~an exact-rational record audit re-derives $\alpha$, $c_0$ and the hat moment from the raw certificate and checks the slowest-ray sign structure---rate $y_1 = 1/256$, the isolated real ray $[1/32768,-1/8,0,\dots,0]$, and the exact negative coefficient $-2^{-18}$ in both orientations; (iii)~\texttt{laguerre\_d56} verifies 20 numerical Hankel integrals against closed-form $d! L_d^{(1/2)}$ for $(d,e) \in \{(5,0),(6,0),(5,5),(5,6),(6,6)\}$ at $u \in \{0,3/4,2,4\}$ (max error $\le 5.40\times 10^{-50}$, 0 zero-excluded); (iv)~\texttt{point\_arb} confirms 0 positive violations across 9 extreme corners ($\theta \in \{10^{-30},10^{-18},10^{-10}\} \times u \in \{128,1024,4096\}$); and (v)~\texttt{marginal\_arb} ($43.03\,\mathrm{s}$ of CPU time) audits $39 \times 4 \times 16 = 2{,}496$ subcells around the tightest conservative leaves, of which $700$ enclose the full subcell (\texttt{shift = 0}) and $1{,}796$ shrink radius to $2^{-28}$ of half-width (\texttt{shift = 28}; 0 positive violations, 0 unresolved, worst upper enclosure $-4.829881\times 10^{-15}$; complete continuum coverage is certified by the C++17 verifier above).
+\item \emph{Negative perturbation tests:} All 3/3 deliberately perturbed certificates---\texttt{interior} ($\theta = 13/16$, $u = 3/16$, \texttt{Arb} lower bound $7.822468\times 10^{-4}$), \texttt{extreme} ($\theta = 10^{-30}$, $u = 1024$, lower bound $1.696767\times 10^{-73}$), and degree-12 \texttt{oscillatory} ($\theta = 1$, $u = 1024$, lower bound $1136.400429$)---are cleanly rejected by the C++17 verifier with counterexample witnesses (exit code~1 in all three cases).
+\end{enumerate}
+
+Table~\ref{tab:m1-certs} summarizes the full hierarchy of certified all-density M1 certificates across progressively richer spectral cones. Pairing Theorem~\ref{thm:m1}(b) with our full-spectrum constructive M1 primal lower bound $1.091817185786182128$ (192-bit \texttt{Arb} audited, cubic test sign $-1$; see Appendix~\ref{app:m1-spec}) brackets the exact infimum of the full M1 cone within $[1.091817185786,\allowbreak\, 1.092291077234]$ (width $4.739\times 10^{-4}$, strictly below $C_{0.867}$). We emphasize that this primal lower bound, although numerically equal to $C_1$ at the displayed digits, is \emph{not} rigorously established to lie above $C_1$: the flag \texttt{primal\_above\_C1\_established} is \texttt{false}, so the bracket is recorded as $[\,\text{primal lower},\,\text{certified upper}\,]$ without claiming attainment of the Lane--Emden constant.
+
+\begin{table}[tbp]
+\centering
+\caption{Complete hierarchy of rigorously certified all-density M1 Schur--PSD exchange bounds across arbitrary 3D non-uniform densities. All decimal entries are strictly upward-rounded upper bounds; the final degree-12 complex-contact certificate crosses strictly below $C_{\mathrm{PS}} = 1.0924372145$ ($F_x < 1.174$).}
+\label{tab:m1-certs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Certificate milestone & $C$ (upper) & $F_x$ (upper) & Knots & Leaves & Verification engine \\
+\midrule
+Lean~4 scalar ($F_M \equiv 0$, $\alpha=\frac{17}{20}$) & $1.267000000000$ & $1.361596$ & 5 & -- & Lean~4.34.1 kernel \\
+Pure-Lean kernel baseline (3-width, rk.\ 2) & $1.188000000000$ & $1.276698$ & 14 & 877 & Lean~4.34.1 kernel \\
+\textbf{Pure-Lean kernel record (4-width, rk.\ 3)} & \textbf{1.141033081649} & \textbf{1.226225} & 37 & 2,912 & \textbf{Lean~4.34.1 kernel} \\
+Initial contact-free relaxation (33-width, rk.\ 69) & $1.095257300638$ & $1.177031$ & 394 & 233,093 & C++17 interval \\
+Real-coefficient Hermite + Yukawa + contact & $1.093740834191$ & $1.175401$ & 136 & 82,783 & C++17 interval \\
+Refined real contact (12-width, 13-decay, 7 blocks) & $1.093694517702$ & $1.175352$ & 137 & 125,617 & C++17 interval \\
+Complex Hermitian ($F_x < 1.175$) certificate & $1.093356981798$ & $1.174989$ & 1,112 & 263,986 & C++17 interval \\
+Warm-start Laguerre--Mellin ($E_6$) certificate & $1.092642142799$ & $1.174221$ & 1,997 & 319,924 & C++17 + 192-bit Arb \\
+First sub-$C_{\mathrm{PS}}$ deg.-12 complex contact (127 blocks) & $1.092406402060$ & $1.173967$ & 1,997 & 486,060\textsuperscript{$\dagger$} & C++17 + 192-bit Arb \\
+\textbf{Final unpolarized $0.867$ crossing (66 blocks)} & \textbf{1.092291077234} & \textbf{1.173843} & \textbf{1,997} & \textbf{463,961}\textsuperscript{$\ddagger$} & \textbf{C++17 + 192-bit Arb} \\
+\bottomrule
+\multicolumn{6}{@{}p{0.98\textwidth}@{}}{\scriptsize \textsuperscript{$\dagger$}Conservative DCT remainder ($486{,}060$ leaves, $184.23\,\mathrm{s}$); standard DCT remainder certifies with $402{,}251$ leaves ($114.83\,\mathrm{s}$). \textsuperscript{$\ddagger$}Conservative DCT remainder ($463{,}961$ leaves, $211.20\,\mathrm{s}$); standard remainder certifies with $418{,}296$ leaves ($126.88\,\mathrm{s}$).}
+\end{tabular}
+\end{table}
+
+\subsection{Beyond-M1 Localized Angular Certification, Method Obstructions, and Residual Gap to \texorpdfstring{$C_1$}{C1}}
+\label{sec:m1-benchmarks}
+
+To test whether the full Schur--PSD cone already attains $C_1$ on multi-electron densities---and to understand obstructions facing alternative non-Mellin duals---we combined radial angular-momentum SDPs, continuous method-obstruction proofs, and localized angular certification:
+
+\paragraph{1. Radial Schur--PSD SDP benchmarks (10 densities).}
+Decomposing $P(x,y) = \rho(r)\rho(s)\sum_{\ell=0}^L (2\ell+1) A_\ell(r,s) P_\ell(\cos\theta)$ renders $P \succeq 0$ equivalent to $A_\ell \succeq 0$ for each $\ell$. Table~\ref{tab:radial-sdp} shows that without $P \succeq 0$, every multi-electron density exceeds $C_1$ ($1.0974$--$1.2090$), whereas imposing $P \succeq 0$ drops \emph{every single $M > 1$ density strictly below $C_1$} ($0.9597$--$1.0749$), motivating Conjecture~\ref{conj:schur-psd}.
+
+\paragraph{2. Continuous method obstructions and core-tangent counter-obstruction (Lean~4 verified).}
+We first formalized two continuous 3D method obstructions inside Lean~4.34.1: (i)~under a fixed two-cell screening multiplier $\mu = s_+$, an asymmetric two-droplet cloud (core mass $151/150$ in radius~$1$ plus halo mass $149/150$ in radius $10{,}000$ at separation $10{,}002$) has screening cost $> 1.093136 > C_{\mathrm{PS}}$ (\leanid{TwoCellCompression}, \leanid{TwoDropletMoments}, \leanid{TwoDropletObstruction}); and (ii)~constant-contact zero-pair-residual operator-spectral bounds diverge as $\frac{2}{3}(4M/\sqrt{\pi})^{2/3}$ with mass $M$, already exceeding $C_{\mathrm{PS}}$ at $M=1$ via $4096/2187 > 1.174^3$ (\leanid{ConstantContact\{Projection,\allowbreak Bubble,\allowbreak Sharp\}}). We then proved inside Lean~4 that the asymmetric two-droplet barrier is purely an artifact of fixing $\mu = s_+$: replacing $\mu$ by a free core-tangent price $\mu(x) = \1_A(x)\max(0,(R-|x|)/R^2)$ (\leanid{CoreTangent}, \leanid{TwoDropletUpper}, 17 theorems) certifies strictly $-E_x[\gamma] < \frac{1092011}{1000000} I < C_{\mathrm{PS}} I$ for all finite-rank and countable finite-trace 1-RDMs on the same cloud!
+
+\paragraph{3. Localized angular Schur--PSD certification of all five concentric-shell profiles.}
+Earlier free-$\mu$ + quasi-free $Q/G$ duals still exceeded $C_{\mathrm{PS}}$ on concentric-shell profiles ($1.1400$--$1.2021$ at 192 quadrature nodes). To overcome this barrier, we formalized the arbitrary-degree Legendre Gram identity $P_n(\langle\hat x,\hat y\rangle)$ and localized angular Schur--PSD dual inside Lean~4.34.1 (\leanid{LocalizedAngularDual}, 10 theorems), and constructed exact rational $\mathrm{LDL}^\top$-verified angular certificates (113 total angular channels) checked by \texttt{Arb} Chebyshev/Bernstein quadrature using 160-bit \texttt{Arb} in the tensor phase and 256-bit \texttt{Arb} for the main certification (14/14 finite-cell physical regression checks passing; artifact paths in Appendix~\ref{app:m1-spec}). As summarized in Table~\ref{tab:radial-sdp} (right) and Figure~\ref{fig:m1-dual}(b), \emph{all five} concentric-shell profiles drop strictly below $C_{\mathrm{PS}}$ (strictly upward-rounded 6-decimal bounds): \texttt{Lane} $N=2$ ($1.076590$, exact 12-dp $1.076589593281$), $N=3$ ($1.073311$, exact 12-dp $1.073310403726$), $N=4$ ($1.082225$, exact 12-dp $1.082224572038$), $p_0$ $N=8$ ($1.085115$, exact 12-dp $1.085114644339$), and $p_0$ $N=64$ ($1.092179$, exact 12-dp $1.092178254025$, maximum enhancement factor $F_x \le 1.173722$; negative cubic test across all five).
+
+\begin{table}[tbp]
+\centering
+\caption{Left: 3D continuous radial Schur--PSD SDP vs.\ no-PSD scalar LP across ten densities (all $M>1$ drop strictly below $C_1 = 1.091817$). Right: localized angular upper bounds (160-bit tensor / 256-bit main \texttt{Arb}, exact rational $\mathrm{LDL}^\top$ across 113 channels; strictly upward-rounded 6-decimal ceilings, all strictly $< C_{\mathrm{PS}} = 1.092437$, max $F_x \le 1.173722$), contrasted against earlier free-$\mu + Q/G$ quadrature bounds.}
+\label{tab:radial-sdp}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{\hspace{14pt}}lrrr@{}}
+\toprule
+\multicolumn{3}{@{}l}{\emph{Radial angular-momentum SDP ($P \succeq 0$)}} & \multicolumn{4}{l@{}}{\emph{Concentric shells: Free-$\mu$ $Q/G$ vs.\ Localized Angular Arb}} \\
+\cmidrule(r{10pt}){1-3} \cmidrule(l){4-7}
+Density & No-PSD LP & Schur--PSD & Shell profile & Ch. & Free-$\mu$ $Q/G$ & Loc.\ ang.\ Arb \\
+\midrule
+Lane--Emden ($M=1.0$) & $1.091913$ & $1.091913$ & Lane--Emden ($N=2$) & 15 & $1.139993$ & $\mathbf{1.076590}$ \\
+Lane--Emden ($M=1.25$)& $1.106683$ & $1.068174$ & Lane--Emden ($N=3$) & 15 & $1.156357$ & $\mathbf{1.073311}$ \\
+Lane--Emden ($M=1.5$) & $1.113998$ & $1.056453$ & Lane--Emden ($N=4$) & 15 & $1.165379$ & $\mathbf{1.082225}$ \\
+Lane--Emden ($M=2.0$) & $1.119172$ & $1.052363$ & Power-law $p_0$ ($N=8$) & 21 & $1.180188$ & $\mathbf{1.085115}$ \\
+Lane--Emden ($M=4.0$) & $1.114837$ & $1.037014$ & Power-law $p_0$ ($N=64$) & 47 & $1.202139$ & $\mathbf{1.092179}$ \\
+Uniform ball ($M=2.0$)& $1.000758$ & $0.959657$ & \multicolumn{4}{l}{\emph{Asymmetric two-droplet cloud (Lean~4 kernel):}} \\
+Gaussian ($M=1.5$)    & $1.109313$ & $1.055316$ & \quad Fixed $\mu=s_+$ obstruction & -- & $> 1.093136$ & -- \\
+Gaussian ($M=2.0$)    & $1.113582$ & $1.053414$ & \quad Core-tangent (\leanid{TwoDropletUpper}) & -- & -- & $\mathbf{< 1.092011}$ \\
+Hydrogenic $1s+2s$    & $1.097350$ & $1.074913$ & & & & \\
+3D UEG ($M=\infty$)   & $1.208994$ & $\le 1.038715$ & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_m1_mellin_dual_and_benchmarks.pdf}
+\caption{Complex-contact dual mechanism and beyond-M1 concentric-shell certification. (a)~Comparison of the final degree-12 complex-contact certified radial majorant $h(u)$ ($1{,}997$ knots, $\alpha = 0.727833$, $c_0 = 0.363699$, hat cost $7.589\times 10^{-4}$, $C \le 1.092292$) against the contact-free Gaussian--Mellin baseline ($h_{\max} = 172.5$, hat cost $0.3675$, $C \le 1.0953$); absorbing the short-range peak into $c_0$ collapses the radial hat cost by three orders of magnitude. Inset: linear zoom on $[0,0.08]$. (b)~Five concentric-shell profiles rigorously certified $< C_{\mathrm{PS}}$ via localized angular Schur--PSD duality (113 exact rational $\mathrm{LDL}^\top$ channels, 160-bit tensor / 256-bit main \texttt{Arb}), breaking the earlier free-$\mu + Q/G$ barrier ($1.1400$--$1.2021$), together with the Lean-4-verified asymmetric two-droplet counter-obstruction ($1.092011 < C_{\mathrm{PS}} < 1.093136$).}
+\label{fig:m1-dual}
+\end{figure}
+
+\paragraph{4. Residual $5.89\times 10^{-4}$ gap to $C_1$: geometry-Gram obstruction and beyond-Schur coherence.}
+Two structural diagnostics clarify why closing the remaining $4.74\times 10^{-4}$ gap from $C_{\mathrm{cert}} \approx 1.0922911$ down to $C_1 \approx 1.0918172$ requires going beyond pairwise scale-covariant kernels:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Geometry-Gram zero-branch obstruction:} Adding a second scale-covariant PSD kernel $G \succeq 0$ tested against $\rho(x)\rho(y)$ enforces a zero branch $2\theta^3 u G(1,\theta,u) \le h(u) + \theta^6 h(\theta u)$ that is asymptotically obstructed as $\theta \to 0^+$ along $y = \theta u = \mathrm{const}$: the right-hand side scales as $O(\theta^6)$ whereas $m=1$ Gaussian--Mellin terms scale as $\Theta(\theta^5)$ (falsified explicitly at $\theta = 10^{-7}, u = 240{,}000$, normalized residual $\approx 29{,}370.86 \gg 0$).
+\item \emph{Three-point beyond-Schur coherence inequality:} Even within the non-local cone, $P \succeq 0$ does not exhaust $\gamma \succeq 0$:
+\end{itemize}
+
+\begin{proposition}[Three-Point Beyond-Schur Coherence Inequality]\label{prop:three-point}
+Let $\gamma \succeq 0$ on $L^2(\R^3)$ with $\rho(x) = \gamma(x,x) > 0$ at $x_1, x_2, x_3 \in \R^3$, and define $p_{ij} := P(x_i,x_j)/(\rho(x_i)\rho(x_j)) \in [0,1]$. Then
+\begin{equation}\label{eq:three-point}
+  p_{12} + p_{23} \le 1 + \sqrt{p_{13}}.
+\end{equation}
+Moreover,~\eqref{eq:three-point} is strictly stronger than $P \succeq 0$: the $3 \times 3$ PSD matrix with unit diagonal, $p_{12} = p_{23} = 1/\sqrt{2}$, and $p_{13} = 0$ (eigenvalues $\{0, 1, 2\}$) violates~\eqref{eq:three-point} since $\sqrt{2} > 1$.
+\end{proposition}
+
+\begin{proof}
+Set $c_{ij} := \gamma(x_i,x_j)/\sqrt{\rho(x_i)\rho(x_j)}$, $a = \sqrt{p_{12}}$, $b = \sqrt{p_{23}}$, and $r = \sqrt{p_{13}} \in [0,1]$. For $r < 1$, the Schur complement of $(c_{ij})_{i,j=1}^3 \succeq 0$ at $c_{22}=1$ gives $(ab-r)^2 \le |c_{13}-c_{12}c_{23}|^2 \le (1-a^2)(1-b^2)$. Expanding yields $a^2+b^2-1 \le 2abr - r^2 \le r(a^2+b^2)-r^2$, and dividing by $1-r > 0$ yields $a^2+b^2 \le 1+r$. Equality holds at $c_{12}=c_{23}=\sqrt{3}/2$, $c_{13}=1/2$.
+\end{proof}
+
+\begin{remark}[Diagnostic Summary of Eliminated Scalar and Flow Routes]\label{rem:eliminated}
+Before converging on Schur--PSD operator duality, we proved quantitative obstructions for four alternative routes: (i)~pointwise Fefferman--de la Llave double-projection replacement $\Phi(M) = \lfloor M\rfloor + \{M\}^2$ improves the UEG constant by only $2.66\%$ ($1.61199 \to 1.56905$) because it discards the Widom/Landau--Szeg\H{o} surface-area commutator penalty; (ii)~charge-level screening balls without $P \succeq 0$ lock at $C_{\WS} = 1.208994$; (iii)~Wigner phase-space momentum HLS yields $(\pi/2)^{1/3} \approx 1.162447$, remaining far above both the Dirac Fermi sea ($0.930526$) and $C_{\mathrm{PS}}$; and (iv)~four projection-preserving monotone flows all admit explicit monotonicity counterexamples (drops up to $-0.0894$).
+\end{remark}
+
+% ============================================================================
+\section{Non-Spherical Rank-Two Geometry, Obstructions, and Universal Analytic Bound}
+\label{sec:m3}
+% ============================================================================
+
+Throughout this section we study an arbitrary (not necessarily spherically symmetric) spin-polarized rank-two orthogonal projection $\gamma = |\phi_1\rangle\langle\phi_1| + |\phi_2\rangle\langle\phi_2|$ on $L^2(\R^3)$ with orthonormal complex orbitals $\Phi = (\phi_1, \phi_2)$, density $\rho = |\phi_1|^2 + |\phi_2|^2$ of total mass $\int\rho = 2$, finite Coulomb energy $D(\rho,\rho) < \infty$, and $I := I_{4/3}[\rho] = \int_{\R^3}\rho^{4/3}\dd x < \infty$. We abbreviate $X := -E_x[\gamma]$ and $D(f) := D(f,f)$.
+
+\subsection{Exact \texorpdfstring{$\CP^{N-1}$}{CP(N-1)} and Rank-Two Pauli--Bloch \texorpdfstring{$S^2$}{S2} Identities}
+
+For any rank-$N$ projection $\gamma = \sum_{j=1}^N |\phi_j\rangle\langle\phi_j|$, set $u(x) := \Phi(x)/\sqrt{\rho(x)} \in S^{2N-1}$ and $p(x) := u(x)u(x)^* \in \CP^{N-1}$ on $\{\rho > 0\}$. Because $\tr(p(x)p(y)) = |\gamma(x,y)|^2/(\rho(x)\rho(y))$ and $\|p(x)-p(y)\|_{\HS}^2 = 2 - 2\tr(p(x)p(y))$,
+\begin{equation}\label{eq:cp-identity}
+  X = D(\rho) - \frac{1}{4}\iint_{\R^3\times\R^3}\frac{\rho(x)\rho(y)\,\|p(x) - p(y)\|_{\HS}^2}{|x-y|}\dd x\dd y
+  = \frac{1}{N}D(\rho) + \sum_{a=1}^{N^2-1} D(\rho q_a),
+\end{equation}
+where $p(x) - \frac{1}{N}I_N = \sum_{a=1}^{N^2-1} q_a(x) E_a$ in an orthonormal basis of traceless Hermitian $N\times N$ matrices ($\int \rho q_a = 0$). For $N=2$, writing $p(x) = \frac{1}{2}(I_2 + n(x)\cdot\boldsymbol{\sigma})$ yields the unit Bloch field $n : \{\rho > 0\} \to S^2$ with $|n|=1$, $\int\rho n = 0$, and Theorem~\ref{thm:m3}(a):
+\begin{equation}\label{eq:bloch-identity}
+  X = D(\rho_1) + D(\rho_2) + 2D(\operatorname{Re} w) + 2D(\operatorname{Im} w) = \frac{1}{2}\bigl(D(\rho) + S\bigr),
+  \qquad S := \sum_{j=1}^3 D(\rho n_j),
+\end{equation}
+where $\rho_j := |\phi_j|^2$ and $w := \phi_1\overline{\phi_2}$.
+
+\subsection{Sharp Separated-Droplet Theorem and Exact Attainment}
+
+\begin{proof}[Proof of Theorem~\ref{thm:m3}(b)]
+Let $E_1, E_2 \subset \R^3$ satisfy $\int_{E_i}\rho = 1$, $\operatorname{diam}(E_i) \le d_i$, $\operatorname{dist}(E_1, E_2) \ge g > 0$, $\rho = 0$ outside $E_1\cup E_2$, and $2/g \le 1/d_1 + 1/d_2$. Set $f_i := \1_{E_i}\rho$, $Q(x,y) := f_1(x)f_1(y) + f_2(x)f_2(y)$, $\lambda(x) := \frac{1}{2d_1}\1_{E_1}(x) + \frac{1}{2d_2}\1_{E_2}(x)$, and $T(x,y) := P(x,y) - Q(x,y)$. On $E_i\times E_i$, $T \le 0$ and $\frac{1}{2|x-y|} \ge \frac{1}{2d_i} = \frac{\lambda(x)+\lambda(y)}{2}$; on $(E_1\times E_2)\cup(E_2\times E_1)$, $T \ge 0$ and $\frac{1}{2|x-y|} \le \frac{1}{2g} \le \frac{\lambda(x)+\lambda(y)}{2}$. Integrating over $\R^3\times\R^3$ and using $\int Q(x,y)\dd y = \rho(x)$ yields $X - (D(f_1)+D(f_2)) \le \int\lambda(x)(\int P(x,y)\dd y - \rho(x))\dd x \le 0$. Applying $D(f_i) \le C_1\int f_i^{4/3}$ gives $X \le C_1\int\rho^{4/3}$, attained identically by two disjoint translated unit-mass Lane--Emden droplets at center separation $4R$.
+\end{proof}
+
+\subsection{Birman--Schwinger Spectral Bound, Conformal \texorpdfstring{$S^3$}{S3} Box Bound, and Obstructions}
+
+With the compact Birman--Schwinger operator $(B_\rho h)(x) := \frac{1}{2}\int \rho(x)^{1/3}\rho(y)^{1/3}|x-y|^{-1}h(y)\dd y$, setting $h_j := \rho^{2/3}n_j$ gives $\sum_{j=1}^3 \|h_j\|_2^2 = I$, $\langle h_j, \rho^{1/3}\rangle = 0$, and $D(\rho n_j) = \langle h_j, B_\rho h_j\rangle$, immediately yielding~\eqref{eq:bs-intro} (and Ky~Fan's bound $X \le \lambda_1(K_\rho) + \lambda_2(K_\rho)$ for $K_\rho(x,y) = \sqrt{\rho(x)\rho(y)}/(2|x-y|)$).
+
+Bare spectral bounds overshoot $C_1$ even on separated Lane--Emden droplets ($\lambda_{\max}(B_\sigma) \approx 1.127950 > C_1$, giving $\frac{1}{2}(C_1+\lambda_{\max}(B_\sigma)) \approx 1.10988$), and equipping each droplet with a radial hedgehog gives a simultaneous fixed-axis overshoot $1.230615$ (double-hedgehog obstruction). Restoring the pointwise Bloch box constraint $|n|=1$ dramatically sharpens the bound:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Conformal $S^3$ Aubin--Talenti bubble ($\rho(x) = \pi^{-2}(2/(1+|x|^2))^3$):} Exact eigenvalues of $B_\rho$ on $S^3$ are $\lambda_\ell = \frac{3}{(2\ell+1)(2\ell+3)}\lambda_0$ ($\lambda_0 = 8/(3\pi^{1/3})$). While the bare spectral bound overshoots to $1.194883$, projecting onto constants on $S^3$ while keeping $|n|=1$ yields
+\begin{equation}
+  \frac{X}{I} \le \lambda_0\left[\frac{1}{5} + \frac{2}{5}(a^2+b^2)\right] \approx 1.07369402 < \frac{10737}{10000} < \sqrt{\frac{32}{27}} \le C_1,
+\end{equation}
+where $a = 32\sqrt{2}/(15\pi)$ and $b = (56-32\sqrt{2})/(15\pi)$ (terminal inequalities Lean-4 verified).
+\item \emph{Uniform-ball hedgehog-beats-Ising obstruction ($\rho_0 = 3/(2\pi)$):} Every balanced two-valued Ising field $n = u e_0$ ($u \in \{\pm 1\}$, $\int u = 0$) obeys $S_{\mathrm{Ising}}/I \le \frac{11}{12}\lambda_1$ ($X_{\mathrm{Ising}}/I \le 0.945911$), strictly below the radial hedgehog $n(x) = x/|x|$ ($S_{\mathrm{hedgehog}}/I = \frac{\pi^2}{10}\lambda_1$, $X_{\mathrm{hedgehog}}/I = 0.959579$; driven by $\frac{11}{12} < \frac{\pi^2}{10}$, Lean-4 verified).
+\end{itemize}
+
+Table~\ref{tab:rank2-benchmarks} compiles our rank-two benchmarks alongside bare spectral, Ky~Fan, fixed-axis, and box-constrained bounds.
+
+\begin{table}[tbp]
+\centering
+\caption{Quantitative comparison of numerical rank-two normalized exchange $-E_x/I_{4/3}$ (440-point radial Gauss--Legendre quadrature) against bare $B_\rho$ spectral, Ky~Fan, fixed-axis, and box-constrained / deficit-corrected upper bounds ($C_1 = 1.091817$).}
+\label{tab:rank2-benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Rank-2 benchmark density & Rank-2 $-E_x/I$ & Bare $B_\rho$ & Ky~Fan & Box / sharpened UB \\
+\midrule
+Uniform ball ($M=2$, hedgehog) & $0.959582$ & $0.962117$ & $0.972260$ & $0.945911$ (Ising UB) \\
+Single Lane--Emden ($M=2$) & $1.049876$ & $1.059164$ & $1.129123$ & -- \\
+Gaussian ($M=2$) & $1.053314$ & $1.060920$ & $1.112622$ & -- \\
+Aubin--Talenti ($S^3$ bubble) & $1.024189$ & $1.194883$ & $1.165597$ & \textbf{1.073695} ($S^3$ box, $< C_1$) \\
+Hydrogenic $1s+2s$ & $1.061435$ & $1.122042$ & -- & $1.114329$ (deficit); $1.133178$ (axis) \\
+Separated LE droplets (Thm.~\ref{thm:m3}(b)) & \textbf{1.091817} & $1.10988\phantom{0}$ & $> C_1$ & \textbf{1.091817} (sharp $= C_1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Universal Non-Spherical Rank-Two Bound \texorpdfstring{$\frac{2163}{2000}C_1$}{(2163/2000) C1} and \texorpdfstring{$\CP^{N-1}$}{CP(N-1)} Refinement}
+\label{sec:m3-universal}
+
+Let $\mu := \frac{1}{2}\rho\dd x$, $\nu := I^{-1}\rho^{4/3}\dd x$, $d := D(\rho)/(C_1 I)$, $s := S/(C_1 I)$, $x = (d+s)/2$, $A := \E_\mu[nn^\top]$, $B := \E_\nu[nn^\top]$, $c := \tr(AB) \in [0,1]$, $\tau := \lambda_{\max}(A)$, $x_0 := \frac{2163}{2000}$, $e_* := \frac{163}{2000}$, and $c_0 := \frac{1201}{2000}$. Theorem~\ref{thm:m3}(d) follows from four coupled estimates (Figure~\ref{fig:m3-rank2}):
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=2pt]
+\item \emph{Sign-preserving angular $L$-bound:} Applying $D(|f|)+D(f) \le 2C_1(\frac{1}{2}\int|f|)^{2/3}\int|f|^{4/3}$ to $f_e = \rho(e\cdot n)$ and averaging over $e \in S^2$ via H\"older and the chord bound $k(z) \le \frac{2}{\pi} + (1-\frac{2}{\pi})z^2$ gives
+\begin{equation}\label{eq:step1-upper}
+  \frac{3\,\E_e[D(|f_e|)]}{C_1 I} + s \le 2 L, \qquad L \le \left[\frac{2}{\pi} + \left(1-\frac{2}{\pi}\right)c\right]^{2/3}.
+\end{equation}
+\item \emph{Convexity deficit and 3-subinterval Bernstein quartic:} For $a+b=1$, the exact deficit $1-a^{4/3}-b^{4/3} \ge \kappa\cdot 4ab$ ($\kappa = 1 - 2^{-1/3} > k_0 = \frac{20629}{100000}$, Lean-4 verified) combined with top-axis splitting implies that assuming $x > x_0$ and $c > c_0$ forces $y \in [0, \frac{799}{2000}]$ with $P(y) := 16(e_*+k_0 y)^3(\frac{1}{2}-y) - (1-c_0-y)y^2 < 0$. Partitioning $[0,\frac{799}{2000}]$ into $I_1 = [0,\frac{13}{50}]$, $I_2 = [\frac{13}{50},\frac{27}{100}]$, $I_3 = [\frac{27}{100},\frac{799}{2000}]$ reveals 15 strictly positive rational degree-4 Bernstein coefficients ($\ge 4.3529\times 10^{-5}$, minimum $4.352940592092368352\times 10^{-5} = 136{,}029{,}393{,}502{,}886{,}511/(3125\times 10^{18})$, Lean-4 verified), certifying $P(y) \ge 4.3529\times 10^{-5} > 0$ on $[0, \frac{799}{2000}]$ and hence contradicting $P(y) < 0$; this forces $c \le c_0 = \frac{1201}{2000}$.
+\item \emph{Fefferman--de la Llave cross-ball variance:} Applying spherical-harmonic Bessel's inequality on each ball in~\cite{FeffermanDeLaLlave1986} yields $3\,\E_e[D(\rho|e\cdot n|)] \ge D(\rho)\bigl[\frac{3}{4} + \frac{135}{256}\pospart{S/D(\rho)-\frac{1}{3}}^2\bigr]$, coupling $(d,s)$ via $s + d[\frac{3}{4} + \frac{135}{256}\pospart{s/d-\frac{1}{3}}^2] \le 2L$.
+\item \emph{Haar orbital average and exact cube closure:} Averaging axis splittings over $S^2$ gives $s \ge 3(x - \frac{6}{7})$. Assuming $x > x_0$ produces an explicit rational lower bound $2a_0$ on the left-hand side of~\eqref{eq:step1-upper} while $c \le c_0$ gives $L \le b_0^{2/3}$, contradicting $a_0^3 - b_0^2 \approx 1.325\times 10^{-4} > 0$ (Lean-4 verified in \leanid{m3\us universal\us cube\us closure}).
+\end{enumerate}
+
+Lifting this argument through the general $\CP^{N-1}$ kernel identity~\eqref{eq:cp-identity} with a degree-7, 64-subinterval rational Bernstein check tightened the universal rank-two constant from $\frac{2163}{2000}C_1 \approx 1.180800$ to $\frac{5397}{5000}C_1 \approx 1.17850747$, while demonstrating that the naive dimension-dependent angular factor grows with $N$ for $N \ge 3$ ($N=3$: $1.3830$; $N=8$: $2.1526$; $N=64$: $8.1931$).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_m3_rank2_bloch_geometry.pdf}
+\caption{Non-spherical rank-two Bloch geometry and the Lean-4-certified Bernstein quartic. (a)~Comparison of exact rank-two exchange values against bare $B_\rho$ spectral bounds, fixed-axis bounds, the $S^3$ box-constrained Aubin--Talenti bound ($\le 1.073695 < C_1$), the uniform-ball balanced-Ising vs.\ hedgehog separation ($0.945911 < 0.959579 < 0.962115$), sharp separated Lane--Emden attainment ($= C_1$), and the universal analytic bound $\frac{2163}{2000}C_1 \approx 1.1808$. (b)~The rational quartic $P(y)$ on $[0, 799/2000]$ certifying $c \le 1201/2000$ together with its three degree-4 Bernstein control polygons. Inset: critical valley zoom confirming a strict positive floor $> 4.35\times 10^{-5}$ ($\min P \approx 4.51\times 10^{-5}$).}
+\label{fig:m3-rank2}
+\end{figure}
+
+% ============================================================================
+\section{Lean~4.34.1 Formalization, Cover Scaling, and Quantum-Chemistry Scan}
+\label{sec:lean}
+% ============================================================================
+
+\subsection{The 34-Module, 402-Theorem Lean~4.34.1 Suite and Verification Trust Boundaries}
+
+Our Lean~4.34.1/Mathlib formalization (namespace \leanid{PerdewSunSchurPSD}) comprises \textbf{34 compiled and audited modules with 402/402 public theorems}. Every module is checked by our hardened verification harness (\texttt{verify\us all.sh}, checking disk registration, \texttt{.olean} topological timestamps, guillemet-aware forbidden-construct scanning, and transitive axiom auditing recorded in \texttt{FullAxiomAudit.log}). All 402/402 declarations compile with zero \texttt{sorry}, zero custom \texttt{axiom}, and zero \texttt{native\us decide}, with transitive axioms strictly confined to \texttt{[propext, Classical.choice, Quot.sound]} (and zero axioms \texttt{[]} on pure computational \texttt{decide +kernel} data certificates). Table~\ref{tab:lean-mapping} summarizes the complete 34-module architecture across four thematic families.
+
+\begin{table}[tbp]
+\centering
+\caption{Complete 34-module, 402-theorem Lean~4.34.1 formalization suite (\texttt{FullAxiomAudit.log}, 402/402 PASS; zero \texttt{sorry}, zero \texttt{native\us decide}, transitive axioms strictly \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean-mapping}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}r>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\toprule
+Module family (count) & Thms & Modules and verified scope \\
+\midrule
+\textbf{Core Duality \& Uniform / Low-Contrast} (7) & \textbf{68} &
+\leanid{SchurPSDDuality} (27), \leanid{M2RationalCertificate} (1), \leanid{M2UniformCertified} (28): finite-rank Schur--PSD duality, Bochner $\mathrm{sinc}$ identity, end-to-end $C_{\mathrm{unif}}^{*} \le 1.038715$ ($F_x < 1.1163$).
+\leanid{M2ContrastData} (2, 0 axioms), \leanid{M2ContrastRadial} (5), \leanid{SchurPSDL2Cost} (3), \leanid{M2LowContrast} (2): 19-atom 75-cell low-contrast bound $M^2 Q_\rho \le 1.1678097 I^3 \implies -E_x < C_{\mathrm{PS}} I$. \\
+\midrule
+\textbf{All-Density Mellin Master, Contact Bridge \& Pure-Lean Bounds} (16) & \textbf{201} &
+\leanid{M1AllDensityMaster} (20), \leanid{M1CertData} (29, 0 ax.), \leanid{M1AllDensityCertified} (10): Gaussian--Mellin master theorems ($\R$/\texttt{ENNReal}) and $C \le 1.188$.
+\leanid{M1MellinAPI} (9), \leanid{M1ContactBridge} (12): real-coefficient \texttt{Fin 3} Hermite (pair order $\le 4$)/Yukawa/Bochner positivity, $S_n$ AM--GM contact bridge, \leanid{CountableFiniteTraceRDM} (\texttt{Summable occ}) Fatou extension.
+\leanid{M1MellinCertData\{Core,\allowbreak Exp,\allowbreak Trig,\allowbreak Radial,\allowbreak API,\allowbreak Low\}} (39+10+6+9+11+0), \leanid{M1MellinInterval} (8), \leanid{M1MellinShardActive} (2): directed-rounding interval soundness engine.
+\leanid{M1MellinCertDataGaussian} (28, 0 ax.), \leanid{M1MellinCertDataGaussianReal} (6), \leanid{M1MellinCertified} (2): \textbf{unconditional pure-Lean all-density record $C \le 1.141033081649$} (finite-rank \& countable finite-trace). \\
+\midrule
+\textbf{Rank-Two Geometry \& Method Obstructions} (8) & \textbf{106} &
+\leanid{M3NonSphericalN2} (27): $\CP^{N-1}$/Bloch identities, separated-droplet reduction, convexity deficit, Bernstein quartic, cube closure (plus hypothesis-parameterized $C_1$, $S^3$, and $\frac{2163}{2000}C_1$ closures).
+\leanid{StructuralObstructions} (45): 6 structural/obstruction theorem groups.
+\leanid{TwoCellCompression} (1), \leanid{TwoDropletMoments} (16), \leanid{TwoDropletObstruction} (2): fixed-$\mu$ asymmetric two-droplet obstruction ($> 1.093136$).
+\leanid{ConstantContact\{Projection,\allowbreak Bubble,\allowbreak Sharp\}} (4+8+3): constant-contact operator-spectral obstruction ($4096/2187 > 1.174^3$ and sharp \texttt{sSup} modulo \leanid{SharpCoulombHLS}). \\
+\midrule
+\textbf{Core-Tangent Counter-Obstruction \& Localized Angular Dual} (3) & \textbf{27} &
+\leanid{CoreTangent} (7): free core-tangent price lemma.
+\leanid{TwoDropletUpper} (10): strict sub-$C_{\mathrm{PS}}$ bound $-E_x < 1.092011 I < C_{\mathrm{PS}} I$ on the asymmetric cloud (finite-rank \& countable finite-trace).
+\leanid{LocalizedAngularDual} (10): arbitrary-degree Legendre Gram identity $P_n(\langle\hat x,\hat y\rangle)$ ($2\ell+1$ features per order) and localized angular Schur--PSD dual. \\
+\midrule
+\textbf{Total (34 modules)} & \textbf{402} & \textbf{402/402 PASS in \texttt{FullAxiomAudit.log}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit trust-boundary separation.}
+We distinguish sharply between four verification tiers:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=2pt]
+\item \emph{Lean~4.34.1 unconditional kernel-checked theorems:} All 68 finite-rank uniform/bounded-density and low-contrast theorems (Theorem~\ref{thm:m2}; general trace-class extension is a paper-level corollary), the 201 all-density master, real-coefficient \texttt{Fin 3} contact-bridge, \leanid{CountableFiniteTraceRDM} (\texttt{Summable occ}) Fatou, and pure-Lean $C \le 1.141033081649$ theorems (Theorem~\ref{thm:m1}(a); passing from abstract locally trace-class contractions to finite-trace countable models is a paper-level step), the 27 core-tangent, two-droplet $< 1.092011 < C_{\mathrm{PS}}$, and arbitrary-degree localized angular theorems, plus the unconditional core of \leanid{M3NonSphericalN2}, \leanid{StructuralObstructions}, and the continuous obstruction modules.
+\item \emph{Lean~4.34.1 kernel-checked modulo explicit analytic hypotheses:} Separated-droplet $C_1$ bound/attainment, Birman--Schwinger spectral bound, terminal $S^3$/ball arithmetic comparisons, $\frac{2163}{2000}C_1$ closure in \leanid{M3NonSphericalN2}, and the sharp \texttt{sSup} equality in \leanid{ConstantContactSharp} (modulo \leanid{SharpCoulombHLS}).
+\item \emph{C++17 directed-rounding + 160/192/256-bit \texttt{Arb} computer-assisted proofs (outside Lean~4):} Theorem~\ref{thm:m1}(b) certifying all-density $C \le 1.092291077234 < C_{0.867} < C_{\mathrm{PS}}$ ($F_x \le 1.173843 < 1.174$) and the five concentric-shell profiles certified $< C_{\mathrm{PS}}$ in 160-bit tensor / 256-bit main \texttt{Arb} (repository artifact paths in Appendix~\ref{app:m1-spec}). The additive 14-module bridge of Section~\ref{sec:lean-bridge} kernel-checks, inside Lean~4.34.1, the continuous-analysis soundness reduction for a \emph{generic} \leanid{ComplexCertSpec} together with six unconditional witness theorems that inhabit its interfaces; it does \emph{not} prove the analytic chain for the actual 66-block certificate, so \emph{replaying that certificate itself} in the kernel is a well-defined future formalization task (not yet executed in Lean). Two obstacles separate the bridge from such a replay---an analytic-interface incompatibility and the arithmetic scale of the rational certificate---both quantified in Sections~\ref{sec:lean-bridge} and~\ref{sec:lean-gate}.
+\item \emph{Empirical quantum-chemistry evidence:} The calibrated 258-state 3D PySCF~2.15.1 scan (Section~\ref{sec:pyscf-scan}).
+\end{enumerate}
+
+\subsection{The \texorpdfstring{\leanid{PerdewSunSchurPSD6}}{PerdewSunSchurPSD6} Continuous-Analysis Bridge}
+\label{sec:lean-bridge}
+
+The 34-module suite above is frozen: it remains at exactly 402 public theorems and at the pure-Lean all-density record $C \le 1.141033081649$ of Theorem~\ref{thm:m1}(a), and none of its modules is modified by the development we now describe. In parallel we constructed an \emph{additive} 14-module namespace (\leanid{PerdewSunSchurPSD6}) with \BridgeThmCount{} public theorems in \BridgeLineCount{} source lines, every module staying below $4\,\mathrm{GiB}$ peak \texttt{RssAnon} and the global peak at \BridgePeakRss\,MiB. Its purpose is not to improve a constant but to kernel-check the \emph{continuous-analysis soundness chain} on which the degree-12 certificate of Theorem~\ref{thm:m1}(b) rests. All 14 modules compile with zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{ofReduceBool}, and zero \texttt{Lean.trustCompiler}, with transitive axioms confined to \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-bridge} records the exact topological build order and the scope of each module. The bridge's finite-coefficient interfaces are generic over an abstract certificate specification; their instantiation at the actual 66-block certificate is \emph{not} claimed here and is analysed in the third paragraph below.
+
+\begin{table}[tbp]
+\centering
+\caption{The additive 14-module \leanid{PerdewSunSchurPSD6} continuous-analysis bridge, listed in topological build order (\BridgeThmCount{} public theorems in \BridgeLineCount{} source lines; peak \texttt{RssAnon} \BridgePeakRss\,MiB; zero \texttt{sorry}, zero \texttt{native\_decide}, axioms \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean-bridge}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
+\toprule
+Module & Verified scope \\
+\midrule
+\leanid{S6Phase} & Mellin dilation phase $D(a) = a^{i\omega}$, real/imaginary splitting, and unimodularity lemmas for the relative dilation $\theta^{i\omega}$. \\
+\leanid{S6Laguerre} & Closed-form Laguerre--Hankel pair factor $(s/\pi)^{3/2}(s/p)^k(s/(q\theta^2))^l (k+l)!\,L^{(1/2)}_{k+l}(su^2)e^{-su^2}$ and pair-degree-$12$ algebra. \\
+\leanid{S6GaussianMoment} & All-order \emph{spatial Fourier} Gaussian moments: integrability of $\lVert k\rVert^{2m}e^{-b\lVert k\rVert^{2}}$ on frequency space and the radial moment polynomial $b^{-d}d!\,L^{(1/2)}_d(r^2/(4b))e^{-r^2/(4b)}$. \\
+\leanid{S6HankelPair} & Spherical Bessel/Hankel pairings and the $(2\pi)^{-3}$ inverse-Fourier normalization of the slice kernel. \\
+\leanid{S6ComplexGram} & Complex Hermitian Gram positivity $H_b = V_b^*V_b$, sesquilinear reciprocity $\operatorname{Re}[D(a)^* H_b D(b)]$, and spectral quadratic-form nonnegativity. \\
+\leanid{S6SlowRay} & Isolated rank-one negative slowest-ray contact at rate $y_1 = 1/256$: off-diagonal coefficient $-2^{-18}$ against diagonal cost $2^{-30}$. \\
+\leanid{S6ComplexSchur} & Schur-product positivity of the exchange-hole kernel for complex Hermitian coefficient blocks. \\
+\leanid{S6TruncationSet} & Spatial-scale truncations $S_n = \{|x| \le n,\; n^{-1} \le \rho^{1/3} \le n\}$ and their monotone exhaustion of $\{\rho > 0\}$. \\
+\leanid{S6YukawaUniform} & Yukawa resolvent features $y^2/(y^2+|k|^2/a^2)$, uniform bounds on $S_n \times S_n$ independent of the heat parameter, the three-dimensional Bochner mixing identity that realises the \emph{frequency} Gaussian mixture $\omega \sim \mathcal{N}(0,2\beta)$ through the envelope $e^{-\beta\log^2(b/a)}$, and the dominated-convergence reductions of Appendix~\ref{app:analytic-proofs}. \\
+\leanid{S6TailSlab} & Per-band cutoff-doubling tail slabs for $u \ge 768$, including the sign-definite unscaled direct-contact tail. \\
+\leanid{S6SmallScale} & One-sided small-scale strip $\theta \in (0, 2^{-21}]$ with an explicit $h$ floor. \\
+\leanid{S6ChebyshevLobatto} & Physical-panel degree-16 Chebyshev--Lobatto DCT-I: iterated Rolle's theorem, the exact monic Lobatto nodal polynomial $4((b-a)/4)^{17}$, complex Cauchy $17$th-derivative transfer, and affine-hat invariance. \\
+\leanid{S6CompactInterior} & Compact-cover interior propagation for an arbitrary \leanid{ComplexCertSpec}: complex-disc holomorphic envelope, Lebesgue norm, and correlated node-uncertainty bounds. \\
+\leanid{S6Assembly} & Finite-coefficient tail and small-scale bounds, and assembly of the six unconditional global exchange witnesses. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beyond bookkeeping, \leanid{S6Assembly} assembles six \emph{unconditional} global exchange theorems: two \emph{zero-block} witnesses \leanid{micro\_zero\_cert\_*} at cost $1+\pi$ (built on the identically vanishing certificate \leanid{zeroComplexSpec}, all of whose block weights and hence whose strip budget vanish), two slowest-ray witnesses \leanid{slowRay\_cert\_*} at cost $2 + 2^{-30} + (63/250)\pi$, and two Chebyshev--Lobatto witnesses \leanid{dct\_witness\_*} at cost $1+8\pi$ on an explicit two-band variable-cutoff $[1,2]$ certificate with slab constant $U_{\mathrm{slab}} = 2 > 1$. These witnesses are deliberately simple instances whose role is to certify end-to-end inside the kernel that the bridge interfaces are inhabited by an actual continuum argument; they are not competitive bounds.
+
+Three limitations are disclosed explicitly.
+
+First, the block-bound function \leanid{cBlockAbsWeight} uses the row-wise modulus sum $\sum_l \lVert v_{l,i}\rVert\,\lVert v_{l,j}\rVert$, which by the triangle inequality dominates the Gram modulus $\lvert H_{ij}\rvert = \lvert\sum_l \overline{v_{l,i}}v_{l,j}\rvert$ entry by entry, so every bound built from it is a valid analytic upper bound over the true Gram moduli. The C++ verifier instead weights each entry by its \texttt{cos}-mode aggregate $\lvert\Re H_{ij}\rvert + \lvert\Im H_{ij}\rvert$, which is a second, different upper bound on $\lvert H_{ij}\rvert$. Both dominate $\lvert H_{ij}\rvert$, but in general neither dominates the other, and the two already differ on rank-one blocks. Concretely, on the rank-one \texttt{E/cos0.625} block of the actual certificate (\texttt{blocks[11]}, entry $(0,1)$) the row-wise modulus sum is $\sum_l \lvert v_{li}\rvert\lvert v_{lj}\rvert \approx 0.133976341421$, whereas the C++ \texttt{cos}-mode weight is $\lvert\Re H_{ij}\rvert + \lvert\Im H_{ij}\rvert \approx 0.180267391208$; the two coincide only when $H_{ij}$ is real or purely imaginary.
+
+Second, the generic finite-coefficient interfaces of the bridge---\leanid{smallScaleSpecBound} together with \leanid{smallScaleKernelOK\us of\us specBound}, and the direct-tail sign condition \leanid{DirectTailSignOK} through \leanid{s6DirectHermCharge} and \leanid{directTailCharge}---are stated for an arbitrary \leanid{ComplexCertSpec} and are \emph{not} instantiable at the actual 66-block certificate in their present form. Evaluating \leanid{smallScaleSpecBound} at $U = 768$ already exceeds $10^{3}$ on that certificate from a single entry of \texttt{blocks[12]} alone (row $0$, columns $0$ and $78$, i.e.\ the contact column paired with the width $p_{12} = 800$, whose half-integer factor $U(p/\pi)^{3/2} \approx 3.1\times 10^{6}$ is enough to contribute $\approx 3.3\times 10^{4}$), whereas \leanid{SmallScaleOK} at $t_0 = 2^{-21}$ with the profile floor $h_{\min} = 2^{-48}$ requires only $M \le (2^{-48} - 2^{-63})/2^{-41} \approx 7.8\times 10^{-3}$: the interface and the data are separated by seven orders of magnitude. Moreover \leanid{s6DirectHermCharge} retains only the endpoint value of the Hermite contact column and drops the Gaussian decay $e^{-su^2}$ that the C++ verifier keeps, so it cannot discharge \leanid{DirectTailSignOK} for the actual certificate. Note also that the illustrative rational data \leanid{stage6SmallScale} carries $\alpha = 1.09229$ and $h_{\min} = 2^{-35}$, whereas the actual certificate carries $\alpha \approx 0.727833$ and $h_{\min} = 2^{-48}$.
+
+Third, the bridge formalizes the continuous-analysis soundness reduction, whereas the 66-block rational certificate that yields $C \le 1.092291077234$ is replayed by the audited C++17/\texttt{Arb} pipeline of Section~\ref{sec:m1}; no theorem in this paper asserts the numerical constant $1.092291077234$ inside the Lean~4 kernel.
+
+\subsection{Pure-Lean High-Degree Cover Scaling Study}
+\label{sec:lean-scaling}
+
+To evaluate whether pure-kernel Lean~4.34.1 all-density certification could be pushed directly below $C < 1.100$ within a 45-minute ($2{,}700\,\mathrm{s}$) single-node compilation budget, we conducted a controlled scaling study using high-degree ($d \in \{4,6,8,10\}$) bivariate Taylor--Bernstein covers on a compact 4-width, rank-7 (and pruned rank-6) Hermite--Mellin witness ($C < 10999/10000 < 1.100$).
+
+We generated \textbf{20 real offline covers} (12 rank-7 covers across targets $1.0999, 1.105, 1.115$ and 8 rank-6 covers across $1.105, 1.115$) using 192-bit \texttt{Arb} remainder enclosures and exact integer power-to-Bernstein conversion; all \textbf{$116{,}080$ Bernstein leaves} passed independent 80-bit fixed-point center replay with zero failures. Compared against the $17{,}047$ panels required at degree~2 for the target $1.09985$, raising the Taylor degree dramatically compresses total panel counts at the target $1.0999$ down to $5{,}524$ ($d=4$), $2{,}967$ ($d=6$, of which $2{,}567$ Taylor), $2{,}148$ ($d=8$), and $1{,}805$ ($d=10$). We further compiled and audited \textbf{43 pure-kernel prototype modules} (\texttt{proto/M1Int*.lean}, 775 public theorems including 560 zero-axiom Mathlib-free \texttt{Init} data-shard theorems, peak \texttt{Init} RSS $1.11\,\mathrm{GiB} < 2\,\mathrm{GiB}$, peak Mathlib RSS $7.26\,\mathrm{GiB} < 7.8\,\mathrm{GiB}$), proving unconditional outer-region bounds and conditional master theorems \leanid{finite\us of\us interior} and \leanid{countable\us of\us interior}.
+
+Despite this panel compression, measured kernel compilation times show a sharp trade-off (Figure~\ref{fig:lean-scaling-pyscf}(a)): per-panel 24-group center-jet kernel checking grows steeply at $d=8$ and $d=10$, placing the optimal degree at $d=6$ ($14.31\,\mathrm{s}$ per fastest sampled center). Even under an optimistic 8-slot parallel ceiling---counting center checks alone, before remainder bounds, direct panels, or global tiling---projected compilation times reach $76.56\,\mathrm{min}$ ($1.0999$), $69.40\,\mathrm{min}$ ($1.105$), and $62.96\,\mathrm{min}$ ($1.115$), all exceeding the $45\,\mathrm{min}$ single-node cap. We therefore retained $C \le 1.141033081649$ as our registered pure-Lean all-density record and kept all 43 prototype modules outside the registered 34-module namespace.
+
+\subsection{Kernel-Replay Feasibility Gate for \texorpdfstring{$C < 1.100$}{C<1.100}}
+\label{sec:lean-gate}
+
+With the analytic bridge in place, two \emph{distinct} obstacles remain before a pure-Lean replay of the degree-12 certificate. (a)~\emph{Analytic-interface incompatibility:} as recorded in the second limitation of Section~\ref{sec:lean-bridge}, the generic finite-coefficient interfaces are not instantiable at the actual data in their present form, since a single entry of \texttt{blocks[12]} already contributes $33{,}037.68$ to \leanid{smallScaleSpecBound} at $U = 768$ against the budget $0.007812$ required by $t_0 = 2^{-21}$ and $h_{\min} = 2^{-48}$, and \leanid{s6DirectHermCharge} retains only the endpoint value of the Hermite contact column and thereby drops the Gaussian decay $e^{-su^2}$ needed for \leanid{DirectTailSignOK}; closing this gap requires restoring a $U$-decaying direct-contact upper bound together with radially partitioned small-scale budgets. (b)~\emph{Arithmetic scale:} the rational blocks, their factor data, and the $1{,}997$-knot majorant must be serialized into kernel-checkable polynomial and interval certificates. We measured whether such a replay can reach $C < 1.100$ within an eight-slot, $9{,}000\,\mathrm{s}$ wall-time cap, testing four candidate tiers: $10999/10000$ at degree $d = 6$ and at $d = 8$, $110495/100000$, and $11149/10000$. Every per-tile measurement and projection below refers to the \emph{real} single-block (width-4, rank-7, Yukawa-free) Taylor--Bernstein probe compiled through \texttt{runner.py} and \texttt{M1IntWitness.lean}; the accompanying single-panel \emph{complex} probe zeroes its imaginary parts and discards phase through shared absolute row bounds, so the resulting wall-time factor is a statement about arithmetic volume and is not asserted as a direct replay cost of the actual 66-block complex certificate.
+
+Every tier fails the gate on two independent grounds. (i)~\emph{Wall time:} extrapolating the fastest completely compiled tile within each tier at ideal eight-way parallelism, with every other cost (remainder bounds, direct panels, global tiling, audit) set to zero, already yields the optimistic bounds of Table~\ref{tab:lean-gate}; the corresponding full projections are $77{,}291$, $67{,}513$, $124{,}196$, and $56{,}809\,\mathrm{s}$, all far above $9{,}000\,\mathrm{s}$. (ii)~\emph{Soundness:} the real-to-integer reduction is incomplete in all four tiers---Gram parameters to universal derivative tables and factorials, enclosures of every real mixed derivative from the packed integer evaluator, packed-control-to-polynomial carry invariants, and direct leaf soundness with a complete interior tiling are all outstanding---so a compiled tile would establish an arithmetic inequality, not an all-density theorem. We therefore placed \emph{zero} partial modules in the certified namespace and retained $C \le 1.141033081649$ as the unconditional pure-Lean all-density record.
+
+\begin{table}[tbp]
+\centering
+\caption{Kernel-replay feasibility gate at an eight-slot, $9{,}000\,\mathrm{s}$ wall-time cap. The optimistic bound counts only the fastest completely compiled tile per tier at ideal eight-way parallelism, with all other costs set to zero; the projection is the corresponding full eight-slot wall time. All four tiers also fail the independent real-to-integer soundness precondition.}
+\label{tab:lean-gate}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Candidate tier & Degree $d$ & Optimistic fastest-tile bound (s) & Full 8-slot projection (s) & Verdict \\
+\midrule
+$10999/10000$ & 6 & $13{,}998$ & $77{,}291$ & Fail (wall + soundness) \\
+$10999/10000$ & 8 & $26{,}522$ & $67{,}513$ & Fail (wall + soundness) \\
+$110495/100000$ & 6 & $12{,}689$ & $124{,}196$ & Fail (wall + soundness) \\
+$11149/10000$ & 6 & $11{,}512$ & $56{,}809$ & Fail (wall + soundness) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To characterize the cost of a single tile directly rather than by extrapolation, we compiled and audited one standalone tier panel (\texttt{tier\_1095}: $7$ blocks, $62$ rows, a high-$u$ panel at sorted reference index $1{,}991$ of $2{,}064$): $69.74\,\mathrm{s}$ wall time, a $3.73\,\mathrm{MB}$ \texttt{.olean}, and $123.6\,\mathrm{MB}$ peak \texttt{RssAnon}, with both emitted public theorems axiom-free. This is an \emph{arithmetic} benchmark only: its witness generator collapses all imaginary entries to zero and discards phase signs through shared absolute row bounds, so it does not even model cancellation-dominated panels, let alone establish an all-density theorem. Replicating the measured cost blindly across all $2{,}064$ reference panels would give $143{,}936\,\mathrm{s}$ serially and $17{,}992\,\mathrm{s}$ at ideal eight-way parallelism, with $7.71\,\mathrm{GB}$ of \texttt{.olean} data. This replication and the four-tier projection are two \emph{different} probe designs---one measured high-$u$ panel replicated blindly across all $2{,}064$ reference panels, versus per-tier extrapolation from the fastest completely compiled tile---and are therefore not directly comparable on the same basis; each independently exceeds the $9{,}000\,\mathrm{s}$ cap.
+
+\subsection{Calibrated 3D Quantum-Chemistry Scan}
+\label{sec:pyscf-scan}
+
+Complementing our theoretical proofs, we carried out an independent empirical screen of real 3D quantum-chemistry single-spin 1-RDMs in PySCF~2.15.1, verifying \textbf{258 distinct physical states} (after canonical deduplication of 23 repeats and 2 empty $\beta$-channel skips; zero occupation-bound violations) across five physical axes:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Axis~1 (basis-set convergence, 16 states):} H, He, $\mathrm{H}_2$ through \texttt{aug-cc-pV5Z} and Li through \texttt{cc-pV5Z} (max $1.085131$ at H/\texttt{cc-pVDZ}; H converges smoothly to $1.084881$ at \texttt{aug-cc-pV5Z}, matching the exact $1s$ Slater constant $(20/27)\pi^{1/3} = 1.084883$ to $2.26\times 10^{-6}$).
+\item \emph{Axis~2 (first- through third-row atoms, ions, spins, $\alpha/\beta$ channels, 86 states):} max $1.084699$ (H/\texttt{aug-cc-pVDZ}).
+\item \emph{Axis~3 (bond-dissociation curves of $\mathrm{H}_2, \mathrm{H}_2^+, \mathrm{N}_2, \mathrm{F}_2, \mathrm{LiH}, \mathrm{C}_2, \mathrm{Be}_2$, 74 states):} yields the global scan maximum $1.088397958$ on compressed $\mathrm{H}_2$ ($R = 0.5\,\text{\AA}$, strictly $3.419\times 10^{-3}$ below $C_1$ and $4.039\times 10^{-3}$ below $C_{\mathrm{PS}}$), decreasing monotonically upon stretching ($0.817926$ at $R = 5.0\,\text{\AA}$).
+\item \emph{Axis~4 (fractional-occupation natural orbitals from CASSCF/MP2/FCI, 31 states):} max $1.071985$ (LiH MP2, $R = 2.2\,\text{\AA}$).
+\item \emph{Axis~5 (genuinely complex broken-TRS states, 51 states):} deterministic $p_\pm$/$d_\pm$ conjugate pairs, finite-field complex MOs, and equilateral $\mathrm{H}_3/\mathrm{H}_4/\mathrm{H}_6$ Peierls-phase rings (max $1.053349$ on B~$p_\pm$). All 51/51 states carry saved 3-point spatial witnesses whose gauge-invariant ring functional $\mathcal{R}(x,y,z) = |\operatorname{Im}(\gamma_{xy}\gamma_{yz}\gamma_{zx})|/|\gamma_{xy}\gamma_{yz}\gamma_{zx}|$ (up to $0.9999999994$) is re-evaluated in 60-digit \texttt{Decimal} (max relative deviation $2.22\times 10^{-16}$).
+\end{itemize}
+Every one of the 258 states is independently re-verified by two genuinely distinct exchange contraction routes (AO \texttt{get\_jk} symmetric+antisymmetric vs.\ chunked MO-basis contraction; $\max \Delta X_{\mathrm{rel}} = 1.65\times 10^{-15}$) and two independent DFT quadrature grids (\texttt{treutler\_L5} vs.\ \texttt{mura\_knowles\_L7}; $\max \Delta I_{\mathrm{grid}} = 3.06\times 10^{-7}$), with 18/18 fail-closed adversarial selftests passing and zero counterexamples observed, consistent with Theorem~\ref{thm:m1}(b) (Figure~\ref{fig:lean-scaling-pyscf}(b)).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_lean_scaling_pyscf_and_convergence.pdf}
+\caption{Pure-Lean cover scaling, calibrated 3D quantum-chemistry scan, and dual-cost continuation. (a)~Optimistic 8-slot Lean~4.34.1 \texttt{decide +kernel} center-check wall time versus Bernstein--Taylor degree $d \in \{4,6,8,10\}$ across rank-7 targets $1.0999$, $1.105$, and $1.115$ (annotated with real total panel counts at $1.0999$). Compared with $17{,}047$ panels at degree~2 for the target $1.09985$, higher degree compresses the target $1.0999$ from $5{,}524$ ($d=4$) to $1{,}805$ ($d=10$), yet per-center kernel cost peaks at $d=8$, placing the optimal degree at $d=6$ ($63.0\,\mathrm{min} > 45\,\mathrm{min}$ single-node budget). (b)~Distribution of all 258 distinct verified single-spin 1-RDMs across five physical axes in PySCF~2.15.1 (dual exchange routes $\le 1.65\times 10^{-15}$, dual DFT grids $\le 3.07\times 10^{-7}$, 51/51 complex broken-TRS states verified in 60-digit \texttt{Decimal}; full plotted range $[0.66, 1.115]$ including all five stretched A4 states down to $0.6836$); every state lies strictly below $C_1$ and our certified bound $C_{\mathrm{cert}} < C_{0.867}$, with global maximum $1.088398$ on compressed $\mathrm{H}_2$ ($R=0.5\,\text{\AA}$). (c)~Continuation record of the blended-pricing search that produced the final certificate of Theorem~\ref{thm:m1}(b): training dual cost versus pricing step from the warm-start seed (step~$365$, $C = 1.09227978$) to the best training step (step~$418$, $C = 1.09225278$), together with the certified ceiling $C_{\mathrm{cert}} \le 1.092291078$ obtained after rational lifting and refinement. These iterates are diagnostic only; the certified bound rests solely on the exact rational certificate and its two-sided cubic tests.}
+\label{fig:lean-scaling-pyscf}
+\end{figure}
+
+% ============================================================================
+\section{Discussion and Open Directions}
+\label{sec:discussion}
+% ============================================================================
+
+By introducing operator-positive Schur--PSD duality and lifting it through complex-contact Hermitian Laguerre--Mellin ($E_6$, pair degree~12) and Yukawa kernels, this work establishes a rigorous computer-assisted proof of both global single-spin exchange bounds $F_x \le 1.173843 < 1.174$ and $C \le 1.092291077234 < C_{0.867} = 0.867\cdot 2^{1/3} < C_{\mathrm{PS}} = 1.174\,C_{\Dirac}$, certifies all five concentric-shell profiles strictly below $C_{\mathrm{PS}}$ via localized angular duality, and delivers a 34-module, 402-theorem Lean~4.34.1 formalization covering finite-rank uniform/low-contrast bounds, an unconditional pure-Lean all-density bound ($C \le 1.141033081649$), continuous method obstructions, and non-spherical rank-two geometry, together with an additive 14-module continuous-analysis bridge (\BridgeThmCount{} theorems) for the degree-12 certificate. Three natural mathematical frontiers remain:
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em,itemsep=4pt]
+\item \emph{Closing the final $4.74\times 10^{-4}$ gap down to $C_1$ (Conjecture~\ref{conj:schur-psd}).}
+Our primal-dual bracket $[1.091817185786,\allowbreak\, 1.092291077234]$ now lies strictly below both decimal thresholds: $C_{\mathrm{cert}} \le 1.092291077234$ is certified $6.047\times 10^{-5}$ below $C_{0.867} = 0.867\cdot 2^{1/3} \approx 1.09235155$ and $1.461\times 10^{-4}$ below $C_{\mathrm{PS}}$, while remaining $4.739\times 10^{-4}$ above $C_1$. Determining whether higher-degree / finer-contact M1 duals converge all the way to $C_1$, or whether non-local density multipliers (generalizing our localized angular dual) or beyond-Schur coherence constraints (Proposition~\ref{prop:three-point}) are needed, is the central open question (while pointwise local inequalities such as SCAN $F_x(\mathbf{r}) \le 1.174$ remain a separate local problem).
+
+\item \emph{Full Lean~4 kernel replay of the sub-$C_{0.867}$ certificate.}
+Our pure-Lean cover scaling study and the four-tier feasibility gate of Section~\ref{sec:lean-gate} show that, while the analytic operator-positivity, contact-term, countable-trace Fatou, and continuous-analysis bridge infrastructure is already kernel-checked in Lean~4.34.1, brute-force \texttt{decide +kernel} reduction of the certificate currently exceeds an eight-slot $9{,}000\,\mathrm{s}$ wall cap by a factor $6$--$14$ (measured on the real single-block Taylor--Bernstein probe and hence a statement about arithmetic volume, not a direct replay cost of the 66-block complex certificate) and additionally lacks a complete real-to-integer soundness reduction. Bringing the 66-block degree-12 certificate of Theorem~\ref{thm:m1}(b) inside Lean~4 will therefore require both compressed low-rank certificates (or faster verified reflection primitives, e.g.\ certified binary64/dyadic interval tactics or verified external-proof checkers) \emph{and} a refinement of the finite-coefficient analytic interfaces disclosed in Section~\ref{sec:lean-bridge}, notably a $U$-decaying direct-contact upper bound and radially partitioned small-scale budgets.
+
+\item \emph{Sharp non-spherical rank-two attainment ($C = C_1$) and correlated extensions.}
+Extending the separated-droplet and conformal $S^3$ box-constrained methods of Section~\ref{sec:m3} to prove $X \le C_1 I$ analytically for arbitrary overlapping non-spherical rank-two states---and exploring whether Schur--PSD or localized angular witnesses can likewise tighten correlated indirect-energy Lieb--Oxford bounds---offers fertile ground for future analysis.
+\end{enumerate}
+
+% ============================================================================
+\section*{Data, Code, and Certificate Availability}
+\addcontentsline{toc}{section}{Data, Code, and Certificate Availability}
+% ============================================================================
+
+All formal proofs, verification software, exact rational certificates, figure-generation scripts, and benchmark records underlying this paper are archived under \path{attempts/Conjectures/W4_PerdewSunNewTools/} in the project repository and are available from the author upon request. Appendix~\ref{app:m1-spec} provides the complete relative-path artifact map (Table~\ref{tab:artifact-map}), the single-command deterministic continuum replay procedure, and the figure-generation prerequisite for compiling this manuscript from a clean checkout.
+
+% ============================================================================
+\section*{Acknowledgments and AI-Assisted Formalization Statement}
+\addcontentsline{toc}{section}{Acknowledgments and AI-Assisted Formalization Statement}
+% ============================================================================
+
+This research was conducted with structured AI-assisted collaboration. Models from the \textbf{Gemini}, \textbf{Claude}, and \textbf{GPT} families contributed across distinct components of the program: exploring mathematical formulations and candidate proofs, prototyping and optimizing semidefinite certificates, translating analytic proofs and rational certificates into Lean~4.34.1/Mathlib, and performing independent cross-verification of numerical bounds, directed-rounding verifiers, and formal axiom footprints. All research objectives, theorem statements, verification standards, and final manuscript contents were directed, reviewed, and audited by the sole human author, Keqin Hu (Oasis Era), who takes complete authorship responsibility for the correctness and integrity of all results presented herein.
+
+% ============================================================================
+\appendix
+\section{Self-Contained Analytic Proofs for the Contact Limit and Continuum Verifier}
+\label{app:analytic-proofs}
+% ============================================================================
+
+We collect self-contained derivations of the two load-bearing analytic estimates used in Theorem~\ref{thm:m1}(b): the heat-kernel $\varepsilon \downarrow 0$ contact limit on spatial-scale truncations and the 1D/2D Chebyshev--Lobatto ($N=16$) Cauchy interpolation, Lebesgue norm, and correlated node-uncertainty bounds implemented in \texttt{verify\_m1\_laguerre.cpp}.
+
+\subsection{Heat-Kernel \texorpdfstring{$\varepsilon \downarrow 0$}{eps -> 0+} Contact Limit on Truncations \texorpdfstring{$S_n$}{S\_n}}
+
+Fix $n \ge 1$ and let $S_n := \{x \in \R^3 : |x| \le n,\; n^{-1} \le a(x) \le n\}$ where $a(x) := \rho(x)^{1/3}$. For $\varepsilon > 0$, let $\phi_\varepsilon(k) := e^{-\varepsilon |k|^2}$ with 3D inverse Fourier transform $G_\varepsilon(z) = (4\pi\varepsilon)^{-3/2} e^{-|z|^2/(4\varepsilon)} \ge 0$, which satisfies $\int_{\R^3} G_\varepsilon(z)\dd z = 1$. For each Hermitian block $b$ (with modulation frequency $\omega_b$, or Gaussian mixture over $\omega \sim \mathcal{N}(0,2\beta)$ integrated against a probability measure) and factor row $r$, define the damped feature
+\[
+  \Psi_{b,r,\varepsilon}(x,k) := e^{-\varepsilon|k|^2/2}\,a(x)^{i\omega_b}\Bigl(V_b[r,0]\,a(x)^{-1} + \widetilde{\Psi}_{b,r}(a(x),k)\Bigr)\1_{S_n}(x),
+\]
+where $\widetilde{\Psi}_{b,r}$ collects the Laguerre--Mellin ($E_6$) and Yukawa ($Y$) basis entries. Because $\gamma$ is locally trace-class with $0 \preceq \gamma \preceq I$, its compression $\1_{S_n}\gamma\1_{S_n}$ to the bounded set $S_n$ is a positive trace-class contraction on $L^2(S_n)$, so its Schur product $P|_{S_n\times S_n} = |\gamma|_{S_n\times S_n}|^2 \succeq 0$ is a positive-semidefinite integral operator on $L^2(S_n)$. Since $x \mapsto \Psi_{b,r,\varepsilon}(x,k)\,e^{i\langle k,x\rangle} \in L^2(S_n)$ for every $k \in \R^3$ with $\int_{\R^3}\|\Psi_{b,r,\varepsilon}(\cdot,k)\|_{L^2(S_n)}^2\dd k < \infty$, Schur--PSD positivity on $L^2(S_n)$ gives
+\begin{equation}\label{eq:heat-psd-start}
+  \sum_{b,r}\frac{1}{(2\pi)^3}\int_{\R^3}\iint_{S_n\times S_n} P(x,y)\,\Psi_{b,r,\varepsilon}(x,k)\overline{\Psi_{b,r,\varepsilon}(y,k)}\,e^{i\langle k,x-y\rangle}\dd x\dd y\dd k \ge 0.
+\end{equation}
+Splitting~\eqref{eq:heat-psd-start} into the $(0,0)$ contact-contact term $I_{\mathrm{diag}}(\varepsilon)$ and the remaining off-diagonal terms $I_{\mathrm{off}}(\varepsilon)$ yields $-I_{\mathrm{off}}(\varepsilon) \le I_{\mathrm{diag}}(\varepsilon)$.
+
+\paragraph{Diagonal contact bound.}
+Taking the inverse Fourier transform of $e^{-\varepsilon|k|^2}$ gives
+\[
+  I_{\mathrm{diag}}(\varepsilon)
+  = \sum_{b,r}\bigl|V_b[r,0]\bigr|^2 \iint_{S_n\times S_n} \operatorname{Re}\!\left(\left(\frac{a(x)}{a(y)}\right)^{i\omega_b}\right) a(x)^{-1} a(y)^{-1} P(x,y)\,G_\varepsilon(x-y)\dd x\dd y.
+\]
+Using $|\operatorname{Re}((a(x)/a(y))^{i\omega_b})| \le 1$, the box bound $0 \le P(x,y) \le \rho(x)\rho(y) = a(x)^3 a(y)^3$, AM--GM $a(x)^2 a(y)^2 \le \frac{1}{2}(a(x)^4 + a(y)^4)$, symmetry of $G_\varepsilon$, and $\int_{\R^3} G_\varepsilon(x-y)\dd y = 1$, we obtain uniformly for all $\varepsilon > 0$:
+\begin{equation}\label{eq:diag-contact-bound}
+  I_{\mathrm{diag}}(\varepsilon)
+  \le \left(\sum_{b,r}\bigl|V_b[r,0]\bigr|^2\right) \iint_{S_n\times S_n} \frac{a(x)^4 + a(y)^4}{2}\,G_\varepsilon(x-y)\dd x\dd y
+  \le c_0 \int_{S_n} a(x)^4\dd x = c_0 \int_{S_n}\rho(x)^{4/3}\dd x,
+\end{equation}
+where $c_0 = \sum_{b,r}|V_b[r,0]|^2$ includes the diagonal cost $(2^{-15})^2 = 2^{-30}$ of the isolated slowest Yukawa ray.
+
+\paragraph{Dominated convergence of off-diagonal terms.}
+On $S_n \times S_n$, we have $a(x), a(y) \in [n^{-1}, n]$ and $0 \le P(x,y) \le n^6$, while $S_n$ has finite Lebesgue measure. Every Laguerre--Mellin ($E_6$) cross- or pair term is the convolution of $G_\varepsilon$ with a smooth bounded kernel $K_E(a(x),a(y),|x-y|)$, so $\|G_\varepsilon * K_E\|_\infty \le \|K_E\|_\infty$ and $G_\varepsilon * K_E \to K_E$ pointwise on $S_n \times S_n$. Every Yukawa ($Y$) pair term with effective rates $v := y_i a(x)$ and $w := y_j a(y)$ has the 3D Fourier representation
+\[
+  \frac{1}{(2\pi)^3}\int_{\R^3} e^{i\langle k,x-y\rangle}\,e^{-\varepsilon|k|^2}\,\frac{v^2}{|k|^2 + v^2}\,\frac{w^2}{|k|^2 + w^2}\dd k.
+\]
+Since $v, w \in [y_1/n, y_{14}n]$ on $S_n\times S_n$ (with $y_1 = 1/256 > 0$), the integrand is bounded uniformly in $\varepsilon > 0$ and $(x,y) \in S_n\times S_n$ by the integrable $L^1(\R^3_k)$ majorant $(y_{14}n)^4 / (|k|^2 + (y_1/n)^2)^2$ (whose integral over $\R^3$ is $\pi^2 y_{14}^4 n^5 / y_1 < \infty$). By dominated convergence in $k$, every Yukawa pair term is therefore uniformly bounded on $S_n\times S_n$ independently of $\varepsilon > 0$ and converges pointwise as $\varepsilon \downarrow 0$ to its undamped limit, uniformly covering both distinct rates ($v \ne w$) and confluent equal double-pole rates ($v = w$, i.e., $y_i = y_j\theta$ on the normalized slice) with zero singularity. Finally, every Yukawa single-contact term---including the isolated rank-one negative slowest Yukawa off-diagonal contact $-2^{-18}$ at rate $y_1 = 1/256$---is a bounded multiple on $S_n\times S_n$ of a convolution $G_\varepsilon * (e^{-\mu|\cdot|}/(4\pi|\cdot|))$ with $\mu \in \{y_i a(x), y_j a(y)\} \subset [y_1/n, y_{14}n]$. Because $0 \le e^{-\mu|z|} \le 1$ and $G_\varepsilon$ is a radial nonnegative probability kernel,
+\[
+  0 \le \left(G_\varepsilon * \frac{e^{-\mu|\cdot|}}{4\pi|\cdot|}\right)(z)
+  \le \left(G_\varepsilon * \frac{1}{4\pi|\cdot|}\right)(z)
+  = \frac{\operatorname{erf}(|z|/(2\sqrt{\varepsilon}))}{4\pi|z|}
+  \le \frac{1}{4\pi|z|},
+\]
+and $|x-y|^{-1} \in L^1(S_n \times S_n)$. Therefore, by Lebesgue's dominated convergence theorem as $\varepsilon \downarrow 0$, $I_{\mathrm{off}}(\varepsilon) \to \iint_{S_n^2} F_{\mathrm{off}}(x,y) P(x,y)\dd x\dd y$, and~\eqref{eq:diag-contact-bound} yields $-\iint_{S_n^2} F_{\mathrm{off}} P \le c_0 \int_{S_n}\rho^{4/3}\dd x$.
+
+\subsection{1D/2D Chebyshev--Lobatto (\texorpdfstring{$N=16$}{N=16}) Cauchy Remainder, Lebesgue Norm, and Correlated Node Uncertainty}
+
+Let $N = 16$ and let $x_j = \cos(j\pi/N)$ ($j = 0,\dots,N$) be the Chebyshev--Lobatto nodes on $[-1,1]$, with DCT-I endpoint half-weights $w_j = 1$ for $1 \le j \le N-1$ and $w_0 = w_N = 1/2$.
+
+\paragraph{1. Univariate Cauchy interpolation remainder.}
+Let $f$ be holomorphic on $\bigcup_{x\in[a,b]} D(x, r)$ ($w := b-a > 0$, $r > 0$) taking real values on the real axis $[a,b]$ with $|f(z)| \le M$ on the union of discs, and let $I_N f$ be its degree-$N$ polynomial interpolant at the affinely mapped nodes $\tilde x_j = \frac{a+b}{2} + \frac{w}{2} x_j$. On $[-1,1]$, the nodal polynomial vanishing at $\{x_j\}_{j=0}^N$ is $(t^2 - 1) U_{N-1}(t) = -\sin\theta\sin(N\theta)$ ($t = \cos\theta$), which has modulus $\le 1$ on $[-1,1]$ and leading coefficient $2^{N-1}$. Dividing by $2^{N-1}$ and rescaling to $[a,b]$ yields the monic nodal bound
+\[
+  \sup_{x\in[a,b]} \prod_{j=0}^N |x - \tilde x_j| \le 2^{-(N-1)} \left(\frac{w}{2}\right)^{N+1} = 4\left(\frac{w}{4}\right)^{N+1}.
+\]
+Because $f$ takes real values on $[a,b]$, the real Newton mean-value interpolation remainder formula yields, for every $x \in [a,b]$, a point $\xi \in [a,b]$ with $f(x) - (I_N f)(x) = \frac{f^{(N+1)}(\xi)}{(N+1)!}\prod_{j=0}^N (x - \tilde x_j)$ (more generally, for complex-valued holomorphic $f$, the Hermite--Genocchi simplex representation of the divided difference $f[\tilde x_0,\dots,\tilde x_N, x]$ gives the identical upper bound $\frac{1}{(N+1)!}\sup_{\xi\in[a,b]}|f^{(N+1)}(\xi)|$). Applying Cauchy's derivative inequality on the disc $D(\xi, r)$ gives $|f^{(N+1)}(\xi)|/(N+1)! \le M/r^{N+1}$, and hence for $N = 16$:
+\begin{equation}\label{eq:1d-cauchy-rem}
+  \|f - I_{16} f\|_{\infty,[a,b]} \le 4 M \left(\frac{w}{4r}\right)^{17}.
+\end{equation}
+
+\paragraph{2. Univariate Lebesgue norm and 2D tensor remainder splitting.}
+By discrete cosine orthogonality $\sum_{j=0}^N w_j T_k(x_j) T_l(x_j) = \delta_{kl}\frac{N}{2 w_k}$, the cardinal Lagrange polynomials are $\ell_j(x) = \frac{2}{N} w_j \sum_{k=0}^N w_k T_k(x_j) T_k(x)$. Expanding $\sum_{j=0}^N \ell_j(x)^2/w_j$ and applying orthogonality together with $|T_k(x)| \le 1$ and $\sum_{k=0}^N w_k = N$ gives
+\begin{equation}\label{eq:cardinal-l2}
+  \sum_{j=0}^N \frac{\ell_j(x)^2}{w_j} = \frac{2}{N}\sum_{k=0}^N w_k T_k(x)^2 \le \frac{2}{N}\sum_{k=0}^N w_k = 2 \qquad \forall\, x \in [-1,1].
+\end{equation}
+By Cauchy--Schwarz, the Lebesgue constant satisfies
+\begin{equation}\label{eq:lebesgue-bound}
+  \Lambda_N := \sup_{x\in[-1,1]} \sum_{j=0}^N |\ell_j(x)|
+  \le \sqrt{\sum_{j=0}^N w_j}\,\sqrt{\sum_{j=0}^N \frac{\ell_j(x)^2}{w_j}}
+  \le \sqrt{2N}.
+\end{equation}
+For $N = 16$, $\Lambda_{16} \le \sqrt{32} < 6$. On a panel $[\theta_0,\theta_1] \times [u_0,u_1]$ of widths $(w_\theta, w_u)$, splitting the bivariate interpolation error as
+\[
+  F - I_\theta I_u F = (1 - I_\theta)F + I_\theta(1 - I_u)F
+\]
+keeps $u$ real in $(1 - I_\theta)F$ and $\theta$ real in $(1 - I_u)F$, so the two coordinates are never complexified simultaneously. Applying~\eqref{eq:1d-cauchy-rem} in each variable and~\eqref{eq:lebesgue-bound} to $\|I_\theta\|_\infty = \Lambda_{16} < 6$ yields
+\[
+  \|F - I_\theta I_u F\|_\infty \le 4 M \left(\frac{w_\theta}{4 r_\theta}\right)^{17} + 24 M \left(\frac{w_u}{4 r_u}\right)^{17}
+\]
+in standard mode ($r_u = \max(r_0, u_0/2)$, constant $4\cdot 6 = 24$), while conservative mode replaces $r_u$ by $\max(r_0, u_0/4)$ and bounds $\Lambda_{16} \le 2(N+1) = 34$, giving the strictly larger factor $4\cdot 34 = 136$. Moreover, subtracting the panel-dependent affine functions of $u$ and $\theta^6(\text{affine in }\theta u)$ adds a polynomial of bidegree $\le (7,1)$, which $I_\theta I_u$ reproduces identically without affecting the Cauchy remainder.
+
+\paragraph{3. Correlated 2D node-uncertainty bound.}
+Suppose each node evaluation $F(\theta_i, u_j)$ is enclosed in an interval $[m_{ij} - \varepsilon_{ij}, m_{ij} + \varepsilon_{ij}]$ with error $\delta_{ij} := F(\theta_i, u_j) - m_{ij}$ satisfying $|\delta_{ij}| \le \varepsilon_{ij}$. Because the 2D tensor cardinal basis factors as $\ell_i(x)\ell_j(y)$ and $w_i \in \{1/2, 1\}$ obeys $w_i w_j \le 1$, Cauchy--Schwarz together with~\eqref{eq:cardinal-l2} yields uniformly for all $(x,y) \in [-1,1]^2$:
+\begin{align}\label{eq:node-uncertainty}
+  \left|\sum_{i,j=0}^N \delta_{ij}\,\ell_i(x)\ell_j(y)\right|
+  &= \left|\sum_{i,j=0}^N \bigl(\sqrt{w_i w_j}\,\delta_{ij}\bigr)\left(\frac{\ell_i(x)}{\sqrt{w_i}}\,\frac{\ell_j(y)}{\sqrt{w_j}}\right)\right| \nonumber\\
+  &\le \sqrt{\sum_{i,j=0}^N w_i w_j\,\delta_{ij}^2}\,\sqrt{\left(\sum_{i=0}^N \frac{\ell_i(x)^2}{w_i}\right)\left(\sum_{j=0}^N \frac{\ell_j(y)^2}{w_j}\right)}
+  \le 2\sqrt{\sum_{i,j=0}^N \varepsilon_{ij}^2}.
+\end{align}
+Thus the correlated interval propagation error is bounded globally by $2\sqrt{\sum_{i,j}\varepsilon_{ij}^2}$ without distributing $\varepsilon_{ij}$ independently across all $(N+1)^2$ DCT coefficients.
+
+% ============================================================================
+\section{Exact Spectral Basis, Artifact Map, and Replay Specification}
+\label{app:m1-spec}
+% ============================================================================
+
+To enable independent inspection and deterministic replay of Theorem~\ref{thm:m1}(b) (\path{stage6_track_6a_break_0867/record_cert_0867.json}), we record the exact rational header parameters, the 12 Laguerre--Mellin widths and 14 Yukawa rates, the repository artifact map (Table~\ref{tab:artifact-map}), and the exact build and replay procedures.
+
+\paragraph{Header, spectral blocks, and exact rational bounds.}
+The certificate file \texttt{record\_cert\_0867.json} carries $38{,}755$ exact rational fields. The Gaussian decay exponent \texttt{blocks[1].\allowbreak parameter} $= \beta = 3/10$ in $e^{-\beta(\log\theta)^2}$ (corresponding to frequency variance $2\beta = 3/5$, \texttt{E/gau0.3}) is the \emph{only} non-dyadic rational, while all remaining $38{,}754$ fields (header, widths, rates, knots, hat heights, \texttt{cos} frequencies, Gram factors, and $c_0$) are exact canonical dyadic fractions $N/2^k$; every dyadic entry other than $c_0$ (23-digit numerator and denominator $2^{77}$) has numerator and denominator strictly below $2^{53}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Local price and complex contact:}
+  $\alpha = 51{,}216{,}721{,}760{,}025 / 70{,}368{,}744{,}177{,}664 \approx 0.727833391921$,
+  $c_0 = 54{,}960{,}601{,}249{,}252{,}262{,}339{,}985 / 151{,}115{,}727{,}451{,}828{,}646{,}838{,}272 \approx 0.363698750461$ (23-digit numerator and denominator $2^{77}$).
+\item \emph{Spectral basis:} 66 exact-rational Hermitian PSD blocks $H_b = V_b^* V_b$ (all rank-deficient; exact dyadic Gram factors, $222$ rows, $357{,}850$ retained Gram entries, $61$ complex blocks): 49 Laguerre--Mellin \texttt{E} blocks (1~\texttt{base}, 1~\texttt{gau} with exact non-dyadic parameter $3/10$, 47~\texttt{cos}, orders $k \in \{0,\dots,6\}$, pair degree~12, 12 widths in Table~\ref{tab:m1-widths}) and 17 Yukawa \texttt{Y} blocks (1~\texttt{base}, 16~\texttt{cos}, 14 sorted rates in Table~\ref{tab:m1-widths}).
+\item \emph{Isolated negative slowest Yukawa contact:} Rate $y_1 = 1/256$ appears solely in one real ray $[1/32768, -1/8, 0, \dots, 0]$ of the \texttt{Y/base} block, giving exact off-diagonal coefficient $-1/262144 = -2^{-18}$ and diagonal cost $1/1073741824 = 2^{-30}$ inside $c_0$.
+\item \emph{Radial majorant $h(u) = u g(u)$:} $1{,}997$ dyadic knots on a geometric grid spanning $u \in [0, 1024]$ (first positive knot $10^{-5}$), with $h(0) = 34{,}791{,}496{,}215{,}887 / 2^{46} \approx 0.494417$, $h(1024) = 0$, and radial hat cost $4\pi\int_0^{1024} u h(u)\dd u \approx 7.589349\times 10^{-4}$ (bounded above using $\pi < 6{,}283{,}185{,}307{,}179{,}586{,}477 / (2\times 10^{18})$).
+\item \emph{Exact rational ceiling and cubic tests:} The exact fraction $C_{\mathrm{cert}}$ in~\eqref{eq:m1-certified} (54-digit numerator and 54-digit denominator) obeys $C_{\mathrm{cert}} \le 1.0922910772331839 \le 1.092291077234$, $C_{\mathrm{cert}}/2^{1/3} \le 0.866952002528$, and $F_x \le 1.1738429519625831 \le 1.173842951963 < 1.174$, with strict margins $C_{0.867} - C_{\mathrm{cert}} \ge 6.0473\times 10^{-5}$ and $C_{\mathrm{PS}} - C_{\mathrm{cert}} \ge 1.4613\times 10^{-4}$. The two cubic tests are of different kinds: \texttt{cube\_sign\_0867 = -1} is a $\pi$-free exact integer/rational test ($1000^3C_{\mathrm{cert}}^3 < 2\cdot 867^3$), whereas only \texttt{cube\_sign\_1174 = -1} relies on a two-sided 32-term Machin enclosure of $\pi$.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact dyadic rational Laguerre--Mellin widths $p_i$ ($n_E = 12$, orders $k \in \{0,\dots,6\}$; note $p_1 \approx 0.049999999988 < 0.05$) and Yukawa decay rates $y_j$ ($n_Y = 14$; $y_3 \approx 0.149999999994 < 0.15$) in \texttt{stage6\_track\_6a\_break\_0867/record\_cert\_0867.json}, with 6-decimal rounded values.}
+\label{tab:m1-widths}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlr@{\qquad}rlr@{}}
+\toprule
+$i$ & Exact Laguerre width $p_i$ & Value & $j$ & Exact Yukawa rate $y_j$ & Value \\
+\midrule
+ 1 & $858{,}993{,}459 / 2^{34}$       &   0.050000 &  1 & $1 / 256$                         &   0.003906 \\
+ 2 & $517{,}752{,}961 / 2^{32}$       &   0.120549 &  2 & $1 / 32$                          &   0.031250 \\
+ 3 & $9{,}986{,}315{,}989 / 2^{35}$   &   0.290640 &  3 & $5{,}153{,}960{,}755 / 2^{35}$    &   0.150000 \\
+ 4 & $24{,}076{,}759{,}223 / 2^{35}$  &   0.700726 &  4 & $1{,}346{,}830{,}133 / 2^{32}$    &   0.313583 \\
+ 5 & $29{,}024{,}233{,}527 / 2^{34}$  &   1.689433 &  5 & $1{,}407{,}811{,}579 / 2^{31}$    &   0.655563 \\
+ 6 & $69{,}976{,}704{,}425 / 2^{34}$  &   4.073180 &  6 & $47{,}089{,}732{,}095 / 2^{35}$   &   1.370492 \\
+ 7 & $168{,}712{,}092{,}177 / 2^{34}$ &   9.820336 &  7 & $49{,}221{,}849{,}489 / 2^{34}$   &   2.865089 \\
+ 8 & $813{,}521{,}307{,}721 / 2^{35}$ &  23.676586 &  8 & $205{,}802{,}017{,}497 / 2^{35}$  &   5.989627 \\
+ 9 & $1{,}961{,}379{,}618{,}897 / 2^{35}$ &  57.083660 &  9 & $430{,}240{,}542{,}007 / 2^{35}$  &  12.521648 \\
+10 & $1{,}182{,}209{,}357{,}307 / 2^{33}$ & 137.627283 & 10 & $899{,}441{,}736{,}471 / 2^{35}$  &  26.177200 \\
+11 & $11{,}401{,}109{,}309{,}293 / 2^{35}$ & 331.815952 & 11 & $1{,}880{,}332{,}879{,}677 / 2^{35}$ &  54.724889 \\
+12 & $800 / 1$                        & 800.000000 & 12 & $1{,}965{,}470{,}132{,}767 / 2^{34}$ & 114.405419 \\
+   &                                  &            & 13 & $8{,}217{,}848{,}838{,}473 / 2^{35}$ & 239.170879 \\
+   &                                  &            & 14 & $500 / 1$                         & 500.000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Repository artifact map and deterministic build/replay procedures.}
+Table~\ref{tab:artifact-map} maps each component of this paper to its relative directory under \texttt{attempts/Conjectures/W4\_PerdewSunNewTools/}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Relative repository paths under \texttt{attempts/Conjectures/W4\_PerdewSunNewTools/} for all formal proofs, certificates, and verification suites.}
+\label{tab:artifact-map}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+Component & Relative directory / key entry points \\
+\midrule
+Lean~4.34.1 suite (34 modules, 402 theorems) & \texttt{lean/verify\_all.sh}, \texttt{lean/PerdewSunSchurPSD/FullAxiomAudit.log} \\
+Lean~4.34.1 continuous-analysis bridge (14 modules) & \texttt{lean/PerdewSunSchurPSD6/} (\texttt{BUILD\_METRICS.json}, \texttt{STAGE6\_BRIDGE\_AUDIT.log}) \\
+Theorem~\ref{thm:m1}(b) final sub-$C_{0.867}$ certificate & \texttt{stage6\_track\_6a\_break\_0867/} (\texttt{record\_cert\_0867.json}, \texttt{summary.json}, \texttt{search.json}, \texttt{verify\_m1\_laguerre.cpp}, \texttt{audit\_0867.py}, \texttt{primal\_shell.py}, \texttt{replay.sh}) \\
+Warm-start Laguerre--Mellin certificate & \texttt{stage5\_track\_5a\_m1\_squeeze/summary.json} \\
+First sub-$C_{\mathrm{PS}}$ degree-12 certificate (127 blocks) & \texttt{stage5\_track\_5a\_push/} (\texttt{record\_cert.json}, \texttt{summary.json}) \\
+Kernel-replay feasibility gate ($C < 1.100$) & \texttt{stage6\_track\_6b2\_lean\_1100/} (\texttt{summary.json}, \texttt{PHASE0\_GATE.json}, \texttt{STAGE6\_LEAN\_SCALING.json}) \\
+Localized angular concentric-shell \texttt{Arb} proofs & \texttt{stage5\_track\_5b\_beyond\_m1/summary.json} \\
+Pure-Lean high-degree cover scaling study & \texttt{stage5\_track\_5c\_lean\_1100/STAGE5\_LEAN\_COST\_CURVE.json} \\
+258-state calibrated PySCF~2.15.1 scan & \texttt{stage5\_track\_5d\_pyscf\_scan/scan\_results.json} \\
+Uniform-domain \& rank-2 certificates/scripts & \texttt{m2\_ueg/m2\_certificate.json}, \texttt{m3\_n2/M3\_ANALYSIS.md} \\
+Manuscript source and figure generator & \texttt{paper/main.tex}, \texttt{paper/make\_figures.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent From \path{attempts/Conjectures/W4_PerdewSunNewTools/stage6_track_6a_break_0867/}, running
+\begin{quote}\ttfamily\footnotesize\noindent
+bash replay.sh verify
+\end{quote}
+compiles \texttt{verify\_m1\_laguerre.cpp} with strict flags (\texttt{g++ -O3 -std=c++17} \texttt{-frounding-math} \texttt{-fno-fast-math} \texttt{-ffp-contract=off} \texttt{-pthread}), executes 3/3 negative perturbation tests, certifies both the conservative ($463{,}961$ leaves, $211.20\,\mathrm{s}$) and standard ($418{,}296$ leaves, $126.88\,\mathrm{s}$) continuum box covers on $(0,1]\times[0,\infty)$, runs the four 192-bit \texttt{Arb} audits (\texttt{point\_arb}, \texttt{hermitian\_psd}, \texttt{laguerre\_d56}, and \texttt{marginal\_arb} across $2{,}496$ subcells: $700$ full-subcell and $1{,}796$ radius-$2^{-28}$) together with the exact-rational record and threshold audit (re-derivation of $\alpha$, $c_0$, the hat moment and the slowest-ray sign structure, plus both cubic tests), and asserts exact equality of all mathematical fields against \texttt{summary.json} (total post-compilation wall time $389.64\,\mathrm{s}$ on 2 CPU threads). The same directory also carries the primal shell evaluator \texttt{primal\_shell.py}, which produces the matching lower bound $1.091817185786182128$ in 192-bit \texttt{Arb}; its cubic test is \emph{not} $\pi$-free, since \texttt{cube\_sign} in \texttt{primal\_shell.py} evaluates $32\pi\,1000^3 C^3 - 81\cdot 1174^3$ over the 32-term Machin interval $\pi_{\mathrm{lo}} < \pi < \pi_{\mathrm{hi}}$ and only the $0.867$ comparison would be $\pi$-free. It also carries the pricing driver \texttt{price.py} with its continuation record in \texttt{search.json}.
+
+\paragraph{Compiling the manuscript from a clean Git checkout.}
+Because the repository \texttt{.gitignore} excludes generated \texttt{*.pdf} files, from a clean checkout one must first regenerate the five vector PDF figures before compiling \texttt{main.tex}:
+\begin{quote}\ttfamily\footnotesize\noindent
+cd attempts/Conjectures/W4\_PerdewSunNewTools/paper \&\& python3 -B make\_figures.py
+\end{quote}
+Compiling \texttt{main.tex} afterwards (via \texttt{tectonic} or \texttt{pdflatex}) reproduces \path{paper/main.pdf} directly from the verified disk artifacts.
+
+\begin{thebibliography}{10}
+
+\bibitem{BenguriaBleyLoss2012}
+R.~D. Benguria, G.~A. Bley, and M.~Loss.
+\newblock A new estimate on the indirect {C}oulomb energy.
+\newblock {\em Int.\ J.\ Quantum Chem.}, 112(6):1579--1584, 2012.
+\newblock doi:10.1002/qua.23148.
+
+\bibitem{CrisostomoEtAl2023}
+S.~Crisostomo, R.~Pederson, J.~Kozlowski, B.~Kalita, A.~C. Cancio, K.~Datchev, A.~Wasserman, S.~Song, and K.~Burke.
+\newblock Seven useful questions in density functional theory.
+\newblock {\em Lett.\ Math.\ Phys.}, 113:42, 2023.
+\newblock arXiv:2207.05794.
+
+\bibitem{Dirac1930}
+P.~A.~M. Dirac.
+\newblock Note on exchange phenomena in the {T}homas atom.
+\newblock {\em Math.\ Proc.\ Cambridge Philos.\ Soc.}, 26(3):376--385, 1930.
+\newblock doi:10.1017/S0305004100016108.
+
+\bibitem{FeffermanDeLaLlave1986}
+C.~L. Fefferman and R.~de~la Llave.
+\newblock Relativistic stability of matter ({I}).
+\newblock {\em Rev.\ Mat.\ Iberoam.}, 2(2):119--213, 1986.
+\newblock doi:10.4171/RMI/30.
+
+\bibitem{LewinLiebSeiringer2022}
+M.~Lewin, E.~H. Lieb, and R.~Seiringer.
+\newblock Improved {L}ieb--{O}xford bound on the indirect and exchange energies.
+\newblock {\em Lett.\ Math.\ Phys.}, 112:92, 2022.
+\newblock doi:10.1007/s11005-022-01584-5; arXiv:2203.12473.
+
+\bibitem{Li2026}
+Y.~Li.
+\newblock Improvement on the {L}ieb--{O}xford bound.
+\newblock {\em Phys.\ Rev.\ A}, 114:062811, 2026.
+\newblock doi:10.1103/mqsm-pwgn.
+
+\bibitem{Lieb1983}
+E.~H. Lieb.
+\newblock Sharp constants in the {H}ardy--{L}ittlewood--{S}obolev and related inequalities.
+\newblock {\em Ann.\ of Math.}, 118(2):349--374, 1983.
+\newblock doi:10.2307/2007032.
+
+\bibitem{LiebOxford1981}
+E.~H. Lieb and S.~Oxford.
+\newblock Improved lower bound on the indirect {C}oulomb energy.
+\newblock {\em Int.\ J.\ Quantum Chem.}, 19(3):427--439, 1981.
+\newblock doi:10.1002/qua.560190306.
+
+\bibitem{Palsson2026}
+G.~K. P{\'a}lsson.
+\newblock The {L}ieb--{O}xford constant lies below the ion-sphere value.
+\newblock arXiv:2612.12980 [math-ph], 2026.
+
+\bibitem{PerdewRuzsinszkySunBurke2014}
+J.~P. Perdew, A.~Ruzsinszky, J.~Sun, and K.~Burke.
+\newblock Gedanken densities and exact constraints in density functional theory.
+\newblock {\em J.\ Chem.\ Phys.}, 140(18):18A533, 2014.
+\newblock doi:10.1063/1.4870763; arXiv:1403.5832.
+
+\bibitem{PerdewSun2022}
+J.~P. Perdew and J.~Sun.
+\newblock The {L}ieb--{O}xford lower bounds on the {C}oulomb energy, their importance to electron density functional theory, and a conjectured tight bound on exchange.
+\newblock In R.~L. Frank, A.~Laptev, M.~Lewin, and R.~Seiringer, editors, {\em The Physics and Mathematics of Elliott Lieb: The 90th Anniversary Volume}. EMS Press, 2022.
+\newblock arXiv:2206.09974.
+
+\end{thebibliography}
+
+\end{document}
