@@ -1,0 +1,371 @@
+{
+  "scope": "W4-2 Stage 9A",
+  "main_result": {
+    "status": "proved",
+    "namespace": "W4Ionization.Unconditional",
+    "entry": "Main.lean",
+    "hypotheses": [
+      "Z : ℕ",
+      "1 ≤ Z"
+    ],
+    "additional_analytic_hypotheses": [],
+    "critical_number": "Screening.criticalNumber W4Ionization.RealHamiltonian.E Z",
+    "theorems": {
+      "universal_ionization_67_from_stage7_interface": "Nc(Z) ≤ Z + (16077/100) Z^(6/7)",
+      "universal_ionization_67_refined": "Nc(Z) ≤ Z + 160 Z^(6/7)",
+      "Screening.Refined.eigen_bound": "HasEigenLeThreshold Z N → N ≤ Z + 160 Z^(6/7)",
+      "real_asymptotic_neutrality_67_from_stage7": "Z + 160 Z^(6/7) < N → E Z N = E Z (N-1) ∧ ¬HasEigenLeThreshold Z N",
+      "Screening.Refined.strict_gain": "Z + 160 Z^(6/7) < Z + (16077/100) Z^(6/7) < Z + 180 Z^(8/9)"
+    },
+    "proof": "Stage 7 direct variational comparison and Stage 8 criticalNumber",
+    "direct_modules": [
+      "Box",
+      "Critical",
+      "Far",
+      "Main",
+      "Near",
+      "Scales"
+    ],
+    "direct_audit": {
+      "Stage7": {
+        "declarations": 9399,
+        "new_unique_names": 9378,
+        "thmInfo": 7258,
+        "public_thmInfo": 3182,
+        "modules": 224
+      },
+      "Stage8Sublinear67": {
+        "declarations": 301,
+        "new_unique_names": 301,
+        "thmInfo": 176,
+        "public_thmInfo": 133,
+        "modules": 4
+      },
+      "Stage9Unconditional67": {
+        "declarations": 86,
+        "new_unique_names": 86,
+        "thmInfo": 77,
+        "public_thmInfo": 40,
+        "modules": 6
+      }
+    },
+    "direct_audit_log": "Lean.collectAxioms unique=9765 union=[Quot.sound, Classical.choice, propext] nonstandard=0",
+    "steps": [
+      "Small charges: real_fermion_ionization_s445_Z1 up to Z^(1/14) ≤ 50.",
+      "Large charges: Screening.ground, state_of_ground, particleCap, State.exterior. Set x=Z^(1/42), R=2/x^5, target x^36.",
+      "Near: tune the retained mass to Z. Every cumulative loss is bounded by N-Z. Use width a/(12 x^6) at the neutral crossing.",
+      "Far: fill only the missing trace in a disjoint rectangular box. Kinetic cost per orbital ≤154 x^28/r^2. Prepend annuli at ratio 19/20, obtaining Z-m(R) ≤50 x^36.",
+      "Pass to strict bindings via energy_eq_threshold_of_not_hasEigen and the actual Stage 8 supremum."
+    ],
+    "not_required": [
+      "ScreeningInput",
+      "RadialComparison",
+      "AdaptiveShellSpectralInput",
+      "FrameLower",
+      "Thomas-Fermi optimizer",
+      "coherent-state trace bound",
+      "CLR",
+      "Lieb-Oxford"
+    ],
+    "claim_Nc_le_Z_plus_one": false
+  },
+  "sources": {
+    "research_revision": "63c52177d2c60b7bbd7d8068a0de322eb738fe31",
+    "worktree_base": "0839c4c5d7c4f2a8b8de4ff043fd7e34eef76fc5",
+    "roots": [
+      "Stage7/lean/W4Ionization",
+      "Stage8Sublinear67"
+    ],
+    "stage8f_pinning_directory": "not_found_in_supplied_checkout",
+    "constant_inputs": [
+      "Stage8Sublinear67/c67_explicit_cert.json",
+      "Stage8Sublinear67/scripts/pin_c_spec_67.py",
+      "Stage8Sublinear67/AdaptiveShell67.lean"
+    ],
+    "interfaces": {
+      "H_E_HasEigenLeThreshold": "Stage7/lean/W4Ionization/RealHamiltonian/Atom.lean:8-25",
+      "formEnergy_TFAdmissible_tfFunctional_tfEnergy": "Stage7/lean/W4Ionization/RealHamiltonian/Core/OAI/Analysis/CoulombIonization/Model.lean:38-69",
+      "old_bound": "Stage7/lean/W4Ionization/Unconditional/RealSublinearMain.lean:7",
+      "criticalNumber": "Stage8Sublinear67/AdaptiveShell67.lean:226",
+      "phi": "ThomasFermi.lean:9, Z/‖x‖ minus the Coulomb potential of fromDensity ρ"
+    },
+    "stage7_lean_sources_in_production_tree": 485,
+    "constant_verification": "Stage 8 Lean certificate compiled. Separate numerical search not rerun."
+  },
+  "separate_stage8_route": {
+    "status": "conditional",
+    "entry": "Radial.lean:59",
+    "theorem": "W4Ionization.Unconditional.Screening.Coherent.critical_via_tf",
+    "conclusion": "Nc(Z) ≤ Z + (16077/100) Z^(6/7) via Screening.critical_67",
+    "used_by_main_result": false,
+    "discharged": {
+      "particleCap": "Screening.particleCap",
+      "threshold": "energy_eq_threshold_of_not_hasEigen",
+      "ground": "Screening.ground and Adaptive.config_probability",
+      "configuration": "variable-radius Newton shells, exact shell loss integral, Coulomb positivity and measurability, integrable discrepancy and offset, nuclear moment, Pauli transfer from finite contractive spin frames",
+      "exterior": "Stage 7 removal with 25/8, integrability of uncapped pairs, shell mass via Coulomb Cauchy, ordered pair balance and screening from field and tail bounds",
+      "radial": "TF direct energy identity, local equation to Euler and phase integral, trial comparison using radial_hartree and radial_direct_mono, Stage 8 scalar certificate"
+    },
+    "remaining": {
+      "had_hr_he": "TFAdmissible Z (ρ Z), radial invariance of fromDensity and pointwise neutral density equation with phi",
+      "tail": "Z - 4 sommerfeld/u^3 ≤ cumulative (fromDensity (ρ Z)) u for u>0",
+      "fieldCost": "Dirichlet integral of screen u x ≤ (32/3)πu when 4u < ‖x‖",
+      "trace": "FrameLower for every finite regular contractive spin frame at the signed lower bound e Z",
+      "hv": "2 kineticTF = attractionTF - directTF",
+      "trials": "dominated trial density and convergent regular contractive frames, including nuclear loss and gradient cost bounds",
+      "split": "signed spectral IMS split, inner CLR estimate and ExteriorTrace including frame inequality, integrable remainder and angular data"
+    }
+  },
+  "small_charges": {
+    "3": {
+      "status": "already_exact",
+      "bound": 4,
+      "source": "Stage7/lean/W4Ionization/Unconditional/RealLi7Main.lean:8",
+      "evidence": "Stage7/audit_w4_full.log:378-381",
+      "fresh_Li7_rebuild": "not_run"
+    },
+    "4": {
+      "status": "no_improvement",
+      "reported_external_bound": 6,
+      "source": "Stage7/REPORT.md:40,115",
+      "proof_of_5": "not_established",
+      "external_bound_rebuild": "not_run"
+    }
+  },
+  "verification": {
+    "lean": "4.36.0",
+    "mathlib": "v4.36.0",
+    "hardware": "CPU only",
+    "flags": [
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false"
+    ],
+    "additional_flags": {
+      "Stage7": [
+        "-Dlinter.all=false"
+      ],
+      "Stage8Sublinear67": [],
+      "Stage9Unconditional67": []
+    },
+    "archived_strict_build": {
+      "status": "failed",
+      "examples": [
+        "FluorineExteriorMatrix.lean:450 unusedTactic",
+        "TrialSmoothTest.lean:264 deprecated name",
+        "GlobalDensityBarrier.lean:20 unusedSectionVars (outside the final dependency graph)"
+      ],
+      "recovery": "Recompile read-only Stage 7 sources with linters disabled. No proof or source changes."
+    },
+    "build_scope": "All new modules, all five Stage 8 modules and the transitive Stage 7 imports. No unrelated Stage 7 suite rebuild.",
+    "replay": "From worktree root with Lean on PATH and .lake/packages linked to the v4.36.0 package cache, run python3 -B Conjectures/UniversalIonization/Stage9Unconditional67/verify.py /path/to/FormalChem-Research --jobs 6",
+    "fresh_stage9_compiles": 15,
+    "stage9_theorem_commands": 69,
+    "counts_by_stage": {
+      "Stage7": {
+        "declarations": 9399,
+        "new_unique_names": 9378,
+        "thmInfo": 7258,
+        "public_thmInfo": 3182,
+        "modules": 224
+      },
+      "Stage8Sublinear67": {
+        "declarations": 312,
+        "new_unique_names": 312,
+        "thmInfo": 186,
+        "public_thmInfo": 136,
+        "modules": 5
+      },
+      "Stage9Unconditional67": {
+        "declarations": 182,
+        "new_unique_names": 182,
+        "thmInfo": 161,
+        "public_thmInfo": 86,
+        "modules": 15
+      }
+    },
+    "stage9_modules": {
+      "Box": {
+        "declarations": 24,
+        "new_unique_names": 24,
+        "thmInfo": 20,
+        "public_thmInfo": 12,
+        "theorem_commands": 8
+      },
+      "Bridge": {
+        "declarations": 3,
+        "new_unique_names": 3,
+        "thmInfo": 3,
+        "public_thmInfo": 2,
+        "theorem_commands": 2
+      },
+      "Cloud": {
+        "declarations": 18,
+        "new_unique_names": 18,
+        "thmInfo": 14,
+        "public_thmInfo": 12,
+        "theorem_commands": 9
+      },
+      "Configuration": {
+        "declarations": 3,
+        "new_unique_names": 3,
+        "thmInfo": 3,
+        "public_thmInfo": 3,
+        "theorem_commands": 3
+      },
+      "Critical": {
+        "declarations": 9,
+        "new_unique_names": 9,
+        "thmInfo": 8,
+        "public_thmInfo": 6,
+        "theorem_commands": 6
+      },
+      "Exterior": {
+        "declarations": 13,
+        "new_unique_names": 13,
+        "thmInfo": 13,
+        "public_thmInfo": 4,
+        "theorem_commands": 3
+      },
+      "Far": {
+        "declarations": 4,
+        "new_unique_names": 4,
+        "thmInfo": 3,
+        "public_thmInfo": 3,
+        "theorem_commands": 3
+      },
+      "Field": {
+        "declarations": 17,
+        "new_unique_names": 17,
+        "thmInfo": 16,
+        "public_thmInfo": 5,
+        "theorem_commands": 3
+      },
+      "Main": {
+        "declarations": 8,
+        "new_unique_names": 8,
+        "thmInfo": 8,
+        "public_thmInfo": 5,
+        "theorem_commands": 5
+      },
+      "Near": {
+        "declarations": 5,
+        "new_unique_names": 5,
+        "thmInfo": 5,
+        "public_thmInfo": 4,
+        "theorem_commands": 4
+      },
+      "Radial": {
+        "declarations": 3,
+        "new_unique_names": 3,
+        "thmInfo": 3,
+        "public_thmInfo": 3,
+        "theorem_commands": 3
+      },
+      "Scales": {
+        "declarations": 36,
+        "new_unique_names": 36,
+        "thmInfo": 33,
+        "public_thmInfo": 10,
+        "theorem_commands": 10
+      },
+      "ShellKernel": {
+        "declarations": 13,
+        "new_unique_names": 13,
+        "thmInfo": 12,
+        "public_thmInfo": 5,
+        "theorem_commands": 4
+      },
+      "ThomasFermi": {
+        "declarations": 21,
+        "new_unique_names": 21,
+        "thmInfo": 16,
+        "public_thmInfo": 11,
+        "theorem_commands": 5
+      },
+      "Trace": {
+        "declarations": 5,
+        "new_unique_names": 5,
+        "thmInfo": 4,
+        "public_thmInfo": 1,
+        "theorem_commands": 1
+      }
+    },
+    "counting": "thmInfo includes generated declarations. public_thmInfo excludes isInternalOrNum and isPrivateName. theorem_commands counts source-level theorem declarations.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "collector": "Lean.collectAxioms on every imported Conjectures.UniversalIonization module constant, including generated declarations",
+    "log": [
+      "Lean.collectAxioms unique=9872 union=[Quot.sound, Classical.choice, propext] nonstandard=0",
+      "W4Ionization.Unconditional.universal_ionization_67_from_stage7_interface (Z : ℕ) (hz : 1 ≤ Z) :",
+      "  ↑(Screening.criticalNumber W4Ionization.RealHamiltonian.E Z) ≤ ↑Z + 16077 / 100 * ↑Z ^ (6 / 7)",
+      "W4Ionization.Unconditional.universal_ionization_67_refined (Z : ℕ) (hz : 1 ≤ Z) :",
+      "  ↑(Screening.criticalNumber W4Ionization.RealHamiltonian.E Z) ≤ ↑Z + 160 * ↑Z ^ (6 / 7)",
+      "W4Ionization.Unconditional.real_asymptotic_neutrality_67_from_stage7 (Z N : ℕ) (hz : 1 ≤ Z)",
+      "  (hn : ↑Z + 160 * ↑Z ^ (6 / 7) < ↑N) :",
+      "  W4Ionization.RealHamiltonian.E Z N = W4Ionization.RealHamiltonian.E Z (N - 1) ∧",
+      "    ¬W4Ionization.RealHamiltonian.HasEigenLeThreshold Z N",
+      "'W4Ionization.Unconditional.universal_ionization_67_from_stage7_interface' depends on axioms: [propext,",
+      " Classical.choice,",
+      " Quot.sound]",
+      "'W4Ionization.Unconditional.universal_ionization_67_refined' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W4Ionization.Unconditional.real_asymptotic_neutrality_67_from_stage7' depends on axioms: [propext,",
+      " Classical.choice,",
+      " Quot.sound]"
+    ],
+    "status": "passed",
+    "module_count": 244,
+    "unique_declarations": 9872,
+    "nonstandard_axioms": 0,
+    "stage9_source_lines": 1655,
+    "stage9_forbidden_tokens": 0,
+    "stage9_replay": {
+      "elapsed_seconds": 144.315,
+      "exit_code": 0,
+      "warnings": 0,
+      "jobs": 6,
+      "previously_built_inputs": "224 Stage 7 and 5 Stage 8 modules, all from the pinned read-only source tree",
+      "commands": [
+        "python3 -B .lake/replay.py (temporary driver for verify.run with cached research imports and an empty Stage 9 output directory)",
+        "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -R <worktree> -o <temporary>/<module>.olean <worktree>/<module>.lean",
+        "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false --stdin"
+      ],
+      "output": [
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Scales",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Trace",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.ShellKernel",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Critical",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Near",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Box",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Cloud",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Configuration",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Far",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Exterior",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Main",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Field",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Bridge",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.ThomasFermi",
+        "compiled Conjectures.UniversalIonization.Stage9Unconditional67.Radial"
+      ]
+    },
+    "additional_axiom_log": [
+      "'W4Ionization.Unconditional.Screening.Coherent.critical_via_tf' depends on axioms: [propext,",
+      " Classical.choice,",
+      " Quot.sound]",
+      "'W4Ionization.Unconditional.Screening.Adaptive.screening_input' depends on axioms: [propext,",
+      " Classical.choice,",
+      " Quot.sound]",
+      "'W4Ionization.Unconditional.Screening.Coherent.radial_comparison' depends on axioms: [propext,",
+      " Classical.choice,",
+      " Quot.sound]",
+      "'W4Ionization.Unconditional.Screening.Refined.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W4Ionization.Unconditional.Screening.Refined.eigen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W4Ionization.Unconditional.real_asymptotic_neutrality_sublinear' depends on axioms: [propext,",
+      " Classical.choice,",
+      " Quot.sound]"
+    ]
+  }
+}

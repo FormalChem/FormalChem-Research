@@ -1,0 +1,76 @@
+Coupled-Cluster Manuscript LaTeX Build Summary (277 Lean modules)
+=================================================================
+Date (CST):  2026-12-15 11:38:02 CST
+Compiler:    Tectonic 0.15.0 (XeTeX-based, --only-cached --keep-logs)
+Command:     tectonic -X compile main.tex --only-cached --keep-logs
+Working dir: attempts/Conjectures/W4_CoupledCluster/paper
+TeX lines:   5625 (wc -l paper/main.tex)
+Pages:       93
+File size:   965361 bytes
+SHA-256:     aed58aee3ee8a7d24dfa0862c639592ac00b1dc612c1de6682817d6e4ec05374
+PDF Title:   Global Existence, Spurious-Free Annuli, Saddle-Node Bifurcations, and Complete-Intersection Breakdown in Coupled-Cluster Theory: Analytic, Topological, and Algebraic Foundations with Formal Verification in Lean 4
+PDF Author:  Keqin Hu
+Overfull:    0 (grep -c Overfull main.log)
+Undefined:   0 (0 undefined citations, 0 undefined references, 0 undefined control sequences)
+PDF '??':    0 (pdftotext paper/main.pdf - | grep -c '??')
+PDF 'wrap':  0 (pdftotext paper/main.pdf - | grep -c 'wrap')
+Abs paths:   0 (/(home|mnt|Users)/ across REPORT.md, data/latex_build_summary.txt, paper/main.tex, paper/main.pdf)
+Figures:     7/7 embedded (fig1..fig7; Figure 1: .. Figure 7:)
+Theorem env: 81 theorem environments, 112 core theorem-like environments (81 theorem, 10 proposition,
+             4 lemma, 6 corollary, 3 definition, 8 remark), 115 theorem-like environment instances
+             (9 \newtheorem declarations, adding 1 conjecture, 1 assumption, 1 example) in main.tex
+Lean sync:   277 modules, 95,800 lines, 2,367 source-level public theorems/lemmas, 12,239 env-level
+             theorems, 17,718 env constants, 0 warnings, 0 forbidden tokens (incl. partial),
+             0 axiom violations ({propext, Classical.choice, Quot.sound})
+Logs:        main.log and main.blg deleted after the checks above
+
+Technical Notes
+---------------
+1. Manuscript metadata & typesetting:
+   - Added \hypersetup{pdftitle=..., pdfauthor={Keqin Hu}} so pdfinfo paper/main.pdf emits complete,
+     clean Title and Author metadata.
+   - Styled the module reference CCZ412OrbitDimension.lean in Section 6.13 consistently via \leanfile{...}
+     rather than the theorem-identifier macro \lean{...}.
+   - Clarified the theorem-like environment census as 115 theorem-like environment instances across
+     9 \newtheorem declarations.
+
+2. Mathematical & numerical scoping updates:
+   - Scoped skewToySegre / fultonDelta_skewToy_strict_drop (CCZ511SmoothAndToys.lean +
+     CCGeneralCCDBreakdown.lean) precisely as a formal Segre-series model drop theorem with an explicit
+     excess correction term (m-b+1)T, without claiming realization by a specific CCD truncation variety.
+   - Scoped excessAffineSolutionSet / excess_quadratic_system_exact_root_count_lt_ci
+     (CCGeneralCCDBreakdown.lean) precisely as an exact complex root-count counterexample on a fixed
+     affine quadratic system (cardinality 4 < 2^3 = 8 < 15 = naiveFultonCICCdeg(3,3)), noting that the
+     Bezout bound for three affine quadrics is already 2^3 = 8 so comparison with 15 does not by itself
+     constitute a generic-Hamiltonian geometric CCdeg counterexample.
+   - Clarified in Theorem thm:n2integrals and REPORT.md that the PySCF 2.15.1 eight-point comparison
+     residuals (2.22e-16 for S, 8.53e-14 for h_1, 1.54e-14 for ERIs; pyscf_vs_w46_norm in
+     scripts/stage9_n2_first_principles.py) compare two floating-point AO integral implementations and
+     are distinct from the formal Taylor-model envelope errors (1e-10 for AO ERIs, 2e-9 for S/h_1/L/L^{-T}
+     and SAO ERIs).
+   - Stated the full remaining formalization scope for (4,7) (Z(4,11)): completeness of the nine-orbit
+     classification of GL_7(C) on P(Lambda^3 C^7) (equivalently Lambda^3 C^7 \ {0}), formalization of the
+     nine orbit projective dimensions, and connecting those orbit strata to the actual incidence
+     stratification of Z(4,11).
+
+3. Formalized scope reflected in the manuscript (277 Lean 4.34.1 / Mathlib modules):
+   - Z(4,12) zero-premise unconditional affine Krull-dimension and codimension closure
+     (Sections 6.12--6.14; CCZ412ChevalleySlice, CCZ412E7Lie, CCZ412GradedJM, CCZ412NullconeCerts,
+     CCZ412NullconeCore, CCZ412NullconeClassification; z412_complete_intersection_unconditional,
+     z412_ccdeg_unconditional; 63-reflection W(E_7) invariant ring, 133D Z/2-graded e_7 subset M_56(C)
+     graded Jacobson-Morozov, and 2,186 -> 273 -> 131 -> 2,711 -> 380 -> 123 -> 94 nullcone elimination).
+   - General (d,v) CCD complete-intersection boundary and global variable-kernel Z(5,11) exclusion
+     (Sections 6.15 and 6.17; CCGeneralCCDBreakdown, CCZ511GlobalVariableKernel): unconditional Krull-dim
+     CI equalities for (4,4)=35, (4,5)=55 (disjoint leading-term degeneration) and (4,6)=75, (5,5)=75
+     (linear-fiber corank stratification); universal non-CI disproof outside the 6 ordered / 10 symmetric
+     candidates (ccd_not_complete_intersection_outside_six); formal C-lift of 80,80,79 minimal primes on
+     Z(5,11) (z511_non_equidimensional_over_complex); and GL_4 x GL_6 polynomial Gaussian-elimination
+     exclusion z511_global_holeRank1_variable_kernel_krullDim_le <= 70 < 75 across rank(omega) in {2,4,6}.
+   - Real-valued Slater-Condon bridge and unconditional first-principles continuous STO-3G branches for all
+     three molecular benchmarks (Section 7.5; CCRealSlaterCondonBridge for 36-det BeH2 and 103-det N2;
+     H4 on [2.8, 3.5] a_0; BeH2 on [2.50, 3.15] a_0; N2 on [1.90, 2.50] a_0 via two overlapping closed
+     subintervals [1.899, 2.205] and [2.195, 2.501] a_0 of closed half-width 0.153 embedded in Taylor-model
+     open neighborhoods of half-width 0.154, decoupled 2D+2D Cayley RHF, degree-7 active-MO envelopes
+     h <= 5e-9 and g <= 1e-9, and 20-patch Gram-matrix quadratic Kantorovich continuation with uniform
+     tubeMajorant delta <= 0.44, beta_0 <= 0.014, M_2 <= 20.25, 2*beta_0*M_2 <= 0.567 < 1, r_0 = 0.02,
+     r_1 = 0.07, n2_dissociation_branch_unconditional, and R = 2.068 a_0 agreement <= 1e-7).
