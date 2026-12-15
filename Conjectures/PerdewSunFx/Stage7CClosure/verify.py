@@ -102,7 +102,13 @@ run_cmd do
       if data.constNames.isEmpty then throwError "empty module {mod}"
       for name in data.constNames do
         let some ci := env.find? name | throwError "missing declaration {name}"
-        if ci.isUnsafe then throwError "unsafe declaration {name}"
+        if ci.isUnsafe then
+          -- Lean generates these constructor-index implementations in the prerequisites.
+          -- Still inspect their dependencies, and reject every such declaration in Stage 7C.
+          unless [`PerdewSunSchurPSD.ModMode.ctorIdx._impl, `PerdewSunSchurPSD6.CMode.ctorIdx._impl,
+                  `PerdewSunSchurPSD6.TailBranch.ctorIdx._impl].contains name do
+            throwError "unsafe declaration {name}"
+          IO.println s!"compiler-generated prerequisite {name}"
         if let .axiomInfo _ := ci then throwError "axiom {name}"
         count := count + 1
         for a in ← Lean.collectAxioms name do
@@ -113,7 +119,11 @@ run_cmd do
   IO.println s!"Lean.collectAxioms modules={targets.size} declarations={count} axioms={seen.toArray.qsort Name.lt} nonstandard=0"
 """)
     for name in ("Stage7C.slowest", "Stage7C.direct", "Stage7C.compact_ok", "Stage7C.budget",
-                 "Stage7C.targets", "Stage7C.bridge", "Stage7C.exchange", "Stage7C.unpolarized"):
+                 "Stage7C.targets", "Stage7C.thresholds", "Stage7C.tail_checks",
+                 "Stage7C.tail_unconditional", "Stage7C.certified_interior", "Stage7C.interior_of_remaining",
+                 "Stage7C.Reflect.interior_checks", "Stage7C.bridge_of_remaining",
+                 "Stage7C.exchange_of_remaining", "Stage7C.unpolarized_of_remaining",
+                 "Stage7C.bridge", "Stage7C.exchange", "Stage7C.unpolarized"):
         with path.open("a") as out:
             print(f"#print axioms {name}", file=out)
     subprocess.run(["lean", *FLAGS, path], env=env, cwd=ROOT, check=True)
@@ -142,14 +152,15 @@ def main():
         print(version.strip(), flush=True)
         if "version " + VERSION + "," not in version:
             raise SystemExit("unexpected Lean version")
-        base = dependencies(sources(), ["Stage7BridgeRepair.S7Assembly"])
+        base = dependencies(sources(), ["Stage7BridgeRepair.S7Assembly",
+                                       "PerdewSunSchurPSD.M1MellinCertDataRadial"])
         build(tmp, env, base, args.workers)
         new = {n: info for n, info in sources().items() if n.startswith("Stage7CClosure.")}
-        scan(new)
+        scan(base | new)
         peaks = build(tmp, env, new, args.workers)
-        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.Cover[0-9]+", n))
+        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.(?:Cover|TailSlabs|InteriorBatch)[0-9]+", n))
         print(f"shard_peak_KiB={shard} stage7c_peak_KiB={max(peaks.values())}", flush=True)
-        audit(tmp, env, sorted(new))
+        audit(tmp, env, sorted(base | new))
         peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
         print(f"prerequisites={len(base)} stage7c={len(new)} workers={args.workers} "
               f"wall_s={time.monotonic()-start:.2f} peak_KiB={peak} errors=0 warnings=0")
