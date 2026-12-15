@@ -304,7 +304,7 @@ done
 | `d1ce084a` | Joshi–Nguyen 必要方向与初版完整 `↔`（`CycleConvergence`、`JoshiNguyenConj91Full`） |
 | `02e744d5` | Vassena 15 维双边界稳定性（`VassenaBoundary15D`） |
 | `69e48fd8` | Vassena 全 16 维 $g^+(s)$ Hurwitz 稳定性（`VassenaGPlus16D`） |
-| `1becbe07` | 初版阶段报告 `T4_REPORT.md` |
+| `1becbe07` | 初版阶段报告 `ENZYME_CRNT_REPORT.md` |
 | `9fb9213f` | Vassena 16 维混合约化（`VassenaReduction16D`） |
 | `648d1367` | Vassena `CorePositive` 面 / 立方 / 仿射 / 射线骨架（`VassenaFaceCore16D`） |
 | `7d67c844` | Vassena 稀疏多项式引擎与 9 条半树射线证书（`VassenaPolyEngine`、`VassenaRayCerts16D`） |
@@ -312,7 +312,7 @@ done
 | `0678aaa1` | Vassena 34 面 / 17 射线半树装配（`VassenaHalfTree16D`） |
 | `77324b9f` | Vassena 无 Mathlib 快速打包键核与实语义桥（`VassenaBandFastCore`、`VassenaBandFastSemantics`） |
 | `8e679ace` | Vassena 64 分片纯内核带证书与无条件 `VassenaConj31`（`VassenaBandFastData`、`VassenaBandFastFactorChecks`、`VassenaBandFastGen`、`VassenaBandShard00..63`、`VassenaBandCert16D`、`VassenaConj31`） |
-| `35cc6987` | 升级 `CycleConvergence.lean`（Lemma 5.11）与 `JoshiNguyenConj91Full.lean` 至 `ClosedCompatClass`，重写 `T4_REPORT.md` 并对齐全量 `.olean` 时间戳 |
+| `35cc6987` | 升级 `CycleConvergence.lean`（Lemma 5.11）与 `JoshiNguyenConj91Full.lean` 至 `ClosedCompatClass`，重写 `ENZYME_CRNT_REPORT.md` 并对齐全量 `.olean` 时间戳 |
 
 ### 5.3 后续研究建议
 

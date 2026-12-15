@@ -21,8 +21,9 @@
 
 **FormalChem-Research** 是一个独立、可编译的归档仓库，把 FormalChem 项目的形式化研究成果集中到一处：
 各论文的形式化套件、前沿猜想攻关，以及最小依赖的经典对照挑战。它锁定与上游平台相同的工具链与依赖版本，
-因此根 [`lakefile.toml`](lakefile.toml) 覆盖的 1,232 个标准模块可在固定的 `chemlib`/`mathlib` 版本下
-从仓库根的干净检出直接重新编译；`Conjectures/` 下的 12 个自包含工作区由各自的脚本单独编译
+因此根 [`lakefile.toml`](lakefile.toml) 声明的四个库合计覆盖 **1,377 个标准模块**——`Conjectures` 1,232、
+`GACPersistence` 71、`Papers` 66、`ComparatorChallenges` 8——均可在固定的 `chemlib`/`mathlib` 版本下从仓库根的
+干净检出直接重新编译；`Conjectures/` 下另有 12 个自包含工作区（1,923 个 Lean 文件）由各自的脚本单独编译
 （见「仓库布局与构建范围」）。
 
 ### 三层定位

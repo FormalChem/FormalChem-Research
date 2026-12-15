@@ -38,8 +38,8 @@ All remaining multi-domain backlog items below remain `candidate` targets ready 
 ### File and naming
 
 - A standalone statement typically lives in `Conjectures/<ProblemSlug>.lean`, or in `Conjectures/<ProblemSlug>/Statement.lean` when it needs domain-specific helper definitions. A suite may state and prove its results in its own modules, as `Conjectures/Mohar/` does.
-- Statements may import Mathlib and stable `ChemPaperLib` definitions, and should keep dependencies light so an outsider can read the claim directly.
-- Open conjectures are **never** declared as `axiom`s in `ChemPaperLib/Megatheorems/`.
+- Statements may import Mathlib and stable `Chemlib` definitions, and should keep dependencies light so an outsider can read the claim directly.
+- Open conjectures are **never** declared as `axiom`s in `Chemlib/Megatheorems/`.
 
 ### Status vocabulary
 

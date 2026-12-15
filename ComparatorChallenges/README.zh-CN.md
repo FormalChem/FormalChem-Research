@@ -27,7 +27,7 @@
 
 每个挑战位于 `ComparatorChallenges/<ChallengeSlug>/`，或作为独立的 `ComparatorChallenges/<ChallengeSlug>.lean`。
 
-1. **最小导入。** 只用 Lean core 与 Mathlib，以及（确实必要时的）零公理的、经审计的 `ChemPaperLib` 定义。不得含证明工程辅助、自定义战术或非标准公理。
+1. **最小导入。** 只用 Lean core 与 Mathlib，以及（确实必要时的）零公理的、经审计的 `Chemlib` 定义。不得含证明工程辅助、自定义战术或非标准公理。
 2. **显式物理假设。** 每个经验或范围假设（质量作用、Butler–Volmer 动力学、位点守恒、平均场相互作用、理想溶液化学势）都以类型化参数或假设结构出现在挑战签名中。解答必须在完全相同的全称陈述上成立，不得加强假设或特化参数。
 3. **零 `sorry` 解答。** 每个被主张的解答都在挑战陈述下零 `sorry` 编译。挑战文件可以包含已证见证；一般命题的证明放在独立文件中。独立的语义审计记录只读归档于 [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md)。
 

@@ -356,11 +356,22 @@ $$\rho = \frac{R}{1-R}$$
 | 四谱主体证书 | [assault_e55_4spec/verification_summary.json](assault_e55_4spec/verification_summary.json)、[verify.py](assault_e55_4spec/verify.py) |
 | 四谱角点证书 | [assault_e55_4spec_corner/corner_summary.json](assault_e55_4spec_corner/corner_summary.json)、[verify_full_4spec.py](assault_e55_4spec_corner/verify_full_4spec.py)、[verify_full_4spec.log](assault_e55_4spec_corner/verify_full_4spec.log) |
 
-复现命令（可在仓库内任意目录执行；各 `verify.sh` 由脚本自身路径定位仓库根）：
+复现条件（`verify.sh` 由脚本自身路径定位仓库根，可在仓库内任意目录调用）：
 
-> **构建脚手架说明**：各 `verify.sh` 使用原始工程中的串行构建脚手架（`scripts/build_queue.sh`、`scripts/verify_axioms.sh`）。
-> 该脚手架**未随本归档仓库携带**；缺失时脚本会给出明确诊断并以退出码 2 结束，而非报“文件不存在”。
-> Lean 源码与全部证明逐字保留，未作任何改动。独立子项目（`lean*`、`*_design`）不在根 `lakefile.toml` 的构建范围内，详见仓库根 `README.md` 的“Repository layout and build scope”。
+**在本归档中可直接运行的复现（纯 Python，无外部脚手架）：**
+
+```
+# 精确证书：全 n、全维 m = 3
+cd Conjectures/RefinedBMV/all_n_cubic_complete && python3 -B verify_all_n.py --workers 4
+
+# 精确证书：四谱三角形（含角点）
+cd Conjectures/RefinedBMV/assault_e55_4spec_corner && python3 -B verify_full_4spec.py --workers 2 --summary corner_summary.json
+```
+
+**历史原始工作区复现条件（需原始工程的串行构建脚手架 `scripts/build_queue.sh`、`scripts/verify_axioms.sh`，未随本归档携带）：**
+
+> 该脚手架不在本归档中；缺失时下列脚本会给出明确诊断并以退出码 2 结束，而非报“文件不存在”。
+> Lean 源码与全部证明逐字保留。独立子项目（`lean*`、`*_design`）不在根 `lakefile.toml` 构建范围内，详见仓库根 `README.md` 的“Repository layout and build scope”。
 
 ```
 # Lean：全 n 解析与边界（含 758 项公理审计，自动生成 400 行前缀）
@@ -370,14 +381,9 @@ bash Conjectures/RefinedBMV/lean_alln/verify.sh
 bash Conjectures/RefinedBMV/lean_alln_finite/build.sh
 bash Conjectures/RefinedBMV/lean_alln_finite/verify.sh
 
-# Lean：解析桥接层 11 项（需原始工程脚手架 scripts/verify_axioms.sh；本归档未携带，缺失时返回 exit 2）
-scripts/verify_axioms.sh ExtremeWalk <11 项定理全名，见 2.1 节表格>
-
-# 精确证书：全 n、全维 m = 3
-cd Conjectures/RefinedBMV/all_n_cubic_complete && python3 -B verify_all_n.py --workers 4
-
-# 精确证书：四谱三角形（含角点）
-cd Conjectures/RefinedBMV/assault_e55_4spec_corner && python3 -B verify_full_4spec.py --workers 2 --summary corner_summary.json
+# Lean：解析桥接层 11 项——原命令为：
+#   scripts/verify_axioms.sh ExtremeWalk <定理全名列表，见 2.1 节表格>
+# （占位符需替换为实际定理全名；该脚本未随本归档携带）
 ```
 
 `ExtremeWalk` 的完整调用行、`lean_alln` 的 `LEAN_PATH` 与内存参数、`lean_alln_finite` 的单模块 RSS 上限，分别见三份验证日志首部与 [build.sh](lean_alln_finite/build.sh)、[verify.sh](lean_alln_finite/verify.sh)。

@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root=$(git rev-parse --show-toplevel)
-root=$(cd "$root" && pwd -P)
-cd "$root"
-phase="$root/Conjectures/RefinedBMV/phase4a_design"
+# --- repository location and harness preflight (cwd- and git-independent) ---
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+ROOT="$(cd -- "$SCRIPT_DIR/../../.." && pwd -P)"
+cd "$ROOT"
+if [ ! -f "$ROOT/scripts/build_queue.sh" ]; then
+  echo "error: this standalone verification workspace requires scripts/build_queue.sh," >&2
+  echo "       which is not bundled in this archive. The Lean sources are preserved" >&2
+  echo "       verbatim; see README.md ('Repository layout and build scope')." >&2
+  exit 2
+fi
+phase="$ROOT/Conjectures/RefinedBMV/phase4a_design"
 obj="$phase/.olean_bench"
 lock_dir=${CRNT_LOCK_DIR:-"$phase/.build-slots"}
 export CRNT_LAKE_JOBS=1 CRNT_LEAN_THREADS=1 CRNT_LOCK_DIR="$lock_dir"
