@@ -1,0 +1,57 @@
+$ mkdir -p .lake/build/lib/lean
+
+$ ./scripts/build_queue.sh lake env lean --root=attempts/Conjectures/RefinedBMV/lean -o .lake/build/lib/lean/Foundation.olean attempts/Conjectures/RefinedBMV/lean/Foundation.lean
+[build_queue] acquired slot=4 lake_budget=2 lean_budget=2 worker_setting=2 cpus=16,17,18,19
+[build_queue] slot=4 workers=2 wall=16s exit=0
+
+$ ./scripts/build_queue.sh lake env lean --root=attempts/Conjectures/RefinedBMV/lean -o .lake/build/lib/lean/Cert44.olean attempts/Conjectures/RefinedBMV/lean/Cert44.lean
+[build_queue] acquired slot=5 lake_budget=2 lean_budget=2 worker_setting=2 cpus=20,21,22,23
+[build_queue] slot=5 workers=2 wall=29s exit=0
+
+$ ./scripts/build_queue.sh lake env lean --root=attempts/Conjectures/RefinedBMV/lean -o .lake/build/lib/lean/Cert53.olean attempts/Conjectures/RefinedBMV/lean/Cert53.lean
+[build_queue] acquired slot=1 lake_budget=2 lean_budget=2 worker_setting=2 cpus=4,5,6,7
+[build_queue] slot=1 workers=2 wall=17s exit=0
+
+$ ./scripts/build_queue.sh lake env lean --root=attempts/Conjectures/RefinedBMV/lean -o .lake/build/lib/lean/Dim3OpenCases.olean attempts/Conjectures/RefinedBMV/lean/Dim3OpenCases.lean
+[build_queue] acquired slot=0 lake_budget=2 lean_budget=2 worker_setting=2 cpus=0,1,2,3
+[build_queue] slot=0 workers=2 wall=13s exit=0
+
+$ ./scripts/build_queue.sh lake env lean --stdin <<'LEAN'
+import Dim3OpenCases
+open scoped ComplexOrder MatrixOrder
+#check RefinedBMV.conjectureE_d3_5_3
+#check RefinedBMV.conjectureE_d3_4_4
+#check RefinedBMV.refinedBMV_E_d3_4_4
+#check RefinedBMV.conjectureE_d3_5_3_complexOrder
+#check RefinedBMV.conjectureE_d3_4_4_complexOrder
+LEAN
+[build_queue] acquired slot=2 lake_budget=2 lean_budget=2 worker_setting=2 cpus=8,9,10,11
+RefinedBMV.conjectureE_d3_5_3 : RefinedBMV.ConjectureE 3 5 3
+RefinedBMV.conjectureE_d3_4_4 : RefinedBMV.ConjectureE 3 4 4
+RefinedBMV.refinedBMV_E_d3_4_4 (A B : Matrix (Fin 3) (Fin 3) ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) :
+  ((A * B) ^ 4).trace.re ≤ (RefinedBMV.wordAvg 4 4 A B).re
+RefinedBMV.conjectureE_d3_5_3_complexOrder (A B : Matrix (Fin 3) (Fin 3) ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) :
+  ((A ^ (5 / 3) * B) ^ 3).trace ≤ RefinedBMV.wordAvg 5 3 A B
+RefinedBMV.conjectureE_d3_4_4_complexOrder (A B : Matrix (Fin 3) (Fin 3) ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef) :
+  ((A ^ (4 / 4) * B) ^ 4).trace ≤ RefinedBMV.wordAvg 4 4 A B
+[build_queue] slot=2 workers=2 wall=10s exit=0
+
+$ LEAN_PATH="$PWD/.lake/build/lib/lean" ./scripts/verify_axioms.sh Dim3OpenCases RefinedBMV.conjectureE_d3_5_3 RefinedBMV.conjectureE_d3_4_4 RefinedBMV.refinedBMV_E_d3_4_4 RefinedBMV.conjectureE_d3_5_3_complexOrder RefinedBMV.conjectureE_d3_4_4_complexOrder
+[build_queue] acquired slot=1 lake_budget=2 lean_budget=2 worker_setting=2 cpus=4,5,6,7
+[verify_axioms] RefinedBMV.conjectureE_d3_5_3: theorem/origin/type checks passed
+[verify_axioms] RefinedBMV.conjectureE_d3_4_4: theorem/origin/type checks passed
+[verify_axioms] RefinedBMV.refinedBMV_E_d3_4_4: theorem/origin/type checks passed
+[verify_axioms] RefinedBMV.conjectureE_d3_5_3_complexOrder: theorem/origin/type checks passed
+[verify_axioms] RefinedBMV.conjectureE_d3_4_4_complexOrder: theorem/origin/type checks passed
+'RefinedBMV.conjectureE_d3_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMV.conjectureE_d3_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMV.refinedBMV_E_d3_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMV.conjectureE_d3_5_3_complexOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMV.conjectureE_d3_4_4_complexOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+[build_queue] slot=1 workers=2 wall=9s exit=0
+[verify_axioms] RefinedBMV.conjectureE_d3_5_3: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] RefinedBMV.conjectureE_d3_4_4: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] RefinedBMV.refinedBMV_E_d3_4_4: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] RefinedBMV.conjectureE_d3_5_3_complexOrder: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] RefinedBMV.conjectureE_d3_4_4_complexOrder: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] PASS: 5 declaration(s)

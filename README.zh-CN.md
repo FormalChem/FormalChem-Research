@@ -1,0 +1,144 @@
+<div align="center">
+
+# FormalChem-Research
+
+**化学形式化研究成果的整合归档仓库（Lean 4）——论文套件、前沿猜想攻关与经典对照挑战。**
+
+<p>
+  <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
+  <img alt="Mathlib v4.36.0" src="https://img.shields.io/badge/Mathlib-v4.36.0-1f6feb?style=flat-square">
+  <img alt="chemlib v0.5.0" src="https://img.shields.io/badge/chemlib-v0.5.0-6f42c1?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square">
+</p>
+
+<sub>English: [`README.md`](README.md)。以英文页为准；两页在同一次提交内维护。</sub>
+
+</div>
+
+---
+
+## 本仓库是什么
+
+**FormalChem-Research** 是一个独立、可编译的归档仓库，把 FormalChem 项目的形式化研究成果集中到一处：
+各论文的形式化套件、前沿猜想攻关，以及最小依赖的经典对照挑战。它锁定与上游平台相同的工具链与依赖版本，
+因此其中每个模块都能在固定的 `chemlib`/`mathlib` 版本下从干净检出重新编译。
+
+### 三层定位
+
+| 层级 | 仓库 | 角色 |
+|---|---|---|
+| 核心库 | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | 严格审核、以人把关的基础库（双盲评审）。其余一切都依赖它。 |
+| 平台 | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | 开放、高吞吐的孵化平台，在 `chemlib` 之上形式化新的化学，成熟成果再回流上游。 |
+| 研究归档 | **`FormalChem-Research`**（本仓库） | 把项目的研究交付物——论文套件、前沿猜想攻关、对照挑战——整合为一个自洽、可引用的 Lean 包。 |
+
+这一分工对应 Lean 生态中 `mathlib ↔ 下游项目` 的关系：`chemlib` 是缓慢、经审核的基座；`FormalChem` 是
+快速平台；本归档则把由此产出的研究成果集中保存，便于编译、阅读与引用。
+
+---
+
+## 状态标注约定
+
+每个条目按其所在目录自身记录的状态标注，而非预测：
+
+- **`proved`（已证）**——登记陈述经内核验证、零 `sorry`，且仅使用标准公理（`propext`、`Classical.choice`、`Quot.sound`）。
+- **`statement_audited`（陈述已审）**——陈述已形式化并经独立复核确认为忠实且仍开放的目标，证明被有意留空（`pending_proof`）。
+- **`staged`（阶段性）**——前沿攻关，内核验证了一族**已陈述**的定理或部分结果，而底层一般问题在目录所记录的若干范围内仍然开放。
+- **`in-progress`（在途）**——开放猜想攻关，携带经认证的部分结果与探索性数值证书/探针；标题猜想**未**被宣称已证。
+
+---
+
+## `Papers/` —— 形式化套件（8 套）
+
+每套以零 `sorry` 的逐篇论文形式化在仓内归档，附手稿与对齐说明。完整陈述集与状态见各目录的 `README.md`。
+
+| 套件 | 主题 |
+|---|---|
+| [`ComplexBalancedGAC/`](Papers/ComplexBalancedGAC/) | 复平衡全局吸引子猜想 |
+| [`DeficiencyTheory/`](Papers/DeficiencyTheory/) | 亏数零与亏数一定理 |
+| [`ElectrocatalysisHER_OER/`](Papers/ElectrocatalysisHER_OER/) | HER / OER 电催化微观动力学 |
+| [`ElectrocatalysisScalingWall/`](Papers/ElectrocatalysisScalingWall/) | 四电子 OER/ORR 的普适标度墙 |
+| [`FrumkinMultistationarity/`](Papers/FrumkinMultistationarity/) | Frumkin/Temkin 侧向相互作用表面网络 |
+| [`NH3SynthesisDeepTheory/`](Papers/NH3SynthesisDeepTheory/) | 氨合成深层理论 |
+| [`NH3SynthesisMechanisms/`](Papers/NH3SynthesisMechanisms/) | 氨合成机理 |
+| [`NonIdealCRNT/`](Papers/NonIdealCRNT/) | 非理想复平衡网络 |
+
+---
+
+## `Conjectures/` —— 前沿猜想工作
+
+### 登记在册的猜想条目
+
+这些是从平台沿袭下来的目录条目：**14 项对其登记陈述给出了内核验证的证明或反驳，1 项为已审的开放陈述。**
+各条目的定理数与完整细节见 [`Conjectures/README.md`](Conjectures/README.md)。
+
+| 条目 | 领域 | 状态 |
+|---|---|---|
+| [`UniversalIonization/`](Conjectures/UniversalIonization/) | QuantumChemistry | `proved`（登记陈述）——另见下方阶段性的 `Stage7/`、`Stage8*/` |
+| [`ElectrocatalysisGlobalLimits/`](Conjectures/ElectrocatalysisGlobalLimits/) | Electrochemistry | `proved` |
+| [`LowerEndotacticPersistence/`](Conjectures/LowerEndotacticPersistence/) | Kinetics | `proved` |
+| [`PerdewSunFx/`](Conjectures/PerdewSunFx/) | QuantumChemistry | `proved` |
+| [`LJ8GlobalMin/`](Conjectures/LJ8GlobalMin/) | Structure | `proved` |
+| [`BeIonization/`](Conjectures/BeIonization/) | QuantumChemistry | `proved` |
+| [`MullerQ2Atomic/`](Conjectures/MullerQ2Atomic/) | QuantumChemistry | `proved` |
+| [`MorseAnd2DLJ/`](Conjectures/MorseAnd2DLJ/) | Structure | `proved`（登记）——另见下方 `m8_engine/` 验证引擎 |
+| [`CatalysisHopfERK/`](Conjectures/CatalysisHopfERK/) | Kinetics | `proved` |
+| [`PhaseEqThermo/`](Conjectures/PhaseEqThermo/) | Thermodynamics | `proved` |
+| [`FancherHorowitz/`](Conjectures/FancherHorowitz/) | StatisticalMechanics | `proved` |
+| [`Mohar/`](Conjectures/Mohar/) | Structure | `proved` |
+| [`ZZUnimodality/`](Conjectures/ZZUnimodality/) | OrganicAndInorganic | `proved` |
+| [`ComplexBalancedGAC.lean`](Conjectures/ComplexBalancedGAC.lean) | Kinetics | `proved`（经 `Papers/ComplexBalancedGAC` 适配器） |
+| [`SquareLatticeSAW.lean`](Conjectures/SquareLatticeSAW.lean) | PolymerAndSoftMatter | `statement_audited`（哈希锁定的开放目标） |
+
+### 前沿攻关（扩展）
+
+在登记目录之外，本归档还收录以下前沿攻关。它们是如实的在途工作：经内核验证的 Lean 模块只证明其所陈述的定理，
+而标题开放问题在各目录所记录的范围内仍然开放。
+
+| 攻关 | 状态 | 概述 |
+|---|---|---|
+| [`CoulombHKVRep/`](Conjectures/CoulombHKVRep/) | `staged` | 三维库仑体系的定量 Hohenberg–Kohn 稳定性与 Sobolev 域 $v$-可表示性。内核验证的 Lean 4 证书套件（9 个核心模块、114 个公开声明，仅标准公理，`-DwarningAsError=true`），附手稿与纯 CPU 数值脚本；连续 PDE 支柱在独立的伴随仓库中形式化；一般 $N$-可表示范围按目录分类仍开放。 |
+| [`RefinedBMV/`](Conjectures/RefinedBMV/) | `in-progress` | 精细 Bessis–Moussa–Villani 下界猜想（Open Quantum Problems 40）。为结构性与部分结果提供经认证的 Lean 4 模块（如 [`Phase6QmALT/`](Conjectures/RefinedBMV/Phase6QmALT/)、[`Phase6R1N1/`](Conjectures/RefinedBMV/Phase6R1N1/)），大量纯 CPU 精确证书，以及一份详尽研究报告；一般下界猜想仍然开放。 |
+| [`CoupledCluster/Stage10Closure/`](Conjectures/CoupledCluster/Stage10Closure/) | `staged` | 耦合簇 CCSD 分岔与 $Z^4_{11}$ 支集分类的第 10 阶段闭合。经验证的闭合模块，设计说明见 [`stage10_design/`](Conjectures/CoupledCluster/stage10_design/)；`stage10_design/lean_skeletons/` 下的设计骨架按设计含 `sorry` 占位，不属于已验证的闭合结果。 |
+| [`MorseAnd2DLJ/m8_engine/`](Conjectures/MorseAnd2DLJ/m8_engine/) | 支撑 | 支撑 Morse 与二维 Lennard-Jones 全局极小工作的验证引擎（分离 / 计数 / SDP / 分支定界，附 Lean 可靠性内核）。 |
+| [`UniversalIonization/Stage7/`、`Stage8*/`](Conjectures/UniversalIonization/) | `staged` | 向仍开放的原子电离界 $N_c(Z) \le Z+1$ 推进。[`Stage8Sublinear67/`](Conjectures/UniversalIonization/Stage8Sublinear67/) 携带经认证的显式亚线性排除界 $N > Z + 180\,Z^{8/9}$；对所有 $Z$ 的一般界仍开放。 |
+
+---
+
+## `ComparatorChallenges/` —— 经典对照陈述（8 套）
+
+最小依赖的经典陈述，外部读者无需 `chemlib` 即可独立重证：**1 项已证，7 项陈述已审。**
+见 [`ComparatorChallenges/README.md`](ComparatorChallenges/)。
+
+---
+
+## `vendor/`
+
+[`vendor/openai-math-persistence/`](vendor/openai-math-persistence/) 是一个只读、Apache-2.0 的有界持久性证明底座，
+由部分猜想工作使用，编译为 `GACPersistence` 库。复平衡全局吸引子猜想的在先工作——包括
+[`marpaia/crnt-lean`](https://github.com/marpaia/crnt-lean)（MIT）——在相关目录 README 中致谢；本归档不复现也不依赖该工作。
+
+---
+
+## 编译与验证
+
+工具链：**Lean `v4.36.0`**、**Mathlib `v4.36.0`**（`fc4f59e5`）、**`chemlib@v0.5.0`**，锁定于
+[`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
+
+```bash
+# 解析依赖（首次运行会拉取锁定的 mathlib 与 chemlib）。
+lake exe cache get        # 可选：若有则拉取 mathlib 预编译 olean
+lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete
+```
+
+根 [`lakefile.toml`](lakefile.toml) 声明四个库——`GACPersistence`、`Papers`、`Conjectures`、
+`ComparatorChallenges`——且不设默认目标，因此裸 `lake build` 不会触发重型编译：请如上指定具体模块或库。
+各子项目的代表性模块在本工具链下均可干净编译（`GACPersistence`、`Papers.DeficiencyTheory.*`、
+`Conjectures.CoulombHKVRep.*`、`Conjectures.RefinedBMV.Phase6QmALT.*`、
+`Conjectures.UniversalIonization.Stage8Sublinear67.*`、`Conjectures.CoupledCluster.Stage10Closure.*`）。
+
+---
+
+## 许可
+
+Apache-2.0——见 [`LICENSE`](LICENSE)。`vendor/` 下的第三方代码保留其各自上游许可（见该目录说明）。
+

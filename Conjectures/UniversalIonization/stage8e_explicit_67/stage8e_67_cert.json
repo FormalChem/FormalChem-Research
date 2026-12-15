@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "stage": "8E",
+    "target": "B(Z) <= C_spec Z^2  =>  N_c(Z) <= Z + C_{6/7} Z^{6/7}",
+    "conventions": "kinetic -Delta/2; D=1/2 int int; c=2^{3/2}/(3 pi^2); L_crit=2c/5; one-body trace Tr^-(-Delta/2-Phi) as in Stage 8D",
+    "grounded_on": "stage8d_explicit_57 (f6f9ee55): Theorem 1 exact reduction",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "numpy": "2.5.5"
+  },
+  "results": {
+    "A_phase_space": {
+      "pintegral": "16*sqrt(2)*pi*W**(5/2)/15",
+      "L_crit_from_phase_space": "4*sqrt(2)/(15*pi**2)",
+      "equals_2c_over_5": true,
+      "equals_4sqrt2_over_15pi2": true,
+      "L_crit_float": 0.03821061121671709,
+      "note": "spin 2 and kinetic p^2/2 both built in; matches Stage 8D obstruction constant"
+    },
+    "B_tf_virial_cancellation": {
+      "solution": {
+        "D": "T/3",
+        "A": "7T/3",
+        "E": "-T",
+        "P": "5T/3",
+        "j": "5T/(3c)"
+      },
+      "L_crit_virial": "2*c/5",
+      "identity": "-E_TF - D(n_TF) = 2T/3 = L_crit * int Phi^{5/2}  (EXACT, no remainder)",
+      "consequence": "so (L) reduces to the ONE-SIDED trace upper bound Tr[(-Delta/2-Phi)_-] <= L_crit int Phi^{5/2} + C_- Z^2"
+    },
+    "C_subharmonic": {
+      "laplacian_identity": "Delta Phi = +4 pi n_TF >= 0 on R^3 minus {0}  (Phi subharmonic)",
+      "mean_value": "(Phi * |g_l|^2)(x) >= Phi(x) for |x|>l  [verified numerically]",
+      "num_checks": 18,
+      "all_hold": true,
+      "harmonic_region": "exact equality (Newton's theorem), margin = 0",
+      "subharmonic_region_min_margin": 0.0007265918385088721,
+      "grad_window": {
+        "l": 0.37,
+        "num": 72.09353105704604,
+        "exact": 72.09353105251539,
+        "claim": "||grad g_l||^2 = (pi/l)^2"
+      }
+    },
+    "D_remainder_integrals": {
+      "exterior_kinetic": "int_{b/Z}^inf |x|^{-2}(Z/r)^{3/2} dx = 8 pi Z^2 / sqrt(b)",
+      "inner_weyl_mass": "int_0^{b/Z}(Z/r)^{5/2} dx = 8 pi sqrt(b) Z^2",
+      "inner_state_count": "int_0^{b/Z}(Z/r)^{3/2} dx = (8 pi/3) b^{3/2} = O(1) states",
+      "both_O_Z2": true,
+      "balance": "inner ~ sqrt(b) Z^2 vs kinetic ~ Z^2/sqrt(b): optimum b = O(1)",
+      "neumann_surface_route_exponent": "Z^{13/6} (surface term O(M^2/L)); subharmonic route removes it, leaving only kinetic (pi/l)^2 -> Z^2",
+      "used_only": "the pointwise bound Phi(r) <= Z/r (n_TF*|.|^{-1} >= 0)"
+    },
+    "E_inner_hydrogen_trace": {
+      "definition": "S(b) = Tr[(-Delta/2 - 1/r)_-] on B(0,b) Dirichlet, spin 2",
+      "role": "CORROBORATION: true inner (Dirichlet) trace = Z^2 S(2b), showing finiteness and ~sqrt(b) scale. The rigorous upper bound in the proof uses the cruder count*magnitude C_in(b) Z^2 (no boundary-condition subtlety), which overestimates this.",
+      "hydrogen_ground_state_check": {
+        "numeric": -0.49999444642511215,
+        "exact": -0.5
+      },
+      "table": [
+        {
+          "b": 1.0,
+          "S_M2500": 0.0,
+          "S_M5000": 0.0,
+          "S_over_sqrtb": 0.0
+        },
+        {
+          "b": 2.0,
+          "S_M2500": 0.24999978227051212,
+          "S_M5000": 0.24999994629704078,
+          "S_over_sqrtb": 0.17677665732291023
+        },
+        {
+          "b": 5.0,
+          "S_M2500": 0.992832983401055,
+          "S_M5000": 0.9928337542235156,
+          "S_over_sqrtb": 0.44400875296001996
+        },
+        {
+          "b": 10.0,
+          "S_M2500": 2.0096922279630127,
+          "S_M5000": 2.0096950984623927,
+          "S_over_sqrtb": 0.6355213913617516
+        },
+        {
+          "b": 20.0,
+          "S_M2500": 3.2844574498406782,
+          "S_M5000": 3.2844687054745116,
+          "S_over_sqrtb": 0.7344295295411744
+        }
+      ],
+      "finite_and_order1": "S(b) < infinity, grows ~ sqrt(b) (Scott region), O(Z^2) overall"
+    },
+    "F_named_inequalities": {
+      "young": "||Phi*mu||_{3/2} <= ||Phi||_{3/2}, ||mu||_1=1  [finite check ok]",
+      "berezin_lieb": "Tr(H_-) <= sum_a (h_a)_- for H=sum h_a|g_a><g_a|, frame  [finite check ok]",
+      "newton": "(1/|.|)*|g_l|^2 = 1/|x| on |x|>l (exact); smearing a radial prob. measure cannot increase D(.,.): D(f*mu)<=D(f) via |hat mu|<=1 [check ok]",
+      "clr": "N_-(-Delta/2 - W) <= C_CLR int W^{3/2}  (explicit constant in literature)",
+      "status": "these are standard named inequalities with explicit constants; they are the only non-elementary inputs and are NOT re-derived here"
+    },
+    "G_reduction_map": {
+      "alpha_formula": "alpha = 1 - 3 delta/7; delta=1/3 => 6/7, mu=2",
+      "kappa_B": 3.0147759022079503,
+      "A0": 99.92974456102975,
+      "c1": 8.491785499724424,
+      "rows": [
+        {
+          "C_spec": 1,
+          "K0": 8.01477590220795,
+          "best_a": 4.583392846056929,
+          "C": 62.422327993939234,
+          "C_integer": 63
+        },
+        {
+          "C_spec": 10,
+          "K0": 17.01477590220795,
+          "best_a": 4.10698433650342,
+          "C": 85.27100664559086,
+          "C_integer": 86
+        },
+        {
+          "C_spec": 100,
+          "K0": 107.01477590220794,
+          "best_a": 3.147343564851878,
+          "C": 184.47994530991627,
+          "C_integer": 185
+        }
+      ],
+      "map": "C_spec -> ceil C_{6/7}: 1->63, 10->86, 100->185 (reproduces Stage 8D)"
+    },
+    "H_five_sevenths": {
+      "needed": "mu = 5/3 via cancellation of the two +1/2 Z^2 Scott terms to O(Z^{5/3})",
+      "elementary_gives": "one-sided trace upper bound with O(Z^2) remainder only",
+      "verdict": "5/7 is NOT closed by this mechanism; needs explicit Dirac-Schwinger (Fefferman-Seco / Siedentop-Weikard / Solovej-Spitzer). Matches 8D."
+    }
+  },
+  "reduction_outputs": [
+    {
+      "C_spec": 1,
+      "K0": 8.01477590220795,
+      "best_a": 4.583392846056929,
+      "C": 62.422327993939234,
+      "C_integer": 63
+    },
+    {
+      "C_spec": 10,
+      "K0": 17.01477590220795,
+      "best_a": 4.10698433650342,
+      "C": 85.27100664559086,
+      "C_integer": 86
+    },
+    {
+      "C_spec": 100,
+      "K0": 107.01477590220794,
+      "best_a": 3.147343564851878,
+      "C": 184.47994530991627,
+      "C_integer": 185
+    }
+  ],
+  "status": {
+    "exact_and_verified": [
+      "A phase-space L_crit = 4 sqrt2/(15 pi^2) = 2c/5 (spin 2, -Delta/2)",
+      "B TF virial + EXACT cancellation -E_TF-D = L_crit int Phi^{5/2}",
+      "C Delta Phi = 4 pi n_TF >= 0; exterior mean-value inequality (numeric)",
+      "D both O(Z^2) remainder integrals, exact coefficients 8 pi/sqrt(b), 8 pi sqrt(b)",
+      "E inner Dirichlet-hydrogen trace finite ~ sqrt(b) (numeric, converged)",
+      "G exponent algebra alpha=1-3delta/7 and exact map C_spec->C_{6/7} (63/86/185)"
+    ],
+    "cited_standard_inequalities": [
+      "Berezin-Lieb (operator Jensen) - direction finite-checked",
+      "Newton's theorem / subharmonic mean value - elementary",
+      "Young L^{3/2} convolution contraction - finite-checked",
+      "CLR bound N_- <= C_CLR int W^{3/2} - explicit constant in literature",
+      "Lieb variational principle for the (U) trial - constructive"
+    ],
+    "honest_scope": {
+      "exponent_6_7": "UNCONDITIONAL given the cited standard inequalities; beats Stage 7's 8/9 for all Z>=1",
+      "constant_C_spec": "explicit and FINITE via the mechanism (sum of explicit sub-constants); a single sharp rational value is NOT driven here. C_{6/7} is reported via the exact Stage 8D map for C_spec in {1,10,100}.",
+      "inner_ball": "the Scott region |x|<=b/Z contributes Z^2 S(b); handled by the crude hydrogenic bound (O(Z^2)); sharp Scott NOT required for 6/7.",
+      "five_sevenths": "NOT closed; needs explicit Dirac-Schwinger cancellation.",
+      "overstatement_corrected": "'no error at all' refers ONLY to potential smearing in the exterior; kinetic cost and inner ball are genuine O(Z^2) terms."
+    }
+  }
+}

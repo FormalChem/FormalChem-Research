@@ -1,0 +1,392 @@
+import ColumnCover
+import AffineCheck122_1_212_0
+import AffineCheck122_1_212_1
+import AffineCheck122_1_212_2
+import AffineCheck122_1_212_3
+import AffineCheck122_1_212_4
+import AffineCheck122_1_212_5
+import AffineCheck122_1_212_6
+import AffineCheck122_1_212_7
+import AffineCheck122_1_212_8
+import AffineCheck122_1_212_9
+import AffineCheck122_1_212_10
+import AffineCheck122_1_212_11
+import AffineCheck122_1_212_12
+import AffineCheck122_1_212_13
+import AffineCheck122_1_212_14
+import AffineCheck122_1_212_15
+import AffineCheck122_1_212_16
+import AffineCheck122_1_212_17
+import AffineCheck122_1_212_18
+import AffineCheck122_1_212_19
+import AffineCheck122_1_212_20
+import AffineCheck122_1_212_21
+import AffineCheck122_1_212_22
+import AffineCheck122_1_212_23
+import AffineCheck122_1_212_24
+import AffineCheck122_1_212_25
+import AffineCheck122_1_212_26
+import AffineCheck122_1_212_27
+import AffineCheck122_1_212_28
+import AffineCheck122_1_212_29
+import AffineCheck122_1_212_30
+import AffineCheck122_1_212_31
+import AffineCheck122_1_212_32
+import AffineCheck122_1_212_33
+import AffineCheck122_1_212_34
+import AffineCheck122_1_212_35
+import AffineCheck122_1_212_36
+import AffineCheck122_1_212_37
+import AffineCheck122_1_212_38
+import AffineCheck122_1_212_39
+import AffineCheck122_1_212_40
+import AffineCheck122_1_212_41
+import AffineCheck122_1_212_42
+import AffineCheck122_1_212_43
+import AffineCheck122_1_212_44
+import AffineCheck122_1_212_45
+import AffineCheck122_1_212_46
+import AffineCheck122_1_212_47
+import AffineCheck122_1_212_48
+import AffineCheck122_1_212_49
+import AffineCheck122_1_212_50
+import AffineCheck122_1_212_51
+import AffineCheck122_1_212_52
+import AffineCheck122_1_212_53
+import AffineCheck122_1_212_54
+import AffineCheck122_1_212_55
+import AffineCheck122_1_212_56
+import AffineCheck122_1_212_57
+import AffineCheck122_1_212_58
+import AffineCheck122_1_212_59
+import AffineCheck122_1_212_60
+import AffineCheck122_1_212_61
+import AffineCheck122_1_212_62
+import AffineCheck122_1_212_63
+import AffineCheck122_1_212_64
+import AffineCheck122_1_212_65
+import AffineCheck122_1_212_66
+import AffineCheck122_1_212_67
+import AffineCheck122_1_212_68
+import AffineCheck122_1_212_69
+import AffineCheck122_1_212_70
+import AffineCheck122_1_212_71
+import AffineCheck122_1_212_72
+import AffineCheck122_1_212_73
+import AffineCheck122_1_212_74
+import AffineCheck122_1_212_75
+import AffineCheck122_1_212_76
+import AffineCheck122_1_212_77
+import AffineCheck122_1_212_78
+import AffineCheck122_1_212_79
+import AffineCheck122_1_212_80
+import AffineCheck122_1_212_81
+import AffineCheck122_1_212_82
+import AffineCheck122_1_212_83
+import AffineCheck122_1_212_84
+import AffineCheck122_1_212_85
+import AffineCheck122_1_212_86
+import AffineCheck122_1_212_87
+import AffineCheck122_1_212_88
+import AffineCheck122_1_212_89
+import AffineCheck122_1_212_90
+import AffineCheck122_1_212_91
+import AffineCheck122_1_212_92
+import AffineCheck122_1_212_93
+import AffineCheck122_1_212_94
+import AffineCheck122_1_212_95
+import AffineCheck122_1_212_96
+import AffineCheck122_1_212_97
+import AffineCheck122_1_212_98
+import AffineCheck122_1_212_99
+import AffineCheck122_1_212_100
+import AffineCheck122_1_212_101
+import AffineCheck122_1_212_102
+import AffineCheck122_1_212_103
+import AffineCheck122_1_212_104
+import AffineCheck122_1_212_105
+import AffineCheck122_1_212_106
+import AffineCheck122_1_212_107
+import AffineCheck122_1_212_108
+import AffineCheck122_1_212_109
+import AffineCheck122_1_212_110
+import AffineCheck122_1_212_111
+import AffineCheck122_1_212_112
+import AffineCheck122_1_212_113
+import AffineCheck122_1_212_114
+import AffineCheck122_1_212_115
+import AffineCheck122_1_212_116
+import AffineCheck122_1_212_117
+import AffineCheck122_1_212_118
+import AffineCheck122_1_212_119
+import AffineCheck122_1_212_120
+import AffineCheck122_1_212_121
+import AffineCheck122_1_212_122
+import AffineCheck122_1_212_123
+import AffineCheck122_1_212_124
+import AffineCheck122_1_212_125
+import AffineCheck122_1_212_126
+import AffineCheck122_1_212_127
+import AffineCheck122_1_212_128
+import AffineCheck122_1_212_129
+import AffineCheck122_1_212_130
+import AffineCheck122_1_212_131
+import AffineCheck122_1_212_132
+import AffineCheck122_1_212_133
+import AffineCheck122_1_212_134
+import AffineCheck122_1_212_135
+import AffineCheck122_1_212_136
+import AffineCheck122_1_212_137
+import AffineCheck122_1_212_138
+import AffineCheck122_1_212_139
+import AffineCheck122_1_212_140
+import AffineCheck122_1_212_141
+import AffineCheck122_1_212_142
+import AffineCheck122_1_212_143
+import AffineCheck122_1_212_144
+import AffineCheck122_1_212_145
+import AffineCheck122_1_212_146
+import AffineCheck122_1_212_147
+import AffineCheck122_1_212_148
+import AffineCheck122_1_212_149
+import AffineCheck122_1_212_150
+import AffineCheck122_1_212_151
+import AffineCheck122_1_212_152
+import AffineCheck122_1_212_153
+import AffineCheck122_1_212_154
+import AffineCheck122_1_212_155
+import AffineCheck122_1_212_156
+import AffineCheck122_1_212_157
+import AffineCheck122_1_212_158
+import AffineCheck122_1_212_159
+import AffineCheck122_1_212_160
+import AffineCheck122_1_212_161
+import AffineCheck122_1_212_162
+import AffineCheck122_1_212_163
+import AffineCheck122_1_212_164
+import AffineCheck122_1_212_165
+import AffineCheck122_1_212_166
+import AffineCheck122_1_212_167
+import AffineCheck122_1_212_168
+import AffineCheck122_1_212_169
+import AffineCheck122_1_212_170
+import AffineCheck122_1_212_171
+import AffineCheck122_1_212_172
+import AffineCheck122_1_212_173
+import AffineCheck122_1_212_174
+import AffineCheck122_1_212_175
+import AffineCheck122_1_212_176
+import AffineCheck122_1_212_177
+import AffineCheck122_1_212_178
+import AffineCheck122_1_212_179
+import AffineCheck122_1_212_180
+import AffineCheck122_1_212_181
+import AffineCheck122_1_212_182
+import AffineCheck122_1_212_183
+import AffineCheck122_1_212_184
+import AffineCheck122_1_212_185
+import AffineCheck122_1_212_186
+import AffineCheck122_1_212_187
+import AffineCheck122_1_212_188
+set_option maxRecDepth 20000
+set_option maxHeartbeats 16000000
+namespace RefinedBMV.Phase5R5
+
+theorem certified122_1_212 : Certified row122_1_212 := by
+  apply certified_of_cover (n := 189) (by decide +kernel)
+  exact
+    (Covers.cons check122_1_212_0
+    (Covers.cons check122_1_212_1
+    (Covers.cons check122_1_212_2
+    (Covers.cons check122_1_212_3
+    (Covers.cons check122_1_212_4
+    (Covers.cons check122_1_212_5
+    (Covers.cons check122_1_212_6
+    (Covers.cons check122_1_212_7
+    (Covers.cons check122_1_212_8
+    (Covers.cons check122_1_212_9
+    (Covers.cons check122_1_212_10
+    (Covers.cons check122_1_212_11
+    (Covers.cons check122_1_212_12
+    (Covers.cons check122_1_212_13
+    (Covers.cons check122_1_212_14
+    (Covers.cons check122_1_212_15
+    (Covers.cons check122_1_212_16
+    (Covers.cons check122_1_212_17
+    (Covers.cons check122_1_212_18
+    (Covers.cons check122_1_212_19
+    (Covers.cons check122_1_212_20
+    (Covers.cons check122_1_212_21
+    (Covers.cons check122_1_212_22
+    (Covers.cons check122_1_212_23
+    (Covers.cons check122_1_212_24
+    (Covers.cons check122_1_212_25
+    (Covers.cons check122_1_212_26
+    (Covers.cons check122_1_212_27
+    (Covers.cons check122_1_212_28
+    (Covers.cons check122_1_212_29
+    (Covers.cons check122_1_212_30
+    (Covers.cons check122_1_212_31
+    (Covers.cons check122_1_212_32
+    (Covers.cons check122_1_212_33
+    (Covers.cons check122_1_212_34
+    (Covers.cons check122_1_212_35
+    (Covers.cons check122_1_212_36
+    (Covers.cons check122_1_212_37
+    (Covers.cons check122_1_212_38
+    (Covers.cons check122_1_212_39
+    (Covers.cons check122_1_212_40
+    (Covers.cons check122_1_212_41
+    (Covers.cons check122_1_212_42
+    (Covers.cons check122_1_212_43
+    (Covers.cons check122_1_212_44
+    (Covers.cons check122_1_212_45
+    (Covers.cons check122_1_212_46
+    (Covers.cons check122_1_212_47
+    (Covers.cons check122_1_212_48
+    (Covers.cons check122_1_212_49
+    (Covers.cons check122_1_212_50
+    (Covers.cons check122_1_212_51
+    (Covers.cons check122_1_212_52
+    (Covers.cons check122_1_212_53
+    (Covers.cons check122_1_212_54
+    (Covers.cons check122_1_212_55
+    (Covers.cons check122_1_212_56
+    (Covers.cons check122_1_212_57
+    (Covers.cons check122_1_212_58
+    (Covers.cons check122_1_212_59
+    (Covers.cons check122_1_212_60
+    (Covers.cons check122_1_212_61
+    (Covers.cons check122_1_212_62
+    (Covers.cons check122_1_212_63
+    (Covers.cons check122_1_212_64
+    (Covers.cons check122_1_212_65
+    (Covers.cons check122_1_212_66
+    (Covers.cons check122_1_212_67
+    (Covers.cons check122_1_212_68
+    (Covers.cons check122_1_212_69
+    (Covers.cons check122_1_212_70
+    (Covers.cons check122_1_212_71
+    (Covers.cons check122_1_212_72
+    (Covers.cons check122_1_212_73
+    (Covers.cons check122_1_212_74
+    (Covers.cons check122_1_212_75
+    (Covers.cons check122_1_212_76
+    (Covers.cons check122_1_212_77
+    (Covers.cons check122_1_212_78
+    (Covers.cons check122_1_212_79
+    (Covers.cons check122_1_212_80
+    (Covers.cons check122_1_212_81
+    (Covers.cons check122_1_212_82
+    (Covers.cons check122_1_212_83
+    (Covers.cons check122_1_212_84
+    (Covers.cons check122_1_212_85
+    (Covers.cons check122_1_212_86
+    (Covers.cons check122_1_212_87
+    (Covers.cons check122_1_212_88
+    (Covers.cons check122_1_212_89
+    (Covers.cons check122_1_212_90
+    (Covers.cons check122_1_212_91
+    (Covers.cons check122_1_212_92
+    (Covers.cons check122_1_212_93
+    (Covers.cons check122_1_212_94
+    (Covers.cons check122_1_212_95
+    (Covers.cons check122_1_212_96
+    (Covers.cons check122_1_212_97
+    (Covers.cons check122_1_212_98
+    (Covers.cons check122_1_212_99
+    (Covers.cons check122_1_212_100
+    (Covers.cons check122_1_212_101
+    (Covers.cons check122_1_212_102
+    (Covers.cons check122_1_212_103
+    (Covers.cons check122_1_212_104
+    (Covers.cons check122_1_212_105
+    (Covers.cons check122_1_212_106
+    (Covers.cons check122_1_212_107
+    (Covers.cons check122_1_212_108
+    (Covers.cons check122_1_212_109
+    (Covers.cons check122_1_212_110
+    (Covers.cons check122_1_212_111
+    (Covers.cons check122_1_212_112
+    (Covers.cons check122_1_212_113
+    (Covers.cons check122_1_212_114
+    (Covers.cons check122_1_212_115
+    (Covers.cons check122_1_212_116
+    (Covers.cons check122_1_212_117
+    (Covers.cons check122_1_212_118
+    (Covers.cons check122_1_212_119
+    (Covers.cons check122_1_212_120
+    (Covers.cons check122_1_212_121
+    (Covers.cons check122_1_212_122
+    (Covers.cons check122_1_212_123
+    (Covers.cons check122_1_212_124
+    (Covers.cons check122_1_212_125
+    (Covers.cons check122_1_212_126
+    (Covers.cons check122_1_212_127
+    (Covers.cons check122_1_212_128
+    (Covers.cons check122_1_212_129
+    (Covers.cons check122_1_212_130
+    (Covers.cons check122_1_212_131
+    (Covers.cons check122_1_212_132
+    (Covers.cons check122_1_212_133
+    (Covers.cons check122_1_212_134
+    (Covers.cons check122_1_212_135
+    (Covers.cons check122_1_212_136
+    (Covers.cons check122_1_212_137
+    (Covers.cons check122_1_212_138
+    (Covers.cons check122_1_212_139
+    (Covers.cons check122_1_212_140
+    (Covers.cons check122_1_212_141
+    (Covers.cons check122_1_212_142
+    (Covers.cons check122_1_212_143
+    (Covers.cons check122_1_212_144
+    (Covers.cons check122_1_212_145
+    (Covers.cons check122_1_212_146
+    (Covers.cons check122_1_212_147
+    (Covers.cons check122_1_212_148
+    (Covers.cons check122_1_212_149
+    (Covers.cons check122_1_212_150
+    (Covers.cons check122_1_212_151
+    (Covers.cons check122_1_212_152
+    (Covers.cons check122_1_212_153
+    (Covers.cons check122_1_212_154
+    (Covers.cons check122_1_212_155
+    (Covers.cons check122_1_212_156
+    (Covers.cons check122_1_212_157
+    (Covers.cons check122_1_212_158
+    (Covers.cons check122_1_212_159
+    (Covers.cons check122_1_212_160
+    (Covers.cons check122_1_212_161
+    (Covers.cons check122_1_212_162
+    (Covers.cons check122_1_212_163
+    (Covers.cons check122_1_212_164
+    (Covers.cons check122_1_212_165
+    (Covers.cons check122_1_212_166
+    (Covers.cons check122_1_212_167
+    (Covers.cons check122_1_212_168
+    (Covers.cons check122_1_212_169
+    (Covers.cons check122_1_212_170
+    (Covers.cons check122_1_212_171
+    (Covers.cons check122_1_212_172
+    (Covers.cons check122_1_212_173
+    (Covers.cons check122_1_212_174
+    (Covers.cons check122_1_212_175
+    (Covers.cons check122_1_212_176
+    (Covers.cons check122_1_212_177
+    (Covers.cons check122_1_212_178
+    (Covers.cons check122_1_212_179
+    (Covers.cons check122_1_212_180
+    (Covers.cons check122_1_212_181
+    (Covers.cons check122_1_212_182
+    (Covers.cons check122_1_212_183
+    (Covers.cons check122_1_212_184
+    (Covers.cons check122_1_212_185
+    (Covers.cons check122_1_212_186
+    (Covers.cons check122_1_212_187
+    (Covers.cons check122_1_212_188
+    (Covers.empty _ _))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+theorem nonneg122_1_212 {M t u : ℝ} (hM : 0 ≤ M) (ht : 0 ≤ t) (hu : 0 ≤ u) :
+    0 ≤ row122_1_212.value M t u := surface_sound certified122_1_212 hM ht hu
+
+end RefinedBMV.Phase5R5

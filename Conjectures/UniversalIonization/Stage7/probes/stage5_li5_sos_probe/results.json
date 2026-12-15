@@ -1,0 +1,559 @@
+{
+  "verdict": "GO",
+  "scope": "Projection for geometry replay with a new sound tensor checker. No full run or proof of its soundness. Existing checkLi5Tree does not accept tensor leaves.",
+  "gate": {
+    "wall_min_8_slots_lt_60": true,
+    "olean_GiB_lt_2": true
+  },
+  "projected_full_tree": {
+    "totals": {
+      "wall_min_8_slots": 16.32009143678161,
+      "cpu_min": 131.9592322988506,
+      "olean_GiB": 0.24543197108753795,
+      "cpu_hours": 2.1993205383141765,
+      "ideal_cpu_min_8_slots": 16.494904037356324,
+      "leaf_count": 16516
+    },
+    "by_tier": {
+      "outer": {
+        "units": 448,
+        "wall_min_8_slots": 0.47226666666666667,
+        "cpu_min": 3.7781333333333333,
+        "olean_GiB": 0.004695367813110351
+      },
+      "triangle": {
+        "units": 301,
+        "wall_min_8_slots": 0.31416875,
+        "cpu_min": 2.51335,
+        "olean_GiB": 0.003248666226863861
+      },
+      "p1_gram": {
+        "units": 2632,
+        "wall_min_8_slots": 3.130983333333333,
+        "cpu_min": 25.09173333333333,
+        "olean_GiB": 0.05792184472084045
+      },
+      "p12_tensor": {
+        "units": 12449,
+        "wall_min_8_slots": 7.723567083333334,
+        "cpu_min": 63.82187333333334,
+        "olean_GiB": 0.04200750663876533
+      },
+      "p12_legacy": {
+        "units": 686,
+        "wall_min_8_slots": 3.2655472701149426,
+        "cpu_min": 25.896342298850577,
+        "olean_GiB": 0.09826743854530927
+      },
+      "assembly": {
+        "units": 16515,
+        "wall_min_8_slots": 1.3487250000000002,
+        "cpu_min": 10.789800000000001,
+        "olean_GiB": 0.03663089498877525
+      },
+      "core_integer": {
+        "units": 1,
+        "wall_min_8_slots": 0.021500000000000002,
+        "cpu_min": 0.025,
+        "olean_GiB": 0.0006841346621513367
+      },
+      "core_legacy": {
+        "units": 1,
+        "wall_min_8_slots": 0.043333333333333335,
+        "cpu_min": 0.043000000000000003,
+        "olean_GiB": 0.001976117491722107
+      }
+    }
+  },
+  "assumptions": [
+    "Stage 4 tier ratio estimator, ceiling per tier, separately rounding tensor and legacy p12. One split per projected leaf minus one. Timed batches include import, elaboration and serialization. Both checker cores charged once serially. Eight occupied slots assumed.",
+    "Assembly measures strict cut, both normalized children and equality of all child endpoints with explicit boxes, not cross-module theorem references or final linking.",
+    "Legacy p12 uses measured 10-leaf packed rate with 1/145 allocated to high-precision fallback. Integer 50 is a seeded sample of the chosen 2633 tensor leaves (31 Stage 4, 19 refit).",
+    "Excludes witness search, mathlib soundness development/build, audits, queue waits and concurrent memory contention. File sizes are .olean only. All wall estimates are scenarios, not bounds."
+  ],
+  "stress": {
+    "method": "Double tensor cost and bytes, charge every legacy p12 at the componentwise maximum of prior packed50 and both new legacy timings.",
+    "totals": {
+      "wall_min_8_slots": 32.05566541666667,
+      "cpu_min": 218.80799666666667,
+      "olean_GiB": 0.29162451550364493,
+      "cpu_hours": 3.6467999444444446,
+      "ideal_cpu_min_8_slots": 27.350999583333333,
+      "leaf_count": 16516
+    }
+  },
+  "sampling": {
+    "method": "2000 root-cluster resamples, fixed timings. Percentiles 2.5, 50, 97.5. Not a scheduling or performance confidence interval.",
+    "valid_draws": 1999,
+    "quantiles": {
+      "wall_min_8_slots": [
+        14.413009324712645,
+        16.282856609195402,
+        18.170228800287354
+      ],
+      "cpu_min": [
+        116.74376608620692,
+        131.63703321839083,
+        146.7566219482759
+      ],
+      "olean_GiB": [
+        0.20231446869029054,
+        0.24448250519304437,
+        0.2880119922847069
+      ]
+    }
+  },
+  "baseline": {
+    "stage4_source": "../stage4_li5_corner_probe/results.json",
+    "packed_source": "../li5_p2_breakthrough/bench_compact_results.json",
+    "stage4_totals": {
+      "wall_min_8_slots": 195.09390858264985,
+      "cpu_min": 1124.4159535272406,
+      "olean_GiB": 2.642004250874367,
+      "ideal_cpu_min_8_slots": 140.55199419090508
+    },
+    "stage4_leaf_count": 24338,
+    "packed50": {
+      "batch_leaves": 50,
+      "cpu_s_per_leaf": 3.2248,
+      "wall_s_per_leaf": 4.4762,
+      "rss_KiB": 983580,
+      "rss_GiB": 0.9380149841308594,
+      "olean_bytes": 6825416,
+      "source_bytes": 3680256,
+      "widths": {
+        "grid_10000": 50,
+        "input_bits": 19,
+        "packed_horner_bits": 2891,
+        "packed_coef_bits": 213,
+        "cleared_bits": 315,
+        "transform_bits": 645
+      },
+      "status": "PASS",
+      "user_s": 147.73,
+      "system_s": 13.51,
+      "wall_s": 223.81,
+      "p12_only_estimates": {
+        "original": {
+          "wall_min_8_slots": 908.52871875,
+          "ideal_cpu_min_8_slots": 654.533625,
+          "olean_GiB": 12.385959807783365
+        },
+        "extrapolated_refit": {
+          "wall_min_8_slots": 875.9474248616975,
+          "ideal_cpu_min_8_slots": 631.0610016741884,
+          "olean_GiB": 11.941779466251269
+        }
+      }
+    },
+    "profile": {
+      "count": 50,
+      "seconds": 157.2,
+      "s_per_leaf": 3.144,
+      "rss_GiB": 1.194,
+      "BernOnly_s": 73.84,
+      "CrossOnly_s": 23.52
+    },
+    "diagnosis": "packed50 stores up to 40 degree-seven corner polynomials per leaf plus subdivided interval, scale, point and Bernstein witnesses. checkSegment checks a homogeneous evaluation, envelope, and Horner equality. checkCorner also compares cleared coefficients. Q uses products of unreduced denominators. The old Bernstein/Cross subbenchmarks are not an additive breakdown of packed50."
+  },
+  "slice": {
+    "seed": 20261212,
+    "frontier": 2057,
+    "roots": 412,
+    "node_count": 44830,
+    "source_leaves": 22621,
+    "source_tiers": {
+      "p12": 20607,
+      "p1_gram": 1774,
+      "outer": 128,
+      "triangle": 112
+    },
+    "stage4": {
+      "total": 5078,
+      "by_method": {
+        "outer": 102,
+        "p1_gram": 577,
+        "triangle": 47,
+        "merged": 3800,
+        "old": 552
+      }
+    },
+    "stage4_passing_internal": {
+      "outer": 0,
+      "triangle": 0,
+      "p1_gram": 37,
+      "p12": 17073
+    },
+    "remaining_internal": 4666,
+    "stage4_initial_scalar_ge_target": 3,
+    "lp_sampled_positive": 2568,
+    "lp_exact_scalar_positive": 2544,
+    "lp_exact_tensor_boxes": 1593,
+    "selected": {
+      "total": 3431,
+      "by_method": {
+        "outer": 102,
+        "p1_gram": 504,
+        "triangle": 47,
+        "merged": 1708,
+        "tensor": 925,
+        "old": 145
+      }
+    },
+    "reduction": 0.8483267760045975,
+    "selected_splits": 3019,
+    "method": "Reuse Stage 4 donor selection and angular field fitting on the 4666 residual boxes. Regularized LP for all 30 plane coefficients plus five coordinate bounds, 7x7 radii and 129 angles per pair. Sampled constraints only propose, exact radial minima and 25 degree-(4,4) radial Bernstein rows with angular subdivision decide. No cuts across sample roots.",
+    "if_all_positive_candidates_were_certified": {
+      "total": 2404,
+      "by_method": {
+        "outer": 99,
+        "p1_gram": 419,
+        "triangle": 46,
+        "merged": 690,
+        "sos": 630,
+        "tensor": 446,
+        "old": 74
+      }
+    },
+    "lp_data": "lp.jsonl"
+  },
+  "putinar": {
+    "seed": 20261213,
+    "design": "One uniformly chosen intact root per consecutive group of 8 of the 412, including last partial group. Optimize all 4666 residual nodes, attempt SDP only inside these 52 roots, stop at first uncertified pair per box.",
+    "roots": 52,
+    "original_leaves": 2799,
+    "eligible_internal": 522,
+    "stage4": {
+      "total": 574,
+      "by_method": {
+        "outer": 3,
+        "merged": 437,
+        "p1_gram": 68,
+        "old": 66
+      }
+    },
+    "lp_tensor": {
+      "total": 416,
+      "by_method": {
+        "outer": 3,
+        "merged": 214,
+        "p1_gram": 63,
+        "tensor": 109,
+        "old": 27
+      }
+    },
+    "lp_plus_sos": {
+      "total": 288,
+      "by_method": {
+        "outer": 3,
+        "merged": 98,
+        "p1_gram": 45,
+        "sos": 76,
+        "tensor": 48,
+        "old": 18
+      }
+    },
+    "boxes_attempted": 121,
+    "boxes_exact": 115,
+    "pair_sdps": 399,
+    "pair_gram_exact": 393,
+    "pair_unresolved": 6,
+    "solver_status": {
+      "AlmostSolved": 288,
+      "Solved": 111
+    },
+    "chosen_sos_pairs": 299,
+    "reduction_vs_original": 0.8971061093247589,
+    "full_leaves_simple_ratio": 11109,
+    "setup": "3 variables (x,y,t) mapped to [-1,1]^3. Degree <=7 polynomial F=(x²+y²+5/2)²-(x²+y²-2xyt)(m+ux+vy-gt+B(3t²-1))². Degree 8 Putinar with 1-z_i² generators, Gram sizes 35+20+20+20, 165 coefficients, 1260 upper triangle entries. Clarabel dual trace normalization maximizes the common lower eigenvalue bound for all Gram blocks. Round, correct one sigma0 entry for each monomial, verify every rational coefficient and positive LDL pivots using gmpy2. python-flint constructs target.",
+    "gram_file": "gram.jsonl.gz",
+    "gram_gzip_bytes": 13172463,
+    "decisions": "sdp.jsonl",
+    "positive_min_ldl_pivot_float": 0.0001525704602399032,
+    "root_paths": [
+      "0000000000000000011",
+      "00000000000000000000001001",
+      "000000000000000000000001001000000010",
+      "00000000000000000000000010001001000000",
+      "0000000000000000000000000001000100001",
+      "0000000000000000000000000001000100000000101",
+      "000000000000000000000000000100000000011",
+      "000000000000000000000000000010010000010001",
+      "0000000000000000000000000000011",
+      "0000000000000000000000000000010010000011",
+      "00000000000000000000000000000100010100001",
+      "0000000000000000000000000000010000000100010",
+      "0000000000000000000000000000000010100010000011",
+      "0000000000000000000000000000000010100001000000",
+      "00000000000000000000000000000000101000000001000000",
+      "000000000000000000000000000000001000010010",
+      "000000000000000000000000000000000100100110100100",
+      "000000000000000000000000000000000100100100001",
+      "0000000000000000000000000000000000101000000101",
+      "00000000000000000000000000000000001001001000000",
+      "00000000000000000000000000000000001000100001010",
+      "000000000000000000000000000000000010000000100101",
+      "000000000000000000000000000000000000010011010010",
+      "00000000000000000000000000000000000001001100001111",
+      "000000000000000000000000000000000000010000100000010",
+      "00000000000000000000000000000000000000100110001",
+      "000000000000000000000000000000000000001000101000010",
+      "00000000000000000000000000000000000000100000111",
+      "000000000000000000000000000000000000000100100101",
+      "00000000000000000000000000000000000000010001010000001",
+      "000000000000000000000000000000000000000100001011011011",
+      "000000000000000000000000000000000000000100001011000000",
+      "000000000000000000000000000000000000000100001000110",
+      "000000000000000000000000000000000000000100000010110",
+      "000000000000000000000000000000000000000000011101",
+      "0000000000000000000000000000000000000000000101001010111",
+      "00000000000000000000000000000000000000000001010000101110",
+      "000000000000000000000000000000000000000000010011010",
+      "0000000000000000000000000000000000000000000011011001000000",
+      "0000000000000000000000000000000000000000000011010000111",
+      "0000000000000000000000000000000000000000000011000010100",
+      "00000000000000000000000000000000000000000000101101110",
+      "000000000000000000000000000000000000000000001011010110011",
+      "000000000000000000000000000000000000000000001011001000011110101",
+      "000000000000000000000000000000000000000000001011000110",
+      "000000000000000000000000000000000000000000001001010111",
+      "0000000000000000000000000000000000000000000001111000",
+      "000000000000000000000000000000000000000000000101110100",
+      "0000000000000000000000000000000000000000000001011001000",
+      "00000000000000000000000000000000000000000000001010011010101",
+      "00000000000000000000000000000000000000000000001000000",
+      "000000000000000000000000000000000000000000000000101000"
+    ],
+    "status": "NO-GO for 5000–7000 leaves with this ansatz. Failed SDP calls are inconclusive, not proofs of impossibility. Gram data excluded from selected kernel route."
+  },
+  "additional_radial_split": {
+    "accepted_boxes": 2452,
+    "remaining_leaves": 2504,
+    "method": "Bisect longer radius within individual failed pairs to depth 6. Not costed or used in main projection. See refined.json and refine.log."
+  },
+  "kernel": {
+    "method": "Init only. 64-bit zigzag inputs, common integer denominators, 1e-12 radial lower grid, endpoints and stationary points, recomputed field and Gram entries. Pack degree (4,4,5) homogeneous coefficients with Kronecker strides (1,5,25) at radix 2^384. Reject if absolute sum bound reaches 2^383. Add 150 sign guards and inspect the mask. Greedy contiguous angular cover on 1024 bins.",
+    "segments": 1425,
+    "cpu_speedup_vs_prior": 10.48374512353706,
+    "size_factor_vs_prior": 37.67617575623758,
+    "cpu_speedup_vs_local_old10": 7.3179453836150845,
+    "size_factor_vs_local_old10": 42.43894899536321,
+    "checked_axioms": "integer50Batch.log, #print axioms ok0 only, [propext]",
+    "benchmarks": {
+      "outer10": {
+        "file": "outer10.json",
+        "count": 10,
+        "wall_s": 5.06,
+        "user_s": 4.83,
+        "system_s": 0.23,
+        "max_rss_KiB": 555168,
+        "olean_bytes": 112536,
+        "source_bytes": 30823,
+        "queue_inclusive_s": 5.141355040948838,
+        "wall_s_unit": 0.506,
+        "cpu_s_unit": 0.506,
+        "olean_bytes_unit": 11253.6
+      },
+      "triangle10": {
+        "file": "triangle10.json",
+        "count": 10,
+        "wall_s": 5.01,
+        "user_s": 4.76,
+        "system_s": 0.25,
+        "max_rss_KiB": 551588,
+        "olean_bytes": 115888,
+        "source_bytes": 30915,
+        "queue_inclusive_s": 5.088918723165989,
+        "wall_s_unit": 0.501,
+        "cpu_s_unit": 0.501,
+        "olean_bytes_unit": 11588.8
+      },
+      "p1_gram10": {
+        "file": "p1_gram10.json",
+        "count": 10,
+        "wall_s": 5.71,
+        "user_s": 5.37,
+        "system_s": 0.35,
+        "max_rss_KiB": 550076,
+        "olean_bytes": 236296,
+        "source_bytes": 43664,
+        "queue_inclusive_s": 5.780987467151135,
+        "wall_s_unit": 0.571,
+        "cpu_s_unit": 0.572,
+        "olean_bytes_unit": 23629.6
+      },
+      "old10": {
+        "file": "old10.json",
+        "count": 10,
+        "wall_s": 22.46,
+        "user_s": 21.66,
+        "system_s": 0.85,
+        "max_rss_KiB": 722096,
+        "olean_bytes": 1537648,
+        "source_bytes": 819469,
+        "queue_inclusive_s": 22.54337083082646,
+        "wall_s_unit": 2.246,
+        "cpu_s_unit": 2.2510000000000003,
+        "olean_bytes_unit": 153764.8
+      },
+      "fallback10": {
+        "file": "fallback10.json",
+        "count": 10,
+        "wall_s": 78.91,
+        "user_s": 32.78,
+        "system_s": 10.01,
+        "max_rss_KiB": 724408,
+        "olean_bytes": 1603608,
+        "source_bytes": 931671,
+        "queue_inclusive_s": 78.98904367210343,
+        "wall_s_unit": 7.891,
+        "cpu_s_unit": 4.279,
+        "olean_bytes_unit": 160360.8
+      },
+      "assembly50": {
+        "file": "assembly50.json",
+        "count": 50,
+        "wall_s": 1.96,
+        "user_s": 1.77,
+        "system_s": 0.19,
+        "max_rss_KiB": 522252,
+        "olean_bytes": 119080,
+        "source_bytes": 27062,
+        "queue_inclusive_s": 2.024695159867406,
+        "wall_s_unit": 0.0392,
+        "cpu_s_unit": 0.0392,
+        "olean_bytes_unit": 2381.6
+      },
+      "packed10": {
+        "file": "packed10.json",
+        "count": 10,
+        "wall_s": 38.85,
+        "user_s": 7.18,
+        "system_s": 0.69,
+        "max_rss_KiB": 648636,
+        "olean_bytes": 40144,
+        "source_bytes": 12198,
+        "queue_inclusive_s": 38.92477178107947,
+        "wall_s_unit": 3.8850000000000002,
+        "cpu_s_unit": 0.7869999999999999,
+        "olean_bytes_unit": 4014.4
+      },
+      "compact50": {
+        "file": "compact50.json",
+        "count": 50,
+        "wall_s": 35.35,
+        "user_s": 34.44,
+        "system_s": 1.36,
+        "max_rss_KiB": 865468,
+        "olean_bytes": 169872,
+        "source_bytes": 54265,
+        "queue_inclusive_s": 35.42601653467864,
+        "wall_s_unit": 0.7070000000000001,
+        "cpu_s_unit": 0.716,
+        "olean_bytes_unit": 3397.44
+      },
+      "integer50": {
+        "file": "integer50.json",
+        "count": 50,
+        "wall_s": 14.89,
+        "user_s": 14.57,
+        "system_s": 0.81,
+        "max_rss_KiB": 814672,
+        "olean_bytes": 181160,
+        "source_bytes": 58190,
+        "queue_inclusive_s": 14.978012124076486,
+        "wall_s_unit": 0.2978,
+        "cpu_s_unit": 0.30760000000000004,
+        "olean_bytes_unit": 3623.2
+      }
+    },
+    "notes": "packed10 here is an early 512-bit tensor prototype on different Stage 4 leaves under high CPU contention, not prior packed10. compact50 and integer50 use the same boxes and greedy covers."
+  },
+  "exact_scan": {
+    "checks": {
+      "leaves": 2633,
+      "overflow_pairs": 0,
+      "pair_failure": 0,
+      "scalar_failure": 0
+    },
+    "stats": {
+      "max_bound_bits": 337
+    },
+    "minslack": "1911611775353/112500000000000000",
+    "wall_s": 24.942634951788932,
+    "cpu_s": 26.351701911
+  },
+  "exact_replay": {
+    "old_replay_tiers": {
+      "outer": 102,
+      "triangle": 47,
+      "p1_gram": 504,
+      "p12": 145
+    },
+    "old_replay_min_bound": "11002376028245387/285768000000000",
+    "packed_input_stats": {
+      "grid_10000": 145,
+      "input_bits": 17,
+      "packed_horner_bits": 3071,
+      "packed_coef_bits": 256,
+      "cleared_bits": 501,
+      "transform_bits": 826
+    },
+    "packed_input_failures": [
+      [
+        "0000000000000000000000000000010010100000101001000001",
+        "grid 10000 loses leaf at 38.499682967409804"
+      ]
+    ],
+    "gram_pairs_replayed": 393,
+    "sos_boxes_replayed": 115,
+    "wall_s": 73.47317179525271,
+    "cpu_s": 73.285880885
+  },
+  "fallback": {
+    "status": "pass",
+    "path": "0000000000000000000000000000010010100000101001000001",
+    "grid": 1000000,
+    "benchmark": "fallback10.json",
+    "included": true
+  },
+  "full_tree_lean": "not_run",
+  "soundness_new_checker": "not_run",
+  "operator_seams": "seams.json",
+  "reproduction": {
+    "cwd": "probes/stage5_li5_sos_probe",
+    "python": "python3 -B",
+    "versions": {
+      "python": "3.12.16",
+      "clarabel": "0.11.1",
+      "gmpy2": "2.3.2",
+      "flint": "0.9.0",
+      "numpy": "2.5.5",
+      "lean": "4.34.1"
+    },
+    "env": {
+      "OMP_NUM_THREADS": 2,
+      "OPENBLAS_NUM_THREADS": 2,
+      "CRNT_BUILD_SLOTS": 8,
+      "CRNT_LEAN_THREADS": 2,
+      "CRNT_LAKE_JOBS": 1,
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "commands": [
+      "optimize.py",
+      "sos.py (resume until all 121 candidates processed)",
+      "refine.py",
+      "kernel.py 1",
+      "kernel.py 10",
+      "compact.py 50",
+      "integer.py 50",
+      "other.py assembly outer triangle p1_gram old",
+      "scan.py",
+      "replay.py",
+      "fallback.py",
+      "results.py"
+    ],
+    "queue": "scripts/build_queue.sh /usr/bin/time -f \"METRICS %e %U %S %M\" lean -j2 -DwarningAsError=true -o Batch.olean Batch.lean",
+    "affinity": "12–15 initially, 36–39 after the first SDP run and early timing. Final benchmark queue CPUs 36,37. TemporaryDirectory under probe only."
+  }
+}

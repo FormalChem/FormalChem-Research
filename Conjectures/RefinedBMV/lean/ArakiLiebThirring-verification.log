@@ -1,0 +1,54 @@
+$ ./scripts/build_queue.sh lake env lean -o attempts/Conjectures/RefinedBMV/lean/.olean_alt/Foundation.olean attempts/Conjectures/RefinedBMV/lean/Foundation.lean
+[build_queue] acquired slot=0 lake_budget=2 lean_budget=2 worker_setting=2 cpus=0,1,2,3
+[build_queue] slot=0 workers=2 wall=16s exit=0
+
+$ LEAN_PATH="$PWD/attempts/Conjectures/RefinedBMV/lean/.olean_alt" ./scripts/build_queue.sh lake env lean -o attempts/Conjectures/RefinedBMV/lean/.olean_alt/ArakiLiebThirring.olean attempts/Conjectures/RefinedBMV/lean/ArakiLiebThirring.lean
+[build_queue] acquired slot=0 lake_budget=2 lean_budget=2 worker_setting=2 cpus=0,1,2,3
+[build_queue] slot=0 workers=2 wall=14s exit=0
+
+$ LEAN_PATH="$PWD/attempts/Conjectures/RefinedBMV/lean/.olean_alt" ./scripts/verify_axioms.sh ArakiLiebThirring RefinedBMV.trace_pow_two_mul_le RefinedBMV.trace_exp_add_le_trace_pow RefinedBMV.conjectureE_implies_conjectureL RefinedBMV.conjectureL_symm
+[build_queue] acquired slot=0 lake_budget=2 lean_budget=2 worker_setting=2 cpus=0,1,2,3
+[verify_axioms] RefinedBMV.trace_pow_two_mul_le: theorem/origin/type checks passed
+[verify_axioms] RefinedBMV.trace_exp_add_le_trace_pow: theorem/origin/type checks passed
+[verify_axioms] RefinedBMV.conjectureE_implies_conjectureL: theorem/origin/type checks passed
+[verify_axioms] RefinedBMV.conjectureL_symm: theorem/origin/type checks passed
+'RefinedBMV.trace_pow_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMV.trace_exp_add_le_trace_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMV.conjectureE_implies_conjectureL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefinedBMV.conjectureL_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+[build_queue] slot=0 workers=2 wall=12s exit=0
+[verify_axioms] RefinedBMV.trace_pow_two_mul_le: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] RefinedBMV.trace_exp_add_le_trace_pow: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] RefinedBMV.conjectureE_implies_conjectureL: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] RefinedBMV.conjectureL_symm: axioms=[propext, Classical.choice, Quot.sound]
+[verify_axioms] PASS: 4 declaration(s)
+
+$ LEAN_PATH="$PWD/attempts/Conjectures/RefinedBMV/lean/.olean_alt" ./scripts/build_queue.sh lake env lean --stdin <<'LEAN'
+import ArakiLiebThirring
+#print RefinedBMV.ConjectureL
+#check RefinedBMV.conjectureL_symm
+#check RefinedBMV.trace_pow_two_mul_le
+#check RefinedBMV.lie_trotter
+#check RefinedBMV.trace_exp_add_le_trace_pow
+#check RefinedBMV.conjectureE_implies_conjectureL
+LEAN
+[build_queue] acquired slot=0 lake_budget=2 lean_budget=2 worker_setting=2 cpus=0,1,2,3
+def RefinedBMV.ConjectureL : ℕ → ℕ → ℕ → Prop :=
+fun d n m =>
+  ∀ (α β : Matrix (Fin d) (Fin d) ℂ),
+    α.IsHermitian →
+      β.IsHermitian →
+        (NormedSpace.exp (↑n • α + ↑m • β)).trace.re ≤
+          (RefinedBMV.wordAvg n m (NormedSpace.exp α) (NormedSpace.exp β)).re
+RefinedBMV.conjectureL_symm {d n m : ℕ} (h : RefinedBMV.ConjectureL d n m) : RefinedBMV.ConjectureL d m n
+RefinedBMV.trace_pow_two_mul_le {d : ℕ} (X Y : Matrix (Fin d) (Fin d) ℂ) (hX : X.PosSemidef) (hY : Y.PosSemidef) (r : ℕ)
+  (hr : 1 ≤ r) : ((X * Y) ^ (2 * r)).trace.re ≤ ((X ^ 2 * Y ^ 2) ^ r).trace.re
+RefinedBMV.lie_trotter {d : ℕ} (H K : Matrix (Fin d) (Fin d) ℂ) :
+  Filter.Tendsto (fun N => (NormedSpace.exp ((↑N)⁻¹ • H) * NormedSpace.exp ((↑N)⁻¹ • K)) ^ N) Filter.atTop
+    (nhds (NormedSpace.exp (H + K)))
+RefinedBMV.trace_exp_add_le_trace_pow {d : ℕ} (H K : Matrix (Fin d) (Fin d) ℂ) (hH : H.IsHermitian) (hK : K.IsHermitian)
+  (m : ℕ) (hm : 1 ≤ m) :
+  (NormedSpace.exp (H + K)).trace.re ≤ ((NormedSpace.exp ((↑m)⁻¹ • H) * NormedSpace.exp ((↑m)⁻¹ • K)) ^ m).trace.re
+RefinedBMV.conjectureE_implies_conjectureL {d n m : ℕ} (hm : 1 ≤ m) (hE : RefinedBMV.ConjectureE d n m) :
+  RefinedBMV.ConjectureL d n m
+[build_queue] slot=0 workers=2 wall=8s exit=0

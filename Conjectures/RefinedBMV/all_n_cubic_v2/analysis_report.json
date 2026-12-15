@@ -1,0 +1,186 @@
+{
+  "all_n_proved": false,
+  "exact_scope": {
+    "interior_scaling_limit": "Strict positivity of the log-curvature Phi_infinity for every 0 < beta < alpha. Exact integer Taylor certificate with proved infinite tails.",
+    "zero_center_scaling_limit": "Strict positivity of the second derivative of the c=0 normalized limiting kernel for all beta > 0. Exact integer Taylor certificate with a proved infinite tail.",
+    "finite_n": "Strict mixed-derivative negativity on the whole face c=0 for n = 129, 130, 150, 180, 240, 300 using reweighted exact polynomials. All finite dimensions and integers n>=1 for the trace conjectures when A has at most two distinct eigenvalues.",
+    "lean_4_34_1": "not_run for the new statements. The certificates and the comparison arguments below use finite sums, derivatives, Taylor series of exponentials, and integer inequalities.",
+    "remaining": "Full finite-n curvature, UpperPSD, and the full finite-n trace conjectures remain open in this pass. No uniform threshold covering the full ordered domain is certified."
+  },
+  "notation": {
+    "finite": "N=choose(n+2,2), D_n(a,b,t)=h_n(a,b,t)-N(abt)^(n/3), x=-log(c/t), y=-log(s/t), d(x,y)=D_n(exp(-x),exp(-y),1), f(x)=d(x,x), J=d-sqrt(f(x)f(y)). Throughout the analytical formulas, F_n uses the unnormalized D_n. For each n, F_n=N times Lean upperF because Lean deltaKernel divides D_n by N.",
+    "operators": "V=partial_x+partial_y. At fixed c, E_t=V and E_s=-partial_y, so -st (F_n)_st=partial_y V(e^(ny/2)J). Write h=n/2, Z=(partial_y+h)(V+h)d, and l(x)=f'(x)/(2f(x)). Removing e^(hy), the curvature sign is the sign of Z-sqrt(f(x)f(y))*[(l(x)+l(y)+h)(l(y)+h)+l'(y)].",
+    "scaling": "Use a=alpha, b=beta and q=a-b. Here a,b are log variables. Replace h by 1/2 and d by the normalized limiting kernel d_infinity defined below."
+  },
+  "proved_lemmas": [
+    {
+      "id": "triangular_positivity",
+      "statement": "In the interior scaling limit f_infinity(a)>0 and Z_infinity(a,b)>0 whenever 0<b<a.",
+      "proof": [
+        "The triangular probability law has density 2 on p,r>=0, p+r<=1. Let k=1-p-r. Both p and r have mean 1/3, and (p+r) is nonconstant. Strict Jensen for the exponential gives f_infinity(a)=E exp[-a(p+r)]-exp(-2a/3)>0.",
+        "In Z, the exponential corresponding to (p,r) has weight (1/2-r)(k-1/2). Four times this weight is (2k-(1-p))^2-p^2. Conditional on p, the variable k is uniform on [0,1-p] before tilting. Symmetrizing the tilt exp(-br) under r<->k gives a positive multiple of cosh(b(k-(1-p)/2)), increasing in |2k-(1-p)|. The covariance of two functions increasing in the same scalar is nonnegative, by the integral of the pairwise product of their differences. Thus the conditional mean of four times the weight is at least (1-p)^2/3-p^2.",
+        "The conditional expectation of the tilt exp(-ap-br) equals the integral from 0 to 1 of exp(-ap-b(1-p)v) dv. This is decreasing in p since a>b. The lower bound (1-p)^2/3-p^2 also decreases in p. Applying the same covariance identity to p with density 2(1-p) bounds the total tilted contribution below by zero, since the unconditional mean of that lower bound is zero. The central subtraction contributes +exp(-(a+b)/3)/36 to Z."
+      ]
+    },
+    {
+      "id": "interior_scaling_polynomial",
+      "statement": "Phi_infinity(alpha,beta)>0 for every 0<beta<alpha.",
+      "proof": [
+        "Set L(s)=(1-exp(-s))/s, U(s)=2-2(1+s)exp(-s)-s^2 exp(-2s/3). Integrating first along one triangle coordinate gives d_infinity=2[L(b)-L(a)]/(a-b)-exp(-(a+b)/3), and f_infinity(s)=U(s)/s^2. The order L(b)-L(a) gives a positive simplex average.",
+        "Write U_a=U(a), U_b=U(b), V_a=a U'(a)-2U_a, V_b=b U'(b)-2U_b, W_b=b^2 U''(b)-4b U'(b)+6U_b, M_b=V_b+bU_b. Set D=2[q-a exp(-b)+b exp(-a)]-qab exp(-(a+b)/3). Then d_infinity=D/(abq). In (b,q) coordinates, V=partial_b and the original partial_y is Y=partial_b-partial_q.",
+        "Let D1=ab(2 V D+D)-2(a+b)D and Znum=bq(2 Y D1+D1)+(2b-4q)D1. The quotient rule gives Z_infinity=Znum/(4a^2 b^3 q^2). Indeed (V+1/2)d_infinity=D1/(2a^2 b^2 q) and Y(a)=0, Y(b)=1, Y(q)=-1.",
+        "Let Pnum=(b U_b V_a+a U_a M_b) M_b+2a U_a(U_b W_b-V_b^2). Since l(a)=V_a/(2aU_a), l(b)+1/2=M_b/(2bU_b), and l'(b)=(U_b W_b-V_b^2)/(2b^2 U_b^2), the square-root contribution to the scaled curvature is S=Pnum/(4a^2 b^3 sqrt(U_a) U_b^(3/2)).",
+        "The squared comparison Z_infinity^2-S^2 has the sign of C=81[Znum^2 U_a U_b^3-q^4 Pnum^2]. Multiplying by exp(21b+8q) preserves the sign. The exact expansion in interior_limit.py constructs 9Znum and 9Pnum using three times the differentiation operators to keep all coefficients integral. Each monomial is c b^i q^j exp((m b+r q)/3). Its scaled (K,L) derivative at the origin is c 3^(i+j) K_falling_i L_falling_j (m+63)^(K-i) (r+24)^(L-j) when K>=i and L>=j, and zero otherwise. All shifted exponential bases are positive.",
+        "For K>=500 and L>=250, assign each negative summand to a positive summand with maximal exponential bases (61,24). The assignment is computed at (500,250): among eligible positive summands take one with largest value there. Eligibility requires the negative base <= the positive base and univariate ratio nonincrease at each starting index, for each axis. If u,v are the negative and positive bases and i,j the corresponding falling-factorial degrees, the stepwise ratio multiplier is (u/v)(K+1-j)/(K+1-i). The condition at the starting index persists since u<=v. The exact charge at (500,250) is strictly below each assigned positive value. Because each charge ratio can only decrease along either axis, all coefficients in this infinite rectangle are positive.",
+        "For each K<500, collect the terms of the K-th b derivative by their remaining (base,degree). If there are negative terms, select the positive term with maximal base and then degree. Starting at a verified tail index, its value exceeds the sum of negative magnitudes and each negative-to-positive ratio is nonincreasing by the same formula. If there are no negative terms the entire row already has nonnegative coefficients. The maximum tail index is 206. The verifier checks 36241 earlier entries by exact integers. In the transposed strips L<250, the maximum tail index is 479, so these tails cover every remaining K>=500. The coefficient at (K,L)=(18,13) is strictly positive.",
+        "The finite sum of polynomial times exponential terms has an absolutely convergent Taylor expansion everywhere. All its bivariate Taylor coefficients are nonnegative and one is positive, proving C>0 for positive b,q. The preceding positive Z lemma yields Z_infinity>|S|, giving strict positive curvature."
+      ],
+      "verification": "interior_limit.py builds and verifies the coefficient certificate. verify_v2.py independently compares the polynomial with derivatives of the closed form at six 115-digit points. That cross-check is numerical; the polynomial construction, all prefix coefficients, and the tail tests are exact."
+    },
+    {
+      "id": "compact_finite_transfer",
+      "statement": "On each compact K contained in 0<beta<alpha, there exists an N(K) such that the finite-n curvature at (c/t,s/t)=(exp(-alpha/n),exp(-beta/n)) has the required sign for all n>=N(K) uniformly over K.",
+      "proof": [
+        "On K, the normalized uniform-composition lattice sums for d and each derivative through order two are Riemann sums of jointly continuous integrands on K times a fixed compact triangle. Uniform convergence follows by partitioning the triangle into cells of size O(1/n), using uniform continuity in the cell and the vanishing area of cells meeting its edge. The boundary lattice points have mass O(1/n).",
+        "The limiting f values have a positive minimum on the projections of K to either log coordinate. Thus forming the square root and its derivatives preserves uniform convergence. The strict limit curvature proved above has a positive minimum on K, so the finite curvatures are eventually positive there.",
+        "This argument gives a separate threshold for each compact set. Approaching the boundaries of the unbounded open triangle requires uniform relative bounds beyond this transfer."
+      ]
+    },
+    {
+      "id": "zero_center_scaling_polynomial",
+      "statement": "G_0''(w)>0 for every w>0, where G_0(w)=lim of F_n(0,exp(-w/n),1)/n. The limit is twice differentiable in w and the finite formulas converge with their first two derivatives on compact w intervals inside (0,infinity).",
+      "proof": [
+        "The h term at c=0 has n+1 terms, while the repeated-input h term has triangular weights j+1. The 1D Riemann sums (including up to two derivative insertions) give G_0=e^(w/2)L(w)-sqrt(B/2) with B=2I_1-exp(w/3)>0, I_j=integral_0^1 u^j exp((1-u)w) du. Positivity of B follows from U(w)>0 above since B=e^w U(w)/w^2. The same Riemann argument and that positivity justify the differentiated limits.",
+        "Write z=I_0-4I_1+4I_2, s=2I_2-(2/3)exp(w/3), t=2I_3-(4/9)exp(w/3). The first term of G_0 has second derivative exp(-w/2)z/4 with z>0 from the integral of (1-2u)^2 against a positive weight. Because B'=B-s and B''=B-2s+t, the square-root term has second derivative p/(4 sqrt(2) B^(3/2)), where p=2Bt-s^2-2Bs+B^2.",
+        "It suffices to prove z^2 B^3-exp(w)p^2/2>0. Set Z=w^3 z, B2=w^2 B, S3=3w^3 s, T9=9w^4 t, P9=2 B2 T9-S3^2-6w B2 S3+9w^2 B2^2. Integration by parts gives I_j=j![exp(w)-sum_(k=0)^j w^k/k!]/w^(j+1). Thus C_0=162 Z^2 B2^3-exp(w)P9^2 is an exponential polynomial with integer coefficients in w and v=exp(w/3). It equals 162 w^12 times the squared comparison.",
+        "Multiply C_0 by exp(16w). The derivatives through order 499 are exactly zero for orders 0 through 17 and strictly positive in orders 18 through 499. The highest exponential base after scaling by 3 is 61, and within that group the term of degree 6 is positive with scaled coefficient 52488. At order 500 its value is greater than the sum of all negative magnitudes. For every negative term the ratio to this leading term is nonincreasing for all orders >=500 by the ratio multiplier of the interior proof, checked at 500 and with the negative base <=61. This proves a strictly positive Taylor series on w>0."
+      ],
+      "verification": "The exact comparison uses the 102 terms generated by boundary_limit.py and verify_boundary_limit in verify_v2.py."
+    },
+    {
+      "id": "boundary_nonreal_zero",
+      "statement": "The zero-center limiting squared certificate has a conjugate pair of nonreal zeros. One lies in the complex disk of radius 10^(-8) about 8.3381023369158+0.6862021048316 i.",
+      "proof": [
+        "Define H(z)=exp(-13z/3) C_0(z), which has the same zeros. All its terms have the form c z^d exp(-j z/3) with j an integer between 0 and 13. On the specified disk, Re z>8 and |z|<9. The sum of the first ten Taylor terms for exp(8/3) exceeds 14, so |exp(-j z/3)|<=14^(-j). Applying the product rule to each term gives the bound |H''|<320000000 from the rational sum in verify_root.",
+        "At the rational center z0, approximate exp(-z0/3) by its first 101 Taylor terms and round real and imaginary parts to a grid of spacing 10^(-40). The Euclidean error is at most 27*3^101/101!+2*10^(-40), since |z0/3|<3 and exp(3)<27. Powers of the approximation have error at most j*2^(max(j-1,0)) times this error, by factoring a difference of powers and bounding the two absolute values by 2. Rational evaluation with these propagated errors proves |H(z0)|<1/10000 and |Re H'(z0)|>80000.",
+        "For T(z)=z-H(z)/H'(z0), the derivative on the disk is bounded by 320000000*10^(-8)/80000<1/2 via integration of H'' along a line segment. Also |T(z0)-z0|<10^(-8)/2. Thus T maps the closed disk into itself and is a contraction. Iteration has successive distances bounded by a geometric sequence, so the limit is a fixed point and hence a zero. Real coefficients give the conjugate zero."
+      ]
+    },
+    {
+      "id": "weighted_reduction",
+      "statement": "Any strictly positive C^2 weight w_c(s) on s>c gives the same interval-PSD implication if the corresponding normalized kernel has nonpositive mixed derivative and vanishes as s decreases to c and as t tends to infinity with the other variable fixed. The two repeated-input square-root weights meet both limit conditions.",
+      "proof": [
+        "Define G_c(s,t)=upperEntry_n(c,s,t)/(w_c(s)w_c(t)) on c<s<=t. Continuity through the t=s boundary and integration of the derivative sign give the ordered rectangle inequality. Taking the limits t2 to infinity and s1 to c in the ordered rectangle establishes monotonic increase in s and decrease in t. The limit at infinity then gives nonnegativity.",
+        "For a finite ordered sample, subtract the row at the smallest left endpoint from every row still present. This subtracts the kernel of a decreasing nonnegative function of the maximum of the two indices. Such a kernel is a sum of nonnegative multiples of prefix indicator outer products, by consecutive differences. The ordered rectangles make the row-reduced kernel decreasing in the right endpoint, increasing in the left endpoint, and nonnegative. Repeat on the shorter sample to obtain a finite Gram decomposition. Multiplication by the positive diagonal of w_c values returns upperEntry. Repeated inputs are handled by copying rows and columns.",
+        "At c>0 and fixed t>c the numerator J in physical variables has a double zero in s-c because it is symmetric in the two smaller variables and vanishes when they agree. On the other hand, D(c,c,s) and D(c,s,s) have positive quadratic leading coefficients at s=c. To see this, write the repeated-input diagonals after scaling by c^n as N times the difference E exp(U log(s/c))-exp(E[U] log(s/c)), taking U as either one composition coordinate or the sum of two. The coefficient of log(s/c)^2 is N Var(U)/2>0. Both candidate square-root weights vanish to order one, so G tends to zero at the left endpoint.",
+        "At infinity the ratio of each weight to t^(n/2) tends to a positive constant: 1 for sqrt(D(c,c,t)) and sqrt(n+1) for sqrt(D(c,t,t)). Thus the existing upperF limit at infinity gives the corresponding G limit. For c=0 the two weights are constant multiples of the original power normalization and inherit the original limits."
+      ]
+    },
+    {
+      "id": "shell_reduction_and_failure",
+      "statement": "The all-n problem can be reduced algebraically to the outer composition shells, but the proposed independent positive comparison for shells fails for every n>6 with d=3 and positive definite B.",
+      "proof": [
+        "Define R_n(a,b,t) as the sum over i+j+k=n with min(i,j,k)=0 of a^i b^j t^k, minus 3n(abt)^(n/3). Exactly 3n such triples exist. Separate the strictly positive exponents and lower each by one to get D_n=R_n+abt D_(n-3) for n>=3, with D_0=0. Since multiplying a cubic trace defect kernel by (abt)^j is equivalent to a positive diagonal congruence of B by diag(a_i^(j/2)), positivity of all outer shells would suffice.",
+        "For a fixed n>6 choose a=(0,1,T), u=1/T, epsilon=u^2/8, v0=1/(32(n+1)), eta0=1/(16(n+1)), v1=v0 u^2, v2=v1(1-u), and eta=eta0 u^2. Take B=[[1+epsilon,-1,v1],[-1,1+epsilon,v2],[v1,v2,eta]]. The low 2x2 block is >=epsilon I. Since (v1^2+v2^2)/epsilon<eta, completing the square proves B positive definite.",
+        "For terms with no high index, the trace sum stays bounded as T grows. For the terms with exactly one high index, the three low-pair coefficients R_n(0,0,T), R_n(0,1,T), R_n(1,1,T), divided by T^n, equal 1, 1+u+u^2+O(u^3), and 1+2u+2u^2+O(u^3). This follows from the geometric sums defining the shell. The central correction in the last coefficient is O(u^(2n/3))=O(u^3). Consequently, after dividing the one-high contribution by 3 T^n v1^2, it equals (2/8-1)u^2+O(u^3).",
+        "For two high indices, the coefficients divided by T^n tend to n+1, since precisely n+1 edge monomials have degree zero in the small argument. Three high indices have zero defect. Dividing the full trace defect by T^(n-6) gives the limit 3 v0^2 (2/8-1+2(n+1)eta0)=-15v0^2/8<0. This yields a negative shell comparison for each fixed n>6. The verifier also checks an explicit rational example at n=9, T=1000.",
+        "The corresponding shell UpperPSD fails already for each n>4. At c=0, t=T and s=1, the off-diagonal entry normalized by T^(n/2) grows as (1/2)T^(n/2-2). Use the same shell expansions and R_n(0,1,T)-sqrt(R_n(0,0,T) R_n(1,1,T))=(1/2)T^(n-2)(1+o(1)), valid because 2n/3>2. The two normalized diagonal entries both equal n+1, so the 2x2 determinant is eventually negative."
+      ]
+    },
+    {
+      "id": "two_eigenvalues",
+      "statement": "For every n>=1 and finite dimension, E_(n,3) and both L consequences hold when A has at most two distinct eigenvalues, with arbitrary multiplicities and B PSD.",
+      "proof": [
+        "Use the eigenbasis and the cubic path expansion. Terms for which all three spectral values agree have zero defect. For a triple with two occurrences of eigenvalue a and one of b, summing over indices in their eigenspaces gives D_n(a,a,b) tr(B_aa B_ab B_ba) for each of the three cyclic placements. B_aa is PSD, and B_ba=B_ab* gives tr(B_aa B_ab B_ba)=tr(B_ab* B_aa B_ab)>=0. The other placement types give the same proof with the roles swapped. Every D_n is nonnegative by scalar AM–GM.",
+        "Apply the existing Araki–Lieb–Thirring and symmetry reductions for the L consequences. In the L_(3,n) statement the assumption concerns the matrix occupying the n-letter position."
+      ]
+    }
+  ],
+  "directions": {
+    "diagonal_monotonicity": {
+      "exact_witness_coordinates": "In the following witnesses the listed a0,b0 are rational cube roots of c/t,s/t, respectively. Thus x=-3 log(a0), y=-3 log(b0).",
+      "refuted": [
+        {
+          "claim": "partial_x Phi >=0",
+          "n": 1,
+          "a0": "1/8",
+          "b0": "1/2"
+        },
+        {
+          "claim": "partial_x(Phi/g(x)) >=0; dividing by g(y) also leaves this sign unchanged",
+          "n": 1,
+          "a0": "1/8",
+          "b0": "1/2"
+        },
+        {
+          "claim": "partial_x(1-rho)>=0",
+          "n": 1,
+          "a0": "1/8",
+          "b0": "5/8",
+          "rational_sign_expression": "-12887/335923200"
+        },
+        {
+          "claim": "partial_x(exp(nx/12) Phi)>=0",
+          "n": 4,
+          "a0": "2/5",
+          "b0": "3/5"
+        },
+        {
+          "claim": "partial_x(exp(nx/6) Phi)>=0",
+          "n": 96,
+          "a0": "15/16",
+          "b0": "39/40"
+        }
+      ],
+      "witness_proof": "Write S0=(l(x)+l(y)+h)(l(y)+h)+l'(y), S0_x=l'(x)(l(y)+h), and Q=f(x)f(y). Curvature is Z-sqrt(Q)S0. Differentiate the exponential or g-normalized expression by product rule. For 1-rho use the numerator S0 Z_x-(l(x) S0+S0_x)Z after removing the positive factor sqrt(Q)/Z^2. At rational input roots, the finite monomial sums for all jets are rational. verify_v2.py independently enumerates (i,j,k), cross-checks with the fast jet calculator, and compares rational squares with sign checks. The evaluated signs appear in verify_v2.log.",
+      "unresolved": [
+        "partial_x(exp(nx/3) Phi)>=0",
+        "partial_x(exp(nx/2) Phi)>=0"
+      ],
+      "limit": "The full interior scale is certified above. A structural positive-kernel representation of the finite-n comparison is still unresolved.",
+      "exact_difference_identity": {
+        "formula": "For physical ratios a=c/t and b=s/t, let f(a)=D_n(a,a,1). Then 2J=N(a^(n/3)-b^(n/3))^2+(sqrt(f(a))-sqrt(f(b)))^2-sum_(i+j+k=n) (a^i-b^i)(a^j-b^j).",
+        "proof": "Expand the products, and use symmetry in i,j to combine the two cross terms. The scalar identity f(a)+f(b)-2 sqrt(f(a) f(b))=(sqrt(f(a))-sqrt(f(b)))^2 gives the remaining term.",
+        "obstruction": "For n>3, a=0 and b small, the summand with i=j=1 is b^2, while N b^(2n/3)=o(b^2). Thus the square of the f difference cannot be discarded in a proof based on this identity. For n=6 and b=1/16 the single summand b^2 already exceeds N b^4, since N=28<256."
+      }
+    },
+    "alternative_weights": {
+      "exact_failure": "For w_c(s)=(s-c)s^((n-2)/2), the sign of the mixed derivative is wrong at n=48, (c/t)^(1/3)=17/20, (s/t)^(1/3)=19/20.",
+      "calculation": "For w_c(s)=s^h k(log(s/c)), the sign of -G_st is the sign of (partial_y+h+(log k)'(x-y))(V+h-(log k)'(x)) J. V(x-y)=0 and partial_y x=0. Take k(u)=1-exp(-u) for the gap-weight witness and k(u)=sqrt(D_n(exp(-u),exp(-u),1)) or sqrt(D_n(exp(-u),1,1)) for the two repeated-input weights. The witness is confirmed by exact rational square comparison.",
+      "open": "The square-root repeated-input weights satisfy the endpoint hypotheses, but no all-n derivative proof was found. Their sampled signs are recorded separately in the log."
+    },
+    "direct_gram_and_trace": {
+      "fixed_argument_kernel_fails": "For c=0, the candidate Gram kernel K(s,t)=D_n(0,s,t)=sum_(i=0)^n s^i t^(n-i) has diagonal (n+1)s^n. For distinct positive s,t its off-diagonal entry is strictly greater than (n+1)(st)^(n/2) by strict AM–GM, so its 2x2 Gram determinant is negative for every n>=1.",
+      "hermitian_counterexample": "For every n>=1 take A=diag(0,1) and B=[[-1,1],[1,0]]. The balanced trace is zero and the only nonzero terms in the unnormalized defect are the three triples with exactly one occurrence of eigenvalue 1. Each has defect factor 1 and path weight -1, giving -3 (normalized -3/N). In particular the Hermitian variant fails at n=3.",
+      "one_word_counterexample": "The matrices A=[[1,20,210],[20,402,4240],[210,4240,44903]] and B=[[36501,-3820,190],[-3820,401,-20],[190,-20,1]] are positive definite by Sylvester's criterion. Their BABAAB trace is -3164 by exact arithmetic. The balanced trace tr((AB)^3)>0 because AB is similar to the positive definite A^(1/2) B A^(1/2). In real arithmetic all permutations of the three A exponents (0,1,2) give the same trace by cyclicity and reversal, so even orbitwise domination fails. This example is due to Hillar and Johnson (see the primary-source references).",
+      "direct_psd": "The direct fixed-argument Gram representation and the independent outer-shell route fail. No counterexample to the original upperEntry kernel or to the full PSD conjecture was established."
+    },
+    "finite_certificates_and_pole_diagnostics": {
+      "reweighted_finite_boundary": "At c=0 set C=0, S=1, T=1+v in the prior squared certificate. Multiplying by T^n for n=129,130,150 and by T^(4n) for n=180,240,300 gives only nonnegative integer coefficients and at least one positive coefficient. Positivity of the weight and the established signs of Z,Q,P imply strict curvature on the whole open face at those degrees. The exact verifier reads the prior boundary polynomial generator, uses integer convolution, and scans every coefficient.",
+      "interior_exp_weight": "An exp shift of 21 beta+8(alpha-beta) certifies the entire scaling limit. The interior verification is bivariate, so the conclusion goes beyond the previously sampled positive quadrant.",
+      "zero_center_exp_weight": "Multiplying the limiting numerator by exp(16w) removes all negative Taylor coefficients, including the previously observed late negatives. Multiplying by an exponential preserves the certified nonreal zeros. Their presence does not by itself establish a quantitative law for the first negative coefficient.",
+      "finite_complex_observation": "Numerical Newton iteration finds v approximately 0.0652117933+0.0092708458 i at n=129, and v approximately 0.0279035039+0.0030997101 i at n=300. These finite-degree zeros are numerical observations. The scaling-limit disk is certified by rational bounds."
+    }
+  },
+  "verification": {
+    "entry": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 -Bu verify_v2.py",
+    "log": "verify_v2.log",
+    "working_files": [
+      "explore_v2.py",
+      "boundary_limit.py",
+      "interior_limit.py",
+      "verify_v2.py"
+    ],
+    "formalization": "Use a finite integer map for the polynomial-times-exponential coefficients, the product rule for the displayed identities, and the interpretation as derivatives at (0,0). The ratio-tail lemmas require only positivity and multiplication. The finite comparisons can be reflected to integer inequalities. No Lean check or new Lean declaration is claimed.",
+    "external_inputs": [
+      "../lean/ExtremeWalk.lean (existing PSD and trace reduction, plus boundary decay)",
+      "../all_n_cubic/proof_blueprint.json (existing finite normalization and sign facts)",
+      "../all_n_cubic/boundary_coefficients.py (exact polynomial generator, only used for the selected additional finite zero-center certificates)"
+    ],
+    "primary_sources": [
+      "Daniel Hägele, On the lower bound of the refined Bessis–Moussa–Villani conjecture: https://arxiv.org/abs/2611.00129",
+      "Charles R. Johnson and Christopher J. Hillar, Eigenvalues of Words in Two Positive Definite Letters: https://doi.org/10.1137/S0895479801387073",
+      "Christopher J. Hillar, Charles R. Johnson and Ilya M. Spitkovsky, Positive eigenvalues and two-letter generalized words: https://arxiv.org/abs/math/0504573"
+    ]
+  }
+}
