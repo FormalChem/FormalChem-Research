@@ -119,22 +119,77 @@
 
 ---
 
-## 编译与验证
+## 仓库布局与构建范围
 
 工具链：**Lean `v4.36.0`**、**Mathlib `v4.36.0`**（`fc4f59e5`）、**`chemlib@v0.5.0`**，锁定于
 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
 
+根 [`lakefile.toml`](lakefile.toml) 声明四个库——`GACPersistence`、`Papers`、`Conjectures`、
+`ComparatorChallenges`——且不设默认目标，因此裸 `lake build` 不构建任何东西：请显式指定模块或库。
+
+### 可直接由根 `lakefile.toml` 构建
+
+| 库 / 子树 | 模块 |
+|---|---|
+| `GACPersistence` | [`vendor/openai-math-persistence/lean`](vendor/openai-math-persistence/) |
+| `Papers.*` | 全部 8 套论文 |
+| `Conjectures.*` | Wave 1–3 登记猜想；`CoulombHKVRep.*`；`RefinedBMV.Phase6R1N1.*`；`RefinedBMV.Phase6QmALT.*`；`UniversalIonization.*`（含 `Stage7` 与 `Stage8Sublinear67`）；`CoupledCluster.Stage10Closure.*`；`MorseAnd2DLJ.*` |
+| `ComparatorChallenges.*` | 8 个对照挑战 |
+
+[`lakefile.toml`](lakefile.toml) 中 `Conjectures` 的 globs 显式枚举上述子树，因此 `lake build Conjectures`
+正好编译它们。
+
+### 独立开发工作区（不属于根构建）
+
+以下目录是自包含的 Lean 开发工作区，各自使用非根模块顶端（例如 `import Foundation`、`import AllNCubicCore`、
+`import W4_CoupledCluster`）。它们由本地 `verify.sh` 驱动、以原始 `lean` + `LEAN_PATH` 脚手架编译，**不经**根
+`lakefile.toml`，并已从 `Conjectures` 的 globs 中排除。各 `verify.sh` 从脚本自身位置（`SCRIPT_DIR`）定位仓库根，
+可在任意目录执行。
+
+| 目录 | 入口命令 |
+|---|---|
+| `Conjectures/RefinedBMV/lean/` | 基础模块树；提供被其他工作区消费的 `.olean_ew` 构建（无本地 `verify.sh`） |
+| `Conjectures/RefinedBMV/lean_alln/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_box/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_finite/` | 先 `bash build.sh`，再 `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_interior_core/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_master/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_sparse/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_phase5_r3/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_phase5_r5/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/phase4a_design/` | 设计原型；`bash run_lean.sh` |
+| `Conjectures/RefinedBMV/phase5_design/` | 设计探针（仅 Lean 源码） |
+| `Conjectures/CoupledCluster/stage10_design/lean_skeletons/` | 设计骨架（按设计含 `sorry` 占位） |
+
+这些 `verify.sh` 依赖原始工程的构建脚手架（`scripts/build_queue.sh`、`scripts/verify_axioms.sh`），本归档**未携带**。
+缺失时脚本以明确诊断退出（退出码 2），而非报“文件不存在”。Lean 源码本身逐字保留。
+
+---
+
+## 编译与验证
+
 ```bash
 # 解析依赖（首次运行会拉取锁定的 mathlib 与 chemlib）。
 lake exe cache get        # 可选：若有则拉取 mathlib 预编译 olean
+
+# 内核编译任一库中的模块
 lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete
 ```
 
-根 [`lakefile.toml`](lakefile.toml) 声明四个库——`GACPersistence`、`Papers`、`Conjectures`、
-`ComparatorChallenges`——且不设默认目标，因此裸 `lake build` 不会触发重型编译：请如上指定具体模块或库。
-各子项目的代表性模块在本工具链下均可干净编译（`GACPersistence`、`Papers.DeficiencyTheory.*`、
-`Conjectures.CoulombHKVRep.*`、`Conjectures.RefinedBMV.Phase6QmALT.*`、
-`Conjectures.UniversalIonization.Stage8Sublinear67.*`、`Conjectures.CoupledCluster.Stage10Closure.*`）。
+本仓提供三个自洽的验证入口，均不依赖 `chemlib` 的 CI 工具：
+
+1. **内核编译**——`lake build <Module>`。Lean 内核逐条核对证明与陈述类型；四个库在本工具链下可编译
+   （`GACPersistence`、`Papers.*`、`Conjectures.*` 可构建子树、`ComparatorChallenges.*`）。
+2. **声明锁**——[`scripts/statement_hashes.json`](scripts/statement_hashes.json) 固定了每个受审陈述文件的 SHA-256：
+
+   ```bash
+   python3 -B scripts/check_statement_hashes.py
+   ```
+
+   逐文件打印一行，仅当全部摘要一致时退出码为 `0`。
+3. **审计归档**——[`docs/AUDIT_ARCHIVE.md`](docs/AUDIT_ARCHIVE.md) 是已证条目独立双盲语义审计记录的只读归档。
+
+登记条目目录见 [`formalization.yaml`](formalization.yaml)。
 
 ---
 

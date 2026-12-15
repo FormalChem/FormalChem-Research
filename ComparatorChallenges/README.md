@@ -28,28 +28,34 @@ Each challenge lives in `ComparatorChallenges/<ChallengeSlug>/` or as a standalo
 
 1. **Minimal imports.** Lean core and Mathlib only, plus—when genuinely essential—audited `ChemPaperLib` definitions with zero axioms. No proof-engineering helpers, no custom tactics, no non-standard axioms.
 2. **Explicit physical assumptions.** Every empirical or regime assumption (mass action, Butler–Volmer kinetics, site conservation, mean-field interaction, ideal-solution chemical potential) appears as a typed parameter or assumption structure in the challenge signature. A solution must satisfy the exact universally quantified statement without strengthening hypotheses or specializing parameters.
-3. **Zero-`sorry` solutions.** Every claimed solution compiles against the challenge statement with zero `sorry` and passes the semantic audit required by [`AI-POLICY.md`](../docs/AI-POLICY.md). A challenge file may include a proved witness; a proof of the general target belongs in a separate file.
+3. **Zero-`sorry` solutions.** Every claimed solution compiles against the challenge statement with zero `sorry`. A challenge file may include a proved witness; a proof of the general target belongs in a separate file. The independent semantic-audit records are archived read-only in [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md).
 
 `autoImplicit = false` and `relaxedAutoImplicit = false` are set project-wide in `lakefile.toml`, so an unbound identifier in a challenge is an error rather than a silently generalized variable.
 
 ## Verification
 
-Declarations and axiom dependencies are checked in the Lean 4 kernel:
+This repository ships three self-contained verification entry points; no external CI harness is required.
 
-```bash
-scripts/verify_axioms.sh --profile standard_only <ModuleName> <Decl1> [Decl2 ...]
-```
+1. **Kernel build.** Each challenge compiles against the pinned toolchain:
 
-For each named declaration the script confirms that:
+   ```bash
+   lake build ComparatorChallenges.<ModuleName>
+   ```
 
-1. it exists as a genuine `theorem` (`ConstantInfo.thmInfo`) rather than an `axiom`, `def` or `opaque`;
-2. its defining module matches `<ModuleName>` verbatim, preventing substitution of an unrelated upstream theorem;
-3. its transitive axiom dependencies contain no `sorryAx` and stay within `{propext, Classical.choice, Quot.sound}`, or within active registry entries when the profile is `megatheorems`.
+   The Lean kernel checks that every proof inhabits its stated type. The challenge files use minimal imports (Lean core and Mathlib only, plus audited `chemlib` definitions where genuinely essential) and no project-local tactics.
 
-Statement-only targets use `--check-statement`, which checks that each named declaration exists and is defined in the expected module. It does not compare Lean signatures.
+2. **Statement lock.** The exact statement sources reviewed by the semantic audit are hash-locked in [`../scripts/statement_hashes.json`](../scripts/statement_hashes.json). Verify that the checked-in statements are byte-identical to the audited versions:
+
+   ```bash
+   python3 -B scripts/check_statement_hashes.py
+   ```
+
+   The checker prints one line per locked file and exits `0` only when every digest matches.
+
+3. **Audit history.** The independent dual-blind semantic-audit records are archived read-only in [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md), including both reviewers' verdicts and the conservative joint verdict.
+
+The seven `statement_audited` challenges pair an unproved general target with a proved witness; neither the statement lock nor the audit archive certifies a proof of the general statement, because none exists in this repository.
 
 ## Relation to the full library
 
-The challenge is written from the paper formalization, never the other way round: `M1-GAC-Comparator` is discharged by `ComparatorAdapter.lean` in the paper suite, and the adapter is what the kernel audits. What the catalog check compares is metadata and the registered theorem set—entry ID, domain, path, status, axiom profile and declarations—not a definitional comparison of the two Lean signatures. A true signature-level comparison is planned; until then, a reader who wants the strongest guarantee should compare the two statements by inspecting them.
-
-Tooling compatibility with external `comparator`-style checkers—definitional signature equivalence between an untrusted solution environment and a trusted statement environment—is a planned CI addition; see the infrastructure section of [`ROADMAP.md`](../roadmap/ROADMAP.md). With auditing enabled, proved entries receive theorem-kind and axiom checks; for statement-audited entries the checker builds the module and checks each registered declaration's existence and defining module.
+The challenge is written from the paper formalization, never the other way round: `M1-GAC-Comparator` is discharged by `ComparatorAdapter.lean` in the paper suite, and the adapter is what the kernel audits. What the catalog describes is metadata and the registered theorem set—entry ID, domain, path, status, axiom profile and declarations—not a definitional comparison of the two Lean signatures. A reader who wants the strongest guarantee should compare the two statements by inspecting them; definitional signature comparison against external `comparator`-style checkers is not provided in this archive.

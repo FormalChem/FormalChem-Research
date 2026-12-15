@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# --- repository location and harness preflight (cwd-independent) ---
+_self_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+_root="$(git -C "$_self_dir" rev-parse --show-toplevel 2>/dev/null || (cd "$_self_dir/../../.." && pwd -P))"
+if [ ! -f "$_root/scripts/build_queue.sh" ]; then
+  echo "error: this standalone verification workspace requires scripts/build_queue.sh, which is not bundled in this archive; see README.md ('Repository layout and build scope')." >&2
+  exit 2
+fi
+if [ ! -f "$_root/scripts/verify_axioms.sh" ]; then
+  echo "error: this standalone verification workspace requires scripts/verify_axioms.sh, which is not bundled in this archive; see README.md ('Repository layout and build scope')." >&2
+  exit 2
+fi
 case ${1:-all} in
   all|--build|--audit) ;;
   *) echo "Usage: $0 [--build|--audit]" >&2; exit 2 ;;

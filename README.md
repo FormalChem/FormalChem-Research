@@ -127,23 +127,84 @@ relevant directory READMEs; nothing in this archive reproduces or depends on tha
 
 ---
 
-## Build and verify
+## Repository layout and build scope
 
 Toolchain: **Lean `v4.36.0`**, **Mathlib `v4.36.0`** (`fc4f59e5`), **`chemlib@v0.5.0`**, pinned in
 [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json).
 
+The root [`lakefile.toml`](lakefile.toml) declares four libraries — `GACPersistence`, `Papers`,
+`Conjectures`, `ComparatorChallenges` — and sets no default target, so a bare `lake build` builds
+nothing. Build an explicit module or library.
+
+### Buildable directly from the root `lakefile.toml`
+
+| Library / subtree | Modules |
+|---|---|
+| `GACPersistence` | [`vendor/openai-math-persistence/lean`](vendor/openai-math-persistence/) |
+| `Papers.*` | all eight paper suites |
+| `Conjectures.*` | the Wave 1–3 registered conjectures; `CoulombHKVRep.*`; `RefinedBMV.Phase6R1N1.*`; `RefinedBMV.Phase6QmALT.*`; `UniversalIonization.*` (including `Stage7` and `Stage8Sublinear67`); `CoupledCluster.Stage10Closure.*`; `MorseAnd2DLJ.*` |
+| `ComparatorChallenges.*` | the eight comparator challenges |
+
+The `Conjectures` entry in [`lakefile.toml`](lakefile.toml) enumerates these subtrees explicitly, so
+`lake build Conjectures` compiles exactly them.
+
+### Standalone development workspaces (not part of the root build)
+
+The following directories are self-contained Lean developments with their own non-rooted module tops
+(for example `import Foundation`, `import AllNCubicCore`, `import W4_CoupledCluster`). They are
+compiled with a raw `lean` + `LEAN_PATH` harness driven by a local `verify.sh`, **not** through the
+root `lakefile.toml`, and are excluded from the `Conjectures` glob. Each `verify.sh` resolves the
+repository root from its own location (`SCRIPT_DIR`), so it may be run from any directory.
+
+| Directory | Entry command |
+|---|---|
+| `Conjectures/RefinedBMV/lean/` | base module tree; provides the `.olean_ew` build consumed by the other workspaces (no local `verify.sh`) |
+| `Conjectures/RefinedBMV/lean_alln/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_box/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_finite/` | `bash build.sh` then `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_interior_core/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_master/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_alln_sparse/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_phase5_r3/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/lean_phase5_r5/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/phase4a_design/` | design prototypes; `bash run_lean.sh` |
+| `Conjectures/RefinedBMV/phase5_design/` | design probes (Lean sources only) |
+| `Conjectures/CoupledCluster/stage10_design/lean_skeletons/` | design skeletons (contain `sorry` placeholders by design) |
+
+These `verify.sh` scripts drive the project's build harness (`scripts/build_queue.sh`,
+`scripts/verify_axioms.sh`), which is **not bundled** in this archive. When it is absent the scripts
+exit with an explicit diagnostic (exit code 2) rather than a bare "file not found". The Lean sources
+themselves are preserved verbatim.
+
+---
+
+## Build and verify
+
 ```bash
 # Resolve dependencies (fetches the pinned mathlib + chemlib on first run).
 lake exe cache get        # optional: fetch prebuilt mathlib oleans if available
+
+# Kernel-build a module from any library.
 lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete
 ```
 
-The root [`lakefile.toml`](lakefile.toml) declares four libraries — `GACPersistence`, `Papers`,
-`Conjectures`, `ComparatorChallenges` — and sets no default target, so a bare `lake build` does
-nothing heavy: build an explicit module or library as above. Representative modules across every
-subproject compile cleanly on this toolchain (`GACPersistence`, `Papers.DeficiencyTheory.*`,
-`Conjectures.CoulombHKVRep.*`, `Conjectures.RefinedBMV.Phase6QmALT.*`,
-`Conjectures.UniversalIonization.Stage8Sublinear67.*`, `Conjectures.CoupledCluster.Stage10Closure.*`).
+Three self-contained verification entry points are provided; none requires `chemlib` CI tooling:
+
+1. **Kernel build** — `lake build <Module>`, as above. The Lean kernel checks each proof against its
+   stated type. The four libraries compile on this exact toolchain (`GACPersistence`,
+   `Papers.*`, `Conjectures.*` buildable subtrees, `ComparatorChallenges.*`).
+2. **Statement lock** — [`scripts/statement_hashes.json`](scripts/statement_hashes.json) pins the
+   SHA-256 of every audited statement file. Verify them:
+
+   ```bash
+   python3 -B scripts/check_statement_hashes.py
+   ```
+
+   The checker prints one line per locked file and exits `0` only when all digests match.
+3. **Audit archive** — [`docs/AUDIT_ARCHIVE.md`](docs/AUDIT_ARCHIVE.md) is the read-only archive of
+   the independent dual-blind semantic-audit records for the proved entries.
+
+The catalog of registered entries is [`formalization.yaml`](formalization.yaml).
 
 ---
 

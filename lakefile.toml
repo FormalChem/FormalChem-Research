@@ -52,10 +52,46 @@ roots = []
 globs = ["Papers.+"]
 
 # Frontier conjecture developments; no root .lean file, submodules only.
+#
+# The globs deliberately enumerate the subtrees that build against this
+# package's namespace, so that `lake build Conjectures` stays green. A handful
+# of directories under Conjectures/ are self-contained development workspaces
+# with their own non-rooted module tops (for example `import Foundation`,
+# `import AllNCubicCore`, `import W4_CoupledCluster`); they are compiled
+# separately with a raw `lean` + LEAN_PATH harness, not through this lakefile,
+# and are excluded from these globs:
+#
+#   Conjectures/RefinedBMV/lean*              (lean, lean_alln*, lean_phase5_*)
+#   Conjectures/RefinedBMV/phase4a_design
+#   Conjectures/RefinedBMV/phase5_design
+#   Conjectures/CoupledCluster/stage10_design (lean_skeletons)
+#
+# See "Repository layout and build scope" in README.md for the exact directory
+# and command of each standalone workspace.
 [[lean_lib]]
 name = "Conjectures"
 roots = []
-globs = ["Conjectures.+"]
+globs = [
+  'Conjectures.BeIonization.+',
+  'Conjectures.CatalysisHopfERK.+',
+  'Conjectures.CoulombHKVRep.+',
+  'Conjectures.ElectrocatalysisGlobalLimits.+',
+  'Conjectures.FancherHorowitz.+',
+  'Conjectures.LJ8GlobalMin.+',
+  'Conjectures.LowerEndotacticPersistence.+',
+  'Conjectures.Mohar.+',
+  'Conjectures.MorseAnd2DLJ.+',
+  'Conjectures.MullerQ2Atomic.+',
+  'Conjectures.PerdewSunFx.+',
+  'Conjectures.PhaseEqThermo.+',
+  'Conjectures.ZZUnimodality.+',
+  'Conjectures.ComplexBalancedGAC',
+  'Conjectures.SquareLatticeSAW',
+  'Conjectures.CoupledCluster.Stage10Closure.+',
+  'Conjectures.RefinedBMV.Phase6QmALT.+',
+  'Conjectures.RefinedBMV.Phase6R1N1.+',
+  'Conjectures.UniversalIonization.+',
+]
 
 # Classic hard-theorem comparator challenges; no root .lean file, submodules only.
 [[lean_lib]]
