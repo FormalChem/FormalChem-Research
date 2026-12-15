@@ -191,7 +191,7 @@ LAKE_CONFIG=scripts/lake-cache.toml LAKE_ARTIFACT_CACHE=true lake exe audit
 
 ## Attribution
 
-This suite is an AI-assisted formalization and mathematical analysis conducted under the `FormalChem` verification standards (see [`AI-POLICY.md`](../../docs/AI-POLICY.md)). Keqin Hu is the sole human author and assumes full academic responsibility for the work.
+This suite is an AI-assisted formalization and mathematical analysis conducted under the `FormalChem` verification standards (see [`AI-POLICY.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/AI-POLICY.md)). Keqin Hu is the sole human author and assumes full academic responsibility for the work.
 
 ## License
 

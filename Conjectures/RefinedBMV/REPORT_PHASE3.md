@@ -370,8 +370,8 @@ bash Conjectures/RefinedBMV/lean_alln/verify.sh
 bash Conjectures/RefinedBMV/lean_alln_finite/build.sh
 bash Conjectures/RefinedBMV/lean_alln_finite/verify.sh
 
-# Lean：解析桥接层 11 项
-./scripts/verify_axioms.sh ExtremeWalk <11 项定理全名，见 2.1 节表格>
+# Lean：解析桥接层 11 项（需原始工程脚手架 scripts/verify_axioms.sh；本归档未携带，缺失时返回 exit 2）
+scripts/verify_axioms.sh ExtremeWalk <11 项定理全名，见 2.1 节表格>
 
 # 精确证书：全 n、全维 m = 3
 cd Conjectures/RefinedBMV/all_n_cubic_complete && python3 -B verify_all_n.py --workers 4

@@ -29,28 +29,34 @@
 
 1. **最小导入。** 只用 Lean core 与 Mathlib，以及（确实必要时的）零公理的、经审计的 `ChemPaperLib` 定义。不得含证明工程辅助、自定义战术或非标准公理。
 2. **显式物理假设。** 每个经验或范围假设（质量作用、Butler–Volmer 动力学、位点守恒、平均场相互作用、理想溶液化学势）都以类型化参数或假设结构出现在挑战签名中。解答必须在完全相同的全称陈述上成立，不得加强假设或特化参数。
-3. **零 `sorry` 解答。** 每个被主张的解答都在挑战陈述下零 `sorry` 编译，并通过 [`AI-POLICY.md`](../docs/zh-CN/AI-POLICY.md) 要求的语义审查。挑战文件可以包含已证见证；一般命题的证明放在独立文件中。
+3. **零 `sorry` 解答。** 每个被主张的解答都在挑战陈述下零 `sorry` 编译。挑战文件可以包含已证见证；一般命题的证明放在独立文件中。独立的语义审计记录只读归档于 [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md)。
 
 `autoImplicit = false` 与 `relaxedAutoImplicit = false` 在 `lakefile.toml` 中全项目设置，所以挑战里的未绑定标识符会报错，而不是被悄悄泛化。
 
 ## 验证
 
-声明与公理依赖在 Lean 4 内核中检查：
+本仓提供三个自洽的验证入口，均不需要外部 CI 脚手架。
 
-```bash
-scripts/verify_axioms.sh --profile standard_only <ModuleName> <Decl1> [Decl2 ...]
-```
+1. **内核编译。** 每个挑战在本仓锁定的工具链下编译：
 
-对每个具名声明，脚本确认：
+   ```bash
+   lake build ComparatorChallenges.<ModuleName>
+   ```
 
-1. 它作为真正的 `theorem`（`ConstantInfo.thmInfo`）存在，而不是 `axiom`、`def` 或 `opaque`；
-2. 其定义模块与 `<ModuleName>` 完全一致，防止用无关上游定理替换；
-3. 其传递公理依赖不含 `sorryAx`，并落在 `{propext, Classical.choice, Quot.sound}` 之内；`megatheorems` 档位下则允许落在注册表活跃条目内。
+   Lean 内核逐条核对证明与陈述类型。挑战文件使用最小导入（Lean core 与 Mathlib，以及在确实必要时经审计的 `chemlib` 定义），不含项目自定义战术。
 
-仅陈述目标使用 `--check-statement`，它检查每个具名声明存在且定义于预期模块；它不做 Lean 签名比较。
+2. **声明锁。** 受审计的陈述源码以哈希锁定于 [`../scripts/statement_hashes.json`](../scripts/statement_hashes.json)，用于确认仓内陈述与受审计版本逐字节一致：
+
+   ```bash
+   python3 -B scripts/check_statement_hashes.py
+   ```
+
+   逐文件打印一行，仅当全部摘要一致时退出码为 `0`。
+
+3. **审计归档。** 独立双盲语义审计记录只读归档于 [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md)，含双方裁决与保守的联合裁决。
+
+七个 `statement_audited` 挑战将一个未证的一般命题与一个已证见证配对；声明锁与审计归档都不为一般命题提供证明，因为本仓并无该证明。
 
 ## 与完整库的关系
 
-挑战是从论文形式化写出的，而不是反过来：`M1-GAC-Comparator` 由论文套件中的 `ComparatorAdapter.lean` 消解，内核审计的正是该适配器。目录检查比较的是元数据与已登记定理集合——条目 ID、域、路径、状态、公理配置与声明——而不是两个 Lean 签名的定义等价性。真正的签名级比较仍在计划中；在此之前，想要最强保证的读者应直接对读两份陈述。
-
-与外部 `comparator` 式检查工具的兼容——在不可信解答环境与可信陈述环境之间做定义性签名等价——是计划中的 CI 增项，见 [`ROADMAP.md`](../docs/zh-CN/ROADMAP.md) 的基础设施部分。启用审计时，`proved` 条目接受定理类型与公理检查；对 `statement_audited` 条目，检查器构建模块并校验每个登记声明的存在性与所属模块。
+挑战是从论文形式化写出的，而不是反过来：`M1-GAC-Comparator` 由论文套件中的 `ComparatorAdapter.lean` 消解，内核审计的正是该适配器。目录描述的是元数据与已登记定理集合——条目 ID、域、路径、状态、公理配置与声明——而不是两个 Lean 签名的定义等价性。想要最强保证的读者应直接对读两份陈述；与外部 `comparator` 式检查工具的定义性签名比较不在本归档提供。

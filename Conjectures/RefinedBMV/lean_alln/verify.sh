@@ -3,21 +3,26 @@
 # Paths are resolved from this script's own directory, so it may be run from any cwd.
 # The individual integer checks are independent.
 set -euo pipefail
+# --- repository location and harness preflight (cwd- and git-independent) ---
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
-root="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || (cd "$SCRIPT_DIR/../../.." && pwd -P))"
-cd "$root"
-src="$root/Conjectures/RefinedBMV/lean_alln"
+ROOT="$(cd -- "$SCRIPT_DIR/../../.." && pwd -P)"
+cd "$ROOT"
+_missing=""
+for _h in scripts/build_queue.sh scripts/verify_axioms.sh; do
+  [ -f "$ROOT/$_h" ] || _missing="$_missing $_h"
+done
+if [ -n "$_missing" ]; then
+  echo "error: this standalone verification workspace requires the project build harness," >&2
+  echo "       which is not bundled in this archive. Missing:$_missing" >&2
+  echo "       The Lean sources are preserved verbatim; see README.md ('Repository layout and build scope')." >&2
+  exit 2
+fi
+src="$ROOT/Conjectures/RefinedBMV/lean_alln"
 obj="$src/.olean_alln"
 mkdir -p "$obj"
 export CRNT_LAKE_JOBS=1 CRNT_LEAN_THREADS=1
 export LEAN_PATH="$obj:$src/../lean/.olean_ew"
 export TMPDIR="$obj" PYTHONDONTWRITEBYTECODE=1
-if [ ! -f "$root/scripts/build_queue.sh" ]; then
-  echo "error: this standalone verification workspace requires scripts/build_queue.sh," >&2
-  echo "       which is not bundled in this archive. The Lean sources are preserved" >&2
-  echo "       verbatim; see README.md ('Repository layout and build scope')." >&2
-  exit 2
-fi
 LEAN_PATH="$(./scripts/build_queue.sh lake env printenv LEAN_PATH)"
 export LEAN_PATH
 python3 -B "$src/generate_prefix.py"

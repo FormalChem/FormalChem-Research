@@ -15,7 +15,7 @@ manuscript in ChemRxiv submission format is included under [`paper/`](paper/).
 > **zero `admit`**, **zero `axiom`** and **zero `native_decide`** anywhere in the
 > five source files. Every one of the 106 declarations is individually registered
 > in [`formalization.yaml`](../../formalization.yaml) and audited against its
-> compiled `.olean` artefact by [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh).
+> compiled `.olean` artefact by [`scripts/verify_axioms.sh`](https://github.com/FormalChem/FormalChem/blob/main/scripts/verify_axioms.sh).
 
 ---
 

@@ -858,7 +858,7 @@ Run the repository metadata and source-policy check:
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-To run the full axiom audit (verifying ownership and `standard_only` axioms for all registered declarations, including all 62 declarations of `Conjecture-UniversalIonization`), omit `--skip-axioms` or invoke [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh) directly on any module and declaration list:
+To run the full axiom audit (verifying ownership and `standard_only` axioms for all registered declarations, including all 62 declarations of `Conjecture-UniversalIonization`), omit `--skip-axioms` or invoke [`scripts/verify_axioms.sh`](https://github.com/FormalChem/FormalChem/blob/main/scripts/verify_axioms.sh) directly on any module and declaration list:
 
 ```bash
 bash scripts/verify_axioms.sh --profile standard_only \

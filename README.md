@@ -22,8 +22,10 @@
 **FormalChem-Research** is a standalone, buildable archive that gathers the formalized research
 output of the FormalChem project in one place: the per-paper formalization suites, the frontier
 conjecture developments, and the minimal-import classical comparator challenges. It pins the same
-toolchain and dependencies as the upstream platform, so every module here can be rebuilt from a
-clean checkout against a fixed `chemlib`/`mathlib` revision.
+toolchain and dependencies as the upstream platform. The 1,112 standard modules covered by the root
+[`lakefile.toml`](lakefile.toml) rebuild from a clean checkout at the repository root against a fixed
+`chemlib`/`mathlib` revision; the 12 self-contained workspaces under `Conjectures/` are compiled
+separately by their own scripts (see [Repository layout and build scope](#repository-layout-and-build-scope)).
 
 ### Three layers
 

@@ -3,7 +3,7 @@
 - 阶段：4A
 - 基线 commit：`885d3a45287c65c1bf67f0f855e7e987937c9c02`
 - 工具链：Lean 4.34.1（观测记录见 [lean_version.log](lean_version.log)）
-- 构建队列：仓库级脚本 [scripts/build_queue.sh](../../../../scripts/build_queue.sh)
+- 构建队列：仓库级脚本 `scripts/build_queue.sh`
 - 数据来源：本文全部数值取自 [PLAN_4A.json](PLAN_4A.json) 与 [certificate_tight_strips.json](certificate_tight_strips.json)。标「实测」者为本目录下 Lean 4.34.1 的直接测量；标「外推」者为在明示假设下由样本换算得到，两者不混用。
 
 ## 1. 范围

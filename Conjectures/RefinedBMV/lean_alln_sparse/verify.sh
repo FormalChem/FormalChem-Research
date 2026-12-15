@@ -1,6 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
+# --- repository location and harness preflight (cwd- and git-independent) ---
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+ROOT="$(cd -- "$SCRIPT_DIR/../../.." && pwd -P)"
+cd "$ROOT"
+_missing=""
+for _h in scripts/build_queue.sh scripts/verify_axioms.sh; do
+  [ -f "$ROOT/$_h" ] || _missing="$_missing $_h"
+done
+if [ -n "$_missing" ]; then
+  echo "error: this standalone verification workspace requires the project build harness," >&2
+  echo "       which is not bundled in this archive. Missing:$_missing" >&2
+  echo "       The Lean sources are preserved verbatim; see README.md ('Repository layout and build scope')." >&2
+  exit 2
+fi
 src=Conjectures/RefinedBMV/lean_alln_sparse
 source Conjectures/RefinedBMV/lean_alln_master/verify_source.sh
 exec > >(relative_log -a "$src/verification.log") 2>&1
