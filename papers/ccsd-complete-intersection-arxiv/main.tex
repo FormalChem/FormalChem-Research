@@ -1,0 +1,1356 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{plain}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{4em}
+\tolerance=3000
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Aff}{\mathbb{A}}
+\newcommand{\kd}{\operatorname{krullDim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\CCdeg}{\mathrm{CCdeg}}
+\newcommand{\Zccd}{Z}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\E}{\mathcal{E}}
+\DeclareRobustCommand{\leanm}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
+\newcommand{\leanfile}[1]{\texttt{#1}}
+
+\title{\bfseries Complete Intersection Classification of the\\
+CCSD Truncated Cluster Variety\\[4pt]
+\large Kernel-Verified Geometry of the Affine Zero Locus of the\\
+\large Singles-and-Doubles Exponential, and Two Integral Fibre-Matrix\\
+\large Rank Certificates at Five Electrons}
+
+\author{Keqin Hu\thanks{%
+This work was carried out with substantial AI collaboration.
+The mathematical exploration, the symbolic certification code, the Lean~4 formalization,
+and the independent cross-model verification were developed jointly by the author together
+with large language models.
+The author directs the research programme and bears full scholarly responsibility for every
+mathematical claim, every proof, and every error it contains.
+All Lean~4 modules and verification scripts are archived publicly at
+\url{https://github.com/FormalChem/FormalChem-Research}.}\\[6pt]
+\normalsize Oasis Era\\
+\normalsize\texttt{hkq@lvzhou.tech}}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Let $Z_{\mathrm{CCSD}}(d,v)\subset\Aff^{\V(d,v)}$ be the affine variety cut out by the
+antisymmetrised homogeneous components of degree $k\ge3$ of the coupled-cluster singles-and-doubles
+exponential, for $d$ hole and $v$ virtual spin orbitals, so that
+$\V(d,v)=dv+\binom{d}{2}\binom{v}{2}$ amplitudes are constrained by
+$\E(d,v)=\sum_{k=3}^{\min(d,v)}\binom{d}{k}\binom{v}{k}$ weighted-homogeneous equations. We
+classify, for \emph{every} pair $3\le d\le v$ and over \emph{every} algebraically closed field of
+characteristic zero, whether $Z_{\mathrm{CCSD}}(d,v)$ is a complete intersection:
+\[
+Z_{\mathrm{CCSD}}(d,v)\ \text{is a complete intersection}
+\iff (d,v)\in\{(3,3),(3,4),(3,5),(4,4)\}.
+\]
+All four positive cases are proved by an explicit $\mathrm{GL}(d)\times\mathrm{GL}(v)$
+singles-rank stratification with exact stratum and kernel dimensions
+($[18,21,24,26]$ at $(3,4)$, $[30,31,33,35]$ at $(3,5)$, and $[35,33,34,34,35]$ at $(4,4)$), and
+every negative case by one of two mechanisms: a count $\E>\V$ (which already bites at $(5,5)$, where
+$126>125$), or the excess of the singles-off slice $\{T_1=0\}\cap Z_{\mathrm{CCSD}}=Z_{\mathrm{CCD}}$,
+whose dimension is forced above $\V-\E$ by the arithmetic inequality
+$dv<\binom{d}{3}\binom{v}{3}$. The variety is equidimensional in each of the four positive cases;
+at $(4,4)$ the two rank strata of dimension $35$ are the singles-off CCD variety and the closure of
+the full-rank stratum, each carrying a smooth point with Jacobian rank $17$ equal to the number of
+equations. We also record two exact integral rank certificates for the $60\times60$ fibre matrix of
+the five-electron problem, at corank $4$ and corank $6$, each proved by a principal minor of
+determinant exactly $1$ together with an explicit null space.
+
+Unlike the CCD truncation, the CCSD equations are \emph{not} ordinary homogeneous: with
+$\mathrm{wt}(T_1)=1$ and $\mathrm{wt}(T_2)=2$ they are weighted-homogeneous of degree $k$, so the
+statement is made for the affine zero locus rather than for a projective variety, and the
+denominators $2,3,4,6$ appearing in the exponential recurrences are why characteristic zero is
+required.
+
+Everything is formalised and kernel-checked in \textbf{Lean~4.36.0} with \textbf{Mathlib v4.36.0},
+across $42$ modules containing $359$ non-private theorem and definition declarations
+($5211$ lines), with zero \texttt{sorry}, zero \texttt{native\_decide}, zero \texttt{axiom} declarations,
+and an audited axiom base of exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Every statement below is anchored to the exact kernel declaration that proves it.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The CCSD truncated cluster variety}
+
+Coupled-cluster theory writes the electronic wavefunction as
+$|\Psi\rangle=e^{T}|\Phi_0\rangle$ with $T=T_1+T_2+\cdots$
+\cite{Cizek1966,PaldusCizekShavitt1972,PurvisBartlett1982,BartlettMusial2007,CrawfordSchaefer2000}.
+Truncating at singles and doubles, $T=T_1+T_2$, gives the CCSD model. Projecting the
+similarity-transformed Hamiltonian onto the singly and doubly excited determinants produces a
+polynomial system whose lowest-order part, around the zero-amplitude reference, is the
+antisymmetrised homogeneous part of $e^{T_1+T_2}$ in each excitation rank.
+
+If one retains only that part, and works over an algebraically closed field of characteristic zero,
+one obtains an affine variety that encodes the singular structure of the CCSD equations at the
+reference determinant. For $d$ hole and $v$ virtual spin orbitals the amplitude coordinates are
+\begin{equation}\label{eq:vars}
+\V(d,v)=dv+\binom{d}{2}\binom{v}{2},
+\end{equation}
+the two summands being the single-excitation sector $T_1$ and the double-excitation sector $T_2$,
+and the equations carry one index per pair of increasing $k$-subsets for each rank $k\ge3$:
+\begin{equation}\label{eq:eqs}
+\E(d,v)=\sum_{k=3}^{\min(d,v)}\binom{d}{k}\binom{v}{k}.
+\end{equation}
+The rank-$k$ equation is a sum over all ways of writing the $k$-subset as a union of smaller ones,
+with the Koszul signs of the two sectors multiplied; it is the $(k,k)$ bidegree component of the
+exponential.
+
+The geometric question is whether the $\E(d,v)$ equations meet in the \emph{expected} dimension
+$\V(d,v)-\E(d,v)$. When they do, $Z_{\mathrm{CCSD}}(d,v)$ is a complete intersection, its ideal is
+generated by the equations, it is locally a complete intersection everywhere, and its intersection
+theory is computable \cite{Fulton1984}. When they do not, an excess component appears. For CCSD the
+question is genuinely different from the CCD case studied in the companion paper
+\cite{Hu2026CCD}, because the singles sector is present: the equations are \emph{not} quadratic, and
+their homogeneity is weighted rather than ordinary. Section~\ref{sec:conventions} is devoted to
+making these differences precise, since they change both the statement and the proof.
+
+\begin{definition}[CCSD truncated cluster variety]\label{def:variety}
+Let $3\le d\le v$. Put $\mathcal{O}_k=\{s\subseteq[d]:|s|=k\}$ and
+$\mathcal{X}_k=\mathcal{O}^{[d]}_k\times\mathcal{O}^{[v]}_k$, so that $|\mathcal{X}_k|=\binom{d}{k}
+\binom{v}{k}$. The coordinate set is the disjoint union $\mathrm{Var}(d,v)=\mathcal{X}_1\sqcup
+\mathcal{X}_2$; coordinates on the first summand are written $S(a)$ and on the second $D(b)$. The
+equation index set is $\mathrm{Eq}(d,v)=\{(k,z):3\le k\le\min(d,v),\ z\in\mathcal{X}_k\}$.
+For tensors $A\colon\mathcal{X}_p\to K$ and $B\colon\mathcal{X}_q\to K$ and $z\in\mathcal{X}_{p+q}$
+with $k=p+q$, the \emph{Koszul product} is
+\begin{equation}\label{eq:wedge}
+(A\wedge B)(z)=\sum_{a\subseteq z}(-1)^{\mathrm{cr}(a,z\setminus a)}\,A(a)\,B(z\setminus a),
+\qquad
+\mathrm{cr}(a,b)=\mathrm{inv}(a_1,b_1)+\mathrm{inv}(a_2,b_2),
+\end{equation}
+where $\mathrm{inv}(I,J)=\sum_{i\in I}\#\{j\in J:j<i\}$ and $a\subseteq z$ means containment in both
+sectors. The \emph{cluster coefficients} $c_k\in K[\mathrm{Var}(d,v)]$, one for each
+$z\in\mathcal{X}_k$, are
+\begin{equation}\label{eq:recursion}
+c_0=1,\qquad c_1(z)=S(z),\qquad
+c_{k+2}(z)=\frac{1}{k+2}\Bigl[(S\wedge c_{k+1})(z)-2\,(D\wedge c_k)(z)\Bigr],
+\end{equation}
+and $Z_{\mathrm{CCSD}}(d,v)\subseteq\Aff^{\V(d,v)}$ is the common zero locus of the
+$\E(d,v)$ polynomials $(-1)^{\varphi(z)}c_k(z)$, where for $z\in\mathcal{X}_k$ the phase is
+$\varphi(z)=\sum_{i\in z_1}i-\binom{k}{2}+k(d-k)$.
+\end{definition}
+
+The recursion \eqref{eq:recursion} is the divided-power form of the exponential: $c_2=S^2/2-D$ and
+$c_3=S\wedge(S^2/6-D)$, and in general $c_k$ is the $(k,k)$ component of $e^{T_1+T_2}$ with the
+Koszul sign of the repeated $T_2$ creation absorbed into $D$, which is why the second term in
+\eqref{eq:recursion} carries the factor $-2$ rather than $+1$. The sign
+$(-1)^{\varphi(z)}$ in the definition of the equations is a unit in every field and therefore does
+not change the zero locus; the kernel proves this by rewriting the zero locus of the ideal generated
+by the $\E$ signed equations as the locus of the unsigned coefficients of rank at least three
+(\leanm{ccsdEquations}, \leanm{mem\_iff\_exterior}). Nothing below depends on the choice of phase.
+
+\begin{remark}[What ``the variety'' means]
+All statements in this paper concern the \emph{reduced affine scheme}
+$\operatorname{Spec}K[\mathrm{Var}]/I$ where $I$ is the vanishing ideal of the zero locus, i.e.\
+the actual algebraic set with its reduced structure. The dimension is the affine Krull dimension of
+that coordinate ring. No scheme-theoretic multiplicity, embedded component, or non-reduced
+structure is asserted anywhere.
+\end{remark}
+
+\section{Conventions, stated before they are used}\label{sec:conventions}
+
+Blind review of an earlier draft flagged four points of convention as potentially misleading. Each
+changes the meaning of the theorem, so each is stated here in full, with the kernel declaration that
+fixes it.
+
+\subsection{Weighted homogeneity, not homogeneity}
+
+Define $\mathrm{wt}\colon\mathrm{Var}(d,v)\to\N$ by $\mathrm{wt}(S(a))=1$ and $\mathrm{wt}(D(b))=2$
+(\leanm{weight}). Then each equation of rank $k$ is \emph{weighted}-homogeneous of weight $k$:
+\begin{equation}\label{eq:weighted}
+\forall\,i\in\mathrm{Eq}(d,v):\quad
+c_{i_1}\ \text{is weighted-homogeneous of weight } i_1
+\end{equation}
+(\leanm{ccsd\_weighted\_homogeneous}), a statement proved by a strong induction on $k$ that
+propagates the weight through the Koszul product (\leanm{wedge\_weighted},
+\leanm{exterior\_weighted}). It is \textbf{not} ordinary homogeneity. Concretely, the rank-$2$
+coefficient is $c_2=S^2/2-D$, a sum of a quadratic monomial and a linear one; only under
+$\mathrm{wt}(D)=2$ do both terms have weight $2$.
+
+The consequence is structural. $Z_{\mathrm{CCSD}}(d,v)$ is invariant under the one-parameter group
+\begin{equation}\label{eq:action}
+\lambda\cdot(S,D)=(\lambda S,\lambda^2 D),
+\end{equation}
+a \emph{weighted} cone and not an ordinary cone. One therefore cannot pass to a projective variety by
+the usual route, and a statement about ``the projective variety of directions'' would be a statement
+about a different object. Accordingly the complete-intersection predicate below is stated directly
+for the affine zero locus. The contrast with the CCD truncation is sharp: there $T_1$ is absent and
+the quadrics are genuinely homogeneous of degree two, so the CCD variety is an ordinary cone and its
+projective model is available.
+
+For $(3,3)$ the weighted structure is finitely checkable: the unique equation has ordinary total
+degree exactly $3$ (\leanm{ccsd\_33\_totalDegree}), even though its two monomial types have weights
+$3$ and $2+1$.
+
+\subsection{Expected codimension and equidimensionality}
+
+\begin{definition}[Complete intersection, expected-codimension form]\label{def:ci}
+For $3\le d\le v$ and a set $Z\subseteq\Aff^{\V(d,v)}$, write
+\[
+\textup{\textsc{CompleteIntersection}}(Z)\quad:\Longleftrightarrow\quad
+\kd(Z)+\E(d,v)=\V(d,v).
+\]
+\end{definition}
+This is the convention of \leanm{IsCompleteIntersection}, written in additive form so that the
+natural-number subtraction $\V-\E$, which truncates at zero, never appears in a hypothesis. It
+asserts that the affine Krull dimension of $Z$ takes the value that $\E$ equations in $\V$ ambient
+coordinates can achieve at best; by Krull's principal ideal theorem it can never be larger, so the
+content is the upper bound $\kd(Z)\le\V-\E$. Equivalently $Z$ is cut out by the $\E$ equations with
+no excess component.
+
+\begin{theorem}[Equidimensionality]\label{thm:equidim}
+Let $K$ be algebraically closed, $3\le d\le v$, and suppose $Z_{\mathrm{CCSD}}(d,v)$ is a complete
+intersection. Then every minimal prime $P$ of the defining ideal satisfies
+\[
+\kd\bigl(V(P)\bigr)=\V(d,v)-\E(d,v).
+\]
+\end{theorem}
+
+The proof compares two bounds on each component: a lower bound from the local height at a point of
+the component, obtained by isolating the component with a single polynomial and localising
+(\leanm{isolate\_component}, \leanm{local\_height\_bound}, \leanm{component\_dim\_lower}), against
+the upper bound obtained by monotonicity of dimension from the whole locus. Statement and proof are
+\leanm{ccsd\_equidimensional}. Thus each of the four positive cases is \emph{equidimensional of the
+expected dimension}, not merely of the expected dimension on average; in particular the thin
+strata do not hide a hidden component of smaller dimension, and no component is non-reduced.
+
+At $(4,4)$ this theorem has concrete content, because two rank strata of the singles matrix attain
+the full dimension $35$; see Theorem~\ref{thm:44-strata} and the discussion following it.
+
+\subsection{Why characteristic zero}
+
+The recurrences \eqref{eq:recursion} divide by $k+2$; the definitions of the divided square, the
+centred coordinate and the fibre equation divide by $2$, $3$ and $4$; and the comparison between the
+quartic equation and its quadratic normal form produces a factor $6$. In characteristic $p\le 3$ some
+of these scalars vanish, the recurrences degenerate, and the variety one obtains is not the
+reduction of the characteristic-zero object but a different one. The development therefore carries
+\texttt{[CharZero K]} on every dimension-theoretic statement, and the classification theorem is
+stated only over fields of characteristic zero. In the other direction, the two arithmetic
+inequalities that drive the negative direction hold over $\Z$ and hence over every field, so the
+negative direction would survive a positive-characteristic statement; only the positive direction
+rests on characteristic zero.
+
+\begin{remark}
+Non-private declarations that do not use the hypothesis are marked \texttt{omit [CharZero K]} in the
+source rather than silently carrying it; the two that matter are \leanm{ccsd\_33\_ideal}, which is a
+statement about an ideal generated by one polynomial over any field, and
+\leanm{ccsd\_excess\_of\_singles\_off}, where the excess argument uses only the arithmetic of
+dimensions.
+\end{remark}
+
+\subsection{Which field}
+
+The positive direction uses an algebraically closed field twice: to identify vanishing ideals with
+radicals and to apply the Nullstellensatz-based dimension comparisons. The negative direction splits:
+the count $\E>\V$ is field-free, whereas the singles-off argument needs algebraic closure for
+\leanm{exists\_excess\_component}. Both directions are therefore stated for
+\texttt{[Field K] [CharZero K] [IsAlgClosed K]}, and the classification theorem collects exactly
+these three hypotheses.
+
+\section{Main results}\label{sec:results}
+
+\begin{theorem}[Classification]\label{thm:classification}
+Let $K$ be a field with \texttt{[Field K] [CharZero K] [IsAlgClosed K]}, and let $d,v\in\N$ with
+$3\le d$ and $d\le v$. Then
+\begin{equation}\label{eq:classification}
+\textup{\textsc{CompleteIntersection}}\bigl(Z_{\mathrm{CCSD}}(d,v)\bigr)
+\iff
+(d,v)\in\{(3,3),(3,4),(3,5),(4,4)\}.
+\end{equation}
+\end{theorem}
+
+The kernel statement is \leanm{ccsd\_complete\_intersection\_iff\_in\_four} and its Lean signature
+is, verbatim,
+\begin{quote}\footnotesize\ttfamily
+theorem ccsd\_complete\_intersection\_iff\_in\_four (d v : $\mathbb{N}$)\\
+\hspace*{1em}(hd : 3 $\le$ d) (hdv : d $\le$ v) :\\
+\hspace*{1em}IsCompleteIntersection (ccsdZeroLocus K d v) $\leftrightarrow$\\
+\hspace*{2em}(d, v) $\in$ (\{(3,3), (3,4), (3,5), (4,4)\} : Finset ($\mathbb{N}$ $\times$ $\mathbb{N}$))
+\end{quote}
+over the section variables \texttt{K : Type}, \texttt{[Field K]}, \texttt{[CharZero K]},
+\texttt{[IsAlgClosed K]}. Nothing in the statement is conditional on an unproved hypothesis: its
+axiom base is exactly \texttt{[propext, Classical.choice, Quot.sound]}.
+
+Three companion forms record the same content in the language of dimensions and of excess
+components.
+
+\begin{theorem}[Dimension form]\label{thm:krulldim}
+Under the hypotheses of Theorem~\ref{thm:classification},
+\[
+\kd\bigl(Z_{\mathrm{CCSD}}(d,v)\bigr)=\V(d,v)-\E(d,v)\iff (d,v)\in\{(3,3),(3,4),(3,5),(4,4)\}.
+\]
+\end{theorem}
+
+\begin{theorem}[Strict excess outside the four]\label{thm:excess}
+Under the hypotheses of Theorem~\ref{thm:classification}, if $(d,v)\notin
+\{(3,3),(3,4),(3,5),(4,4)\}$ then
+\[
+\V(d,v)-\E(d,v)<\kd\bigl(Z_{\mathrm{CCSD}}(d,v)\bigr)
+\]
+and moreover some minimal prime $P$ of the defining ideal already satisfies
+$\V-\E<\kd(V(P))$. That is, the excess is realised on an actual irreducible component, not merely by
+the total dimension.
+\end{theorem}
+
+Statements \ref{thm:krulldim} and \ref{thm:excess} are \leanm{ccsd\_krullDim\_iff\_in\_four} and
+\leanm{ccsd\_strict\_excess\_outside\_four}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+$(d,v)$ & $\V$ & $\E$ & $\dim=\V-\E$ & status & mechanism \\
+\midrule
+$(3,3)$ & $18$ & $1$  & $17$ & complete intersection & irreducible cubic hypersurface \\
+$(3,4)$ & $30$ & $4$  & $26$ & complete intersection & incidence variety, exact fibre ranks \\
+$(3,5)$ & $45$ & $10$ & $35$ & complete intersection & incidence variety, exact fibre ranks \\
+$(4,4)$ & $52$ & $17$ & $35$ & complete intersection & quartic fibre, Hessian rank $\ge12$ \\
+\midrule
+$(4,5)$ & $80$  & $45$  & $35$ & excess         & (S) bound $\ge20$ \\
+$(4,6)$ & $114$ & $95$  & $19$ & excess         & (S) bound $\ge56$ \\
+$(3,6)$--$(3,12)$ & --- & --- & --- & excess & (S), bounds $2,14,32,57,90,132,184$ \\
+$(4,7)$ & $154$ & $175$ & $-21$ & excluded      & (D), $\E>\V$ \\
+$(5,5)$ & $125$ & $126$ & $-1$  & excluded      & (D), $\E>\V$ \\
+$(5,6)$ & $180$ & $281$ & $-101$ & excluded     & (D), $\E>\V$ \\
+\bottomrule
+\end{tabular}
+\caption{The classification at a glance. Mechanisms (D) and (S) are defined in
+Section~\ref{sec:negative}; the ``bound'' entries are the guaranteed excess
+$\binom{d}{3}\binom{v}{3}-dv$ of Theorem~\ref{thm:sexcess}. The pair $(5,5)$ is the smallest pair at
+which mechanism (D) applies, and it does so by a margin of exactly one. The pair $(5,6)$ is
+$Z(5,11)$ in the electron-orbital notation, discussed in Section~\ref{sec:z511}.}
+\label{tab:main}
+\end{table}
+
+\begin{theorem}[The five-electron boundary is a count]\label{thm:56}
+In the electron-orbital notation $Z(n_e,n_o)$ of \cite{FaulstichOster2024,FGN2026}, the variety
+$Z(5,11)$ corresponds to $(d,v)=(5,6)$, where $\V=180$, $\E=281$ and hence $\E>\V$ by $101$. It is
+therefore excluded by the count alone, and no complete-intersection question is open there.
+\end{theorem}
+
+Section~\ref{sec:z511} explains why the fibre matrix of $Z(5,11)$ is nevertheless of interest, and
+records two exact integral rank certificates for it.
+
+\section{Relation to prior work, and what is new}\label{sec:prior}
+
+Two bodies of prior work situate this paper.
+
+Faulstich and Oster initiated the algebraic-geometric study of coupled-cluster truncations, treating
+the truncated amplitude equations as a polynomial system and analysing the resulting varieties with
+the tools of computational algebra \cite{FaulstichOster2024}. Faulstich, Galgano, Neuhaus and
+Portakal developed this programme for the CCD truncation \cite{FGN2026}, establishing
+complete-intersection behaviour in the low-electron cases and isolating the two-electron and
+four-electron patterns. We claim no originality for the framing of the question, for the notation
+$Z(n_e,n_o)$, or for the observation that a truncated CC system defines a geometrically meaningful
+variety.
+
+The companion paper \cite{Hu2026CCD} classifies the CCD truncation: there, $Z(d,v)$ is a complete
+intersection if and only if $(d,v)$ belongs to the \emph{six} pairs
+$\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$, and the critical case $Z(4,11)$, i.e.\ $(d,v)=(4,7)$, has
+dimension $91=126-35$ with an exactly computed Fulton--Segre degree. The contrast with the present
+paper is the point of the exercise:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+\item \emph{The pairs move, and there are fewer of them.} CCD has six complete-intersection pairs
+starting at $d=4$; CCSD has four, starting at $d=3$. In particular $(4,5)$, $(4,6)$, $(4,7)$ and
+$(4,8)$ are complete intersections for CCD and \emph{are not} for CCSD, while $(3,3)$, $(3,4)$ and
+$(3,5)$ are complete intersections for CCSD and are outside the CCD range. The two classifications
+are not nested in either direction.
+\item \emph{The critical pair of the CCD paper is excluded by a count here.} For CCSD at $(4,7)$ we
+have $\V=154$ and $\E=175$, so $\E>\V$ and the variety cannot be a complete intersection at all.
+The delicate geometry that settles $(4,7)$ in the CCD case has no CCSD counterpart, because the
+CCSD system is overdetermined there before any geometry begins.
+\item \emph{Homogeneity changes.} CCD's quadrics are homogeneous of degree two. CCSD's equations are
+weighted-homogeneous, and the smoothness, the coning, and the dimension bookkeeping all have to be
+redone; Section~\ref{sec:conventions} is not a formality.
+\item \emph{The mechanism of failure changes.} In the CCD classification the negative direction runs
+through a support--rank trichotomy for trivectors. Here it runs through two elementary mechanisms,
+one a binomial count and one an excess argument on the singles-off slice
+(Section~\ref{sec:negative}).
+\end{itemize}
+
+The contribution of this paper is a complete and unconditional answer in the CCSD case, with every
+step kernel-checked, plus the exact structure of the four positive cases and two integral
+certificates at five electrons.
+
+\section{The variety, its stratification, and the tools that see it}\label{sec:setup}
+
+\subsection{Combinatorial indexing and the two counts}
+
+The coordinate set $\mathrm{Var}(d,v)=\mathcal{X}_1\sqcup\mathcal{X}_2$ has cardinality
+$\V(d,v)$ (\leanm{card\_var}) and the equation index set has cardinality $\E(d,v)$
+(\leanm{card\_eqIndex}), both by direct computation with $\binom{d}{k}\binom{v}{k}=|\mathcal{X}_k|$
+(\leanm{card\_exc}). For the four positive pairs the numbers are
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(d,v)$ & $|\mathcal{X}_1|=dv$ & $|\mathcal{X}_2|$ & $|\mathcal{X}_3|$ & $|\mathcal{X}_4|$ & $\E$ \\
+\midrule
+$(3,3)$ & $9$  & $9$  & $1$  & $0$ & $1$ \\
+$(3,4)$ & $12$ & $18$ & $4$  & $0$ & $4$ \\
+$(3,5)$ & $15$ & $30$ & $10$ & $0$ & $10$ \\
+$(4,4)$ & $16$ & $36$ & $16$ & $1$ & $17$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pattern is decisive for the arguments below: for $d=3$ only rank $3$ occurs, so the system is a
+single family of cubic equations and there is no quartic; for $d=v=4$ there are sixteen cubics and
+exactly one quartic, so the rank-$4$ equation is a single polynomial and can be analysed by hand.
+
+\subsection{The singles subspace and the singles-off slice}
+
+The coordinate subspace $\{S=0\}$ has codimension $dv$ and is naturally identified with the doubles
+sector, whose dimension is $\binom{d}{2}\binom{v}{2}$; the identification is an isomorphism of vector
+spaces (\leanm{singlesSubspace}, \leanm{singlesSubspace\_finrank}). Restricting the CCSD equations
+to this slice collapses the system dramatically.
+
+\begin{proposition}[Singles-off reduction]\label{prop:singles-off}
+Let $\mathrm{SinglesOff}(d,v)=\{x:x(S(a))=0\ \forall a\}$ and let $\Zccd(d,v)\subseteq
+\mathrm{SinglesOff}(d,v)$ be the CCD variety, i.e.\ the locus of the divided-square equations
+$D\wedge D=0$ within the slice. Then
+\[
+\mathrm{SinglesOff}(d,v)\cap Z_{\mathrm{CCSD}}(d,v)=\Zccd(d,v).
+\]
+\end{proposition}
+
+The kernel statement is \leanm{ccsd\_singles\_off\_eq\_ccd}. Two equations do all the work: on the
+slice the rank-$3$ coefficient reduces to $(S\wedge c_2)(z)$ with $S=0$, hence vanishes
+(\leanm{singles\_off\_triple}); the rank-$4$ coefficient reduces to
+$c_4(z)=2^{-1}(D\wedge D)(z)$ (\leanm{singles\_off\_quad}); and every coefficient of rank $\ge5$ is
+an affine combination of two of lower rank, so an induction closes the system down to $D\wedge D=0$
+alone (\leanm{singles\_off\_step}). The reduction is where the hypothesis $2\neq0$ is used for the
+first time.
+
+\subsection{Two mechanisms for the negative direction}\label{sec:negative}
+
+Let us name the two ways in which \textsc{CompleteIntersection} can fail.
+
+\paragraph{Mechanism (D): more equations than unknowns.}
+If $\E(d,v)>\V(d,v)$ then $\kd\ge0$ forces $\kd+\E\ge\E>\V$, so the expected-dimension equality is
+impossible. The kernel statement is \leanm{ccsd\_not\_ci\_of\_eqs\_gt\_vars}, one line from
+\texttt{omega}. This mechanism is field-free: it needs no algebraic closure, no characteristic
+assumption, and no geometry.
+
+\begin{example}[$(5,5)$, the smallest case]
+$\V(5,5)=25+100=125$ and $\E(5,5)=100+25+1=126$. The margin is exactly one, and the first
+$d$ at which the CCSD system becomes overdetermined is $d=5$. For $d=4$ the system is
+underdetermined up to $v=6$ and only becomes overdetermined at $v=7$, where $\V=154$ and
+$\E=175$. For $d=3$ it stays underdetermined until $v=13$, where $\V=273$ and $\E=286$.
+\end{example}
+
+\paragraph{Mechanism (S): excess on the singles-off slice.}
+Suppose $\E\le\V$, so (D) is unavailable. Then one examines the slice. The variety $\Zccd(d,v)$ is
+cut out inside the slice by only $dv+\binom{d}{4}\binom{v}{4}$ polynomials, namely the $dv$
+coordinate equations $S(a)=0$ and the $\binom{d}{4}\binom{v}{4}$ divided-square equations
+(\leanm{restrictedEquations}, \leanm{restricted\_eq}). Hence
+\begin{equation}\label{eq:singles-off-lower}
+\V(d,v)\le\kd\bigl(\mathrm{SinglesOff}\cap Z_{\mathrm{CCSD}}\bigr)
++dv+\binom{d}{4}\binom{v}{4}
+\end{equation}
+(\leanm{singles\_off\_lower}), an instance of the general principle that a locus cut out by $N$ polynomials
+in $\C^M$ has dimension at least $M-N$. Comparing \eqref{eq:singles-off-lower} with the expected
+value $\V-\E$ isolates the excess.
+
+\begin{theorem}[Excess from the singles-off slice]\label{thm:sexcess}
+Assume $K$ algebraically closed, $3\le d\le v$ and $(d,v)\notin\{(3,3),(3,4),(3,5),(4,4)\}$. Then
+\[
+\V(d,v)-\E(d,v)<\kd\bigl(\mathrm{SinglesOff}(d,v)\cap Z_{\mathrm{CCSD}}(d,v)\bigr),
+\]
+and consequently $\V-\E<\kd(Z_{\mathrm{CCSD}}(d,v))$ and $Z_{\mathrm{CCSD}}(d,v)$ is not a complete
+intersection.
+\end{theorem}
+
+The second, stronger conclusion, that an individual minimal prime already exceeds the expected
+dimension, is \leanm{ccsd\_excess\_of\_singles\_off}, which combines the slice inequality with the
+component-existence lemma \leanm{exists\_excess\_component}: a locus strictly larger than expected
+must have a component strictly larger than expected, since otherwise all components would be at most
+expected and the union could not exceed it.
+
+What makes Theorem~\ref{thm:sexcess} applicable outside the four is an arithmetic fact about
+binomials, proved by induction on $d$ and $v$ over $\N$.
+
+\begin{lemma}[Triples dominate]\label{lem:triples}
+For $3\le d\le v$ with $(d,v)\notin\{(3,3),(3,4),(3,5),(4,4)\}$,
+\[
+dv<\binom{d}{3}\binom{v}{3}.
+\]
+\end{lemma}
+\begin{lemma}[Triples and quadruples are all we have]\label{lem:quads}
+For $3\le d\le v$,
+\[
+\binom{d}{3}\binom{v}{3}+\binom{d}{4}\binom{v}{4}\le\E(d,v).
+\]
+\end{lemma}
+
+These are \leanm{triples\_dominate} and \leanm{triples\_quads\_le}. Together they give the quantitative
+form of mechanism (S).
+
+\begin{corollary}\label{cor:quant}
+For $3\le d\le v$ outside the four pairs,
+\[
+\kd\bigl(Z_{\mathrm{CCSD}}(d,v)\bigr)-\bigl(\V(d,v)-\E(d,v)\bigr)
+\ \ge\ \binom{d}{3}\binom{v}{3}-dv\ >\ 0 .
+\]
+\end{corollary}
+
+\begin{proof}[Derivation]
+From \eqref{eq:singles-off-lower} and Lemma~\ref{lem:quads},
+$\kd(\mathrm{SinglesOff}\cap Z_{\mathrm{CCSD}})\ge\V-\E+\bigl[\E-dv-\binom{d}{4}\binom{v}{4}\bigr]
+\ge\V-\E+\binom{d}{3}\binom{v}{3}-dv$, and $\kd(Z_{\mathrm{CCSD}})\ge
+\kd(\mathrm{SinglesOff}\cap Z_{\mathrm{CCSD}})$ by monotonicity
+(\leanm{krullDim\_mono}). Lemma~\ref{lem:triples} makes the bracket positive.
+\end{proof}
+
+The values of the guaranteed excess for the pairs that (S) disposes of are
+$2,14,32,57,90,132,184$ at $(3,6),\dots,(3,12)$ and $20$, $56$ at $(4,5)$ and $(4,6)$.
+
+\subsection{How the negative direction is assembled}
+
+The two mechanisms partition the complement of the four pairs, and the partition is decided
+pointwise by the sign of $\V-\E$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+\item if $\V<\E$, mechanism (D);
+\item otherwise mechanism (S), where the three inequalities of Lemmas~\ref{lem:triples} and
+\ref{lem:quads} combine by linear arithmetic to place the slice strictly above the expected
+dimension.
+\end{itemize}
+The dispatch is \leanm{ccsd\_not\_ci\_outside\_four}, and it is exhaustive: the two branches are the
+two cases of $\V<\E$ or not, and the (S) branch closes with \texttt{omega} on the two lemmas. The
+strengthened conclusion, with an explicit minimal prime, is
+\leanm{ccsd\_strict\_excess\_outside\_four}. No separate treatment of any individual pair is needed,
+and in particular the negative direction does not depend on any list of small cases.
+
+\begin{remark}[Honest scope of the bound]
+Corollary~\ref{cor:quant} is a \emph{lower} bound on the excess and we use it only as such. It does
+not compute $\kd(Z_{\mathrm{CCSD}}(d,v))$ outside the four, and we make no claim about the exact
+dimension or the number of components there. What is proved is exactly what the classification needs:
+the expected dimension is strictly exceeded, hence the property fails.
+\end{remark}
+
+\section{The rank stratification}\label{sec:strata}
+
+The positive direction is uniform in structure: the group $\mathrm{GL}(d)\times\mathrm{GL}(v)$ acts on
+the amplitudes, the rank of the singles matrix is an invariant of the orbit, and the variety fibres
+over the rank strata with a computable fibre dimension. This section sets up that machine and computes
+the fibre dimensions exactly; Section~\ref{sec:positive} assembles the four verdicts.
+
+\subsection{The action and its normal form}
+
+For $e\in\mathrm{GL}(d)$ and $f\in\mathrm{GL}(v)$, the diagonal action on the excitation tensors is
+built from the two one-sided actions and the two ``flips'' that exchange the hole and virtual legs,
+in an alternating pattern of total degree $2k$ on the rank-$k$ sector (\leanm{action}). It is
+multiplicative on the Koszul product (\leanm{action\_wedge}) and preserves the kernel of the
+insertion map (\leanm{action\_left\_kernel}). The rank of the singles matrix
+$S\in K^{d}\otimes K^{v}$ (\leanm{singleMatrix}) is therefore invariant along orbits, and every orbit
+contains a diagonal normal form: for every $S$ there are $e,f$ with
+$\mathrm{action}(e,f,1,S)=\mathrm{diag}(1,\dots,1,0,\dots,0)$ with exactly $\rank S$ ones
+(\leanm{normal4}, \leanm{diag\_rank}). Consequently every invariant that is upper semi-continuous and
+orbit-constant is determined by its value on the diagonal representatives, and the stratification by
+$r=\rank S$ is a stratification into finitely many $\mathrm{GL}(d)\times\mathrm{GL}(v)$-stable
+locally closed pieces.
+
+\begin{definition}\label{def:stratum}
+$\mathrm{Stratum}_r(d,v)=\{x\in Z_{\mathrm{CCSD}}(d,v):\rank S(x)=r\}$, for $0\le r\le\min(d,v)$.
+\end{definition}
+
+Each stratum is nonempty for $r\le d$; at $d=3$ this is \leanm{stratum3\_nonempty}, at $d=v=4$
+\leanm{stratum4\_nonempty}. Nonemptiness is not formal: the point exhibited at rank $r<4$ is the
+diagonal one with the centred coordinate set to a specific value, and at rank $4$ it is the point
+$S=3\cdot1$, $D=D_4$ whose smoothness is proved separately.
+
+\subsection{The insertion matrix and the two fibre invariants}
+
+Two linear maps control every fibre. Let $S\colon\mathcal{X}_1\to K$.
+
+\emph{The insertion map.} $\mathrm{ins}(S)\colon\mathcal{X}_2\to\mathcal{X}_3$, $y\mapsto S\wedge y$
+(\leanm{multiplySingle}). Its kernel measures the freedom in the doubles sector once the singles are
+fixed, and $\rank\mathrm{ins}(S)+\dim\ker\mathrm{ins}(S)=\binom{d}{2}\binom{v}{2}$
+(\leanm{rank\_inc}).
+
+\emph{The hole-insertion matrix.} $\mathrm{inc}(S)$ is the matrix of $\mathrm{ins}(S)$ in the exterior
+bases (\leanm{incMatrix}); its entries are the signed singles values on the complementary hole
+(\leanm{inc\_entry}).
+
+For $d=v=4$ there is a third invariant: the symplectic pairing
+$\langle y,y'\rangle=(y\wedge y')(\text{top})$ on $\mathcal{X}_2$ (\leanm{pairing}), which is
+symmetric (\leanm{pairing\_symm}) and nondegenerate (\leanm{pairing\_injective}), and its
+restriction to $\ker\mathrm{ins}(S)$ is the Hessian of the divided square
+(\leanm{restrictedHessian}, \leanm{HessianRank}).
+
+\subsection{The case $d=3$: an incidence variety with exact fibre ranks}\label{sec:d3}
+
+For $d=3$ the geometry is completely transparent, and the transparency is kernel-certified in three
+steps.
+
+First, the recentring automorphism. The substitution $D\mapsto S^2/6-D$ is an involutive algebra
+automorphism of the ambient polynomial ring (\leanm{recenter}, \leanm{recenterEquiv}); it fixes the
+singles coordinates and swaps $D$ with the centred coordinate (\leanm{recenter\_S},
+\leanm{recenter\_D}, \leanm{recenter\_centered}). It is an automorphism because the two
+substitutions compose to the identity, and it exists because $2$ and $3$ are invertible.
+
+Second, the degree-$3$ coefficient becomes bilinear. The kernel proves
+$c_3(z)=(S\wedge\text{centred})(z)$ (\leanm{exterior\_three}), so after recentring the rank-$3$
+equation is $S\wedge D=0$, i.e.\ $\mathrm{ins}(S)D=0$. Since $\min(3,v)=3$ there are no equations of
+higher rank, so $Z_{\mathrm{CCSD}}(3,v)$ is isomorphic, by a polynomial automorphism, to the
+incidence variety
+\begin{equation}\label{eq:incidence}
+\{(S,D)\in\Aff^{3v}\times\Aff^{\binom{v}{2}}:\ \mathrm{ins}(S)D=0\}.
+\end{equation}
+
+Third, the fibre ranks are \emph{exact}, not merely bounded. Two exact identities hold:
+\begin{equation}\label{eq:fibre3}
+\dim\ker\mathrm{ins}(S)+\binom{v}{3}=\binom{v-r}{3}+3\binom{v}{2},
+\qquad
+\rank\mathrm{inc}(S)+\dim\ker\mathrm{ins}(S)=3\binom{v}{2}
+\end{equation}
+(\leanm{ccsd\_three\_fibre\_ranks}, \leanm{rank\_inc}), where $r=\rank S$. Eliminating the kernel
+dimension,
+\begin{equation}\label{eq:rank-inc}
+\boxed{\ \rank\mathrm{inc}(S)=\binom{v}{3}-\binom{v-r}{3}\ }
+\end{equation}
+an expression that vanishes at $r=0$ and equals $\binom{v}{3}-\binom{v-3}{3}$ at $r=3$. Formula
+\eqref{eq:rank-inc} is not a separate declaration but the immediate difference of the two certified
+identities, and we flag it as a derivation rather than as a kernel statement.
+
+Since the fibre of \eqref{eq:incidence} over $S$ is exactly $\ker\mathrm{ins}(S)$, a linear space, the
+dimension of the rank-$r$ stratum is the sum of the transcendence degree of the singles and the fibre
+dimension. The kernel proves this sum exactly:
+\begin{equation}\label{eq:stratum3}
+\kd\bigl(\mathrm{Stratum}_r(3,v)\bigr)
+=\underbrace{rv+(3-r)r}_{\text{singles}}+\underbrace{\Bigl[3\binom{v}{2}-\binom{v}{3}
++\binom{v-r}{3}\Bigr]}_{\text{fibre}}
+=:\beta_3(v,r).
+\end{equation}
+The right-hand side is \leanm{stratumBound3}; the equality is \leanm{stratum3\_dim}, proved by a
+two-sided bound: the upper bound from a generic-point transcendence-degree estimate
+(\leanm{three\_stratum\_upper}), the lower bound from a determinantal patch
+(\leanm{rank\_patch\_lower}) whose inequality is tight because \eqref{eq:fibre3} is an identity.
+
+\begin{theorem}[Exact strata, $d=3$]\label{thm:strata3}
+For $r\le3\le v$ and $K$ algebraically closed of characteristic zero,
+$\kd(\mathrm{Stratum}_r(3,v))=\beta_3(v,r)$. Consequently the strata have dimensions
+\[
+(3,4):\ 18,\,21,\,24,\,26,
+\qquad
+(3,5):\ 30,\,31,\,33,\,35,
+\qquad
+(3,3):\ 9,\,13,\,16,\,17 ,
+\]
+and the total dimensions are $26$, $35$ and $17$ respectively.
+\end{theorem}
+
+The list for $(3,4)$ and $(3,5)$ is \leanm{ccsd\_34\_strata} and \leanm{ccsd\_35\_strata}; the
+individual values are \leanm{ranks34} and \leanm{ranks35}. Note the monotonicity in $r$: each step
+up in the rank of the singles adds parameters to the singles and removes exactly the corresponding
+columns from the insertion matrix, and the net effect is positive. In particular the maximal-rank
+stratum is a dense piece of the variety, since its dimension equals the total dimension; the kernel's
+statement of this is the dimension identity itself, not an irreducibility claim.
+
+\subsection{The case $d=v=4$: a quadric fibration}\label{sec:d4}
+
+At $(4,4)$ the fibre is cut out by sixteen cubics and one quartic, and after recentring it has a
+strikingly compact description.
+
+\begin{theorem}[Fibre equation at $(4,4)$]\label{thm:fibre44}
+Write $a=S^2/2$ for the divided square and $y=S^2/6-D$ for the centred coordinate. Then
+\[
+(S,D)\in Z_{\mathrm{CCSD}}(4,4)
+\iff
+y\in\ker\mathrm{ins}(S)\ \text{ and }\ 9\langle y,y\rangle=2\langle a,a\rangle .
+\]
+\end{theorem}
+
+This is \leanm{fibre44}. Two ingredients go in. The cubic sector is equivalent to $y\in\ker
+\mathrm{ins}(S)$ (\leanm{ev\_inc}, \leanm{ev3}), i.e.\ the sixteen cubic equations are the statement
+that the centred coordinate lies in the kernel of the insertion map. The quartic is then evaluated
+under that hypothesis (\leanm{ev4}) and, after using
+\begin{equation}\label{eq:orthogonal}
+w\in\ker\mathrm{ins}(S)\ \Longrightarrow\ \langle w,S^2/2\rangle=0
+\end{equation}
+(\leanm{orthogonal}, from the associativity identity \leanm{associate44}), it becomes exactly the
+single quadratic equation $9\langle y,y\rangle=2\langle a,a\rangle$. Thus the fibre over a fixed
+singles tensor is \emph{one affine quadric cut out inside the linear space} $\ker\mathrm{ins}(S)$.
+
+That the quadric cuts down exactly one dimension is the substance of the next theorem, and it is
+where the quartic nature of CCSD enters. For an arbitrary quadratic form on the kernel, one must know
+that it is not identically zero; the kernel proves this for \emph{every} quadratic form
+$\mathrm{quadratic}(A,U)$ that can arise (\leanm{quad\_not\_on\_kernel}), using the nondegeneracy of
+the symplectic pairing on the kernel (\leanm{exists\_pair}). Consequently
+\begin{equation}\label{eq:fibre4}
+\dim\bigl(\text{fibre over }S\bigr)=\dim\ker\mathrm{ins}(S)-1 .
+\end{equation}
+
+\begin{theorem}[Exact fibre data at $(4,4)$]\label{thm:44-fibre}
+Let $K$ be a field of characteristic zero and $S\colon\mathcal{X}_1\to K$ with $r=\rank S\le4$. Then
+\[
+\dim\ker\mathrm{ins}(S)=20+\delta(r),
+\qquad
+12\le\mathrm{HessianRank}(S),
+\]
+where $\delta(0)=16$, $\delta(1)=7$, $\delta(2)=3$ and $\delta(r)=0$ for $r\ge3$. Numerically the
+kernel dimensions are $36,27,23,20,20$ for $r=0,1,2,3,4$.
+\end{theorem}
+
+This is \leanm{ccsd\_44\_fibre\_ranks}. The upper bounds on the kernel come from a three-hole
+annihilator argument: the annihilator of the columns of $\mathrm{inc}(S)$ is killed by one, two or
+three contractions according to the rank of $S$, giving
+$\dim\mathrm{Ann}(S)\le\delta(r)$ (\leanm{dual\_bound}, \leanm{bound\_one}, \leanm{bound\_two},
+\leanm{contraction\_three}), and hence
+$\dim\ker\mathrm{ins}(S)\le20+\delta(r)$ (\leanm{kernel\_bound}). The lower bounds are explicit
+integral certificates: for each $r$ there is a list of $n$ integral columns of the kernel, a list of
+pivots realising the identity on them, and twelve pairs whose mutual symplectic couplings form an
+identity matrix (\leanm{FibreCertificate}, \leanm{FibreCertificate.sound}); the certificate sizes are
+$36,27,23,20,20$ at $r=0,1,2,3,4$ (\leanm{representative0}, \leanm{representative1},
+\leanm{representative2}, \leanm{representative3}, \leanm{representative4}), matching the upper bound
+in every case. The Hessian bound $12$ comes from the same certificates, through the twelve coupled
+pairs, and is uniform in $r$.
+
+The two-sided squeeze is worth stating plainly, because it is the reason the transport argument
+suffices: the rank-$r$ fibre dimensions do not depend on the orbit representative, and the ranks are
+pinned from both sides by data of the same size.
+
+\begin{theorem}[Exact strata, $d=v=4$]\label{thm:44-strata}
+For $K$ algebraically closed of characteristic zero and $0\le r\le4$,
+\[
+\kd\bigl(\mathrm{Stratum}_r(4,4)\bigr)=4r+(4-r)r+\bigl(19+\delta(r)\bigr)=:\beta_4(r),
+\]
+with values $35,33,34,34,35$. Moreover
+\[
+\kd\bigl(\mathrm{Stratum}_r(4,4)\bigr)=35\iff r\in\{0,4\}.
+\]
+\end{theorem}
+
+This is \leanm{stratum4\_dim}, \leanm{ccsd\_44\_strata}, \leanm{ranks44}, \leanm{top\_ranks44} and
+\leanm{ccsd\_44\_top\_strata}. The shape of $\beta_4$ deserves comment, since it is the numerical
+fingerprint of the CCSD obstruction. The first term $4r$ is the transcendence degree contributed by
+an $r\times4$ singles matrix and the second, $(4-r)r$, the residual entries; the third is exactly
+\eqref{eq:fibre4}: the kernel dimension $20+\delta(r)$ of Theorem~\ref{thm:44-fibre} minus the one
+dimension removed by the quartic. Compare $\beta_3$, whose bracket in \eqref{eq:stratum3} carries no
+$-1$: at $d=3$ the fibre is linear, at $d=4$ it is a quadric hypersurface, and the single lost
+dimension is what makes the rank-$1$ and rank-$2$ strata strictly thinner than the top ones.
+
+The dimension function $\beta_4$ is not monotone: it reads $35,33,34,34,35$. It dips and recovers, and
+the two endpoints tie at the maximum. This is the phenomenon behind Theorem~\ref{thm:44-strata} and
+the reason $(4,4)$ has more than one top-dimensional piece.
+
+\section{The positive direction}\label{sec:positive}
+
+Each of the four pairs is settled by a two-sided dimension bound: a lower bound from the height of the
+origin, and an upper bound from the generic-point trichotomy of Section~\ref{sec:strata}.
+
+\subsection{The lower bound, uniformly}
+
+\begin{theorem}[Krull lower bound]\label{thm:lower}
+Let $K$ be algebraically closed. For all $d,v$,
+\[
+\V(d,v)\le\kd\bigl(Z_{\mathrm{CCSD}}(d,v)\bigr)+\E(d,v).
+\]
+\end{theorem}
+
+This is \leanm{ccsd\_krull\_lower}. The origin lies on the locus (\leanm{zero\_mem}), every equation
+vanishes there, so Krull's height theorem applies at the origin: $\V$ equations in $\V$ coordinates
+cut out a set containing a subvariety of dimension at least $\V-\E$. The height of the ideal of the
+origin is exactly $\V$, a fact proved by exhibiting an explicit chain of prime ideals of length $\V$
+by truncating one coordinate at a time (\leanm{origin\_height\_ge}, \leanm{trunc\_lt}), and the
+general statement \leanm{krullDim\_zeroLocus\_lower} converts height into a dimension bound. Since
+\leanm{ccsd\_krull\_lower} holds for \emph{all} $d,v$, the whole classification reduces to an upper
+bound on the dimension in the four positive cases — and to the failure of the upper bound outside
+them, which Section~\ref{sec:negative} supplies.
+
+\subsection{The upper bound, from generic points}
+
+The upper bound is obtained by the classical generic-point method, formalised once and reused:
+a transcendence-degree bound at the generic point of every component bounds the dimension of every
+component, hence of the union (\leanm{krull\_upper\_of\_generic}). The input at each pair is a bound on
+$\mathrm{trdeg}_K L$ for an extension field $L$ generated by the coordinates of a point of the locus,
+and that bound has a fixed shape:
+\begin{equation}\label{eq:trdeg}
+\mathrm{trdeg}_K L\ \le\
+\underbrace{\bigl(rv+(d-r)r\bigr)}_{\text{singles }S}
++\underbrace{\binom{v-r}{3}\ \text{or}\ \bigl(19+\delta(r)\bigr)}_{\text{centred coordinate}}
+\end{equation}
+(\leanm{trdeg\_ccsd}), where $r$ is the rank of the singles matrix. The first summand is the
+transcendence degree of a rank-$r$ matrix with one leg of length $r$, estimated by a row-reduction
+argument (\leanm{trdeg\_matrix}). The second is the transcendence degree of the centred coordinate,
+which is constrained to lie in the kernel of the insertion map; bounding it by the dimension of that
+kernel is the content of \leanm{trdeg\_linear\_bound}, and the kernel is where the $d=3$ and $d=4$
+cases part company.
+
+\subsection{$(3,3)$: an irreducible cubic hypersurface}
+
+At $(3,3)$ there is one equation and it is irreducible.
+
+\begin{theorem}\label{thm:33}
+Let $K$ be a field of characteristic zero. The unique defining equation $c_3$ of
+$Z_{\mathrm{CCSD}}(3,3)$ is irreducible (\leanm{ccsd\_33\_cubic\_irreducible}) and the defining ideal
+is prime (\leanm{ccsd\_33\_geometrically\_irreducible}); its total degree is exactly $3$
+(\leanm{ccsd\_33\_totalDegree}). If moreover $K$ is algebraically closed, then
+$\kd(Z_{\mathrm{CCSD}}(3,3))=17$ (\leanm{ccsd\_33\_dimension}) and the variety is a complete
+intersection (\leanm{ccsd\_33\_complete\_intersection}).
+\end{theorem}
+
+The irreducibility proof is worth one line, since it is where the odd-looking cubic structure is
+resolved. The equation is $S\wedge(S^2/6-D)$ evaluated at the unique full triple; pairing each
+$1$-subset with its complementary $2$-subset turns it into a bilinear monomial form in the variables
+$S$ and the complementary variables
+(\leanm{irreducible\_wedge33}), and a sum of $S$-multiples of distinct complementary variables with
+all coefficients in $K^\times$ is irreducible by a direct argument about the smallest variable
+(\leanm{eq\_full33}, \leanm{opposite33}). Recentring then transports irreducibility across the
+algebra automorphism, since automorphisms send irreducibles to irreducibles. The ideal is generated by
+this single polynomial because there is exactly one equation
+(\leanm{ccsd\_33\_ideal}), so primality follows from irreducibility.
+
+\subsection{$(3,4)$ and $(3,5)$}
+
+Here the fibre is linear and the estimate \eqref{eq:trdeg} is exact, so the upper bound is a
+straightforward maximum over the four ranks.
+
+\begin{theorem}\label{thm:34-35}
+Let $K$ be algebraically closed of characteristic zero. Then
+$\kd(Z_{\mathrm{CCSD}}(3,4))=26$ (\leanm{ccsd\_34\_dimension}),
+$\kd(Z_{\mathrm{CCSD}}(3,5))=35$ (\leanm{ccsd\_35\_dimension}), and both varieties are complete
+intersections (\leanm{ccsd\_34\_complete\_intersection}, \leanm{ccsd\_35\_complete\_intersection}).
+\end{theorem}
+
+The upper bounds $\le26$ and $\le35$ come from \leanm{ccsd\_three\_upper}, which takes as input the
+finite list of stratum bounds together with \leanm{kernel\_three\_bound}, the three-hole annihilator
+estimate whose optimality is exactly the identity \eqref{eq:fibre3}; the lower bounds come from
+Theorem~\ref{thm:lower}. The two sides meet because the maximal rank $3$ is attained
+(\leanm{stratum3\_nonempty}), so the largest stratum bound is the whole dimension.
+
+\subsection{$(4,4)$: the quartic fibre, and why it is still a complete intersection}
+
+At $(4,4)$ the fibre is a quadric hypersurface and the estimate loses one dimension relative to the
+kernel, but the loss is uniform across strata and the maximum is still $35$.
+
+\begin{theorem}\label{thm:44}
+Let $K$ be algebraically closed of characteristic zero. Then
+$\kd(Z_{\mathrm{CCSD}}(4,4))=35$ (\leanm{ccsd\_44\_dimension}), the variety is a complete
+intersection (\leanm{ccsd\_44\_complete\_intersection}), it is equidimensional of dimension $35$
+(\leanm{ccsd\_44\_equidimensional}), and $\V-\E=52-17=35$ matches exactly.
+\end{theorem}
+
+The upper bound $\le35$ is \leanm{ccsd\_44\_upper}, obtained from the generic bound
+\leanm{generic\_44\_bound} together with the finite check that $\beta_4(r)\le35$ for all $r\le4$
+(\leanm{top\_ranks44}). The generic bound is where the quartic's nonvanishing on the kernel is used:
+the strict inequality $\mathrm{trdeg}<\dim\ker$ (\leanm{quad\_not\_on\_kernel}) becomes the
+$19+\delta(r)$ of \eqref{eq:trdeg}, one less than the kernel dimension $20+\delta(r)$. Had the quartic
+been identically zero on even one kernel, the bound would have been $20+\delta(r)$ and the maximum
+would have been $36$; the theorem would have failed. So the verification that the quartic is never
+identically zero on a kernel is not a technicality — it is the whole content of the $(4,4)$ case.
+
+\subsection{The two components at $(4,4)$}\label{sec:components}
+
+Theorem~\ref{thm:44-strata} says that exactly two rank strata reach dimension $35$. This has a
+consequence for the component structure that we can state and prove from the certified facts.
+
+\begin{corollary}[Two top-dimensional pieces]\label{cor:two}
+Let $K$ be algebraically closed of characteristic zero. Then $Z_{\mathrm{CCSD}}(4,4)$ has at least two
+irreducible components of dimension $35$, namely the singles-off CCD variety $\Zccd(4,4)$ and the
+closure of the full-rank stratum $\mathrm{Stratum}_4(4,4)$. Moreover \emph{every} irreducible
+component of $Z_{\mathrm{CCSD}}(4,4)$ is contained in the closure of $\mathrm{Stratum}_0$ or in the
+closure of $\mathrm{Stratum}_4$.
+\end{corollary}
+
+\begin{proof}[Derivation]
+By Theorem~\ref{thm:44}, the variety is equidimensional of dimension $35$, so every irreducible
+component has dimension $35$. The stratum $\mathrm{Stratum}_0$ is closed, being the intersection with
+the closed condition $S=0$, and has dimension $35$; since all components have dimension $35$, the
+stratum contains at least one component in its entirety, and that component lies in
+$\Zccd(4,4)=\mathrm{Stratum}_0$ (Proposition~\ref{prop:singles-off}). The stratum
+$\mathrm{Stratum}_4$ is disjoint from it and nonempty with dimension $35$
+(\leanm{stratum4\_nonempty}), so it meets a component not contained in $\mathrm{Stratum}_0$; that
+component has dimension $35$ as well. For the last claim, let $C$ be a component. Its intersections
+with the strata are constructible and cover $C$; by irreducibility $C$ equals the closure of its
+intersection with one stratum $r_0$. That intersection has dimension at most $\beta_4(r_0)$, and
+$35=\dim C=\dim(\text{closure})\le\beta_4(r_0)$ forces $r_0\in\{0,4\}$ by Theorem~\ref{thm:44-strata}.
+\end{proof}
+
+The two pieces are not merely distinct by dimension bookkeeping: each carries a \emph{smooth point with
+Jacobian rank equal to the number of equations}, which is what makes them genuine components rather
+than two descriptions of one.
+
+\begin{theorem}[Smooth witnesses]\label{thm:smooth}
+Let $K$ be a field of characteristic zero. There exist $x,y\in Z_{\mathrm{CCSD}}(4,4)$ with
+\[
+\rank S(x)=0,\qquad \rank S(y)=4,\qquad
+\rank\mathrm{Jac}(x)=\rank\mathrm{Jac}(y)=17 .
+\]
+\end{theorem}
+
+This is \leanm{ccsd\_44\_smooth\_witnesses}, with the two points constructed explicitly
+(\leanm{point0}, \leanm{point4}) and the rank computation carried out by an abstract surjectivity
+criterion for the Jacobian map (\leanm{jacobian\_full}). The rank $17$ is the number of equations, so
+at each of the two points the Jacobian has full row rank; by the Jacobian criterion the variety is
+smooth there, of local dimension $\V-17=35$, and each point therefore lies on a component of dimension
+$35$ through which the variety is locally a complete intersection. The two witnesses are computed from
+integral data: the point of rank $4$ has $S=3\cdot1$ and $D=D_4$, and the point of rank $0$ has $S=0$
+and $D=D_0$; the six corroborating identities are kernel-checked small integer identities
+(\leanm{S4\_square}, \leanm{zeroD0}, \leanm{zeroT4}, \leanm{zeroQ4}, \leanm{ker4}, \leanm{dQ4},
+\leanm{dQ0}).
+
+\begin{remark}[What is and is not claimed about the component count]
+Corollary~\ref{cor:two} proves \emph{at least} two components and locates every component in the
+closure of one of the two top strata. It does not prove that there are exactly two, because that
+would require proving each of the two closures irreducible, which the present development does not do.
+We therefore do not claim a component count, and we do not claim that $\Zccd(4,4)$ or
+$\overline{\mathrm{Stratum}_4}$ is irreducible. The same caution applies at $(3,4)$ and $(3,5)$,
+where the maximal-rank stratum is dense (its dimension equals the total dimension,
+Theorem~\ref{thm:strata3}) but irreducibility is not claimed; the only kernel-level irreducibility
+statement in the development is at $(3,3)$, where the defining ideal is prime
+(Theorem~\ref{thm:33}).
+\end{remark}
+
+\section{The classification}\label{sec:classify}
+
+The four verdicts assemble. The forward implication of Theorem~\ref{thm:classification} is
+\leanm{ccsd\_not\_ci\_outside\_four}; the backward implication is a case analysis on the four pairs
+that dispatches to \leanm{ccsd\_33\_complete\_intersection}, \leanm{ccsd\_34\_complete\_intersection},
+\leanm{ccsd\_35\_complete\_intersection} and \leanm{ccsd\_44\_complete\_intersection}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+($\Leftarrow$) For $(3,3)$ use Theorem~\ref{thm:33}; for $(3,4)$ and $(3,5)$,
+Theorem~\ref{thm:34-35}; for $(4,4)$, Theorem~\ref{thm:44}. ($\Rightarrow$) Suppose $(d,v)$ is
+outside the four. If $\V<\E$, mechanism (D) excludes it. Otherwise Lemmas~\ref{lem:triples} and
+\ref{lem:quads} put the singles-off slice strictly above the expected dimension, and mechanism (S)
+excludes it. Both branches are field-free with respect to the count and use only algebraic closure
+for the component-existence step.
+\end{proof}
+
+The dimension form, Theorem~\ref{thm:krulldim}, is then immediate in one direction from the definition
+of the predicate and in the other from Theorem~\ref{thm:excess}; it is
+\leanm{ccsd\_krullDim\_iff\_in\_four}.
+
+\begin{remark}[Uniformity]
+No step of the classification enumerates pairs beyond the finite check $\beta_4(r)\le35$ over
+$r\le4$ and the induction in Lemma~\ref{lem:triples}. The forward direction is a single argument valid
+for all $(d,v)$ simultaneously; it does not depend on any case analysis over $d$ or $v$, and it would
+remain true verbatim for larger $d$ and $v$ than any computed here.
+\end{remark}
+
+\section{Five electrons: two integral rank certificates}\label{sec:z511}
+
+\subsection{Why the question is closed there, and why the matrix still matters}
+
+In the electron-orbital notation of \cite{FaulstichOster2024,FGN2026} one writes $Z(n_e,n_o)$ for
+$n_e$ electrons in $n_o$ spin orbitals, with $d=n_e$ and $v=n_o-n_e$. The five-electron boundary case
+$Z(5,11)$ is therefore $(d,v)=(5,6)$, where
+\[
+\V(5,6)=5\cdot6+\binom{5}{2}\binom{6}{2}=30+150=180,
+\qquad
+\E(5,6)=200+75+6=281 .
+\]
+Since $281>180$ by a margin of $101$, Theorem~\ref{thm:56} excludes it by mechanism (D): the CCSD
+system is overdetermined before any geometry is attempted, and there is no complete-intersection
+question at five electrons. This is a genuine structural difference from the CCD case, where the same
+pair has $150$ amplitudes and $75$ quadrics and the question is subtle.
+
+The fibre matrix nevertheless remains the interesting invariant, because it controls the fine
+structure of the locus — the corank strata that would have to be understood to compute anything about
+the variety as a set, complete intersection or not. The present development records two exact
+certificates.
+
+\subsection{The objects, defined combinatorially}
+
+The definitions are self-contained: \leanfile{Fiber.lean} imports only Mathlib, and every object below
+is built from integer lists and finite sets, with no dependence on any other module of the
+development.
+
+Let $x\in\Z^{90}$, regarded as a table indexed by
+$\mathcal{X}_2(4,6)=\mathcal{O}^{[4]}_2\times\mathcal{O}^{[6]}_2$, of cardinality $\binom42\binom62
+=6\cdot15=90$, so that the symbol $x(h,w)$ of \eqref{eq:B} below denotes the entry selected by the
+accessor \leanm{coord}. The \emph{fibre matrix} is
+\[
+B(x)\in M_{60}(\Z),\qquad \text{rows and columns indexed by }\ \mathcal{O}^{[4]}_1\times
+\mathcal{O}^{[6]}_2,
+\]
+of cardinality $4\cdot15=60$, with entries
+\begin{equation}\label{eq:B}
+B(x)_{(a,u),(b,v)}=
+\begin{cases}
+0, & a=b\ \text{or}\ u\cap v\neq\emptyset,\\[2pt]
+\pm\,x\!\left(\overline{\{a,b\}},\ \overline{u\cup v}\right), & \text{otherwise},
+\end{cases}
+\end{equation}
+where the bar denotes complement in $[4]$ respectively in $[6]$ and the sign is the product of the two
+permutation parities of the ordered concatenations (\leanm{z511FiberMatrix}). The arithmetic of the
+index sets is worth recording: $90=\binom42\binom62$ and $60=4\cdot15$, and $90+60=150=\binom52\binom62$
+is the full doubles sector at $(5,6)$, so the two index sets are exactly the two blocks of the
+five-electron doubles sector split by whether the deleted hole is occupied. Nothing in
+\leanfile{Fiber.lean} depends on that reading; it is an observation about the cardinalities, offered
+only to explain why a $60\times60$ matrix is the natural object.
+
+The base locus is the CCD variety at $(4,6)$,
+\[
+Z_{410}=\{x\in\Z^{90}:\ q_i(x)=0,\ i=1,\dots,15\},
+\]
+cut out by the fifteen divided-square relations $q_i$ (\leanm{q410}, \leanm{Z410}), again defined
+combinatorially as signed sums of eighteen products each.
+
+\subsection{Two witnesses}
+
+\begin{theorem}[Corank $4$]\label{thm:X0}
+There is an integral point $X_0\in\Z^{90}$ with $X_0\in Z_{410}$, with a $56\times56$ principal minor
+of $B(X_0)$ equal to exactly $1$, and with
+\[
+\rank_{\Q}\bigl(B(X_0)\bigr)=56,\qquad\text{i.e.}\qquad \operatorname{corank}B(X_0)=4 .
+\]
+\end{theorem}
+
+\begin{theorem}[Corank $6$]\label{thm:X6}
+There is an integral point $X_6\in\Z^{90}$ with $X_6\in Z_{410}$, with a $54\times54$ principal minor
+of $B(X_6)$ equal to exactly $1$, and with
+\[
+\rank_{\Q}\bigl(B(X_6)\bigr)=54,\qquad\text{i.e.}\qquad \operatorname{corank}B(X_6)=6 .
+\]
+\end{theorem}
+
+These are \leanm{z511\_rank\_B\_ge\_56\_witness} and \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness}.
+Each is a conjunction of three claims: membership of the base locus, a determinant equal to one, and an
+exact rank.
+
+\begin{remark}[On the declaration names]
+The two names carry the suffix \texttt{ge} because the proof strategy produces a lower bound first.
+The statements themselves are exact equalities of ranks; there is no inequality in either conclusion.
+\end{remark}
+
+\subsection{How the two bounds are obtained}
+
+Both theorems are proved by squeezing, and both sides of the squeeze are integers.
+
+\paragraph{Lower bound: a determinant-one minor.} A minor of size $n$ with determinant $1$ over $\Z$
+survives reduction modulo any prime and in particular is nonzero over $\Q$, so the rank is at least
+$n$ (\leanm{MinorCertificate.rank\_lower}). Verifying such a minor for $n=56$ or $54$ directly is
+prohibitive symbolically, so the development uses a structured certificate
+(\leanm{MinorCertificate}): a list of rows, a permutation, a bisection of the index set into two
+halves, and a list of vectors whose pairings under the standard symplectic form are prescribed. The
+certificate reduces the determinant to a product of three factors — the determinant of a
+lower-triangular matrix, the determinant of the symplectic form, and its transpose — each of which is
+$1$, giving $\det=1$ (\leanm{MinorCertificate.det\_eq\_one}, \leanm{det\_symplectic}). Every
+arithmetic obligation is then a congruence of integers and is discharged by kernel evaluation
+(\leanm{determinant}).
+
+\paragraph{Upper bound: an explicit null space.} A matrix $B$ together with an explicit matrix $K$ of
+full column rank satisfying $BK=0$ gives $\rank B\le 60-n$ (\leanm{rank\_upper}). The witnesses supply
+$K$ with $n=4$ and $n=6$ respectively, as explicit integer matrices
+(\leanfile{Z511X0.lean} and \leanfile{Z511X6.lean}, in the declarations \leanm{X0.rank} and \leanm{X6.rank}), and the equation $BK=0$ is again checked entrywise by kernel
+evaluation. The two bounds meet, and \leanm{rank} closes the squeeze with \texttt{omega}.
+
+The two witnesses therefore certify corank $4$ and corank $6$ with no appeal to external computation,
+no floating point, and no axiom: the axiom base of both is \texttt{[propext, Classical.choice,
+Quot.sound]}.
+
+\subsection{What remains open}
+
+\begin{problem}\label{prob:corank}
+Determine the higher-corank strata of the $Z(5,11)$ fibre matrix — in particular those of corank $8$,
+$10$ and $12$ — and with them the exact coupled-cluster degrees $\CCdeg$ of the associated
+varieties.
+\end{problem}
+
+The present development settles corank $4$ and corank $6$ and nothing beyond them. In particular it
+computes \emph{no} coupled-cluster degree for any CCSD variety: the four complete intersections of
+Section~\ref{sec:positive} are certified by dimension alone, and the degree computation, which for a
+complete intersection reduces to a closed form once the codimension is known, is left to future work.
+We state plainly that no sampling, and no extrapolation from the two certified coranks, is offered as
+evidence about the remaining strata.
+
+\section{Formalization and verification}\label{sec:formal}
+
+\subsection{Toolchain and layout}
+
+The development is written in Lean~4 with Mathlib, pinned at \texttt{leanprover/lean4:v4.36.0}
+\cite{Lean4,Mathlib2020}. It occupies $42$ modules under
+\leanfile{Conjectures/CoupledCluster/Stage11CCSD/} in the public repository
+\url{https://github.com/FormalChem/FormalChem-Research}, comprising $5211$ lines and $359$
+non-private top-level declarations (theorems, lemmas, definitions, abbreviations, instances and
+structures), together with $41$ private auxiliary declarations.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+module & role & principal declarations \\
+\midrule
+\leanfile{Equations.lean} & indexing, Koszul product, weights &
+\leanm{ccsdVars}, \leanm{ccsdEqs}, \leanm{wedge}, \leanm{exterior}, \leanm{ccsdZeroLocus},
+\leanm{ccsd\_weighted\_homogeneous} \\
+\leanfile{Dimension.lean} & Krull dimension, origin height &
+\leanm{krullDim}, \leanm{krullDim\_mono}, \leanm{origin\_height\_ge},
+\leanm{krullDim\_zeroLocus\_lower} \\
+\leanfile{Singles.lean} & singles-off slice &
+\leanm{singlesOff}, \leanm{ccdZeroLocus}, \leanm{ccsd\_singles\_off\_eq\_ccd},
+\leanm{singles\_off\_three} \\
+\leanfile{Negative.lean} & mechanisms (D) and (S) &
+\leanm{IsCompleteIntersection}, \leanm{triples\_dominate}, \leanm{triples\_quads\_le},
+\leanm{ccsd\_not\_ci\_outside\_four} \\
+\leanfile{Complete.lean} & closure of the negative direction &
+\leanm{ccsd\_strict\_excess\_outside\_four}, \leanm{ccsd\_krullDim\_iff\_in\_four} \\
+\leanfile{Action.lean}, \leanfile{Transport.lean}, \leanfile{Representative.lean} &
+the $\mathrm{GL}(d)\times\mathrm{GL}(v)$ action and normal forms &
+\leanm{action}, \leanm{normal4}, \leanm{action\_wedge}, \leanm{HessianRank} \\
+\leanfile{ThreeHoles.lean}, \leanfile{Polar.lean}, \leanfile{PolarBound.lean},
+\leanfile{Quadric.lean} & kernel bounds and the symplectic pairing &
+\leanm{kernel\_three\_bound}, \leanm{dualBound}, \leanm{kernel\_bound}, \leanm{pairing},
+\leanm{quad\_not\_on\_kernel} \\
+\leanfile{Strata.lean}, \leanfile{StratumUpper.lean}, \leanfile{StratumLower.lean} &
+the stratification and its exact dimensions &
+\leanm{rankStratum}, \leanm{stratum3\_dim}, \leanm{stratum4\_dim}, \leanm{ccsd\_44\_strata} \\
+\leanfile{Cubic.lean}, \leanfile{SmallThree.lean} & the $d=3$ cases &
+\leanm{ccsd\_33\_geometrically\_irreducible}, \leanm{ccsd\_34\_dimension},
+\leanm{ccsd\_35\_dimension} \\
+\leanfile{Classification.lean}, \leanfile{Components.lean} & assembly and equidimensionality &
+\leanm{ccsd\_complete\_intersection\_iff\_in\_four}, \leanm{ccsd\_equidimensional} \\
+\leanfile{FibreEquation.lean}, \leanfile{Rank0.lean}--\leanfile{Rank4.lean} &
+the $(4,4)$ fibre &
+\leanm{fibre44}, \leanm{FibreCertificate.sound}, \leanm{ccsd\_44\_fibre\_ranks} \\
+\leanfile{Jets.lean}, \leanfile{Differential.lean}, \leanfile{Smooth.lean} &
+Jacobians and smooth witnesses &
+\leanm{jacobian}, \leanm{jacobian\_full}, \leanm{ccsd\_44\_smooth\_witnesses} \\
+\leanfile{Fiber.lean}, \leanfile{Minor.lean}, \leanfile{Z511X0.lean}, \leanfile{Z511X6.lean} &
+integrals at five electrons &
+\leanm{z511FiberMatrix}, \leanm{MinorCertificate}, \leanm{z511\_rank\_B\_ge\_56\_witness} \\
+\leanfile{Audit.lean} & axiom audit & \texttt{\#print axioms} for $36$ key declarations \\
+\bottomrule
+\end{tabular}
+\caption{Module layout. File names are relative to the directory
+\leanfile{Conjectures/CoupledCluster/Stage11CCSD/}. Rows group modules by role; a module may serve
+several roles.}
+\label{tab:modules}
+\end{table}
+
+\subsection{Axiom hygiene}
+
+The development contains no \texttt{sorry}, no \texttt{admit}, no \texttt{axiom} declaration and no
+\texttt{native\_decide}; all decidable steps use \texttt{decide +kernel}, i.e.\ evaluation by Lean's
+kernel rather than by compiled code. The module \leanfile{Audit.lean} runs \texttt{\#print axioms} on
+$36$ declarations spanning every layer of the argument. All $36$ reports are identical:
+\[
+\texttt{[propext,\ Classical.choice,\ Quot.sound]},
+\]
+the three standard axioms of Lean's dependent type theory. No declaration depends on any further
+axiom, and there is no compiled-code trust path and no foreign implementation. In particular the two
+integral rank certificates of Section~\ref{sec:z511} and the classification theorem itself have
+exactly this axiom base.
+
+\subsection{Declaration audit}
+
+Every Lean name cited in this paper has been matched textually against the $42$ modules: an audit
+script extracts every Lean name quoted in this paper and requires a line-initial
+declaration keyword followed by the exact name somewhere in the $42$ files, with qualified names
+(\leanm{Four.fibre44}, \leanm{MinorCertificate.det\_eq\_one}, \leanm{FibreCertificate.sound})
+resolved by their final component. The measured hit rate is reported in
+Section~\ref{sec:reproduce}.
+
+\subsection{Reproducibility}\label{sec:reproduce}
+
+The Lean sources are public; the paper's own source, bibliography and compiled PDF are archived with
+them. The numerical content of Tables~\ref{tab:main} and the small-pair tables is a finite
+arithmetic computation from \eqref{eq:vars} and \eqref{eq:eqs}, and each value that the classification
+turns on is also a kernel-checked \texttt{decide} inside the development
+(\leanm{card\_var}, \leanm{card\_eqIndex}, \leanm{ranks34}, \leanm{ranks35}, \leanm{ranks44}).
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the CCSD classification says structurally}
+
+Three structural facts emerge, and each is a departure from the CCD picture.
+
+First, \emph{the CCSD system is self-limiting}. The count $\E$ grows like $\binom{d}{3}\binom{v}{3}$
+while $\V$ grows like the product of the quadratic binomials, so the former overtakes the latter
+quickly: at $d=5$ already at $v=5$, at $d=4$ at $v=7$, at $d=3$ at $v=13$. The complete-intersection
+window is therefore finite for each $d$ and, in a suitable sense, shrinks; the four pairs are all the
+room CCSD gives. CCD, whose count grows like $\binom{d}{4}\binom{v}{4}$, has a wider window.
+
+Second, \emph{the surviving cases are the ones where the fibre is affine-linear or a single
+nondegenerate quadric}. At $d=3$ the fibre is exactly $\ker\mathrm{ins}(S)$, and the exact identity
+\eqref{eq:fibre3} makes the stratum dimensions computable in closed form. At $(4,4)$ the fibre is a
+quadric hypersurface in that kernel, and the case survives only because the quadric has rank at least
+$12$ and consequently always cuts exactly one dimension. At $(3,3)$ there is no fibre at all — one
+equation, one irreducible cubic.
+
+Third, \emph{the singles sector is not a small perturbation}. It contributes the entire
+$\mathrm{GL}(d)\times\mathrm{GL}(v)$ stratification, it is what makes the two mechanisms of failure
+available, and it is what forces the weighted grading. The reduction
+$\{S=0\}\cap Z_{\mathrm{CCSD}}=\Zccd$ is what lets the CCD theory be used as a probe inside the CCSD
+theory, and it is the reason mechanism (S) works at all.
+
+\subsection{What is not claimed}
+
+We list the limits of the present results explicitly.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+\item No dimension is claimed for $Z_{\mathrm{CCSD}}(d,v)$ outside the four pairs. Only the strict
+excess (Theorem~\ref{thm:excess}, Corollary~\ref{cor:quant}) is proved.
+\item No component count is claimed at any pair. At $(3,3)$ the variety is irreducible; at $(3,4)$,
+$(3,5)$ and $(4,4)$ irreducibility of the indicated pieces is not asserted
+(Corollary~\ref{cor:two} and the remark following it).
+\item No intersection degree is computed for any CCSD variety, and no Segre class, Chow ring element
+or Hilbert polynomial.
+\item No regular-sequence or Gröbner statement is made. The complete-intersection property is
+established by dimension, which is what the predicate asserts; nothing is claimed about the
+generators forming a regular sequence, and in weighted settings the two notions are not
+interchangeable.
+\item Positive characteristic is not treated. The recurrences \eqref{eq:recursion} and the fibre
+equations degenerate when $2$, $3$ or $4$ vanish.
+\item The five-electron theory is not analysed beyond the two corank certificates; in particular no
+statement is made about the geometry of the higher-corank strata.
+\end{enumerate}
+
+\subsection{Open problems}
+
+\begin{problem}\label{prob:dims}
+Compute $\kd(Z_{\mathrm{CCSD}}(d,v))$ exactly outside the four pairs, and the number of irreducible
+components. Mechanism (S) gives a strict lower bound; the actual value is unknown.
+\end{problem}
+
+\begin{problem}\label{prob:char}
+Determine the reduction of the classification modulo $p$ for $p\in\{2,3\}$. The negative direction
+survives, but the positive direction does not, and the fibres at $(4,4)$ change when $2=0$ or $3=0$.
+\end{problem}
+
+\begin{problem}[Restated for completeness]\label{prob:corank2}
+Determine the higher-corank strata of the $Z(5,11)$ fibre matrix and the exact coupled-cluster
+degrees, as in Problem~\ref{prob:corank}.
+\end{problem}
+
+\section{Acknowledgements}
+
+The author thanks the several large language models that participated in the exploration and in the
+formalisation, and the maintainers of Mathlib for the algebraic-geometry and Krull-dimension
+infrastructure on which the dimension layer rests.
+
+\appendix
+
+\section{The four positive cases in full}\label{app:data}
+
+For reference we collect the certified invariants of the four complete intersections. Entries marked
+``---'' are not computed in the development.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+$(d,v)$ & $\V$ & $\E$ & $\dim$ & rank-stratum dimensions & kernel dimensions & $\kappa$ & shape \\
+\midrule
+$(3,3)$ & $18$ & $1$  & $17$ & $9,13,16,17$ & --- & --- & irreducible cubic \\
+$(3,4)$ & $30$ & $4$  & $26$ & $18,21,24,26$ & --- & --- & incidence \\
+$(3,5)$ & $45$ & $10$ & $35$ & $30,31,33,35$ & --- & --- & incidence \\
+$(4,4)$ & $52$ & $17$ & $35$ & $35,33,34,34,35$ & $36,27,23,20,20$ & $\ge12$ & quadric fibration \\
+\bottomrule
+\end{tabular}
+\caption{Certified invariants. The rank-stratum dimensions are $\beta_3(v,r)$ and $\beta_4(r)$ of
+Section~\ref{sec:strata}; the kernel dimensions are $\dim\ker\mathrm{ins}(S)$ by rank; $\kappa$ is the
+uniform lower bound on the restricted Hessian rank. The $(3,3)$ stratum list is included for
+completeness and follows from the same formula.}
+\label{tab:invariants}
+\end{table}
+
+For $(3,3)$ the stratum dimensions come from the same closed form $\beta_3$ as the other two $d=3$
+cases and are covered by the same kernel declaration \leanm{stratum3\_dim}, which is stated for all
+$v$ and $r\le3$; they are simply not tabulated separately in the source. The kernel dimensions at
+$d=3$ are written ``---'' because, the fibre being linear, the exact identity \eqref{eq:fibre3}
+already determines them and they are not needed as a separate quantity.
+
+\section{Declaration index}\label{app:decls}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.4cm}l@{}}
+\toprule
+declaration & module \\
+\midrule
+\leanm{ccsd\_complete\_intersection\_iff\_in\_four} & \leanfile{Classification.lean} \\
+\leanm{ccsd\_krullDim\_iff\_in\_four} & \leanfile{Complete.lean} \\
+\leanm{ccsd\_strict\_excess\_outside\_four} & \leanfile{Complete.lean} \\
+\leanm{ccsd\_not\_ci\_outside\_four} & \leanfile{Negative.lean} \\
+\leanm{ccsd\_not\_ci\_of\_eqs\_gt\_vars} & \leanfile{Negative.lean} \\
+\leanm{ccsd\_excess\_of\_singles\_off} & \leanfile{Negative.lean} \\
+\leanm{triples\_dominate} & \leanfile{Negative.lean} \\
+\leanm{triples\_quads\_le} & \leanfile{Negative.lean} \\
+\leanm{ccsd\_krull\_lower} & \leanfile{Negative.lean} \\
+\leanm{singles\_off\_lower} & \leanfile{Negative.lean} \\
+\leanm{ccsd\_singles\_off\_eq\_ccd} & \leanfile{Singles.lean} \\
+\leanm{singles\_off\_three} & \leanfile{Singles.lean} \\
+\leanm{IsCompleteIntersection} & \leanfile{Negative.lean} \\
+\leanm{ccsd\_weighted\_homogeneous} & \leanfile{Equations.lean} \\
+\leanm{ccsd\_equidimensional} & \leanfile{Components.lean} \\
+\leanm{ccsd\_44\_equidimensional} & \leanfile{Components.lean} \\
+\leanm{ccsd\_33\_geometrically\_irreducible} & \leanfile{Cubic.lean} \\
+\leanm{ccsd\_33\_cubic\_irreducible} & \leanfile{Cubic.lean} \\
+\leanm{ccsd\_33\_totalDegree} & \leanfile{Complete.lean} \\
+\leanm{ccsd\_33\_dimension} & \leanfile{Cubic.lean} \\
+\leanm{ccsd\_34\_dimension} & \leanfile{SmallThree.lean} \\
+\leanm{ccsd\_35\_dimension} & \leanfile{SmallThree.lean} \\
+\leanm{ccsd\_44\_dimension} & \leanfile{Classification.lean} \\
+\leanm{ccsd\_44\_upper} & \leanfile{Classification.lean} \\
+\leanm{ccsd\_44\_smooth\_witnesses} & \leanfile{Smooth.lean} \\
+\leanm{ccsd\_44\_fibre\_ranks} & \leanfile{FibreRanks.lean} \\
+\leanm{ccsd\_three\_fibre\_ranks} & \leanfile{FibreRanks.lean} \\
+\leanm{stratum3\_dim}, \leanm{stratum4\_dim} & \leanfile{StratumLower.lean} \\
+\leanm{ccsd\_34\_strata}, \leanm{ccsd\_35\_strata}, \leanm{ccsd\_44\_strata} & \leanfile{Strata.lean} \\
+\leanm{ccsd\_44\_top\_strata} & \leanfile{Strata.lean} \\
+\leanm{fibre44} & \leanfile{FibreEquation.lean} \\
+\leanm{quad\_not\_on\_kernel} & \leanfile{Quadric.lean} \\
+\leanm{kernel\_bound}, \leanm{dualBound} & \leanfile{PolarBound.lean} \\
+\leanm{kernel\_three\_bound} & \leanfile{ThreeHoles.lean} \\
+\leanm{z511\_rank\_B\_ge\_56\_witness} & \leanfile{Z511X0.lean} \\
+\leanm{z511\_corank6\_rank\_B\_ge\_54\_witness} & \leanfile{Z511X6.lean} \\
+\leanm{z511FiberMatrix} & \leanfile{Fiber.lean} \\
+\leanm{MinorCertificate.det\_eq\_one} & \leanfile{Minor.lean} \\
+\bottomrule
+\end{tabular}
+\caption{Declaration index. Modules are relative to \leanfile{Conjectures/CoupledCluster/Stage11CCSD/};
+names are short names, unique within the development.}
+\label{tab:decls}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

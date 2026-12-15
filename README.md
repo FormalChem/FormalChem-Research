@@ -23,10 +23,10 @@
 output of the FormalChem project in one place: the per-paper formalization suites, the frontier
 conjecture developments, and the minimal-import classical comparator challenges. It pins the same
 toolchain and dependencies as the upstream platform. The root [`lakefile.toml`](lakefile.toml)
-declares four libraries that together cover **1,377 standard modules** — `Conjectures` 1,232,
+declares four libraries that together cover **1,451 standard modules** — `Conjectures` 1,306,
 `GACPersistence` 71, `Papers` 66 and `ComparatorChallenges` 8 — all of which rebuild from a clean
-checkout at the repository root against a fixed `chemlib`/`mathlib` revision. A further 12
-self-contained workspaces under `Conjectures/` (1,923 Lean files) are compiled separately by their
+checkout at the repository root against a fixed `chemlib`/`mathlib` revision. A further 13
+self-contained workspaces under `Conjectures/` (2,037 Lean files) are compiled separately by their
 own scripts (see [Repository layout and build scope](#repository-layout-and-build-scope)).
 
 ### Three layers
@@ -107,8 +107,9 @@ while the headline open problems remain open in the regimes documented in each d
 | Development | Status | Summary |
 |---|---|---|
 | [`CoulombHKVRep/`](Conjectures/CoulombHKVRep/) | `staged` | Quantitative Hohenberg–Kohn stability and Sobolev-domain $v$-representability for 3D Coulomb systems. Kernel-verified Lean 4 certificate suite (114 public declarations across 9 core modules, standard axioms only, `-DwarningAsError=true`), companion manuscript and pure-CPU numerical scripts. The continuum PDE pillars are formalized in a separate companion repository; general $N$-representable regimes remain open as classified in the directory. |
-| [`RefinedBMV/`](Conjectures/RefinedBMV/) | `in-progress` | Refined Bessis–Moussa–Villani lower-bound conjecture (Open Quantum Problems 40). Certified Lean 4 modules for structural and partial results (e.g. [`Phase6QmALT/`](Conjectures/RefinedBMV/Phase6QmALT/), [`Phase6R1N1/`](Conjectures/RefinedBMV/Phase6R1N1/)), extensive pure-CPU exact certificates, and a detailed research report. The general lower-bound conjecture remains open. |
-| [`CoupledCluster/Stage10Closure/`](Conjectures/CoupledCluster/Stage10Closure/) | `staged` | Stage-10 closure for coupled-cluster CCSD bifurcation and $Z^4_{11}$ support classification. Verified closure modules with design notes under [`stage10_design/`](Conjectures/CoupledCluster/stage10_design/); the design-phase skeletons under `stage10_design/lean_skeletons/` contain `sorry` placeholders by design and are not part of the verified closure. |
+| [`RefinedBMV/`](Conjectures/RefinedBMV/) | `in-progress` | Refined Bessis–Moussa–Villani lower-bound conjecture (Open Quantum Problems 40). Certified Lean 4 modules for structural and partial results — [`Phase6QmALT/`](Conjectures/RefinedBMV/Phase6QmALT/), [`Phase6R1N1/`](Conjectures/RefinedBMV/Phase6R1N1/) and [`Phase7AsymptoticAndD3M5/`](Conjectures/RefinedBMV/Phase7AsymptoticAndD3M5/) (11 modules on the $d=3$, $m=5$ affine reduction, the minimum at the lower endpoint, and the unconditional inequality under $\sigma \ge \mathrm{diag\ prod}$) — extensive pure-CPU exact certificates, and a detailed research report. The general lower-bound conjecture remains open. |
+| [`CoupledCluster/`](Conjectures/CoupledCluster/) | `proved` (registered statements) | The coupled-cluster development: 277 root-level `CC*.lean` modules of supporting work on real-molecule branch tracking and integral certificates, the CCD complete-intersection classification in [`Stage10Closure/`](Conjectures/CoupledCluster/Stage10Closure/) (33 production modules), and the CCSD complete-intersection classification in [`Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) (42 modules, whose `Audit.lean` prints the axiom base). The design-phase skeletons under [`stage10_design/`](Conjectures/CoupledCluster/stage10_design/) contain `sorry` placeholders by design and are not part of the verified closure. |
+| [`PerdewSunFx/SchurPSD/`](Conjectures/PerdewSunFx/SchurPSD/) | `staged` | Exact-exchange tight-constant study, a standalone workspace of 48 Lean modules under `lean/`: a 34-module frozen baseline and a 14-module continuous-analysis bridge. A directed-rounding C++/`Arb` certificate places the single-spin exchange bound at $C \le 1.0922910773$, i.e. $C/2^{1/3} \le 0.8669520026 < 0.867$ and $F_x \le 1.173843 < 1.174$; the purely kernel-checked record remains $C \le 1.141033081649$. |
 | [`MorseAnd2DLJ/m8_engine/`](Conjectures/MorseAnd2DLJ/m8_engine/) | supporting | Verification engine (separation / census / SDP / branch-and-bound, with Lean soundness kernels) backing the Morse and 2D Lennard-Jones global-minimum work. |
 | [`UniversalIonization/Stage7/`, `Stage8*/`](Conjectures/UniversalIonization/) | `staged` | Progress toward the still-open atomic ionization bound $N_c(Z) \le Z+1$. [`Stage8Sublinear67/`](Conjectures/UniversalIonization/Stage8Sublinear67/) carries an explicit certified sublinear exclusion $N > Z + 180\,Z^{8/9}$; the general bound for all $Z$ is open. |
 
@@ -117,6 +118,9 @@ while the headline open problems remain open in the regimes documented in each d
 | Result | Status | Summary |
 |---|---|---|
 | [`LJCrystallization/`](Conjectures/LJCrystallization/) | `proved` | Two-dimensional untruncated physical $(12,6)$ Lennard-Jones crystallization with a closed-form 1D companion. 33 production Lean 4 modules (26,728 lines), 1,488 public theorems, 10/10 unconditional top-level signatures, standard axioms only, `-DwarningAsError=true`, zero `ofReduceBool`. |
+| [`LJCrystallization/Stage5SurfaceEnergy/`](Conjectures/LJCrystallization/Stage5SurfaceEnergy/) | `proved` | Six modules giving exact-shell $O(\sqrt{N})$ lower bounds for the surface energy of finite patches of the optimal triangular lattice: $E_{\mathrm{LJ}}(T) - N e_{\mathrm{LJ}} \ge 3.9053398016173\sqrt{N} - 0.52322$ for every finite $T$ in the fixed lattice, sharp at $N=1$ to $3.68\times10^{-6}$. The audit record fixes `"off_lattice": false`; no off-lattice or three-dimensional statement is made. |
+| [`UniversalIonization/Stage9Unconditional67/`](Conjectures/UniversalIonization/Stage9Unconditional67/) | `proved` | Fifteen modules proving $N_c(Z) \le Z + 160\,Z^{6/7}$ for every integer $Z \ge 1$ with no analytic hypothesis: the headline declaration takes only `Z : ℕ` and `1 ≤ Z`, and the axiom union over its transitive closure is exactly `propext`, `Classical.choice` and `Quot.sound`. |
+| [`CoupledCluster/Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) | `proved` | Forty-two modules settling, for every $3 \le d \le v$ over every algebraically closed field of characteristic zero, that the CCSD truncated cluster variety is a complete intersection exactly at $(3,3)$, $(3,4)$, $(3,5)$ and $(4,4)$, with two integral rank certificates for the five-electron fibre matrix. |
 | [`EnzymeCRNT/`](Conjectures/EnzymeCRNT/) | `proved` | Settles Joshi–Nguyen Conjecture 9.1 and Vassena Conjecture 3.1 in enzymatic CRNT. 85 proof modules (267,980 lines), zero custom axioms, axiom closure `{propext, Classical.choice, Quot.sound}`. |
 
 ---
@@ -128,13 +132,13 @@ Minimal-import classical statements an external reader can re-prove without `che
 
 ---
 
-## `papers/` — arXiv-ready manuscripts (15)
+## `papers/` — arXiv-ready manuscripts (18)
 
-[`papers/`](papers/) holds one compiled manuscript for each of the 15 frontier conjecture
-developments above: **15 PDFs, 506 pages in total**, each with its LaTeX sources (`main.tex`,
-bibliography, figure sources or plot data) in the same directory. Every package builds on its own
-with `tectonic` and carries no TeX build intermediates. This is the typeset output, not the Lean
-layer — the formalization suites live in `Papers/` and `Conjectures/`.
+[`papers/`](papers/) holds a compiled manuscript for each frontier conjecture development above:
+**18 PDFs, 576 pages in total**, each with its LaTeX sources (`main.tex`, bibliography, figure
+sources or plot data) in the same directory. Every package builds on its own with `tectonic` and
+carries no TeX build intermediates. This is the typeset output, not the Lean layer — the
+formalization suites live in `Papers/` and `Conjectures/`.
 
 The index, with per-manuscript page counts and the exact scope boundary each paper states for itself,
 is [`papers/README.md`](papers/README.md).
@@ -166,7 +170,7 @@ nothing. Build an explicit module or library.
 |---|---|
 | `GACPersistence` | [`vendor/openai-math-persistence/lean`](vendor/openai-math-persistence/) |
 | `Papers.*` | all eight paper suites |
-| `Conjectures.*` | the Wave 1–3 registered conjectures; `CoulombHKVRep.*`; `EnzymeCRNT.*`; `LJCrystallization.*`; `RefinedBMV.Phase6R1N1.*`; `RefinedBMV.Phase6QmALT.*`; `UniversalIonization.*` (including `Stage7` and `Stage8Sublinear67`); `CoupledCluster.Stage10Closure.*`; `MorseAnd2DLJ.*` |
+| `Conjectures.*` | the registered conjecture entries; `CoulombHKVRep.*`; `EnzymeCRNT.*`; `LJCrystallization.*` (including `Stage5SurfaceEnergy.*`); `RefinedBMV.Phase6R1N1.*`; `RefinedBMV.Phase6QmALT.*`; `RefinedBMV.Phase7AsymptoticAndD3M5.*`; `UniversalIonization.*` (including `Stage7`, `Stage8Sublinear67` and `Stage9Unconditional67`); `CoupledCluster.Stage10Closure.*`; `CoupledCluster.Stage11CCSD.*`; `MorseAnd2DLJ.*` |
 | `ComparatorChallenges.*` | the eight comparator challenges |
 
 The `Conjectures` entry in [`lakefile.toml`](lakefile.toml) enumerates these subtrees explicitly, so
@@ -194,6 +198,7 @@ repository root from its own location (`SCRIPT_DIR`), so it may be run from any 
 | `Conjectures/RefinedBMV/phase4a_design/` | design prototypes; `bash run_lean.sh` |
 | `Conjectures/RefinedBMV/phase5_design/` | design probes (Lean sources only) |
 | `Conjectures/CoupledCluster/stage10_design/lean_skeletons/` | design skeletons (contain `sorry` placeholders by design) |
+| `Conjectures/PerdewSunFx/SchurPSD/` | `bash lean/verify_all.sh` (module tops `PerdewSunSchurPSD`, `PerdewSunSchurPSD6`) |
 
 These `verify.sh` scripts drive the project's build harness (`scripts/build_queue.sh`,
 `scripts/verify_axioms.sh`), which is **not bundled** in this archive. When it is absent the scripts

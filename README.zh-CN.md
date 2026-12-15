@@ -21,9 +21,9 @@
 
 **FormalChem-Research** 是一个独立、可编译的归档仓库，把 FormalChem 项目的形式化研究成果集中到一处：
 各论文的形式化套件、前沿猜想攻关，以及最小依赖的经典对照挑战。它锁定与上游平台相同的工具链与依赖版本，
-因此根 [`lakefile.toml`](lakefile.toml) 声明的四个库合计覆盖 **1,377 个标准模块**——`Conjectures` 1,232、
+因此根 [`lakefile.toml`](lakefile.toml) 声明的四个库合计覆盖 **1,451 个标准模块**——`Conjectures` 1,306、
 `GACPersistence` 71、`Papers` 66、`ComparatorChallenges` 8——均可在固定的 `chemlib`/`mathlib` 版本下从仓库根的
-干净检出直接重新编译；`Conjectures/` 下另有 12 个自包含工作区（1,923 个 Lean 文件）由各自的脚本单独编译
+干净检出直接重新编译；`Conjectures/` 下另有 13 个自包含工作区（2,037 个 Lean 文件）由各自的脚本单独编译
 （见「仓库布局与构建范围」）。
 
 ### 三层定位
@@ -100,8 +100,9 @@
 | 攻关 | 状态 | 概述 |
 |---|---|---|
 | [`CoulombHKVRep/`](Conjectures/CoulombHKVRep/) | `staged` | 三维库仑体系的定量 Hohenberg–Kohn 稳定性与 Sobolev 域 $v$-可表示性。内核验证的 Lean 4 证书套件（9 个核心模块、114 个公开声明，仅标准公理，`-DwarningAsError=true`），附手稿与纯 CPU 数值脚本；连续 PDE 支柱在独立的伴随仓库中形式化；一般 $N$-可表示范围按目录分类仍开放。 |
-| [`RefinedBMV/`](Conjectures/RefinedBMV/) | `in-progress` | 精细 Bessis–Moussa–Villani 下界猜想（Open Quantum Problems 40）。为结构性与部分结果提供经认证的 Lean 4 模块（如 [`Phase6QmALT/`](Conjectures/RefinedBMV/Phase6QmALT/)、[`Phase6R1N1/`](Conjectures/RefinedBMV/Phase6R1N1/)），大量纯 CPU 精确证书，以及一份详尽研究报告；一般下界猜想仍然开放。 |
-| [`CoupledCluster/Stage10Closure/`](Conjectures/CoupledCluster/Stage10Closure/) | `staged` | 耦合簇 CCSD 分岔与 $Z^4_{11}$ 支集分类的第 10 阶段闭合。经验证的闭合模块，设计说明见 [`stage10_design/`](Conjectures/CoupledCluster/stage10_design/)；`stage10_design/lean_skeletons/` 下的设计骨架按设计含 `sorry` 占位，不属于已验证的闭合结果。 |
+| [`RefinedBMV/`](Conjectures/RefinedBMV/) | `in-progress` | 精细 Bessis–Moussa–Villani 下界猜想（Open Quantum Problems 40）。为结构性与部分结果提供经认证的 Lean 4 模块——[`Phase6QmALT/`](Conjectures/RefinedBMV/Phase6QmALT/)、[`Phase6R1N1/`](Conjectures/RefinedBMV/Phase6R1N1/)，以及 [`Phase7AsymptoticAndD3M5/`](Conjectures/RefinedBMV/Phase7AsymptoticAndD3M5/)（11 个模块，覆盖 $d=3$、$m=5$ 的仿射约化、极小点落在下端点，以及 $\sigma \ge \mathrm{diag\ prod}$ 下的无条件不等式）——大量纯 CPU 精确证书，以及一份详尽研究报告；一般下界猜想仍然开放。 |
+| [`CoupledCluster/`](Conjectures/CoupledCluster/) | `proved`（登记陈述） | 耦合簇工作：277 个根层 `CC*.lean` 支撑模块（真实分子分支追踪与积分证书）、[`Stage10Closure/`](Conjectures/CoupledCluster/Stage10Closure/) 中 CCD 完全交分类（33 个生产模块），以及 [`Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) 中 CCSD 完全交分类（42 个模块，`Audit.lean` 打印公理基）。[`stage10_design/`](Conjectures/CoupledCluster/stage10_design/) 下的设计骨架按设计含 `sorry` 占位，不属于已验证的闭合结果。 |
+| [`PerdewSunFx/SchurPSD/`](Conjectures/PerdewSunFx/SchurPSD/) | `staged` | 精确交换紧界研究，独立工作区，`lean/` 下 48 个 Lean 模块：34 个模块的冻结基线与 14 个模块的连续分析桥。定向舍入的 C++/`Arb` 证书把单自旋交换界压到 $C \le 1.0922910773$，即 $C/2^{1/3} \le 0.8669520026 < 0.867$、$F_x \le 1.173843 < 1.174$；纯内核验证的纪录仍为 $C \le 1.141033081649$。 |
 | [`MorseAnd2DLJ/m8_engine/`](Conjectures/MorseAnd2DLJ/m8_engine/) | 支撑 | 支撑 Morse 与二维 Lennard-Jones 全局极小工作的验证引擎（分离 / 计数 / SDP / 分支定界，附 Lean 可靠性内核）。 |
 | [`UniversalIonization/Stage7/`、`Stage8*/`](Conjectures/UniversalIonization/) | `staged` | 向仍开放的原子电离界 $N_c(Z) \le Z+1$ 推进。[`Stage8Sublinear67/`](Conjectures/UniversalIonization/Stage8Sublinear67/) 携带经认证的显式亚线性排除界 $N > Z + 180\,Z^{8/9}$；对所有 $Z$ 的一般界仍开放。 |
 
@@ -110,6 +111,9 @@
 | 成果 | 状态 | 概述 |
 |---|---|---|
 | [`LJCrystallization/`](Conjectures/LJCrystallization/) | `proved` | 二维未截断物理 $(12,6)$ Lennard-Jones 结晶，附一维闭式伴随定理。33 个生产 Lean 4 模块（26,728 行）、1,488 个公开定理、10/10 无条件顶层签名，仅标准公理，`-DwarningAsError=true`，零 `ofReduceBool`。 |
+| [`LJCrystallization/Stage5SurfaceEnergy/`](Conjectures/LJCrystallization/Stage5SurfaceEnergy/) | `proved` | 6 个模块，给出最优三角格点有限片在未截断二维 Lennard-Jones 势下表面能的精确壳层 $O(\sqrt{N})$ 下界：对固定格点上的任意有限 $T$，$E_{\mathrm{LJ}}(T) - N e_{\mathrm{LJ}} \ge 3.9053398016173\sqrt{N} - 0.52322$，在 $N=1$ 处精确到 $3.68\times10^{-6}$。审计记录固定 `"off_lattice": false`；没有给出离格点或三维结论。 |
+| [`UniversalIonization/Stage9Unconditional67/`](Conjectures/UniversalIonization/Stage9Unconditional67/) | `proved` | 15 个模块证明：对每个整数 $Z \ge 1$，$N_c(Z) \le Z + 160\,Z^{6/7}$，不依赖任何解析假设——主声明只取 `Z : ℕ` 与 `1 ≤ Z`，其传递闭包的公理并集恰为 `propext`、`Classical.choice`、`Quot.sound`。 |
+| [`CoupledCluster/Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) | `proved` | 42 个模块：对任意特征零代数闭域上的所有 $3 \le d \le v$，判定 CCSD 截断簇恰在 $(3,3)$、$(3,4)$、$(3,5)$、$(4,4)$ 处为完全交，并给出五电子纤维矩阵的两个整系数秩证书。 |
 | [`EnzymeCRNT/`](Conjectures/EnzymeCRNT/) | `proved` | 解决酶催化 CRNT 中 Joshi–Nguyen 猜想 9.1 与 Vassena 猜想 3.1。85 个证明模块（267,980 行），零自定义公理，公理闭包为 `{propext, Classical.choice, Quot.sound}`。 |
 
 ---
@@ -121,9 +125,9 @@
 
 ---
 
-## `papers/` —— arXiv 投稿级稿件（15 篇）
+## `papers/` —— arXiv 投稿级稿件（18 篇）
 
-[`papers/`](papers/) 收录上述 15 项前沿猜想工作各一篇已编译的完整稿件：**共 15 个 PDF、506 页**，
+[`papers/`](papers/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 18 个 PDF、576 页**，
 每篇在同一目录内附带 LaTeX 源文件（`main.tex`、参考文献、配图源文件或绘图数据）。每个包单独用
 `tectonic` 即可复现编译，不含任何 TeX 构建中间产物。这里是论文成稿，不是 Lean 形式化层——
 形式化套件位于 `Papers/` 与 `Conjectures/`。
@@ -154,7 +158,7 @@
 |---|---|
 | `GACPersistence` | [`vendor/openai-math-persistence/lean`](vendor/openai-math-persistence/) |
 | `Papers.*` | 全部 8 套论文 |
-| `Conjectures.*` | Wave 1–3 登记猜想；`CoulombHKVRep.*`；`EnzymeCRNT.*`；`LJCrystallization.*`；`RefinedBMV.Phase6R1N1.*`；`RefinedBMV.Phase6QmALT.*`；`UniversalIonization.*`（含 `Stage7` 与 `Stage8Sublinear67`）；`CoupledCluster.Stage10Closure.*`；`MorseAnd2DLJ.*` |
+| `Conjectures.*` | 登记在册的猜想条目；`CoulombHKVRep.*`；`EnzymeCRNT.*`；`LJCrystallization.*`（含 `Stage5SurfaceEnergy.*`）；`RefinedBMV.Phase6R1N1.*`；`RefinedBMV.Phase6QmALT.*`；`RefinedBMV.Phase7AsymptoticAndD3M5.*`；`UniversalIonization.*`（含 `Stage7`、`Stage8Sublinear67` 与 `Stage9Unconditional67`）；`CoupledCluster.Stage10Closure.*`；`CoupledCluster.Stage11CCSD.*`；`MorseAnd2DLJ.*` |
 | `ComparatorChallenges.*` | 8 个对照挑战 |
 
 [`lakefile.toml`](lakefile.toml) 中 `Conjectures` 的 globs 显式枚举上述子树，因此 `lake build Conjectures`
@@ -181,6 +185,7 @@
 | `Conjectures/RefinedBMV/phase4a_design/` | 设计原型；`bash run_lean.sh` |
 | `Conjectures/RefinedBMV/phase5_design/` | 设计探针（仅 Lean 源码） |
 | `Conjectures/CoupledCluster/stage10_design/lean_skeletons/` | 设计骨架（按设计含 `sorry` 占位） |
+| `Conjectures/PerdewSunFx/SchurPSD/` | `bash lean/verify_all.sh`（模块顶端 `PerdewSunSchurPSD`、`PerdewSunSchurPSD6`） |
 
 这些 `verify.sh` 依赖原始工程的构建脚手架（`scripts/build_queue.sh`、`scripts/verify_axioms.sh`），本归档**未携带**。
 缺失时脚本以明确诊断退出（退出码 2），而非报“文件不存在”。Lean 源码本身逐字保留。
