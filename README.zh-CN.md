@@ -21,7 +21,7 @@
 
 **FormalChem-Research** 是一个独立、可编译的归档仓库，把 FormalChem 项目的形式化研究成果集中到一处：
 各论文的形式化套件、前沿猜想攻关，以及最小依赖的经典对照挑战。它锁定与上游平台相同的工具链与依赖版本，
-因此根 [`lakefile.toml`](lakefile.toml) 覆盖的 1,112 个标准模块可在固定的 `chemlib`/`mathlib` 版本下
+因此根 [`lakefile.toml`](lakefile.toml) 覆盖的 1,232 个标准模块可在固定的 `chemlib`/`mathlib` 版本下
 从仓库根的干净检出直接重新编译；`Conjectures/` 下的 12 个自包含工作区由各自的脚本单独编译
 （见「仓库布局与构建范围」）。
 
@@ -104,6 +104,13 @@
 | [`MorseAnd2DLJ/m8_engine/`](Conjectures/MorseAnd2DLJ/m8_engine/) | 支撑 | 支撑 Morse 与二维 Lennard-Jones 全局极小工作的验证引擎（分离 / 计数 / SDP / 分支定界，附 Lean 可靠性内核）。 |
 | [`UniversalIonization/Stage7/`、`Stage8*/`](Conjectures/UniversalIonization/) | `staged` | 向仍开放的原子电离界 $N_c(Z) \le Z+1$ 推进。[`Stage8Sublinear67/`](Conjectures/UniversalIonization/Stage8Sublinear67/) 携带经认证的显式亚线性排除界 $N > Z + 180\,Z^{8/9}$；对所有 $Z$ 的一般界仍开放。 |
 
+### 新并入旗舰成果（可从根构建）
+
+| 成果 | 状态 | 概述 |
+|---|---|---|
+| [`LJCrystallization/`](Conjectures/LJCrystallization/) | `proved` | 二维未截断物理 $(12,6)$ Lennard-Jones 结晶，附一维闭式伴随定理。33 个生产 Lean 4 模块（26,728 行）、1,488 个公开定理、10/10 无条件顶层签名，仅标准公理，`-DwarningAsError=true`，零 `ofReduceBool`。 |
+| [`EnzymeCRNT/`](Conjectures/EnzymeCRNT/) | `proved` | 解决酶催化 CRNT 中 Joshi–Nguyen 猜想 9.1 与 Vassena 猜想 3.1。85 个证明模块（267,980 行），零自定义公理，公理闭包为 `{propext, Classical.choice, Quot.sound}`。 |
+
 ---
 
 ## `ComparatorChallenges/` —— 经典对照陈述（8 套）
@@ -135,7 +142,7 @@
 |---|---|
 | `GACPersistence` | [`vendor/openai-math-persistence/lean`](vendor/openai-math-persistence/) |
 | `Papers.*` | 全部 8 套论文 |
-| `Conjectures.*` | Wave 1–3 登记猜想；`CoulombHKVRep.*`；`RefinedBMV.Phase6R1N1.*`；`RefinedBMV.Phase6QmALT.*`；`UniversalIonization.*`（含 `Stage7` 与 `Stage8Sublinear67`）；`CoupledCluster.Stage10Closure.*`；`MorseAnd2DLJ.*` |
+| `Conjectures.*` | Wave 1–3 登记猜想；`CoulombHKVRep.*`；`EnzymeCRNT.*`；`LJCrystallization.*`；`RefinedBMV.Phase6R1N1.*`；`RefinedBMV.Phase6QmALT.*`；`UniversalIonization.*`（含 `Stage7` 与 `Stage8Sublinear67`）；`CoupledCluster.Stage10Closure.*`；`MorseAnd2DLJ.*` |
 | `ComparatorChallenges.*` | 8 个对照挑战 |
 
 [`lakefile.toml`](lakefile.toml) 中 `Conjectures` 的 globs 显式枚举上述子树，因此 `lake build Conjectures`

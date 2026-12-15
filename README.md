@@ -22,7 +22,7 @@
 **FormalChem-Research** is a standalone, buildable archive that gathers the formalized research
 output of the FormalChem project in one place: the per-paper formalization suites, the frontier
 conjecture developments, and the minimal-import classical comparator challenges. It pins the same
-toolchain and dependencies as the upstream platform. The 1,112 standard modules covered by the root
+toolchain and dependencies as the upstream platform. The 1,232 standard modules covered by the root
 [`lakefile.toml`](lakefile.toml) rebuild from a clean checkout at the repository root against a fixed
 `chemlib`/`mathlib` revision; the 12 self-contained workspaces under `Conjectures/` are compiled
 separately by their own scripts (see [Repository layout and build scope](#repository-layout-and-build-scope)).
@@ -110,6 +110,13 @@ while the headline open problems remain open in the regimes documented in each d
 | [`MorseAnd2DLJ/m8_engine/`](Conjectures/MorseAnd2DLJ/m8_engine/) | supporting | Verification engine (separation / census / SDP / branch-and-bound, with Lean soundness kernels) backing the Morse and 2D Lennard-Jones global-minimum work. |
 | [`UniversalIonization/Stage7/`, `Stage8*/`](Conjectures/UniversalIonization/) | `staged` | Progress toward the still-open atomic ionization bound $N_c(Z) \le Z+1$. [`Stage8Sublinear67/`](Conjectures/UniversalIonization/Stage8Sublinear67/) carries an explicit certified sublinear exclusion $N > Z + 180\,Z^{8/9}$; the general bound for all $Z$ is open. |
 
+### Ported flagship results (root-buildable)
+
+| Result | Status | Summary |
+|---|---|---|
+| [`LJCrystallization/`](Conjectures/LJCrystallization/) | `proved` | Two-dimensional untruncated physical $(12,6)$ Lennard-Jones crystallization with a closed-form 1D companion. 33 production Lean 4 modules (26,728 lines), 1,488 public theorems, 10/10 unconditional top-level signatures, standard axioms only, `-DwarningAsError=true`, zero `ofReduceBool`. |
+| [`EnzymeCRNT/`](Conjectures/EnzymeCRNT/) | `proved` | Settles Joshi–Nguyen Conjecture 9.1 and Vassena Conjecture 3.1 in enzymatic CRNT. 85 proof modules (267,980 lines), zero custom axioms, axiom closure `{propext, Classical.choice, Quot.sound}`. |
+
 ---
 
 ## `ComparatorChallenges/` — classical comparator statements (8)
@@ -144,7 +151,7 @@ nothing. Build an explicit module or library.
 |---|---|
 | `GACPersistence` | [`vendor/openai-math-persistence/lean`](vendor/openai-math-persistence/) |
 | `Papers.*` | all eight paper suites |
-| `Conjectures.*` | the Wave 1–3 registered conjectures; `CoulombHKVRep.*`; `RefinedBMV.Phase6R1N1.*`; `RefinedBMV.Phase6QmALT.*`; `UniversalIonization.*` (including `Stage7` and `Stage8Sublinear67`); `CoupledCluster.Stage10Closure.*`; `MorseAnd2DLJ.*` |
+| `Conjectures.*` | the Wave 1–3 registered conjectures; `CoulombHKVRep.*`; `EnzymeCRNT.*`; `LJCrystallization.*`; `RefinedBMV.Phase6R1N1.*`; `RefinedBMV.Phase6QmALT.*`; `UniversalIonization.*` (including `Stage7` and `Stage8Sublinear67`); `CoupledCluster.Stage10Closure.*`; `MorseAnd2DLJ.*` |
 | `ComparatorChallenges.*` | the eight comparator challenges |
 
 The `Conjectures` entry in [`lakefile.toml`](lakefile.toml) enumerates these subtrees explicitly, so
