@@ -187,6 +187,7 @@
 | `Conjectures/RefinedBMV/phase5_design/` | 设计探针（仅 Lean 源码） |
 | `Conjectures/CoupledCluster/stage10_design/lean_skeletons/` | 设计骨架（按设计含 `sorry` 占位） |
 | `Conjectures/PerdewSunFx/SchurPSD/` | `bash lean/verify_all.sh`（模块顶端 `PerdewSunSchurPSD`、`PerdewSunSchurPSD6`） |
+| `Conjectures/PerdewSunFx/Stage7BridgeRepair/` | Stage 7 解析桥修复独立模块（`S7DirectTailDecay`、`S7SmallScaleSplit`、`S7Assembly`）与 `replay_record.py`，基于 `SchurPSD/lean` 编译 |
 
 这些 `verify.sh` 依赖原始工程的构建脚手架（`scripts/build_queue.sh`、`scripts/verify_axioms.sh`），本归档**未携带**。
 缺失时脚本以明确诊断退出（退出码 2），而非报“文件不存在”。Lean 源码本身逐字保留。

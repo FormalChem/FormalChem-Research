@@ -200,6 +200,7 @@ repository root from its own location (`SCRIPT_DIR`), so it may be run from any 
 | `Conjectures/RefinedBMV/phase5_design/` | design probes (Lean sources only) |
 | `Conjectures/CoupledCluster/stage10_design/lean_skeletons/` | design skeletons (contain `sorry` placeholders by design) |
 | `Conjectures/PerdewSunFx/SchurPSD/` | `bash lean/verify_all.sh` (module tops `PerdewSunSchurPSD`, `PerdewSunSchurPSD6`) |
+| `Conjectures/PerdewSunFx/Stage7BridgeRepair/` | standalone Stage 7 analytic bridge modules (`S7DirectTailDecay`, `S7SmallScaleSplit`, `S7Assembly`) + `replay_record.py`, built against `SchurPSD/lean` |
 
 These `verify.sh` scripts drive the project's build harness (`scripts/build_queue.sh`,
 `scripts/verify_axioms.sh`), which is **not bundled** in this archive. When it is absent the scripts
