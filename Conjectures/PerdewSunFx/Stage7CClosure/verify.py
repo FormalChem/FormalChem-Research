@@ -123,6 +123,10 @@ run_cmd do
                  "Stage7C.tail_unconditional", "Stage7C.certified_interior", "Stage7C.interior_of_remaining",
                  "Stage7C.Reflect.interior_checks", "Stage7C.bridge_of_remaining",
                  "Stage7C.exchange_of_remaining", "Stage7C.unpolarized_of_remaining",
+                 "Stage7C.Dyad.lag_majorant", "Stage7C.Dyad.refined_all",
+                 "Stage7C.refined_interior", "Stage7C.remaining_of_refined",
+                 "Stage7C.bridge_of_refined", "Stage7C.exchange_of_refined",
+                 "Stage7C.unpolarized_of_refined",
                  "Stage7C.bridge", "Stage7C.exchange", "Stage7C.unpolarized"):
         with path.open("a") as out:
             print(f"#print axioms {name}", file=out)
@@ -158,7 +162,7 @@ def main():
         new = {n: info for n, info in sources().items() if n.startswith("Stage7CClosure.")}
         scan(base | new)
         peaks = build(tmp, env, new, args.workers)
-        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.(?:Cover|TailSlabs|InteriorBatch)[0-9]+", n))
+        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.(?:Cover|TailSlabs|InteriorBatch|RefinedBatch)[0-9]+", n))
         print(f"shard_peak_KiB={shard} stage7c_peak_KiB={max(peaks.values())}", flush=True)
         audit(tmp, env, sorted(base | new))
         peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss

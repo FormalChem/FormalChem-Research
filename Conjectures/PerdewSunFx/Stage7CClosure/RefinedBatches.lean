@@ -1,0 +1,135 @@
+import Stage7CClosure.RefinedBatch000
+import Stage7CClosure.RefinedBatch002
+import Stage7CClosure.RefinedBatch004
+import Stage7CClosure.RefinedBatch006
+import Stage7CClosure.RefinedBatch008
+import Stage7CClosure.RefinedBatch010
+import Stage7CClosure.RefinedBatch011
+import Stage7CClosure.RefinedBatch012
+import Stage7CClosure.RefinedBatch013
+import Stage7CClosure.RefinedBatch014
+import Stage7CClosure.RefinedBatch015
+import Stage7CClosure.RefinedBatch016
+import Stage7CClosure.RefinedBatch017
+import Stage7CClosure.RefinedBatch018
+import Stage7CClosure.RefinedBatch019
+import Stage7CClosure.RefinedBatch020
+import Stage7CClosure.RefinedBatch021
+import Stage7CClosure.RefinedBatch022
+import Stage7CClosure.RefinedBatch023
+import Stage7CClosure.RefinedBatch024
+import Stage7CClosure.RefinedBatch025
+import Stage7CClosure.RefinedBatch026
+import Stage7CClosure.RefinedBatch027
+import Stage7CClosure.RefinedBatch028
+import Stage7CClosure.RefinedBatch029
+import Stage7CClosure.RefinedBatch030
+import Stage7CClosure.RefinedBatch031
+import Stage7CClosure.RefinedBatch032
+import Stage7CClosure.RefinedBatch033
+import Stage7CClosure.RefinedBatch034
+import Stage7CClosure.RefinedBatch035
+import Stage7CClosure.RefinedBatch036
+import Stage7CClosure.RefinedBatch037
+import Stage7CClosure.RefinedBatch038
+import Stage7CClosure.RefinedBatch039
+import Stage7CClosure.RefinedBatch040
+import Stage7CClosure.RefinedBatch042
+import Stage7CClosure.RefinedBatch043
+import Stage7CClosure.RefinedBatch044
+import Stage7CClosure.RefinedBatch045
+import Stage7CClosure.RefinedBatch046
+import Stage7CClosure.RefinedBatch047
+import Stage7CClosure.RefinedBatch048
+import Stage7CClosure.RefinedBatch050
+import Stage7CClosure.RefinedBatch051
+import Stage7CClosure.RefinedBatch053
+import Stage7CClosure.RefinedBatch055
+import Stage7CClosure.RefinedBatch057
+import Stage7CClosure.RefinedBatch059
+import Stage7CClosure.RefinedBatch060
+import Stage7CClosure.RefinedBatch063
+import Stage7CClosure.RefinedBatch066
+import Stage7CClosure.RefinedBatch070
+import Stage7CClosure.RefinedBatch076
+import Stage7CClosure.RefinedBatch080
+import Stage7CClosure.RefinedBatch090
+import Stage7CClosure.RefinedBatch100
+import Stage7CClosure.RefinedBatch110
+import Stage7CClosure.RefinedBatch120
+import Stage7CClosure.RefinedBatch127
+import Stage7CClosure.RefinedBatch130
+import Stage7CClosure.InteriorBatches
+
+namespace Stage7C.Dyad
+
+def refinedRows : List RefinedRow :=
+  refined000 ++
+  refined002 ++
+  refined004 ++
+  refined006 ++
+  refined008 ++
+  refined010 ++
+  refined011 ++
+  refined012 ++
+  refined013 ++
+  refined014 ++
+  refined015 ++
+  refined016 ++
+  refined017 ++
+  refined018 ++
+  refined019 ++
+  refined020 ++
+  refined021 ++
+  refined022 ++
+  refined023 ++
+  refined024 ++
+  refined025 ++
+  refined026 ++
+  refined027 ++
+  refined028 ++
+  refined029 ++
+  refined030 ++
+  refined031 ++
+  refined032 ++
+  refined033 ++
+  refined034 ++
+  refined035 ++
+  refined036 ++
+  refined037 ++
+  refined038 ++
+  refined039 ++
+  refined040 ++
+  refined042 ++
+  refined043 ++
+  refined044 ++
+  refined045 ++
+  refined046 ++
+  refined047 ++
+  refined048 ++
+  refined050 ++
+  refined051 ++
+  refined053 ++
+  refined055 ++
+  refined057 ++
+  refined059 ++
+  refined060 ++
+  refined063 ++
+  refined066 ++
+  refined070 ++
+  refined076 ++
+  refined080 ++
+  refined090 ++
+  refined100 ++
+  refined110 ++
+  refined120 ++
+  refined127 ++
+  refined130
+
+set_option maxRecDepth 16384 in
+theorem rows_eq : refinedRows.map Prod.fst = checkedRows := by rfl
+
+theorem refined_all : refinedRows.all refinedRow = true :=
+  concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (concat (refined000_ok) refined002_ok) refined004_ok) refined006_ok) refined008_ok) refined010_ok) refined011_ok) refined012_ok) refined013_ok) refined014_ok) refined015_ok) refined016_ok) refined017_ok) refined018_ok) refined019_ok) refined020_ok) refined021_ok) refined022_ok) refined023_ok) refined024_ok) refined025_ok) refined026_ok) refined027_ok) refined028_ok) refined029_ok) refined030_ok) refined031_ok) refined032_ok) refined033_ok) refined034_ok) refined035_ok) refined036_ok) refined037_ok) refined038_ok) refined039_ok) refined040_ok) refined042_ok) refined043_ok) refined044_ok) refined045_ok) refined046_ok) refined047_ok) refined048_ok) refined050_ok) refined051_ok) refined053_ok) refined055_ok) refined057_ok) refined059_ok) refined060_ok) refined063_ok) refined066_ok) refined070_ok) refined076_ok) refined080_ok) refined090_ok) refined100_ok) refined110_ok) refined120_ok) refined127_ok) refined130_ok
+
+end Stage7C.Dyad
