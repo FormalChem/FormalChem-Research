@@ -28,7 +28,7 @@ run_cmd do
       for name in data.constNames do
         count := count + 1
         for a in ← collectAxioms name do
-          unless allowed.contains a do throwError "unexpected axiom {a} in {name}"
+          unless allowed.contains a do throwError "unexpected logical dependency {a} in {name}"
           seen := seen.insert a
   for m in localModules do
     unless origins.contains m do throwError "missing module {m}"
@@ -44,7 +44,8 @@ def build(packages, out, jobs):
     deps = {m: set(re.findall(r"^import (\w+)$", p.read_text(), re.M)) & paths.keys()
             for m, p in paths.items()}
     libs = sorted(packages.glob("*/.lake/build/lib/lean"))
-    env = dict(os.environ, LEAN_NUM_THREADS="1", ELAN_TOOLCHAIN="leanprover/lean4:v4.36.0",
+    env = dict(os.environ, LEAN_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1",
+               ELAN_TOOLCHAIN="leanprover/lean4:v4.36.0",
                LEAN_PATH=os.pathsep.join(map(str, [out, *libs])))
     subprocess.run(["lean", "--version"], env=env, check=True)
 
@@ -62,11 +63,14 @@ def build(packages, out, jobs):
         print(f"{name} wall_s={elapsed} peak_KiB={rss}", flush=True)
         return int(rss)
 
+    def is_check(name):
+        return re.match(r"^(Check|Five[0-9]|Bound[0-9]|Support[0-9])", name) is not None
+
     done, running = {}, {}
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
         while deps or running:
             ready = [m for m in deps if deps[m] <= done.keys()]
-            ready.sort(key=lambda m: (m.startswith(("Check", "Five2", "Five3", "Five4", "Five5")), "_102" not in m, m))
+            ready.sort(key=lambda m: (is_check(m), "_102" not in m, m))
             for m in ready[:jobs-len(running)]:
                 running[pool.submit(compile_one, m)] = m
                 del deps[m]
@@ -74,7 +78,7 @@ def build(packages, out, jobs):
                 raise ValueError(f"cycle in {deps}")
             for fut in concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED).done:
                 done[running.pop(fut)] = fut.result()
-    checks = [rss for name, rss in done.items() if name.startswith(("Check", "Five2", "Five3", "Five4", "Five5"))]
+    checks = [rss for name, rss in done.items() if is_check(name)]
     print(f"modules={len(modules)} workers={jobs} peak_KiB={max(done.values())} "
           f"checks={len(checks)} check_peak_KiB={max(checks)} wall_s={time.monotonic()-start:.2f}")
 
