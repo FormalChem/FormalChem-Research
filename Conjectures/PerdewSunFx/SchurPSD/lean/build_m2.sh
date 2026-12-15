@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export PATH="$HOME/.elan/bin:$PATH"
-root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
-cd "$root"
-src=attempts/Conjectures/W4_PerdewSunNewTools/lean/PerdewSunSchurPSD
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
+src="$SCRIPT_DIR/PerdewSunSchurPSD"
 out=.lake/build/lib/lean/PerdewSunSchurPSD
 mkdir -p "$out"
 for module in SchurPSDDuality M2RationalCertificate M2UniformCertified; do

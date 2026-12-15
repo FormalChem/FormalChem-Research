@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # The gate rejected every candidate. Fail closed on any putative formal module.
 set -euo pipefail
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
-base=attempts/Conjectures/W4_PerdewSunNewTools
-track=$base/stage6_track_6b2_lean_1100
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
+track="$SCRIPT_DIR/../stage6_track_6b2_lean_1100"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
 export CRNT_BUILD_SLOTS=8 CRNT_LAKE_JOBS=1 CRNT_LEAN_THREADS=2
 case "${1:-}" in
@@ -46,7 +46,7 @@ if metrics(rows)!= {key:g['observed'][key] for key in metrics(rows)}:
     raise SystemExit('recorded totals do not agree')
 if sys.argv[2]=='--after-live-baseline':
     if not list(OUT.glob('*.olean')) and list(W.glob('objects-*')):
-        print('archived probe objects found in .work/objects-*; run bash attempts/Conjectures/W4_PerdewSunNewTools/stage6_track_6b2_lean_1100/replay.sh before --after-live-baseline', file=sys.stderr)
+        print('archived probe objects found in .work/objects-*; run bash', T/'replay.sh', 'before --after-live-baseline', file=sys.stderr)
         sys.exit(3)
     ns=expected()+['PanelTile']
     if [r['module'] for r in rows]!=ns[:-1] or set(complete())!=set(ns):

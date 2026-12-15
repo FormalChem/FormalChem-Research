@@ -23,16 +23,17 @@ export PATH="$HOME/.elan/bin:$PATH"
 export CRNT_BUILD_SLOTS="${CRNT_BUILD_SLOTS:-8}"
 export CRNT_LAKE_JOBS="${CRNT_LAKE_JOBS:-1}"
 export CRNT_LEAN_THREADS="${CRNT_LEAN_THREADS:-2}"
-AUDIT_PATTERNS="$(cd "$(dirname "$0")/.." && pwd -P)/lean_audit_patterns.txt"
-ROOT="$(cd "$(dirname "$0")/../../../.." && pwd -P)"
-cd "$ROOT"
-LEAN_DIR="attempts/Conjectures/W4_PerdewSunNewTools/lean/PerdewSunSchurPSD6"
-FROZEN_DIR="attempts/Conjectures/W4_PerdewSunNewTools/lean/PerdewSunSchurPSD"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR/../../../.."
+SCHUR_DIR="${SCRIPT_DIR%/*}"
+AUDIT_PATTERNS="$SCHUR_DIR/lean_audit_patterns.txt"
+LEAN_DIR="$SCRIPT_DIR/PerdewSunSchurPSD6"
+FROZEN_DIR="$SCRIPT_DIR/PerdewSunSchurPSD"
 BUILD_DIR=".lake/build/lib/lean/PerdewSunSchurPSD6"
 FROZEN_BUILD_DIR=".lake/build/lib/lean/PerdewSunSchurPSD"
 LOG="$LEAN_DIR/STAGE6_BRIDGE_AUDIT.log"
 METRICS="$LEAN_DIR/BUILD_METRICS.json"
-CPP_VERIFIER="attempts/Conjectures/W4_PerdewSunNewTools/stage5_track_5a_push/verify_m1_laguerre.cpp"
+CPP_VERIFIER="$SCHUR_DIR/stage5_track_5a_push/verify_m1_laguerre.cpp"
 BASELINE=1d9ba43c086435671125f7d092ada29fff314f7b
 
 # Topological order of the real import DAG (verified against the compiled `.olean` module headers
@@ -1064,26 +1065,19 @@ then :; else bad "BUILD_METRICS.json validation"; fi
 # ---------------------------------------------------------------------------------------------
 # 7. Baseline immutability (§1.1): isolated log, quoted pathspecs, frozen commit.
 # ---------------------------------------------------------------------------------------------
-if bash attempts/Conjectures/W4_PerdewSunNewTools/lean/verify_all.sh \
+if bash "$SCRIPT_DIR/verify_all.sh" \
      --log "$WORK/verify_all_baseline.log" >> "$LOG" 2>&1; then
   ok "baseline verify_all.sh (402/402 across 34 modules)"
 else
   bad "baseline verify_all.sh"
 fi
 if git diff --exit-code "$BASELINE" -- \
-     attempts/Conjectures/W4_PerdewSunNewTools/lean/PerdewSunSchurPSD \
-     attempts/Conjectures/W4_PerdewSunNewTools/lean/verify_all.sh \
+     "$FROZEN_DIR" "$SCRIPT_DIR/verify_all.sh" \
      lakefile.toml lean-toolchain scripts/verify_axioms.sh scripts/build_queue.sh \
-     attempts/Conjectures/W4_PerdewSunNewTools/m1_all_density \
-     attempts/Conjectures/W4_PerdewSunNewTools/m1_beyond \
-     attempts/Conjectures/W4_PerdewSunNewTools/m1_cert_10938 \
-     attempts/Conjectures/W4_PerdewSunNewTools/m1_push_1174 \
-     attempts/Conjectures/W4_PerdewSunNewTools/m2_ueg \
-     attempts/Conjectures/W4_PerdewSunNewTools/m3_n2 \
-     attempts/Conjectures/W4_PerdewSunNewTools/track_a_proj_wigner \
-     'attempts/Conjectures/W4_PerdewSunNewTools/stage3_*' \
-     'attempts/Conjectures/W4_PerdewSunNewTools/stage4_*' \
-     'attempts/Conjectures/W4_PerdewSunNewTools/stage5_*' >> "$LOG" 2>&1; then
+     "$SCHUR_DIR/m1_all_density" "$SCHUR_DIR/m1_beyond" "$SCHUR_DIR/m1_cert_10938" \
+     "$SCHUR_DIR/m1_push_1174" "$SCHUR_DIR/m2_ueg" "$SCHUR_DIR/m3_n2" \
+     "$SCHUR_DIR/track_a_proj_wigner" "$SCHUR_DIR/stage3_*" \
+     "$SCHUR_DIR/stage4_*" "$SCHUR_DIR/stage5_*" >> "$LOG" 2>&1; then
   ok "baseline git diff exit 0 (frozen paths identical to $BASELINE)"
 else
   bad "baseline git diff"

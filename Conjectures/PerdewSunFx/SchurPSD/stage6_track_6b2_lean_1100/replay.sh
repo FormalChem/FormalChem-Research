@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
-track=attempts/Conjectures/W4_PerdewSunNewTools/stage6_track_6b2_lean_1100
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
 export CRNT_BUILD_SLOTS=8 CRNT_LAKE_JOBS=1 CRNT_LEAN_THREADS=2
 if [[ -z "${MATH_VENV_PYTHON:-}" ]]; then
@@ -11,4 +11,4 @@ if [[ -z "${MATH_VENV_PYTHON:-}" ]]; then
   done
   MATH_VENV_PYTHON="$root/tools/math-cert-venv/bin/python"
 fi
-"$MATH_VENV_PYTHON" -B "$track/replay.py"
+"$MATH_VENV_PYTHON" -B "$SCRIPT_DIR/replay.py"

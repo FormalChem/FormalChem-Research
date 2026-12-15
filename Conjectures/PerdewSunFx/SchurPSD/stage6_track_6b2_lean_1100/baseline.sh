@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
-base=attempts/Conjectures/W4_PerdewSunNewTools
-work="$base/stage6_track_6b2_lean_1100/.work"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)"
+base="${SCRIPT_DIR%/*}"
+work="$SCRIPT_DIR/.work"
 mkdir -p "$work"
-export TMPDIR="$PWD/$work"
+export TMPDIR="$work"
 export CRNT_BUILD_SLOTS=8 CRNT_LAKE_JOBS=1 CRNT_LEAN_THREADS=2
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1
 BASELINE_TMP="$(mktemp -d)"
