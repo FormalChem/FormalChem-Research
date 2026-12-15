@@ -1,0 +1,16 @@
+import Coeffs122_1
+
+namespace RefinedBMV.Phase7H
+
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 4000
+
+theorem check20_122_1 : Accept 20 .second grid122_1 :=
+  ⟨⟨126,226,395⟩,
+    (.patch .sum (.fork (.leaf ⟨.direct,.direct,.direct,.direct,.direct,.direct⟩) (.leaf ⟨.split 1 1 (.fork .leaf .leaf),.split 1 1 (.fork .leaf .leaf),.split 1 1 (.fork .leaf (.fork .leaf .leaf)),.split 1 1 (.fork .leaf (.fork .leaf (.fork .leaf (.fork .leaf (.fork .leaf (.fork .leaf (.fork .leaf .leaf))))))),.direct,.direct⟩))),
+    by
+      simp only [checkSlot, patches, Bool.and_eq_true]
+      repeat' apply And.intro
+      all_goals decide +kernel⟩
+
+end RefinedBMV.Phase7H

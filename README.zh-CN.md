@@ -100,7 +100,7 @@
 | 攻关 | 状态 | 概述 |
 |---|---|---|
 | [`CoulombHKVRep/`](Conjectures/CoulombHKVRep/) | `staged` | 三维库仑体系的定量 Hohenberg–Kohn 稳定性与 Sobolev 域 $v$-可表示性。内核验证的 Lean 4 证书套件（9 个核心模块、114 个公开声明，仅标准公理，`-DwarningAsError=true`），附手稿与纯 CPU 数值脚本；连续 PDE 支柱在独立的伴随仓库中形式化；一般 $N$-可表示范围按目录分类仍开放。 |
-| [`RefinedBMV/`](Conjectures/RefinedBMV/) | `in-progress` | 精细 Bessis–Moussa–Villani 下界猜想（Open Quantum Problems 40）。为结构性与部分结果提供经认证的 Lean 4 模块——[`Phase6QmALT/`](Conjectures/RefinedBMV/Phase6QmALT/)、[`Phase6R1N1/`](Conjectures/RefinedBMV/Phase6R1N1/)，以及 [`Phase7AsymptoticAndD3M5/`](Conjectures/RefinedBMV/Phase7AsymptoticAndD3M5/)（11 个模块，覆盖 $d=3$、$m=5$ 的仿射约化、极小点落在下端点，以及 $\sigma \ge \mathrm{diag\ prod}$ 下的无条件不等式）——大量纯 CPU 精确证书，以及一份详尽研究报告；一般下界猜想仍然开放。 |
+| [`RefinedBMV/`](Conjectures/RefinedBMV/) | `in-progress` | 精细 Bessis–Moussa–Villani 下界猜想（Open Quantum Problems 40）。为结构性与部分结果提供经认证的 Lean 4 模块——[`Phase6QmALT/`](Conjectures/RefinedBMV/Phase6QmALT/)、[`Phase6R1N1/`](Conjectures/RefinedBMV/Phase6R1N1/)、[`Phase7AsymptoticAndD3M5/`](Conjectures/RefinedBMV/Phase7AsymptoticAndD3M5/)（11 个模块，覆盖 $d=3$、$m=5$ 的仿射约化、极小点落在下端点，以及 $\sigma \ge \mathrm{diag\ prod}$ 下的无条件不等式），以及独立工作区 [`Phase7D3M5AllN/`](Conjectures/RefinedBMV/Phase7D3M5AllN/)（1,133 个模块、6,625 条声明，仅标准公理：无条件证毕 $d=3, m=5$ 复 Hermitian PSD 情形 $1 \le n \le 25$ 与 $n \in \{30,35,40,45,50\}$，含 `ConjectureE 3 6 5`、`ConjectureL 3 6 5`、`ConjectureL 3 5 6`，并完成 42 组 donor 表核验与其余阶/连续谱尾段的条件化约化）——大量纯 CPU 精确证书，以及一份详尽研究报告；一般下界猜想仍然开放。 |
 | [`CoupledCluster/`](Conjectures/CoupledCluster/) | `proved`（登记陈述） | 耦合簇工作：277 个根层 `CC*.lean` 支撑模块（真实分子分支追踪与积分证书）、[`Stage10Closure/`](Conjectures/CoupledCluster/Stage10Closure/) 中 CCD 完全交分类（33 个生产模块），以及 [`Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) 中 CCSD 完全交分类（42 个模块，`Audit.lean` 打印公理基）。[`stage10_design/`](Conjectures/CoupledCluster/stage10_design/) 下的设计骨架按设计含 `sorry` 占位，不属于已验证的闭合结果。 |
 | [`PerdewSunFx/SchurPSD/`](Conjectures/PerdewSunFx/SchurPSD/) | `staged` | 精确交换紧界研究，独立工作区，`lean/` 下 48 个 Lean 模块：34 个模块的冻结基线与 14 个模块的连续分析桥。定向舍入的 C++/`Arb` 证书把单自旋交换界压到 $C \le 1.0922910773$，即 $C/2^{1/3} \le 0.8669520026 < 0.867$、$F_x \le 1.173843 < 1.174$；纯内核验证的纪录仍为 $C \le 1.141033081649$。 |
 | [`MorseAnd2DLJ/m8_engine/`](Conjectures/MorseAnd2DLJ/m8_engine/) | 支撑 | 支撑 Morse 与二维 Lennard-Jones 全局极小工作的验证引擎（分离 / 计数 / SDP / 分支定界，附 Lean 可靠性内核）。 |
@@ -182,6 +182,7 @@
 | `Conjectures/RefinedBMV/lean_alln_sparse/` | `bash verify.sh` |
 | `Conjectures/RefinedBMV/lean_phase5_r3/` | `bash verify.sh` |
 | `Conjectures/RefinedBMV/lean_phase5_r5/` | `bash verify.sh` |
+| `Conjectures/RefinedBMV/Phase7D3M5AllN/` | `python3 -B verify.py ../../../.lake/packages`（自包含裸模块工作区，严禁与 `lean/`、`lean_phase5_r3/`、`Phase7AsymptoticAndD3M5/` 共用 `LEAN_PATH`） |
 | `Conjectures/RefinedBMV/phase4a_design/` | 设计原型；`bash run_lean.sh` |
 | `Conjectures/RefinedBMV/phase5_design/` | 设计探针（仅 Lean 源码） |
 | `Conjectures/CoupledCluster/stage10_design/lean_skeletons/` | 设计骨架（按设计含 `sorry` 占位） |

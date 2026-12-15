@@ -1,0 +1,13 @@
+import Coeffs113_120
+
+namespace RefinedBMV.Phase7H
+
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 4000
+
+theorem check11_113_120 : Accept 11 .c120 grid113_120 :=
+  ⟨⟨81,81,213⟩,
+    (.patch .sum (.leaf ⟨.split 1 1 (.fork (.fork (.fork .leaf .leaf) .leaf) .leaf),.split 1 1 (.fork (.fork (.fork .leaf .leaf) .leaf) .leaf),.split 1 1 (.fork (.fork (.fork .leaf .leaf) .leaf) .leaf),.split 1 1 (.fork (.fork (.fork .leaf .leaf) .leaf) .leaf),.split 1 1 (.fork (.fork (.fork .leaf .leaf) .leaf) .leaf),.direct⟩)),
+    by decide +kernel⟩
+
+end RefinedBMV.Phase7H

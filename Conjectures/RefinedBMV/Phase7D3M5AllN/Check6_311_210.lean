@@ -1,0 +1,13 @@
+import Coeffs311_210
+
+namespace RefinedBMV.Phase7H
+
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 4000
+
+theorem check6_311_210 : Accept 6 .c210 grid311_210 :=
+  ⟨⟨31,31,95⟩,
+    (.binary ⟨.direct,.direct,.direct,.direct,.direct,.direct⟩),
+    by decide +kernel⟩
+
+end RefinedBMV.Phase7H
