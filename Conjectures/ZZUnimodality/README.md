@@ -1,8 +1,8 @@
 # Clar (ZZ) Polynomials of Benzenoid Systems and ZZ Unimodality
 
-This directory contains a kernel-verified Lean 4 formalization suite (`Conjecture-Clar-ZZ-Unimodality`, domain `OrganicAndInorganic`) studying the Zhang–Zhang (ZZ) polynomial of benzenoid systems: its definition from Clar covers, its identification with the shifted independence polynomial of a block graph, the failure of log-concavity on general benzenoids, partial unimodality results for catacondensed systems, a kernel-checked Darroch mode bound, and explicit infinite pericondensed families.
+This directory contains a kernel-verified Lean 4 formalization suite (`Conjecture-Clar-ZZ-Unimodality`, domain `OrganicAndInorganic`) studying the Zhang–Zhang (ZZ) polynomial of benzenoid systems: its definition from Clar covers, its identification with the shifted independence polynomial of a block graph, the unbounded failure of log-concavity on general benzenoids, a kernel-checked Darroch mode bound, **unconditional weak unimodality for every catacondensed benzenoid system** (`UnconditionalCatacondensed/`), and explicit infinite pericondensed families.
 
-> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **86 kernel-verified declarations** across **84 Lean 4 modules** (**10 registered entry modules** in [`formalization.yaml`](../../formalization.yaml)), compiling with **zero `sorry`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
+> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **179 root-buildable Lean 4 modules** — **84 base modules** (**10 registered entry modules / 86 representative declarations** in [`formalization.yaml`](../../formalization.yaml)) extended by **95 modules** (`3,373` lines, `1,719` Lean kernel environment constants checked by `Lean.collectAxioms`) in [`UnconditionalCatacondensed/`](UnconditionalCatacondensed/) exporting `catacondensed_zzPoly_unimodal_unconditional` — compiling with **zero `sorry`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
 
 ---
 
@@ -37,15 +37,15 @@ so that $ZZ(H;0)$ counts perfect matchings (Kekulé structures) and $ZZ(H;1)$ co
 5. **Unconditional weak unimodality on small orders and for acenes** (`ShiftedUnimodality/Statements.lean`, `Catacondensed/Applications.lean`)
    - Every simple graph on at most $24$ vertices has weakly unimodal shifted independence polynomial $I(G; X+1)$ (`small_graph_unimodal`); by the block-graph identity every catacondensed system with at most $24$ hexagons is weakly unimodal (`catacondensed_small_unimodal`) and has no interior valley (`catacondensed_small_no_valley`), and every acene is unimodal for all $n$ (`acene_zzPoly_unimodal`).
 
-6. **Darroch mode bound and the catacondensed end-to-end theorem** (`DarrochAndPinned/`)
-   - The Poisson–binomial mode bound of Darroch (1964) is proved outright for products of the clique factors `linearFactor m = 1 + m(1+X)` that the suite uses, i.e. for $\prod_i \bigl(1 + m_i(1+X)\bigr)$ — note the factor is $1 + m_i(1+X)$, not $1 + m_i X$. Its coefficient sequence $v$ admits a first mode $h$: $v_j < v_h$ for every $j < h$, $v_j \le v_h$ for every $j$, and the one-sided mean bound $h - 1 < \sum_i \frac{m_i}{1 + 2m_i}$ holds, with $\frac{m_i}{1+2m_i}$ the `weight` of the clique size $m_i$ (`darrochModeBound_holds`). This eliminates the `DarrochModeBound` hypothesis from the upstream assembly: the three-input statement `general_catacondensed_zzPoly_unimodal` is applied with `DarrochModeBound` discharged by this theorem, which yields the two-hypothesis form below.
-   - The resulting general statement is
+6. **Darroch mode bound and unconditional catacondensed unimodality** (`DarrochAndPinned/`, `UnconditionalCatacondensed/`)
+   - The Poisson–binomial mode bound of Darroch (1964) is proved outright for products of the clique factors `linearFactor m = 1 + m(1+X)` that the suite uses, i.e. for $\prod_i \bigl(1 + m_i(1+X)\bigr)$ — note the factor is $1 + m_i(1+X)$, not $1 + m_i X$. Its coefficient sequence $v$ admits a first mode $h$: $v_j < v_h$ for every $j < h$, $v_j \le v_h$ for every $j$, and the one-sided mean bound $h - 1 < \sum_i \frac{m_i}{1 + 2m_i}$ holds, with $\frac{m_i}{1+2m_i}$ the `weight` of the clique size $m_i$ (`darrochModeBound_holds`). This eliminates the `DarrochModeBound` hypothesis from the upstream assembly, yielding the frozen two-hypothesis interface `general_catacondensed_zzPoly_unimodal_two_hypotheses` (`DarrochAndPinned/Statements.lean`) parameterized by `BlockEnclosureCertificateHolds` and `LVZGeneralTheorem56`.
+   - **Unconditional kernel discharge (`UnconditionalCatacondensed/`):** both remaining hypotheses are proved outright inside the Lean 4.36.0 kernel — `blockEnclosureCertificateHolds` (`UnconditionalCatacondensed/Certificate.lean`) proves `BlockEnclosureCertificateHolds` across all 18 panels / 9,727 cells, and `lvzGeneralTheorem56_holds` (`UnconditionalCatacondensed/LVZ.lean`) proves `LVZGeneralTheorem56`. Instantiating the frozen interface with both proofs yields the unconditional theorem
      $$ZZ(H; X) \text{ is weakly unimodal for every catacondensed } H$$
-     (`general_catacondensed_zzPoly_unimodal_two_hypotheses`), under **two explicit hypotheses** — see the scope section below.
+     (`catacondensed_zzPoly_unimodal_unconditional` in `UnconditionalCatacondensed/Main.lean`, imported by `Main.lean`), with **no size cap and zero unproved hypotheses**.
 
 7. **Kernel-checked activity table, rational boxes and tail estimates** (`Catacondensed/`)
    - 42 rational rank boxes cover $t \in [4/3, 10/3]$ for ranks $k \in \{1,2,3\}$ (`rank_boxes_cover`, `box_band`): each box's finite rational validity predicate (`RankBox.Valid`) is a kernel-decided finite table check, from which a deductive real-interval proof establishes the pointwise inequality for all real $t \in [b.\mathrm{lo}, b.\mathrm{hi}]$ and all $i \in \mathbb{N}$ (`RankBox.pointwise`, yielding `low_rank_real_unimodal_step` under its explicit calibration and variance-bound hypotheses).
-   - The Li–Vallier–Zhang activity table is verified row by row via kernel-decided finite rational table checks: 55 rows, 56 band overlaps and 275 rational rates satisfy all required inequalities (`lvz_table_checks`), while `activity_row_moments` deductively derives per-row real-interval moment bounds (under its explicit $P \ne 0$, `VarianceBands P`, $k \ge 4$, calibration, and row-interval hypotheses) and `certified_variance` and `certified_tail_price` consume `BlockEnclosureCertificateHolds`.
+   - The Li–Vallier–Zhang activity table is verified row by row via kernel-decided finite rational table checks: 55 rows, 56 band overlaps and 275 rational rates satisfy all required inequalities (`lvz_table_checks`), while `activity_row_moments` deductively derives per-row real-interval moment bounds (under its explicit $P \ne 0$, `VarianceBands P`, $k \ge 4$, calibration, and row-interval hypotheses) and `certified_variance` and `certified_tail_price` consume `BlockEnclosureCertificateHolds` (now discharged unconditionally by `blockEnclosureCertificateHolds` in `UnconditionalCatacondensed/Certificate.lean`).
    - The mean prefix windows carry explicit hypotheses: `marked_prefix_upper` and `marked_prefix_strict` assume $P \ne 0$ and the full-interval variance bound $\mathrm{Var}_t(P) \le \mu_t(P)$ for every $t \in [1, 4/3]$ (the binder `∀ t ∈ Icc 1 (4/3), variance t P ≤ mean t P`). Under those inputs `marked_prefix_upper` concludes $\mu_{4/3}(P)/4 \le \mu_1(P)/3$, and `marked_prefix_strict` additionally assumes the integer boundary $k + 1 \le \mu_{4/3}(P)/4$ to conclude strict ascent $c_k < c_{k+1}$ for the shifted coefficients $c_j = [X^j]\,P(X+1)$ (weakening $k + 1 \le \mu_{4/3}(P)/4$ to $k \le \mu_{4/3}(P)/4$ fails: $P = 1 + X$ has $\mu_{4/3}(P)/4 = 1/7 > 0$ yet coefficients $2 \to 1$ decrease at $k = 0$). Inclusion coupling (`clique_mark_inclusion_coupling`), clique-partition rank ratios (`clique_partition_rank_ratio`, `clique_partition_mode_tail`) and the straight/angular branch recurrences (`straight_state`, `angular_state`, `tail_merge`) are proved without external certificate hypotheses (under their explicit positivity and activity premises).
 
 8. **Infinite pericondensed family from first principles** (`PericondensedPoset/`, `DarrochAndPinned/`)
@@ -67,61 +67,55 @@ so that $ZZ(H;0)$ counts perfect matchings (Kekulé structures) and $ZZ(H;1)$ co
 
 The suite deliberately separates what is proved unconditionally inside the Lean kernel from what is carried as an explicit hypothesis.
 
-**Unconditionally kernel-verified (no hypotheses beyond the stated binders):** the hexagonal-lattice model and Clar-cover definition, `zzPoly_benzene`, the catacondensed grammar and the block-graph identity $ZZ(H;X) = I(B(H); X+1)$ for all catacondensed $H$, `acene_zzPoly` and `anthracene_zzPoly`, the weighted-forest obstruction for the six-hexagon system, the unbounded log-concavity failure, right-half antitonicity for all catacondensed systems, weak unimodality for all graphs with at most $24$ vertices and hence for all catacondensed systems with at most $24$ hexagons, the Darroch mode bound, the full activity table and 42 rational boxes, the pinned poset and pinned benzenoid families with their exact ZZ polynomials, roots, moments and ratio limit, and the two explicit non-unimodal posets.
+**Unconditionally kernel-verified (no hypotheses beyond the stated binders):** the hexagonal-lattice model and Clar-cover definition, `zzPoly_benzene`, the catacondensed grammar and the block-graph identity $ZZ(H;X) = I(B(H); X+1)$ for all catacondensed $H$, `acene_zzPoly` and `anthracene_zzPoly`, the weighted-forest obstruction for the six-hexagon system, the unbounded log-concavity failure, right-half antitonicity for all catacondensed systems, weak unimodality for all graphs with at most $24$ vertices and hence for all catacondensed systems with at most $24$ hexagons, the Darroch mode bound, the full activity table and 42 rational boxes, the 18-panel / 9,727-cell block-enclosure certificate (`blockEnclosureCertificateHolds`), the zero-offset Li–Vallier–Zhang no-valley theorem (`lvzGeneralTheorem56_holds`), **unconditional weak unimodality for every catacondensed benzenoid system** (`catacondensed_zzPoly_unimodal_unconditional`, zero size cap and zero unproved hypotheses), the pinned poset and pinned benzenoid families with their exact ZZ polynomials, roots, moments and ratio limit, and the two explicit non-unimodal posets.
 
-**The two hypotheses of the general catacondensed theorem.** `general_catacondensed_zzPoly_unimodal_two_hypotheses` states weak unimodality for every catacondensed system and is proved from two named inputs, neither of which is discharged in the kernel:
+**Discharged hypotheses of the general catacondensed theorem (`UnconditionalCatacondensed/`).** The frozen modular interface `general_catacondensed_zzPoly_unimodal_two_hypotheses` in `DarrochAndPinned/Statements.lean` retains its two explicit binders (`BlockEnclosureCertificateHolds` and `LVZGeneralTheorem56`) verbatim, and **both hypotheses are now discharged unconditionally inside the Lean 4.36.0 kernel**:
 
-1. `BlockEnclosureCertificateHolds` — a real-valued enclosing certificate for every branch shape. The data in `Catacondensed/EnclosureData.lean` decode, by the same total decoder that the proposition itself uses, into 18 slabs and exactly **9,727 cells**: 17 variance slabs with 8,737 cells and 1 tail slab with 990 cells (the `#guard` on `publishedSlabs` and the conjunct `(slabs.map (·.cells.length)).sum = 9727` of the proposition; the proposition additionally requires one tail slab covering $t = 10/3$ and, for every band, an enclosing variance slab). The certificate data have **not** been connected inside Lean to the universal real closure it is meant to imply: what the kernel sees is the per-row arithmetic closure `SlabClosed` for each slab, so the hypothesis remains an explicit assumption at the point of use (`certified_variance`, `certified_tail_price`). The number of variance and tail transitions performed by the external checker is not reproducible from inside this repository and is not quoted here.
-2. `LVZGeneralTheorem56` — the zero-offset specialization of Theorem 5.6 of Li–Vallier–Zhang (2026), stated as an explicit `Prop` in `Catacondensed/Window.lean` together with the 55-row activity table it quantifies over.
+1. `BlockEnclosureCertificateHolds` — proved outright by `blockEnclosureCertificateHolds` (`UnconditionalCatacondensed/Certificate.lean`). Inside the kernel, `Published.lean` and `Metadata.lean` decode `Catacondensed/EnclosureData.lean` into the 18 panels (`panels`) and verify all 9,727 cells (17 variance panels with 8,737 cells and 1 tail panel with 990 cells), strict positivity (`positive`), and full variance-band / tail coverage (`coverage`, `tail_coverage`). Per-panel closure `SlabClosed` (`panel0_closed`–`panel17_closed`) is proved across all 18 panels via adaptive interval-arithmetic branch-and-bound proof trees (`Verify*.lean`, `Prove.lean`, `Build.lean`, `Assembly.lean`, `Local.lean`, `Rules.lean`) reducing every leaf to kernel conversion (`Eq.refl`, zero `native_decide`).
+2. `LVZGeneralTheorem56` — proved outright by `lvzGeneralTheorem56_holds` (`UnconditionalCatacondensed/LVZ.lean`), establishing the zero-offset specialization of Theorem 5.6 of Li–Vallier–Zhang (2026) via an 8-zone activity partition (`ActivityCover.lean`), ten kernel-decided finite rank-box covers for $4 \le i + 1 < 14$ (`Rank4.lean`–`Rank13.lean`), and a 34-box high-rank cover paired with a uniform pointwise quadratic lower bound for $i + 1 \ge 14$ (`LargeCover.lean`, `Quadratic.lean`, `Binomial.lean`).
 
-**The forest route (a second registered set of inputs).** The `ShiftedUnimodality` interface registers a companion route with the same shape of conclusion and different explicit inputs. `forest_shift_unimodal` takes an acyclic graph $G$, `LVZBridgeHypotheses G ac` and `BoxCertificateHolds`; `sellitto_C52_unimodal` and `comb_unimodal` take `LVZBridgeHypotheses` and `BoxCertificateHolds`; and `catacondensed_unimodal` on that route takes `LVZBridgeHypotheses` and `BoxCertificateHolds` **together with the restriction `AlternatingSides H`**. Here `LVZBridgeHypotheses G ac` bundles Proposition 2.3(b), Theorem 3.9 and Theorem 5.6 of Li–Vallier–Zhang (2026) specialized to the finite forest `G`, and `BoxCertificateHolds` is the bounded-domain scalar criterion of the centred-reserve reduction, with `centered_reserve_of_box_certificate` its consumer. Neither input is discharged in the kernel, and this route is independent of the two-hypothesis general catacondensed theorem above: it neither implies it nor reduces its hypotheses.
+Instantiating `general_catacondensed_zzPoly_unimodal_two_hypotheses` with `blockEnclosureCertificateHolds` and `lvzGeneralTheorem56_holds` yields `catacondensed_zzPoly_unimodal_unconditional` (`UnconditionalCatacondensed/Main.lean`, re-exported through `Conjectures/ZZUnimodality/Main.lean`).
 
-**What is not claimed.** The ZZ unimodality conjecture for **arbitrary benzenoid (pericondensed) systems remains open**; this suite proves individual infinite pericondensed families, the catacondensed class under the two hypotheses above, and no general pericondensed theorem. Nothing here settles the general conjecture, and the entries registered in `formalization.yaml` cover exactly the statements listed in this document.
+**The forest route (archived companion interface).** The `ShiftedUnimodality` interface retains a companion route with the same shape of conclusion and different explicit inputs: `forest_shift_unimodal` takes an acyclic graph $G$, `LVZBridgeHypotheses G ac` and `BoxCertificateHolds`; `sellitto_C52_unimodal` and `comb_unimodal` take `LVZBridgeHypotheses` and `BoxCertificateHolds`; and `catacondensed_unimodal` on that route takes `LVZBridgeHypotheses` and `BoxCertificateHolds` **together with the restriction `AlternatingSides H`**. Neither input in that companion interface is discharged in the kernel; it is kept as an archived alternative route and is superseded on all catacondensed systems by `catacondensed_zzPoly_unimodal_unconditional`.
 
-**Counts.** The suite contains **84 Lean modules**; registering every one of them would audit auxiliary scaffolding, so `formalization.yaml` registers **10 entry modules** exporting **86 representative declarations** — the four frozen `Statements` interfaces (70 declarations) together with the block-graph identity, the unbounded log-concavity family, the Clar-cover bijection, the weighted-forest obstruction, the benzenoid primitives and the right-half lemma.
+**What is not claimed.** The ZZ unimodality conjecture for **general pericondensed benzenoid systems remains open**; this suite proves weak unimodality unconditionally for every catacondensed benzenoid (`catacondensed_zzPoly_unimodal_unconditional`) and for an infinite pericondensed family (`pinnedSystem`), refutes log-concavity unboundedly (`combSystem`), and proves no general pericondensed unimodality theorem.
+
+**Counts.** The full suite comprises **179 root-buildable Lean 4 modules**: **84 base modules** (of which `formalization.yaml` registers **10 base entry modules** exporting **86 representative declarations** — the four frozen `Statements` interfaces [70 declarations] together with the block-graph identity, the unbounded log-concavity family, the Clar-cover bijection, the weighted-forest obstruction, the benzenoid primitives and the right-half lemma) extended by **95 modules** (`3,373` lines, `1,719` Lean kernel environment constants audited by `Lean.collectAxioms` with `nonstandard = 0`) in `UnconditionalCatacondensed/`, exporting `catacondensed_zzPoly_unimodal_unconditional` (not yet added to the frozen 86-declaration base catalog in `formalization.yaml`).
 
 ---
 
 ## Directory Layout
 
-| Path | Contents | Lean Modules | Registered Entry Modules / Declarations |
+| Path | Contents | Lean Modules | Registered / Headline Exports |
 |---|---|---:|---|
 | [`HexagonalSystems/`](HexagonalSystems/) | Hexagonal-lattice primitives, `IsBenzenoid`, `IsClarCover`, `zzPoly`, right-half antitonicity, Clar-cover/independent-set bijection, unbounded log-concavity failure | 4 | `HexSystem` (2), `RightHalfMonotone` (1), `CatacondensedBijection` (2), `UnboundedLogConcavityFailure` (5) |
 | [`BlockGraph/`](BlockGraph/) | Catacondensed grammar, block-graph identity $ZZ(H;X) = I(B(H);X+1)$, acenes, weighted-forest counterexample | 4 | `BlockGraphIdentity` (4), `WeightedForestCounterexample` (2) |
-| [`ShiftedUnimodality/`](ShiftedUnimodality/) | Shifted unimodality of forest and graph independence polynomials, small-order theorem, LVZ bridge, Sellitto $C_{52}$ system | 18 | `Statements` (7) |
+| [`ShiftedUnimodality/`](ShiftedUnimodality/) | Shifted unimodality of forest and graph independence polynomials, small-order theorem, archived LVZ bridge, Sellitto $C_{52}$ system | 18 | `Statements` (7) |
 | [`Catacondensed/`](Catacondensed/) | End-to-end catacondensed assembly: 42 rational boxes, activity table, coupling and tail recurrences, enclosure data, frozen statements | 27 | `Statements` (25) |
 | [`PericondensedPoset/`](PericondensedPoset/) | Finite distributive lattices, cube/antichain polynomials, $\mathbb{N}^3$ filters, explicit non-unimodal posets, pinned poset family | 15 | `Statements` (28) |
-| [`DarrochAndPinned/`](DarrochAndPinned/) | Darroch mode bound, general catacondensed theorem, pinned benzenoid family from first principles | 10 | `Statements` (10) |
-| [`Main.lean`](Main.lean) | Root import module for the suite | 6 entry files at the root | — |
-| **Total** | | **84** | **10 entry modules / 86 verified declarations** |
+| [`DarrochAndPinned/`](DarrochAndPinned/) | Darroch mode bound, two-hypothesis general catacondensed interface, pinned benzenoid family from first principles | 10 | `Statements` (10) |
+| [`Main.lean`](Main.lean) | Root import module for the full suite (base + `UnconditionalCatacondensed.Main`) | 6 entry files at the root | — |
+| [`UnconditionalCatacondensed/`](UnconditionalCatacondensed/) | Kernel-verified discharge of `BlockEnclosureCertificateHolds` (18 panels / 9,727 cells) and `LVZGeneralTheorem56`, exporting `catacondensed_zzPoly_unimodal_unconditional` | 95 | `Main` (`catacondensed_zzPoly_unimodal_unconditional`; outside frozen 86 base catalog) |
+| **Total** | | **179** | **10 base entry modules / 86 catalog declarations + unconditional closure** |
 
 ---
 
 ## Reproduction & Verification
 
-From the root of the `FormalChem` repository (with `elan` selecting `leanprover/lean4:v4.36.0` and precompiled Mathlib `v4.36.0` oleans fetched via `lake exe cache get`):
+From the root of the `FormalChem-Research` repository (with `elan` selecting `leanprover/lean4:v4.36.0` and precompiled Mathlib `v4.36.0` oleans fetched via `lake exe cache get`):
 
 ```bash
-# Build the suite entry point
+# Build the full suite entry point (base suite + unconditional catacondensed closure)
 lake build Conjectures.ZZUnimodality.Main
 
-# Build every library in the repository
-bash scripts/build_all.sh
+# Build the unconditional catacondensed entry point directly
+lake build Conjectures.ZZUnimodality.UnconditionalCatacondensed.Main
 
-# Run catalogue synchronization, static hygiene, and kernel axiom verification
-python3 -B scripts/check_repo.py
+# Verify the repository statement-lock hashes
+python3 -B scripts/check_statement_hashes.py
 ```
 
-A single registered module can be audited directly; every declaration must pass the `standard_only` profile, which rejects `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler` and any axiom outside `{propext, Classical.choice, Quot.sound}`:
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.ZZUnimodality.DarrochAndPinned.Statements \
-  ZZDarrochAndPinned.Statements.darrochModeBound_holds \
-  ZZDarrochAndPinned.Statements.general_catacondensed_zzPoly_unimodal_two_hypotheses \
-  ZZDarrochAndPinned.Statements.pinnedSystem_zzPoly \
-  ZZDarrochAndPinned.Statements.pinnedSystem_ratio_500
-```
+Every declaration in both the 84-module base suite and the 95-module `UnconditionalCatacondensed/` closure passes the `standard_only` axiom profile, which rejects `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler` and any axiom outside `{propext, Classical.choice, Quot.sound}` (`nonstandard = 0`).
 
 ---
 

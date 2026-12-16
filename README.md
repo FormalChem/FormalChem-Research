@@ -122,7 +122,7 @@ while the headline open problems remain open in the regimes documented in each d
 | [`UniversalIonization/Stage9Unconditional67/`](Conjectures/UniversalIonization/Stage9Unconditional67/) | `proved` | Fifteen modules proving $N_c(Z) \le Z + 160\,Z^{6/7}$ for every integer $Z \ge 1$ with no analytic hypothesis: the headline declaration takes only `Z : ℕ` and `1 ≤ Z`, and the axiom union over its transitive closure is exactly `propext`, `Classical.choice` and `Quot.sound`. |
 | [`CoupledCluster/Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) | `proved` | Forty-two modules settling, for every $3 \le d \le v$ over every algebraically closed field of characteristic zero, that the CCSD truncated cluster variety is a complete intersection exactly at $(3,3)$, $(3,4)$, $(3,5)$ and $(4,4)$, with two integral rank certificates for the five-electron fibre matrix. |
 | [`EnzymeCRNT/`](Conjectures/EnzymeCRNT/) | `proved` | Settles Joshi–Nguyen Conjecture 9.1 and Vassena Conjecture 3.1 in enzymatic CRNT. 85 proof modules (267,980 lines), zero custom axioms, axiom closure `{propext, Classical.choice, Quot.sound}`. |
-| [`ZZUnimodality/UnconditionalCatacondensed/`](Conjectures/ZZUnimodality/UnconditionalCatacondensed/) | `proved` | Unconditional weak unimodality of the Clar (Zhang–Zhang) covering polynomial for every catacondensed benzenoid system (`catacondensed_zzPoly_unimodal_unconditional`, zero size cap, zero hypotheses). 95 root-buildable Lean 4.36.0 modules (1,719 declarations, standard axioms only), discharging both previously open frozen hypotheses (`BlockEnclosureCertificateHolds` across all 18 panels / 9,727 cells and `LVZGeneralTheorem56`). Unimodality for general pericondensed benzenoids remains open. |
+| [`ZZUnimodality/UnconditionalCatacondensed/`](Conjectures/ZZUnimodality/UnconditionalCatacondensed/) | `proved` | Unconditional weak unimodality of the Clar (Zhang–Zhang) covering polynomial for every catacondensed benzenoid system (`catacondensed_zzPoly_unimodal_unconditional`, zero size cap, zero hypotheses). 95 root-buildable Lean 4.36.0 modules (1,719 kernel constants, standard axioms only), discharging both previously open frozen hypotheses (`BlockEnclosureCertificateHolds` across all 18 panels / 9,727 cells and `LVZGeneralTheorem56`). Unimodality for general pericondensed benzenoids remains open. |
 
 ---
 
@@ -136,7 +136,7 @@ Minimal-import classical statements an external reader can re-prove without `che
 ## `papers/` — arXiv-ready manuscripts (18)
 
 [`papers/`](papers/) holds a compiled manuscript for each frontier conjecture development above:
-**18 PDFs, 578 pages in total**, each with its LaTeX sources (`main.tex`, bibliography, figure
+**18 PDFs, 582 pages in total**, each with its LaTeX sources (`main.tex`, bibliography, figure
 sources or plot data) in the same directory. Every package builds on its own with `tectonic` and
 carries no TeX build intermediates. This is the typeset output, not the Lean layer — the
 formalization suites live in `Papers/` and `Conjectures/`.
