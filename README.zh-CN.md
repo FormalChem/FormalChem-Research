@@ -115,6 +115,7 @@
 | [`UniversalIonization/Stage9Unconditional67/`](Conjectures/UniversalIonization/Stage9Unconditional67/) | `proved` | 15 个模块证明：对每个整数 $Z \ge 1$，$N_c(Z) \le Z + 160\,Z^{6/7}$，不依赖任何解析假设——主声明只取 `Z : ℕ` 与 `1 ≤ Z`，其传递闭包的公理并集恰为 `propext`、`Classical.choice`、`Quot.sound`。 |
 | [`CoupledCluster/Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) | `proved` | 42 个模块：对任意特征零代数闭域上的所有 $3 \le d \le v$，判定 CCSD 截断簇恰在 $(3,3)$、$(3,4)$、$(3,5)$、$(4,4)$ 处为完全交，并给出五电子纤维矩阵的两个整系数秩证书。 |
 | [`EnzymeCRNT/`](Conjectures/EnzymeCRNT/) | `proved` | 解决酶催化 CRNT 中 Joshi–Nguyen 猜想 9.1 与 Vassena 猜想 3.1。85 个证明模块（267,980 行），零自定义公理，公理闭包为 `{propext, Classical.choice, Quot.sound}`。 |
+| [`ZZUnimodality/UnconditionalCatacondensed/`](Conjectures/ZZUnimodality/UnconditionalCatacondensed/) | `proved` | 全部顺接（catacondensed）苯系物 Clar（Zhang–Zhang）覆盖多项式弱单峰性的零假设无条件定理（`catacondensed_zzPoly_unimodal_unconditional`，无顶点数上限）。95 个可根构建 Lean 4.36.0 模块（1,719 条声明，仅标准公理），在内核中完整证毕两条既有冻结假设（全部 18 面板 / 9,727 单元格 `BlockEnclosureCertificateHolds` 与 `LVZGeneralTheorem56`）。一般近环稠合（pericondensed）苯系物单峰性仍开放。 |
 
 ---
 

@@ -1,0 +1,10 @@
+import Conjectures.ZZUnimodality.UnconditionalCatacondensed.Conversion
+
+namespace ZZCatacondensedUnimod.Decode
+
+set_option maxRecDepth 2000000
+set_option maxHeartbeats 300000000
+
+theorem end_eq : split remainder ['}',']'] = [interior,[]] := by by_conversion
+
+end ZZCatacondensedUnimod.Decode
