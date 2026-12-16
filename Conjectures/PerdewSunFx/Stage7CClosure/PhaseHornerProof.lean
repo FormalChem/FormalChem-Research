@@ -116,7 +116,7 @@ theorem correct {x : Box} {f : ℕ → Box} {v : ℕ → ℝ} {r : ℝ} {n : ℕ
       (fun j _ hj => hf j (by simpa using hj))
       (fun _ _ hj => of_decide_eq_true (each_lt hv.2 (by simpa using hj)))
     rw [run]
-    simp only [h.1,h.2]
+    simp only [fixed_eq,h.1,h.2]
   · rfl
 
 end Stage7C.Phase.Horner

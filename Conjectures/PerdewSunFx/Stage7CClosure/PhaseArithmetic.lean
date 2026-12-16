@@ -1,4 +1,4 @@
-import Stage7CClosure.PhaseExp
+import Stage7CClosure.PhaseRadix
 import Stage7CClosure.SignedFactors
 
 namespace Stage7C.Phase
@@ -42,7 +42,7 @@ def expBall (r : Box) : Box :=
   let a := r.lo.toNat
   let b := r.hi.toNat
   if a ≥ 256*unit then ⟨0,1⟩ else
-    let z := centre a
+    let z := Radix.estimate a
     let hi := z+2^30
     ⟨↑(z-(2^30+hi*(b-a)/unit+1) : Nat),hi⟩
 

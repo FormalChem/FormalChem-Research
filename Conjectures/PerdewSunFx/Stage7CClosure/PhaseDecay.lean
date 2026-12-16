@@ -107,8 +107,8 @@ theorem descend_le (x : ℕ) (n z : ℕ) (hz : z ≤ unit) : descend x z n ≤ u
   | zero => exact hz
   | succ n ih => exact ih _ (Nat.sub_le _ _)
 
-theorem centre_error {a : ℕ} (ha : a < 256*unit) :
-    |realUnit (centre a) - Real.exp (-realUnit a)| ≤ realUnit (2^30) := by
+theorem centre_tight {a : ℕ} (ha : a < 256*unit) :
+    |realUnit (centre a) - Real.exp (-realUnit a)| ≤ realUnit (17*2^24) := by
   let y := realUnit a / 2^24
   have h0 : 0 ≤ y := div_nonneg (realUnit_nn _) (by positivity)
   have hy : y ≤ 1/2^16 := by
@@ -131,6 +131,123 @@ theorem centre_error {a : ℕ} (ha : a < 256*unit) :
   norm_num [unit] at hd' ⊢
   linarith only [hd']
 
+theorem centre_error {a : ℕ} (ha : a < 256*unit) :
+    |realUnit (centre a) - Real.exp (-realUnit a)| ≤ realUnit (2^30) := by
+  exact (centre_tight ha).trans (div_le_div_of_nonneg_right (Nat.cast_le.mpr (by decide)) upos.le)
+
+namespace Radix
+
+def Approx (a z e : ℕ) := z ≤ unit ∧ |realUnit z - Real.exp (-realUnit a)| ≤ realUnit e
+
+theorem step_eq (x y : ℕ) : step x y = x*y/unit := Nat.shiftRight_eq_div_pow _ _
+
+theorem combine {a b x y p q : ℕ} (hx : Approx a x p) (hy : Approx b y q) :
+    Approx (a+b) (step x y) (p+q+1) := by
+  rw [step_eq]
+  refine ⟨Nat.div_le_of_le_mul (Nat.mul_le_mul hx.1 hy.1),?_⟩
+  have h := rounding (x*y) unit (by decide)
+  have e : ((↑(x*y:ℕ):ℝ)/unit/unit) = realUnit x * realUnit y := by
+    rw [realUnit,realUnit,Nat.cast_mul,div_mul_div_comm,div_div]
+  rw [e] at h
+  have ha (m n : ℕ) : realUnit (m+n) = realUnit m + realUnit n := by
+    simp [realUnit,add_div]
+  rw [ha,neg_add,Real.exp_add,ha,ha]
+  have h₁ : |realUnit x * realUnit y - Real.exp (-realUnit a)*realUnit y| ≤ realUnit p := by
+    rw [← sub_mul,abs_mul,abs_of_nonneg (realUnit_nn y)]
+    exact (mul_le_of_le_one_right (abs_nonneg _) (realUnit_le hy.1)).trans hx.2
+  have h₂ : |Real.exp (-realUnit a)*realUnit y - Real.exp (-realUnit a)*Real.exp (-realUnit b)| ≤
+      realUnit q := by
+    rw [← mul_sub,abs_mul,abs_of_pos (Real.exp_pos _)]
+    exact (mul_le_of_le_one_left (abs_nonneg _) (Real.exp_le_one_iff.mpr
+      (neg_nonpos.mpr (realUnit_nn a)))).trans hy.2
+  refine (abs_sub_le _ _ _).trans ((add_le_add h
+    ((abs_sub_le _ _ _).trans (add_le_add h₁ h₂))).trans_eq ?_)
+  rw [add_comm]; simp only [realUnit,Nat.cast_one]
+
+theorem scaled_error {k n : ℕ} (hu : realUnit k ≤ 1)
+    (ht : |Real.exp (-realUnit k) - realDesc (realUnit k) 1 n| ≤ 1/(unit:ℝ)) :
+    Approx k (descend (k*2^24) unit n) (n+1) := by
+  have eq : realUnit (k*2^24) / 2^24 = realUnit k := by
+    simp only [realUnit,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
+    ring
+  refine ⟨descend_le _ _ _ le_rfl,?_⟩
+  have hd := descend_error (eq.le.trans hu) n unit le_rfl 1
+  rw [eq,ru,sub_self,abs_zero,zero_add] at hd
+  refine (abs_sub_le _ _ _).trans ((add_le_add hd ((abs_sub_comm _ _).le.trans ht)).trans_eq ?_)
+  simp only [realUnit,Nat.cast_add,Nat.cast_one,add_div]
+
+theorem fine_error {k : ℕ} (hk : k < 2^240) : Approx k (fine k) 16 := by
+  have h0 := realUnit_nn k
+  have hh : realUnit k ≤ 1/2^16 := by
+    rw [realUnit,div_le_div_iff₀ upos (by positivity)]
+    norm_num [unit]
+    have : (k:ℝ) ≤ 2^240 := by exact_mod_cast hk.le
+    linarith only [this]
+  have hu : realUnit k ≤ 1 := by linarith only [hh]
+  have he := Real.exp_bound (x := -realUnit k) (by rwa [abs_neg,abs_of_nonneg h0]) (by decide : 0 < 16)
+  rw [abs_neg,abs_of_nonneg h0,← taylor_eq] at he
+  refine scaled_error (n := 15) hu (he.trans ?_)
+  refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h0 hh 16) (by positivity)).trans ?_
+  norm_num [unit,Nat.factorial]
+
+theorem short_eq (x : ℝ) :
+    realDesc x 1 9 = ∑ i ∈ Finset.range 10, (-x)^i / (i.factorial:ℝ) := by
+  norm_num [realDesc,Finset.sum_range_succ,Nat.factorial]
+  ring
+
+theorem small_error {k : ℕ} (hk : k < 2^232) : Approx k (small k) 10 := by
+  have h0 := realUnit_nn k
+  have hh : realUnit k ≤ 1/2^24 := by
+    rw [realUnit,div_le_div_iff₀ upos (by positivity)]
+    norm_num [unit]
+    have : (k:ℝ) ≤ 2^232 := by exact_mod_cast hk.le
+    linarith only [this]
+  have hu : realUnit k ≤ 1 := by linarith only [hh]
+  have he := Real.exp_bound (x := -realUnit k) (by rwa [abs_neg,abs_of_nonneg h0]) (by decide : 0 < 10)
+  rw [abs_neg,abs_of_nonneg h0,← short_eq] at he
+  have hs : small k = descend (k*2^24) unit 9 := by rfl
+  rw [hs]
+  refine scaled_error (n := 9) hu (he.trans ?_)
+  refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h0 hh 10) (by positivity)).trans ?_
+  norm_num [unit,Nat.factorial]
+
+theorem byte_lt (a s : ℕ) : limb8 a s < 256 := Nat.mod_lt _ (by decide)
+theorem byte_eq (a s : ℕ) : limb8 a s = (a / 2^s) % 256 := by
+  rw [limb8]
+  exact congrArg (fun x => x%256) (Nat.shiftRight_eq_div_pow _ _)
+
+theorem coarse {t s k : ℕ} (h : valid t s = true) (hs : s ≤ unit) (hk : k < 256) :
+    Approx (k*s) (get t k) (17*2^24) := by
+  have h₁ := beq_iff_eq.mp (each_lt h hk)
+  rw [h₁]
+  have le (z n : ℕ) (hz : z ≤ unit) : squares z n ≤ unit := by
+    induction n generalizing z with
+    | zero => exact hz
+    | succ n ih =>
+      rw [squares]
+      exact ih _ ((step_eq z z).le.trans (Nat.div_le_of_le_mul (Nat.mul_le_mul hz hz)))
+  exact ⟨le _ _ (descend_le _ _ _ le_rfl),centre_tight ((Nat.mul_le_mul_left _ hs).trans_lt
+    (Nat.mul_lt_mul_of_pos_right hk (by decide : 0 < unit)))⟩
+
+theorem estimate_error {a : ℕ} (ha : a < 256*unit) :
+    |realUnit (estimate a) - Real.exp (-realUnit a)| ≤ realUnit (2^30) := by
+  have h₀ := coarse table0 (by decide) (byte_lt a 256)
+  have h₁ := coarse table1 (by decide) (byte_lt a 248)
+  have h₂ := coarse table2 (by decide) (byte_lt a 240)
+  have h₃ : Approx (limb8 a 232 * 2^232) (get data3 (limb8 a 232)) 16 := by
+    rw [beq_iff_eq.mp (each_lt table3 (byte_lt a 232))]
+    exact fine_error (by have := byte_lt a 232; omega)
+  have h₄ := small_error (Nat.mod_lt a (by decide : 0 < 2^232))
+  have h := (combine (combine h₀ h₁) (combine (combine h₂ h₃) h₄)).2
+  have e : limb8 a 256 * 2^256 + limb8 a 248 * 2^248 +
+      (limb8 a 240 * 2^240 + limb8 a 232 * 2^232 + a % 2^232) = a := by
+    simp only [byte_eq]
+    norm_num [unit] at ha ⊢
+    omega
+  rw [e] at h
+  exact h.trans (div_le_div_of_nonneg_right (Nat.cast_le.mpr (by decide)) upos.le)
+end Radix
+
 theorem exp_tail {x : ℝ} (hx : 256 ≤ x) : Real.exp (-x) ≤ realUnit 1 := by
   have ht : Real.exp (-1) ≤ (1/2:ℝ) := by
     rw [Real.exp_neg,inv_le_iff_one_le_mul₀ (Real.exp_pos 1)]
@@ -140,22 +257,20 @@ theorem exp_tail {x : ℝ} (hx : 256 ≤ x) : Real.exp (-x) ≤ realUnit 1 := by
   norm_num [realUnit,unit] at he ⊢
   exact (Real.exp_le_exp.mpr (neg_le_neg hx)).trans he
 
-theorem exp_interval {a b : ℕ} {x : ℝ} (ha : realUnit a ≤ x) (hb : x ≤ realUnit b)
-    (hc : a < 256 * unit) :
-    let z := centre a
+theorem exp_interval_of {a b z : ℕ} {x : ℝ} (ha : realUnit a ≤ x) (hb : x ≤ realUnit b)
+    (hc : |realUnit z - Real.exp (-realUnit a)| ≤ realUnit (2^30)) :
     let hi := z+2^30
     realUnit (z-(2^30+hi*(b-a)/unit+1)) ≤ Real.exp (-x) ∧ Real.exp (-x) ≤ realUnit hi := by
-  intro z hi
+  intro hi
   have hab : a ≤ b := by
     have h := ha.trans hb
     rw [realUnit,realUnit,div_le_div_iff_of_pos_right upos] at h
     exact_mod_cast h
   have eu (m n : ℕ) : realUnit (m+n) = realUnit m + realUnit n := by
     simp [realUnit,add_div]
-  have hle := abs_le.mp (centre_error hc)
+  have hle := abs_le.mp hc
   have hhi : Real.exp (-realUnit a) ≤ realUnit hi := by
     rw [eu]
-    unfold z
     linarith only [hle.1]
   refine ⟨?_,(Real.exp_le_exp.mpr (neg_le_neg ha)).trans hhi⟩
   have hδ : x-realUnit a ≤ realUnit (b-a) := by
@@ -172,10 +287,16 @@ theorem exp_interval {a b : ℕ} {x : ℝ} (ha : realUnit a ≤ x) (hb : x ≤ r
   rw [← Real.exp_add,show -realUnit a + (realUnit a-x) = -x by ring] at ht
   by_cases g : 2^30+hi*(b-a)/unit+1 ≤ z
   · rw [realUnit,Nat.cast_sub g,sub_div,← realUnit,← realUnit,Nat.add_assoc,eu]
-    unfold z
     linear_combination hle.2 + hv + ht
   · rw [Nat.sub_eq_zero_of_le (not_le.mp g).le,realUnit,Nat.cast_zero,zero_div]
     exact (Real.exp_pos _).le
+
+theorem exp_interval {a b : ℕ} {x : ℝ} (ha : realUnit a ≤ x) (hb : x ≤ realUnit b)
+    (hc : a < 256 * unit) :
+    let z := centre a
+    let hi := z+2^30
+    realUnit (z-(2^30+hi*(b-a)/unit+1)) ≤ Real.exp (-x) ∧ Real.exp (-x) ≤ realUnit hi := by
+  exact exp_interval_of ha hb (centre_error hc)
 
 theorem exp_has {a : Box} {x : ℝ} (h : Has a x) (hx : 0 ≤ x) :
     Has (expBall a) (Real.exp (-x)) := by
@@ -189,7 +310,7 @@ theorem exp_has {a : Box} {x : ℝ} (h : Has a x) (hx : 0 ≤ x) :
     exact ⟨by simpa [val] using (Real.exp_pos (-x)).le,
       by simpa [realUnit_val] using exp_tail hp⟩
   · rename_i hh
-    have g := exp_interval hl hu (not_le.mp hh)
+    have g := exp_interval_of hl hu (Radix.estimate_error (not_le.mp hh))
     simp only [realUnit_val] at g
     exact g
 

@@ -177,17 +177,37 @@ def radial(t):
     return t, tt, d, rates, coeff, near
 
 
+def taylor(x, bits, degree, shift=0):
+    q = z = 1 << bits
+    for k in range(degree, 0, -1):
+        z = q - ((z*x >> shift)//k >> bits)
+    return z
+
+
+@cache
+def exp_table(bits):
+    tables = []
+    for j in range(4):
+        values = []
+        for k in range(256):
+            x = k << (bits-8*j)
+            shift = 24 if j < 3 else 0
+            z = taylor(x, bits, 15, shift)
+            for _ in range(shift):
+                z = z*z >> bits
+            values.append(z)
+        tables.append(values)
+    return tables
+
+
 def exp_ball(a, b):
-    # Taylor degree 15 after reduction by 2^24. Each division adds
-    # less than one unit. The last 24 downward squares use a common
-    # absolute allowance, and the interval width is propagated relatively.
     if a >= 256*Q:
         return 0, 1
-    z = Q
-    for k in range(15, 0, -1):
-        z = Q - ((z*a >> 24)//k >> B)
-    for _ in range(24):
-        z = z*z >> B
+    t0, t1, t2, t3 = exp_table(B)
+    left = t0[a >> B] * t1[(a >> (B-8)) & 255] >> B
+    right = t2[(a >> (B-16)) & 255] * t3[(a >> (B-24)) & 255] >> B
+    r = a % (1 << (B-24))
+    z = left * (right * taylor(r, B, 9) >> B) >> B
     hi = z + (1 << 30)
     return max(0, z - (1 << 30) - ((hi*(b-a)) >> B) - 1), hi
 
