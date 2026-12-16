@@ -168,6 +168,19 @@ run_cmd do
                 names += ["extended_unpolarized", "remaining_sign"]
             for name in names:
                 print(f"#print axioms Stage7C.{name}_{suffix}", file=out)
+        if "Stage7CClosure.UnconditionalTraceClass" in modules:
+            for name in (
+                "C_pos",
+                "countable_extended_exchange_unconditional",
+                "countable_extended_unpolarized_unconditional",
+                "countable_exchange_unconditional",
+                "countable_unpolarized_unconditional",
+                "traceClass_exchange_unconditional",
+                "traceClass_unpolarized_unconditional",
+                "compact_operator_exchange_unconditional",
+                "traceClass_operator_exchange_unconditional",
+            ):
+                print(f"#print axioms Stage7C.{name}", file=out)
     subprocess.run(["lean", *FLAGS, path], env=env, cwd=ROOT, check=True)
 
 

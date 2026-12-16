@@ -16,7 +16,8 @@ open Filter MeasureTheory Topology
 open scoped ComplexConjugate ENNReal InnerProductSpace
 noncomputable section
 
-namespace PerdewSunSchurPSD
+namespace Stage7C
+open PerdewSunSchurPSD
 
 structure CountableRankRDM where
   occ : ℕ → ℝ
@@ -243,11 +244,6 @@ theorem countableExtendedExchangeMagnitude_le_liminf (h : ∀ᵐ x, countableDen
   filter_upwards [tendsto_energy γ h] with z hz
   exact (ENNReal.tendsto_ofReal hz).liminf_eq.ge
 
-end PerdewSunSchurPSD
-
-namespace Stage7C
-open PerdewSunSchurPSD
-
 variable {c : ℝ} (hc : 0 < c)
   (hfin : ∀ {N : ℕ} (δ : FiniteRankRDM N),
     extendedExchangeMagnitude δ ≤ ENNReal.ofReal c * extendedDensityMoment δ)
@@ -345,10 +341,6 @@ theorem traceClass_unpolarized_of_finiteRank :
     2 * countableExchangeMagnitude δ.toCountableRankRDM ≤ c / 2 ^ (1 / 3 : ℝ) *
       ∫ x, (2 * countableDensityReal δ.toCountableRankRDM x) ^ (4 / 3 : ℝ) :=
   countable_unpolarized_of_finiteRank hc hfin _ δ.density_lt_top_ae hδ
-
-end Stage7C
-
-namespace PerdewSunSchurPSD
 
 abbrev OrbitalL2 := Lp ℂ 2 (volume : Measure Space)
 
@@ -488,28 +480,28 @@ private theorem exists_extension :
   exact (FiniteRankRDM.mk.injEq ..).mpr ⟨ho, hp⟩
 
 /-- Keep the given representatives exactly, extending the family by unoccupied orbitals. -/
-def FiniteRankRDM.toCountableRankRDM : CountableRankRDM :=
+def _root_.PerdewSunSchurPSD.FiniteRankRDM.toCountableRankRDM : CountableRankRDM :=
   (exists_extension δ).choose
 
-theorem FiniteRankRDM.truncate_toCountableRankRDM :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.truncate_toCountableRankRDM :
     truncate δ.toCountableRankRDM N = δ :=
   (exists_extension δ).choose_spec.1
 
-theorem FiniteRankRDM.toCountableRankRDM_injective :
-    Function.Injective (FiniteRankRDM.toCountableRankRDM (N := N)) :=
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.toCountableRankRDM_injective :
+    Function.Injective (_root_.PerdewSunSchurPSD.FiniteRankRDM.toCountableRankRDM (N := N)) :=
   Function.LeftInverse.injective (g := fun Γ => truncate Γ N)
-    FiniteRankRDM.truncate_toCountableRankRDM
+    _root_.PerdewSunSchurPSD.FiniteRankRDM.truncate_toCountableRankRDM
 
-theorem FiniteRankRDM.toCountableRankRDM_occ_eq_zero (n : ℕ) (hn : N ≤ n) :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.toCountableRankRDM_occ_eq_zero (n : ℕ) (hn : N ≤ n) :
     δ.toCountableRankRDM.occ n = 0 :=
   (exists_extension δ).choose_spec.2 n hn
 
-theorem FiniteRankRDM.summable_occ_toCountableRankRDM :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.summable_occ_toCountableRankRDM :
     Summable δ.toCountableRankRDM.occ :=
   summable_of_ne_finset_zero (s := Finset.range N) fun n hn =>
     δ.toCountableRankRDM_occ_eq_zero n (not_lt.mp (mt Finset.mem_range.mpr hn))
 
-theorem FiniteRankRDM.countableDensity_eq (x : Space) :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.countableDensity_eq (x : Space) :
     countableDensity δ.toCountableRankRDM x = ENNReal.ofReal (density δ x) := by
   have ht := density_sum δ.toCountableRankRDM N x
   rw [δ.truncate_toCountableRankRDM] at ht
@@ -518,11 +510,11 @@ theorem FiniteRankRDM.countableDensity_eq (x : Space) :
   intro n hn
   simp [δ.toCountableRankRDM_occ_eq_zero n (not_lt.mp (mt Finset.mem_range.mpr hn))]
 
-theorem FiniteRankRDM.countableDensityReal_eq (x : Space) :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.countableDensityReal_eq (x : Space) :
     countableDensityReal δ.toCountableRankRDM x = density δ x := by
   rw [countableDensityReal, δ.countableDensity_eq, ENNReal.toReal_ofReal (density_nonneg _ _)]
 
-theorem FiniteRankRDM.countableGamma_eq (x y : Space) :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.countableGamma_eq (x y : Space) :
     countableGamma δ.toCountableRankRDM x y = gamma δ x y := by
   unfold countableGamma
   rw [tsum_eq_sum (s := Finset.range N), ← Fin.sum_univ_eq_sum_range]
@@ -531,20 +523,20 @@ theorem FiniteRankRDM.countableGamma_eq (x y : Space) :
   · intro n hn
     simp [δ.toCountableRankRDM_occ_eq_zero n (not_lt.mp (mt Finset.mem_range.mpr hn))]
 
-theorem FiniteRankRDM.countableExchangeHole_eq (x y : Space) :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.countableExchangeHole_eq (x y : Space) :
     countableExchangeHole δ.toCountableRankRDM x y = ENNReal.ofReal (exchangeHole δ x y) := by
   rw [countableExchangeHole, δ.countableGamma_eq, exchangeHole]
 
-theorem FiniteRankRDM.countableExtendedDensityMoment_eq :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.countableExtendedDensityMoment_eq :
     countableExtendedDensityMoment δ.toCountableRankRDM = extendedDensityMoment δ := by
   simp only [countableExtendedDensityMoment, extendedDensityMoment, δ.countableDensity_eq,
     ENNReal.ofReal_rpow_of_nonneg (density_nonneg _ _) (by norm_num : (0 : ℝ) ≤ 4 / 3)]
 
-theorem FiniteRankRDM.countableExtendedExchangeMagnitude_eq :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.countableExtendedExchangeMagnitude_eq :
     countableExtendedExchangeMagnitude δ.toCountableRankRDM = extendedExchangeMagnitude δ := by
   simp only [energy_lintegral, energy, δ.countableGamma_eq, extendedExchangeMagnitude, exchangeHole]
 
-theorem FiniteRankRDM.countableExchangeMagnitude_eq :
+theorem _root_.PerdewSunSchurPSD.FiniteRankRDM.countableExchangeMagnitude_eq :
     countableExchangeMagnitude δ.toCountableRankRDM = exchangeMagnitude δ := by
   simp only [countableExchangeMagnitude, δ.countableGamma_eq, exchangeMagnitude, exchangeHole]
 
@@ -689,4 +681,4 @@ theorem exists_traceClassRDM_infinite_support :
   have hz := d.toCountableRankRDM_occ_eq_zero k le_rfl
   exact (hp k).ne' ((congrArg (fun g : CountableRankRDM => g.occ k) heq).trans hz)
 
-end PerdewSunSchurPSD
+end Stage7C
