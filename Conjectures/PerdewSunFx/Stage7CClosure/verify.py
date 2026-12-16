@@ -31,7 +31,8 @@ def environment(tmp, packages):
         raise SystemExit("missing prebuilt mathlib in --packages")
     return dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [tmp, *dirs])),
                 PATH=str(Path.home() / ".elan/bin") + os.pathsep + os.environ["PATH"],
-                LEAN_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
+                LEAN_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
+                PYTHONDONTWRITEBYTECODE="1")
 
 
 def build(tmp, env, files, workers):
@@ -148,6 +149,10 @@ run_cmd do
         with path.open("a") as out:
             print(f"#print axioms {name}", file=out)
     with path.open("a") as out:
+        if "Stage7CClosure.Sign80" in modules:
+            for name in ("direct_nonpos", "Packed.signed_panel", "Lobatto.tile_nonpos",
+                         "Lobatto.complete"):
+                print(f"#print axioms Stage7C.Sign80.{name}", file=out)
         for module in modules:
             match = re.fullmatch(r"Stage7CClosure\.Reduced7C(\d+)", module)
             if match and int(match[1]) >= 8:
@@ -156,7 +161,10 @@ run_cmd do
                 suffix = "unconditional"
             else:
                 continue
-            for name in ("bridge", "exchange", "unpolarized"):
+            names = ["bridge", "exchange", "unpolarized"]
+            if suffix == "unconditional" or int(match[1]) >= 11:
+                names += ["reduced_slice", "extended_exchange"]
+            for name in names:
                 print(f"#print axioms Stage7C.{name}_{suffix}", file=out)
     subprocess.run(["lean", *FLAGS, path], env=env, cwd=ROOT, check=True)
 
@@ -174,8 +182,8 @@ def scan(files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packages", type=Path, nargs="?", default=ROOT / ".lake/packages")
-    parser.add_argument("-j", "--workers", type=int, choices=range(1, 25), default=12)
-    parser.add_argument("--staged-workers", type=int, choices=range(1, 25),
+    parser.add_argument("-j", "--workers", type=int, choices=range(1, 33), default=12)
+    parser.add_argument("--staged-workers", type=int, choices=range(1, 33),
                         help="limit concurrency during the preliminary staged build")
     parser.add_argument("--staged", action="store_true",
                         help="build the 7C-7 prerequisites first, then read one line before discovering the extension")
@@ -209,7 +217,7 @@ def main():
         shard = max(rss for n, rss in peaks.items() if re.fullmatch(
             r"Stage7CClosure\.(?:Cover|TailSlabs|InteriorBatch|RefinedBatch|SignedBatch|SignedColumns|"
             r"FactoredBatch|FactoredTable|FactoredRadial|FullTable|FullRadial|FullBatch|FullGram|"
-            r"GeneralTable|GeneralWindows|GeneralRadial|GeneralBatch|"
+            r"GeneralTable|GeneralWindows|GeneralRadial|GeneralBatch|Sign80Nodes|Sign80Checks|"
             r"Adaptive(?:Table|Radial|Batch|Windows|Basis|Columns|Fine|Range))[0-9]+", n))
         print(f"shard_peak_KiB={shard} stage7c_peak_KiB={max(peaks.values())}", flush=True)
         audit(tmp, env, sorted(base | new))
