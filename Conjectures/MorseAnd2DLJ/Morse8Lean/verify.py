@@ -1,0 +1,168 @@
+"""Clean Lean 4.36.0 verification. Supply LAKE_PACKAGES and optionally --archives DIR.
+
+With no archive directory only the generic proof modules are built. The
+archive run reports physical floor proofs separately from conditional
+branch replays. Metrics use Linux wait4 for each single-threaded Lean child.
+"""
+import argparse
+from collections import defaultdict
+import concurrent.futures as cf
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import time
+
+from generate_shards import generate
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+LEAN = Path.home() / ".elan/bin/lean"
+FLAGS = ["-j1", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
+IMPORTS = re.compile(r"^import\s+([\w.]+)", re.M)
+BAD = re.compile(r"\b(sorry|admit|axiom|native_decide|ofReduceBool|unsafe|implemented_by|extern|"
+                 r"partial|sorryAx|trustCompiler)\b")
+BASE = ["GeneralSoundnessKernel", "GeneralRigidityUniqueness", "MorseSeparationAndTransition"]
+
+
+def audit(files, tmp):
+    modules = sorted(files)
+    commands = "".join(f"import {m}\n" for m in modules)
+    exports = []
+    for name in modules:
+        path = files[name][1]
+        src = path.read_text()
+        if BAD.search(src):
+            raise ValueError(f"forbidden source construct in {path}")
+        if path.parent in (HERE, tmp):
+            exports.extend(re.findall(r"^theorem\s+([\w.]+)", src, re.M))
+    print(f"scan Lean={len(files)} exports={len(exports)} forbidden=0", flush=True)
+    commands += """
+import Lean
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 32768
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mods := ("__MODULES__".splitOn " ").map String.toName
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut seen := NameSet.empty
+  let mut found := NameSet.empty
+  let mut count := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if mods.contains mod then
+      found := found.insert mod
+      if data.constNames.isEmpty then throwError "empty module {mod}"
+      for name in data.constNames do
+        let some ci := env.find? name | throwError "missing declaration {name}"
+        if ci.isUnsafe then throwError "unsafe declaration {name}"
+        if let .axiomInfo _ := ci then throwError "local axiom {name}"
+        count := count + 1
+        for dep in ← collectAxioms name do
+          unless allowed.contains dep do throwError "nonstandard dependency {dep} in {name}"
+          seen := seen.insert dep
+  for m in mods do
+    unless found.contains m do throwError "missing module {m}"
+  IO.println s!"Lean.collectAxioms modules={mods.length} declarations={count} axioms={seen.toArray.qsort Name.lt} nonstandard=0"
+"""
+    commands = commands.replace("__MODULES__", " ".join(modules))
+    commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
+    path = tmp / "Audit.lean"
+    path.write_text(commands)
+    return path
+
+
+def build(tmp, env, jobs, shards):
+    paths = [HERE.parent / f"{n}.lean" for n in BASE] + sorted(HERE.glob("*.lean"))
+    files = {".".join(p.relative_to(ROOT).with_suffix("").parts): (ROOT, p) for p in paths}
+    meta = {r["module"]: r for r in shards}
+    files.update({n: (tmp, tmp / f"{n}.lean") for n in meta})
+    files["Audit"] = (tmp, audit(files, tmp))
+    dependencies = {n: set(IMPORTS.findall(p.read_text())) & files.keys()
+                    for n, (_, p) in files.items()}
+    stats = defaultdict(list)
+
+    def compile_one(name):
+        root, src = files[name]
+        obj = tmp / (name.replace(".", "/") + ".olean")
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        cmd = list(map(str, [LEAN, *FLAGS, "-R", root, "-o", obj, src]))
+        log = obj.with_suffix(".log")
+        begin = time.monotonic()
+        with log.open("wb") as out:
+            pid = os.posix_spawn(str(LEAN), cmd, env, file_actions=[
+                (os.POSIX_SPAWN_DUP2, out.fileno(), 1),
+                (os.POSIX_SPAWN_DUP2, out.fileno(), 2)])
+            _, status, usage = os.wait4(pid, 0)
+        wall = time.monotonic() - begin
+        cpu = usage.ru_utime + usage.ru_stime
+        peak = usage.ru_maxrss
+        msg = log.read_text()
+        rec = meta.get(name, {})
+        n = rec.get("records", 0)
+        rate = f" cpu_s_per_1000={cpu*1000/n:.6f}" if n else ""
+        print(f"{name} records={n} wall_s={wall:.3f} cpu_s={cpu:.6f}{rate} peak_KiB={peak} "
+              f"exit={os.waitstatus_to_exitcode(status)}", flush=True)
+        if msg:
+            print(msg, end="", flush=True)
+        if status or not obj.is_file() or re.search(r"\b(?:warning|error)(?:\([^)]*\))?:", msg):
+            raise RuntimeError(f"Lean failed: {name}")
+        if name == "Audit" and "nonstandard=0" not in msg:
+            raise RuntimeError("missing dependency audit")
+        return rec.get("scope", "core"), (n, cpu, peak)
+
+    pending, done, running = set(files), set(), {}
+    with cf.ThreadPoolExecutor(max_workers=jobs) as pool:
+        while pending or running:
+            ready = sorted((m for m in pending if dependencies[m] <= done),
+                           key=lambda m: (m not in ("Tables",) and not m.startswith("Conjectures."),
+                                          -meta.get(m, {}).get("records", 0), m))
+            for m in ready[:jobs-len(running)]:
+                pending.remove(m)
+                running[pool.submit(compile_one, m)] = m
+            if not running:
+                raise RuntimeError(f"cyclic dependencies: {pending}")
+            for future in cf.wait(running, return_when=cf.FIRST_COMPLETED).done:
+                scope, row = future.result()
+                stats[scope].append(row)
+                done.add(running.pop(future))
+    for scope, rows in sorted(stats.items()):
+        total = sum(n for n, _, _ in rows)
+        seconds = sum(cpu for _, cpu, _ in rows)
+        peak = max(rss for _, _, rss in rows)
+        rate = f" cpu_s_per_1000={seconds*1000/total:.6f}" if total else ""
+        print(f"{scope} modules={len(rows)} records={total} cpu_s={seconds:.6f}{rate} peak_KiB={peak}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packages", type=Path, nargs="?", default=ROOT / ".lake/packages")
+    parser.add_argument("--archives", type=Path)
+    parser.add_argument("-j", type=int, choices=range(1, 9), default=1)
+    args = parser.parse_args()
+    os.environ.update(LEAN_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
+                      PYTHONDONTWRITEBYTECODE="1", ELAN_TOOLCHAIN="leanprover/lean4:v4.36.0")
+    packages = args.packages.resolve(strict=True)
+    libs = sorted(packages.glob("*/.lake/build/lib/lean"))
+    if not (packages / "mathlib/.lake/build/lib/lean/Mathlib.olean").is_file():
+        raise SystemExit("prebuilt mathlib required")
+    start = time.monotonic()
+    with tempfile.TemporaryDirectory(prefix="morse8-") as dest:
+        tmp = Path(dest)
+        env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [tmp, *libs])))
+        version = subprocess.check_output([LEAN, "--version"], env=env, text=True).strip()
+        if "version 4.36.0," not in version:
+            raise RuntimeError(version)
+        print(version, flush=True)
+        shards = []
+        if args.archives:
+            report = generate(args.archives, tmp, args.j)
+            shards = report["shards"]
+            print(f"generation_wall_s={time.monotonic()-start:.3f}", flush=True)
+        build(tmp, env, args.j, shards)
+    print(f"wall_s={time.monotonic()-start:.3f} workers={args.j} errors=0 warnings=0 nonstandard=0")
+
+
+if __name__ == "__main__":
+    main()
