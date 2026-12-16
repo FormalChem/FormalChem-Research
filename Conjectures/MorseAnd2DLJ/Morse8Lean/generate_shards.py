@@ -1,9 +1,10 @@
 """Read a frozen M8 archive directory. Emit Lean sources and a per-file inventory.
 
 Counts keep binary trees, nested trees, flat covers and tables separate.
-A projected tree shard proves coverage and rational comparisons conditional
-on the physical support and moment bounds. Only scalar shards discharge
-the analytic bounds themselves.
+Projected shards prove physical routing to a terminal. Exclusion at a
+projected terminal is conditional on the domain and moment proofs.
+Scalar and integer stress shards discharge their analytic bounds.
+Stress certificates reprove census roots independently of the archived solver.
 """
 import argparse
 from collections import Counter
@@ -362,7 +363,7 @@ def projected_source(mask, rows):
         q = Fraction(row["floor"])
         return f"(Projected.lower ({q.numerator}) {q.denominator})"
 
-    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.Tree
+    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.Physical
 namespace Morse8
 set_option maxRecDepth 16384
 set_option maxHeartbeats 12000000
@@ -370,6 +371,11 @@ def projected{mask} : Projected :=
 {emit(0)}
 
 theorem checked{mask} : projected{mask}.check = true := by decide +kernel
+
+theorem route{mask} (X : Shape) (h : Physical {mask} X) :
+    ∃ j Y v, Route {mask} projected{mask} ∅ 0 X j Y v ∧ Physical {mask} Y ∧
+      E Y = E X ∧ atLeaf v :=
+  physical_route h projected{mask} checked{mask} ∅ 0
 
 theorem exclusion{mask} (C : Cells) (h : projected{mask}.support C 0)
     (X : Shape) (hx : C.domain 0 X) : (target:ℝ) < E X :=
@@ -458,6 +464,8 @@ end Morse8
     yield ("Result", """import Catalogue
 import BaseDeletions
 import ParametersLarger
+import Conjectures.MorseAnd2DLJ.Morse8Lean.Local
+import StressRoots
 import IssuedCases
 import Conjectures.MorseAnd2DLJ.Morse8Lean.Assembly
 namespace Morse8
@@ -468,7 +476,7 @@ def Remaining (B : Points 3 8) (d : ℝ) : Prop :=
   ∀ (X : Shape), CollisionFree X → Stationary E X → E X ≤ target → Separated X →
     ∀ (p : Equiv.Perm (Fin 8)) (row : ℕ × ℕ), row ∈ catalogue (weak X).card →
       (weak X).image (rename p) = graph row.1 → row.1 ∉ deletions.map Deletion.mask →
-      ¬ Issued row.1 X →
+      row.1 ∉ stressRoots.map Stress.mask → ¬ Issued row.1 X →
       Excluded X ∨ (row.1 = 390 ∧ Localized X B d)
 
 theorem restore_deletions (prior : SmallerClusters) {B : Points 3 8} {d : ℝ}
@@ -476,24 +484,28 @@ theorem restore_deletions (prior : SmallerClusters) {B : Points 3 8} {d : ℝ}
   intro X hf hs hu hsep p row hr he
   by_cases hi : Issued row.1 X
   · exact Or.inl (issued_excluded _ _ hi)
-  refine rem X hf hs hu hsep p row hr he ?_ hi
+  by_cases hw : row.1 ∈ stressRoots.map Stress.mask
+  · exact ((not_lt_of_ge hu) (roots_excluded X hsep p row.1 he hw)).elim
+  refine rem X hf hs hu hsep p row hr he ?_ hw hi
   intro hx
   obtain ⟨entry,hd,heq⟩ := List.mem_map.mp hx
   rw [← heq] at he
   exact (not_lt_of_ge hu) (discarded entry hd prior X hf p he)
 
-theorem unique_if_closed {m : ℕ} {basis : Fin m → Points 3 8} {Y : Points 3 8}
+theorem archived_certificate :
+    Nonempty (SlicedHessianCertificate E criticalPoint limitsLarger.radius 32 localBasis) := by
+  rw [show (limitsLarger.radius:ℝ) = 15/512 by norm_num [limitsLarger]]
+  exact local_certificate_exists
+
+theorem unique_if_closed
     (separation : ∀ X, CollisionFree X → Stationary E X → E X ≤ target → Separated X)
     (prior : SmallerClusters)
-    (replay : Remaining (reference centreLarger) limitsLarger.distance)
-    (hf : Fits boxLarger Y) (hY : CollisionFree Y) (hstat : Stationary E Y)
-    (cert : SlicedHessianCertificate E Y limitsLarger.radius 32 basis)
-    (hc : GeneralRigidityUniqueness.centered Y)
-    (hg : gramLower limitsLarger.lam (Yᵀ * Y)) :
-    GlobalMinimizer E Y ∧ ∀ X, GlobalMinimizer E X ↔ congruent X Y := by
-  obtain ⟨hD,hgap,hR,hrad⟩ := limits_sound _ parametersLarger
+    (replay : Remaining (reference centreLarger) limitsLarger.distance) :
+    GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint := by
+  obtain ⟨cert⟩ := archived_certificate
+  obtain ⟨hY,hstat,hc,_,hd,hg,hD,hgap,hR,hrad⟩ := localLarger
   exact unique_of_replay ⟨point archived,archived_upper⟩ catalogue census_complete separation
-    (move_reference _ _ _ _ parametersLarger (enclosureLarger _ hf) (restore_deletions prior replay))
+    (move_reference _ _ _ _ parametersLarger hd (restore_deletions prior replay))
     hY hstat (by decide) cert hc hg hD hgap hR hrad
 
 end Morse8
@@ -555,9 +567,10 @@ def rigidity_source(path, suffix):
     box = grid([f"({rat(lo)},{rat(hi)})" for lo,hi in k["critical_box"]], "(0,0)")
     fields = ",".join(rat(record[key]) for key in ("D_max", "reference_error_squared",
                                                  "epsilon_max", "R_max", "lambda_0"))
-    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.Rigidity
+    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.Gauge
 namespace Morse8
-open GeneralRigidityUniqueness
+open GeneralSoundnessKernel GeneralRigidityUniqueness
+open scoped Matrix
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192
 def limits{suffix} : Limits := ⟨{fields}⟩
@@ -570,6 +583,33 @@ theorem enclosure{suffix} (Y : Points 3 8) (hf : Fits box{suffix} Y) :
     distanceError (reference centre{suffix}) Y ≤ limits{suffix}.error := by
   have h : referenceError centre{suffix} box{suffix} ≤ limits{suffix}.error := by decide +kernel
   exact (reference_sound _ _ _ hf).trans ((Rat.cast_le (K := ℝ)).mpr h)
+
+theorem fits{suffix} : Fits box{suffix} criticalPoint :=
+  chart_fits _ (by decide +kernel) critical_window
+
+theorem ball{suffix} :
+    ∃ Z : Shape, (∀ i j, |Z i j-(centre{suffix} i j:ℝ)| ≤ ({rat(k['radius'])}:ℝ)) ∧
+      ∀ i j, sqDist criticalPoint i j = sqDist Z i j := by
+  have hb := in_chart_ball (c := centre{suffix}) (r := {rat(k['radius'])}) fits{suffix}
+    (by decide +kernel)
+  push_cast at hb
+  exact hb
+
+theorem local{suffix} :
+    CollisionFree criticalPoint ∧ Stationary E criticalPoint ∧
+    GeneralRigidityUniqueness.centered criticalPoint ∧ Fits box{suffix} criticalPoint ∧
+    distanceError (reference centre{suffix}) criticalPoint ≤ limits{suffix}.error ∧
+    gramLower limits{suffix}.lam (criticalPointᵀ * criticalPoint) ∧
+    0 ≤ (limits{suffix}.epsilon:ℝ) ∧ (limits{suffix}.epsilon:ℝ) < limits{suffix}.lam ∧
+    0 ≤ (limits{suffix}.radius:ℝ) ∧
+    (limits{suffix}.epsilon:ℝ)^2 ≤ 2*(limits{suffix}.radius:ℝ)^2 *
+      ((limits{suffix}.lam:ℝ)-limits{suffix}.epsilon) := by
+  have he : (limits{suffix}.lam:ℝ) = 5205831/4194304 := by norm_num [limits{suffix}]
+  rw [he]
+  have bounds := limits_sound _ parameters{suffix}
+  rw [he] at bounds
+  exact ⟨critical_free,critical_stationary,critical_centered,fits{suffix},
+    enclosure{suffix} _ fits{suffix},critical_gram critical_window,bounds⟩
 end Morse8
 """
 
@@ -712,6 +752,59 @@ end Morse8
 """
 
 
+def stress_roots(path):
+    """Discover integral rank-one PSD multipliers. Lean rechecks every row."""
+    from itertools import combinations
+    with gzip.open(path) as stream:
+        setup = json.load(stream, object_pairs_hook=unique)
+    pairs = list(combinations(range(8), 2))
+    cuts = []
+    for n in (2, 3, 4):
+        for a in combinations(range(8), n):
+            for b in combinations(sorted(set(range(8)) - set(a)), n):
+                if a >= b:
+                    continue
+                v = tuple(int(i in a)-int(i in b) for i in range(8))
+                pos = sum(1 << e for e, (i, j) in enumerate(pairs) if v[i]*v[j] == 1)
+                neg = sum(1 << e for e, (i, j) in enumerate(pairs) if v[i]*v[j] == -1)
+                cuts.append((pos, neg, v))
+    rows = []
+    for mask, _ in setup["census"]:
+        if mask.bit_count() < 6:
+            continue
+        for pos, neg, v in cuts:
+            if mask & neg:
+                continue
+            weak = (pos & mask).bit_count()
+            plain = mask.bit_count() - weak
+            score = (1766*weak - 1126*(pos.bit_count()-weak) - 2991*neg.bit_count()
+                     - 600*plain - 2000*(28-pos.bit_count()-neg.bit_count()-plain))
+            if Fraction(score, 2000) > TARGET:
+                rows.append((mask, v))
+                break
+    return rows
+
+
+def stress_source(rows):
+    body = ",\n  ".join(f"⟨{mask},![{','.join(map(str,v))}]⟩" for mask,v in rows)
+    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.Stress
+namespace Morse8
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 32768
+def stressRoots : List Stress := [
+  {body}]
+
+theorem stress_checked : stressRoots.all Stress.check = true := by decide +kernel
+
+theorem roots_excluded (X : Shape) (hs : Separated X) (p : Equiv.Perm (Fin 8)) (mask : ℕ)
+    (he : (weak X).image (rename p) = graph mask) (hm : mask ∈ stressRoots.map Stress.mask) :
+    (target:ℝ) < E X := by
+  obtain ⟨s,h,rfl⟩ := List.mem_map.mp hm
+  exact graph_excluded s (List.all_eq_true.mp stress_checked s h) X hs p he
+end Morse8
+"""
+
+
 def emit_shards(root, out, report, projected):
     shards = []
     for row in report["files"]:
@@ -726,6 +819,11 @@ def emit_shards(root, out, report, projected):
         elif path == "setup.json.gz":
             name, nodes, scope = "ArchivedWitness", 28, "witness_upper"
             src = witness_source(root / path)
+            rows = stress_roots(root / path)
+            (out / "StressRoots.lean").write_text(stress_source(rows))
+            shards.append(dict(module="StressRoots", path=path, scope="physical_graph",
+                               records=len(rows), masks=[m for m, _ in rows]))
+            print(f"physical_graph census={len(rows)} masks={[m for m, _ in rows]}", flush=True)
             source, count = deletion_source(root / path)
             (out / "BaseDeletions.lean").write_text(source)
             shards.append(dict(module="BaseDeletions", path=path, scope="deletion", records=count))
@@ -752,8 +850,8 @@ def emit_shards(root, out, report, projected):
 
 
 def generate(root, out, jobs):
-    if not 1 <= jobs <= 8:
-        raise ValueError("worker count must be 1..8")
+    if not 1 <= jobs <= 12:
+        raise ValueError("worker count must be 1..12")
     root, out = root.resolve(strict=True), out.resolve()
     if out.is_relative_to(root) or ".formalchem-meta" in out.parts:
         raise ValueError("output must be outside the archive")
@@ -770,6 +868,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archives", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("-j", type=int, choices=range(1, 9), default=1)
+    parser.add_argument("-j", type=int, choices=range(1, 13), default=1)
     args = parser.parse_args()
     generate(args.archives, args.out, args.j)

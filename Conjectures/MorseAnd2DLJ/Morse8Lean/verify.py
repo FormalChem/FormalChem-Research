@@ -1,7 +1,7 @@
 """Clean Lean 4.36.0 verification. Supply LAKE_PACKAGES and optionally --archives DIR.
 
 With no archive directory only the generic proof modules are built. The
-archive run reports physical floor proofs separately from conditional
+archive run reports physical graph and floor proofs separately from conditional
 branch replays. Metrics use Linux wait4 for each single-threaded Lean child.
 """
 import argparse
@@ -139,7 +139,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packages", type=Path, nargs="?", default=ROOT / ".lake/packages")
     parser.add_argument("--archives", type=Path)
-    parser.add_argument("-j", type=int, choices=range(1, 9), default=1)
+    parser.add_argument("-j", type=int, choices=range(1, 13), default=1)
+    parser.add_argument("--archive-jobs", type=int, choices=range(1, 13),
+                        help="optional smaller process limit for archive decompression")
     args = parser.parse_args()
     os.environ.update(LEAN_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
                       PYTHONDONTWRITEBYTECODE="1", ELAN_TOOLCHAIN="leanprover/lean4:v4.36.0")
@@ -157,7 +159,7 @@ def main():
         print(version, flush=True)
         shards = []
         if args.archives:
-            report = generate(args.archives, tmp, args.j)
+            report = generate(args.archives, tmp, min(args.archive_jobs or args.j, args.j))
             shards = report["shards"]
             print(f"generation_wall_s={time.monotonic()-start:.3f}", flush=True)
         build(tmp, env, args.j, shards)
