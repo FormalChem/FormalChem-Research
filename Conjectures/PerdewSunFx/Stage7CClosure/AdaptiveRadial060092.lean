@@ -1,0 +1,24 @@
+import Stage7CClosure.AdaptiveFine060005000
+import Stage7CClosure.AdaptiveFine060006006
+import Stage7CClosure.AdaptiveWindows060006
+import Stage7CClosure.AdaptiveWindows060014
+import Stage7CClosure.AdaptiveWindows060018
+
+namespace Stage7C.Adaptive
+open Signed Factored
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def part060_0276 : Part table060 := (307582272, 245399334655743007653888, (976, 0, 1), .inr [(slice060_005_0, false), (slice060_014_3, false), (slice060_018_5, false)])
+
+theorem part060_0276_ok : check table060 45989096125679934456898895587835904 56373689842749589713959888246276096 265639232 4613425031760432830388 part060_0276 = true := by decide +kernel
+
+def part060_0277 : Part table060 := (391468352, 245399334655743007653888, (1014, 0, 1), .inr [(slice060_006_16, false), (slice060_018_5, false)])
+
+theorem part060_0277_ok : check table060 45989096125679934456898895587835904 56373689842749589713959888246276096 307582272 5241761031232692945866 part060_0277 = true := by decide +kernel
+
+def part060_0278 : Part table060 := (475354432, 796210104409785322620174, (1067, -337672471072064589962617, 6554894207546325407828541440), .inr [(slice060_006_6, false), (slice060_018_5, false)])
+
+theorem part060_0278_ok : check table060 45989096125679934456898895587835904 56373689842749589713959888246276096 391468352 6798146067567682745565 part060_0278 = true := by decide +kernel
+
+end Stage7C.Adaptive

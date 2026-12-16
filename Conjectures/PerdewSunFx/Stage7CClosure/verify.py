@@ -89,13 +89,15 @@ def dependencies(files, targets):
 def audit(tmp, env, modules):
     path = tmp / "Audit.lean"
     imports = "".join(f"import {m}\n" for m in modules)
-    names = ", ".join(f"`{m}" for m in modules)
+    # Thousands of name literals exceed the code generator's recursive
+    # inlining limit. Parse the same module list once at command execution.
+    names = '"' + " ".join(modules) + '"'
     path.write_text(imports + """
 import Lean
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let targets : Array Name := #[""" + names + """]
+  let targets : Array Name := (""" + names + """.splitOn " ").toArray.map String.toName
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
   let mut count := 0
   let mut seen := NameSet.empty
@@ -145,6 +147,10 @@ run_cmd do
                  "Stage7C.bridge", "Stage7C.exchange", "Stage7C.unpolarized"):
         with path.open("a") as out:
             print(f"#print axioms {name}", file=out)
+    if "Stage7CClosure.Reduced7C8" in modules:
+        with path.open("a") as out:
+            for name in ("bridge_of_7c8", "exchange_of_7c8", "unpolarized_of_7c8"):
+                print(f"#print axioms Stage7C.{name}", file=out)
     subprocess.run(["lean", *FLAGS, path], env=env, cwd=ROOT, check=True)
 
 
@@ -161,9 +167,11 @@ def scan(files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packages", type=Path, nargs="?", default=ROOT / ".lake/packages")
-    parser.add_argument("-j", "--workers", type=int, choices=range(1, 21), default=12)
+    parser.add_argument("-j", "--workers", type=int, choices=range(1, 25), default=12)
+    parser.add_argument("--staged-workers", type=int, choices=range(1, 25),
+                        help="limit concurrency during the preliminary staged build")
     parser.add_argument("--staged", action="store_true",
-                        help="build the 7C-6 prerequisites first, then read one line before discovering the extension")
+                        help="build the 7C-7 prerequisites first, then read one line before discovering the extension")
     args = parser.parse_args()
     start = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="stage7c-") as temp:
@@ -178,11 +186,11 @@ def main():
         new = {n: info for n, info in sources().items() if n.startswith("Stage7CClosure.")}
         peaks = {}
         if args.staged:
-            first = dependencies(base | new, ["Stage7CClosure.Reduced7C6"])
+            first = dependencies(base | new, ["Stage7CClosure.Reduced7C7"])
             frozen = {k: f.read_bytes() for k, (_, f) in first.items()}
             scan(first)
-            peaks.update(build(tmp, env, first, args.workers))
-            input("7C-6 compiled. Press return to include remaining modules.\n")
+            peaks.update(build(tmp, env, first, args.staged_workers or args.workers))
+            input("7C-7 compiled. Press return to include remaining modules.\n")
             new = {n: info for n, info in sources().items() if n.startswith("Stage7CClosure.")}
             for k, data in frozen.items():
                 if (base | new)[k][1].read_bytes() != data:
@@ -191,7 +199,11 @@ def main():
         peaks.update(build(tmp, env, {n: f for n, f in (base | new).items() if n not in peaks},
                            args.workers))
         peaks = {n: peaks[n] for n in new}
-        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.(?:Cover|TailSlabs|InteriorBatch|RefinedBatch|SignedBatch|SignedColumns|FactoredBatch|FactoredTable|FactoredRadial|FullTable|FullRadial|FullBatch|FullGram|GeneralTable|GeneralWindows|GeneralRadial|GeneralBatch)[0-9]+", n))
+        shard = max(rss for n, rss in peaks.items() if re.fullmatch(
+            r"Stage7CClosure\.(?:Cover|TailSlabs|InteriorBatch|RefinedBatch|SignedBatch|SignedColumns|"
+            r"FactoredBatch|FactoredTable|FactoredRadial|FullTable|FullRadial|FullBatch|FullGram|"
+            r"GeneralTable|GeneralWindows|GeneralRadial|GeneralBatch|"
+            r"Adaptive(?:Table|Radial|Batch|Windows|Basis|Columns|Fine|Range))[0-9]+", n))
         print(f"shard_peak_KiB={shard} stage7c_peak_KiB={max(peaks.values())}", flush=True)
         audit(tmp, env, sorted(base | new))
         peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss

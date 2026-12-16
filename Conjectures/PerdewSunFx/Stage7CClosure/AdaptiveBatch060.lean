@@ -1,0 +1,172 @@
+import Stage7CClosure.SignedBatch060
+import Stage7CClosure.AdaptiveRadial060000
+import Stage7CClosure.AdaptiveRadial060001
+import Stage7CClosure.AdaptiveRadial060002
+import Stage7CClosure.AdaptiveRadial060003
+import Stage7CClosure.AdaptiveRadial060004
+import Stage7CClosure.AdaptiveRadial060005
+import Stage7CClosure.AdaptiveRadial060006
+import Stage7CClosure.AdaptiveRadial060007
+import Stage7CClosure.AdaptiveRadial060008
+import Stage7CClosure.AdaptiveRadial060009
+import Stage7CClosure.AdaptiveRadial060010
+import Stage7CClosure.AdaptiveRadial060011
+import Stage7CClosure.AdaptiveRadial060012
+import Stage7CClosure.AdaptiveRadial060013
+import Stage7CClosure.AdaptiveRadial060014
+import Stage7CClosure.AdaptiveRadial060015
+import Stage7CClosure.AdaptiveRadial060016
+import Stage7CClosure.AdaptiveRadial060017
+import Stage7CClosure.AdaptiveRadial060018
+import Stage7CClosure.AdaptiveRadial060019
+import Stage7CClosure.AdaptiveRadial060020
+import Stage7CClosure.AdaptiveRadial060021
+import Stage7CClosure.AdaptiveRadial060022
+import Stage7CClosure.AdaptiveRadial060023
+import Stage7CClosure.AdaptiveRadial060024
+import Stage7CClosure.AdaptiveRadial060025
+import Stage7CClosure.AdaptiveRadial060026
+import Stage7CClosure.AdaptiveRadial060027
+import Stage7CClosure.AdaptiveRadial060028
+import Stage7CClosure.AdaptiveRadial060029
+import Stage7CClosure.AdaptiveRadial060030
+import Stage7CClosure.AdaptiveRadial060031
+import Stage7CClosure.AdaptiveRadial060032
+import Stage7CClosure.AdaptiveRadial060033
+import Stage7CClosure.AdaptiveRadial060034
+import Stage7CClosure.AdaptiveRadial060035
+import Stage7CClosure.AdaptiveRadial060036
+import Stage7CClosure.AdaptiveRadial060037
+import Stage7CClosure.AdaptiveRadial060038
+import Stage7CClosure.AdaptiveRadial060039
+import Stage7CClosure.AdaptiveRadial060040
+import Stage7CClosure.AdaptiveRadial060041
+import Stage7CClosure.AdaptiveRadial060042
+import Stage7CClosure.AdaptiveRadial060043
+import Stage7CClosure.AdaptiveRadial060044
+import Stage7CClosure.AdaptiveRadial060045
+import Stage7CClosure.AdaptiveRadial060046
+import Stage7CClosure.AdaptiveRadial060047
+import Stage7CClosure.AdaptiveRadial060048
+import Stage7CClosure.AdaptiveRadial060049
+import Stage7CClosure.AdaptiveRadial060050
+import Stage7CClosure.AdaptiveRadial060051
+import Stage7CClosure.AdaptiveRadial060052
+import Stage7CClosure.AdaptiveRadial060053
+import Stage7CClosure.AdaptiveRadial060054
+import Stage7CClosure.AdaptiveRadial060055
+import Stage7CClosure.AdaptiveRadial060056
+import Stage7CClosure.AdaptiveRadial060057
+import Stage7CClosure.AdaptiveRadial060058
+import Stage7CClosure.AdaptiveRadial060059
+import Stage7CClosure.AdaptiveRadial060060
+import Stage7CClosure.AdaptiveRadial060061
+import Stage7CClosure.AdaptiveRadial060062
+import Stage7CClosure.AdaptiveRadial060063
+import Stage7CClosure.AdaptiveRadial060064
+import Stage7CClosure.AdaptiveRadial060065
+import Stage7CClosure.AdaptiveRadial060066
+import Stage7CClosure.AdaptiveRadial060067
+import Stage7CClosure.AdaptiveRadial060068
+import Stage7CClosure.AdaptiveRadial060069
+import Stage7CClosure.AdaptiveRadial060070
+import Stage7CClosure.AdaptiveRadial060071
+import Stage7CClosure.AdaptiveRadial060072
+import Stage7CClosure.AdaptiveRadial060073
+import Stage7CClosure.AdaptiveRadial060074
+import Stage7CClosure.AdaptiveRadial060075
+import Stage7CClosure.AdaptiveRadial060076
+import Stage7CClosure.AdaptiveRadial060077
+import Stage7CClosure.AdaptiveRadial060078
+import Stage7CClosure.AdaptiveRadial060079
+import Stage7CClosure.AdaptiveRadial060080
+import Stage7CClosure.AdaptiveRadial060081
+import Stage7CClosure.AdaptiveRadial060082
+import Stage7CClosure.AdaptiveRadial060083
+import Stage7CClosure.AdaptiveRadial060084
+import Stage7CClosure.AdaptiveRadial060085
+import Stage7CClosure.AdaptiveRadial060086
+import Stage7CClosure.AdaptiveRadial060087
+import Stage7CClosure.AdaptiveRadial060088
+import Stage7CClosure.AdaptiveRadial060089
+import Stage7CClosure.AdaptiveRadial060090
+import Stage7CClosure.AdaptiveRadial060091
+import Stage7CClosure.AdaptiveRadial060092
+import Stage7CClosure.AdaptiveRadial060093
+import Stage7CClosure.AdaptiveRadial060094
+
+namespace Stage7C.Adaptive
+open Signed Factored
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def batch060 : BandProof Signed.signed060 :=
+  ⟨table060, 45989096125679934456898895587835904, 56373689842749589713959888246276096, 0x4000000000000000000000000000000000003f00000000000000000000000000000000000000000000000000000000000000000000003e00000000000000000000000000000000003d00000000000000000000000000000000003c00000000000000000000000000000000000000000000000000000000000000000000003b00000000000000000000000000000000003a00000000000000000000000000000000003900000000000000000000000000000000003800000000000000000000000000000000003700000000000000000000000000000000003600000000000000000000000000000000003500000000000000000000000000000000003400000000000000000000000000000000003300000000000000000000000000000000003200000000000000000000000000000000003100000000000000000000000000000000003000000000000000000000000000000000002f00000000000000000000000000000000002e00000000000000000000000000000000002d00000000000000000000000000000000002c00000000000000000000000000000000002b00000000000000000000000000000000002a00000000000000000000000000000000002900000000000000000000000000000000002800000000000000000000000000000000002700000000000000000000000000000000002600000000000000000000000000000000002500000000000000000000000000000000002400000000000000000000000000000000002300000000000000000000000000000000002200000000000000000000000000000000002100000000000000000000000000000000002000000000000000000000000000000000001f00000000000000000000000000000000001e00000000000000000000000000000000001d00000000000000000000000000000000001c00000000000000000000000000000000001b00000000000000000000000000000000001a00000000000000000000000000000000001900000000000000000000000000000000001800000000000000000000000000000000001700000000000000000000000000000000001600000000000000000000000000000000001500000000000000000000000000000000001400000000000000000000000000000000001300000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000000000001100000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000009000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000007000000000000000000000000000000000006000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000003000000000000000000000000000000000002000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, [
+    [certified part060_0000_ok],
+    [certified part060_0001_ok],
+    [certified part060_0002_ok],
+    [certified part060_0003_ok],
+    [certified part060_0004_ok, certified part060_0005_ok, certified part060_0006_ok],
+    [certified part060_0007_ok, certified part060_0008_ok, certified part060_0009_ok, certified part060_0010_ok],
+    [certified part060_0011_ok],
+    [certified part060_0012_ok],
+    [certified part060_0013_ok],
+    [certified part060_0014_ok],
+    [certified part060_0015_ok],
+    [certified part060_0016_ok],
+    [certified part060_0017_ok, certified part060_0018_ok, certified part060_0019_ok],
+    [certified part060_0020_ok],
+    [certified part060_0021_ok],
+    [certified part060_0022_ok],
+    [certified part060_0023_ok],
+    [certified part060_0024_ok, certified part060_0025_ok],
+    [certified part060_0026_ok, certified part060_0027_ok, certified part060_0028_ok],
+    [certified part060_0029_ok],
+    [certified part060_0030_ok, certified part060_0031_ok],
+    [certified part060_0032_ok, certified part060_0033_ok, certified part060_0034_ok, certified part060_0035_ok, certified part060_0036_ok, certified part060_0037_ok, certified part060_0038_ok, certified part060_0039_ok, certified part060_0040_ok, certified part060_0041_ok, certified part060_0042_ok, certified part060_0043_ok, certified part060_0044_ok, certified part060_0045_ok, certified part060_0046_ok, certified part060_0047_ok, certified part060_0048_ok, certified part060_0049_ok, certified part060_0050_ok],
+    [certified part060_0051_ok, certified part060_0052_ok, certified part060_0053_ok, certified part060_0054_ok, certified part060_0055_ok, certified part060_0056_ok, certified part060_0057_ok, certified part060_0058_ok, certified part060_0059_ok, certified part060_0060_ok, certified part060_0061_ok, certified part060_0062_ok, certified part060_0063_ok, certified part060_0064_ok, certified part060_0065_ok, certified part060_0066_ok, certified part060_0067_ok, certified part060_0068_ok, certified part060_0069_ok, certified part060_0070_ok],
+    [certified part060_0071_ok, certified part060_0072_ok, certified part060_0073_ok, certified part060_0074_ok, certified part060_0075_ok, certified part060_0076_ok, certified part060_0077_ok, certified part060_0078_ok, certified part060_0079_ok, certified part060_0080_ok, certified part060_0081_ok, certified part060_0082_ok, certified part060_0083_ok, certified part060_0084_ok, certified part060_0085_ok, certified part060_0086_ok, certified part060_0087_ok, certified part060_0088_ok, certified part060_0089_ok, certified part060_0090_ok, certified part060_0091_ok, certified part060_0092_ok, certified part060_0093_ok, certified part060_0094_ok],
+    [certified part060_0095_ok, certified part060_0096_ok, certified part060_0097_ok, certified part060_0098_ok, certified part060_0099_ok, certified part060_0100_ok, certified part060_0101_ok, certified part060_0102_ok, certified part060_0103_ok, certified part060_0104_ok, certified part060_0105_ok, certified part060_0106_ok, certified part060_0107_ok, certified part060_0108_ok, certified part060_0109_ok, certified part060_0110_ok, certified part060_0111_ok, certified part060_0112_ok, certified part060_0113_ok, certified part060_0114_ok, certified part060_0115_ok, certified part060_0116_ok, certified part060_0117_ok, certified part060_0118_ok, certified part060_0119_ok, certified part060_0120_ok, certified part060_0121_ok, certified part060_0122_ok, certified part060_0123_ok, certified part060_0124_ok, certified part060_0125_ok, certified part060_0126_ok, certified part060_0127_ok, certified part060_0128_ok, certified part060_0129_ok, certified part060_0130_ok, certified part060_0131_ok, certified part060_0132_ok],
+    [certified part060_0133_ok, certified part060_0134_ok, certified part060_0135_ok, certified part060_0136_ok, certified part060_0137_ok, certified part060_0138_ok, certified part060_0139_ok, certified part060_0140_ok, certified part060_0141_ok, certified part060_0142_ok, certified part060_0143_ok, certified part060_0144_ok, certified part060_0145_ok, certified part060_0146_ok, certified part060_0147_ok, certified part060_0148_ok, certified part060_0149_ok, certified part060_0150_ok, certified part060_0151_ok, certified part060_0152_ok, certified part060_0153_ok, certified part060_0154_ok, certified part060_0155_ok, certified part060_0156_ok, certified part060_0157_ok, certified part060_0158_ok, certified part060_0159_ok, certified part060_0160_ok, certified part060_0161_ok, certified part060_0162_ok, certified part060_0163_ok, certified part060_0164_ok, certified part060_0165_ok, certified part060_0166_ok, certified part060_0167_ok, certified part060_0168_ok, certified part060_0169_ok, certified part060_0170_ok, certified part060_0171_ok, certified part060_0172_ok, certified part060_0173_ok, certified part060_0174_ok, certified part060_0175_ok, certified part060_0176_ok, certified part060_0177_ok, certified part060_0178_ok, certified part060_0179_ok, certified part060_0180_ok, certified part060_0181_ok, certified part060_0182_ok, certified part060_0183_ok, certified part060_0184_ok, certified part060_0185_ok, certified part060_0186_ok, certified part060_0187_ok, certified part060_0188_ok, certified part060_0189_ok, certified part060_0190_ok, certified part060_0191_ok, certified part060_0192_ok, certified part060_0193_ok, certified part060_0194_ok, certified part060_0195_ok, certified part060_0196_ok, certified part060_0197_ok, certified part060_0198_ok, certified part060_0199_ok, certified part060_0200_ok, certified part060_0201_ok, certified part060_0202_ok, certified part060_0203_ok, certified part060_0204_ok, certified part060_0205_ok, certified part060_0206_ok, certified part060_0207_ok, certified part060_0208_ok, certified part060_0209_ok, certified part060_0210_ok],
+    [certified part060_0211_ok, certified part060_0212_ok, certified part060_0213_ok, certified part060_0214_ok, certified part060_0215_ok, certified part060_0216_ok, certified part060_0217_ok, certified part060_0218_ok, certified part060_0219_ok, certified part060_0220_ok, certified part060_0221_ok, certified part060_0222_ok],
+    [certified part060_0223_ok, certified part060_0224_ok, certified part060_0225_ok, certified part060_0226_ok, certified part060_0227_ok, certified part060_0228_ok],
+    [certified part060_0229_ok, certified part060_0230_ok, certified part060_0231_ok, certified part060_0232_ok],
+    [certified part060_0233_ok, certified part060_0234_ok, certified part060_0235_ok, certified part060_0236_ok, certified part060_0237_ok, certified part060_0238_ok, certified part060_0239_ok],
+    [certified part060_0240_ok, certified part060_0241_ok, certified part060_0242_ok, certified part060_0243_ok, certified part060_0244_ok],
+    [certified part060_0245_ok, certified part060_0246_ok, certified part060_0247_ok, certified part060_0248_ok, certified part060_0249_ok, certified part060_0250_ok],
+    [certified part060_0251_ok, certified part060_0252_ok],
+    [certified part060_0253_ok],
+    [certified part060_0254_ok],
+    [certified part060_0255_ok],
+    [certified part060_0256_ok],
+    [certified part060_0257_ok],
+    [certified part060_0258_ok],
+    [certified part060_0259_ok],
+    [certified part060_0260_ok],
+    [certified part060_0261_ok],
+    [certified part060_0262_ok],
+    [certified part060_0263_ok],
+    [certified part060_0264_ok],
+    [certified part060_0265_ok],
+    [certified part060_0266_ok],
+    [certified part060_0267_ok],
+    [certified part060_0268_ok],
+    [certified part060_0269_ok],
+    [certified part060_0270_ok],
+    [certified part060_0271_ok, record part060_0272_ok],
+    [record part060_0273_ok],
+    [record part060_0274_ok],
+    [record part060_0275_ok],
+    [record part060_0276_ok],
+    [record part060_0277_ok],
+    [record part060_0278_ok],
+    [record part060_0279_ok],
+    [record part060_0280_ok],
+    [record part060_0281_ok],
+    [record part060_0282_ok],
+    [record part060_0283_ok],
+    [record part060_0284_ok]],
+    table060_ok, by decide +kernel, by decide +kernel,
+    by decide +kernel, by decide +kernel⟩
+
+end Stage7C.Adaptive
