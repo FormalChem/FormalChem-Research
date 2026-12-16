@@ -59,6 +59,12 @@ private theorem short_window {r : ℝ} (hp : 0 < r) (hv : morsePair 3 r ≤ -589
     exact (not_lt_of_ge ((morsePair_strictMonoOn (by norm_num : (0:ℝ) < 3)).monotoneOn
       (show (1347:ℝ)/1000 ∈ Set.Ici (1:ℝ) by norm_num) (by change 1 ≤ r; linarith) hn.le)) hh
 
+theorem star_window (prior : SevenFloor) {m : ℕ} {X : Shape} (h : Physical m X)
+    (e : Pair) (he : e ∈ unorderedPairs 8) (hc : contracts m e = true) :
+    167/200 ≤ morseDistance X e.1 e.2 ∧ morseDistance X e.1 e.2 ≤ 1347/1000 :=
+  short_window (Real.sqrt_pos_of_pos (h.free _ _ (ne_of_lt (Finset.mem_filter.mp he).2)))
+    (short_budget prior h e he hc)
+
 def supportsRoot (m : ℕ) (b : Pair → ℚ × ℚ) :=
   decide (∀ e ∈ unorderedPairs 8,
     ((b e).1 ≤ (physicalBox m e).1 ∧ (physicalBox m e).2 ≤ (b e).2) ∨
@@ -72,7 +78,7 @@ theorem support_sound (prior : SevenFloor) {m : ℕ} {X : Shape} (h : Physical m
     exact ⟨(Rat.cast_le.mpr hl).trans ha,hb.trans (Rat.cast_le.mpr hu)⟩
   · have hp : 0 < morseDistance X e.1 e.2 :=
       Real.sqrt_pos_of_pos (h.free _ _ (ne_of_lt (Finset.mem_filter.mp he).2))
-    obtain ⟨ha,hb⟩ := short_window hp (short_budget prior h e he hc)
+    obtain ⟨ha,hb⟩ := star_window prior h e he hc
     have hl' := (Rat.cast_le (K := ℝ)).mpr hl
     have hu' := (Rat.cast_le (K := ℝ)).mpr hu
     push_cast at hl' hu'

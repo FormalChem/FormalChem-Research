@@ -84,8 +84,8 @@ run_cmd do
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
     for theorem in ("strong_separation", "seven_floor_from_leaves", "candidate_leaves",
-                    "candidate_floor7", "seven_floor_from_graphs", "smaller_of_localization",
-                    "leaves8752", "graph_8752", "unique_if_closed", "unique_from_seven_cases",
+                    "candidate_floor7", "seven_floor", "seven_floor_from_graphs", "smaller_of_localization",
+                    "leaves8752", "graph_8752", "graph_8852", "unique_if_closed", "unique_from_seven_cases",
                     "unique_from_remaining_graphs"):
         if theorem in exports:
             commands += f"#check Morse8.{theorem}\n"
@@ -193,7 +193,7 @@ def main():
             report = generate(args.archives, tmp, min(args.archive_jobs or args.j, args.j))
             shards.extend(report["shards"])
             if args.clusters:
-                shards.append(joint_result(tmp))
+                shards.append(joint_result(tmp, report["high_degree"]))
             print(f"generation_wall_s={time.monotonic()-start:.3f}", flush=True)
         build(tmp, env, args.j, shards)
     print(f"wall_s={time.monotonic()-start:.3f} workers={args.j} errors=0 warnings=0 nonstandard=0")

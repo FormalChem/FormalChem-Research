@@ -6,20 +6,14 @@ from pathlib import Path
 
 from cell_data import header, emit_matrices
 from generate_shards import rat
-from projection_data import UNIT, code_of
+from projection_data import UNIT, code_of, initial
 
 
 def groups(n):
     path = Path(__file__).with_name("orbit_coefficients.json")
-    return [group for group in json.loads(path.read_text()) if group['n']==n]
-
-
-def initial(n,m):
-    strong = (797400000000,1604000000000) if n==8 else (
-        820000000000 if m.bit_count()>=5 else 760000000000 if m.bit_count()>=4
-        else 724000000000,1496630000000)
-    weak = (1603970000000,2700000000000) if n==8 else (1496620000000,2500000000000)
-    return [weak if m>>i&1 else strong for i in range(n*(n-1)//2)]
+    base = [group for group in json.loads(path.read_text()) if group['n']==n]
+    files = sorted(path.with_name("orbits").glob(f"{n}_*.json"))
+    return base + [json.loads(f.read_text()) for f in files]
 
 
 def automorphisms(n,m):
@@ -46,9 +40,12 @@ def source(group):
     stem = f'orbit{n}_{m}'
     case = f'SevenCase {m}' if n==7 else f'Physical {m}'
     root = f'(quadBox7 {m} {m.bit_count()})' if n==7 else f'(quadBox8 {m})'
-    bproof = ('physical_box7 h (by decide +kernel) (by decide)' if n==7 else
-              'physical_box8 h')
-    pre = header(rows)+"""import Conjectures.MorseAnd2DLJ.Morse8Lean.OrbitCells
+    retained = group.get('retained',False)
+    bproof = 'physical_box7_all h (by decide +kernel)' if n==7 else 'physical_box8 h'
+    if retained:
+        root = f'(retainedBox8 {m})'
+        bproof = 'retained_box8 prior h'
+    pre = header(rows)+"""import Conjectures.MorseAnd2DLJ.Morse8Lean.OrbitRoot
 namespace Morse8
 set_option maxRecDepth 16384
 set_option maxHeartbeats 30000000
@@ -80,14 +77,18 @@ set_option maxHeartbeats 30000000
 
     def branch(t,tag,box):
         if isinstance(t,str):
-            return terminal(next(r for r in rows if r['suffix']==t))
+            row = next(r for r in rows if r['suffix']==t)
+            row.setdefault('bounds',box)
+            return terminal(row)
         orbit,v,l,r = t
-        v *= UNIT//1000
+        # A negative cut keeps the whole orbit above the new lower endpoint.
+        lower = v > 0
+        v = abs(v)*(UNIT//1000)
         e = orbit[0]
         name = stem+('_'+tag if tag else '')
-        left = move(name,box,e,True,v,orbit)
+        left = move(name,box,e,lower,v,orbit)
         right = list(box)
-        right[e] = (v,box[e][1])
+        right[e] = (v,box[e][1]) if lower else (box[e][0],v)
         ln,lp = branch(l,tag+'L',left)
         rn,rp = branch(r,tag+'R',right)
         bn = name+'Box' if tag else root
@@ -99,10 +100,14 @@ set_option maxHeartbeats 30000000
 ''')
         return bn,name+'_excluded'
 
-    box = initial(n,m)
+    box = initial(n,m,retained)
     if 'tree' in group:
-        _,proof = branch(group['tree'],'',box)
+        cell,proof = branch(group['tree'],'',box)
+        if cell != root:
+            bproof = f'InCell.weaken ({bproof}) (c := {cell}) (by decide +kernel)'
         theorem = f'septet_{m}' if n==7 else f'graph_{m}'
+        if retained:
+            theorem += '_from_floor (prior : SevenFloor)'
         shape = 'Septet' if n==7 else 'Shape'
         defs.append(f'''theorem {theorem} (X : {shape}) (h : {case} X) : False :=
   {proof} X h ({bproof})
@@ -134,8 +139,8 @@ def emit_orbits(out,n):
         module = f'Orbit{n}_{mask}'
         scope = f'physical_orbit_{n}_{mask}'
         rows = group['rows']
-        result.extend(emit_matrices(out,rows,scope))
         (out/(module+'.lean')).write_text(source(group))
+        result.extend(emit_matrices(out,rows,scope))
         result.append(dict(module=module,records=len(rows),scope=scope))
     return result
 
@@ -146,13 +151,15 @@ def emit_octet_cells(out):
     imports = ''.join(f'import Orbit8_{m}\n' for m in masks)
     masks.append(8752)
     cases = '|'.join('rfl' for _ in masks)
-    proofs = ''.join(f'  · exact graph_{m} X h\n' for m in masks)
+    retained = {g['mask'] for g in groups(8) if g.get('retained')}
+    proofs = ''.join(f'  · exact graph_{m}_from_floor prior X h\n' if m in retained else
+                     f'  · exact graph_{m} X h\n' for m in masks)
     (out/'OrbitOctets.lean').write_text(imports + f"""import Replay8752
 namespace Morse8
 
 def eightCells : List ℕ := {masks}
 
-theorem eightCells_excluded {{m : ℕ}} {{X : Shape}} (hm : m ∈ eightCells) (h : Physical m X) : False := by
+theorem eightCells_excluded (prior : SevenFloor) {{m : ℕ}} {{X : Shape}} (hm : m ∈ eightCells) (h : Physical m X) : False := by
   simp only [eightCells,List.mem_cons,List.not_mem_nil,or_false] at hm
   rcases hm with {cases}
 {proofs}

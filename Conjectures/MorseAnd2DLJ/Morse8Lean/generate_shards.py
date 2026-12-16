@@ -602,7 +602,7 @@ theorem restore_deletions (prior : SevenFloor) {B : Points 3 8} {d : ℝ}
   by_cases hd' : row.1 ∈ eightProjected
   · exact (eightProjected_excluded hd' (physical_of_rename hf hs hu hsep p he)).elim
   by_cases hc : row.1 ∈ eightCells
-  · exact (eightCells_excluded hc (physical_of_rename hf hs hu hsep p he)).elim
+  · exact (eightCells_excluded prior hc (physical_of_rename hf hs hu hsep p he)).elim
   refine rem X hf hs hu hsep p row hr he ht ?_ hw hg hu' hd' hc hi
   intro hx
   obtain ⟨entry,hd,heq⟩ := List.mem_map.mp hx
@@ -615,7 +615,7 @@ theorem archived_certificate :
   rw [show (limitsLarger.radius:ℝ) = 15/512 by norm_num [limitsLarger]]
   exact local_certificate_exists
 
-theorem unique_if_closed
+theorem unique_with_floor
     (prior : SevenFloor)
     (replay : Remaining (reference centreLarger) limitsLarger.distance) :
     GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint := by
@@ -642,7 +642,7 @@ def deletion_source(path, direct):
             degrees = [sum((mask >> k) & 1 for k, e in enumerate(edges) if i in e)
                        for i in range(8)]
             if max(degrees) >= 4:
-                stars.append(f"({mask},{degrees.index(max(degrees))})")
+                stars.append((mask,degrees.index(max(degrees))))
         if any(type(i) is not int or not 0 <= i < 8 for i in vertices):
             raise ValueError("bad deleted vertex")
         s = "{" + ",".join(map(str, vertices)) + "}"
@@ -655,7 +655,7 @@ open GeneralSoundnessKernel GeneralRigidityUniqueness
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 16384
 
-def highDegreeRows : List (ℕ × Fin 8) := [{','.join(stars)}]
+def highDegreeRows : List (ℕ × Fin 8) := [{','.join(map(str,stars))}]
 
 theorem highDegree_checked : highDegreeRows.all highDegree = true := by decide +kernel
 
@@ -673,7 +673,7 @@ theorem discarded (d : Deletion) (hd : d ∈ deletions) (prior : SmallerClusters
   deletion_sound d (List.all_eq_true.mp deletions_checked d hd) prior X hf p he
 
 end Morse8
-""", len(items)
+""", len(items), stars
 
 
 def rigidity_source(path, suffix):
@@ -972,7 +972,6 @@ def emit_shards(root, out, report, projected):
             with gzip.open(root / path) as f:
                 setup = json.load(f, object_pairs_hook=unique)
             census = {m for m, _ in setup["census"]}
-            prior = {r[0] for r in setup["base_deletions"]}
             gram = gram_masks()
             direct = gram | {m for m, _ in rows}
             direct.update(rank_masks())
@@ -981,14 +980,16 @@ def emit_shards(root, out, report, projected):
             direct.update(envelope_masks('FineRoots.lean', 'fineRoots'))
             direct.update(g["mask"] for g in groups(8))
             direct.add(8752)
-            remaining = sorted(census - direct - prior)
-            print(f"physical projected=8752 unresolved={sorted(census-direct)}", flush=True)
+            source, count, stars = deletion_source(root / path, direct)
+            report["high_degree"] = stars
+            degree = {m for m, _ in stars}
+            remaining = sorted(census - direct - degree)
+            print(f"physical projected=8752 high_degree={sorted(degree)}", flush=True)
             print(f"direct={len(census & direct)} gram={len(gram)} rank_deletions={len(rank_masks())} "
                   f"fine_gram={len(envelope_masks('FineRoots.lean', 'fineRoots'))} "
                   f"projected_roots={sum(row['n']==8 for row in coefficients())} "
-                  f"deletion_only={len(prior - direct)} remaining={len(remaining)} "
+                  f"deletion_only={len(degree)} total_excluded={len(census)-len(remaining)} remaining={len(remaining)} "
                   f"masks={remaining}", flush=True)
-            source, count = deletion_source(root / path, direct)
             (out / "BaseDeletions.lean").write_text(source)
             shards.append(dict(module="BaseDeletions", path=path, scope="deletion", records=count))
             for mod, text, size in census_sources(root / path):

@@ -14,20 +14,30 @@ def cells(n, mask):
             if (row['n'], row['mask']) == (n, mask)]
 
 
+def batches(rows):
+    # Amortize Mathlib imports across several independent kernel reductions.
+    for i in range(0, len(rows), 3):
+        yield 'Cells' + code_of(rows[i]), rows[i:i+3]
+
+
 def emit_matrices(out, rows, scope):
     shards = []
-    for row in rows:
-        code = code_of(row)
-        src, count = curve_source(row)
-        for name, text in [('Matrix'+code, matrix_source(row)), ('Curve'+code, src)]:
-            (out/(name+'.lean')).write_text(text)
-            shards.append(dict(module=name, records=0, scope=scope))
-        print(f"physical cell={code} marginal_intervals={count}", flush=True)
+    for name, batch in batches(rows):
+        parts = ['import Conjectures.MorseAnd2DLJ.Morse8Lean.TriangleGram',
+                 'import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadraticProof',
+                 'import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadBoxes']
+        for row in batch:
+            src, count = curve_source(row)
+            for text in (matrix_source(row), src):
+                parts.append(text[text.index('namespace Morse8'):])
+            print(f"physical cell={code_of(row)} marginal_intervals={count}", flush=True)
+        (out/(name+'.lean')).write_text('\n'.join(parts))
+        shards.append(dict(module=name, records=0, scope=scope))
     return shards
 
 
 def header(rows):
-    return ''.join(f'import Curve{code_of(row)}\n' for row in rows)
+    return ''.join(f'import {name}\n' for name, _ in batches(rows))
 
 
 def orbit(n, m, chosen, fixed=()):

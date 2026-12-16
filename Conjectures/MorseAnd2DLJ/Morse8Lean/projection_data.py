@@ -74,7 +74,7 @@ def matrix_source(data):
     # Full columns include trailing biased zero digits.
     for j in range(len(words)):
         words[j] += sum(1 << (55+56*k) for k in range(j+1,len(words)))
-    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.ProjectedMatrix
+    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.TriangleGram
 namespace Morse8
 set_option maxHeartbeats 200000000
 set_option maxRecDepth 16384
@@ -91,21 +91,30 @@ def {name} : ProjectedMatrix {n} where
     | some (false,e) => 1+edgeIndex e
     | some (true,e) => {d+1}+edgeIndex e]?.getD 0
 {field}
-theorem {name}_ok : {name}.ok = true := by decide +kernel
+theorem {name}_ok : {name}.ok = true := {name}.of_triangle (by decide +kernel)
 
 end Morse8
 """
 
+def initial(n, m, retained=False):
+    if n == 7:
+        lo = [677,677,694,724,760,820][min(m.bit_count(),5)]
+        return [(1496620000000,2500000000000) if m>>i&1 else (lo*10**9,1496630000000)
+                for i in range(21)]
+    pairs = list(combinations(range(8),2))
+    degree = [sum(m>>k&1 for k,e in enumerate(pairs) if i in e) for i in range(8)]
+    weak = (1603970000000,2471000000000 if retained else 2700000000000)
+    return [weak if m>>k&1 else (835000000000,1347000000000)
+            if retained and max(degree[i],degree[j]) >= 3 else (797400000000,1604000000000)
+            for k,(i,j) in enumerate(pairs)]
+
+
 def domains(data):
     n, m = data['n'], data['mask']
-    strong = ((797400000000,1604000000000) if n == 8 else
-              (820000000000 if m.bit_count() >= 5 else
-               760000000000 if m.bit_count() >= 4 else 724000000000,1496630000000))
-    weak = (1603970000000,2700000000000) if n == 8 else (1496620000000,2500000000000)
+    box = data['bounds'] if 'bounds' in data else initial(n,m)
     for k, ((i,j), (a,b,g,v,y,l)) in enumerate(zip(combinations(range(n),2),data['terms'],strict=True)):
         c = sum(w[i]*w[j] for w in data['vectors'])
-        bounds = data["bounds"][k] if "bounds" in data else (weak if (m >> k)&1 else strong)
-        yield (c-2*a,-b,-2*g,-v,-2*y), l, bounds
+        yield (c-2*a,-b,-2*g,-v,-2*y), l, box[k]
 
 
 class Range:

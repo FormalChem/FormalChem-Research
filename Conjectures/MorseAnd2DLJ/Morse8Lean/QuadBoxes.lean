@@ -11,7 +11,8 @@ def quadBox8 (m : ℕ) (e : Pair) : Fixed :=
 
 def quadBox7 (m count : ℕ) (e : EdgePair 7) : Fixed :=
   if m.testBit (edgeIndex e) then ⟨1496620000000,2500000000000⟩
-  else ⟨if 5 ≤ count then 820000000000 else if 4 ≤ count then 760000000000 else 724000000000,1496630000000⟩
+  else ⟨if 5 ≤ count then 820000000000 else if 4 ≤ count then 760000000000 else
+    if 3 ≤ count then 724000000000 else if 2 ≤ count then 694000000000 else 677000000000,1496630000000⟩
 
 private theorem field_coarse {d c : ℚ} (hd : |3*(2-d)| ≤ 8)
     (hc : (expRange 10 (3*(2-d))).2 ≤ c) {a b : ℝ} (h : (d:ℝ) ≤ a+b) :
@@ -110,8 +111,8 @@ private theorem repulsive_bound {r : ℝ} (hp : 0 < r) (a : ℚ)
   exact (not_lt_of_ge (h.trans (pairRange_sound 10 a a ha.2.2 ha.2.2 _ ⟨le_rfl,le_rfl⟩).1))
     (morsePair_strictAntiOn (by norm_num : (0:ℝ) < 3) ⟨hp,hn.le.trans hhi⟩ ⟨hlo,hhi⟩ hn)
 
-theorem physical_box7 {m k : ℕ} {X : Septet} (h : SevenCase m X)
-    (hk : (indexedGraph 7 m).card = k) (h3 : 3 ≤ k)
+theorem physical_box7_all {m k : ℕ} {X : Septet} (h : SevenCase m X)
+    (hk : (indexedGraph 7 m).card = k)
     (e : EdgePair 7) (he : e ∈ unorderedPairs 7) : (quadBox7 m k e).has (morseDistance X e.1 e.2) := by
   have hn := ne_of_lt (Finset.mem_filter.mp he).2
   have hw : m.testBit (edgeIndex e) = true ↔ e ∈ sevenGraph X := by
@@ -150,13 +151,39 @@ theorem physical_box7 {m k : ℕ} {X : Septet} (h : SevenCase m X)
         norm_num [fp,unitZ]
         simpa using repulsive_bound hp (19/25) (by decide +kernel)
           (by linarith only [hh,hb,hkk])
-      · have hv : retainedFloor 1 + 20 - (3/5:ℚ)*3 ≤ (pairRange 10 (181/250) (181/250)).1 :=
-          by decide +kernel
-        have hkk : (3:ℝ) ≤ k := by exact_mod_cast h3
-        have hh := (Rat.cast_le (K := ℝ)).mpr hv
-        push_cast at hh
-        norm_num [fp,unitZ]
-        simpa using repulsive_bound hp (181/250) (by decide +kernel)
-          (by linarith only [hh,hb,hkk])
+      · split
+        · rename_i h3
+          have hv : retainedFloor 1 + 20 - (3/5:ℚ)*3 ≤ (pairRange 10 (181/250) (181/250)).1 :=
+            by decide +kernel
+          have hkk : (3:ℝ) ≤ k := by exact_mod_cast h3
+          have hh := (Rat.cast_le (K := ℝ)).mpr hv
+          push_cast at hh
+          norm_num [fp,unitZ]
+          simpa using repulsive_bound hp (181/250) (by decide +kernel)
+            (by linarith only [hh,hb,hkk])
+        · split
+          · rename_i h2
+            have hv : retainedFloor 1 + 20 - (3/5:ℚ)*2 ≤ (pairRange 10 (347/500) (347/500)).1 :=
+              by decide +kernel
+            have hkk : (2:ℝ) ≤ k := by exact_mod_cast h2
+            have hh := (Rat.cast_le (K := ℝ)).mpr hv
+            push_cast at hh
+            norm_num [fp,unitZ]
+            simpa using repulsive_bound hp (347/500) (by decide +kernel)
+              (by linarith only [hh,hb,hkk])
+          · have hv : retainedFloor 1 + 5 + (71/5:ℚ) ≤ (pairRange 10 (677/1000) (677/1000)).1 :=
+              by decide +kernel
+            have hh := (Rat.cast_le (K := ℝ)).mpr hv
+            have hvtx := morse_sublevel_star_budget_rmin 3 X _ _ h.cap e.1 e.2 hn
+              (six_rank_floor.restrict X {e.1} (by simp))
+            norm_num at hh hvtx
+            norm_num [fp,unitZ]
+            simpa using repulsive_bound hp (677/1000) (by decide +kernel)
+              (by linarith only [hh,hvtx])
+
+theorem physical_box7 {m k : ℕ} {X : Septet} (h : SevenCase m X)
+    (hk : (indexedGraph 7 m).card = k) (_h3 : 3 ≤ k)
+    (e : EdgePair 7) (he : e ∈ unorderedPairs 7) : (quadBox7 m k e).has (morseDistance X e.1 e.2) :=
+  physical_box7_all h hk e he
 
 end Morse8

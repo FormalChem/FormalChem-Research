@@ -133,28 +133,46 @@ theorem seven_floor_from_leaves (hc : fineBox.covered fineCheck)
 theorem seven_floor_from_graphs (other : SevenRemaining sevenOpen) : SevenFloor :=
   seven_floor_from_leaves fineCovered other candidate_leaves
 
+theorem seven_floor : SevenFloor := by
+  apply seven_floor_from_graphs
+  intro m hm
+  simp [sevenOpen] at hm
+
 end Morse8
 """
     (out/'SeptetCatalogue.lean').write_text(text)
     return shards + [dict(module='SeptetCatalogue',records=leaves,scope='seven_routing')]
 
 
-def joint_result(out):
+def joint_result(out, stars):
+    from orbit_data import groups
+    cases = [(m, f"degree_excluded seven_floor (m := {m}) (i := {i}) (by decide +kernel)") for m,i in stars]
+    cases.extend((g['mask'],f"graph_{g['mask']}_from_floor seven_floor")
+                 for g in groups(8) if g.get('retained'))
+    proofs = ''.join(f"""theorem graph_{m} (X : Shape) (h : Physical {m} X) : False :=
+  {proof} X h
+
+""" for m,proof in cases)
     (out/'CombinedResult.lean').write_text("""import Result
 import SeptetCatalogue
 namespace Morse8
 open GeneralRigidityUniqueness
 
+""" + proofs + """theorem unique_if_closed
+    (replay : Remaining (reference centreLarger) limitsLarger.distance) :
+    GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
+  unique_with_floor seven_floor replay
+
 theorem unique_from_seven_cases (other : SevenRemaining sevenOpen)
     (leaves : SevenLeaves sevenCandidate chart7)
     (replay : Remaining (reference centreLarger) limitsLarger.distance) :
     GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
-  unique_if_closed (seven_floor_from_leaves fineCovered other leaves) replay
+  unique_with_floor (seven_floor_from_leaves fineCovered other leaves) replay
 
 theorem unique_from_remaining_graphs (other : SevenRemaining sevenOpen)
     (replay : Remaining (reference centreLarger) limitsLarger.distance) :
     GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
-  unique_if_closed (seven_floor_from_graphs other) replay
+  unique_with_floor (seven_floor_from_graphs other) replay
 
 end Morse8
 """)
