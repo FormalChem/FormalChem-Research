@@ -1,0 +1,10 @@
+import Stage7CClosure.GeneralTable045
+
+namespace Stage7C.General
+open Factored
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def window045_012 : Window table045 := ⟨3152647042767606521522300871770112, 3314906319596819884913878882058240, 0x7fffffffe8127f2455367fffffffea1e30a133857fffffffda3c7a82a350800000003981c3f83bc77fffffff545379bec4ad80000000821211df16c77fffffff587bfbcef657800000006aad3e3fa1d480000000198c094d748d8000000015e1931fe7957fffffffd8f3778ae7bb800000007936f3ca71c27ffffffff0e3a04a5f9b7fffffffe690e77bd5167fffffffe690e7cd4f23, by decide +kernel⟩
+
+end Stage7C.General

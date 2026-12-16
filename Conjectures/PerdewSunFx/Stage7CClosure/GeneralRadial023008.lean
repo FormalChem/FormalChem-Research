@@ -1,0 +1,19 @@
+import Stage7CClosure.GeneralWindows023000
+import Stage7CClosure.GeneralWindows023001
+
+namespace Stage7C.General
+open Factored
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def part023_0032 : Part table023 := (134567232, 24927404052631612576989177271, 27, .inr (window023_001, 79694))
+
+theorem part023_0032_ok : check table023 51973674609357405461364831420416 58311927610498552468848347447296 134239552 3362803476995 part023_0032 = true := by
+  decide +kernel
+
+def part023_0033 : Part table023 := (139810112, 24778213812234613082907039526, 27, .inr (window023_001, 79694))
+
+theorem part023_0033_ok : check table023 51973674609357405461364831420416 58311927610498552468848347447296 134567232 3371022959900 part023_0033 = true := by
+  decide +kernel
+
+end Stage7C.General
