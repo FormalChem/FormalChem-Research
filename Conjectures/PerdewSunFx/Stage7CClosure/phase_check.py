@@ -270,15 +270,20 @@ def envelope(b):
     return h**3+6*h*h*yc*(1+h*h), h**3*F(alpha[0], Q)*(1+h)+6*h*h*a
 
 
-def grid(w, top):
+def ordinates(w, top):
     # Inverse collocation is only a witness finder. Re-evaluate the
     # resulting signed polynomial with nonnegative dyadic basis bounds.
-    from flint import arb_mat, fmpz_mat
+    from flint import arb_mat
     g = arb_mat([w['G96'][17*i:17*i+17] for i in range(17)])
     v = transform*g*transpose
     controls = [int((-a.mid()*2**16).ceil().unique_fmpz()) for a in v.entries()]
     assert min(controls) >= top << 12
-    net = fmpz_mat(17, 17, controls)
+    return controls
+
+
+def grid(w, top):
+    from flint import fmpz_mat
+    net = fmpz_mat(17, 17, ordinates(w, top))
     x = (basis_lo*net*basis_lo.transpose()).entries()
     y = (basis_hi*net*basis_hi.transpose()).entries()
     return [(int(t) >> 176, -(-int(s) >> 176)) for s, t in zip(y, x)]
@@ -365,18 +370,37 @@ def init(path, out):
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('enable Python assertions')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
     parser.add_argument('--output', type=Path, default=Path('build/phase'))
     parser.add_argument('-j', type=int, choices=range(1,25), default=24)
     parser.add_argument('--bands', nargs='+', type=int)
     parser.add_argument('--limit', type=int)
+    parser.add_argument('--panels', action='store_true',
+                        help='export input for the Lean numerical calibration')
     args = parser.parse_args()
     start = monotonic()
     init(args.archive, args.output)
     order = args.bands or [58, 75, 100, 125, 132] + sorted(set(cells)-{58,75,100,125,132})
     if args.limit:
         cells = {k: v[:args.limit] for k, v in cells.items()}
+    if args.panels:
+        for i in order:
+            file = json.loads((archive / names[i]).read_text())
+            assert file['band'] == data['s']['bands'][i]
+            with (args.output / f'panel{i:03}.txt').open('w') as dst:
+                print(*cells[i][0][2:4], file=dst)
+                for _, j, a, b, c, d, top, rem in cells[i]:
+                    w = file['witnesses'][j]
+                    values = ordinates(w, top)
+                    assert max(values) < 2**160
+                    words = [sum(v << (160*l) for l, v in enumerate(values[k:k+17]))
+                             for k in range(0, 289, 17)]
+                    prices = [v for key in ('sd','yd','ss','ys') for v in rat(w[key])]
+                    print(c, d, top, *prices, *words, file=dst)
+        raise SystemExit(0)
     with get_context('fork').Pool(args.j) as pool:
         total = good = complete = 0
         for row in pool.imap_unordered(run, order):

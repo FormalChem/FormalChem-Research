@@ -4,15 +4,23 @@ namespace Stage7C.Phase
 set_option exponentiation.threshold 1024
 
 /-- Tabulation affects evaluation cost only. -/
-def tab {α : Type} (n : Nat) (f : Nat → α) : Nat → α :=
-  let xs := Array.ofFn fun i : Fin n => f i.val
-  fun i => match xs[i]? with
-    | some x => x
-    | none => f i
+structure Table (α : Type) where
+  xs : Array α
+  fallback : Nat → α
 
-theorem tab_eq {α : Type} (n : Nat) (f : Nat → α) : tab n f = f := by
+def Table.get {α : Type} (t : Table α) (i : Nat) : α :=
+  match t.xs[i]? with
+    | some x => x
+    | none => t.fallback i
+
+instance {α : Type} : CoeFun (Table α) (fun _ => Nat → α) := ⟨Table.get⟩
+
+def tab {α : Type} (n : Nat) (f : Nat → α) : Table α :=
+  ⟨Array.ofFn fun i : Fin n => f i.val, f⟩
+
+theorem tab_eq {α : Type} (n : Nat) (f : Nat → α) : (tab n f).get = f := by
   funext i
-  simp only [tab,Array.getElem?_ofFn]
+  simp only [Table.get,tab,Array.getElem?_ofFn]
   by_cases h : i < n <;> simp [h]
 
 def weight (r : Box) (c : Int) : Box :=
@@ -36,7 +44,7 @@ def amplitude (bs : List Block) (v : Nat → Box × Box) (i j : Nat) : Box :=
 structure Gaussian where
   rate : Box
   degree : Nat
-  coeff : Nat → Box
+  coeff : Table Box
 
 def polynomial (p : Box) (n : Nat) (w : Nat → Box) : Gaussian :=
   let a := pref p
@@ -78,12 +86,12 @@ def ySep (t : Box) (i j : Nat) := (mul (screenRate j) t).sub (screenRate i)
 
 structure Frame where
   t : Box
-  left : Nat → Gaussian
-  right : Nat → Gaussian
-  both : Nat → Nat → Gaussian
-  yl : Nat → Box
-  yr : Nat → Box
-  exceptional : Nat → Nat → Box
+  left : Table Gaussian
+  right : Table Gaussian
+  both : Table (Table Gaussian)
+  yl : Table Box
+  yr : Table Box
+  exceptional : Table (Table Box)
 
 def frame (t : Box) : Frame :=
   let e := amplitude blocksE (waves blocksE t)
