@@ -1,0 +1,12 @@
+import Tail311_120Bands
+
+namespace RefinedBMV.Phase7H.Newton.Sweep.R311_120
+open Tile
+set_option maxRecDepth 30000
+set_option maxHeartbeats 80000000
+set_option Elab.async false
+
+theorem done6 : Range (Done .c120 .r311 fmt recd lines exceptY) 6 7 :=
+  finishRow [] (by decide +kernel) nilDone
+
+end RefinedBMV.Phase7H.Newton.Sweep.R311_120

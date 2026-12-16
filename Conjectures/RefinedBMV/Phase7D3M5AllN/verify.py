@@ -1,5 +1,7 @@
-"""Run from this directory with the Lake packages directory as argument."""
+"""Usage: python3 -B verify.py LAKE_PACKAGES [WORKERS] (default 10)."""
 import concurrent.futures
+from graphlib import TopologicalSorter
+import heapq
 import os
 from pathlib import Path
 import re
@@ -14,16 +16,19 @@ def audit(modules, dest):
     names = ", ".join(f"`{m}" for m in modules)
     dest.write_text(imports + """
 import Lean
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 20000
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
   let localModules : Array Name := #[""" + names + """]
+  let selected := localModules.foldl (fun (a : NameSet) n => a.insert n) NameSet.empty
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
   let mut count : Nat := 0
   let mut seen := NameSet.empty
   let mut origins := NameSet.empty
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    if localModules.contains mod then
+    if selected.contains mod then
       origins := origins.insert mod
       for name in data.constNames do
         count := count + 1
@@ -66,18 +71,20 @@ def build(packages, out, jobs):
     def is_check(name):
         return re.match(r"^(Check|Five[0-9]|Bound[0-9]|Support[0-9])", name) is not None
 
-    done, running = {}, {}
+    graph = TopologicalSorter(deps)
+    graph.prepare()
+    done, running, ready = {}, {}, []
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-        while deps or running:
-            ready = [m for m in deps if deps[m] <= done.keys()]
-            ready.sort(key=lambda m: (is_check(m), "_102" not in m, m))
-            for m in ready[:jobs-len(running)]:
+        while graph.is_active():
+            for m in graph.get_ready():
+                heapq.heappush(ready, (m.startswith("Tail") and m != "TailReduction", "_102" not in m, m))
+            while ready and len(running) < jobs:
+                m = heapq.heappop(ready)[2]
                 running[pool.submit(compile_one, m)] = m
-                del deps[m]
-            if not running:
-                raise ValueError(f"cycle in {deps}")
             for fut in concurrent.futures.wait(running, return_when=concurrent.futures.FIRST_COMPLETED).done:
-                done[running.pop(fut)] = fut.result()
+                m = running.pop(fut)
+                done[m] = fut.result()
+                graph.done(m)
     checks = [rss for name, rss in done.items() if is_check(name)]
     print(f"modules={len(modules)} workers={jobs} peak_KiB={max(done.values())} "
           f"checks={len(checks)} check_peak_KiB={max(checks)} wall_s={time.monotonic()-start:.2f}")
@@ -87,6 +94,7 @@ if __name__ == "__main__":
     start = time.monotonic()
     root = Path(__file__).resolve().parent
     packages = Path(sys.argv[1]).resolve(strict=True)
+    jobs = int(sys.argv[2]) if len(sys.argv) > 2 else 10
     os.chdir(root)
     with tempfile.TemporaryDirectory(dir=root) as work:
-        build(packages, Path(work), 10)
+        build(packages, Path(work), jobs)

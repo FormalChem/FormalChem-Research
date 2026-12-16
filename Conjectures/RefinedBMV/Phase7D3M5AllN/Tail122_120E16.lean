@@ -1,0 +1,19 @@
+import Tail122_120Bands
+
+namespace RefinedBMV.Phase7H.Newton.Sweep.R122_120
+open Tile
+set_option maxRecDepth 30000
+set_option maxHeartbeats 80000000
+set_option Elab.async false
+
+private def ps16_0 : List (ℕ × Plan) :=
+  [(6,(.one .original (.patch .sum (.leaf ⟨(.split 1 1 (.fork (.fork .leaf .leaf) .leaf)),(.split 1 1 (.fork (.fork .leaf .leaf) .leaf)),(.split 1 1 (.fork (.fork .leaf .leaf) .leaf)),(.split 1 1 (.fork (.fork .leaf .leaf) .leaf)),(.split 1 1 (.fork (.fork .leaf .leaf) .leaf)),.direct⟩)))),
+   (7,(.one .swap (.binary ⟨(.split 1 1 (.fork .leaf .leaf)),.direct,.direct,.direct,.direct,.direct⟩)))]
+
+private theorem check16_0 : ∀ j ∈ ps16_0.map Prod.fst, EntryDone .c120 .r122 fmt recd lines 16 j :=
+  batch_done ps16_0 (by decide +kernel)
+
+theorem done16 : Range (Done .c120 .r122 fmt recd lines exceptY) 16 17 :=
+  finishRow (ps16_0.map Prod.fst) (by decide +kernel) check16_0
+
+end RefinedBMV.Phase7H.Newton.Sweep.R122_120

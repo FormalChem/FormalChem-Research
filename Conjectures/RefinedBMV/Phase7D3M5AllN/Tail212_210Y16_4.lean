@@ -1,0 +1,24 @@
+import Tail212_210X16
+
+namespace RefinedBMV.Phase7H.Newton.Sweep.R212_210
+
+set_option maxRecDepth 30000
+set_option maxHeartbeats 80000000
+set_option Elab.async false
+
+private theorem piece16_4 : Range (fun n => verifyColumn fmt ys exceptY p16 n = true) 4 14 :=
+  Range.of_all (p := verifyColumn fmt ys exceptY p16) (by decide +kernel)
+
+private theorem piece16_14 : Range (fun n => verifyColumn fmt ys exceptY p16 n = true) 14 24 :=
+  Range.of_all (p := verifyColumn fmt ys exceptY p16) (by decide +kernel)
+
+private theorem piece16_24 : Range (fun n => verifyColumn fmt ys exceptY p16 n = true) 24 34 :=
+  Range.of_all (p := verifyColumn fmt ys exceptY p16) (by decide +kernel)
+
+private theorem piece16_34 : Range (fun n => verifyColumn fmt ys exceptY p16 n = true) 34 43 :=
+  Range.of_all (p := verifyColumn fmt ys exceptY p16) (by decide +kernel)
+
+theorem col16_4 : Range (fun n => verifyColumn fmt ys exceptY p16 n = true) 4 43 :=
+  (Range.join (Range.join piece16_4 piece16_14) (Range.join piece16_24 piece16_34))
+
+end RefinedBMV.Phase7H.Newton.Sweep.R212_210
