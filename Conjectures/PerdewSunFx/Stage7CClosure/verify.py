@@ -147,10 +147,17 @@ run_cmd do
                  "Stage7C.bridge", "Stage7C.exchange", "Stage7C.unpolarized"):
         with path.open("a") as out:
             print(f"#print axioms {name}", file=out)
-    if "Stage7CClosure.Reduced7C8" in modules:
-        with path.open("a") as out:
-            for name in ("bridge_of_7c8", "exchange_of_7c8", "unpolarized_of_7c8"):
-                print(f"#print axioms Stage7C.{name}", file=out)
+    with path.open("a") as out:
+        for module in modules:
+            match = re.fullmatch(r"Stage7CClosure\.Reduced7C(\d+)", module)
+            if match and int(match[1]) >= 8:
+                suffix = "of_7c" + match[1]
+            elif module == "Stage7CClosure.Unconditional":
+                suffix = "unconditional"
+            else:
+                continue
+            for name in ("bridge", "exchange", "unpolarized"):
+                print(f"#print axioms Stage7C.{name}_{suffix}", file=out)
     subprocess.run(["lean", *FLAGS, path], env=env, cwd=ROOT, check=True)
 
 
