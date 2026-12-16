@@ -162,8 +162,10 @@ run_cmd do
             else:
                 continue
             names = ["bridge", "exchange", "unpolarized"]
-            if suffix == "unconditional" or int(match[1]) >= 11:
+            if not match or int(match[1]) >= 11:
                 names += ["reduced_slice", "extended_exchange"]
+            if suffix == "unconditional":
+                names += ["extended_unpolarized", "remaining_sign"]
             for name in names:
                 print(f"#print axioms Stage7C.{name}_{suffix}", file=out)
     subprocess.run(["lean", *FLAGS, path], env=env, cwd=ROOT, check=True)

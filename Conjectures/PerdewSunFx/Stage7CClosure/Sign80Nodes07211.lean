@@ -1,0 +1,34 @@
+import Stage7CClosure.Sign80Data072
+import Stage7CClosure.Sign80Cached
+
+namespace Stage7C.Sign80.Lobatto.Band072.At11
+open Phase Phase.Vector
+set_option maxHeartbeats 240000000
+set_option maxRecDepth 65536
+
+def w : Packed.Row := packedAt% 2846136 3501496 14 11
+def v : Matrices := matrixAt% 2846136 3501496 14 11
+def t := axisT 2846136 3501496 14 11
+def r := rounded (restore t v)
+
+private theorem mat : agrees t v = true := by decide +kernel
+private theorem adm : admissible t = true := by decide +kernel
+private theorem y : Packed.screenOK r w = true := by decide +kernel
+private theorem g0 : Packed.rowOK r w 0 = true := by decide +kernel
+private theorem g1 : Packed.rowOK r w 1 = true := by decide +kernel
+private theorem g2 : Packed.rowOK r w 2 = true := by decide +kernel
+private theorem g3 : Packed.rowOK r w 3 = true := by decide +kernel
+private theorem g4 : Packed.rowOK r w 4 = true := by decide +kernel
+private theorem g5 : Packed.rowOK r w 5 = true := by decide +kernel
+private theorem g6 : Packed.rowOK r w 6 = true := by decide +kernel
+private theorem g7 : Packed.rowOK r w 7 = true := by decide +kernel
+private theorem part0 : fastBatch w 14 11 cells0 = true := by decide +kernel
+private theorem part1 : fastBatch w 14 11 cells1 = true := by decide +kernel
+private theorem part2 : fastBatch w 14 11 cells2 = true := by decide +kernel
+private theorem part3 : fastBatch w 14 11 cells3 = true := by decide +kernel
+
+theorem valid : ValidRow 2846136 3501496 14 cells 11 :=
+  ⟨v,w,mat,adm,Bool.and_eq_true_iff.mpr ⟨y, Packed.eight g0 g1 g2 g3 g4 g5 g6 g7⟩,
+    batch_of_fast (by decide) (fast_append (fast_append (fast_append (part0) part1) part2) part3)⟩
+
+end Stage7C.Sign80.Lobatto.Band072.At11
