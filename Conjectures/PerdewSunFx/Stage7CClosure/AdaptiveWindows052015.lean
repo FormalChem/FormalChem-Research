@@ -1,0 +1,12 @@
+import Stage7CClosure.AdaptiveTable052
+
+namespace Stage7C.Adaptive
+open Signed Factored
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def window052_015 : Window table052 := ⟨10799115463344286271350414606598144, 10900527511362544623470150863028224, 0x7fffffffb468fe1aa9557fffffffb7d4b61ab9707fffffff961adf36961f800000001b777136506a7fffffff4078b544eb1c80000000920dabf951787fffffff24acbc6eab70800000008068618dbf867ffffffffa3b6cade19b7ffffffff41da6bfee54800000000f69c8850d8c800000000e7c5d9176307ffffffffb5778f718d8800000004af952204971800000004af95271c632, by decide +kernel⟩
+
+def slice052_015_0 : Slice table052 := ⟨window052_015, 83076749736557242056487941267521536, 2219, 2501, by decide +kernel, none⟩
+
+end Stage7C.Adaptive

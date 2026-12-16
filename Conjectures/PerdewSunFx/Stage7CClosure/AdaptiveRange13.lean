@@ -1,0 +1,16 @@
+import Stage7CClosure.AdaptiveProjection
+
+namespace Stage7C.Adaptive
+open Signed Factored
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+theorem long25 : checkE coefficients 367875523772190442527156190973802863954 544277562501638021048106124091824073005 145 = true := by decide +kernel
+
+theorem long26 : checkE coefficients 544277562501638021048106124091824073005 844106821360648399036491294817496247715 145 = true := by decide +kernel
+
+theorem long27 : checkE coefficients 844106821360648399036491294817496247715 1428000397301588996939466954081134207666 145 = true := by decide +kernel
+
+theorem long28 : checkE coefficients 1428000397301588996939466954081134207666 1565298887836316931931523194186133772697 145 = true := by decide +kernel
+
+end Stage7C.Adaptive

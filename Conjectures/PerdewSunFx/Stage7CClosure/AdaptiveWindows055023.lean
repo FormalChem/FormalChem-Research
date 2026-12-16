@@ -1,0 +1,20 @@
+import Stage7CClosure.AdaptiveTable055
+
+namespace Stage7C.Adaptive
+open Signed Factored
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def window055_023 : Window table055 := ⟨18486148703128269362026422843998208, 18891796895201302770505367869718528, 0x7fffffffe91ae803a1277fffffffe834c3d501447ffffffff3187ee268287ffffffff8dc8c90ea6a7fffffff7d0c8554988780000000582fec167d7d7fffffff64a0566e0c9a800000005eea7a6c68bd8000000011276a445461800000001d38fc6406127fffffffa1c56b7daf2a80000000e91eb1f37ce77fffffff7b50c5d3ebf580000000efa047313e2a80000000efa04782baeb, by decide +kernel⟩
+
+def slice055_023_0 : Slice table055 := ⟨window055_023, 10384593717069655257060992658440192, 4709, 5108, by decide +kernel, none⟩
+
+def slice055_023_1 : Slice table055 := ⟨window055_023, 83076749736557242056487941267521536, 4721, 5120, by decide +kernel, none⟩
+
+def slice055_023_2 : Slice table055 := ⟨window055_023, 332306998946228968225951765070086144, 4765, 5164, by decide +kernel, none⟩
+
+def slice055_023_3 : Slice table055 := ⟨window055_023, 1701411834604692317316873037158841058, 4955, 5354, by decide +kernel, none⟩
+
+def slice055_023_4 : Slice table055 := ⟨window055_023, 340282366920938463463374607431768211456, 4977, 7246, by decide +kernel, none⟩
+
+end Stage7C.Adaptive
