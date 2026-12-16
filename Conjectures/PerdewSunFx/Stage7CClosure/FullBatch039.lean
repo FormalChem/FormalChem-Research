@@ -1,0 +1,142 @@
+import Stage7CClosure.SignedBatch039
+import Stage7CClosure.FullRadial039000
+import Stage7CClosure.FullRadial039001
+import Stage7CClosure.FullRadial039002
+import Stage7CClosure.FullRadial039003
+import Stage7CClosure.FullRadial039004
+import Stage7CClosure.FullRadial039005
+import Stage7CClosure.FullRadial039006
+import Stage7CClosure.FullRadial039007
+import Stage7CClosure.FullRadial039008
+import Stage7CClosure.FullRadial039009
+import Stage7CClosure.FullRadial039010
+import Stage7CClosure.FullRadial039011
+import Stage7CClosure.FullRadial039012
+import Stage7CClosure.FullRadial039013
+import Stage7CClosure.FullRadial039014
+import Stage7CClosure.FullRadial039015
+import Stage7CClosure.FullRadial039016
+import Stage7CClosure.FullRadial039017
+import Stage7CClosure.FullRadial039018
+import Stage7CClosure.FullRadial039019
+import Stage7CClosure.FullRadial039020
+import Stage7CClosure.FullRadial039021
+import Stage7CClosure.FullRadial039022
+import Stage7CClosure.FullRadial039023
+import Stage7CClosure.FullRadial039024
+import Stage7CClosure.FullRadial039025
+import Stage7CClosure.FullRadial039026
+import Stage7CClosure.FullRadial039027
+import Stage7CClosure.FullRadial039028
+import Stage7CClosure.FullRadial039029
+import Stage7CClosure.FullRadial039030
+import Stage7CClosure.FullRadial039031
+import Stage7CClosure.FullRadial039032
+import Stage7CClosure.FullRadial039033
+import Stage7CClosure.FullRadial039034
+import Stage7CClosure.FullRadial039035
+import Stage7CClosure.FullRadial039036
+import Stage7CClosure.FullRadial039037
+import Stage7CClosure.FullRadial039038
+import Stage7CClosure.FullRadial039039
+import Stage7CClosure.FullRadial039040
+import Stage7CClosure.FullRadial039041
+import Stage7CClosure.FullRadial039042
+import Stage7CClosure.FullRadial039043
+import Stage7CClosure.FullRadial039044
+import Stage7CClosure.FullRadial039045
+import Stage7CClosure.FullRadial039046
+import Stage7CClosure.FullRadial039047
+import Stage7CClosure.FullRadial039048
+import Stage7CClosure.FullRadial039049
+import Stage7CClosure.FullRadial039050
+import Stage7CClosure.FullRadial039051
+import Stage7CClosure.FullRadial039052
+import Stage7CClosure.FullRadial039053
+import Stage7CClosure.FullRadial039054
+import Stage7CClosure.FullRadial039055
+import Stage7CClosure.FullRadial039056
+import Stage7CClosure.FullRadial039057
+import Stage7CClosure.FullRadial039058
+import Stage7CClosure.FullRadial039059
+import Stage7CClosure.FullRadial039060
+import Stage7CClosure.FullRadial039061
+import Stage7CClosure.FullRadial039062
+import Stage7CClosure.FullRadial039063
+import Stage7CClosure.FullRadial039064
+import Stage7CClosure.FullRadial039065
+import Stage7CClosure.FullRadial039066
+import Stage7CClosure.FullRadial039067
+import Stage7CClosure.FullRadial039068
+import Stage7CClosure.FullRadial039069
+import Stage7CClosure.FullRadial039070
+import Stage7CClosure.FullRadial039071
+import Stage7CClosure.FullRadial039072
+import Stage7CClosure.FullRadial039073
+import Stage7CClosure.FullRadial039074
+import Stage7CClosure.FullRadial039075
+import Stage7CClosure.FullRadial039076
+import Stage7CClosure.FullRadial039077
+import Stage7CClosure.FullRadial039078
+import Stage7CClosure.FullRadial039079
+import Stage7CClosure.FullRadial039080
+import Stage7CClosure.FullRadial039081
+import Stage7CClosure.FullRadial039082
+import Stage7CClosure.FullRadial039083
+import Stage7CClosure.FullRadial039084
+import Stage7CClosure.FullRadial039085
+import Stage7CClosure.FullRadial039086
+import Stage7CClosure.FullRadial039087
+import Stage7CClosure.FullRadial039088
+import Stage7CClosure.FullRadial039089
+import Stage7CClosure.FullRadial039090
+import Stage7CClosure.FullRadial039091
+import Stage7CClosure.FullRadial039092
+import Stage7CClosure.FullRadial039093
+import Stage7CClosure.FullRadial039094
+import Stage7CClosure.FullRadial039095
+import Stage7CClosure.FullRadial039096
+import Stage7CClosure.FullRadial039097
+import Stage7CClosure.FullRadial039098
+import Stage7CClosure.FullRadial039099
+import Stage7CClosure.FullRadial039100
+import Stage7CClosure.FullRadial039101
+import Stage7CClosure.FullRadial039102
+
+namespace Stage7C.Full
+open Factored
+set_option maxRecDepth 32768
+set_option maxHeartbeats 180000000
+
+def batch039 : BandProof Signed.signed039 :=
+  ⟨table039, caps039, 881017167158619434040208727736320, 1083841263195136138279681240596480, 0x1a00000000000000000000000000000000001900000000000000000000000000000000001800000000000000000000000000000000001700000000000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000001500000000000000000000000000000000001400000000000000000000000000000000001300000000000000000000000000000000001200000000000000000000000000000000001100000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000000000000000000000000000000000006000000000000000000000000000000000005000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, [
+    [record section039_0000_ok],
+    [record section039_0001_ok],
+    [record section039_0002_ok],
+    [record section039_0003_ok],
+    [record section039_0004_ok],
+    [record section039_0005_ok],
+    [record section039_0006_ok],
+    [record section039_0007_ok],
+    [record section039_0008_ok],
+    [record section039_0009_ok],
+    [record section039_0010_ok],
+    [record section039_0011_ok],
+    [record section039_0012_ok],
+    [record section039_0013_ok],
+    [record section039_0014_ok, record section039_0015_ok],
+    [record section039_0016_ok, record section039_0017_ok, record section039_0018_ok, record section039_0019_ok, record section039_0020_ok, record section039_0021_ok, record section039_0022_ok],
+    [record section039_0023_ok, record section039_0024_ok, record section039_0025_ok, record section039_0026_ok, record section039_0027_ok, record section039_0028_ok, record section039_0029_ok, record section039_0030_ok, record section039_0031_ok, record section039_0032_ok, record section039_0033_ok, record section039_0034_ok],
+    [record section039_0035_ok, record section039_0036_ok, record section039_0037_ok, record section039_0038_ok, record section039_0039_ok, record section039_0040_ok, record section039_0041_ok, record section039_0042_ok, record section039_0043_ok, record section039_0044_ok, record section039_0045_ok, record section039_0046_ok, record section039_0047_ok, record section039_0048_ok, record section039_0049_ok, record section039_0050_ok, record section039_0051_ok, record section039_0052_ok, record section039_0053_ok, record section039_0054_ok, record section039_0055_ok, record section039_0056_ok, record section039_0057_ok, record section039_0058_ok, record section039_0059_ok, record section039_0060_ok, record section039_0061_ok, record section039_0062_ok, record section039_0063_ok, record section039_0064_ok],
+    [record section039_0065_ok, record section039_0066_ok],
+    [record section039_0067_ok],
+    [record section039_0068_ok, record section039_0069_ok],
+    [record section039_0070_ok],
+    [record section039_0071_ok, record section039_0072_ok, record section039_0073_ok, record section039_0074_ok, record section039_0075_ok, record section039_0076_ok, record section039_0077_ok, record section039_0078_ok, record section039_0079_ok, record section039_0080_ok, record section039_0081_ok, record section039_0082_ok, record section039_0083_ok, record section039_0084_ok, record section039_0085_ok, record section039_0086_ok, record section039_0087_ok, record section039_0088_ok, record section039_0089_ok, record section039_0090_ok, record section039_0091_ok, record section039_0092_ok, record section039_0093_ok, record section039_0094_ok, record section039_0095_ok, record section039_0096_ok, record section039_0097_ok, record section039_0098_ok, record section039_0099_ok, record section039_0100_ok, record section039_0101_ok, record section039_0102_ok, record section039_0103_ok, record section039_0104_ok, record section039_0105_ok, record section039_0106_ok, record section039_0107_ok, record section039_0108_ok, record section039_0109_ok, record section039_0110_ok, record section039_0111_ok, record section039_0112_ok, record section039_0113_ok, record section039_0114_ok, record section039_0115_ok, record section039_0116_ok, record section039_0117_ok, record section039_0118_ok, record section039_0119_ok, record section039_0120_ok, record section039_0121_ok, record section039_0122_ok, record section039_0123_ok, record section039_0124_ok, record section039_0125_ok, record section039_0126_ok, record section039_0127_ok, record section039_0128_ok, record section039_0129_ok, record section039_0130_ok, record section039_0131_ok, record section039_0132_ok, record section039_0133_ok, record section039_0134_ok, record section039_0135_ok, record section039_0136_ok, record section039_0137_ok, record section039_0138_ok, record section039_0139_ok, record section039_0140_ok, record section039_0141_ok, record section039_0142_ok, record section039_0143_ok, record section039_0144_ok, record section039_0145_ok, record section039_0146_ok, record section039_0147_ok, record section039_0148_ok, record section039_0149_ok, record section039_0150_ok, record section039_0151_ok, record section039_0152_ok, record section039_0153_ok, record section039_0154_ok, record section039_0155_ok, record section039_0156_ok, record section039_0157_ok, record section039_0158_ok, record section039_0159_ok, record section039_0160_ok, record section039_0161_ok, record section039_0162_ok, record section039_0163_ok, record section039_0164_ok, record section039_0165_ok, record section039_0166_ok, record section039_0167_ok, record section039_0168_ok, record section039_0169_ok, record section039_0170_ok, record section039_0171_ok, record section039_0172_ok, record section039_0173_ok, record section039_0174_ok, record section039_0175_ok, record section039_0176_ok, record section039_0177_ok, record section039_0178_ok, record section039_0179_ok, record section039_0180_ok, record section039_0181_ok, record section039_0182_ok, record section039_0183_ok, record section039_0184_ok, record section039_0185_ok, record section039_0186_ok, record section039_0187_ok, record section039_0188_ok, record section039_0189_ok, record section039_0190_ok, record section039_0191_ok, record section039_0192_ok, record section039_0193_ok, record section039_0194_ok, record section039_0195_ok, record section039_0196_ok, record section039_0197_ok, record section039_0198_ok, record section039_0199_ok, record section039_0200_ok, record section039_0201_ok, record section039_0202_ok, record section039_0203_ok, record section039_0204_ok, record section039_0205_ok, record section039_0206_ok, record section039_0207_ok, record section039_0208_ok, record section039_0209_ok, record section039_0210_ok, record section039_0211_ok, record section039_0212_ok, record section039_0213_ok, record section039_0214_ok, record section039_0215_ok, record section039_0216_ok, record section039_0217_ok, record section039_0218_ok, record section039_0219_ok, record section039_0220_ok, record section039_0221_ok, record section039_0222_ok, record section039_0223_ok, record section039_0224_ok, record section039_0225_ok, record section039_0226_ok, record section039_0227_ok, record section039_0228_ok, record section039_0229_ok, record section039_0230_ok, record section039_0231_ok, record section039_0232_ok, record section039_0233_ok, record section039_0234_ok, record section039_0235_ok, record section039_0236_ok, record section039_0237_ok, record section039_0238_ok, record section039_0239_ok, record section039_0240_ok, record section039_0241_ok, record section039_0242_ok, record section039_0243_ok, record section039_0244_ok, record section039_0245_ok, record section039_0246_ok, record section039_0247_ok, record section039_0248_ok, record section039_0249_ok, record section039_0250_ok, record section039_0251_ok, record section039_0252_ok, record section039_0253_ok, record section039_0254_ok, record section039_0255_ok, record section039_0256_ok, record section039_0257_ok, record section039_0258_ok, record section039_0259_ok, record section039_0260_ok, record section039_0261_ok, record section039_0262_ok, record section039_0263_ok, record section039_0264_ok, record section039_0265_ok, record section039_0266_ok, record section039_0267_ok, record section039_0268_ok, record section039_0269_ok, record section039_0270_ok, record section039_0271_ok, record section039_0272_ok, record section039_0273_ok, record section039_0274_ok, record section039_0275_ok, record section039_0276_ok, record section039_0277_ok, record section039_0278_ok, record section039_0279_ok, record section039_0280_ok, record section039_0281_ok, record section039_0282_ok, record section039_0283_ok, record section039_0284_ok, record section039_0285_ok, record section039_0286_ok, record section039_0287_ok, record section039_0288_ok, record section039_0289_ok, record section039_0290_ok, record section039_0291_ok, record section039_0292_ok, record section039_0293_ok, record section039_0294_ok, record section039_0295_ok, record section039_0296_ok, record section039_0297_ok, record section039_0298_ok, record section039_0299_ok, record section039_0300_ok, record section039_0301_ok, record section039_0302_ok, record section039_0303_ok, record section039_0304_ok, record section039_0305_ok, record section039_0306_ok, record section039_0307_ok, record section039_0308_ok, record section039_0309_ok, record section039_0310_ok, record section039_0311_ok, record section039_0312_ok, record section039_0313_ok, record section039_0314_ok, record section039_0315_ok, record section039_0316_ok, record section039_0317_ok, record section039_0318_ok, record section039_0319_ok, record section039_0320_ok, record section039_0321_ok, record section039_0322_ok, record section039_0323_ok, record section039_0324_ok, record section039_0325_ok, record section039_0326_ok, record section039_0327_ok, record section039_0328_ok, record section039_0329_ok, record section039_0330_ok, record section039_0331_ok, record section039_0332_ok, record section039_0333_ok, record section039_0334_ok, record section039_0335_ok, record section039_0336_ok, record section039_0337_ok, record section039_0338_ok, record section039_0339_ok, record section039_0340_ok, record section039_0341_ok, record section039_0342_ok, record section039_0343_ok, record section039_0344_ok, record section039_0345_ok, record section039_0346_ok, record section039_0347_ok, record section039_0348_ok, record section039_0349_ok, record section039_0350_ok, record section039_0351_ok, record section039_0352_ok, record section039_0353_ok],
+    [record section039_0354_ok, record section039_0355_ok, record section039_0356_ok, record section039_0357_ok, record section039_0358_ok, record section039_0359_ok, record section039_0360_ok, record section039_0361_ok, record section039_0362_ok, record section039_0363_ok, record section039_0364_ok, record section039_0365_ok, record section039_0366_ok, record section039_0367_ok, record section039_0368_ok, record section039_0369_ok, record section039_0370_ok, record section039_0371_ok, record section039_0372_ok, record section039_0373_ok, record section039_0374_ok, record section039_0375_ok, record section039_0376_ok, record section039_0377_ok, record section039_0378_ok, record section039_0379_ok, record section039_0380_ok, record section039_0381_ok, record section039_0382_ok, record section039_0383_ok, record section039_0384_ok, record section039_0385_ok, record section039_0386_ok, record section039_0387_ok, record section039_0388_ok, record section039_0389_ok, record section039_0390_ok, record section039_0391_ok, record section039_0392_ok, record section039_0393_ok, record section039_0394_ok, record section039_0395_ok, record section039_0396_ok, record section039_0397_ok, record section039_0398_ok, record section039_0399_ok, record section039_0400_ok, record section039_0401_ok, record section039_0402_ok, record section039_0403_ok, record section039_0404_ok, record section039_0405_ok, record section039_0406_ok, record section039_0407_ok, record section039_0408_ok, record section039_0409_ok, record section039_0410_ok, record section039_0411_ok, record section039_0412_ok, record section039_0413_ok, record section039_0414_ok, record section039_0415_ok, record section039_0416_ok, record section039_0417_ok, record section039_0418_ok, record section039_0419_ok, record section039_0420_ok, record section039_0421_ok, record section039_0422_ok, record section039_0423_ok, record section039_0424_ok, record section039_0425_ok, record section039_0426_ok, record section039_0427_ok, record section039_0428_ok, record section039_0429_ok, record section039_0430_ok, record section039_0431_ok, record section039_0432_ok, record section039_0433_ok, record section039_0434_ok, record section039_0435_ok, record section039_0436_ok, record section039_0437_ok, record section039_0438_ok, record section039_0439_ok, record section039_0440_ok, record section039_0441_ok, record section039_0442_ok, record section039_0443_ok, record section039_0444_ok, record section039_0445_ok, record section039_0446_ok, record section039_0447_ok, record section039_0448_ok, record section039_0449_ok, record section039_0450_ok, record section039_0451_ok, record section039_0452_ok, record section039_0453_ok, record section039_0454_ok, record section039_0455_ok, record section039_0456_ok, record section039_0457_ok, record section039_0458_ok, record section039_0459_ok, record section039_0460_ok, record section039_0461_ok, record section039_0462_ok, record section039_0463_ok, record section039_0464_ok, record section039_0465_ok, record section039_0466_ok, record section039_0467_ok, record section039_0468_ok, record section039_0469_ok, record section039_0470_ok, record section039_0471_ok, record section039_0472_ok, record section039_0473_ok, record section039_0474_ok, record section039_0475_ok, record section039_0476_ok, record section039_0477_ok, record section039_0478_ok, record section039_0479_ok, record section039_0480_ok, record section039_0481_ok, record section039_0482_ok, record section039_0483_ok, record section039_0484_ok, record section039_0485_ok, record section039_0486_ok, record section039_0487_ok, record section039_0488_ok, record section039_0489_ok, record section039_0490_ok, record section039_0491_ok, record section039_0492_ok, record section039_0493_ok, record section039_0494_ok, record section039_0495_ok, record section039_0496_ok, record section039_0497_ok, record section039_0498_ok, record section039_0499_ok, record section039_0500_ok, record section039_0501_ok],
+    [record section039_0502_ok, record section039_0503_ok, record section039_0504_ok, record section039_0505_ok, record section039_0506_ok, record section039_0507_ok, record section039_0508_ok, record section039_0509_ok, record section039_0510_ok, record section039_0511_ok, record section039_0512_ok, record section039_0513_ok, record section039_0514_ok, record section039_0515_ok, record section039_0516_ok, record section039_0517_ok, record section039_0518_ok, record section039_0519_ok, record section039_0520_ok, record section039_0521_ok, record section039_0522_ok, record section039_0523_ok, record section039_0524_ok, record section039_0525_ok, record section039_0526_ok, record section039_0527_ok, record section039_0528_ok, record section039_0529_ok, record section039_0530_ok, record section039_0531_ok, record section039_0532_ok, record section039_0533_ok, record section039_0534_ok, record section039_0535_ok, record section039_0536_ok, record section039_0537_ok, record section039_0538_ok, record section039_0539_ok, record section039_0540_ok, record section039_0541_ok, record section039_0542_ok, record section039_0543_ok, record section039_0544_ok, record section039_0545_ok, record section039_0546_ok, record section039_0547_ok, record section039_0548_ok, record section039_0549_ok, record section039_0550_ok, record section039_0551_ok, record section039_0552_ok, record section039_0553_ok, record section039_0554_ok, record section039_0555_ok, record section039_0556_ok, record section039_0557_ok, record section039_0558_ok, record section039_0559_ok, record section039_0560_ok, record section039_0561_ok, record section039_0562_ok, record section039_0563_ok, record section039_0564_ok, record section039_0565_ok, record section039_0566_ok, record section039_0567_ok, record section039_0568_ok, record section039_0569_ok, record section039_0570_ok, record section039_0571_ok, record section039_0572_ok, record section039_0573_ok, record section039_0574_ok, record section039_0575_ok, record section039_0576_ok, record section039_0577_ok, record section039_0578_ok, record section039_0579_ok, record section039_0580_ok, record section039_0581_ok, record section039_0582_ok, record section039_0583_ok, record section039_0584_ok, record section039_0585_ok, record section039_0586_ok, record section039_0587_ok, record section039_0588_ok, record section039_0589_ok, record section039_0590_ok, record section039_0591_ok, record section039_0592_ok, record section039_0593_ok, record section039_0594_ok, record section039_0595_ok, record section039_0596_ok, record section039_0597_ok, record section039_0598_ok, record section039_0599_ok, record section039_0600_ok, record section039_0601_ok],
+    [record section039_0602_ok, record section039_0603_ok, record section039_0604_ok, record section039_0605_ok, record section039_0606_ok, record section039_0607_ok, record section039_0608_ok, record section039_0609_ok, record section039_0610_ok, record section039_0611_ok, record section039_0612_ok, record section039_0613_ok, record section039_0614_ok, record section039_0615_ok, record section039_0616_ok, record section039_0617_ok]],
+    table039_ok, caps039_ok, by decide +kernel, by decide +kernel,
+    by decide +kernel, by decide +kernel⟩
+
+end Stage7C.Full

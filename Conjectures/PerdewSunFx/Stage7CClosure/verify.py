@@ -135,6 +135,10 @@ run_cmd do
                  "Stage7C.Signed.direct_le", "Stage7C.Signed.rect_sound",
                  "Stage7C.Signed.checked", "Stage7C.signed_interior", "Stage7C.refined_of_7c4",
                  "Stage7C.bridge_of_7c4", "Stage7C.exchange_of_7c4", "Stage7C.unpolarized_of_7c4",
+                 "Stage7C.factored_interior", "Stage7C.signed_of_7c5",
+                 "Stage7C.bridge_of_7c5", "Stage7C.exchange_of_7c5", "Stage7C.unpolarized_of_7c5",
+                 "Stage7C.full_interior", "Stage7C.factored_of_7c6",
+                 "Stage7C.bridge_of_7c6", "Stage7C.exchange_of_7c6", "Stage7C.unpolarized_of_7c6",
                  "Stage7C.bridge", "Stage7C.exchange", "Stage7C.unpolarized"):
         with path.open("a") as out:
             print(f"#print axioms {name}", file=out)
@@ -154,7 +158,9 @@ def scan(files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packages", type=Path, nargs="?", default=ROOT / ".lake/packages")
-    parser.add_argument("-j", "--workers", type=int, choices=range(1, 13), default=10)
+    parser.add_argument("-j", "--workers", type=int, choices=range(1, 21), default=12)
+    parser.add_argument("--staged", action="store_true",
+                        help="build the 7C-5 prerequisites first, then read one line before discovering the extension")
     args = parser.parse_args()
     start = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="stage7c-") as temp:
@@ -167,10 +173,22 @@ def main():
         base = dependencies(sources(), ["Stage7BridgeRepair.S7Assembly",
                                        "PerdewSunSchurPSD.M1MellinCertDataRadial"])
         new = {n: info for n, info in sources().items() if n.startswith("Stage7CClosure.")}
+        peaks = {}
+        if args.staged:
+            first = dependencies(base | new, ["Stage7CClosure.Reduced7C5"])
+            frozen = {k: f.read_bytes() for k, (_, f) in first.items()}
+            scan(first)
+            peaks.update(build(tmp, env, first, args.workers))
+            input("7C-5 compiled. Press return to include remaining modules.\n")
+            new = {n: info for n, info in sources().items() if n.startswith("Stage7CClosure.")}
+            for k, data in frozen.items():
+                if (base | new)[k][1].read_bytes() != data:
+                    raise RuntimeError(f"source changed during build: {k}")
         scan(base | new)
-        peaks = build(tmp, env, base | new, args.workers)
+        peaks.update(build(tmp, env, {n: f for n, f in (base | new).items() if n not in peaks},
+                           args.workers))
         peaks = {n: peaks[n] for n in new}
-        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.(?:Cover|TailSlabs|InteriorBatch|RefinedBatch|SignedBatch|SignedColumns)[0-9]+", n))
+        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.(?:Cover|TailSlabs|InteriorBatch|RefinedBatch|SignedBatch|SignedColumns|FactoredBatch|FactoredTable|FactoredRadial|FullTable|FullRadial|FullBatch|FullGram)[0-9]+", n))
         print(f"shard_peak_KiB={shard} stage7c_peak_KiB={max(peaks.values())}", flush=True)
         audit(tmp, env, sorted(base | new))
         peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss

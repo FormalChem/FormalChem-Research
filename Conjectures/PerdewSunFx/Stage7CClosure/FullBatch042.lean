@@ -1,0 +1,127 @@
+import Stage7CClosure.SignedBatch042
+import Stage7CClosure.FullRadial042000
+import Stage7CClosure.FullRadial042001
+import Stage7CClosure.FullRadial042002
+import Stage7CClosure.FullRadial042003
+import Stage7CClosure.FullRadial042004
+import Stage7CClosure.FullRadial042005
+import Stage7CClosure.FullRadial042006
+import Stage7CClosure.FullRadial042007
+import Stage7CClosure.FullRadial042008
+import Stage7CClosure.FullRadial042009
+import Stage7CClosure.FullRadial042010
+import Stage7CClosure.FullRadial042011
+import Stage7CClosure.FullRadial042012
+import Stage7CClosure.FullRadial042013
+import Stage7CClosure.FullRadial042014
+import Stage7CClosure.FullRadial042015
+import Stage7CClosure.FullRadial042016
+import Stage7CClosure.FullRadial042017
+import Stage7CClosure.FullRadial042018
+import Stage7CClosure.FullRadial042019
+import Stage7CClosure.FullRadial042020
+import Stage7CClosure.FullRadial042021
+import Stage7CClosure.FullRadial042022
+import Stage7CClosure.FullRadial042023
+import Stage7CClosure.FullRadial042024
+import Stage7CClosure.FullRadial042025
+import Stage7CClosure.FullRadial042026
+import Stage7CClosure.FullRadial042027
+import Stage7CClosure.FullRadial042028
+import Stage7CClosure.FullRadial042029
+import Stage7CClosure.FullRadial042030
+import Stage7CClosure.FullRadial042031
+import Stage7CClosure.FullRadial042032
+import Stage7CClosure.FullRadial042033
+import Stage7CClosure.FullRadial042034
+import Stage7CClosure.FullRadial042035
+import Stage7CClosure.FullRadial042036
+import Stage7CClosure.FullRadial042037
+import Stage7CClosure.FullRadial042038
+import Stage7CClosure.FullRadial042039
+import Stage7CClosure.FullRadial042040
+import Stage7CClosure.FullRadial042041
+import Stage7CClosure.FullRadial042042
+import Stage7CClosure.FullRadial042043
+import Stage7CClosure.FullRadial042044
+import Stage7CClosure.FullRadial042045
+import Stage7CClosure.FullRadial042046
+import Stage7CClosure.FullRadial042047
+import Stage7CClosure.FullRadial042048
+import Stage7CClosure.FullRadial042049
+import Stage7CClosure.FullRadial042050
+import Stage7CClosure.FullRadial042051
+import Stage7CClosure.FullRadial042052
+import Stage7CClosure.FullRadial042053
+import Stage7CClosure.FullRadial042054
+import Stage7CClosure.FullRadial042055
+import Stage7CClosure.FullRadial042056
+import Stage7CClosure.FullRadial042057
+import Stage7CClosure.FullRadial042058
+import Stage7CClosure.FullRadial042059
+import Stage7CClosure.FullRadial042060
+import Stage7CClosure.FullRadial042061
+import Stage7CClosure.FullRadial042062
+import Stage7CClosure.FullRadial042063
+import Stage7CClosure.FullRadial042064
+import Stage7CClosure.FullRadial042065
+import Stage7CClosure.FullRadial042066
+import Stage7CClosure.FullRadial042067
+import Stage7CClosure.FullRadial042068
+import Stage7CClosure.FullRadial042069
+import Stage7CClosure.FullRadial042070
+import Stage7CClosure.FullRadial042071
+import Stage7CClosure.FullRadial042072
+import Stage7CClosure.FullRadial042073
+import Stage7CClosure.FullRadial042074
+import Stage7CClosure.FullRadial042075
+import Stage7CClosure.FullRadial042076
+import Stage7CClosure.FullRadial042077
+import Stage7CClosure.FullRadial042078
+import Stage7CClosure.FullRadial042079
+import Stage7CClosure.FullRadial042080
+import Stage7CClosure.FullRadial042081
+import Stage7CClosure.FullRadial042082
+import Stage7CClosure.FullRadial042083
+import Stage7CClosure.FullRadial042084
+import Stage7CClosure.FullRadial042085
+import Stage7CClosure.FullRadial042086
+import Stage7CClosure.FullRadial042087
+
+namespace Stage7C.Full
+open Factored
+set_option maxRecDepth 32768
+set_option maxHeartbeats 180000000
+
+def batch042 : BandProof Signed.signed042 :=
+  ⟨table042, caps042, 1489489455268169546758626266316800, 1854572828133899614389676789465088, 0x1a00000000000000000000000000000000001900000000000000000000000000000000001800000000000000000000000000000000001700000000000000000000000000000000000000000000000000000000000000000000001600000000000000000000000000000000001500000000000000000000000000000000001400000000000000000000000000000000001300000000000000000000000000000000001200000000000000000000000000000000001100000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007000000000000000000000000000000000006000000000000000000000000000000000005000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, [
+    [record section042_0000_ok],
+    [record section042_0001_ok],
+    [record section042_0002_ok],
+    [record section042_0003_ok],
+    [record section042_0004_ok],
+    [record section042_0005_ok],
+    [record section042_0006_ok],
+    [record section042_0007_ok],
+    [record section042_0008_ok],
+    [record section042_0009_ok],
+    [record section042_0010_ok],
+    [record section042_0011_ok],
+    [record section042_0012_ok],
+    [record section042_0013_ok],
+    [record section042_0014_ok, record section042_0015_ok, record section042_0016_ok, record section042_0017_ok],
+    [record section042_0018_ok, record section042_0019_ok, record section042_0020_ok, record section042_0021_ok, record section042_0022_ok, record section042_0023_ok, record section042_0024_ok, record section042_0025_ok, record section042_0026_ok, record section042_0027_ok, record section042_0028_ok, record section042_0029_ok, record section042_0030_ok, record section042_0031_ok],
+    [record section042_0032_ok, record section042_0033_ok, record section042_0034_ok, record section042_0035_ok, record section042_0036_ok, record section042_0037_ok, record section042_0038_ok, record section042_0039_ok, record section042_0040_ok, record section042_0041_ok, record section042_0042_ok, record section042_0043_ok, record section042_0044_ok, record section042_0045_ok, record section042_0046_ok, record section042_0047_ok, record section042_0048_ok, record section042_0049_ok, record section042_0050_ok, record section042_0051_ok],
+    [record section042_0052_ok, record section042_0053_ok, record section042_0054_ok, record section042_0055_ok, record section042_0056_ok, record section042_0057_ok, record section042_0058_ok, record section042_0059_ok, record section042_0060_ok, record section042_0061_ok, record section042_0062_ok, record section042_0063_ok, record section042_0064_ok, record section042_0065_ok, record section042_0066_ok, record section042_0067_ok, record section042_0068_ok, record section042_0069_ok, record section042_0070_ok, record section042_0071_ok, record section042_0072_ok, record section042_0073_ok, record section042_0074_ok, record section042_0075_ok, record section042_0076_ok, record section042_0077_ok, record section042_0078_ok, record section042_0079_ok, record section042_0080_ok, record section042_0081_ok, record section042_0082_ok, record section042_0083_ok, record section042_0084_ok, record section042_0085_ok, record section042_0086_ok, record section042_0087_ok, record section042_0088_ok, record section042_0089_ok, record section042_0090_ok, record section042_0091_ok, record section042_0092_ok, record section042_0093_ok, record section042_0094_ok, record section042_0095_ok, record section042_0096_ok, record section042_0097_ok, record section042_0098_ok, record section042_0099_ok, record section042_0100_ok, record section042_0101_ok, record section042_0102_ok, record section042_0103_ok, record section042_0104_ok, record section042_0105_ok, record section042_0106_ok, record section042_0107_ok, record section042_0108_ok, record section042_0109_ok, record section042_0110_ok, record section042_0111_ok],
+    [record section042_0112_ok, record section042_0113_ok],
+    [record section042_0114_ok, record section042_0115_ok],
+    [record section042_0116_ok, record section042_0117_ok],
+    [record section042_0118_ok],
+    [record section042_0119_ok, record section042_0120_ok, record section042_0121_ok, record section042_0122_ok, record section042_0123_ok, record section042_0124_ok, record section042_0125_ok, record section042_0126_ok, record section042_0127_ok, record section042_0128_ok, record section042_0129_ok, record section042_0130_ok, record section042_0131_ok, record section042_0132_ok, record section042_0133_ok, record section042_0134_ok, record section042_0135_ok, record section042_0136_ok, record section042_0137_ok, record section042_0138_ok, record section042_0139_ok, record section042_0140_ok, record section042_0141_ok, record section042_0142_ok, record section042_0143_ok, record section042_0144_ok, record section042_0145_ok, record section042_0146_ok, record section042_0147_ok, record section042_0148_ok, record section042_0149_ok, record section042_0150_ok, record section042_0151_ok, record section042_0152_ok, record section042_0153_ok, record section042_0154_ok, record section042_0155_ok, record section042_0156_ok, record section042_0157_ok, record section042_0158_ok, record section042_0159_ok, record section042_0160_ok, record section042_0161_ok, record section042_0162_ok, record section042_0163_ok, record section042_0164_ok, record section042_0165_ok, record section042_0166_ok, record section042_0167_ok, record section042_0168_ok, record section042_0169_ok, record section042_0170_ok, record section042_0171_ok, record section042_0172_ok, record section042_0173_ok, record section042_0174_ok, record section042_0175_ok, record section042_0176_ok, record section042_0177_ok, record section042_0178_ok, record section042_0179_ok, record section042_0180_ok, record section042_0181_ok, record section042_0182_ok, record section042_0183_ok, record section042_0184_ok, record section042_0185_ok, record section042_0186_ok, record section042_0187_ok, record section042_0188_ok, record section042_0189_ok, record section042_0190_ok, record section042_0191_ok, record section042_0192_ok, record section042_0193_ok, record section042_0194_ok, record section042_0195_ok, record section042_0196_ok, record section042_0197_ok, record section042_0198_ok, record section042_0199_ok, record section042_0200_ok, record section042_0201_ok, record section042_0202_ok, record section042_0203_ok, record section042_0204_ok, record section042_0205_ok, record section042_0206_ok, record section042_0207_ok, record section042_0208_ok, record section042_0209_ok, record section042_0210_ok, record section042_0211_ok, record section042_0212_ok, record section042_0213_ok, record section042_0214_ok, record section042_0215_ok, record section042_0216_ok, record section042_0217_ok, record section042_0218_ok, record section042_0219_ok, record section042_0220_ok],
+    [record section042_0221_ok, record section042_0222_ok, record section042_0223_ok, record section042_0224_ok, record section042_0225_ok, record section042_0226_ok, record section042_0227_ok, record section042_0228_ok, record section042_0229_ok, record section042_0230_ok, record section042_0231_ok, record section042_0232_ok, record section042_0233_ok, record section042_0234_ok, record section042_0235_ok, record section042_0236_ok, record section042_0237_ok, record section042_0238_ok, record section042_0239_ok, record section042_0240_ok, record section042_0241_ok, record section042_0242_ok, record section042_0243_ok, record section042_0244_ok, record section042_0245_ok, record section042_0246_ok, record section042_0247_ok, record section042_0248_ok, record section042_0249_ok, record section042_0250_ok, record section042_0251_ok, record section042_0252_ok, record section042_0253_ok, record section042_0254_ok, record section042_0255_ok, record section042_0256_ok, record section042_0257_ok, record section042_0258_ok, record section042_0259_ok, record section042_0260_ok, record section042_0261_ok, record section042_0262_ok, record section042_0263_ok, record section042_0264_ok, record section042_0265_ok, record section042_0266_ok, record section042_0267_ok, record section042_0268_ok, record section042_0269_ok, record section042_0270_ok, record section042_0271_ok, record section042_0272_ok, record section042_0273_ok, record section042_0274_ok, record section042_0275_ok, record section042_0276_ok, record section042_0277_ok, record section042_0278_ok, record section042_0279_ok, record section042_0280_ok, record section042_0281_ok, record section042_0282_ok, record section042_0283_ok, record section042_0284_ok, record section042_0285_ok, record section042_0286_ok, record section042_0287_ok, record section042_0288_ok, record section042_0289_ok, record section042_0290_ok, record section042_0291_ok, record section042_0292_ok, record section042_0293_ok, record section042_0294_ok, record section042_0295_ok, record section042_0296_ok, record section042_0297_ok, record section042_0298_ok, record section042_0299_ok, record section042_0300_ok, record section042_0301_ok, record section042_0302_ok, record section042_0303_ok, record section042_0304_ok, record section042_0305_ok, record section042_0306_ok, record section042_0307_ok, record section042_0308_ok, record section042_0309_ok, record section042_0310_ok, record section042_0311_ok, record section042_0312_ok, record section042_0313_ok, record section042_0314_ok, record section042_0315_ok, record section042_0316_ok, record section042_0317_ok, record section042_0318_ok, record section042_0319_ok, record section042_0320_ok, record section042_0321_ok, record section042_0322_ok],
+    [record section042_0323_ok, record section042_0324_ok, record section042_0325_ok, record section042_0326_ok, record section042_0327_ok, record section042_0328_ok, record section042_0329_ok, record section042_0330_ok, record section042_0331_ok, record section042_0332_ok, record section042_0333_ok, record section042_0334_ok, record section042_0335_ok, record section042_0336_ok, record section042_0337_ok, record section042_0338_ok, record section042_0339_ok, record section042_0340_ok, record section042_0341_ok, record section042_0342_ok, record section042_0343_ok, record section042_0344_ok, record section042_0345_ok, record section042_0346_ok, record section042_0347_ok, record section042_0348_ok, record section042_0349_ok, record section042_0350_ok, record section042_0351_ok, record section042_0352_ok, record section042_0353_ok, record section042_0354_ok, record section042_0355_ok, record section042_0356_ok, record section042_0357_ok, record section042_0358_ok, record section042_0359_ok, record section042_0360_ok, record section042_0361_ok, record section042_0362_ok, record section042_0363_ok, record section042_0364_ok, record section042_0365_ok, record section042_0366_ok, record section042_0367_ok, record section042_0368_ok, record section042_0369_ok, record section042_0370_ok, record section042_0371_ok, record section042_0372_ok, record section042_0373_ok, record section042_0374_ok, record section042_0375_ok, record section042_0376_ok, record section042_0377_ok, record section042_0378_ok, record section042_0379_ok, record section042_0380_ok, record section042_0381_ok, record section042_0382_ok, record section042_0383_ok, record section042_0384_ok, record section042_0385_ok, record section042_0386_ok, record section042_0387_ok, record section042_0388_ok, record section042_0389_ok, record section042_0390_ok, record section042_0391_ok, record section042_0392_ok, record section042_0393_ok, record section042_0394_ok, record section042_0395_ok, record section042_0396_ok, record section042_0397_ok, record section042_0398_ok, record section042_0399_ok, record section042_0400_ok, record section042_0401_ok, record section042_0402_ok, record section042_0403_ok, record section042_0404_ok, record section042_0405_ok, record section042_0406_ok, record section042_0407_ok, record section042_0408_ok, record section042_0409_ok, record section042_0410_ok, record section042_0411_ok, record section042_0412_ok, record section042_0413_ok, record section042_0414_ok, record section042_0415_ok, record section042_0416_ok, record section042_0417_ok, record section042_0418_ok, record section042_0419_ok, record section042_0420_ok, record section042_0421_ok, record section042_0422_ok, record section042_0423_ok, record section042_0424_ok, record section042_0425_ok, record section042_0426_ok, record section042_0427_ok, record section042_0428_ok, record section042_0429_ok, record section042_0430_ok, record section042_0431_ok, record section042_0432_ok, record section042_0433_ok, record section042_0434_ok, record section042_0435_ok, record section042_0436_ok, record section042_0437_ok, record section042_0438_ok, record section042_0439_ok, record section042_0440_ok, record section042_0441_ok, record section042_0442_ok, record section042_0443_ok, record section042_0444_ok, record section042_0445_ok, record section042_0446_ok, record section042_0447_ok, record section042_0448_ok, record section042_0449_ok, record section042_0450_ok, record section042_0451_ok, record section042_0452_ok, record section042_0453_ok, record section042_0454_ok, record section042_0455_ok, record section042_0456_ok, record section042_0457_ok, record section042_0458_ok, record section042_0459_ok, record section042_0460_ok, record section042_0461_ok, record section042_0462_ok, record section042_0463_ok, record section042_0464_ok, record section042_0465_ok, record section042_0466_ok, record section042_0467_ok, record section042_0468_ok, record section042_0469_ok, record section042_0470_ok, record section042_0471_ok, record section042_0472_ok, record section042_0473_ok, record section042_0474_ok, record section042_0475_ok, record section042_0476_ok, record section042_0477_ok, record section042_0478_ok, record section042_0479_ok, record section042_0480_ok, record section042_0481_ok, record section042_0482_ok, record section042_0483_ok, record section042_0484_ok, record section042_0485_ok, record section042_0486_ok, record section042_0487_ok, record section042_0488_ok, record section042_0489_ok, record section042_0490_ok, record section042_0491_ok, record section042_0492_ok, record section042_0493_ok, record section042_0494_ok, record section042_0495_ok, record section042_0496_ok, record section042_0497_ok, record section042_0498_ok, record section042_0499_ok, record section042_0500_ok, record section042_0501_ok, record section042_0502_ok, record section042_0503_ok, record section042_0504_ok, record section042_0505_ok, record section042_0506_ok, record section042_0507_ok],
+    [record section042_0508_ok, record section042_0509_ok, record section042_0510_ok, record section042_0511_ok, record section042_0512_ok, record section042_0513_ok, record section042_0514_ok, record section042_0515_ok, record section042_0516_ok, record section042_0517_ok, record section042_0518_ok, record section042_0519_ok, record section042_0520_ok, record section042_0521_ok, record section042_0522_ok, record section042_0523_ok, record section042_0524_ok, record section042_0525_ok]],
+    table042_ok, caps042_ok, by decide +kernel, by decide +kernel,
+    by decide +kernel, by decide +kernel⟩
+
+end Stage7C.Full
