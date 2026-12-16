@@ -13,7 +13,16 @@ def groups(n):
     path = Path(__file__).with_name("orbit_coefficients.json")
     base = [group for group in json.loads(path.read_text()) if group['n']==n]
     files = sorted(path.with_name("orbits").glob(f"{n}_*.json"))
-    return base + [json.loads(f.read_text()) for f in files]
+    for f in files:
+        group = json.loads(f.read_text())
+        if 'parts' in group:
+            # Keep the routing tree separate from the independent coefficient batches.
+            group['rows'] = []
+            for i in range(group['parts']):
+                chunk = f.with_suffix('') / f'{i}.json'
+                group['rows'].extend(json.loads(chunk.read_text()))
+        base.append(group)
+    return base
 
 
 def automorphisms(n,m):
@@ -35,7 +44,7 @@ def box_source(name, n, box):
             f'def {name} (e : EdgePair {n}) := {name}List[edgeIndex e]?.getD (fixed 0)\n')
 
 
-def source(group):
+def source(group, subtrees=None):
     n,m,rows = group['n'],group['mask'],group['rows']
     stem = f'orbit{n}_{m}'
     case = f'SevenCase {m}' if n==7 else f'Physical {m}'
@@ -51,6 +60,8 @@ set_option maxRecDepth 16384
 set_option maxHeartbeats 30000000
 
 """
+    if group.get('compact'):
+        pre = 'import Conjectures.MorseAnd2DLJ.Morse8Lean.OrbitReuse\n' + pre
     perms = list(automorphisms(n,m))
     pairs = list(combinations(range(n),2))
     defs = []
@@ -78,8 +89,18 @@ set_option maxHeartbeats 30000000
     def branch(t,tag,box):
         if isinstance(t,str):
             row = next(r for r in rows if r['suffix']==t)
-            row.setdefault('bounds',box)
-            return terminal(row)
+            dest = row.setdefault('bounds',box)
+            bn,bp = terminal(row)
+            if group.get('compact') and dest != box:
+                a,b = next((a,b) for p,a,b in perms if all(box[j]==dest[i] for i,j in enumerate(p)))
+                name = stem+'_'+tag
+                defs.append(box_source(name+'Box',n,box))
+                defs.append(f"""theorem {name}_reuse : Refutes ({case}) {name}Box :=
+  refutes_move {a} {b} (dest := {bn}) (by decide +kernel) {bp}
+""")
+                return name+'Box',name+'_reuse'
+            return bn,bp
+        first = len(defs)
         orbit,v,l,r = t
         # A negative cut keeps the whole orbit above the new lower endpoint.
         lower = v > 0
@@ -98,6 +119,9 @@ set_option maxHeartbeats 30000000
   {name}.split (l := {ln}) (r := {rn}) (stable{n} {m}) (by decide +kernel)
     {lp} {rp}
 ''')
+        if subtrees is not None and len(tag) == 3:
+            subtrees[f'Orbit{n}_{m}_{tag}'] = pre + '\n'.join(defs[first:]) + '\nend Morse8\n'
+            del defs[first:]
         return bn,name+'_excluded'
 
     box = initial(n,m,retained)
@@ -129,20 +153,34 @@ set_option maxHeartbeats 30000000
     {rp} X h {old}
 ''')
             prev,old = bn,f'({proof} X h)'
+    if subtrees:
+        pre = ''.join(f'import {mod}\n' for mod in subtrees) + pre
     return pre+'\n'.join(defs)+'\nend Morse8\n'
 
 
-def emit_orbits(out,n):
+# A whole number of three-certificate Lean batches per coefficient file.
+CHUNK = 162
+
+
+def emit_group(out, group):
+    n,mask,rows = group['n'],group['mask'],group['rows']
+    module = f'Orbit{n}_{mask}'
+    scope = f'physical_orbit_{n}_{mask}'
     result = []
-    for group in groups(n):
-        mask = group['mask']
-        module = f'Orbit{n}_{mask}'
-        scope = f'physical_orbit_{n}_{mask}'
-        rows = group['rows']
-        (out/(module+'.lean')).write_text(source(group))
-        result.extend(emit_matrices(out,rows,scope))
-        result.append(dict(module=module,records=len(rows),scope=scope))
+    subtrees = {} if 'parts' in group else None
+    (out/(module+'.lean')).write_text(source(group,subtrees))
+    for name,text in (subtrees or {}).items():
+        (out/(name+'.lean')).write_text(text)
+        result.append(dict(module=name,records=0,scope=scope))
+    step = CHUNK if 'parts' in group else len(rows)
+    for i in range(0,len(rows),step):
+        result.extend(emit_matrices(out,rows[i:i+step],scope,group.get('compact',False)))
+    result.append(dict(module=module,records=len(rows),scope=scope))
     return result
+
+
+def emit_orbits(out,n):
+    return [shard for group in groups(n) for shard in emit_group(out,group)]
 
 
 def emit_octet_cells(out):

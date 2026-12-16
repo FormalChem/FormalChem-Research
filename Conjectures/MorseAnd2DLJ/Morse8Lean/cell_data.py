@@ -20,19 +20,32 @@ def batches(rows):
         yield 'Cells' + code_of(rows[i]), rows[i:i+3]
 
 
-def emit_matrices(out, rows, scope):
+def emit_matrices(out, rows, scope, compact=False):
     shards = []
+    samples = {}
+    grid = 'Grid' + code_of(rows[0])
+
+    def sample(i, j):
+        return samples.setdefault((i, j), f'{grid}_{len(samples)}')
+
     for name, batch in batches(rows):
         parts = ['import Conjectures.MorseAnd2DLJ.Morse8Lean.TriangleGram',
                  'import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadraticProof',
                  'import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadBoxes']
+        if compact:
+            parts[0] = 'import Conjectures.MorseAnd2DLJ.Morse8Lean.BatchGram'
+            parts.append(f'import {grid}')
         for row in batch:
-            src, count = curve_source(row)
-            for text in (matrix_source(row), src):
+            src, count = curve_source(row, sample if compact else None)
+            for text in (matrix_source(row, compact), src):
                 parts.append(text[text.index('namespace Morse8'):])
             print(f"physical cell={code_of(row)} marginal_intervals={count}", flush=True)
         (out/(name+'.lean')).write_text('\n'.join(parts))
         shards.append(dict(module=name, records=0, scope=scope))
+    if compact:
+        from sample_data import sample_source
+        (out/(grid+'.lean')).write_text(sample_source(samples))
+        shards.append(dict(module=grid, records=0, scope=scope))
     return shards
 
 

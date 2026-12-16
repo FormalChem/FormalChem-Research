@@ -83,9 +83,10 @@ run_cmd do
 """
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
+    graph_proofs = sorted(n for n in exports if re.fullmatch(r"graph_[0-9]+", n))
     for theorem in ("strong_separation", "seven_floor_from_leaves", "candidate_leaves",
                     "candidate_floor7", "seven_floor", "seven_floor_from_graphs", "smaller_of_localization",
-                    "leaves8752", "graph_8752", "graph_8852", "unique_if_closed", "unique_from_seven_cases",
+                    "leaves8752", *graph_proofs, "unique_if_closed", "unique_from_seven_cases",
                     "unique_from_remaining_graphs"):
         if theorem in exports:
             commands += f"#check Morse8.{theorem}\n"

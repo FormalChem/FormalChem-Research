@@ -58,7 +58,7 @@ def code_of(data):
     return f"{data['n']}_{data['mask']}" + data.get('suffix','')
 
 
-def matrix_source(data):
+def matrix_source(data, compact=False):
     n,m = data['n'],data['mask']
     name = f"pm{code_of(data)}"
     tensor = list(tensor_matrices(data))
@@ -68,6 +68,7 @@ def matrix_source(data):
             return sum((w[i][j]+(1<<55)) << (56*k) for k,w in enumerate(tensor))
         packed = vector(vector(pack(i,j) for j in range(n)) for i in range(n))
         field = f"  tensor := ⟨{len(tensor)},{packed}⟩\n"
+    method = 'of_compact octetAxes octetAxes_complete' if compact else 'of_triangle'
     words = columns(data)
     d = n*(n-1)//2
     co = ["⟨"+",".join(map(str,x[:5]))+"⟩" for x in data["terms"]]
@@ -91,7 +92,7 @@ def {name} : ProjectedMatrix {n} where
     | some (false,e) => 1+edgeIndex e
     | some (true,e) => {d+1}+edgeIndex e]?.getD 0
 {field}
-theorem {name}_ok : {name}.ok = true := {name}.of_triangle (by decide +kernel)
+theorem {name}_ok : {name}.ok = true := {name}.{method} (by decide +kernel)
 
 end Morse8
 """
@@ -143,7 +144,7 @@ class Range:
         return Range(value(self.hi)-2, value(self.lo)+3)
 
 
-def curve_tree(params, goal, bounds):
+def curve_tree(params, goal, bounds, sample=None):
     """Floating point selects subdivision only. Lean encloses every full interval."""
     a,b,c,d,e = map(Range,params)
     one,two = Range(UNIT),Range(2*UNIT)
@@ -161,22 +162,23 @@ def curve_tree(params, goal, bounds):
 
     def tree(i,j):
         if good(i,j):
-            return 1, '.done'
+            return 1, '.done' if sample is None else f'(.leaf {sample(i,j)})'
         k = (i+j)//2
         if not i<k<j:
             raise ValueError((params,goal,i,j))
         l,x = tree(i,k)
         r,y = tree(k,j)
-        return l+r, f'(.cut 0 {k} {x} {y})'
+        node = '.cut 0' if sample is None else '.branch'
+        return l+r, f'({node} {k} {x} {y})'
     return tree(*bounds)
 
 
-def curve_source(data):
+def curve_source(data, sample=None):
     n,m = data['n'],data['mask']
     code = code_of(data)
     name = f"qp{code}"
     vectors = ','.join(vector(row) for row in data['vectors'])
-    cuts = [curve_tree(*d) for d in domains(data)]
+    cuts = [curve_tree(*d, sample=sample) for d in domains(data)]
     total = sum(l for l,_ in cuts)
     table = ',\n  '.join(t for _,t in cuts)
     lower = ','.join(str(t[-1]) for t in data['terms'])
@@ -190,6 +192,12 @@ def curve_source(data):
         box = f"{name}Box"
         local = (f"def {name}Bounds : List Fixed := [{ranges}]\n"
                  f"def {box} (e : EdgePair {n}) := {name}Bounds[edgeIndex e]?.getD (fixed 0)\n")
+    tree, get, proof = 'Cut', f'{name}Cuts[edgeIndex e]?.getD .done', 'by decide +kernel'
+    if sample is not None:
+        tree = 'RadiusCuts'
+        first = sample(*data['bounds'][0])
+        get = f'({name}Cuts[edgeIndex e]?.getD (.leaf {first})).erase'
+        proof = f'{name}.of_sampled _ (by decide +kernel)'
     return f"""import Matrix{code}
 import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadraticProof
 import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadBoxes
@@ -198,7 +206,7 @@ set_option maxHeartbeats 180000000
 set_option maxRecDepth 16384
 
 {local}def {name}Lower : List ℤ := [{lower}]
-def {name}Cuts : List Cut := [
+def {name}Cuts : List {tree} := [
   {table}]
 
 def {name} : QuadProof {n} :=
@@ -206,7 +214,7 @@ def {name} : QuadProof {n} :=
 
 theorem {name}_valid : {name}.valid {goal} = true := by decide +kernel
 theorem {name}_covered : {name}.covers ({box})
-    (fun e => {name}Cuts[edgeIndex e]?.getD .done) = true := by decide +kernel
+    (fun e => {get}) = true := {proof}
 
 end Morse8
 """, total
