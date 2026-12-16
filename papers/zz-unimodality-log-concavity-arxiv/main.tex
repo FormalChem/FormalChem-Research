@@ -107,8 +107,8 @@ while neither implying nor refuting unimodality for arbitrary pericondensed benz
 
 Everything is formalised and kernel-checked in \textbf{Lean~4.36.0} with \textbf{Mathlib v4.36.0}
 across $179$ root-buildable modules ($84$ base modules, of which $10$ entry modules export $86$
-registered catalog declarations, extended by $95$ modules spanning $3\,373$ lines and $1\,719$ Lean
-kernel environment constants audited by \leanm{Lean.collectAxioms} in
+registered catalog declarations, extended by $95$ modules spanning $3\,373$ lines and $1\,713$
+non-\leanm{unsafe} Lean kernel environment constants audited by \leanm{Lean.collectAxioms} in
 \leanfile{UnconditionalCatacondensed/}), with zero \leanm{sorry}, zero custom \leanm{axiom}, zero
 \leanm{native\_decide}, and dependence strictly on the three standard foundational axioms
 \leanm{propext}, \leanm{Classical.choice} and \leanm{Quot.sound}. Every statement below is anchored
@@ -1066,10 +1066,10 @@ $4\le i+1<14$ and a uniform pointwise quadratic lower bound for $i+1\ge 14$.
 \subsection{Scale and configuration}
 
 The full \leanfile{Conjectures/ZZUnimodality/} development comprises $179$ root-buildable
-\textbf{Lean~4.36.0} modules ($24\,719$ lines) against \textbf{Mathlib v4.36.0}, unified under the
+\textbf{Lean~4.36.0} modules ($24\,720$ lines) against \textbf{Mathlib v4.36.0}, unified under the
 root entry module \leanfile{Conjectures/ZZUnimodality/Main.lean}:
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
-\item \emph{Base suite ($84$ modules, $21\,346$ lines).} Contains $424$ non-private \leanm{theorem}
+\item \emph{Base suite ($84$ modules, $21\,347$ lines).} Contains $424$ non-private \leanm{theorem}
 declarations ($739$ \leanm{theorem} declarations including $315$ private auxiliary theorems) and
 $240$ public \leanm{def}/\leanm{structure}/\leanm{inductive}/\leanm{abbrev} declarations ($207$
 definitions, $10$ structures, $6$ inductives and $17$ abbreviations, plus $11$ public instances).
@@ -1085,18 +1085,22 @@ export \leanm{catacondensed\_zzPoly\_unimodal\_unconditional}. At the source lev
 \leanm{def}/\leanm{structure}/\leanm{inductive}/\leanm{abbrev} declarations ($78$ public and $24$
 private definitions, $9$ structures, $1$ inductive, $2$ abbreviations), plus $9$ public instances
 and $1$ tactic elaborator. Across $91$ \leanm{run\_cmd} invocations calling \leanm{addDecl}
-(\leanfile{Data.lean} and the $58$ \leanfile{Verify*.lean} modules), it programmatically emits $978$
+(\leanfile{Data.lean} and the $50$ \leanfile{Verify*.lean} modules), it programmatically emits $978$
 kernel-checked certificate theorems ($90$ top-level per-panel length-bucket theorems across $18$
 panels $\times$ $5$ buckets plus $888$ intermediate branch-and-bound split theorems from
 \leanfile{Prove.lean}) and $40$ decoded enclosure-data definitions (\leanfile{Data.lean}).
 \end{itemize}
-Across all $95$ modules of \leanfile{UnconditionalCatacondensed/}, \leanm{Lean.collectAxioms} audits
-all $1\,719$ non-\leanm{unsafe} theorem and definition Lean kernel environment constants ($1\,370$
-theorems and $349$ definitions: the source-level theorem, definition and instance declarations, the
-$978$ \leanm{addDecl} certificate theorems, the $40$ \leanm{addDecl} data definitions, and $431$
-compiler-generated auxiliary constants such as equation lemmas, proof abstractions, matchers and
-structure projections; out of $1\,751$ total environment constants when also counting $10$ inductive
-types, $11$ constructors, $10$ recursors and one \leanm{unsafe} compiler implementation auxiliary).
+Under the unified root import \leanm{Conjectures.ZZUnimodality.Main}, \leanm{Lean.collectAxioms}
+audits all $1\,713$ non-\leanm{unsafe} theorem and definition Lean kernel environment constants
+attributed to the $95$ modules of \leanfile{UnconditionalCatacondensed/} ($1\,364$ theorems, $345$
+\leanm{safe} definitions, and $4$ compiler-generated \leanm{partial} \leanm{*.\_unsafe\_rec}
+auxiliaries---i.e., $1\,709$ strictly \leanm{safe} theorem/definition constants: the source-level
+theorem, definition, abbreviation and instance declarations, the $978$ \leanm{addDecl} certificate
+theorems, the $40$ \leanm{addDecl} data definitions, and $425$ compiler-generated auxiliary
+constants such as equation lemmas, proof abstractions, matchers and structure projections; out of
+$1\,745$ total environment constants when also counting $10$ inductive types, $11$ constructors,
+$10$ recursors and one \leanm{unsafe} compiler implementation auxiliary
+\leanm{Tree.ctorIdx.\_impl}).
 The axiom union across all audited constants is strictly
 $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$ ($\text{nonstandard}=0$), with
 zero \leanm{sorry}, zero custom \leanm{axiom}, and zero \leanm{native\_decide}. Both the unified
