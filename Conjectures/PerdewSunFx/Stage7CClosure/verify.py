@@ -56,11 +56,15 @@ def build(tmp, env, files, workers):
 
     deps = {n: set(re.findall(r"^import\s+([\w.]+)", f.read_text(), re.M)) & files.keys()
             for n, (_, f) in files.items()}
+    # Start the largest independent shards first, alongside the analytic prerequisites.
+    sizes = {n: path.stat().st_size for n, (_, path) in files.items()}
     done, pending, active = set(), set(files), {}
     with cf.ThreadPoolExecutor(workers) as pool:
         while pending or active:
             ready = sorted((n for n in pending if deps[n] <= done),
-                           key=lambda n: (n.startswith("Stage7CClosure"), n))
+                           key=lambda n: (n.startswith("Stage7CClosure"),
+                                          bool(re.fullmatch(r"Stage7CClosure\.(?:SignedBatch|SignedColumns)[0-9]+", n)),
+                                          -sizes[n], n))
             for name in ready[:workers-len(active)]:
                 pending.remove(name)
                 active[pool.submit(compile_one, name)] = name
@@ -127,6 +131,10 @@ run_cmd do
                  "Stage7C.refined_interior", "Stage7C.remaining_of_refined",
                  "Stage7C.bridge_of_refined", "Stage7C.exchange_of_refined",
                  "Stage7C.unpolarized_of_refined",
+                 "Stage7C.Signed.coefficient_has", "Stage7C.Signed.scaled_direct",
+                 "Stage7C.Signed.direct_le", "Stage7C.Signed.rect_sound",
+                 "Stage7C.Signed.checked", "Stage7C.signed_interior", "Stage7C.refined_of_7c4",
+                 "Stage7C.bridge_of_7c4", "Stage7C.exchange_of_7c4", "Stage7C.unpolarized_of_7c4",
                  "Stage7C.bridge", "Stage7C.exchange", "Stage7C.unpolarized"):
         with path.open("a") as out:
             print(f"#print axioms {name}", file=out)
@@ -136,7 +144,7 @@ run_cmd do
 def scan(files):
     bad = re.compile(r"\b(sorry|admit|axiom|native_decide|ofReduceBool|unsafe|implemented_by|extern|partial|sorryAx)\b")
     private = re.compile(r"/(?:home|mnt|Users|private|tmp|root)/")
-    for path in [f for _, f in files.values()] + [Path(__file__)]:
+    for path in [f for _, f in files.values()] + sorted(HERE.glob("*.py")):
         content = path.read_text()
         if private.search(content) or (path.suffix == ".lean" and bad.search(content)):
             raise SystemExit(f"source scan failed: {path.name}")
@@ -158,11 +166,11 @@ def main():
             raise SystemExit("unexpected Lean version")
         base = dependencies(sources(), ["Stage7BridgeRepair.S7Assembly",
                                        "PerdewSunSchurPSD.M1MellinCertDataRadial"])
-        build(tmp, env, base, args.workers)
         new = {n: info for n, info in sources().items() if n.startswith("Stage7CClosure.")}
         scan(base | new)
-        peaks = build(tmp, env, new, args.workers)
-        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.(?:Cover|TailSlabs|InteriorBatch|RefinedBatch)[0-9]+", n))
+        peaks = build(tmp, env, base | new, args.workers)
+        peaks = {n: peaks[n] for n in new}
+        shard = max(rss for n, rss in peaks.items() if re.fullmatch(r"Stage7CClosure.(?:Cover|TailSlabs|InteriorBatch|RefinedBatch|SignedBatch|SignedColumns)[0-9]+", n))
         print(f"shard_peak_KiB={shard} stage7c_peak_KiB={max(peaks.values())}", flush=True)
         audit(tmp, env, sorted(base | new))
         peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
