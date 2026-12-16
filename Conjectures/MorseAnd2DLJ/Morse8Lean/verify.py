@@ -1,7 +1,8 @@
 """Clean Lean 4.36.0 verification. Supply LAKE_PACKAGES and optionally --archives DIR.
 
-With no archive directory only the generic proof modules are built. The
-archive run reports physical graph and floor proofs separately from conditional
+The separation and Gram covers are generated on every run. Use --clusters
+with a morse3d archive directory for the three small critical boxes. The
+M8 archive run reports graph and floor proofs separately from conditional
 branch replays. Metrics use Linux wait4 for each single-threaded Lean child.
 """
 import argparse
@@ -14,7 +15,9 @@ import subprocess
 import tempfile
 import time
 
-from generate_shards import generate
+from generate_shards import generate, gram_masks
+from separation_cover import emit_cover
+from cluster_charts import emit_charts
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -68,6 +71,9 @@ run_cmd do
 """
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
+    for theorem in ("strong_separation", "smaller_of_localization", "unique_if_closed"):
+        if theorem in exports:
+            commands += f"#check Morse8.{theorem}\n"
     path = tmp / "Audit.lean"
     path.write_text(commands)
     return path
@@ -78,6 +84,8 @@ def build(tmp, env, jobs, shards):
     files = {".".join(p.relative_to(ROOT).with_suffix("").parts): (ROOT, p) for p in paths}
     meta = {r["module"]: r for r in shards}
     files.update({n: (tmp, tmp / f"{n}.lean") for n in meta})
+    meta["Conjectures.MorseAnd2DLJ.Morse8Lean.GramRoots"] = dict(
+        scope="physical_gram", records=len(gram_masks()))
     files["Audit"] = (tmp, audit(files, tmp))
     dependencies = {n: set(IMPORTS.findall(p.read_text())) & files.keys()
                     for n, (_, p) in files.items()}
@@ -139,6 +147,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packages", type=Path, nargs="?", default=ROOT / ".lake/packages")
     parser.add_argument("--archives", type=Path)
+    parser.add_argument("--clusters", type=Path, help="morse3d directory with base and M7 candidate archives")
     parser.add_argument("-j", type=int, choices=range(1, 13), default=1)
     parser.add_argument("--archive-jobs", type=int, choices=range(1, 13),
                         help="optional smaller process limit for archive decompression")
@@ -157,10 +166,13 @@ def main():
         if "version 4.36.0," not in version:
             raise RuntimeError(version)
         print(version, flush=True)
-        shards = []
+        print("record units: conditional_projected=terminals physical_gram=graphs", flush=True)
+        shards = emit_cover(tmp)
+        if args.clusters:
+            shards.extend(emit_charts(args.clusters, tmp))
         if args.archives:
             report = generate(args.archives, tmp, min(args.archive_jobs or args.j, args.j))
-            shards = report["shards"]
+            shards.extend(report["shards"])
             print(f"generation_wall_s={time.monotonic()-start:.3f}", flush=True)
         build(tmp, env, args.j, shards)
     print(f"wall_s={time.monotonic()-start:.3f} workers={args.j} errors=0 warnings=0 nonstandard=0")

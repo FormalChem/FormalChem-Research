@@ -127,6 +127,8 @@ def read_archive(path):
                         raise
                     data += more
             rows[key] = compact(row)
+            if key == "0" and "moment" in row and rows[key].get("projected"):
+                rows[key]["root_box"] = row["moment"]["box"]
             del row
             if end == len(data):
                 data += f.read(1)
@@ -347,6 +349,34 @@ end Morse8
 """, len(items)
 
 
+def root_support_source(mask, box):
+    """Emit only domains covered by the star and diameter bounds.
+    The three other roots use additional stationary extent certificates.
+    """
+    if mask in (135, 395, 409):
+        return ""
+    choices = []
+    indices = []
+    for bounds in box:
+        if bounds not in choices:
+            choices.append(bounds)
+        indices.append(choices.index(bounds))
+    lines = "\n".join(f"  | {i} => ({rat(a)},{rat(b)})"
+                       for i, (a, b) in enumerate(choices))
+    return f"""
+def rootInterval{mask} : ℕ → ℚ × ℚ
+{lines}
+  | _ => (0,0)
+
+def rootBox{mask} (e : Pair) :=
+  rootInterval{mask} ([{','.join(map(str,indices))}].getD (edgeIndex e) 0)
+
+theorem domain{mask} (prior : SevenFloor) (X : Shape) (h : Physical {mask} X) :
+    onSupport rootBox{mask} X :=
+  support_sound prior h _ (by decide +kernel)
+"""
+
+
 def projected_source(mask, rows):
     def emit(i):
         row = rows[str(i)]
@@ -363,10 +393,12 @@ def projected_source(mask, rows):
         q = Fraction(row["floor"])
         return f"(Projected.lower ({q.numerator}) {q.denominator})"
 
-    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.Physical
+    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.StarBox
+import Conjectures.MorseAnd2DLJ.Morse8Lean.ProjectedDual
 namespace Morse8
 set_option maxRecDepth 16384
 set_option maxHeartbeats 12000000
+{root_support_source(mask, rows["0"]["root_box"])}
 def projected{mask} : Projected :=
 {emit(0)}
 
@@ -376,6 +408,10 @@ theorem route{mask} (X : Shape) (h : Physical {mask} X) :
     ∃ j Y v, Route {mask} projected{mask} ∅ 0 X j Y v ∧ Physical {mask} Y ∧
       E Y = E X ∧ atLeaf v :=
   physical_route h projected{mask} checked{mask} ∅ 0
+
+theorem graph_{mask}_of_leaves (leaves : PhysicalLeaves {mask} projected{mask})
+    (X : Shape) (h : Physical {mask} X) : False :=
+  physical_exclusion projected{mask} checked{mask} leaves X h
 
 theorem exclusion{mask} (C : Cells) (h : projected{mask}.support C 0)
     (X : Shape) (hx : C.domain 0 X) : (target:ℝ) < E X :=
@@ -463,9 +499,11 @@ end Morse8
     yield ("Catalogue", src + "end Morse8\n", 0)
     yield ("Result", """import Catalogue
 import BaseDeletions
+import SeparationData
 import ParametersLarger
 import Conjectures.MorseAnd2DLJ.Morse8Lean.Local
 import StressRoots
+import Conjectures.MorseAnd2DLJ.Morse8Lean.GramRoots
 import IssuedCases
 import Conjectures.MorseAnd2DLJ.Morse8Lean.Assembly
 namespace Morse8
@@ -475,22 +513,29 @@ open scoped Matrix Matrix.Norms.Frobenius
 def Remaining (B : Points 3 8) (d : ℝ) : Prop :=
   ∀ (X : Shape), CollisionFree X → Stationary E X → E X ≤ target → Separated X →
     ∀ (p : Equiv.Perm (Fin 8)) (row : ℕ × ℕ), row ∈ catalogue (weak X).card →
-      (weak X).image (rename p) = graph row.1 → row.1 ∉ deletions.map Deletion.mask →
-      row.1 ∉ stressRoots.map Stress.mask → ¬ Issued row.1 X →
+      (weak X).image (rename p) = graph row.1 → row.1 ∉ rankRows.map Prod.fst →
+      row.1 ∉ highDegreeRows.map Prod.fst →
+      row.1 ∉ stressRoots.map Stress.mask → row.1 ∉ gramRoots.map GramStress.mask →
+      ¬ Issued row.1 X →
       Excluded X ∨ (row.1 = 390 ∧ Localized X B d)
 
-theorem restore_deletions (prior : SmallerClusters) {B : Points 3 8} {d : ℝ}
+theorem restore_deletions (prior : SevenFloor) {B : Points 3 8} {d : ℝ}
     (rem : Remaining B d) : Replay catalogue B d := by
   intro X hf hs hu hsep p row hr he
   by_cases hi : Issued row.1 X
   · exact Or.inl (issued_excluded _ _ hi)
   by_cases hw : row.1 ∈ stressRoots.map Stress.mask
   · exact ((not_lt_of_ge hu) (roots_excluded X hsep p row.1 he hw)).elim
-  refine rem X hf hs hu hsep p row hr he ?_ hw hi
+  by_cases hg : row.1 ∈ gramRoots.map GramStress.mask
+  · exact (gram_excluded gramCovered X hf hs hu hsep p row.1 he hg).elim
+  by_cases ht : row.1 ∈ rankRows.map Prod.fst
+  · exact ((not_lt_of_ge hu) (rank_delete X hf p row.1 he ht)).elim
+  refine rem X hf hs hu hsep p row hr he ht ?_ hw hg hi
   intro hx
   obtain ⟨entry,hd,heq⟩ := List.mem_map.mp hx
   rw [← heq] at he
-  exact (not_lt_of_ge hu) (discarded entry hd prior X hf p he)
+  exact (not_lt_of_ge hu) (high_degree_excluded prior entry
+    (List.all_eq_true.mp highDegree_checked entry hd) X hf p he)
 
 theorem archived_certificate :
     Nonempty (SlicedHessianCertificate E criticalPoint limitsLarger.radius 32 localBasis) := by
@@ -498,13 +543,12 @@ theorem archived_certificate :
   exact local_certificate_exists
 
 theorem unique_if_closed
-    (separation : ∀ X, CollisionFree X → Stationary E X → E X ≤ target → Separated X)
-    (prior : SmallerClusters)
+    (prior : SevenFloor)
     (replay : Remaining (reference centreLarger) limitsLarger.distance) :
     GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint := by
   obtain ⟨cert⟩ := archived_certificate
   obtain ⟨hY,hstat,hc,_,hd,hg,hD,hgap,hR,hrad⟩ := localLarger
-  exact unique_of_replay ⟨point archived,archived_upper⟩ catalogue census_complete separation
+  exact unique_of_replay ⟨point archived,archived_upper⟩ catalogue census_complete (separation_of_seven prior)
     (move_reference _ _ _ _ parametersLarger hd (restore_deletions prior replay))
     hY hstat (by decide) cert hc hg hD hgap hR hrad
 
@@ -512,24 +556,35 @@ end Morse8
 """, 0)
 
 
-def deletion_source(path):
+def deletion_source(path, direct):
+    from itertools import combinations
     with gzip.open(path) as fp:
         setup = json.load(fp, object_pairs_hook=unique)
     if setup["candidate"] != 390:
         raise ValueError("candidate mask differs")
-    items = []
+    items, stars = [], []
+    edges = list(combinations(range(8), 2))
     for mask, _, vertices, incident, lower in setup["base_deletions"]:
+        if mask not in direct:
+            degrees = [sum((mask >> k) & 1 for k, e in enumerate(edges) if i in e)
+                       for i in range(8)]
+            if max(degrees) >= 4:
+                stars.append(f"({mask},{degrees.index(max(degrees))})")
         if any(type(i) is not int or not 0 <= i < 8 for i in vertices):
             raise ValueError("bad deleted vertex")
         s = "{" + ",".join(map(str, vertices)) + "}"
         items.append(f"⟨{mask},{s},{incident},{rat(lower)}⟩")
     body = ",\n  ".join(items)
-    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.Deletion
+    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.RankFive
 import ArchivedWitness
 namespace Morse8
 open GeneralSoundnessKernel GeneralRigidityUniqueness
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 16384
+
+def highDegreeRows : List (ℕ × Fin 8) := [{','.join(stars)}]
+
+theorem highDegree_checked : highDegreeRows.all highDegree = true := by decide +kernel
 
 theorem candidate_graph : weak (point archived) = graph 390 :=
   mask_sound _ _ (by decide +kernel)
@@ -805,6 +860,17 @@ end Morse8
 """
 
 
+def rank_masks():
+    src = Path(__file__).with_name("RankFive.lean").read_text()
+    return set(map(int, re.findall(r"\((\d+),\{", src)))
+
+
+def gram_masks():
+    # Reporting only. Lean checks the actual list in GramRoots.
+    src = Path(__file__).with_name("GramRoots.lean").read_text()
+    return set(map(int, re.findall(r"^  ⟨(\d+),\[", src, re.M)))
+
+
 def emit_shards(root, out, report, projected):
     shards = []
     for row in report["files"]:
@@ -824,7 +890,18 @@ def emit_shards(root, out, report, projected):
             shards.append(dict(module="StressRoots", path=path, scope="physical_graph",
                                records=len(rows), masks=[m for m, _ in rows]))
             print(f"physical_graph census={len(rows)} masks={[m for m, _ in rows]}", flush=True)
-            source, count = deletion_source(root / path)
+            with gzip.open(root / path) as f:
+                setup = json.load(f, object_pairs_hook=unique)
+            census = {m for m, _ in setup["census"]}
+            prior = {r[0] for r in setup["base_deletions"]}
+            gram = gram_masks()
+            direct = gram | {m for m, _ in rows}
+            direct.update(rank_masks())
+            remaining = sorted(census - direct - prior)
+            print(f"direct={len(census & direct)} gram={len(gram)} rank_deletions={len(rank_masks())} "
+                  f"deletion_only={len(prior - direct)} remaining={len(remaining)} "
+                  f"masks={remaining}", flush=True)
+            source, count = deletion_source(root / path, direct)
             (out / "BaseDeletions.lean").write_text(source)
             shards.append(dict(module="BaseDeletions", path=path, scope="deletion", records=count))
             for mod, text, size in census_sources(root / path):
@@ -838,7 +915,7 @@ def emit_shards(root, out, report, projected):
             mask = int(Path(path).name.split(".")[0])
             name = f"Projected{mask}"
             src = projected_source(mask, projected[path])
-            nodes = row["nodes"]
+            nodes = row["nodes"] - row["splits"]
             scope = "conditional_projected"
         else:
             continue

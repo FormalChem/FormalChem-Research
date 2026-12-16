@@ -86,6 +86,14 @@ def outerU : ℚ := 223131 / 1000000
 private theorem weakExp : morseU 3 (weakRadius:ℝ) ≤ weakU :=
   atRadius _ _ (by decide +kernel) (by decide +kernel)
 
+theorem weak_tilt_floor {s : ℝ} (h : (weakRadius:ℝ) ≤ s) :
+    -(23430/100000) ≤ tilted (3/10) s := by
+  have he := outer_bound (3/10) weakRadius weakU (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) weakExp s h
+  have hl : -(23430/100000) ≤ outer (3/10) weakRadius weakU := by decide +kernel
+  simpa only [Rat.cast_neg,Rat.cast_div,Rat.cast_ofNat] using
+    ((Rat.cast_le (K := ℝ)).mpr hl).trans he
+
 private theorem outerExp : morseU 3 ((3/2:ℚ):ℝ) ≤ outerU :=
   atRadius _ _ (by decide +kernel) (by decide +kernel)
 

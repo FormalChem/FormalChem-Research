@@ -7,13 +7,16 @@ pair still has distance at least one, where the potential is increasing. -/
 namespace Morse8
 open GeneralSoundnessKernel MorseSeparationAndTransition GeneralRigidityUniqueness
 
-private noncomputable def below (x : Fin 8 → ℝ) (i : Fin 8) := Finset.univ.filter fun j => x j < x i
+section
+variable {n : ℕ}
 
-private theorem compress_axis (x : Fin 8 → ℝ) :
-    ∃ y : Fin 8 → ℝ, (∀ i, 0 ≤ y i ∧ y i ≤ 8) ∧
+private noncomputable def below (x : Fin n → ℝ) (i : Fin n) := Finset.univ.filter fun j => x j < x i
+
+private theorem compress_axis (x : Fin n → ℝ) :
+    ∃ y : Fin n → ℝ, (∀ i, 0 ≤ y i ∧ y i ≤ n) ∧
     ∀ i j, x i ≤ x j → min 1 (x j - x i) ≤ y j - y i ∧ y j - y i ≤ x j - x i := by
-  let r (i : Fin 8) : ℝ := (below x i).card
-  have H (j : Fin 8) : ∃ k, x k ≤ x j ∧ ∀ l, x l ≤ x j → r k - x k ≤ r l - x l := by
+  let r (i : Fin n) : ℝ := (below x i).card
+  have H (j : Fin n) : ∃ k, x k ≤ x j ∧ ∀ l, x l ≤ x j → r k - x k ≤ r l - x l := by
     obtain ⟨k,hk,h⟩ := Finset.exists_min_image (Finset.univ.filter fun k => x k ≤ x j)
       (fun k => r k - x k) ⟨j,by simp⟩
     exact ⟨k,(Finset.mem_filter.mp hk).2,fun l hl => h _ (by simp [hl])⟩
@@ -21,7 +24,7 @@ private theorem compress_axis (x : Fin 8 → ℝ) :
   refine ⟨fun j => x j + (r (k j)-x (k j)), ?_, ?_⟩
   · intro j
     have hl : 0 ≤ r (k j) := Nat.cast_nonneg _
-    have hu : r j ≤ 8 := by
+    have hu : r j ≤ n := by
       have ha := Finset.card_le_univ (below x j)
       rw [Fintype.card_fin] at ha
       unfold r
@@ -43,12 +46,12 @@ private theorem compress_axis (x : Fin 8 → ℝ) :
         linarith [min_le_left 1 (x j - x i),hmin i i le_rfl,hk j]
     · linarith [hmin j (k i) ((hk i).trans hij)]
 
-theorem compact_representative (X : Shape) : ∃ Y : Shape,
-    Y ∈ Set.Icc (fun _ _ => 0) (fun _ _ => 8) ∧ E Y ≤ E X := by
+theorem compact_cluster (X : Config 3 n) : ∃ Y : Config 3 n,
+    Y ∈ Set.Icc (fun _ _ => 0) (fun _ _ => (n:ℝ)) ∧ morseEnergy 3 3 n Y ≤ morseEnergy 3 3 n X := by
   choose y hy hc using fun a : Fin 3 => compress_axis (fun i => X i a)
-  let Y : Shape := fun i a => y a i
+  let Y : Config 3 n := fun i a => y a i
   refine ⟨Y, ⟨fun i a => (hy a i).1,fun i a => (hy a i).2⟩, ?_⟩
-  have hcoord (i j : Fin 8) (a : Fin 3) :
+  have hcoord (i j : Fin n) (a : Fin 3) :
       (Y i a - Y j a)^2 ≤ (X i a - X j a)^2 ∧
       ((Y i a - Y j a)^2 = (X i a - X j a)^2 ∨ 1 ≤ (Y i a - Y j a)^2) := by
     have aux (s t : ℝ) (hs : 0 ≤ s) (h : min 1 s ≤ t ∧ t ≤ s) :
@@ -63,7 +66,7 @@ theorem compact_representative (X : Shape) : ∃ Y : Shape,
     · exact aux _ _ (sub_nonneg.mpr h) (hc a j i h)
     · rw [sub_sq_comm (Y i a),sub_sq_comm (X i a)]
       exact aux _ _ (sub_nonneg.mpr h) (hc a i j h)
-  unfold E morseEnergy energy
+  unfold morseEnergy energy
   apply Finset.sum_le_sum
   rintro ⟨i,j⟩ _
   change morsePair 3 (Real.sqrt (sqDist Y i j)) ≤ morsePair 3 (Real.sqrt (sqDist X i j))
@@ -80,6 +83,24 @@ theorem compact_representative (X : Shape) : ∃ Y : Shape,
           (fun _ _ => sq_nonneg _) (Finset.mem_univ a))
     exact (morsePair_strictMonoOn (by norm_num : (0:ℝ) < 3)).monotoneOn
       hr (hr.trans (Real.sqrt_le_sqrt hd)) (Real.sqrt_le_sqrt hd)
+
+theorem cluster_minimum (n : ℕ) : ∃ X : Config 3 n,
+    ∀ Y : Config 3 n, morseEnergy 3 3 n X ≤ morseEnergy 3 3 n Y := by
+  let S : Set (Config 3 n) := Set.Icc (fun _ _ => 0) (fun _ _ => (n:ℝ))
+  have hc : Continuous (morseEnergy 3 3 n) := by
+    unfold morseEnergy energy GeneralSoundnessKernel.pairEnergy morsePair morseU sqDist
+    fun_prop
+  have hn : S.Nonempty := ⟨fun _ _ => 0, le_rfl, fun _ _ => Nat.cast_nonneg _⟩
+  obtain ⟨X,_,hx⟩ := (show IsCompact S from isCompact_Icc).exists_isMinOn hn hc.continuousOn
+  refine ⟨X,fun Z => ?_⟩
+  obtain ⟨Y,hy,hle⟩ := compact_cluster Z
+  exact (hx hy).trans hle
+
+end
+
+theorem compact_representative (X : Shape) : ∃ Y : Shape,
+    Y ∈ Set.Icc (fun _ _ => 0) (fun _ _ => 8) ∧ E Y ≤ E X := by
+  simpa only [Nat.cast_ofNat] using compact_cluster X
 
 theorem collision_free (X : Shape) (h : E X ≤ -22) : CollisionFree X := by
   have hp (p : Pair) (hm : p ∈ unorderedPairs 8) : 0 < sqDist X p.1 p.2 := by
@@ -109,44 +130,39 @@ theorem collision_free (X : Shape) (h : E X ≤ -22) : CollisionFree X := by
     exact hp (j,i) (by simp [unorderedPairs,hgt])
 
 theorem attained : ∃ X, GlobalMinimizer E X := by
-  let S : Set Shape := Set.Icc (fun _ _ => 0) (fun _ _ => 8)
-  have hc : Continuous E := by
-    unfold E morseEnergy energy GeneralSoundnessKernel.pairEnergy morsePair morseU sqDist
-    fun_prop
-  have hn : S.Nonempty := ⟨fun _ _ => 0, le_rfl, fun _ _ => by norm_num⟩
-  obtain ⟨X,_,hx⟩ := (show IsCompact S from isCompact_Icc).exists_isMinOn hn hc.continuousOn
-  have hg (Z : Shape) : E X ≤ E Z := by
-    obtain ⟨Y,hy,hle⟩ := compact_representative Z
-    exact (hx hy).trans hle
+  obtain ⟨X,hg⟩ := cluster_minimum 8
   exact ⟨X,collision_free X ((hg Y_D2d_3).trans (by
     linarith only [morse8_rho3_D2d_upper_bound])),fun Z _ => hg Z⟩
 
-theorem differentiable (X : Points 3 8) (h : CollisionFree X) : DifferentiableAt ℝ E X := by
-  unfold E morseEnergy energy
+theorem cluster_differentiable {n : ℕ} (X : Points 3 n) (h : CollisionFree X) : DifferentiableAt ℝ (morseEnergy 3 3 n) X := by
+  unfold morseEnergy energy
   apply DifferentiableAt.fun_sum
   intro p hp
-  have hq : DifferentiableAt ℝ (fun Z : Shape => sqDist Z p.1 p.2) X := by
+  have hq : DifferentiableAt ℝ (fun Z : Config 3 n => sqDist Z p.1 p.2) X := by
     unfold sqDist
     fun_prop
   have hr := hq.sqrt (ne_of_gt (h _ _ (ne_of_lt (Finset.mem_filter.mp hp).2)))
   unfold GeneralSoundnessKernel.pairEnergy morsePair morseU
   fun_prop
 
-theorem invariant : SymmetryInvariant E := by
-  have he : E = GeneralRigidityUniqueness.pairEnergy (d := 3) (N := 8)
+theorem differentiable (X : Points 3 8) (h : CollisionFree X) : DifferentiableAt ℝ E X :=
+  cluster_differentiable X h
+
+theorem cluster_invariant (n : ℕ) : SymmetryInvariant (morseEnergy 3 3 n) := by
+  have he : morseEnergy 3 3 n = GeneralRigidityUniqueness.pairEnergy (d := 3) (N := n)
       (fun q => morsePair 3 (Real.sqrt q)) := by
     funext X
-    let f (i j : Fin 8) := morsePair 3 (Real.sqrt (sqDist X i j))
-    have hsymm (i j : Fin 8) : f i j = f j i := by
+    let f (i j : Fin n) := morsePair 3 (Real.sqrt (sqDist X i j))
+    have hsymm (i j : Fin n) : f i j = f j i := by
       have heq : sqDist X i j = sqDist X j i := Finset.sum_congr rfl (fun _ _ => sub_sq_comm _ _)
       simp [f,heq]
-    have hs (i j : Fin 8) : (if i = j then (0:ℝ) else f i j) =
+    have hs (i j : Fin n) : (if i = j then (0:ℝ) else f i j) =
         (if i < j then f i j else 0) + (if j < i then f j i else 0) := by
       rcases lt_trichotomy i j with h | h | h
       · simp [h,not_lt_of_ge h.le,h.ne]
       · simp [h]
       · simp [h,not_lt_of_ge h.le,h.ne',hsymm i j]
-    unfold E morseEnergy energy unorderedPairs GeneralRigidityUniqueness.pairEnergy
+    unfold morseEnergy energy unorderedPairs GeneralRigidityUniqueness.pairEnergy
     rw [Finset.sum_filter, Fintype.sum_prod_type]
     change (∑ i, ∑ j, if i < j then f i j else 0) =
       (1/2:ℝ) * ∑ i, ∑ j, if i = j then 0 else f i j
@@ -155,5 +171,7 @@ theorem invariant : SymmetryInvariant E := by
     ring
   rw [he]
   exact pairEnergy_symmetryInvariant _
+
+theorem invariant : SymmetryInvariant E := cluster_invariant 8
 
 end Morse8

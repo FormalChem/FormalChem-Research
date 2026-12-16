@@ -57,7 +57,7 @@ def Deletion.valid (d : Deletion) : Bool :=
     target < d.lower ∧ d.lower = retainedFloor s.card -
       (((incidentPairs s).card - d.incident : ℕ):ℚ) - (3/10)*d.incident)
 
-private theorem incident_count (X : Shape) (p : Equiv.Perm (Fin 8))
+theorem incident_count (X : Shape) (p : Equiv.Perm (Fin 8))
     (s : Finset (Fin 8)) :
     (((weak X).image (rename p)).filter fun e => e.1 ∈ s ∨ e.2 ∈ s).card ≤
     (weakIncidentPairs (morsePair 3) X (s.image p.symm) (3/10)).card := by

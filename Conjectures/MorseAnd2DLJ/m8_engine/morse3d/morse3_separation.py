@@ -86,7 +86,7 @@ def witness_ceiling(points):
     return F((upper * 10**9).__ceil__(), 10**9)
 
 
-def split_cover(box, estimate, threshold, weights, budget):
+def split_cover(box, estimate, threshold, weights, budget, *, on_split=None):
     """Bisect the closed box deterministically and require a strict lower bound on each leaf."""
     stack = [box]
     leaves = 0
@@ -105,7 +105,10 @@ def split_cover(box, estimate, threshold, weights, budget):
             raise ValueError(f"interval cover unresolved at {cell}")
         left = I(interval.lo, middle)
         right = I(middle, interval.hi)
-        stack.extend((cell[:axis] + (part,) + cell[axis+1:] for part in (left, right)))
+        children = tuple(cell[:axis] + (part,) + cell[axis+1:] for part in (left, right))
+        if on_split is not None:
+            on_split(cell, axis, middle, children)
+        stack.extend(children)
     return {"leaves": leaves, "minimum_leaf_lower": str(F(weakest, 1 << BITS))}
 
 
@@ -125,7 +128,7 @@ def vf(s):
     return (u-ONE).square()-ONE, u*(u-ONE)
 
 
-def radial_comparison(rlo, params):
+def radial_comparison(rlo, params, *, on_split=None):
     sigma, c, kappa, delta = (F(params[k]) for k in ("sigma", "c", "kappa", "delta"))
     require(sigma >= 0 and c > 0 and kappa > 0 and delta >= 0, "invalid comparison parameters")
     tail = F(5)
@@ -138,11 +141,11 @@ def radial_comparison(rlo, params):
         v, f = vf(s)
         return (v+si*s*f-ci*vf(ki*s)[0]+di).lo
 
-    cover = split_cover((I.rational(rlo, tail),), difference, 0, (1,), 100000)
+    cover = split_cover((I.rational(rlo, tail),), difference, 0, (1,), 100000, on_split=on_split)
     return {**cover, "tail_start": str(tail)}
 
 
-def triangle_cover(rlo, target, diameter, U, L7, params):
+def triangle_cover(rlo, target, diameter, U, L7, params, *, on_split=None):
     si, ci, ki, di, th, weight = (I.rational(F(params[k])) for k in
                                     ("sigma", "c", "kappa", "delta", "theta", "axial_weight"))
     require(0 <= F(params["theta"]) <= 1, "virtual point outside segment")
@@ -167,7 +170,7 @@ def triangle_cover(rlo, target, diameter, U, L7, params):
         return (bg+v0+(si*r+2*weight)*f0+6*single).lo
 
     return split_cover((I.rational(rlo, target), I.rational(1, diameter/rlo),
-                        I.rational(0, 1)), triangle, I.rational(U).hi, (5, 1, 1), 2000000)
+                        I.rational(0, 1)), triangle, I.rational(U).hi, (5, 1, 1), 2000000, on_split=on_split)
 
 
 def proof_record(tau, bounds, points):
