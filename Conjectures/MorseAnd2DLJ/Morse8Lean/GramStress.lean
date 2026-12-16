@@ -8,21 +8,23 @@ namespace Morse8
 open GeneralSoundnessKernel GeneralRigidityUniqueness MorseSeparationAndTransition
 set_option maxHeartbeats 1500000
 
-abbrev Weights := List (Fin 8 → ℤ)
-def crossTerm (vs : Weights) (e : Pair) :=
+abbrev Family (N : ℕ) := List (Fin N → ℤ)
+abbrev Weights := Family 8
+variable {N : ℕ}
+def crossTerm (vs : Family N) (e : EdgePair N) :=
   (vs.map fun v => v e.1*v e.2).sum
 
-def balanced (vs : Weights) := vs.all fun v => decide (∑ i, v i = 0)
+def balanced (vs : Family N) := vs.all fun v => decide (∑ i, v i = 0)
 
-private theorem cross_nonpos (X : Shape) (vs : Weights) (h : balanced vs = true) :
-    ∑ e ∈ unorderedPairs 8, (crossTerm vs e:ℝ)*sqDist X e.1 e.2 ≤ 0 := by
+theorem cross_nonpos (X : Config 3 N) (vs : Family N) (h : balanced vs = true) :
+    ∑ e ∈ unorderedPairs N, (crossTerm vs e:ℝ)*sqDist X e.1 e.2 ≤ 0 := by
   induction vs with
   | nil => simp [crossTerm]
   | cons v vs ih =>
     obtain ⟨hv,hvs⟩ := Bool.and_eq_true_iff.mp h
     have hv' : ∑ i, (v i:ℝ) = 0 := by exact_mod_cast of_decide_eq_true hv
     have ht := ih hvs
-    have he (e : Pair) : crossTerm (v::vs) e = v e.1*v e.2 + crossTerm vs e := by
+    have he (e : EdgePair N) : crossTerm (v::vs) e = v e.1*v e.2 + crossTerm vs e := by
       simp [crossTerm]
     simp only [he,Int.cast_add,Int.cast_mul,add_mul,Finset.sum_add_distrib]
     rw [stress_identity X (fun i => (v i:ℝ)) hv']
@@ -75,10 +77,10 @@ theorem GramStress.sound (g : GramStress) (ok : g.check = true)
   push_cast at hi hh ⊢
   linarith only [hi,hh,cross_nonpos X g.vectors hz]
 
-theorem gram_graph_excluded (g : GramStress) (ok : g.check = true)
-    (hc : gramBox.covered gramCheck) (X : Shape) (hf : CollisionFree X)
+theorem physical_of_rename {X : Shape} {m : ℕ} (hf : CollisionFree X)
     (hs : Stationary E X) (hu : E X ≤ target) (hx : Separated X)
-    (p : Perm) (he : (weak X).image (rename p) = graph g.mask) : False := by
+    (p : Perm) (he : (weak X).image (rename p) = graph m) :
+    Physical m (relabel p.symm X) := by
   have hr : congruent X (relabel p.symm X) := by
     refine ⟨p.symm,⟨1,0⟩,?_⟩
     ext i j
@@ -90,7 +92,14 @@ theorem gram_graph_excluded (g : GramStress) (ok : g.check = true)
     exact (Equiv.sum_comp p.symm (fun j => gamma X (p.symm i) j * (X (p.symm i) a-X j a))).trans
       ((stationary_iff_loads X hf).mp hs (p.symm i) a)
   have hu' := (invariant _ _ hr).symm.trans_le hu
-  exact (not_lt_of_ge hu') (g.sound ok hc _ ⟨hy,hs',hu',fun _ _ hn => hx _ _ (p.symm.injective.ne hn),
-    (relabel_weak p X).trans he⟩)
+  exact ⟨hy,hs',hu',fun _ _ hn => hx _ _ (p.symm.injective.ne hn),
+    (relabel_weak p X).trans he⟩
+
+theorem gram_graph_excluded (g : GramStress) (ok : g.check = true)
+    (hc : gramBox.covered gramCheck) (X : Shape) (hf : CollisionFree X)
+    (hs : Stationary E X) (hu : E X ≤ target) (hx : Separated X)
+    (p : Perm) (he : (weak X).image (rename p) = graph g.mask) : False := by
+  have h := physical_of_rename hf hs hu hx p he
+  exact (not_lt_of_ge h.cap) (g.sound ok hc _ h)
 
 end Morse8

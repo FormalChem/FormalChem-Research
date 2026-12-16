@@ -1,0 +1,129 @@
+"""Translate the seven-point census and the exact candidate split tree."""
+from collections import Counter
+import gzip
+from itertools import combinations
+import json
+
+from generate_shards import census_layers, envelope_masks, rat, unique
+from projection_data import coefficients
+
+
+def candidate(path):
+    edges = list(combinations(range(7),2))
+    with gzip.open(path, 'rt') as stream:
+        header = json.loads(next(stream), object_pairs_hook=unique)
+        nodes = {}
+        for line in stream:
+            row = json.loads(line, object_pairs_hook=unique)
+            idx = row['node']['node_id']
+            if idx in nodes:
+                raise ValueError('repeated candidate node')
+            nodes[idx] = row
+    names = {('farkas','excluded_farkas'): 'farkas',
+             ('dual','excluded_distance'): 'distance',
+             ('localized','rigidity_ball'): 'localBox'}
+    counts = Counter()
+
+    def emit(idx):
+        row = nodes.pop(idx)
+        node = row['node']
+        if node['kind'] == 'split':
+            a,b = node['children']
+            e = edges[node['split_edge']]
+            return f"(.branch {e} {rat(node['split_value'])}\n{emit(a)}\n{emit(b)})"
+        kind = names[node['kind'],row['receipt']['closure']]
+        counts[kind] += 1
+        code = ("farkas", "distance", "localBox").index(kind)
+        return f"(.leaf {idx} {code})"
+
+    tree = emit(header['archive']['root'])
+    if nodes:
+        raise ValueError("unreachable candidate node")
+    print(f"seven candidate routing terminals={dict(counts)}",flush=True)
+    return tree,sum(counts.values())
+
+
+def emit_seven(source,out):
+    archive = source/'results_m7_rho3/archives'
+    layers,tables = census_layers(archive/'setup.json.gz',7,5,'septetLayer')
+    all_masks = set().union(*layers)
+    direct = envelope_masks('Seven.lean','sevenRoots') | {31}
+    projected = {row['mask'] for row in coefficients() if row['n']==7}
+    remaining = sorted(all_masks-direct-projected-{2380})
+    print(f"seven census={len(all_masks)} excluded={len((direct|projected)&all_masks)} "
+          f"other={remaining} candidate=2380",flush=True)
+    tree,leaves = candidate(archive/'candidate.json.gz')
+    text = """import ProjectedRoots
+import Cluster7
+import Conjectures.MorseAnd2DLJ.Morse8Lean.SevenTree
+
+namespace Morse8
+set_option maxHeartbeats 60000000
+set_option maxRecDepth 16384
+
+""" + '\n'.join(tables)
+    text += """theorem septetCovered0 : CoversGraphs 7 0 septetLayer0 :=
+  start_graphs _ _ (by decide +kernel)
+"""
+    for i in range(5):
+        text += f"""theorem septetCovered{i+1} : CoversGraphs 7 {i+1} septetLayer{i+1} :=
+  extend_graphs _ septetCovered{i} (by decide +kernel)
+"""
+    text += 'def septetTable : ℕ → Layer\n'
+    text += ''.join(f'  | {i} => septetLayer{i}\n' for i in range(6))
+    text += """  | _ => []
+
+theorem septet_covered (n : ℕ) (h : n ≤ 5) : CoversGraphs 7 n (septetTable n) := by
+  interval_cases n
+"""
+    text += ''.join(f'  · exact septetCovered{i}\n' for i in range(6))
+    text += f"""
+def sevenOpen : List ℕ := {remaining}
+def sevenCandidate : SevenTree :=
+{tree}
+
+theorem sevenCandidate_complete : sevenCandidate.complete = true := by decide +kernel
+
+theorem candidate_route7 (X : Septet) (h : SevenCase 2380 X) :
+    ∃ Y, SevenCase 2380 Y ∧ E7 Y = E7 X ∧ SevenOrdered Y ∧
+      ∃ i k, SevenRoute Y sevenCandidate i k := by
+  obtain ⟨Y,hy,he,ho⟩ := seven_ordered X h
+  exact ⟨Y,hy,he,ho,seven_route sevenCandidate sevenCandidate_complete Y⟩
+
+theorem seven_floor_from_leaves (hc : fineBox.covered fineCheck)
+    (other : SevenRemaining sevenOpen) (leaves : SevenLeaves sevenCandidate chart7) :
+    SevenFloor := by
+  apply seven_restrict
+  refine seven_reduction hc septetTable septet_covered
+    (31 :: 2380 :: (sevenProjected ++ sevenOpen)) ?_ ?_
+  · intro n hn
+    interval_cases n <;> decide +kernel
+  · intro m hm X hx
+    simp only [List.mem_cons,List.mem_append] at hm
+    rcases hm with rfl|rfl|hm|hm
+    · exact (seven_star31 X hx).elim
+    · exact seven_candidate sevenCandidate_complete critical_floor7 leaves X hx
+    · exact (sevenProjected_excluded hm hx).elim
+    · exact other m hm X hx
+
+end Morse8
+"""
+    (out/'SeptetCatalogue.lean').write_text(text)
+    return [dict(module='SeptetCatalogue',records=leaves,scope='seven_routing')]
+
+
+def joint_result(out):
+    (out/'CombinedResult.lean').write_text("""import Result
+import SeptetCatalogue
+namespace Morse8
+open GeneralRigidityUniqueness
+
+theorem unique_from_seven_cases (other : SevenRemaining sevenOpen)
+    (leaves : SevenLeaves sevenCandidate chart7)
+    (replay : Remaining (reference centreLarger) limitsLarger.distance) :
+    GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
+  unique_if_closed (seven_floor_from_leaves fineCovered other leaves) replay
+
+end Morse8
+""")
+    return dict(module="CombinedResult",records=0,scope='assembly')

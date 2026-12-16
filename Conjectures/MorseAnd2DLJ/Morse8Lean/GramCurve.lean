@@ -23,6 +23,16 @@ def gramCheck (b : Region) : Bool :=
   b.r.good && decide (∀ k ∈ knots,
     k.2*400000000 ≤ 40*v + min (k.1*q.lo) (k.1*q.hi))
 
+theorem gram_tilt_has {r : Fixed} {s : ℝ} (h : r.has s) (hg : r.good = true) :
+    (GramTilt r).has (tilted (3/10) s) := by
+  have h₁ : oneZ.has 1 := by norm_num [oneZ,Fixed.has,fp,fixed,unitZ]
+  have h₂ : sigmaZ.has (3/10) := by norm_num [sigmaZ,Fixed.has,fp,fixed,unitZ]
+  have h₃ := h.u hg
+  rw [show tilted (3/10) s =
+        (morseU 3 s-1)*((morseU 3 s-1) - 3/10*s*morseU 3 s)-1 by
+      unfold tilted morsePair; ring]
+  exact ((h₃.sub h₁).mul ((h₃.sub h₁).sub ((h₂.mul h).mul h₃))).sub h₁
+
 theorem knot_curve (cover : gramBox.covered gramCheck) {s : ℝ}
     (hl : 3987/5000 ≤ s) (hu : s ≤ (strongMax:ℝ))
     (k : ℤ × ℤ) (hk : k ∈ knots) :
@@ -31,14 +41,7 @@ theorem knot_curve (cover : gramBox.covered gramCheck) {s : ℝ}
     norm_num [strongMax,gramBox,Region.has,Fixed.has,fp,unitZ] at hu ⊢
     exact ⟨hl,hu⟩)
   obtain ⟨hg,hc⟩ := Bool.and_eq_true_iff.mp ok
-  have h₁ : oneZ.has 1 := by norm_num [oneZ,Fixed.has,fp,fixed,unitZ]
-  have h₂ : sigmaZ.has (3/10) := by norm_num [sigmaZ,Fixed.has,fp,fixed,unitZ]
-  have h₃ := h.u hg
-  have h₄ : (GramTilt b.r).has (tilted (3/10) s) := by
-    rw [show tilted (3/10) s =
-        (morseU 3 s-1)*((morseU 3 s-1) - 3/10*s*morseU 3 s)-1 by
-      unfold tilted morsePair; ring]
-    exact ((h₃.sub h₁).mul ((h₃.sub h₁).sub ((h₂.mul h).mul h₃))).sub h₁
+  have h₄ := gram_tilt_has h hg
   have h₅ := (Int.cast_le (R := ℝ)).mpr (of_decide_eq_true hc k hk)
   push_cast at h₅
   have hv := h₄.1

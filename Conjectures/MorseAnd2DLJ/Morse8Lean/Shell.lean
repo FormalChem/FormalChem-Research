@@ -53,7 +53,7 @@ private theorem inner_bound (t x a : ℚ) (ht : 0 ≤ t) (hx : 0 < 1-t*(2-x)/3)
     have h₂ := div_nonneg (sq_nonneg ((t:ℝ)*(1+(a-1-x)/3))) (mul_nonneg (by norm_num : (0:ℝ) ≤ 4) hc.le)
     linarith only [h₁,h₂,sq_nonneg (u-1)]
 
-private theorem outer_bound (t b v : ℚ) (ht : 0 ≤ t) (hb : 0 ≤ b) (htb : t*b ≤ 1)
+theorem outer_bound (t b v : ℚ) (ht : 0 ≤ t) (hb : 0 ≤ b) (htb : t*b ≤ 1)
     (hv : v ≤ 1/2) (he : morseU 3 b ≤ v) (r : ℝ) (hr : b ≤ r) :
     (outer t b v : ℝ) ≤ tilted t r := by
   let u := morseU 3 r
@@ -73,7 +73,7 @@ private theorem outer_bound (t b v : ℚ) (ht : 0 ≤ t) (hb : 0 ≤ b) (htb : t
   change _ ≤ (u-1)^2 - 1 - t*(r*(u^2-u))
   linarith only [h₁,h₂]
 
-private theorem atRadius (r v : ℚ) (hr : |3*(1-r)| ≤ 8)
+theorem atRadius (r v : ℚ) (hr : |3*(1-r)| ≤ 8)
     (hv : (expRange 10 (3*(1-r))).2 ≤ v) : morseU 3 (r:ℝ) ≤ v := by
   have h := (expRange_sound 10 _ hr).2.trans ((Rat.cast_le (K := ℝ)).mpr hv)
   push_cast at h

@@ -7,33 +7,36 @@ in directions transverse to the four parameters. -/
 namespace Morse8
 open GeneralSoundnessKernel MorseSeparationAndTransition GeneralRigidityUniqueness
 
-noncomputable def edgeDot (X D : Shape) (i j : Fin 8) :=
+section
+variable {N : ℕ}
+
+noncomputable def edgeDot (X D : Config 3 N) (i j : Fin N) :=
   ∑ a, (X i a-X j a)*(D i a-D j a)
 
-noncomputable def gamma (X : Shape) (i j : Fin 8) :=
+noncomputable def gamma (X : Config 3 N) (i j : Fin N) :=
   morseGamma 3 (morseDistance X i j)
 
-noncomputable def loads (X : Shape) (i : Fin 8) (a : Fin 3) : ℝ :=
+noncomputable def loads (X : Config 3 N) (i : Fin N) (a : Fin 3) : ℝ :=
   ∑ j, gamma X i j * (X i a-X j a)
 
-theorem sq_line (X D : Shape) (i j : Fin 8) :
+theorem sq_line (X D : Config 3 N) (i j : Fin N) :
     HasDerivAt (fun t : ℝ => sqDist (X + t • D) i j) (2*edgeDot X D i j) 0 := by
   unfold sqDist edgeDot
   rw [Finset.mul_sum]
   apply HasDerivAt.fun_sum
   intro a _
-  have h (k : Fin 8) := ((hasDerivAt_id (0 : ℝ)).mul_const (D k a)).const_add (X k a)
+  have h (k : Fin N) := ((hasDerivAt_id (0 : ℝ)).mul_const (D k a)).const_add (X k a)
   change HasDerivAt (fun t : ℝ => ((X i a + t * D i a) - (X j a + t * D j a)) ^ 2) _ 0
   convert ((h i).sub (h j)).pow 2 using 1 <;> first | rfl | (simp; ring)
 
-theorem morse_line (X D : Shape) (hf : CollisionFree X) :
-    fderiv ℝ E X D = -6 * ∑ p ∈ unorderedPairs 8,
+theorem morse_line (X D : Config 3 N) (hf : CollisionFree X) :
+    fderiv ℝ (morseEnergy 3 3 N) X D = -6 * ∑ p ∈ unorderedPairs N,
       gamma X p.1 p.2 * edgeDot X D p.1 p.2 := by
   have hline : HasDerivAt (fun t : ℝ => X + t • D) D 0 := by
     simpa using (((hasDerivAt_id (0 : ℝ)).smul_const D).const_add X)
-  apply (HasFDerivAt.comp_hasDerivAt_of_eq 0 (differentiable X hf).hasFDerivAt hline
+  apply (HasFDerivAt.comp_hasDerivAt_of_eq 0 (cluster_differentiable X hf).hasFDerivAt hline
     (show X = X + (0 : ℝ) • D by simp)).unique
-  unfold E morseEnergy energy GeneralSoundnessKernel.pairEnergy
+  unfold morseEnergy energy GeneralSoundnessKernel.pairEnergy
   rw [Finset.mul_sum]
   apply HasDerivAt.fun_sum
   intro p hp
@@ -44,22 +47,22 @@ theorem morse_line (X D : Shape) (hf : CollisionFree X) :
   rw [hq0] at hh
   convert hh using 1 <;> first | rfl | (unfold gamma morseGamma morseU morseDistance; ring)
 
-private theorem work_eq (X D : Shape) :
-    (∑ p ∈ unorderedPairs 8, gamma X p.1 p.2 * edgeDot X D p.1 p.2) =
+private theorem work_eq (X D : Config 3 N) :
+    (∑ p ∈ unorderedPairs N, gamma X p.1 p.2 * edgeDot X D p.1 p.2) =
     ∑ i, ∑ a, loads X i a * D i a := by
   let W := fun i j => ∑ a, gamma X i j * (X i a-X j a)*D i a
-  have hv (i j : Fin 8) : gamma X i j * edgeDot X D i j = W i j + W j i := by
+  have hv (i j : Fin N) : gamma X i j * edgeDot X D i j = W i j + W j i := by
     have hs : sqDist X j i = sqDist X i j := Finset.sum_congr rfl fun _ _ => sub_sq_comm _ _
     unfold W edgeDot gamma morseDistance
     rw [hs,Finset.mul_sum,← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun _ _ => by ring
-  have hs (i j : Fin 8) : W i j =
+  have hs (i j : Fin N) : W i j =
       (if i < j then W i j else 0) + (if j < i then W i j else 0) := by
     rcases lt_trichotomy i j with h|h|h
     · simp [h, not_lt_of_ge h.le]
     · simp [h,W]
     · simp [h, not_lt_of_ge h.le]
-  have hm (i : Fin 8) : (∑ a, loads X i a*D i a) = ∑ j, W i j := by
+  have hm (i : Fin N) : (∑ a, loads X i a*D i a) = ∑ j, W i j := by
     simp only [W,loads,Finset.sum_mul]
     rw [Finset.sum_comm]
   unfold unorderedPairs
@@ -67,22 +70,24 @@ private theorem work_eq (X D : Shape) :
   simp only [hm]
   conv_rhs => arg 2; ext i; arg 2; ext j; rw [hs]
   simp only [hv,ite_add_zero,Finset.sum_add_distrib]
-  rw [Finset.sum_comm (f := fun i j : Fin 8 => if j < i then W i j else 0)]
+  rw [Finset.sum_comm (f := fun i j : Fin N => if j < i then W i j else 0)]
 
-theorem stationary_iff_loads (X : Shape) (hf : CollisionFree X) :
-    Stationary E X ↔ ∀ i a, loads X i a = 0 := by
+theorem stationary_iff_loads (X : Config 3 N) (hf : CollisionFree X) :
+    Stationary (morseEnergy 3 3 N) X ↔ ∀ i a, loads X i a = 0 := by
   constructor
   · intro hs i a
-    let D : Shape := fun j b => if i = j ∧ a = b then 1 else 0
+    let D : Config 3 N := fun j b => if i = j ∧ a = b then 1 else 0
     have h := morse_line X D hf
     erw [hs.2,work_eq] at h
     simp [D,ite_and] at h
     change (0:ℝ) = -(6 * loads X i a) at h
     linarith only [h]
   · intro h
-    refine ⟨differentiable X hf,ContinuousLinearMap.ext fun D => ?_⟩
+    refine ⟨cluster_differentiable X hf,ContinuousLinearMap.ext fun D => ?_⟩
     erw [morse_line X D hf,work_eq]
     simp [h]
+
+end
 
 set_option maxHeartbeats 5000000 in
 private theorem loads_zero (x : Params) (g : Orbit → ℝ) (h : forceSum x g = 0)

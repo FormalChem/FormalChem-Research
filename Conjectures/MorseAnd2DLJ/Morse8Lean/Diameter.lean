@@ -8,7 +8,7 @@ namespace Morse8
 open GeneralSoundnessKernel MorseSeparationAndTransition
 set_option maxHeartbeats 1100000
 
-private theorem large_pair {r : ℝ} (d l : ℚ) (h : (d:ℝ) ≤ r)
+theorem large_pair {r : ℝ} (d l : ℚ) (h : (d:ℝ) ≤ r)
     (hd : 1 ≤ d) (he : |3*(1-d)| ≤ 8) (hl : l ≤ (pairRange 10 d d).1) :
     (l:ℝ) ≤ morsePair 3 r := by
   have hd' : 1 ≤ (d:ℝ) := by exact_mod_cast hd
@@ -48,10 +48,10 @@ variable {n : ℕ}
 
 noncomputable def pairAt (X : Config 3 n) (i j : Fin n) := morsePair 3 (morseDistance X i j)
 
-private theorem pairAt_symm (X : Config 3 n) (i j : Fin n) :
+theorem pairAt_symm (X : Config 3 n) (i j : Fin n) :
     pairAt X i j = pairAt X j i := congrArg (morsePair 3) (dist_eq X i j)
 
-private theorem field_sum {X : Config 3 n} {i j : Fin n} (hij : i ≠ j) {l : ℝ}
+theorem field_sum {X : Config 3 n} {i j : Fin n} (hij : i ≠ j) {l : ℝ}
     (hh : ∀ a b, morseDistance X i j ≤ a+b → l ≤ morsePair 3 a + morsePair 3 b) :
     ((n-2:ℕ):ℝ)*l ≤ ∑ k ∈ others i j, (pairAt X i k + pairAt X j k) := by
   have he (k : Fin n) (_ : k ∈ others i j) : l ≤ pairAt X i k + pairAt X j k :=

@@ -64,9 +64,9 @@ set_option maxRecDepth 16384
 def emit_cover(out):
     modules = []
     combined = ["import Conjectures.MorseAnd2DLJ.Morse8Lean.Strong\nnamespace Morse8\nset_option maxRecDepth 16384\n"]
-    for k, tree, root in (*partitions(), gram_cover()):
+    for k, tree, root in (*partitions(), gram_cover(), fine_cover()):
         chunks, proof = sources(k, tree, root, 72)
-        groups = [([], 0) for _ in range({'radial': 2, 'tri': 12, 'gram': 1}[k])]
+        groups = [([], 0) for _ in range({'radial': 2, 'tri': 12, 'gram': 1, 'fine': 6}[k])]
         for n, code in sorted(chunks, reverse=True):
             j = min(range(len(groups)), key=lambda i: groups[i][1])
             rows, size = groups[j]
@@ -74,7 +74,7 @@ def emit_cover(out):
             groups[j] = (rows, size+n)
         for i, (rows, size) in enumerate(groups):
             name = f'Cover{k.capitalize()}{i}'
-            header = HEADER.replace('SeparationChecks', 'GramCurve') if k == 'gram' else HEADER
+            header = HEADER.replace('SeparationChecks', {'gram': 'GramCurve', 'fine': 'FineCurve'}.get(k, 'SeparationChecks'))
             (out / f'{name}.lean').write_text(header + '\n'.join(rows) + 'end Morse8\n')
             modules.append(dict(module=name, scope=f'separation_{k}', records=size))
             combined.insert(0, f'import {name}\n')
@@ -117,3 +117,31 @@ def gram_cover():
 
     box = (797400000000, 1604000000000, 0, 0, 0, 0)
     return 'gram', tree(*box[:2]), box
+
+def fine_cover():
+    # Each interval meeting a shorter radius domain must check its extra knots.
+    from math import exp
+    import re
+    source = (HERE / 'FineCurve.lean').read_text()
+    sections = source.split('def sharedKnots')[1].split('def limitsList')[0]
+    tables = [tuple((int(x), int(y)) for x, y in re.findall(r'\((-?\d+),(-?\d+)\)', group))
+              for group in re.findall(r'\[(.*?)\]', sections, re.S)]
+    common, seven, broad = tables
+
+    def tree(lo, hi):
+        a, b = lo/SCALE, hi/SCALE
+        l, u = exp(3*(1-b)), exp(3*(1-a))
+        v = min(x*y for x in (l-1, u-1) for y in (l-1-.3*b*u, u-1-.3*a*l))-1
+        lines = common + broad
+        if lo <= 1496630000000:
+            lines += seven
+        if all(v+min(k*a*a, k*b*b)/10000 > z/100000+1e-7 for k, z in lines):
+            return (1, '.done', None)
+        c = (lo+hi)//2
+        if not lo < c < hi:
+            raise ValueError((lo, hi))
+        p, q = tree(lo, c), tree(c, hi)
+        return (p[0]+q[0], f'(.cut 0 {c} {p[1]} {q[1]})', (0, c, p, q))
+
+    box = (0, 1604000000000, 0, 0, 0, 0)
+    return 'fine', tree(*box[:2]), box

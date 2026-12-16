@@ -1,8 +1,8 @@
 """Read a frozen M8 archive directory. Emit Lean sources and a per-file inventory.
 
 Counts keep binary trees, nested trees, flat covers and tables separate.
-Projected shards prove physical routing to a terminal. Exclusion at a
-projected terminal is conditional on the domain and moment proofs.
+Projected shards prove physical routing. Four also evaluate the root force
+contribution. The separate quadratic certificates prove entire graph bounds.
 Scalar and integer stress shards discharge their analytic bounds.
 Stress certificates reprove census roots independently of the archived solver.
 """
@@ -129,6 +129,8 @@ def read_archive(path):
             rows[key] = compact(row)
             if key == "0" and "moment" in row and rows[key].get("projected"):
                 rows[key]["root_box"] = row["moment"]["box"]
+                if rows[key]["mask"] in (8752,8852,398,8720):
+                    rows[key]["force"] = force_receipt(row["moment"]["dual"])
             del row
             if end == len(data):
                 data += f.read(1)
@@ -377,6 +379,62 @@ theorem domain{mask} (prior : SevenFloor) (X : Shape) (h : Physical {mask} X) :
 """
 
 
+def force_receipt(dual):
+    return {k:dual[k] for k in ("scale", "virial", "force_projections", "gamma_profile",
+                                "force_covariance")}
+
+
+def force_source(mask, row):
+    """Recover the signed projection and sparse covariance rows at a root."""
+    if "force" not in row:
+        return ""
+    from math import ceil, floor
+    d = row["force"]
+    weights = [[0]*8 for _ in range(8)]
+    for i,k,sign,w in d["force_projections"]:
+        weights[i][k] += sign*w
+    matrix = "!["+",".join("!["+','.join(map(str,r))+"]" for r in weights)+"]"
+    intervals = [(Fraction(floor(Fraction(a)*4096),4096), Fraction(ceil(Fraction(b)*4096),4096))
+                 for a,b in row["root_box"]]
+    profiles = dict(zip(sorted(set(intervals)), d["gamma_profile"], strict=True))
+    supports = ','.join(f"({rat(a)},{rat(b)})" for a,b in intervals)
+    polys = ','.join("["+",".join(map(rat,profiles[x]))+"]" for x in intervals)
+    factors = [[] for _ in intervals]
+    neighbors = [[] for _ in intervals]
+    for e,adj,rows in d["force_covariance"]:
+        factors[e] = rows
+        neighbors[e] = adj
+    name = f"archiveForce{mask}"
+    return f"""
+def {name}Support : List (ℚ × ℚ) := [{supports}]
+def {name}Profiles : List (List ℚ) := [{polys}]
+def {name}Factors : List (List (List ℤ)) := {factors}
+def {name}Neighbors : List (List ℕ) := {neighbors}
+
+def {name} : ArchivedForce where
+  scale := {d["scale"]}
+  virial := {d["virial"]}
+  weights := {matrix}
+  support e := if e.1 < e.2 then {name}Support.getD (edgeIndex e) (0,0) else (0,0)
+  profile e := if e.1 < e.2 then {name}Profiles.getD (edgeIndex e) [] else []
+  factors e := if e.1 < e.2 then {name}Factors.getD (edgeIndex e) [] else []
+  neighbors e := if e.1 < e.2 then {name}Neighbors.getD (edgeIndex e) [] else []
+  count := {max(map(len,factors))}
+
+theorem {name}_valid : {name}.valid rootBox{mask} = true := by decide +kernel
+
+theorem {name}_bound (prior : SevenFloor) (X : Shape) (h : Physical {mask} X) :
+    let z := {name}.normal X
+    UnitCoordinates z ∧
+      (∀ e ∈ GeneralSoundnessKernel.unorderedPairs 8, edgeValue X e =
+        ((({name}.support e).1:ℝ)+({name}.support e).2)/2 +
+        ({name}.terms z).radius e * (2*z e-1)) ∧
+      E X + ({name}.virial:ℝ)/{name}.scale * workSum X +
+        ({name}.terms z).price X z ≤ E X :=
+  {name}.physical {name}_valid h (domain{mask} prior X h)
+"""
+
+
 def projected_source(mask, rows):
     def emit(i):
         row = rows[str(i)]
@@ -394,11 +452,12 @@ def projected_source(mask, rows):
         return f"(Projected.lower ({q.numerator}) {q.denominator})"
 
     return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.StarBox
-import Conjectures.MorseAnd2DLJ.Morse8Lean.ProjectedDual
+import Conjectures.MorseAnd2DLJ.Morse8Lean.ArchiveForce
 namespace Morse8
 set_option maxRecDepth 16384
 set_option maxHeartbeats 12000000
 {root_support_source(mask, rows["0"]["root_box"])}
+{force_source(mask,rows["0"])}
 def projected{mask} : Projected :=
 {emit(0)}
 
@@ -443,23 +502,23 @@ end Morse8
 """
 
 
-def census_sources(path):
+def census_layers(path, vertices, cap, stem):
     # Only witness discovery uses the Python canonizer. Each Lean step
     # rechecks the bijection and all absent-edge extensions independently.
     from itertools import permutations, product
     from core import census
     with gzip.open(path) as fp:
         rows = json.load(fp, object_pairs_hook=unique)["census"]
-    layers = [[] for _ in range(9)]
+    layers = [[] for _ in range(cap+1)]
     for mask, _ in rows:
         layers[mask.bit_count()].append(mask)
-    pairs = census.edges(8)
+    pairs = census.edges(vertices)
     indices = {pair: i for i, pair in enumerate(pairs)}
 
     def move(m, dest):
-        target = census.canonical(8, m)[0]
-        original = sum(census._degree_groups(8, m), [])
-        groups = census._degree_groups(8, target)
+        target = census.canonical(vertices, m)[0]
+        original = sum(census._degree_groups(vertices, m), [])
+        groups = census._degree_groups(vertices, target)
         for cells in product(*(permutations(group) for group in groups)):
             p = dict(zip(original, sum(cells, ())))
             if census._relabel(m, p, pairs, indices) == target:
@@ -472,12 +531,17 @@ def census_sources(path):
         body = []
         for mask in masks:
             code = 0
-            if n < 8:
-                for e in range(28):
+            if n < cap:
+                for e in range(len(pairs)):
                     if not mask >> e & 1:
                         code += move(mask | 1 << e, layers[n+1]) << (56*e)
             body.append(f"({mask},{code})")
-        tables.append(f"def layer{n} : Layer := [\n  " + ",\n  ".join(body) + "]\n")
+        tables.append(f"def {stem}{n} : Layer := [\n  " + ",\n  ".join(body) + "]\n")
+    return layers, tables
+
+
+def census_sources(path):
+    layers, tables = census_layers(path, 8, 8, "layer")
     header = "namespace Morse8\nset_option maxRecDepth 32768\nset_option maxHeartbeats 50000000\n"
     yield ("Tables", "import Conjectures.MorseAnd2DLJ.Morse8Lean.Census\n" + header + "\n".join(tables) + "\nend Morse8\n", 0)
     for n in range(8):
@@ -505,6 +569,7 @@ import Conjectures.MorseAnd2DLJ.Morse8Lean.Local
 import StressRoots
 import Conjectures.MorseAnd2DLJ.Morse8Lean.GramRoots
 import IssuedCases
+import ProjectedRoots
 import Conjectures.MorseAnd2DLJ.Morse8Lean.Assembly
 namespace Morse8
 open GeneralSoundnessKernel GeneralRigidityUniqueness
@@ -516,6 +581,7 @@ def Remaining (B : Points 3 8) (d : ℝ) : Prop :=
       (weak X).image (rename p) = graph row.1 → row.1 ∉ rankRows.map Prod.fst →
       row.1 ∉ highDegreeRows.map Prod.fst →
       row.1 ∉ stressRoots.map Stress.mask → row.1 ∉ gramRoots.map GramStress.mask →
+      row.1 ∉ fineRoots.map Envelope.mask → row.1 ∉ eightProjected →
       ¬ Issued row.1 X →
       Excluded X ∨ (row.1 = 390 ∧ Localized X B d)
 
@@ -530,7 +596,11 @@ theorem restore_deletions (prior : SevenFloor) {B : Points 3 8} {d : ℝ}
   · exact (gram_excluded gramCovered X hf hs hu hsep p row.1 he hg).elim
   by_cases ht : row.1 ∈ rankRows.map Prod.fst
   · exact ((not_lt_of_ge hu) (rank_delete X hf p row.1 he ht)).elim
-  refine rem X hf hs hu hsep p row hr he ht ?_ hw hg hi
+  by_cases hu' : row.1 ∈ fineRoots.map Envelope.mask
+  · exact (envelope_excluded fineCovered X hf hs hu hsep p _ he hu').elim
+  by_cases hd' : row.1 ∈ eightProjected
+  · exact (eightProjected_excluded hd' (physical_of_rename hf hs hu hsep p he)).elim
+  refine rem X hf hs hu hsep p row hr he ht ?_ hw hg hu' hd' hi
   intro hx
   obtain ⟨entry,hd,heq⟩ := List.mem_map.mp hx
   rw [← heq] at he
@@ -860,6 +930,11 @@ end Morse8
 """
 
 
+def envelope_masks(filename, name):
+    src = Path(__file__).with_name(filename).read_text().split(f"def {name} :")[1].split("theorem")[0]
+    return set(map(int, re.findall(r"^  ⟨(\d+),\[", src, re.M)))
+
+
 def rank_masks():
     src = Path(__file__).with_name("RankFive.lean").read_text()
     return set(map(int, re.findall(r"\((\d+),\{", src)))
@@ -897,8 +972,13 @@ def emit_shards(root, out, report, projected):
             gram = gram_masks()
             direct = gram | {m for m, _ in rows}
             direct.update(rank_masks())
+            from projection_data import coefficients
+            direct.update(row['mask'] for row in coefficients() if row['n']==8)
+            direct.update(envelope_masks('FineRoots.lean', 'fineRoots'))
             remaining = sorted(census - direct - prior)
             print(f"direct={len(census & direct)} gram={len(gram)} rank_deletions={len(rank_masks())} "
+                  f"fine_gram={len(envelope_masks('FineRoots.lean', 'fineRoots'))} "
+                  f"projected_roots={sum(row['n']==8 for row in coefficients())} "
                   f"deletion_only={len(prior - direct)} remaining={len(remaining)} "
                   f"masks={remaining}", flush=True)
             source, count = deletion_source(root / path, direct)

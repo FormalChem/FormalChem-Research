@@ -7,16 +7,18 @@ directly. No lifted feasibility premise is required at a graph root. -/
 namespace Morse8
 open GeneralSoundnessKernel GeneralRigidityUniqueness MorseSeparationAndTransition
 
-private theorem scalar_identity (v x : Fin 8 → ℝ) (hv : ∑ i, v i = 0) :
+variable {N : ℕ}
+
+private theorem scalar_identity (v x : Fin N → ℝ) (hv : ∑ i, v i = 0) :
     (∑ i, ∑ j, v i * v j * (x i - x j)^2) = -2*(∑ i, v i*x i)^2 := by
-  have he (i j : Fin 8) : v i*v j*(x i-x j)^2 =
+  have he (i j : Fin N) : v i*v j*(x i-x j)^2 =
       v i*x i^2*v j + v i*(v j*x j^2) - 2*(v i*x i)*(v j*x j) := by ring
   simp only [he,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
-    ← Finset.sum_mul,hv,mul_zero,zero_mul]
+    ← Finset.sum_mul,hv,mul_zero,zero_mul,Finset.sum_const_zero]
   ring
 
-theorem stress_identity (X : Shape) (v : Fin 8 → ℝ) (hv : ∑ i, v i = 0) :
-    (∑ p ∈ unorderedPairs 8, v p.1*v p.2*sqDist X p.1 p.2) =
+theorem stress_identity (X : Config 3 N) (v : Fin N → ℝ) (hv : ∑ i, v i = 0) :
+    (∑ p ∈ unorderedPairs N, v p.1*v p.2*sqDist X p.1 p.2) =
       -∑ a, (∑ i, v i*X i a)^2 := by
   let f := fun i j => v i*v j*sqDist X i j
   let g := fun i j => if i < j then f i j else 0

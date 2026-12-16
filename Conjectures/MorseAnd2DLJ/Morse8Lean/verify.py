@@ -1,7 +1,7 @@
 """Clean Lean 4.36.0 verification. Supply LAKE_PACKAGES and optionally --archives DIR.
 
 The separation and Gram covers are generated on every run. Use --clusters
-with a morse3d archive directory for the three small critical boxes. The
+with a morse3d archive directory for the critical boxes and seven-point census. The
 M8 archive run reports graph and floor proofs separately from conditional
 branch replays. Metrics use Linux wait4 for each single-threaded Lean child.
 """
@@ -18,6 +18,8 @@ import time
 from generate_shards import generate, gram_masks
 from separation_cover import emit_cover
 from cluster_charts import emit_charts
+from projection_data import emit_projections
+from seven_shards import emit_seven, joint_result
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -71,7 +73,7 @@ run_cmd do
 """
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
-    for theorem in ("strong_separation", "smaller_of_localization", "unique_if_closed"):
+    for theorem in ("strong_separation", "seven_floor_from_leaves", "smaller_of_localization", "unique_if_closed", "unique_from_seven_cases"):
         if theorem in exports:
             commands += f"#check Morse8.{theorem}\n"
     path = tmp / "Audit.lean"
@@ -166,13 +168,17 @@ def main():
         if "version 4.36.0," not in version:
             raise RuntimeError(version)
         print(version, flush=True)
-        print("record units: conditional_projected=terminals physical_gram=graphs", flush=True)
+        print("record units: conditional_projected=terminals physical_gram=graphs force_matrix=roots force_marginals=intervals", flush=True)
         shards = emit_cover(tmp)
+        shards.extend(emit_projections(tmp))
         if args.clusters:
             shards.extend(emit_charts(args.clusters, tmp))
+            shards.extend(emit_seven(args.clusters, tmp))
         if args.archives:
             report = generate(args.archives, tmp, min(args.archive_jobs or args.j, args.j))
             shards.extend(report["shards"])
+            if args.clusters:
+                shards.append(joint_result(tmp))
             print(f"generation_wall_s={time.monotonic()-start:.3f}", flush=True)
         build(tmp, env, args.j, shards)
     print(f"wall_s={time.monotonic()-start:.3f} workers={args.j} errors=0 warnings=0 nonstandard=0")

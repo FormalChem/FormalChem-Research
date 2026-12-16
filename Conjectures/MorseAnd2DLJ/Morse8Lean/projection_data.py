@@ -1,0 +1,219 @@
+"""Generate small physical projected-force matrices and interval certificates."""
+from decimal import Decimal, localcontext
+from itertools import combinations
+import json
+from pathlib import Path
+
+UNIT = 10**12
+
+
+def columns(data):
+    """Round a Cholesky proposal. Lean checks every entry of the decoded Gram."""
+    n = data["n"]
+    pairs = list(combinations(range(n), 2))
+    d = len(pairs)
+    p = data["projection"]
+    size = 2*d + 1
+    matrix = [[0]*size for _ in range(size)]
+    matrix[0][0] = data["constant"]
+    for e, ((i,j), (a,b,g,v,y,_)) in enumerate(zip(pairs, data["terms"], strict=True), 1):
+        matrix[e][0], matrix[e][e] = a, b
+        matrix[e+d][0], matrix[e+d][e+d] = g, v
+        diff = [x-z for x,z in zip(p[i], p[j])]
+        for f,(u,w) in enumerate(pairs, 1):
+            matrix[d+e][f] = ((int(u==i)-int(u==j))*diff[w] +
+                              (int(w==i)-int(w==j))*diff[u] + (y if e == f else 0))
+    with localcontext() as ctx:
+        ctx.prec = 55
+        rows = []
+        for i, raw in enumerate(matrix):
+            row = []
+            for j in range(i+1):
+                value = Decimal(raw[j]*UNIT) - sum(a*b for a,b in zip(row, rows[j] if j<i else row))
+                row.append(value.sqrt() if i == j else value/rows[j][j])
+            rows.append(row)
+    return [sum((round(x)+(1<<55)) << (56*k) for k,x in enumerate(row)) for row in rows]
+
+
+def vector(values):
+    return "![" + ",".join(map(str,values)) + "]"
+
+
+def matrix_source(data):
+    n,m = data['n'],data['mask']
+    name = f"pm{n}_{m}"
+    words = columns(data)
+    d = n*(n-1)//2
+    co = ["⟨"+",".join(map(str,x[:5]))+"⟩" for x in data["terms"]]
+    # Full columns include trailing biased zero digits.
+    for j in range(len(words)):
+        words[j] += sum(1 << (55+56*k) for k in range(j+1,len(words)))
+    return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.ProjectedMatrix
+namespace Morse8
+set_option maxHeartbeats 200000000
+set_option maxRecDepth 16384
+
+def {name}Data : List MarginalCoeffs := [{','.join(co)}]
+def {name}Factor : List ℕ := [{','.join(map(str,words))}]
+
+def {name} : ProjectedMatrix {n} where
+  constant := {data['constant']}
+  projection := {vector(vector(r) for r in data['projection'])}
+  marginal e := {name}Data[edgeIndex e]?.getD ⟨0,0,0,0,0⟩
+  factor i := {name}Factor[match i with
+    | none => 0
+    | some (false,e) => 1+edgeIndex e
+    | some (true,e) => {d+1}+edgeIndex e]?.getD 0
+
+theorem {name}_ok : {name}.ok = true := by decide +kernel
+
+end Morse8
+"""
+
+def domains(data):
+    n, m = data['n'], data['mask']
+    strong = ((797400000000,1604000000000) if n == 8 else
+              (820000000000 if m.bit_count() >= 5 else 760000000000,1496630000000))
+    weak = (1603970000000,2700000000000) if n == 8 else (1496620000000,2500000000000)
+    for k, ((i,j), (a,b,g,v,y,l)) in enumerate(zip(combinations(range(n),2),data['terms'],strict=True)):
+        c = sum(w[i]*w[j] for w in data['vectors'])
+        yield (c-2*a,-b,-2*g,-v,-2*y), l, weak if (m >> k)&1 else strong
+
+
+class Range:
+    """Numerical proposals for the centered fixed-point enclosure."""
+    def __init__(self, lo, hi=None):
+        self.lo = lo
+        self.hi = lo if hi is None else hi
+
+    def __add__(self, b):
+        return Range(self.lo+b.lo, self.hi+b.hi)
+
+    def __sub__(self, b):
+        return Range(self.lo-b.hi, self.hi-b.lo)
+
+    def __mul__(self, b):
+        values = (self.lo*b.lo, self.lo*b.hi, self.hi*b.lo, self.hi*b.hi)
+        return Range(min(values)//UNIT, max(values)//UNIT+1)
+
+    def inv(self):
+        return Range(UNIT**2//self.hi, UNIT**2//self.lo+1)
+
+    def exponential(self):
+        from math import exp
+        def value(r):
+            return int(UNIT*exp(3*(1-r/UNIT)))
+        return Range(value(self.hi)-2, value(self.lo)+3)
+
+
+def curve_tree(params, goal, bounds):
+    """Floating point selects subdivision only. Lean encloses every full interval."""
+    a,b,c,d,e = map(Range,params)
+    one,two = Range(UNIT),Range(2*UNIT)
+
+    def good(i,j):
+        r,m = Range(i,j),Range((i+j)//2)
+        u,v = r.exponential(),m.exponential()
+        g,z = u*(u-one)*r.inv(),v*(v-one)*m.inv()
+        t = (v-one)*(v-one)
+        cost = Range(max(t.lo,0),t.hi)-one+m*m*(a+b*(m*m))+z*(c+d*z+e*(m*m))
+        du = Range(-3*UNIT)*u
+        dg = (du*(u+v-one)-z)*r.inv()
+        slope = du*(u+v-two)+(r+m)*(a+b*(r*r+m*m)+e*g)+dg*(c+d*(g+z)+e*(m*m))
+        return (cost+(r-m)*slope).lo>=goal and -8*UNIT<=g.lo<=g.hi<=8*UNIT
+
+    def tree(i,j):
+        if good(i,j):
+            return 1, '.done'
+        k = (i+j)//2
+        if not i<k<j:
+            raise ValueError((params,goal,i,j))
+        l,x = tree(i,k)
+        r,y = tree(k,j)
+        return l+r, f'(.cut 0 {k} {x} {y})'
+    return tree(*bounds)
+
+
+def curve_source(data):
+    n,m = data['n'],data['mask']
+    code = f"{n}_{m}"
+    name = f"qp{code}"
+    vectors = ','.join(vector(row) for row in data['vectors'])
+    cuts = [curve_tree(*d) for d in domains(data)]
+    total = sum(l for l,_ in cuts)
+    table = ',\n  '.join(t for _,t in cuts)
+    lower = ','.join(str(t[-1]) for t in data['terms'])
+    goal = 'target' if n==8 else '(retainedFloor 1)'
+    box = f'quadBox{n} {m}'
+    if n == 7:
+        box += f' {m.bit_count()}'
+    return f"""import Matrix{code}
+import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadraticProof
+import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadBoxes
+namespace Morse8
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 16384
+
+def {name}Lower : List ℤ := [{lower}]
+def {name}Cuts : List Cut := [
+  {table}]
+
+def {name} : QuadProof {n} :=
+  ⟨pm{code},[{vectors}],fun e => {name}Lower[edgeIndex e]?.getD 0⟩
+
+theorem {name}_valid : {name}.valid {goal} = true := by decide +kernel
+theorem {name}_covered : {name}.covers ({box})
+    (fun e => {name}Cuts[edgeIndex e]?.getD .done) = true := by decide +kernel
+
+end Morse8
+""", total
+
+
+def coefficients():
+    return json.loads(Path(__file__).with_name("projection_coefficients.json").read_text())
+
+
+def emit_projections(out):
+    shards = []
+    masks = {7: [], 8: []}
+    imports, proofs = [], []
+    for row in coefficients():
+        n,m = row['n'],row['mask']
+        masks[n].append(m)
+        code = f"{n}_{m}"
+        name = f"qp{code}"
+        matrix = f"Matrix{code}"
+        curve = f"Curve{code}"
+        src, leaves = curve_source(row)
+        (out/f"{matrix}.lean").write_text(matrix_source(row))
+        (out/f"{curve}.lean").write_text(src)
+        shards.append(dict(module=matrix, scope=f"force_matrix_{n}", records=1))
+        shards.append(dict(module=curve, scope=f"force_marginals_{n}", records=leaves))
+        imports.append(f"import {curve}\n")
+        theorem = f"graph_{m}" if n == 8 else f"septet_{m}"
+        if n == 8:
+            proofs.append(f"""theorem {theorem} (X : Shape) (h : Physical {m} X) : False :=
+  {name}.root_excluded pm{code}_ok {name}_covered {name}_valid X h
+""")
+        else:
+            proofs.append(f"""theorem {theorem} (X : Septet) (h : SevenCase {m} X) : False :=
+  (not_lt_of_ge h.cap) ({name}.sound pm{code}_ok {name}_covered {name}_valid X
+    h.minimum.1 h.stationary (physical_box7 h (by decide +kernel) (by decide)))
+""")
+    for n, label, kind, theorem, shape in [(7,'sevenProjected','SevenCase','septet','Septet'),
+                                           (8,'eightProjected','Physical','graph','Shape')]:
+        cases = '|'.join('rfl' for _ in masks[n])
+        body = ''.join(f"  · exact {theorem}_{m} X h\n" for m in masks[n])
+        proofs.append(f"""def {label} : List ℕ := {masks[n]}
+
+theorem {label}_excluded {{m : ℕ}} {{X : {shape}}}
+    (hm : m ∈ {label}) (h : {kind} m X) : False := by
+  simp only [{label},List.mem_cons,List.not_mem_nil,or_false] at hm
+  rcases hm with {cases}
+{body}""")
+    src = (''.join(imports) + 'import Conjectures.MorseAnd2DLJ.Morse8Lean.ProjectedRoot\n'
+           'namespace Morse8\nset_option maxHeartbeats 12000000\n\n' +
+           '\n'.join(proofs) + 'end Morse8\n')
+    (out/'ProjectedRoots.lean').write_text(src)
+    shards.append(dict(module="ProjectedRoots", scope="assembly", records=0))
+    return shards
