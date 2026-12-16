@@ -1,6 +1,6 @@
 import Stage7CClosure.AdaptivePrecise
 import Stage7CClosure.AdaptivePrice
-import Stage7CClosure.AdaptiveWide
+import Stage7CClosure.AdaptiveHigher
 
 noncomputable section
 namespace Stage7C.Adaptive
@@ -121,6 +121,69 @@ theorem fine_le (h : fine a b c d g = true)
   refine (add_le_add (mul_le_mul_of_nonneg_left (combineE ht0 hm hf he) hu.le) hy).trans ?_
   linarith only [mul_le_mul_of_nonneg_right hk (show 0 ≤ u*t^3 by positivity)]
 
+theorem higher_le {s : Slice w} (h : higher s d = true)
+    (ht : val s.win.a < t) (ht' : t ≤ val s.win.b)
+    (hc : Dyad.pos c < u) (hd : u ≤ Dyad.pos d) : chargeOK t u s.g := by
+  have ht0 : 0 < t := lt_of_le_of_lt (div_nonneg (by positivity) upos.le) ht
+  have hu := lt_of_le_of_lt (by unfold Dyad.pos; positivity : 0 ≤ Dyad.pos c) hc
+  let b := s.win.b
+  let v := upper b d
+  let k : ℕ := if v ≤ (↑large:ℤ) then 760 else 53900
+  let y : ℤ := if 0 < s.x && v ≤ (↑s.x:ℤ) then (s.y*unit:ℤ)
+    else (25700*unit:ℤ) + (↑b:ℤ)*541000000
+  have hi (n : ℕ) (hn : v ≤ (n:ℤ)) : t*u ≤ val n :=
+    (domain ht ht' hc hd).2.trans (div_le_div_of_nonneg_right (Int.cast_le.mpr hn) upos.le)
+  rw [higher,Bool.and_eq_true,decide_eq_true_eq] at h
+  have htMax : t ≤ 1/900 := by
+    refine ht'.trans ?_
+    rw [val,Int.cast_natCast,div_le_div_iff₀ upos (by positivity),one_mul]
+    exact_mod_cast h.1
+  have hr : higherLoss t ≤ val (higherCost b).hi := by
+    have hx := (point_has (↑b)).mul (point_has (↑b))
+    have hz := ((hx.scale 47000000000).add ((hx.mul hx).scale 68000000000000000)).2
+    simp only [Nat.cast_ofNat] at hz
+    have h₂ : t^2 ≤ val b ^ 2 := pow_le_pow_left₀ ht0.le ht' 2
+    have h₄ := pow_le_pow_left₀ (sq_nonneg t) h₂ 2
+    refine le_trans ?_ hz
+    unfold higherLoss
+    linarith only [h₂,h₄]
+  have he : Ebound t u k := by
+    unfold k
+    split
+    · rename_i hv
+      exact wide ht0 hu (hi _ hv)
+    · simpa only [Ebound,Nat.cast_ofNat] using leading_bound ht0 u
+  have hy : Ybound t u (val y) := by
+    unfold y
+    split
+    · rename_i hy
+      simp only [Bool.and_eq_true,decide_eq_true_eq] at hy
+      have hp := s.paid
+      simp only [Bool.or_eq_true,beq_iff_eq] at hp
+      rw [← Int.natCast_mul,nat_val]
+      exact control_le (hp.resolve_left hy.1.ne') ht ht' hu (hi _ hy.2)
+    · unfold Ybound
+      refine (y_le_all ht0 hu).trans ?_
+      have ha : val ((25700*unit:ℤ) + (↑b:ℤ)*541000000) =
+          25700 + val b * 541000000 := by
+        norm_num [val,unit]; ring
+      rw [ha]
+      have hb : t ≤ val b := ht'
+      linarith only [mul_le_mul_of_nonneg_right hb (show 0 ≤ u*t^3 by positivity)]
+  have hq : (higherCost b).hi + (↑(k*unit:ℕ):ℤ) + y ≤ (↑(s.g*unit:ℕ):ℤ) := by
+    unfold k
+    push_cast
+    exact of_decide_eq_true h.2
+  have hz := (((point_has (higherCost b).hi).add (point_has (↑(k*unit:ℕ)))).add (point_has y)).2
+  rw [nat_val] at hz
+  have hg := hz.trans ((div_le_div_of_nonneg_right (Int.cast_le.mpr hq) upos.le).trans_eq
+    (nat_val s.g))
+  have hh : k + higherLoss t + val y ≤ s.g := by linarith only [hg,hr]
+  unfold chargeOK
+  rw [complexNonDirectKernel,mul_comm t u,mul_assoc u t,mul_add t,mul_add u]
+  refine (add_le_add (mul_le_mul_of_nonneg_left (higher_hermite ht0 htMax he) hu.le) hy).trans ?_
+  linarith only [mul_le_mul_of_nonneg_right hh (show 0 ≤ u*t^3 by positivity)]
+
 theorem cost_le {s : Slice w} (h : admissible s c d = true)
     (ht : val s.win.a < t) (ht' : t ≤ val s.win.b)
     (hc : Dyad.pos c < u) (hd : u ≤ Dyad.pos d) : chargeOK t u s.g := by
@@ -131,7 +194,10 @@ theorem cost_le {s : Slice w} (h : admissible s c d = true)
     (div_le_div_of_nonneg_right (Int.cast_le.mpr h) upos.le).trans H.1
   have hi (n : ℕ) (h : upper s.win.b d ≤ (↑n:ℤ)) : t*u ≤ val n :=
     H.2.trans (div_le_div_of_nonneg_right (Int.cast_le.mpr h) upos.le)
-  rw [admissible,Bool.or_eq_true,decide_eq_true_eq,Bool.and_eq_true,decide_eq_true_eq,Bool.or_eq_true] at h
+  rw [admissible,Bool.or_eq_true] at h
+  rcases h with h | h
+  case inr => exact higher_le h ht ht' hc hd
+  rw [Bool.or_eq_true,decide_eq_true_eq,Bool.and_eq_true,decide_eq_true_eq,Bool.or_eq_true] at h
   rcases h with h|h
   · unfold chargeOK
     rw [complexNonDirectKernel,mul_comm t u,mul_assoc u t,mul_add t,mul_add u]

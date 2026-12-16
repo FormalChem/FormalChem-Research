@@ -137,24 +137,24 @@ def amplitudes(i, n, a, b):
     return ans
 TAIL = 1024 << 17
 
-def search(row, n, dt=7, du=9):
+def search(row, n, dt=7, du=9, *, bounds=rates, sign_only=False):
     """Stop subdividing once the time and radial endpoint inequalities hold."""
     (i, j, A, B, C, D, t, e) = row
     (a, b) = (A << 97, B << 97)
     m = f.table(i, n)[0]
-    q = t - e << 28
+    q = 0 if sign_only else (t - e) << 28
 
     def piece(c, d, depth):
         if c < TAIL < d:
             (l, r) = (piece(c, TAIL, depth), piece(TAIL, d, depth))
             return l + r if l and r else None
-        (h, idx) = g.price(a, b, c, d)
+        (h, idx) = (0, 0) if sign_only else g.price(a, b, c, d)
         if c >= TAIL:
 
             def cover(l, r, dep):
                 T = (l, r)
                 bias = mul(T, sub(ONE, mul(mul(point(s.alpha), add(ONE, T)), point(c << 111))))
-                for rate in rates(i, l, r, c, d):
+                for rate in bounds(i, l, r, c, d):
                     k = charge(i, n, l, r, c, d, h, rate[0])
                     if mul(mul(T, T), add(bias, point(2 * k)))[1] <= -q:
                         return [(l, r, False, rate)]
@@ -177,7 +177,7 @@ def search(row, n, dt=7, du=9):
             v = d if side else c
 
             def recur(l, r, depth):
-                for rate in rates(i, l, r, c, d):
+                for rate in bounds(i, l, r, c, d):
                     k = charge(i, n, l, r, c, d, h, rate[0])
                     hi, end = f.time_bound(m, l, r, base, v, k)
                     if hi + q <= z << 8:

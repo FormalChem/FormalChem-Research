@@ -103,9 +103,22 @@ def coarse {w : Table} (s : Slice w) (c d : Nat) :=
     ((decide (H ≤ (↑small:Int)) && extraOK b (230+s.y) s.g) ||
      (decide (H ≤ (↑large:Int)) && extraOK b (760+s.y) s.g)))
 
+/-- Rate-sensitive variation of the Gaussian pairs up to t = 1/900. -/
+def higherCost (b : Nat) :=
+  let x := (point b).mul (point b)
+  (x.scale 47000000000).add ((x.mul x).scale 68000000000000000)
+
+def higher {w : Table} (s : Slice w) (d : Nat) :=
+  let b := s.win.b
+  let u := upper b d
+  let k := if u ≤ (↑large:Int) then 760 else 53900
+  let y := if 0 < s.x && u ≤ (↑s.x:Int) then (s.y*unit:Int)
+    else (25700*unit:Int) + (↑b:Int)*541000000
+  decide (b*900 ≤ unit) && decide ((higherCost b).hi + k*(unit:Int) + y ≤ (↑(s.g*unit:Nat):Int))
+
 def admissible {w : Table} (s : Slice w) (c d : Nat) :=
   decide ((General.liftE s.win.b).hi ≤ (↑(s.g*unit:Nat):Int)) ||
-    (decide (s.win.b*5000 ≤ unit) && (coarse s c d || same s c d))
+    (decide (s.win.b*5000 ≤ unit) && (coarse s c d || same s c d)) || higher s d
 
 abbrev Slices (w : Table) := List (Slice w × Bool)
 

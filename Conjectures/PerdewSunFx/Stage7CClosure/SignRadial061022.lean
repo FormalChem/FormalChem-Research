@@ -1,0 +1,24 @@
+import Stage7CClosure.SignWindows061000
+
+namespace Stage7C.Sign
+open Signed Factored Adaptive
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def part061_0132 : Part table061 := (894784832, 0, (0,0,1), .inr [(slice061_000_0, false)])
+theorem ok061_0132 : check table061 56373689842749589713959888246276096 69354431989086658785286129069326336 727012672 0 part061_0132 = true := by decide +kernel
+
+def part061_0133 : Part table061 := (1062556992, 0, (0,0,1), .inr [(slice061_000_0, false)])
+theorem ok061_0133 : check table061 56373689842749589713959888246276096 69354431989086658785286129069326336 894784832 0 part061_0133 = true := by decide +kernel
+
+def part061_0134 : Part table061 := (1230329152, 0, (0,0,1), .inr [(slice061_000_0, false)])
+theorem ok061_0134 : check table061 56373689842749589713959888246276096 69354431989086658785286129069326336 1062556992 0 part061_0134 = true := by decide +kernel
+
+def part061_0135 : Part table061 := (1901417792, 0, (0,0,1), .inr [(slice061_000_0, false)])
+theorem ok061_0135 : check table061 56373689842749589713959888246276096 69354431989086658785286129069326336 1565873472 0 part061_0135 = true := by decide +kernel
+
+def part061_0136 : Part table061 := (2236962112, 0, (0,0,1), .inr [(slice061_000_0, false)])
+theorem ok061_0136 : check table061 56373689842749589713959888246276096 69354431989086658785286129069326336 1901417792 0 part061_0136 = true := by decide +kernel
+
+
+end Stage7C.Sign

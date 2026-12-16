@@ -200,30 +200,37 @@ def exp_table(bits):
     return tables
 
 
-def exp_ball(a, b):
-    if a >= 256*Q:
+def exp_at(a, b, bits):
+    if a >= 256*(1 << bits):
         return 0, 1
-    t0, t1, t2, t3 = exp_table(B)
-    left = t0[a >> B] * t1[(a >> (B-8)) & 255] >> B
-    right = t2[(a >> (B-16)) & 255] * t3[(a >> (B-24)) & 255] >> B
-    r = a % (1 << (B-24))
-    z = left * (right * taylor(r, B, 9) >> B) >> B
+    t0, t1, t2, t3 = exp_table(bits)
+    left = t0[a >> bits] * t1[(a >> (bits-8)) & 255] >> bits
+    right = t2[(a >> (bits-16)) & 255] * t3[(a >> (bits-24)) & 255] >> bits
+    r = a % (1 << (bits-24))
+    z = left * (right * taylor(r, bits, 9) >> bits) >> bits
     hi = z + (1 << 30)
-    return max(0, z - (1 << 30) - ((hi*(b-a)) >> B) - 1), hi
+    return max(0, z - (1 << 30) - ((hi*(b-a)) >> bits) - 1), hi
 
 
-def value(row, u):
+def exp_ball(a, b):
+    return exp_at(a, b, B)
+
+
+def value(row, u, *, cutoff=256, decay=exp_ball):
+    if not 12 <= cutoff <= 256:
+        raise ValueError('the Gaussian cutoff must be between 12 and 256')
+    tail = 1 if cutoff == 256 else exp_at(cutoff << 256, cutoff << 256, 256)[1]
     t, tt, gs, rates, coeff, near = row
     c, d = mul(u, u)
     lo = hi = 0
     for (p, q), terms in gs:
         a, b = p*c >> B, -(-q*d >> B)
-        if a >= 256*Q:
-            # z^k exp(-z) is decreasing for z >= 256 and k <= 12.
+        if a >= cutoff*Q:
+            # z^k exp(-z) is decreasing for z >= cutoff and k <= 12.
             z = 0
             for f, g in terms:
-                z = z*256 + max(-f, g)
-            h = (z >> 256)+1
+                z = z*cutoff + max(-f, g)
+            h = (z*tail >> 256)+1
             lo -= h
             hi += h
             continue
@@ -231,10 +238,10 @@ def value(row, u):
         for f, g in terms:
             x = f + (x*(b if x < 0 else a) >> B)
             y = g - (-y*(a if y < 0 else b) >> B)
-        left, right = exp_ball(a, b)
+        left, right = decay(a, b)
         lo += x*(right if x < 0 else left) >> B
         hi -= -y*(left if y < 0 else right) >> B
-    ex = [exp_ball(*mul(r, u)) for r in rates]
+    ex = [decay(*mul(r, u)) for r in rates]
     v = isum(mul(a, b) for a, b in zip(coeff, ex))
     for i, j, w in near:
         hull = min(ex[i][0], ex[j][0]), max(ex[i][1], ex[j][1])

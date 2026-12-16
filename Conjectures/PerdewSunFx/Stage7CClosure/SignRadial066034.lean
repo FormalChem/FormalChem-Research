@@ -1,0 +1,21 @@
+import Stage7CClosure.SignWindows066001
+
+namespace Stage7C.Sign
+open Signed Factored Adaptive
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def part066_0204 : Part table066 := (1230329152, 0, (0,0,1), .inr [(slice066_001_1, false)])
+theorem ok066_0204 : check table066 144642736437841659398978325843017728 170604220730515797541630807489118208 1062556992 0 part066_0204 = true := by decide +kernel
+
+def part066_0205 : Part table066 := (1901417792, 0, (0,0,1), .inr [(slice066_001_1, false)])
+theorem ok066_0205 : check table066 144642736437841659398978325843017728 170604220730515797541630807489118208 1565873472 0 part066_0205 = true := by decide +kernel
+
+def part066_0206 : Part table066 := (2236962112, 0, (0,0,1), .inr [(slice066_001_1, false)])
+theorem ok066_0206 : check table066 144642736437841659398978325843017728 170604220730515797541630807489118208 1901417792 0 part066_0206 = true := by decide +kernel
+
+def part066_0207 : Part table066 := (4921316672, 0, (0,0,1), .inr [(slice066_001_1, false)])
+theorem ok066_0207 : check table066 144642736437841659398978325843017728 170604220730515797541630807489118208 4250228032 0 part066_0207 = true := by decide +kernel
+
+
+end Stage7C.Sign

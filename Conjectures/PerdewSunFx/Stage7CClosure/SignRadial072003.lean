@@ -1,0 +1,37 @@
+import Stage7CClosure.SignBasis043
+import Stage7CClosure.SignBasis045
+import Stage7CClosure.SignBasis046
+import Stage7CClosure.SignColumns072000
+import Stage7CClosure.SignWindows072000
+
+namespace Stage7C.Sign
+open Signed Factored Adaptive
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def job072_0018 : Job table072 :=
+  ⟨radial0272, some columns072_000, values072% radial0272, 0, (0,0,1), 13212320015157062074570884776773, 1141, [(slice072_000_0, true)]⟩
+theorem ok072_0018 : run table072 450988251091396489482277609267003392 554834188262093042052887535851405312 0 job072_0018 = true := by decide +kernel
+
+def job072_0019 : Job table072 :=
+  ⟨radial0273, some columns072_000, values072% radial0273, 0, (0,0,1), 14362577247077496377173933925701, 1157, [(slice072_000_0, true)]⟩
+theorem ok072_0019 : run table072 450988251091396489482277609267003392 554834188262093042052887535851405312 0 job072_0019 = true := by decide +kernel
+
+def job072_0020 : Job table072 :=
+  ⟨radial0274, some columns072_000, values072% radial0274, 0, (0,0,1), 13878960587569202450462754640956, 1292, [(slice072_000_0, true)]⟩
+theorem ok072_0020 : run table072 450988251091396489482277609267003392 554834188262093042052887535851405312 0 job072_0020 = true := by decide +kernel
+
+def job072_0021 : Job table072 :=
+  ⟨radial0275, some columns072_000, values072% radial0275, 0, (0,0,1), 14334493978325426812875576794481, 1305, [(slice072_000_0, true)]⟩
+theorem ok072_0021 : run table072 450988251091396489482277609267003392 554834188262093042052887535851405312 0 job072_0021 = true := by decide +kernel
+
+def job072_0022 : Job table072 :=
+  ⟨radial0259, some columns072_000, values072% radial0259, 0, (0,0,1), 3148394646212027456387997141145, 1319, [(slice072_000_0, true)]⟩
+theorem ok072_0022 : run table072 450988251091396489482277609267003392 554834188262093042052887535851405312 0 job072_0022 = true := by decide +kernel
+
+def job072_0023 : Job table072 :=
+  ⟨radial0276, some columns072_001, values072% radial0276, 0, (0,0,1), 6769822151639775762485944562237, 1351, [(slice072_000_0, true)]⟩
+theorem ok072_0023 : run table072 450988251091396489482277609267003392 554834188262093042052887535851405312 0 job072_0023 = true := by decide +kernel
+
+
+end Stage7C.Sign

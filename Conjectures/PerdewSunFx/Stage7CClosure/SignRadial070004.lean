@@ -1,0 +1,37 @@
+import Stage7CClosure.SignBasis020
+import Stage7CClosure.SignBasis021
+import Stage7CClosure.SignBasis031
+import Stage7CClosure.SignColumns070000
+import Stage7CClosure.SignWindows070002
+
+namespace Stage7C.Sign
+open Signed Factored Adaptive
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def job070_0024 : Job table070 :=
+  ⟨radial0187, some columns070_001, values070% radial0187, 0, (0,0,1), 123512326789030716489193453620, 1713, [(slice070_002_1, false)]⟩
+theorem ok070_0024 : run table070 315988532769490971140484704707280896 367911501354839247425789667999481856 0 job070_0024 = true := by decide +kernel
+
+def job070_0025 : Job table070 :=
+  ⟨radial0188, some columns070_001, values070% radial0188, 0, (0,0,1), 107099413925883974785504196438, 1729, [(slice070_002_1, false)]⟩
+theorem ok070_0025 : run table070 315988532769490971140484704707280896 367911501354839247425789667999481856 0 job070_0025 = true := by decide +kernel
+
+def job070_0026 : Job table070 :=
+  ⟨radial0189, some columns070_001, values070% radial0189, 0, (0,0,1), 222801505676865998625293800442, 1745, [(slice070_002_1, false)]⟩
+theorem ok070_0026 : run table070 315988532769490971140484704707280896 367911501354839247425789667999481856 0 job070_0026 = true := by decide +kernel
+
+def job070_0027 : Job table070 :=
+  ⟨radial0124, some columns070_001, values070% radial0124, 0, (0,0,1), 228138917260847870260020749455, 1761, [(slice070_002_1, false)]⟩
+theorem ok070_0027 : run table070 315988532769490971140484704707280896 367911501354839247425789667999481856 0 job070_0027 = true := by decide +kernel
+
+def job070_0028 : Job table070 :=
+  ⟨radial0125, some columns070_002, values070% radial0125, 0, (0,0,1), 310744860284563296191168463199, 1788, [(slice070_002_1, false)]⟩
+theorem ok070_0028 : run table070 315988532769490971140484704707280896 367911501354839247425789667999481856 0 job070_0028 = true := by decide +kernel
+
+def job070_0029 : Job table070 :=
+  ⟨radial0126, some columns070_003, values070% radial0126, 0, (0,0,1), 143645185007074771274715827122, 1879, [(slice070_002_1, true)]⟩
+theorem ok070_0029 : run table070 315988532769490971140484704707280896 367911501354839247425789667999481856 0 job070_0029 = true := by decide +kernel
+
+
+end Stage7C.Sign

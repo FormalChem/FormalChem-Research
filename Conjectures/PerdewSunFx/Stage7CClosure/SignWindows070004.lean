@@ -1,0 +1,13 @@
+import Stage7CClosure.SignTable070
+
+namespace Stage7C.Sign
+open Signed Factored Adaptive
+set_option maxHeartbeats 180000000
+set_option maxRecDepth 32768
+
+def window070_004 : Adaptive.Window table070 := ⟨341950017062165109283137186353381376, 348440388135333643818800306764906496, 0x7fffffffbfd176dfb8ac7fffffffbf1df924f2247fffffffc6746651e1fc7fffffffc88cced6e0577fffffff858f793288088000000056f42e4fce1c7fffffff52316e364956800000005c008e25894d8000000025e21cc1b9c17fffffffbafeab3f58ac80000000600425c11b067fffffffc3f7abd6bd8480000000229c8f623f22800000008b59a938ec9b800000008b59a98a695c, by decide +kernel⟩
+
+def slice070_004_0 : Slice table070 := ⟨window070_004, 87112285931760246646623899502532662132736, 15454, 140256, by decide +kernel, none⟩
+
+
+end Stage7C.Sign
