@@ -150,7 +150,7 @@ theorem gauss_has (h : Time a t) (hu : Has U u) :
   have hs : Has (Signed.sum (fun j => evaluateG (pair m a i.val j) (mul U U)) 8)
       (∑ j : Fin 8, ∑ r, pairCoeff t i j r * hermiteSingle6 (joint t i j) r.val u) :=
     sum_has fun j => eval_has le_rfl (pair_model h i j) (joint_nn _ _ _) hu
-  simp only [frame,tab_eq]
+  simp only [frame,bankE,cached_eq,tab_eq]
   exact he.add hs
 
 end Stage7C.Phase

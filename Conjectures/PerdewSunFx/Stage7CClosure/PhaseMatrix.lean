@@ -1,3 +1,4 @@
+import Stage7CClosure.PhaseHornerProof
 import Stage7CClosure.PhaseRows
 import Stage7CClosure.PhaseTrig
 import Stage7CClosure.PhaseKernel
@@ -113,7 +114,7 @@ theorem eval_has {g : Gaussian} {n : ℕ} (hn : n ≤ 13)
     refine eval_tail hn h.2.2 h.2.1 _ (le_trans ?_ hz.1)
     rw [val,le_div_iff₀ upos]
     exact_mod_cast hk
-  · rw [h.2.1]
+  · rw [Horner.correct (v := f) hz (h.2.1.symm ▸ h.2.2),h.2.1]
     have hh := series_has (F := g.coeff) (f := f) hz 0 n
       (fun j _ h' => h.2.2 j (by simpa using h'))
     simp only [Nat.zero_add] at hh

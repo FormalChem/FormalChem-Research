@@ -33,3 +33,7 @@ theorem unpolarized_of_7c9 (h : RemainingInterior7C9) (γ : FiniteRankRDM N)
   unpolarized_of_7c8 (adaptive_of_7c9 h) γ hρ
 
 end Stage7C
+
+#print axioms Stage7C.bridge_of_7c9
+#print axioms Stage7C.exchange_of_7c9
+#print axioms Stage7C.unpolarized_of_7c9

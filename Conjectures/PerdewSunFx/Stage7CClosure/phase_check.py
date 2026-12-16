@@ -16,7 +16,8 @@ from pathlib import Path
 from time import monotonic
 
 from adaptive_inventory import export
-from signed_diagnostic import gram, fixed, LAG
+from signed_diagnostic import gram, LAG
+from phase_cost import Cost, remainder
 
 B = 256
 Q = 1 << B
@@ -226,50 +227,6 @@ def nodes(a, b):
     return [add(rat(a), mul(rat(b-a), x)) for x in lobatto]
 
 
-def modulus(data):
-    # Constant in t except for the prefactors. Norms are taken only
-    # for the complex analytic continuation in the Cauchy remainder.
-    poly = []
-    for row in LAG:
-        poly.append(down(isum(scale(exp_ball(i*Q, i*Q), (2*i)**i*abs(v))
-                              for i, v in enumerate(row)), 4096))
-    ec = yc = yp = 0
-    ep = [[0]*8 for _ in range(8)]
-    for name in ('E', 'Y'):
-        for block in data['cs'][name]:
-            w = fixed(block['mode']['phasor'], 3)
-            inf = div(O, exp_ball(*down(scale(PI, w), 48)))
-            for z, v in zip(block['v0'], block['v'], strict=True):
-                def size(pair):
-                    a, b = [fixed(h, 52) for h in pair]
-                    return isqrt((a*a+b*b) << (2*B-104))+1
-                r = size(z)
-                if name == 'E':
-                    rows = [[size(p) for p in line] for line in v]
-                    for i, line in enumerate(rows):
-                        ec += inf[1]*r*pref(ps[i])[1]*sum(x*poly[k][1] for k, x in enumerate(line))
-                        for j, col in enumerate(rows):
-                            ep[i][j] += inf[1]*sum(x*y*poly[k+l][1] for k, x in enumerate(line)
-                                                  for l, y in enumerate(col))
-                else:
-                    rows = [size(p) for p in v]
-                    for i, x in enumerate(rows):
-                        yc += inf[1]*r*x*ys[i][1]**2
-                        yp += inf[1]*x*ys[i][1]*sum(y*ys[j][1]**2 for j, y in enumerate(rows))
-    return F(ec, Q**5), F(yc, 4*PI[0]*Q**4), F(yp, 4*PI[0]*Q**5), ep
-
-
-def envelope(b):
-    h = 3*b/2
-    ec, yc, yp, ep = constants
-    a = ec*(1+h**3)+yp*h*h
-    for i, p in enumerate(ps):
-        for j, q in enumerate(ps):
-            v = min(F(p[0], Q), F(q[0], Q)*h*h)
-            a += F(ep[i][j]*pref(rat(v))[1], Q**5)
-    return h**3+6*h*h*yc*(1+h*h), h**3*F(alpha[0], Q)*(1+h)+6*h*h*a
-
-
 def ordinates(w, top):
     # Inverse collocation is only a witness finder. Re-evaluate the
     # resulting signed polynomial with nonnegative dyadic basis bounds.
@@ -277,7 +234,7 @@ def ordinates(w, top):
     g = arb_mat([w['G96'][17*i:17*i+17] for i in range(17)])
     v = transform*g*transpose
     controls = [int((-a.mid()*2**16).ceil().unique_fmpz()) for a in v.entries()]
-    assert min(controls) >= top << 12
+    assert min(controls) >= top << 12 and max(controls) < 2**160
     return controls
 
 
@@ -304,7 +261,7 @@ def run(i):
     assert file['band'] == data['s']['bands'][i]
     a, b = map(F, (file['band']['tlo'], file['band']['thi']))
     rows = [radial(t) for t in nodes(a, b)]
-    h, m = envelope(b)
+    env = constants.envelope(b)
     worst, passes, count = 0, 0, 0
     for _, j, A, B1, C, D, top, rem in cells[i]:
         c, d = F(C, 2**17), F(D, 2**17)
@@ -313,9 +270,7 @@ def run(i):
         assert [a*2**31, b*2**31] == [A, B1]
         p, = box['poly']
         assert not p['du'] and not p['dt'] and -F(p['c'])*2**100 == top and F(box['rem'])*2**100 == rem
-        ru = max(F(7,4000), c/2)
-        r = (h+m*(d+ru))*(4*((b-a)/(2*a))**17+24*((d-c)/(4*ru))**17)
-        assert r+F(34, 2**96) <= F(rem, 2**100), (i, j, 'remainder')
+        assert remainder(a, b, c, d, env) <= F(rem, 2**100), (i, j, 'remainder')
         w = file['witnesses'][j]
         u = nodes(c, d)
         sd, yd, ss, ys0 = map(F, (w['sd'], w['yd'], w['ss'], w['ys']))
@@ -357,7 +312,7 @@ def init(path, out):
     ps, ys = [[rat(x) for x in data['cs'][k]] for k in ('p', 'y')]
     knots, levels = [list(map(F, data['h'][k])) for k in ['knots','values']]
     alpha = rat(data['s']['alpha'])
-    constants = modulus(data)
+    constants = Cost(data)
     lobatto = [down(add(O, cosine(down(scale(PI, i), 16))), 2) for i in range(17)]
     def basis(x, k):
         return scale(mul(powers(x,k)[k], powers(sub(O,x),16-k)[16-k]), comb(16,k))
@@ -395,17 +350,24 @@ if __name__ == '__main__':
                 for _, j, a, b, c, d, top, rem in cells[i]:
                     w = file['witnesses'][j]
                     values = ordinates(w, top)
-                    assert max(values) < 2**160
                     words = [sum(v << (160*l) for l, v in enumerate(values[k:k+17]))
                              for k in range(0, 289, 17)]
                     prices = [v for key in ('sd','yd','ss','ys') for v in rat(w[key])]
                     print(c, d, top, *prices, *words, file=dst)
         raise SystemExit(0)
     with get_context('fork').Pool(args.j) as pool:
+        results = []
         total = good = complete = 0
         for row in pool.imap_unordered(run, order):
+            results.append(row)
             print(*row, flush=True)
             total += row[2]
             good += row[1]
             complete += int(row[1] == row[2])
         print('complete', complete, len(order), 'leaves', good, total, 'seconds', round(monotonic()-start,2))
+        with (args.output / "phase.tsv").open("w") as f:
+            print("band", "passed", "leaves", "max_error_over_eps", "worker_s", sep="\t", file=f)
+            for row in sorted(results):
+                print(*row, sep="\t", file=f)
+        if good != total:
+            raise SystemExit(1)

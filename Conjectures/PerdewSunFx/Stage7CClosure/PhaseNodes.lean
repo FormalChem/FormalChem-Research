@@ -59,10 +59,16 @@ theorem panel_pass {a b : ℕ} {ps : List Panel} {p : Panel} (hp : p ∈ ps)
   have hh := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hc p hp)
   exact ⟨hh.1,each_lt hh.2 i.isLt⟩
 
-theorem nodes {a b : ℕ} {p : Panel} {s : Sample}
+def prefixCheck (r : Frame) (p : Panel) (i n : ℕ) :=
+  let grid := collocate p i
+  admissible r.t && each (fun j =>
+    let diff := (residual r (argU p j) p.prices).add (grid j)
+    decide (diff.radius ≤ 2^160)) n
+
+theorem nodes {a b n : ℕ} {p : Panel} {s : Sample}
     (hv : Represents p.prices s) (hn : s.net = net p)
     (hu : (radius p.c:ℝ) < radius p.d) (i j : Fin 17)
-    (hc : rowCheck (frame (argT a b i.val)) p i.val = true) :
+    (hj : j.val < n) (hc : prefixCheck (frame (argT a b i.val)) p i.val n = true) :
     |complexScaledSmoothResidual certificate spec.alpha (physNode (scale a) (scale b) i)
       (physNode (radius p.c) (radius p.d) j) - s.hat (physNode (scale a) (scale b) i)
       (physNode (radius p.c) (radius p.d) j) - grid s.net i j| ≤ eps := by
@@ -74,7 +80,7 @@ theorem nodes {a b : ℕ} {p : Panel} {s : Sample}
   have he := ((residual_has ht (radial_has p j) h0 hv).add (collocate_has p i j)).radius
   rw [hn,sub_eq_add_neg _ (grid _ _ _)]
   refine he.trans (le_trans (div_le_div_of_nonneg_right
-    (Int.cast_le.mpr (Int.ofNat_le.mpr (of_decide_eq_true (each_lt hr j.isLt)))) upos.le) ?_)
+    (Int.cast_le.mpr (Int.ofNat_le.mpr (of_decide_eq_true (each_lt hr hj)))) upos.le) ?_)
   norm_num [eps,unit]
 
 theorem checked {a b rem : ℕ} {ps : List Panel} {p : Panel}
@@ -88,7 +94,7 @@ theorem checked {a b rem : ℕ} {ps : List Panel} {p : Panel}
     LeafBound (box (scale a) (scale b) p.c ⟨p.d,p.top,rem⟩) := by
   refine leaf_of_sample hb hz (w := s) ⟨hd,hs,?_,?_,he⟩
   · intro i j
-    exact nodes hw hn (corners hb hz).2.2.2.2 i j (panel_pass hp hc i).2
+    exact nodes hw hn (corners hb hz).2.2.2.2 i j j.isLt (panel_pass hp hc i).2
   · intro i j
     rw [hn]
     simpa [box,s6Eval,s6TermEval,neg_div] using onNet_le (panel_pass hp hc i).1 i j

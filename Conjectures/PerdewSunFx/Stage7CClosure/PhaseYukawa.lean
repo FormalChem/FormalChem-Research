@@ -129,7 +129,7 @@ theorem screened_has (h : Time a t) (hu : Has U u) (hu' : 0 ≤ u) :
       (sum_has (F := fun i => mul (r i) (pr i)) hr)).add
     (sum_has (F := fun i => Signed.sum (e i) 14) fun i => sum_has (F := e i.val) (he i))
   rw [screened_eq h] at hx
-  simp only [screenedValue,frame,tab_eq]
+  simp only [screenedValue,frame,bankY,cached_eq,tab_eq]
   exact hx
 
 end Stage7C.Phase

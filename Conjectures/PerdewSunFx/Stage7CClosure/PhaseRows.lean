@@ -1,4 +1,4 @@
-import Stage7CClosure.PhaseArithmetic
+import Stage7CClosure.PhaseHorner
 
 namespace Stage7C.Phase
 set_option exponentiation.threshold 1024
@@ -40,6 +40,27 @@ def amplitude (bs : List Block) (v : Nat → Box × Box) (i j : Nat) : Box :=
     let g := block bs b
     (weight (v b).1 (gram false g i j)).add
       (weight (v b).2 (gram true g i j))) bs.length).down (2^104)
+
+/-- The integer Gram matrices are independent of t, and therefore shared
+by all seventeen nodes and every panel in a band. -/
+def bank (bs : List Block) (n : Nat) :=
+  tab bs.length fun b => tab n fun i => tab n fun j =>
+    let g := block bs b
+    (gram false g i j, gram true g i j)
+
+def usingBank (rows : Table (Table (Table (Int × Int)))) (len : Nat)
+    (v : Nat → Box × Box) (i j : Nat) : Box :=
+  (Signed.sum (fun b =>
+    let g := rows b i j
+    (weight (v b).1 g.1).add (weight (v b).2 g.2)) len).down (2^104)
+
+theorem cached_eq (bs : List Block) (n : Nat) (v : Nat → Box × Box) :
+    usingBank (bank bs n) bs.length v = amplitude bs v := by
+  funext i j
+  simp only [usingBank,bank,tab_eq,amplitude]
+
+@[noinline] def bankE := bank blocksE 57
+@[noinline] def bankY := bank blocksY 15
 
 structure Gaussian where
   rate : Box
@@ -94,8 +115,8 @@ structure Frame where
   exceptional : Table (Table Box)
 
 def frame (t : Box) : Frame :=
-  let e := amplitude blocksE (waves blocksE t)
-  let y := amplitude blocksY (waves blocksY t)
+  let e := usingBank bankE blocksE.length (waves blocksE t)
+  let y := usingBank bankY blocksY.length (waves blocksY t)
   let w := tab 14 (fun i => tab 14 (yPair y t i))
   let quot := tab 14 (fun i => tab 14 fun j => signedDiv (w i j) (ySep t i j))
   ⟨t, tab 8 (direct e), tab 8 (reverseCol e t), tab 8 (fun i => tab 8 (pair e t i)),
@@ -109,7 +130,7 @@ def tailWeight (g : Gaussian) :=
 def evaluateG (g : Gaussian) (uu : Box) :=
   let x := mul g.rate uu
   if x.lo ≥ 256*unit then (point 0).inflate (tailWeight g)
-  else mul (series x g.coeff 0 g.degree) (expBall x)
+  else mul (Horner.eval x g.coeff g.degree) (expBall x)
 
 def hull (x y : Box) : Box := ⟨min x.lo y.lo,max x.hi y.hi⟩
 
