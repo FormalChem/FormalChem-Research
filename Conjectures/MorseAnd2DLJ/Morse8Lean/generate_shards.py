@@ -2,7 +2,7 @@
 
 Counts keep binary trees, nested trees, flat covers and tables separate.
 Projected shards prove physical routing. Four also evaluate the root force
-contribution. The separate quadratic certificates prove entire graph bounds.
+contribution. Independent quadratic certificates prove graph or cell bounds.
 Scalar and integer stress shards discharge their analytic bounds.
 Stress certificates reprove census roots independently of the archived solver.
 """
@@ -570,6 +570,7 @@ import StressRoots
 import Conjectures.MorseAnd2DLJ.Morse8Lean.GramRoots
 import IssuedCases
 import ProjectedRoots
+import OrbitOctets
 import Conjectures.MorseAnd2DLJ.Morse8Lean.Assembly
 namespace Morse8
 open GeneralSoundnessKernel GeneralRigidityUniqueness
@@ -581,7 +582,7 @@ def Remaining (B : Points 3 8) (d : ℝ) : Prop :=
       (weak X).image (rename p) = graph row.1 → row.1 ∉ rankRows.map Prod.fst →
       row.1 ∉ highDegreeRows.map Prod.fst →
       row.1 ∉ stressRoots.map Stress.mask → row.1 ∉ gramRoots.map GramStress.mask →
-      row.1 ∉ fineRoots.map Envelope.mask → row.1 ∉ eightProjected →
+      row.1 ∉ fineRoots.map Envelope.mask → row.1 ∉ eightProjected → row.1 ∉ eightCells →
       ¬ Issued row.1 X →
       Excluded X ∨ (row.1 = 390 ∧ Localized X B d)
 
@@ -600,7 +601,9 @@ theorem restore_deletions (prior : SevenFloor) {B : Points 3 8} {d : ℝ}
   · exact (envelope_excluded fineCovered X hf hs hu hsep p _ he hu').elim
   by_cases hd' : row.1 ∈ eightProjected
   · exact (eightProjected_excluded hd' (physical_of_rename hf hs hu hsep p he)).elim
-  refine rem X hf hs hu hsep p row hr he ht ?_ hw hg hu' hd' hi
+  by_cases hc : row.1 ∈ eightCells
+  · exact (eightCells_excluded hc (physical_of_rename hf hs hu hsep p he)).elim
+  refine rem X hf hs hu hsep p row hr he ht ?_ hw hg hu' hd' hc hi
   intro hx
   obtain ⟨entry,hd,heq⟩ := List.mem_map.mp hx
   rw [← heq] at he
@@ -835,7 +838,7 @@ def cases_source(shards):
     trees, scalars, imports, checked, valid = [], [], [], [], []
     for sh in shards:
         mod = sh["module"]
-        if sh["scope"] == "conditional_projected":
+        if mod.startswith("Projected") and mod.removeprefix("Projected").isdigit():
             m = int(mod.removeprefix("Projected"))
             trees.append(f"({m},projected{m})")
             checked.append(f"checked{m}")
@@ -947,7 +950,8 @@ def gram_masks():
 
 
 def emit_shards(root, out, report, projected):
-    shards = []
+    from orbit_data import emit_octet_cells, groups
+    shards = emit_octet_cells(out)
     for row in report["files"]:
         path = row["path"]
         if path in ("rigidity.json.gz", "rigidity_larger.json.gz"):
@@ -975,7 +979,10 @@ def emit_shards(root, out, report, projected):
             from projection_data import coefficients
             direct.update(row['mask'] for row in coefficients() if row['n']==8)
             direct.update(envelope_masks('FineRoots.lean', 'fineRoots'))
+            direct.update(g["mask"] for g in groups(8))
+            direct.add(8752)
             remaining = sorted(census - direct - prior)
+            print(f"physical projected=8752 unresolved={sorted(census-direct)}", flush=True)
             print(f"direct={len(census & direct)} gram={len(gram)} rank_deletions={len(rank_masks())} "
                   f"fine_gram={len(envelope_masks('FineRoots.lean', 'fineRoots'))} "
                   f"projected_roots={sum(row['n']==8 for row in coefficients())} "
@@ -997,6 +1004,11 @@ def emit_shards(root, out, report, projected):
             src = projected_source(mask, projected[path])
             nodes = row["nodes"] - row["splits"]
             scope = "conditional_projected"
+            if mask == 8752:
+                from cell_data import emit_replay
+                shards.extend(emit_replay(out,mask,projected[path]))
+                # Include routing cost but count each archive terminal once.
+                scope, nodes = "physical_projected_8752", 0
         else:
             continue
         (out / f"{name}.lean").write_text(src)

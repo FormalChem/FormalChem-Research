@@ -49,6 +49,7 @@ theorem projected_form (d : ProjectedMatrix N) (ok : d.ok = true)
     -110000000 ≤ (d.constant:ℝ) + ∑ e ∈ unorderedPairs N,
       (d.marginal e).eval (sqDist X e.1 e.2) (gamma X e.1 e.2) := by
   obtain ⟨ha,hb'⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨ha,ht⟩ := Bool.and_eq_true_iff.mp ha
   obtain ⟨hc,hp⟩ := of_decide_eq_true ha
   let q := fun e : EdgePair N => sqDist X e.1 e.2
   let g := fun e : EdgePair N => gamma X e.1 e.2
@@ -59,7 +60,14 @@ theorem projected_form (d : ProjectedMatrix N) (ok : d.ok = true)
       cases b
       · exact (hb e he).1
       · exact (hb e he).2
-  have hh := gram_approx_bound hb' hc _ hx
+  have hh := gram_approx_bound (fast_gram hb' hc) hc _ hx
+  have hq : 0 ≤ ∑ i ∈ axes N, ∑ j ∈ axes N,
+      (d.tensor.block i j:ℝ)*coords q g i*coords q g j := by
+    simp only [axes_sum,TensorPack.block,coords,Int.cast_zero,zero_mul,
+      Finset.sum_const_zero,zero_add,add_zero]
+    exact tensor_nonneg _ ht X
+  simp only [ProjectedMatrix.reduced,Int.cast_sub,sub_mul,Finset.sum_sub_distrib] at hh
+  have hh := hh.trans (sub_le_self _ hq)
   rw [form_eq] at hh
   unfold q g at hh
   rwa [force_matrix_zero _ hp X hf hs, mul_zero,add_zero] at hh

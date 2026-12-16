@@ -41,7 +41,17 @@ def audit(files, tmp):
         if BAD.search(src):
             raise ValueError(f"forbidden source construct in {path}")
         if path.parent in (HERE, tmp):
-            exports.extend(re.findall(r"^theorem\s+([\w.]+)", src, re.M))
+            # Keep names of exported methods in nested namespaces. All of the
+            # verified modules use Morse8 as their outer namespace.
+            namespaces = []
+            for kind, decl in re.findall(r"^(namespace|end|theorem)[ \t]+([\w.]+)", src, re.M):
+                if kind == "namespace":
+                    namespaces.append(decl)
+                elif kind == "end":
+                    if namespaces and namespaces[-1] == decl:
+                        namespaces.pop()
+                else:
+                    exports.append(".".join([*namespaces[1:], decl]))
     print(f"scan Lean={len(files)} exports={len(exports)} forbidden=0", flush=True)
     commands += """
 import Lean
@@ -73,7 +83,10 @@ run_cmd do
 """
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
-    for theorem in ("strong_separation", "seven_floor_from_leaves", "smaller_of_localization", "unique_if_closed", "unique_from_seven_cases"):
+    for theorem in ("strong_separation", "seven_floor_from_leaves", "candidate_leaves",
+                    "candidate_floor7", "seven_floor_from_graphs", "smaller_of_localization",
+                    "leaves8752", "graph_8752", "unique_if_closed", "unique_from_seven_cases",
+                    "unique_from_remaining_graphs"):
         if theorem in exports:
             commands += f"#check Morse8.{theorem}\n"
     path = tmp / "Audit.lean"
@@ -168,7 +181,9 @@ def main():
         if "version 4.36.0," not in version:
             raise RuntimeError(version)
         print(version, flush=True)
-        print("record units: conditional_projected=terminals physical_gram=graphs force_matrix=roots force_marginals=intervals", flush=True)
+        print("record units: conditional_projected=terminals physical_projected=archive_terminals "
+              "physical_orbit=quadratic_cells physical_gram=graphs force_matrix=roots "
+              "force_marginals=intervals", flush=True)
         shards = emit_cover(tmp)
         shards.extend(emit_projections(tmp))
         if args.clusters:

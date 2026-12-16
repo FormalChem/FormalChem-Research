@@ -46,11 +46,13 @@ noncomputable def QuadProof.dual (d : QuadProof 8) (X : Shape) : ProjectionDual 
   marginal e := (d.curve e).eval (morseDistance X e.1 e.2)
   block := [E X - (d.total X - fp (d.matrix.constant+110000000))]
 
-theorem QuadProof.root_leaf (d : QuadProof 8) {m : ℕ} {trees : Pair → Cut}
-    (hm : d.matrix.ok = true) (hc : d.covers (quadBox8 m) trees = true)
-    (hv : d.valid target = true) (X : Shape) (h : Physical m X) : LeafProof X d.bound := by
+theorem QuadProof.leaf_on (d : QuadProof 8) {m : ℕ} {trees : Pair → Cut} {box : Pair → Fixed}
+    (hm : d.matrix.ok = true) (hc : d.covers box trees = true)
+    (hv : d.valid target = true) (X : Shape) (h : Physical m X)
+    (inside : ∀ e ∈ unorderedPairs 8, (box e).has (morseDistance X e.1 e.2)) :
+    LeafProof X d.bound := by
   have hb := (Bool.and_eq_true_iff.mp hv).1
-  have hl := d.local_bounds hc X (physical_box8 h)
+  have hl := d.local_bounds hc X inside
   have hx := d.matrix_bound hm hb X h.free h.stationary (fun e he => (hl e he).2)
   refine ⟨d.dual X, fun _ => 0, fun e => fp (d.lower e), fun _ => ⟨le_rfl,zero_le_one⟩,
     by change (0:ℕ) < 1000000000000; decide,le_rfl,?_,?_,?_,fun e he => (hl e he).1,?_⟩
@@ -68,6 +70,11 @@ theorem QuadProof.root_leaf (d : QuadProof 8) {m : ℕ} {trees : Pair → Cut}
       zero_mul,add_zero,fp,unitZ]
     push_cast
     exact le_of_eq (by ring)
+
+theorem QuadProof.root_leaf (d : QuadProof 8) {m : ℕ} {trees : Pair → Cut}
+    (hm : d.matrix.ok = true) (hc : d.covers (quadBox8 m) trees = true)
+    (hv : d.valid target = true) (X : Shape) (h : Physical m X) : LeafProof X d.bound :=
+  d.leaf_on hm hc hv X h (physical_box8 h)
 
 theorem QuadProof.root_excluded (d : QuadProof 8) {m : ℕ} {trees : Pair → Cut}
     (hm : d.matrix.ok = true) (hc : d.covers (quadBox8 m) trees = true)

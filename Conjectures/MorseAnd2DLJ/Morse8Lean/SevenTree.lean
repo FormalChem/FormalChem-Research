@@ -29,9 +29,9 @@ def SevenOrdered (X : Septet) :=
   q7 X (1,4) ≤ q7 X (0,4) ∧ q7 X (2,3) ≤ q7 X (0,4) ∧
   q7 X (1,4) ≤ q7 X (0,3) ∧ q7 X (1,6) ≤ q7 X (1,5)
 
-private theorem seven_perm (p : Equiv.Perm (Fin 7)) (X : Septet) (h : SevenCase 2380 X)
-    (hp : (indexedGraph 7 2380).image (rename p.symm) = indexedGraph 7 2380) :
-    SevenCase 2380 (relabel p X) ∧ E7 (relabel p X) = E7 X := by
+theorem seven_perm {m : ℕ} (p : Equiv.Perm (Fin 7)) (X : Septet) (h : SevenCase m X)
+    (hp : (indexedGraph 7 m).image (rename p.symm) = indexedGraph 7 m) :
+    SevenCase m (relabel p X) ∧ E7 (relabel p X) = E7 X := by
   have he : congruent X (relabel p X) := by
     refine ⟨p,⟨1,0⟩,?_⟩
     ext i j
@@ -49,7 +49,7 @@ def SevenMove (w v : ℕ) (e f : Edge7) (fixed : List Edge7) :=
     (indexedGraph 7 2380).image (rename q) = indexedGraph 7 2380 ∧
     rename p e = f ∧ ∀ k ∈ fixed, rename p k = k)
 
-private theorem q7_move (p : Equiv.Perm (Fin 7)) (X : Septet) (e : Edge7) :
+theorem q7_move (p : Equiv.Perm (Fin 7)) (X : Septet) (e : Edge7) :
     q7 (relabel p X) e = q7 X (rename p e) := by
   rcases le_total (p e.1) (p e.2) with h|h
   · simp [q7,rename,min_eq_left h,max_eq_right h,sqDist,relabel]

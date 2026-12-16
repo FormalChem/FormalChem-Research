@@ -7,6 +7,17 @@ from pathlib import Path
 UNIT = 10**12
 
 
+def tensor_matrices(data):
+    n = data["n"]
+    for row in data.get("tensor", []):
+        w = [[0]*n for _ in range(n)]
+        for (i,j), x in zip(combinations(range(n),2), row, strict=True):
+            w[i][j] = w[j][i] = x
+            w[i][i] -= x
+            w[j][j] -= x
+        yield w
+
+
 def columns(data):
     """Round a Cholesky proposal. Lean checks every entry of the decoded Gram."""
     n = data["n"]
@@ -23,6 +34,10 @@ def columns(data):
         for f,(u,w) in enumerate(pairs, 1):
             matrix[d+e][f] = ((int(u==i)-int(u==j))*diff[w] +
                               (int(w==i)-int(w==j))*diff[u] + (y if e == f else 0))
+    for w in tensor_matrices(data):
+        for e,(i,j) in enumerate(pairs,1):
+            for f,(u,v) in enumerate(pairs,1):
+                matrix[e][f] -= 6*(w[i][u]*w[j][v]+w[j][u]*w[i][v])-4*w[i][j]*w[u][v]
     with localcontext() as ctx:
         ctx.prec = 55
         rows = []
@@ -39,9 +54,20 @@ def vector(values):
     return "![" + ",".join(map(str,values)) + "]"
 
 
+def code_of(data):
+    return f"{data['n']}_{data['mask']}" + data.get('suffix','')
+
+
 def matrix_source(data):
     n,m = data['n'],data['mask']
-    name = f"pm{n}_{m}"
+    name = f"pm{code_of(data)}"
+    tensor = list(tensor_matrices(data))
+    field = ""
+    if tensor:
+        def pack(i,j):
+            return sum((w[i][j]+(1<<55)) << (56*k) for k,w in enumerate(tensor))
+        packed = vector(vector(pack(i,j) for j in range(n)) for i in range(n))
+        field = f"  tensor := ⟨{len(tensor)},{packed}⟩\n"
     words = columns(data)
     d = n*(n-1)//2
     co = ["⟨"+",".join(map(str,x[:5]))+"⟩" for x in data["terms"]]
@@ -64,7 +90,7 @@ def {name} : ProjectedMatrix {n} where
     | none => 0
     | some (false,e) => 1+edgeIndex e
     | some (true,e) => {d+1}+edgeIndex e]?.getD 0
-
+{field}
 theorem {name}_ok : {name}.ok = true := by decide +kernel
 
 end Morse8
@@ -73,11 +99,13 @@ end Morse8
 def domains(data):
     n, m = data['n'], data['mask']
     strong = ((797400000000,1604000000000) if n == 8 else
-              (820000000000 if m.bit_count() >= 5 else 760000000000,1496630000000))
+              (820000000000 if m.bit_count() >= 5 else
+               760000000000 if m.bit_count() >= 4 else 724000000000,1496630000000))
     weak = (1603970000000,2700000000000) if n == 8 else (1496620000000,2500000000000)
     for k, ((i,j), (a,b,g,v,y,l)) in enumerate(zip(combinations(range(n),2),data['terms'],strict=True)):
         c = sum(w[i]*w[j] for w in data['vectors'])
-        yield (c-2*a,-b,-2*g,-v,-2*y), l, weak if (m >> k)&1 else strong
+        bounds = data["bounds"][k] if "bounds" in data else (weak if (m >> k)&1 else strong)
+        yield (c-2*a,-b,-2*g,-v,-2*y), l, bounds
 
 
 class Range:
@@ -136,7 +164,7 @@ def curve_tree(params, goal, bounds):
 
 def curve_source(data):
     n,m = data['n'],data['mask']
-    code = f"{n}_{m}"
+    code = code_of(data)
     name = f"qp{code}"
     vectors = ','.join(vector(row) for row in data['vectors'])
     cuts = [curve_tree(*d) for d in domains(data)]
@@ -147,6 +175,12 @@ def curve_source(data):
     box = f'quadBox{n} {m}'
     if n == 7:
         box += f' {m.bit_count()}'
+    local = ""
+    if "bounds" in data:
+        ranges = ",".join(f"⟨{lo},{hi}⟩" for lo,hi in data["bounds"])
+        box = f"{name}Box"
+        local = (f"def {name}Bounds : List Fixed := [{ranges}]\n"
+                 f"def {box} (e : EdgePair {n}) := {name}Bounds[edgeIndex e]?.getD (fixed 0)\n")
     return f"""import Matrix{code}
 import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadraticProof
 import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadBoxes
@@ -154,7 +188,7 @@ namespace Morse8
 set_option maxHeartbeats 180000000
 set_option maxRecDepth 16384
 
-def {name}Lower : List ℤ := [{lower}]
+{local}def {name}Lower : List ℤ := [{lower}]
 def {name}Cuts : List Cut := [
   {table}]
 

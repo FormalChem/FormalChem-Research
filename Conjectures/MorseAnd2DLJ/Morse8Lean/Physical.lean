@@ -196,3 +196,51 @@ theorem physical_route {m : ℕ} {X : Shape} (h : Physical m X) (t : Projected)
       exact ⟨_,_,_,.lower f i X n d,h,rfl,fun q hq => (Option.some.inj hq) ▸ ht⟩
 
 end Morse8
+
+namespace Morse8
+open GeneralRigidityUniqueness
+
+/-- The terminal representative differs by a permutation in the stabilizer
+of every fixed edge at the current node. -/
+theorem Route.endpoint {m : ℕ} {t : Projected} {f : Finset Pair} {i j : ℕ}
+    {X Y : Shape} {v : Outcome} (h : Route m t f i X j Y v) :
+    ∃ p, preserves m f p ∧ Y = relabel p X := by
+  induction h with
+  | empty | lower => exact ⟨Equiv.refl _,preserves_id _ _,rfl⟩
+  | left _ _ ih => exact ih
+  | right p hp _ _ _ ih =>
+    obtain ⟨q,hq,rfl⟩ := ih
+    exact ⟨q.trans p,preserves_comp hp ⟨hq.1,fun e he =>
+      hq.2 e (Finset.mem_insert_of_mem he)⟩,rfl⟩
+
+def OrbitUpper (m : ℕ) (f : Finset Pair) (w : Pivot) (Y : Shape) :=
+  ∀ p, preserves m f p → edgeValue (relabel p Y) (axisEdge w) ≤ (cut w.word:ℝ)
+
+theorem OrbitUpper.transport {m : ℕ} {t : Projected} {f : Finset Pair} {i j : ℕ}
+    {X Y : Shape} {v : Outcome} {w : Pivot} (small : OrbitUpper m f w X)
+    (h : Route m t f i X j Y v) : OrbitUpper m f w Y := by
+  obtain ⟨p,hp,rfl⟩ := h.endpoint
+  exact fun q hq => small (q.trans p) (preserves_comp hp hq)
+
+theorem Route.fixed_value {m : ℕ} {t : Projected} {f : Finset Pair} {i j : ℕ}
+    {X Y : Shape} {v : Outcome} (h : Route m t f i X j Y v) (e : Pair) (he : e ∈ f) :
+    edgeValue Y e = edgeValue X e := by
+  obtain ⟨p,hp,rfl⟩ := h.endpoint
+  rw [edge_action,hp.2 e he]
+  exact (edge_action X (Equiv.refl _) e).symm
+
+def orbitMove (m : ℕ) (f : Finset Pair) (w : Pivot) (e : Pair) (a b : ℕ) :=
+  let p := vertex (N := 8) a
+  let q := vertex (N := 8) b
+  decide ((∀ i, p (q i) = i ∧ q (p i) = i) ∧ (graph m).image (rename q) = graph m ∧
+    (∀ u ∈ f, rename p u = rename id u) ∧ rename p (axisEdge w) = e)
+
+theorem OrbitUpper.get {m : ℕ} {f : Finset Pair} {w : Pivot} {Y : Shape}
+    (small : OrbitUpper m f w Y) (e : Pair) (a b : ℕ)
+    (ok : orbitMove m f w e a b = true) : edgeValue Y e ≤ (cut w.word:ℝ) := by
+  obtain ⟨hi,hg,hf,he⟩ := of_decide_eq_true ok
+  let p : Perm := ⟨vertex a,vertex b,fun i => (hi i).2,fun i => (hi i).1⟩
+  have h := small p ⟨hg,hf⟩
+  rwa [edge_action,show rename p (axisEdge w) = e from he] at h
+
+end Morse8

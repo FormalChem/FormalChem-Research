@@ -44,16 +44,26 @@ def candidate(path):
 
 
 def emit_seven(source,out):
+    from cell_data import emit_septet_cells
+    from orbit_data import groups, emit_orbits
+    shards = emit_septet_cells(out) + emit_orbits(out,7)
+    branches = [g['mask'] for g in groups(7) if 'tree' in g]
     archive = source/'results_m7_rho3/archives'
     layers,tables = census_layers(archive/'setup.json.gz',7,5,'septetLayer')
     all_masks = set().union(*layers)
-    direct = envelope_masks('Seven.lean','sevenRoots') | {31}
+    direct = envelope_masks('Seven.lean','sevenRoots') | {31,198} | set(branches)
     projected = {row['mask'] for row in coefficients() if row['n']==7}
     remaining = sorted(all_masks-direct-projected-{2380})
     print(f"seven census={len(all_masks)} excluded={len((direct|projected)&all_masks)} "
           f"other={remaining} candidate=2380",flush=True)
     tree,leaves = candidate(archive/'candidate.json.gz')
-    text = """import ProjectedRoots
+    text = ''.join(f"import Orbit7_{m}\n" for m in branches)
+    text += """import ProjectedRoots
+import Orbit7_2380
+import SeparationData
+import Conjectures.MorseAnd2DLJ.Morse8Lean.SevenChart
+import Conjectures.MorseAnd2DLJ.Morse8Lean.SevenAnchor
+import SeptetCells
 import Cluster7
 import Conjectures.MorseAnd2DLJ.Morse8Lean.SevenTree
 
@@ -77,6 +87,8 @@ theorem septet_covered (n : ℕ) (h : n ≤ 5) : CoversGraphs 7 n (septetTable n
   interval_cases n
 """
     text += ''.join(f'  · exact septetCovered{i}\n' for i in range(6))
+    cases = '|'.join('rfl' for _ in branches)
+    proofs = ''.join(f'    · exact (septet_{m} X hx).elim\n' for m in branches)
     text += f"""
 def sevenOpen : List ℕ := {remaining}
 def sevenCandidate : SevenTree :=
@@ -90,26 +102,41 @@ theorem candidate_route7 (X : Septet) (h : SevenCase 2380 X) :
   obtain ⟨Y,hy,he,ho⟩ := seven_ordered X h
   exact ⟨Y,hy,he,ho,seven_route sevenCandidate sevenCandidate_complete Y⟩
 
+theorem candidate_tube (X : Septet) (h : SevenCase 2380 X) : Tube anchor X :=
+  anchor.localize anchor_valid anchor_rows h ((candidate_inside X h).weaken (by decide +kernel))
+
+theorem candidate_leaves : SevenLeaves sevenCandidate chart7 := by
+  intro X h _ i k hr
+  have hx := candidate_tube X h
+  exact ⟨anchor.routed hx hr (by decide +kernel),anchor.into_chart (by decide +kernel) hx⟩
+
+theorem candidate_floor7 (X : Septet) (h : SevenCase 2380 X) : (retainedFloor 1:ℝ) ≤ E7 X :=
+  seven_candidate sevenCandidate_complete critical_floor7 candidate_leaves X h
+
 theorem seven_floor_from_leaves (hc : fineBox.covered fineCheck)
     (other : SevenRemaining sevenOpen) (leaves : SevenLeaves sevenCandidate chart7) :
     SevenFloor := by
   apply seven_restrict
   refine seven_reduction hc septetTable septet_covered
-    (31 :: 2380 :: (sevenProjected ++ sevenOpen)) ?_ ?_
+    (31 :: 198 :: 2380 :: {''.join(f'{m} :: ' for m in branches)}(sevenProjected ++ sevenOpen)) ?_ ?_
   · intro n hn
     interval_cases n <;> decide +kernel
   · intro m hm X hx
     simp only [List.mem_cons,List.mem_append] at hm
-    rcases hm with rfl|rfl|hm|hm
+    rcases hm with rfl|rfl|rfl|{cases}|hm|hm
     · exact (seven_star31 X hx).elim
+    · exact (septet_198 X hx).elim
     · exact seven_candidate sevenCandidate_complete critical_floor7 leaves X hx
-    · exact (sevenProjected_excluded hm hx).elim
+{proofs}    · exact (sevenProjected_excluded hm hx).elim
     · exact other m hm X hx
+
+theorem seven_floor_from_graphs (other : SevenRemaining sevenOpen) : SevenFloor :=
+  seven_floor_from_leaves fineCovered other candidate_leaves
 
 end Morse8
 """
     (out/'SeptetCatalogue.lean').write_text(text)
-    return [dict(module='SeptetCatalogue',records=leaves,scope='seven_routing')]
+    return shards + [dict(module='SeptetCatalogue',records=leaves,scope='seven_routing')]
 
 
 def joint_result(out):
@@ -123,6 +150,11 @@ theorem unique_from_seven_cases (other : SevenRemaining sevenOpen)
     (replay : Remaining (reference centreLarger) limitsLarger.distance) :
     GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
   unique_if_closed (seven_floor_from_leaves fineCovered other leaves) replay
+
+theorem unique_from_remaining_graphs (other : SevenRemaining sevenOpen)
+    (replay : Remaining (reference centreLarger) limitsLarger.distance) :
+    GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
+  unique_if_closed (seven_floor_from_graphs other) replay
 
 end Morse8
 """)

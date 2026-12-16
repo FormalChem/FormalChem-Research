@@ -11,7 +11,7 @@ def quadBox8 (m : ℕ) (e : Pair) : Fixed :=
 
 def quadBox7 (m count : ℕ) (e : EdgePair 7) : Fixed :=
   if m.testBit (edgeIndex e) then ⟨1496620000000,2500000000000⟩
-  else ⟨if 5 ≤ count then 820000000000 else 760000000000,1496630000000⟩
+  else ⟨if 5 ≤ count then 820000000000 else if 4 ≤ count then 760000000000 else 724000000000,1496630000000⟩
 
 private theorem field_coarse {d c : ℚ} (hd : |3*(2-d)| ≤ 8)
     (hc : (expRange 10 (3*(2-d))).2 ≤ c) {a b : ℝ} (h : (d:ℝ) ≤ a+b) :
@@ -111,7 +111,7 @@ private theorem repulsive_bound {r : ℝ} (hp : 0 < r) (a : ℚ)
     (morsePair_strictAntiOn (by norm_num : (0:ℝ) < 3) ⟨hp,hn.le.trans hhi⟩ ⟨hlo,hhi⟩ hn)
 
 theorem physical_box7 {m k : ℕ} {X : Septet} (h : SevenCase m X)
-    (hk : (indexedGraph 7 m).card = k) (h4 : 4 ≤ k)
+    (hk : (indexedGraph 7 m).card = k) (h3 : 3 ≤ k)
     (e : EdgePair 7) (he : e ∈ unorderedPairs 7) : (quadBox7 m k e).has (morseDistance X e.1 e.2) := by
   have hn := ne_of_lt (Finset.mem_filter.mp he).2
   have hw : m.testBit (edgeIndex e) = true ↔ e ∈ sevenGraph X := by
@@ -140,13 +140,23 @@ theorem physical_box7 {m k : ℕ} {X : Septet} (h : SevenCase m X)
       norm_num [fp,unitZ]
       simpa using repulsive_bound hp (41/50) (by decide +kernel)
         (by linarith only [hh,hb,hkk])
-    · have hv : retainedFloor 1 + 20 - (3/5:ℚ)*4 ≤ (pairRange 10 (19/25) (19/25)).1 :=
-        by decide +kernel
-      have hkk : (4:ℝ) ≤ k := by exact_mod_cast h4
-      have hh := (Rat.cast_le (K := ℝ)).mpr hv
-      push_cast at hh
-      norm_num [fp,unitZ]
-      simpa using repulsive_bound hp (19/25) (by decide +kernel)
-        (by linarith only [hh,hb,hkk])
+    · split
+      · rename_i h4
+        have hv : retainedFloor 1 + 20 - (3/5:ℚ)*4 ≤ (pairRange 10 (19/25) (19/25)).1 :=
+          by decide +kernel
+        have hkk : (4:ℝ) ≤ k := by exact_mod_cast h4
+        have hh := (Rat.cast_le (K := ℝ)).mpr hv
+        push_cast at hh
+        norm_num [fp,unitZ]
+        simpa using repulsive_bound hp (19/25) (by decide +kernel)
+          (by linarith only [hh,hb,hkk])
+      · have hv : retainedFloor 1 + 20 - (3/5:ℚ)*3 ≤ (pairRange 10 (181/250) (181/250)).1 :=
+          by decide +kernel
+        have hkk : (3:ℝ) ≤ k := by exact_mod_cast h3
+        have hh := (Rat.cast_le (K := ℝ)).mpr hv
+        push_cast at hh
+        norm_num [fp,unitZ]
+        simpa using repulsive_bound hp (181/250) (by decide +kernel)
+          (by linarith only [hh,hb,hkk])
 
 end Morse8
