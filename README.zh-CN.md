@@ -116,6 +116,7 @@
 | [`CoupledCluster/Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) | `proved` | 42 个模块：对任意特征零代数闭域上的所有 $3 \le d \le v$，判定 CCSD 截断簇恰在 $(3,3)$、$(3,4)$、$(3,5)$、$(4,4)$ 处为完全交，并给出五电子纤维矩阵的两个整系数秩证书。 |
 | [`EnzymeCRNT/`](Conjectures/EnzymeCRNT/) | `proved` | 解决酶催化 CRNT 中 Joshi–Nguyen 猜想 9.1 与 Vassena 猜想 3.1。85 个证明模块（267,980 行），零自定义公理，公理闭包为 `{propext, Classical.choice, Quot.sound}`。 |
 | [`ZZUnimodality/UnconditionalCatacondensed/`](Conjectures/ZZUnimodality/UnconditionalCatacondensed/) | `proved` | 全部顺接（catacondensed）苯系物 Clar（Zhang–Zhang）覆盖多项式弱单峰性的零假设无条件定理（`catacondensed_zzPoly_unimodal_unconditional`，无顶点数上限）。95 个可根构建 Lean 4.36.0 模块（在 `Conjectures.ZZUnimodality.Main` 下共 1,745 个环境常量、1,713 个经公理审计的非 `unsafe` 常量，仅标准公理），在内核中完整证毕两条既有冻结假设（全部 18 面板 / 9,727 单元格 `BlockEnclosureCertificateHolds` 与 `LVZGeneralTheorem56`）。一般近环稠合（pericondensed）苯系物单峰性仍开放。 |
+| [`FancherHorowitz/FixedWDAndSI1/`](Conjectures/FancherHorowitz/FixedWDAndSI1/) | `proved` | 扩展 `FancherHorowitz/` 的固定 $(W,d)$ 结构定理与内核验证 SI-1 支配证书：15 个可根构建 Lean 4.36.0 文件（总入口 `FixedWDAndSI1.lean`、13 个模块与 `Audit.lean`；1,263 行、94 条源码公开定理、17 条私有辅助定理、59 条公开定义，经 `Lean.collectAxioms` 仅标准公理，零 `native_decide`）。证毕 Gibbs 多重集类分解（`F_vec_eq_sum_classMass`）、$|C| \ge 2$ 非唯一类非顶点定理（`not_mem_extremePoints_of_class_card_ge_two`、`not_isVertex_of_class_card_ge_two`）、对数线性射线面平均极限（`tendsto_F_vec_faceAverage`、`faceAverage_mem_convexHull_of_one_class`）、类充分门限与无条件 $\mathcal{U}=\mathcal{F} \implies \mathrm{C}$（`conjectureC_of_classwise_mod_const`、`conjectureC_of_all_unique`）、逐根严格支配与多重集暴露精确等价（`strict_family_iff_per_root`、`isDominant_iff_exposed`），以及五张图全部 642/642 条逐根 SI-1 内核整数证书（`perRootSI1_642`）。一般 $N \ge 5$ 图的固定 $(W,d)$ 猜想 C 与一般 $N \ge 6$ 图的 SI 定理 1 仍开放。 |
 
 ---
 
@@ -128,7 +129,7 @@
 
 ## `papers/` —— arXiv 投稿级稿件（19 篇）
 
-[`papers/`](papers/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 19 个 PDF、605 页**，
+[`papers/`](papers/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 19 个 PDF、610 页**，
 每篇在同一目录内附带 LaTeX 源文件（`main.tex`、参考文献、配图源文件或绘图数据）。每个包单独用
 `tectonic` 即可复现编译，不含任何 TeX 构建中间产物。这里是论文成稿，不是 Lean 形式化层——
 形式化套件位于 `Papers/` 与 `Conjectures/`。

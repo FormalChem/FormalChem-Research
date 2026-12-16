@@ -123,6 +123,7 @@ while the headline open problems remain open in the regimes documented in each d
 | [`CoupledCluster/Stage11CCSD/`](Conjectures/CoupledCluster/Stage11CCSD/) | `proved` | Forty-two modules settling, for every $3 \le d \le v$ over every algebraically closed field of characteristic zero, that the CCSD truncated cluster variety is a complete intersection exactly at $(3,3)$, $(3,4)$, $(3,5)$ and $(4,4)$, with two integral rank certificates for the five-electron fibre matrix. |
 | [`EnzymeCRNT/`](Conjectures/EnzymeCRNT/) | `proved` | Settles Joshi–Nguyen Conjecture 9.1 and Vassena Conjecture 3.1 in enzymatic CRNT. 85 proof modules (267,980 lines), zero custom axioms, axiom closure `{propext, Classical.choice, Quot.sound}`. |
 | [`ZZUnimodality/UnconditionalCatacondensed/`](Conjectures/ZZUnimodality/UnconditionalCatacondensed/) | `proved` | Unconditional weak unimodality of the Clar (Zhang–Zhang) covering polynomial for every catacondensed benzenoid system (`catacondensed_zzPoly_unimodal_unconditional`, zero size cap, zero hypotheses). 95 root-buildable Lean 4.36.0 modules (1,713 audited kernel constants out of 1,745 under `Conjectures.ZZUnimodality.Main`, standard axioms only), discharging both previously open frozen hypotheses (`BlockEnclosureCertificateHolds` across all 18 panels / 9,727 cells and `LVZGeneralTheorem56`). Unimodality for general pericondensed benzenoids remains open. |
+| [`FancherHorowitz/FixedWDAndSI1/`](Conjectures/FancherHorowitz/FixedWDAndSI1/) | `proved` | Fixed-$(W,d)$ structural theorems and kernel-checked SI-1 dominance certificates extending `FancherHorowitz/`: 15 root-buildable Lean 4.36.0 files (barrel `FixedWDAndSI1.lean`, 13 modules, and `Audit.lean`; 1,263 lines, 94 source-level public theorems, 17 private helper theorems, 59 public definitions, standard axioms only via `Lean.collectAxioms`, zero `native_decide`). Proves Gibbs multiset-class decomposition (`F_vec_eq_sum_classMass`), non-vertexhood of $|C| \ge 2$ classes (`not_mem_extremePoints_of_class_card_ge_two`, `not_isVertex_of_class_card_ge_two`), log-linear ray face-average limits (`tendsto_F_vec_faceAverage`, `faceAverage_mem_convexHull_of_one_class`), the classwise gate and unconditional $\mathcal{U}=\mathcal{F} \implies \mathrm{C}$ (`conjectureC_of_classwise_mod_const`, `conjectureC_of_all_unique`), exact per-root dominance vs.\ multiset exposure equivalence (`strict_family_iff_per_root`, `isDominant_iff_exposed`), and 642/642 kernel-checked per-root SI-1 certificates across five graphs (`perRootSI1_642`). General fixed-$(W,d)$ Conjecture C for $N \ge 5$ and SI Theorem 1 for general $N \ge 6$ remain open. |
 
 ---
 
@@ -136,7 +137,7 @@ Minimal-import classical statements an external reader can re-prove without `che
 ## `papers/` — arXiv-ready manuscripts (19)
 
 [`papers/`](papers/) holds a compiled manuscript for each frontier conjecture development above:
-**19 PDFs, 605 pages in total**, each with its LaTeX sources (`main.tex`, bibliography, figure
+**19 PDFs, 610 pages in total**, each with its LaTeX sources (`main.tex`, bibliography, figure
 sources or plot data) in the same directory. Every package builds on its own with `tectonic` and
 carries no TeX build intermediates. This is the typeset output, not the Lean layer — the
 formalization suites live in `Papers/` and `Conjectures/`.
