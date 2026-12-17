@@ -25,6 +25,11 @@ def groups(n, *, load_rows=True):
     return base
 
 
+def excluded_octets():
+    # The candidate has a localization proof, so it cannot enter eightCells.
+    return [g for g in groups(8, load_rows=False) if g['mask'] != 390]
+
+
 def automorphisms(n,m):
     pairs = list(combinations(range(n),2))
     edges = [k for k in range(len(pairs)) if m>>k&1]
@@ -48,6 +53,10 @@ def source(group, subtrees=None):
     n,m,rows = group['n'],group['mask'],group['rows']
     stem = f'orbit{n}_{m}'
     case = f'SevenCase {m}' if n==7 else f'Physical {m}'
+    candidate = (n,m) == (8,390)
+    region = '(reference centreLarger) limitsLarger.distance'
+    predicate = f'Outside {m} {region}' if candidate else case
+    stable = f'outside_stable {m} {region}' if candidate else f'stable{n} {m}'
     root = f'(quadBox7 {m} {m.bit_count()})' if n==7 else f'(quadBox8 {m})'
     retained = group.get('retained',False)
     bproof = 'physical_box7_all h (by decide +kernel)' if n==7 else 'physical_box8 h'
@@ -61,7 +70,7 @@ def source(group, subtrees=None):
     # Cut at the first subtree along each path that fits the leaf budget.
     sizes = {}
     def size(t, tag):
-        if isinstance(t, str):
+        if isinstance(t, (str, dict)):
             return 1
         sizes[tag] = size(t[2], tag+'L') + size(t[3], tag+'R')
         return sizes[tag]
@@ -78,6 +87,9 @@ set_option maxHeartbeats 30000000
 """
     if group.get('compact'):
         pre = 'import Conjectures.MorseAnd2DLJ.Morse8Lean.OrbitReuse\n' + pre
+    if candidate:
+        pre = ('import ParametersLarger\n'
+               'import Conjectures.MorseAnd2DLJ.Morse8Lean.LocalizedBox\n') + pre
     perms = list(automorphisms(n,m))
     pairs = list(combinations(range(n),2))
     defs = []
@@ -132,6 +144,16 @@ set_option maxHeartbeats 30000000
         return (f'qp{code}Box',f'(qp{code}.refutes{n} pm{code}_ok qp{code}_covered qp{code}_valid)')
 
     def branch(t,tag,box):
+        if candidate and isinstance(t, dict):
+            p = t['localized']
+            a = sum(v << (3*i) for i,v in enumerate(p))
+            z = sum(i << (3*v) for i,v in enumerate(p))
+            name = stem+'_'+tag
+            defs.append(box_source(name+'Box',n,box))
+            defs.append(f"""theorem {name}_local : Refutes ({predicate}) {name}Box :=
+  fun _ h hb => h.2 (localizedBox_sound (a := {a}) (z := {z}) (by decide +kernel) hb)
+""")
+            return name+'Box',name+'_local'
         if isinstance(t,str):
             row = by_suffix[t]
             imports.append(modules[t])
@@ -144,8 +166,8 @@ set_option maxHeartbeats 30000000
                 defs.append(f"""theorem {name}_reuse : Refutes ({case}) {name}Box :=
   refutes_move {a} {b} (dest := {bn}) (by decide +kernel) {bp}
 """)
-                return name+'Box',name+'_reuse'
-            return bn,bp
+                bn,bp = name+'Box',name+'_reuse'
+            return bn, f'(Refutes.outside {bp})' if candidate else bp
         first = len(defs)
         begin = len(imports)
         orbit,v,l,r = t
@@ -162,8 +184,8 @@ set_option maxHeartbeats 30000000
         bn = name+'Box' if tag else root
         if tag:
             defs.append(box_source(bn,n,box))
-        defs.append(f'''theorem {name}_excluded : Refutes ({case}) {bn} :=
-  {name}.split (l := {ln}) (r := {rn}) (stable{n} {m}) (by decide +kernel)
+        defs.append(f'''theorem {name}_excluded : Refutes ({predicate}) {bn} :=
+  {name}.split (l := {ln}) (r := {rn}) ({stable}) (by decide +kernel)
     {lp} {rp}
 ''')
         cut = (tag and sizes[tag] <= limit < sizes[tag[:-1]]) if limit else (
@@ -184,8 +206,11 @@ set_option maxHeartbeats 30000000
         if retained:
             theorem += '_from_floor (prior : SevenFloor)'
         shape = 'Septet' if n==7 else 'Shape'
-        defs.append(f'''theorem {theorem} (X : {shape}) (h : {case} X) : False :=
-  {proof} X h ({bproof})
+        conclusion = f'Localized X {region}' if candidate else 'False'
+        body = (f'Classical.byContradiction fun hn => {proof} X ⟨h,hn⟩ ({bproof})'
+                if candidate else f'{proof} X h ({bproof})')
+        defs.append(f'''theorem {theorem} (X : {shape}) (h : {case} X) : {conclusion} :=
+  {body}
 ''')
     else:
         prev,old = root,f'({bproof})'
@@ -241,7 +266,7 @@ def emit_orbits(out,n):
 
 def emit_octet_cells(out):
     result = emit_orbits(out,8)
-    catalogue = groups(8, load_rows=False)
+    catalogue = excluded_octets()
     masks = [g['mask'] for g in catalogue]
     imports = ''.join(f'import Orbit8_{m}\n' for m in masks)
     masks.append(8752)

@@ -87,15 +87,22 @@ run_cmd do
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
     graph_proofs = sorted(n for n in exports if re.fullmatch(r"graph_[0-9]+", n))
-    for mask in (0, 1):
+    for mask in (0, 1, 390):
         if f"graph_{mask}" not in graph_proofs:
             continue
+        conclusion = ("Morse8.Localized X (Morse8.reference Morse8.centreLarger) Morse8.limitsLarger.distance"
+                      if mask == 390 else "False")
         commands += f"""
-example : ∀ X : Morse8.Shape, Morse8.Physical {mask} X → False := Morse8.graph_{mask}
+example : ∀ X : Morse8.Shape, Morse8.Physical {mask} X → {conclusion} := Morse8.graph_{mask}
+"""
+    for proof in ("graph_0", "graph_1", "graph_390", "candidate_closed", "localizedBox_sound"):
+        if proof not in exports:
+            continue
+        commands += f"""
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let mut pending := [``Morse8.graph_{mask}]
+  let mut pending := [``Morse8.{proof}]
   let mut visited : Std.HashSet Name := {{}}
   while !pending.isEmpty do
     let name := pending.head!
@@ -103,16 +110,16 @@ run_cmd do
     if visited.contains name then continue
     visited := visited.insert name
     if name == ``Morse8.Projected.support then
-      throwError "graph_{mask} depends on Projected.support"
+      throwError "{proof} depends on Projected.support"
     let some ci := env.find? name | throwError "missing dependency {{name}}"
     for dep in ci.getUsedConstantsAsSet do
       if !visited.contains dep then pending := dep :: pending
-  IO.println s!"Morse8.graph_{mask} dependencies={{visited.size}} Projected.support=0"
+  IO.println s!"Morse8.{proof} dependencies={{visited.size}} Projected.support=0"
 """
     for theorem in ("strong_separation", "seven_floor_from_leaves", "candidate_leaves",
                     "candidate_floor7", "seven_floor", "seven_floor_from_graphs", "smaller_of_localization",
                     "leaves8752", *graph_proofs, "unique_if_closed", "unique_from_seven_cases",
-                    "unique_from_remaining_graphs"):
+                    "unique_from_remaining_graphs", "remaining_of_graph_390", "candidate_closed", "unique_unconditional"):
         if theorem in exports:
             commands += f"#check Morse8.{theorem}\n"
     path = tmp / "Audit.lean"

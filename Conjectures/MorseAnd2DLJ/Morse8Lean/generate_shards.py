@@ -576,15 +576,19 @@ namespace Morse8
 open GeneralSoundnessKernel GeneralRigidityUniqueness
 open scoped Matrix Matrix.Norms.Frobenius
 
-def Remaining (B : Points 3 8) (d : ℝ) : Prop :=
+/-- Separate the census argument from the archived exclusion predicates. -/
+def RemainingFor (issued : ℕ → Shape → Prop) (excluded : Shape → Prop)
+    (B : Points 3 8) (d : ℝ) : Prop :=
   ∀ (X : Shape), CollisionFree X → Stationary E X → E X ≤ target → Separated X →
     ∀ (p : Equiv.Perm (Fin 8)) (row : ℕ × ℕ), row ∈ catalogue (weak X).card →
       (weak X).image (rename p) = graph row.1 → row.1 ∉ rankRows.map Prod.fst →
       row.1 ∉ highDegreeRows.map Prod.fst →
       row.1 ∉ stressRoots.map Stress.mask → row.1 ∉ gramRoots.map GramStress.mask →
       row.1 ∉ fineRoots.map Envelope.mask → row.1 ∉ eightProjected → row.1 ∉ eightCells →
-      ¬ Issued row.1 X →
-      Excluded X ∨ (row.1 = 390 ∧ Localized X B d)
+      ¬ issued row.1 X →
+      excluded X ∨ (row.1 = 390 ∧ Localized X B d)
+
+def Remaining (B : Points 3 8) (d : ℝ) : Prop := RemainingFor Issued Excluded B d
 
 theorem restore_deletions (prior : SevenFloor) {B : Points 3 8} {d : ℝ}
     (rem : Remaining B d) : Replay catalogue B d := by
@@ -950,7 +954,7 @@ def gram_masks():
 
 
 def emit_shards(root, out, report, projected):
-    from orbit_data import emit_octet_cells, groups
+    from orbit_data import emit_octet_cells, excluded_octets
     shards = emit_octet_cells(out)
     for row in report["files"]:
         path = row["path"]
@@ -978,7 +982,7 @@ def emit_shards(root, out, report, projected):
             from projection_data import coefficients
             direct.update(row['mask'] for row in coefficients() if row['n']==8)
             direct.update(envelope_masks('FineRoots.lean', 'fineRoots'))
-            direct.update(g["mask"] for g in groups(8, load_rows=False))
+            direct.update(g["mask"] for g in excluded_octets())
             direct.add(8752)
             source, count, stars = deletion_source(root / path, direct)
             report["high_degree"] = stars

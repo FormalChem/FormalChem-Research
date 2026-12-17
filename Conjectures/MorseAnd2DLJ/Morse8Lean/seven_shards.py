@@ -144,21 +144,76 @@ end Morse8
     return shards + [dict(module='SeptetCatalogue',records=leaves,scope='seven_routing')]
 
 
+def candidate_replay():
+    return """set_option maxRecDepth 65536 in
+set_option maxHeartbeats 50000000 in
+theorem candidate_only (n : ℕ) (hn : n ≤ 8) (row : ℕ × ℕ) (hr : row ∈ catalogue n)
+    (ht : row.1 ∉ rankRows.map Prod.fst)
+    (hd : row.1 ∉ highDegreeRows.map Prod.fst)
+    (hw : row.1 ∉ stressRoots.map Stress.mask)
+    (hg : row.1 ∉ gramRoots.map GramStress.mask)
+    (hf : row.1 ∉ fineRoots.map Envelope.mask)
+    (hp : row.1 ∉ eightProjected) (hc : row.1 ∉ eightCells) :
+    row.1 = 390 := by
+  have cover : (catalogue n).all (fun r => decide (r.1 = 390 ∨
+      r.1 ∈ rankRows.map Prod.fst ∨ r.1 ∈ highDegreeRows.map Prod.fst ∨
+      r.1 ∈ stressRoots.map Stress.mask ∨ r.1 ∈ gramRoots.map GramStress.mask ∨
+      r.1 ∈ fineRoots.map Envelope.mask ∨ r.1 ∈ eightProjected ∨ r.1 ∈ eightCells)) = true := by
+    interval_cases n <;> decide +kernel
+  rcases of_decide_eq_true (List.all_eq_true.mp cover row hr) with h|h|h|h|h|h|h|h
+  · exact h
+  · exact (ht h).elim
+  · exact (hd h).elim
+  · exact (hw h).elim
+  · exact (hg h).elim
+  · exact (hf h).elim
+  · exact (hp h).elim
+  · exact (hc h).elim
+
+theorem remaining_of_graph_390 {B : Shape} {d : ℝ}
+    {issued : ℕ → Shape → Prop} {excluded : Shape → Prop}
+    (candidate : ∀ X, Physical 390 X → Localized X B d) : RemainingFor issued excluded B d := by
+  intro X hf hs hu hx p row hr he ht hd hw hg hfin hp hc _
+  have hm := candidate_only _ (weak_budget X hf hu) row hr ht hd hw hg hfin hp hc
+  rw [hm] at he
+  exact Or.inr ⟨hm,(candidate _ (physical_of_rename hf hs hu hx p he)).of_relabel⟩
+
+"""
+
+
+def candidate_result():
+    return """theorem graph_390 (X : Shape) (h : Physical 390 X) :
+    Localized X (reference centreLarger) limitsLarger.distance :=
+  graph_390_from_floor seven_floor X h
+
+theorem candidate_closed {issued : ℕ → Shape → Prop} {excluded : Shape → Prop} :
+    RemainingFor issued excluded (reference centreLarger) limitsLarger.distance :=
+  remaining_of_graph_390 graph_390
+
+theorem unique_unconditional :
+    GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
+  unique_if_closed (candidate_closed (issued := Issued) (excluded := Excluded))
+
+"""
+
+
 def joint_result(out, stars):
-    from orbit_data import groups
+    from orbit_data import excluded_octets
     cases = [(m, f"degree_excluded seven_floor (m := {m}) (i := {i}) (by decide +kernel)") for m,i in stars]
     cases.extend((g['mask'],f"graph_{g['mask']}_from_floor seven_floor")
-                 for g in groups(8, load_rows=False) if g.get('retained'))
+                 for g in excluded_octets() if g.get('retained'))
     proofs = ''.join(f"""theorem graph_{m} (X : Shape) (h : Physical {m} X) : False :=
   {proof} X h
 
 """ for m,proof in cases)
-    (out/'CombinedResult.lean').write_text("""import Result
+    (out/'CombinedResult.lean').write_text("""import Orbit8_390
+import Result
+import Conjectures.MorseAnd2DLJ.Morse8Lean.LocalizedBox
 import SeptetCatalogue
 namespace Morse8
 open GeneralRigidityUniqueness
 
-""" + proofs + """theorem unique_if_closed
+""" + proofs + candidate_replay() + """theorem unique_if_closed
     (replay : Remaining (reference centreLarger) limitsLarger.distance) :
     GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
   unique_with_floor seven_floor replay
@@ -174,6 +229,6 @@ theorem unique_from_remaining_graphs (other : SevenRemaining sevenOpen)
     GlobalMinimizer E criticalPoint ∧ ∀ X, GlobalMinimizer E X ↔ congruent X criticalPoint :=
   unique_with_floor (seven_floor_from_graphs other) replay
 
-end Morse8
+""" + candidate_result() + """end Morse8
 """)
     return dict(module="CombinedResult",records=0,scope='assembly')
