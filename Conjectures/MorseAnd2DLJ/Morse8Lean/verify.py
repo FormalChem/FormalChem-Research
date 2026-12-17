@@ -164,9 +164,9 @@ def main():
     parser.add_argument("packages", type=Path, nargs="?", default=ROOT / ".lake/packages")
     parser.add_argument("--archives", type=Path)
     parser.add_argument("--clusters", type=Path, help="morse3d directory with base and M7 candidate archives")
-    parser.add_argument("-j", type=int, choices=range(1, 13), default=1)
+    parser.add_argument("-j", type=int, choices=range(1, 17), default=1)
     parser.add_argument("--archive-jobs", type=int, choices=range(1, 13),
-                        help="optional smaller process limit for archive decompression")
+                        help="archive decompression processes (default min(j, 12))")
     args = parser.parse_args()
     os.environ.update(LEAN_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
                       PYTHONDONTWRITEBYTECODE="1", ELAN_TOOLCHAIN="leanprover/lean4:v4.36.0")
@@ -191,7 +191,7 @@ def main():
             shards.extend(emit_charts(args.clusters, tmp))
             shards.extend(emit_seven(args.clusters, tmp))
         if args.archives:
-            report = generate(args.archives, tmp, min(args.archive_jobs or args.j, args.j))
+            report = generate(args.archives, tmp, min(args.archive_jobs or 12, args.j))
             shards.extend(report["shards"])
             if args.clusters:
                 shards.append(joint_result(tmp, report["high_degree"]))

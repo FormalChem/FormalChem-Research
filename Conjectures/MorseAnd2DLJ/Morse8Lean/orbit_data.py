@@ -54,7 +54,7 @@ def source(group, subtrees=None):
     if retained:
         root = f'(retainedBox8 {m})'
         bproof = 'retained_box8 prior h'
-    pre = header(rows)+"""import Conjectures.MorseAnd2DLJ.Morse8Lean.OrbitRoot
+    pre = header(rows, group.get('batch_size', 3))+"""import Conjectures.MorseAnd2DLJ.Morse8Lean.OrbitRoot
 namespace Morse8
 set_option maxRecDepth 16384
 set_option maxHeartbeats 30000000
@@ -119,7 +119,7 @@ set_option maxHeartbeats 30000000
   {name}.split (l := {ln}) (r := {rn}) (stable{n} {m}) (by decide +kernel)
     {lp} {rp}
 ''')
-        if subtrees is not None and len(tag) == 3:
+        if subtrees is not None and len(tag) == group.get('split_depth', 3):
             subtrees[f'Orbit{n}_{m}_{tag}'] = pre + '\n'.join(defs[first:]) + '\nend Morse8\n'
             del defs[first:]
         return bn,name+'_excluded'
@@ -158,7 +158,7 @@ set_option maxHeartbeats 30000000
     return pre+'\n'.join(defs)+'\nend Morse8\n'
 
 
-# A whole number of three-certificate Lean batches per coefficient file.
+# Keep the coefficient chunks aligned with the module boundaries.
 CHUNK = 162
 
 
@@ -173,8 +173,11 @@ def emit_group(out, group):
         (out/(name+'.lean')).write_text(text)
         result.append(dict(module=name,records=0,scope=scope))
     step = CHUNK if 'parts' in group else len(rows)
+    batch_size = group.get('batch_size', 3)
+    if 'parts' in group and CHUNK % batch_size:
+        raise ValueError('coefficient chunk must contain whole batches')
     for i in range(0,len(rows),step):
-        result.extend(emit_matrices(out,rows[i:i+step],scope,group.get('compact',False)))
+        result.extend(emit_matrices(out,rows[i:i+step],scope,group.get('compact',False), batch_size))
     result.append(dict(module=module,records=len(rows),scope=scope))
     return result
 

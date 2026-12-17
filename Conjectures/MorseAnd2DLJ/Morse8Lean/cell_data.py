@@ -14,13 +14,13 @@ def cells(n, mask):
             if (row['n'], row['mask']) == (n, mask)]
 
 
-def batches(rows):
+def batches(rows, size=3):
     # Amortize Mathlib imports across several independent kernel reductions.
-    for i in range(0, len(rows), 3):
-        yield 'Cells' + code_of(rows[i]), rows[i:i+3]
+    for i in range(0, len(rows), size):
+        yield 'Cells' + code_of(rows[i]), rows[i:i+size]
 
 
-def emit_matrices(out, rows, scope, compact=False):
+def emit_matrices(out, rows, scope, compact=False, batch_size=3):
     shards = []
     samples = {}
     grid = 'Grid' + code_of(rows[0])
@@ -28,7 +28,7 @@ def emit_matrices(out, rows, scope, compact=False):
     def sample(i, j):
         return samples.setdefault((i, j), f'{grid}_{len(samples)}')
 
-    for name, batch in batches(rows):
+    for name, batch in batches(rows, batch_size):
         parts = ['import Conjectures.MorseAnd2DLJ.Morse8Lean.TriangleGram',
                  'import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadraticProof',
                  'import Conjectures.MorseAnd2DLJ.Morse8Lean.QuadBoxes']
@@ -49,8 +49,8 @@ def emit_matrices(out, rows, scope, compact=False):
     return shards
 
 
-def header(rows):
-    return ''.join(f'import {name}\n' for name, _ in batches(rows))
+def header(rows, batch_size=3):
+    return ''.join(f'import {name}\n' for name, _ in batches(rows, batch_size))
 
 
 def orbit(n, m, chosen, fixed=()):
