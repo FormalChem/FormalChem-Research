@@ -82,13 +82,42 @@ set_option maxHeartbeats 30000000
     pairs = list(combinations(range(n),2))
     defs = []
 
+    # Bit i denotes the i-th graph automorphism. Intersect the permitted
+    # images edge by edge, then have Lean check the selected witness.
+    images = []
+    def transports(box, dest):
+        if not images:
+            images.extend([[0]*len(pairs) for _ in pairs])
+            for k,(p,_,_) in enumerate(perms):
+                bit = 1 << k
+                for i,j in enumerate(p):
+                    images[i][j] |= bit
+        candidates = (1 << len(perms)) - 1
+        for i,(lo,hi) in enumerate(dest):
+            allowed = 0
+            for j,(a,b) in enumerate(box):
+                if lo <= a and b <= hi:
+                    allowed |= images[i][j]
+            candidates &= allowed
+        return candidates
+
+    def witness(candidates):
+        if not candidates:
+            raise ValueError("no automorphism transports the cell into its certificate")
+        return perms[(candidates & -candidates).bit_length()-1][1:]
+
     def move(cut,box,e,lower,v,orbit=None):
-        moves = {}
-        for p,a,b in perms:
-            if p[e] not in moves and all(box[i]==box[j] for i,j in enumerate(p)):
-                moves[p[e]] = (a,b)
         if orbit is None:
+            moves = {}
+            for p,a,b in perms:
+                if p[e] not in moves and all(box[i]==box[j] for i,j in enumerate(p)):
+                    moves[p[e]] = (a,b)
             orbit = list(moves)
+        elif orbit == [e]:
+            moves = {e: perms[0][1:]}  # identity
+        else:
+            stable = transports(box, box)
+            moves = {i: witness(stable & images[e][i]) for i in orbit}
         table = ','.join(f'({pairs[i]},{moves[i][0]},{moves[i][1]})' for i in orbit)
         value = rat(Fraction(v,UNIT)**2)
         defs.append(f'def {cut} : OrbitCut {n} := ⟨{pairs[e]},{str(lower).lower()},{value},[{table}]⟩\n')
@@ -106,10 +135,10 @@ set_option maxHeartbeats 30000000
         if isinstance(t,str):
             row = by_suffix[t]
             imports.append(modules[t])
-            dest = row.setdefault('bounds',box)
+            dest = list(map(tuple, row.setdefault('bounds',box)))
             bn,bp = terminal(row)
             if group.get('compact') and dest != box:
-                a,b = next((a,b) for p,a,b in perms if all(box[j]==dest[i] for i,j in enumerate(p)))
+                a,b = witness(transports(box, dest))
                 name = stem+'_'+tag
                 defs.append(box_source(name+'Box',n,box))
                 defs.append(f"""theorem {name}_reuse : Refutes ({case}) {name}Box :=

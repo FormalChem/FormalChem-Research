@@ -87,6 +87,26 @@ run_cmd do
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
     graph_proofs = sorted(n for n in exports if re.fullmatch(r"graph_[0-9]+", n))
+    if "graph_0" in graph_proofs:
+        commands += """
+example : ∀ X : Morse8.Shape, Morse8.Physical 0 X → False := Morse8.graph_0
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mut pending := [``Morse8.graph_0]
+  let mut visited : Std.HashSet Name := {}
+  while !pending.isEmpty do
+    let name := pending.head!
+    pending := pending.tail!
+    if visited.contains name then continue
+    visited := visited.insert name
+    if name == ``Morse8.Projected.support then
+      throwError "graph_0 depends on Projected.support"
+    let some ci := env.find? name | throwError "missing dependency {name}"
+    for dep in ci.getUsedConstantsAsSet do
+      if !visited.contains dep then pending := dep :: pending
+  IO.println s!"Morse8.graph_0 dependencies={visited.size} Projected.support=0"
+"""
     for theorem in ("strong_separation", "seven_floor_from_leaves", "candidate_leaves",
                     "candidate_floor7", "seven_floor", "seven_floor_from_graphs", "smaller_of_localization",
                     "leaves8752", *graph_proofs, "unique_if_closed", "unique_from_seven_cases",
