@@ -148,7 +148,7 @@ def joint_result(out, stars):
     from orbit_data import groups
     cases = [(m, f"degree_excluded seven_floor (m := {m}) (i := {i}) (by decide +kernel)") for m,i in stars]
     cases.extend((g['mask'],f"graph_{g['mask']}_from_floor seven_floor")
-                 for g in groups(8) if g.get('retained'))
+                 for g in groups(8, load_rows=False) if g.get('retained'))
     proofs = ''.join(f"""theorem graph_{m} (X : Shape) (h : Physical {m} X) : False :=
   {proof} X h
 

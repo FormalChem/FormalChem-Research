@@ -9,13 +9,13 @@ from generate_shards import rat
 from projection_data import UNIT, code_of, initial
 
 
-def groups(n):
+def groups(n, *, load_rows=True):
     path = Path(__file__).with_name("orbit_coefficients.json")
     base = [group for group in json.loads(path.read_text()) if group['n']==n]
     files = sorted(path.with_name("orbits").glob(f"{n}_*.json"))
     for f in files:
         group = json.loads(f.read_text())
-        if 'parts' in group:
+        if load_rows and 'parts' in group:
             # Keep the routing tree separate from the independent coefficient batches.
             group['rows'] = []
             for i in range(group['parts']):
@@ -241,11 +241,12 @@ def emit_orbits(out,n):
 
 def emit_octet_cells(out):
     result = emit_orbits(out,8)
-    masks = [g['mask'] for g in groups(8)]
+    catalogue = groups(8, load_rows=False)
+    masks = [g['mask'] for g in catalogue]
     imports = ''.join(f'import Orbit8_{m}\n' for m in masks)
     masks.append(8752)
     cases = '|'.join('rfl' for _ in masks)
-    retained = {g['mask'] for g in groups(8) if g.get('retained')}
+    retained = {g['mask'] for g in catalogue if g.get('retained')}
     proofs = ''.join(f'  · exact graph_{m}_from_floor prior X h\n' if m in retained else
                      f'  · exact graph_{m} X h\n' for m in masks)
     (out/'OrbitOctets.lean').write_text(imports + f"""import Replay8752

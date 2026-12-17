@@ -87,25 +87,27 @@ run_cmd do
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)
     graph_proofs = sorted(n for n in exports if re.fullmatch(r"graph_[0-9]+", n))
-    if "graph_0" in graph_proofs:
-        commands += """
-example : ∀ X : Morse8.Shape, Morse8.Physical 0 X → False := Morse8.graph_0
+    for mask in (0, 1):
+        if f"graph_{mask}" not in graph_proofs:
+            continue
+        commands += f"""
+example : ∀ X : Morse8.Shape, Morse8.Physical {mask} X → False := Morse8.graph_{mask}
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let mut pending := [``Morse8.graph_0]
-  let mut visited : Std.HashSet Name := {}
+  let mut pending := [``Morse8.graph_{mask}]
+  let mut visited : Std.HashSet Name := {{}}
   while !pending.isEmpty do
     let name := pending.head!
     pending := pending.tail!
     if visited.contains name then continue
     visited := visited.insert name
     if name == ``Morse8.Projected.support then
-      throwError "graph_0 depends on Projected.support"
-    let some ci := env.find? name | throwError "missing dependency {name}"
+      throwError "graph_{mask} depends on Projected.support"
+    let some ci := env.find? name | throwError "missing dependency {{name}}"
     for dep in ci.getUsedConstantsAsSet do
       if !visited.contains dep then pending := dep :: pending
-  IO.println s!"Morse8.graph_0 dependencies={visited.size} Projected.support=0"
+  IO.println s!"Morse8.graph_{mask} dependencies={{visited.size}} Projected.support=0"
 """
     for theorem in ("strong_separation", "seven_floor_from_leaves", "candidate_leaves",
                     "candidate_floor7", "seven_floor", "seven_floor_from_graphs", "smaller_of_localization",

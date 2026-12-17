@@ -978,7 +978,7 @@ def emit_shards(root, out, report, projected):
             from projection_data import coefficients
             direct.update(row['mask'] for row in coefficients() if row['n']==8)
             direct.update(envelope_masks('FineRoots.lean', 'fineRoots'))
-            direct.update(g["mask"] for g in groups(8))
+            direct.update(g["mask"] for g in groups(8, load_rows=False))
             direct.add(8752)
             source, count, stars = deletion_source(root / path, direct)
             report["high_degree"] = stars
