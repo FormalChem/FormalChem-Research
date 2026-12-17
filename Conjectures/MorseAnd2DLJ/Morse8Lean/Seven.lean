@@ -93,7 +93,7 @@ theorem seven_short_bound {r : ℝ} (hr : ¬longSeven r) : r ≤ fp sevenLimit :
   exact le_of_not_gt fun hn => hr ⟨hb.trans hn.le,h.trans
     ((morsePair_strictMonoOn (by norm_num : (0:ℝ) < 3)).monotoneOn hb (hb.trans hn.le) hn.le)⟩
 
-def sevenCheck (g : Envelope 7) := g.check (sevenWindow g.mask) (retainedFloor 1)
+noncomputable def sevenCheck (g : Envelope 7) := g.check (sevenWindow g.mask) (retainedFloor 1)
 
 def sevenRoots : List (Envelope 7) := [
   ⟨124,[![5198686,-10556515,-10556515,3978586,3978586,3978586,3978586]]⟩,

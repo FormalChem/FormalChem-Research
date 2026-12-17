@@ -71,6 +71,9 @@ run_cmd do
       if data.constNames.isEmpty then throwError "empty module {mod}"
       for name in data.constNames do
         let some ci := env.find? name | throwError "missing declaration {name}"
+        if name.toString.endsWith "._unsafe_rec" then throwError "runtime auxiliary {name}"
+        if let .defnInfo d := ci then
+          if d.safety == .partial then throwError "partial declaration {name}"
         if ci.isUnsafe then throwError "unsafe declaration {name}"
         if let .axiomInfo _ := ci then throwError "local axiom {name}"
         count := count + 1
@@ -79,7 +82,7 @@ run_cmd do
           seen := seen.insert dep
   for m in mods do
     unless found.contains m do throwError "missing module {m}"
-  IO.println s!"Lean.collectAxioms modules={mods.length} declarations={count} axioms={seen.toArray.qsort Name.lt} nonstandard=0"
+  IO.println s!"Lean.collectAxioms modules={mods.length} declarations={count} axioms={seen.toArray.qsort Name.lt} nonstandard=0 unsafe=0 runtime_auxiliaries=0"
 """
     commands = commands.replace("__MODULES__", " ".join(modules))
     commands += "".join(f"#print axioms Morse8.{n}\n" for n in exports)

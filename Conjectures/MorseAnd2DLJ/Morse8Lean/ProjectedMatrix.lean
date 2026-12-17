@@ -107,14 +107,14 @@ def ProjectedMatrix.entry (d : ProjectedMatrix N) : Axis N → Axis N → ℤ
   | some (true,e), some (false,f) | some (false,f), some (true,e) =>
       forceEntry d.projection e f + if e = f then (d.marginal e).gq else 0
 
-def TensorPack.block (t : TensorPack N) : Axis N → Axis N → ℤ
+noncomputable def TensorPack.block (t : TensorPack N) : Axis N → Axis N → ℤ
   | some (false,e), some (false,f) => t.entry e f
   | _,_ => 0
 
-def ProjectedMatrix.reduced (d : ProjectedMatrix N) (i j : Axis N) :=
+noncomputable def ProjectedMatrix.reduced (d : ProjectedMatrix N) (i j : Axis N) :=
   d.entry i j - d.tensor.block i j
 
-def ProjectedMatrix.ok (d : ProjectedMatrix N) :=
+noncomputable def ProjectedMatrix.ok (d : ProjectedMatrix N) :=
   decide ((axes N).card ≤ 57 ∧ ∀ i, ∑ k, d.projection i k = 0) &&
   d.tensor.ok && fastApprox (axes N) d.reduced d.factor (axes N).card
 

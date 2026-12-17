@@ -82,7 +82,7 @@ structure Radial where
   r : Band
   u : Band
 
-def Radial.ok (w : Radial) (q : Band) : Bool :=
+noncomputable def Radial.ok (w : Radial) (q : Band) : Bool :=
   decide (0 < w.r.lo ∧ 0 ≤ w.r.hi ∧ w.r.lo^2 ≤ q.lo ∧ q.hi ≤ w.r.hi^2 ∧
     |3*(1-w.r.lo)| ≤ 8 ∧ |3*(1-w.r.hi)| ≤ 8 ∧
     w.u.lo ≤ (expRange 18 (3*(1-w.r.hi))).1 ∧

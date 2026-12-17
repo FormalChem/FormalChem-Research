@@ -819,7 +819,7 @@ def dual_source(path):
 namespace Morse8
 set_option maxRecDepth 32768
 set_option maxHeartbeats 100000000
-def columns{mask} : List Column := [
+noncomputable def columns{mask} : List Column := [
 {body}]
 
 theorem residual{mask} : -2204290079 * (2:ℤ)^140 < dualValue columns{mask} * 100000000 :=

@@ -25,7 +25,7 @@ abbrev Cut := BinaryTree (ℕ × ℤ)
 def Cut.done : Cut := .nil
 def Cut.cut (axis : ℕ) (value : ℤ) (l h : Cut) : Cut := .node (axis,value) l h
 
-def Cut.valid (check : Region → Bool) (b : Region) : Cut → Bool
+noncomputable def Cut.valid (check : Region → Bool) (b : Region) : Cut → Bool
   | .nil => check b
   | .node v l h => Cut.valid check (b.left v.1 v.2) l && Cut.valid check (b.right v.1 v.2) h
 

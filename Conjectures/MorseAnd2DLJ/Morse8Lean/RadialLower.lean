@@ -8,7 +8,7 @@ namespace Morse8
 open MorseSeparationAndTransition GeneralSoundnessKernel GeneralRigidityUniqueness
 set_option maxHeartbeats 1200000
 
-def radialValues (r : Band) : Band :=
+noncomputable def radialValues (r : Band) : Band :=
   let l := (expRange 7 (3*(1-r.hi))).1
   let h := (expRange 7 (3*(1-r.lo))).2
   ⟨⌊l*10^9⌋/10^9,⌈h*10^9⌉/10^9⟩
@@ -18,11 +18,11 @@ def radialDomain (r : Band) : Prop :=
 
 instance (r : Band) : Decidable (radialDomain r) := by unfold radialDomain; infer_instance
 
-def lowA (r : Band) :=
+noncomputable def lowA (r : Band) :=
   let u := radialValues r
   (exactBand 6*u*(exactBand 1-u)*r⁻¹).lo
 
-def lowL (r : Band) :=
+noncomputable def lowL (r : Band) :=
   let u := radialValues r
   (exactBand 18*u*(exactBand 2*u-exactBand 1)).lo
 
@@ -58,7 +58,7 @@ def compressionOK (r : Band) (h t a b B : ℚ) : Prop :=
   a ≤ lowA r + (B-B/t)*h^2 ∧ b ≤ B*(1-t) ∧
   lowA r + B*r.lo^2 ≤ lowL r ∧ lowA r + B*r.hi^2 ≤ lowL r
 
-instance (r : Band) (h t a b B : ℚ) : Decidable (compressionOK r h t a b B) := by
+noncomputable instance (r : Band) (h t a b B : ℚ) : Decidable (compressionOK r h t a b B) := by
   unfold compressionOK; infer_instance
 
 theorem compression_lower {r : Band} {h t a b B : ℚ} (ok : compressionOK r h t a b B)
@@ -97,7 +97,7 @@ theorem compression_lower {r : Band} {h t a b B : ℚ} (ok : compressionOK r h t
 def extensionOK (r : Band) (q a b : ℚ) : Prop :=
   radialDomain r ∧ 0 ≤ b ∧ a ≤ lowA r ∧ a+b*q ≤ lowL r
 
-instance (r : Band) (q a b : ℚ) : Decidable (extensionOK r q a b) := by
+noncomputable instance (r : Band) (q a b : ℚ) : Decidable (extensionOK r q a b) := by
   unfold extensionOK; infer_instance
 
 theorem extension_lower {r : Band} {q a b : ℚ} (ok : extensionOK r q a b)

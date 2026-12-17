@@ -104,7 +104,7 @@ theorem into_chart {chart : SmallChart 7} (ok : d.chartOK7 chart = true)
   exact ⟨le_trans (by exact_mod_cast hl) hi.1,hi.2.trans (by exact_mod_cast hu)⟩
 
 /-- Infeasible paths are pruned by their first cut disjoint from the tube. -/
-def routes : SevenTree → Bool
+noncomputable def routes : SevenTree → Bool
   | .nil => false
   | .node (.inr (_,k)) _ _ => decide (k = 2)
   | .node (.inl (e,c)) l r =>

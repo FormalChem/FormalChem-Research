@@ -33,7 +33,7 @@ theorem split_covers (b : Box) (e : Pair) (v : ℚ) (X : Shape) (h : inside b X)
       simpa [narrow] using And.intro (And.intro r (h e hp).1) (h e hp).2
     · simpa [narrow,he] using h p hp
 
-def boxFloor (b : Box) : ℚ :=
+noncomputable def boxFloor (b : Box) : ℚ :=
   ∑ p ∈ unorderedPairs 8, (pairRange 10 (b p).1 (b p).2).1
 
 def inRange (b : Box) : Bool :=
@@ -49,7 +49,7 @@ theorem boxFloor_sound (b : Box) (h : inRange b = true) (X : Shape) (hX : inside
 
 abbrev RadiusTree := BinaryTree (Pair × ℚ)
 
-def TreeOK : RadiusTree → Box → Bool
+noncomputable def TreeOK : RadiusTree → Box → Bool
   | .nil, b => inRange b && decide (target < boxFloor b)
   | .node (e,c) l r, b => TreeOK l (narrow b e c true) && TreeOK r (narrow b e c false)
 
@@ -86,7 +86,7 @@ def Pivot.valid (a : Pivot) : Bool :=
   decide (a.word % 32 < 28 ∧ 0 < a.word / 32 ∧ a.lo < cut a.word ∧ cut a.word < a.hi ∧
     a.floor ≤ target)
 
-def Projected.check : Projected → Bool
+noncomputable def Projected.check : Projected → Bool
   | .nil => true
   | .node (.inr (n,d)) l r =>
     decide (l = .nil ∧ r = .nil ∧ 0 < d ∧ target < (n:ℚ)/d)
@@ -101,7 +101,7 @@ structure Cells where
 def transports (C : Cells) (i j : ℕ) (P : Shape → Prop) : Prop :=
   ∀ X, C.domain i X → P X → ∃ Y, C.domain j Y ∧ E Y = E X
 
-def Projected.support (C : Cells) : Projected → ℕ → Prop
+noncomputable def Projected.support (C : Cells) : Projected → ℕ → Prop
   | .nil, i => ∀ X, C.domain i X → False
   | .node (.inr (n,d)) _ _, i => ∀ X, C.domain i X → (((n:ℚ)/d : ℚ):ℝ) ≤ E X
   | .node (.inl w) l r, i =>

@@ -31,7 +31,7 @@ private theorem reduced_swap (d : ProjectedMatrix N) (hs : ∀ i j, d.tensor.wor
     · subst f; rfl
     · simp [ProjectedMatrix.reduced,ProjectedMatrix.entry,TensorPack.block,h,Ne.symm h]
 
-def ProjectedMatrix.triangle (d : ProjectedMatrix N) :=
+noncomputable def ProjectedMatrix.triangle (d : ProjectedMatrix N) :=
   decide ((axes N).card ≤ 57 ∧ ∀ i, ∑ k, d.projection i k = 0) &&
   d.tensor.ok && decide ((∀ i j, d.tensor.word i j = d.tensor.word j i) ∧
     ∀ i ∈ axes N, ∀ j ∈ axes N, d.factor i ≤ d.factor j →

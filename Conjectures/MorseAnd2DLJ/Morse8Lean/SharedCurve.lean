@@ -49,11 +49,11 @@ inductive RadiusCuts where
   | leaf : QuadSegment → RadiusCuts
   | branch : ℤ → RadiusCuts → RadiusCuts → RadiusCuts
 
-def RadiusCuts.erase : RadiusCuts → Cut
+noncomputable def RadiusCuts.erase : RadiusCuts → Cut
   | .leaf _ => .done
   | .branch c l r => .cut 0 c l.erase r.erase
 
-def RadiusCuts.check (p : QuadCurve) (low a b : ℤ) : RadiusCuts → Bool
+noncomputable def RadiusCuts.check (p : QuadCurve) (low a b : ℤ) : RadiusCuts → Bool
   | .leaf d => decide (d.box.lo = a ∧ d.box.hi = b ∧ low ≤ (d.sample.eval p).lo)
   | .branch c l r => l.check p low a c && r.check p low c b
 
@@ -77,7 +77,7 @@ theorem RadiusCuts.sound (p : QuadCurve) (low : ℤ) (t : RadiusCuts) (b : Regio
 
 variable {N : ℕ}
 
-def QuadProof.sampled (d : QuadProof N) (box : EdgePair N → Fixed) (ts : EdgePair N → RadiusCuts) :=
+noncomputable def QuadProof.sampled (d : QuadProof N) (box : EdgePair N → Fixed) (ts : EdgePair N → RadiusCuts) :=
   decide (∀ e ∈ unorderedPairs N, (box e).lo ≥ 0 ∧ (box e).hi ≤ 2700000000000 ∧
     (ts e).check (d.curve e) (d.lower e) (box e).lo (box e).hi = true)
 

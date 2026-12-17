@@ -9,7 +9,7 @@ set_option maxHeartbeats 1500000
 
 def gramDigit (w k : ℕ) : ℤ := ((w >>> (56*k)) % 2^56 : ℕ) - (2^55:ℤ)
 
-def packedDot (a b : ℕ) : ℕ → ℤ
+noncomputable def packedDot (a b : ℕ) : ℕ → ℤ
   | 0 => 0
   | k+1 => packedDot a b k + gramDigit a k * gramDigit b k
 
@@ -21,7 +21,7 @@ theorem unpack_dot (a b n : ℕ) : (packedDot a b n:ℝ) =
 
 variable {ι : Type}
 
-def gramApprox (T : Finset ι) (A : ι → ι → ℤ) (w : ι → ℕ) (n : ℕ) :=
+noncomputable def gramApprox (T : Finset ι) (A : ι → ι → ℤ) (w : ι → ℕ) (n : ℕ) :=
   decide (∀ i ∈ T, ∀ j ∈ T, |A i j*unitZ - packedDot (w i) (w j) n| ≤ 500000000000000)
 
 theorem packed_nonneg (T : Finset ι) (w : ι → ℕ) (n : ℕ) (x : ι → ℝ) :

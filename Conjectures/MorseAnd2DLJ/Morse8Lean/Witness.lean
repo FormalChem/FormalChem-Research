@@ -43,7 +43,7 @@ theorem distance_enclosure (p : Grid) (i j : Fin 8) :
 
 def pointBox (p : Grid) (e : Pair) := radius (numerator p e.1 e.2)
 
-def witnessCheck (p : Grid) : Bool :=
+noncomputable def witnessCheck (p : Grid) : Bool :=
   (decide (∀ e ∈ unorderedPairs 8, |3*(1-(pointBox p e).1)| ≤ 8 ∧
     |3*(1-(pointBox p e).2)| ≤ 8)) &&
   decide ((∑ e ∈ unorderedPairs 8,

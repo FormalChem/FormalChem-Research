@@ -19,7 +19,7 @@ theorem short_strong {r : ℝ} (h : morsePair 3 r < -(3/10)) : r < (strongMax:�
   exact (not_lt_of_ge (hb.trans ((morsePair_strictMonoOn (by norm_num : (0:ℝ)<3)).monotoneOn
     hm (hm.trans hn) hn))) h
 
-def curveCheck (a : ℚ) : List ℕ → Bool
+noncomputable def curveCheck (a : ℚ) : List ℕ → Bool
   | [] => decide (strongMax ≤ a)
   | n::ns =>
     let b : ℚ := n/10000

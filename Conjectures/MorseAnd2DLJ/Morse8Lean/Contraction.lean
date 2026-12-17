@@ -11,7 +11,7 @@ set_option maxHeartbeats 1500000
 
 abbrev Profile := Orbit → Radial
 
-def profileOK (b : Window) (p : Profile) : Bool :=
+noncomputable def profileOK (b : Window) (p : Profile) : Bool :=
   decide (∀ k, (p k).ok (orbitBox b k) = true)
 
 private theorem gamma_bound {b : Window} {p : Profile} {x : Params}

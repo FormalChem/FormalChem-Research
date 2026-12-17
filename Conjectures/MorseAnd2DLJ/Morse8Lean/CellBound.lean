@@ -18,7 +18,7 @@ def Face.holds (f : Face N) (X : Config 3 N) :=
   if f.lower then (f.value:ℝ) ≤ sqDist X f.edge.1 f.edge.2
   else sqDist X f.edge.1 f.edge.2 ≤ (f.value:ℝ)
 
-def faces (X : Config 3 N) : List (Face N) → Prop
+noncomputable def faces (X : Config 3 N) : List (Face N) → Prop
   | [] => True
   | f::fs => f.holds X ∧ faces X fs
 

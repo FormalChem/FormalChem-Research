@@ -22,7 +22,7 @@ def QuadProof.bound (d : QuadProof N) : ℚ :=
 def QuadProof.valid (d : QuadProof N) (b : ℚ) : Bool :=
   balanced d.vectors && decide (b < d.bound)
 
-def QuadProof.covers (d : QuadProof N) (box : EdgePair N → Fixed) (trees : EdgePair N → Cut) :=
+noncomputable def QuadProof.covers (d : QuadProof N) (box : EdgePair N → Fixed) (trees : EdgePair N → Cut) :=
   decide (∀ e ∈ unorderedPairs N,
     (box e).lo ≥ 0 ∧ (box e).hi ≤ 2700000000000 ∧
     (trees e).valid (fun r => (d.curve e).check (d.lower e) r.r) ⟨box e,fixed 0,fixed 0⟩ = true)

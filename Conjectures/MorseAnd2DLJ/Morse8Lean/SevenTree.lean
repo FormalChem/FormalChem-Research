@@ -107,7 +107,7 @@ def SevenTree.leaf (i : ℕ) (k : SevenEnd) : SevenTree :=
 def SevenTree.branch (e : Edge7) (c : ℚ) (l r : SevenTree) : SevenTree :=
   .node (.inl (e,c)) l r
 
-def SevenTree.complete : SevenTree → Bool
+noncomputable def SevenTree.complete : SevenTree → Bool
   | .nil => false
   | .node (.inr _) l r => decide (l = .nil ∧ r = .nil)
   | .node (.inl _) l r => SevenTree.complete l && SevenTree.complete r

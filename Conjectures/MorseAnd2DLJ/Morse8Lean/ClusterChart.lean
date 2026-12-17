@@ -24,9 +24,9 @@ def chartPairOK (q r : Band) : Prop :=
 
 instance (q r : Band) : Decidable (chartPairOK q r) := by unfold chartPairOK; infer_instance
 
-def chartFloor (r : Band) : ℤ := (dyadic 64 (pairRange 12 r.lo r.hi)).1
+noncomputable def chartFloor (r : Band) : ℤ := (dyadic 64 (pairRange 12 r.lo r.hi)).1
 
-def chartTest (b : SmallChart n) (ranges : Fin n → Fin n → Band) (l : ℚ) :=
+noncomputable def chartTest (b : SmallChart n) (ranges : Fin n → Fin n → Band) (l : ℚ) :=
   decide ((∀ e ∈ unorderedPairs n, chartPairOK (edgeBand b e.1 e.2) (ranges e.1 e.2)) ∧
     l ≤ ((∑ e ∈ unorderedPairs n, chartFloor (ranges e.1 e.2) : ℤ):ℚ) / 2^64)
 

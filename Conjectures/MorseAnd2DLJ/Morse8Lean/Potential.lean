@@ -7,7 +7,7 @@ open GeneralSoundnessKernel MorseSeparationAndTransition
 
 def target : ℚ := -2204290079 / 100000000
 
-def series (y : ℚ) : ℕ → ℚ
+noncomputable def series (y : ℚ) : ℕ → ℚ
   | 0 => 0
   | n+1 => series y n + y^n / (n.factorial : ℚ)
 
@@ -17,7 +17,7 @@ private theorem cast_series (y : ℚ) (n : ℕ) :
   | zero => simp [series]
   | succ n ih => simp [series, Finset.sum_range_succ, ih]
 
-def positiveExp (n : ℕ) (y : ℚ) : ℚ × ℚ :=
+noncomputable def positiveExp (n : ℕ) (y : ℚ) : ℚ × ℚ :=
   let s := series y (n+1)
   (s^16, (s + 2 * y^(n+1) / (n+1).factorial)^16)
 
@@ -36,7 +36,7 @@ private theorem positiveExp_sound (n : ℕ) (y : ℚ) (h : 0 ≤ y) (h' : y ≤ 
   exact ⟨pow_pos hp _, pow_le_pow_left₀ hp.le (sub_nonneg.mp hl) _,
     pow_le_pow_left₀ (Real.exp_pos _).le (by linarith only [hu]) _⟩
 
-def expRange (n : ℕ) (x : ℚ) : ℚ × ℚ :=
+noncomputable def expRange (n : ℕ) (x : ℚ) : ℚ × ℚ :=
   if x < 0 then
     let b := positiveExp n (-x/16)
     (b.2⁻¹, b.1⁻¹)
@@ -57,7 +57,7 @@ theorem expRange_sound (n : ℕ) (x : ℚ) (hx : |x| ≤ 8) :
     rw [show 16 * ((x/16 : ℚ) : ℝ) = x by push_cast; ring] at hl hu
     exact ⟨hl,hu⟩
 
-def pairRange (n : ℕ) (a b : ℚ) : ℚ × ℚ :=
+noncomputable def pairRange (n : ℕ) (a b : ℚ) : ℚ × ℚ :=
   let l := (expRange n (3*(1-b))).1
   let h := (expRange n (3*(1-a))).2
   ((max 0 (max (l-1) (1-h)))^2 - 1, (max (h-1) (1-l))^2 - 1)

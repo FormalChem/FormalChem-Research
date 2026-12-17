@@ -9,12 +9,12 @@ set_option maxRecDepth 16384
 
 variable {N : ℕ}
 
-def TensorPack.fastEntry (t : TensorPack N) (e f : EdgePair N) : ℤ :=
+noncomputable def TensorPack.fastEntry (t : TensorPack N) (e f : EdgePair N) : ℤ :=
   6*(Convolution.fastDot (t.word e.1 f.1) (t.word e.2 f.2) t.count +
      Convolution.fastDot (t.word e.2 f.1) (t.word e.1 f.2) t.count) -
   4*Convolution.fastDot (t.word e.1 e.2) (t.word f.1 f.2) t.count
 
-def TensorPack.fastBlock (t : TensorPack N) : Axis N → Axis N → ℤ
+noncomputable def TensorPack.fastBlock (t : TensorPack N) : Axis N → Axis N → ℤ
   | some (false,e), some (false,f) => t.fastEntry e f
   | _,_ => 0
 
@@ -23,7 +23,7 @@ theorem TensorPack.fastBlock_eq (t : TensorPack N) (hc : t.count ≤ 57) (i j : 
   rcases i with _|⟨(_|_),e⟩ <;> rcases j with _|⟨(_|_),f⟩ <;> try rfl
   simp only [fastBlock,fastEntry,block,entry,Convolution.fast_eq _ _ _ hc]
 
-def ProjectedMatrix.compact (d : ProjectedMatrix N) (xs : List (Axis N)) :=
+noncomputable def ProjectedMatrix.compact (d : ProjectedMatrix N) (xs : List (Axis N)) :=
   decide ((axes N).card ≤ 57 ∧ ∀ i, ∑ k, d.projection i k = 0) &&
   d.tensor.ok && decide (d.tensor.count ≤ 57 ∧ ∀ i j, d.tensor.word i j = d.tensor.word j i) &&
   xs.all fun i => xs.all fun j =>

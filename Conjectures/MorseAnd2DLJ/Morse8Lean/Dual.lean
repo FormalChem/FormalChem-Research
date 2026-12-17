@@ -7,7 +7,7 @@ The claim is conditional on feasibility for the supplied rational rows. -/
 
 namespace Morse8
 
-def unpack : ℕ → ℕ → List ℕ
+noncomputable def unpack : ℕ → ℕ → List ℕ
   | 0, _ => []
   | n+1, data => (data % 2^321) :: unpack n (data >>> 321)
 

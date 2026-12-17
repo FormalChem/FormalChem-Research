@@ -6,7 +6,7 @@ transported back through the census permutation. -/
 namespace Morse8
 open GeneralSoundnessKernel MorseSeparationAndTransition
 
-def maskCheck (p : Grid) (mask : ℕ) : Bool :=
+noncomputable def maskCheck (p : Grid) (mask : ℕ) : Bool :=
   decide (∀ e ∈ unorderedPairs 8,
     let a := (pointBox p e).1
     let b := (pointBox p e).2

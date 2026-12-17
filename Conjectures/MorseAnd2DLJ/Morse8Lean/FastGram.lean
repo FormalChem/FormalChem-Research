@@ -12,19 +12,19 @@ def size : ℕ := 2^56
 
 def digit (a k : ℕ) := (a >>> (56*k)) % size
 
-def up (a : ℕ) : ℕ → ℕ
+noncomputable def up (a : ℕ) : ℕ → ℕ
   | 0 => 0
   | k+1 => up a k + digit a k * radix^k
 
-def down (a : ℕ) : ℕ → ℕ
+noncomputable def down (a : ℕ) : ℕ → ℕ
   | 0 => 0
   | k+1 => down a k * radix + digit a k
 
-def mass (a : ℕ) : ℕ → ℕ
+noncomputable def mass (a : ℕ) : ℕ → ℕ
   | 0 => 0
   | k+1 => mass a k + digit a k
 
-def scalar (a b : ℕ) : ℕ → ℕ
+noncomputable def scalar (a b : ℕ) : ℕ → ℕ
   | 0 => 0
   | k+1 => scalar a b k + digit a k * digit b k
 
@@ -92,7 +92,7 @@ private theorem coefficient (a b n : ℕ) (hn : n ≤ 57) :
     r + radix^n*(scalar a b n + radix*v) by ring, Nat.add_mul_div_left _ _ hp,
     Nat.div_eq_of_lt lt,zero_add,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt hs']
 
-def fastDot (a b n : ℕ) : ℤ :=
+noncomputable def fastDot (a b n : ℕ) : ℤ :=
   (up a n * down b n * radix / radix^n % radix : ℕ) +
     (n:ℤ)*2^110 - ((mass a n:ℤ) + mass b n)*2^55
 
@@ -111,7 +111,7 @@ end Convolution
 
 variable {ι : Type}
 
-def fastApprox (T : Finset ι) (A : ι → ι → ℤ) (w : ι → ℕ) (n : ℕ) :=
+noncomputable def fastApprox (T : Finset ι) (A : ι → ι → ℤ) (w : ι → ℕ) (n : ℕ) :=
   decide (∀ i ∈ T, ∀ j ∈ T, |A i j*unitZ - Convolution.fastDot (w i) (w j) n| ≤ 500000000000000)
 
 theorem fast_gram {T : Finset ι} {A : ι → ι → ℤ} {w : ι → ℕ} {n : ℕ}

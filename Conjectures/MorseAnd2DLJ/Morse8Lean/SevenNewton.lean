@@ -32,7 +32,7 @@ variable (d : NewtonData)
 def sqBox (e : Edge7) : Band :=
   ⟨radiusQ (d.window e).lo ^ 2, radiusQ (d.window e).hi ^ 2⟩
 
-def valid := decide (0 < d.scale ∧ 0 < d.tol ∧ ∀ e ∈ unorderedPairs 7,
+noncomputable def valid := decide (0 < d.scale ∧ 0 < d.tol ∧ ∀ e ∈ unorderedPairs 7,
   0 ≤ (d.window e).lo ∧ (d.sqBox e).lo ≤ d.point e ∧ d.point e ≤ (d.sqBox e).hi ∧
   (d.broad e).ok (d.sqBox e) = true ∧ (d.narrow e).ok (exactBand (d.point e)) = true)
 

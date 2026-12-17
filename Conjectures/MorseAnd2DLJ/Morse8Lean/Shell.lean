@@ -106,7 +106,7 @@ structure Scalar where
 
 def Scalar.mult (c : Scalar) : ℚ := c.weight / 4096
 
-def Scalar.check (w : ℕ) (c : Scalar) : Bool :=
+noncomputable def Scalar.check (w : ℕ) (c : Scalar) : Bool :=
   let t := c.mult
   decide (w+c.count ≤ 28 ∧ |c.pivot| ≤ 8 ∧ (expRange 10 c.pivot).2 ≤ c.cap ∧
     0 < 1-t*(2-c.pivot)/3 ∧ t*weakRadius ≤ 1 ∧ t*(3/2) ≤ 1 ∧

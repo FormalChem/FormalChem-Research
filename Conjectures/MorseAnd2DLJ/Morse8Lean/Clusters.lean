@@ -51,7 +51,7 @@ theorem floor_four : GlobalFloor 4 (-6) := by
   intro X
   simpa using (morse4_global_min_and_unique (by norm_num : (0:ℝ) < 3) X).1
 
-def StarCheck (n : ℕ) (a b r : ℚ) := decide (0 < r ∧ r ≤ 1 ∧ |3*(1-r)| ≤ 8 ∧
+noncomputable def StarCheck (n : ℕ) (a b r : ℚ) := decide (0 < r ∧ r ≤ 1 ∧ |3*(1-r)| ≤ 8 ∧
     (n:ℚ)-1+b-a-1 < (pairRange 10 r r).1)
 
 theorem cluster_star {n m : ℕ} {a b r : ℚ} (prior : GlobalFloor m a)

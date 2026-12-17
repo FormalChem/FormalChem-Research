@@ -31,7 +31,7 @@ theorem oct_window {m : ℕ} {X : Shape} (h : Physical m X)
     norm_num [EdgeWindow.contains,broadLimit,fp,unitZ,strongMax] at hl ⊢
     linarith only [hl]
 
-def octCheck (g : Envelope 8) :=
+noncomputable def octCheck (g : Envelope 8) :=
   g.check (octWindow g.mask) target
 
 def fineRoots : List (Envelope 8) := [

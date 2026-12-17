@@ -110,7 +110,7 @@ def TensorPack.ok (t : TensorPack N) := decide
     (∀ j, gramDigit (t.word i j) k = gramDigit (t.word j i) k) ∧
     ∑ j, gramDigit (t.word i j) k = 0)
 
-def TensorPack.entry (t : TensorPack N) (e f : EdgePair N) : ℤ :=
+noncomputable def TensorPack.entry (t : TensorPack N) (e f : EdgePair N) : ℤ :=
   6*(packedDot (t.word e.1 f.1) (t.word e.2 f.2) t.count +
      packedDot (t.word e.2 f.1) (t.word e.1 f.2) t.count) -
   4*packedDot (t.word e.1 e.2) (t.word f.1 f.2) t.count

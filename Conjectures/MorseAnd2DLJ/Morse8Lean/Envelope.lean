@@ -19,10 +19,10 @@ def EdgeWindow.contains (w : EdgeWindow) (r : ℝ) :=
   if w.upper = 0 then (w.base:ℝ)/100000 ≤ tilted (3/10) r ∧ (w.square:ℝ)/100000 ≤ r^2
   else r ≤ fp w.upper
 
-def EdgeWindow.ok (w : EdgeWindow) (c : ℤ) : Bool :=
+noncomputable def EdgeWindow.ok (w : EdgeWindow) (c : ℤ) : Bool :=
   if w.upper = 0 then decide (0 ≤ c) else lineValid (10000*c) w.upper
 
-def EdgeWindow.score (w : EdgeWindow) (c : ℤ) : ℤ :=
+noncomputable def EdgeWindow.score (w : EdgeWindow) (c : ℤ) : ℤ :=
   if w.upper = 0 then w.base*gramDen + w.square*c else lineValue (10000*c) w.upper
 
 theorem EdgeWindow.lower (w : EdgeWindow) {c : ℤ} (ok : w.ok c = true)
@@ -48,10 +48,10 @@ structure Envelope (N : ℕ) where
   mask : ℕ
   vectors : Family N
 
-def Envelope.value (g : Envelope N) (window : EdgePair N → EdgeWindow) :=
+noncomputable def Envelope.value (g : Envelope N) (window : EdgePair N → EdgeWindow) :=
   ∑ e ∈ unorderedPairs N, (window e).score (crossTerm g.vectors e)
 
-def Envelope.check (g : Envelope N) (window : EdgePair N → EdgeWindow) (b : ℚ) : Bool :=
+noncomputable def Envelope.check (g : Envelope N) (window : EdgePair N → EdgeWindow) (b : ℚ) : Bool :=
   balanced g.vectors &&
     decide (∀ e ∈ unorderedPairs N, (window e).ok (crossTerm g.vectors e) = true) &&
     decide (100000*(gramDen:ℚ)*b < g.value window)

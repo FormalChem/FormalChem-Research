@@ -62,21 +62,21 @@ theorem fine_curve (cover : fineBox.covered fineCheck) {s : ℝ} (hl : 0 ≤ s)
   · linarith only [hv,h₅,mul_le_mul_of_nonpos_left hq.2 hp,
       min_le_right ((k.1:ℝ)*(b.r*b.r).lo) ((k.1:ℝ)*(b.r*b.r).hi)]
 
-def bracket (c : ℤ) (a : Knot) : List Knot → Knot × Knot
+noncomputable def bracket (c : ℤ) (a : Knot) : List Knot → Knot × Knot
   | [] => (a,a)
   | b::bs => if c ≤ b.1*gramDen then (a,b) else bracket c b bs
 
-def lineEnds (c u : ℤ) : Knot × Knot :=
+noncomputable def lineEnds (c u : ℤ) : Knot × Knot :=
   match leftKnots u ++ sharedKnots with
   | [] => ((0,0),(0,0))
   | a::as => bracket c a as
 
-def lineValid (c u : ℤ) : Bool :=
+noncomputable def lineValid (c u : ℤ) : Bool :=
   let (a,b) := lineEnds c u
   let ks := leftKnots u ++ sharedKnots
   decide (u ∈ limitsList ∧ a ∈ ks ∧ b ∈ ks ∧ a.1 < b.1 ∧ a.1*gramDen ≤ c ∧ c ≤ b.1*gramDen)
 
-def lineValue (c u : ℤ) : ℤ := fit c (lineEnds c u).1 (lineEnds c u).2
+noncomputable def lineValue (c u : ℤ) : ℤ := fit c (lineEnds c u).1 (lineEnds c u).2
 
 theorem line_bound {c u : ℤ} (ok : lineValid c u = true)
     {r : ℝ} (hc : fineBox.covered fineCheck) (hl : 0 ≤ r) (hu : r ≤ fp u) :

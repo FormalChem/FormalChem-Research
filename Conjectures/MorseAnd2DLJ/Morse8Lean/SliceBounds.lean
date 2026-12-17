@@ -8,7 +8,7 @@ set_option maxRecDepth 8192
 
 def stepWidth (s : ℚ) : ℚ := 829/20000*s
 
-def boundCheck (c : Band) (s a b : ℚ) : Bool :=
+noncomputable def boundCheck (c : Band) (s a b : ℚ) : Bool :=
   let h := stepWidth s
   let left : Band := ⟨c.lo-h,c.hi⟩
   let right : Band := ⟨c.lo,c.hi+h⟩
@@ -18,7 +18,7 @@ def boundCheck (c : Band) (s a b : ℚ) : Bool :=
       extensionOK right (c.hi^2) a b)
   else decide (compressionOK full h (-9/100*s) a b ((lowL full-lowA full)/full.lo^2))
 
-def sliceCheck (k : Fin 32) (e : Orbit) :=
+noncomputable def sliceCheck (k : Fin 32) (e : Orbit) :=
   let s : ℚ := (k.val+1)/32
   let v := (lines e).atStep s
   boundCheck (rootProfile e).r s v.1 v.2
