@@ -33,7 +33,7 @@ Published general-density bounds lie above the additive-envelope barrier $\frac{
 Built on the 25-module analytic prerequisite chain (`SchurPSD/lean/` + `Stage7BridgeRepair/`) plus 5,212 `Stage7CClosure` modules (**5,237 Lean 4.36.0 modules**, **227,270 lines**, **122,460 audited declarations**, zero `sorry`/`admit`/custom `axiom`/`native_decide`/`ofReduceBool`/`trustCompiler`, axioms strictly `{propext, Classical.choice, Quot.sound}`):
 
 - **Exact rational constant (`Stage7CClosure/Objective.lean`):**
-  $$C = \frac{1088987767448256003590016516291247329005352527828459227}{996920996838686904677855295210258432000000000000000000} \approx 1.0923511199996\ldots$$
+  $$C = \frac{1088987767448256003590016516291247329005352527828459227}{996920996838686904677855295210258432000000000000000000} \approx 1.0923511199999999\ldots$$
   - `Stage7C.C_lt`: $C < 109235112 / 100000000 = 1.09235112$.
   - `Stage7C.targets.1`: $C / 2^{1/3} < 866999658503320374 / 10^{18} < 0.86699966 < 0.867$.
   - `Stage7C.targets.2`: $F_x = C / (\frac{3}{4}(6/\pi)^{1/3}) < 1173907477600585971 / 10^{18} < 1.17390748 < 1.174$.

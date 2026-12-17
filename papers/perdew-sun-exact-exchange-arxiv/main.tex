@@ -236,7 +236,7 @@ inequality---appear:
   \[
     C_{0.867} \;:=\; 0.867 \cdot 2^{1/3} \;=\; 1.0923515502589\ldots,
     \qquad
-    \Fx(C_{0.867}) \;=\; 1.1739079381\ldots
+    \Fx(C_{0.867}) \;=\; 1.1739079400\ldots
   \]
   Observe that $C_{0.867} < C_{\mathrm{PS}}$ by roughly $8.57\times 10^{-5}$,
   so crossing $C/2^{1/3} < 0.867$ is strictly stronger than crossing
@@ -301,8 +301,8 @@ finite-rank restriction altogether:
 \begin{enumerate}
 \item \textbf{Unconditional kernel-verified crossing of both Perdew--Sun
   global thresholds (Theorems~\ref{thm:main-finite}--\ref{thm:targets}).}
-  With the explicit $54$-digit rational constant $C := \code{Stage7C.C}$ defined
-  in \eqref{eq:exact-C}, we prove unconditionally in \LeanV{} that
+  With the explicit exact rational constant $C := \code{Stage7C.C}$ defined
+  in \eqref{eq:exact-C} ($55$-digit numerator, $54$-digit denominator), we prove unconditionally in \LeanV{} that
   \[
     C < 1.09235112,\qquad
     \frac{C}{2^{1/3}} < 0.86699966 < 0.867,\qquad
@@ -508,15 +508,17 @@ self-adjointness (\code{ContinuousLinearMap.nonneg\_iff\_isPositive}), while
 $T \le 1$ encodes $0 \le 1 - T$.
 \end{definition}
 
-\subsection{The exact 54-digit rational constant and threshold conversions}
+\subsection{The exact rational constant and threshold conversions}
 
 The single-spin constant certified by \code{Stage7CClosure/Objective.lean} is
-the exact $54$-digit rational number
+the exact rational number ($55$-digit numerator, $54$-digit denominator)
 \begin{equation}
-  C \;:=\;
-  \frac{1088987767448256003590016516291247329005352527828459227}
-       {996920996838686904677855295210258432000000000000000000}
-  \;=\; 1.0923511199996\ldots
+  \begin{aligned}
+    C &\;:=\;
+    \frac{1088987767448256003590016516291247329005352527828459227}
+         {996920996838686904677855295210258432000000000000000000} \\
+      &\;=\; 1.0923511199999999\ldots
+  \end{aligned}
   \label{eq:exact-C}
 \end{equation}
 defined as \code{Stage7C.C}.  Its exact rational inequalities against the
@@ -791,7 +793,7 @@ coordinates $\int_{\R^3} a^4\,\frac{h(a\abs{x-y})}{a\abs{x-y}}\dd y
 = 4\pi\,a^4 \int_0^\infty u\,h(u)\dd u = 4\pi\,\rho(x)^{4/3}\int_0^\infty
 u\,h(u)\dd u$, combining with \eqref{eq:trunc-contact}, and passing
 $n \to \infty$ by monotone convergence yields the exact analytic bridge
-(\code{S7Assembly.s7\_global\_exchange\_bound\_of\_repaired\_bridge}):
+(\code{PerdewSunSchurPSD6.s7\_global\_exchange\_bound\_of\_repaired\_bridge}, in \code{Stage7BridgeRepair/S7Assembly.lean}):
 whenever
 \begin{equation}
   \alpha \;+\; c_0(\code{cs}) \;+\; 4\pi \int_0^\infty u\,h(u)\dd u \;\le\; C,
@@ -832,7 +834,7 @@ for kernel verification:
 Table~\ref{tab:budget} displays the exact rational budget verified in
 \code{Stage7C.budget} (\code{Objective.lean}); the three terms sum
 \emph{identically} (in exact $\Q$-arithmetic using \code{Stage7C.pi\_upper})
-to the $54$-digit rational \code{Stage7C.C} in \eqref{eq:exact-C}.
+to the exact rational \code{Stage7C.C} in \eqref{eq:exact-C}.
 
 \begin{table}[t]
 \centering
@@ -844,10 +846,10 @@ Budget component & Exact Lean rational expression & Decimal value \\
 \midrule
 Damping $\alpha$ (\code{damping}) & $51222766366769 / 2^{46}$ & $0.727919290949\ldots$ \\
 Contact cost $c_0$ (\code{contact\_cost}) & $54899929631835153597077 / 2^{77}$ & $0.363297259376\ldots$ \\
-Profile moment $\int_0^\infty u\,h(u)\dd u$ & $180016389197461693101434148195751 / (6\cdot 2^{118})$ & $9.02861370997\times 10^{-5}$ \\
+Profile moment $\int_0^\infty u\,h(u)\dd u$ & $180016389197461693101434148195751 / (6\cdot 2^{118})$ & $9.02861860510\times 10^{-5}$ \\
 Profile cost $4\pi_{\mathrm{up}}\!\int_0^\infty u\,h(u)\dd u$ & $\pi_{\mathrm{up}} = 6283185307179586477 / (2\times 10^{18})$ & $1.13456967527\times 10^{-3}$ \\
 \midrule
-\textbf{Total upper bound \code{Stage7C.C}} & \textbf{Exact 54-digit rational \eqref{eq:exact-C}} & $\mathbf{1.0923511199996\ldots}$ \\
+\textbf{Total upper bound \code{Stage7C.C}} & \textbf{Exact rational \eqref{eq:exact-C}} & $\mathbf{1.0923511199999999\ldots}$ \\
 \bottomrule
 \end{tabular}
 \caption{Exact rational cost decomposition of \code{Stage7C.certificate}
@@ -963,7 +965,7 @@ proved unconditionally in \code{Stage7C.tail\_checks} and
 \subsection{Compact interior partition: 133 bands and 18,057 leaves}
 
 The remaining compact interior $(2^{-25}, 1] \times (0, U_{\mathrm{slab}}(b)]$
-is tiled in \code{Cover00.lean}--\code{Cover14.lean} and
+is tiled in \code{Cover00.lean}--\code{Cover13.lean} and
 \code{RationalCover.lean} by \textbf{$133$ consecutive dyadic temporal bands}
 covering $(2^{-25}, 1]$ and totaling exactly \textbf{$18{,}057$ rational leaf
 boxes}.  Band-to-slab matching, strict monotonicity of endpoints, and exact
@@ -1102,9 +1104,10 @@ theorem remaining_sign_unconditional : RemainingSign7C11 := by
 Feeding \code{remaining\_sign\_unconditional} into
 \code{bridge\_of\_7c11}, \code{reduced\_slice\_of\_7c11},
 \code{extended\_exchange\_of\_7c11}, \code{exchange\_of\_7c11}, and
-\code{unpolarized\_of\_7c11} immediately yields all seven zero-hypothesis
-finite-rank and slice theorems of \code{Unconditional.lean}, proving
-Theorem~\ref{thm:main-finite}.
+\code{unpolarized\_of\_7c11} immediately yields all seven unconditional
+theorems of \code{Unconditional.lean} (five zero-hypothesis slice, bridge,
+and $\ENN$ theorems plus the two Bochner $L^{4/3}$ theorems taking only
+\code{Integrable} $\rho^{4/3}$), proving Theorem~\ref{thm:main-finite}.
 
 % ===========================================================================
 \section{Extension to Countable-Rank, Trace-Class, and Compact Self-Adjoint Operators}
@@ -1306,15 +1309,15 @@ verified directly against the repository tree.
 \toprule
 Module group & Modules & Lines & Key representatives \\
 \midrule
-Analytic prerequisites: \code{PerdewSunSchurPSD} & $8$ & $4{,}208$ & \code{SchurPSDDuality}, \code{M1AllDensityMaster}, \code{M1ContactBridge}, \code{M1MellinCertData*} \\
-Analytic prerequisites: \code{PerdewSunSchurPSD6} & $14$ & $15{,}399$ & \code{S6Laguerre}, \code{S6ComplexGram}, \code{S6YukawaUniform}, \code{S6ChebyshevLobatto}, \code{S6Assembly} \\
-Analytic prerequisites: \code{Stage7BridgeRepair} & $3$ & $952$ & \code{S7DirectTailDecay}, \code{S7SmallScaleSplit}, \code{S7Assembly} \\
+Analytic prerequisites: \code{PerdewSunSchurPSD} & $8$ & $4{,}554$ & \code{SchurPSDDuality}, \code{M1AllDensityMaster}, \code{M1ContactBridge}, \code{M1MellinCertData*} \\
+Analytic prerequisites: \code{PerdewSunSchurPSD6} & $14$ & $15{,}401$ & \code{S6Laguerre}, \code{S6ComplexGram}, \code{S6YukawaUniform}, \code{S6ChebyshevLobatto}, \code{S6Assembly} \\
+Analytic prerequisites: \code{Stage7BridgeRepair} & $3$ & $604$ & \code{S7DirectTailDecay}, \code{S7SmallScaleSplit}, \code{S7Assembly} \\
 \midrule
 \textbf{Subtotal: prerequisites} & \textbf{25} & \textbf{20,559} & (transitive import base) \\
 \midrule
-Stage~7C certificate, profile, objective, tail, small-scale, and core cover & $66$ & $13{,}057$ & \code{Certificate}, \code{Factors}, \code{Knots}, \code{Profile}, \code{Objective}, \code{Direct}, \code{Small}, \code{TailClosure}, \code{TailSlabs*}, \code{Cover*} \\
-Interior engines (bands $0\dots 70$): \code{Interior*}, \code{Refined*}, \code{Signed*}, \code{Factored*}, \code{Full*}, \code{General*}, \code{Adaptive*}, \code{Sign*}, \code{Phase*} & $3{,}946$ & $131{,}828$ & \code{SeparableBernstein}, \code{FullSignedSeparable}, \code{GeneralKernel}, \code{AdaptiveCover}, \code{SignPrefix}, \code{SignRemainder}, \code{Reduced7C11} \\
-80-bit radial \& variable-order Lobatto engine (bands $71\dots 132$) & $1{,}197$ & $60{,}967$ & \code{Sign80}, \code{Sign80Packed}, \code{Sign80Interpolation}, \code{Sign80Batches}, $979$ \code{Sign80Nodes*}, $62$ each of \code{Sign80Band/Checks/Data*} \\
+Stage~7C non-numbered core, engines, \& stage drivers (incl.\ \code{Reduced7C*}, excl.\ \code{Sign80*} and endpoints) & $234$ & $19{,}427$ & \code{Certificate}, \code{Profile}, \code{Objective}, \code{Direct}, \code{Small}, \code{TailClosure}, \code{SeparableBernstein}, \code{AdaptiveCover}, \code{Reduced7C11} \\
+Stage~7C numbered data/batch shards (all other digit-suffixed modules, excl.\ \code{Sign80*} and \code{Reduced7C*}) & $3{,}778$ & $125{,}453$ & \code{Cover00}--\code{13}, \code{TailSlabs*}, \code{Interior*}, \code{Refined*}, \code{Signed*}, \code{Factored*}, \code{Full*}, \code{General*}, \code{Adaptive*}, \code{Sign*} \\
+Stage~7C-12 \code{Sign80*} engine \& $62$-band closure (all \code{Sign80*.lean} modules) & $1{,}197$ & $60{,}972$ & \code{Sign80}, \code{Sign80Packed}, \code{Sign80Interpolation}, \code{Sign80Batches}, $979$ \code{Sign80Nodes*}, $62$ each of \code{Sign80Band/Checks/Data*} \\
 Unconditional assembly \& operator extensions & $3$ & $859$ & \code{Unconditional}, \code{TraceClass}, \code{UnconditionalTraceClass} \\
 \midrule
 \textbf{Subtotal: \code{Stage7CClosure}} & \textbf{5,212} & \textbf{206,711} & $133/133$ bands, $18{,}057/18{,}057$ leaves \\
@@ -1449,7 +1452,7 @@ unambiguous, we state explicitly what is settled here and what remains open.
 For every finite-rank Pauli 1-RDM, every countable-rank Pauli 1-RDM, every
 trace-class 1-RDM, and every compact or trace-class positive self-adjoint
 operator $0 \le T \le 1$ on $L^2(\R^3,\C)$, the global exact-exchange energy
-obeys \eqref{eq:exchange-bound} with the exact $54$-digit rational constant
+obeys \eqref{eq:exchange-bound} with the exact rational constant
 $C = \code{Stage7C.C} < 1.09235112$, establishing simultaneously both
 $C/2^{1/3} < 0.867$ and $\Fx = C/\Cdirac < 1.174$.
 
@@ -1559,7 +1562,7 @@ cited in this manuscript.  Module paths are relative to
 \toprule
 Declaration & Module & Role \\
 \midrule
-\code{Stage7C.C}, \code{pi\_upper}, \code{budget}, \code{C\_lt}, \code{targets} & \code{Stage7CClosure/\allowbreak Objective.lean} & Exact 54-digit $C$, budget, $C/2^{1/3}<0.867$, $\Fx<1.174$ \\
+\code{Stage7C.C}, \code{pi\_upper}, \code{budget}, \code{C\_lt}, \code{targets} & \code{Stage7CClosure/\allowbreak Objective.lean} & Exact rational $C$, budget, $C/2^{1/3}<0.867$, $\Fx<1.174$ \\
 \code{remaining\_sign\_unconditional}, \code{bridge\_unconditional}, \code{reduced\_slice\_unconditional} & \code{Stage7CClosure/\allowbreak Unconditional.lean} & Zero-hypothesis closure of all $133/133$ bands \& slice \\
 \code{extended\_exchange\_unconditional}, \code{extended\_unpolarized\_unconditional} & \code{Stage7CClosure/\allowbreak Unconditional.lean} & Unconditional $\ENN$ bounds for \code{FiniteRankRDM N} \\
 \code{exchange\_unconditional}, \code{unpolarized\_unconditional} & \code{Stage7CClosure/\allowbreak Unconditional.lean} & Bochner $L^{4/3}$ bounds for \code{FiniteRankRDM N} \\
