@@ -4,7 +4,7 @@ from itertools import combinations, permutations
 import json
 from pathlib import Path
 
-from cell_data import header, emit_matrices
+from cell_data import batches, header, emit_matrices
 from generate_shards import rat
 from projection_data import UNIT, code_of, initial
 
@@ -54,7 +54,23 @@ def source(group, subtrees=None):
     if retained:
         root = f'(retainedBox8 {m})'
         bproof = 'retained_box8 prior h'
-    pre = header(rows, group.get('batch_size', 3))+"""import Conjectures.MorseAnd2DLJ.Morse8Lean.OrbitRoot
+    batch_size = group.get('batch_size', 3)
+    by_suffix = {r['suffix']: r for r in rows}
+    limit = group.get('subtree_limit')
+    # An unbalanced tree can leave most of the work in one depth shard.
+    # Cut at the first subtree along each path that fits the leaf budget.
+    sizes = {}
+    def size(t, tag):
+        if isinstance(t, str):
+            return 1
+        sizes[tag] = size(t[2], tag+'L') + size(t[3], tag+'R')
+        return sizes[tag]
+
+    if limit:
+        size(group['tree'], '')
+    modules = {r['suffix']: name for name, batch in batches(rows, batch_size) for r in batch}
+    imports = []
+    pre = ('' if limit else header(rows, batch_size))+"""import Conjectures.MorseAnd2DLJ.Morse8Lean.OrbitRoot
 namespace Morse8
 set_option maxRecDepth 16384
 set_option maxHeartbeats 30000000
@@ -88,7 +104,8 @@ set_option maxHeartbeats 30000000
 
     def branch(t,tag,box):
         if isinstance(t,str):
-            row = next(r for r in rows if r['suffix']==t)
+            row = by_suffix[t]
+            imports.append(modules[t])
             dest = row.setdefault('bounds',box)
             bn,bp = terminal(row)
             if group.get('compact') and dest != box:
@@ -101,6 +118,7 @@ set_option maxHeartbeats 30000000
                 return name+'Box',name+'_reuse'
             return bn,bp
         first = len(defs)
+        begin = len(imports)
         orbit,v,l,r = t
         # A negative cut keeps the whole orbit above the new lower endpoint.
         lower = v > 0
@@ -119,9 +137,13 @@ set_option maxHeartbeats 30000000
   {name}.split (l := {ln}) (r := {rn}) (stable{n} {m}) (by decide +kernel)
     {lp} {rp}
 ''')
-        if subtrees is not None and len(tag) == group.get('split_depth', 3):
-            subtrees[f'Orbit{n}_{m}_{tag}'] = pre + '\n'.join(defs[first:]) + '\nend Morse8\n'
+        cut = (tag and sizes[tag] <= limit < sizes[tag[:-1]]) if limit else (
+            len(tag) == group.get('split_depth', 3))
+        if subtrees is not None and cut:
+            deps = ''.join(f'import {mod}\n' for mod in dict.fromkeys(imports[begin:])) if limit else ''
+            subtrees[f'Orbit{n}_{m}_{tag}'] = deps + pre + '\n'.join(defs[first:]) + '\nend Morse8\n'
             del defs[first:]
+            del imports[begin:]
         return bn,name+'_excluded'
 
     box = initial(n,m,retained)
@@ -153,6 +175,8 @@ set_option maxHeartbeats 30000000
     {rp} X h {old}
 ''')
             prev,old = bn,f'({proof} X h)'
+    if limit:
+        pre = ''.join(f'import {mod}\n' for mod in dict.fromkeys(imports)) + pre
     if subtrees:
         pre = ''.join(f'import {mod}\n' for mod in subtrees) + pre
     return pre+'\n'.join(defs)+'\nend Morse8\n'
