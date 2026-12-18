@@ -40,7 +40,7 @@
 \newcommand{\FSdeg}{\Delta_{\mathrm{FS}}}
 \newcommand{\Zccd}{Z}
 \DeclareRobustCommand{\leanm}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
-\newcommand{\leanfile}[1]{\texttt{#1}}
+\DeclareRobustCommand{\leanfile}[1]{\texttt{#1}\allowbreak}
 
 \title{\bfseries Complete Intersection Classification of the\\[2pt]
 CCD Truncated Cluster Variety\\[4pt]
@@ -52,9 +52,8 @@ Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \texttt{h
 This work was carried out with substantial AI collaboration.
 The mathematical exploration, the symbolic certification code, the Lean~4 formalization,
 and the independent cross-model verification were developed jointly under the direction of Keqin Hu
-together with large language models.
-Keqin Hu directs the research programme and bears full scholarly responsibility for every
-mathematical claim, every proof, and every error it contains.
+together with large language models; Keqin Hu directs the research programme and bears full
+scholarly responsibility for every mathematical claim, every proof, and every error it contains.
 All Lean~4 modules and verification scripts are archived publicly at
 \url{https://github.com/FormalChem/FormalChem-Research}.}\\[6pt]
 \normalsize Oasis Era\\
@@ -70,142 +69,133 @@ All Lean~4 modules and verification scripts are archived publicly at
 \noindent
 Let $Z(d,v)\subset\Aff^{N}$ be the affine variety cut out by the antisymmetrised quadratic part of
 the coupled-cluster doubles (CCD) amplitude equations for $d$ hole and $v$ virtual spin orbitals,
-so that $N=\binom{d}{2}\binom{v}{2}$ amplitudes are constrained by $M=\binom{d}{4}\binom{v}{4}$
-quadrics. We classify, for \emph{every} pair $4\le d\le v$, whether $Z(d,v)$ is a complete
-intersection, and we determine the critical case $Z(4,11)$ unconditionally. The classification
-is exact: $Z(d,v)$ is a complete intersection if and only if $(d,v)$ belongs to the six pairs
+with $N=\binom{d}{2}\binom{v}{2}$ amplitudes and $M=\binom{d}{4}\binom{v}{4}$ quadrics. We classify,
+for \emph{every} pair $4\le d\le v$, whether $Z(d,v)$ is a complete intersection, and determine the
+critical case $Z(4,11)$ unconditionally. The classification is exact: $Z(d,v)$ is a complete
+intersection if and only if $(d,v)$ belongs to
 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$, and every other pair carries an excess component of
 strictly positive dimension. For the critical pair $(4,7)$, i.e.\ four electrons in eleven spin
-orbitals, we prove
-\[
-\kd_{126}\bigl(Z(4,7)\bigr)=91=126-35,
-\]
-so that $Z(4,11)$ is a complete intersection, and we compute its formal Fulton--Segre delta sum
+orbitals, we prove $\kd_{126}(Z(4,7))=91=126-35$, so $Z(4,11)$ is a complete intersection, and we
+compute its formal Fulton--Segre delta sum
 \[
 \FSdeg\bigl(Z(4,11)\bigr)=\sum_{k=0}^{126}\Delta(\sigma_{35})(k)=93\cdot 2^{35}-1
 =3\,195\,455\,668\,223 ,
 \]
-a formal invariant of the complete-intersection Segre series that is distinct from the
-generic-Hamiltonian coupled-cluster root count $\CCdeg$.
-Independently of any orbit classification, and over an arbitrary field, we establish a support--rank
-trichotomy for $\Lambda^{3}V$ with $\dim V=7$: every nonzero trivector has support dimension $3$,
-$5$ or at least $6$, with no support $4$, and the wedge map $\psi_{\omega}\colon\Lambda^{2}V\to
-\Lambda^{5}V$ accordingly has rank $6$, $10$ or at least $12$; the resulting incidence margin is
-strict, $\sup\bigl(\text{stratum bound}+3(21-\rank\psi_\omega)\bigr)=61<62$.
-We further give the sharp closed-form bifurcation boundary for the general quartic-linked CCSD
-problem: for nonnegative nonlinearity bounds $(M_2,M_3,M_4)$, the majorant
-$\varphi(r)=\beta_0+\tfrac{M_2}{2}r^{2}+\tfrac{M_3}{6}r^{3}+\tfrac{M_4}{24}r^{4}-r$ is strictly
-convex on $r\ge0$, has a unique nonnegative critical point $r^\ast$ independent of $\beta_0$, and
+a formal invariant of the complete-intersection Segre series distinct from the generic-Hamiltonian
+coupled-cluster root count $\CCdeg$. Independently of any orbit classification, and over an
+arbitrary field, we establish a support--rank trichotomy for $\Lambda^{3}V$ with $\dim V=7$: every
+nonzero trivector has support dimension $3$, $5$ or at least $6$, with no support $4$, and the wedge
+map $\psi_{\omega}\colon\Lambda^{2}V\to\Lambda^{5}V$ accordingly has rank $6$, $10$ or at least
+$12$; the incidence margin is strict,
+$\sup\bigl(\text{stratum bound}+3(21-\rank\psi_\omega)\bigr)=61<62$.
+For the general quartic-linked CCSD problem, with nonnegative nonlinearity bounds
+$(M_2,M_3,M_4)$ and majorant
+$\varphi(r)=\beta_0+\tfrac{M_2}{2}r^{2}+\tfrac{M_3}{6}r^{3}+\tfrac{M_4}{24}r^{4}-r$, we give the
+sharp bifurcation boundary: $\varphi$ is strictly convex on $r\ge0$, has a unique nonnegative
+critical point $r^\ast$ independent of $\beta_0$, and
 \[
 \exists r\ge0,\ \varphi(r)<0 \iff \beta_0<\beta_{\mathrm{crit}}
 :=r^\ast-\tfrac{M_2}{2}(r^\ast)^{2}-\tfrac{M_3}{6}(r^\ast)^{3}-\tfrac{M_4}{24}(r^\ast)^{4},
 \]
-with the weak inequality for $\le0$. We exhibit an explicit counterexample to the natural
-conjecture that this threshold is the classical quartic discriminant of $\varphi$.
-Finally we delimit the boundary of the method at five electrons: over every field of
-characteristic zero the variety $Z(5,11)$ is reducible, non-equidimensional with irreducible
-components of dimensions $80$, $80$ and $79$, and its defining quadrics admit no regular
-ordering, so the five-electron extension of the complete-intersection premise fails outright.
+with the weak inequality for $\le0$; an explicit counterexample refutes the conjecture that this
+threshold is the classical quartic discriminant of $\varphi$. Finally, at five electrons we delimit
+the method: over every field of characteristic zero $Z(5,11)$ is reducible, non-equidimensional with
+irreducible components of dimensions $80$, $80$ and $79$, and its quadrics admit no regular
+ordering, so the five-electron extension of the complete-intersection premise fails.
 
 All results are formalised and kernel-checked in \textbf{Lean~4.36.0} with \textbf{Mathlib
-v4.36.0}, across $33$ production modules containing $620$ non-private theorem declarations,
-with zero \leanm{sorry}, zero \leanm{native\_decide}, and dependence only on the three standard
+v4.36.0}, across $33$ production modules containing $620$ non-private theorem declarations, with
+zero \leanm{sorry}, zero \leanm{native\_decide}, and dependence only on the three standard
 foundational axioms \leanm{propext}, \leanm{Classical.choice} and \leanm{Quot.sound}. Every
 statement below is anchored to the exact kernel declaration that proves it.
 \end{abstract}
 
-\tableofcontents
-
 \section{Introduction}\label{sec:intro}
+
+This paper classifies the affine variety cut out by the antisymmetrised quadratic part of the
+coupled-cluster doubles (CCD) amplitude equations, for every pair $(d,v)$ of hole and virtual spin
+orbitals with $4\le d\le v$. The headline results are: the complete-intersection dichotomy exactly
+for the six pairs $(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)$ (Theorem~\ref{thm:classification}); an
+unconditional proof for the critical case $Z(4,11)$, with Krull dimension $91$ and formal
+Fulton--Segre delta sum $93\cdot2^{35}-1$ explicitly distinguished from the generic-Hamiltonian root
+count $\CCdeg$ (Theorems~\ref{thm:critical},~\ref{thm:segre411}; Remark~\ref{rem:ccdeg-distinction});
+a sharp closed-form bifurcation boundary for the quartic-linked CCSD majorant together with an
+explicit refutation of the quartic-discriminant heuristic (Theorems~\ref{thm:bifurcation},
+\ref{thm:disc}); and the method boundary at five electrons, where $Z(5,11)$ is reducible,
+non-equidimensional with component dimensions $80,80,79$, and has no regular ordering of its
+quadrics (Theorems~\ref{thm:z511-red}--\ref{thm:fgnp}). Every statement is formalised and checked
+inside the Lean~4 kernel.
 
 \subsection{The CCD truncated cluster variety}
 
-Coupled-cluster (CC) theory writes the electronic wavefunction of a many-electron system as an
-exponential of a cluster operator acting on a single Slater determinant,
-$|\Psi\rangle=e^{T}|\Phi_0\rangle$ with $T=T_1+T_2+\cdots$ \cite{Cizek1966,PaldusCizekShavitt1972,
-PurvisBartlett1982,BartlettMusial2007,CrawfordSchaefer2000}. Truncating at doubles ($T=T_2$) yields
-the CCD model, whose amplitude equations form a \emph{quadratic} polynomial system: the doubles
-projection of the similarity-transformed Hamiltonian contains a linear part (one-body and two-body
-integrals contracted with $T_2$) and a genuinely bilinear part.
-
-If one retains only the quadratic part and studies it over an algebraically closed field of
-characteristic zero, one obtains an affine variety that encodes the singular structure of the CCD
-equations at the zero-amplitude reference. For $d$ hole (occupied) and $v$ virtual (unoccupied)
-spin orbitals there are
+Coupled-cluster (CC) theory writes the wavefunction as $|\Psi\rangle=e^{T}|\Phi_0\rangle$ with
+$T=T_1+T_2+\cdots$
+\cite{Cizek1966,PaldusCizekShavitt1972,PurvisBartlett1982,BartlettMusial2007,CrawfordSchaefer2000}.
+Truncating at doubles ($T=T_2$) gives the CCD model, a \emph{quadratic} polynomial system; keeping
+only the quadratic part over an algebraically closed field of characteristic zero yields an affine
+variety encoding the singular structure at the zero-amplitude reference. For $d$ hole and $v$
+virtual spin orbitals there are
 \begin{equation}\label{eq:N-M}
 N(d,v)=\binom{d}{2}\binom{v}{2}
 \quad\text{amplitudes and}\quad
 M(d,v)=\binom{d}{4}\binom{v}{4}
 \quad\text{quadrics},
 \end{equation}
-because a double excitation is a pair of holes together with a pair of virtuals, and a quadric in
-the CCD equations is selected by a hole quadruple together with a virtual quadruple. In the
-literature on the algebraic geometry of CC theory these objects appear under the notation
-$Z(n_e,n_o)$ with $n_e$ electrons in $n_o$ spin orbitals; the correspondence is
+a double excitation being a pair of holes with a pair of virtuals, and a quadric being selected by
+a hole quadruple with a virtual quadruple. In the algebraic-geometry literature on CC theory these
+objects appear as $Z(n_e,n_o)$ with $n_e$ electrons in $n_o$ spin orbitals, with
 \begin{equation}\label{eq:notation}
 Z(n_e,n_o)=Z\bigl(d,v\bigr)\quad\text{with}\quad d=n_e,\qquad v=n_o-n_e .
 \end{equation}
-Thus the critical variety $Z(4,11)$ of the present paper is $Z(d,v)$ at $(d,v)=(4,7)$, with
-$N=126$ amplitudes and $M=35$ quadrics; and the five-electron boundary case $Z(5,11)$ is
-$(d,v)=(5,6)$, with $N=150$ and $M=75$.
+Thus $Z(4,11)=Z(4,7)$ has $N=126$ amplitudes and $M=35$ quadrics, and $Z(5,11)=Z(5,6)$ has $N=150$
+and $M=75$.
 
-The geometric question that governs the usefulness of the variety is whether the $M$ quadrics
-meet in the \emph{expected} dimension $N-M$. When they do, $Z(d,v)$ is a \emph{complete
-intersection}: its ideal is generated by the $M$ quadrics, it is a local complete intersection
-everywhere, and its formal Fulton--Segre class and associated delta sum $\FSdeg$ are computable in
-closed form \cite{Fulton1984}. When they do not, an \emph{excess} component appears, the
-complete-intersection Segre-series formula overcounts, and the naive extrapolations of the
-low-electron cases fail.
-The dichotomy is therefore a sharp structural question about CC theory, not a technicality.
+The geometric question is whether the $M$ quadrics meet in the \emph{expected} dimension $N-M$.
+When they do, $Z(d,v)$ is a \emph{complete intersection}, its ideal is generated by the $M$
+quadrics, and its formal Fulton--Segre class and delta sum $\FSdeg$ are computable in closed form
+\cite{Fulton1984}. Otherwise an \emph{excess} component appears and the complete-intersection
+Segre-series formula overcounts.
 
 \begin{definition}[CCD truncated cluster variety]\label{def:variety}
-Let $4\le d\le v$. Write $\mathcal{H}=\binom{[d]}{2}$ and $\mathcal{P}=\binom{[v]}{2}$ for the sets
-of hole pairs and virtual pairs, and $\mathcal{H}_4=\binom{[d]}{4}$,
-$\mathcal{P}_4=\binom{[v]}{4}$ for the quadruples. The \emph{double-excitation coordinates} are
-$X=\mathcal{H}\times\mathcal{P}$, so that $\Aff^{N(d,v)}$ has coordinate functions
-$x_{hp}$ with $h\in\mathcal{H}$, $p\in\mathcal{P}$. For $H\in\mathcal{H}_4$ written increasingly as
-$h_1<h_2<h_3<h_4$, and for $a\in\{0,1,2\}$, let
-$(h_a,h'_a)$ be the $a$-th bisection
+Let $4\le d\le v$. Write $\mathcal{H}=\binom{[d]}{2}$, $\mathcal{P}=\binom{[v]}{2}$ for hole and
+virtual pairs, and $\mathcal{H}_4=\binom{[d]}{4}$, $\mathcal{P}_4=\binom{[v]}{4}$ for the
+quadruples. The \emph{double-excitation coordinates} are $X=\mathcal{H}\times\mathcal{P}$, with
+coordinate functions $x_{hp}$ on $\Aff^{N(d,v)}$. For $H\in\mathcal{H}_4$ written increasingly as
+$h_1<h_2<h_3<h_4$ and $a\in\{0,1,2\}$, let $(h_a,h'_a)$ be the $a$-th bisection
 \[
 (h_0,h'_0)=(h_1,h_2)\mid(h_3,h_4),\qquad
 (h_1,h'_1)=(h_1,h_3)\mid(h_2,h_4),\qquad
 (h_2,h'_2)=(h_1,h_4)\mid(h_2,h_3),
 \]
-and define the bisections $(p_b,p'_b)$ of $V\in\mathcal{P}_4$ identically. The
-\emph{CCD quadric} attached to $(H,V)\in\mathcal{H}_4\times\mathcal{P}_4$ is
+and define the bisections $(p_b,p'_b)$ of $V\in\mathcal{P}_4$ identically. The \emph{CCD quadric}
+attached to $(H,V)\in\mathcal{H}_4\times\mathcal{P}_4$ is
 \begin{equation}\label{eq:quadric}
 Q_{H,V}(x)=\sum_{a=0}^{2}\sum_{b=0}^{2}(-1)^{[a=1]\oplus[b=1]}
 \Bigl(x_{h_a p_b}\,x_{h'_a p'_b}+x_{h_a p'_b}\,x_{h'_a p_b}\Bigr),
 \end{equation}
-and $Z(d,v)\subseteq\Aff^{N(d,v)}$ is the common zero locus of the $M(d,v)$ quadrics
-$\{Q_{H,V}\}$.
+and $Z(d,v)\subseteq\Aff^{N(d,v)}$ is the common zero locus of the $M(d,v)$ quadrics $\{Q_{H,V}\}$.
 \end{definition}
 
-The sign $(-1)^{[a=1]\oplus[b=1]}$ in \eqref{eq:quadric} is the permutation parity of the pairing
-of the four hole with the four particle lines that the term represents, and the two summands inside
-the parentheses are the direct and exchange contractions of that pairing; summing the three
-bisections in each sector reproduces the antisymmetrised four-index structure of the quadratic CCD
-block. In the formal development the quadric is generated combinatorially rather than symbolically:
-for each bisection the two constituent amplitudes are produced by an explicit enumeration of
-$\binom{[4]}{2}$, and the sign is a boolean exclusive-or, so that \eqref{eq:quadric} is a
-\emph{definition} and not an axiom (\leanm{ccdQuad}, \leanm{quadFactors}, \leanm{quadSumOn} in
-\leanfile{CCGlobalCIAndExcess.lean}).
-
-Two elementary facts are needed before the question can be posed precisely. First, the origin
-always lies on $Z(d,v)$, since every $Q_{H,V}$ is homogeneous of degree two
-(\leanm{ccdQuad\_isHomogeneous\_two}, \leanm{ccdPoly\_eval\_zero}). Second, Krull's principal
-ideal theorem gives $\dim Z(d,v)\ge N-M$ unconditionally
+The sign $(-1)^{[a=1]\oplus[b=1]}$ is the permutation parity of the pairing of the four hole with
+the four particle lines, and the two summands are the direct and exchange contractions; summing
+over the three bisections reproduces the antisymmetrised four-index structure of the quadratic CCD
+block. In the formal development the quadric is generated combinatorially: for each bisection the
+two amplitudes are produced by explicit enumeration of $\binom{[4]}{2}$ and the sign is a boolean
+exclusive-or, so \eqref{eq:quadric} is a \emph{definition}, not an axiom (\leanm{ccdQuad},
+\leanm{quadFactors}, \leanm{quadSumOn} in \leanfile{CCGlobalCIAndExcess.lean}). The origin lies on
+$Z(d,v)$ since every $Q_{H,V}$ is homogeneous of degree two
+(\leanm{ccdQuad\_isHomogeneous\_two}, \leanm{ccdPoly\_eval\_zero}), and Krull's principal ideal
+theorem gives $\dim Z(d,v)\ge N-M$ unconditionally
 (\leanm{ccdZeroLocus\_krullDim\_ge\_expected}). Hence
 \begin{equation}\label{eq:ci-criterion}
 Z(d,v)\ \text{is a complete intersection}
 \iff
-\kd_{N(d,v)}\bigl(Z(d,v)\bigr)=N(d,v)-M(d,v),
+\kd_{N(d,v)}\bigl(Z(d,v)\bigr)=N(d,v)-M(d,v).
 \end{equation}
-and the problem is to decide this equality.
 
 \subsection{Main results}
 
-The paper establishes the following, all inside the Lean~4 kernel.
+All of the following hold inside the Lean~4 kernel.
 
 \begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=2.1em,itemsep=3pt,topsep=3pt]
 \item \emph{The critical case.} $Z(4,11)=Z(4,7)$ is a complete intersection of Krull dimension
@@ -228,12 +218,12 @@ Z(d,v)\ \text{is a complete intersection}
 \iff (d,v)\in\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}
 \]
 (\leanm{ccd\_complete\_intersection\_iff\_in\_six}). The forward implication rests on an
-arithmetic exclusion valid for every pair outside the six; the backward implication assembles the
-six separate complete-intersection proofs, including the new one at $(4,7)$.
+arithmetic exclusion for every pair outside the six; the backward implication assembles the six
+separate complete-intersection proofs, including the new one at $(4,7)$.
 
 \item \emph{A classification-free support--rank trichotomy.} Over an arbitrary field, every nonzero
 trivector in seven dimensions has support dimension $3$, $5$ or $\ge6$, never $4$, and the wedge
-map accordingly has rank $6$, $10$ or $\ge12$; the induced incidence margin is $61<62$
+map has rank $6$, $10$ or $\ge12$; the induced incidence margin is $61<62$
 (\leanm{support\_cases}, \leanm{no\_support\_four}, \leanm{z411\_all\_nonzero\_trivectors\_ci\_margin}).
 
 \item \emph{The quartic CCSD bifurcation boundary.} The sharp threshold for the general
@@ -248,8 +238,8 @@ regular ordering of its quadrics, so the complete-intersection premise fails at 
 \leanm{fgnp\_boundary\_z511\_falsifies\_ci\_premise}).
 \end{enumerate}
 
-Table~\ref{tab:main} collects the six complete-intersection pairs together with their
-dimensions and formal Fulton--Segre delta sums.
+Table~\ref{tab:main} collects the six complete-intersection pairs with their dimensions and formal
+Fulton--Segre delta sums.
 
 \begin{table}[t]
 \centering
@@ -266,60 +256,39 @@ $Z(4,12)$ & $(4,8)$ & $168$ & $70$ & $98$ & $118\,059\,162\,071\,741\,130\,342\,
 $Z(5,10)$ & $(5,5)$ & $100$ & $25$ & $75$ & $2\,583\,691\,263$ & \leanm{z510\_complete\_intersection\_krullDim} \\
 \bottomrule
 \end{tabular}
-\caption{The six and only six complete-intersection pairs. The column $\FSdeg$ lists the formal
-Fulton--Segre delta sums $\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$ attached to the
-complete-intersection Segre series (\leanm{naiveFultonCICCdeg}), which are distinct from the
-generic-Hamiltonian root counts $\CCdeg$ (Remark~\ref{rem:ccdeg-distinction}); the values at
-$(4,6)$, $(4,7)$ and $(5,5)$ are the kernel-checked integers \leanm{z410\_exact\_ccdeg},
-\leanm{z411\_exact\_ccdeg} and \leanm{z510\_exact\_ccdeg}, and that at $(4,8)$ is the
-kernel-checked Segre sum of \leanm{z412\_ccdeg\_unconditional}.}
+\caption{The six complete-intersection pairs. The column $\FSdeg$ lists
+$\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$ (\leanm{naiveFultonCICCdeg}), distinct from
+$\CCdeg$ (Remark~\ref{rem:ccdeg-distinction}); the values at $(4,6)$, $(4,7)$, $(5,5)$ are
+\leanm{z410\_exact\_ccdeg}, \leanm{z411\_exact\_ccdeg}, \leanm{z510\_exact\_ccdeg}, and that at
+$(4,8)$ is \leanm{z412\_ccdeg\_unconditional}.}
 \label{tab:main}
 \end{table}
 
 \subsection{Relation to prior work and what is new}
 
-Two prior studies situate this paper. Faulstich and Oster initiated the algebraic-geometric study of
-coupled-cluster truncations, treating the truncated amplitude equations as a polynomial system and
-analysing the resulting varieties with the tools of computational algebra. Faulstich, Galgano,
-Neuhaus and Portakal subsequently developed this programme for the CCD truncation
-(arXiv:2602.16580, 2026), establishing complete intersection behaviour in the low-electron cases and
-isolating the two-electron and four-electron patterns that motivated the conjecture that
-$Z(n_e,n_o)$ is a complete intersection for four electrons at every $n_o$. We make no claim of
-originality for the framing of the question, for the notation, or for the observation that the
-quadratic CCD system defines a geometrically meaningful variety.
-
-The contribution of the present paper is different in kind: it is a \emph{complete} answer for the
-CCD truncated variety at every $(d,v)$, together with a self-contained proof at the critical pair,
-and every step is kernel-checked.
-
+Faulstich and Oster initiated the algebraic-geometric study of coupled-cluster truncations;
+Faulstich, Galgano, Neuhaus and Portakal developed the programme for the CCD truncation
+(arXiv:2602.16580, 2026), establishing low-electron complete intersections and motivating the
+conjecture that $Z(n_e,n_o)$ is a complete intersection for four electrons at every $n_o$. We
+claim no originality for the framing or notation; the contribution is a \emph{complete} answer for
+every $(d,v)$, a self-contained proof at the critical pair, and kernel-checked steps:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.9em,itemsep=2pt,topsep=2pt]
 \item The classification is exhaustive in $(d,v)$ and is an equivalence, not a list of examples:
-Theorem~\ref{thm:classification} decides the property for all pairs $4\le d\le v$ simultaneously,
-the positive direction by six independent dimension computations and the negative direction by an
-arithmetic criterion that is proved equivalent to the failure of the hole-star bound.
-\item The critical pair $(4,7)$ is settled unconditionally. It is not obtained by enumerating
-normal forms of trivectors; the proof projects $Z(4,8)$ onto $Z(4,7)$ with an explicit
-seven-dimensional affine-linear fibre, and anchors the dimension of $Z(4,8)$ at $98$ through a
-zero-premise classification of the nilpotent cone of a $70$-dimensional representation. The
-trivector trichotomy of Theorem~\ref{thm:trichotomy} is proved separately, over an arbitrary field,
-and provides an independent certification of the incidence margin that does not use any
-classification.
+Theorem~\ref{thm:classification} decides the property for all pairs $4\le d\le v$ simultaneously.
+\item The critical pair $(4,7)$ is settled unconditionally without enumerating trivector normal
+forms: the proof projects $Z(4,8)$ onto $Z(4,7)$ with an explicit seven-dimensional fibre and
+anchors $\dim Z(4,8)=98$ through a zero-premise nilpotent-cone classification of a $70$-dimensional
+representation. Theorem~\ref{thm:trichotomy} certifies the margin separately over any field.
 \item The excess theory is quantitative: for a positive-excess skew toy model of codimension $b$
-and multiplicity $T$, the formal Fulton--Segre delta sum drops below the complete-intersection value
-by exactly $(m-b+1)T$ (Theorem~\ref{thm:drop}). This is what makes the negative direction of the
-classification numerical rather than merely existential.
-\item Two further results are included because they are part of the same formal development and are
-needed for an honest picture of the CC landscape: the sharp bifurcation boundary for the general
-quartic CCSD problem, with an explicit refutation of the discriminant heuristic
-(Section~\ref{sec:bifurcation}); and the five-electron boundary, where reducibility,
-non-equidimensionality and the failure of the regular-sequence premise are all proved
-(Section~\ref{sec:five}).
+and multiplicity $T$, the formal Fulton--Segre delta sum drops below the complete-intersection
+value by exactly $(m-b+1)T$ (Theorem~\ref{thm:drop}).
+\item Two further results complete the picture: the sharp bifurcation boundary for the general
+quartic CCSD problem, refuting the discriminant heuristic (Section~\ref{sec:bifurcation}); and the
+five-electron boundary, where reducibility, non-equidimensionality and failure of the
+regular-sequence premise are proved (Section~\ref{sec:five}).
 \end{enumerate}
 
-\subsection{What remains open}
-
-We state the boundary of the present results plainly, since the value of an exact result lies partly
-in what it does not claim.
+\subsection{Open problems}
 
 \begin{problem}[Codimension of the high-corank stratum and coupled-cluster degree]\label{prob:b10}
 Determine the codimension, inside $Z(5,11)$, of the full-support stratum
@@ -328,58 +297,47 @@ resulting excess-corrected Segre invariant and the generic-Hamiltonian coupled-c
 $\CCdeg(Z(5,11))$.
 \end{problem}
 
-Existence of that stratum is not in doubt: the paper establishes that $Z(5,11)$ is reducible and
-non-equidimensional with components of dimensions $80$, $80$ and $79$
-(Theorem~\ref{thm:z511-noneq}), so the naive value $75=N-M$ is already exceeded. What is missing is
-the dimension of the specific high-corank stratum, which neither the Chow-restriction method of the
-prior work nor the certificates formalised here reach. Sampling cannot settle it, and we do not
-present sampling as evidence for a dimension.
+The stratum exists: $Z(5,11)$ is reducible and non-equidimensional with components of dimensions
+$80$, $80$, $79$ (Theorem~\ref{thm:z511-noneq}), so $75=N-M$ is exceeded. What is missing is its
+dimension, which neither the Chow-restriction method of the prior work nor our certificates reach;
+sampling cannot settle it and is not presented as evidence.
 
 \begin{problem}[Singles]\label{prob:singles}
 Classify the complete intersections of the \emph{global} CCSD truncated cluster variety, i.e.\ with
 the single-excitation sector retained.
 \end{problem}
 
-The present paper concerns the CCD truncation, i.e.\ the $T_2$-only sector. Adding $T_1$ changes
-both the index sets and the degree structure of the equations: the linear part no longer vanishes at
-the reference in the same way, the quadrics acquire mixed $T_1T_2$ and $T_1^2$ components, and the
-dimension count is no longer governed by \eqref{eq:N-M}. Nothing in this paper settles that case.
+This paper concerns the $T_2$-only truncation. Adding $T_1$ changes the index sets and degree
+structure: the linear part no longer vanishes at the reference, the quadrics acquire mixed $T_1T_2$
+and $T_1^2$ components, and \eqref{eq:N-M} no longer governs the count.
 
 \section{The variety $Z(d,v)$ and its formal definition}\label{sec:setup}
 
 \subsection{Combinatorial indexing}
 
-The formal development begins from finite combinatorics, so that no appeal to an ambient coordinate
-system is needed.
+The formal development begins from finite combinatorics, so no ambient coordinate system is needed.
 
 \begin{definition}[Pairs, quadruples, excitations]\label{def:pairs}
 For $n\in\N$ let
 $\mathrm{Pair}(n)=\{p\in\mathrm{Fin}(n)\times\mathrm{Fin}(n):p_1<p_2\}$ and
 $\mathrm{Quad}(n)=\{q\subseteq\mathrm{Fin}(n):|q|=4\}$. The \emph{double excitations} are
-$\mathrm{DoubleExc}(d,v)=\mathrm{Pair}(d)\times\mathrm{Pair}(v)$ and the \emph{quadruple
-excitations} are $\mathrm{QuadExc}(d,v)=\mathrm{Quad}(d)\times\mathrm{Quad}(v)$.
+$\mathrm{DoubleExc}(d,v)=\mathrm{Pair}(d)\times\mathrm{Pair}(v)$; the \emph{quadruple excitations}
+are $\mathrm{QuadExc}(d,v)=\mathrm{Quad}(d)\times\mathrm{Quad}(v)$.
 \end{definition}
 
-The cardinalities are the ones in \eqref{eq:N-M} and are proved rather than assumed:
+The cardinalities in \eqref{eq:N-M} are proved rather than assumed:
 $|\mathrm{Pair}(n)|=\binom{n}{2}$ (\leanm{card\_pair}), $|\mathrm{Quad}(n)|=\binom{n}{4}$
 (\leanm{card\_quad4}), hence $|\mathrm{DoubleExc}(d,v)|=\binom{d}{2}\binom{v}{2}$
 (\leanm{card\_doubleExc}) and $|\mathrm{QuadExc}(d,v)|=\binom{d}{4}\binom{v}{4}$
-(\leanm{card\_quadExc}). The identification $|\mathrm{Pair}(n)|=\binom{n}{2}$ is obtained by
-mapping a pair to its underlying two-element set and proving the resulting map bijective, which is
-the content of \leanm{card\_pair}; the counting is therefore combinatorial, not arithmetic.
-
-A double excitation must be assigned a \emph{number}, both because the polynomial ring is indexed by
-$\mathrm{Fin}(N)$ and because certificates are stated by rank of explicit integer matrices. The
-numbering is the lexicographic hole-major one,
+(\leanm{card\_quadExc}). Each double excitation receives the lexicographic hole-major number
 \begin{equation}\label{eq:exindex}
 \mathrm{excIndex}(h,p)=\mathrm{pairIndex}(h)\cdot\binom{v}{2}+\mathrm{pairIndex}(p),\quad
 \mathrm{pairIndex}(a,b)=\frac{a\,(2n-1-a)}{2}+(b-a-1),
 \end{equation}
-and \leanm{excIndexEquiv} exhibits it as an equivalence
+and \leanm{excIndexEquiv} exhibits an equivalence
 $\mathrm{DoubleExc}(d,v)\simeq\mathrm{Fin}(N(d,v))$, with injectivity
-(\leanm{excIndex\_injective}) and the range bound (\leanm{excIndex\_lt}) both proved. This matters
-for reproducibility: every matrix certificate in the development refers to this numbering, and the
-numbering is itself certified.
+(\leanm{excIndex\_injective}) and range bound (\leanm{excIndex\_lt}) proved. Every matrix
+certificate refers to this numbering, which is itself certified.
 
 \subsection{The quadrics and the zero locus}
 
@@ -389,69 +347,54 @@ multivariate polynomial \leanm{ccdQuad} $R$ $d$ $v$ $\alpha$ in the variables
 $\mathrm{DoubleExc}(d,v)$, given by the antisymmetrised bisection sum of
 Definition~\ref{def:variety}. Transporting along \eqref{eq:exindex} gives
 $\mathrm{ccdPoly}(d,v,\alpha)\in R[x_0,\dots,x_{N-1}]$, and
-\[
-Z(d,v)=\bigl\{x\in\Aff^{N}:\ \forall \alpha,\ \mathrm{ccdPoly}(d,v,\alpha)(x)=0\bigr\}.
-\]
+$Z(d,v)=\bigl\{x\in\Aff^{N}:\ \forall \alpha,\ \mathrm{ccdPoly}(d,v,\alpha)(x)=0\bigr\}$.
 \end{definition}
-
-The following are proved about this definition, and each is used later.
 
 \begin{lemma}\label{lem:basic}
 For all $d,v$ and all $\alpha\in\mathrm{QuadExc}(d,v)$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
 \item $Q_\alpha$ is homogeneous of degree two (\leanm{ccdQuad\_isHomogeneous\_two});
-\item the origin lies on $Z(d,v)$, i.e.\ $\mathrm{ccdPoly}(d,v,\alpha)(0)=0$
-(\leanm{ccdPoly\_eval\_zero});
-\item $Z(d,v)$ is the vanishing set of the ideal generated by the quadrics, so that the
-set-theoretic and scheme-theoretic descriptions agree at the level needed here
+\item the origin lies on $Z(d,v)$ (\leanm{ccdPoly\_eval\_zero});
+\item $Z(d,v)$ is the vanishing set of the ideal generated by the quadrics
 (\leanm{ccdZeroLocus\_eq\_zeroLocus});
-\item membership in $Z(d,v)$ is tested on the transported coordinates, i.e.\
-$x\in Z(d,v)\iff\forall\alpha,\ \mathrm{eval}(x\circ\mathrm{excIndex})(Q_\alpha)=0$
+\item $x\in Z(d,v)\iff\forall\alpha,\ \mathrm{eval}(x\circ\mathrm{excIndex})(Q_\alpha)=0$
 (\leanm{mem\_ccdZeroLocus\_iff});
-\item the variety is symmetric under particle--hole exchange,
-$\mathrm{ccdZeroLocus}(d,v)\cong\mathrm{ccdZeroLocus}(v,d)$ in the sense that dimensions agree
+\item particle--hole exchange preserves dimension:
+$\mathrm{ccdZeroLocus}(d,v)\cong\mathrm{ccdZeroLocus}(v,d)$
 (\leanm{ccdZeroLocus\_krullDim\_symm}).
 \end{enumerate}
 \end{lemma}
 
-Property (v) is what allows the classification to be stated for ordered pairs $d\le v$ without loss
-of generality: the symmetric statement outside the ten symmetric pairs follows from the ordered one
-by transposition.
+Property (v) allows the classification to be stated for $d\le v$ without loss of generality; the
+statement outside the ten symmetric pairs follows by transposition.
 
 \subsection{Krull dimension in the formal setting}
 
-The dimension that appears in \eqref{eq:ci-criterion} is the Krull dimension of the coordinate ring,
-computed in the kernel. For $n\in\N$ and $S\subseteq\Aff^{n}$,
+The dimension in \eqref{eq:ci-criterion} is the Krull dimension of the coordinate ring. For
+$n\in\N$ and $S\subseteq\Aff^{n}$,
 \begin{equation}\label{eq:krulldim}
 \kd_n(S)=\Bigl(\mathrm{ringKrullDim}\bigl(\C[x_0,\dots,x_{n-1}]/I(S)\bigr)\Bigr)^{\mathrm{unbot}}
 \in\N,
 \end{equation}
 truncating the possibly infinite value at $0$ (\leanm{krullDim},
-\leanfile{CCZ412CoordBridge.lean}). Two lemmas convert between the $\N$-valued and the
-$\mathrm{WithBot}\ \N_{\infty}$-valued readings, \leanm{krullDim\_le\_iff} and
-\leanm{ringKrullDim\_quotient\_le\_nat}, and the latter supplies the a priori bound
-$\kd_n(S)\le n$. Every dimension statement in this paper is of the form $\kd_N(Z(d,v))=k$, and is
-therefore a statement about the ring $\C[x_0,\dots,x_{N-1}]/I(Z(d,v))$ and not about a numerical
-approximation of a tangent space.
+\leanfile{CCZ412CoordBridge.lean}). The lemmas \leanm{krullDim\_le\_iff} and
+\leanm{ringKrullDim\_quotient\_le\_nat} convert between the $\N$-valued and
+$\mathrm{WithBot}\ \N_{\infty}$-valued readings; the latter supplies $\kd_n(S)\le n$. Every
+dimension statement below has the form $\kd_N(Z(d,v))=k$, a statement about
+$\C[x_0,\dots,x_{N-1}]/I(Z(d,v))$ and not a numerical approximation of a tangent space.
 
 \begin{remark}[Why an $\N$-valued dimension is enough]\label{rem:nat}
 Since $Z(d,v)\neq\varnothing$ (Lemma~\ref{lem:basic}(ii)) and $\C[x]/I$ is a finitely generated
-$\C$-algebra, the Krull dimension is finite, and \eqref{eq:krulldim} loses nothing. Writing the
-truncation explicitly avoids any dependence on conventions for the dimension of the empty scheme,
-which is irrelevant here but would otherwise have to be fixed.
+$\C$-algebra, the Krull dimension is finite, and \eqref{eq:krulldim} loses nothing.
 \end{remark}
 
 \section{The critical case $Z(4,11)$}\label{sec:critical}
 
 \subsection{The anchor at $Z(4,12)$}
 
-The proof of Theorem~\ref{thm:critical} does not classify trivectors. It proceeds by \emph{transport
-from one dimension up}: $Z(4,12)$ is proved to have dimension exactly $98$, and $Z(4,11)$ is exhibited
-as a hyperplane-like slice of it with an affine-linear fibre of dimension at least seven.
-
-The anchor is the following zero-premise theorem. Recall that a trivector in seven dimensions acts
-on $\Lambda^{2}$, and that the relevant rank loci are the sets on which the wedge map
-$\eta\mapsto\omega\wedge\eta$ has a prescribed rank.
+The proof of Theorem~\ref{thm:critical} does not classify trivectors; it transports from one
+dimension up. $Z(4,12)$ is proved to have dimension $98$, and $Z(4,11)$ is exhibited as a
+hyperplane-like slice of it with an affine-linear fibre of dimension at least seven.
 
 \begin{theorem}[$Z(4,12)$ is a complete intersection]\label{thm:z412}
 With $N=168$ amplitudes and $M=70$ quadrics,
@@ -471,62 +414,43 @@ and consequently
 
 \begin{proof}[Proof structure]
 The theorem is \leanm{z412\_complete\_intersection\_unconditional} together with
-\leanm{z412\_ccdeg\_unconditional}, and is derived from two premises by
-\leanm{z412\_complete\_intersection\_of\_two\_git}; both premises are discharged in the same module
-by \leanm{z412\_two\_git\_premises}:
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
-\item \emph{Chevalley slice}: the image of the Chevalley restriction map meets the nullcone in the
-required way (\leanm{z412\_chevalley\_image\_subset});
-\item \emph{Nullcone classification}: every point of the nullcone of the $70$-dimensional
-representation is either zero or lies in one of $94$ explicitly enumerated orbits
-(\leanm{z412\_nullcone\_classification}).
-\end{enumerate}
-The classification is not imported: it is reduced to a matrix-nilpotency statement
-(\leanm{z412\_nullcone\_matrix\_nilpotent}) and then to a finite enumeration over the $94$ orbits of
-\leanm{sl8Orbit}. The three conjuncts of the theorem then follow from the general reduction of
-\leanm{z412\_complete\_intersection\_of\_two\_git} to the rank-locus bound and the incidence bound.
+\leanm{z412\_ccdeg\_unconditional}, derived by \leanm{z412\_complete\_intersection\_of\_two\_git}
+from two premises discharged by \leanm{z412\_two\_git\_premises}: the \emph{Chevalley slice}
+condition (\leanm{z412\_chevalley\_image\_subset}) and the \emph{nullcone classification}, that
+every nullcone point of the $70$-dimensional representation is zero or lies in one of $94$
+enumerated orbits (\leanm{z412\_nullcone\_classification}). The classification reduces to a
+matrix-nilpotency statement (\leanm{z412\_nullcone\_matrix\_nilpotent}) and a finite enumeration
+over the $94$ orbits of \leanm{sl8Orbit}; the three conjuncts then follow from the reduction of
+\leanm{z412\_complete\_intersection\_of\_two\_git} to the rank-locus and incidence bounds.
 \end{proof}
 
-The dimension is transported to the CCD model by an explicit linear equivalence: the
-flattened model of $Z(4,12)$ is isomorphic to the CCD zero locus as a set, and Krull dimension is
-invariant under linear equivalence of ambient spaces.
-
 \begin{lemma}[Dimension transport]\label{lem:transport}
-$\kd_{168}(Z(4,8))=\kd_{168}\bigl(\text{flattened model}\bigr)$; equivalently, the two
-descriptions of the variety are related by an invertible linear change of coordinates and have equal
-Krull dimension (\leanm{z412\_dimension\_transport}, with the set-theoretic identity
-\leanm{flatten412\_image\_z412ZeroLocus} and the coordinate equivalence
-\leanm{ccdCoordinates}).
+$\kd_{168}(Z(4,8))=\kd_{168}\bigl(\text{flattened model}\bigr)$; the two descriptions are related
+by an invertible linear change of coordinates (\leanm{z412\_dimension\_transport},
+\leanm{flatten412\_image\_z412ZeroLocus}, \leanm{ccdCoordinates}).
 \end{lemma}
 
 \subsection{The projection bound}
 
-The passage from $168$ to $126$ variables uses the structure of \eqref{eq:quadric} under adjoining a
-seventh virtual index. Split the $168$ double excitations of $(4,8)$ into the $126$ whose virtual
-pair lies inside $\{0,\dots,6\}$, and the $42=6\cdot7$ whose virtual pair contains the new index $7$.
-Correspondingly split the $70$ quadrics into the $35$ whose virtual quadruple avoids $7$ and the $35$
-that contain it.
+Adjoining a seventh virtual index splits the $168$ double excitations of $(4,8)$ into the $126$
+whose virtual pair lies inside $\{0,\dots,6\}$ and the $42=6\cdot7$ containing index $7$; the $70$
+quadrics split into the $35$ whose virtual quadruple avoids $7$ and the $35$ containing it.
 
 \begin{lemma}[Rows avoiding the new index vanish]\label{lem:oldrow}
-Let $x\in Z(4,7)$ and let $y\in\Aff^{42}$. Then every one of the $35$ quadrics whose virtual quadruple
+Let $x\in Z(4,7)$ and $y\in\Aff^{42}$. Then every one of the $35$ quadrics whose virtual quadruple
 avoids $7$, evaluated at the joined point $(x,y)\in\Aff^{168}$, vanishes
 (\leanm{old\_row\_zero}).
 \end{lemma}
 
 \begin{proof}[Proof structure]
-For such a quadric the bisection structure of \eqref{eq:quadric} produces, in each of the eighteen
-terms, a product of two amplitudes belonging to the $(4,7)$ block; the corresponding quadric of
-$Z(4,7)$ is a sum of exactly those products with exactly those signs, and it vanishes at $x$ by
-hypothesis. The identification of the two sums is \leanm{row\_eq} combined with the coordinate
-compatibility \leanm{join\_old}.
+In each of the eighteen terms of \eqref{eq:quadric} both amplitudes belong to the $(4,7)$ block,
+and the corresponding quadric of $Z(4,7)$ is the same sum with the same signs; the identification
+is \leanm{row\_eq} with \leanm{join\_old}.
 \end{proof}
 
-The remaining $35$ quadrics are, in the $42$ new variables, \emph{affine-linear}: each involves
-exactly one new coordinate, because a quadric containing virtual index $7$ in one of its four slots
-pairs that slot with one of the three free hole-pair coordinates. They are collected in an explicit
-$35\times42$ matrix over $\C$ (\leanm{offPlane}) with the property that the joined point lies on
-$Z(4,8)$ exactly when $x\in Z(4,7)$ and the matrix annihilates $y$
-(\leanm{offPlane\_apply}, \leanm{fiber\_subset}).
+The remaining $35$ quadrics are \emph{affine-linear} in the $42$ new variables and are collected
+in an explicit $35\times42$ matrix over $\C$ (\leanm{offPlane}) such that $(x,y)\in Z(4,8)$ iff
+$x\in Z(4,7)$ and the matrix annihilates $y$ (\leanm{offPlane\_apply}, \leanm{fiber\_subset}).
 
 \begin{theorem}[Projection bound]\label{thm:projection}
 \[
@@ -535,14 +459,12 @@ $Z(4,8)$ exactly when $x\in Z(4,7)$ and the matrix annihilates $y$
 \end{theorem}
 
 \begin{proof}[Proof structure]
-The proof is \leanm{z411\_projection\_bound}. Since $Z(4,7)$ is nonempty
-(Lemma~\ref{lem:basic}(ii)) and the fibre over each of its points is the affine subspace cut out by
-$35$ equations in $42$ unknowns, its dimension is at least $42-35=7$; this is
-\leanm{linear\_fiber\_krullDim\_ge}, valid for an arbitrary affine-linear map whose rank is bounded
-by the number of its rows. The inclusion of the total space of that fibre system into $Z(4,8)$ is
-\leanm{fiber\_subset}, and monotonicity of Krull dimension under inclusion
-(\leanm{krullDim\_mono}) together with invariance under the linear equivalence \leanm{toCCD}
-(\leanm{krullDim\_linearEquiv\_image}) gives the stated inequality.
+This is \leanm{z411\_projection\_bound}. Since $Z(4,7)$ is nonempty
+(Lemma~\ref{lem:basic}(ii)) and the fibre over each point is the affine subspace cut out by $35$
+equations in $42$ unknowns, its dimension is at least $42-35=7$
+(\leanm{linear\_fiber\_krullDim\_ge}); inclusion of the total space (\leanm{fiber\_subset}),
+monotonicity of Krull dimension (\leanm{krullDim\_mono}) and invariance under the linear
+equivalence \leanm{toCCD} (\leanm{krullDim\_linearEquiv\_image}) give the inequality.
 \end{proof}
 
 \subsection{Assembly of the critical case}
@@ -554,30 +476,24 @@ by the number of its rows. The inclusion of the total space of that fibre system
 \end{theorem}
 
 \begin{proof}
-Combine Theorem~\ref{thm:z412} and Lemma~\ref{lem:transport} to obtain
-$\kd_{168}(Z(4,8))=98$, so Theorem~\ref{thm:projection} gives
-$\kd_{126}(Z(4,7))\le 91$. The reverse inequality is Krull's bound
-$\kd_{126}(Z(4,7))\ge 126-35=91$ (\leanm{ccdZeroLocus\_krullDim\_ge\_expected}).
-Antisymmetry yields the equality. The declaration is
-\leanm{z411\_complete\_intersection\_fully\_unconditional}, and its proof consists exactly of the
-two steps just described, with no additional hypothesis.
+Theorems~\ref{thm:z412} and Lemma~\ref{lem:transport} give $\kd_{168}(Z(4,8))=98$, so
+Theorem~\ref{thm:projection} gives $\kd_{126}(Z(4,7))\le 91$. The reverse inequality is Krull's
+bound (\leanm{ccdZeroLocus\_krullDim\_ge\_expected}). Antisymmetry yields equality. The declaration
+is \leanm{z411\_complete\_intersection\_fully\_unconditional}, with no additional hypothesis. The
+same module proves $(4,8)$ by transporting Theorem~\ref{thm:z412} through
+Lemma~\ref{lem:transport} (\leanm{z412\_complete\_intersection\_krullDim}).
 \end{proof}
 
-The same module proves the analogous statement at $(4,8)$, obtained by transporting Theorem%
-~\ref{thm:z412} through Lemma~\ref{lem:transport} (\leanm{z412\_complete\_intersection\_krullDim}).
-
 \begin{remark}[The fibre is genuinely of dimension seven]\label{rem:fibre}
-The bound is not merely $+7\le{}$: the fibre dimension is computed as $42-35$, i.e.\ as the number of
-new variables minus the number of quadrics that see them. The arithmetic coincidence
-$42-35=7$ is what makes the projection loss exactly equal to the deficit between $98$ and $91$, and
-it is the reason the argument closes with no slack to spare. A loss of six or fewer would not suffice.
+The fibre dimension is $42-35$, the number of new variables minus the number of quadrics that see
+them; $42-35=7$ makes the projection loss equal to the deficit between $98$ and $91$, so the
+argument closes with no slack to spare.
 \end{remark}
 
 \subsection{The exact formal Fulton--Segre delta sum}
 
 For a complete intersection of $M$ quadrics in $\Aff^{N}$ with $\dim=N-M$, the formal Fulton--Segre
-class calculus attaches a finite sum of deltas to the base Segre series $\sigma_M$ of the underlying
-linear--quadratic model. The formal development defines the delta and the base Segre class as follows.
+class calculus attaches a finite sum of deltas to the base Segre series $\sigma_M$.
 
 \begin{definition}[Segre delta and base class]\label{def:segre}
 For a sequence $s\colon\N\to\Z$,
@@ -585,10 +501,7 @@ For a sequence $s\colon\N\to\Z$,
 \Delta(s)(k)=2^{k}-\sum_{j=0}^{k}\binom{k}{j}2^{k-j}s_j ,
 \]
 and for $r\in\N$ the base Segre class $\sigma_r$ is the coefficient sequence of
-\[
-\frac{2^{r}X^{r+1}}{(1+X)(1+2X)^{r}}\in\Z[\![X]\!],
-\]
-i.e.\ $\sigma_r(k)$ is the coefficient of $X^{k}$ in that series.
+$\frac{2^{r}X^{r+1}}{(1+X)(1+2X)^{r}}\in\Z[\![X]\!]$, i.e.\ $\sigma_r(k)=[X^{k}]$ of that series.
 \end{definition}
 
 \begin{lemma}[Segre calculus]\label{lem:segre}
@@ -596,19 +509,16 @@ For all $r,k,m$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
 \item $\Delta(\sigma_r)(k)=2^{\min(k,r)}$
 (\leanm{fultonDelta\_complete\_intersection});
-\item $\Delta(s)(k)=2^{k}-[X^{k}]\bigl(\mathrm{mk}(s)\cdot(1+2X)^{k}\bigr)$, a power-series
-identity (\leanm{fultonDelta\_coeff});
-\item for $r\le m$, $\displaystyle\sum_{k=0}^{m}\Delta(\sigma_r)(k)=(m-r+2)2^{r}-1$
+\item $\Delta(s)(k)=2^{k}-[X^{k}]\bigl(\mathrm{mk}(s)\cdot(1+2X)^{k}\bigr)$
+(\leanm{fultonDelta\_coeff});
+\item for $r\le m$, $\sum_{k=0}^{m}\Delta(\sigma_r)(k)=(m-r+2)2^{r}-1$
 (\leanm{fultonDelta\_complete\_intersection\_sum}).
 \end{enumerate}
 \end{lemma}
 
-Part (iii) defines the formal Fulton--Segre delta sum
-\[
-\FSdeg\bigl(Z(d,v)\bigr):=\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1
-\]
+Part (iii) defines $\FSdeg\bigl(Z(d,v)\bigr):=\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$
 (recorded as \leanm{naiveFultonCICCdeg} in \leanfile{CCGeneralCCDBreakdown.lean}), which produces
-Table~\ref{tab:main}. In particular, at $(d,v)=(4,7)$ with $m=N=126$ and $r=M=35$,
+Table~\ref{tab:main}. At $(d,v)=(4,7)$, $m=N=126$, $r=M=35$,
 \[
 \FSdeg\bigl(Z(4,11)\bigr)=93\cdot2^{35}-1=3\,195\,455\,668\,223 .
 \]
@@ -622,113 +532,99 @@ Table~\ref{tab:main}. In particular, at $(d,v)=(4,7)$ with $m=N=126$ and $r=M=35
 \end{theorem}
 
 \begin{proof}
-The three conjuncts are \leanm{z411\_complete\_intersection\_fully\_unconditional} (Theorem%
-~\ref{thm:critical}), \leanm{z411\_exact\_ccdeg} (Lemma~\ref{lem:segre}(iii) at $r=35$, $m=126$),
-and a kernel evaluation of the integer identity, respectively; the conjunction is
-\leanm{z411\_dimension\_and\_segre\_sum}. The last conjunct is decided by computation inside the
-kernel, not asserted numerically.
+The conjuncts are \leanm{z411\_complete\_intersection\_fully\_unconditional}
+(Theorem~\ref{thm:critical}), \leanm{z411\_exact\_ccdeg} (Lemma~\ref{lem:segre}(iii) at $r=35$,
+$m=126$), and a kernel evaluation of the integer identity; the conjunction is
+\leanm{z411\_dimension\_and\_segre\_sum}. The last conjunct is decided inside the kernel, not
+asserted numerically.
 \end{proof}
 
 \begin{remark}[The integer is exact]\label{rem:exact}
-The identity $93\cdot2^{35}-1=3\,195\,455\,668\,223$ is checked by the kernel's own arithmetic.
-Nothing in the derivation of this integer involves floating point, and the base Segre class is defined
-by a formal power series over $\Z$, so the whole computation is exact at every stage.
+The identity $93\cdot2^{35}-1=3\,195\,455\,668\,223$ is checked by the kernel's own arithmetic; no
+step involves floating point and the base Segre class is a formal power series over $\Z$.
 \end{remark}
 
 \begin{remark}[Distinction from the generic-Hamiltonian coupled-cluster root count $\CCdeg$]\label{rem:ccdeg-distinction}
-The formal Fulton--Segre delta sum $\FSdeg(Z(d,v))=(N-M+2)2^{M}-1$ (which appears in the Lean
-library under the legacy declaration names \leanm{naiveFultonCICCdeg},
-\leanm{z410\_exact\_ccdeg}, \leanm{z411\_exact\_ccdeg}, \leanm{z510\_exact\_ccdeg} and
-\leanm{z412\_ccdeg\_unconditional}) is a formal invariant of the complete-intersection Segre series
-$\sigma_M$ and is \emph{distinct from} the physical/generic-Hamiltonian coupled-cluster root count
-$\CCdeg$ in the sense of Borovik--Sturmfels--Sverrisd\'ottir and Faulstich--Oster (the total
-degree of the truncation graph, counting complex solutions of the truncated amplitude equations for
-a generic Hamiltonian). The separation is already visible in the two smallest four-electron CCD
-complete intersections:
-\begin{itemize}[leftmargin=1.8em,itemsep=1pt,topsep=2pt]
-\item At $Z(4,8)$, i.e.\ $(d,v)=(4,4)$ with $N=36$ and $M=1$, the generic-Hamiltonian CCD system
-$At+b\,q(t)=c$ eliminates $t=A^{-1}(c-b\,s)$ to a single scalar quadratic $s=q(A^{-1}(c-b\,s))$,
-giving exact root count $\CCdeg=2$, whereas $\FSdeg(Z(4,8))=37\cdot 2^{1}-1=73$.
-\item At $Z(4,9)$, i.e.\ $(d,v)=(4,5)$ with $N=60$ and $M=5$, the generic-Hamiltonian CCD root
-count is $\CCdeg=32=2^{5}$, whereas $\FSdeg(Z(4,9))=57\cdot 2^{5}-1=1\,823$.
-\end{itemize}
-Accordingly, $\FSdeg$ is used throughout this paper solely for the formal Fulton--Segre delta sum
-of Definition~\ref{def:segre} and Lemma~\ref{lem:segre}, while $\CCdeg$ is reserved for the
-generic-Hamiltonian root count.
+The formal Fulton--Segre delta sum $\FSdeg(Z(d,v))=(N-M+2)2^{M}-1$ (appearing in Lean under the
+legacy names \leanm{naiveFultonCICCdeg}, \leanm{z410\_exact\_ccdeg}, \leanm{z411\_exact\_ccdeg},
+\leanm{z510\_exact\_ccdeg}, \leanm{z412\_ccdeg\_unconditional}) is an invariant of the
+complete-intersection Segre series $\sigma_M$ and is \emph{distinct from} the
+physical/generic-Hamiltonian coupled-cluster root count $\CCdeg$ in the sense of
+Borovik--Sturmfels--Sverrisd\'ottir and Faulstich--Oster (the total degree of the truncation graph,
+counting complex solutions for a generic Hamiltonian). The separation is visible in the two
+smallest four-electron CCD complete intersections: at $Z(4,8)$ ($N=36$, $M=1$) the generic system
+$At+b\,q(t)=c$ eliminates $t=A^{-1}(c-b\,s)$ to a scalar quadratic, giving $\CCdeg=2$ whereas
+$\FSdeg(Z(4,8))=37\cdot 2^{1}-1=73$; at $Z(4,9)$ ($N=60$, $M=5$), $\CCdeg=32=2^{5}$ whereas
+$\FSdeg(Z(4,9))=57\cdot 2^{5}-1=1\,823$. Throughout, $\FSdeg$ denotes the formal Fulton--Segre
+delta sum of Definition~\ref{def:segre} and Lemma~\ref{lem:segre}, while $\CCdeg$ is reserved for
+the generic-Hamiltonian root count.
 \end{remark}
 
 \section{The complete classification}\label{sec:classification}
 
 \subsection{The six complete intersections}
 
-Five of the six pairs were known before the present development to satisfy the dimension equality;
-the sixth, $(4,7)$, is Theorem~\ref{thm:critical}. Each of the five is proved by a different
-coordinate split, reflecting the fact that the quadrics degenerate differently as $v$ grows.
+Five of the six pairs were known before the present development; the sixth, $(4,7)$, is
+Theorem~\ref{thm:critical}. Each of the five is proved by a different coordinate split.
 
 \begin{theorem}[The low-lying complete intersections]\label{thm:low}
 \[
-\begin{aligned}
-&\kd_{36}\bigl(Z(4,4)\bigr)=35,\qquad
-\kd_{60}\bigl(Z(4,5)\bigr)=55,\\
-&\kd_{90}\bigl(Z(4,6)\bigr)=75,\qquad
+\kd_{36}\bigl(Z(4,4)\bigr)=35,\qquad
+\kd_{60}\bigl(Z(4,5)\bigr)=55,
+\]
+\[
+\kd_{90}\bigl(Z(4,6)\bigr)=75,\qquad
 \kd_{100}\bigl(Z(5,5)\bigr)=75 .
-\end{aligned}
 \]
 \end{theorem}
 
 \begin{proof}[Proof structures]
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
-\item At $(4,4)$ there is a single quadric, and the dimension is computed by exhibiting a weight
-$w$ on the $36$ coordinates and a single leading term $x_0x_{35}$ whose weighted degree strictly
-exceeds every other term; a disjoint-leading-term argument then gives
-$\kd\le 36-1$ (\leanm{z48\_complete\_intersection\_krullDim}, using
-\leanm{z48\_weight\_certificate}, \leanm{z48\_initial\_monomials\_regular} and
-\leanm{krullDim\_zeroLocus\_le\_of\_disjoint\_leading}).
-\item At $(4,5)$ the five quadrics are shown to have disjoint leading monomials
-$(5,51),(0,58),(9,50),(17,43),(8,55)$ under the weights $z_{49}$ with a minimum gap of $2$
+\item At $(4,4)$ a single quadric has a weight $w$ on $36$ coordinates and leading term $x_0x_{35}$
+whose weighted degree strictly exceeds every other term; a disjoint-leading-term argument gives
+$\kd\le 35$ (\leanm{z48\_complete\_intersection\_krullDim}, \leanm{z48\_weight\_certificate},
+\leanm{z48\_initial\_monomials\_regular}, \leanm{krullDim\_zeroLocus\_le\_of\_disjoint\_leading}).
+\item At $(4,5)$ the five quadrics have disjoint leading monomials
+$(5,51),(0,58),(9,50),(17,43),(8,55)$ under the weights $z_{49}$ with minimum gap $2$
 (\leanm{z49\_weight\_certificate}, \leanm{z49\_weight\_min\_gap},
 \leanm{z49\_initial\_monomials\_regular}), giving $\kd\le 60-5$
 (\leanm{z49\_complete\_intersection\_krullDim}).
 \item At $(4,6)$ a coordinate split of $\Aff^{90}$ into two copies of $\Aff^{45}$, indexed by a
-three-element set and a boolean, reduces the count to a mixed linear--quadratic system whose
-dimension is bounded term by term (\leanm{z410\_complete\_intersection\_krullDim}).
-\item At $(5,5)$ a split of $\Aff^{100}$ into $\Aff^{60}\times\Aff^{40}$ separates the hole-pair
-coordinates that meet the last hole from those that do not; the mixed terms vanish identically on the
-split (\leanm{z510\_split\_coordinate\_counts}, \leanm{z510\_mixed\_zero}) and the dimension bound
-closes by rank of explicitly certified matrices (\leanm{z510\_complete\_intersection\_krullDim},
-with the orbit ranks \leanm{z510\_all\_orbits\_rank}).
+three-element set and a boolean, reduces to a mixed linear--quadratic system bounded term by term
+(\leanm{z410\_complete\_intersection\_krullDim}).
+\item At $(5,5)$ a split $\Aff^{100}=\Aff^{60}\times\Aff^{40}$ separates hole pairs meeting the
+last hole from those not meeting it; the mixed terms vanish on the split
+(\leanm{z510\_split\_coordinate\_counts}, \leanm{z510\_mixed\_zero}) and the bound closes by rank
+of certified matrices (\leanm{z510\_complete\_intersection\_krullDim},
+\leanm{z510\_all\_orbits\_rank}).
 \end{enumerate}
-In each case the reverse inequality is Krull's bound. The four statements are the conjunctions
-displayed, and they are the four inputs of Theorem~\ref{thm:classification} other than
-Theorem~\ref{thm:critical}.
+The reverse inequality is Krull's bound in each case. These four statements and
+Theorem~\ref{thm:critical} are the inputs of Theorem~\ref{thm:classification}.
 \end{proof}
 
 \subsection{Exclusion outside the six pairs}
 
-The negative direction is arithmetic. Its engine is a linear subspace that always lies inside
-$Z(d,v)$: the \emph{hole-star} subspace on which only hole pairs containing a fixed hole are
-allowed to be nonzero.
+The negative direction is arithmetic, driven by a subspace always contained in $Z(d,v)$: the
+\emph{hole-star} subspace on which only hole pairs containing a fixed hole are nonzero.
 
 \begin{lemma}[Hole-star subspace]\label{lem:holestar}
 For every $v$ there is a linear subspace $L\subseteq\Aff^{\mathrm{DoubleExc}(4,v)}$ of dimension
 $(4-1)\binom{v}{2}$ on which every CCD quadric vanishes. More generally, for any $d$ the subspace
-supported on hole pairs meeting a fixed hole has dimension $(d-1)\binom{v}{2}$ and is contained in
+supported on hole pairs meeting a fixed hole has dimension $(d-1)\binom{v}{2}$ and lies in
 $Z(d,v)$ (\leanm{holeStarSubmodule}, \leanm{d4\_holeFixed\_subspace},
 \leanm{ccdQuad\_eval\_holeFixed\_eq\_zero}).
 \end{lemma}
 
 \begin{proof}[Proof structure]
-If a hole pair meets the fixed hole $h_0$ in one slot, then in each of the two product terms of
-\eqref{eq:quadric} at least one factor has a hole pair meeting $h_0$ in that same slot; the
-antisymmetry of the bisection sum then cancels the contributions, or forces one factor to vanish by
-the support hypothesis. The formal proof is a case analysis over the eighteen terms
-(\leanm{ccdQuad\_eval\_holeFixed\_eq\_zero}), followed by a dimension count for the explicitly
-defined submodule.
+If a hole pair meets the fixed hole $h_0$, then in each product term of \eqref{eq:quadric} at
+least one factor does the same, and antisymmetry of the bisection sum cancels or forces vanishing;
+formally this is a case analysis over the eighteen terms
+(\leanm{ccdQuad\_eval\_holeFixed\_eq\_zero}) plus a dimension count.
 \end{proof}
 
-Consequently $\kd_{N}(Z(d,v))\ge(d-1)\binom{v}{2}$, and the complete-intersection equality fails as
-soon as that exceeds $N-M$ (\leanm{ccdZeroLocus\_krullDim\_ge\_star}). The comparison reduces to a
-product inequality.
+Hence $\kd_{N}(Z(d,v))\ge(d-1)\binom{v}{2}$, and the complete-intersection equality fails once
+that exceeds $N-M$ (\leanm{ccdZeroLocus\_krullDim\_ge\_star}). The comparison is a product
+inequality.
 
 \begin{lemma}[Exact arithmetic criterion]\label{lem:star-criterion}
 For $4\le d\le v$,
@@ -746,21 +642,18 @@ d\,(d-3)\,(v-2)\,(v-3)>144
 \end{lemma}
 
 \begin{proof}[Proof structure]
-The first equivalence is \leanm{holeStar\_gt\_expected\_iff\_prod}: multiply the inequality by the
-positive integer $144$ and use the identities
-$12\binom{d}{4}=\binom{d-1}{2}\,d(d-3)$ and
-$12\binom{v}{4}=\binom{v}{2}(v-2)(v-3)$, which are themselves proved
-(\leanm{twelve\_mul\_choose4\_hole}, \leanm{twelve\_mul\_choose4\_virt}). The second is
-\leanm{holeStar\_prod\_gt\_144\_iff}: for $d\ge6$ the left side is at least $18\cdot12$, and for
-$d=4,5$ the finitely many cases $v\le8$ are decided individually. Together they give
+Multiply by $144$ and use $12\binom{d}{4}=\binom{d-1}{2}\,d(d-3)$,
+$12\binom{v}{4}=\binom{v}{2}(v-2)(v-3)$
+(\leanm{twelve\_mul\_choose4\_hole}, \leanm{twelve\_mul\_choose4\_virt}) for the first
+equivalence (\leanm{holeStar\_gt\_expected\_iff\_prod}); for the second
+(\leanm{holeStar\_prod\_gt\_144\_iff}), $d\ge6$ gives a lower bound $18\cdot12$ and the finitely
+many cases with $d=4,5$ and $v\le8$ are decided individually. Together:
 \leanm{star\_obstruction\_exact\_ordered}.
 \end{proof}
 
-The exceptional list of Lemma~\ref{lem:star-criterion} contains one pair beyond the six, namely
-$(5,6)$. That case is not covered by the hole-star bound, because at $(5,6)$ the star subspace has
-dimension $4\cdot15=60$, below $N-M=75$; it is excluded by the reducibility theorem at five
-electrons (Theorem~\ref{thm:z511-red}) together with the lower bound $\kd_{150}(Z(5,6))\ge80$
-(\leanm{z511\_krullDim\_ge\_80}).
+The exceptional list contains one pair beyond the six, $(5,6)$. There the star subspace has
+dimension $4\cdot15=60<75=N-M$, so the case is excluded by reducibility at five electrons
+(Theorem~\ref{thm:z511-red}) with $\kd_{150}(Z(5,6))\ge80$ (\leanm{z511\_krullDim\_ge\_80}).
 
 \begin{theorem}[Exclusion outside the six]\label{thm:exclusion}
 For $4\le d\le v$ with $(d,v)\notin\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$,
@@ -770,14 +663,12 @@ N(d,v)-M(d,v)<\kd_{N(d,v)}\bigl(Z(d,v)\bigr).
 \end{theorem}
 
 \begin{proof}
-If $(d,v)\neq(5,6)$, the hypothesis and Lemma~\ref{lem:star-criterion} give
-$d(d-3)(v-2)(v-3)>144$, hence
-$(d-1)\binom{v}{2}>N-M$, and Lemma~\ref{lem:holestar} plus monotonicity yields the strict
-inequality. If $(d,v)=(5,6)$, the bound $\kd_{150}\ge80>75=N-M$ applies. The declaration is
-\leanm{ccd\_not\_complete\_intersection\_outside\_six}. The symmetric version, valid for all
-$4\le d,\ 4\le v$ outside the ten symmetric pairs, follows by transposition
-(\leanm{ccd\_not\_complete\_intersection\_outside\_ten}, using
-\leanm{star\_obstruction\_exact\_symmetric} and \leanm{card\_ciPairsSymmetric}).
+For $(d,v)\neq(5,6)$, Lemma~\ref{lem:star-criterion} gives $d(d-3)(v-2)(v-3)>144$, hence
+$(d-1)\binom{v}{2}>N-M$, and Lemma~\ref{lem:holestar} with monotonicity gives the inequality. For
+$(5,6)$, $\kd_{150}\ge80>75=N-M$. The declaration is
+\leanm{ccd\_not\_complete\_intersection\_outside\_six}; the symmetric version outside the ten
+symmetric pairs follows by transposition (\leanm{ccd\_not\_complete\_intersection\_outside\_ten},
+\leanm{star\_obstruction\_exact\_symmetric}, \leanm{card\_ciPairsSymmetric}).
 \end{proof}
 
 \subsection{The classification theorem}
@@ -792,48 +683,46 @@ For all $4\le d\le v$,
 \end{theorem}
 
 \begin{proof}
-The forward implication is the contrapositive of Theorem~\ref{thm:exclusion}. For the backward
-implication, each of the six pairs is discharged by its own dimension theorem: $(4,4)$ and $(4,5)$
-and $(4,6)$ and $(5,5)$ by Theorem~\ref{thm:low}, $(4,7)$ by Theorem~\ref{thm:critical}, and $(4,8)$
-by Theorem~\ref{thm:z412} transported through Lemma~\ref{lem:transport}. The declaration is
-\leanm{ccd\_complete\_intersection\_iff\_in\_six}.
+The forward implication is the contrapositive of Theorem~\ref{thm:exclusion}. Backward, each pair
+is discharged by its dimension theorem: $(4,4),(4,5),(4,6),(5,5)$ by Theorem~\ref{thm:low},
+$(4,7)$ by Theorem~\ref{thm:critical}, $(4,8)$ by Theorem~\ref{thm:z412} with
+Lemma~\ref{lem:transport}. The declaration is \leanm{ccd\_complete\_intersection\_iff\_in\_six}.
+Nothing is asymptotic or conditional; failure at $(4,9)$ states that an excess component exists
+with a lower bound on its dimension (Remark~\ref{rem:six}).
 \end{proof}
 
 \begin{remark}[Six is exact, not an approximation]\label{rem:six}
-Nothing in Theorem~\ref{thm:classification} is asymptotic or conditional. In particular the assertion
-that the property fails at $(4,9)$ is a statement that a specific excess component exists there, with
-a lower bound on its dimension, and not a failure to verify the equality.
+The assertion that the property fails at $(4,9)$ means a specific excess component exists there,
+not merely that the equality was not verified.
 \end{remark}
 
 \section{A classification-free support--rank trichotomy}\label{sec:trichotomy}
 
-The argument of Section~\ref{sec:critical} proves the dimension of $Z(4,11)$ without classifying
-trivectors, but the classical route to the same conclusion runs through the Schouten classification of
-$\Lambda^{3}$ of a seven-dimensional space \cite{Schouten1931,CohenHelminck1988}.
-The present section records what the formal development proves along that route: a trichotomy that
-holds over an \emph{arbitrary} field and requires no classification.
+Section~\ref{sec:critical} proves the dimension of $Z(4,11)$ without classifying trivectors; the
+classical route runs through the Schouten classification of $\Lambda^{3}$ of a seven-dimensional
+space \cite{Schouten1931,CohenHelminck1988}. The following trichotomy holds over an
+\emph{arbitrary} field and requires no classification.
 
 \subsection{Adapted coordinates}
 
-Let $K$ be a field and $V$ a seven-dimensional $K$-vector space. For $\omega\in\Lambda^{3}V$, the
-\emph{support} is the dimension of the image of the contraction $\omega\colon V\to\Lambda^{2}V$,
-$\supp(\omega)=\dim(\mathrm{range}(\omega\lrcorner))$; and the \emph{wedge map} is
+Let $K$ be a field, $V$ a seven-dimensional $K$-vector space. For $\omega\in\Lambda^{3}V$ the
+\emph{support} is $\supp(\omega)=\dim(\mathrm{range}(\omega\lrcorner))$, the rank of the
+contraction $\omega\colon V\to\Lambda^{2}V$; the \emph{wedge map} is
 $\psi_\omega\colon\Lambda^{2}V\to\Lambda^{5}V\cong(\Lambda^{2}V)^{\ast}$,
-$\psi_\omega(\eta)=\omega\wedge\eta$. Both are matrices of size $21\times21$ in the pair basis
+$\psi_\omega(\eta)=\omega\wedge\eta$. Both are $21\times21$ matrices in the pair basis
 (\leanm{Coords}, \leanm{Coords.supportDim}, \leanm{Coords.psi},
 \leanm{supportDim\_eq\_contraction\_rank}).
 
 \begin{lemma}[Reduced coordinates exist]\label{lem:reduced}
 Let $\omega\neq0$. Then there are adapted coordinates
 $\omega=e_{012}+\sum_{i<3}e_i\wedge b_i+\delta$ in which the residual datum is \emph{reduced}:
-either the tail vanishes, or a pivot condition holds
+either the tail vanishes or a pivot condition holds
 (\leanm{exists\_reduced}, \leanm{Reduced}, \leanm{Represents}).
 \end{lemma}
 
-The reduction proceeds by shears: a shear in the direction of an isotropic vector preserves the
-support and simplifies the tail strictly, so the process terminates (\leanm{shear},
-\leanm{active}). Two normal forms occur at small support, and are named explicitly:
-\leanm{Coords.simple} (the decomposable trivector) and \leanm{Coords.five}.
+Shears along isotropic vectors preserve support and strictly simplify the tail, so reduction
+terminates (\leanm{shear}, \leanm{active}); the small-support normal forms are \leanm{Coords.simple}
+(decomposable) and \leanm{Coords.five}.
 
 \begin{lemma}[Normal forms]\label{lem:normalforms}
 $\supp(\mathrm{Coords.simple})=3$ with $\rank\psi=6$, and
@@ -847,9 +736,9 @@ $\supp(\mathrm{Coords.five})=5$ with $\rank\psi=10$
 Let $K$ be any field, $V$ a seven-dimensional $K$-vector space, and $0\neq\omega\in\Lambda^{3}V$.
 Then exactly one of the following holds:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
-\item $\supp(\omega)=3$ and $\rank\psi_\omega=6$, and $\omega$ is represented by
+\item $\supp(\omega)=3$, $\rank\psi_\omega=6$, and $\omega$ is represented by
 \leanm{Coords.simple};
-\item $\supp(\omega)=5$ and $\rank\psi_\omega=10$, and $\omega$ is represented by
+\item $\supp(\omega)=5$, $\rank\psi_\omega=10$, and $\omega$ is represented by
 \leanm{Coords.five};
 \item $\supp(\omega)\ge6$ and $\rank\psi_\omega\ge12$.
 \end{enumerate}
@@ -857,33 +746,28 @@ In particular $\supp(\omega)\neq4$ for every nonzero trivector.
 \end{theorem}
 
 \begin{proof}[Proof structure]
-The trichotomy is \leanm{support\_cases}, with the normal-form refinements
-\leanm{support\_three\_normal\_form} and \leanm{support\_five\_normal\_form}, and the exclusion of
-support four is \leanm{no\_support\_four}. The proof reduces an arbitrary trivector to reduced
-coordinates (Lemma~\ref{lem:reduced}) and splits on the pivot dichotomy
-(\leanm{pivot\_dichotomy}): if the tail is zero the trivector is simple; if a pivot holds, either the
-pivot is at the first position, which forces the five-support normal form, or the tail has a nonzero
-entry in one of the last two slots, which forces $\supp\ge6$
-(\leanm{tail\_nonzero}) and, by the rank bound \leanm{pure\_tail\_bound}, $\rank\psi\ge12$. The
-complementary statement — that $\rank\psi\ge12$ with a wedge kernel of dimension at most nine
-whenever $\supp\ge6$ — is \leanm{wedge\_rank\_ge\_twelve} and \leanm{wedge\_kernel\_le\_nine}, the
-latter following from the rank--nullity identity on the $21\times21$ matrix $\psi_\omega$.
+The trichotomy is \leanm{support\_cases}, with normal-form refinements
+\leanm{support\_three\_normal\_form} and \leanm{support\_five\_normal\_form}; exclusion of support
+four is \leanm{no\_support\_four}. Reduction to reduced coordinates (Lemma~\ref{lem:reduced})
+followed by the pivot dichotomy (\leanm{pivot\_dichotomy}) gives: zero tail yields a simple
+trivector; a pivot at the first position forces the five-support normal form; a nonzero tail entry
+in one of the last two slots forces $\supp\ge6$ (\leanm{tail\_nonzero}) and
+$\rank\psi\ge12$ (\leanm{pure\_tail\_bound}). The complementary statements
+\leanm{wedge\_rank\_ge\_twelve} and \leanm{wedge\_kernel\_le\_nine} follow, the latter from
+rank--nullity on the $21\times21$ matrix $\psi_\omega$.
 \end{proof}
 
 \subsection{The incidence margin}
 
-The trichotomy yields a uniform arithmetic bound, and the bound is strict.
-
 \begin{definition}[Stratum and margin]\label{def:margin}
-For $s\in\N$ let
-$\pi(s)=\min\bigl(34,\ s(7-s)+\binom{s}{3}-1\bigr)$ and
-$\beta(s)=\pi(s)$ for $s<6$, $\beta(s)=34$ for $s\ge6$. The \emph{incidence margin} of a nonzero
-trivector is $\beta(\supp\omega)+3\,(21-\rank\psi_\omega)$.
+For $s\in\N$ let $\pi(s)=\min\bigl(34,\ s(7-s)+\binom{s}{3}-1\bigr)$ and $\beta(s)=\pi(s)$ for
+$s<6$, $\beta(s)=34$ for $s\ge6$. The \emph{incidence margin} of a nonzero trivector is
+$\beta(\supp\omega)+3\,(21-\rank\psi_\omega)$.
 \end{definition}
 
-The three representative values are $\pi(3)=12$, $\pi(5)=19$ and $\beta(6)=34$
-(\leanm{three\_parameter\_counts}); with the ranks $6$, $10$, $12$ from Theorem~\ref{thm:trichotomy}
-the margin takes the values $12+45=57$, $19+33=52$ and $34+27=61$.
+The representative values are $\pi(3)=12$, $\pi(5)=19$, $\beta(6)=34$
+(\leanm{three\_parameter\_counts}); with ranks $6,10,12$ the margin takes the values
+$12+45=57$, $19+33=52$, $34+27=61$.
 
 \begin{theorem}[Uniform strict margin]\label{thm:margin}
 Over any field and for every nonzero trivector $\omega\in\Lambda^{3}V$ with $\dim V=7$,
@@ -893,27 +777,22 @@ Over any field and for every nonzero trivector $\omega\in\Lambda^{3}V$ with $\di
 \end{theorem}
 
 \begin{proof}
-By cases on Theorem~\ref{thm:trichotomy}; the three bounds are evaluated arithmetically
-(\leanm{z411\_all\_nonzero\_trivectors\_ci\_margin}). The global maximum over the three cases is
-computed in \leanm{max\_incidence\_bound}, which records
-$\max\{57,\,52,\,61\}=61<62$.
+By cases on Theorem~\ref{thm:trichotomy}, evaluated arithmetically
+(\leanm{z411\_all\_nonzero\_trivectors\_ci\_margin}); the global maximum is
+$\max\{57,52,61\}=61<62$ (\leanm{max\_incidence\_bound}).
 \end{proof}
 
 \begin{remark}[Why this route is worth recording]\label{rem:whymargin}
-Theorems~\ref{thm:trichotomy} and~\ref{thm:margin} are proved over an arbitrary field, without the
-ninety-four-orbit classification, without any rank-locus computation, and without characteristic-zero
-hypotheses. They therefore certify that the dimensional margin used in the complete-intersection
-count at $(4,7)$ is not an artefact of the characteristic-zero reduction; and they isolate exactly
-where a support of size four would break the count, namely nowhere, since support four is
-impossible.
+Theorems~\ref{thm:trichotomy} and~\ref{thm:margin} hold over an arbitrary field, without the
+ninety-four-orbit classification, rank-locus computation, or characteristic-zero hypotheses. They
+certify that the margin at $(4,7)$ is not an artefact of the characteristic-zero reduction, and
+show that a support of size four would break the count nowhere, since it is impossible.
 \end{remark}
 
 \section{Excess intersection theory}\label{sec:excess}
 
-When $Z(d,v)$ is not a complete intersection, its formal Fulton--Segre delta sum is not given by
-the complete-intersection formula of Lemma~\ref{lem:segre}(iii). The formal development isolates the
-mechanism in a toy model that is small enough to compute exactly and general enough to be
-informative.
+When $Z(d,v)$ is not a complete intersection, $\FSdeg$ is not given by
+Lemma~\ref{lem:segre}(iii). A toy model isolates the mechanism.
 
 \begin{definition}[Skew toy model]\label{def:toy}
 For $b,T\in\N$, let $\tau_{b,T}$ be the Segre class of the scheme cut out by $b$ quadrics with one
@@ -926,55 +805,47 @@ Let $b\le m$ and $1\le T$. Then
 \[
 \sum_{k=0}^{m}\Delta(\tau_{b,T})(k)=\bigl((m-b+2)2^{b}-1\bigr)-(m-b+1)\,T,
 \]
-and in particular the sum is strictly smaller than the complete-intersection value
-$(m-b+2)2^{b}-1$ (\leanm{naiveFultonCICCdeg}).
+strictly smaller than the complete-intersection value $(m-b+2)2^{b}-1$
+(\leanm{naiveFultonCICCdeg}).
 \end{theorem}
 
 \begin{proof}
-The exact form is \leanm{fultonDelta\_skewToy\_strict\_drop}, whose proof splits the delta sum at
-$k=b$ and uses the geometric-series identity
-$\sum_{k<b}2^{k}=2^{b}-1$ together with the fact that all $m-b+1$ remaining terms equal $2^{b}-T$;
-the strict inequality follows because $T\ge1$ and $m-b+1\ge1$
-(\leanm{fultonDelta\_skewToy\_eq}).
+The exact form \leanm{fultonDelta\_skewToy\_strict\_drop} splits at $k=b$, uses
+$\sum_{k<b}2^{k}=2^{b}-1$, and notes that the $m-b+1$ remaining terms equal $2^{b}-T$; strictness
+follows since $T\ge1$ and $m-b+1\ge1$ (\leanm{fultonDelta\_skewToy\_eq}).
 \end{proof}
 
-The toy model is not a metaphor: it is the shape of the excess that occurs at $(5,6)$, where the
-three components of dimensions $80$, $80$ and $79$ replace the naive $75$, and where the formal
-Fulton--Segre delta sum drops strictly below the complete-intersection value
-$(150-75+2)2^{75}-1=77\cdot2^{75}-1$ (compare the complete-intersection pair $(5,5)$, where
-$\FSdeg(Z(5,10))=77\cdot2^{25}-1=2\,583\,691\,263$). The four kernel-checked sums
+This is the shape of the excess at $(5,6)$, where components of dimensions $80$, $80$, $79$
+replace the naive $75$ and $\FSdeg$ drops strictly below $(150-75+2)2^{75}-1=77\cdot2^{75}-1$
+(compare $(5,5)$, where $\FSdeg(Z(5,10))=77\cdot2^{25}-1=2\,583\,691\,263$). The sums
 \leanm{skewToy\_b4\_n4\_sum}, \leanm{skewToy\_b6\_n6\_sum}, \leanm{skewToy\_b4\_n3\_sum} and
 \leanm{skewToy\_b6\_n15\_sum} record small instances; the Schubert degrees
-\leanm{schubert\_deg\_Z\_V5} and \leanm{schubert\_deg\_Z\_H4} record the two
-degree computations $5\,092\,002\,496\,512$ and $2\,467\,584\,000$ that enter the five-electron
-analysis of Section~\ref{sec:five}.
+\leanm{schubert\_deg\_Z\_V5} and \leanm{schubert\_deg\_Z\_H4} record the degree computations
+$5\,092\,002\,496\,512$ and $2\,467\,584\,000$ entering Section~\ref{sec:five}.
 
 \begin{remark}[What the drop does and does not give]\label{rem:drop}
-Theorem~\ref{thm:drop} is a statement about a model family, and it explains \emph{why} the
-complete-intersection Segre-series formula overcounts once an excess component is present. It does
-not compute either the excess-corrected Fulton--Segre sum or the generic-Hamiltonian root count
-$\CCdeg(Z(5,11))$; those would require the codimension and multiplicity of the actual excess
-components, which is Problem~\ref{prob:b10}.
+Theorem~\ref{thm:drop} explains \emph{why} the complete-intersection Segre-series formula
+overcounts once an excess component is present. It does not compute the excess-corrected
+Fulton--Segre sum or $\CCdeg(Z(5,11))$, which require the codimension and multiplicity of the
+actual excess components (Problem~\ref{prob:b10}).
 \end{remark}
 
 \section{The quartic CCSD bifurcation boundary}\label{sec:bifurcation}
 
-We now leave the geometry of the zero locus and turn to a question about the \emph{solutions} of the
-CCSD equations that arose in the same programme: when does a quartic-linked residual admit a physical
-root, and is the boundary given by a discriminant?
+We now turn from the zero locus to the \emph{solutions} of the CCSD equations: when does a
+quartic-linked residual admit a physical root, and is the boundary given by a discriminant?
 
 \subsection{Setting}
 
-Let $A$ be invertible, $b$ a residual, and suppose the nonlinear part of the projected CCSD equations
-satisfies, for $k=2,3,4$, the majorant bounds
-$\|D(A^{-1}Q_k)(t)\|\le \frac{M_k}{(k-1)!}\|t\|^{k-1}$ with $M_2,M_3,M_4\ge0$ and
-$M_2+M_3+M_4>0$. Writing $r=\|t\|$ and $\beta_0=\|A^{-1}b\|$, the scalar majorant is
+Let $A$ be invertible, $b$ a residual, and suppose the nonlinear part of the projected CCSD
+equations satisfies $\|D(A^{-1}Q_k)(t)\|\le \frac{M_k}{(k-1)!}\|t\|^{k-1}$ for $k=2,3,4$, with
+$M_2,M_3,M_4\ge0$ and $M_2+M_3+M_4>0$. With $r=\|t\|$ and $\beta_0=\|A^{-1}b\|$, the scalar
+majorant is
 \begin{equation}\label{eq:phi}
 \varphi(r)=\beta_0+\frac{M_2}{2}r^{2}+\frac{M_3}{6}r^{3}+\frac{M_4}{24}r^{4}-r .
 \end{equation}
-The question is whether there exists $r\ge0$ with $\varphi(r)\le0$ (existence of a physical solution
-with that radius bound), and where the threshold in $\beta_0$ lies. In the symmetric two-pair case
-with $M_3=M_4=0$ the answer is known to be the exact condition $2M_2\beta_0=1$.
+The question is whether some $r\ge0$ has $\varphi(r)\le0$, and where the threshold in $\beta_0$
+lies. In the symmetric two-pair case $M_3=M_4=0$ the exact condition is $2M_2\beta_0=1$.
 
 \begin{definition}[The formal datum]\label{def:bounds}
 A \emph{bounds datum} is a structure $\langle M_2,M_3,M_4\rangle$ of real numbers with
@@ -986,30 +857,26 @@ $\psi'(r)=M_2r+\tfrac{M_3}{2}r^{2}+\tfrac{M_4}{6}r^{3}$ (\leanm{Bounds.psiDeriv}
 \subsection{Convexity, unique critical point, closed form}
 
 \begin{theorem}[Shape and critical point]\label{thm:convex}
-For every bounds datum:
+For every bounds datum,
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
 \item $\varphi$ is differentiable with $\varphi'(r)=\psi'(r)-1$
 (\leanm{Bounds.hasDerivAt\_phi});
 \item $\psi'$ is strictly increasing on $[0,\infty)$
 (\leanm{Bounds.psiDeriv\_strictMonoOn});
-\item $\varphi$ is strictly convex on $[0,\infty)$
-(\leanm{Bounds.phi\_strictConvexOn});
+\item $\varphi$ is strictly convex on $[0,\infty)$ (\leanm{Bounds.phi\_strictConvexOn});
 \item there is a unique $r^\ast>0$ with $\psi'(r^\ast)=1$
-(\leanm{Bounds.existsUnique\_rStar}), and $r^\ast$ does not depend on $\beta_0$.
+(\leanm{Bounds.existsUnique\_rStar}), independent of $\beta_0$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) is term-by-term differentiation of \eqref{eq:phi}. (ii) uses
-$\psi'(y)-\psi'(x)=(y-x)\bigl(M_2+\tfrac{M_3}{2}(y+x)+\tfrac{M_4}{6}(y^{2}+xy+x^{2})\bigr)$ and the
-strict positivity of the bracket for $y>x\ge0$, which follows from
-$M_2+M_3+M_4>0$. (iii) follows because a function whose derivative is strictly increasing on an
-interval is strictly convex there. (iv) is the intermediate value theorem applied to the continuous
-strictly increasing $\psi'$, after exhibiting $R>0$ with $\psi'(R)\ge1$ from
-$M_2+M_3+M_4>0$; uniqueness is injectivity of $\psi'$ on $[0,\infty)$.
+(i) is termwise differentiation. (ii) uses
+$\psi'(y)-\psi'(x)=(y-x)\bigl(M_2+\tfrac{M_3}{2}(y+x)+\tfrac{M_4}{6}(y^{2}+xy+x^{2})\bigr)$ with
+the bracket strictly positive for $y>x\ge0$ because $M_2+M_3+M_4>0$. (iii) follows since a function
+with strictly increasing derivative is strictly convex. (iv) is the intermediate value theorem for
+the continuous strictly increasing $\psi'$, after exhibiting $R>0$ with $\psi'(R)\ge1$; uniqueness
+is injectivity.
 \end{proof}
-
-The threshold is then explicit.
 
 \begin{definition}[Critical $\beta$]\label{def:betacrit}
 $\beta_{\mathrm{crit}}=r^{\ast}-\frac{M_2}{2}(r^{\ast})^{2}-\frac{M_3}{6}(r^{\ast})^{3}
@@ -1030,57 +897,46 @@ $\beta_0-\beta_{\mathrm{crit}}\le\varphi(\beta_0,r)$ for all $r\ge0$
 \end{theorem}
 
 \begin{proof}
-(i) is an algebraic identity at $r^\ast$ together with the exact factorisation
+(i) is the identity at $r^\ast$ together with
 \[
 \varphi(\beta_0,r)-\varphi(\beta_0,r^\ast)=(r-r^\ast)^{2}\Bigl(\frac{M_2}{2}
 +\frac{M_3}{6}\bigl(r+2r^\ast\bigr)+\frac{M_4}{24}\bigl(r^{2}+2rr^\ast+3(r^\ast)^{2}\bigr)\Bigr),
 \]
-whose second factor is nonnegative because $M_2,M_3,M_4\ge0$ and $r,r^\ast\ge0$. (ii) and (iii) then
-follow by evaluating at $r=r^\ast$ for the reverse implications and applying (i) for the forward
-ones.
+whose second factor is nonnegative. (ii) and (iii) follow by evaluating at $r=r^\ast$ and applying
+(i).
 \end{proof}
 
 \subsection{Recovery of the quadratic and cubic cases}
 
 \begin{theorem}[Degenerations]\label{thm:degenerations}
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
-\item If $M_3=M_4=0$ then $r^\ast=1/M_2$ and $\beta_{\mathrm{crit}}=1/(2M_2)$; consequently
+\item If $M_3=M_4=0$ then $r^\ast=1/M_2$ and $\beta_{\mathrm{crit}}=1/(2M_2)$; hence
 $\beta_0=\beta_{\mathrm{crit}}\iff 2M_2\beta_0=1$, recovering the known symmetric two-pair boundary
 (\leanm{Bounds.quadratic}, \leanm{Bounds.quadratic\_boundary}).
-\item If $M_3>0$ and $M_4=0$ then
-\[
-r^\ast=\frac{-M_2+\sqrt{M_2^{2}+2M_3}}{M_3},
-\]
-with $\beta_{\mathrm{crit}}=r^\ast-\frac{M_2}{2}(r^\ast)^{2}-\frac{M_3}{6}(r^\ast)^{3}$
+\item If $M_3>0$, $M_4=0$ then
+$r^\ast=\frac{-M_2+\sqrt{M_2^{2}+2M_3}}{M_3}$ and
+$\beta_{\mathrm{crit}}=r^\ast-\frac{M_2}{2}(r^\ast)^{2}-\frac{M_3}{6}(r^\ast)^{3}$
 (\leanm{Bounds.cubic}).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(i) With $M_3=M_4=0$, $\psi'(r)=M_2r$, so $r^\ast=1/M_2$ and
-$\beta_{\mathrm{crit}}=r^\ast-\frac{M_2}{2}(r^\ast)^{2}=\frac{1}{2M_2}$; the boundary condition
-$\beta_0=\frac{1}{2M_2}$ is equivalent to $2M_2\beta_0=1$. (ii) With $M_4=0$,
-$\psi'(r)=M_2r+\frac{M_3}{2}r^{2}$; the positive root of $\psi'(r)=1$ is the stated expression, which
-is shown to be positive because $\sqrt{M_2^{2}+2M_3}>M_2$, and to satisfy $\psi'(s)=1$ by an
-algebraic verification using $(\sqrt{M_2^{2}+2M_3})^{2}=M_2^{2}+2M_3$; uniqueness identifies it with
-$r^\ast$.
+(i) $\psi'(r)=M_2r$ gives $r^\ast=1/M_2$, $\beta_{\mathrm{crit}}=1/(2M_2)$. (ii) The positive
+root of $M_2r+\frac{M_3}{2}r^{2}=1$ is the stated expression, positive because
+$\sqrt{M_2^{2}+2M_3}>M_2$, verified using $(\sqrt{M_2^{2}+2M_3})^{2}=M_2^{2}+2M_3$, and unique.
 \end{proof}
 
 \subsection{The naive quartic discriminant is wrong}
 
-It is natural to conjecture that the boundary \eqref{eq:phi} is the classical quartic discriminant of
-$\varphi$ regarded as a quartic in $r$. The formal development refutes this by an explicit sample.
-
 \begin{definition}[Quartic discriminant]\label{def:disc}
-For a quartic $a r^{4}+b r^{3}+c r^{2}+d r+e$ with $d=-1$, the classical invariants
-$I=12ae-3bd+c^{2}$ and $J=72ace+9bcd-27ad^{2}-27b^{2}e-2c^{3}$ give the discriminant
-$(4I^{3}-J^{2})/27$ (\leanm{quarticDiscriminant}), with the expanded polynomial form recorded in
-\leanm{quarticDiscriminant\_expansion}.
+For $a r^{4}+b r^{3}+c r^{2}+d r+e$ with $d=-1$, the invariants $I=12ae-3bd+c^{2}$ and
+$J=72ace+9bcd-27ad^{2}-27b^{2}e-2c^{3}$ give the discriminant $(4I^{3}-J^{2})/27$
+(\leanm{quarticDiscriminant}), with expanded form \leanm{quarticDiscriminant\_expansion}.
 \end{definition}
 
 \begin{theorem}[Discriminant counterexample]\label{thm:disc}
-There is a bounds datum and a residual such that the quartic discriminant of $\varphi$ is
-\emph{positive} while $\varphi$ nevertheless attains a negative value on $r\ge0$ and
+There is a bounds datum and a residual for which the quartic discriminant of $\varphi$ is
+\emph{positive} while $\varphi$ attains a negative value on $r\ge0$ and
 $\beta_0<\beta_{\mathrm{crit}}$. Explicitly, for
 \[
 \begin{aligned}
@@ -1093,48 +949,39 @@ $\beta_0<\beta_{\mathrm{crit}}(\varphi)$ (\leanm{naive\_quartic\_discriminant\_d
 \end{theorem}
 
 \begin{proof}
-The three assertions are evaluated exactly: the decimals are interpreted as the rationals they
-denote, the discriminant is evaluated by \leanm{quarticDiscriminant} at those rationals, and
-$\varphi(\beta_0,1)$ is evaluated directly; the final claim follows from
-Theorem~\ref{thm:bifurcation}(ii) applied to the witness $r=1$.
+The decimals are interpreted as exact rationals; the discriminant is evaluated by
+\leanm{quarticDiscriminant}, $\varphi(\beta_0,1)$ directly, and the final claim follows from
+Theorem~\ref{thm:bifurcation}(ii) at $r=1$.
 \end{proof}
 
 \begin{remark}[Mechanism]\label{rem:disc}
-The unrestricted quartic $\varphi$ has, for nonnegative $M_k$, a derivative that may possess two real
-zeros at negative $r$, invisible to the physical branch $r\ge0$. Those extraneous zeros change the
-sign of the global discriminant without changing the physical threshold, so the two conditions agree
-only when the cubic $\psi'$ has no negative critical structure — in particular in the quadratic case
-$M_3=M_4=0$, where Theorem~\ref{thm:degenerations}(i) shows that the two thresholds coincide
-exactly. The correct general threshold is therefore the closed form
-$\beta_{\mathrm{crit}}$, which is linear in $\beta_0$ and independent of it through $r^\ast$, and not
-the discriminant.
+For nonnegative $M_k$ the unrestricted quartic may have two real critical zeros at negative $r$,
+invisible to the physical branch $r\ge0$; they change the discriminant sign without changing the
+threshold, so the two agree only when $\psi'$ has no negative critical structure, in particular for
+$M_3=M_4=0$ (Theorem~\ref{thm:degenerations}(i)). The correct threshold is the closed form
+$\beta_{\mathrm{crit}}$, linear in $\beta_0$.
 \end{remark}
 
 \section{The five-electron boundary $Z(5,11)$}\label{sec:five}
 
-At five electrons the geometry changes qualitatively, and the formal development proves exactly how.
-Recall that $Z(5,11)=Z(5,6)$ has $N=150$ amplitudes and $M=75$ quadrics, so the naive
-complete-intersection dimension is $75$.
+Here $Z(5,11)=Z(5,6)$ has $N=150$ amplitudes, $M=75$ quadrics, naive dimension $75$.
 
 \begin{theorem}[Reducibility over characteristic zero]\label{thm:z511-red}
-Let $K$ be a field of characteristic zero. Then $Z(5,11)(K)$ is covered by the two closed
-hypersurface sections cut out by the syzygy determinant and the Jacobian determinant,
-\[
-Z(5,11)(K)\subseteq V\bigl(\det\mathrm{Syz}\bigr)\cup V\bigl(\det J\bigr),
-\]
-and neither section contains the whole zero locus: there are rational points $p_{\mathrm{full}}$ and
-$p_{H4}$ of $Z(5,11)$ with $\det\mathrm{Syz}(p_{\mathrm{full}})\neq0$ and
-$\det J(p_{H4})\neq0$ (\leanm{z511\_reducible\_over\_charZero\_field}, specialised to $K=\Q$ in
+Let $K$ be a field of characteristic zero. Then
+$Z(5,11)(K)\subseteq V\bigl(\det\mathrm{Syz}\bigr)\cup V\bigl(\det J\bigr)$, where neither section
+contains the whole zero locus: there are rational points $p_{\mathrm{full}}$ and $p_{H4}$ of
+$Z(5,11)$ with $\det\mathrm{Syz}(p_{\mathrm{full}})\neq0$ and $\det J(p_{H4})\neq0$
+(\leanm{z511\_reducible\_over\_charZero\_field}; over $K=\Q$,
 \leanm{z511\_reducible\_over\_rat}).
 \end{theorem}
 
 \begin{proof}[Proof structure]
-Every point of the zero locus satisfies $\mathrm{Syz}\cdot J=0$ as a matrix identity, so
-$\rank\mathrm{Syz}+\rank J\le75$; if both determinants were nonzero the two ranks would add to
-$70+70=140$, a contradiction (\leanm{syzygy\_in\_jacobian\_left\_kernel},
-\leanm{Matrix.rank\_add\_rank\_le\_card\_of\_mul\_eq\_zero}). The two points are given as explicit
-integer vectors; membership is checked quadric by quadric, and the nonvanishing of each determinant is
-certified by an explicit modular inverse over $\mathbb{Z}/10007$ and lifted by exactness
+On the zero locus $\mathrm{Syz}\cdot J=0$, so $\rank\mathrm{Syz}+\rank J\le75$; both determinants
+nonzero would give $70+70=140$, a contradiction
+(\leanm{syzygy\_in\_jacobian\_left\_kernel},
+\leanm{Matrix.rank\_add\_rank\_le\_card\_of\_mul\_eq\_zero}). The two points are explicit integer
+vectors with quadric-by-quadric membership; determinant nonvanishing is certified by an explicit
+modular inverse over $\mathbb{Z}/10007$ lifted by exactness
 (\leanm{matrix\_det\_ne\_zero\_of\_zmod\_right\_inv}).
 \end{proof}
 
@@ -1143,21 +990,19 @@ There exist three minimal primes $P_1,P_2,P_3$ of the vanishing ideal of $Z(5,11
 \[
 \dim V(P_1)=80,\qquad \dim V(P_2)=80,\qquad \dim V(P_3)=79,
 \]
-with $P_1$ containing $p_{\mathrm{full}}$, $P_2$ containing $p_{V5}$ and $P_3$ containing $p_{H4}$;
-in particular $Z(5,11)$ is not equidimensional
-(\leanm{z511\_non\_equidimensional\_over\_complex}).
+with $P_1\ni p_{\mathrm{full}}$, $P_2\ni p_{V5}$, $P_3\ni p_{H4}$; in particular $Z(5,11)$ is not
+equidimensional (\leanm{z511\_non\_equidimensional\_over\_complex}).
 \end{theorem}
 
 \begin{proof}[Proof structure]
-Three explicit rational points are exhibited, two on a smooth $80$-dimensional chart and one on a
-smooth $79$-dimensional chart (\leanm{z511\_three\_smooth\_witnesses\_mixed\_dims},
-\leanm{z511\_both\_top\_components\_smooth\_dim\_80}). Smoothness is certified by an explicit minor of
-the Jacobian with a modular inverse, and the dimension of the chart is the dimension of the kernel of
-the Jacobian, computed exactly (\leanm{z511\_pFull\_tangent\_dim},
-\leanm{z511\_pV5\_tangent\_dim}, \leanm{z511\_pV5\_pivot\_det}${}=-18$). For each witness a minimal
-prime through it is produced by a Rabinowitsch-type argument from a certified syzygy minor
-(\leanm{z511\_rabinowitsch\_of\_syz\_minor}), giving $\dim V(P)\ge80$ and $\dim V(P)\ge79$
-respectively, with the reverse bounds from the Jacobian rank at a smooth point.
+Three explicit rational points lie on smooth charts, two of dimension $80$ and one of dimension
+$79$ (\leanm{z511\_three\_smooth\_witnesses\_mixed\_dims},
+\leanm{z511\_both\_top\_components\_smooth\_dim\_80}); smoothness is certified by an explicit
+Jacobian minor with modular inverse, and tangent dimensions are computed exactly
+(\leanm{z511\_pFull\_tangent\_dim}, \leanm{z511\_pV5\_tangent\_dim},
+\leanm{z511\_pV5\_pivot\_det}${}=-18$). Minimal primes through the witnesses come from a certified
+syzygy minor by a Rabinowitsch-type argument (\leanm{z511\_rabinowitsch\_of\_syz\_minor}), giving
+$\dim V(P)\ge80$ and $\ge79$, with reverse bounds from Jacobian rank.
 \end{proof}
 
 \begin{theorem}[The complete-intersection premise fails at five electrons]\label{thm:fgnp}
@@ -1172,216 +1017,105 @@ $i\mapsto Q_{e(i)}$ is not a regular sequence in $\C[\,\text{amplitudes}\,]$;
 \end{theorem}
 
 \begin{proof}
-(i) is \leanm{d5\_ccd\_not\_regularSeq}: regularity of any ordering would force the dimension to drop
-by exactly one per quadric, contradicting (ii). (ii) is
-\leanm{ccd\_not\_complete\_intersection\_outside\_six} at $(5,6)$ combined with
+(i) is \leanm{d5\_ccd\_not\_regularSeq}: regularity of any ordering would drop dimension by one per
+quadric, contradicting (ii). (ii) combines
+\leanm{ccd\_not\_complete\_intersection\_outside\_six} at $(5,6)$ with
 \leanm{z511\_krullDim\_ge\_80}. (iii) is Theorem~\ref{thm:z511-noneq}.
 \end{proof}
 
 \begin{remark}[What Theorem~\ref{thm:fgnp} refutes, and what it does not]\label{rem:fgnp}
-The theorem refutes the five-electron extension of the complete-intersection premise: no ordering of
-the quadrics is regular, the expected dimension is exceeded, and the variety is not equidimensional.
-It does \emph{not} compute either the excess-corrected Segre invariant or the coupled-cluster root
-count $\CCdeg(Z(5,11))$, nor the codimension of any particular stratum; see
-Problem~\ref{prob:b10}. The distinction matters, because the failure of one premise does not by itself
-determine the intersection-theoretic data that a degree computation would need.
+It refutes the five-electron extension of the complete-intersection premise, but does \emph{not}
+compute the excess-corrected Segre invariant, $\CCdeg(Z(5,11))$, or the codimension of any
+particular stratum (Problem~\ref{prob:b10}).
 \end{remark}
 
 \section{Discussion}\label{sec:discussion}
 
-\subsection{What the classification says about coupled-cluster theory}
-
-Three qualitative readings of Theorem~\ref{thm:classification} deserve emphasis.
-
-First, complete-intersection behaviour is a \emph{small-$d$} phenomenon. Once the hole count reaches
-$4$ the variety ceases to be a complete intersection for every $v\ge9$, and at $d=5$ it already fails
-at $v=6$. The failure is caused by the hole-star subspace, whose dimension $(d-1)\binom{v}{2}$ grows
-quadratically in $v$ while the expected dimension $N-M$ grows quartically in $d$ and $v$ but with a
-smaller constant; the crossover is the product condition of Lemma~\ref{lem:star-criterion}. The
-criterion $d(d-3)(v-2)(v-3)>144$ is the exact expression of that competition.
-
-Second, the critical case is critical because the projection loss and the dimension deficit are equal:
-$98-91=7=42-35$. Had the loss been smaller, Theorem~\ref{thm:critical} would be false; had it been
-larger, the proof would fail. There is no room in the argument, and the fact that the two independent
-routes (projection and support stratification) both certify the margin is the strongest evidence the
-present formalisation can offer that the result is not an artefact of one method.
-
-Third, the positive results are not merely dimension equalities: they fix the complete-intersection
-Segre series and its formal Fulton--Segre delta sum $\FSdeg$. For $Z(4,11)$ this exact,
-kernel-checked integer is $\FSdeg(Z(4,11))=3\,195\,455\,668\,223$, whereas the distinct
-generic-Hamiltonian coupled-cluster root count $\CCdeg$ (Remark~\ref{rem:ccdeg-distinction}) must
-be computed directly from the graph of the truncation map rather than from the formal Segre-series
-sum alone.
-
-\subsection{Relation between the two proofs of the critical case}
-
-The projection route of Section~\ref{sec:critical} and the stratification route of
-Section~\ref{sec:trichotomy} are logically independent: the first uses the ninety-four-orbit
-nullcone classification at $(4,8)$, the second uses only linear algebra over an arbitrary field. They
-certify different statements. The projection route proves the dimension equality; the stratification
-route proves that the incidence margin is strict and that support four never occurs. Neither implies
-the other, and the formal development keeps them in separate modules
-(\leanfile{CCDProjection.lean} and \leanfile{Z411SupportClosure.lean}) so that the independence is
-visible in the dependency graph.
-
-\subsection{On the bifurcation result}
-
-Theorem~\ref{thm:bifurcation} is worth stating in the language of the original problem: the radius
-bound $\varphi\le0$ is attained exactly when the residual norm falls below an explicit threshold that
-is \emph{linear} in $\beta_0$ with slope one, and whose constant term is determined by the unique
-positive solution of a cubic that does not involve $\beta_0$ at all. The threshold is therefore as
-simple as a discriminant would have been, and Theorem~\ref{thm:disc} shows that the discriminant is not
-merely more complicated but wrong.
-
-\subsection{Limits of the present results}
-
-We restate the open problems in the terms of this paper. Problem~\ref{prob:b10} concerns the exact
-codimension of the full-support high-corank stratum of $Z(5,11)$, together with its
-excess-corrected Segre invariant and generic-Hamiltonian root count $\CCdeg(Z(5,11))$; neither the
-sampling of the earlier numerical study nor the certificates formalised here determine them. Problem~\ref{prob:singles} concerns the global CCSD variety with singles, whose
-index combinatorics and degree structure are different. Beyond these, the relationship between the
-quadratic truncation studied here and the full CCSD equations — in particular which of the geometric
-features of $Z(d,v)$ survive the addition of the linear and higher-order terms — is not addressed by
-the present results.
+Complete-intersection behaviour is a small-$d$ phenomenon: for $d=4$ it fails for every $v\ge9$,
+and at $d=5$ already at $v=6$. The cause is the hole-star subspace, whose dimension
+$(d-1)\binom{v}{2}$ grows quadratically in $v$ while $N-M$ grows quartically with a smaller
+constant; the crossover is $d(d-3)(v-2)(v-3)>144$ (Lemma~\ref{lem:star-criterion}). The critical
+case balances projection loss and dimension deficit, $98-91=7=42-35$, and two independent routes
+certify the margin: Section~\ref{sec:critical} uses the ninety-four-orbit nullcone classification
+at $(4,8)$ to prove the dimension equality, while Section~\ref{sec:trichotomy} uses only linear
+algebra over an arbitrary field to prove the strict incidence margin and the absence of support
+four; they live in separate modules (\leanfile{CCDProjection.lean} and
+\leanfile{Z411SupportClosure.lean}). The positive results also fix $\FSdeg$; for $Z(4,11)$ it is
+$3\,195\,455\,668\,223$, whereas $\CCdeg$ (Remark~\ref{rem:ccdeg-distinction}) must be computed
+from the truncation graph. For the bifurcation, $\varphi\le0$ is attained exactly when the residual
+norm falls below an explicit threshold linear in $\beta_0$; Theorem~\ref{thm:disc} shows the
+discriminant is not merely more complicated but wrong. Problem~\ref{prob:b10} and
+Problem~\ref{prob:singles} remain open, as does which features of $Z(d,v)$ survive the addition of
+linear and higher-order terms in the full CCSD equations.
 
 \section{Formal verification}\label{sec:formal}
 
 \subsection{What is verified}
 
-Every theorem in this paper is a Lean~4 declaration. The development comprises $33$ production
-modules containing $620$ non-private theorem declarations ($1\,438$ theorem and lemma declarations
-including private auxiliary lemmas) and $400$ public definitions, structures and abbreviations. All
-modules compile against \textbf{Lean~4.36.0} and \textbf{Mathlib v4.36.0}. There are no occurrences of
-\leanm{sorry} or \leanm{native\_decide} in the suite, and every declaration passes the
-\leanm{standard\_only} axiom profile, which rejects \leanm{sorryAx}, \leanm{Lean.ofReduceBool},
-\leanm{Lean.trustCompiler} and any axiom outside
+Every theorem in this paper is a Lean~4 \cite{Lean4} declaration built on Mathlib \cite{Mathlib2020}.
+The development comprises $33$ production modules with $620$ non-private theorem declarations
+($1\,438$ theorem and lemma declarations including private auxiliary lemmas) and $400$ public
+definitions, structures and abbreviations. All modules compile against \textbf{Lean~4.36.0} and
+\textbf{Mathlib v4.36.0}; there are no occurrences of \leanm{sorry} or \leanm{native\_decide}, and
+every declaration passes the \leanm{standard\_only} axiom profile, rejecting \leanm{sorryAx},
+\leanm{Lean.ofReduceBool}, \leanm{Lean.trustCompiler} and any axiom outside
 $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$.
 
 \subsection{What the kernel checks that a paper does not}
 
-Three features of the formalisation are worth recording because they are not reproducible by reading
-a proof sketch.
-
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=2pt,topsep=2pt]
-\item \emph{Exact integer arithmetic.} The Segre sums, the integer $93\cdot2^{35}-1$, the modular
-inverses over $\mathbb{Z}/10007$, and the pivot determinant $-18$ are all computed inside the kernel.
-The decision procedure used is \leanm{decide} with kernel reduction, not a native-code evaluation, so
-the trusted base is not widened.
-\item \emph{Explicit certificates instead of asserted ranks.} Rank lower bounds are established by
-exhibiting integer matrices together with a right inverse modulo a prime
-(\leanm{MinorCertificate}, \leanm{matrix\_rank\_ge\_of\_zmod\_inv}); a rank assertion is never taken
-as an axiom. This is why the dimension computations survive scrutiny: their inputs are finite data.
-\item \emph{Dimension as ring Krull dimension.} All dimension statements are about
-$\mathrm{ringKrullDim}$ of an explicit quotient ring \eqref{eq:krulldim}, with the transportation
-lemmas \leanm{krullDim\_le\_iff} and \leanm{ringKrullDim\_quotient\_le\_nat} making the passage
-between the $\N$-valued and $\mathrm{WithBot}\ \N_{\infty}$-valued readings explicit.
+\item \emph{Exact integer arithmetic.} The Segre sums, $93\cdot2^{35}-1$, the modular inverses over
+$\mathbb{Z}/10007$, and the pivot determinant $-18$ are computed inside the kernel using
+\leanm{decide} with kernel reduction, not native-code evaluation.
+\item \emph{Explicit certificates instead of asserted ranks.} Rank lower bounds come from integer
+matrices with a right inverse modulo a prime (\leanm{MinorCertificate},
+\leanm{matrix\_rank\_ge\_of\_zmod\_inv}).
+\item \emph{Dimension as ring Krull dimension.} Dimension statements concern
+$\mathrm{ringKrullDim}$ of an explicit quotient ring \eqref{eq:krulldim}, with
+\leanm{krullDim\_le\_iff} and \leanm{ringKrullDim\_quotient\_le\_nat} making the passage between
+readings explicit.
 \end{enumerate}
 
-\subsection{Reproducing the verification}
-
-The suite is built as part of the public library
-\url{https://github.com/FormalChem/FormalChem-Research} with the toolchain pinned to
-\leanm{leanprover/lean4:v4.36.0}; the pinned Mathlib revision is fetched from the standard olean
-cache. Each declaration listed in Appendix~\ref{app:table} is audited individually under the
-\leanm{standard\_only} profile, and the repository's static checks reject any module-level
-\leanm{sorry}, any \leanm{native\_decide}, and any axiom outside the standard three.
+The suite builds in \url{https://github.com/FormalChem/FormalChem-Research} with the toolchain
+pinned to \leanm{leanprover/lean4:v4.36.0}; declarations in Appendix~\ref{app:table} are audited
+under \leanm{standard\_only}, and static checks reject \leanm{sorry}, \leanm{native\_decide}, and
+any nonstandard axiom.
 
 \appendix
 
-\section{Declaration index}\label{app:table}
+\section{Module index}\label{app:table}
 
-Table~\ref{tab:decls} lists every Lean declaration cited in this paper, with the module in which it is
-proved. Declaration names are given in short form; the module column identifies the file inside the
-library, and the namespaces follow the module path.
-
-\begin{table}[h]
-\centering
-\footnotesize
-\begin{tabular}{@{}p{0.44\textwidth}p{0.50\textwidth}@{}}
-\toprule
-Declaration & Module \\
-\midrule
-\multicolumn{2}{@{}l}{\emph{Definitions and basic lemmas}}\\
-\leanm{Pair}, \leanm{Quad4}, \leanm{DoubleExc}, \leanm{QuadExc} & \leanfile{CCResolventDegree.lean} \\
-\leanm{ccdVars}, \leanm{ccdQuads}, \leanm{ccdQuad}, \leanm{ccdQuad\_isHomogeneous\_two} & \leanfile{CCResolventDegree.lean} \\
-\leanm{card\_pair}, \leanm{card\_quad4}, \leanm{card\_doubleExc}, \leanm{card\_quadExc} & \leanfile{CCResolventDegree.lean} \\
-\leanm{excIndex}, \leanm{excIndex\_injective}, \leanm{excIndexEquiv} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{ccdPoly}, \leanm{ccdZeroLocus}, \leanm{mem\_ccdZeroLocus\_iff} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{ccdZeroLocus\_eq\_zeroLocus}, \leanm{ccdPoly\_eval\_zero} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{ccdZeroLocus\_krullDim\_ge\_expected}, \leanm{ccdZeroLocus\_krullDim\_symm} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{krullDim}, \leanm{krullDim\_le\_iff}, \leanm{ringKrullDim\_quotient\_le\_nat} & \leanfile{CCZ412CoordBridge.lean} \\
-\leanm{quadFactors}, \leanm{quadSumOn}, \leanm{ccdQuad\_eq\_quadSum} & \leanfile{CCGlobalCIAndExcess.lean} \\
-\midrule
-\multicolumn{2}{@{}l}{\emph{The critical case and the classification}}\\
-\leanm{z48\_complete\_intersection\_krullDim} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{z49\_complete\_intersection\_krullDim} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{z410\_complete\_intersection\_krullDim} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{z510\_complete\_intersection\_krullDim} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{z412\_complete\_intersection\_unconditional}, \leanm{z412\_ccdeg\_unconditional} & \leanfile{CCZ412NullconeClassification.lean} \\
-\leanm{z412\_nullcone\_classification}, \leanm{z412\_two\_git\_premises} & \leanfile{CCZ412NullconeClassification.lean} \\
-\leanm{z412\_dimension\_transport}, \leanm{z412\_complete\_intersection\_krullDim} & \leanfile{CCDProjection.lean} \\
-\leanm{z411\_projection\_bound}, \leanm{old\_row\_zero}, \leanm{offPlane}, \leanm{fiber\_subset} & \leanfile{CCDProjection.lean} \\
-\leanm{z411\_complete\_intersection\_fully\_unconditional} & \leanfile{CCGeneralClassificationComplete.lean} \\
-\leanm{z411\_dimension\_and\_segre\_sum}, \leanm{ccd\_complete\_intersection\_iff\_in\_six} & \leanfile{CCGeneralClassificationComplete.lean} \\
-\leanm{ccd\_not\_complete\_intersection\_outside\_six} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{ccd\_not\_complete\_intersection\_outside\_ten} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{holeStarSubmodule}, \leanm{d4\_holeFixed\_subspace} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{holeStar\_gt\_expected\_iff\_prod}, \leanm{holeStar\_prod\_gt\_144\_iff} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{star\_obstruction\_exact\_ordered}, \leanm{star\_obstruction\_exact\_symmetric} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{ciPairsOrdered}, \leanm{ciPairsSymmetric}, \leanm{starExceptionPairsOrdered} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\midrule
-\multicolumn{2}{@{}l}{\emph{Support--rank trichotomy}}\\
-\leanm{Coords}, \leanm{Coords.supportDim}, \leanm{Coords.psi} & \leanfile{WedgeCoordinates.lean} \\
-\leanm{Coords.simple}, \leanm{Coords.five}, \leanm{pivot\_dichotomy} & \leanfile{WedgeMinors.lean} \\
-\leanm{simple\_ranks}, \leanm{five\_ranks} & \leanfile{WedgeLowRank.lean} \\
-\leanm{exists\_reduced}, \leanm{Reduced}, \leanm{Represents}, \leanm{represents\_basis} & \leanfile{TrivectorReduction.lean} \\
-\leanm{represents\_support}, \leanm{supportDim\_eq\_contraction\_rank} & \leanfile{SupportContraction.lean} \\
-\leanm{support\_cases}, \leanm{no\_support\_four} & \leanfile{Z411SupportClosure.lean} \\
-\leanm{support\_three\_normal\_form}, \leanm{support\_five\_normal\_form} & \leanfile{Z411SupportClosure.lean} \\
-\leanm{wedge\_rank\_ge\_twelve}, \leanm{wedge\_kernel\_le\_nine} & \leanfile{Z411SupportClosure.lean} \\
-\leanm{z411\_all\_nonzero\_trivectors\_ci\_margin}, \leanm{max\_incidence\_bound} & \leanfile{Z411SupportClosure.lean} \\
-\midrule
-\multicolumn{2}{@{}l}{\emph{Segre calculus and excess}}\\
-\leanm{fultonDelta}, \leanm{fultonDelta\_coeff}, \leanm{completeIntersectionSegre} & \leanfile{CCGlobalCIAndExcess.lean} \\
-\leanm{fultonDelta\_complete\_intersection}, \leanm{fultonDelta\_complete\_intersection\_sum} & \leanfile{CCGlobalCIAndExcess.lean} \\
-\leanm{z410\_exact\_ccdeg}, \leanm{z411\_exact\_ccdeg}, \leanm{z510\_exact\_ccdeg} & \leanfile{CCGlobalCIAndExcess.lean} \\
-\leanm{naiveFultonCICCdeg}, \leanm{fultonDelta\_skewToy\_strict\_drop}, \leanm{skewToySegre} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{schubert\_deg\_Z\_V5}, \leanm{schubert\_deg\_Z\_H4} & \leanfile{CCGlobalCIAndExcess.lean} \\
-\midrule
-\multicolumn{2}{@{}l}{\emph{Quartic CCSD bifurcation}}\\
-\leanm{Bounds}, \leanm{Bounds.phi}, \leanm{Bounds.psiDeriv} & \leanfile{QuarticCCSDBifurcation.lean} \\
-\leanm{Bounds.phi\_strictConvexOn}, \leanm{Bounds.existsUnique\_rStar} & \leanfile{QuarticCCSDBifurcation.lean} \\
-\leanm{Bounds.exists\_phi\_neg\_iff}, \leanm{Bounds.exists\_phi\_nonpos\_iff} & \leanfile{QuarticCCSDBifurcation.lean} \\
-\leanm{Bounds.quadratic}, \leanm{Bounds.quadratic\_boundary}, \leanm{Bounds.cubic} & \leanfile{QuarticCCSDBifurcation.lean} \\
-\leanm{quarticDiscriminant}, \leanm{quarticDiscriminant\_expansion} & \leanfile{QuarticCCSDBifurcation.lean} \\
-\leanm{naive\_quartic\_discriminant\_disagrees} & \leanfile{QuarticCCSDBifurcation.lean} \\
-\midrule
-\multicolumn{2}{@{}l}{\emph{The five-electron boundary}}\\
-\leanm{z511\_reducible\_over\_charZero\_field}, \leanm{z511\_reducible\_over\_rat} & \leanfile{CCGlobalCIAndExcess.lean} \\
-\leanm{z511\_krullDim\_ge\_80} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{z511\_non\_equidimensional\_over\_complex} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{z511\_pV5\_component\_dim\_eq\_80} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{z511\_three\_smooth\_witnesses\_mixed\_dims} & \leanfile{CCZ511NonEquidimAndPfaffian.lean} \\
-\leanm{z511\_both\_top\_components\_smooth\_dim\_80} & \leanfile{CCZ511SmoothAndToys.lean} \\
-\leanm{fgnp\_boundary\_z511\_falsifies\_ci\_premise} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{d5\_ccd\_not\_regularSeq} & \leanfile{CCGeneralCCDBreakdown.lean} \\
-\leanm{MinorCertificate}, \leanm{matrix\_rank\_ge\_of\_zmod\_inv} & \leanfile{CCGlobalCIAndExcess.lean} \\
-\leanm{matrix\_det\_ne\_zero\_of\_zmod\_right\_inv} & \leanfile{CCGlobalCIAndExcess.lean} \\
-\bottomrule
-\end{tabular}
-\caption{Declaration index. Modules are relative to the library root; declaration names are the short
-names, which are unique within the development.}
-\label{tab:decls}
-\end{table}
+{\footnotesize\raggedright
+The $33$ production modules of \texttt{Conjectures/CoupledCluster/Stage10Closure/}, with
+declarations anchored inline: top level \leanfile{CCDProjection.lean},
+\leanfile{CCGeneralClassificationComplete.lean}, \leanfile{QuarticCCSDBifurcation.lean},
+\leanfile{SupportContraction.lean}, \leanfile{TrivectorFrame.lean},
+\leanfile{TrivectorReduction.lean}, \leanfile{WedgeCoordinates.lean},
+\leanfile{WedgeLowRank.lean}, \leanfile{WedgeMinors.lean},
+\leanfile{Z411SupportClosure.lean}; under \texttt{Prerequisites/}:
+\leanfile{CCGeneralCCDBreakdown.lean}, \leanfile{CCGlobalCIAndExcess.lean},
+\leanfile{CCInfiniteFamiliesAndPfaffian.lean}, \leanfile{CCIntervalNorm.lean},
+\leanfile{CCResolventDegree.lean}, \leanfile{CCZ412AGReduction.lean},
+\leanfile{CCZ412CasimirInvariants.lean}, \leanfile{CCZ412ChevalleySlice.lean},
+\leanfile{CCZ412CompleteIntersection.lean}, \leanfile{CCZ412CoordBridge.lean},
+\leanfile{CCZ412E7Lie.lean}, \leanfile{CCZ412GradedJM.lean}, \leanfile{CCZ412KrullTools.lean},
+\leanfile{CCZ412NilpotentOrbits.lean}, \leanfile{CCZ412NilpotentOrbitsA.lean},
+\leanfile{CCZ412NilpotentOrbitsB.lean}, \leanfile{CCZ412NullconeCerts.lean},
+\leanfile{CCZ412NullconeClassification.lean}, \leanfile{CCZ412NullconeCore.lean},
+\leanfile{CCZ412OrbitDimension.lean}, \leanfile{CCZ412TwoPremiseReduction.lean},
+\leanfile{CCZ511NonEquidimAndPfaffian.lean}, \leanfile{CCZ511SmoothAndToys.lean}.
+The prerequisites cover the $Z(4,12)$ nullcone classification and $E_7$ reduction, the
+Krull-dimension bridge, the CCD quadrics, the trivector normal forms, and the $Z(5,11)$
+witnesses.\par}
 
 \section*{Acknowledgements}
 
 Project supervision and scholarly responsibility rest with Keqin Hu (Oasis Era, \texttt{hkq@lvzhou.tech}).
-We thank the several large language models that participated in the exploration and the
-formalisation, and the maintainers of Mathlib for the algebraic-geometry infrastructure on which the
-Krull-dimension layer rests.
+We thank the large language models that participated in the exploration and formalisation, and
+the Mathlib maintainers for the algebraic-geometry infrastructure of the Krull-dimension layer.
 
+{\small
 \bibliographystyle{plainnat}
-\bibliography{refs}
+\bibliography{refs}}
 
 \end{document}
