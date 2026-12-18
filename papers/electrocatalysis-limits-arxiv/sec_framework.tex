@@ -1,194 +1,165 @@
 % ============================================================================
 \section[General m-step unicyclic framework]{General $m$-step unicyclic framework}\label{sec:framework}
 
-\subsection{Model, conventions, and the electrochemical parametrization}
+\subsection{Model, conventions, and electrochemical parametrization}
 
-We consider a single type of active site $*$ carrying $m\ge1$ monodentate
-intermediates $\theta_j$, $j\in\{0,\dots,m-1\}$, arranged on a cycle
-$\mathbb{Z}/m$. Step $i$ converts $\theta_i$ into $\theta_{i+1}$ with forward and
-reverse rate constants $k_i^+$ and $k_i^-$, both assumed strictly positive, and
-the site balance is $\sum_j\theta_j=1$. With $J$ the common steady-state net
-flux, mass action gives
+Consider a single active-site type $*$ carrying $m\ge1$ monodentate
+intermediates with coverages $\theta_j$, $j\in\mathbb{Z}/m$, summing to
+$\sum_j\theta_j=1$. Step $i$ converts $\theta_i$ to $\theta_{i+1}$ with strictly
+positive rate constants $k_i^+,k_i^->0$, so steady-state mass action with net
+flux $J$ reads
 \begin{equation}\label{eq:ss}
 k_i^+\,\theta_i-k_i^-\,\theta_{i+1}=J,\qquad i\in\mathbb{Z}/m,
 \qquad \sum_{j}\theta_j=1 .
 \end{equation}
-
-Electrochemical driving enters through Butler--Volmer kinetics. In the
-conventions of the accompanying library (and of Ref.~\cite{formalchem}),
+Electrochemical driving follows the Butler--Volmer conventions of
+Ref.~\cite{formalchem}:
 \begin{equation}\label{eq:bv}
 \mathrm{bvF}(k_0,\alpha,g,\eta)=k_0e^{\alpha g\eta},\qquad
 \mathrm{bvR}(k_0,\alpha,g,\eta)=k_0e^{-(1-\alpha)g\eta},
 \end{equation}
-with $g>0$ the charge--potential coupling (in $V^{-1}$). Writing
+where $g>0$ is the charge--potential coupling (in $\mathrm{V}^{-1}$). Writing
 $\beta=1/(k_BT)>0$ (in $\mathrm{eV}^{-1}$) and $f=F/(RT)>0$ (in
-$\mathrm{V}^{-1}$), a step with transfer coefficient $\alpha_i$, intrinsic
+$\mathrm{V}^{-1}$), step $i$ with transfer coefficient $\alpha_i$, intrinsic
 barrier $E_{a,i}$, attempt frequency $\nu_i>0$, and electron count $n_i$ has
 \begin{equation}\label{eq:rates}
 k_i^+(\eta)=\mathrm{bvF}\big(k_{i,0}^+,\alpha_i,n_if,\eta\big),\qquad
 k_i^-(\eta)=\mathrm{bvR}\big(k_{i,0}^-,\alpha_i,n_if,\eta\big),
 \end{equation}
-where
 \begin{equation}\label{eq:k0}
 k_{i,0}^+=\nu_ie^{-\beta(E_{a,i}+\alpha_i\Delta G_i^0)},\qquad
 k_{i,0}^-=\nu_ie^{-\beta(E_{a,i}-(1-\alpha_i)\Delta G_i^0)},\qquad
 \Delta G_i^0=G_{i+1}^0-G_i^0 .
 \end{equation}
-The free energies $G_j^0$ are \emph{equilibrium excess} free energies: they are
-measured at the reversible potential $U=U_{\rm eq}$ ($\eta=0$), so that the
-reversible electrochemical work has already been subtracted. Two structural
-consequences are used repeatedly.
-\begin{enumerate}[label=(\alph*),leftmargin=1.9em,itemsep=1pt]
-\item \emph{Gauge invariance.} Only differences $G_{i+1}^0-G_i^0$ enter
-\eqref{eq:k0}; shifting all $G_j^0$ by a constant changes nothing. Equivalently,
-the cycle closes, $\sum_i\Delta G_i^0=0$.
-\item \emph{Detailed-balance ratio.} Dividing the two lines of
-\eqref{eq:k0} and applying \eqref{eq:bv},
+The energies $G_j^0$ are equilibrium excess free energies at $U=U_{\rm eq}$
+($\eta=0$), with reversible electrochemical work subtracted. Shifting every
+$G_j^0$ by a constant leaves all $\Delta G_i^0$ unchanged (gauge invariance,
+with automatic cycle closure $\sum_i\Delta G_i^0=0$). Dividing the two lines of
+\eqref{eq:k0} and applying \eqref{eq:bv} yields the detailed-balance ratios
 \begin{equation}\label{eq:ratio}
 \frac{k_i^-(\eta)}{k_i^+(\eta)}
 =\exp\!\big(\beta\Delta G_i^0-n_if\eta\big),
 \qquad
 \prod_{r}\frac{k_r^-(\eta)}{k_r^+(\eta)}=\exp(-n_ef\eta),
-\qquad n_e:=\sum_i n_i .
+\qquad n_e:=\sum_i n_i>0 .
 \end{equation}
-\end{enumerate}
-The total electron number $n_e$ must be positive; individual steps may be purely
-chemical ($n_i=0$). In thermodynamic applications we restrict to the physical
-envelope $n_i\ge0$ and $\alpha_i\in[0,1]$, but the algebraic results of
-Sec.~\ref{sec:suite2} require only $n_e>0$ and hold for real $n_i$ and
-$\alpha_i$.
+Individual steps may be purely chemical ($n_i=0$). Thermodynamic applications
+restrict to $n_i\ge0$ and $\alpha_i\in[0,1]$, while the algebraic identities of
+Sec.~\ref{sec:suite2} require only $n_e>0$ with arbitrary real $n_i,\alpha_i$.
 
 \subsection{Christiansen weights and the exponential family}
 
-Let $d(j,i)=(i-j)\bmod m\in\{0,\dots,m-1\}$ be the number of steps from $j$ to
-$i$ along the cycle, and define the weight of the path from $j$ to $i$ as
+Let $d(j,i)=(i-j)\bmod m\in\{0,\dots,m-1\}$ be the forward step distance from
+$j$ to $i$, and define the path weights, site weights, and Christiansen
+denominator
 \begin{equation}\label{eq:term}
 \mathcal{T}(i,j)=\frac{1}{k_i^+}\prod_{r=0}^{d(j,i)-1}
-\frac{k_{j+r}^-}{k_{j+r}^+},
+\frac{k_{j+r}^-}{k_{j+r}^+},\qquad
+\mathcal{W}_j=\sum_i\mathcal{T}(i,j),\qquad
+\mathcal{Z}=\sum_j\mathcal{W}_j>0 ,
 \end{equation}
-with the empty product equal to one. The Christiansen weight and denominator
-are $\mathcal{W}_j=\sum_i\mathcal{T}(i,j)$ and
-$\mathcal{Z}=\sum_j\mathcal{W}_j>0$.
+with the empty product equal to unity.
 
 \begin{thmC1}[Unique positive steady state]\label{thm:c1}
-Let $k_i^+,k_i^->0$ for all $i$. Set
-\[
-\theta_j^\star=\frac{\mathcal{W}_j}{\mathcal{Z}},\qquad
-J^\star=\frac{1-\prod_{r}k_r^-/k_r^+}{\mathcal{Z}} .
-\]
-Then \emph{(i)} $\theta_j^\star>0$ for all $j$ and $\sum_j\theta_j^\star=1$;
+For any $k_i^+,k_i^->0$, set
+$\theta_j^\star=\mathcal{W}_j/\mathcal{Z}$ and
+$J^\star=\big(1-\prod_r k_r^-/k_r^+\big)/\mathcal{Z}$.
+Then \emph{(i)} $\theta_j^\star>0$ and $\sum_j\theta_j^\star=1$;
 \emph{(ii)} $k_i^+\theta_i^\star-k_i^-\theta_{i+1}^\star=J^\star$ for all $i$;
-\emph{(iii)} if $(\theta,J)$ satisfies \eqref{eq:ss}, then
-$\theta=\theta^\star$ and $J=J^\star$. The statement covers equilibrium
-($\prod_rk_r^-/k_r^+=1$) and nonequilibrium steady states alike.
+and \emph{(iii)} any $(\theta,J)$ satisfying \eqref{eq:ss} equals
+$(\theta^\star,J^\star)$. The result holds at equilibrium
+($\prod_rk_r^-/k_r^+=1$) and arbitrarily far from equilibrium.
 \end{thmC1}
 
-Part (iii) is the substantive one: it rules out a second steady state without
-any assumption on the magnitude of the driving force. Its proof rests on a
-perturbation argument. Let $\delta=\theta-\theta^\star$, so that
-$\sum_i\delta_i=0$ and
-$k_i^+\delta_i-k_i^-\delta_{i+1}=\Delta:=J-J^\star$ for all $i$. By exchanging
-$\theta$ and $\theta^\star$ if necessary we may take $\Delta\ge0$, which gives
-$\delta_{i+1}\le(k_i^+/k_i^-)\,\delta_i$ for every $i$. Choose $j$ with
-$\delta_j\le0$ (such an index exists because $\sum_i\delta_i=0$). Then
-$\delta_{j+1}\le(k_j^+/k_j^-)\delta_j\le0$, and induction around the cycle gives
-$\delta_i\le0$ for all $i$; combined with $\sum_i\delta_i=0$ this forces
-$\delta=0$, and then $\Delta=0$. The argument is uniform in the sign of the
-driving force and uses positivity of the rates only to make the quotients
-meaningful, not to invoke linear-algebra invertibility.
-
-Substituting \eqref{eq:rates}--\eqref{eq:k0} into \eqref{eq:term} turns the
-weights into an exponential family in the overpotential.
+\paragraph{Proof.}
+Positivity and normalization follow from $\mathcal{T}(i,j)>0$ and
+$\mathcal{Z}=\sum_j\mathcal{W}_j$. Splitting each path in $\mathcal{W}_j$ at its
+first step gives the recursion
+$\mathcal{W}_j=\frac{1}{k_j^+}+\frac{k_j^-}{k_j^+}\mathcal{W}_{j+1}
+-\frac{1}{k_j^+}\prod_r\frac{k_r^-}{k_r^+}$
+(the final term subtracts the full-cycle double count), so
+$k_j^+\mathcal{W}_j-k_j^-\mathcal{W}_{j+1}=1-\prod_rk_r^-/k_r^+$, proving (ii)
+upon dividing by $\mathcal{Z}$. For uniqueness, let
+$\delta=\theta-\theta^\star$ and $\Delta=J-J^\star$, so $\sum_i\delta_i=0$ and
+$k_i^+\delta_i-k_i^-\delta_{i+1}=\Delta$. Swapping $\theta$ and $\theta^\star$
+if needed, assume $\Delta\ge0$, whence
+$\delta_{i+1}\le(k_i^+/k_i^-)\delta_i$ for every $i$. Since $\sum_i\delta_i=0$,
+some index satisfies $\delta_j\le0$; induction around the cycle yields
+$\delta_i\le0$ for all $i$, forcing $\delta=0$ and hence $\Delta=0$. \qed
 
 \begin{thmC2}[Christiansen exponential representation]\label{thm:c2}
 For every $i,j$ and every $\eta\in\R$,
 \begin{equation}\label{eq:c2term}
 \mathcal{T}(i,j;\eta)=\exp\!\big(L_0(i,j)-X(i,j)\,f\eta\big),
 \end{equation}
-with the electrochemical length
-$X(i,j)=N(j\to i)+\alpha_in_i$, where $N(j\to i)=\sum_{r=0}^{d(j,i)-1}n_{j+r}$,
-and the zero-drive logarithm
+with electrochemical length $X(i,j)=N(j\to i)+\alpha_in_i$,
+$N(j\to i)=\sum_{r=0}^{d(j,i)-1}n_{j+r}$, and zero-drive logarithm
 \begin{equation}\label{eq:L0}
 L_0(i,j)=-\ln\nu_i+\beta\big(E_{a,i}+(1-\alpha_i)G_i^0+\alpha_iG_{i+1}^0-G_j^0\big).
 \end{equation}
-Consequently
+Consequently,
 \begin{equation}\label{eq:c2flux}
 J(\eta)=\frac{1-e^{-n_ef\eta}}{\displaystyle\sum_{i}\sum_{j}
 \exp\!\big(L_0(i,j)-X(i,j)f\eta\big)} .
 \end{equation}
 \end{thmC2}
 
-Three features of \eqref{eq:c2flux} drive everything that follows.
-First, the numerator is the universal Nernst driving force and carries no
-mechanistic information. Second, all mechanistic information sits in a single
-partition sum over $m^2$ states $(i,j)$, each with weight
-$\exp(L_0-Xf\eta)$. Third, the exponent is \emph{linear} in $\eta$, so the
-$\eta$-dependence of the partition function is the Laplace transform of a
-discrete measure on the electrochemical lengths $X(i,j)$. This is why the
-response theory of Sec.~\ref{sec:suite2} takes the form of a variance identity.
+\paragraph{Proof.}
+From \eqref{eq:bv}--\eqref{eq:ratio},
+$1/k_i^+=\nu_i^{-1}\exp(\beta E_{a,i}+\beta\alpha_i\Delta G_i^0-\alpha_in_if\eta)$
+and $k_{j+r}^-/k_{j+r}^+=\exp(\beta\Delta G_{j+r}^0-n_{j+r}f\eta)$. Multiplying
+along $j\to i$ telescopes $\sum_{r=0}^{d-1}\Delta G_{j+r}^0=G_i^0-G_j^0$,
+giving \eqref{eq:c2term}--\eqref{eq:L0}, while \eqref{eq:ratio} yields the
+numerator $1-e^{-n_ef\eta}$ in \eqref{eq:c2flux}. \qed
 
-For unit electron counts ($n_i\equiv1$), which covers OER, HER and the
-hydrogenation steps of $\mathrm{CO_2}$ reduction, one has $N(j\to i)=d(j,i)$
-and hence
+Three structural properties of \eqref{eq:c2flux} underpin the entire paper:
+the numerator is a mechanism-independent Nernst factor; all mechanistic content
+resides in the $m^2$-term partition sum $\mathcal{Z}$; and because the exponent
+is affine in $\eta$, $\mathcal{Z}(\eta)$ is the Laplace transform of a discrete
+measure on $X(i,j)$ (which is gauge-invariant because $(1-\alpha_i)+\alpha_i-1=0$).
+For unit electron counts ($n_i\equiv1$, covering OER, HER, and $\mathrm{CO_2}$
+hydrogenation steps), $N(j\to i)=d(j,i)$ and
 \begin{equation}\label{eq:Xbounds}
 X(i,j)=d(j,i)+\alpha_i\;\in\;[\alpha_{\min},\,m-1+\alpha_{\max}]
 \quad\text{whenever } \alpha_{\min}\le\alpha_i\le\alpha_{\max}.
 \end{equation}
-This elementary range is the origin of the global Tafel envelope of
-Theorem~\ref{thm:2a}.
 
-\begin{rem}[Gauge invariance]
-Adding a constant $C$ to every $G_j^0$ leaves $L_0(i,j)$ unchanged, because
-$(1-\alpha_i)+\alpha_i-1=0$. The model therefore depends only on the differences
-$G_{i+1}^0-G_i^0$, and the cycle closure $\sum_i\Delta G_i^0=0$ is automatic.
-The same cancellation is what makes the $G$-dependent terms telescope in the
-diagonal sums of Appendix~\ref{app:proofs1}.
-\end{rem}
+Every sharp equality criterion in Sec.~\ref{sec:suite1} rests on the strict
+form of Jensen's inequality for the exponential:
 
 \begin{thmC0}[Exponentially weighted Jensen, with equality case]\label{lem:c0}
-Let $\iota$ be a finite nonempty index set, $p:\iota\to\R$ with $p_x>0$ and
+Let $\iota$ be a finite nonempty index set, $p:\iota\to\R$ satisfy $p_x>0$ and
 $\sum_xp_x=1$, and $a:\iota\to\R$. Then
-\[
-\exp\!\Big(\sum_xp_xa_x\Big)\le\sum_xp_xe^{a_x},
-\]
+$\exp\!\big(\sum_xp_xa_x\big)\le\sum_xp_xe^{a_x}$,
 with equality if and only if $a_x=a_y$ for all $x,y$.
 \end{thmC0}
 
-Lemma~\ref{lem:c0} is the engine behind every equality statement in
-Sec.~\ref{sec:suite1}: geometric means are attained exactly when the averaged
-exponents are constant, which translates into the physical statement that
-\emph{all} intermediates and \emph{all} intrinsic rate prefactors are
-degenerate.
+\subsection{Exact compatibility with the four-step OER baseline}
 
-\subsection{Compatibility with the four-step OER baseline}
-
-The framework must reduce exactly, not approximately, to the four-step OER
-denominator used in earlier work of this programme. Let
-$\mathcal{D}_{\mathrm{OER}}$ and $J_{\mathrm{OER}}$ denote the sixteen-term
-denominator and the net flux of the baseline library \cite{formalchem}, and let
-$J_{\mathrm{OER}}^{\mathrm{BV}}$ be the same flux evaluated with
-Butler--Volmer rates.
+Let $\mathcal{D}_{\mathrm{OER}}$, $J_{\mathrm{OER}}$, and
+$J_{\mathrm{OER}}^{\mathrm{BV}}$ denote the explicitly enumerated sixteen-term
+denominator, net flux, and Butler--Volmer flux of the baseline four-step OER
+library \cite{formalchem}.
 
 \begin{thmC3}[Exact bridge to the OER baseline]\label{thm:c3}
-\emph{(i)} For all positive $k^\pm:\{0,1,2,3\}\to(0,\infty)$,
+\emph{(i)} For all $k^\pm:\{0,1,2,3\}\to(0,\infty)$,
 \[
 \mathcal{Z}(k^+,k^-)\prod_{i=0}^{3}k_i^+=\mathcal{D}_{\mathrm{OER}}(k^+,k^-),
 \qquad
 J^\star(k^+,k^-)=J_{\mathrm{OER}}(k^+,k^-).
 \]
-\emph{(ii)} If $p$ is an electrochemical parameter set with $n_i=1$ for all $i$,
-and $p_{\rm OER}$ is the associated Butler--Volmer parameter set
-$(a_i,b_i,\alpha_i,f)=(k_{i,0}^+,k_{i,0}^-,\alpha_i,f)$, then for every $\eta$,
-\[
-J_p(\eta)=J_{\mathrm{OER}}^{\mathrm{BV}}(p_{\rm OER},\eta).
-\]
+\emph{(ii)} For any electrochemical parameter set $p$ with $n_i\equiv1$ and its
+associated Butler--Volmer parameter set
+$p_{\rm OER}=(k_{i,0}^+,k_{i,0}^-,\alpha_i,f)$,
+$J_p(\eta)=J_{\mathrm{OER}}^{\mathrm{BV}}(p_{\rm OER},\eta)$ for every $\eta$.
 \end{thmC3}
 
-Theorem~\ref{thm:c3} is a consistency check rather than a new physical
-statement, but it matters for two reasons. It certifies that the general
-$m$-step formulas of this section are the same objects as the explicitly
-enumerated sixteen terms of the OER literature, and it allows the general
-theorems to be instantiated on the baseline model without re-deriving the
-denominator. The Lean proof of part (i) multiplies the Christiansen denominator
-by $\prod_ik_i^+$ and matches the four tree weights term by term; part (ii)
-follows from \eqref{eq:ratio} with $n_i=1$.
+\paragraph{Proof.}
+Multiplying \eqref{eq:term} by $\prod_{k=0}^3 k_k^+$ cancels $k_i^+$ and the
+$d(j,i)$ forward factors along $j\to i$, leaving the spanning-tree weight
+$\big(\prod_{r=0}^{d-1}k_{j+r}^-\big)\big(\prod_{k\notin\{i,j,\dots,j+d-1\}}k_k^+\big)$
+of $m-1=3$ edges rooted at $j$ with forward edge $i$ deleted. Summing over
+$(i,j)$ matches $\mathcal{D}_{\mathrm{OER}}$ term by term, and multiplying
+numerator and denominator of $J^\star$ by $\prod_ik_i^+$ gives
+$J^\star=J_{\mathrm{OER}}$. Part (ii) follows directly from \eqref{eq:ratio}
+with $n_i\equiv1$. \qed
