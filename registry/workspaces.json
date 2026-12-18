@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "root_libraries": [
+    {
+      "name": "GACPersistence",
+      "path": "vendor/openai-math-persistence/lean",
+      "build_mode": "lake",
+      "commands": [
+        "lake build GACPersistence"
+      ]
+    },
+    {
+      "name": "Papers",
+      "path": "lean/Papers",
+      "build_mode": "lake",
+      "commands": [
+        "lake build Papers"
+      ]
+    },
+    {
+      "name": "ComparatorChallenges",
+      "path": "lean/ComparatorChallenges",
+      "build_mode": "lake",
+      "commands": [
+        "lake build ComparatorChallenges"
+      ]
+    },
+    {
+      "name": "Conjectures",
+      "path": "lean/Conjectures",
+      "build_mode": "lake",
+      "commands": [
+        "lake build Conjectures"
+      ]
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "PerdewSunFx",
+      "path": "workspaces/PerdewSunFx",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "python3 -B workspaces/PerdewSunFx/Stage7CClosure/verify.py .lake/packages"
+      ],
+      "manuscript_slug": "perdew-sun-exact-exchange-arxiv",
+      "manuscript_path": "manuscripts/perdew-sun-exact-exchange-arxiv"
+    },
+    {
+      "name": "SchurPSD",
+      "path": "workspaces/PerdewSunFx/SchurPSD/lean",
+      "build_mode": "audit_prebuilt",
+      "commands": [
+        "bash workspaces/PerdewSunFx/SchurPSD/lean/verify_all.sh --log .lake/schur-audit.log",
+        "bash workspaces/PerdewSunFx/SchurPSD/lean/verify_stage6_bridge.sh",
+        "bash workspaces/PerdewSunFx/SchurPSD/lean/verify_stage6_cert.sh"
+      ],
+      "manuscript_slug": "perdew-sun-exact-exchange-arxiv",
+      "manuscript_path": "manuscripts/perdew-sun-exact-exchange-arxiv",
+      "evidence_path": "evidence/PerdewSunFx/SchurPSD",
+      "stage6_baseline_commit": "1d9ba43c086435671125f7d092ada29fff314f7b"
+    },
+    {
+      "name": "Stage7BridgeRepair",
+      "path": "workspaces/PerdewSunFx/Stage7BridgeRepair",
+      "build_mode": "integer_replay",
+      "commands": [
+        "python3 -B workspaces/PerdewSunFx/Stage7BridgeRepair/replay_record.py evidence/PerdewSunFx/SchurPSD/stage6_track_6a_break_0867/record_cert_0867.json"
+      ],
+      "manuscript_slug": "perdew-sun-exact-exchange-arxiv",
+      "manuscript_path": "manuscripts/perdew-sun-exact-exchange-arxiv",
+      "evidence_path": "evidence/PerdewSunFx/SchurPSD/stage6_track_6a_break_0867/record_cert_0867.json"
+    },
+    {
+      "name": "Stage7CClosure",
+      "path": "workspaces/PerdewSunFx/Stage7CClosure",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "python3 -B workspaces/PerdewSunFx/Stage7CClosure/verify.py .lake/packages"
+      ],
+      "manuscript_slug": "perdew-sun-exact-exchange-arxiv",
+      "manuscript_path": "manuscripts/perdew-sun-exact-exchange-arxiv"
+    },
+    {
+      "name": "RefinedBMV",
+      "path": "workspaces/RefinedBMV",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "python3 -B workspaces/RefinedBMV/verify.py core",
+        "python3 -B workspaces/RefinedBMV/verify.py r3",
+        "python3 -B workspaces/RefinedBMV/verify.py r5-sample",
+        "python3 -B workspaces/RefinedBMV/verify.py r5",
+        "python3 -B workspaces/RefinedBMV/verify.py alln"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv",
+      "evidence_path": "evidence/RefinedBMV"
+    },
+    {
+      "name": "Phase7D3M5AllN",
+      "path": "workspaces/RefinedBMV/Phase7D3M5AllN",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "python3 -B workspaces/RefinedBMV/Phase7D3M5AllN/verify.py .lake/packages"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean",
+      "path": "workspaces/RefinedBMV/lean",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "python3 -B workspaces/RefinedBMV/verify.py core"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean_alln",
+      "path": "workspaces/RefinedBMV/lean_alln",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "bash workspaces/RefinedBMV/lean_alln/verify.sh"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean_alln_box",
+      "path": "workspaces/RefinedBMV/lean_alln_box",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "bash workspaces/RefinedBMV/lean_alln_box/verify.sh"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean_alln_finite",
+      "path": "workspaces/RefinedBMV/lean_alln_finite",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "bash workspaces/RefinedBMV/lean_alln_finite/build.sh",
+        "bash workspaces/RefinedBMV/lean_alln_finite/verify.sh"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean_alln_interior_core",
+      "path": "workspaces/RefinedBMV/lean_alln_interior_core",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "bash workspaces/RefinedBMV/lean_alln_interior_core/verify.sh"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean_alln_master",
+      "path": "workspaces/RefinedBMV/lean_alln_master",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "bash workspaces/RefinedBMV/lean_alln_master/verify.sh"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean_alln_sparse",
+      "path": "workspaces/RefinedBMV/lean_alln_sparse",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "bash workspaces/RefinedBMV/lean_alln_sparse/verify.sh"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean_phase5_r3",
+      "path": "workspaces/RefinedBMV/lean_phase5_r3",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "bash workspaces/RefinedBMV/lean_phase5_r3/verify.sh"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/lean_phase5_r5",
+      "path": "workspaces/RefinedBMV/lean_phase5_r5",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "bash workspaces/RefinedBMV/lean_phase5_r5/verify.sh"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/phase4a_design",
+      "path": "workspaces/RefinedBMV/phase4a_design",
+      "build_mode": "prototype",
+      "commands": [
+        "bash workspaces/RefinedBMV/phase4a_design/run_lean.sh PackedIdentity"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "RefinedBMV/phase5_design",
+      "path": "workspaces/RefinedBMV/phase5_design",
+      "build_mode": "source_only",
+      "commands": [],
+      "manuscript_slug": "refined-bmv-d3-m5-all-n-arxiv",
+      "manuscript_path": "manuscripts/refined-bmv-d3-m5-all-n-arxiv"
+    },
+    {
+      "name": "CoupledCluster/stage10_design",
+      "path": "workspaces/CoupledCluster/stage10_design",
+      "build_mode": "design_only",
+      "commands": [],
+      "manuscript_slug": "coupled-cluster-ccd-classification-arxiv",
+      "manuscript_path": "manuscripts/coupled-cluster-ccd-classification-arxiv",
+      "skeleton_path": "workspaces/CoupledCluster/stage10_design/lean_skeletons"
+    }
+  ],
+  "rooted_verifiers": [
+    {
+      "name": "Morse8Lean",
+      "path": "lean/Conjectures/MorseAnd2DLJ/Morse8Lean",
+      "build_mode": "generate_and_replay",
+      "commands": [
+        "python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py .lake/packages",
+        "python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py .lake/packages --archives \"$MORSE8_ARCHIVES\" --clusters \"$MORSE3D_ROOT\""
+      ],
+      "manuscript_slug": "morse8-global-optimality-arxiv",
+      "manuscript_path": "manuscripts/morse8-global-optimality-arxiv",
+      "evidence_path": "evidence/MorseAnd2DLJ/morse8_data",
+      "full_replay_archives": [
+        "morse3d"
+      ]
+    },
+    {
+      "name": "Stage9Unconditional67",
+      "path": "lean/Conjectures/UniversalIonization/Stage9Unconditional67",
+      "build_mode": "isolated_lean_path",
+      "commands": [
+        "python3 -B lean/Conjectures/UniversalIonization/Stage9Unconditional67/verify.py ."
+      ],
+      "manuscript_slug": "universal-ionization-67-arxiv",
+      "manuscript_path": "manuscripts/universal-ionization-67-arxiv"
+    },
+    {
+      "name": "LJCrystallization",
+      "path": "lean/Conjectures/LJCrystallization/Lean",
+      "build_mode": "rebuild_and_audit",
+      "commands": [
+        "bash evidence/LJCrystallization/scripts/verify_all.sh --rebuild"
+      ],
+      "manuscript_slug": "lj2d-crystallization-arxiv",
+      "manuscript_path": "manuscripts/lj2d-crystallization-arxiv",
+      "verifier_path": "evidence/LJCrystallization/scripts/verify_all.sh"
+    },
+    {
+      "name": "CoupledCluster",
+      "path": "lean/Conjectures/CoupledCluster",
+      "build_mode": "incremental_build_and_audit",
+      "commands": [
+        "bash evidence/CoupledCluster/scripts/verify_all.sh"
+      ],
+      "manuscript_slug": "coupled-cluster-ccd-classification-arxiv",
+      "manuscript_path": "manuscripts/coupled-cluster-ccd-classification-arxiv",
+      "stages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "verifier_path": "evidence/CoupledCluster/scripts/verify_all.sh"
+    }
+  ],
+  "external_archives": [
+    {
+      "name": "morse3d",
+      "path": "lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py",
+      "build_mode": "full_regeneration",
+      "commands": [],
+      "manuscript_slug": "morse8-global-optimality-arxiv",
+      "manuscript_path": "manuscripts/morse8-global-optimality-arxiv",
+      "requires": [
+        "MORSE8_ARCHIVES",
+        "MORSE3D_ROOT"
+      ]
+    },
+    {
+      "name": "lj2d",
+      "path": "evidence/MorseAnd2DLJ/certificates/manifest.json",
+      "build_mode": "external_replay",
+      "commands": [],
+      "manuscript_slug": "lj2d-clusters-and-morse-arxiv",
+      "manuscript_path": "manuscripts/lj2d-clusters-and-morse-arxiv",
+      "requires": [
+        "certificate_bodies",
+        "external_certifier"
+      ]
+    },
+    {
+      "name": "lj8",
+      "path": "evidence/LJ8GlobalMin/scripts/verify_all_non_cs.py",
+      "build_mode": "external_replay",
+      "commands": [
+        "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 nice -n 10 python3 -B evidence/LJ8GlobalMin/scripts/verify_all_non_cs.py --workers 8 --include-cs \"$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5\""
+      ],
+      "manuscript_slug": "lj8-global-optimality-arxiv",
+      "manuscript_path": "manuscripts/lj8-global-optimality-arxiv",
+      "requires": [
+        "LJ8_ARCHIVE_ROOT",
+        "Python>=3.11",
+        "numpy",
+        "scipy"
+      ]
+    }
+  ],
+  "baseline_statement_lock_path": "evidence/registry/453b87f/statement_hashes.json"
+}

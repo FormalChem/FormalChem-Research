@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify the statement-lock SHA-256 hashes for FormalChem-Research.
 
-The lock file ``scripts/statement_hashes.json`` maps each registered statement
+The lock file ``registry/statement_hashes.json`` maps each registered statement
 file (relative to the repository root) to its expected SHA-256 digest. This
 checker recomputes every digest and compares it byte-for-byte, so a reader can
 confirm that the exact statement sources reviewed by the semantic audit are the
@@ -17,6 +17,7 @@ The checker is read-only and uses only the Python standard library.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -24,7 +25,7 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
-LOCK_FILE = SCRIPT_DIR / "statement_hashes.json"
+LOCK_FILE = SCRIPT_DIR.parent / "registry" / "statement_hashes.json"
 
 
 def sha256_of(path: Path) -> str:
@@ -36,11 +37,14 @@ def sha256_of(path: Path) -> str:
 
 
 def main() -> int:
-    if not LOCK_FILE.is_file():
-        print(f"error: lock file not found: {LOCK_FILE}", file=sys.stderr)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manifest", type=Path, default=LOCK_FILE)
+    manifest = parser.parse_args().manifest
+    if not manifest.is_file():
+        print(f"error: lock file not found: {manifest}", file=sys.stderr)
         return 1
 
-    with LOCK_FILE.open(encoding="utf-8") as handle:
+    with manifest.open(encoding="utf-8") as handle:
         lock = json.load(handle)
 
     if not isinstance(lock, dict) or not lock:
@@ -73,7 +77,7 @@ def main() -> int:
     if failures:
         print(f"FAILED: {len(failures)} file(s) did not match the statement lock", file=sys.stderr)
         return 1
-    print(f"All statement-lock digests verified against {LOCK_FILE.name}.")
+    print(f"All statement-lock digests verified against {manifest.name}.")
     return 0
 
 
