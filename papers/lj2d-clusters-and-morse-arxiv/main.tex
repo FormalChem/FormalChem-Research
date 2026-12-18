@@ -164,8 +164,9 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
 
 \begin{figure}[t]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  scale=1.04,
+  scale=1.0,
   bond/.style={draw=bondgray, line width=1.15pt},
   symaxis/.style={draw=tealaccent!70, dashed, line width=0.7pt},
   atom/.style={circle, draw=navy, line width=0.8pt, fill=slate!25, inner sep=0pt, minimum size=10pt},
@@ -175,7 +176,7 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
 ]
 
 % ---------------- Panel (a): LJ5 (Cs two-row trapezoid) ----------------
-\begin{scope}[shift={(-3.8,0)}]
+\begin{scope}[shift={(-5.8,0)}]
   \draw[symaxis] (0,-1.05) -- (0,1.05);
   \node[font=\tiny, text=tealaccent!90!black, right] at (0.02,0.95) {$\sigma_v$};
   \coordinate (a0) at ( 0.00000,-0.34794);
@@ -218,7 +219,7 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
 \end{scope}
 
 % ---------------- Panel (c): LJ7 (C6v centered regular hexagon, magic) ----------------
-\begin{scope}[shift={(3.8,0)}]
+\begin{scope}[shift={(5.8,0)}]
   \foreach \ang in {0,30,60,90,120,150} {
     \draw[symaxis, opacity=0.45] (\ang:1.12) -- (\ang+180:1.12);
   }
@@ -241,7 +242,8 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
   };
 \end{scope}
 
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \caption{Exact two-dimensional global minimizers for $N = 5, 6, 7$ under the untruncated $(12,6)$ Lennard--Jones potential, plotted from verified coordinates in canonical orientation. Solid lines denote nearest-neighbor (strong) pairs ($v_{\LJ}(r) < -\tau = -0.1$); amber disks mark the highest-coordination interior particle (degree $4, 5, 6$); the dotted vertex in (b) is the single vacant ring site. For $N = 7$, exact $C_{6v}$ symmetry is rigorously certified by wheel-automorphism containment inside the Krawczyk box; for $N = 5, 6$, $C_s$ denotes the symmetry of the numerical reference geometry (\texttt{point\_group = null} in the certification report).}
 \label{fig:clusters}
 \end{figure}
@@ -282,7 +284,7 @@ $^{\ddagger}$Only $N = 7$ is assigned a formally verified point group (\texttt{C
 
 \begin{table}[t]
 \centering
-\caption{Verbatim 160-bit exact rational Krawczyk stationary energy endpoints (\texttt{stationary\_energy\_lower} and \texttt{stationary\_energy\_upper}) from \texttt{master\_lj2d\_4\_7\_report.json}. For $N = 7$, $E_7^* = -149{,}827{,}467 / 11{,}952{,}857$ is verified in exact rational arithmetic to lie strictly between the endpoints.}
+\caption{Verbatim 160-bit exact rational Krawczyk stationary energy endpoints (\texttt{stationary\_\allowbreak energy\_\allowbreak lower} and \texttt{stationary\_\allowbreak energy\_\allowbreak upper}) from \texttt{master\_lj2d\_4\_7\_report.json}. For $N = 7$, $E_7^* = -149{,}827{,}467 / 11{,}952{,}857$ is verified in exact rational arithmetic to lie strictly between the endpoints.}
 \label{tab:krawczyk}
 \tiny
 \setlength{\tabcolsep}{4pt}
@@ -614,7 +616,7 @@ Metadata & \multicolumn{3}{l}{\texttt{manifest.json} ($21{,}073\,\mathrm{B}$) + 
 \end{tabularx}
 \end{table}
 
-From a checkout, the Layer~A modules can be compiled and axiom-audited with \texttt{lake build Conjectures.MorseAnd2DLJ.Main} and per-module \texttt{bash scripts/verify\_axioms.sh} \texttt{--profile standard\_only} \texttt{\textless Module\textgreater{}} \texttt{\textless Decl\textgreater...} (listed in \nolinkurl{Conjectures/MorseAnd2DLJ/README.md}, or repository-wide via \texttt{python3 -B scripts/check\_repo.py}); the committed digests and author-run summary are inspectable in \nolinkurl{manifest.json} and \nolinkurl{master_lj2d_4_7_report.json}.
+From a checkout, the Layer~A modules can be compiled and axiom-audited with \texttt{lake build Conjectures.MorseAnd2DLJ.Main} and per-module \texttt{bash scripts/verify\_axioms.sh} \texttt{-{}-profile standard\_only} \texttt{\textless Module\textgreater{}} \texttt{\textless Decl\textgreater...} (listed in \nolinkurl{Conjectures/MorseAnd2DLJ/README.md}, or repository-wide via \texttt{python3 -B scripts/check\_repo.py}); the committed digests and author-run summary are inspectable in \nolinkurl{manifest.json} and \nolinkurl{master_lj2d_4_7_report.json}.
 Once the pending archive is deposited and unpacked alongside the metadata files, any third party with standard Python~3 (requiring \emph{zero} third-party packages and \emph{no} numerical optimization solver) can independently replay the SHA-256 manifest audit, soundness checks, and exact rational verification of $N = 4 \to 5 \to 6 \to 7$ offline under \texttt{python3 -B -S} (4 worker processes matching the recorded run, or 1 for strictly single-process deterministic execution).
 
 % =========================================================================
