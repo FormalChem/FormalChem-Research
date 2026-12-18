@@ -6,12 +6,14 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1.05in]{geometry}
+\usepackage[margin=1.0in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[numbers,sort&compress]{natbib}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
 \setlength{\emergencystretch}{10em}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
             pdfauthor={FormalChem Collaboration},
@@ -50,8 +52,7 @@
 \newcommand{\Ecal}{\mathcal{E}}
 \newcommand{\Lean}{\textsf{Lean}~4}
 \newcommand{\LeanV}{\textsf{Lean}~4.36.0}
-% \code renders monospace and lets long Lean identifiers wrap: each escaped
-% underscore becomes a breakpoint inside narrow table columns.
+% \code renders monospace and lets long Lean identifiers wrap cleanly.
 \newcommand{\codeus}{\textunderscore\allowbreak}
 \newcommand{\code}[1]{\texttt{\let\_\codeus #1}}
 
@@ -83,102 +84,82 @@ rational certificates referred to below, is available at
 \noindent
 Let $H_{N,Z}$ be the nonrelativistic, spin-$\tfrac12$, infinitely heavy nucleus
 Coulomb Hamiltonian of $Z$ protons and $N$ electrons, let
-$E(N,Z)=\inf\sigma(H_{N,Z})$, and let $N_c(Z)$ be the largest $N$ for which the
-$N$-electron ground state is strictly bound, $E(N,Z)<E(N-1,Z)$.  We prove, for
-every integer $Z\ge 1$,
+$E(N,Z)=\inf\sigma(H_{N,Z})$, and let $N_c(Z)$ be the largest $N$ with strict
+binding $E(N,Z)<E(N-1,Z)$.  We prove, for every integer $Z\ge 1$,
 \[
   N_c(Z)\;\le\; Z+160\,Z^{6/7},
 \]
-with $160$ explicit, and we machine-check the proof in \LeanV{} against
-Mathlib.  The result is unconditional: its only hypothesis is that the charge is a
-positive integer, the threshold condition being discharged inside the proof;
-it uses no Thomas--Fermi energy, no
-coherent-state trace bound, no microlocal phase-space analysis and no
-unproved spectral input.  The exponent is obtained by three explicit steps.
-(i) All quantities are expressed in the single parameter
-$x=Z^{1/42}$, so that $Z=x^{42}$ and the target excess is $x^{36}$; the
-localization radius is $R=2x^{-5}=2Z^{-5/42}$, the unique scale at which the
-field term $14\sqrt{RK}$ of the exterior estimate equals $56x^{36}$, i.e.\ at
-which $K\cdot R=8Z^{11/6}\cdot 2Z^{-5/42}=16\,Z^{12/7}$ is the square of the
-excess scale.  (ii) Near the nucleus one removes only the excess
-$\Delta=N-Z$ rather than all $N$ electrons: with the transition width
-$w=a/(12x^{6})$ the Hartree term $2Z\Delta w/a^{2}$ becomes a linear gain
-$\tfrac53x^{36}\Delta$ instead of a quadratic penalty, and the near-branch
-inequality reduces to $y^{2}-(253+\tfrac23)y+14992\le 0$ for
-$y=\Delta/x^{36}$, whose root is $159.92\ldots$.  (iii) Far out one fills the
-disjoint rectangular shell modes with occupation $\alpha=\Delta/Z$, so that
-the kinetic cost is $154\,Z^{2/3}\Delta/r^{2}$ rather than the earlier
-$4480\,Z^{5/3}/r^{2}$; the layer-cake tower then gives
-$Z-m_F(R)\le 50\,x^{36}$ and the total excess is
-$2\cdot 50+56+\tfrac12=156.5$ units of $x^{36}$.  This strictly improves, for
-every $Z\ge1$, the previously machine-checked bound $Z+180\,Z^{8/9}$
-\cite{HuStage7Repr} and it bypasses the $8/9$ floor of the uniform
-shell-smearing template: at the new radius that template would be forced to
-$25/28>8/9$, so the elimination of global smearing is not a constant
-optimization but a necessary ingredient.  The formalization comprises
-$15$ modules and $1{,}655$ lines; together with the spectral library it
-reuses, its transitive closure is $244$ modules and $9{,}872$ declarations,
-with $\code{propext}$, $\code{Classical.choice}$ and $\code{Quot.sound}$ as
-the only axioms and no occurrence of \code{sorry}, \code{admit},
-\code{axiom}, \code{native\_decide} or \code{ofReduceBool}.  We are explicit
-about the limits of the result: $5/7$ with an explicit constant is strictly
-better asymptotically and is due to Fefferman--Seco \cite{fefferman1990} and
-Seco--Sigal--Solovej \cite{seco1990}; an already formalized
-explicit bound
-$N<\tfrac{100000}{94807}Z+\tfrac{34}{5}Z^{1/3}$ \cite{HuStage7Repr} is
-numerically far stronger at every practical $Z$; and the Ionization
-Conjecture $N_c(Z)\le Z+1$ remains open in every approach, formal or not.
+with $160$ explicit, and machine-check the proof in \LeanV{} against Mathlib.
+The headline declaration takes only \texttt{Z : ${\mathbb{N}}$} and
+\texttt{$1\le Z$} with zero analytic hypotheses: it uses no Thomas--Fermi
+energy, no coherent-state trace bound, no microlocal phase-space analysis, and
+no unproved spectral input.  The exponent $6/7$ follows from three explicit
+mechanisms in the single parameter $x=Z^{1/42}$ ($Z=x^{42}$, target excess
+$x^{36}$): (i)~choosing the truncation radius $R=2x^{-5}=2Z^{-5/42}$ so that
+the exterior field balance $K\cdot R=8Z^{11/6}\cdot 2Z^{-5/42}=16\,Z^{12/7}$
+gives $14\sqrt{RK}=56x^{36}$; (ii)~in the near branch, removing only the excess
+$\Delta=N-Z$ in a transition annulus of width $w=a/(12x^{6})$, turning the
+Hartree term $2Z\Delta w/a^{2}$ into the linear contribution
+$\tfrac53 x^{36}\Delta$ and reducing $y=\Delta/x^{36}$ to
+$y^{2}-(253+\tfrac23)y+14{,}992\le 0$ (root $159.92\ldots$); and (iii)~in the
+far branch, filling $Z$ disjoint rectangular shell modes with occupation
+$\alpha=\Delta_r/Z$, replacing the earlier $\alpha=1$ kinetic cost
+$4480\,Z^{5/3}/r^{2}$ by $154\,Z^{2/3}\Delta_r/r^{2}$ so an inward geometric
+tower yields $Z-m_F(R)\le 50x^{36}$ and total excess
+$2\cdot 50+56+\tfrac12=156.5$ units of $x^{36}$.  This strictly improves the
+previously formalized bound $Z+180\,Z^{8/9}$ \cite{HuStage7Repr} for all
+$Z\ge 1$ and bypasses the $8/9$ floor of the uniform shell-smearing template
+(which would degrade to $25/28>8/9$ at $R$).  The new formalization comprises
+$15$ modules and $1{,}655$ lines ($244$ modules and $9{,}872$ declarations in
+its transitive closure), using only $\code{propext}$,
+$\code{Classical.choice}$, and $\code{Quot.sound}$, with zero occurrences of
+\code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide}, or
+\code{ofReduceBool}.  Scope limits are explicit: the analytic $Z+CZ^{5/7}$
+bounds of Fefferman--Seco \cite{fefferman1990} and Seco--Sigal--Solovej
+\cite{seco1990} (non-explicit $C$) are asymptotically stronger; the already
+formalized explicit bound $N<\tfrac{100000}{94807}Z+\tfrac{34}{5}Z^{1/3}$
+\cite{HuStage7Repr} is numerically smaller below $Z\approx 10^{24}$; and the
+Ionization Conjecture $N_c(Z)\le Z+1$ remains open.
 \end{abstract}
-
-\tableofcontents
 
 % ===========================================================================
 \section{Introduction}
 \label{sec:intro}
 % ===========================================================================
 
-\subsection{The ionization problem}
+\subsection{The ionization problem and known bounds}
 
-For a nucleus of charge $Z$ and $N$ electrons, the nonrelativistic Coulomb
-Hamiltonian with an infinitely heavy nucleus and spin-$\tfrac12$ fermions is
+For a fixed, infinitely heavy nucleus of charge $Z$ and $N$ spin-$\tfrac12$
+electrons in Hartree atomic units, the nonrelativistic Coulomb Hamiltonian
 \begin{equation}
   H_{N,Z}
   \;=\;\sum_{i=1}^{N}\Bigl(-\tfrac12\Delta_{x_i}-\frac{Z}{\abs{x_i}}\Bigr)
       \;+\;\sum_{1\le i<j\le N}\frac{1}{\abs{x_i-x_j}}
   \label{eq:H}
 \end{equation}
-acting on the antisymmetric subspace of $L^2(\R^{3N};\C^{2^N})$.  Write
-$E(N,Z)=\inf\sigma(H_{N,Z})$ for the bottom of the spectrum, a finite number
-for every $N\ge0$ with $E(0,Z)=0$.  The \emph{ionization problem} asks how
-many electrons a nucleus can bind, i.e.\ for which $N$ one has strict
-binding $E(N,Z)<E(N-1,Z)$.  Since $E(N,Z)$ is nondecreasing in $N$ and
-$E(N,Z)\to E(N-1,Z)$ for large $N$, the answer is a finite threshold:
+acts on the antisymmetric subspace of $L^2(\R^{3N};\C^{2^N})$ with spectral
+bottom $E(N,Z)=\inf\sigma(H_{N,Z})$ and $E(0,Z)=0$.  Because $E(N,Z)$ is
+nonincreasing in $N$, satisfies $E(1,Z)=-\tfrac12Z^2<0$, and stabilizes for
+large $N$, the maximal number of strictly bound electrons is the finite
+threshold
 \begin{equation}
   N_c(Z)\;=\;\sup\bigl\{N\ge1 \;:\; E(N,Z)<E(N-1,Z)\bigr\}.
   \label{eq:Nc}
 \end{equation}
-The set in \eqref{eq:Nc} is always nonempty because $E(1,Z)=-\tfrac12Z^2<0$.
-That $N_c(Z)$ is finite was proved by Lieb \cite{lieb1984}, who obtained
-$N_c(Z)<2Z+1$ and thereby the first bound of the correct order; the
-asymptotic shape was settled by Lieb--Sigal--Simon--Thirring
-\cite{lieb1988}, who proved $N_c(Z)/Z\to1$ as $Z\to\infty$.  Quantitative
-versions of neutrality are the subject of
-\cite{fefferman1990,seco1990}, and the finite-$Z$ problem is surveyed in
-\cite{nam2020,simon2000}.  The still open \emph{Ionization Conjecture}
-asserts the linear law $N_c(Z)\le Z+1$, equivalently $N_c(Z)=Z+O(1)$; for
-fermions no proof is known for any $Z$ beyond the explicitly solvable cases,
-and the best known excess is the $Z^{5/7}$ of \cite{fefferman1990,seco1990}.
+Lieb \cite{lieb1984} proved $N_c(Z)<2Z+1$, establishing the right linear
+order; Lieb--Sigal--Simon--Thirring \cite{lieb1988} proved asymptotic
+neutrality $N_c(Z)/Z\to 1$ as $Z\to\infty$; Fefferman--Seco
+\cite{fefferman1990} and Seco--Sigal--Solovej \cite{seco1990} sharpened this
+to $N_c(Z)\le Z+O(Z^{5/7})$; and finite-$Z$ bounds are surveyed in
+\cite{nam2012,nam2020,simon2000}.  The \emph{Ionization Conjecture}
+$N_c(Z)\le Z+1$ (or $Z+O(1)$) remains open for fermions beyond small
+explicitly solved charges.  Table~\ref{tab:prior} positions our bound against
+the literature and earlier formalized bounds in the same project.
 
-\subsection{Known bounds}
-
-Table~\ref{tab:prior} collects the bounds we compare against.  Two features
-of the table are worth stating at once, because they govern the honest
-positioning of the present result.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
 \toprule
 source & bound & character \\
 \midrule
@@ -199,30 +180,13 @@ uniform shell smearing, formalized \cite{HuStage7Repr} &
 this paper & $N_c(Z)\le Z+160\,Z^{6/7}$ & explicit, unconditional, kernel-checked \\
 \bottomrule
 \end{tabular}
-\caption{Bounds on the maximal negative ionization.  The last three rows are
-machine-checked in the same formal project; the others are analytic results
-from the literature.}
+\caption{Bounds on maximal negative ionization.  The last three rows are
+machine-checked in the same formal project; the remaining rows are analytic
+results from the literature.}
 \label{tab:prior}
 \end{table}
 
-First, the bounds with coefficient exactly $1$ on $Z$ --- the asymptotic
-neutrality statements --- form their own hierarchy in the excess exponent,
-and within it $5/7$ (Fefferman--Seco, Seco--Sigal--Solovej) is better than
-$6/7$, which is better than $8/9$.  We do not improve on $5/7$; we prove the
-first machine-checked bound of the form $Z+\text{explicit}\cdot Z^{\alpha}$
-with $\alpha<8/9$, and we isolate the mechanism that takes the exponent
-below the $8/9$ floor of the shell-smearing template.
-
-Second, the bounds with explicit numerical constants are numerically much
-stronger at any moderate $Z$ than any bound of the form $Z+CZ^{6/7}$, because
-the latter carries a large constant multiplying a slowly growing power.  At
-$Z=10^{6}$ the present bound reads $N_c\le 10^{6}+160\cdot10^{36/7}\approx
-1.1\times10^{7}$, while the formalized explicit bound gives
-$N_c<1.06\times10^{6}$.  The two are not in competition: the first has the
-correct leading coefficient, the second has the correct finite-$Z$ size.
-Section~\ref{sec:scope} states this precisely.
-
-\subsection{What is proved here}
+\subsection{Main result and scope}
 \label{sec:main}
 
 \begin{theorem}[Main theorem]\label{thm:main}
@@ -232,190 +196,140 @@ For every integer $Z\ge1$,
   \label{eq:main}
 \end{equation}
 Equivalently, for every $Z\ge1$ and every $N$ with
-$Z+160\,Z^{6/7}<N$ one has $E(N,Z)=E(N-1,Z)$ and $H_{N,Z}$ has no nonzero
+$Z+160\,Z^{6/7}<N$, one has $E(N,Z)=E(N-1,Z)$ and $H_{N,Z}$ has no nonzero
 $L^2$ eigenfunction with eigenvalue $\le E(N-1,Z)$.
 \end{theorem}
 
-In \LeanV{} the theorem is the declaration
-\code{W4Ionization.Unconditional.universal\_ionization\_67\_refined}
-(with \code{Screening.criticalNumber} for $N_c$ and
-\code{W4Ionization.RealHamiltonian.E} for $E$), whose exact type is displayed
-in Table~\ref{tab:headline}.  Its only parameters are \texttt{Z : ${\mathbb{N}}$}
-and \texttt{$1 \le Z$}; no analytic hypothesis, no structure, no typeclass
-assumption beyond Mathlib's own is admitted.  The nonbinding form is
-\code{real\_asymptotic\_neutrality\_67\_from\_stage7}.
+In \LeanV{}, Theorem~\ref{thm:main} is proved as
+\code{W4Ionization.\allowbreak Unconditional.\allowbreak universal\_ionization\_67\_refined},
+with \code{Screening.\allowbreak criticalNumber} for $N_c$ and
+\code{W4Ionization.\allowbreak RealHamiltonian.\allowbreak E} for $E$
+(Table~\ref{tab:headline}); its sole parameters are
+\texttt{Z : ${\mathbb{N}}$} and \texttt{$1\le Z$}, with zero analytic
+hypotheses.  Its nonbinding contrapositive is
+\code{real\_asymptotic\_neutrality\_67\_from\_stage7}.  Since $Z^{6/7}\le
+Z^{8/9}$ for $Z\ge 1$ and $160<180$, Theorem~\ref{thm:main} strictly improves
+$Z+180\,Z^{8/9}$ for every $Z\ge 1$ (\code{strict\_gain}) and implies
+$N_c(Z)/Z\to 1$.
 
-Theorem~\ref{thm:main} implies $N_c(Z)/Z\to1$, and it is strictly stronger
-than the previously formalized $Z+180\,Z^{8/9}$ for every $Z\ge1$: the
-comparison $160\,Z^{6/7}<180\,Z^{8/9}$ holds because $Z^{6/7}\le Z^{8/9}$ for
-$Z\ge1$ and $160<180$.  The formal statement of this chain is the declaration
-\code{strict\_gain}.
+Four boundaries fix the honest scope of Theorem~\ref{thm:main}
+(\label{sec:scope}Section~\ref{sec:open} elaborates on the open obstructions):
+\begin{enumerate}
+\item \emph{Asymptotic hierarchy.}  It does not improve the analytic
+  literature: Fefferman--Seco \cite{fefferman1990} ($Z+CZ^{5/7}$, $C$ not
+  explicit) and Seco--Sigal--Solovej \cite{seco1990} ($Z+O(Z^{5/7})$) have the
+  stronger exponent $5/7$.  What is new here is moving below the $8/9$
+  shell-smearing floor inside a constant-explicit, machine-checked proof.
+\item \emph{Finite-$Z$ regime.}  It is not numerically competitive at
+  practical $Z$: the formalized explicit bound
+  $N<\tfrac{100000}{94807}Z+\tfrac{34}{5}Z^{1/3}$ \cite{HuStage7Repr} is
+  smaller than \eqref{eq:main} for all $Z$ below roughly $10^{24}$ (e.g.\ at
+  $Z=10^{6}$, $1.06\times 10^{6}$ vs.\ $2.3\times 10^{7}$).  The two bounds
+  serve complementary roles: leading coefficient $1$ versus finite-$Z$ size.
+\item \emph{Ionization Conjecture.}  Neither $N_c(Z)\le Z+1$ nor $Z+O(1)$ is
+  proved; both branches retain a positive power of $Z$.
+\item \emph{Formal unconditionality.}  No analytic statement is assumed: the
+  entire transitive closure uses only the three standard \Lean{} kernel axioms,
+  in contrast to the conditional Thomas--Fermi route of
+  Section~\ref{sec:conditional}, which reaches $6/7$ under nine undischarged
+  analytic inputs.
+\end{enumerate}
 
-\subsection{The mechanism in three steps}
+\subsection{Overview of the three-step mechanism}
 \label{sec:mechanism-brief}
 
-Write $x=Z^{1/42}$, so that $Z=x^{42}$ and the target excess is $x^{36}$;
-then $Z^{6/7}=x^{36}$ and the bound \eqref{eq:main} reads
-$N\le x^{42}+160\,x^{36}$.  Sections~\ref{sec:scale}--\ref{sec:assembly}
-develop the following three steps.
-
+With $x=Z^{1/42}$ ($Z=x^{42}$, $Z^{6/7}=x^{36}$), \eqref{eq:main} reads
+$N\le x^{42}+160x^{36}$ and rests on three coupled steps:
 \begin{enumerate}
-\item \emph{One scale, chosen by the field balance.}  The exterior estimate
-  of the earlier formalization produces, at every radius $u$,
-  \[
-    N-Z\;\le\;\bigl(m_F(5u)-Z\bigr)+1+2\bigl(Z-m_F(u)\bigr)^{+}
-      +\frac{6N\delta}{u}+14\sqrt{uK}+\sqrt{\frac{7N}{u}},
-  \]
-  where $m_F$ is the radial marginal mass, $K=8Z^{11/6}$ is the discrepancy
-  budget and $\delta=\tfrac14Z^{-5/6}$ is the smearing radius
-  (Lemma~\ref{lem:exterior}).  At the truncation radius
-  $R=2x^{-5}=2Z^{-5/42}$ one has $uK=16x^{72}=16\,Z^{12/7}$, hence
-  $14\sqrt{RK}=56x^{36}$ exactly.  The radius is therefore not a free
-  parameter: it is the unique scale at which the localization field term is
-  commensurate with the excess $x^{36}$.
-\item \emph{Near branch: remove only the excess.}  Let $a$ be the neutral
-  crossing, $m_F(a)=Z$.  Hollowing an annulus of width $w=a/(12x^{6})$
-  around $a$ removes a density of mass $\Delta=N-Z$ (not $N$), because the
-  removed density is dominated by the marginal and has total mass exactly
-  $\Delta$ (Lemma~\ref{lem:removed}).  The Hartree contribution of this
-  removal is $2Z\Delta w/a^{2}=\tfrac53x^{36}\Delta$, \emph{linear} in
-  $\Delta$; the particle-in-a-box cost of the hollowing is
-  $\pi^{2}N/(8w^{2})$.  Balancing the two against
-  $\bigl(m_F(5a)-Z\bigr)^{2}/(10a)$ gives
-  $\Delta\le159.92\ldots x^{36}<160\,Z^{6/7}$ (Proposition~\ref{prop:nearcost}).
-\item \emph{Far branch: fill only the missing charge.}  Beyond $R$ we add
-  $Z$ rectangular box modes with a common occupation $\alpha=\Delta/Z$, so
-  that the added charge equals the missing charge
-  $\Delta=t^{18}-m_F(r)$ exactly and neutrality is restored.  The kinetic
-  cost is then $\alpha\sum_j\mathrm{kin}_j/2\le154\,Z^{2/3}\Delta/r^{2}$,
-  compared with the earlier $\alpha=1$ cost $4480\,Z^{5/3}/r^{2}$
-  (Lemma~\ref{lem:fillestimate}, Lemma~\ref{lem:boxfamily}).  A geometric
-  tower of layer tests at ratio $19/20$ then yields
-  $Z-m_F(R)\le50\,x^{36}$ (Proposition~\ref{prop:fartail}).
+\item \emph{Single scale from the field balance} (Section~\ref{sec:scale}).
+  Applying the reused exterior estimate (Lemma~\ref{lem:exterior}, with
+  discrepancy budget $K=8Z^{11/6}$ and smearing radius
+  $\delta=\tfrac14Z^{-5/6}$) at $R=2x^{-5}=2Z^{-5/42}$ gives
+  $RK=16x^{72}=16Z^{12/7}$ and $14\sqrt{RK}=56x^{36}$.  Because global
+  shell smearing at $R$ would degrade the exponent to $25/28>8/9$, global
+  smearing must be replaced in both regimes.
+\item \emph{Near branch: remove only the excess} (Section~\ref{sec:near}).
+  Around the neutral crossing $m_F(a)=Z$, hollowing an annulus of width
+  $w=a/(12x^{6})$ removes mass $\Delta=N-Z$ (Lemma~\ref{lem:removed}) rather
+  than $N$, making the Hartree transition term
+  $2Z\Delta w/a^{2}=\tfrac53 x^{36}\Delta$ linear in $\Delta$.  Balancing it
+  with the kinetic cost $\pi^{2}N/(8w^{2})$ yields $\Delta\le 159.92\ldots
+  x^{36}<160Z^{6/7}$ (Proposition~\ref{prop:nearcost}).
+\item \emph{Far branch: fill only the missing charge} (Section~\ref{sec:far}).
+  Beyond $R$, occupying $Z$ disjoint rectangular shell modes
+  (Lemma~\ref{lem:boxfamily}) at fraction $\alpha=\Delta_r/Z$ restores
+  neutrality at kinetic cost $154\,Z^{2/3}\Delta_r/r^{2}$ instead of
+  $4480\,Z^{5/3}/r^{2}$ (Lemma~\ref{lem:fillestimate}).  An inward geometric
+  tower at ratio $19/20$ bounds the deficit by $Z-m_F(R)\le 50x^{36}$
+  (Proposition~\ref{prop:fare}), giving total excess
+  $2\cdot 50+56+\tfrac12=156.5$ units of $x^{36}$.
 \end{enumerate}
-
-The three contributions at $R$ are $2\cdot50$, $56$ and $\tfrac12$ units of
-$x^{36}$, i.e.\ $156.5<160$; the near branch independently yields
-$159.92<160$.  The constant $160$ is thus not optimized but it is tight
-against the method: the sum of the terms the identity actually produces is
-within $2.3\%$ of it.
-
-\subsection{Scope and non-claims}
-\label{sec:scope}
-
-We state explicitly what Theorem~\ref{thm:main} does and does not establish.
-
-\begin{enumerate}
-\item It does \emph{not} improve the analytic literature.  Fefferman--Seco
-  \cite{fefferman1990} prove $Z+CZ^{5/7}$ with a non-explicit $C$, and
-  Seco--Sigal--Solovej \cite{seco1990} prove $Z+O(Z^{5/7})$; both are
-  strictly better asymptotically.  What is new here is that the exponent has
-  moved below the shell-smearing floor \emph{inside a machine-checked,
-  constant-explicit proof}.
-\item It is \emph{not} numerically competitive at finite $Z$.  The
-  explicit bound $N<(100000/94807)Z+(34/5)Z^{1/3}$, already formalized in the
-  same project \cite{HuStage7Repr}, is smaller than \eqref{eq:main} for all
-  $Z$ below roughly $10^{24}$.  Theorem~\ref{thm:main} should be read as a structural
-  statement: the leading coefficient is exactly $1$ and the excess exponent
-  is $6/7$.
-\item It does \emph{not} prove the Ionization Conjecture.  Neither
-  $N_c(Z)\le Z+1$ nor $Z+O(1)$ is established, and Section~\ref{sec:open}
-  explains which obstruction the present mechanism meets.
-\item It is \emph{unconditional in the formal sense}: the axiom footprint of
-  the whole transitive closure is the three standard \Lean{} axioms, and no
-  analytic statement is hypothesized.  This is in contrast with the
-  Thomas--Fermi route of Section~\ref{sec:conditional}, which reaches the
-  same exponent under nine analytic inputs that are not discharged.
-\end{enumerate}
-
-\subsection{Organisation}
-
-Section~\ref{sec:setting} fixes notation and quotes the exterior identity.
-Section~\ref{sec:scale} introduces the single scale $x$, derives
-$R=2Z^{-5/42}$ from the field balance, and explains why the uniform template
-stops at $8/9$.  Sections~\ref{sec:near} and~\ref{sec:far} prove the two
-branches; Section~\ref{sec:assembly} assembles them into
-Theorem~\ref{thm:main}.  Section~\ref{sec:formal} describes the formalization
-and its audit, Section~\ref{sec:open} lists what remains open, and
-Section~\ref{sec:ai} records the AI collaboration.
+Section~\ref{sec:setting} fixes the notation and exterior identity;
+Section~\ref{sec:assembly} combines the two branches with the small-charge
+range into Theorem~\ref{thm:main}; Section~\ref{sec:formal} documents the
+\Lean{} formalization, axiom audit, and conditional Thomas--Fermi comparison;
+and Sections~\ref{sec:open}--\ref{sec:ai} record open obstructions and the AI
+collaboration disclosure.
 
 % ===========================================================================
 \section{Setting, notation and the exterior identity}
 \label{sec:setting}
 % ===========================================================================
 
-\subsection{The Hamiltonian and its spectral bottom}
+\subsection{The Hamiltonian and threshold states}
 
-We work with \eqref{eq:H}.  All units are Hartree atomic units; the nucleus
-is fixed at the origin and has infinite mass; the electron mass, $\hbar$ and
-the elementary charge are $1$; the kinetic energy of one electron is
-$-\tfrac12\Delta$ and the Coulomb interaction between two unit charges at
-distance $r$ is $1/r$.  In the formalization the Hamiltonian is the linear
-operator \code{W4Ionization.RealHamiltonian.H}, its spectral bottom is
+We work in Hartree atomic units ($m_e=\hbar=e=1$, infinite nuclear mass) with
+$H_{N,Z}$ as in \eqref{eq:H}.  In the formalization,
+\code{W4Ionization.RealHamiltonian.H} denotes $H_{N,Z}$ and
 \begin{equation}
   E(Z,N)\;=\;\code{W4Ionization.RealHamiltonian.E}\ Z\ N
-  \;=\;\inf\sigma(H_{N,Z}),
+  \;=\;\inf\sigma(H_{N,Z})
 \end{equation}
-and it is proved equal to the infimum of the quadratic form on the Coulomb
-form domain by \code{E\_eq\_variational}.
+equals the variational infimum of the quadratic form on the Coulomb form
+domain (\code{E\_eq\_variational}).
 
-\begin{definition}[Threshold eigenfunction]\label{def:threshold}
-$\code{HasEigenLeThreshold}\ Z\ N$ holds if there are $e\in\R$ with
-$e\le E(Z,N-1)$ and $u\ne0$ in the domain of $H_{N,Z}$ with $H_{N,Z}u=eu$.
+\begin{definition}[Threshold eigenfunction and ionization number]\label{def:threshold}
+$\code{HasEigenLeThreshold}\ Z\ N$ holds if there exist $e\le E(Z,N-1)$ and a
+nonzero $u$ in the domain of $H_{N,Z}$ with $H_{N,Z}u=eu$.  The ionization
+number is
+$\code{Screening.criticalNumber}\ E\ Z=\sup\{N\in\Nb : N=0\ \text{or}\
+E(Z,N)<E(Z,N-1)\}$, denoted $N_c(Z)$; since $E(1,Z)<0=E(0,Z)$, adjoining $0$
+keeps the definition total without changing the value in \eqref{eq:Nc}.
 \end{definition}
 
-\begin{definition}[The ionization number]\label{def:Nc}
-$\code{Screening.criticalNumber}\ E\ Z
-=\sup\{N\in\Nb : N=0\ \text{or}\ E(Z,N)<E(Z,N-1)\}$, and we write $N_c(Z)$
-for its value; by \eqref{eq:Nc} and the remark there the value is the
-largest $N$ with strict binding.
-\end{definition}
-
-The use of a supremum over an \emph{adjoined} set containing $0$ is a
-formality that keeps the definition total when no $N\ge1$ binds; since
-$E(1,Z)<0=E(0,Z)$ always, the adjoined element never affects the value.
-
-\subsection{The normalized threshold state}
-
-The proof, like the earlier one, is organized around a threshold state at a
-fixed charge.  The bundle below is the \code{Screening.State} structure; we
-reproduce it because every later estimate refers to its fields.
+Every estimate below acts on the \code{Screening.State} bundle of a normalized
+threshold ground state.
 
 \begin{definition}[Threshold state]\label{def:state}
-Let $Z,N\in\Nb$ and $t\in\R$.  A \emph{state} at $(Z,N,t)$ is a
-fermionic graph vector $F$ together with the following data:
+Let $Z,N\in\Nb$ and $t\in\R$.  A \emph{state} at $(Z,N,t)$ is a fermionic
+graph vector $F$ satisfying:
 \begin{enumerate}
-\item $t>0$, $180\le t^{2}$, and $t^{18}=Z$;
-\item $1\le Z<N\le2Z$;
-\item $E(Z,N)$ is attained as a weak eigenvalue of $H_{N,Z}$ at $F$;
-\item $E(Z,N)\le E(Z,N-1)$;
+\item $t>0$, $180\le t^{2}$, and $t^{18}=Z$ (forcing $t=Z^{1/18}$ once
+  $180\le Z^{1/9}$);
+\item $1\le Z<N\le 2Z$;
+\item $E(Z,N)$ is attained as a weak eigenvalue of $H_{N,Z}$ at $F$, with
+  $E(Z,N)\le E(Z,N-1)$;
 \item the form energy of $F$ equals $E(Z,N)$ and its form mass is $1$;
 \item the nuclear attraction of $F$ satisfies
-  $\mathrm{nuc}(F)\le4\,t^{24}=4\,Z^{4/3}$.
+  $\mathrm{nuc}(F)\le 4\,t^{24}=4\,Z^{4/3}$.
 \end{enumerate}
-The choice $t=Z^{1/18}$ is forced by items 1 and 2 up to the small-charge
-side condition $180\le Z^{1/9}$, which is where the uniform estimate
-takes over (Section~\ref{sec:assembly}).
 \end{definition}
 
-For such a state one writes $m_F(u)=\code{massAt}\ F\ u$ for the mass of the
-radial marginal in the ball of radius $u$, so that $m_F$ is continuous,
-nondecreasing, $m_F(0)=0$, $m_F(\infty)=N$, and $m_F(u)\le 4t^{24}u$ for all
-$u>0$.  The two derived constants are
+For a state $F$, let $m_F(u)=\code{massAt}\ F\ u$ be the radial marginal mass
+in the ball of radius $u$; it is continuous and nondecreasing with $m_F(0)=0$,
+$m_F(\infty)=N$, and $m_F(u)\le 4t^{24}u$ for $u>0$.  The discrepancy budget
+and smearing radius are
 \begin{equation}
   K=K(t)=8t^{33}=8\,Z^{11/6},
   \qquad
-  \delta=d(t)=\frac{1}{4\,t^{15}}=\frac14 Z^{-5/6},
+  \delta=d(t)=\frac{1}{4\,t^{15}}=\frac14 Z^{-5/6}.
   \label{eq:Kd}
 \end{equation}
-the discrepancy budget of the radial comparison and the smearing radius.  The
-\emph{deficit} at radius $u$ is
-$\mathrm{def}(u)=\bigl(Z-m_F(u)\bigr)^{+}$ and the
-\emph{layer tail} is
-$\code{tailLayer}\ a\ u=\mathbf 1_{u\ge a}u^{-2}$, so that
-$\int_{0}^{\infty}\code{tailLayer}\ a\ u\dd u=1/a$ for $a>0$
-(\code{tail\_integral}).  With these, the potential difference of two radial
-measures $\mu,\nu$ is the layer integral
+We write $\mathrm{def}(u)=(Z-m_F(u))^{+}$ for the deficit and
+$\code{tailLayer}\ a\ u=\mathbf{1}_{u\ge a}u^{-2}$ for the layer tail, which
+satisfies $\int_{0}^{\infty}\code{tailLayer}\ a\ u\dd u=1/a$ for $a>0$
+(\code{tail\_integral}).  The exact radial Coulomb comparison
+(\code{layer\_cake\_difference}, with \code{layerDifference} on the right) is
 \begin{equation}
   \mathrm{radV}(Z,\mu)-\mathrm{radV}(Z,\nu)
   =\frac12\int_{0}^{\infty}
@@ -423,14 +337,12 @@ measures $\mu,\nu$ is the layer integral
    \dd u,
   \label{eq:layercake}
 \end{equation}
-which is \code{layer\_cake\_difference} with
-\code{layerDifference} on the right; the identity is exact and is the only
-place where the Coulomb potential enters the estimates.
+which is the sole entry point of the Coulomb potential in our estimates.
 
 \subsection{The exterior identity}
 
-The following is the earlier formalization's Theorem \code{State.exterior};
-we quote it in the form in which it is used and reuse its proof unchanged.
+We reuse the theorem \code{State.exterior} from the existing spectral library
+unchanged.
 
 \begin{lemma}[Exterior estimate]\label{lem:exterior}
 Let $F$ be a state at $(Z,N,t)$.  For every $u>0$,
@@ -441,136 +353,97 @@ Let $F$ be a state at $(Z,N,t)$.  For every $u>0$,
 \end{equation}
 \end{lemma}
 
-The four last terms have distinct origins: $1$ is the loss from the
-interpolation in the removal identity; $2(Z-m_F(u))^{+}$ is twice the deficit
-seen by the two charge centers; $6N\delta/u$ is the mass of the smeared
-electron cloud that falls outside the ball of radius $u$; $14\sqrt{uK}$ is the
-field (Dirichlet) term of the localization, with the constant $14$ coming from
-the gradient bound $\int\abs{\nabla g_u}^{2}\le 96\pi u$ of the Coulomb
-potential and the factor $\sqrt{16/3}$ of the dual estimate; and
-$\sqrt{7N/u}$ is the IMS remainder.  All constants are the earlier
-formalization's and are not changed here.  What changes is the radius $u$ at
-which \eqref{eq:exterior} is applied, and what is used for $m_F(5u)$.
+The trailing terms correspond respectively to the removal interpolation loss
+($1$), twice the deficit at radius $u$, the smeared electron mass outside the
+ball of radius $u$ ($6N\delta/u$), the localization Dirichlet field term
+$14\sqrt{uK}$ (where $14$ combines $\int\abs{\nabla g_u}^{2}\le 96\pi u$ with
+the dual factor $\sqrt{16/3}$), and the IMS remainder $\sqrt{7N/u}$.  Our
+improvement leaves every constant in \eqref{eq:exterior} unchanged; it alters
+the radius $u$ and the control of $m_F(5u)$ and $(Z-m_F(u))^{+}$.
 
 % ===========================================================================
 \section{One scale, and why the uniform template stops at \texorpdfstring{$8/9$}{8/9}}
 \label{sec:scale}
 % ===========================================================================
 
-\subsection{The dictionary}
+\subsection{The scale dictionary and field balance}
 
 Set
 \begin{equation}
-  x=Z^{1/42},\qquad Z=x^{42},\qquad K=8x^{77},\qquad \delta=\frac{1}{4x^{35}},
-  \qquad R=\code{reach}\ x=\frac{2}{x^{5}} .
+  x=Z^{1/42},\quad Z=x^{42},\quad K=8x^{77},\quad \delta=\frac{1}{4x^{35}},
+  \quad R=\code{reach}\ x=\frac{2}{x^{5}},
   \label{eq:dictionary}
 \end{equation}
-The identities $t^{18}=x^{42}$, $t^{33}=x^{77}$ and $t^{15}=x^{35}$ are
-\code{powers}; the declarations \code{reach}, \code{budget} and \code{width}
-introduce $R$, the layer budget
+together with the layer budget and transition width
 \begin{equation}
-  \beta=\code{budget}\ x=2x^{31}=R\cdot x^{36},
+  \beta=\code{budget}\ x=2x^{31}=R\,x^{36},
+  \qquad
+  w=\code{width}\ x\ a=\frac{a}{12x^{6}}.
   \label{eq:budget}
 \end{equation}
-and the transition width
-\begin{equation}
-  w=\code{width}\ x\ a=\frac{a}{12x^{6}} .
-  \label{eq:width}
-\end{equation}
-Table~\ref{tab:dictionary} records the translation.  The two facts we shall
-use repeatedly are $\beta=R\,x^{36}$, which says that the layer tests are
-normalized at the product of the truncation radius and the target excess, and
-\begin{equation}
-  14\sqrt{RK}=14\sqrt{16x^{72}}=56x^{36},
-  \label{eq:field-at-R}
-\end{equation}
-the field term at the truncation radius.
+The power identities $t^{18}=x^{42}$, $t^{33}=x^{77}$, $t^{15}=x^{35}$, and
+$t^{24}=x^{56}$ are recorded in \code{powers} and summarized in
+Table~\ref{tab:dictionary}.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{@{}llll@{}}
 \toprule
 quantity & Lean & in $Z$ & in $x$, with $Z=x^{42}$ \\
 \midrule
-charge & --- & $Z$ & $x^{42}$ \\
-target excess & --- & $Z^{6/7}$ & $x^{36}$ \\
-discrepancy budget & \code{K} & $8Z^{11/6}$ & $8x^{77}$ \\
-smearing radius & \code{d} & $\tfrac14Z^{-5/6}$ & $\tfrac14x^{-35}$ \\
-truncation radius & \code{reach} & $2Z^{-5/42}$ & $2x^{-5}$ \\
-layer budget & \code{budget} & $2Z^{31/42}$ & $2x^{31}$ \\
+charge / target excess & --- & $Z$ / $Z^{6/7}$ & $x^{42}$ / $x^{36}$ \\
+discrepancy budget / smearing radius & \code{K} / \code{d} & $8Z^{11/6}$ / $\tfrac14Z^{-5/6}$ & $8x^{77}$ / $\tfrac14x^{-35}$ \\
+truncation radius / layer budget & \code{reach} / \code{budget} & $2Z^{-5/42}$ / $2Z^{31/42}$ & $2x^{-5}$ / $2x^{31}$ \\
 transition width & \code{width} & $aZ^{-1/7}/12$ & $a/(12x^{6})$ \\
 \bottomrule
 \end{tabular}
-\caption{The scale dictionary.  The exponent $36/42=6/7$ is the ratio of the
-excess exponent to the charge exponent; the truncation radius carries the
-complementary exponent $-5/42$.}
+\caption{Scale dictionary.  The target excess exponent is $36/42=6/7$, paired
+with the truncation radius exponent $-5/42$.}
 \label{tab:dictionary}
 \end{table}
 
-\subsection{The truncation radius is determined, not chosen}
-
-In \eqref{eq:exterior} the only term that depends on the radius in a way not
-controlled by the mass is the field term $14\sqrt{uK}$.  Applying
-\eqref{eq:exterior} at $u=R$, using \eqref{eq:field-at-R} and the far-regime
-condition $m_F(5R)\le Z$, gives
+In \eqref{eq:exterior}, applying $u=R$ in the far regime $m_F(5R)\le Z$ drops
+the nonpositive first term and yields
 \begin{equation}
   N-Z\;\le\;2\bigl(Z-m_F(R)\bigr)^{+}+56\,x^{36}
-   +1+\frac{6N\delta}{R}+\sqrt{\frac{7N}{R}} .
+   +1+\frac{6N\delta}{R}+\sqrt{\frac{7N}{R}},
   \label{eq:exterior-at-R}
 \end{equation}
-The first term of \eqref{eq:exterior} has become nonpositive and is dropped;
-the factor $2$ is the one carried by the deficit term itself.
-
-The choice $R=2x^{-5}$ is the unique solution of
-\begin{equation}
-  uK=\bigl(x^{36}\bigr)^{2}\cdot 16 ,
-  \qquad\text{i.e.}\qquad
-  u=\frac{16x^{72}}{K}=2x^{-5},
-\end{equation}
-so that $14\sqrt{uK}=56x^{36}$ is exactly at the target scale.  In terms of
-$Z$ the balance is
+because $R=2x^{-5}$ is the unique solution of $uK=16(x^{36})^{2}$, i.e.\
 \begin{equation}
   K\cdot R\;=\;8Z^{11/6}\cdot 2Z^{-5/42}\;=\;16\,Z^{12/7}
   \;=\;16\,\bigl(Z^{6/7}\bigr)^{2},
+  \qquad
+  14\sqrt{RK}=14\sqrt{16x^{72}}=56x^{36}.
   \label{eq:balance}
 \end{equation}
-because $\tfrac{11}{6}-\tfrac{5}{42}=\tfrac{72}{42}=\tfrac{12}{7}$ and
-$\tfrac{12}{7}=2\cdot\tfrac67$.  Equation \eqref{eq:balance} is the whole
-content of the choice: the product of the discrepancy budget and the
-truncation radius must equal the square of the excess.  Any other radius
-either makes the field term dominate the excess (if $u$ is larger) or makes
-the layer budget $\beta=u\,x^{36}$ too small to carry the tower (if $u$ is
-smaller).
+Thus $R$ is fixed by matching the field term to the target excess: any larger
+$u$ lets $14\sqrt{uK}$ exceed $x^{36}$, while any smaller $u$ shrinks the
+layer budget $\beta=ux^{36}$ needed for the far-branch tower.
 
-\subsection{The uniform template and the \texorpdfstring{$8/9$}{8/9} floor}
+\subsection{Bypassing the \texorpdfstring{$8/9$}{8/9} floor of the uniform template}
 
-The earlier formalization fixes a common smearing radius $\delta$ for every
-electron and charges the discrepancy for the smearing self-cost and the
-mismatch between the point charge and its shell.  The minimum of
-$N/(2\delta)+\delta A^{2}$ over $\delta>0$ is $\sqrt{2N}A$, which at
-$N\le2Z$, $A\le4Z^{4/3}$ equals $8Z^{11/6}$; this is the constant $K$ of
-\eqref{eq:Kd}.  With one localization exponent $\rho$ ($u=Z^{-\rho}$) and one
-discrepancy exponent expressed through a parameter $\nu$, the excess exponent
-certified by that architecture is
+In the earlier uniform shell-smearing template, optimizing
+$N/(2\delta)+\delta A^{2}$ over a single smearing radius $\delta$ gives
+$\sqrt{2N}A=8Z^{11/6}=K$ at $N\le 2Z$, $A\le 4Z^{4/3}$.  With localization
+scale $u=Z^{-\rho}$ and discrepancy parameter $\nu$, that template certifies
+the excess exponent
 \begin{equation}
   \code{uniformExponent}\ \rho\ \nu
   =\frac12\max\Bigl\{\max\Bigl(\tfrac{11}{6}-\rho,\ \tfrac53+\rho\Bigr),
     \ \max\Bigl(\tfrac43+2\nu,\ 2-\nu\Bigr)\Bigr\},
   \label{eq:uniform}
 \end{equation}
-and \code{uniform\_floor} proves $\code{uniformExponent}\ \rho\ \nu\ge8/9$ for
-all $\rho,\nu$, with equality exactly at $\rho=1/18$, $\nu=2/9$
-(\code{uniform\_minimizers}, \code{uniform\_floor\_attained}).  The four
-terms are the field/kinetic balance $\tfrac{11}{6}-\rho$, the smearing
-self-cost $\tfrac53+\rho$, the nuclear-attraction term $\tfrac43+2\nu$ and
-the discrepancy term $2-\nu$.  At the minimizer three of the four are tight:
-the field term and the two $\nu$-terms equal $16/9$, while the smearing term is
-$31/18$.
+combining field balance ($\tfrac{11}{6}-\rho$), smearing self-cost
+($\tfrac53+\rho$), nuclear attraction ($\tfrac43+2\nu$), and discrepancy
+($2-\nu$).  The declarations \code{uniform\_floor},
+\code{uniform\_minimizers}, and \code{uniform\_floor\_attained} prove
+$\code{uniformExponent}\ \rho\ \nu\ge 8/9$ for all $\rho,\nu$, with equality
+uniquely at $\rho=1/18$, $\nu=2/9$ (where the field and $\nu$-terms equal
+$16/9$ and the smearing term is $31/18$).
 
-The two relevant evaluations are collected in Table~\ref{tab:floor}.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{@{}lcc@{}}
@@ -583,99 +456,63 @@ excess exponent with smearing, $\tfrac12\max$ of the two & $8/9\approx0.889$ & $
 excess exponent without smearing, $\tfrac12(\tfrac{11}6-\rho)$ & $8/9$ & $\mathbf{6/7\approx0.857}$ \\
 \bottomrule
 \end{tabular}
-\caption{The exponent at the two radii.  Moving the localization radius out
-from $Z^{-1/18}$ to $Z^{-5/42}$ \emph{increases} the smearing-forced exponent
-from $8/9$ to $25/28$; only after the smearing term is eliminated does the
-move reduce the exponent, to $6/7$.  The two changes are therefore jointly
-necessary.}
+\caption{Moving the localization radius from $Z^{-1/18}$ to $Z^{-5/42}$
+worsens the smearing-forced exponent from $8/9$ to $25/28$; eliminating the
+global smearing cost at $R$ is therefore essential to reach $6/7$.}
 \label{tab:floor}
 \end{table}
 
-Table~\ref{tab:floor} is the quantitative statement of the mechanism.  The
-smearing term $\tfrac53+\rho$ grows with $\rho$; the field term decreases.
-At the old radius they balance at $8/9$.  At the new radius the smearing term
-alone would demand $25/28>8/9$, so a proof that still paid the global
-smearing cost at $R$ would be \emph{worse} than the earlier bound.  The
-$6/7$ comes from the field term alone, and the field term alone is available
-only because the excess, and not the whole charge, is what has to be moved
-and counted.  This is the precise sense in which the present proof
-\emph{bypasses} rather than \emph{improves} the $8/9$ minimax: one of the
-four constraints in \eqref{eq:uniform} is removed.
-
-\subsection{What replaces smearing}
-
-The smearing radius $\delta=\tfrac14Z^{-5/6}$ is still present --- it is the
-radius at which the marginal is smeared in the removal identity, and it
-produces the error terms $6N\delta/u$ and $\sqrt{7N/u}$ of
-\eqref{eq:exterior}.  What is dropped is the \emph{discrepancy charge} for
-smearing, i.e.\ the term $\sqrt{2N}A\sim Z^{11/6}$ in $K$ is retained as an
-input (it is the earlier formalization's $K$), but the new proof does not add
-a \emph{second} smearing cost at the new radius.  Instead:
-
-\begin{itemize}
-\item near the nucleus the trial density is not the marginal but the marginal
-  with a thin annulus removed; the removed mass is exactly the excess $\Delta$
-  (Lemma~\ref{lem:removed}), and the cost of the removal is linear in
-  $\Delta$;
-\item far from the nucleus the trial density is the marginal truncated at
-  $R$ plus the box modes, each occupied with $\alpha=\Delta/Z$; the added
-  charge is exactly $\Delta$, and the kinetic cost is linear in $\Delta$.
-\end{itemize}
-
-In both branches the excess appears linearly where the earlier proof had a
-quadratic or a full-charge term.  That is the mechanism, and the exponent
-$6/7$ is what the single scale \eqref{eq:balance} makes of it.
+Table~\ref{tab:floor} shows why moving to $\rho=5/42$ cannot succeed by
+parameter tuning alone: the smearing term $\tfrac53+\rho$ increases with
+$\rho$ and would force $25/28>8/9$.  While $\delta=\tfrac14Z^{-5/6}$ and $K$
+remain inputs to Lemma~\ref{lem:exterior}, our proof avoids paying any second
+global smearing charge at $R$.  Instead, both branches operate strictly on the
+excess charge: the near branch removes mass $\Delta=N-Z$ from an annulus so
+the Hartree transition term is linear in $\Delta$, and the far branch adds
+box modes at occupation $\alpha=\Delta_r/Z$ so the kinetic cost is linear in
+$\Delta_r$.  Removing the smearing constraint from \eqref{eq:uniform} leaves
+the field term alone, yielding $\tfrac12(\tfrac{11}{6}-\tfrac{5}{42})=6/7$.
 
 % ===========================================================================
 \section{The near branch: removing only the excess}
 \label{sec:near}
 % ===========================================================================
 
-\subsection{The hollowed annulus}
+\subsection{The hollowed annulus and removed mass}
 
-Let $F$ be a state at $(Z,N,t)$ and let $w<1$ be a width.  The formalization
-uses the IMS angular cutoff $\chi_{b,w}(y)=\cos\theta_{b,w}(y)$, where
-$\theta$ is the angle function of the radial partition, and the \emph{retained
-density}
+For a state $F$ at $(Z,N,t)$ and width $0<w<1$, let
+$\chi_{b,w}(y)=\cos\theta_{b,w}(y)$ be the IMS angular cutoff of the radial
+partition, and define the \emph{retained density} (\code{retained})
 \begin{equation}
   \rho_{b,w}(y)=\chi_{b,w}(y)^{2}\,m_F^{\prime}(y),
   \label{eq:retained}
 \end{equation}
-$m_F'$ denoting the radial marginal density (\code{retained}).  It is a trial
-density (\code{retained\_valid}) and it is dominated by the marginal
-(\code{retained\_le}).  The point $b$ is then tuned so that
-$\int\rho_{b,w}=Z$; this is \code{tune}, and it exists because the integral
-is continuous and monotone in $b$ and runs from $0$ to $N>Z$.
-
-\subsection{The removed mass is the excess}
+where $m_F'$ is the radial marginal density.  It is a valid trial density
+(\code{retained\_valid}) dominated by $m_F'$ (\code{retained\_le}).  Because
+$b\mapsto\int\rho_{b,w}$ is continuous, monotone, and spans $[0,N]$ with
+$N>Z$, \code{tune} selects $b$ with $\int\rho_{b,w}=Z$.
 
 \begin{lemma}[Removed mass]\label{lem:removed}
-Let $F$ be a state at $(Z,N,t)$, let $w>0$, let
-$\int\rho_{b,w}=t^{18}=Z$, and let $u\in\R$.  Then
+Let $F$ be a state at $(Z,N,t)$, $w>0$, $\int\rho_{b,w}=t^{18}=Z$, and
+$u\in\R$.  Then
 \begin{equation}
-  0\;\le\;m_F(u)-\int_{\norm{y}\le u}\rho_{b,w}(y)\dd y\;\le\;N-Z .
+  0\;\le\;m_F(u)-\int_{\norm{y}\le u}\rho_{b,w}(y)\dd y\;\le\;N-Z.
   \label{eq:removed}
 \end{equation}
 \end{lemma}
 
 \begin{proof}[Proof (formal: \code{removed\_mass})]
-Both densities are radial with total masses $N$ and $Z$, and
-$\rho_{b,w}\le m_F'$ pointwise.  Hence $\nu=m_F'-\rho_{b,w}$ is a nonnegative
-radial measure of total mass $N-Z$, and the mass of the ball of radius $u$
-under $\nu$ lies between $0$ and the total mass.  In \Lean{} this is the
-computation of the difference of the two integrals over
-$\{\norm{y}\le u\}$, using measurability of the ball, integrability of both
-densities, and $m_F(\infty)=N$, $\int\rho=t^{18}$.
+Since $0\le\rho_{b,w}\le m_F'$ pointwise and the total masses are $Z$ and $N$,
+$\nu=m_F'-\rho_{b,w}$ is a nonnegative radial measure of total mass $N-Z$; its
+mass on $\{\norm{y}\le u\}$ therefore lies in $[0,N-Z]$.
 \end{proof}
 
-This one line is the difference from the earlier near estimate, which
-controlled the cumulative loss of the retained density by $N$ and therefore
-produced a term proportional to $2ZNw/a^{2}$.  Here the same term carries
-$2Z\Delta w/a^{2}$ with $\Delta=N-Z$: the difference between the two is a
-factor $\Delta/N$, and since $\Delta\ll N$ in the relevant regime the term
-changes sign of effect --- it becomes a gain rather than a penalty.
+Earlier near estimates bounded the cumulative loss by $N$, incurring a
+transition term $2ZNw/a^{2}$.  Replacing $N$ by $\Delta=N-Z$ replaces that
+penalty by $2Z\Delta w/a^{2}$, gaining a factor $\Delta/N$ and rendering the
+term linear in $\Delta$.
 
-\subsection{The layer loss and the transition cost}
+\subsection{Layer loss, transition cost, and the near estimate}
 
 \begin{lemma}[Layer loss]\label{lem:layerloss}
 Under the hypotheses of Lemma~\ref{lem:removed}, for every $u>0$,
@@ -684,238 +521,188 @@ Under the hypotheses of Lemma~\ref{lem:removed}, for every $u>0$,
    \;-\;2Z\Delta\Bigl(\code{tailLayer}\ b\ u-\code{tailLayer}\ (b+w)\ u\Bigr)
   \notag\\
   &\qquad\qquad\le\;
-  \code{layerDifference}\ (Z)\ (m_F')\ (\rho_{b,w})\ u .
+  \code{layerDifference}\ (Z)\ (m_F')\ (\rho_{b,w})\ u.
   \label{eq:layerloss}
 \end{align}
 \end{lemma}
 
 \begin{proof}[Proof (formal: \code{layer\_loss})]
-Split according to the position of $u$ relative to $b$ and $b+w$.  Below $b$
-both layer tails vanish and the inequality is trivial.  Inside the transition
-the difference of the two squared charges is controlled by
-\eqref{eq:removed} applied at $u$, which bounds the cumulative loss by
-$\Delta$; outside the transition the retained and marginal cumulatives
-coincide, and the claim reduces to monotonicity of $u\mapsto(Z-m_F(u))^{2}$
-together with $m_F(a)=Z$.
+For $u<b$ both layer tails vanish; on $[b,b+w)$ the squared-charge difference
+is controlled by \eqref{eq:removed}; for $u\ge b+w$ the cumulative masses of
+$\rho_{b,w}$ and $m_F'$ agree up to the neutral crossing $m_F(a)=Z$, and
+monotonicity of $u\mapsto (Z-m_F(u))^{2}$ above $a$ closes the bound.
 \end{proof}
 
 \begin{lemma}[Transition cost]\label{lem:transition}
-Let $a>0$, $0<w\le a/2$ and $b\in[a-w,a]$.  For every $c\ge0$,
+Let $a>0$, $0<w\le a/2$, $b\in[a-w,a]$, and $c\ge 0$.  Then
 \begin{equation}
-  \frac{c}{2}\Bigl(\frac1b-\frac{1}{b+w}\Bigr)\;\le\;\frac{c\,w}{a^{2}} .
+  \frac{c}{2}\Bigl(\frac1b-\frac{1}{b+w}\Bigr)\;\le\;\frac{c\,w}{a^{2}}.
   \label{eq:transition}
 \end{equation}
 \end{lemma}
 
 \begin{proof}[Proof (formal: \code{transition\_cost})]
-Since $b\ge a/2$ and $b+w\ge a$, one has $b(b+w)\ge a^{2}/2$, hence
-$\frac1b-\frac1{b+w}=\frac{w}{b(b+w)}\le\frac{2w}{a^{2}}$.
+From $b\ge a/2$ and $b+w\ge a$ we have $b(b+w)\ge a^{2}/2$, so
+$\frac1b-\frac{1}{b+w}=\frac{w}{b(b+w)}\le\frac{2w}{a^{2}}$.
 \end{proof}
 
-\subsection{The near estimate}
-
-Integrating \eqref{eq:layerloss} against \eqref{eq:layercake}, using
-$\int_0^\infty\code{tailLayer}\ a=1/a$, and inserting the trial comparison of
-the earlier formalization (the potential of the retained density is an upper
-bound for the marginal potential plus the discrepancy), one obtains the near
-estimate.
-
 \begin{lemma}[Near estimate]\label{lem:nearestd}
-Let $F$ be a state at $(Z,N,t)$, let $a>0$ with $m_F(a)=t^{18}$, let
+Let $F$ be a state at $(Z,N,t)$, $a>0$ with $m_F(a)=t^{18}$, and
 $0<w\le a/2$.  Then
 \begin{equation}
   \frac{\bigl(m_F(5a)-Z\bigr)^{2}}{10a}
-  \;\le\;K+\frac{\pi^{2}N}{8w^{2}}+\frac{2Z\Delta w}{a^{2}} .
+  \;\le\;K+\frac{\pi^{2}N}{8w^{2}}+\frac{2Z\Delta w}{a^{2}}.
   \label{eq:nearest}
 \end{equation}
 \end{lemma}
 
 \begin{proof}[Proof (formal: \code{near\_estimate})]
-Choose $b\in[a-w,a]$ with $\int\rho_{b,w}=t^{18}$ (\code{tune}), integrate
-\eqref{eq:layerloss} over $(0,\infty)$, and use
-\eqref{eq:layercake} together with the trial comparison
+Choose $b\in[a-w,a]$ with $\int\rho_{b,w}=t^{18}$ (\code{tune}) and integrate
+\eqref{eq:layerloss} over $(0,\infty)$ via \eqref{eq:layercake} and
+$\int_0^\infty\code{tailLayer}\ c=1/c$.  Inserting the trial comparison
 $\mathrm{radV}(Z,m_F')\le\mathrm{radV}(Z,\rho_{b,w})+T-\mathrm{kin}(F)+K$,
-where the kinetic cost of the hollowed annulus is bounded by the
-particle-in-a-box value $\pi^{2}N/(8w^{2})$ (\code{kinetic\_bound}) and the
-transition contributes \eqref{eq:transition}.  Collecting the constants gives
-\eqref{eq:nearest} with the factor $1/10$ on the left.
+the particle-in-a-box hollowing cost $\pi^{2}N/(8w^{2})$
+(\code{kinetic\_bound}), and \eqref{eq:transition} gives \eqref{eq:nearest}.
 \end{proof}
 
 \subsection{The constant of the near branch}
 
-Multiply \eqref{eq:nearest} by $10a$ and use \eqref{eq:width} together with
-$Z=x^{42}$:
+Multiplying \eqref{eq:nearest} by $10a$ and substituting $Z=x^{42}$ and
+$w=a/(12x^{6})$ gives
 \begin{align}
   10aK &=80x^{77}a\;\le\;800\,x^{72}
-   &&\text{since }a\le5R=10x^{-5},
+   &&\text{since }a\le 5R=10x^{-5},
   \label{eq:near1}\\
   \frac{10a\pi^{2}N}{8w^{2}}
   &=\frac{180\pi^{2}N x^{12}}{a}\;\le\;84\,x^{72}
-   &&\text{since }N\le2x^{42},\ a\ge\tfrac1{4x^{14}},\ x^{4}\ge175,
+   &&\text{since }\pi^{2}\le 10,\ N\le 2x^{42},\ a\ge\tfrac1{4x^{14}},\ x^{4}\ge 175,
   \label{eq:near2}\\
   10a\cdot\frac{2Z\Delta w}{a^{2}}&=\frac53\,x^{36}\Delta
-   &&\text{since }Z=x^{42},\ w=\frac{a}{12x^{6}} .
+   &&\text{exact and independent of }a.
   \label{eq:near3}
 \end{align}
-The first inequality is an equality at $a=5R$; in the second,
-$\pi^{2}\le10$, $N\le2x^{42}$, $1/a\le4x^{14}$ and $x^{4}\ge175$ give
-$14400\,x^{68}\le14700\,x^{68}=84x^{72}$; the third is exact and
-\emph{independent of $a$}, because the width scales with $a$.
+In \eqref{eq:near2}, the bounds give $14{,}400x^{68}\le 14{,}700x^{68}=84x^{72}$
+(with $x^{4}\ge 175$ from $x^{3}\ge 50$ and $x\ge 7/2$).
 
 \begin{proposition}[Near bound]\label{prop:nearcost}
-Let $F$ be a state at $(Z,N,t)$ with $50\le x^{3}$, and let $a$ be as in
-Lemma~\ref{lem:nearestd} with $4x^{14}a\ge1$ and $a\le5R$.  If
+Let $F$ be a state at $(Z,N,t)$ with $50\le x^{3}$, and let $a$ satisfy
+$m_F(a)=t^{18}$, $4x^{14}a\ge 1$, and $a\le 5R$.  If
 \[
   v^{2}\;\le\;800\,x^{72}+84\,x^{72}+\tfrac53\,x^{36}\Delta,
   \qquad
   \Delta\;\le\;v+126\,x^{36},
 \]
-then $\Delta\le160\,x^{36}$.
+then $\Delta\le 160\,x^{36}$.
 \end{proposition}
 
 \begin{proof}[Proof (formal: \code{near\_cost})]
-Put $y=\Delta/x^{36}$ and $s=v/x^{36}$.  The second inequality reads
-$y\le s+126$; the first reads $s^{2}\le884+\tfrac53y$.  Hence
+Set $y=\Delta/x^{36}$ and $s=v/x^{36}$, so $y\le s+126$ and
+$s^{2}\le 884+\tfrac53 y$.  Then
 \[
   (y-126)^{2}\;\le\;884+\tfrac53\,y,
   \qquad\text{i.e.}\qquad
-  y^{2}-\Bigl(252+\tfrac53\Bigr)y+14{,}992\;\le\;0 .
+  y^{2}-\Bigl(253+\tfrac23\Bigr)y+14{,}992\;\le\;0.
 \]
-The quadratic has discriminant
-$\bigl(253+\tfrac23\bigr)^{2}-4\cdot14{,}992=4{,}378.78\ldots$ and positive
-root $159.92\ldots<160$.
+This quadratic has discriminant
+$(253+\tfrac23)^{2}-4\cdot 14{,}992=4{,}378.78\ldots$ and larger root
+$159.92\ldots<160$.
 \end{proof}
 
-The hypothesis $\Delta\le v+126x^{36}$ is exactly what
-\eqref{eq:exterior} gives at $u=a$, with $b=5$ in
-\code{field\_bound}: the field term there is
-$14\sqrt{5RK}=14\sqrt{80x^{72}}=125.22\ldots x^{36}\le126x^{36}$, and the
-mass and smearing errors are $\le\tfrac12x^{36}$ by
-\code{exterior\_errors}.  The two constants $800$ and $84$ are the squares of
-the two field and kinetic contributions after multiplication by the radius;
-they are exactly what the declarations \code{field\_bound} and
-\code{near\_cost} certify.
+When \eqref{eq:exterior} is applied at $u=a\le 5R$, \code{field\_bound}
+($b=5$, $L=251/2$) gives
+$14\sqrt{5RK}=14\sqrt{80x^{72}}=125.22\ldots x^{36}\le\tfrac{251}{2}x^{36}$,
+and \code{exterior\_errors} contributes at most $\tfrac12 x^{36}$, yielding
+$\Delta\le v+(\tfrac{251}{2}+\tfrac12)x^{36}=v+126x^{36}$.
 
 % ===========================================================================
 \section{The far branch: filling only the missing charge}
 \label{sec:far}
 % ===========================================================================
 
-\subsection{Occupation-weighted filling}
+\subsection{Occupation-weighted filling and rectangular shell modes}
 
-Let $F$ be a state at $(Z,N,t)$, let $0<r\le R$, and suppose the mass inside
-$2r$ does not exceed $Z$: $m_F(2r)\le t^{18}$.  Write
-\begin{equation}
-  \Delta_r=t^{18}-m_F(r)
-  \label{eq:far-excess}
-\end{equation}
-for the missing charge inside $r$.  The trial density is
+Let $F$ be a state at $(Z,N,t)$ with $0<r\le R$ and $m_F(2r)\le t^{18}$, and
+write $\Delta_r=t^{18}-m_F(r)$ for the missing charge inside $r$.  Form the
+trial density
 \begin{equation}
   \rho=\rho_{r,r/100}+\alpha\sum_{j=1}^{Z}\abs{v_j}^{2},
   \qquad
-  \alpha=\frac{\Delta_r}{Z},
+  \int\rho_{r,r/100}+\alpha Z=t^{18},
   \label{eq:fill}
 \end{equation}
-where $\rho_{r,r/100}$ is the retained density \eqref{eq:retained} with a
-narrow transition, and $\{v_j\}$ is an orthonormal family of rectangular box
-modes supported in the annulus $r+\tfrac{r}{100}<\norm{y}<\tfrac65r$
-(Lemma~\ref{lem:boxfamily}).  The occupation $\alpha\in[0,1]$ is chosen by
-the declaration \code{fill} as the unique value for which
-\begin{equation}
-  \int\rho_{r,r/100}+\alpha Z=t^{18},
-  \label{eq:trace}
-\end{equation}
-so that the trial has exactly the neutral charge $Z$.
+where $\rho_{r,r/100}$ is the retained density \eqref{eq:retained} with narrow
+transition $r/100$, $\{v_j\}_{j=1}^{Z}$ is an orthonormal family of
+rectangular box modes supported in $r+\tfrac{r}{100}<\norm{y}<\tfrac65 r$
+(Lemma~\ref{lem:boxfamily}), and \code{fill} chooses the unique occupation
+$\alpha\in[0,1]$ (bounded by $\Delta_r/Z$) restoring exact neutrality
+$\int\rho=Z$.
 
 \begin{lemma}[Fill estimate]\label{lem:fillestimate}
-Let $F$ be a state at $(Z,N,t)$, $0<r\le R$, $m_F(2r)\le t^{18}$.  There are
-a trial density $\rho$ and a number $T$ with
+Let $F$ be a state at $(Z,N,t)$, $0<r\le R$, and $m_F(2r)\le t^{18}$.  There
+exist a trial density $\rho$ and a number $T$ such that
 \begin{align}
-  &E(Z,N)\le T+\mathrm{radV}(Z,\rho),\qquad
-   \rho=m_F' \ \text{on }\norm{y}\le r,\qquad
-   \rho=0 \ \text{on }\norm{y}>\tfrac65r,\qquad
+  &E(Z,N)\le T+\mathrm{radV}(Z,\rho),\quad
+   \rho=m_F' \text{ on }\norm{y}\le r,\quad
+   \rho=0 \text{ on }\norm{y}>\tfrac65 r,\quad
    \int\rho=t^{18}, \notag\\
-  &T-\mathrm{kin}(F)\;\le\;\frac{25000\,x^{42}+154\,x^{28}\Delta_r}{r^{2}} .
+  &T-\mathrm{kin}(F)\;\le\;\frac{25000\,x^{42}+154\,x^{28}\Delta_r}{r^{2}}.
   \label{eq:fillestimate}
 \end{align}
 \end{lemma}
 
 \begin{proof}[Proof (formal: \code{fill\_estimate})]
-The \code{fill} lemma supplies the occupation; disjointness of the support of
-the retained density and of the box modes is the range condition
-$r+\tfrac{r}{100}<\tfrac65r$; the trace identity is
-\code{extra\_trace}; and the kinetic bound is the sum of three terms.  The
-first is the localization cost of truncating the marginal at $r$,
-$\pi^{2}N/(8(r/100)^{2})\le25000x^{42}/r^{2}$ using $\pi^{2}\le10$ and
-$N\le2x^{42}$.  The second is the retained density's own kinetic energy.  The
-third is the occupied box modes,
-$\alpha\sum_j\mathrm{kin}(v_j)/2\le(\Delta_r/Z)\cdot Z\cdot
-154x^{28}/r^{2}=154x^{28}\Delta_r/r^{2}$.
+Because $r+\tfrac{r}{100}<\tfrac65 r$, the retained density and box modes have
+disjoint supports, and \code{fill} with \code{extra\_trace} enforces
+$\int\rho=t^{18}$.  The excess kinetic energy splits into the localization
+cost $\pi^{2}N/(8(r/100)^{2})\le 25000x^{42}/r^{2}$ (using $\pi^{2}\le 10$ and
+$N\le 2x^{42}$) plus the occupied box-mode cost
+$\alpha\sum_{j=1}^{Z}\mathrm{kin}(v_j)/2\le(\Delta_r/Z)\cdot Z\cdot
+154x^{28}/r^{2}=154x^{28}\Delta_r/r^{2}$ from Lemma~\ref{lem:boxfamily}.
 \end{proof}
 
-The comparison with the earlier bound is the point of the section.  There
-$\alpha=1$ and the mode cost was $4480\,t^{30}/r^{2}=4480\,Z^{5/3}/r^{2}$;
-here the occupation factor turns the $Z$ in that expression into $\Delta_r$
-and the constant $4480$ into $154$, so the cost is
-$154\,Z^{2/3}\Delta_r/r^{2}$.  The difference is not cosmetic.  With
-$\alpha=1$ the mode term of \eqref{eq:farcost} would read
-$4480x^{70}/r^{2}$, which at $r=R=2x^{-5}$ equals $1120\,x^{80}$ and is
-eighteen powers of $x$ above the layer budget $\beta^{2}=4x^{62}$: the far
-branch could not be run at this radius at all.  With the occupation factor
-the same term is $154x^{28}\Delta_r/r^{2}$, which at $\Delta_R\sim50x^{36}$
-and $r=R$ contributes $308\cdot50\,x^{59}$ to the left side of
-\eqref{eq:farcost}, i.e.\ a factor $x^{-3}\le1/50$ below
-$82\beta^{2}=328x^{62}$; it is absorbed together with the square completion
-$(dr-31\beta)^{2}\ge0$.  The homogeneity is the content: the mode cost scales
-as $\Delta_R$, not as $Z^{5/3}$.
-
-\subsection{The rectangular shell modes}
+Crucially, the occupation factor converts the earlier $\alpha=1$ mode cost
+$4480\,t^{30}/r^{2}=4480\,Z^{5/3}/r^{2}$ into $154\,Z^{2/3}\Delta_r/r^{2}$.
+At $r=R=2x^{-5}$, an $\alpha=1$ term would contribute $1120x^{80}$ to
+\eqref{eq:farcost}, eighteen powers of $x$ above $\beta^{2}=4x^{62}$, whereas
+the occupation-weighted term $308x^{28}(dr)$ satisfies $308x^{28}\le\tfrac{31}{10}\beta$
+for $x^{3}\ge 50$ and is absorbed directly into $49\beta^{2}+\tfrac{1}{20}(dr)^{2}$
+via $(dr-31\beta)^{2}\ge 0$.
 
 \begin{lemma}[Box family]\label{lem:boxfamily}
-Let $50\le x^{3}$, $Z=x^{42}$, $r>0$.  There are
-$v:\mathrm{Fin}\,Z\to\code{Orbital}$ such that
+Let $50\le x^{3}$, $Z=x^{42}$, and $r>0$.  There exist
+$v:\mathrm{Fin}\,Z\to\code{Orbital}$ such that:
 \begin{enumerate}
-\item each $v_j$ is regular, i.e.\ lies in the form domain with a square
-  integrable weak gradient (\code{Box.regular});
+\item each $v_j$ is regular in the form domain with square-integrable weak
+  gradient (\code{Box.regular});
 \item $\{v_j\}$ is orthonormal (\code{Box.overlap});
-\item each $v_j$ is supported in
-  $r+\tfrac{r}{100}<\norm{y}<\tfrac65r$ (\code{Box.support});
-\item $\mathrm{kin}(v_j)/2\le154\,x^{28}/r^{2}$ for every $j$
+\item each $v_j$ is supported in $r+\tfrac{r}{100}<\norm{y}<\tfrac65 r$
+  (\code{Box.support});
+\item $\mathrm{kin}(v_j)/2\le 154\,x^{28}/r^{2}$ for every $j$
   (\code{Box.family}).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}[Proof sketch (formal: \code{Box.modes}, \code{Box.family})]
-Take the tensor product of three one-dimensional box modes: in the radial
-coordinate a single mode on
-$(101r/100,\,111r/100)$ and in the two transverse coordinates a $6\times6$
-array of modes on $(-3r/10,\,3r/10)$ each, so that the transverse area is
-$(6r/10)^{2}$ per coordinate.  The number of modes is
-$m^{3}$ with $m=\lceil\tfrac{31}{100}x^{14}\rceil$, and
-$36m^{3}\ge Z$ because $Z=x^{42}$ and
-$36\cdot(31/100)^{3}x^{42}\ge x^{42}$.  Each mode is a product of
-characteristic functions of intervals times oscillating factors, hence has a
-square-integrable weak derivative in each coordinate; orthonormality is
-Fubini together with the one-dimensional orthogonality of the box modes.  The
-support statement is the box inclusion in the annulus.  For the kinetic
-bound, the frequency of the $i$-th coordinate is
-$\pi k_i/(\mathrm{side}_i)$, so
-$\mathrm{freq}^{2}\le\pi^{2}(8x^{14}/25)^{2}/(\mathrm{side}_i)^{2}$, and
-summing over three coordinates with $\pi^{2}\le10$ and dividing by two gives
+Form tensor products of 1D box modes on $(101r/100,111r/100)$ radially and a
+$6\times 6$ array on $(-3r/10,3r/10)$ in each transverse coordinate (side
+length $6r/10$ per axis).  Setting $m=\lceil\tfrac{31}{100}x^{14}\rceil$ gives
+$36m^{3}\ge 36(31/100)^{3}x^{42}\ge Z$ modes, orthonormal by Fubini and
+supported inside the annulus.  Each coordinate frequency obeys
+$\mathrm{freq}^{2}\le\pi^{2}(8x^{14}/25)^{2}/\mathrm{side}_i^{2}$; summing
+over all three coordinates with $\pi^{2}\le 10$ and dividing by $2$ gives
 $\mathrm{kin}(v_j)/2\le\tfrac32\cdot\tfrac{512}{5}x^{28}/r^{2}=153.6\,x^{28}/r^{2}$.
 \end{proof}
 
-\subsection{Layer tests and the geometric tower}
+\subsection{Layer tests, geometric tower, and the far estimate}
 
-The far branch is an inward induction over annuli.  A \emph{layer test} at
-radius $r$ with value $v$ is a function $g$, integrable on $(0,\infty)$,
-vanishing below $r$, dominated by $(Z-m_F(u))^{2}/u^{2}$ above $r$, and with
-integral $v$ (\code{layerTest}).  Prepending a disjoint annulus
-$(s,r)$ preserves the layer-test property and adds
-$(Z-m_F(r))^{2}(1/s-1/r)$ to the value (\code{prepend}).
+A \emph{layer test} at radius $r$ with value $v$ (\code{layerTest}) is an
+integrable function $g$ on $(0,\infty)$ vanishing on $(0,r)$, bounded by
+$(Z-m_F(u))^{2}/u^{2}$ for $u\ge r$, and satisfying $\int_0^\infty g=v$.
+Prepending a disjoint annulus $(s,r)$ preserves this property and adds
+$(Z-m_F(r))^{2}(1/s-1/r)$ to $v$ (\code{prepend}).
 
 \begin{lemma}[Far cost]\label{lem:far-cost}
-Let $50\le x^{3}$, $0<r\le R$, and $d\ge0$.  Then
+Let $50\le x^{3}$, $0<r\le R$, and $d\ge 0$.  Then
 \begin{equation}
   \Bigl(2\Bigl(8x^{77}+\frac{25000x^{42}+154x^{28}d}{r^{2}}\Bigr)
     +\frac{d^{2}}{6r}\Bigr)r^{3}
@@ -926,73 +713,55 @@ Let $50\le x^{3}$, $0<r\le R$, and $d\ge0$.  Then
 
 \begin{proof}[Proof (formal: \code{far\_cost})]
 Expand the left side as
-$16x^{77}r^{3}+50000x^{42}r+308x^{28}(dr)+(dr)^{2}/6$.  Then
-$16x^{77}r^{3}\le32\beta^{2}$ because $r^{3}\le 8x^{-15}$ and
-$32\beta^{2}=128x^{62}$; $50000x^{42}r\le\beta^{2}$ because $r\le2x^{-5}$;
-$308x^{28}\le\tfrac{31}{10}\beta$ because $x^{3}\ge50$; and the remaining
-linear-plus-quadratic piece is absorbed by the square completion
-$(dr-31\beta)^{2}\ge0$, which produces the coefficients $82=32+1+49$ and
-$13/60$.
+$16x^{77}r^{3}+50000x^{42}r+308x^{28}(dr)+(dr)^{2}/6$.  Using $r\le R=2x^{-5}$
+and $x^{3}\ge 50$ ($x\ge 7/2$) gives $16x^{77}r^{3}\le 32\beta^{2}$,
+$50000x^{42}r\le\beta^{2}$, and $308x^{28}\le\tfrac{31}{10}\beta$.  Completing
+the square via $(dr-31\beta)^{2}\ge 0$ yields $82=32+1+49$ and $13/60$.
 \end{proof}
 
 \begin{lemma}[Tower]\label{lem:inward}
-Let $D:(0,\infty)\to[0,\infty)$ and let $P$ be a property of pairs
-$(u,w)$ satisfying
+Let $D:(0,\infty)\to[0,\infty)$ and let $P$ be a predicate on pairs $(u,w)$
+such that for all $0<u\le R$:
 \begin{enumerate}
-\item (cap) $D(u)\le z$ for $u\le R$;
-\item (cost) $w u^{3}\le82\beta^{2}+\tfrac{13}{60}(D(u)u)^{2}$ whenever
-  $P(u,w)$ and $0<u\le R$;
-\item (step) $P(u,w)$ implies
-  $P\bigl(\tfrac{19}{20}u,\,w+D(u)^{2}(\tfrac{20}{19u}-\tfrac1u)\bigr)$;
+\item (cap) $D(u)\le z$;
+\item (cost) $P(u,w)\implies wu^{3}\le 82\beta^{2}+\tfrac{13}{60}(D(u)u)^{2}$;
+\item (step) $P(u,w)\implies
+  P\bigl(\tfrac{19}{20}u,\,w+D(u)^{2}(\tfrac{20}{19u}-\tfrac1u)\bigr)$.
 \end{enumerate}
-and let $0<r\le R$ with $P(r,w)$.  Then $w r^{3}\le360\,\beta^{2}$.
+Then $P(r,w)$ with $0<r\le R$ implies $wr^{3}\le 360\beta^{2}$.
 \end{lemma}
 
 \begin{proof}[Proof (formal: \code{inward})]
-Suppose not.  Along the tower $v_{j}=(19/20)^{j}r$ one shows by induction that
-$360\beta^{2}\le\bigl((19/20)^{j}v_{0}z\bigr)^{2}$; the induction step uses
-the cost bound to convert $s v^{3}>360\beta^{2}$ into
-$s v^{3}<\tfrac{7}{2}(D(v)v)^{2}$, then the step rule to propagate the
-strict inequality to the next radius, since
+Suppose $wr^{3}>360\beta^{2}$.  Along $v_j=(19/20)^{j}r$ we prove by
+induction that $360\beta^{2}\le((19/20)^{j}r z)^{2}$: whenever
+$sv^{3}>360\beta^{2}$, the cost bound implies $\tfrac72 sv^{3}<(D(v)v)^{2}$,
+and the step rule propagates strictness because
 $\bigl(s+D(v)^{2}(\tfrac{20}{19v}-\tfrac1v)\bigr)(\tfrac{19v}{20})^{3}
-=(\tfrac{19}{20})^{3}\bigl(sv^{3}+(D(v)v)^{2}/19\bigr)$.  Letting $j\to\infty$
-and using $(19/20)^{j}\to0$ contradicts $360\beta^{2}>0$.
+=(\tfrac{19}{20})^{3}\bigl(sv^{3}+(D(v)v)^{2}/19\bigr)
+>(\tfrac{19}{20})^{3}(1+\tfrac{7}{38})sv^{3}>sv^{3}$.  Letting $j\to\infty$
+gives $360\beta^{2}\le 0$, a contradiction.
 \end{proof}
 
-\begin{proposition}[Far tail]\label{prop:fartail}
-If $D^{2}\bigl(1/(2R/3)-1/R\bigr)(2R/3)^{3}\le360\beta^{2}$, then
-$D\le50x^{36}$.
-\end{proposition}
-
-\begin{proof}[Proof (formal: \code{far\_tail})]
-The bracket equals $1/(2R)$, so the left side is
-$\tfrac{4}{27}D^{2}R^{2}$.  With $R=2x^{-5}$, so that $R^{2}=4x^{-10}$, and
-$\beta^{2}=4x^{62}$, the hypothesis gives
-$D^{2}\le\tfrac{27}{4}\cdot 1440x^{62}/R^{2}=2430x^{72}$, hence
-$D\le\sqrt{2430}\,x^{36}=49.2949\ldots x^{36}\le50x^{36}$.
-\end{proof}
-
-\subsection{The far estimate}
-
-\begin{proposition}[Far branch]\label{prop:fare}
-Let $F$ be a state at $(Z,N,t)$ with $50\le x^{3}$ and
-$m_F(5R)<t^{18}$.  Then
+\begin{proposition}[Far tail and far branch]\label{prop:fare}
+If $D^{2}\bigl(1/(2R/3)-1/R\bigr)(2R/3)^{3}\le 360\beta^{2}$, then
+$D\le 50x^{36}$ (\code{far\_tail}).  Consequently, for any state $F$ at
+$(Z,N,t)$ with $50\le x^{3}$ and $m_F(5R)<t^{18}$,
 \begin{equation}
   Z-m_F(R)\;\le\;50\,x^{36}.
   \label{eq:fare}
 \end{equation}
 \end{proposition}
 
-\begin{proof}[Proof (formal: \code{far\_estimate})]
-Let $D(u)=(Z-m_F(u))^{+}$ and let $P$ be the layer-test property at level
-$t^{18}$.  The cap holds because $m_F$ is monotone and $m_F(5R)\le Z$.  The
-cost is the conjunction of Lemma~\ref{lem:fillestimate} with the layer
-comparison of the earlier formalization (\code{compare\_layers}), which
-turns the fill estimate into \eqref{eq:farcost} with $d=D(u)$.  The step is
-\code{prepend}.  Start from the base test at $R$ with value $0$, prepend the
-annulus $(2R/3,R)$, and apply Lemma~\ref{lem:inward} with
-$r=2R/3$; Proposition~\ref{prop:fartail} converts the conclusion into
-\eqref{eq:fare}.
+\begin{proof}[Proof (formal: \code{far\_tail}, \code{far\_estimate})]
+For the algebraic step, the bracket equals $1/(2R)$, so the hypothesis reads
+$\tfrac{4}{27}D^{2}R^{2}\le 360\beta^{2}=360R^{2}x^{72}$, giving
+$D^{2}\le 2430x^{72}$ and $D\le\sqrt{2430}\,x^{36}=49.2949\ldots x^{36}\le
+50x^{36}$.  For \eqref{eq:fare}, take $D(u)=(Z-m_F(u))^{+}$ and let $P$ be the
+layer-test property at level $t^{18}$.  Monotonicity with $m_F(5R)<Z$ supplies
+the cap; combining Lemma~\ref{lem:fillestimate} with \code{compare\_layers}
+and Lemma~\ref{lem:far-cost} gives the cost bound; \code{prepend} gives the
+step.  Starting from the zero test at $R$, prepending $(2R/3,R)$, and applying
+Lemma~\ref{lem:inward} at $r=2R/3$ feeds directly into \code{far\_tail}.
 \end{proof}
 
 % ===========================================================================
@@ -1000,13 +769,13 @@ $r=2R/3$; Proposition~\ref{prop:fartail} converts the conclusion into
 \label{sec:assembly}
 % ===========================================================================
 
-\subsection{Small charges}
+\subsection{Small charges and the state bound}
 
-The two branches above need $50\le x^{3}=Z^{1/14}$.  For the remaining
-charges one uses the explicit bound of the earlier formalization.
+Both branches require $50\le x^{3}=Z^{1/14}$; smaller charges are absorbed by
+the earlier formalized explicit bound.
 
 \begin{lemma}[Small charges]\label{lem:small}
-Let $1\le Z$ and $Z^{1/14}\le50$.  Then
+If $1\le Z$ and $Z^{1/14}\le 50$, then
 \begin{equation}
   \frac{100000}{94807}Z+\frac{34}{5}Z^{1/3}\;\le\;Z+160\,Z^{6/7}.
   \label{eq:small}
@@ -1014,25 +783,20 @@ Let $1\le Z$ and $Z^{1/14}\le50$.  Then
 \end{lemma}
 
 \begin{proof}[Proof (formal: \code{small\_scale})]
-Since $Z^{1/3}\le Z^{6/7}$ for $Z\ge1$, it suffices that
-$\tfrac{100000}{94807}Z\le Z$, i.e.\ $Z\le 2500Z^{6/7}$, which holds because
-$Z^{1/7}\le50^{2}=2500$.  Both inequalities are monotonicity statements
-for real powers with rational exponents.
+For $Z\ge 1$ we have $Z^{1/3}\le Z^{6/7}$, and $x^{3}=Z^{1/14}\le 50$ gives
+$Z=x^{42}=(x^{3})^{2}x^{36}\le 2500Z^{6/7}$.  Thus
+$\tfrac{5193}{94807}Z+\tfrac{34}{5}Z^{1/3}\le
+(\tfrac{5193}{94807}\cdot 2500+\tfrac{34}{5})Z^{6/7}<143.8\,Z^{6/7}<
+160Z^{6/7}$.
 \end{proof}
 
-Combining Lemma~\ref{lem:small} with
-\code{real\_fermion\_ionization\_s445\_Z1}, which gives
-$N<\tfrac{100000}{94807}Z+\tfrac{34}{5}Z^{1/3}$ for every threshold-bound
-$N$, yields the bound \eqref{eq:main} whenever $Z^{1/14}\le50$.  For the
-complementary range the earlier formalization's estimate
-\code{large\_scale} gives $180<Z^{1/9}$, which is exactly the side condition
-$180\le t^{2}$ of Definition~\ref{def:state} at $t=Z^{1/18}$.
-
-\subsection{The state bound}
+Combining Lemma~\ref{lem:small} with \code{real\_fermion\_ionization\_s445\_Z1}
+discharges \eqref{eq:main} whenever $Z^{1/14}\le 50$.  In the complementary
+regime $Z^{1/14}>50$, \code{large\_scale} gives $180<Z^{1/9}$, which satisfies
+the condition $180\le t^{2}$ of Definition~\ref{def:state} at $t=Z^{1/18}$.
 
 \begin{theorem}[State bound]\label{thm:state}
-Let $F$ be a state at $(Z,N,t)$ in the sense of
-Definition~\ref{def:state}, with $N$ written as $m+1$.  Then
+Let $F$ be a state at $(Z,N,t)$ with $N=m+1$ and $50\le x^{3}$.  Then
 \begin{equation}
   N\;\le\;Z+160\,Z^{6/7}.
   \label{eq:statebound}
@@ -1040,113 +804,95 @@ Definition~\ref{def:state}, with $N$ written as $m+1$.  Then
 \end{theorem}
 
 \begin{proof}[Proof (formal: \code{state\_bound})]
-Apply \eqref{eq:exterior} at $u=a$ if $m_F(5R)\ge t^{18}$ and at $u=R$
-otherwise.
+Split on whether $m_F(5R)\ge t^{18}$.
 
-\emph{Near case.}  By continuity and monotonicity of $m_F$ there is $a\in(0,5R]$
-with $m_F(a)=t^{18}$; the crossing is strictly positive.  Then
-\eqref{eq:exterior} at $u=a$ has deficit $0$, and with
-\code{exterior\_errors}, \code{field\_bound} ($b=5$, $L=126$) and
-\code{near\_estimate} it gives $\Delta\le v+126x^{36}$ with $v$ the excess
-inside $5a$; Proposition~\ref{prop:nearcost} concludes.
+\emph{Near case ($m_F(5R)\ge t^{18}$).}  By continuity and monotonicity of
+$m_F$, there exists $a\in(0,5R]$ with $m_F(a)=t^{18}$, and $m_F(a)\le
+4t^{24}a$ gives $4x^{14}a\ge 1$.  Applying \eqref{eq:exterior} at $u=a$
+(zero deficit) with \code{exterior\_errors} ($\le\tfrac12 x^{36}$),
+\code{field\_bound} ($b=5$, $L=251/2$), and Lemma~\ref{lem:nearestd} yields
+$\Delta\le v+126x^{36}$ for $v=m_F(5a)-Z$; Proposition~\ref{prop:nearcost}
+concludes.
 
-\emph{Far case.}  Apply \eqref{eq:exterior} at $u=R$, drop the nonpositive
-term $m_F(5R)-Z$, use Proposition~\ref{prop:fare} for the deficit,
-\code{exterior\_errors} for the mass and smearing errors and
-\code{field\_bound} ($b=1$, $L=56$) for the field term.  The sum is
+\emph{Far case ($m_F(5R)<t^{18}$).}  Apply \eqref{eq:exterior} at $u=R$, drop
+$m_F(5R)-Z<0$, and substitute Proposition~\ref{prop:fare},
+\code{field\_bound} ($b=1$, $L=56$), and \code{exterior\_errors}
+($\le\tfrac12 x^{36}$):
 \begin{equation}
-  N\;\le\;Z+2\cdot50\,x^{36}+56\,x^{36}+\tfrac12\,x^{36}
+  N\;\le\;Z+2\cdot 50\,x^{36}+56\,x^{36}+\tfrac12\,x^{36}
   \;=\;Z+156.5\,x^{36}\;<\;Z+160\,x^{36}.
   \label{eq:farsum}
 \end{equation}
 \end{proof}
 
-\subsection{From eigenvalues to the supremum}
+\subsection{From eigenvalues to Theorem~\ref{thm:main} and the constant ledger}
 
-\begin{theorem}[Eigenvalue bound]\label{thm:eigen}
-For every $Z\ge1$ and every $N$ with $\code{HasEigenLeThreshold}\ Z\ N$,
-\begin{equation}
-  N\le Z+160\,Z^{6/7}.
-\end{equation}
+\begin{theorem}[Eigenvalue bound and supremum passage]\label{thm:eigen}
+For every $Z\ge 1$ and $N$ with $\code{HasEigenLeThreshold}\ Z\ N$, we have
+$N\le Z+160\,Z^{6/7}$ (\code{eigen\_bound}).  More generally, if $L\ge Z$,
+every $n$ with $\code{HasEigenLeThreshold}\ Z\ n$ obeys $n\le L$, and for
+$n>Z$ the absence of a threshold eigenfunction forces $E(Z,n)=E(Z,n-1)$, then
+$\code{criticalNumber}\ E\ Z\le L$ (\code{critical\_of\_eigen}).
 \end{theorem}
 
-\begin{proof}[Proof (formal: \code{eigen\_bound})]
-If $Z^{1/14}\le50$ use Lemma~\ref{lem:small}.  Otherwise $Z^{1/9}>180$, and
-if $N\le Z$ the claim is immediate; for $N>Z$ the earlier formalization's
-\code{ground} produces a state $F$ at $(Z,N,t)$ from the threshold
-eigenfunction, and Theorem~\ref{thm:state} applies.
+\begin{proof}[Proof (formal: \code{eigen\_bound}, \code{critical\_of\_eigen})]
+For \code{eigen\_bound}: if $Z^{1/14}\le 50$, apply Lemma~\ref{lem:small}; if
+$N\le Z$, the inequality is trivial; otherwise $Z^{1/9}>180$ and $N>Z$, so
+\code{ground} constructs a state $F$ at $(Z,N,t)$ and Theorem~\ref{thm:state}
+applies.  For \code{critical\_of\_eigen} (which weakens the earlier
+\code{critical\_bound} by needing only the threshold implication, not a full
+screening record): every $n$ in $s=\{n:n=0\ \text{or}\ E(Z,n)<E(Z,n-1)\}$
+either satisfies $n\le Z\le L$ or has $n>Z$ and hence
+$\code{HasEigenLeThreshold}\ Z\ n$ by contraposition, giving $n\le L$; since
+$0\in s$ and $s$ is bounded above by $\lfloor L\rfloor$, $\sup s\le L$.
 \end{proof}
-
-\begin{lemma}[Supremum]\label{lem:critical}
-Let $L\ge Z$ and suppose that every $n$ with
-$\code{HasEigenLeThreshold}\ Z\ n$ satisfies $n\le L$, and that for
-$Z<n$ the absence of a threshold eigenfunction forces
-$E(Z,n)=E(Z,n-1)$.  Then $\code{criticalNumber}\ E\ Z\le L$.
-\end{lemma}
-
-\begin{proof}[Proof (formal: \code{critical\_of\_eigen})]
-The set $s=\{n:n=0\ \text{or}\ E(Z,n)<E(Z,n-1)\}$ contains $0$ and is bounded
-above by $\lfloor L\rfloor$; every $n\in s$ satisfies $n\le L$, either because
-$n\le Z\le L$ or because $n>Z$ and then $n$ is a threshold-binding number by
-contraposition.  Hence the supremum is at most $L$.
-\end{proof}
-
-Note that \code{critical\_of\_eigen} is a strengthening of the earlier
-formalization's \code{critical\_bound}: it needs only the threshold
-implication, not the full screening record.
-
-\subsection{The main theorems}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Apply Lemma~\ref{lem:critical} with $L=Z+160Z^{6/7}$ and Theorem~\ref{thm:eigen}
-for the eigenvalue bound; the threshold implication is
-\code{energy\_eq\_threshold\_of\_not\_hasEigen}, and $Z\le L$ is immediate.
-This is \code{universal\_ionization\_67\_refined}.  The nonbinding form is the
-contrapositive: if $Z+160Z^{6/7}<N$ then $N$ is not a threshold-binding
-number, so $E(Z,N)=E(Z,N-1)$ and no eigenfunction exists at or below the
-threshold; this is \code{real\_asymptotic\_neutrality\_67\_from\_stage7}.
+Apply \code{critical\_of\_eigen} with $L=Z+160Z^{6/7}$, \code{eigen\_bound},
+and \code{energy\_eq\_threshold\_of\_not\_hasEigen} to obtain
+\code{universal\_ionization\_67\_refined}.  Its contrapositive yields
+\code{real\_asymptotic\_neutrality\_67\_from\_stage7}: if
+$Z+160Z^{6/7}<N$, then $\neg\code{HasEigenLeThreshold}\ Z\ N$ and
+$E(Z,N)=E(Z,N-1)$.
 \end{proof}
 
-The declaration \code{universal\_ionization\_67\_from\_stage7\_interface}
-records the same conclusion with the rounded constant $16077/100$, which is
-the value produced by the Thomas--Fermi route of
-Section~\ref{sec:conditional}; \code{strict\_gain} proves the chain
+The auxiliary declaration
+\code{universal\_ionization\_67\_from\_stage7\_interface} records the rounded
+interface constant $16077/100$ matching the conditional Thomas--Fermi route of
+Section~\ref{sec:conditional}, and \code{strict\_gain} verifies
 \begin{equation}
   Z+160\,Z^{6/7}\;<\;Z+\frac{16077}{100}\,Z^{6/7}\;<\;Z+180\,Z^{8/9}
-  \qquad (Z\ge1).
+  \qquad (Z\ge 1).
   \label{eq:strictgain}
 \end{equation}
 
-\subsection{The constant ledger}
+Table~\ref{tab:ledger} collects both branches.  The near branch is the tighter
+constraint ($159.92$ vs.\ $156.5$, or $155.1$ without rounding $\sqrt{2430}$
+to $50$), showing that the round constant $160$ sits within $2.3\%$ of the
+method's raw output on both sides.
 
-Table~\ref{tab:ledger} collects the two branches.  The far branch is the one
-that determines the constant $160$: the near branch reaches $159.92$, the far
-branch $156.5$.  Both are within the same unit of the theorem's constant,
-which was chosen as a round upper bound for both.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{@{}llr@{}}
 \toprule
 branch & contribution & coefficient of $x^{36}=Z^{6/7}$ \\
 \midrule
-far & twice the truncation deficit $2(Z-m_F(R))$ & $2\cdot50=100$ \\
+far & twice truncation deficit $2(Z-m_F(R))$ & $2\cdot 50=100$ \\
 far & localization field $14\sqrt{RK}$ at $R=2x^{-5}$ & $56$ \\
-far & mass, smearing and IMS errors & $\le\tfrac12$ \\
+far & mass, smearing, and IMS errors & $\le\tfrac12$ \\
 far & \emph{total} & $\mathbf{156.5}$ \\
 \midrule
-near & $10aK\le80x^{77}a\le800x^{72}$ & $800$ (in units of $x^{72}$) \\
-near & $10a\pi^{2}N/(8w^{2})\le84x^{72}$ & $84$ (in units of $x^{72}$) \\
-near & field at $5a$: $14\sqrt{5RK}\le126x^{36}$ & $126$ \\
-near & root of $y^{2}-(252+\tfrac53)y+14992=0$ & $\mathbf{159.92}$ \\
+near & $10aK\le 80x^{77}a\le 800x^{72}$ & $800$ (units of $x^{72}$) \\
+near & $10a\pi^{2}N/(8w^{2})\le 84x^{72}$ & $84$ (units of $x^{72}$) \\
+near & field ($14\sqrt{5RK}\le\tfrac{251}{2}x^{36}$) + errors ($\le\tfrac12 x^{36}$) & $126$ \\
+near & larger root of $y^{2}-(253+\tfrac23)y+14{,}992=0$ & $\mathbf{159.92}$ \\
 \midrule
 \multicolumn{2}{@{}l}{theorem constant} & $\mathbf{160}$ \\
 \bottomrule
 \end{tabular}
-\caption{The constant ledger.  The far branch bounds $Z-m_F(R)$ by
-$\sqrt{2430}\,x^{36}=49.2949\ldots x^{36}$, which the table rounds to $50$ as
-in the formal statement; the exact figure would give $155.1$.}
+\caption{Constant ledger for the two branches.  The unrounded far deficit
+$\sqrt{2430}\,x^{36}=49.2949\ldots x^{36}$ would give $155.1$.}
 \label{tab:ledger}
 \end{table}
 
@@ -1155,308 +901,208 @@ in the formal statement; the exact figure would give $155.1$.}
 \label{sec:formal}
 % ===========================================================================
 
-\subsection{Architecture}
+\subsection{Module architecture and headline declarations}
 
-The development is \LeanV{} \cite{demoura2021} against Mathlib
-\cite{mathlib2020}, with
-\code{-DwarningAsError=true}, \code{-DautoImplicit=false} and
-\code{-DrelaxedAutoImplicit=false}; no linter is disabled in the new modules.
-The sources live in
-\code{Conjectures/UniversalIonization/Stage9Unconditional67/} of the public
-repository \RepoURL, relative to the earlier development's
-\code{Conjectures/UniversalIonization/} tree, whose spectral library is
-imported unchanged.  Table~\ref{tab:modules} lists the fifteen modules.
+The formalization is compiled in \LeanV{} \cite{demoura2021} against Mathlib
+\cite{mathlib2020} using the flags \code{-DwarningAsError=\allowbreak true},
+\code{-DautoImplicit=\allowbreak false}, and
+\code{-DrelaxedAutoImplicit=\allowbreak false}, with no linter disabled.
+The $15$ modules ($1{,}655$ lines, $182$ declarations) reside in directory
+\code{Conjectures/\allowbreak UniversalIonization/\allowbreak Stage9Unconditional67/}
+of \RepoURL{} and import the repository's existing spectral library unchanged
+(Table~\ref{tab:modules}).  Table~\ref{tab:headline} lists the verbatim
+headline declarations of the unconditional proof.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.61\textwidth}@{}}
 \toprule
 module & lines & content \\
 \midrule
-\code{Scales} & $171$ & the scale dictionary, the field and far cost
-  algebra, the tower lemma, the far tail \\
-\code{Near} & $121$ & removed mass, layer loss, transition cost, near
-  estimate \\
+\code{Scales} & $171$ & scale dictionary, field/near/far cost algebra, tower lemma, far tail \\
+\code{Near} & $121$ & removed mass, layer loss, transition cost, near estimate \\
 \code{Far} & $132$ & occupation-weighted fill, layer tests, far estimate \\
-\code{Box} & $164$ & rectangular shell modes: regularity, orthonormality,
-  support, kinetic bound, mode count \\
-\code{Critical} & $74$ & change of scale, small and large charge split,
-  threshold-to-supremum passage, strict gain \\
-\code{Main} & $103$ & state bound, eigenvalue bound, the headline theorems \\
+\code{Box} & $164$ & rectangular shell modes: regularity, orthonormality, support, kinetic bound, mode count \\
+\code{Critical} & $74$ & scale change, small/large charge split, supremum passage, strict gain \\
+\code{Main} & $103$ & state bound, eigenvalue bound, headline theorems \\
 \midrule
-\code{Trace} & $76$ & the signed trace frame condition \\
-\code{ShellKernel} & $91$ & the exact shell loss integral and the density
-  cap \\
+\code{Trace} & $76$ & signed trace frame condition \\
+\code{ShellKernel} & $91$ & exact shell loss integral and density cap \\
 \code{Cloud} & $137$ & variable-radius Newton shells and their energy \\
-\code{Exterior} & $106$ & removal with the constant $25/8$, shell mass via
-  Coulomb duality, pair balance \\
+\code{Exterior} & $106$ & removal with constant $25/8$, shell mass via Coulomb duality, pair balance \\
 \code{Field} & $121$ & screening from field and tail bounds \\
-\code{Configuration} & $75$ & the configuration measure and its moments \\
-\code{Bridge} & $83$ & the conditional screening record \\
-\code{ThomasFermi} & $108$ & the Thomas--Fermi functional and its virial
-  identity \\
-\code{Radial} & $93$ & radial comparison and the reduction \\
+\code{Configuration} & $75$ & configuration measure and its moments \\
+\code{Bridge} & $83$ & conditional screening record \\
+\code{ThomasFermi} & $108$ & Thomas--Fermi functional and virial identity \\
+\code{Radial} & $93$ & radial comparison and reduction \\
 \midrule
-total & $1{,}655$ & $182$ declarations, of which $86$ in the six modules of
-  the unconditional proof \\
+total & $1{,}655$ & $182$ declarations ($86$ in the six unconditional-proof modules) \\
 \bottomrule
 \end{tabular}
-\caption{The fifteen modules.  The first six carry the unconditional proof of
-Theorem~\ref{thm:main}; the remaining nine carry the conditional
-Thomas--Fermi route of Section~\ref{sec:conditional} and the interface
-lemmas it shares with the earlier development.}
+\caption{The fifteen modules: the first six establish Theorem~\ref{thm:main}
+unconditionally; the remaining nine formalize the conditional Thomas--Fermi
+route of Section~\ref{sec:conditional} and shared interface lemmas.}
 \label{tab:modules}
 \end{table}
 
-The headline declarations and their exact types are given in
-Table~\ref{tab:headline}; the names are verbatim as they appear in the
-sources and are reproduced here without abbreviation.
-
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
 \toprule
 declaration & type \\
 \midrule
 \code{universal\_ionization\_67\_refined} &
-  $(\code{criticalNumber}\ E\ Z:\R)\le$ $Z+160\,Z^{6/7}$; parameters
-  \texttt{Z : ${\mathbb{N}}$} and \texttt{$1 \le Z$} \\
+  $(\code{criticalNumber}\ E\ Z:\R)\le Z+160\,Z^{6/7}$; parameters
+  \texttt{Z : ${\mathbb{N}}$}, \texttt{$1\le Z$} \\
 \code{real\_asymptotic\_neutrality\_67\_from\_stage7} &
-  $Z+160Z^{6/7}<N\Rightarrow$ $E\,Z\,N=E\,Z\,(N-1)$ $\wedge$
-  $\neg\code{HasEigenLeThreshold}\ Z\ N$ \\
+  $Z+160Z^{6/7}<N\Rightarrow E\,Z\,N=E\,Z\,(N-1)\wedge
+  \neg\code{HasEigenLeThreshold}\ Z\ N$ \\
 \code{eigen\_bound} &
-  $\code{HasEigenLeThreshold}\ Z\ N\Rightarrow$ $N\le Z+160Z^{6/7}$ \\
+  $\code{HasEigenLeThreshold}\ Z\ N\Rightarrow N\le Z+160Z^{6/7}$ \\
 \code{state\_bound} &
-  $\code{State}\ Z\ (m+1)\ t\ F\Rightarrow$ $(m+1)\le Z+160Z^{6/7}$,
+  $\code{State}\ Z\ (m+1)\ t\ F\Rightarrow (m+1)\le Z+160Z^{6/7}$,
   given $50\le\code{scale}\ Z^{3}$ \\
 \code{universal\_ionization\_67\_from\_stage7\_interface} &
-  $(\code{criticalNumber}\ E\ Z:\R)\le$ $Z+\tfrac{16077}{100}Z^{6/7}$ \\
+  $(\code{criticalNumber}\ E\ Z:\R)\le Z+\tfrac{16077}{100}Z^{6/7}$ \\
 \code{strict\_gain} &
-  $Z+160Z^{6/7}<$ $Z+\tfrac{16077}{100}Z^{6/7}<$ $Z+180Z^{8/9}$ \\
+  $Z+160Z^{6/7}<Z+\tfrac{16077}{100}Z^{6/7}<Z+180Z^{8/9}$ \\
 \code{critical\_of\_eigen} &
-  threshold implication and eigenvalue bound at level $L$ imply
+  threshold implication and eigenvalue bound at $L$ imply
   $\code{criticalNumber}\ E\ Z\le L$ \\
 \bottomrule
 \end{tabular}
-\caption{The headline declarations of the unconditional development.  The
-first two are Theorem~\ref{thm:main} in its two equivalent forms.}
+\caption{Headline declarations of the unconditional proof.  The first two are
+Theorem~\ref{thm:main} in its two equivalent forms.}
 \label{tab:headline}
 \end{table}
 
-\subsection{Axiom audit}
+\subsection{Axiom audit and trust boundary}
 
-The repository script \code{verify.py} replays the build from the pinned
-read-only sources and collects the axioms of every constant in the imported
-closure.  The recorded audit of the present development reads
+The repository verifier \code{verify.py} replays the build from pinned
+read-only sources and inspects every constant in the transitive import closure:
 \begin{itemize}
-\item \code{Lean.collectAxioms} over $244$ modules and $9{,}872$ distinct
-  declaration names: union of axiom sets
-  $[\code{Quot.sound},\ \code{Classical.choice},\ \code{propext}]$,
-  nonstandard axioms $0$;
-\item replay of the fifteen modules on $6$ jobs in $144.3$~s, exit code $0$,
-  warnings $0$, with the $224$ earlier modules and $5$ interface modules
-  taken from the pinned source tree;
-\item scan of the fifteen sources for \code{sorry}, \code{admit},
-  \code{axiom}, \code{native\_decide} and \code{ofReduceBool}: zero
-  occurrences.
+\item \code{Lean.collectAxioms} across $244$ modules and $9{,}872$ distinct
+  declarations reports union
+  $[\code{Quot.sound},\ \code{Classical.choice},\ \code{propext}]$ and $0$
+  nonstandard axioms;
+\item full replay of the $15$ modules on $6$ jobs finishes in $144.3$~s with
+  exit code $0$ and $0$ warnings (reusing $224$ earlier library modules and
+  $5$ interface modules from the pinned tree);
+\item source scan finds $0$ occurrences of \code{sorry}, \code{admit},
+  \code{axiom}, \code{native\_decide}, or \code{ofReduceBool}.
 \end{itemize}
-The three axioms are the standard Lean kernel axioms; in particular no
-analytic statement is assumed, and the two headline theorems are theorems of
-the empty-hypothesis kind beyond the parameters shown in
-Table~\ref{tab:headline}.
 
-\subsection{Scope of the formalization}
-
-The development certifies unconditionally:
-\begin{enumerate}
-\item the scale algebra, the field balance and the two cost inequalities
-  (\code{Scales});
-\item the removed-mass identity, the layer loss, the transition cost and the
-  near estimate, with the near constant $160$ (\code{Near}, \code{Scales});
-\item the occupation-weighted fill, the rectangular shell modes with their
-  orthonormality, support and kinetic bound, and the geometric tower
-  (\code{Far}, \code{Box}, \code{Scales});
-\item the small-charge reduction, the eigenvalue bound, the passage to the
-  supremum and the two headline theorems (\code{Critical}, \code{Main}).
-\end{enumerate}
-It does not re-formalize the spectral theory on which the earlier
-development's library rests --- the HVZ theorem, the min--max principle for
-the many-body form, the form-domain theory of the Coulomb Hamiltonian, the
-IMS localization formula.  Those are part of the same repository's Lean
-development, and in any case they cannot be axioms: the audit above covers
-the whole transitive closure, and its union of axiom sets is exactly the
-three standard axioms.  The only place where analytic statements enter as
-explicit hypotheses rather than as proved lemmas is the conditional record of
-Section~\ref{sec:conditional}, and that record does not occur in the proof of
-Theorem~\ref{thm:main}.
+The six unconditional modules directly certify the scale algebra and cost
+bounds (\code{Scales}), the near-branch removal and constant $160$
+(\code{Near}, \code{Scales}), the occupation-weighted fill, box modes, and
+geometric tower (\code{Far}, \code{Box}, \code{Scales}), and the small-charge
+split, eigenvalue bound, and supremum passage (\code{Critical}, \code{Main}).
+Foundational spectral machinery---the HVZ theorem, many-body min--max principle,
+Coulomb form-domain theory, and IMS localization---is not re-formalized here,
+because it is already proved in the imported library inside the same audited
+$244$-module closure (and thus introduces no axioms).  The residual human
+trust boundary is semantic fidelity: verifying that the formal definitions of
+\code{W4Ionization.\allowbreak RealHamiltonian.\allowbreak E}, \code{HasEigenLeThreshold}, and
+\code{criticalNumber} match the physical Coulomb Hamiltonian in Hartree units.
 
 \subsection{The conditional Thomas--Fermi route}
 \label{sec:conditional}
 
-For completeness we record the second, independent route to the same exponent
-that the development also contains, and why it is not the one used for the
-headline theorem.
+For completeness, the remaining nine modules of Table~\ref{tab:modules} retain
+an independent adaptive-shell Thomas--Fermi route to the same exponent $6/7$.
+In that architecture (\code{adaptive\_shell}, \code{exponent\_balance}), an
+all-$Z$ Thomas--Fermi discrepancy $B(Z)\le C_{\mathrm{spec}}Z^{7/3-\delta}$
+gives excess exponent $\alpha=1-3\delta/7$ at radius
+$R=aZ^{-1/3+\delta/7}$ ($\delta=1/3\Rightarrow 6/7$,
+$\delta=2/3\Rightarrow 5/7$).  Exact rational arithmetic (\code{pinned\_67},
+\code{constant\_upper}, \code{rational\_bounds}) certifies
+$\code{constant}\ (3299/1000)\ \code{Cspec}\le 16077/100$, assembled through
+\code{radial\_input}, \code{radial\_comparison}, and \code{critical\_via\_tf}.
 
-The adaptive-shell architecture of the earlier work reduces the ionization
-problem to a single scalar input, an all-$Z$ bound on a Thomas--Fermi
-spectral discrepancy, and yields the exact downstream constant.  In the
-parametrization of that architecture, a discrepancy bound
-$B(Z)\le C_{\mathrm{spec}}Z^{7/3-\delta}$ gives the excess exponent
-$\alpha=1-3\delta/7$ at localization radius $R=aZ^{-1/3+\delta/7}$
-(\code{adaptive\_shell}, \code{exponent\_balance}); the value $\delta=1/3$
-gives $6/7$, and $\delta=2/3$ gives $5/7$.  The constant is pinned by exact
-rational arithmetic: \code{pinned\_67} proves
-$\code{constant}\ (3299/1000)\ \code{Cspec}\le16077/100$ using
-\code{constant\_upper} and the rational bounds \code{rational\_bounds} on the
-Sommerfeld, screening and field constants.  The passage from the radial
-comparison to the discrepancy bound is \code{radial\_input} and
-\code{radial\_comparison}; the assembly is \code{critical\_via\_tf}.
-
-The nine inputs that route still needs are, in the notation of
-\code{critical\_via\_tf}: admissibility and radial invariance of a Thomas--Fermi
-density together with its pointwise local equation; the Sommerfeld tail bound
-on its cumulative distribution; the Dirichlet bound
-$\int\abs{\nabla_{x}g_{u,x}}^{2}\le\tfrac{32}{3}\pi u$ for the screened
-potential; the signed trace frame condition \code{FrameLower}; the virial
-identity $2T=A-D$; the dominated trial family with its nuclear-loss and
-gradient bounds; and the signed spectral IMS split with its inner
-coherent-state estimate.  Each is a genuine analytic statement; none is
-discharged in the development.  The unconditional proof of
-Theorem~\ref{thm:main} uses none of them, and indeed the audit record lists
-\code{ScreeningInput}, \code{RadialComparison},
-\code{AdaptiveShellSpectralInput}, \code{FrameLower}, the Thomas--Fermi
-optimizer and the coherent-state trace bound among the objects
-\emph{not required}.
-
-That two routes give the same exponent by different mechanisms is a
-consistency check on the exponent, not a proof of either: the value $6/7$ is
-what the exponent algebra of the shell architecture produces at
-$\delta=1/3$, and it is also what the single scale \eqref{eq:balance}
-produces.  The agreement is the reason we state $6/7$ as the exponent of the
-method rather than as an artefact of one implementation.
+However, \code{critical\_via\_tf} carries nine undischarged analytic inputs:
+(1)~admissibility and radial invariance of a Thomas--Fermi density; (2)~its
+pointwise local equation; (3)~the Sommerfeld tail bound on its cumulative
+distribution; (4)~the screened-potential Dirichlet bound
+$\int\abs{\nabla_x g_{u,x}}^{2}\le\tfrac{32}{3}\pi u$; (5)~the signed trace
+frame condition \code{FrameLower}; (6)~the virial identity $2T=A-D$;
+(7)~existence of a dominated trial family with nuclear-loss and gradient
+bounds; (8)~the signed spectral IMS split; and (9)~its inner coherent-state
+estimate.  None of these---nor \code{ScreeningInput}, \code{RadialComparison},
+\code{AdaptiveShellSpectralInput}, \code{FrameLower}, or any Thomas--Fermi
+optimizer---enters the unconditional proof of Theorem~\ref{thm:main}.  The
+agreement of both routes on $6/7$ serves solely as an independent structural
+consistency check on the exponent.
 
 % ===========================================================================
 \section{What remains open}
 \label{sec:open}
 % ===========================================================================
 
-\subsection{The Ionization Conjecture}
+\subsection{The Ionization Conjecture and finite \texorpdfstring{$Z$}{Z}}
 
-The conjecture $N_c(Z)\le Z+1$, equivalently $N_c(Z)=Z+O(1)$, is open.  In the
-present development it is not merely unproved but out of reach of the
-mechanism: the excess in \eqref{eq:main} is a positive power of $Z$, and the
-constant $160$ multiplies it.  Nothing in the proof produces an $O(1)$
-excess, because the far branch's deficit $Z-m_F(R)$ and the near branch's
-threshold both scale as a fixed power of $x$.  Exact values are known only in the
-smallest cases, where they are formalized separately in the same project:
-$N_c(1)=2$, $N_c(2)=2$ and $N_c(3)=4$.  The companion beryllium bound
-$N_c(4)\le6$ is the subject of a separate manuscript of this programme.  The
-case $N_c(4)\le5$, i.e.\ the nonexistence of $\mathrm{Be}^{2-}$, is open; the
-obstruction recorded there is the tetrahedral escape channel of the
-four-electron core, along which the two-moment quadratic weights used by the
-removal strategy fail by $3\sqrt6-8<0$.
+The conjecture $N_c(Z)\le Z+1$ (or $Z+O(1)$) lies outside the reach of the
+present mechanism, because both the far-branch deficit $Z-m_F(R)$ and the
+near-branch threshold scale as fixed positive powers of $x=Z^{1/42}$.  For
+finite $Z$, the constant rather than the exponent governs sharpness, and the
+earlier formalized explicit bound remains far tighter below $Z\approx 10^{24}$.
+Exact values are known and formalized separately in this project only for the
+smallest nuclei: $N_c(1)=2$, $N_c(2)=2$, and $N_c(3)=4$, together with the
+beryllium bound $N_c(4)\le 6$ obtained by an unrelated constant-screen
+argument in a companion manuscript.  Whether $\mathrm{Be}^{2-}$ is unbound
+($N_c(4)\le 5$) remains open; its known obstruction is the tetrahedral escape
+channel of the four-electron core, where two-moment quadratic weights fail by
+$3\sqrt{6}-8<0$.
 
 \subsection{Explicit \texorpdfstring{$Z+CZ^{5/7}$}{Z + C times Z to the power 5/7} in Lean}
 
-Two distinct barriers separate the present theorem from the literature's
-$5/7$.
+Two barriers separate Theorem~\ref{thm:main} from an explicit formalized
+$Z+CZ^{5/7}$ bound.  First, global Thomas--Fermi comparison hits a
+per-particle smearing floor at $K=B(Z)+A+\kappa_B\sqrt{ZNA}$ with smearing cost
+$\kappa_B Z^{5/3}$, capping $\alpha=1-3\delta/7$ at $\delta\le 2/3$
+($\alpha=5/7$).  Reaching $5/7$ with an explicit constant requires a one-body
+trace bound with the \emph{sharp} Weyl leading constant and explicit remainder
+together with Scott cancellation to $O(Z^{5/3})$; standard Lieb--Thirring
+constants leave an $O(Z^{7/3})$ gap against the Thomas--Fermi potential, and
+neither sharp trace bounds nor Scott cancellation are yet formalized.
 
-The first is the barrier of global Thomas--Fermi comparison.  In the
-adaptive-shell architecture the discrepancy satisfies
-$K=B(Z)+A+\kappa_B\sqrt{ZNA}$ with the smearing cost
-$\kappa_B Z^{5/3}$, and the per-particle optimum of the smearing self-cost
-saturates at $Z^{5/3}$ however the shells are chosen.  Hence the family
-cannot reach $K=o(Z^{5/3})$, and $\alpha=1-3\delta/7$ with
-$\delta\le2/3$ stops at $5/7$.  To go below, or to reach $5/7$ with an
-explicit constant, one needs a one-body trace bound with the \emph{sharp}
-Weyl leading constant and an explicit remainder, together with the
-cancellation of the two Scott terms to $O(Z^{5/3})$; the textbook
-Lieb--Thirring constant does not suffice, because the gap to the sharp
-constant is itself of order $Z^{7/3}$ against the Thomas--Fermi potential.
-Neither the sharp one-body trace bound nor the Scott cancellation is
-formalized, and formalizing them is a substantial project in its own right.
-
-The second is the barrier of global smearing, which is the one this paper
-removes.  At the new radius the smearing term alone would force $25/28$, as
-Table~\ref{tab:floor} records; the excess-only occupation is what buys the
-field term alone.  Whether the same mechanism can be pushed below $6/7$ is
-open.  What would be needed is a control of $m_F(r)$ at a radius larger than
-$2Z^{-5/42}$ that does not pay a smearing cost at that radius: the layer
-tower of Section~\ref{sec:far} is normalized by $\beta=Rx^{36}$, and any
-enlargement of $R$ that keeps $\beta$ fixed must reduce the excess target,
-which in turn re-enters the near branch through the transition term
-$\tfrac53x^{36}\Delta$.  We do not claim that $6/7$ is optimal for the family;
-we claim only that it is what the explicit scale of Section~\ref{sec:scale}
-certifies, and we have verified that the constant $160$ is within $2.3\%$ of
-the sum of the terms the method produces, so that no constant optimization
-alone will move the exponent.
-
-\subsection{Finite \texorpdfstring{$Z$}{Z} and \texorpdfstring{$\mathrm{Be}^{2-}$}{Be with two extra electrons}}
-
-For finite $Z$ the interesting question is not the exponent but the constant,
-and there the present theorem is deliberately silent: as noted in
-Section~\ref{sec:scope}, the formalized explicit bound is far smaller at
-every practical $Z$.  The untested frontier is $\mathrm{Be}^{2-}$:
-whether $N_c(4)\le5$, i.e.\ whether the beryllium dianion is unbound.  The
-existing formalization gives $N_c(4)\le6$ by a constant-screen argument that
-does not use the present mechanism, and the two are not combined here.
+Second, while this paper removes the global shell-smearing barrier (which
+forced $25/28$ at $R$, Table~\ref{tab:floor}), it is open whether the
+excess-only mechanism can be pushed below $6/7$.  Enlarging $R$ beyond
+$2Z^{-5/42}$ while keeping $\beta=Rx^{36}$ controlled would require tighter
+mass control without reintroducing a smearing cost at $R$, feeding back into
+the near-branch transition term $\tfrac53 x^{36}\Delta$.  Since our constant
+$160$ is already within $2.3\%$ of the method's raw sum, constant tuning alone
+cannot lower the exponent.
 
 % ===========================================================================
 \section{AI-assisted research disclosure}
 \label{sec:ai}
 % ===========================================================================
 
-\subsection*{Scope}
-
-This work was carried out with substantial AI assistance, in the same
-framework as the earlier manuscripts of this programme.  The disclosure below
-is intended to let a reader judge which parts of the result depend on human
-judgement and which on machine labour.
-
-\subsection*{Systems and roles}
-
+This work was developed with substantial AI assistance in the same framework
+as companion manuscripts of the programme:
 \begin{itemize}
-\item \textbf{Claude} (Anthropic) served as the principal implementation
-  agent: it wrote the fifteen \Lean{} modules against the earlier
-  development's library, ran the builds and the axiom audits, and drafted
-  this manuscript.  It also carried out the exponent bookkeeping of
-  Section~\ref{sec:scale} and the constant ledger of
-  Table~\ref{tab:ledger}.
-\item \textbf{Gemini} (Google) and \textbf{GPT} (OpenAI) served as
-  independent cross-model reviewers.  They audited the mechanism --- in
-  particular the claim that the near branch is linear in the excess and that
-  the far branch's occupation factor converts the $Z^{5/3}$ cost into
-  $Z^{2/3}\Delta$ --- and checked the manuscript's positioning against the
-  literature.
-\item Earlier rounds of the programme used \textbf{DeepSeek} for auxiliary
-  consistency checks; it had no role in the present result.
+\item \textbf{Claude} (Anthropic) acted as the principal implementation agent,
+  writing the $15$ \Lean{} modules, executing builds and axiom audits,
+  carrying out the scale bookkeeping of Section~\ref{sec:scale} and constant
+  ledger of Table~\ref{tab:ledger}, and drafting the manuscript.
+\item \textbf{Gemini} (Google) and \textbf{GPT} (OpenAI) performed independent
+  cross-model reviews, auditing the near-branch linearity in $\Delta$, the
+  far-branch conversion from $Z^{5/3}$ to $Z^{2/3}\Delta_r$, and the
+  literature positioning.  (\textbf{DeepSeek}, used in earlier rounds of the
+  programme, had no role in this result.)
 \end{itemize}
-
-\subsection*{What the machine checks and what the human asserts}
-
-The kernel checks every step of the proof of Theorem~\ref{thm:main} given the
-statements of the earlier development's library, and it checks that the
-axiom footprint is the standard three.  It does not check that the statements
-formalized are the mathematically intended ones: that
-\code{W4Ionization.RealHamiltonian.E} is the spectral bottom of the Coulomb
-Hamiltonian in the physicist's normalization, that
-\code{HasEigenLeThreshold} is the right threshold notion, and that
-\code{criticalNumber} is the right definition of $N_c$, are human assertions,
-reviewed across models but not machine-checked against an external
-specification.  The literature comparison of Table~\ref{tab:prior} is a
-human judgement informed by the cited sources; in particular the attribution
-of $Z+CZ^{5/7}$ and $Z+O(Z^{5/7})$ to \cite{fefferman1990} and
-\cite{seco1990} is standard but is not verified by any formal artifact.
-
-\subsection*{Responsibility}
-
-Project supervision and scholarly responsibility rest with Keqin~Hu
-(\ManuscriptAffiliation, \ManuscriptEmail), who assumes full responsibility
-for the correctness of the claims, the fidelity of the formal statements to
-their mathematical intended meaning, and the accuracy of the literature
-comparison.  Errors that survive the cross-model review are his.
+The \Lean{} kernel verifies every deductive step of Theorem~\ref{thm:main} and
+its three-axiom footprint across the $244$-module closure.  It does not verify
+that \code{W4Ionization.RealHamiltonian.E}, \code{HasEigenLeThreshold}, and
+\code{criticalNumber} match their intended physical definitions, nor does it
+verify the literature attributions in Table~\ref{tab:prior} (such as
+\cite{fefferman1990,seco1990}); those are human assertions reviewed across
+models.  Project supervision and full scholarly responsibility for all claims,
+proofs, formal-to-mathematical fidelity, and literature comparisons rest with
+Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
 
 % ===========================================================================
 \bibliographystyle{plainnat}
