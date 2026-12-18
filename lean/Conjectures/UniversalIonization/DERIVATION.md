@@ -1,6 +1,6 @@
 # Universal Non-Asymptotic Atomic Ionization Bounds via Elementary Cosine Sum-of-Squares Certificates: Complete Mathematical Derivation
 
-This document provides a self-contained, GitHub-renderable mathematical derivation accompanying the companion manuscript [`paper/main.tex`](paper/main.tex) and the nine Lean 4 modules in `Conjectures/UniversalIonization/` (`Conjecture-UniversalIonization`, domain `QuantumChemistry`, registered in [`formalization.yaml`](../../formalization.yaml#L1019-L1107)). Every algebraic step, rational enclosure, and kernel-checked certificate is anchored to its exact Lean 4 fully qualified name (FQN) and source location.
+This document provides a self-contained, GitHub-renderable mathematical derivation accompanying the companion manuscript [`paper/main.tex`](../../../evidence/UniversalIonization/paper_archive/main.tex) and the nine Lean 4 modules in `Conjectures/UniversalIonization/` (`Conjecture-UniversalIonization`, domain `QuantumChemistry`, registered in [`formalization.yaml`](../../../registry/formalization.yaml#L1019-L1107)). Every algebraic step, rational enclosure, and kernel-checked certificate is anchored to its exact Lean 4 fully qualified name (FQN) and source location.
 
 ---
 
@@ -727,7 +727,7 @@ The top-level module [`MainTheorems.lean`](MainTheorems.lean) performs three exa
 
 ## 5. Complete Verified Theorem Index
 
-The tables below index all **62 registered declarations** from [`formalization.yaml`](../../formalization.yaml#L1019-L1107), grouped by defining module. Every declaration has been audited under the `standard_only` axiom profile.
+The tables below index all **62 registered declarations** from [`formalization.yaml`](../../../registry/formalization.yaml#L1019-L1107), grouped by defining module. Every declaration has been audited under the `standard_only` axiom profile.
 
 ### 5.1 `Conjectures.UniversalIonization.IntervalArith` (6 declarations — Unconditional)
 
@@ -830,7 +830,7 @@ The tables below index all **62 registered declarations** from [`formalization.y
 
 ## 6. Reproducibility
 
-All commands below are executed from the repository root with Lean toolchain `leanprover/lean4:v4.36.0` (pinned in [`lean-toolchain`](../../lean-toolchain)).
+All commands below are executed from the repository root with Lean toolchain `leanprover/lean4:v4.36.0` (pinned in [`lean-toolchain`](../../../lean-toolchain)).
 
 ### 6.1 Build All Nine Lean 4 Modules
 
@@ -842,7 +842,7 @@ Building `MainTheorems` transitively compiles all nine modules in dependency ord
 
 ### 6.2 Independent Pure-Integer Certificate Re-Verification
 
-The standalone Python script [`scripts/verify_exact_dyadic_certs.py`](scripts/verify_exact_dyadic_certs.py) implements the exact same pure-integer $S = 2^{40}$ fixed-point interval arithmetic as [`IntervalArith.lean`](IntervalArith.lean) and [`SecantConcavity.lean`](SecantConcavity.lean) (zero floating-point operations), independently verifying the curvature budgets, tail bounds, adaptive dyadic leaf partitions, and post-penalty integer margins for C1, C2, and C3:
+The standalone Python script [`scripts/verify_exact_dyadic_certs.py`](../../../evidence/UniversalIonization/scripts/verify_exact_dyadic_certs.py) implements the exact same pure-integer $S = 2^{40}$ fixed-point interval arithmetic as [`IntervalArith.lean`](IntervalArith.lean) and [`SecantConcavity.lean`](SecantConcavity.lean) (zero floating-point operations), independently verifying the curvature budgets, tail bounds, adaptive dyadic leaf partitions, and post-penalty integer margins for C1, C2, and C3:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B Conjectures/UniversalIonization/scripts/verify_exact_dyadic_certs.py

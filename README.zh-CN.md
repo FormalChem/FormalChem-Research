@@ -159,7 +159,7 @@
 | 6 | [酶催化化学反应网络理论两项公开猜想的机器验证解答](manuscripts/enzyme-crnt-arxiv/main.pdf) · [中文解读](manuscripts/enzyme-crnt-arxiv/README.zh-CN.md) | 13 | 内核完整证毕任意环长的 Joshi–Nguyen 猜想 9.1 与无质量作用约束的全 16 参数双无效循环 Vassena 猜想 3.1。 |
 | 7 | [精细 BMV 下界猜想在 $d=3, m=5$ 全阶数 $n \ge 1$ 及五次连续极限的无条件证明](manuscripts/refined-bmv-d3-m5-all-n-arxiv/main.pdf) · [中文解读](manuscripts/refined-bmv-d3-m5-all-n-arxiv/README.zh-CN.md) | 16 | 5,100 个 Lean 4.36.0 模块无条件证毕 $d=3, m=5$ 全正整数阶 $n \ge 1$ 及五次连续极限的精细 BMV 下界不等式，覆盖全部 $3\times 3$ 复 Hermitian 与半正定矩阵对。 |
 
-### Tier 3 — 重要专题突破与通用方法（9 篇，165 页）
+### Tier 3 — 重要专题突破与通用方法（9 篇，164 页）
 
 | # | 稿件 | 页数 | 核心科学贡献 |
 |---|---|---:|---|

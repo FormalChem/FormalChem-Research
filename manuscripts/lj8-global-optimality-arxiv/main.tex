@@ -852,8 +852,8 @@ formally proved sound in Lean (\code{lp\_dual\_certificate\_sound},
 \code{RLTCut.sound}, \code{GramCut.sound}, \code{TracelessCut.sound}). Each
 graph is excluded by either a rational \emph{dual certificate} (yielding a
 lower bound $>\Ueight$) or a rational \emph{Farkas certificate}
-\citep{farkas1902} (exhibiting infeasibility). Both are replayed in
-\code{lj8\_master\_verify} with exact rational arithmetic and no SDP solver
+\citep{farkas1902} (exhibiting infeasibility). Both are replayed by
+\code{evidence/LJ8GlobalMin/scripts/verify\_all\_non\_cs.py} with exact rational arithmetic and no SDP solver
 (\code{clarabel\_imported} $=$ false).
 
 \subsection{Staged exclusion and soundness gates}
@@ -1261,11 +1261,9 @@ Layer~C & $L_5,L_6,L_7$, $D_8<24827/10000$
 
 Verification consists of two independent runs---neither invokes the other, and
 no SDP solver, commercial tool, or network access is required. For the
-exact-rational replay, the convenience wrapper
-\texttt{bash} \code{lj8\_master\_verify/run\_master\_verify.sh} \texttt{--include-cs}
-\code{lj8\_cs\_localize\_v5}
-points \code{python\_bin} at a local \code{lj8-sdp-venv}; portably, run
-\code{verify\_all\_non\_cs.py} from the repository root under any Python
+exact-rational replay (once the external certificate archive is unpacked at
+\code{\$LJ8\_ARCHIVE\_ROOT}), run \code{verify\_all\_non\_cs.py} from the
+repository root under any Python
 $\ge3.11$ (required for \code{hashlib.file\_digest}; recorded on $3.12.14$) with
 NumPy and SciPy, no Clarabel, \code{-B}, assertions enabled, nice $\ge10$, and
 all four thread limits set to $1$:
@@ -1274,7 +1272,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
 nice -n 10 python3 -B \
   evidence/LJ8GlobalMin/scripts/verify_all_non_cs.py \
-  --workers 8 --include-cs lj8_cs_localize_v5
+  --workers 8 --include-cs "$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5"
 \end{verbatim}
 This replays the census, separation and row-family stress tests, subcluster
 tables, ten exclusion stages, and $\Cs$ tree, writing
@@ -1311,7 +1309,7 @@ and (2)~outside the $459$-file manifest, the Stage~3--5 table snapshots
 (\code{tables.json}, \code{tables\_sdp.json}), separation/row-family check
 inputs and receipts, all five $\Cs$ localisation trees
 (\code{localization\_tree*.json.gz}) and local/rigidity certificates, the four
-Lean~4.34.1 sources with pinned \code{lakefile} and axiom logs (tracked under \code{lean/Conjectures/LJ8GlobalMin/}), all no-Clarabel
+Lean sources under \code{lean/Conjectures/LJ8GlobalMin/} (built via the repository \code{lakefile.toml} and audited with \code{scripts/verify\_axioms.sh}), all no-Clarabel
 verification scripts (\code{evidence/LJ8GlobalMin/scripts/}), and this paper's sources plus
 \code{evidence/LJ8GlobalMin/manifest/master\_full\_lj8\_report.json}.
 

@@ -5,7 +5,7 @@
 
 本目录包含一套完整、经内核验证的 Lean 4 形式化（`Conjecture-Mohar-MedianEigenvalues`，域 `Structure`，状态 `proved`），在一般情形下解决了 Mohar（2015）的中位特征值猜想，并对谱图论与 Hückel 分子轨道理论中的几个后续问题给出反例、定量谱间隙定理与结构界。
 
-> **验证状态（`Lean 4.36.0` / `Mathlib v4.36.0`）：** **52 个 Lean 4 模块**，其中 **8 个模块**在 [`formalization.yaml`](../../formalization.yaml) 中共登记 **64 条内核验证声明**，以 **零 `sorry`**、**零 `native_decide`**、**`standard_only` 公理**（`{propext, Classical.choice, Quot.sound}`）编译通过。
+> **验证状态（`Lean 4.36.0` / `Mathlib v4.36.0`）：** **52 个 Lean 4 模块**，其中 **8 个模块**在 [`formalization.yaml`](../../../registry/formalization.yaml) 中共登记 **64 条内核验证声明**，以 **零 `sorry`**、**零 `native_decide`**、**`standard_only` 公理**（`{propext, Classical.choice, Quot.sound}`）编译通过。
 
 ---
 
@@ -47,21 +47,21 @@
 
 ## 目录结构
 
-本套件包含 **52 个 Lean 4 模块**（其中 **8 个条目模块**导出 **64 条验证声明**，登记于 [`formalization.yaml`](../../formalization.yaml)），另附配套 LaTeX 手稿：
+本套件包含 **52 个 Lean 4 模块**（其中 **8 个条目模块**导出 **64 条验证声明**，登记于 [`formalization.yaml`](../../../registry/formalization.yaml)），另附配套 LaTeX 手稿：
 
 | 路径 | 内容 | Lean 模块数 | 登记条目模块 / 声明数 |
 |---|---|---:|---|
 | [`D4/`](D4/) | $d = 4$ 下中位的独立证书（多项式界、矩、代数整性、主定理） | 6 | `D4.Main`（4） |
 | [`General/`](General/) | 对所有 $d \ge 2$ 的 Mohar 猜想完整证明：`LargeD.lean`、`UpperAndSquare.lean`、`SmallDegreesAll.lean`、`SmallDegrees/` 下 29 份限度证书、`MoharTheorem.lean`、`MoharAllD.lean` | 41 | `General.MoharTheorem`（5）、`General.MoharAllD`（2） |
 | [`Extensions/`](Extensions/) | 猜想 6.4 的反驳（非连通与连通）、非射影平面与 $d = 4$ 的定量谱间隙、猜想 6.2 的结构界，以及至多八次多项式的矩障碍定理 | 5 | `Extensions.Conjecture64Disproof`（9）、`Extensions.Conjecture64Connected`（8）、`Extensions.Conjecture62Girth`（5）、`Extensions.Conjecture62Extensions`（21）、`Extensions.NonProjectivePlaneGaps`（10） |
-| [`paper/`](paper/) | 配套手稿（[`main.tex`](paper/main.tex)）与参考文献（[`references.bib`](paper/references.bib)） | — | — |
+| [`paper/`](../../../evidence/Mohar/paper_archive/) | 配套手稿（[`main.tex`](../../../evidence/Mohar/paper_archive/main.tex)）与参考文献（[`references.bib`](../../../evidence/Mohar/paper_archive/references.bib)） | — | — |
 | **合计** | | **52** | **8 个条目模块 / 64 条验证声明** |
 
 ---
 
 ## 配套手稿
 
-[`paper/main.tex`](paper/main.tex) 与 [`paper/references.bib`](paper/references.bib) 是详述证明、构造与精确有理证书的配套手稿。手稿中引用的 Lean 命名空间 `MoharD4`、`MoharGeneral` 与 `MoharExtensions` 与 FormalChem 模块路径一一对应：
+[`paper/main.tex`](../../../evidence/Mohar/paper_archive/main.tex) 与 [`paper/references.bib`](../../../evidence/Mohar/paper_archive/references.bib) 是详述证明、构造与精确有理证书的配套手稿。手稿中引用的 Lean 命名空间 `MoharD4`、`MoharGeneral` 与 `MoharExtensions` 与 FormalChem 模块路径一一对应：
 
 | 手稿前缀 / 命名空间 | FormalChem 模块路径 |
 |---|---|
@@ -98,4 +98,4 @@ python3 -B scripts/check_repo.py
 
 ## 许可
 
-作为 `FormalChem` 的一部分，以 [Apache-2.0](../../LICENSE) 许可发布。
+作为 `FormalChem` 的一部分，以 [Apache-2.0](../../../LICENSE) 许可发布。

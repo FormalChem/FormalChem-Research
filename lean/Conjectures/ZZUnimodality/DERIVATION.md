@@ -16,7 +16,7 @@ This suite settles the question in several precise directions and, just as impor
 4. **Infinite pericondensed families, exactly.** A pinned family of genuine pericondensed benzenoids has ZZ polynomial $(3+2X)^2(2+X)^n$ computed from first principles, with exact roots, moments, and a variance-to-mean ratio converging to $1/2$; each member is log-concave.
 5. **An honest boundary.** Two explicit finite posets have non-unimodal cube polynomials, showing unimodality is not automatic on the wider combinatorial class. The general conjecture for arbitrary pericondensed benzenoids **remains open**; nothing here claims otherwise.
 
-The registry [`formalization.yaml`](../../formalization.yaml) pins **86 representative declarations** across **10 entry modules**; the suite comprises **84 Lean modules** in total. This document walks through the mathematics behind those declarations and anchors every core lemma to its fully qualified Lean name and source file.
+The registry [`formalization.yaml`](../../../registry/formalization.yaml) pins **86 representative declarations** across **10 entry modules**; the suite comprises **84 Lean modules** in total. This document walks through the mathematics behind those declarations and anchors every core lemma to its fully qualified Lean name and source file.
 
 ---
 
@@ -93,7 +93,7 @@ The third classical input, the **Darroch mode bound**, was formerly a hypothesis
 
 **A companion "forest route."** The `ShiftedUnimodality` interface registers an independent route with the same conclusion shape and different explicit inputs: `LVZBridgeHypotheses` (Proposition 2.3(b), Theorem 3.9, and Theorem 5.6 of Li–Vallier–Zhang specialized to a finite forest) and `BoxCertificateHolds` (the bounded-domain scalar criterion of the centred-reserve reduction). On this route `ZZUnimodalityProof.Statements.catacondensed_unimodal` additionally restricts to `AlternatingSides H`. Neither input is discharged in the kernel, and this route neither implies nor is implied by the two-hypothesis theorem.
 
-**What is not claimed.** The ZZ unimodality conjecture for **arbitrary pericondensed benzenoids remains open.** The suite proves specific infinite pericondensed families and the catacondensed class under the two hypotheses above; it proves no general pericondensed theorem. The entries in [`formalization.yaml`](../../formalization.yaml) cover exactly the statements discussed here.
+**What is not claimed.** The ZZ unimodality conjecture for **arbitrary pericondensed benzenoids remains open.** The suite proves specific infinite pericondensed families and the catacondensed class under the two hypotheses above; it proves no general pericondensed theorem. The entries in [`formalization.yaml`](../../../registry/formalization.yaml) cover exactly the statements discussed here.
 
 ---
 
@@ -234,7 +234,7 @@ These show that the $\mathbb{N}^3$-filter structure (or an equivalent chemical c
 
 ## 5. Verified Theorem Index
 
-The registry [`formalization.yaml`](../../formalization.yaml) pins **86 declarations** across **10 entry modules** under the `standard_only` axiom profile. They are grouped below by entry module using their exact registered fully qualified names (for the four `*.Statements` entry modules, each registered declaration is the public wrapper re-exporting the corresponding implementation-layer theorem); every declaration is checked by the Lean kernel.
+The registry [`formalization.yaml`](../../../registry/formalization.yaml) pins **86 declarations** across **10 entry modules** under the `standard_only` axiom profile. They are grouped below by entry module using their exact registered fully qualified names (for the four `*.Statements` entry modules, each registered declaration is the public wrapper re-exporting the corresponding implementation-layer theorem); every declaration is checked by the Lean kernel.
 
 ### 5.1 Hexagonal model and the Clar-cover bijection
 

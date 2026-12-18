@@ -1,14 +1,14 @@
 # Mathematical Derivation and Formalization Guide: The Perdew–Sun Exact-Exchange Bound and Exact Two-Electron Radial Transfer Theorem
 
-> **Companion Documents:** [`paper/main.tex`](paper/main.tex) (self-contained LaTeX manuscript) · [`README.md`](README.md) (suite overview and trust boundary) · [`Main.lean`](Main.lean) (top-level Lean 4 entry point) · [`formalization.yaml`](../../formalization.yaml) (registry entry `Conjecture-PerdewSun-ExactExchangeBound`)
+> **Companion Documents:** [`paper/main.tex`](../../../evidence/PerdewSunFx/paper_archive/main.tex) (self-contained LaTeX manuscript) · [`README.md`](README.md) (suite overview and trust boundary) · [`Main.lean`](Main.lean) (top-level Lean 4 entry point) · [`formalization.yaml`](../../../registry/formalization.yaml) (registry entry `Conjecture-PerdewSun-ExactExchangeBound`)
 >
-> **Verification Footing (`Lean 4.36.0` / `Mathlib v4.36.0`):** **290 Lean 4 modules** (`1` root + `22` `Core/` + `234` `Sub120/` + `15` `N2/` + `18` `N2Bridge/`), with **61 kernel-verified theorems** registered across **19 entry modules** in [`formalization.yaml`](../../formalization.yaml), compiling with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
+> **Verification Footing (`Lean 4.36.0` / `Mathlib v4.36.0`):** **290 Lean 4 modules** (`1` root + `22` `Core/` + `234` `Sub120/` + `15` `N2/` + `18` `N2Bridge/`), with **61 kernel-verified theorems** registered across **19 entry modules** in [`formalization.yaml`](../../../registry/formalization.yaml), compiling with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
 
 ---
 
 ## Executive Summary
 
-This document provides a self-contained, GitHub-readable mathematical derivation accompanying [`paper/main.tex`](paper/main.tex) and the 290-module Lean 4 suite under `Conjectures/PerdewSunFx/`. It serves two purposes: (i) to compress the 290 Lean modules into a transparent layered proof architecture so readers never get lost in the 178 chunked verification files, and (ii) to reconstruct every analytical step from first principles with one-to-one anchors to exact Lean fully qualified names (FQNs) and source files.
+This document provides a self-contained, GitHub-readable mathematical derivation accompanying [`paper/main.tex`](../../../evidence/PerdewSunFx/paper_archive/main.tex) and the 290-module Lean 4 suite under `Conjectures/PerdewSunFx/`. It serves two purposes: (i) to compress the 290 Lean modules into a transparent layered proof architecture so readers never get lost in the 178 chunked verification files, and (ii) to reconstruct every analytical step from first principles with one-to-one anchors to exact Lean fully qualified names (FQNs) and source files.
 
 Two machine-checked theorems are established on strictly separate verification footings from non-kernel numerical records:
 
@@ -23,7 +23,7 @@ Two machine-checked theorems are established on strictly separate verification f
    $$-E_X[\Phi] \le C\int_{\mathbb{R}^3}\rho(x)^{4/3}\,\mathrm{d}x - \frac{1}{1000}\,J_{\mathrm{nonrad}}[\varphi] \le C\int_{\mathbb{R}^3}\rho(x)^{4/3}\,\mathrm{d}x,$$
    where $J_{\mathrm{nonrad}} = \int \rho^{4/3}\bigl(1 - \|\langle n\rangle_{\mathbb{S}^2}\|^2\bigr) \ge 0$ quantifies the departure of the Bloch field from radial symmetry.
 
-> **Scope Distinction:** The tighter 14-channel, depth-21 exact-rational certificate in [`certificates/record_cert.json`](certificates/record_cert.json) ($C_{\mathrm{pol}} \le 2218943/2000000 = 1.1094715$, $F_x \le 11923061/10000000 = 1.1923061$) shares the same Lean-proved continuous reduction ([`PerdewSunFx.scaleLocalized_exchange_bound_of_profiles`](Core/ScaleLocalizedBochner.lean)) but is **not** kernel-checked in Lean; it is strictly separated from the kernel-verified Tier 1 theorems throughout.
+> **Scope Distinction:** The tighter 14-channel, depth-21 exact-rational certificate in [`certificates/record_cert.json`](../../../evidence/PerdewSunFx/certificates/record_cert.json) ($C_{\mathrm{pol}} \le 2218943/2000000 = 1.1094715$, $F_x \le 11923061/10000000 = 1.1923061$) shares the same Lean-proved continuous reduction ([`PerdewSunFx.scaleLocalized_exchange_bound_of_profiles`](Core/ScaleLocalizedBochner.lean)) but is **not** kernel-checked in Lean; it is strictly separated from the kernel-verified Tier 1 theorems throughout.
 
 ---
 
@@ -84,7 +84,7 @@ Both Lewin–Lieb–Seiringer (2022, $C_{\mathrm{pol}} \le 1.2490$) and Ye Li (2
 | Construction / Source | $C_{\mathrm{pol}}$ | $C_{\mathrm{unpol}}$ | $F_x$ | Verification Tier / Status |
 |---|---:|---:|---:|---|
 | Perdew–Sun conjecture $C_1$ (Lane–Emden $n=3$) | $1.0918172$ | $0.8665759$ | $1.1733337$ | Conjectured optimum (open) |
-| Exact-rational record ([`certificates/record_cert.json`](certificates/record_cert.json), 14 channels, $A=4$) | $1.1094715$ | $0.8805881$ | $1.1923061$ | Tier 2: `fractions.Fraction`; not in Lean kernel |
+| Exact-rational record ([`certificates/record_cert.json`](../../../evidence/PerdewSunFx/certificates/record_cert.json), 14 channels, $A=4$) | $1.1094715$ | $0.8805881$ | $1.1923061$ | Tier 2: `fractions.Fraction`; not in Lean kernel |
 | **Flagship Lean 4 bound (`Sub120/`, 5 signed channels, $A=2$)** | **$1.1158556$** | **$0.8856552$** | **$1.1991668$** | **Tier 1: kernel-checked Lean 4** |
 | Prior Lean 4 signed milestone (7 channels, $A=2$) | $1.1396978$ | $0.9045788$ | $1.2247892$ | Historical Lean milestone (compared in `sub120_bound_lt_prev_signed_bound`) |
 | Classical negative-correlation barrier $\frac{3}{2}(\pi/6)^{1/3}$ | $1.2089940$ | — | $1.2992590$ | Additive-envelope homogeneous floor (literature) |
@@ -135,7 +135,7 @@ The main $N=2$ theorems [`PerdewSunFx.N2.radialSlaterN2_deficit`](N2Bridge/Radia
 **Explicit Non-Claims:**
 - `sub120_bound_lt_classical_neg_corr_barrier` proves the strict numerical inequality $2789639/2500000 < \frac{3}{2}(\pi/6)^{1/3}$; the impossibility of additive envelopes reaching below $\frac{3}{2}(\pi/6)^{1/3}$ is an analytical literature fact (Lewin–Lieb–Seiringer 2022) and is not formalized in Lean.
 - In Part B, the formalized spin deficit constant is the conservative rational $\kappa_{\mathrm{Lean}} = 1/1000$ (strictly smaller than the sharp-Young paper value $\kappa = 0.01260856\ldots$). Moreover, the strict improvement over $C\int \rho^{4/3}$ holds only when $J_{\mathrm{nonrad}} > 0$; on disjoint radial shells with shellwise-constant Bloch direction, $J_{\mathrm{nonrad}} = 0$ and the deficit vanishes.
-- The 31 public theorems in `N2/` are compiled dependencies of `N2Bridge/` but are not separately registered in [`formalization.yaml`](../../formalization.yaml).
+- The 31 public theorems in `N2/` are compiled dependencies of `N2Bridge/` but are not separately registered in [`formalization.yaml`](../../../registry/formalization.yaml).
 
 ---
 
@@ -467,7 +467,7 @@ To beat $0.22524$ without formalizing sharp Brascamp–Lieb/Young constants, [`N
 
 ## 5. Verified Theorem Index
 
-All **61 kernel-verified declarations** registered under `Conjecture-PerdewSun-ExactExchangeBound` in [`formalization.yaml`](../../formalization.yaml) are listed below, verified 1-to-1 against the repository registry (`status: proved`, `axioms: standard_only`).
+All **61 kernel-verified declarations** registered under `Conjecture-PerdewSun-ExactExchangeBound` in [`formalization.yaml`](../../../registry/formalization.yaml) are listed below, verified 1-to-1 against the repository registry (`status: proved`, `axioms: standard_only`).
 
 ### 5.1 Part A: Universal Slater Exchange Bound (`Sub120.Sub120MainBound` — 7 declarations)
 
@@ -580,14 +580,14 @@ Every registered declaration passes `verify_axioms.sh --profile standard_only`, 
 
 ### 6.2 Certificate Records & Companion Manuscript Figures
 
-- [`certificates/lean_sub120_cert.json`](certificates/lean_sub120_cert.json): Exact-rational JSON source matching the embedded literals in [`Sub120/Sub120Inputs.lean`](Sub120/Sub120Inputs.lean) (5 channels, cutoff $A = 2$, depth 18, 721 knots, 167 sectors, 21,793 leaves; $C_{\mathrm{pol}} = 2789639/2500000$, $C_{\mathrm{unpol}} = 1107069/1250000$, $F_x = 2997917/2500000$).
-- [`certificates/record_cert.json`](certificates/record_cert.json): Non-kernel exact-rational record certificate (14 channels, cutoff $A = 4$, depth 21, 925 knots, 62,968 leaves; $C_{\mathrm{pol}} = 2218943/2000000$, $F_x = 11923061/10000000$).
+- [`certificates/lean_sub120_cert.json`](../../../evidence/PerdewSunFx/certificates/lean_sub120_cert.json): Exact-rational JSON source matching the embedded literals in [`Sub120/Sub120Inputs.lean`](Sub120/Sub120Inputs.lean) (5 channels, cutoff $A = 2$, depth 18, 721 knots, 167 sectors, 21,793 leaves; $C_{\mathrm{pol}} = 2789639/2500000$, $C_{\mathrm{unpol}} = 1107069/1250000$, $F_x = 2997917/2500000$).
+- [`certificates/record_cert.json`](../../../evidence/PerdewSunFx/certificates/record_cert.json): Non-kernel exact-rational record certificate (14 channels, cutoff $A = 4$, depth 21, 925 knots, 62,968 leaves; $C_{\mathrm{pol}} = 2218943/2000000$, $F_x = 11923061/10000000$).
 - **Manuscript figures and PDF:** From `Conjectures/PerdewSunFx/paper/`, run
   ```bash
   PYTHONDONTWRITEBYTECODE=1 python3 -B make_figures.py
   pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
   ```
-  `make_figures.py` regenerates `figures/bounds.pdf`, `figures/envelope.pdf`, and `figures/search.pdf` solely from [`certificates/`](certificates/) and [`paper/data/`](paper/data/) (requiring `matplotlib`).
+  `make_figures.py` regenerates `figures/bounds.pdf`, `figures/envelope.pdf`, and `figures/search.pdf` solely from [`certificates/`](../../../evidence/PerdewSunFx/certificates/) and [`paper/data/`](../../../evidence/PerdewSunFx/paper_archive/data/) (requiring `matplotlib`).
 
 ---
 

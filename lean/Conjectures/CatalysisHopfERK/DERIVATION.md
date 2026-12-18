@@ -9,7 +9,7 @@ Two independent mathematical objects are studied.
 - **`FeliuKaihnsa/`** refutes the conjecture of E. Feliu and N. Kaihnsa ([arXiv:2405.16179](https://arxiv.org/abs/2405.16179)): three positive-rate networks for which a transverse Hopf crossing (or at least a purely imaginary eigenvalue pair) is present on one side of the deletion and provably excluded on the other, a structural minimality theorem showing four channels are necessary, a matching soundness theorem for two species, and two first-Lyapunov-coefficient computations certifying supercriticality.
 - **`ERK/`** proves sharp counts of positive and of Hurwitz-stable positive equilibria for the full ERK network of N. Obatake, A. Shiu, X. Tang and A. Torres ([arXiv:1903.02617](https://arxiv.org/abs/1903.02617)), and exhibits a five-equilibrium, three-stable witness refuting their Conjecture 5.10.
 
-**Verification baseline.** `Lean 4.36.0` / `Mathlib v4.36.0`; **102 kernel-verified declarations** across **53 Lean modules** (**3 registered entry modules** in [`formalization.yaml`](../../formalization.yaml)); **zero `sorry`**, **zero `native_decide`**, axiom profile **`standard_only`** $= \{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}$. No floating-point arithmetic and no external solver enters either suite: every number is a closed rational or an algebraic root bracketed by rational endpoints, and every stability certificate is checked by the kernel through `decide`.
+**Verification baseline.** `Lean 4.36.0` / `Mathlib v4.36.0`; **102 kernel-verified declarations** across **53 Lean modules** (**3 registered entry modules** in [`formalization.yaml`](../../../registry/formalization.yaml)); **zero `sorry`**, **zero `native_decide`**, axiom profile **`standard_only`** $= \{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}$. No floating-point arithmetic and no external solver enters either suite: every number is a closed rational or an algebraic root bracketed by rational endpoints, and every stability certificate is checked by the kernel through `decide`.
 
 The umbrella entry point is [`Main.lean`](Main.lean), which imports [`ERK/Statement.lean`](ERK/Statement.lean), [`FeliuKaihnsa/Statement.lean`](FeliuKaihnsa/Statement.lean) and the helper re-export under `scripts/`.
 
@@ -259,7 +259,7 @@ Hurwitz stability of the equilibria at the three even root-indices $0,2,4$ is ce
 
 ## 5. Complete Verified Theorem Index
 
-All **102** declarations registered in [`formalization.yaml`](../../formalization.yaml) are listed below, grouped by theme. The three registered entry modules are `Conjectures.CatalysisHopfERK.ERK.Statement` (8 theorems), `Conjectures.CatalysisHopfERK.FeliuKaihnsa.Certificates` (70 re-exported theorems) and `Conjectures.CatalysisHopfERK.FeliuKaihnsa.Statement` (24 re-exported theorems). Each re-exported Feliu–Kaihnsa name is an `alias` under the namespace `CatalysisHopfERK.FeliuKaihnsa.Statement`; the "Source" column links the file where the underlying theorem is proved. The "Entry" column records the registering module: **C** = `...FeliuKaihnsa.Certificates`, **S** = `...FeliuKaihnsa.Statement`.
+All **102** declarations registered in [`formalization.yaml`](../../../registry/formalization.yaml) are listed below, grouped by theme. The three registered entry modules are `Conjectures.CatalysisHopfERK.ERK.Statement` (8 theorems), `Conjectures.CatalysisHopfERK.FeliuKaihnsa.Certificates` (70 re-exported theorems) and `Conjectures.CatalysisHopfERK.FeliuKaihnsa.Statement` (24 re-exported theorems). Each re-exported Feliu–Kaihnsa name is an `alias` under the namespace `CatalysisHopfERK.FeliuKaihnsa.Statement`; the "Source" column links the file where the underlying theorem is proved. The "Entry" column records the registering module: **C** = `...FeliuKaihnsa.Certificates`, **S** = `...FeliuKaihnsa.Statement`.
 
 ### 5.1 ERK network — module `Conjectures.CatalysisHopfERK.ERK.Statement`
 
@@ -434,5 +434,5 @@ The static gate validates the registry, statement hashes, public hygiene and the
 - M. Feinberg, *Foundations of Chemical Reaction Network Theory*, Springer (2019) — stoichiometric subspaces, compatibility classes and the deficiency-zero background.
 - C. Conradi, D. Flockerzi, J. Raisch, and J. Stelling, *Subnetwork analysis reveals dynamic features of complex (bio)chemical networks*, PNAS **104** (2007) — elimination of conserved quantities in phosphorylation cascades.
 
-See also the suite overview in [`README.md`](README.md) and the registered statement surface in [`formalization.yaml`](../../formalization.yaml) and [`PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/PROOFS.md).
+See also the suite overview in [`README.md`](README.md) and the registered statement surface in [`formalization.yaml`](../../../registry/formalization.yaml) and [`PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/PROOFS.md).
 

@@ -98,9 +98,9 @@ Use `--statement-module <SpecModule>` to additionally verify `isDefEq` (at `.all
 
 ```bash
 scripts/verify_axioms.sh --profile standard_only \
-  --statement-module ComparatorChallenges.ComplexBalancedGAC \
-  Papers.ComplexBalancedGAC.ComparatorAdapter \
-  Papers.ComplexBalancedGAC.ComparatorAdapter.comparator_globalAttractor=ComparatorChallenges.ComplexBalancedGAC.GlobalAttractor
+  --statement-module Papers.ComplexBalancedGAC.Statement \
+  Papers.ComplexBalancedGAC.GeneralGAC \
+  Papers.ComplexBalancedGAC.GeneralGAC.general_complex_balanced_gac=Papers.ComplexBalancedGAC.general_complex_balanced_gac
 ```
 
 ### Audit all registered declarations from `registry/formalization.yaml`
@@ -253,6 +253,6 @@ Three research suites rely on large external certificate archives that exceed Gi
 
 | Archive | Manuscript | What IS in Git | What is EXTERNAL (not in Git) | Replay Command (once external archive is unpacked) |
 |---|---|---|---|---|
-| **`morse3d`** | [`manuscripts/morse8-global-optimality-arxiv`](../manuscripts/morse8-global-optimality-arxiv/) | 83 hand-written core Lean modules, Python shard generators (`lean/Conjectures/MorseAnd2DLJ/Morse8Lean/`), 388 JSON summaries (`evidence/MorseAnd2DLJ/morse8_data/`), and full kernel audit log (`evidence/MorseAnd2DLJ/logs/phase15_kernel.log`). | Raw `morse3d` cluster and branch-and-bound certificate archives (`MORSE8_ARCHIVES`, `MORSE3D_ROOT`) needed to regenerate all 9,194 generated Lean shard modules (totaling 9,280 modules). | `PYTHONDONTWRITEBYTECODE=1 python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py .lake/packages --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT"` |
+| **`morse3d`** | [`manuscripts/morse8-global-optimality-arxiv`](../manuscripts/morse8-global-optimality-arxiv/) | 86 hand-written core Lean modules (3 shared foundation modules in `lean/Conjectures/MorseAnd2DLJ/` + 83 in `Morse8Lean/`), Python shard generators (`lean/Conjectures/MorseAnd2DLJ/Morse8Lean/`), 388 JSON summaries (`evidence/MorseAnd2DLJ/morse8_data/`), and full kernel audit log (`evidence/MorseAnd2DLJ/logs/phase15_kernel.log`). | Raw `morse3d` cluster and branch-and-bound certificate archives (`MORSE8_ARCHIVES`, `MORSE3D_ROOT`) needed to regenerate all 9,194 generated Lean shard modules (totaling 9,280 modules). | `PYTHONDONTWRITEBYTECODE=1 python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py .lake/packages --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT"` |
 | **`lj2d`** | [`manuscripts/lj2d-clusters-and-morse-arxiv`](../manuscripts/lj2d-clusters-and-morse-arxiv/) | Lean soundness, rigidity, separation, and witness modules (`lean/Conjectures/MorseAnd2DLJ/`), SHA-256 certificate manifest (`evidence/MorseAnd2DLJ/certificates/manifest.json`), and master report (`evidence/MorseAnd2DLJ/certificates/master_lj2d_4_7_report.json`). | Raw `.json.gz` certificate bodies (`N4`–`N7`) and the external certifier binary/replay bundle. | External replay against `evidence/MorseAnd2DLJ/certificates/manifest.json` (requires `certificate_bodies` and `external_certifier`). |
 | **`lj8`** | [`manuscripts/lj8-global-optimality-arxiv`](../manuscripts/lj8-global-optimality-arxiv/) | Lean abstract soundness, separation, sparse-graph exclusion, and global-uniqueness assembly (`lean/Conjectures/LJ8GlobalMin/`), reference manifests (`evidence/LJ8GlobalMin/manifest/`), and solver-free exact-rational replay script (`evidence/LJ8GlobalMin/scripts/verify_all_non_cs.py`). | Unpacked certificate archive directory (`LJ8_ARCHIVE_ROOT`, containing `lj8_stage2` … `lj8_stage5` and `lj8_cs_localize_v5`), plus Python ≥ 3.11 with `numpy` and `scipy`. | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 nice -n 10 python3 -B evidence/LJ8GlobalMin/scripts/verify_all_non_cs.py --workers 8 --include-cs "$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5"` |

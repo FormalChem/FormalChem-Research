@@ -9,10 +9,10 @@ This directory contains a complete, unconditional, kernel-verified Lean 4 formal
 
 ### Quick Navigation
 
-- **Companion Paper:** [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib) (compile to `paper/main.pdf` via `tectonic main.tex` in `paper/`)
-- **Mathematical Reading Guide:** [`docs/DERIVATION.md`](docs/DERIVATION.md) — GitHub-native walk-through of both complete proofs and their Lean counterparts
+- **Companion Paper:** [`paper/main.tex`](../../../evidence/EnzymeCRNT/paper_archive/main.tex), [`paper/references.bib`](../../../evidence/EnzymeCRNT/paper_archive/references.bib) (compile to `paper/main.pdf` via `tectonic main.tex` in `paper/`)
+- **Mathematical Reading Guide:** [`docs/DERIVATION.md`](../../../evidence/EnzymeCRNT/docs/DERIVATION.md) — GitHub-native walk-through of both complete proofs and their Lean counterparts
 - **Lean 4 Sources:** [`Conjectures/EnzymeCRNT/`](.)
-- **Primary Literature Extracts:** [`sources/`](sources/)
+- **Primary Literature Extracts:** [`sources/`](../../../evidence/EnzymeCRNT/sources/)
 
 ---
 
@@ -51,7 +51,7 @@ For the $6\times 6$ reduced Jacobian $G_{\mathrm{red}}(\mathbf{p})$ of the seque
 | Vassena Conjecture 3.1 (band shards) | 64 | 230,602 | `VassenaBandShard00.lean`–`VassenaBandShard63.lean` (1,746–5,812 lines each; 4.98 CPU-hours total; peak RSS $\le 2.03$~GiB/shard) |
 | **Imported proof closure** | **85** | **267,980** | All 85 `.olean` modules verified with standard axioms only |
 | Historical offline generator | 1 | 207 | `VassenaBandFastGen.lean` (unimported, outside proof closure) |
-| Documentation & Paper | — | — | [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib) (`paper/main.pdf` compiled via `tectonic main.tex`), [`docs/DERIVATION.md`](docs/DERIVATION.md), [`README.md`](README.md) |
+| Documentation & Paper | — | — | [`paper/main.tex`](../../../evidence/EnzymeCRNT/paper_archive/main.tex), [`paper/references.bib`](../../../evidence/EnzymeCRNT/paper_archive/references.bib) (`paper/main.pdf` compiled via `tectonic main.tex`), [`docs/DERIVATION.md`](../../../evidence/EnzymeCRNT/docs/DERIVATION.md), [`README.md`](README.md) |
 
 ---
 

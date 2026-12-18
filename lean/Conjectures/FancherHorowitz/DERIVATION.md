@@ -1,6 +1,6 @@
 # The Fancher–Horowitz Nonequilibrium Response Conjectures: A Complete Machine-Checked Derivation
 
-*A GitHub-readable derivation companion to [`paper/main.tex`](paper/main.tex) and the 24-file Lean 4 suite `Conjecture-FancherHorowitz-TUR`. Every derivation step is anchored to the exact kernel-verified Lean declaration that discharges it, with a link to the module in which that declaration lives. All mathematics below renders natively on GitHub.*
+*A GitHub-readable derivation companion to [`paper/main.tex`](../../../evidence/FancherHorowitz/paper_archive/main.tex) and the 24-file Lean 4 suite `Conjecture-FancherHorowitz-TUR`. Every derivation step is anchored to the exact kernel-verified Lean declaration that discharges it, with a link to the module in which that declaration lives. All mathematics below renders natively on GitHub.*
 
 ---
 
@@ -285,7 +285,7 @@ The value is arbitrarily approximated at strictly positive finite rates, not mer
 
 ## 5. Complete Verified Theorem Index
 
-All $63$ declarations registered against `Conjecture-FancherHorowitz-TUR` in [`formalization.yaml`](../../formalization.yaml), grouped by module in registration order. Each is a `theorem` in its named module whose full axiom set is contained in `{propext, Classical.choice, Quot.sound}` (`standard_only`). Namespace prefix `FancherHorowitz.` is omitted in the lists.
+All $63$ declarations registered against `Conjecture-FancherHorowitz-TUR` in [`formalization.yaml`](../../../registry/formalization.yaml), grouped by module in registration order. Each is a `theorem` in its named module whose full axiom set is contained in `{propext, Classical.choice, Quot.sound}` (`standard_only`). Namespace prefix `FancherHorowitz.` is omitted in the lists.
 
 **[`AdjointDualityC.lean`](AdjointDualityC.lean)** — accretivity, surjectivity, Eq. (8) duality
 - `adjObs_surjective_zeroSum` · `balLaplacian_strictly_accretive` · `conjectureC_iff_forall_adjObs_bound` · `conjectureC_iff_forall_eq8` · `globalW_potential_implies_adjObs_bound` · `oneSidedBinaryCut_eq8_all_N`
@@ -351,7 +351,7 @@ Total: **63** registered declarations across **20** library modules (the modules
 
 ## 6. Reproducibility
 
-From the repository root (with `elan` selecting the toolchain in [`lean-toolchain`](../../lean-toolchain) and precompiled Mathlib oleans fetched via `lake exe cache get`):
+From the repository root (with `elan` selecting the toolchain in [`lean-toolchain`](../../../lean-toolchain) and precompiled Mathlib oleans fetched via `lake exe cache get`):
 
 ```bash
 # Build the whole suite through its barrel entry
@@ -367,7 +367,7 @@ python3 -B scripts/check_repo.py
 
 `scripts/verify_axioms.sh` confirms, per declaration, that it resolves to a theorem defined in its registered module and that its complete axiom set lies in `{propext, Classical.choice, Quot.sound}`; it rejects `sorryAx`, `Lean.ofReduceBool`, and `Lean.trustCompiler`. No `sorry`, `admit`, `native_decide`, custom `axiom`, `unsafe`, `implemented_by`, or `extern` appears in the $24$ source files; finite combinatorial checks use trusted kernel reduction (`decide +kernel`).
 
-**Trust boundary.** The remaining boundary is definitional: the Lean predicates `ConjectureA`, `ConjectureB`, `ConjectureC` are named after the source paper's Eq. (6), and the correspondence between those definitions and the paper's prose is a human review step, not machine-checked. The companion analytical proofs, exact rational certificates, and the full result-to-declaration mapping are in [`paper/main.tex`](paper/main.tex). Items reported there but *not* kernel-checked here — notably the $\mathcal{U}(G)=\mathcal{D}(G)$ census for $N\le5$ and the pure-bipartite $\min(|L|,|R|)\ge3$ campaigns — are computational certificates whose replay script is not distributed with this repository; see [`README.md`](README.md) for the complete honest-scope statement.
+**Trust boundary.** The remaining boundary is definitional: the Lean predicates `ConjectureA`, `ConjectureB`, `ConjectureC` are named after the source paper's Eq. (6), and the correspondence between those definitions and the paper's prose is a human review step, not machine-checked. The companion analytical proofs, exact rational certificates, and the full result-to-declaration mapping are in [`paper/main.tex`](../../../evidence/FancherHorowitz/paper_archive/main.tex). Items reported there but *not* kernel-checked here — notably the $\mathcal{U}(G)=\mathcal{D}(G)$ census for $N\le5$ and the pure-bipartite $\min(|L|,|R|)\ge3$ campaigns — are computational certificates whose replay script is not distributed with this repository; see [`README.md`](README.md) for the complete honest-scope statement.
 
 ---
 

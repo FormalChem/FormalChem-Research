@@ -2,7 +2,7 @@
 
 This directory contains a kernel-verified Lean 4 formalization suite (`Conjecture-Clar-ZZ-Unimodality`, domain `OrganicAndInorganic`) studying the Zhang–Zhang (ZZ) polynomial of benzenoid systems: its definition from Clar covers, its identification with the shifted independence polynomial of a block graph, the unbounded failure of log-concavity on general benzenoids, a kernel-checked Darroch mode bound, **unconditional weak unimodality for every catacondensed benzenoid system** (`UnconditionalCatacondensed/`), and explicit infinite pericondensed families.
 
-> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **179 root-buildable Lean 4 modules** — **84 base modules** (**10 registered entry modules / 86 representative declarations** in [`formalization.yaml`](../../formalization.yaml)) extended by **95 modules** (`3,373` lines, `1,713` non-`unsafe` Lean kernel environment constants [`1,709` `safe` + `4` `partial`, out of `1,745` total under `Conjectures.ZZUnimodality.Main`] checked by `Lean.collectAxioms`) in [`UnconditionalCatacondensed/`](UnconditionalCatacondensed/) exporting `catacondensed_zzPoly_unimodal_unconditional` — compiling with **zero `sorry`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
+> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **179 root-buildable Lean 4 modules** — **84 base modules** (**10 registered entry modules / 86 representative declarations** in [`formalization.yaml`](../../../registry/formalization.yaml)) extended by **95 modules** (`3,373` lines, `1,713` non-`unsafe` Lean kernel environment constants [`1,709` `safe` + `4` `partial`, out of `1,745` total under `Conjectures.ZZUnimodality.Main`] checked by `Lean.collectAxioms`) in [`UnconditionalCatacondensed/`](UnconditionalCatacondensed/) exporting `catacondensed_zzPoly_unimodal_unconditional` — compiling with **zero `sorry`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
 
 ---
 
@@ -128,7 +128,7 @@ Every declaration in both the 84-module base suite and the 95-module `Unconditio
 
 ## License
 
-Released under the [Apache-2.0](../../LICENSE) license as part of `FormalChem`.
+Released under the [Apache-2.0](../../../LICENSE) license as part of `FormalChem`.
 
 ## Attribution
 

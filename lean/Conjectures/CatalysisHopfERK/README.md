@@ -7,7 +7,7 @@ This directory contains two kernel-verified Lean 4 formalization suites built di
 
 Neither suite depends on an external solver or on a trusted oracle, and both are checked by the Lean kernel throughout. The `FeliuKaihnsa` suite keeps every numerical object (rate tuples, rational Jacobian entries, Lyapunov coefficients, witness equilibria) as a closed rational or polynomial expression, discharged by `norm_num`, `ring`, `field_simp`, `positivity` and linear arithmetic over such expressions. The `ERK` witnesses are not closed-form: each witness equilibrium is located as a real root of an explicit rational eliminant by exhibiting a strict sign change at two rational endpoints of a bracketing interval and applying the intermediate value theorem on that interval (`roots_in_intervals`), and the Hurwitz stability of the certified stable witnesses (indices `0`, `2`, and `4` among the five full-network witnesses, and precisely indices `0` and `2` among the three `kon = 0` witnesses) is proved by kernel-checked interval-matrix certificates — integer similarity data together with rational enclosures of the nine-by-nine reduced Jacobian — evaluated by `decide` (`interval_stable`). No floating-point arithmetic enters either suite.
 
-> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **102 kernel-verified declarations** across **53 Lean 4 modules** (**3 registered entry modules** in [`formalization.yaml`](../../formalization.yaml)), compiling with **zero `sorry`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
+> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **102 kernel-verified declarations** across **53 Lean 4 modules** (**3 registered entry modules** in [`formalization.yaml`](../../../registry/formalization.yaml)), compiling with **zero `sorry`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
 
 ---
 
@@ -96,7 +96,7 @@ The suite contains **53 Lean 4 modules** (32 under `ERK/`, 19 under `FeliuKaihns
 | [`scripts/feliu_kaihnsa/`](scripts/feliu_kaihnsa/) | Helper module re-exporting the rational exclusion lemmas | 1 | — |
 | **Total** | | **53** | **3 entry modules / 102 verified declarations** |
 
-The Feliu–Kaihnsa declarations are the *public statement surface*: `FeliuKaihnsa/Certificates.lean` and `FeliuKaihnsa/Statement.lean` re-export the audited theorems of the internal modules through the namespace `CatalysisHopfERK.FeliuKaihnsa.Statement`, and those exported names are exactly the ones registered in [`formalization.yaml`](../../formalization.yaml) and listed in [`PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/PROOFS.md).
+The Feliu–Kaihnsa declarations are the *public statement surface*: `FeliuKaihnsa/Certificates.lean` and `FeliuKaihnsa/Statement.lean` re-export the audited theorems of the internal modules through the namespace `CatalysisHopfERK.FeliuKaihnsa.Statement`, and those exported names are exactly the ones registered in [`formalization.yaml`](../../../registry/formalization.yaml) and listed in [`PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/PROOFS.md).
 
 ---
 
@@ -135,4 +135,4 @@ Gemini, Claude, GPT, Keqin Hu (Oasis Era, hkq@lvzhou.tech; human academic respon
 
 ## License
 
-Released under the [Apache-2.0](../../LICENSE) license as part of `FormalChem`.
+Released under the [Apache-2.0](../../../LICENSE) license as part of `FormalChem`.

@@ -4,7 +4,7 @@
 
 This directory contains a complete, kernel-verified Lean 4 formalization suite (`Conjecture-Mohar-MedianEigenvalues`, domain `Structure`, status `proved`) resolving Mohar's (2015) median eigenvalue conjecture in full generality together with disproofs, quantitative spectral-gap theorems, and structural bounds for its main follow-up problems in spectral graph theory and Hückel molecular orbital theory.
 
-> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **52 Lean 4 modules**, with **64 kernel-verified declarations** registered from **8 of them** in [`formalization.yaml`](../../formalization.yaml), compiling with **zero `sorry`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
+> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **52 Lean 4 modules**, with **64 kernel-verified declarations** registered from **8 of them** in [`formalization.yaml`](../../../registry/formalization.yaml), compiling with **zero `sorry`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
 
 ---
 
@@ -46,21 +46,21 @@ For a nonempty finite simple graph $G = (V, E)$ on $n = |V| \ge 1$ vertices with
 
 ## Directory Layout
 
-The suite contains **52 Lean 4 modules** (with **8 entry modules** exporting **64 verified declarations** registered in [`formalization.yaml`](../../formalization.yaml)) plus the companion LaTeX manuscript:
+The suite contains **52 Lean 4 modules** (with **8 entry modules** exporting **64 verified declarations** registered in [`formalization.yaml`](../../../registry/formalization.yaml)) plus the companion LaTeX manuscript:
 
 | Path | Contents | Lean Modules | Registered Entry Modules / Declarations |
 |---|---|---:|---|
 | [`D4/`](D4/) | Standalone $d = 4$ lower-median certificate (polynomial bounds, moments, algebraic integrality, main theorem) | 6 | `D4.Main` (4) |
 | [`General/`](General/) | Complete proof of Mohar's conjecture for all $d \ge 2$: `LargeD.lean`, `UpperAndSquare.lean`, `SmallDegreesAll.lean`, 29 finite-degree certificates under `SmallDegrees/`, `MoharTheorem.lean`, `MoharAllD.lean` | 41 | `General.MoharTheorem` (5), `General.MoharAllD` (2) |
 | [`Extensions/`](Extensions/) | Conjecture 6.4 disproofs (disconnected and connected), quantitative non-projective-plane and $d = 4$ spectral gaps, Conjecture 6.2 structural bounds and degree-$\le 8$ moment no-go theorem | 5 | `Extensions.Conjecture64Disproof` (9), `Extensions.Conjecture64Connected` (8), `Extensions.Conjecture62Girth` (5), `Extensions.Conjecture62Extensions` (21), `Extensions.NonProjectivePlaneGaps` (10) |
-| [`paper/`](paper/) | Companion manuscript ([`main.tex`](paper/main.tex)) and bibliography ([`references.bib`](paper/references.bib)) | — | — |
+| [`paper/`](../../../evidence/Mohar/paper_archive/) | Companion manuscript ([`main.tex`](../../../evidence/Mohar/paper_archive/main.tex)) and bibliography ([`references.bib`](../../../evidence/Mohar/paper_archive/references.bib)) | — | — |
 | **Total** | | **52** | **8 entry modules / 64 verified declarations** |
 
 ---
 
 ## Companion Manuscript
 
-[`paper/main.tex`](paper/main.tex) and [`paper/references.bib`](paper/references.bib) contain the companion manuscript detailing the proofs, constructions, and exact rational certificates. The Lean namespaces `MoharD4`, `MoharGeneral`, and `MoharExtensions` cited in the manuscript correspond directly to the FormalChem module paths:
+[`paper/main.tex`](../../../evidence/Mohar/paper_archive/main.tex) and [`paper/references.bib`](../../../evidence/Mohar/paper_archive/references.bib) contain the companion manuscript detailing the proofs, constructions, and exact rational certificates. The Lean namespaces `MoharD4`, `MoharGeneral`, and `MoharExtensions` cited in the manuscript correspond directly to the FormalChem module paths:
 
 | Manuscript Prefix / Namespace | FormalChem Module Path |
 |---|---|
@@ -97,4 +97,4 @@ python3 -B scripts/check_repo.py
 
 ## License
 
-Released under the [Apache-2.0](../../LICENSE) license as part of `FormalChem`.
+Released under the [Apache-2.0](../../../LICENSE) license as part of `FormalChem`.

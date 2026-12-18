@@ -68,7 +68,7 @@ Consequently:
 
 ## Registered Declarations
 
-The 23 public theorems registered in [`formalization.yaml`](../../formalization.yaml), by defining module:
+The 23 public theorems registered in [`formalization.yaml`](../../../registry/formalization.yaml), by defining module:
 
 | Module | Registered declarations | Count |
 |---|---|---:|
@@ -96,14 +96,14 @@ Each of the 23 passes `scripts/verify_axioms.sh --profile standard_only`, which 
 | [`SpectralFramework.lean`](SpectralFramework.lean) | The five-field record `AtomicSpectralModel`; declares no axiom |
 | [`RiccatiData.lean`](RiccatiData.lean) | The four certificates as data and their kernel-checked validity proofs |
 | [`Main.lean`](Main.lean) | Assembly of the four headline theorems |
-| [`cert/`](cert/) | Machine-readable certificates: `homogeneous_leaves.json` (subdivision tree) and `riccati_certs.json` (rational knot tables) |
-| [`paper/`](paper/) | Companion manuscript [`main.tex`](paper/main.tex) ($38$ pages), bibliography [`refs.bib`](paper/refs.bib), build script |
+| [`cert/`](../../../evidence/BeIonization/cert/) | Machine-readable certificates: `homogeneous_leaves.json` (subdivision tree) and `riccati_certs.json` (rational knot tables) |
+| [`paper/`](../../../evidence/BeIonization/paper_archive/) | Companion manuscript [`main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) ($38$ pages), bibliography [`refs.bib`](../../../evidence/BeIonization/paper_archive/refs.bib), build script |
 
 ---
 
 ## Companion Manuscript
 
-[`paper/main.tex`](paper/main.tex) is the $38$-page manuscript prepared for ChemRxiv. It gives the analytic proofs of the two non-standard interface fields (quadratic-weight removal with constant screen and Pauli/Ky Fan occupation; Barta–Sturm Riccati supersolution), the derivation of the four rational certificates, the $11$-leaf screen certificate, the diagnosis of the obstruction at $N = 6$, and the complete statement-level crosswalk between the paper's theorem numbering and the Lean declarations in this directory.
+[`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) is the $38$-page manuscript prepared for ChemRxiv. It gives the analytic proofs of the two non-standard interface fields (quadratic-weight removal with constant screen and Pauli/Ky Fan occupation; Barta–Sturm Riccati supersolution), the derivation of the four rational certificates, the $11$-leaf screen certificate, the diagnosis of the obstruction at $N = 6$, and the complete statement-level crosswalk between the paper's theorem numbering and the Lean declarations in this directory.
 
 ---
 
@@ -178,4 +178,4 @@ Human academic responsibility: `Keqin Hu`.
 
 ## License
 
-Released under the [Apache-2.0](../../LICENSE) license as part of `FormalChem`.
+Released under the [Apache-2.0](../../../LICENSE) license as part of `FormalChem`.

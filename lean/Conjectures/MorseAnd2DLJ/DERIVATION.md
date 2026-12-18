@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This document presents a self-contained mathematical derivation of the Lean 4 formalization suite [`Conjectures/MorseAnd2DLJ/`](./) in `FormalChem`, registered in [`formalization.yaml`](../../formalization.yaml) as `Conjecture-2DLJ5to7-GlobalOptimality`. The suite establishes a unified analytical, convex-relaxation, and differential-geometric framework for global energy minimization of *untruncated, unregularized* atomic clusters under two classical pair potentials:
+This document presents a self-contained mathematical derivation of the Lean 4 formalization suite [`Conjectures/MorseAnd2DLJ/`](./) in `FormalChem`, registered in [`formalization.yaml`](../../../registry/formalization.yaml) as `Conjecture-2DLJ5to7-GlobalOptimality`. The suite establishes a unified analytical, convex-relaxation, and differential-geometric framework for global energy minimization of *untruncated, unregularized* atomic clusters under two classical pair potentials:
 
 1. **Planar Lennard–Jones clusters** ($\mathrm{LJ}_N$ in $\mathbb{R}^2$, $V_{\mathrm{LJ}}(q) = q^{-6} - 2q^{-3}$ with $q = \lVert x_i - x_j \rVert^2$): exact global optimality and uniqueness of the unit equilateral triangle at $N = 3$; rational kernel-verified witness upper bounds for $N = 4, 5, 6, 7, 8$ (including a second, geometric $C_{6v}$ centered-hexagon witness at $N = 7$); sublevel minimum-separation star budgets; first-order virial and axial force-balance identities; a planar four-point diameter separation theorem; and the conditional global-optimality and rigidity-uniqueness assembly theorems supporting the computer-assisted global-optimality proofs at $N = 5, 6, 7$ (with $N = 4$ serving as a benchmark against Luo's planar four-point theorem).
 2. **Three-dimensional Morse clusters** ($\mathrm{M}_N(\rho)$ in $\mathbb{R}^3$, $V_\rho(r) = (e^{\rho(1-r)} - 1)^2 - 1$): strict convexity of $q \mapsto e^{\rho(1-\sqrt{q})}$ on $(0, \infty)$; exact unconditional global optimality and uniqueness of the unit regular tetrahedron at $N = 4$ for every $\rho > 0$; sublevel star budgets and stationary identities; and a certified structural competition at $N = 8$ between the $\mathrm{D}_{2d}$ and $\mathrm{C}_s$ isomers across $\rho \in [3, 6]$, proving strict energy reversal, existence of an energy crossover $\rho^* \in (3, 6)$, rigid non-congruence of the two isomers, and a conditional structural phase transition theorem for global minimizers within any squared-distance tolerance $\varepsilon < 1/2$.
@@ -85,7 +85,7 @@ The global-optimality claims for planar $\mathrm{LJ}_5$, $\mathrm{LJ}_6$, and $\
    - the exact rational witness upper bounds for $\mathrm{LJ}_4$–$\mathrm{LJ}_8$ and Morse $\mathrm{M}_8$ ($\mathrm{D}_{2d}$ and $\mathrm{C}_s$), the Morse energy crossover $\rho^* \in (3, 6)$, witness non-congruence, and the conditional $\mathrm{M}_8$ structural phase transition.
 
 2. **Layer 2 — External Interval-Arithmetic & Rational Certificate Replay (198 Bodies, SHA-256 Pinned):**
-   The concrete numerical exclusion trees, localization leaves, star-budget computations, and lifted LP/SDP dual rows instantiating the hypotheses of the Lean assembly theorems for planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$ are generated and replayed outside the Lean kernel. Their SHA-256 digests are pinned in [`certificates/manifest.json`](certificates/manifest.json) (198 entries: $N=4$: 3; $N=5$: 8; $N=6$: 43; $N=7$: 144), and the author-run replay summary is recorded in [`certificates/master_lj2d_4_7_report.json`](certificates/master_lj2d_4_7_report.json) (`status: verified`, `total_failures: 0`, `open_leaves: 0`, `uniqueness_proved: true` at every level, with minimum-separation radius $r_{\min} = 2237/2500$ and rigidity radius $R_{\max} = 1/32$):
+   The concrete numerical exclusion trees, localization leaves, star-budget computations, and lifted LP/SDP dual rows instantiating the hypotheses of the Lean assembly theorems for planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$ are generated and replayed outside the Lean kernel. Their SHA-256 digests are pinned in [`certificates/manifest.json`](../../../evidence/MorseAnd2DLJ/certificates/manifest.json) (198 entries: $N=4$: 3; $N=5$: 8; $N=6$: 43; $N=7$: 144), and the author-run replay summary is recorded in [`certificates/master_lj2d_4_7_report.json`](../../../evidence/MorseAnd2DLJ/certificates/master_lj2d_4_7_report.json) (`status: verified`, `total_failures: 0`, `open_leaves: 0`, `uniqueness_proved: true` at every level, with minimum-separation radius $r_{\min} = 2237/2500$ and rigidity radius $R_{\max} = 1/32$):
 
 | $N$ | Proved Lower Bound $L_N$ (Layer 2 Report) | Kernel-Verified Upper Bound (Layer 1 Lean) | Non-Candidate Graphs Excluded | Open Leaves |
 |---:|---|---|---:|---:|
@@ -575,7 +575,7 @@ Since $0 < a \le b < 2a$, both factors $2a - b > 0$ and $b - a/2 > 0$ are strict
 
 ## 5. Verified Theorem Index
 
-All **106** declarations registered in [`formalization.yaml`](../../formalization.yaml) under `Conjecture-2DLJ5to7-GlobalOptimality` (`status: proved`, `axioms: standard_only`) are listed below with their exact Lean fully qualified names (FQNs) and source links.
+All **106** declarations registered in [`formalization.yaml`](../../../registry/formalization.yaml) under `Conjecture-2DLJ5to7-GlobalOptimality` (`status: proved`, `axioms: standard_only`) are listed below with their exact Lean fully qualified names (FQNs) and source links.
 
 ### 5.1 `GeneralSoundnessKernel` (31 Declarations)
 
@@ -740,7 +740,7 @@ bash scripts/verify_axioms.sh --profile standard_only \
   MorseSeparationAndTransition.morse8_structural_phase_transition
 ```
 
-For the external computer-assisted certificate layer (198 bodies supporting planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$), file-integrity digests are pinned in [`certificates/manifest.json`](certificates/manifest.json) and the recorded replay summary is in [`certificates/master_lj2d_4_7_report.json`](certificates/master_lj2d_4_7_report.json). Once the external archive is fetched, digest integrity can be verified with:
+For the external computer-assisted certificate layer (198 bodies supporting planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$), file-integrity digests are pinned in [`certificates/manifest.json`](../../../evidence/MorseAnd2DLJ/certificates/manifest.json) and the recorded replay summary is in [`certificates/master_lj2d_4_7_report.json`](../../../evidence/MorseAnd2DLJ/certificates/master_lj2d_4_7_report.json). Once the external archive is fetched, digest integrity can be verified with:
 
 ```bash
 sha256sum -c <(PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'

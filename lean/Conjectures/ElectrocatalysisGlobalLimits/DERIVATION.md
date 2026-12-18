@@ -1,6 +1,6 @@
 # Strict Global Kinetic–Thermodynamic Limits in Nonequilibrium Multi-Step Electrocatalysis: Complete Mathematical Derivation
 
-This document provides a complete, self-contained mathematical derivation accompanying [paper/main.tex](paper/main.tex) and the six Lean 4 modules in `Conjectures/ElectrocatalysisGlobalLimits/`: [Core.lean](Core.lean), [CompatOER.lean](CompatOER.lean), [SabatierLSR.lean](SabatierLSR.lean), [TafelNoGo.lean](TafelNoGo.lean), [NonlinearCO2RR.lean](NonlinearCO2RR.lean), and the top-level audit index [Statement.lean](Statement.lean). Every analytical step is explicitly anchored to its machine-checked Lean 4 declaration registered in [formalization.yaml](../../formalization.yaml#L1108-L1169) (51 verified theorems, compiled on Lean `v4.36.0` with standard axioms only and zero `sorry`).
+This document provides a complete, self-contained mathematical derivation accompanying [paper/main.tex](../../../evidence/ElectrocatalysisGlobalLimits/paper_archive/main.tex) and the six Lean 4 modules in `Conjectures/ElectrocatalysisGlobalLimits/`: [Core.lean](Core.lean), [CompatOER.lean](CompatOER.lean), [SabatierLSR.lean](SabatierLSR.lean), [TafelNoGo.lean](TafelNoGo.lean), [NonlinearCO2RR.lean](NonlinearCO2RR.lean), and the top-level audit index [Statement.lean](Statement.lean). Every analytical step is explicitly anchored to its machine-checked Lean 4 declaration registered in [formalization.yaml](../../../registry/formalization.yaml#L1108-L1169) (51 verified theorems, compiled on Lean `v4.36.0` with standard axioms only and zero `sorry`).
 
 ## Executive Summary
 
@@ -792,7 +792,7 @@ $$
 
 ## 5. Complete Verified Theorem Index
 
-All 51 declarations below are registered under `Conjecture-ElectrocatalysisGlobalLimits` in [formalization.yaml](../../formalization.yaml#L1108-L1169) within the namespace `Conjectures.ElectrocatalysisGlobalLimits.Statement`.
+All 51 declarations below are registered under `Conjecture-ElectrocatalysisGlobalLimits` in [formalization.yaml](../../../registry/formalization.yaml#L1108-L1169) within the namespace `Conjectures.ElectrocatalysisGlobalLimits.Statement`.
 
 ### 5.1 Core Foundations & Four-Step OER Compatibility Bridge (8 Declarations)
 
@@ -871,7 +871,7 @@ All 51 declarations below are registered under `Conjecture-ElectrocatalysisGloba
 
 ### 6.1 Formal Verification Environment
 
-- **Lean toolchain:** `leanprover/lean4:v4.36.0` (pinned in [lean-toolchain](../../lean-toolchain)).
+- **Lean toolchain:** `leanprover/lean4:v4.36.0` (pinned in [lean-toolchain](../../../lean-toolchain)).
 - **Allowed axiom profile:** `standard_only` (`propext`, `Classical.choice`, `Quot.sound`); zero `sorry`, zero `admitAx`, zero user-defined axioms, compiled with `-DwarningAsError=true`.
 - **Entry point:** `Conjectures.ElectrocatalysisGlobalLimits.Statement` ([Statement.lean](Statement.lean)).
 
@@ -899,4 +899,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py
 
 ### 6.3 Benchmark Constants & Companion Manuscript Compilation
 
-The formal theorems are purely symbolic and universally quantified over real parameters; numerical benchmark evaluations reported in [paper/main.tex](paper/main.tex) and [paper/appendix.tex](paper/appendix.tex) use standard physical constants ($k_B = 8.617333262 \times 10^{-5}\text{ eV K}^{-1}$, $T = 298.15\text{ K}$, $\beta = 38.9217\text{ eV}^{-1}$, $f = 38.9217\text{ V}^{-1}$, oxide scaling excess $\delta = 0.74\text{ eV}$, $\eta_{\mathrm{TD}} = 0.37\text{ V}$, asymptotic ratio $2 e^{-\beta\delta/4} = 1.4924 \times 10^{-3} = 1/670.07$, and parallel witness value $1/16 - 64/63^2 = 0.046375031\ldots$ at $\eta_0 = \ln 64 \approx 4.158883$). The companion PDF manuscript can be compiled from `Conjectures/ElectrocatalysisGlobalLimits/paper/` with Tectonic (`tectonic -X compile main.tex` after building `figs/fig1.tex`–`fig3.tex`).
+The formal theorems are purely symbolic and universally quantified over real parameters; numerical benchmark evaluations reported in [paper/main.tex](../../../evidence/ElectrocatalysisGlobalLimits/paper_archive/main.tex) and [paper/appendix.tex](../../../evidence/ElectrocatalysisGlobalLimits/paper_archive/appendix.tex) use standard physical constants ($k_B = 8.617333262 \times 10^{-5}\text{ eV K}^{-1}$, $T = 298.15\text{ K}$, $\beta = 38.9217\text{ eV}^{-1}$, $f = 38.9217\text{ V}^{-1}$, oxide scaling excess $\delta = 0.74\text{ eV}$, $\eta_{\mathrm{TD}} = 0.37\text{ V}$, asymptotic ratio $2 e^{-\beta\delta/4} = 1.4924 \times 10^{-3} = 1/670.07$, and parallel witness value $1/16 - 64/63^2 = 0.046375031\ldots$ at $\eta_0 = \ln 64 \approx 4.158883$). The companion PDF manuscript can be compiled from `Conjectures/ElectrocatalysisGlobalLimits/paper/` with Tectonic (`tectonic -X compile main.tex` after building `figs/fig1.tex`–`fig3.tex`).

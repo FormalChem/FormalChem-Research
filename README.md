@@ -171,7 +171,7 @@ in [`manuscripts/README.md`](manuscripts/README.md).
 | 6 | [Machine-Checked Resolutions of Two Open Conjectures in Enzymatic CRNT](manuscripts/enzyme-crnt-arxiv/main.pdf) · [中文解读](manuscripts/enzyme-crnt-arxiv/README.zh-CN.md) | 13 | Complete kernel-checked proofs of Joshi–Nguyen Conjecture 9.1 for arbitrary cycle lengths and Vassena Conjecture 3.1 over the full unconstrained 16-parameter dual futile cycle. |
 | 7 | [Unconditional Refined BMV Lower-Bound Conjecture at $d=3, m=5$ for All $n \ge 1$](manuscripts/refined-bmv-d3-m5-all-n-arxiv/main.pdf) · [中文解读](manuscripts/refined-bmv-d3-m5-all-n-arxiv/README.zh-CN.md) | 16 | Unconditional 5,100-module Lean 4.36.0 proof of the refined BMV lower bound for $d=3, m=5$ across every order $n \ge 1$ and the quintic continuum limit for all $3\times 3$ Hermitian/PSD pairs. |
 
-### Tier 3 — Significant Advances and General Methods (9 manuscripts, 165 pages)
+### Tier 3 — Significant Advances and General Methods (9 manuscripts, 164 pages)
 
 | # | Manuscript | Pages | Scientific highlight |
 |---|---|---:|---|

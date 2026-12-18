@@ -1,6 +1,6 @@
 # Derivation: Mohar's Median Eigenvalue Conjecture and its Spectral Extensions
 
-> Companion derivation note for the kernel-verified Lean 4 suite `Conjecture-Mohar-MedianEigenvalues` (domain `Structure`, status `proved`, axioms `standard_only`). This document reconstructs the mathematics of the full proof and anchors every verified step to its registered Lean declaration. The authoritative statements live in the `.lean` modules and in the companion manuscript [`paper/main.tex`](paper/main.tex); the registry of verified declarations is [`formalization.yaml`](../../formalization.yaml) and the human-readable overview is [`README.md`](README.md).
+> Companion derivation note for the kernel-verified Lean 4 suite `Conjecture-Mohar-MedianEigenvalues` (domain `Structure`, status `proved`, axioms `standard_only`). This document reconstructs the mathematics of the full proof and anchors every verified step to its registered Lean declaration. The authoritative statements live in the `.lean` modules and in the companion manuscript [`paper/main.tex`](../../../evidence/Mohar/paper_archive/main.tex); the registry of verified declarations is [`formalization.yaml`](../../../registry/formalization.yaml) and the human-readable overview is [`README.md`](README.md).
 
 ## Executive Summary
 
@@ -43,7 +43,7 @@ whose low orders encode graph combinatorics: $M_1=0$, $M_2=\bar d(G)=\tfrac{2|E|
 **What is Lean-verified versus analytically verified.** The suite maintains a strict separation of evidence tiers, mirrored in [`README.md`](README.md) and the manuscript's status table:
 
 - **Kernel-verified (the 64 registered declarations):** Theorem 1 for all $d\ge 2$; the Conjecture 6.4 disproofs (disconnected and connected); the $P_d(A)^2$ spectral-defect gaps at $d=4,7,11$ with the axiom-free Bruck–Ryser order-$6$ theorem; and the Conjecture 6.2 structural bounds, cubic line-graph bounds, majority/partition criteria, and the degree-$\le 8$ girth-$6$ no-go theorem.
-- **Analytically / exact-rational verified, not in the 64:** the average-degree positive theorems (minimum-eigenvalue bound, large-independence-number case, star-bridged exclusion, four-moment obstruction), the sixth-moment weighted-Laplacian low-triangle gaps, and the high-triangle dual / mid-triangle LP certificates. These rest on explicit algebraic proofs and exact rational certificates, and are flagged as such below and in [`paper/main.tex`](paper/main.tex).
+- **Analytically / exact-rational verified, not in the 64:** the average-degree positive theorems (minimum-eigenvalue bound, large-independence-number case, star-bridged exclusion, four-moment obstruction), the sixth-moment weighted-Laplacian low-triangle gaps, and the high-triangle dual / mid-triangle LP certificates. These rest on explicit algebraic proofs and exact rational certificates, and are flagged as such below and in [`paper/main.tex`](../../../evidence/Mohar/paper_archive/main.tex).
 
 **Conditional hypotheses.** The $d=11$ gap is stated under the explicit hypothesis `¬ HasProjectivePlane 10` (the Lam–Thiel–Swiercz 1989 result, not re-proved here); the $d=7$ gap is unconditional because order $6$ is excluded inside the suite. No numerical value in this document is a conjecture: every displayed constant is either kernel-checked or backed by an exact rational certificate as indicated.
 
@@ -226,7 +226,7 @@ The results in [`Extensions/Conjecture62Extensions.lean`](Extensions/Conjecture6
 
 ## 5. Complete Verified Theorem Index
 
-All $64$ declarations registered under `Conjecture-Mohar-MedianEigenvalues` in [`formalization.yaml`](../../formalization.yaml), grouped by entry module. Every declaration is kernel-verified with axioms contained in $\{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}$.
+All $64$ declarations registered under `Conjecture-Mohar-MedianEigenvalues` in [`formalization.yaml`](../../../registry/formalization.yaml), grouped by entry module. Every declaration is kernel-verified with axioms contained in $\{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}$.
 
 ### 5.1 `Conjectures.Mohar.D4.Main` — [`D4/Main.lean`](D4/Main.lean) (4)
 
@@ -332,11 +332,11 @@ All $64$ declarations registered under `Conjecture-Mohar-MedianEigenvalues` in [
 | `MoharGeneral.mohar_d11_upper_gap` | $\neg\texttt{HasProjectivePlane }10\Rightarrow\lambda_h<\sqrt{10}-\tfrac1{4{,}572{,}158{,}008{,}704}$ |
 | `MoharGeneral.mohar_d11_triangle_free_lower_gap` | triangle-free $d=11$ lower gap under $\neg\texttt{HasProjectivePlane }10$ |
 
-**Namespace note.** The `NonProjectivePlaneGaps` exports live in the `MoharGeneral` namespace (they share the general moment/integrality base), whereas the other four `Extensions` modules export into `MoharExtensions`; both match the registration in [`formalization.yaml`](../../formalization.yaml) exactly.
+**Namespace note.** The `NonProjectivePlaneGaps` exports live in the `MoharGeneral` namespace (they share the general moment/integrality base), whereas the other four `Extensions` modules export into `MoharExtensions`; both match the registration in [`formalization.yaml`](../../../registry/formalization.yaml) exactly.
 
 ## 6. Reproducibility
 
-**Toolchain.** `Lean 4.36.0` with `Mathlib v4.36.0`, selected via `elan` (see [`lean-toolchain`](../../lean-toolchain) and [`lakefile.toml`](../../lakefile.toml)). The precompiled Mathlib `.olean` cache is fetched with `lake exe cache get`. All modules compile under the strict project options `autoImplicit = false` and `relaxedAutoImplicit = false`.
+**Toolchain.** `Lean 4.36.0` with `Mathlib v4.36.0`, selected via `elan` (see [`lean-toolchain`](../../../lean-toolchain) and [`lakefile.toml`](../../../lakefile.toml)). The precompiled Mathlib `.olean` cache is fetched with `lake exe cache get`. All modules compile under the strict project options `autoImplicit = false` and `relaxedAutoImplicit = false`.
 
 **Build and verify.** From the repository root:
 
@@ -354,11 +354,11 @@ python3 -B scripts/check_repo.py
 
 **Static guarantees.** Source scans confirm zero occurrences of `sorry`, `sorryAx`, `admit`, `native_decide`, `axiom`, `unsafe`, `implemented_by`, `extern`, or `csimp` across the $52$ modules. The finite non-square degree certificates reduce in-kernel via `decide +kernel`; no step uses `native_decide` or floating-point arithmetic.
 
-**Axiom audit.** For each of the $8$ entry modules, `scripts/verify_axioms.sh --profile standard_only <module> <declarations...>` runs `#print axioms` and checks the transitive axiom set of every registered declaration against $\{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}$. The registry [`formalization.yaml`](../../formalization.yaml) drives this audit through `scripts/check_repo.py`; the per-conjecture overview and directory layout are in [`README.md`](README.md), and the statement-level tables are in [`STATEMENTS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/STATEMENTS.md) and [`PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/PROOFS.md).
+**Axiom audit.** For each of the $8$ entry modules, `scripts/verify_axioms.sh --profile standard_only <module> <declarations...>` runs `#print axioms` and checks the transitive axiom set of every registered declaration against $\{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}$. The registry [`formalization.yaml`](../../../registry/formalization.yaml) drives this audit through `scripts/check_repo.py`; the per-conjecture overview and directory layout are in [`README.md`](README.md), and the statement-level tables are in [`STATEMENTS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/STATEMENTS.md) and [`PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/PROOFS.md).
 
-**Scope reminder.** The $64$ declarations indexed in §5 are exactly the kernel-verified results. The average-degree positive theorems, the sixth-moment weighted-Laplacian gaps, and the high-triangle dual / mid-triangle LP certificates are proved analytically and by exact rational certificates, and are not part of the kernel-verified set; see the status discussion in §2 and the manuscript [`paper/main.tex`](paper/main.tex).
+**Scope reminder.** The $64$ declarations indexed in §5 are exactly the kernel-verified results. The average-degree positive theorems, the sixth-moment weighted-Laplacian gaps, and the high-triangle dual / mid-triangle LP certificates are proved analytically and by exact rational certificates, and are not part of the kernel-verified set; see the status discussion in §2 and the manuscript [`paper/main.tex`](../../../evidence/Mohar/paper_archive/main.tex).
 
 ---
 
-*References: B. Mohar, "Median eigenvalues and the HOMO–LUMO index of graphs," J. Combin. Theory Ser. B 112 (2015); B. Mohar and B. Tayfeh-Rezaie, "Median eigenvalues of bipartite graphs," J. Algebraic Combin. 41 (2015); P. W. Fowler and T. Pisanski, "HOMO–LUMO maps for chemical graphs," MATCH Commun. Math. Comput. Chem. 64 (2010); C. W. H. Lam, L. Thiel, and S. Swiercz, "The non-existence of finite projective planes of order 10," Canad. J. Math. 41 (1989); H. Acharya, Z. Jiang, and S. Zhang, "Bounds on median eigenvalues of graphs of bounded degree" (2026). Full bibliographic data is in [`paper/references.bib`](paper/references.bib).*
+*References: B. Mohar, "Median eigenvalues and the HOMO–LUMO index of graphs," J. Combin. Theory Ser. B 112 (2015); B. Mohar and B. Tayfeh-Rezaie, "Median eigenvalues of bipartite graphs," J. Algebraic Combin. 41 (2015); P. W. Fowler and T. Pisanski, "HOMO–LUMO maps for chemical graphs," MATCH Commun. Math. Comput. Chem. 64 (2010); C. W. H. Lam, L. Thiel, and S. Swiercz, "The non-existence of finite projective planes of order 10," Canad. J. Math. 41 (1989); H. Acharya, Z. Jiang, and S. Zhang, "Bounds on median eigenvalues of graphs of bounded degree" (2026). Full bibliographic data is in [`paper/references.bib`](../../../evidence/Mohar/paper_archive/references.bib).*
 

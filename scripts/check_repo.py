@@ -20,8 +20,17 @@ except ImportError:  # Python 3.10
         from pip._vendor import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-LINK_FILES = ("README*.md", "manuscripts/README.md", "manuscripts/*/README.zh-CN.md",
-              "docs/*.md", "lean/Conjectures/README*.md")
+LINK_FILES = (
+    "README*.md",
+    "manuscripts/README.md",
+    "manuscripts/*/README.zh-CN.md",
+    "docs/*.md",
+    "lean/Conjectures/README*.md",
+    "lean/Conjectures/*/README*.md",
+    "lean/Conjectures/*/DERIVATION.md",
+    "lean/Papers/*/README*.md",
+    "lean/ComparatorChallenges/README*.md",
+)
 FROZEN_DOCS = {"docs/AUDIT_ARCHIVE.md"}
 TEX_SUFFIXES = (".aux", ".bbl", ".blg", ".log", ".fls", ".fdb_latexmk", ".out", ".toc",
                 ".synctex.gz", ".lof", ".lot", ".bcf", ".run.xml", ".nav", ".snm", ".vrb")

@@ -4,13 +4,13 @@
 >
 > **Formalization Suite:** 4 Lean 4 modules (3,607 lines, **149 kernel-verified theorems**, zero `sorry`, zero `native_decide`, zero custom axioms) under `leanprover/lean4:v4.36.0` / `Mathlib v4.36.0` with `-DautoImplicit=false -DrelaxedAutoImplicit=false`.
 >
-> **Companion Manuscript:** [`paper/main.tex`](paper/main.tex) and [`paper/sections/`](paper/sections/) | **Suite Overview:** [`README.md`](README.md)
+> **Companion Manuscript:** [`paper/main.tex`](../../../evidence/MullerQ2Atomic/paper_archive/main.tex) and [`paper/sections/`](../../../evidence/MullerQ2Atomic/paper_archive/sections/) | **Suite Overview:** [`README.md`](README.md)
 
 ---
 
 ## Executive Summary
 
-This document provides a complete, GitHub-native mathematical derivation accompanying the companion manuscript [`paper/main.tex`](paper/main.tex) and the four Lean 4 modules in `Conjectures/MullerQ2Atomic/`. Every derivation step is explicitly anchored to its Lean 4 fully qualified name (FQN) and source line.
+This document provides a complete, GitHub-native mathematical derivation accompanying the companion manuscript [`paper/main.tex`](../../../evidence/MullerQ2Atomic/paper_archive/main.tex) and the four Lean 4 modules in `Conjectures/MullerQ2Atomic/`. Every derivation step is explicitly anchored to its Lean 4 fully qualified name (FQN) and source line.
 
 The suite resolves three closely linked problems in reduced density-matrix functional theory (RDMFT) at **physical electron spin $q = 2$** in the three-dimensional Coulomb continuum $L^2(\mathbb{R}^3; \mathbb{C}^2)$:
 
@@ -128,9 +128,9 @@ To keep the logical trust boundary transparent, the formalization and companion 
 | Tier | Scope | Verification Mechanism | Status in This Source Distribution |
 |---|---|---|---|
 | **Tier A** | All 149 theorems across 4 Lean 4 modules: shell mechanism, 18-step operator-chain implications, exact rational arithmetic, CHF/IMS/cutoff assembly, power-functional rounding/Young/threshold proofs, non-vacuity witnesses | Lean `4.36.0` kernel; `standard_only` axioms (`propext`, `Classical.choice`, `Quot.sound`; 2 ring identities use `propext` alone) | **Included and directly replayable** via `lake build` & `scripts/check_repo.py` |
-| **Tier B** | 105-digit, zero-quadrature directed-interval Sturmian endpoints for Neon ($l \le 14$ Galerkin + non-Galerkin residual, $15 \le l \le 100$ exact rational Hardy sum, $l > 100$ analytic tail $10201/224450000$) | Directed rational interval arithmetic (integer square roots, rational Sturmian matrix elements) | **Rational endpoints embedded in [`MullerQ2NeonContinuum.lean`](MullerQ2NeonContinuum.lean#L29-L73)**; external generator script/certificate not distributed (see [`paper/sections/11_data_availability.tex`](paper/sections/11_data_availability.tex)) |
+| **Tier B** | 105-digit, zero-quadrature directed-interval Sturmian endpoints for Neon ($l \le 14$ Galerkin + non-Galerkin residual, $15 \le l \le 100$ exact rational Hardy sum, $l > 100$ analytic tail $10201/224450000$) | Directed rational interval arithmetic (integer square roots, rational Sturmian matrix elements) | **Rational endpoints embedded in [`MullerQ2NeonContinuum.lean`](MullerQ2NeonContinuum.lean#L29-L73)**; external generator script/certificate not distributed (see [`paper/sections/11_data_availability.tex`](../../../evidence/MullerQ2Atomic/paper_archive/sections/11_data_availability.tex)) |
 | **Tier C** | Standard continuum PDE/operator theorems (translated Hardy inequality, Ky Fan variational principle, Lieb–Wigner–Yanase Müller convexity, IMS localization in Sobolev form domains, natural-orbital pair Coulomb positivity, spherical & spin averaging) plus FLSS (2007) Prop. 12 at $\alpha = 1/2$ | Cited mathematical physics literature (Frank–Lieb–Seiringer–Siedentop 2007; Cycon–Froese–Kirsch–Simon 1987; Kato 1995; Reed–Simon 1975); complemented outside Lean by a binary64 numerical replay (277 density matrices $\times$ 79 checks, 0 violations) | **Encoded explicitly as Lean interface structure fields** listed in Section 2.2 |
-| **Tier D** | Exploratory finite-basis scans ($N \le 6$ molecules, partial-wave $N = 10, 28, 60$ tables, finite-$Z$ diagnostics at $Z = 300, 1000, 3000$, CHF/power scans) | Binary floating-point / finite-basis numerics | **Strictly excluded from every theorem**; illustrative only in [`paper/sections/08_exploratory.tex`](paper/sections/08_exploratory.tex) |
+| **Tier D** | Exploratory finite-basis scans ($N \le 6$ molecules, partial-wave $N = 10, 28, 60$ tables, finite-$Z$ diagnostics at $Z = 300, 1000, 3000$, CHF/power scans) | Binary floating-point / finite-basis numerics | **Strictly excluded from every theorem**; illustrative only in [`paper/sections/08_exploratory.tex`](../../../evidence/MullerQ2Atomic/paper_archive/sections/08_exploratory.tex) |
 
 ### 2.2 Complete Inventory of Lean Continuum Interfaces (24 Structures)
 
@@ -626,7 +626,7 @@ Combining $E_{\mathrm{HF}} \ge E_{\mathrm{ref}} - 10{,}000/Z^2$, $E_0 \le E_{\ma
 
 ## 5. Complete Verified Theorem Index (All 149 Declarations)
 
-Every declaration registered under `Conjecture-Muller-AtomicQ2-PowerThreshold` in [`formalization.yaml`](../../formalization.yaml#L574-L738) is indexed below, grouped by module and mathematical role. All 149 declarations compile under the `standard_only` axiom profile (`{propext, Classical.choice, Quot.sound}`; the two algebraic ring identities marked `propext` use `propext` alone).
+Every declaration registered under `Conjecture-Muller-AtomicQ2-PowerThreshold` in [`formalization.yaml`](../../../registry/formalization.yaml#L574-L738) is indexed below, grouped by module and mathematical role. All 149 declarations compile under the `standard_only` axiom profile (`{propext, Classical.choice, Quot.sound}`; the two algebraic ring identities marked `propext` use `propext` alone).
 
 ### 5.1 `Conjectures.MullerQ2Atomic.MullerQ2ShellMechanism` (28 Theorems)
 
@@ -801,7 +801,7 @@ Every declaration registered under `Conjecture-Muller-AtomicQ2-PowerThreshold` i
 
 ## 6. Reproducibility
 
-All Lean 4 proofs are checked from source against `leanprover/lean4:v4.36.0` and `Mathlib v4.36.0` (with `-DautoImplicit=false -DrelaxedAutoImplicit=false`, configured in [`lakefile.toml`](../../lakefile.toml)).
+All Lean 4 proofs are checked from source against `leanprover/lean4:v4.36.0` and `Mathlib v4.36.0` (with `-DautoImplicit=false -DrelaxedAutoImplicit=false`, configured in [`lakefile.toml`](../../../lakefile.toml)).
 
 ### 6.1 Building the Formalization Suite
 
@@ -840,14 +840,14 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 
 ### 6.3 Companion Manuscript and External Certificate Note
 
-To compile the companion LaTeX manuscript from [`paper/`](paper/):
+To compile the companion LaTeX manuscript from [`paper/`](../../../evidence/MullerQ2Atomic/paper_archive/):
 
 ```bash
 cd Conjectures/MullerQ2Atomic/paper
 pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ```
 
-As documented in [`paper/sections/11_data_availability.tex`](paper/sections/11_data_availability.tex) and [`README.md`](README.md), the external 105-digit directed-interval Sturmian certificate generator and exploratory Tier D scripts are not part of this source distribution; every certified rational endpoint entering the proof is explicitly recorded and verified in [`MullerQ2NeonContinuum.lean`](MullerQ2NeonContinuum.lean#L29-L73).
+As documented in [`paper/sections/11_data_availability.tex`](../../../evidence/MullerQ2Atomic/paper_archive/sections/11_data_availability.tex) and [`README.md`](README.md), the external 105-digit directed-interval Sturmian certificate generator and exploratory Tier D scripts are not part of this source distribution; every certified rational endpoint entering the proof is explicitly recorded and verified in [`MullerQ2NeonContinuum.lean`](MullerQ2NeonContinuum.lean#L29-L73).
 
 ---
 
