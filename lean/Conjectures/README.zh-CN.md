@@ -3,32 +3,47 @@
 > 中文译本，对应英文 [`Conjectures/README.md`](README.md)，以英文版为准。
 > 同步标记：与英文页同提交维护。
 
-`Conjectures/` 收录跨化学各分支的猜想路线 Lean 4 陈述与形式化结果；进入 `statement_audited` 前须通过独立语义审查；已证猜想条目的公开语义审查记录待核定。形态参考 `google-deepmind/formal-conjectures`。
+`lean/Conjectures/` 收录跨化学各分支的猜想路线 Lean 4 陈述与形式化结果（经 `lakefile.toml` 的 `srcDir = "lean"` 编译为 `Conjectures.*` 库）；进入 `statement_audited` 前须通过独立语义审查。形态参考 `google-deepmind/formal-conjectures`。
 
-> **当前状态（`Lean 4.36.0` / `Mathlib v4.36.0`）：** **15 个猜想路线条目：14 条带对登记陈述的内核验证证明或反驳（合计 966 条 `standard_only` 零 `sorry` 声明），1 条经审查的开放陈述（`CONJ-SquareLatticeSAW`）。** 其中 **12** 套前沿猜想配有伴随论文（**共 314 页**，分配永久 Zenodo DOI，PDF 见 [`papers-v0.3`](https://github.com/FormalChem/FormalChem/releases/tag/papers-v0.3)），且全部 **13** 套前沿猜想均配有 GitHub 原生 `DERIVATION.md` 推导导读。完整注释总表见 [`docs/zh-CN/PAPERS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/zh-CN/PAPERS.md)（英文 [`PAPERS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/PAPERS.md)）。
+> **当前状态（`Lean 4.36.0` / `Mathlib v4.36.0`）：**
+> - **注册目录（`registry/formalization.yaml`）：** **15 个猜想路线条目**——**14 条 `proved`**（合计 **966** 条 `standard_only` 零 `sorry` 已验证声明）与 **1 条 `statement_audited`** 开放陈述（`CONJ-SquareLatticeSAW`，**4** 条已审声明）。
+> - **磁盘 Lean 源码规模：** `lean/Conjectures/` 下共 **18 个专题目录 + 2 个独立 `.lean` 文件**（合计 **1,788** 个 `.lean` 文件：其中 **1,511** 个由根 `Conjectures` Lake 库直接构建，**277** 个 Stage 1–9 `CoupledCluster/CC*.lean` 模块由 [`evidence/CoupledCluster/scripts/verify_all.sh`](../../evidence/CoupledCluster/scripts/verify_all.sh) 验证），另有 **12,286** 个 `.lean` 文件位于 [`workspaces/`](../../workspaces/) 独立工作区（登记于 [`registry/workspaces.json`](../../registry/workspaces.json)）。
+> - **伴随稿件与导读：** [`manuscripts/`](../../manuscripts/) 收录 **21** 篇 arXiv 投稿级已编译稿件（共 **437 页**，索引见 [`manuscripts/README.md`](../../manuscripts/README.md)），全仓共有 **16** 份 `DERIVATION.md` 推导导读（**13** 份位于 `lean/Conjectures/*/`，**3** 份位于 `evidence/*/docs/`）；历史工作草稿归档于 `evidence/*/paper_archive/`。
 
-## 已登记的猜想路线条目
+## 已登记的猜想路线条目（15 条）
 
-| 套件 / 文件 | 域 | 定理数 | 状态 | 伴随论文 / 推导导读 |
+| 套件 / 文件 | 域 | 定理数 | 状态 | 伴随稿件 / 推导导读 |
 |---|---|---:|---|---|
-| [`UniversalIonization/`](UniversalIonization/) | `QuantumChemistry` | 62 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/UniversalIonization.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106392) · [`main.tex`](UniversalIonization/paper/main.tex) · [`DERIVATION.md`](UniversalIonization/DERIVATION.md) |
-| [`ElectrocatalysisGlobalLimits/`](ElectrocatalysisGlobalLimits/) | `Electrochemistry` | 51 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/ElectrocatalysisGlobalLimits.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106397) · [`main.tex`](ElectrocatalysisGlobalLimits/paper/main.tex) · [`DERIVATION.md`](ElectrocatalysisGlobalLimits/DERIVATION.md) |
-| [`LowerEndotacticPersistence/`](LowerEndotacticPersistence/) | `Kinetics` | 14 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/LowerEndotacticPersistence.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106402) · [`main.tex`](LowerEndotacticPersistence/paper/main.tex) · [`DERIVATION.md`](LowerEndotacticPersistence/DERIVATION.md) |
-| [`PerdewSunFx/`](PerdewSunFx/) | `QuantumChemistry` | 61 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/PerdewSunFx.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106406) · [`main.tex`](PerdewSunFx/paper/main.tex) · [`DERIVATION.md`](PerdewSunFx/DERIVATION.md) |
-| [`LJ8GlobalMin/`](LJ8GlobalMin/) | `Structure` | 78 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/LJ8GlobalMin.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106408) · [`main.tex`](LJ8GlobalMin/paper/main.tex) · [`DERIVATION.md`](LJ8GlobalMin/DERIVATION.md) |
-| [`BeIonization/`](BeIonization/) | `QuantumChemistry` | 23 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/BeIonization.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106414) · [`main.tex`](BeIonization/paper/main.tex) · [`DERIVATION.md`](BeIonization/DERIVATION.md) |
-| [`MullerQ2Atomic/`](MullerQ2Atomic/) | `QuantumChemistry` | 149 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/MullerQ2Atomic.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106416) · [`main.tex`](MullerQ2Atomic/paper/main.tex) · [`DERIVATION.md`](MullerQ2Atomic/DERIVATION.md) |
-| [`MorseAnd2DLJ/`](MorseAnd2DLJ/) | `Structure` | 106 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/MorseAnd2DLJ.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106421) · [`main.tex`](MorseAnd2DLJ/paper/main.tex) · [`DERIVATION.md`](MorseAnd2DLJ/DERIVATION.md) |
-| [`CatalysisHopfERK/`](CatalysisHopfERK/) | `Kinetics` | 102 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/CatalysisHopfERK.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106429) · [`main.tex`](CatalysisHopfERK/paper/main.tex) · [`DERIVATION.md`](CatalysisHopfERK/DERIVATION.md) |
-| [`PhaseEqThermo/`](PhaseEqThermo/) | `Thermodynamics` | 106 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/PhaseEqThermo.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106434) · [`main.tex`](PhaseEqThermo/paper/main.tex) · [`DERIVATION.md`](PhaseEqThermo/DERIVATION.md) |
-| [`FancherHorowitz/`](FancherHorowitz/) | `StatisticalMechanics` | 63 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/FancherHorowitz_TUR.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106436) · [`main.tex`](FancherHorowitz/paper/main.tex) · [`DERIVATION.md`](FancherHorowitz/DERIVATION.md) |
-| [`Mohar/`](Mohar/README.md) | `Structure` | 64 | `proved` | [PDF](https://github.com/FormalChem/FormalChem/releases/download/papers-v0.3/Mohar_MedianEigenvalues.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106438) · [`main.tex`](Mohar/paper/main.tex) · [`DERIVATION.md`](Mohar/DERIVATION.md) |
-| [`ZZUnimodality/`](ZZUnimodality/README.md) | `OrganicAndInorganic` | 86 | `proved` | [`DERIVATION.md`](ZZUnimodality/DERIVATION.md) · [`README.md`](ZZUnimodality/README.md) |
-| [`ComplexBalancedGAC.lean`](ComplexBalancedGAC.lean) | `Kinetics` | 1 | `proved` | 适配器：[`Papers/ComplexBalancedGAC/ComparatorAdapter.lean`](../Papers/ComplexBalancedGAC/ComparatorAdapter.lean) |
+| [`UniversalIonization/`](UniversalIonization/) | `QuantumChemistry` | 62 | `proved` | [arXiv PDF](../../manuscripts/universal-ionization-67-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106392) · [`paper_archive`](../../evidence/UniversalIonization/paper_archive/main.tex) · [`DERIVATION.md`](UniversalIonization/DERIVATION.md) |
+| [`ElectrocatalysisGlobalLimits/`](ElectrocatalysisGlobalLimits/) | `Electrochemistry` | 51 | `proved` | [arXiv PDF](../../manuscripts/electrocatalysis-limits-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106397) · [`paper_archive`](../../evidence/ElectrocatalysisGlobalLimits/paper_archive/main.tex) · [`DERIVATION.md`](ElectrocatalysisGlobalLimits/DERIVATION.md) |
+| [`LowerEndotacticPersistence/`](LowerEndotacticPersistence/) | `Kinetics` | 14 | `proved` | [arXiv PDF](../../manuscripts/lower-endotactic-persistence-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106402) · [`paper_archive`](../../evidence/LowerEndotacticPersistence/paper_archive/main.tex) · [`DERIVATION.md`](LowerEndotacticPersistence/DERIVATION.md) |
+| [`PerdewSunFx/`](PerdewSunFx/) | `QuantumChemistry` | 61 | `proved` | [arXiv PDF](../../manuscripts/perdew-sun-exact-exchange-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106406) · [`workspaces/PerdewSunFx/`](../../workspaces/PerdewSunFx/) · [`DERIVATION.md`](PerdewSunFx/DERIVATION.md) |
+| [`LJ8GlobalMin/`](LJ8GlobalMin/) | `Structure` | 78 | `proved` | [arXiv PDF](../../manuscripts/lj8-global-optimality-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106408) · [`paper_archive`](../../evidence/LJ8GlobalMin/paper_archive/main.tex) · [`DERIVATION.md`](LJ8GlobalMin/DERIVATION.md) |
+| [`BeIonization/`](BeIonization/) | `QuantumChemistry` | 23 | `proved` | [arXiv PDF](../../manuscripts/be-ionization-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106414) · [`paper_archive`](../../evidence/BeIonization/paper_archive/main.tex) · [`DERIVATION.md`](BeIonization/DERIVATION.md) |
+| [`MullerQ2Atomic/`](MullerQ2Atomic/) | `QuantumChemistry` | 149 | `proved` | [arXiv PDF](../../manuscripts/muller-q2-atomic-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106416) · [`paper_archive`](../../evidence/MullerQ2Atomic/paper_archive/main.tex) · [`DERIVATION.md`](MullerQ2Atomic/DERIVATION.md) |
+| [`MorseAnd2DLJ/`](MorseAnd2DLJ/) | `Structure` | 106 | `proved` | [2D LJ PDF](../../manuscripts/lj2d-clusters-and-morse-arxiv/main.pdf) · [Morse8 PDF](../../manuscripts/morse8-global-optimality-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106421) · [`DERIVATION.md`](MorseAnd2DLJ/DERIVATION.md) |
+| [`CatalysisHopfERK/`](CatalysisHopfERK/) | `Kinetics` | 102 | `proved` | [arXiv PDF](../../manuscripts/catalysis-hopf-erk-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106429) · [`paper_archive`](../../evidence/CatalysisHopfERK/paper_archive/main.tex) · [`DERIVATION.md`](CatalysisHopfERK/DERIVATION.md) |
+| [`PhaseEqThermo/`](PhaseEqThermo/) | `Thermodynamics` | 106 | `proved` | [arXiv PDF](../../manuscripts/phase-eq-nrtl-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106434) · [`paper_archive`](../../evidence/PhaseEqThermo/paper_archive/main.tex) · [`DERIVATION.md`](PhaseEqThermo/DERIVATION.md) |
+| [`FancherHorowitz/`](FancherHorowitz/) | `StatisticalMechanics` | 63 | `proved` | [arXiv PDF](../../manuscripts/fancher-horowitz-tur-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106436) · [`paper_archive`](../../evidence/FancherHorowitz/paper_archive/main.tex) · [`DERIVATION.md`](FancherHorowitz/DERIVATION.md) |
+| [`Mohar/`](Mohar/README.md) | `Structure` | 64 | `proved` | [arXiv PDF](../../manuscripts/mohar-median-eigenvalues-arxiv/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.25106438) · [`paper_archive`](../../evidence/Mohar/paper_archive/main.tex) · [`DERIVATION.md`](Mohar/DERIVATION.md) |
+| [`ZZUnimodality/`](ZZUnimodality/README.md) | `OrganicAndInorganic` | 86 | `proved` | [arXiv PDF](../../manuscripts/zz-unimodality-log-concavity-arxiv/main.pdf) · [`DERIVATION.md`](ZZUnimodality/DERIVATION.md) · [`README.md`](ZZUnimodality/README.md) |
+| [`ComplexBalancedGAC.lean`](ComplexBalancedGAC.lean) | `Kinetics` | 1 | `proved` | 适配器：[`lean/Papers/ComplexBalancedGAC/ComparatorAdapter.lean`](../Papers/ComplexBalancedGAC/ComparatorAdapter.lean) |
 | [`SquareLatticeSAW.lean`](SquareLatticeSAW.lean) | `PolymerAndSoftMatter` | 4（已审） | `statement_audited` | 哈希锁定开放目标（`pending_proof`） |
 
+## 扩展前沿与并入旗舰套件（5 套）
+
+除上述 15 条注册目录条目外，`lean/Conjectures/` 还收录以下 5 套前沿与旗舰攻关（其中两套另配有 [`workspaces/`](../../workspaces/) 下的独立工作区）：
+
+| 套件 | `lean/Conjectures/` 内 `.lean` 文件数 | 状态 | 伴随稿件 / 推导导读 / 独立工作区 |
+|---|---:|---|---|
+| [`CoulombHKVRep/`](CoulombHKVRep/README.md) | 10 | `staged` | [arXiv PDF](../../manuscripts/coulomb-hk-vrep-arxiv/main.pdf) · [`DERIVATION.md`](../../evidence/CoulombHKVRep/docs/DERIVATION.md) |
+| [`CoupledCluster/`](CoupledCluster/) | 369 | `proved`（Stages 1–12） | [CCD PDF](../../manuscripts/coupled-cluster-ccd-classification-arxiv/main.pdf) · [CCSD PDF](../../manuscripts/ccsd-complete-intersection-arxiv/main.pdf) · [`stage10_design/`](../../workspaces/CoupledCluster/stage10_design/) |
+| [`EnzymeCRNT/`](EnzymeCRNT/README.md) | 86 | `proved` | [arXiv PDF](../../manuscripts/enzyme-crnt-arxiv/main.pdf) · [`DERIVATION.md`](../../evidence/EnzymeCRNT/docs/DERIVATION.md) |
+| [`LJCrystallization/`](LJCrystallization/README.md) | 40 | `proved` | [结晶 PDF](../../manuscripts/lj2d-crystallization-arxiv/main.pdf) · [表面能 PDF](../../manuscripts/lj2d-surface-energy-arxiv/main.pdf) · [`DERIVATION.md`](../../evidence/LJCrystallization/docs/DERIVATION.md) |
+| [`RefinedBMV/`](RefinedBMV/) | 30 | `in-progress`（$d=3, m=5$ 全 $n$ `proved`） | [arXiv PDF](../../manuscripts/refined-bmv-d3-m5-all-n-arxiv/main.pdf) · [`workspaces/RefinedBMV/`](../../workspaces/RefinedBMV/) |
+
 早期基础条目说明：
-1. [`ComplexBalancedGAC.lean`](ComplexBalancedGAC.lean)（`M1-GAC-Conjecture`，`Kinetics`，经 [`Papers/ComplexBalancedGAC/ComparatorAdapter.lean`](../Papers/ComplexBalancedGAC/ComparatorAdapter.lean) 在 `standard_only` 公理下 `proved`，建立在由 [`openai/math`](https://github.com/openai/math) Family 149 / [`BitMiracle-AI/detailed-balance-gac`](https://github.com/BitMiracle-AI/detailed-balance-gac) 引入并在 FormalChem 中编译的 Apache-2.0 持久性模块之上，并致谢 [`marpaia/crnt-lean`](https://github.com/marpaia/crnt-lean) 报告的独立在先工作 [MIT]）；
+1. [`ComplexBalancedGAC.lean`](ComplexBalancedGAC.lean)（`M1-GAC-Conjecture`，`Kinetics`，经 [`lean/Papers/ComplexBalancedGAC/ComparatorAdapter.lean`](../Papers/ComplexBalancedGAC/ComparatorAdapter.lean) 在 `standard_only` 公理下 `proved`，建立在由 [`openai/math`](https://github.com/openai/math) Family 149 / [`BitMiracle-AI/detailed-balance-gac`](https://github.com/BitMiracle-AI/detailed-balance-gac) 引入并在 FormalChem 中编译的 Apache-2.0 持久性模块之上，并致谢 [`marpaia/crnt-lean`](https://github.com/marpaia/crnt-lean) 报告的独立在先工作 [MIT]）；
 2. [`Mohar/`](Mohar/README.md)（`Conjecture-Mohar-MedianEigenvalues`，`Structure`，`proved`，`standard_only`，共登记 64 条已验证声明，覆盖所有整数 $d \ge 2$ 的 Mohar 中位特征值猜想、Acharya–Jiang–Zhang 猜想 6.4 的连通与非连通反例、非射影平面与 $d = 4$ 的定量谱间隙，以及面向猜想 6.2 的结构界与矩障碍）；
 3. [`SquareLatticeSAW.lean`](SquareLatticeSAW.lean)（`CONJ-SquareLatticeSAW`，`PolymerAndSoftMatter`，`statement_audited`，`pending_proof`，已哈希锁定）：方晶格自回避行走的 Nienhuis 标度猜想，以实指数与强渐近形式陈述，附 $n = 0, 1, 2$ 处行走计数的健全性引理，并经独立审查确认该问题仍属开放。
 
@@ -44,7 +59,7 @@
 
 ### 文件与命名
 
-- 独立陈述通常写在 `Conjectures/<ProblemSlug>.lean`；需要域内辅助定义时写在 `Conjectures/<ProblemSlug>/Statement.lean`。套件可在各自模块中陈述并证明结果，`Conjectures/Mohar/` 即如此。
+- 独立陈述通常写在 `lean/Conjectures/<ProblemSlug>.lean`（Lean 模块名 `Conjectures.<ProblemSlug>`）；需要域内辅助定义时写在 `lean/Conjectures/<ProblemSlug>/Statement.lean`。套件可在各自模块中陈述并证明结果，`lean/Conjectures/Mohar/` 即如此。
 - 可导入 Mathlib 与 `Chemlib` 中的稳定定义，依赖应尽量轻，以便外部读者直接看清断言。
 - 开放猜想**绝不**作为 `axiom` 出现在 `Chemlib/Megatheorems/`。
 
@@ -57,7 +72,7 @@
 1. **显式假设。** 每个物理近似与正则性条件——质量作用动力学、有界性、光滑性、非退化性——都作为类型化假设出现。
 2. **非空泛。** 条件允许时给出合理性检查：某个标准化学系统满足假设，或已知低维特例一致。
 3. **独立语义审查。** 审查者确认 Lean 陈述与文献中的规范问题一致。
-4. **目录登记。** 在 [`formalization.yaml`](../formalization.yaml) 中加入条目，`kind: conjecture`、`status: statement_audited`、`audited_declarations` 与 `semantic_audit_record`，并在 [`STATEMENTS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/STATEMENTS.md) 中索引。
+4. **目录登记。** 在 [`registry/formalization.yaml`](../../registry/formalization.yaml) 中加入条目，`kind: conjecture`、`status: statement_audited`、`audited_declarations` 与 `semantic_audit_record`，并在 [`STATEMENTS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/STATEMENTS.md) 中索引。
 5. **外部主张。** 适用[上游政策](https://github.com/FormalChem/FormalChem/blob/main/docs/zh-CN/ROADMAP.md#上游评估与独立复现政策)，该页是权威表述，说明外部库、证明或预印本在什么条件下可被视为已验证、或可用于把条目提升为 `proved`。
 
 完整的零 `sorry` 证明或反证会把条目提升为 `proved`，并列入 [`PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/PROOFS.md)。

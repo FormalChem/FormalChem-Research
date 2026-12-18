@@ -63,4 +63,4 @@ scripts/verify_axioms.sh --profile standard_only Papers.ElectrocatalysisScalingW
 
 ## 未形式化
 
-动力学过电位、电位依赖的覆盖度、显式溶剂与界面场效应，以及标度关系的微观来源，均不在本套件内。该陈述文件在 `scripts/statement_hashes.json` 中被哈希锁定；改动它需要在同一受审提交内更新锁。
+动力学过电位、电位依赖的覆盖度、显式溶剂与界面场效应，以及标度关系的微观来源，均不在本套件内。该陈述文件在 [`registry/statement_hashes.json`](../../../registry/statement_hashes.json) 中被哈希锁定；改动它需要在同一受审提交内更新锁。

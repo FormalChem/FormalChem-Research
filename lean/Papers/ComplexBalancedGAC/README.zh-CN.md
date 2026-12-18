@@ -58,7 +58,7 @@
 
 ## 外部来源
 
-持久性（persistence）装置建立在 vendored Apache-2.0 模块之上，改编自 `openai/math` 与 `BitMiracle-AI/detailed-balance-gac`，按 commit SHA 固定，作为 `GACPersistence` 编译并被 CI 扫描。内核审计覆盖本条目登记的四个声明，其传递公理集包含它们从该代码树中实际使用的一切；它不审计 vendored 文件中的每一条定理。见 [`vendor/openai-math-persistence/ATTRIBUTION.md`](../../vendor/openai-math-persistence/ATTRIBUTION.md)。
+持久性（persistence）装置建立在 vendored Apache-2.0 模块之上，改编自 `openai/math` 与 `BitMiracle-AI/detailed-balance-gac`，按 commit SHA 固定，作为 `GACPersistence` 编译并被 CI 扫描。内核审计覆盖本条目登记的四个声明，其传递公理集包含它们从该代码树中实际使用的一切；它不审计 vendored 文件中的每一条定理。见 [`vendor/openai-math-persistence/ATTRIBUTION.md`](../../../vendor/openai-math-persistence/ATTRIBUTION.md)。
 
 `marpaia/crnt-lean`（MIT）报告了对同一猜想的独立 Lean 4 形式化，其中既有一般结论的声明，也有列出尚未完成证明路线的文档。FormalChem 将其作为先行工作致谢，**未**在本仓复现或审计，本套件也不依赖它。
 

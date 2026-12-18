@@ -4,7 +4,7 @@
 
 Minimal-import, self-contained Lean 4 statement targets for headline FormalChem results, in the spirit of the comparator challenges in `openai/math`.
 
-> **Current status:** eight challenges. One is proved — [`ComplexBalancedGAC.lean`](ComplexBalancedGAC.lean), registry entry `M1-GAC-Comparator` with declaration `comparator_globalAttractor`, proved through [`Papers/ComplexBalancedGAC/ComparatorAdapter.lean`](../Papers/ComplexBalancedGAC/ComparatorAdapter.lean) under `standard_only` axioms. Seven are `statement_audited`: each pairs an unproved general target with a proved witness, is independently reviewed and is pinned in `scripts/statement_hashes.json`. No proof of the general statement exists in the repository yet.
+> **Current status:** eight challenges. One is proved — [`ComplexBalancedGAC.lean`](ComplexBalancedGAC.lean), registry entry `M1-GAC-Comparator` with declaration `comparator_globalAttractor`, proved through [`lean/Papers/ComplexBalancedGAC/ComparatorAdapter.lean`](../Papers/ComplexBalancedGAC/ComparatorAdapter.lean) under `standard_only` axioms. Seven are `statement_audited`: each pairs an unproved general target with a proved witness, is independently reviewed and is pinned in [`registry/statement_hashes.json`](../../registry/statement_hashes.json). No proof of the general statement exists in the repository yet.
 
 | Challenge | Domain | What the statement asks for | Lean declarations |
 |---|---|---|---|
@@ -24,11 +24,11 @@ A comparator challenge is therefore a single compact file that states the claim 
 
 ## Specification
 
-Each challenge lives in `ComparatorChallenges/<ChallengeSlug>/` or as a standalone `ComparatorChallenges/<ChallengeSlug>.lean`.
+Each challenge lives in `lean/ComparatorChallenges/<ChallengeSlug>/` or as a standalone `lean/ComparatorChallenges/<ChallengeSlug>.lean` (Lean module `ComparatorChallenges.<ChallengeSlug>`).
 
 1. **Minimal imports.** Lean core and Mathlib only, plus—when genuinely essential—audited `Chemlib` definitions with zero axioms. No proof-engineering helpers, no custom tactics, no non-standard axioms.
 2. **Explicit physical assumptions.** Every empirical or regime assumption (mass action, Butler–Volmer kinetics, site conservation, mean-field interaction, ideal-solution chemical potential) appears as a typed parameter or assumption structure in the challenge signature. A solution must satisfy the exact universally quantified statement without strengthening hypotheses or specializing parameters.
-3. **Zero-`sorry` solutions.** Every claimed solution compiles against the challenge statement with zero `sorry`. A challenge file may include a proved witness; a proof of the general target belongs in a separate file. The independent semantic-audit records are archived read-only in [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md).
+3. **Zero-`sorry` solutions.** Every claimed solution compiles against the challenge statement with zero `sorry`. A challenge file may include a proved witness; a proof of the general target belongs in a separate file. The independent semantic-audit records are archived read-only in [`../../docs/AUDIT_ARCHIVE.md`](../../docs/AUDIT_ARCHIVE.md).
 
 `autoImplicit = false` and `relaxedAutoImplicit = false` are set project-wide in `lakefile.toml`, so an unbound identifier in a challenge is an error rather than a silently generalized variable.
 
@@ -44,7 +44,7 @@ This repository ships three self-contained verification entry points; no externa
 
    The Lean kernel checks that every proof inhabits its stated type. The challenge files use minimal imports (Lean core and Mathlib only, plus audited `chemlib` definitions where genuinely essential) and no project-local tactics.
 
-2. **Statement lock.** The exact statement sources reviewed by the semantic audit are hash-locked in [`../scripts/statement_hashes.json`](../scripts/statement_hashes.json). Verify that the checked-in statements are byte-identical to the audited versions:
+2. **Statement lock.** The exact statement sources reviewed by the semantic audit are hash-locked in [`../../registry/statement_hashes.json`](../../registry/statement_hashes.json). Verify that the checked-in statements are byte-identical to the audited versions:
 
    ```bash
    python3 -B scripts/check_statement_hashes.py
@@ -52,7 +52,7 @@ This repository ships three self-contained verification entry points; no externa
 
    The checker prints one line per locked file and exits `0` only when every digest matches.
 
-3. **Audit history.** The independent dual-blind semantic-audit records are archived read-only in [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md), including both reviewers' verdicts and the conservative joint verdict.
+3. **Audit history.** The independent dual-blind semantic-audit records are archived read-only in [`../../docs/AUDIT_ARCHIVE.md`](../../docs/AUDIT_ARCHIVE.md), including both reviewers' verdicts and the conservative joint verdict.
 
 The seven `statement_audited` challenges pair an unproved general target with a proved witness; neither the statement lock nor the audit archive certifies a proof of the general statement, because none exists in this repository.
 
