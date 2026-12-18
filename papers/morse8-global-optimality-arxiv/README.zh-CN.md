@@ -56,7 +56,7 @@ $$\texttt{GlobalMinimizer}\; E_8\; Y^\star \;\wedge\; \forall X \in (\mathbb{R}^
 
 ---
 
-## 三、证明的灵魂：四大核心几何与代数思想
+## 三、证明架构：四大核心几何与代数思想
 
 这篇 25 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
 
@@ -101,7 +101,7 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 ## 四、Lean 4.36.0 形式化规模与诚实的信任边界
 
-这项工作最显著的工程与方法论特征是**“全链路零外部重放”**：Python 脚本与锥优化求解器（Clarabel / CVXOPT）只负责在前置探索阶段寻找证书数据；一旦进入验证环节，**全部 9,280 个 Lean 模块**（86 个手写核心模块 + 9,194 个生成的证书与图普查模块）均在 Lean 4.36.0 严格模式（`-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`）下纳入同一环境编译与审计（2,203 个全新编译 + 7,077 个经 SHA-256 一致性校验复用）：
+这项工作核心的工程与方法论特征是**“全链路零外部重放”**：Python 脚本与锥优化求解器（Clarabel / CVXOPT）只负责在前置探索阶段寻找证书数据；一旦进入验证环节，**全部 9,280 个 Lean 模块**（86 个手写核心模块 + 9,194 个生成的证书与图普查模块）均在 Lean 4.36.0 严格模式（`-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`）下纳入同一环境编译与审计（2,203 个全新编译 + 7,077 个经 SHA-256 一致性校验复用）：
 
 - **规模与公理基**：共审核 **2,253,101 条**内核声明（含 1,125,111 条定理声明、336,127 条导出命名定理），主定理 `Morse8.unique_unconditional` 的传递依赖共 2,300,620 个常量；全局 `Lean.collectAxioms` 确认公理足迹严格为标准三公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`、零 `native_decide`、零 `ofReduceBool`、零 `unsafe`、零 `partial`、零编译警告；两次独立审计进程输出完全一致的 SHA-256 摘要（`14a42860...e6b25f`），仓库全部 19/19 声明锁哈希校验通过。
 - **关于 `Projected.support` 的透明说明**：在依赖图中，直接证明根集合（`eightCells_excluded`、`graph_390`、`seven_floor`）对 `Projected.support` 的引用数严格为 `0`；主定理 `unique_unconditional` 的传递依赖中出现 `1` 次 `Projected.support`，纯粹是因为它经由通用析取接口 `Remaining` / `Excluded` 装配，该分支在全部 435 张图已被直接排除后属于数学上不可达的死分支，且 `Projected.support` 本身是零公理的普通归纳谓词（详见论文 Section 7.1）。
@@ -111,7 +111,7 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 ## 五、学术意义与尚未解决的开放问题
 
-在科学意义上，本文不仅首次以无条件机器定理的形式确认了 $M_8(3.0)$ 的 $D_{2d}$ 基态结构与唯一性，也把此前仅停留在“半条件化”的 $N = 8$ Morse 结构相变定理（`morse8_structural_phase_transition`）的 $\rho = 3$ 这一半彻底升级为无条件定理；在方法论上，56 位打包 Gram 检查、共享二进样本与自同构轨道复用为高维非凸几何优化的“全内核认证”提供了一套可迁移的工程范式。
+在科学意义上，本文以无条件机器定理的形式确认了 $M_8(3.0)$ 的 $D_{2d}$ 基态结构与唯一性，也把此前仅停留在“半条件化”的 $N = 8$ Morse 结构相变定理（`morse8_structural_phase_transition`）的 $\rho = 3$ 这一半推进为无条件定理；在方法论上，56 位打包 Gram 检查、共享二进样本与自同构轨道复用为高维非凸几何优化的“全内核认证”提供了一套可迁移的工程范式。
 
 与此同时，论文 Section 7.2 明确划定了三个仍待攻克的开放问题（Problems 7.1–7.3）：
 1. **短程端 $M_8(6.0)$ 与相变临界点 $\rho_c$**：在 Lean 中无条件证明 $\rho = 6$ 处 $C_s$ 戴帽五角双锥的全局最优性与唯一性，从而补全 $\rho = 3 \to \rho = 6$ 结构相变的另一半，并严格夹逼精确相变点 $\rho_c \in (3, 6)$。
@@ -124,8 +124,8 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 | 你的关注点 | 推荐阅读论文章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–5）、Sec. 7.2（pp. 21–22） | `Morse8Lean/Assembly.lean`、`Symmetry.lean` |
+| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–5）、Sec. 7.2（p. 21） | `Morse8Lean/Assembly.lean`、`Symmetry.lean` |
 | **关注分析技巧（可达性、七粒子下界与虚拟粒子分离）** | Sec. 2.1（pp. 5–6）、Sec. 3（pp. 8–11） | `Attainment.lean`、`RankFive.lean`、`Seven.lean`、`SevenNewton.lean`、`Virtual.lean`、`Strong.lean` |
 | **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 11–16，含 Table 3、Table 4） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
-| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–8）、Sec. 6（pp. 16–19） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
+| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 16–19） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
 | **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 19–21，Table 5 在 p. 20）、Appendix A（p. 23，Table 6） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |
