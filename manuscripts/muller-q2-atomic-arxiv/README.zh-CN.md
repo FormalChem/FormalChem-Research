@@ -6,7 +6,7 @@
 
 **论文与代码**：
 - 完整论文：[main.pdf](./main.pdf)（22 页，含全部定理、常数与信任边界说明）
-- Lean 4 形式化目录：[`Conjectures/MullerQ2Atomic/`](../../Conjectures/MullerQ2Atomic/)
+- Lean 4 形式化目录：[`lean/Conjectures/MullerQ2Atomic/`](../../lean/Conjectures/MullerQ2Atomic/)
 
 ---
 
@@ -161,4 +161,4 @@ flowchart TD
 - **第 7 节（Verification）**：Table 4 与 Table 5 是信任边界总览，务必读 7.5 节的三条边界说明。
 - **第 8 节（Exploratory）**：只作为机制与阈值大小由来的说明；所有数字均为 Tier D。
 - **第 9–10 节**：范围、开放问题、AI 使用披露与数据/代码可用性。
-- **关键文件**：Lean 源码位于 [`Conjectures/MullerQ2Atomic/`](../../Conjectures/MullerQ2Atomic/)；仓库级校验可运行 `lake build Conjectures.MullerQ2Atomic.Main`、`bash scripts/verify_axioms.sh` 与 `python3 -B scripts/check_repo.py`。
+- **关键文件**：Lean 源码位于 [`lean/Conjectures/MullerQ2Atomic/`](../../lean/Conjectures/MullerQ2Atomic/)；仓库级校验可运行 `lake build Conjectures.MullerQ2Atomic.Main`、`bash scripts/verify_axioms.sh` 与 `python3 -B scripts/check_repo.py`。

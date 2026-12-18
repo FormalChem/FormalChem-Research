@@ -6,7 +6,7 @@
 
 **论文与形式化代码**：
 - 完整论文：[main.pdf](./main.pdf)（15 页，含全部定理陈述、精确常数、信任边界与声明索引）
-- Lean 4 形式化目录：[`Conjectures/ZZUnimodality/`](../../Conjectures/ZZUnimodality/)（主入口 `Conjectures/ZZUnimodality/Main.lean`，无条件证明子库 `Conjectures/ZZUnimodality/UnconditionalCatacondensed/`）
+- Lean 4 形式化目录：[`lean/Conjectures/ZZUnimodality/`](../../lean/Conjectures/ZZUnimodality/)（主入口 `lean/Conjectures/ZZUnimodality/Main.lean`，无条件证明子库 `lean/Conjectures/ZZUnimodality/UnconditionalCatacondensed/`）
 
 ---
 
@@ -90,9 +90,9 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-整个形式化库位于 `Conjectures/ZZUnimodality/`，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0**，共 **179 个根可构建模块**（24,720 行代码）：
+整个形式化库位于 `lean/Conjectures/ZZUnimodality/`，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0**，共 **179 个根可构建模块**（24,720 行代码）：
 
-- **基础套件（84 个模块，21,347 行）**：含 424 条非私有定理（含私有共 739 条）、240 条公开定义/结构/归纳/缩写及 11 个公开实例；其中 10 个入口模块导出 `formalization.yaml` 锁定的 86 项注册目录声明。
+- **基础套件（84 个模块，21,347 行）**：含 424 条非私有定理（含私有共 739 条）、240 条公开定义/结构/归纳/缩写及 11 个公开实例；其中 10 个入口模块导出 `registry/formalization.yaml` 锁定的 86 项注册目录声明。
 - **无条件链状收束子库 `UnconditionalCatacondensed/`（95 个模块，3,373 行）**：源码层含 157 条定理（109 公开、48 私有）与 114 条定义/类型；此外通过 91 次 `run_cmd` 调用 `addDecl`（`Data.lean` 与 50 个 `Verify*.lean` 模块）程序化生成 978 条内核验证的证书定理（18 面板 × 5 长度桶共 90 条顶层桶定理，加 888 条中间剖分定理）与 40 条解码数据定义。
 - **零外部预言机的公理审计**：在统一根入口 `Conjectures.ZZUnimodality.Main` 下，`Lean.collectAxioms` 对归属 `UnconditionalCatacondensed/` 的全部 1,713 个非 `unsafe` 定理与定义环境常量（1,364 条定理、345 条 `safe` 定义、4 条编译器生成的 `partial` `._unsafe_rec` 辅助项；总计 1,745 个环境常量中其余为 10 个归纳类型、11 个构造子、10 个递归子与 1 个 `unsafe` 编译器实现辅助项 `Tree.ctorIdx._impl`）以及基础套件进行了全量审查。传递公理并集严格为 `{propext, Classical.choice, Quot.sound}`，**零 `sorry`、零自定义 `axiom`、零 `native_decide`**。所有有限检查均由内核归约（`decide +kernel` 或 `Eq.refl`）直接完成。
 

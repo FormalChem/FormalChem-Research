@@ -2,8 +2,8 @@
 
 > **一句话核心结论**：在无截断、无平滑化假设的三维连续空间 $(\mathbb{R}^3)^8$ 中，八粒子 Morse 势能（作用程参数 $\rho = 3$）在精确的 $D_{2d}$ 对称扭棱锲形体（十二面体）构型处取得严格全局极小，且在三维欧氏群 $\mathrm{E}(3) = \mathrm{O}(3) \ltimes \mathbb{R}^3$ 与粒子置换群 $S_8$ 意义下**全局唯一**；从可达性、分离界、全部 436 张弱对图的穷举与排除，到候选构型局部化与 32 切片 Hessian 刚性，全流程均在 **Lean 4.36.0 内核中零假设证毕**，不再保留任何外部数值重放环节。
 >
-> - **英文原题**：*Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at $\rho = 3$*（25 页，[阅读全文 `main.pdf`](main.pdf) | [LaTeX 源码 `main.tex`](main.tex)）
-> - **核心 Lean 4 定理**：`Morse8.unique_unconditional`（依赖公理严格限于 `[propext, Classical.choice, Quot.sound]`，源码与审计日志位于 [`Conjectures/MorseAnd2DLJ/Morse8Lean/`](../../Conjectures/MorseAnd2DLJ/Morse8Lean/)）
+> - **英文原题**：*Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at $\rho = 3$*（24 页，[阅读全文 `main.pdf`](main.pdf) | [LaTeX 源码 `main.tex`](main.tex)）
+> - **核心 Lean 4 定理**：`Morse8.unique_unconditional`（依赖公理严格限于 `[propext, Classical.choice, Quot.sound]`，源码与审计日志位于 [`lean/Conjectures/MorseAnd2DLJ/Morse8Lean/`](../../lean/Conjectures/MorseAnd2DLJ/Morse8Lean/)）
 
 ---
 
@@ -58,7 +58,7 @@ $$\texttt{GlobalMinimizer}\; E_8\; Y^\star \;\wedge\; \forall X \in (\mathbb{R}^
 
 ## 三、证明架构：四大核心几何与代数思想
 
-这篇 25 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
+这篇 24 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
 
 ```mermaid
 flowchart TD
@@ -105,7 +105,7 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 - **规模与公理基**：共审核 **2,253,101 条**内核声明（含 1,125,111 条定理声明、336,127 条导出命名定理），主定理 `Morse8.unique_unconditional` 的传递依赖共 2,300,620 个常量；全局 `Lean.collectAxioms` 确认公理足迹严格为标准三公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`、零 `native_decide`、零 `ofReduceBool`、零 `unsafe`、零 `partial`、零编译警告；两次独立审计进程输出完全一致的 SHA-256 摘要（`14a42860...e6b25f`），仓库全部 19/19 声明锁哈希校验通过。
 - **关于 `Projected.support` 的透明说明**：在依赖图中，直接证明根集合（`eightCells_excluded`、`graph_390`、`seven_floor`）对 `Projected.support` 的引用数严格为 `0`；主定理 `unique_unconditional` 的传递依赖中出现 `1` 次 `Projected.support`，纯粹是因为它经由通用析取接口 `Remaining` / `Excluded` 装配，该分支在全部 435 张图已被直接排除后属于数学上不可达的死分支，且 `Projected.support` 本身是零公理的普通归纳谓词（详见论文 Section 7.1）。
-- **仓库归档范围与信任边界**：本 git 仓库完整归档了 86 个手写核心 `.lean` 文件、分片生成脚本（`verify.py` 等）、388 份单图 JSON 汇总与完整内核审计日志（`phase15_kernel.log`、`phase15_octamer_counts.tsv`）；由于体量限制，9,194 个生成的分片模块及外部 `morse3d` 证书归档（`*.json.gz`）未纳入 git 仓库，因此端到端重跑完整 9,280 模块生成（`verify.py --archives ... --clusters ...`）需另行提供外部 `morse3d` 归档。在数学层面，机器内核保证从 `morsePair 3`、`Morse8.E`、`GlobalMinimizer`、`congruent` 的形式化定义到 Theorem 1.1 的每一步推理与数值不等式无误；“这些形式化定义是否忠实对应物理化学中的三维 Morse 团簇问题”以及文献综述判断，则属于经跨模型审查的人类学术判断。
+- **仓库归档范围与信任边界**：本 git 仓库完整归档了 `lean/Conjectures/MorseAnd2DLJ/Morse8Lean/` 下的 86 个手写核心 `.lean` 文件与分片生成脚本（`verify.py` 等），以及 `evidence/MorseAnd2DLJ/` 下的 388 份单图 JSON 汇总（`morse8_data/`）、`m8_engine/` 源码与完整内核审计日志（`logs/phase15_kernel.log`、`logs/phase15_octamer_counts.tsv`）；由于体量限制，9,194 个生成的分片模块及外部 `morse3d` 证书归档（`*.json.gz`）未纳入 git 仓库，因此端到端重跑完整 9,280 模块生成（`verify.py --archives ... --clusters ...`）需另行提供外部 `morse3d` 归档。在数学层面，机器内核保证从 `morsePair 3`、`Morse8.E`、`GlobalMinimizer`、`congruent` 的形式化定义到 Theorem 1.1 的每一步推理与数值不等式无误；“这些形式化定义是否忠实对应物理化学中的三维 Morse 团簇问题”以及文献综述判断，则属于经跨模型审查的人类学术判断。
 
 ---
 
@@ -124,8 +124,8 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 | 你的关注点 | 推荐阅读论文章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–5）、Sec. 7.2（p. 21） | `Morse8Lean/Assembly.lean`、`Symmetry.lean` |
+| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–5）、Sec. 7.2（p. 20） | `Morse8Lean/Assembly.lean`、`Symmetry.lean` |
 | **关注分析技巧（可达性、七粒子下界与虚拟粒子分离）** | Sec. 2.1（pp. 5–6）、Sec. 3（pp. 8–11） | `Attainment.lean`、`RankFive.lean`、`Seven.lean`、`SevenNewton.lean`、`Virtual.lean`、`Strong.lean` |
-| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 11–16，含 Table 3、Table 4） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
-| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 16–19） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
-| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 19–21，Table 5 在 p. 20）、Appendix A（p. 23，Table 6） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |
+| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 11–15；Table 3 在 p. 12、Table 4 在 p. 16） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
+| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 15–18） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
+| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 18–20，Table 5 在 p. 19）、Appendix A（p. 22，Table 6） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |

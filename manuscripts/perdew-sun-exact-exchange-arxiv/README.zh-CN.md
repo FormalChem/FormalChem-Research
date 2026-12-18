@@ -3,7 +3,7 @@
 > **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖全部有限秩、可数秩、迹类以及一般紧正自伴算子——我们在 **Lean 4.36.0 内核中无条件证毕**单自旋精确交换常数满足 $C < 1.09235112$，从而同时严格跨越两条全球密度泛函理论基准线：$C/2^{1/3} < 0.86699966 < 0.867$ 且 $F_x = C/C_{\mathrm{Dirac}} < 1.17390748 < 1.174$，将 Lewin–Lieb–Seiringer（2022）到 Lane–Emden 猜想常数 $C_1$ 之间的历史缝隙缩减了 **$99.660\%$**。
 >
 > - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact One-Body Density Matrices*（19 页，[阅读全文 `main.pdf`](main.pdf) | [LaTeX 源码 `main.tex`](main.tex)）
-> - **Lean 4 形式化目录**：[`Conjectures/PerdewSunFx/Stage7CClosure/`](../../Conjectures/PerdewSunFx/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，严格仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`）
+> - **Lean 4 形式化目录**：[`workspaces/PerdewSunFx/Stage7CClosure/`](../../workspaces/PerdewSunFx/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，严格仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`）
 
 ---
 
@@ -41,11 +41,11 @@ $$C < 1.09235112, \qquad \frac{C}{2^{1/3}} < 0.86699966 < 0.867, \qquad F_x = \f
 | Lewin–Lieb–Seiringer (2022) | $1.2490$ | $0.99133$ | $1.3423$ | 已发表解析证明 |
 | Ye Li (2026) | $1.2097$ | $0.96014$ | $1.3000$ | 已发表解析 + 证书 |
 | 加性包络势垒 $C_{\mathrm{barrier}}$ | $1.2089940$ | $0.9595792$ | $1.2992590$ | 均匀电子气加性极限 |
-| 早期 `M1MellinCertified` (`SchurPSD/`) | $1.1410331$ | $0.9056386$ | $1.2262241$ | Lean 4 内核（有限/迹类） |
-| 伴随工作 `Sub120/`（5 通道） | $1.1158556$ | $0.8856552$ | $1.1991668$ | Lean 4 内核（有限秩） |
+| 早期 `M1MellinCertified` (`workspaces/PerdewSunFx/SchurPSD/lean/`) | $1.1410331$ | $0.9056386$ | $1.2262241$ | Lean 4 内核（有限/迹类） |
+| 伴随工作 `lean/Conjectures/PerdewSunFx/Sub120/`（5 通道） | $1.1158556$ | $0.8856552$ | $1.1991668$ | Lean 4 内核（有限秩） |
 | 全局 SCAN 基准 $F_x = 1.174$ | $1.0924372$ | $0.8670680$ | $1.1740000$ | 对比目标线 |
 | 非极化十进制基准 $0.867$ | $1.0923516$ | $0.8670000$ | $1.1739079$ | 对比目标线 |
-| **本文（`Stage7CClosure/`）** | **$< 1.09235112$** | **$< 0.86699966$** | **$< 1.17390748$** | **Lean 4.36.0 内核（全秩与紧算子）** |
+| **本文（`workspaces/PerdewSunFx/Stage7CClosure/`）** | **$< 1.09235112$** | **$< 0.86699966$** | **$< 1.17390748$** | **Lean 4.36.0 内核（全秩与紧算子）** |
 | 独立 C++17/`Arb` 记录（`6a_break_0867`） | $\le 1.0922911$ | $\le 0.8669520$ | $\le 1.1738430$ | 非 Lean SSE2 + `Arb` |
 | 猜想最优值 $C_1$（Lane–Emden $n=3$） | $1.0918172$ | $0.8665759$ | $1.1733337$ | 单轨道极值（尚未证毕） |
 
@@ -103,7 +103,7 @@ flowchart TD
 
 ## 四、Lean 4.36.0 形式化规模与诚实的信任边界
 
-整个形式化工程归档于 `Conjectures/PerdewSunFx/Stage7CClosure/`（连同 `SchurPSD/lean/` 与 `Stage7BridgeRepair/` 中的 25 个解析前置模块），在 **Lean 4.36.0 + Mathlib v4.36.0** 下以严格编译标志（`-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`）构建，并由 `verify.py` 执行静态源码扫描、隔离临时目录冷编译与全环境 `Lean.collectAxioms` 审计：
+整个形式化工程归档于 `workspaces/PerdewSunFx/Stage7CClosure/`（连同同目录下的 `SchurPSD/lean/` 与 `Stage7BridgeRepair/` 中的 25 个解析前置模块），在 **Lean 4.36.0 + Mathlib v4.36.0** 下以严格编译标志（`-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`）构建，并由 `verify.py` 执行静态源码扫描、隔离临时目录冷编译与全环境 `Lean.collectAxioms` 审计：
 
 - **规模与公理基**：共 **5,237 个 Lean 模块**（**227,270 行**代码）与 **122,460 条**经内核审计的声明（其中有限秩主链冷编译涵盖 5,235 模块 / 122,317 声明，算子延拓层 `TraceClass.lean` 与 `UnconditionalTraceClass.lean` 新增 143 声明）；全局零 `sorry`、零 `admit`、零自定义公理、零 `native_decide`、零 `ofReduceBool`、零 `trustCompiler`，全部声明的公理并集严格限于标准三公理 **`{propext, Classical.choice, Quot.sound}`**。
 - **独立复现与算力开销**：在预编译 Mathlib v4.36.0 环境下，纯 CPU（零 GPU）执行 `python3 -B verify.py ../../../.lake/packages -j 32`，32 核从零冷编译并审计全链耗时约 **2.7 小时**（$9{,}802\;\mathrm{s}$），单进程峰值常驻内存 **10.81 GiB**；增量编译算子延拓层并重跑全量公理审计仅需单核约 **42 秒**。

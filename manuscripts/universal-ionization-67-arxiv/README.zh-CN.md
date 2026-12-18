@@ -4,7 +4,7 @@
 
 - **英文原题：** *Unconditional Asymptotic Neutrality with an Explicit Excess: $N_c(Z)\le Z+160\,Z^{6/7}$ for Every Nuclear Charge, Machine-Checked in Lean 4*
 - **论文 PDF：** [main.pdf](./main.pdf)（14 页；源文件 [main.tex](./main.tex)）
-- **Lean 4 形式化目录：** [`Conjectures/UniversalIonization/Stage9Unconditional67/`](../../Conjectures/UniversalIonization/Stage9Unconditional67/)
+- **Lean 4 形式化目录：** [`lean/Conjectures/UniversalIonization/Stage9Unconditional67/`](../../lean/Conjectures/UniversalIonization/Stage9Unconditional67/)
 
 ---
 
@@ -84,14 +84,14 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-整个开发在 Lean 4.36.0 与 Mathlib 上以严格选项（`-DwarningAsError=true`、`-DautoImplicit=false`、`-DrelaxedAutoImplicit=false`）构建，位于 [`Conjectures/UniversalIonization/Stage9Unconditional67/`](../../Conjectures/UniversalIonization/Stage9Unconditional67/)，共 15 个模块、1,655 行、182 个声明。其中前 6 个模块（`Scales`、`Near`、`Far`、`Box`、`Critical`、`Main`，共 86 个声明）承载主定理的无条件证明；后 9 个模块保留了一条独立的条件型自适应壳层 Thomas–Fermi 路线作为指数 $6/7$ 的交叉检验。
+整个开发在 Lean 4.36.0 与 Mathlib 上以严格选项（`-DwarningAsError=true`、`-DautoImplicit=false`、`-DrelaxedAutoImplicit=false`）构建，位于 [`lean/Conjectures/UniversalIonization/Stage9Unconditional67/`](../../lean/Conjectures/UniversalIonization/Stage9Unconditional67/)，共 15 个模块、1,655 行、182 个声明。其中前 6 个模块（`Scales`、`Near`、`Far`、`Box`、`Critical`、`Main`，共 86 个声明）承载主定理的无条件证明；后 9 个模块保留了一条独立的条件型自适应壳层 Thomas–Fermi 路线作为指数 $6/7$ 的交叉检验。
 
 主定理的无条件签名不含任何解析假设或自定义结构参数：
 
 - `W4Ionization.Unconditional.universal_ionization_67_refined`：仅以 `(Z : ℕ)` 与 `(hz : 1 ≤ Z)` 为前提，证得 `(criticalNumber E Z : ℝ) ≤ Z + 160 * (Z : ℝ)^((6:ℝ)/7)`；
 - `W4Ionization.Unconditional.real_asymptotic_neutrality_67_from_stage7`：逆否形式，给定 `Z + 160 * Z^(6/7) < N` 推出 `E Z N = E Z (N - 1) ∧ ¬ HasEigenLeThreshold Z N`。
 
-**公理审计与信任边界：** 仓库验证脚本 `verify.py` 在 6 核并行下用时 144.3 s 完整重放 15 个模块（0 警告），并对涵盖 224 个前置谱库模块与 5 个接口模块在内的全部 244 个模块、9,872 个声明执行 `Lean.collectAxioms`，结果显示公理并集恰好为标准三公理：
+**公理审计与信任边界：** 仓库验证脚本 `lean/Conjectures/UniversalIonization/Stage9Unconditional67/verify.py` 在 6 核并行下用时 144.3 s 完整重放 15 个模块（0 警告），并对涵盖 224 个前置谱库模块与 5 个接口模块在内的全部 244 个模块、9,872 个声明执行 `Lean.collectAxioms`，结果显示公理并集恰好为标准三公理：
 
 $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 
