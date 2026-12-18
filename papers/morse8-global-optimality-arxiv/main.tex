@@ -82,9 +82,12 @@ verification review: Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
 Prepared with AI-assisted proof exploration, \textsf{Lean}~4 formalization,
 manuscript drafting, and independent cross-model technical auditing by
 \textbf{Claude, Gemini, and GPT}; Keqin~Hu assumes full scientific and academic
-responsibility for all claims and proofs.  The self-contained formal development
-is publicly archived at \RepoURL{} under
-\texttt{Conjectures/MorseAnd2DLJ/Morse8Lean/}.}\\[2pt]
+responsibility for all claims and proofs.  The $83$ hand-written core
+\textsf{Lean}~4 modules, shard generators (\texttt{verify.py}), $388$ per-graph
+JSON summaries, and kernel audit logs are archived at \RepoURL{} under
+\texttt{Conjectures/MorseAnd2DLJ/Morse8Lean/}; regenerating all $9{,}280$
+modules requires supplying the external \texttt{morse3d} certificate archive
+(\texttt{verify.py -{}-archives ... -{}-clusters ...}).}\\[2pt]
 \small \ManuscriptAffiliation\\[2pt]
 \small \ManuscriptEmail}
 
@@ -144,8 +147,6 @@ proof $\cdot$ Lean~4
 \medskip
 \noindent\textbf{MSC 2020:} 90C26, 90C22, 52C25, 68V20, 81V55.
 \end{abstract}
-
-\tableofcontents
 
 % ===========================================================================
 \section{Introduction}
@@ -1013,7 +1014,8 @@ vector
 (dimension $57$ for $N = 8$, $43$ for $N = 7$).  A \code{QuadProof N}
 certificate consists of:
 \begin{itemize}
-\item an integer symmetric matrix $A$ on the $57$ axes whose off-diagonal
+\item an integer symmetric matrix $A$ on the $1 + 2\binom{N}{2}$ axes ($57$ for
+  $N = 8$, $43$ for $N = 7$) whose off-diagonal
   entries encode a projected-force identity \eqref{eq:projected-force} and
   whose diagonal $2 \times 2$ blocks define per-edge quadratic forms
   $m_e(q_e, \gamma_e) = 2 c_{q,e} q_e + c_{qq,e} q_e^2 + 2 c_{g,e} \gamma_e +
@@ -1044,12 +1046,15 @@ where $b = \Ueight$ for $N = 8$ and $b = L_7$ for $N = 7$.
 
 \subsection{Packed 56-bit Gram factorizations and shared dyadic samples}
 
-Checking $56{,}426$ distinct $57 \times 57$ semidefinite certificates inside a
-type-theoretic kernel requires aggressive representation engineering without
-compromising soundness.  Two kernel-verified mechanisms make this feasible:
+Checking $56{,}426$ distinct projected-force quadratic certificates ($55{,}908$
+of size $57 \times 57$ for $N = 8$ and $518$ of size $43 \times 43$ for $N = 7$)
+inside a type-theoretic kernel requires aggressive representation engineering
+without compromising soundness.  Two kernel-verified mechanisms make this
+feasible:
 
 \paragraph{Packed $56$-bit factor Gram checks (\code{PackedGram.lean}).}
-For an approximate Cholesky-like factor $W \in \Z^{57 \times k}$ of
+For an approximate Cholesky-like factor $W \in \Z^{(1+2\binom{N}{2}) \times k}$
+($57$ rows for $N = 8$, $43$ rows for $N = 7$) of
 $10^{12}(A - M_{\mathrm{tens}})$, each row $w_i$ is packed into a single
 arbitrary-precision natural number whose $56$-bit chunks store biased signed
 integers $\code{gramDigit}(w_i, t) \in [-2^{55}, 2^{55}-1]$.  The kernel
@@ -1371,8 +1376,14 @@ generation from the frozen certificate data (\code{verify.py},
 \code{cluster\_charts.py}) emits $9{,}194$ generated modules alongside the
 $86$ hand-written core Lean files ($3$ shared foundation modules in
 \code{Conjectures/MorseAnd2DLJ/} plus $83$ files in \code{Morse8Lean/}),
-totaling exactly $9{,}280$ Lean modules.  Table~\ref{tab:audit} summarizes the
-verified kernel audit from \code{phase15\_kernel.log}.
+totaling exactly $9{,}280$ Lean modules.  The git repository archives all $86$
+hand-written core Lean files, generator scripts, $388$ per-graph JSON summaries,
+and complete kernel audit logs; the $9{,}194$ generated shard modules and
+external \code{morse3d} certificate archives (\code{*.json.gz}) are omitted from
+git for size, so independent end-to-end regeneration via
+\code{verify.py -{}-archives ... -{}-clusters ...} requires the external
+\code{morse3d} archive.  Table~\ref{tab:audit} summarizes the verified kernel
+audit from \code{phase15\_kernel.log}.
 
 \begin{table}[!htbp]
 \centering
