@@ -22,6 +22,7 @@ except ImportError:  # Python 3.10
 ROOT = Path(__file__).resolve().parents[1]
 LINK_FILES = ("README*.md", "manuscripts/README.md", "manuscripts/*/README.zh-CN.md",
               "docs/*.md", "lean/Conjectures/README*.md")
+FROZEN_DOCS = {"docs/AUDIT_ARCHIVE.md"}
 TEX_SUFFIXES = (".aux", ".bbl", ".blg", ".log", ".fls", ".fdb_latexmk", ".out", ".toc",
                 ".synctex.gz", ".lof", ".lot", ".bcf", ".run.xml", ".nav", ".snm", ".vrb")
 
@@ -70,6 +71,8 @@ def link_targets(text):
 def broken_links():
     for pattern in LINK_FILES:
         for doc in sorted(ROOT.glob(pattern)):
+            if str(doc.relative_to(ROOT)) in FROZEN_DOCS:
+                continue
             for target in link_targets(doc.read_text(encoding="utf-8")):
                 url = urlsplit(target)
                 if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
