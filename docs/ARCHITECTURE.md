@@ -8,6 +8,15 @@ Toolchain and pinned upstream dependencies (recorded in [`lean-toolchain`](../le
 - **Mathlib**: `v4.36.0` (`fc4f59e5`)
 - **chemlib**: `v0.5.0` (`bfd1d9fc`, [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib))
 
+This archive is a historical research snapshot: [`lakefile.toml`](../lakefile.toml) remains locked
+to `FormalChem/chemlib@v0.5.0` and Lean `v4.36.0` so the archived conjectures and papers reproduce
+unchanged. The active core dual-repository stack ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)
+and [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)) has since advanced to
+`chemlib@v0.9.0` and provides a collaboration protocol for human and AI collaborators:
+[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md),
+[`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker), and
+[`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims).
+
 ---
 
 ## Eight-Layer Directory Layout
@@ -82,6 +91,25 @@ The repository draws a strict boundary between modules built via the root Lake c
   - Every path and command referenced in `registry/workspaces.json` is validated for existence by `scripts/check_repo.py`.
 - **Frozen audit archive ([`docs/AUDIT_ARCHIVE.md`](AUDIT_ARCHIVE.md)):**
   - Read-only historical log of dual-blind semantic-audit verdicts. Because it is frozen verbatim, `scripts/check_repo.py` excludes it from live relative-link validation (`FROZEN_DOCS`).
+
+---
+
+## Continuous Integration and Public Portal
+
+- **CI ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)):** runs on every push to `main`
+  and every pull request targeting `main` (Python 3.12 with `pyyaml`). It executes
+  `python3 -B scripts/check_statement_hashes.py` and
+  `python3 -B scripts/check_repo.py --skip-axioms`, verifying the 19 statement-lock digests, the
+  registry-referenced paths for all 31 catalog entries and the standalone workspaces, the 21
+  manuscript PDFs with zero TeX intermediates, case collisions, relative links, and the Lake
+  `srcDir` entries. The live axiom audit (`scripts/verify_axioms.sh --all-registered`) remains a
+  separate local step.
+- **Public portal ([`formalchem.github.io`](https://formalchem.github.io/)):** all 31 research
+  entries in this archive — 8 companion papers, 15 frontier conjectures, and 8 classical comparator
+  challenges (23 `proved`, 8 `statement_audited`, carrying 1,118 registered kernel-verified
+  declarations) — and the open-conjecture list in
+  [`lean/Conjectures/README.md`](../lean/Conjectures/README.md) are published as a separate
+  companion research archive.
 
 ---
 

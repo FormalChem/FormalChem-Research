@@ -41,6 +41,24 @@
 这一分工对应 Lean 生态中 `mathlib ↔ 下游项目` 的关系：`chemlib` 是缓慢、经审核的基座；`FormalChem` 是
 快速平台；本归档则把由此产出的研究成果集中保存，便于编译、阅读与引用。
 
+### 公开门户
+
+本归档全部 **31 条研究条目**——8 篇伴随论文、15 条前沿猜想与 8 项经典对照挑战（23 条 `proved`、8 条
+`statement_audited`，共 **1,118** 条已登记内核验证声明）——以及
+[`lean/Conjectures/README.md`](lean/Conjectures/README.md) 中的开放猜想列表，已作为独立伴随研究档案
+发布于公开门户 [`formalchem.github.io`](https://formalchem.github.io/)。
+
+### 版本锚点
+
+本仓库是历史研究快照：[`lakefile.toml`](lakefile.toml) 保持锁定
+[`FormalChem/chemlib@v0.5.0`](https://github.com/FormalChem/chemlib/tree/v0.5.0) 与 Lean `v4.36.0`，
+以保证既有的猜想与论文可原样复现。活跃的核心双仓栈（[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)
+与 [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)）已演进至 `chemlib@v0.9.0`，
+并提供面向人类与 AI 协作者的协作协议：
+[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md)、
+[`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker) 与
+[`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims)。
+
 ---
 
 ## 状态标注约定
@@ -255,6 +273,13 @@ bash scripts/build_all.sh
 # 5. 对全部 1,118 条登记声明执行 Lean 实时公理审计。
 scripts/verify_axioms.sh --all-registered
 ```
+
+每次推送到 `main` 以及每个面向 `main` 的拉取请求，都会由 CI
+（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)，Python 3.12 + `pyyaml`）运行
+`python3 -B scripts/check_statement_hashes.py` 与
+`python3 -B scripts/check_repo.py --skip-axioms`。这些检查校验 19 份声明锁摘要、31 个目录条目与
+独立工作区引用的注册表路径、21 份手稿 PDF 且不含 TeX 中间产物、大小写冲突、相对链接以及 Lake
+`srcDir` 条目；实时公理审计仍作为独立的本地步骤。
 
 关键文档、脚本与注册表：
 
