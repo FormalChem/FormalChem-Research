@@ -134,7 +134,7 @@
 
 ## `manuscripts/` —— arXiv 投稿级稿件（21 篇）
 
-[`manuscripts/`](manuscripts/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 21 个 PDF、437 页**，
+[`manuscripts/`](manuscripts/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 21 个 PDF、436 页**，
 每篇在同一目录内附带 LaTeX 源文件（`main.tex`、参考文献、配图源文件或绘图数据）以及独立的中文深度解读
 （`README.zh-CN.md`）。每个包单独用 `tectonic` 即可复现编译，不含任何 TeX 构建中间产物。这里是论文成稿，
 不是 Lean 形式化层——形式化套件位于 `lean/Papers/`、`lean/Conjectures/` 与 `workspaces/`。
@@ -164,7 +164,7 @@
 | # | 稿件 | 页数 | 核心科学贡献 |
 |---|---|---:|---|
 | 8 | [物理自旋 $q=2$ 下 Müller 下界猜想的显式反例](manuscripts/muller-q2-atomic-arxiv/main.pdf) · [中文解读](manuscripts/muller-q2-atomic-arxiv/README.zh-CN.md) | 22 | 构造覆盖全部 $Z \ge 933\,035\,176\,847$ 的类氖单核原子反例、CHF 双侧连续反证及锐指数 $\alpha_c = 1/2$（连续算子链在正文解析证明，有限维不等式层经 Lean 内核检验）。 |
-| 9 | [三维八粒子 Morse 团簇（$\rho = 3$）全局最优性与唯一性的全内核证明](manuscripts/morse8-global-optimality-arxiv/main.pdf) · [中文解读](manuscripts/morse8-global-optimality-arxiv/README.zh-CN.md) | 25 | 9,280 个模块全内核无条件证毕 $D_{2d}$ 扭棱锲形体的全局唯一最优性，含 56,426 枚二次证书（完整再生需外部 `morse3d` 归档）。 |
+| 9 | [三维八粒子 Morse 团簇（$\rho = 3$）全局最优性与唯一性的全内核证明](manuscripts/morse8-global-optimality-arxiv/main.pdf) · [中文解读](manuscripts/morse8-global-optimality-arxiv/README.zh-CN.md) | 24 | 9,280 个模块全内核无条件证毕 $D_{2d}$ 扭棱锲形体的全局唯一最优性，含 56,426 枚二次证书（完整再生需外部 `morse3d` 归档）。 |
 | 10 | [CCD 截断耦合簇代数簇的完全交分类](manuscripts/coupled-cluster-ccd-classification-arxiv/main.pdf) · [中文解读](manuscripts/coupled-cluster-ccd-classification-arxiv/README.zh-CN.md) | 17 | 完整分类 $4 \le d \le v$ 的 $Z(d,v)$ 完全交性，无条件确定临界情形 $Z(4,11)$ 及其形式 Fulton–Segre 差和 $93\cdot 2^{35}-1$、给出四次 CCSD 分岔边界，并界定五电子边界（$Z(5,11)$ 在任意特征零域上可约，在 $\mathbb{C}$ 上非等维，分量维数 $80,80,79$）。 |
 | 11 | [Fancher–Horowitz 非平衡响应猜想的尖锐阈值与伴随三线性对偶](manuscripts/fancher-horowitz-tur-arxiv/main.pdf) · [中文解读](manuscripts/fancher-horowitz-tur-arxiv/README.zh-CN.md) | 19 | 证毕 $N \le 4$ 与无 $K_4$-子式图的纯速率猜想并反驳 $N \ge 5$，扩展固定 $(W,d)$ 结构定理及五张图 642/642 条内核验证的逐根 SI-1 证书。 |
 | 12 | [对一切核电荷的无条件显式渐近中性界 $N_c(Z) \le Z + 160\,Z^{6/7}$](manuscripts/universal-ionization-67-arxiv/main.pdf) · [中文解读](manuscripts/universal-ionization-67-arxiv/README.zh-CN.md) | 14 | 零假设、仅标准三公理的 Lean 4 证明，对全部核电荷 $Z \ge 1$ 确立显式超额界 $N_c(Z) \le Z + 160\,Z^{6/7}$。 |

@@ -5,7 +5,7 @@
 > **Current Status (`Lean 4.36.0` / `Mathlib v4.36.0`):**
 > - **Registered catalog (`registry/formalization.yaml`):** **15 conjecture-track entries** — **14 `proved`** (**966** `standard_only` zero-`sorry` verified declarations) and **1 `statement_audited`** open target (`CONJ-SquareLatticeSAW`, **4** audited declarations).
 > - **On-disk Lean footprint:** **18 topic directories + 2 standalone `.lean` files** under `lean/Conjectures/` (**1,788** `.lean` files: **1,511** built by the root `Conjectures` Lake library and **277** Stage 1–9 `CoupledCluster/CC*.lean` modules verified via [`evidence/CoupledCluster/scripts/verify_all.sh`](../../evidence/CoupledCluster/scripts/verify_all.sh)), complemented by **12,286** `.lean` files across standalone workspaces in [`workspaces/`](../../workspaces/) (cataloged in [`registry/workspaces.json`](../../registry/workspaces.json)).
-> - **Manuscripts & guides:** **21** compiled arXiv-ready manuscripts (**437 pages** total) in [`manuscripts/`](../../manuscripts/) (indexed in [`manuscripts/README.md`](../../manuscripts/README.md)) and **16** `DERIVATION.md` guides (**13** in `lean/Conjectures/*/` and **3** in `evidence/*/docs/`). Historical working drafts live in `evidence/*/paper_archive/`.
+> - **Manuscripts & guides:** **21** compiled arXiv-ready manuscripts (**436 pages** total) in [`manuscripts/`](../../manuscripts/) (indexed in [`manuscripts/README.md`](../../manuscripts/README.md)) and **16** `DERIVATION.md` guides (**13** in `lean/Conjectures/*/` and **3** in `evidence/*/docs/`). Historical working drafts live in `evidence/*/paper_archive/`.
 
 ## Registered conjecture-track entries (15)
 

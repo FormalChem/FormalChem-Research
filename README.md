@@ -144,7 +144,7 @@ Minimal-import classical statements an external reader can re-prove without `che
 ## `manuscripts/` — arXiv-ready manuscripts (21)
 
 [`manuscripts/`](manuscripts/) holds a compiled manuscript for each frontier conjecture development above:
-**21 PDFs, 437 pages in total**, each paired with its LaTeX sources (`main.tex`, bibliography,
+**21 PDFs, 436 pages in total**, each paired with its LaTeX sources (`main.tex`, bibliography,
 figure sources or plot data) and a standalone Chinese deep-dive guide (`README.zh-CN.md`) in the
 same directory. Every package builds on its own with `tectonic` and carries no TeX build
 intermediates. This is the typeset output, not the Lean layer — the formalization suites live in
@@ -176,7 +176,7 @@ in [`manuscripts/README.md`](manuscripts/README.md).
 | # | Manuscript | Pages | Scientific highlight |
 |---|---|---:|---|
 | 8 | [The Müller Lower-Bound Conjecture Fails for Physical Spin $q = 2$](manuscripts/muller-q2-atomic-arxiv/main.pdf) · [中文解读](manuscripts/muller-q2-atomic-arxiv/README.zh-CN.md) | 22 | Explicit Neon-like single-nucleus counterexample for all $Z \ge 933\,035\,176\,847$, two-sided continuum disproof of CHF, and sharp exponent $\alpha_c = 1/2$ (analytic continuum operator chain with kernel-checked finite-dimensional layer). |
-| 9 | [Global Optimality and Uniqueness of the 8-Particle 3D Morse Cluster at $\rho = 3$](manuscripts/morse8-global-optimality-arxiv/main.pdf) · [中文解读](manuscripts/morse8-global-optimality-arxiv/README.zh-CN.md) | 25 | Unconditional 9,280-module pure-kernel proof of uniqueness of the $D_{2d}$ snub disphenoid via 56,426 quadratic certificates (full regeneration requires the external `morse3d` archive). |
+| 9 | [Global Optimality and Uniqueness of the 8-Particle 3D Morse Cluster at $\rho = 3$](manuscripts/morse8-global-optimality-arxiv/main.pdf) · [中文解读](manuscripts/morse8-global-optimality-arxiv/README.zh-CN.md) | 24 | Unconditional 9,280-module pure-kernel proof of uniqueness of the $D_{2d}$ snub disphenoid via 56,426 quadratic certificates (full regeneration requires the external `morse3d` archive). |
 | 10 | [Complete Intersection Classification of the CCD Truncated Cluster Variety](manuscripts/coupled-cluster-ccd-classification-arxiv/main.pdf) · [中文解读](manuscripts/coupled-cluster-ccd-classification-arxiv/README.zh-CN.md) | 17 | Exact complete-intersection classification of $Z(d,v)$ for all $4 \le d \le v$, unconditional $Z(4,11)$ with Fulton–Segre delta sum $93\cdot 2^{35}-1$, quartic CCSD bifurcation boundary, and five-electron boundary where $Z(5,11)$ is reducible over characteristic zero and non-equidimensional over $\mathbb{C}$ (dimensions $80,80,79$). |
 | 11 | [Sharp Thresholds and Adjoint Trilinear Duality for Fancher–Horowitz Response Conjectures](manuscripts/fancher-horowitz-tur-arxiv/main.pdf) · [中文解读](manuscripts/fancher-horowitz-tur-arxiv/README.zh-CN.md) | 19 | Proves rate-only conjectures for $N \le 4$ and $K_4$-minor-free graphs, refutes them for $N \ge 5$, and adds fixed-$(W,d)$ structural theorems plus 642/642 kernel-checked per-root SI-1 certificates. |
 | 12 | [Unconditional Asymptotic Neutrality $N_c(Z) \le Z + 160\,Z^{6/7}$](manuscripts/universal-ionization-67-arxiv/main.pdf) · [中文解读](manuscripts/universal-ionization-67-arxiv/README.zh-CN.md) | 14 | Zero-hypothesis Lean 4 proof of $N_c(Z) \le Z + 160\,Z^{6/7}$ for every nuclear charge $Z \ge 1$ under standard axioms only. |

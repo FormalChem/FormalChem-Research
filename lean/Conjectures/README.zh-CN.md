@@ -8,7 +8,7 @@
 > **当前状态（`Lean 4.36.0` / `Mathlib v4.36.0`）：**
 > - **注册目录（`registry/formalization.yaml`）：** **15 个猜想路线条目**——**14 条 `proved`**（合计 **966** 条 `standard_only` 零 `sorry` 已验证声明）与 **1 条 `statement_audited`** 开放陈述（`CONJ-SquareLatticeSAW`，**4** 条已审声明）。
 > - **磁盘 Lean 源码规模：** `lean/Conjectures/` 下共 **18 个专题目录 + 2 个独立 `.lean` 文件**（合计 **1,788** 个 `.lean` 文件：其中 **1,511** 个由根 `Conjectures` Lake 库直接构建，**277** 个 Stage 1–9 `CoupledCluster/CC*.lean` 模块由 [`evidence/CoupledCluster/scripts/verify_all.sh`](../../evidence/CoupledCluster/scripts/verify_all.sh) 验证），另有 **12,286** 个 `.lean` 文件位于 [`workspaces/`](../../workspaces/) 独立工作区（登记于 [`registry/workspaces.json`](../../registry/workspaces.json)）。
-> - **伴随稿件与导读：** [`manuscripts/`](../../manuscripts/) 收录 **21** 篇 arXiv 投稿级已编译稿件（共 **437 页**，索引见 [`manuscripts/README.md`](../../manuscripts/README.md)），全仓共有 **16** 份 `DERIVATION.md` 推导导读（**13** 份位于 `lean/Conjectures/*/`，**3** 份位于 `evidence/*/docs/`）；历史工作草稿归档于 `evidence/*/paper_archive/`。
+> - **伴随稿件与导读：** [`manuscripts/`](../../manuscripts/) 收录 **21** 篇 arXiv 投稿级已编译稿件（共 **436 页**，索引见 [`manuscripts/README.md`](../../manuscripts/README.md)），全仓共有 **16** 份 `DERIVATION.md` 推导导读（**13** 份位于 `lean/Conjectures/*/`，**3** 份位于 `evidence/*/docs/`）；历史工作草稿归档于 `evidence/*/paper_archive/`。
 
 ## 已登记的猜想路线条目（15 条）
 
