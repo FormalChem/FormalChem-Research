@@ -46,6 +46,26 @@ The division mirrors `mathlib ↔ downstream projects` in the Lean ecosystem: `c
 audited base; `FormalChem` is the fast platform; this archive is where the resulting research is
 kept together for building, reading, and citation.
 
+### Public portal
+
+All **31 research entries** in this archive — 8 companion papers, 15 frontier conjectures, and 8
+classical comparator challenges (23 `proved`, 8 `statement_audited`, carrying **1,118** registered
+kernel-verified declarations) — together with the open-conjecture list in
+[`lean/Conjectures/README.md`](lean/Conjectures/README.md), are published on the public portal
+[`formalchem.github.io`](https://formalchem.github.io/) as a separate companion research archive.
+
+### Version anchor
+
+This archive is a historical research snapshot: [`lakefile.toml`](lakefile.toml) stays locked to
+[`FormalChem/chemlib@v0.5.0`](https://github.com/FormalChem/chemlib/tree/v0.5.0) and Lean `v4.36.0`
+so the archived conjectures and papers reproduce unchanged. The active core dual-repository stack
+([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) and
+[`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)) has since advanced to
+`chemlib@v0.9.0` and provides a collaboration protocol for human and AI collaborators:
+[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md),
+[`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker), and
+[`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims).
+
 ---
 
 ## Status legend
@@ -279,6 +299,14 @@ bash scripts/build_all.sh
 # 5. Run live Lean axiom audit over all 1,118 registered declarations.
 scripts/verify_axioms.sh --all-registered
 ```
+
+On every push to `main` and every pull request targeting `main`, CI
+([`.github/workflows/ci.yml`](.github/workflows/ci.yml), Python 3.12 with `pyyaml`) runs
+`python3 -B scripts/check_statement_hashes.py` and
+`python3 -B scripts/check_repo.py --skip-axioms`. These checks verify the 19 statement-lock
+digests, the registry-referenced paths for all 31 catalog entries and the standalone workspaces,
+the 21 manuscript PDFs with no TeX intermediates, case collisions, relative links, and the Lake
+`srcDir` entries; the live axiom audit remains a separate local step.
 
 Key registries, scripts, and records:
 
