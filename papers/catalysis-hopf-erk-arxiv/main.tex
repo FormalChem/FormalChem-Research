@@ -58,158 +58,46 @@ Lean~4 formalization}
 \begin{document}
 
 \maketitle
-\vspace{-1.2em}
+\vspace{-1.4em}
 
 \begin{abstract}
 \noindent
-Phosphorylation of the kinase ERK on two sites by MEK, and its dephosphorylation
-by the phosphatase MKP3, is the canonical disordered (random-order) dual-site
-modification cycle. For the full mass-action model of that cycle---twelve
-species, fourteen complexes, eighteen reactions and three conservation
-laws---Obatake, Shiu, Tang and Torres (\emph{J.~Math.~Biol.} 79:1515--1549,
-2019, Conjecture~5.10) conjectured that no compatibility class contains more
-than three positive steady states, of which at most two are stable, and that the
-same pair $(3,2)$ holds once the rebinding channel $\kon$ is deleted.
-We disprove the first assertion and confirm the second.
-For explicit rational rate constants and total concentrations
-$(c_1,c_2,c_3)=(107/25,37/10,1)$ the full network has exactly five positive
-steady states in one compatibility class, three of which are Hurwitz stable;
-the five points interlace along the one-dimensional steady-state curve, producing
-the pattern stable--saddle--stable--saddle--stable. The example is sharp: we
-prove that no compatibility class can contain more than five positive steady
-states nor more than three stable ones, so the exact maximum is the pair
-$(5,3)$. This settles the question left open by Correia (2026) and shows that a
-single disordered dual-site cycle is tristable without cascade feedback. For the
-$\kon=0$ subnetwork we give an explicit witness with exactly three positive
-steady states, exactly two of them stable, together with the matching upper
-bounds. All steady-state counts, stability upper bounds, and designated stable
-witnesses are formalized in Lean~4 with Mathlib---32 modules, eight
-main theorems, no \texttt{sorry}, and no axioms beyond \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound} (while the exact saddle
-eigenvalue counts are additionally certified by outward-rounded rational
-interval Routh tables). The stability certificates
-are exact: each stable state is certified by integer interval Gershgorin bounds
-on a rational bracket of width $10^{-12}$.
+Dual-site phosphorylation of ERK by MEK and dephosphorylation by MKP3 is the canonical disordered (random-order), partially processive modification cycle. For its full mass-action model---$12$ species, $14$ complexes, $18$ reactions, and $3$ conservation laws---Obatake, Shiu, Tang, and Torres (\emph{J.~Math.~Biol.} 79:1515--1549, 2019, Conjecture~5.10) conjectured that every compatibility class contains at most $3$ positive steady states, at most $2$ of them stable, both for the full network and after deleting the rebinding channel $\kon$. We disprove both assertions for the full network and confirm both for the $\kon=0$ subnetwork. For explicit rational rates and totals $(c_1,c_2,c_3)=(107/25,37/10,1)$, the full network admits exactly $5$ positive steady states in one compatibility class, $3$ of which are Hurwitz stable, interlacing as stable--saddle--stable--saddle--stable along the one-dimensional steady-state branch. Matching upper bounds show that $(5,3)$ is the exact maximum, settling the questions left open by Correia (2026) and establishing tristability in a single dual-site cycle without cascade feedback. For the $17$-reaction $\kon=0$ subnetwork we likewise give an explicit $(3,2)$ witness with matching upper bounds. All steady-state counts, stability upper bounds, and Hurwitz stability of the designated stable witnesses are formalized in Lean~4.36.0 with Mathlib ($32$ modules, $8$ main theorems, no \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only), using exact integer interval Gershgorin certificates on rational brackets of width $10^{-12}$; the exact single right-half-plane eigenvalue count at each saddle is additionally certified outside Lean by outward-rounded rational interval Routh tables.
 \end{abstract}
 
-\vspace{0.4em}
+\vspace{0.3em}
 \noindent\textbf{Keywords:} ERK; dual-site phosphorylation; multistationarity;
 tristability; mass-action kinetics; chemical reaction networks; Lean~4;
 formal verification.
 
 \section{Introduction}
 
-\subsection*{The ERK phosphorylation module}
+Dual-site phosphorylation of the extracellular signal-regulated kinase ERK on Thr183 and Tyr185 by MEK, coupled with dephosphorylation by MKP3 \citep{chang2001,bhalla2002}, is the standard benchmark for multistationarity in post-translational modification systems \citep{markevich2004,rubinstein2016,dickenstein2019,obatake2019,joshi2017,conradi2017}. Because distributive dual-site modification already generates switch-like bistability without feedback loops \citep{markevich2004,bagowski2001,conradi2018}, determining the exact maximum number of positive steady states---and of stable steady states---quantifies the signalling capacity of a single modification cycle.
 
-The extracellular signal-regulated kinase ERK is phosphorylated by the
-MAPK/ERK kinase MEK on two residues, Thr183 and Tyr185, and dephosphorylated by
-the MAP kinase phosphatase MKP3 \citep{chang2001,bhalla2002}. A substrate
-molecule carries zero, one or two phosphates, and the two singly phosphorylated
-forms $S_{01}$ and $S_{10}$ are distinct. The kinase binds the three forms on
-which it acts ($S_{00}$, $S_{01}$, $S_{10}$) and the phosphatase the three on
-which it acts ($S_{11}$, $S_{10}$, $S_{01}$); neither binds the product it would
-create---$S_{11}$ for the kinase, $S_{00}$ for the phosphatase. Modification is
-in random order and is partially processive: the bound intermediate $S_{01}E$
-may either release the singly phosphorylated $S_{01}$ or be converted on to
-$S_{11}$, and symmetrically for $S_{10}F$. The resulting
-network, drawn in Figure~\ref{fig:network} and written out in
-Table~\ref{tab:reactions}, is the standard test case for multistationarity in
-post-translational modification systems
-\citep{markevich2004,rubinstein2016,dickenstein2019,obatake2019}. Determining
-which networks can be multistationary at all, and how, is a question with its
-own literature \citep{joshi2017,conradi2017}.
-
-Multistationarity matters here because it is the network-level mechanism behind
-switch-like and hysteretic responses. Markevich, Hoek and Kholodenko showed that
-distributive dual-site phosphorylation already produces bistability without any
-feedback loop \citep{markevich2004}; bistability has since been documented
-experimentally in MAPK cascades \citep{bagowski2001}, and the long-term dynamics
-of multisite phosphorylation have been analysed in detail
-\citep{rubinstein2016,conradi2018}. How many steady states such a module can
-support, and how many of them can be stable, is therefore a quantitative
-question about the signalling capacity of a single cycle.
-
-\subsection*{The full ERK network and Conjecture~5.10}
-
-The model we study has $12$ species and $18$ reactions, and is reproduced in
-Section~\ref{sec:model} exactly as in \citet[eq.~(10)--(11)]{obatake2019}. Its
-three conservation laws fix the total amounts of substrate, kinase and
-phosphatase, and a compatibility class is the intersection of a level set of
-these three totals with the positive orthant. \citet{obatake2019} computed the
-mixed volume of the steady-state system---$7$ for the full network and $5$ once
-the channel $\kon$ is set to zero---and, on that basis, conjectured that these
-mixed-volume bounds are \emph{not} attained by positive steady states, the true
-maximum number being only three, and asked what happens to stability:
+The full mass-action ERK model of \citet[eq.~(10)--(11)]{obatake2019} comprises $12$ species, $14$ complexes, $18$ reactions, and $3$ conservation laws fixing total substrate, kinase, and phosphatase (Figure~\ref{fig:network} and Section~\ref{sec:model}). A compatibility class is the intersection of a level set of these three totals with $\R^{12}_{>0}$. \citet{obatake2019} computed the mixed volume of the steady-state equations---$7$ for the full network and $5$ when the rebinding channel $\kon$ ($S_{01}+E\to S_{01}E$) is deleted---and conjectured that these mixed-volume bounds are not attained by positive steady states:
 
 \begin{conjOSTT}\label{conj:510}
-\emph{For the full ERK network and the full ERK network with $\kon=0$, the
-maximum number of positive (respectively, positive stable) steady states is
-$3$ (respectively, $2$).}
+\emph{For the full ERK network and the full ERK network with $\kon=0$, the maximum number of positive (respectively, positive stable) steady states is $3$ (respectively, $2$).}
 \end{conjOSTT}
 
-The two clauses concern two different networks: the full $18$-reaction network,
-and the $17$-reaction subnetwork obtained by deleting the binding channel
-$S_{01}+E\to S_{01}E$. Conjecture~5.10 makes two assertions for each
-of them, one about all positive steady states and one about the stable ones.
+We resolve Conjecture~5.10 completely (Table~\ref{tab:results}):
+\begin{itemize}
+\item \textbf{Full $18$-reaction network: exact maximum $(5,3)$ (both assertions disproved).} At the rational rate vector \eqref{eq:kappa} and totals $(107/25,37/10,1)$, the compatibility class contains exactly $5$ positive steady states, $3$ of which are Hurwitz stable (Theorem~\ref{thm:main}). Matching universal upper bounds (Theorems~\ref{thm:upper} and~\ref{thm:stable}) establish that no compatibility class can exceed $5$ positive or $3$ stable steady states, proving that a single disordered dual-site cycle is tristable without cascade feedback (Corollary~\ref{cor:tristable}).
+\item \textbf{$17$-reaction $\kon=0$ subnetwork: exact maximum $(3,2)$ (both assertions confirmed).} An explicit rational witness at totals $(5,7/5,1)$ attains $3$ positive steady states ($2$ Hurwitz stable), matching the general upper bounds (Theorem~\ref{thm:konzero}).
+\item \textbf{Complete Lean~4 formalization.} All counting bounds, witnesses, and Hurwitz stability certificates are machine-checked in Lean~4.36.0 with Mathlib across $32$ modules and $8$ exported theorems, with no \texttt{sorry} and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, certifying stability via exact integer interval Gershgorin discs rather than floating-point eigenvalues (Section~\ref{sec:formal}).
+\end{itemize}
 
-\subsection*{Prior work and what remains open}
-
-\citet{correia2026} proved that the minimally bistable ERK network has at most
-three positive steady states per compatibility class, established that the
-$\kon=0$ subnetwork (one-sided deletion of the rebinding channel) attains
-exactly $(3,2)$, and proved an upper bound of five on the number of positive
-steady states of the full network; he also released a Lean~4 verification of
-these results. He left open the exact maximum number of positive steady states
-of the full network---known only to lie in $[3,5]$---and the maximum number of
-stable ones. The present work settles both. Relative to \citet{correia2026} it
-adds, for the full $18$-reaction network, a rational witness attaining the pair
-$(5,3)$, the exact upper bound of three on the number of stable steady states,
-and a $32$-module Lean~4 formalization that covers all of these conclusions.
-
-\subsection*{Contributions}
-
-\begin{enumerate}
-\item \textbf{A $(5,3)$ witness in the full network.} For the rational rate
-      constants of \eqref{eq:kappa} and the totals $(107/25,37/10,1)$ we exhibit
-      five distinct positive steady states in one compatibility class, three of
-      which are Hurwitz stable. Hence the exact maximum of positive steady
-      states is $5$, not $3$: the first assertion of Conjecture~5.10
-      is false for the full network.
-\item \textbf{The exact stability bound.} We prove that no compatibility class
-      of the full network contains more than three Hurwitz stable positive steady
-      states. Together with the witness this makes the pair $(5,3)$ exact, so the
-      second assertion of Conjecture~5.10 is false as well, and a
-      single disordered dual-site cycle is tristable.
-\item \textbf{The $\kon=0$ subnetwork is sharp at $(3,2)$.} An explicit witness
-      with three positive steady states, exactly two of them stable, plus the
-      matching upper bounds, confirm Conjecture~5.10 for the
-      $17$-reaction subnetwork.
-\item \textbf{Complete formalization.} All of the above is proved in Lean~4.36.0
-      with Mathlib, in $32$ modules and eight main theorems, with no
-      \texttt{sorry} and no axioms beyond \texttt{propext},
-      \texttt{Classical.choice} and \texttt{Quot.sound}. The stability of each
-      stable state is certified by exact integer interval arithmetic rather than
-      by floating-point eigenvalue computation.
-\end{enumerate}
-
-Table~\ref{tab:results} summarizes the outcome. The remainder of the paper is
-organized as follows. Section~\ref{sec:model} fixes the model.
-Section~\ref{sec:reduction} reduces the steady-state system to one polynomial
-and proves the two counting bounds. Sections~\ref{sec:witness} and
-\ref{sec:konzero} treat the two networks. Section~\ref{sec:formal} describes the
-formalization, and Section~\ref{sec:discussion} discusses the biological
-reading and open problems.
+\paragraph{Relation to prior work.}
+\citet{correia2026} proved that the minimally bistable ERK network has at most $3$ positive steady states per class, verified that the $\kon=0$ subnetwork attains exactly $(3,2)$, and proved an upper bound of $5$ positive steady states for the full network (accompanied by a Lean~4 verification), leaving open both the exact maximum in $[3,5]$ and the maximum number of stable steady states for the full network. The present work settles both questions via the explicit $(5,3)$ witness and the exact stability bound of $3$, and re-proves all upper bounds from scratch in an independent, self-contained formalization.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Maximum number of positive steady states (first entry) and of Hurwitz
-stable positive steady states (second entry) per compatibility class. Both
-entries of the third column are attained by explicit rational witnesses.}
+\caption{Exact maximum number of positive steady states (first entry) and Hurwitz stable positive steady states (second entry) per compatibility class. Both entries in the third column are attained by explicit rational witnesses.}
 \label{tab:results}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Network & Conjecture~5.10 & This paper & Status \\
+Network & Conjecture~5.10 & Exact maximum & Status \\
 \midrule
 Full, $18$ reactions & $(3,2)$ & $(5,3)$ & both assertions disproved \\
 $\kon=0$, $17$ reactions & $(3,2)$ & $(3,2)$ & both assertions confirmed \\
@@ -220,85 +108,27 @@ $\kon=0$, $17$ reactions & $(3,2)$ & $(3,2)$ & both assertions confirmed \\
 \begin{figure}[t]
 \centering
 \input{fig_network.tex}
-\caption{The full ERK network, drawn at the level of complexes. Substrate forms
-carry zero ($S_{00}$), one ($S_{01}$, $S_{10}$) or two ($S_{11}$) phosphates;
-$E$ is the kinase (MEK) and $F$ the phosphatase (MKP3). The top row is the
-kinase linkage class and the bottom row the phosphatase one; each arrow is one
-reaction of Table~\ref{tab:reactions}, labelled by its rate constant, and all
-eighteen channels appear exactly once. The kinase runs
-$S_{00}{+}E\rightleftharpoons S_{00}E\to S_{01}E\to S_{11}{+}E$ with the
-intermediate dissociation/rebinding $S_{01}E\rightleftharpoons S_{01}{+}E$ and
-the branch $S_{10}{+}E\rightleftharpoons S_{10}E\to S_{11}{+}E$; the phosphatase
-is symmetric. The dashed orange arrow is the rebinding channel $\kon$ (channel
-$4$), deleted in the $\kon=0$ subnetwork.}
+\caption{The full ERK network at the complex level. Substrate forms carry zero ($S_{00}$), one ($S_{01}$, $S_{10}$), or two ($S_{11}$) phosphates; $E$ is the kinase (MEK) and $F$ the phosphatase (MKP3). Top row: kinase linkage class; bottom row: phosphatase linkage class. Each arrow corresponds to one channel of Table~\ref{tab:reactions}. The dashed orange arrow is the rebinding channel $\kon$ (channel $4$), deleted in the $\kon=0$ subnetwork.}
 \label{fig:network}
 \end{figure}
 
 \section{The model}\label{sec:model}
 
-\subsection{Species, complexes and reactions}
-
-The twelve species are listed in Table~\ref{tab:species}, together with the
-zero-based index used by the formalization. The fourteen complexes of the
-network are
+Table~\ref{tab:species} lists the $12$ species together with the paper's one-based coordinates $x_i$ and the zero-based indices $i-1$ used in Lean. The $14$ complexes are
 \[
 \begin{aligned}
-&0:S_{00}+E,\quad 1:S_{00}E,\quad 2:S_{01}E,\quad 3:S_{11}+E,\quad
-4:S_{01}+E,\quad 5:S_{11}+F,\quad 6:S_{11}F,\\
-&7:S_{10}F,\quad 8:S_{00}+F,\quad 9:S_{10}+F,\quad 10:S_{10}E,\quad
-11:S_{10}+E,\quad 12:S_{01}F,\quad 13:S_{01}+F,
+&0:S_{00}{+}E,\; 1:S_{00}E,\; 2:S_{01}E,\; 3:S_{11}{+}E,\;
+4:S_{01}{+}E,\; 5:S_{11}{+}F,\; 6:S_{11}F,\\
+&7:S_{10}F,\; 8:S_{00}{+}F,\; 9:S_{10}{+}F,\; 10:S_{10}E,\;
+11:S_{10}{+}E,\; 12:S_{01}F,\; 13:S_{01}{+}F,
 \end{aligned}
 \]
-and the eighteen reactions, with their rate constants, are those of
-Table~\ref{tab:reactions}. The kinase acts through two routes: the processive
-route $S_{00}+E\rightleftharpoons S_{00}E\to S_{01}E\to S_{11}+E$, whose
-intermediate $S_{01}E$ may instead dissociate and rebind,
-$S_{01}E\rightleftharpoons S_{01}+E$ (channels $4,5$), and the route
-$S_{10}+E\rightleftharpoons S_{10}E\to S_{11}+E$. The phosphatase is symmetric:
-$S_{11}+F\rightleftharpoons S_{11}F\to S_{10}F\to S_{00}+F$ with the intermediate
-dissociation and rebinding $S_{10}F\rightleftharpoons S_{10}+F$, and
-$S_{01}+F\rightleftharpoons S_{01}F\to S_{00}+F$. The network thus realizes
-mixed, partially processive modification with distributive dissociation and
-rebinding; no free kinase binds $S_{11}$ and no free phosphatase binds $S_{00}$.
-Mass-action kinetics gives
-\begin{align}\label{eq:ode}
-\begin{split}
-\dot x_1 &= -k_1x_1x_2+k_2x_{11}+\lcat x_5+n_3x_6,\\
-\dot x_2 &= -k_1x_1x_2-\kon x_2x_9-m_2x_2x_{10}+k_2x_{11}
-            +(\kcat+\koff)x_7+(m_1+m_3)x_8,\\
-\dot x_3 &= -l_1x_3x_{12}-\lon x_3x_{10}-n_1x_3x_9+l_2x_4
-            +(\lcat+\loff)x_5+(n_2+n_3)x_6,\\
-\dot x_4 &= l_1x_3x_{12}-(l_2+l_3)x_4,\\
-\dot x_5 &= \lon x_3x_{10}+l_3x_4-(\lcat+\loff)x_5,\\
-\dot x_6 &= n_1x_3x_9-(n_2+n_3)x_6,\\
-\dot x_7 &= \kon x_2x_9+k_3x_{11}-(\kcat+\koff)x_7,\\
-\dot x_8 &= m_2x_2x_{10}-(m_1+m_3)x_8,\\
-\dot x_9 &= -\kon x_2x_9-n_1x_3x_9+\koff x_7+n_2x_6,\\
-\dot x_{10} &= -\lon x_3x_{10}-m_2x_2x_{10}+\loff x_5+m_1x_8,\\
-\dot x_{11} &= k_1x_1x_2-(k_2+k_3)x_{11},\\
-\dot x_{12} &= -l_1x_3x_{12}+\kcat x_7+l_2x_4+m_3x_8,
-\end{split}
-\end{align}
-with three conserved totals
-\begin{align}\label{eq:conservation}
-c_1 &= x_1+x_4+x_5+x_6+x_7+x_8+x_9+x_{10}+x_{11}+x_{12},\\
-c_2 &= x_2+x_7+x_8+x_{11},\\
-c_3 &= x_3+x_4+x_5+x_6 .
-\end{align}
-The stoichiometric subspace is the kernel of the linear map $x\mapsto(c_1,c_2,c_3)$,
-so every solution stays in the compatibility class
-$\{x\in\R^{12}_{>0} : (c_1,c_2,c_3)(x)=(c_1,c_2,c_3)(x_0)\}$ of its initial
-condition $x_0$. Both statements are formalized: the vector field
-eq.~\eqref{eq:ode} is the mass-action vector field of the reaction network of
-Table~\ref{tab:reactions}, and the stoichiometric subspace equals the kernel of
-eq.~\eqref{eq:conservation}.
+and the $18$ reaction channels are given in Table~\ref{tab:reactions} and Figure~\ref{fig:network}. Modification is random-order and partially processive: $S_{01}E$ may either catalyse $S_{11}{+}E$ or dissociate/rebind $S_{01}{+}E$ (channels $4,5$), with symmetric phosphatase pathways; neither enzyme binds its final product ($S_{11}$ for $E$, $S_{00}$ for $F$). Setting $\kon=0$ deletes channel $4$ and yields the $17$-reaction $\kon=0$ subnetwork on the same species and conservation laws, whose rate vector $\kappa'$ is indexed $0,\dots,16$ by the surviving channels in Table~\ref{tab:reactions} (formally $k_4=0$). Every structural proof in Section~\ref{sec:reduction} treats both networks simultaneously under the single admissibility hypothesis $k_4\ge 0$ with all other $17$ rates strictly positive.
 
 \begin{table}[t]
 \centering
 \small
-\caption{The twelve species, with the paper's one-based index $x_i$ and the
-zero-based index $i-1$ used by the Lean formalization (and by the data tables
-below).}
+\caption{The twelve species, with paper index $x_i$ and zero-based Lean index $i-1$.}
 \label{tab:species}
 \begin{tabular}{@{}cclcccl@{}}
 \toprule
@@ -317,10 +147,9 @@ $x_6$ & $5$ & $S_{01}F$  && $x_{12}$ & $11$ & $S_{11}$\\
 \begin{table}[t]
 \centering
 \small
-\caption{The eighteen reaction channels, their rate constants, and the
-(source, target) pair of complexes. Channel $4$ is the one deleted when
-$\kon=0$.}
+\caption{The eighteen reaction channels, rate constants, and (source, target) complex pairs. Channel $4$ is deleted when $\kon=0$.}
 \label{tab:reactions}
+\renewcommand{\arraystretch}{0.94}
 \begin{tabular}{@{}rllll@{}}
 \toprule
 Channel & Rate & Reaction & Complex pair & Group\\
@@ -347,27 +176,41 @@ $17$ & $n_3$       & $S_{01}F\to S_{00}+F$ & $(12,8)$  & catalysis\\
 \end{tabular}
 \end{table}
 
-\subsection{The \texorpdfstring{$\kon=0$}{k\_on = 0} subnetwork}
-
-Setting $\kon=0$ deletes channel $4$ and leaves a $17$-reaction network on the
-same twelve species and the same conservation laws. We write $\kappa'$ for its
-rate vector, indexed $0,\dots,16$ by the surviving channels in the order of
-Table~\ref{tab:reactions}; formally it is the full network with $k_4=0$. All
-statements below are proved simultaneously for the two networks, and each proof
-specializes to either by taking $\kon>0$ or $\kon=0$.
+Mass-action kinetics yields the twelve-dimensional ODE system
+\begin{align}\label{eq:ode}
+\begin{split}
+\dot x_1 &= -k_1x_1x_2+k_2x_{11}+\lcat x_5+n_3x_6,\\
+\dot x_2 &= -k_1x_1x_2-\kon x_2x_9-m_2x_2x_{10}+k_2x_{11}
+            +(\kcat+\koff)x_7+(m_1+m_3)x_8,\\
+\dot x_3 &= -l_1x_3x_{12}-\lon x_3x_{10}-n_1x_3x_9+l_2x_4
+            +(\lcat+\loff)x_5+(n_2+n_3)x_6,\\
+\dot x_4 &= l_1x_3x_{12}-(l_2+l_3)x_4,\qquad
+\dot x_5 = \lon x_3x_{10}+l_3x_4-(\lcat+\loff)x_5,\\
+\dot x_6 &= n_1x_3x_9-(n_2+n_3)x_6,\qquad
+\dot x_7 = \kon x_2x_9+k_3x_{11}-(\kcat+\koff)x_7,\\
+\dot x_8 &= m_2x_2x_{10}-(m_1+m_3)x_8,\qquad
+\dot x_9 = -\kon x_2x_9-n_1x_3x_9+\koff x_7+n_2x_6,\\
+\dot x_{10} &= -\lon x_3x_{10}-m_2x_2x_{10}+\loff x_5+m_1x_8,\\
+\dot x_{11} &= k_1x_1x_2-(k_2+k_3)x_{11},\qquad
+\dot x_{12} = -l_1x_3x_{12}+\kcat x_7+l_2x_4+m_3x_8,
+\end{split}
+\end{align}
+with three linear conservation laws
+\begin{equation}\label{eq:conservation}
+\begin{aligned}
+c_1 &= x_1+x_4+x_5+x_6+x_7+x_8+x_9+x_{10}+x_{11}+x_{12},\\
+c_2 &= x_2+x_7+x_8+x_{11},\qquad c_3 = x_3+x_4+x_5+x_6 .
+\end{aligned}
+\end{equation}
+The stoichiometric subspace $\mathcal S$ is the nine-dimensional kernel of $x\mapsto(c_1,c_2,c_3)$, so every trajectory stays in the compatibility class $\{x\in\R^{12}_{>0}:(c_1,c_2,c_3)(x)=(c_1,c_2,c_3)(x_0)\}$. Both identifications---that \eqref{eq:ode} is the mass-action vector field of Table~\ref{tab:reactions} and that $\mathcal S=\ker(c_1,c_2,c_3)$---are formally proved in Lean.
 
 \section{Reduction to one variable and the two counting bounds}\label{sec:reduction}
 
-Throughout, a \emph{positive steady state} is a point of $\R^{12}_{>0}$ at which
-the right-hand side of \eqref{eq:ode} vanishes, and a compatibility class is a
-set of the form $\{x>0: (c_1,c_2,c_3)(x)=(c_1,c_2,c_3)(x_0)\}$.
+Throughout, a \emph{positive steady state} is a point $x\in\R^{12}_{>0}$ where \eqref{eq:ode} vanishes.
 
-\subsection{Effective parameters}
+\subsection{Effective parameters and rational parametrization}
 
-The eighteen rate constants enter the steady-state equations only through
-thirteen combinations; after these thirteen effective parameters are fixed, five
-free scaling degrees of freedom remain that do not change the positive steady
-states. The thirteen combinations are the quantities
+The $18$ rate constants enter the steady-state equations only through $13$ \emph{effective parameters} (leaving $5$ scaling degrees of freedom that preserve all positive steady states):
 \begin{equation}\label{eq:effective}
 \begin{aligned}
 a_1 &= \frac{\lcat}{\kcat}, &
@@ -385,12 +228,7 @@ a_{12} &= \frac{l_1}{l_2+l_3}, &
 a_{13} &= \frac{n_1}{n_2+n_3}. & & &
 \end{aligned}
 \end{equation}
-All of them are positive except possibly $a_8=\kon/n_3$, which vanishes exactly
-when $\kon=0$. The thirteen quantities \eqref{eq:effective} are the
-\emph{effective parameters}; two rate vectors with the same effective parameters
-have the same steady states in every compatibility class.
-
-\subsection{The kinetic relations and the parametrization}
+All $a_j$ are strictly positive except possibly $a_8=\kon/n_3$, which vanishes precisely when $\kon=0$.
 
 \begin{lemma}[kinetic relations]\label{lem:relations}
 Let $x>0$ be a positive steady state of \eqref{eq:ode}. Then
@@ -407,20 +245,12 @@ x_7 = a_1x_5. \label{eq:rel3}
 \end{align}
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-Each identity is a linear combination of the nine steady-state equations
-$\dot x_1=\dot x_3=\dots=\dot x_{10}=0$ after clearing the positive
-coefficients, using only positivity of the rates and of $x$. For instance
-$\dot x_4=0$ and $\dot x_5=0$ give $a_{12}x_3x_{12}=x_4$ and
-$a_3x_4=x_5+a_2x_8$ after substituting the effective parameters; the remaining
-identities follow from $\dot x_6=\dot x_8=\dot x_9=\dot x_{11}=\dot x_{12}=0$.
-The full verification is Lemma \texttt{KineticRelations\_of\_ODE} in the
-formalization.
+\begin{proof}
+All divisions below are by strictly positive rate sums. Directly from $\dot x_4=\dot x_6=\dot x_8=\dot x_{11}=0$ we obtain $a_{12}x_3x_{12}=x_4$, $a_{13}x_3x_9=x_6$, $a_{11}x_2x_{10}=x_8$, and $a_{10}x_1x_2=x_{11}$. Combining $\dot x_6=0$ with $\dot x_9=0$ yields $\koff x_7 = \kon x_2x_9+n_3x_6$, i.e.\ $a_9x_7=a_8x_2x_9+x_6$; symmetrically $\dot x_8=0$ with $\dot x_{10}=0$ gives $\loff x_5=\lon x_3x_{10}+m_3x_8$, i.e.\ $a_7x_5=a_6x_3x_{10}+x_8$. Substituting this into $\dot x_5=0$ ($l_3x_4=(\lcat+\loff)x_5-\lon x_3x_{10}$) gives $l_3x_4=\lcat x_5+m_3x_8$, i.e.\ $a_3x_4=x_5+a_2x_8$. Next, $\dot x_{12}=0$ and $\dot x_4=0$ give $\kcat x_7+m_3x_8=l_3x_4$; comparing with $l_3x_4=\lcat x_5+m_3x_8$ cancels $m_3x_8$ and yields the catalytic balance $\kcat x_7=\lcat x_5$, i.e.\ $x_7=a_1x_5$. Finally, adding $\dot x_7=0$ and $\dot x_9=0$ with $\dot x_6=0$ yields $k_3x_{11}=n_3x_6+\kcat x_7$, i.e.\ $a_5x_{11}=a_4x_6+x_7$. (Formalized as \texttt{KineticRelations\_of\_ODE}.)
 \end{proof}
 
 \begin{lemma}[one-dimensional parametrization]\label{lem:param}
-Let $x>0$ be a positive steady state. Put $u=x_2/x_3$, $z=x_3$ and $y=x_5$, and
-define
+Let $x>0$ be a positive steady state. Put $u=x_2/x_3$, $z=x_3$, and $y=x_5$, and define
 \begin{equation}\label{eq:rates}
 \begin{gathered}
 r_6(u)=\frac{a_1a_9}{1+a_8u/a_{13}},\qquad
@@ -446,313 +276,183 @@ x_{11} &= r_{11}(u)\,y, &
 x_{12} &= \frac{r_4(u)\,y}{a_{12}z}.
 \end{aligned}
 \end{equation}
-Conversely, for every $u,z,y>0$ the point \eqref{eq:lift} is positive and
-satisfies the kinetic relations \eqref{eq:rel1}--\eqref{eq:rel3}; since those
-relations are in fact equivalent to the steady-state equations---the converse of
-Lemma~\ref{lem:relations}, formalized as \texttt{ode\_of\_kineticRelations}---it
-is therefore already a positive steady state of \eqref{eq:ode}. Its three totals
-are given by \eqref{eq:totals} below, and equality of those totals with
-$(c_1,c_2,c_3)$ decides only whether the steady state lies in the prescribed
-compatibility class.
+Conversely, for every $u,z,y>0$ the point \eqref{eq:lift} is positive and satisfies \eqref{eq:rel1}--\eqref{eq:rel3}, which are equivalent to the steady-state equations (\texttt{ode\_of\_kineticRelations}); hence \eqref{eq:lift} is a positive steady state of \eqref{eq:ode}, and membership in a given compatibility class depends only on its totals \eqref{eq:totals}.
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-The three identities $x_7=a_1x_5$, $a_9x_7=a_8x_2x_9+x_6$ and
-$a_{13}x_3x_9=x_6$ give $x_6=r_6(u)y$; the pair
-$a_7x_5=a_6x_3x_{10}+x_8$, $a_{11}x_2x_{10}=x_8$ gives $x_8=r_8(u)y$; then
-$a_3x_4=x_5+a_2x_8$ gives $x_4=r_4y$ and $a_5x_{11}=a_4x_6+x_7$ gives
-$x_{11}=r_{11}y$. The remaining four coordinates follow from
-$a_{12}x_3x_{12}=x_4$, $a_{13}x_3x_9=x_6$, $a_{11}x_2x_{10}=x_8$ and
-$a_{10}x_1x_2=x_{11}$. The converse is a direct substitution.
+\begin{proof}
+Using $x_2=uz$, $x_3=z$, $x_5=y$: the identities $x_7=a_1x_5$, $a_9x_7=a_8x_2x_9+x_6$, and $a_{13}x_3x_9=x_6$ solve for $x_6=r_6(u)y$; similarly $a_7x_5=a_6x_3x_{10}+x_8$ and $a_{11}x_2x_{10}=x_8$ give $x_8=r_8(u)y$. Then $a_3x_4=x_5+a_2x_8$ gives $x_4=r_4(u)y$, $a_5x_{11}=a_4x_6+x_7$ gives $x_{11}=r_{11}(u)y$, and the four bilinear relations in \eqref{eq:rel1}--\eqref{eq:rel2} yield $x_1,x_9,x_{10},x_{12}$. The converse is direct substitution.
 \end{proof}
 
-Writing $A=a_1+r_8+r_{11}$, $B=1+r_4+r_6$ and
+Writing $A=a_1+r_8+r_{11}$, $B=1+r_4+r_6$, and
 \begin{equation}\label{eq:H}
 H(u)=\frac{1}{u}\Big(\frac{r_{11}(u)}{a_{10}}+\frac{r_8(u)}{a_{11}}\Big)
      +\frac{r_6(u)}{a_{13}}+\frac{r_4(u)}{a_{12}},
 \end{equation}
-the totals of the point \eqref{eq:lift} are
+the conserved totals of \eqref{eq:lift} take the form
 \begin{equation}\label{eq:totals}
 c_1=(A+B)\,y+\frac{H\,y}{z},\qquad c_2=uz+Ay,\qquad c_3=z+By .
 \end{equation}
 
 \begin{lemma}[injectivity in a compatibility class]\label{lem:injective}
-Fix $c_1,c_2,c_3>0$ and $u>0$. Then \eqref{eq:totals} has at most one solution
-$(z,y)\in\R^2_{>0}$. Consequently the map $x\mapsto x_2/x_3$ is injective on the
-positive steady states of any fixed compatibility class.
+Fix $c_1,c_2,c_3>0$ and $u>0$. Then \eqref{eq:totals} has at most one solution $(z,y)\in\R^2_{>0}$. Consequently $x\mapsto x_2/x_3$ is injective on the positive steady states of any fixed compatibility class.
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-Eliminate $z=c_3-By>0$ from the third equation. The first equation then reads
-$c_1=(A+B)y+H y/(c_3-By)$, whose right-hand side is strictly increasing in $y$
-on the interval where $z>0$; hence at most one solution. The second equation
-determines $u$ from $(z,y)$, so two steady states with equal totals and equal
-$u$ coincide.
+\begin{proof}
+Substituting $z=c_3-By>0$ into the first equation of \eqref{eq:totals} gives $c_1=(A+B)y+Hy/(c_3-By)$. Because $A,B,H>0$, the right-hand side is strictly increasing on $0<y<c_3/B$ (and tends to $+\infty$ as $y\to (c_3/B)^-$), so $y$ and $z=c_3-By$ are uniquely determined by $u$.
 \end{proof}
 
-\subsection{The eliminant}
+\subsection{The eliminant and steady-state count}
 
-Solving \eqref{eq:totals} linearly for $y$ and $z$ in terms of $u$ and the totals, using
-$c_2=r\,c_3$ with $r=c_2/c_3$, gives the denominator-free identities
+Setting $r=c_2/c_3$ so $c_2=r\,c_3$, solving the last two equations of \eqref{eq:totals} for $(y,z)$ gives the denominator-free identities
 \begin{equation}\label{eq:yz}
-(uB-A)\,y=c_3(u-r),\qquad (uB-A)\,z=c_3\,(rB-A),
+(uB-A)\,y=c_3(u-r),\qquad (uB-A)\,z=c_3\,(rB-A).
 \end{equation}
-and eliminating $(y,z)$ with the first equation of \eqref{eq:totals} yields a single
-equation in $u$. Clearing denominators, define
+Eliminating $(y,z)$ against the first equation of \eqref{eq:totals} and clearing denominators defines the eliminant polynomial
 \begin{equation}\label{eq:eliminant}
 P(u)=c_3\,u\,(\alpha+\beta)(u-r)\,n_r+\eta\,(u-r)\,d-c_1\,u\,d\,n_r,
 \end{equation}
-where, with $L(u)=(u+a_6/a_{11})(1+a_8u/a_{13})$,
-\[
-\alpha=LA,\qquad \beta=LB,\qquad \eta=uLH,\qquad
-d(u)=u\beta-\alpha,\qquad n_r(u)=r\beta-\alpha .
-\]
-Equivalently, as rational functions,
+where $L(u)=(u+a_6/a_{11})(1+a_8u/a_{13})$, $\alpha=LA$, $\beta=LB$, $\eta=uLH$, $d(u)=u\beta-\alpha$, and $n_r(u)=r\beta-\alpha$. Equivalently, as rational functions,
 \begin{equation}\label{eq:factorization}
 P(u)=u\,L(u)^2\,Q(u),\qquad
 Q(u)=c_3(A+B)(u-r)(rB-A)+H(u-r)(uB-A)-c_1(uB-A)(rB-A).
 \end{equation}
-Since $u>0$ and $L(u)>0$, the positive roots of $P$ and of $Q$ coincide.
+Since $u>0$ and $L(u)>0$, the positive roots of $P$ and $Q$ coincide.
 
 \begin{lemma}[the eliminant vanishes]\label{lem:root}
-If $x>0$ is a positive steady state with totals $(c_1,c_2,c_3)$ and
-$u=x_2/x_3$, then $P(u)=0$.
+If $x>0$ is a positive steady state with totals $(c_1,c_2,c_3)$ and $u=x_2/x_3$, then $P(u)=0$.
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-Combine \eqref{eq:yz} with \eqref{eq:totals} and multiply by the positive
-denominator $L(u)^2$; the resulting identity is \eqref{eq:factorization}.
+\begin{proof}
+Combine \eqref{eq:yz} with \eqref{eq:totals} and multiply by $u\,L(u)^2>0$ to obtain \eqref{eq:factorization}.
 \end{proof}
 
 \begin{lemma}[degree]\label{lem:degree}
-$P$ is a nonzero polynomial with positive leading coefficient. Its degree is $7$
-when $a_8>0$ and $5$ when $a_8=0$.
+$P$ is a nonzero polynomial with positive leading coefficient, of degree $7$ when $a_8>0$ and degree $5$ when $a_8=0$.
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-Write $\rho=a_8/a_{13}$ (the coefficient of $u$ in the second factor of $L$).
-Expanding \eqref{eq:eliminant} with the definitions of
-$A,B,H,r_4,r_6,r_8,r_{11}$ gives, when $a_8>0$, degree $7$ with leading
-coefficient
+\begin{proof}
+Write $\rho=a_8/a_{13}$. Exact polynomial expansion of \eqref{eq:eliminant} (formalized as \texttt{degree\_full} and \texttt{degree\_zero}) yields degree $7$ when $a_8>0$ with leading coefficient
 \[
 \Big(\frac{\rho\,(1+a_2a_7)}{a_3a_{12}}\Big)
-\Big(\rho+\frac{\rho\,(1+a_2a_7)}{a_3}\Big),
+\Big(\rho+\frac{\rho\,(1+a_2a_7)}{a_3}\Big)>0,
 \]
-and, when $a_8=0$, degree $5$ with leading coefficient
+and degree $5$ when $a_8=0$ with leading coefficient
 \[
 \Big(\frac{a_1a_9}{a_{13}}+\frac{1+a_2a_7}{a_3a_{12}}\Big)
-\Big(1+\frac{1+a_2a_7}{a_3}+a_1a_9\Big);
+\Big(1+\frac{1+a_2a_7}{a_3}+a_1a_9\Big)>0.\qedhere
 \]
-each is a product of positive quantities, hence positive. In the formalization
-these are the explicit leading coefficients of \texttt{degree\_full} and
-\texttt{degree\_zero}, where both the degree and its sign are established by
-exact polynomial expansion.
 \end{proof}
-
-\subsection{Two roots are not steady states}
 
 \begin{lemma}[a negative root]\label{lem:negative}
 If $r>0$ then $P$ has a root $u_{\mathrm{neg}}<0$.
 \end{lemma}
 
 \begin{proof}
-$P(0)=(-r)\,\eta(0)\,d(0)>0$ because $\eta(0)>0$, $d(0)=-\alpha(0)<0$ and
-$r>0$ (the term carries no factor $c_3$: in \eqref{eq:eliminant} only the
-middle summand survives at $u=0$). By Lemma~\ref{lem:degree} the degree of $P$ is odd and its leading
-coefficient is positive, so $P(u)\to-\infty$ as $u\to-\infty$ and the
-intermediate value theorem gives a root on $(-\infty,0)$.
+In \eqref{eq:eliminant}, only the middle summand survives at $u=0$, giving $P(0)=(-r)\,\eta(0)\,d(0)>0$ since $\eta(0)>0$, $d(0)=-\alpha(0)<0$, and $r>0$. By Lemma~\ref{lem:degree}, $P$ has odd degree and positive leading coefficient, so $P(u)\to-\infty$ as $u\to-\infty$; the intermediate value theorem yields $u_{\mathrm{neg}}<0$.
 \end{proof}
 
 \begin{lemma}[a root on the non-physical branch]\label{lem:ghost}
-If $c_1,c_3>0$ then there is $u_*>0$ with $P(u_*)=0$ and
+If $c_1,c_3>0$ then there exists $u_*>0$ with $P(u_*)=0$ and
 \begin{equation}\label{eq:ghost}
 d(u_*)\,n_r(u_*)<0 \quad\text{or}\quad \big(u_*=r\ \text{and}\ d(r)=0\big).
 \end{equation}
 In the second case $(X-r)^2$ divides $P$.
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-Fix $c_1$ and $c_3$. Besides the physical branch, the quadratic in
-\eqref{eq:totals} has a ``large'' root: for every $u>0$ let $f_-(u)>1$ be the
-larger root, put $z=c_3\big(1-f_-(u)\big)$ and $y_-(u)=c_3f_-(u)/B(u)>0$. This
-point has substrate total $c_1$ and phosphatase total $c_3$ by construction, but
-$z<0$, so it is not physical. Its total kinase $E_-(u)=u\,z+A(u)\,y_-(u)$ is
-continuous on $(0,\infty)$, tends to $+\infty$ as $u\to0^+$ and to $-\infty$ as
-$u\to\infty$; hence $E_-(u_*)=c_2$ for some $u_*>0$. The corresponding point then
-has all three totals $(c_1,c_2,c_3)$, and the root identity
-\eqref{eq:factorization} requires only $z\ne0$, not $z>0$, so $P(u_*)=0$.
-Multiplying the second identity of \eqref{eq:yz} by $L(u_*)^2(u_*B(u_*)-A(u_*))$
-and substituting $d=L\,(uB-A)$, $n_r=L\,(rB-A)$ yields the exact identity
-$c_3\,d(u_*)\,n_r(u_*)=z\,d(u_*)^2$, obtained without dividing by $d(u_*)$.
-Since $c_3>0$ and $z<0$, its right-hand side is $\le0$. Thus
-$d(u_*)\,n_r(u_*)<0$ unless $d(u_*)=0$; when $d(u_*)=0$, the first identity
-$d(u_*)\,y_-(u_*)=c_3\,L(u_*)(u_*-r)$ together with $c_3\,L(u_*)>0$ forces
-$u_*=r$ and $d(r)=n_r(r)=0$, in which case $(u-r)$ occurs at least twice in
-every summand of \eqref{eq:eliminant} and $(X-r)^2\mid P$.
+\begin{proof}
+Eliminating $z=c_3(1-f)$ and $y=c_3f/B$ in the first equation of \eqref{eq:totals} yields the quadratic
+\begin{equation}\label{eq:quadf}
+c_3(A+B)f^2-\big(c_1B+c_3(A+B)+H\big)f+c_1B=0.
+\end{equation}
+Its larger root $f_-(u)>1$ defines a non-physical branch with $z=c_3(1-f_-(u))<0$ and $y_-(u)=c_3f_-(u)/B(u)>0$ satisfying the $c_1$ and $c_3$ conservations for all $u>0$. Its kinase total $E_-(u)=uz+A(u)y_-(u)$ is continuous on $(0,\infty)$, with $E_-(u)\to+\infty$ as $u\to 0^+$ and $E_-(u)\to-\infty$ as $u\to\infty$, so $E_-(u_*)=c_2$ for some $u_*>0$. Because \eqref{eq:factorization} uses only $z\ne 0$, we have $P(u_*)=0$. Multiplying the second identity of \eqref{eq:yz} by $L(u_*)^2(u_*B(u_*)-A(u_*))$ gives the division-free identity $c_3\,d(u_*)\,n_r(u_*)=z\,d(u_*)^2\le 0$. Thus $d(u_*)\,n_r(u_*)<0$ unless $d(u_*)=0$; in the latter case $d(u_*)y_-(u_*)=c_3L(u_*)(u_*-r)$ forces $u_*=r$ and $d(r)=n_r(r)=0$, whence $(X-r)^2\mid P$ directly from \eqref{eq:eliminant}.
 \end{proof}
 
 \begin{lemma}[sign on the physical branch]\label{lem:branch}
-If $u=x_2/x_3$ comes from a positive steady state, then
-$d(u)\,n_r(u)\ge0$.
+If $u=x_2/x_3$ comes from a positive steady state, then $d(u)\,n_r(u)\ge 0$.
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-On the physical branch $z>0$. Multiplying the second identity of \eqref{eq:yz}
-by $L(u)^2(uB(u)-A(u))$ with $d=L\,(uB-A)$ and $n_r=L\,(rB-A)$ yields the exact
-identity $c_3\,d(u)\,n_r(u)=z\,d(u)^2$, without dividing by $d(u)$. Since $c_3>0$,
-$z>0$ and $d(u)^2\ge0$, the right-hand side is nonnegative, so
-$d(u)\,n_r(u)\ge0$; the degenerate case $d(u)=0$ is included.
+\begin{proof}
+On the physical branch $z>0$, so the same division-free identity $c_3\,d(u)\,n_r(u)=z\,d(u)^2$ gives $d(u)\,n_r(u)\ge 0$ (including when $d(u)=0$).
 \end{proof}
 
 \begin{theorem}[count of positive steady states]\label{thm:upper}
-Let $k$ be an admissible rate vector---all eighteen rate constants strictly
-positive, except that the rebinding rate $\kon=k_4\ge0$ may vanish---let
-$x_0>0$, and let $S$ be a finite set of positive steady states in the
-compatibility class of $x_0$. Then
+Let $k$ be an admissible rate vector ($k_4=\kon\ge 0$ and all other $17$ rates strictly positive), let $x_0>0$, and let $S$ be a finite set of positive steady states in the compatibility class of $x_0$. Then
 \[
 |S|+2\le \deg P .
 \]
-In particular $|S|\le 5$ for the full network and $|S|\le3$ for the network with
-$\kon=0$.
+In particular, $|S|\le 5$ for the full network and $|S|\le 3$ for the $\kon=0$ subnetwork.
 \end{theorem}
 
 \begin{proof}
-By Lemma~\ref{lem:injective} the map $x\mapsto u=x_2/x_3$ is injective on $S$,
-so its image $S'=\{x_2/x_3 : x\in S\}$ has $|S'|=|S|$ and consists of positive
-roots of $P$ (Lemma~\ref{lem:root}). Let $u_{\mathrm{neg}}<0$ be the root of
-Lemma~\ref{lem:negative} and $u_*>0$ the root of Lemma~\ref{lem:ghost}; clearly
-$u_{\mathrm{neg}}\notin S'$. If $u_*\notin S'$, then $u_{\mathrm{neg}}$ and
-$u_*$ are two distinct roots of $P$ outside $S'$, giving $|S|+2=|S'|+2\le\deg P$.
-If instead $u_*\in S'$, then Lemma~\ref{lem:branch} yields
-$d(u_*)\,n_r(u_*)\ge0$, which excludes the first disjunct of \eqref{eq:ghost}
-and therefore forces the second disjunct: $u_*=r$, $d(r)=0$, and
-$(X-r)^2\mid P$. Hence $u_*$ has multiplicity at least $2$ in $P$, while
-$u_{\mathrm{neg}}\notin S'$ supplies one further root, so counting roots with
-multiplicity again yields $|S|+2=|S'|+2\le\deg P$.
+By Lemmas~\ref{lem:injective} and~\ref{lem:root}, $S'=\{x_2/x_3:x\in S\}$ has $|S'|=|S|$ and consists of positive roots of $P$. Let $u_{\mathrm{neg}}<0$ and $u_*>0$ be the roots of Lemmas~\ref{lem:negative} and~\ref{lem:ghost}. Clearly $u_{\mathrm{neg}}\notin S'$. If $u_*\notin S'$, then $u_{\mathrm{neg}}$ and $u_*$ furnish two distinct roots outside $S'$, so $|S'|+2\le \deg P$. If instead $u_*\in S'$, Lemma~\ref{lem:branch} rules out $d(u_*)n_r(u_*)<0$ in \eqref{eq:ghost}, forcing $u_*=r$ and $(X-r)^2\mid P$; counting $u_*$ with multiplicity at least $2$ together with $u_{\mathrm{neg}}\notin S'$ again yields $|S|+2\le \deg P$. Applying Lemma~\ref{lem:degree} gives the two bounds.
 \end{proof}
 
-\subsection{Stability}
+\subsection{Stability count}
 
-Let $J(x)$ be the Jacobian of \eqref{eq:ode} at $x$. Because the mass-action
-vector field takes values in the nine-dimensional stoichiometric subspace
-$\mathcal S=\ker\big(x\mapsto(c_1,c_2,c_3)\big)$, its derivative $J(x)$ maps
-$\R^{12}$ into $\mathcal S$ and restricts to an endomorphism of $\mathcal S$; let
-$J_{\mathrm{red}}(x)$ be the $9\times9$ matrix of that restriction to
-$\mathcal S$ in a fixed basis. A steady state is \emph{Hurwitz stable} if every
-eigenvalue of $J_{\mathrm{red}}(x)$ has strictly negative real part.
+Let $J(x)$ be the Jacobian of \eqref{eq:ode} at $x$. Since the vector field maps into $\mathcal S=\ker(c_1,c_2,c_3)$, $J(x)$ restricts to an endomorphism of $\mathcal S$, represented in a fixed basis by the $9\times 9$ reduced Jacobian $J_{\mathrm{red}}(x)$. A steady state is \emph{Hurwitz stable} if every eigenvalue of $J_{\mathrm{red}}(x)$ has strictly negative real part.
 
-The reduced Jacobian along the branch \eqref{eq:lift} has a determinant that is
-proportional to the slope of the total kinase. Let
-$E_+(u)=c_2$ evaluated on the physical branch, that is
+On the physical branch $f_+(u)\in(0,1)$ (the smaller positive root of \eqref{eq:quadf}), define the total kinase function
 \begin{equation}\label{eq:Eplus}
 E_+(u)=u\,z(u)+A(u)\,y(u),\qquad z(u)=c_3\big(1-f_+(u)\big),\quad
-y(u)=\frac{c_3 f_+(u)}{B(u)},
+y(u)=\frac{c_3 f_+(u)}{B(u)}.
 \end{equation}
-where $f_+(u)$ is the smaller positive root of
-$c_3(A+B)f^2-\big(c_1B+c_3(A+B)+H\big)f+c_1B=0$.
 
 \begin{lemma}[determinant--slope identity]\label{lem:slope}
-For every $u>0$ there is $C(u)>0$ with
+For every $u>0$ there is $C(u)>0$ such that
 \begin{equation}\label{eq:slope}
 \Det J_{\mathrm{red}}\big(x(u)\big)=-C(u)\,E_+'(u),
 \end{equation}
-where $x(u)$ is the point \eqref{eq:lift} on the physical branch. Explicitly
-$C(u)=|\Det K(u)|\,\big[H y/z^2\cdot B+A+B+H/z\big]/z$, where $K(u)$ is the
-$9\times9$ kinetic minor of the network, which satisfies $\Det K(u)<0$ for all
-$u>0$.
+where $x(u)$ is the point \eqref{eq:lift} on the physical branch. Explicitly, $C(u)=|\Det K(u)|\,\big[(Hy/z^2)B+A+B+H/z\big]/z$, where $K(u)$ is the $9\times 9$ kinetic minor of the network, satisfying $\Det K(u)<0$ for all $u>0$.
 \end{lemma}
 
-\begin{proof}[Proof sketch]
-Change coordinates on $\R^{12}$ to the twelve-column frame consisting of three
-tangent columns---the total derivative $\frac{d}{du}x(u)$ along the physical
-branch with $(c_1,c_3)$ held fixed, together with the partial derivatives
-$\partial_z x,\partial_y x$ of \eqref{eq:lift}---and the nine standard ambient
-coordinate-basis columns corresponding to the nine dependent species. Measuring
-the first three outputs by the three conservation functionals $(c_1,c_2,c_3)$
-and the remaining nine by the kinetic ODE components makes the matrix upper
-block triangular, with a $3\times3$ total block $T(u)$ and the $9\times9$
-kinetic minor $K(u)$. Because $(c_1,c_3)$ are constant along $\frac{d}{du}x(u)$,
-the first column of $T(u)$ is $(0,E_+'(u),0)^\top$, so $E_+'(u)$ sits at the
-$(2,1)$ entry and
-$\Det T(u)=E_+'(u)\,\big[\tfrac{Hy}{z^2}B+A+B+\tfrac{H}{z}\big]$; the kinetic
-minor has $\Det K(u)<0$, obtained from the mass-action Jacobian of the nine
-non-conserved species. Dividing by the determinant $z>0$ of the same frame in
-raw coordinates yields \eqref{eq:slope}. The identity is
-\texttt{determinant\_slope} in the formalization.
+\begin{proof}
+Take the $12$-column frame on $\R^{12}$ formed by the three tangent columns---$\frac{d}{du}x(u)$ along the physical branch at fixed $(c_1,c_3)$, together with $\partial_z x$ and $\partial_y x$ from \eqref{eq:lift}---and the $9$ standard coordinate-basis columns for the dependent species. Evaluating the $3$ conservation functionals $(c_1,c_2,c_3)$ first and the $9$ kinetic ODE components next renders the matrix upper block triangular, with a $3\times 3$ total block $T(u)$ and the $9\times 9$ kinetic minor $K(u)$. Because $(c_1,c_3)$ are constant along $\frac{d}{du}x(u)$, the first column of $T(u)$ is $(0,E_+'(u),0)^\top$, yielding $\Det T(u)=E_+'(u)\,\big[\tfrac{Hy}{z^2}B+A+B+\tfrac{H}{z}\big]$. Direct evaluation of the mass-action Jacobian of the nine non-conserved species gives $\Det K(u)<0$; dividing by the frame determinant $z>0$ gives \eqref{eq:slope}. (Formalized as \texttt{determinant\_slope}.)
 \end{proof}
 
-\begin{lemma}[Hurwitz stability forces a downward determinant]\label{lem:hurwitzdet}
+\begin{lemma}[Hurwitz stability forces negative determinant]\label{lem:hurwitzdet}
 If $x$ is Hurwitz stable, then $\Det J_{\mathrm{red}}(x)<0$.
 \end{lemma}
 
 \begin{proof}
-The characteristic polynomial
-$\chi(\lambda)=\prod_{i=1}^{9}(\lambda-\lambda_i)$ of the real $9\times9$
-matrix $J_{\mathrm{red}}(x)$ satisfies $\chi(0)=\prod_i(-\lambda_i)>0$ because
-the real eigenvalues are negative and the non-real ones occur in conjugate
-pairs. On the other hand $\chi(0)=\Det(-J_{\mathrm{red}})=(-1)^9\Det
-J_{\mathrm{red}}=-\Det J_{\mathrm{red}}$. Hence $\Det J_{\mathrm{red}}<0$.
+The characteristic polynomial $\chi(\lambda)=\prod_{i=1}^9(\lambda-\lambda_i)$ of the real $9\times 9$ matrix $J_{\mathrm{red}}(x)$ satisfies $\chi(0)=\prod_i(-\lambda_i)>0$ (real eigenvalues are negative and non-real ones occur in conjugate pairs). Since $\chi(0)=\Det(-J_{\mathrm{red}})=(-1)^9\Det J_{\mathrm{red}}$, we obtain $\Det J_{\mathrm{red}}<0$.
 \end{proof}
 
 \begin{lemma}[crossing count]\label{lem:cross}
-Let $g$ be continuous on an interval $I$, let $c\in\R$, and let $U\subset I$ be
-a finite set of points at which $g$ crosses $c$ upwards, i.e.\ $g<c$ on a left
-neighbourhood and $g>c$ on a right neighbourhood. Then the number $m$ of
-solutions of $g(u)=c$ in $I$ satisfies $2|U|\le m+1$.
+Let $g$ be continuous on an interval $I$, let $c\in\R$, and let $U\subset I$ be a finite set of points at which $g$ crosses $c$ upwards ($g<c$ on a left neighbourhood and $g>c$ on a right neighbourhood). Then the number $m$ of solutions of $g(u)=c$ in $I$ satisfies $2|U|\le m+1$.
 \end{lemma}
 
 \begin{proof}
-Order $U=\{u_1<\dots<u_k\}$. Between $u_i$ and $u_{i+1}$ the function must
-return below $c$ and come back, so there is at least one downward crossing in
-$(u_i,u_{i+1})$; these $k-1$ downward crossings are distinct from the $k$
-upward ones, giving at least $2k-1$ solutions of $g=c$.
+Ordering $U=\{u_1<\dots<u_k\}$, continuity forces at least one downward crossing in each $(u_i,u_{i+1})$; these $k-1$ points are distinct from $U$, giving $m\ge 2k-1$.
 \end{proof}
 
 \begin{theorem}[count of stable steady states]\label{thm:stable}
-Let $m$ be an upper bound for the number of positive steady states in a
-compatibility class. Then that class contains at most
-$\lfloor (m+1)/2\rfloor$ Hurwitz stable positive steady states. In particular the
-full network has at most $3$ stable positive steady states per class, and the
-$\kon=0$ network at most $2$.
+If a compatibility class has at most $m$ positive steady states, then it contains at most $\lfloor (m+1)/2\rfloor$ Hurwitz stable positive steady states. In particular, the full network has at most $3$ stable steady states per class, and the $\kon=0$ subnetwork at most $2$.
 \end{theorem}
 
 \begin{proof}
-By Lemma~\ref{lem:injective}, distinct stable states have distinct ratios $u$,
-and each of them satisfies $E_+(u)=c_2$ by \eqref{eq:Eplus}. By
-Lemma~\ref{lem:hurwitzdet} and Lemma~\ref{lem:slope},
-$E_+'(u)>0$ at each of them, so each is an upward crossing of the level $c_2$.
-Lemma~\ref{lem:cross} then gives $2|S|\le m+1$, where $m$ bounds the total
-number of crossings, hence of steady states. Taking $m=5$ and $m=3$ from
-Theorem~\ref{thm:upper} gives the two assertions.
+Distinct stable steady states map to distinct $u$ (Lemma~\ref{lem:injective}) solving $E_+(u)=c_2$. By Lemmas~\ref{lem:slope} and~\ref{lem:hurwitzdet}, $E_+'(u)>0$ at each stable state, so each is an upward crossing of $c_2$. Lemma~\ref{lem:cross} gives $2|S|\le m+1$; inserting $m=5$ and $m=3$ from Theorem~\ref{thm:upper} yields both bounds.
 \end{proof}
 
 \begin{remark}
-The proof uses only that the stable states are upward crossings. Upward
-crossings that are not stable are counted in $m$ and do not reduce the bound, so
-Theorem~\ref{thm:stable} is not conditional on a converse of
-Lemma~\ref{lem:hurwitzdet}.
+The proof uses only that every stable state is an upward crossing; unstable upward crossings still count toward $m$, so Theorem~\ref{thm:stable} does not assume any converse to Lemma~\ref{lem:hurwitzdet}.
 \end{remark}
 
-\section{The witness in the full network}\label{sec:witness}
+\section{The \texorpdfstring{$(5,3)$}{(5, 3)} witness in the full network}\label{sec:witness}
 
-\subsection{Rate constants and totals}
+\subsection{Rates, eliminant, and five positive steady states}
 
-Take
+In the channel order of Table~\ref{tab:reactions}, take
 \begin{equation}\label{eq:kappa}
 \kappa=\Big(400,\,1,\,1,\,1,\,100,\,200,\,2,\,1,\,1,\,1,\,\tfrac{27}{4},\,18,\,
-1,\,46,\,45,\,201,\,1,\,200\Big)
+1,\,46,\,45,\,201,\,1,\,200\Big),
 \end{equation}
-in the channel order of Table~\ref{tab:reactions}, and
+with conserved totals
 \begin{equation}\label{eq:totals-witness}
 (c_1,c_2,c_3)=\Big(\tfrac{107}{25},\,\tfrac{37}{10},\,1\Big).
 \end{equation}
-The corresponding effective parameters \eqref{eq:effective} are
-\[
-(a_1,\dots,a_{13})=\Big(1,\,45,\,1,\,200,\,1,\,\tfrac{3}{20},\,\tfrac25,\,
-\tfrac12,\,1,\,200,\,1,\,1,\,1\Big),
-\]
-so $a_8=\tfrac12>0$ and the eliminant has degree $7$. Expanding
-\eqref{eq:eliminant} gives the primitive integer polynomial
+The effective parameters \eqref{eq:effective} are
+$(a_1,\dots,a_{13})=(1,45,1,200,1,\tfrac{3}{20},\tfrac{2}{5},\tfrac{1}{2},1,200,1,1,1)$.
+Since $a_8=\tfrac{1}{2}>0$, expanding \eqref{eq:eliminant} yields the primitive ($\gcd=1$) degree-$7$ integer polynomial
 \begin{equation}\label{eq:P7}
 \begin{split}
 P_7(u)={}&152000000\,u^{7}-1744768000\,u^{6}+7113505720\,u^{5}
@@ -760,366 +460,173 @@ P_7(u)={}&152000000\,u^{7}-1744768000\,u^{6}+7113505720\,u^{5}
 &+7164741031\,u^{3}-753107032\,u^{2}-249929634\,u+27040932 .
 \end{split}
 \end{equation}
+$P_7$ has seven real roots isolated by the exact rational intervals of Table~\ref{tab:roots}. The two excluded roots are precisely those of Lemmas~\ref{lem:negative} and~\ref{lem:ghost}: the negative root has negative $x_3,x_9,x_{12}$, and the non-physical root $u\approx 3.6926$ has negative $x_1,x_2,x_3,x_9,x_{10},x_{12}$. The five remaining roots $u_1<u_2<u_3<u_4<u_5$ lift via \eqref{eq:lift} to five strictly positive steady states in one compatibility class (Table~\ref{tab:steady}). As an auxiliary numerical sanity check (not a premise of the exact Lean proof), refining the five roots to $90$ digits and evaluating \eqref{eq:ode} and \eqref{eq:conservation} in $100$-decimal \texttt{mpmath} (\texttt{certify.py}) yields a maximum absolute ODE residual of $6.43\times 10^{-101}$ and maximum total deviation of $1.19\times 10^{-91}$.
 
-\subsection{Root isolation}
-
-$P_7$ has seven real roots. They are isolated by rational endpoints as follows.
-
-\begin{table}[h]
+\begin{table}[htb]
 \centering
 \small
-\caption{The seven real roots of $P_7$, isolated by rational intervals, and
-their status. The endpoints are exact: each is a rational with denominator
-$10^{12}$ or a two-digit decimal. The three stable brackets are $10^{-12}$ wide
-because they feed the interval stability certificate.}
+\caption{Exact rational isolating intervals for the seven real roots of $P_7$. Endpoints have denominator $10^{12}$ (for the three stable brackets feeding the interval stability certificates) or two decimal places.}
 \label{tab:roots}
 \begin{tabular}{@{}clll@{}}
 \toprule
 Root & Isolating interval & $u$ (approximate) & Status\\
 \midrule
 $0$ & $(-1,\,0)$ & $-0.1716338086$ & negative root (Lemma~\ref{lem:negative})\\
-$1$ & $(0.102408255515,\,0.102408255516)$ & $0.1024082555$ & stable\\
-$2$ & $(0.31,\,0.32)$ & $0.3164047718$ & saddle\\
-$3$ & $(0.799413224842,\,0.799413224843)$ & $0.7994132248$ & stable\\
-$4$ & $(2.6,\,2.7)$ & $2.6495270095$ & saddle\\
+$1$ & $(0.102408255515,\,0.102408255516)$ & $0.1024082555$ & stable ($u_1$)\\
+$2$ & $(0.31,\,0.32)$ & $0.3164047718$ & saddle ($u_2$)\\
+$3$ & $(0.799413224842,\,0.799413224843)$ & $0.7994132248$ & stable ($u_3$)\\
+$4$ & $(2.6,\,2.7)$ & $2.6495270095$ & saddle ($u_4$)\\
 $5$ & $(3.69,\,3.70)$ & $3.6926119015$ & non-physical root (Lemma~\ref{lem:ghost})\\
-$6$ & $(4.090005487610,\,4.090005487611)$ & $4.0900054876$ & stable\\
+$6$ & $(4.090005487610,\,4.090005487611)$ & $4.0900054876$ & stable ($u_5$)\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Ordering the roots by magnitude, the five physical ones are
-$u_1<u_2<u_3<u_4<u_5$; the negative root and the root on the non-physical
-branch are the two predicted by Lemmas~\ref{lem:negative} and~\ref{lem:ghost}.
-Every physical root has all twelve coordinates positive, and the two excluded
-roots do not: the negative root has negative $x_3$, $x_9$ and $x_{12}$, and the
-root $u\approx3.6926$ has negative $x_1$, $x_2$, $x_3$, $x_9$, $x_{10}$, $x_{12}$.
-This is exactly the structure of Theorem~\ref{thm:upper}: seven roots, two of
-which cannot be steady states, leaving at most five.
-
-\subsection{The five positive steady states}
-
-Substituting each physical root into \eqref{eq:lift} gives the concentrations of
-Table~\ref{tab:steady}, printed as ten-digit approximate display values; the
-proof itself is exact and uses the rational brackets, not these decimals. As a
-numerical check, substituting the five high-precision roots (refined to $90$
-digits and evaluated with $100$-decimal \texttt{mpmath} in \texttt{certify.py})
-into \eqref{eq:ode} gives a maximum absolute right-hand side of
-$6.43\times10^{-101}$, and the three totals deviate from
-\eqref{eq:totals-witness} by at most $1.19\times10^{-91}$. These residuals
-reflect the working precision of that recomputation, not the exact proof, and
-are not premises of it.
-
-\begin{table}[t]
+\begin{table}[htb]
 \centering
 \small
-\caption{The five positive steady states of the full network at the rates
-\eqref{eq:kappa} and totals \eqref{eq:totals-witness}. Columns correspond to
-$u_1<\dots<u_5$.}
+\caption{Ten-digit display values of the five positive steady states of the full network at rates \eqref{eq:kappa} and totals \eqref{eq:totals-witness} ($u_1<\dots<u_5$).}
 \label{tab:steady}
 \setlength{\tabcolsep}{4pt}
 \input{tab_steady.tex}
 \end{table}
 
-\subsection{The 45 eigenvalues}
+\subsection{Eigenvalues, branch geometry, and main theorem}
 
-For each of the five steady states the reduced Jacobian is a real $9\times9$
-matrix; Table~\ref{tab:eigen} lists all $5\times9=45$ eigenvalues as approximate
-numerical values. Table~\ref{tab:summary} condenses them: the three states with
-$u_1,u_3,u_5$ have all eigenvalues in the open left half-plane, while the states
-with $u_2$ and $u_4$ each have exactly one eigenvalue with positive real part.
-Two different certificates stand behind this table. The Hurwitz stability of the
-three stable states is what is proved in Lean, by exact integer interval
-Gershgorin bounds (Section~\ref{sec:formal}). The precise count ``exactly one
-eigenvalue in the right half-plane'' at each of the two saddles is \emph{not} a
-Lean proposition; it is certified separately by an outward-rounded interval
-Routh computation over the rational brackets (\texttt{certificates.json}), whose
-first column changes sign exactly once at each saddle and not at all at the
-stable states.
+Table~\ref{tab:eigen} lists all $5\times 9=45$ approximate eigenvalues of the reduced Jacobians, and Table~\ref{tab:summary} summarizes their stability invariants: states $u_1,u_3,u_5$ lie in the open left half-plane, while $u_2$ and $u_4$ each have one eigenvalue in the right half-plane. Two distinct certificates back these claims. First, the Hurwitz stability of $u_1,u_3,u_5$ is formally proved in Lean via exact integer interval Gershgorin bounds (Section~\ref{sec:formal}). Second, the exact count of ``one right-half-plane eigenvalue'' at each saddle is \emph{not} a Lean proposition; it is certified outside Lean by an outward-rounded rational interval Routh computation over the isolating brackets (\texttt{certificates.json}), whose first column exhibits exactly $1$ sign change at $u_2,u_4$ and $0$ at $u_1,u_3,u_5$.
 
-\begin{table}[t]
+\begin{table}[htb]
 \centering
-\caption{All $45$ eigenvalues of the reduced Jacobians, listed as real and
-imaginary parts. Every non-real eigenvalue occurs together with its conjugate.
-States $1,3,5$ (that is, $u_1,u_3,u_5$) are Hurwitz stable; states $2,4$ are
-saddles with one eigenvalue in the right half-plane.}
+\caption{All $45$ approximate eigenvalues of the reduced Jacobians at the five steady states of Table~\ref{tab:steady}. States $1,3,5$ ($u_1,u_3,u_5$) are Hurwitz stable; states $2,4$ ($u_2,u_4$) are saddles with one right-half-plane eigenvalue.}
 \label{tab:eigen}
-\scriptsize
-\begin{minipage}[t]{0.48\textwidth}
-\centering
 \input{tab_eigen_left.tex}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\centering
+
+\vspace{0.5em}
 \input{tab_eigen_right.tex}
-\end{minipage}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[htb]
 \centering
 \small
-\caption{Stability summary. $\max\real\lambda$ is the spectral abscissa of the
-reduced Jacobian, ``RHP'' the number of eigenvalues with positive real part, and
-``sign changes'' the number of sign changes in the first column of the Routh
-array.}
+\caption{Stability summary for the five steady states: spectral abscissa $\max\real\lambda$, count of right-half-plane (RHP) eigenvalues, and sign changes in the first column of the interval Routh array.}
 \label{tab:summary}
 \input{tab_summary.tex}
 \end{table}
 
-\subsection{Why three of them are stable: the branch curve}
+Geometrically, the steady states in the class are the intersections of the physical branch curve $E_+(u)$ of \eqref{eq:Eplus} with the horizontal line $c_2=37/10$ (Figure~\ref{fig:branch}). The curve crosses $c_2$ five times with alternating slopes: the three upward crossings ($E_+'>0$, hence $\Det J_{\mathrm{red}}<0$ by Lemma~\ref{lem:slope}) are the three Hurwitz stable states $u_1,u_3,u_5$, and the two downward crossings are the saddles $u_2,u_4$.
 
-The counting of stable states has a transparent geometric meaning. The function
-$E_+$ of \eqref{eq:Eplus} is the total amount of kinase carried by the physical
-branch as a function of the ratio $u=x_2/x_3$; a steady state in the class with
-total kinase $c_2$ is precisely a solution of $E_+(u)=c_2$, and by
-Lemmas~\ref{lem:slope} and~\ref{lem:hurwitzdet} every stable state is an
-upward crossing of the level $c_2$ (only this direction is used; see the remark
-after Theorem~\ref{thm:stable}). Figure~\ref{fig:branch} plots $E_+$ for the
-witness rates on a logarithmic scale. The curve crosses the level $c_2=37/10$
-five times, alternately upwards and downwards, at the five roots of
-Table~\ref{tab:roots}: the three upward crossings are the three states certified
-Hurwitz stable by their interval Gershgorin certificates
-(Table~\ref{tab:summary}), and the two downward crossings are the two saddles.
-This is the mechanism behind Theorem~\ref{thm:stable}: between two upward
-crossings the continuous curve must return and cross downward, so $k$ upward
-crossings force at least $2k-1$ crossings, and a network with at most five steady
-states cannot support more than three stable ones.
-
-\begin{figure}[t]
+\begin{figure}[htb]
 \centering
-\input{fig_kinase_curve.tex}
-\caption{Total kinase $E_+(u)$ along the physical steady-state branch for the
-rates \eqref{eq:kappa}, as a function of $u=x_2/x_3$ on a logarithmic scale. The
-dashed line is the total kinase $c_2=37/10$ of the witness. The five crossings
-are the five positive steady states of Table~\ref{tab:steady}; filled circles
-mark the three upward crossings, certified Hurwitz stable, and open circles the
-two downward crossings, which are saddles. By Lemma~\ref{lem:slope} the sign of
-$E_+'$ is opposite to the sign of $\Det J_{\mathrm{red}}$, so every stable state
-is an upward crossing; the converse is not claimed, and here it happens to hold.}
+\resizebox{0.82\textwidth}{!}{\input{fig_kinase_curve.tex}}
+\caption{Total kinase $E_+(u)$ along the physical branch for rates \eqref{eq:kappa} versus $u=x_2/x_3$ (log scale). The dashed line $c_2=37/10$ intersects the branch five times: filled circles mark the three upward crossings (certified Hurwitz stable) and open circles the two downward crossings (saddles). By Lemma~\ref{lem:slope} every stable state is an upward crossing; here all three upward crossings are stable.}
 \label{fig:branch}
 \end{figure}
 
-\subsection{The main theorem for the full network}
-
 \begin{theorem}\label{thm:main}
-For the full $18$-reaction ERK network the following hold.
+For the full $18$-reaction ERK network:
 \begin{enumerate}
-\item[(a)] With the rate vector \eqref{eq:kappa} and the totals
-      \eqref{eq:totals-witness}, the compatibility class contains exactly five
-      positive steady states, and exactly three of them are Hurwitz stable.
-\item[(b)] For every positive rate vector and every positive initial condition,
-      a compatibility class contains at most five positive steady states and at
-      most three Hurwitz stable ones.
+\item[(a)] With rates \eqref{eq:kappa} and totals \eqref{eq:totals-witness}, the compatibility class contains exactly $5$ positive steady states, and exactly $3$ of them are Hurwitz stable.
+\item[(b)] For every positive rate vector and positive initial condition, a compatibility class contains at most $5$ positive steady states and at most $3$ Hurwitz stable ones.
 \end{enumerate}
-Consequently the maximum number of positive steady states is $5$ and the maximum
-number of positive stable steady states is $3$. Both assertions of
-Conjecture~5.10 are false for the full network.
+Consequently the exact maximum pair is $(5,3)$, disproving both assertions of Conjecture~5.10 for the full network.
 \end{theorem}
 
 \begin{proof}
-(a) The five points of Table~\ref{tab:steady} are distinct positive steady
-states of one compatibility class, and three of them (at $u_1,u_3,u_5$) are
-Hurwitz stable; the latter is proved in Lean by the exact interval Gershgorin
-certificates of Section~\ref{sec:formal}, not read off the approximate
-eigenvalues of Table~\ref{tab:eigen}. Since Theorem~\ref{thm:upper} bounds the
-total number by five, there are exactly five; since Theorem~\ref{thm:stable}
-bounds the stable ones by three, exactly three are stable.
-(b) is Theorem~\ref{thm:upper} and Theorem~\ref{thm:stable} with $m=5$.
+(a) The five points of Table~\ref{tab:steady} are distinct positive steady states in one compatibility class, and $u_1,u_3,u_5$ are certified Hurwitz stable in Lean by exact interval Gershgorin bounds (Section~\ref{sec:formal}). The upper bounds of Theorems~\ref{thm:upper} and~\ref{thm:stable} force the counts to be exact. (b) follows from Theorems~\ref{thm:upper} and~\ref{thm:stable} with $m=5$.
 \end{proof}
 
 \begin{corollary}[tristability]\label{cor:tristable}
-The full ERK network, a single disordered dual-site modification cycle, admits
-three coexisting Hurwitz stable steady states in one compatibility class. No
-feedback loop and no cascade is required.
+The full ERK network---a single disordered dual-site modification cycle---admits three coexisting Hurwitz stable steady states in one compatibility class, with no feedback loop and no cascade.
 \end{corollary}
 
 \section{The \texorpdfstring{$\kon=0$}{k\_on = 0} network is sharp at \texorpdfstring{$(3,2)$}{(3, 2)}}\label{sec:konzero}
 
-Delete channel $4$ and take the $17$ rate constants
+Deleting channel $4$ and taking the $17$ surviving rates
 \begin{equation}\label{eq:kappa-prime}
 \kappa'=\Big(510,\,1,\,50,\,1,\,2,\,\tfrac{11}{10},\,1,\,10,\,5,\,100,\,20,\,1,\,
-\tfrac{101}{2},\,100,\,102,\,1,\,50\Big),
+\tfrac{101}{2},\,100,\,102,\,1,\,50\Big)
 \end{equation}
-indexed by the surviving channels, with totals
-$(c_1,c_2,c_3)=(5,7/5,1)$. Here $a_8=0$, the eliminant has degree $5$, and
-expanding \eqref{eq:eliminant} gives the primitive integer polynomial
+with totals $(c_1,c_2,c_3)=(5,7/5,1)$ gives $a_8=0$ and the primitive degree-$5$ integer eliminant
 \begin{equation}\label{eq:P5}
 P_5(u)=464350\,u^{5}-702105\,u^{4}-1094184\,u^{3}+1060363\,u^{2}
 -188832\,u+4452 .
 \end{equation}
-$P_5$ has five real roots: four positive and one negative. Three of the positive
-roots are the physical steady states; the fourth positive root,
-$u\approx2.1540391958$, lies on the non-physical branch of
-Lemma~\ref{lem:ghost} (it has negative free phosphatase), and the negative root
-is that of Lemma~\ref{lem:negative}. The three physical roots are isolated by
+$P_5$ has five real roots: one negative root (Lemma~\ref{lem:negative}), one non-physical positive root $u\approx 2.1540391958$ with negative free phosphatase (Lemma~\ref{lem:ghost}), and three physical roots isolated by
 \[
-u\in\Big(\tfrac{27785215080}{10^{12}},\tfrac{27785215081}{10^{12}}\Big),\qquad
-u\in\Big(\tfrac{20}{100},\tfrac{21}{100}\Big),\qquad
-u\in\Big(\tfrac{544035028682}{10^{12}},\tfrac{544035028683}{10^{12}}\Big),
+u_1\in\Big(\tfrac{27785215080}{10^{12}},\tfrac{27785215081}{10^{12}}\Big),\quad
+u_2\in\Big(\tfrac{20}{100},\tfrac{21}{100}\Big),\quad
+u_3\in\Big(\tfrac{544035028682}{10^{12}},\tfrac{544035028683}{10^{12}}\Big),
 \]
-that is $u\approx0.0277852151$, $0.2072077517$ and $0.5440350287$. Substituting
-them into \eqref{eq:lift} gives the three steady states of
-Table~\ref{tab:konzero}, all with positive coordinates and with totals exactly
-$(5,7/5,1)$; their reduced Jacobians have the eigenvalues of
-Table~\ref{tab:konzero-eigen}. The first and third states are stable, the second
-is a saddle: the Routh array has no sign change in its first column at the first
-and third states and one sign change at the second.
+approximated by $0.0277852151$, $0.2072077517$, and $0.5440350287$. Lifting via \eqref{eq:lift} gives the three positive steady states of Table~\ref{tab:konzero} with totals $(5,7/5,1)$ and reduced-Jacobian eigenvalues in Table~\ref{tab:konzero-eigen}. States $u_1$ and $u_3$ are Hurwitz stable ($0$ Routh sign changes, certified in Lean); state $u_2$ is a saddle ($1$ Routh sign change, certified by interval Routh).
 
-\begin{table}[t]
+\begin{table}[htb]
 \centering
 \small
-\caption{The three positive steady states of the $\kon=0$ network at the rates
-\eqref{eq:kappa-prime} and totals $(5,7/5,1)$.}
+\caption{The three positive steady states of the $\kon=0$ subnetwork at rates \eqref{eq:kappa-prime} and totals $(5,7/5,1)$.}
 \label{tab:konzero}
 \setlength{\tabcolsep}{6pt}
 \input{tab_konzero.tex}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[htb]
 \centering
-\caption{The $27$ eigenvalues of the reduced Jacobians at the three steady states
-of Table~\ref{tab:konzero}.}
+\caption{All $27$ approximate eigenvalues of the reduced Jacobians at the three steady states of Table~\ref{tab:konzero}.}
 \label{tab:konzero-eigen}
 \input{tab_konzero_eigen.tex}
 \end{table}
 
 \begin{theorem}\label{thm:konzero}
-For the $\kon=0$ ERK network the following hold.
+For the $\kon=0$ ERK subnetwork:
 \begin{enumerate}
-\item[(a)] With the rates \eqref{eq:kappa-prime} and the totals $(5,7/5,1)$ the
-      compatibility class contains exactly three positive steady states, and
-      exactly two of them are Hurwitz stable.
-\item[(b)] For every positive rate vector and every positive initial condition, a
-      compatibility class contains at most three positive steady states and at
-      most two Hurwitz stable ones.
+\item[(a)] With rates \eqref{eq:kappa-prime} and totals $(5,7/5,1)$, the compatibility class contains exactly $3$ positive steady states, and exactly $2$ of them are Hurwitz stable.
+\item[(b)] For every positive rate vector and positive initial condition, a compatibility class contains at most $3$ positive steady states and at most $2$ Hurwitz stable ones.
 \end{enumerate}
-Consequently the maximum is the pair $(3,2)$, and both assertions of
-Conjecture~5.10 hold for this network.
+Consequently the exact maximum pair is $(3,2)$, confirming both assertions of Conjecture~5.10 for this subnetwork.
 \end{theorem}
 
 \begin{proof}
-Same argument as for Theorem~\ref{thm:main}, with $m=3$ from
-Theorem~\ref{thm:upper} (degree $5$ of the eliminant) and
-Theorem~\ref{thm:stable}. The formal statement is even slightly stronger: the
-three steady states are shown to exhaust the class, and the two stable ones to
-exhaust the stable set, so that the characterization is a biconditional.
+Identical to Theorem~\ref{thm:main}, using $m=3$ from Theorems~\ref{thm:upper} and~\ref{thm:stable}. In Lean the witness statement is proved as a biconditional showing that the three steady states exhaust the compatibility class and the two stable states exhaust its stable subset.
 \end{proof}
 
-\section{Formal verification}\label{sec:formal}
+\section{Formal verification and trust boundary}\label{sec:formal}
 
-\subsection{Scope and architecture}
+\subsection{Architecture and exact stability certificates}
 
-Every theorem stated above is proved in Lean~4.36.0 with Mathlib. The
-development consists of $32$ modules in six layers (Table~\ref{tab:modules}),
-living under \path{Conjectures/CatalysisHopfERK/ERK}; the sources are
-archived with this submission and made available via the FormalChem repository
-(\url{https://github.com/FormalChem/FormalChem-Research}). The
-network, its mass-action vector field and its conservation laws are defined from
-the reaction data; the reduction, counting and stability arguments are
-formalized in the generality of an arbitrary admissible rate vector (all
-eighteen rates positive, except that $\kon$ may vanish); the witness is entered
-as explicit rational numbers; and the stability of the stable states is
-discharged by exact integer arithmetic.
+Every theorem above is formalized in Lean~4.36.0 (\path{leanprover/lean4:v4.36.0}) with Mathlib~\texttt{v4.36.0} across $32$ modules in six layers under \path{Conjectures/CatalysisHopfERK/ERK/} (Table~\ref{tab:modules}); sources are archived at \url{https://github.com/FormalChem/FormalChem-Research}. Two formal bridges carry the analysis: identifying the Fr\'echet derivative of the mass-action vector field with the explicit Jacobian (yielding $J_{\mathrm{red}}$), and proving that \eqref{eq:lift} is a bijection between positive steady states and positive triples $(u,z,y)$ matching the totals.
 
-\begin{table}[t]
+\begin{table}[htb]
 \centering
 \small
-\caption{The $32$ modules of the formalization, by layer.}
+\caption{The $32$ Lean~4 modules of the formalization under \texttt{Conjectures/\allowbreak CatalysisHopfERK/\allowbreak ERK/}.}
 \label{tab:modules}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
 \toprule
 Layer & Modules\\
 \midrule
 Network definition & \texttt{Defs}, \texttt{ODE}, \texttt{Stoichiometry}\\
-Reduction & \texttt{Reduction}, \texttt{Elimination}, \texttt{Degree},
-\texttt{Quadratic}\\
-Branch geometry & \texttt{PhysicalBranch}, \texttt{CurveDifferentiation},
-\texttt{NegativeBranch}, \texttt{Nonphysical}, \texttt{RootIntervals}\\
-Jacobian and stability & \texttt{Jacobian}, \texttt{JacobianEntries},
-\texttt{Frames}, \texttt{Gershgorin}, \texttt{IntervalMatrix},
-\texttt{KineticMinor}, \texttt{StabilitySign}, \texttt{Tangents},
-\texttt{Slope}, \texttt{StableCount}\\
-Witnesses and certificates & \texttt{WitnessFull}, \texttt{FullPolynomialMatrix},
-\texttt{FullStability}, \texttt{WitnessKonZero},
-\texttt{KonZeroPolynomialMatrix}, \texttt{KonZeroStability},
-\texttt{StableWitnesses}\\
+Reduction & \texttt{Reduction}, \texttt{Elimination}, \texttt{Degree}, \texttt{Quadratic}\\
+Branch geometry & \texttt{PhysicalBranch}, \texttt{CurveDifferentiation}, \texttt{NegativeBranch}, \texttt{Nonphysical}, \texttt{RootIntervals}\\
+Jacobian \& stability & \texttt{Jacobian}, \texttt{JacobianEntries}, \texttt{Frames}, \texttt{Gershgorin}, \texttt{IntervalMatrix}, \texttt{KineticMinor}, \texttt{StabilitySign}, \texttt{Tangents}, \texttt{Slope}, \texttt{StableCount}\\
+Witnesses \& certificates & \texttt{WitnessFull}, \texttt{FullPolynomialMatrix}, \texttt{FullStability}, \texttt{WitnessKonZero}, \texttt{KonZeroPolynomialMatrix}, \texttt{KonZeroStability}, \texttt{StableWitnesses}\\
 Assembly & \texttt{Sharpness}, \texttt{UpperBound}, \texttt{Statement}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Two bridges carry the mathematical content into the formal setting. The first is
-the Fr\'echet derivative of the mass-action vector field, which is identified with
-the paper's Jacobian and used to define the reduced Jacobian. The second is the
-rational parametrization \eqref{eq:lift}: the formalization proves that it is a
-bijection between positive solutions of the steady-state equations and triples
-$(u,z,y)$ satisfying the totals, which is what makes the counting arguments
-possible in a setting without computer algebra.
+Hurwitz stability of the three stable full-network states and two stable $\kon=0$ states is certified without floating-point arithmetic. On each rational bracket $u\in[l/q,h/q]$ ($q=10^{12}$), clearing a positive common denominator converts $J_{\mathrm{red}}(x(u))$ into an integer polynomial matrix $M(u)$ of degree at most $7$. Two integer $9\times 9$ matrices $T,B$ (with basis entries of at most $8$ digits) are verified in Lean to satisfy the exact identity $TB=d\,I_9$, so $B/d=T^{-1}$ and $B\,M(u)\,T$ is a positive scalar multiple of a similarity transform of $J_{\mathrm{red}}(x(u))$. For the three full-network stable states, the scaling integers $d$ are
+{\footnotesize
+\begin{align*}
+d(u_1) &= 2851079081681907874801749477162574504372549755412750114934224984305568,\\
+d(u_3) &= 758821206742361704996326734258767768204903804485462825888092280571133,\\
+d(u_5) &= 10785826097131967257792042359926154947894199830636345099286781234400352 .
+\end{align*}
+}%
+Bounding each entry of $q^7\,B\,M(u)\,T$ over $[l/q,h/q]$ by integers row by row and applying Gershgorin's theorem confirms that every disc lies strictly in the open left half-plane; all inequalities are discharged by the kernel's \texttt{decide}.
 
-\subsection{Exact stability certificates}
+\subsection{Exported theorems, reproduction, and axiom audit}
 
-The three stable states of the full network and the two stable states of the
-$\kon=0$ network are certified as follows. The bracket $u\in[l/q,h/q]$ with
-$q=10^{12}$ is fixed by rational endpoints. Every entry of the reduced Jacobian
-is a rational function of $u$ with the fixed rational rate constants, so after
-multiplying by a common positive denominator it becomes a matrix $M(u)$ whose
-entries are integer polynomials of degree at most $7$. Two integer matrices $T$
-and $B$ are chosen that satisfy the exact integer-matrix identity $TB=d\,I_9$,
-with an integer $d$ of about $70$ digits; this equality is what Lean verifies,
-so $B/d=T^{-1}$ and the conjugated matrix $B\,M(u)\,T$ is a positive scalar
-multiple of a genuine similarity transform of the reduced Jacobian, with the
-same eigenvalue signs. On the bracket, each entry of $q^7\,B\,M(u)\,T$ is bounded
-above and below by integers, row by row. Gershgorin's theorem applied to the
-resulting interval matrix---every disc is shown to lie in the open left
-half-plane---shows that every eigenvalue has strictly negative real part. All
-inequalities are checked by the kernel's \texttt{decide}, so no floating-point
-comparison enters the proof.
-
-\subsection{The eight main theorems}
-
-Table~\ref{tab:theorems} lists the eight exported statements of
-\texttt{CatalysisHopfERK.ERK.Statement}, which correspond to
-Theorems~\ref{thm:main}, \ref{thm:konzero}, \ref{thm:upper} and
-\ref{thm:stable} above.
-
-\begin{table}[t]
-\centering
-\small
-\caption{The eight main theorems of the formalization.}
-\label{tab:theorems}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}@{}}
-\toprule
-Lean name & Content\\
-\midrule
-\texttt{erkFull\_\allowbreak five\_\allowbreak posEquilibria} & five positive steady states in one class,
-totals $(107/25,37/10,1)$\\
-\texttt{erkFull\_\allowbreak atMost\_\allowbreak five\_\allowbreak posEquilibria} & at most five positive steady
-states per class\\
-\texttt{erkFull\_\allowbreak atMost\_\allowbreak three\_\allowbreak stable\_\allowbreak posEquilibria} & at most three Hurwitz
-stable positive steady states per class\\
-\texttt{erkFull\_\allowbreak disproves\_\allowbreak conjecture\_\allowbreak 5\_\allowbreak 10} & the witness has five positive
-steady states, three of them stable\\
-\texttt{erkKonZero\_\allowbreak three\_\allowbreak posEquilibria} & three positive steady states in one
-class, totals $(5,7/5,1)$\\
-\texttt{erkKonZero\_\allowbreak atMost\_\allowbreak three\_\allowbreak posEquilibria} & at most three positive steady
-states per class\\
-\texttt{erkKonZero\_\allowbreak atMost\_\allowbreak two\_\allowbreak stable\_\allowbreak posEquilibria} & at most two Hurwitz
-stable positive steady states per class\\
-\texttt{erkKonZero\_\allowbreak attains\_\allowbreak three\_\allowbreak posEquilibria\_\allowbreak two\_\allowbreak stable} & the witness
-exhausts the class and its stable subset\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Reproduction and axiom audit}
-
-With the archived sources in place and the library dependency
-\texttt{ChemPaperLib} built, the $32$ ERK modules (together with the companion
-\texttt{FeliuKaihnsa} suite) are compiled via Lake:
-\begin{verbatim}
-lake build Conjectures.CatalysisHopfERK.Main
-\end{verbatim}
-The eight main ERK statements are then audited by \texttt{scripts/verify\_axioms.sh}:
+The eight theorems exported by \texttt{CatalysisHopfERK.\allowbreak ERK.\allowbreak Statement} are listed in Table~\ref{tab:theorems}. Once \texttt{ChemPaperLib} is built, all $32$ ERK modules (with the companion \texttt{FeliuKaihnsa} suite) compile via \texttt{lake build} \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}, and the repository checks invoke \path{scripts/check_repo.py} and \path{scripts/verify_axioms.sh}:
+{\footnotesize
 \begin{verbatim}
 bash scripts/verify_axioms.sh --profile standard_only \
   Conjectures.CatalysisHopfERK.ERK.Statement \
@@ -1132,266 +639,57 @@ bash scripts/verify_axioms.sh --profile standard_only \
   CatalysisHopfERK.ERK.erkKonZero_atMost_two_stable_posEquilibria \
   CatalysisHopfERK.ERK.erkKonZero_attains_three_posEquilibria_two_stable
 \end{verbatim}
-Under \texttt{--profile standard\_only}, the first positional argument names the
-target module; for each subsequent declaration name the script builds the module,
-checks that the declaration is a theorem defined in that module, prints
-\texttt{[standard\_only]} together with its transitive axiom set, and fails if
-any axiom lies outside the whitelist
-\texttt{\{propext, Classical.choice, Quot.sound\}}, exiting with status~$0$ once
-every requested declaration has been checked. The recorded run prints
-\texttt{[propext, Classical.choice, Quot.sound]} for all eight declarations and
-exits with status~$0$. A search of the directory finds no \texttt{sorry},
-\texttt{admit}, \texttt{native\_decide} or \texttt{axiom} declaration.
+}%
+Under \texttt{--profile standard\_only}, the script builds the target module, verifies that each named declaration is a theorem in that module, prints \texttt{[standard\_only]} with its transitive axiom set, and fails if any axiom lies outside \texttt{\{propext, Classical.choice, Quot.sound\}}. All eight declarations pass with exit status~$0$ and print only \texttt{[propext, Classical.choice, Quot.sound]}; the directory contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom \texttt{axiom}.
 
-\subsection{What is and is not verified}
+\begin{table}[htb]
+\centering
+\small
+\caption{The eight exported theorems in \texttt{CatalysisHopfERK.ERK.Statement}.}
+\label{tab:theorems}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\toprule
+Lean declaration & Mathematical statement\\
+\midrule
+\texttt{erkFull\_\allowbreak five\_\allowbreak posEquilibria} & five positive steady states in one class, totals $(107/25,37/10,1)$\\
+\texttt{erkFull\_\allowbreak atMost\_\allowbreak five\_\allowbreak posEquilibria} & at most five positive steady states per class\\
+\texttt{erkFull\_\allowbreak atMost\_\allowbreak three\_\allowbreak stable\_\allowbreak posEquilibria} & at most three Hurwitz stable steady states per class\\
+\texttt{erkFull\_\allowbreak disproves\_\allowbreak conjecture\_\allowbreak 5\_\allowbreak 10} & full witness has five positive steady states, three Hurwitz stable\\
+\texttt{erkKonZero\_\allowbreak three\_\allowbreak posEquilibria} & three positive steady states in one class, totals $(5,7/5,1)$\\
+\texttt{erkKonZero\_\allowbreak atMost\_\allowbreak three\_\allowbreak posEquilibria} & at most three positive steady states per class\\
+\texttt{erkKonZero\_\allowbreak atMost\_\allowbreak two\_\allowbreak stable\_\allowbreak posEquilibria} & at most two Hurwitz stable steady states per class\\
+\texttt{erkKonZero\_\allowbreak attains\_\allowbreak three\_\allowbreak posEquilibria\_\allowbreak two\_\allowbreak stable} & $\kon=0$ witness exhausts the class and its stable subset\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The formal proofs are self-contained: they do not assume the numerical
-computations of the accompanying scripts. The witness rates and the rational
-brackets are part of the Lean source, and the existence of a root in each bracket
-is proved from the sign change of $P$ at the two endpoints together with the
-intermediate value theorem. What the auxiliary scripts provide, and what the tables of this
-paper report as approximate display values, is the exploratory numerical \emph{search} that produced
-the witness together with the eigenvalue and residual data; those exploratory search scripts
-(\texttt{scripts/erk\_steady\_states}) are not bundled in this repository (see
-Appendix~\ref{app:repro}), and the numerical display data are not premises of the proofs.
-By contrast, the Lean~4 modules encoding all rational witnesses and interval stability
-certificates, together with the repository-level verification commands
-(\texttt{lake build Conjectures.CatalysisHopfERK.Main}, \path{scripts/verify_axioms.sh}, and
-\path{scripts/check_repo.py}), are runnable directly from this repository.
+\subsection{Trust boundary}
+
+The Lean proofs are completely self-contained: witness rates, rational brackets, and integer similarity certificates are encoded directly in Lean, and root existence in each bracket is proved by exact sign changes of $P$ and the intermediate value theorem. Two categories of auxiliary material lie outside the Lean kernel:
+\begin{enumerate}
+\item The exact count of $1$ right-half-plane eigenvalue at the saddles ($u_2,u_4$ in the full network and $u_2$ in $\kon=0$) is certified externally by outward-rounded rational interval Routh tables (\texttt{certificates.json}), not inside Lean (which already proves the sharp stability upper bounds and the Hurwitz stability of all designated stable states).
+\item Exploratory Python scripts used during witness discovery and display-table/figure generation (\path{scripts/erk_steady_states/search.py}, \path{certify.py}, \path{make_tables.py}, \path{make_figures.py}) are not bundled in \path{Conjectures/CatalysisHopfERK/}, and the decimal display tables and $100$-digit residuals are not premises of any formal proof. All Lean proof modules and repository audit scripts (\path{scripts/verify_axioms.sh}, \path{scripts/check_repo.py}) are distributed and directly runnable in-tree.
+\end{enumerate}
 
 \section{Discussion}\label{sec:discussion}
 
-\subsection*{A single cycle can be tristable}
+\paragraph{Tristability without feedback.}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:tristable} push multistationarity in a single disordered dual-site phosphorylation cycle from the well-known bistable regime \citep{markevich2004} to its structural maximum: three coexisting Hurwitz stable steady states separated by two saddles. In principle, a feedback-free modification cycle can therefore encode a three-level switch with two intervening thresholds and nested hysteresis; however, we prove only local Hurwitz stability, leaving global attractivity, basin geometry, and hysteresis realization as dynamical conjectures. Whether physiological cells exploit this tristable capacity remains an empirical question, but the theorem rules out any structural obstruction.
 
-The main biological content of Theorem~\ref{thm:main} is that one disordered
-dual-site phosphorylation cycle already supports three coexisting stable steady
-states. Multistationarity in such cycles has been known since
-\citet{markevich2004}, and bistability is the commonly quoted consequence; the
-present result pushes the count to its structural maximum for this network. The
-mechanism is visible in Figure~\ref{fig:branch}: the total kinase carried by the
-steady-state branch is not monotone in the ratio of free kinase to free
-phosphatase, and the level set of the conserved kinase total can meet the branch
-five times. Because every stable state is an upward crossing
-(Lemmas~\ref{lem:slope} and~\ref{lem:hurwitzdet}), a fivefold intersection can
-accommodate at most three stable states; for the witness all three upward
-crossings are in fact stable and the two downward crossings are saddles.
+\paragraph{Why the physical maximum is $\deg P - 2$.}
+The mixed volumes $7$ (full) and $5$ ($\kon=0$) computed by \citet{obatake2019} give the Bernstein bound \citep{bernstein1975} on complex steady states and match $\deg P$ exactly (Lemma~\ref{lem:degree}). Theorem~\ref{thm:upper} explains why the positive steady-state maximum is always at least two below the mixed volume: one root is forced onto $(-\infty,0)$ (Lemma~\ref{lem:negative}) and a second onto the non-physical branch $z<0$ (Lemma~\ref{lem:ghost}, or as a double root at $u=r$ in the degenerate case). These two excluded roots are structural rather than accidental, accounting precisely for the exact counts $5=7-2$ and $3=5-2$ and explaining why Conjecture~5.10 underestimated the full-network capacity by $2$.
 
-The consequence for signalling is that a module with no feedback could in
-principle act as a three-level switch, with two thresholds between the three
-stable states and hysteresis around each. We prove the existence and local
-(Hurwitz) stability of the three states, but not this global dynamical picture:
-whether the basins, the two intervening thresholds and the hysteresis loops are
-actually realized is a dynamical question that we leave as a conjecture. Whether
-cells exploit this capacity
-is a separate, quantitative question; the theorem establishes that the network
-does not forbid it, which is what a purely structural bound such as the mixed
-volume of \citet{obatake2019} leaves open.
-
-\subsection*{Relation to the conjectured bound}
-
-The mixed volume of the steady-state system is $7$ for the full network and $5$
-for the $\kon=0$ subnetwork \citep{obatake2019}, the Bernstein bound
-\citep{bernstein1975} for the number of complex solutions of the steady-state
-equations. Our eliminant has exactly those degrees (Lemma~\ref{lem:degree}), so
-the polynomial bound is attained; what the
-count of positive steady states loses is at least two roots counted with
-multiplicity: the negative root of Lemma~\ref{lem:negative} and the root on
-the branch with negative free phosphatase of Lemma~\ref{lem:ghost} (which is
-either distinct from all positive steady-state ratios or coincides with $r$ as a
-root of multiplicity at least $2$). This is why
-the full network admits five and not seven, and why the conjecture's guess of
-three falls short by two: Theorem~\ref{thm:upper} subtracts at least two roots
-from the degree (counting multiplicity in the degenerate case), and the two
-non-physical roots are a structural feature, not a loss of solutions.
-
-\subsection*{Relation to prior work}
-
-\citet{correia2026} established the upper bound of five for the full network and
-the sharp pair $(3,2)$ for the $\kon=0$ subnetwork, released a Lean~4
-verification of those results, and left open the exact maximum number of
-positive steady states of the full network (known only to lie in $[3,5]$) and
-the maximum number of stable ones. Theorem~\ref{thm:main} settles the first by
-exhibiting the missing $(5,3)$ witness, and Theorem~\ref{thm:stable} supplies
-the stability bound that makes the pair exact. The two developments are
-consistent: the upper bound of five is used here as well, and is re-proved from
-scratch in our formalization so that it does not depend on Correia's.
-
-\subsection*{Limitations}
-
-The witness rate constants are exact rational numbers chosen to make the
-eliminant factor and the certificates small; they are not fitted to measured
-kinetic data, and the statement is about the capacity of the network, not about a
-particular cell. Stability is local (Hurwitz) and holds per compatibility class;
-global attractivity, the basins of the three stable states, and the location of
-the saddle-node bifurcations in parameter space are not addressed. The count is
-exact for the full and the $\kon=0$ networks; for intermediate versions, such as
-the partially irreversible networks studied in \citet{obatake2019} and
-\citet{conradi2021}, the corresponding degrees differ and the counts must be
-redone.
-
-\subsection*{Open problems}
-
+\paragraph{Limitations and open problems.}
+The rational witnesses demonstrate network capacity rather than measured physiological kinetics, and stability is proved locally per compatibility class. For partially irreversible subnetworks where the mixed volume drops below $7$ \citep{obatake2019,conradi2021}, the eliminant degree changes and must be analysed separately. Four natural open problems remain:
 \begin{enumerate}
-\item Determine the exact pair for the partially irreversible networks, where the
-      mixed volume drops below $7$.
-\item Describe the parameter region in which five steady states exist; the
-      witness shows that the region is non-empty, but its size and shape are
-      unknown, and the methods developed for parameter regions
-      \citep{conradi2017} have not yet been applied to it.
-\item Decide whether three stable states can coexist with a Hopf bifurcation in
-      the same class, i.e.\ whether the branch can also lose stability through a
-      pair of complex eigenvalues.
-\item Formalize the remaining steps of the general theory---in particular a
-      general version of the crossing lemma for analytic families---so that the
-      counting arguments apply to arbitrary modification cycles.
+\item Determine the exact maximum pair for partially irreversible ERK subnetworks with mixed volume below $7$.
+\item Characterize the size and geometry of the parameter region supporting five steady states using multistationarity-region methods \citep{conradi2017}.
+\item Decide whether three stable steady states can coexist with a Hopf bifurcation in the same compatibility class.
+\item Formalize a general analytic crossing lemma so that the present counting architecture extends uniformly to arbitrary multisite modification cycles.
 \end{enumerate}
 
-\subsection*{Conclusion}
-
-A single disordered dual-site ERK cycle, taken with mass action and with no
-feedback, has exactly five positive steady states and exactly three stable ones
-in a suitable compatibility class. The conjecture that the two numbers are three
-and two is false for the full network and true once the rebinding channel is
-deleted. Both facts, and the counting identities behind them, are now machine
-checked.
-
-\subsection*{Acknowledgments and AI-assisted research statement}
-
-This work was developed within the FormalChem project
-(\url{https://github.com/FormalChem/FormalChem-Research}) with substantial collaborative
-assistance from the AI models \textbf{Gemini, Claude, and GPT}: Gemini
-coordinated task decomposition and verification workflows, GPT carried out
-symbolic elimination, numerical witness discovery, and Lean~4.36.0 proof
-engineering as well as independent manuscript auditing, and Claude performed
-independent cross-model Lean~4 semantic auditing and manuscript drafting. The proved steady-state and stability count bounds together with the
-Hurwitz-stability certificates for the designated stable states (the three
-Hurwitz-stable states of the full network and the two Hurwitz-stable states of
-the $\kon=0$ subnetwork in \path{ERK/Statement.lean}) are independently machine
-checked by the Lean~4.36.0 kernel with standard axioms only
-(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), whereas
-the exact one-right-half-plane-eigenvalue count at the two saddle points is
-established outside the Lean kernel by an external outward-rounded interval
-Routh computation (Section~\ref{sec:witness}). Project supervision and full academic responsibility for the correctness,
-integrity, and presentation of this work rest with Keqin Hu (Oasis Era,
-\CorrespondingEmail).
-
-\appendix
-
-\section{Exact data}\label{app:data}
-
-\subsection*{Full network}
-
-For the rates \eqref{eq:kappa} and totals \eqref{eq:totals-witness}:
-\begin{multline*}
-P_7(u)=152000000u^7-1744768000u^6+7113505720u^5-12010303978u^4\\
-+7164741031u^3-753107032u^2-249929634u+27040932,
-\end{multline*}
-with $\gcd$ of the coefficients equal to $1$. The three stable brackets used in
-the interval certificates are
-\begin{align*}
-u &\in \Big(\tfrac{102408255515}{10^{12}},\tfrac{102408255516}{10^{12}}\Big),&
-u &\in \Big(\tfrac{799413224842}{10^{12}},\tfrac{799413224843}{10^{12}}\Big),&
-u &\in \Big(\tfrac{4090005487610}{10^{12}},\tfrac{4090005487611}{10^{12}}\Big),
-\end{align*}
-and the scaling integers of the three similarity transforms are
-\begin{align*}
-d(u_1) &= 2851079081681907874801749477162574504372549755412750114934224984305568,\\
-d(u_3) &= 758821206742361704996326734258767768204903804485462825888092280571133,\\
-d(u_5) &= 10785826097131967257792042359926154947894199830636345099286781234400352 .
-\end{align*}
-The corresponding $9\times9$ integer basis matrices have entries of at most eight
-digits. Recomputed with $100$-decimal \texttt{mpmath} at the high-precision
-roots, the maximum absolute right-hand side of \eqref{eq:ode} at the five
-tabulated states is $6.43\times10^{-101}$, and the deviation of the totals is at
-most $1.19\times10^{-91}$; these are numerical checks, not premises of the exact
-proof.
-
-\subsection*{The \texorpdfstring{$\kon=0$}{k\_on = 0} network}
-
-For the rates \eqref{eq:kappa-prime} and totals $(5,7/5,1)$:
-\[
-P_5(u)=464350u^5-702105u^4-1094184u^3+1060363u^2-188832u+4452,
-\]
-again primitive, with three positive roots isolated in
-\[
-\Big(\tfrac{27785215080}{10^{12}},\tfrac{27785215081}{10^{12}}\Big),\qquad
-\Big(\tfrac{20}{100},\tfrac{21}{100}\Big),\qquad
-\Big(\tfrac{544035028682}{10^{12}},\tfrac{544035028683}{10^{12}}\Big).
-\]
-
-\section{Proof details}\label{app:proofs}
-
-\subsection*{The kinetic relations}
-
-The nine relations of Lemma~\ref{lem:relations} are obtained as follows. Write
-the steady-state equations in the order of \eqref{eq:ode}. The pair
-$\dot x_4=\dot x_5=0$ gives $l_1x_3x_{12}=(l_2+l_3)x_4$ and
-$\lon x_3x_{10}+l_3x_4=(\lcat+\loff)x_5$; eliminating $x_4$ and dividing by
-$l_2+l_3$ yields $a_3x_4=x_5+a_2x_8$ after using
-$\dot x_8=0$, and $a_{12}x_3x_{12}=x_4$. In the same way
-$\dot x_6=\dot x_9=0$ gives $a_{13}x_3x_9=x_6$ and
-$a_9x_7=a_8x_2x_9+x_6$; $\dot x_{11}=0$ gives $a_{10}x_1x_2=x_{11}$; the
-catalytic balance $x_7=a_1x_5$ is derived in the next paragraph; and
-$\dot x_{10}=\dot x_8=0$ gives
-$a_{11}x_2x_{10}=x_8$ together with $a_5x_{11}=a_4x_6+x_7$. All divisions are by
-strictly positive quantities.
-
-The catalytic balance $x_7=a_1x_5$, equivalently $\kcat\,x_7=\lcat\,x_5$ (the two
-catalytic fluxes $S_{01}E\to S_{11}+E$ and $S_{10}F\to S_{00}+F$ are equal), is
-\emph{not} a consequence of $\dot x_7=0$ and $\dot x_5=0$ alone; it uses five of
-the steady-state equations. From $\dot x_{12}=0$ and $\dot x_4=0$ (which gives
-$l_1x_3x_{12}=(l_2+l_3)x_4$) one gets $\kcat\,x_7+m_3x_8=l_3x_4$. From
-$\dot x_5=0$ one has $l_3x_4=(\lcat+\loff)x_5-\lon x_3x_{10}$; and from
-$\dot x_8=0$ (which gives $m_2x_2x_{10}=(m_1+m_3)x_8$) together with
-$\dot x_{10}=0$ one gets $\lon x_3x_{10}=\loff x_5-m_3x_8$. Substituting the last
-identity into the second gives $l_3x_4=\lcat\,x_5+m_3x_8$; comparing with the
-first cancels $m_3x_8$ and leaves $\kcat\,x_7=\lcat\,x_5$, that is $x_7=a_1x_5$
-since $a_1=\lcat/\kcat$.
-
-\subsection*{Uniqueness and the shape of the branch}
-
-With $z=c_3-By$, the substrate conservation reads
-$c_1=(A+B)y+H y/(c_3-By)$. Its right-hand side is strictly increasing in $y$ on
-$0<y<c_3/B$, because $A,B,H>0$, and it tends to $+\infty$ as $y\to c_3/B$ from
-below. Hence for each $u$ there is at most one $y$, which proves
-Lemma~\ref{lem:injective}; the existence of the physical branch point is
-equivalent to solvability of the same equation, and is what the quadratic in
-$f$ encodes. The second branch arises from the larger root of that quadratic,
-for which $z<0$.
-
-\subsection*{The determinant--slope identity}
-
-The identity \eqref{eq:slope} is proved by choosing the twelve-column frame
-formed by three tangent columns---the total derivative $\frac{d}{du}x(u)$ along
-the physical branch with $(c_1,c_3)$ held fixed, together with the partial
-derivatives $\partial_z x,\partial_y x$ of \eqref{eq:lift}---and the nine
-standard ambient coordinate-basis columns for the nine dependent species.
-Measuring the first three outputs by the three conservation functionals and the
-last nine by the kinetic ODE components makes the Jacobian upper block
-triangular; the $3\times3$ total block has determinant $E_+'$ times a positive
-factor (with $E_+'$ at its $(2,1)$ entry and zeros at $(1,1)$ and $(3,1)$), the
-kinetic block has determinant $\Det K<0$, and the proportionality constant $C(u)$
-is positive because $z,y,A,B,H>0$.
-
-\section{Reproducibility}\label{app:repro}
-
-The Lean sources are archived in the FormalChem repository at
-\url{https://github.com/FormalChem/FormalChem-Research} under
-\path{Conjectures/CatalysisHopfERK/}. All modules are compiled with the project
-toolchain (\path{leanprover/lean4:v4.36.0} and Mathlib~\texttt{v4.36.0}) via
-\texttt{lake build Conjectures.CatalysisHopfERK.Main} and audited with the
-in-tree verification scripts \path{scripts/verify_axioms.sh} and
-\path{scripts/check_repo.py}.
-
-The auxiliary Python scripts used during manuscript preparation to search for
-numerical witnesses and generate the display tables and branch figure
-(\path{make_tables.py}, \path{make_figures.py}, and
-\path{scripts/erk_steady_states/search.py}) are not bundled in the
-\path{Conjectures/CatalysisHopfERK/} Lean suite directory; only the
-self-contained Lean proof modules (which encode all rational witnesses and
-interval certificates directly) together with the repository-level audit scripts
-\path{scripts/verify_axioms.sh} and \path{scripts/check_repo.py} are distributed
-in-tree.
+\paragraph{Acknowledgments and AI-assisted research statement.}
+This work was developed within the FormalChem project (\url{https://github.com/FormalChem/FormalChem-Research}) with substantial collaborative assistance from the AI models \textbf{Gemini, Claude, and GPT}: Gemini coordinated task decomposition and verification workflows, GPT carried out symbolic elimination, numerical witness discovery, Lean~4.36.0 proof engineering, and independent manuscript auditing, and Claude performed independent cross-model Lean~4 semantic auditing and manuscript drafting. All steady-state and stability count bounds together with the Hurwitz stability certificates for the designated stable states (the three Hurwitz-stable states of the full network and the two Hurwitz-stable states of the $\kon=0$ subnetwork in \path{ERK/Statement.lean}) are independently machine-checked by the Lean~4.36.0 kernel with standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), whereas the exact one-right-half-plane-eigenvalue count at the saddle points is established outside the Lean kernel by outward-rounded interval Routh computation (Section~\ref{sec:witness}). Project supervision and full academic responsibility for the correctness, integrity, and presentation of this work rest with Keqin Hu (Oasis Era, \CorrespondingEmail).
 
 \bibliographystyle{abbrvnat}
 {\footnotesize
