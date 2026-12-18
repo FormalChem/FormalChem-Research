@@ -12,10 +12,14 @@ This archive is a historical research snapshot: [`lakefile.toml`](../lakefile.to
 to `FormalChem/chemlib@v0.5.0` and Lean `v4.36.0` so the archived conjectures and papers reproduce
 unchanged. The active core dual-repository stack ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)
 and [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)) has since advanced to
-`chemlib@v0.9.0` and provides a collaboration protocol for human and AI collaborators:
-[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md),
-[`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker), and
-[`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims).
+`chemlib@v0.9.0`; concurrent human and AI work follows
+[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) in
+`FormalChem/FormalChem`, where tasks from
+[`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml)
+are claimed by commenting on the corresponding open issue (`#102`–`#126`) or with the built-in
+[`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI
+(`uv tool install "git+https://github.com/FormalChem/FormalChem.git#subdirectory=tools/worker"`,
+then `formalchem claim acquire TASK-01`).
 
 ---
 

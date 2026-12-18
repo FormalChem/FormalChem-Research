@@ -34,12 +34,13 @@
 
 | 层级 | 仓库 | 角色 |
 |---|---|---|
-| 核心库 | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | 严格审核、以人把关的基础库（双盲评审）。其余一切都依赖它。 |
-| 平台 | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | 开放、高吞吐的孵化平台，在 `chemlib` 之上形式化新的化学，成熟成果再回流上游。 |
-| 研究归档 | **`FormalChem-Research`**（本仓库） | 把项目的研究交付物——论文套件、前沿猜想攻关、对照挑战——整合为一个自洽、可引用的 Lean 包。 |
+| 核心库 | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | 严格审核、以人把关的基础库（双盲评审）；`v0.9.0` 含 **152 个模块**、**142 条 proved 目录条目**与 **2,723 条内核验证定理**。其余一切都依赖它。 |
+| 平台 | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | 开放、高吞吐的孵化平台，在 `chemlib@v0.9.0` 之上形式化新的化学，成熟成果再回流上游；含 **386 条 proved 条目**与 **7,934 条内核验证定理**（核心双仓合计 **528 条 proved 条目 / 10,657 条定理**），并提供 [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md)、[`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml) 中的 **25 条可认领开放任务**，以及内置 [`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI。 |
+| 研究归档 | **`FormalChem-Research`**（本仓库） | 把项目的研究交付物——论文套件、前沿猜想攻关、对照挑战——整合为一个自洽、可引用的 Lean 包（**31 条研究条目 / 1,118 条已登记声明**，锁定 `chemlib@v0.5.0`），并与独立 PDE 轨 [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE) 并行。 |
 
 这一分工对应 Lean 生态中 `mathlib ↔ 下游项目` 的关系：`chemlib` 是缓慢、经审核的基座；`FormalChem` 是
-快速平台；本归档则把由此产出的研究成果集中保存，便于编译、阅读与引用。
+快速平台；本归档与 `FormalChem-PDE` 则承载由此产出的研究成果，便于编译、阅读与引用。公开门户为
+[`FormalChem/formalchem.github.io`](https://github.com/FormalChem/formalchem.github.io)。
 
 ### 公开门户
 
@@ -53,11 +54,14 @@
 本仓库是历史研究快照：[`lakefile.toml`](lakefile.toml) 保持锁定
 [`FormalChem/chemlib@v0.5.0`](https://github.com/FormalChem/chemlib/tree/v0.5.0) 与 Lean `v4.36.0`，
 以保证既有的猜想与论文可原样复现。活跃的核心双仓栈（[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)
-与 [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)）已演进至 `chemlib@v0.9.0`，
-并提供面向人类与 AI 协作者的协作协议：
-[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md)、
-[`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker) 与
-[`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims)。
+与 [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)）已演进至 `chemlib@v0.9.0`；
+人类与 AI 的并发协作遵循 `FormalChem/FormalChem` 中的
+[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md)，
+[`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml)
+中的任务通过在对应开放 Issue（`#102`–`#126`）评论认领，或使用内置
+[`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI
+（`uv tool install "git+https://github.com/FormalChem/FormalChem.git#subdirectory=tools/worker"`，
+随后执行 `formalchem claim acquire TASK-01`）。
 
 ---
 
