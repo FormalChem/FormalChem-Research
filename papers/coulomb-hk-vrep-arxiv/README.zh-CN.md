@@ -3,7 +3,7 @@
 > 一句话结论：把单体外势到相互作用基态密度的映射提升到保留两个空间导数的 Sobolev 密度空间后，三维库仑系统（及其 Kohn–Sham 正则化）的线性化响应呈现“乘法算子 $2\rho$ 加紧扰动”的结构；据此既可得到带尖锐常数的局部与全空间定量 Hohenberg–Kohn 稳定性，也能在环面与开空间上给出全部 $(N,q,\lambda)$ 情形的纯态/集合 $v$-可表示性分类。
 
 **英文原题：** Quantitative Hohenberg--Kohn inversion for three-dimensional Coulomb systems: an essential-spectrum theory of pure-state $v$-representability
-**论文：** [main.pdf](main.pdf)（55 页）
+**论文：** [main.pdf](main.pdf)（60 页）
 **对应 Lean 目录：** [`Conjectures/CoulombHKVRep/`](../../Conjectures/CoulombHKVRep/)
 
 ## 一、问题背景与“墙”
@@ -30,7 +30,7 @@ $$\left\|\omega\left(w-\int_{\mathbb R^3} a w\right)\right\|_{H^{-1}(\mathbb R^3
 | 无条件与非 Moreau–Yosida | 次水平集、单位球/球壳下界、区域 DtN | $-\frac{177}{992}<-\frac18$；$\frac{31}{320}$ 纤维余量 | 定理 10A–11B、推论 10A |
 
 
-## 三、证明的“灵魂”：四个关键想法
+## 三、证明架构：四个关键想法
 
 1. **把响应写成“局部质量乘子 + 紧扰动”。** 线性化密度算子经动能缩放后是 $M_{2\rho}$ 加上由动能、交换与关联产生的紧算子。直觉是：一阶势扰动对密度的局部作用由 $2\rho$ 主导，长程关联只造成紧修正；Weyl 本质谱定理于是直接读出 $[2\min\rho,2\max\rho]$。UCP 再把核限制为常数，Fredholm 指标 $0$ 把“单射”升级为“同构”，得到尖锐局部常数的解析逆。
 2. **全局化靠先验界与热截断，而不是靠逐点反演。** 环面上对 $\lambda=0$ 使用球面调和映射的 Bochner–Hardy 估计；对 $\lambda\ge0$ 使用条件态纤维算子的平方恒等式，并以 $\log\beta$ 热截断处理紧性。它们把 $\|v\|_{L^p_0}$ 与平均 $H^2$ 范数控制在 $\|\rho\|_{W^{2,p}}$ 与 $(\min\rho)^{-1}$ 之下，于是局部微分同胚提升为全局的 $D_\beta$ 微分同胚；令 $\beta\to\infty$ 即得零温系综表示。
@@ -41,7 +41,7 @@ $$\left\|\omega\left(w-\int_{\mathbb R^3} a w\right)\right\|_{H^{-1}(\mathbb R^3
 
 ```mermaid
 flowchart TD
-    A["Hohenberg–Kohn 反演：密度 ρ ↦ 势 v"] --> B["线性化响应 A_{v_0} = (-\tfrac12\Delta)(-\chi_{v_0})"]
+    A["Hohenberg–Kohn 反演：密度 ρ ↦ 势 v"] --> B["线性化响应 A_{v0} = (-1/2 Δ)(-χ_{v0})"]
     B --> C["紧扰动分解 A_{v_0} = M_{2ρ} + K"]
     C --> D["Weyl 定理：σ_ess = [2 min ρ, 2 max ρ]"]
     D --> E["UCP 排除零模 + Fredholm 指标 0"]
@@ -58,7 +58,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-Lean 目录 [`Conjectures/CoulombHKVRep/`](../../Conjectures/CoulombHKVRep/) 含 9 个核心模块、114 条公开定理（不含 27 条 `private` 辅助引理；另保留一份包含 8 条初等恒等式的早期代数见证文件，已被第三模块的复数和有理数证书取代），使用 Lean 4.36.0 编译，仅依赖标准公理（命题外延、选择公理与商公理），不含编译求值或 `unsafe` 代码。第 13 节表 `tab:lean`逐条给出各模块定理名与论文出处。内核验证的内容包括：抽象 Banach/Hilbert 空间 Fredholm 可逆、Weyl 序列、Peetre 下界、Bregman 恒等式、Carleman 优化与近端估计、Sobolev/Agmon/Bochner–Hardy 指数与吸收余量、有限复数/有理数/矩阵谱证书（七模星模型 $2/125$ 与 $2/5$、$A_{\mathrm{oct}}$、$L_{K_6}$、秩约束 Frobenius 距离 $\sqrt{(d-r)/(rd)}$ 及其取值 $1/6,1/20,1/12$、$(U-V_2)^2/(54t)$、纯 Hubbard 值 $-47/864$ 与 $-31/864$、纤维余量 $31/320$），以及用于 DtN 阈值的精确瑕积分（$496/81,37/54,-16/9$ 与 $-\frac{177}{992}<-\frac18$）。
+Lean 目录 [`Conjectures/CoulombHKVRep/`](../../Conjectures/CoulombHKVRep/) 含 9 个核心模块、114 条公开定理（不含 27 条 `private` 辅助引理；另保留一份包含 8 条初等恒等式的早期代数见证文件，已被第三模块的复数和有理数证书取代），使用 Lean 4.36.0 编译，仅依赖标准公理（命题外延、选择公理与商公理），不含编译求值或 `unsafe` 代码。第 13 节的 Lean 审计表逐条给出各模块定理名与论文出处。内核验证的内容包括：抽象 Banach/Hilbert 空间 Fredholm 可逆、Weyl 序列、Peetre 下界、Bregman 恒等式、Carleman 优化与近端估计、Sobolev/Agmon/Bochner–Hardy 指数与吸收余量、有限复数/有理数/矩阵谱证书（七模星模型 $2/125$ 与 $2/5$、$A_{\mathrm{oct}}$、$L_{K_6}$、秩约束 Frobenius 距离 $\sqrt{(d-r)/(rd)}$ 及其取值 $1/6,1/20,1/12$、$(U-V_2)^2/(54t)$、纯 Hubbard 值 $-47/864$ 与 $-31/864$、纤维余量 $31/320$），以及用于 DtN 阈值的精确瑕积分（$496/81,37/54,-16/9$ 与 $-\frac{177}{992}<-\frac18$）。
 
 论文第 13 节对信任边界给出明确限制：上述 9 个模块不直接证明连续 PDE 部分，包括自伴性与紧预解、混合范数 Sobolev 嵌入、响应余项的紧性、椭圆正则提升、加权 $H^{-1}$ 界的连续版本、Brown 桥 Feynman–Kac 正性与 Gibbs 微分同胚、六壳层/$K_6$/八面体连续极限、Slater–Condon 规则、热核平移紧性、临界 $p=3/2$ 的 HVZ 夹逼、分布型 LPS 过渡、$3N$ 维 Carleman 与 Froese–Herbst 估计、有限势垒的预解收敛、多体切除 Rellich 恒等式、Morrey–Nirenberg 归纳、极坐标 Carleman 分部积分、Riesz 簇收敛、外区域 Poisson 正则性以及多体唯一延拓原理；这些只在论文中解析证明，并作为抽象 Lean 引擎的假设输入。目录 `README.md` 还说明配套 `FormalChem-PDE` 已覆盖部分连续 PDE 支柱，而更高层定理（如 4E(2)–(3)、4F、8C–8D、9A–11B）仍属于后续形式化路线，不能把现有 114 条定理误读为对整篇论文的完全机器证明。
 
