@@ -4,7 +4,7 @@
 
 - **英文原题**：*Complete Intersection Classification of the CCD Truncated Cluster Variety*
 - **论文全文**：[main.pdf](./main.pdf)（17 页） · [main.tex](./main.tex) · [refs.bib](./refs.bib)
-- **Lean 4 形式化目录**：[`Conjectures/CoupledCluster/Stage10Closure/`](../../Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）
+- **Lean 4 形式化目录**：[`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）
 
 ---
 
@@ -82,7 +82,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全部结论在 **Lean 4.36.0** 与 **Mathlib v4.36.0** 中通过内核检查。形式化位于 [`Conjectures/CoupledCluster/Stage10Closure/`](../../Conjectures/CoupledCluster/Stage10Closure/)，共 **33 个生产模块**：顶层 10 个模块（`CCDProjection.lean`、`CCGeneralClassificationComplete.lean`、`QuarticCCSDBifurcation.lean`、`SupportContraction.lean`、`TrivectorFrame.lean`、`TrivectorReduction.lean`、`WedgeCoordinates.lean`、`WedgeLowRank.lean`、`WedgeMinors.lean`、`Z411SupportClosure.lean`）与 `Prerequisites/` 下 23 个基础模块（覆盖 $Z(4,12)$ 零锥分类与 $E_7$ 约化、Krull 维数桥接、二次式计数、三向量正规形、五电子证书等）。总计 **620 条非私有定理声明**（含私有辅助引理共 1,438 条定理与引理声明）及 **400 个公开定义、结构与缩写**；无 `sorry`、无 `native_decide`，所有声明通过 `standard_only` 公理审计，仅依赖三条标准基础公理 `propext`、`Classical.choice`、`Quot.sound`。
+全部结论在 **Lean 4.36.0** 与 **Mathlib v4.36.0** 中通过内核检查。形式化位于 [`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)，共 **33 个生产模块**：顶层 10 个模块（`CCDProjection.lean`、`CCGeneralClassificationComplete.lean`、`QuarticCCSDBifurcation.lean`、`SupportContraction.lean`、`TrivectorFrame.lean`、`TrivectorReduction.lean`、`WedgeCoordinates.lean`、`WedgeLowRank.lean`、`WedgeMinors.lean`、`Z411SupportClosure.lean`）与 `Prerequisites/` 下 23 个基础模块（覆盖 $Z(4,12)$ 零锥分类与 $E_7$ 约化、Krull 维数桥接、二次式计数、三向量正规形、五电子证书等）。总计 **620 条非私有定理声明**（含私有辅助引理共 1,438 条定理与引理声明）及 **400 个公开定义、结构与缩写**；无 `sorry`、无 `native_decide`，所有声明通过 `standard_only` 公理审计，仅依赖三条标准基础公理 `propext`、`Classical.choice`、`Quot.sound`。
 
 内核检查的关键在于精确整数运算与显式证书：$93\cdot 2^{35}-1=3\,195\,455\,668\,223$ 由内核归约判定；秩下界由整数矩阵连同模素数（$\mathbb{Z}/10007$）右逆证书给出（`MinorCertificate`），而非作为公理断言；所有维数都落实到显式商环的 `ringKrullDim`。
 

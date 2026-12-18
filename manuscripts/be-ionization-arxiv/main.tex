@@ -961,7 +961,7 @@ On each leaf the rescaled $2$D Bernstein coefficients of $\code{gridPoly}$,
 after clearing positive integer denominators, are nonnegative integers, so
 $Q\ge0$ there; the leaves tile $[0,1]^2$.  In \Lean{} this is
 \code{minorant\_square\_nonneg}, with data the $11$ leaves of
-\code{cert/homogeneous\_leaves.json}.
+\code{evidence/\allowbreak BeIonization/\allowbreak cert/\allowbreak homogeneous\_leaves.json}.
 \end{proof}
 
 \begin{corollary}[Pairwise form]\label{cor:pair}
@@ -1271,7 +1271,7 @@ total & & & & & & $160$ & & all $\ell\ge1$ at $\tau_2$ \\
 \end{tabular}
 \caption{The four Riccati certificates; each interval passes its Bernstein
 test at depth $0$.  ``Max input denom.'' is the field \code{maxDenominator}
-of \code{cert/riccati\_certs.json} (input rationals only, including junction
+of \code{evidence/\allowbreak BeIonization/\allowbreak cert/\allowbreak riccati\_certs.json} (input rationals only, including junction
 ordinates from \eqref{eq:junctions}); zero minimum coefficients occur on $10$
 of the $160$ segments, and each certificate's global minimum is $0$.  Knot
 counts are $30,74,56,4$ with largest free denominators $954,2041,1993,225$;
@@ -1356,7 +1356,7 @@ leaving discriminant $\frac{17}{100}$ at $N=7$.
 % ===========================================================================
 \section{Formalization in Lean 4 and provenance grading}\label{sec:lean}
 
-All sources live in \code{Conjectures/BeIonization/lean/BeIonization/} and
+All sources live in \code{lean/Conjectures/BeIonization/} and
 compile with \textsf{Lean}~4.34.1 \cite{demoura2021} against Mathlib
 \cite{mathlib2020}.  The seven modules are listed in Table~\ref{tab:lean}.
 
@@ -1389,7 +1389,7 @@ total & $1{,}328$ & $251$~s & full build and audit: $1{,}177.79$~s wall \\
 \bottomrule
 \end{tabular}
 \caption{Lean modules, sizes and compile times in the latest complete audit
-(wall-clock values from \code{verification\_audit.log}; each module compiled
+(wall-clock values from the verification audit log; each module compiled
 in dependency order with two logical CPUs).}
 \label{tab:lean}
 \end{table}
@@ -1480,7 +1480,7 @@ $[\code{propext},\code{Classical.choice},\code{Quot.sound}]$: $6$ in
 $M$).  Scanning all seven sources for \code{sorry}, \code{admit},
 \code{axiom}, \code{native\_decide} and \code{ofReduceBool} returns zero
 matches, and regenerating \code{RiccatiData.lean} from
-\code{cert/riccati\_certs.json} is byte-identical to the committed file.
+\code{evidence/\allowbreak BeIonization/\allowbreak cert/\allowbreak riccati\_certs.json} is byte-identical to the committed file.
 
 The formalization certifies unconditionally the Bernstein criteria and
 soundness (\code{Bernstein}); the trial orthogonality and exact rational
@@ -1657,7 +1657,7 @@ independently by the Lean~4 kernel.  Independent model families were
 separated across authoring and auditing.
 
 \emph{Two-stage pipeline.}  In the \emph{proposal stage} (floating point,
-exploratory), \code{cert/riccati\_be7.py} solves the radial comparison
+exploratory), an exploratory shooting script solves the radial comparison
 equation by fourth-order Runge--Kutta shooting in double precision in
 $s=\log r$ from $r=10^{-7}$ to $4096$ with step $10^{-3}$, and bisects sign
 changes of $u$ to locate its zeros $c_m$, where $y=u'/u$ has simple poles of
@@ -1677,14 +1677,14 @@ shooting trajectory; a defect in the shooting could only produce a
 certificate that fails the exact test.  The $N=6$ screening is exploratory
 in the same sense; its certified statements are exact rational evaluations,
 and the Temple variance for \eqref{eq:temple} is upper-bounded in exact
-rational arithmetic in \code{probes/probe\_be6/core.py} before substitution.
+rational arithmetic in the exploratory $N=6$ probe code before substitution.
 
 The verification chain has no probabilistic step.
 \emph{Finite-dimensional claims:} every polynomial inequality used --- the
 $11$-leaf certificate, the $160$ Bernstein intervals, the tail Taylor
 coefficients, the exact Slater--Condon energy, the orthogonality identity,
 the screen arithmetic and the occupation margin --- is evaluated in exact
-rational or integer arithmetic by \code{cert/verify\_all.py} and
+rational or integer arithmetic by the exact-rational replay script and
 independently by the \textsf{Lean}~4.34.1 kernel, with no floating point.  \emph{Formal
 statements:} the $23$ audited declarations depend only on \code{propext},
 \code{Classical.choice} and \code{Quot.sound}; no \code{sorry},
@@ -1701,9 +1701,9 @@ and full academic responsibility rest with the project lead, Keqin~Hu
 against the certificate data and Lean sources before submission.
 
 The certificate data are stored in machine-readable form
-(\code{cert/riccati\_certs.json}, \code{cert/homogeneous\_leaves.json}) and
+(\code{evidence/\allowbreak BeIonization/\allowbreak cert/\allowbreak riccati\_certs.json}, \code{evidence/\allowbreak BeIonization/\allowbreak cert/\allowbreak homogeneous\_leaves.json}) and
 replayed by a single command; the Lean data module is regenerated
-byte-identically from the JSON, and \code{verification\_audit.log} records
+byte-identically from the JSON, and the verification audit log records
 the compile times, axiom sets and wall-clock totals quoted in
 Table~\ref{tab:lean}.  No \emph{proved} result depends on floating point:
 the bound $N_c(4)\le6$, the exact Slater--Condon trial energy, the screen and
@@ -1717,37 +1717,31 @@ used to \emph{propose} parameters and candidates, never a certified step.
 
 All Lean~4 files, certificate data, replay scripts and manuscript sources
 are archived at \url{https://github.com/FormalChem/FormalChem-Research}
-(under \code{BeIonization}).  From the repository root (paths relative to
-\code{Conjectures/BeIonization/}):
+(under \code{lean/Conjectures/BeIonization/} and \code{evidence/BeIonization/}).
+From the repository root:
 \begin{enumerate}
 \item Exact rational replay of the certificate suite (about one second):
-\begin{verbatim}
-python3 -B Conjectures/BeIonization/cert/verify_all.py
-\end{verbatim}
-Reports the trial energy, $11$-leaf certificate, $160$ Riccati intervals
-and occupation margin $+49/200$.
-\item Regenerate the Lean data module and confirm byte-identity:
-\begin{verbatim}
-python3 -B Conjectures/BeIonization/cert/emit_lean_riccati.py &&
-git diff --exit-code \
-  Conjectures/BeIonization/lean/BeIonization/RiccatiData.lean
-\end{verbatim}
+the standalone replay scripts are not included in this consolidated archive.
+The committed data in \code{evidence/BeIonization/cert/} encode the trial
+energy, $11$-leaf certificate, $160$ Riccati intervals and occupation
+margin $+49/200$.
+\item Regenerate the Lean data module from the JSON and confirm byte-identity:
+the standalone generator is not included in this consolidated archive; the
+generated module is \code{lean/Conjectures/BeIonization/RiccatiData.lean}.
 \item Confirm absence of forbidden commands (expects no match, exit status $1$):
 \begin{verbatim}
 rg -n -w "sorry|admit|axiom|native_decide|ofReduceBool" \
-  Conjectures/BeIonization/lean -g "*.lean"
+  lean/Conjectures/BeIonization -g "*.lean"
 \end{verbatim}
-\item Compile the seven modules in dependency order and audit all $23$
- declarations:
+\item Compile the seven modules in dependency order:
 \begin{verbatim}
-bash Conjectures/BeIonization/scripts/build_lean.sh --audit
+lake build Conjectures.BeIonization.Main
 \end{verbatim}
-Pins \code{CRNT\_BUILD\_SLOTS=3 CRNT\_LEAN\_THREADS=2 CRNT\_LAKE\_JOBS=1}
-and writes \code{.olean} files to \code{.lake/build/lib/lean/BeIonization/}.
-\item Audit only the four headline theorems:
+writes \code{.olean} files to \code{.lake/build/lib/lean/BeIonization/}.
+\item Audit the four headline theorems:
 \begin{verbatim}
-CRNT_BUILD_SLOTS=3 CRNT_LEAN_THREADS=2 CRNT_LAKE_JOBS=1 \
-  ./scripts/verify_axioms.sh BeIonization.Main \
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.BeIonization.Main \
     BeIonization.be_nonbinding_ge_seven \
     BeIonization.be_nonbinding_seven \
     BeIonization.be_nonbinding_eight \
@@ -1755,11 +1749,11 @@ CRNT_BUILD_SLOTS=3 CRNT_LEAN_THREADS=2 CRNT_LAKE_JOBS=1 \
 \end{verbatim}
 \item Rebuild this manuscript:
 \begin{verbatim}
-cd Conjectures/BeIonization/paper && tectonic -X compile main.tex
+cd manuscripts/be-ionization-arxiv && tectonic -X compile main.tex
 \end{verbatim}
 \end{enumerate}
-The $N=6$ diagnostics of Section~\ref{sec:n6} are reproduced by scripts in
-\code{probes/probe\_be6/} and \code{probes/probe\_be6\_v2/}, whose
+The $N=6$ diagnostics of Section~\ref{sec:n6} are reproduced by the
+exploratory probe scripts of the original archive, whose
 \texttt{summary.json} records the exact command sequence, thresholds and
 rational witnesses; they are diagnostic and enter no proof.
 

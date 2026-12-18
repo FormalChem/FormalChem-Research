@@ -4,7 +4,7 @@
 
 - **英文原题**：*Machine-Checked Resolutions of Two Open Conjectures in Enzymatic Chemical Reaction Network Theory: Arbitrary-Length Transformation Cycles and the Unconstrained 16-Parameter Dual Futile Cycle*
 - **论文全文**：[main.pdf](./main.pdf)（13 页） · [main.tex](./main.tex) · [references.bib](./references.bib)
-- **Lean 4 形式化源码**：[`Conjectures/EnzymeCRNT/`](../../Conjectures/EnzymeCRNT/)（85 个导入证明模块，267,980 行代码，零自定义公理）
+- **Lean 4 形式化源码**：[`lean/Conjectures/EnzymeCRNT/`](../../lean/Conjectures/EnzymeCRNT/)（85 个导入证明模块，267,980 行代码，零自定义公理）
 
 ---
 
@@ -84,10 +84,10 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全部源码位于 [`Conjectures/EnzymeCRNT/`](../../Conjectures/EnzymeCRNT/)，构建于 `Chemlib` 之上且未改动任何共享库或构建清单，在 `leanprover/lean4:v4.36.0` 与 Mathlib v4.36.0 下仅需 CPU 即可完整复现（§4 pp. 10–12，Appendix A p. 13）：
+全部源码位于 [`lean/Conjectures/EnzymeCRNT/`](../../lean/Conjectures/EnzymeCRNT/)，构建于 `Chemlib` 之上且未改动任何共享库或构建清单，在 `leanprover/lean4:v4.36.0` 与 Mathlib v4.36.0 下仅需 CPU 即可完整复现（§4 pp. 10–12，Appendix A p. 13）：
 
 - **模块与代码规模（Table 1，p. 11）**：受信任证明闭包共 **85 个导入模块、267,980 行**（全部编译生成新鲜 `.olean` 产物），包括 Part I 的 7 个模块（4,340 行）、Part II 的 14 个核心模块（33,038 行）与 64 个带多项式分片模块（230,602 行）。目录内另含 1 个未导入历史文件（总计 86 文件、268,187 行）。
-- **核心导出声明与公理审计（Tables 2–3，p. 12）**：经论文记录的自动化传递公理审计命令 `./scripts/verify_axioms.sh --profile standard_only`（上游开发审计脚本，未随本归档仓库分发），全部 4 条顶层定理——`joshi_nguyen_conjecture_9_1_iff`、`vassena_conjecture_3_1`、`vassena_conjecture_3_1_eigenvalue`、`vassena_conjecture_3_1_R_uPlus_ge_N6`——均严格仅依赖 Lean 标准三条公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`，零自定义模型公理。
+- **核心导出声明与公理审计（Tables 2–3，p. 12）**：经论文记录的自动化传递公理审计命令 `./scripts/verify_axioms.sh --profile standard_only`（本仓库随附 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)），全部 4 条顶层定理——`joshi_nguyen_conjecture_9_1_iff`、`vassena_conjecture_3_1`、`vassena_conjecture_3_1_eigenvalue`、`vassena_conjecture_3_1_R_uPlus_ge_N6`——均严格仅依赖 Lean 标准三条公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`，零自定义模型公理。
 - **编译器选项与明确信任边界（§4 p. 10，Appendix A p. 13）**：
   1. 在 85 个导入证明模块中，84 个在文件内显式声明 `set_option autoImplicit false`，唯一未在文件内声明的 `VassenaBandFastSemantics.lean` 已确认在 `-DautoImplicit=false -DrelaxedAutoImplicit=false` 命令行标志下编译一致；21 个非分片导入模块中有 19 个在文件内显式声明 `set_option relaxedAutoImplicit false`（两处例外为 `VassenaBandFastSemantics.lean` 与 `VassenaBandFastFactorChecks.lean`）。
   2. 离线表格格式化脚本 `VassenaBandFastGen.lean`（207 行）仅作为历史参考保留，**未被任何证明模块导入**，其内部的 4 个 `partial def` 辅助函数严格位于受信任证明闭包之外；表数据与符号公式的一致性由证明闭包内的 `VassenaBandFastFactorChecks.lean` 在内核中独立认证。
@@ -104,12 +104,12 @@ flowchart TD
 
 ### 快速导读路线（严格对应 13 页 [main.pdf](./main.pdf)）
 
-| 阅读目标 | 论文对应章节与页码（`main.pdf`） | 对应 Lean 4 模块（`Conjectures/EnzymeCRNT/`） |
+| 阅读目标 | 论文对应章节与页码（`main.pdf`） | 对应 Lean 4 模块（`lean/Conjectures/EnzymeCRNT/`） |
 | :--- | :--- | :--- |
 | 10 分钟把握两项猜想动机、定理陈述与证明总览 | Abstract（p. 1）、§1（pp. 1–3，Theorems 1–2 在 p. 2） | `JoshiNguyenConj91Full.lean`、`VassenaConj31.lean` |
 | 精读 Part I 模型构造、平衡态唯一性与必要性证明 | §2.1–§2.2（pp. 3–4，Remark 3 在 p. 3） | `CycleNetwork.lean`、`CycleConvergence.lean` |
 | 精读 Part I 实 Lyapunov 提升与单鼓包 Baire 逆向流 | §2.3（pp. 4–6，Definition 4 与 Steps 1–2 在 p. 5，Steps 3–4 在 p. 6） | `MatrixLifting.lean`、`LyapunovLifting.lean`、`LyapunovInstability.lean`、`JoshiNguyenConj91.lean` |
 | 精读 Part II 16 维雅可比、双支路稳定与 $v_6$ 同伦约化 | §3.1–§3.3（pp. 6–8，Proposition 5 在 p. 7，Proposition 6 在 p. 8） | `VassenaBoundary15D.lean`、`VassenaGPlus16D.lean`、`VassenaReduction16D.lean` |
 | 精读 Part II 34 面 / 17 射线树与 64 分片纯内核带证书 | §3.4–§3.5（pp. 9–10） | `VassenaFaceCore16D.lean`、`VassenaPolyEngine.lean`、`VassenaRayCerts16D.lean`、`VassenaLeafCerts16D.lean`、`VassenaHalfTree16D.lean`、`VassenaBandFast*`、`VassenaBandShard00..63.lean`、`VassenaBandCert16D.lean` |
-| 核对模块清单、声明索引、公理审计与信任边界 | §4（pp. 10–12，Table 1 在 p. 11，Tables 2–3 在 p. 12） | `scripts/verify_axioms.sh` |
+| 核对模块清单、声明索引、公理审计与信任边界 | §4（pp. 10–12，Table 1 在 p. 11，Tables 2–3 在 p. 12） | [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh) |
 | 方法学讨论、AI 协助披露、复现命令与参考文献 | §5（p. 11）、AI-assistance statement（pp. 11–12）、Appendix A & References（p. 13） | — |
