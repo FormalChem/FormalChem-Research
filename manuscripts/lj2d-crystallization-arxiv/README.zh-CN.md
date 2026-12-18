@@ -1,9 +1,9 @@
 # 二维未截断 Lennard–Jones (12,6) 势的零间隙结晶定理：论文深度解读
 
-**一句话核心结论：** 对于二维未截断 Lennard–Jones (12,6) 势，本文给出自由密度下每粒子体能量的精确下界与热力学极限，并证明严格周期唯一性以及有限 $N$ 的局部、统计和 Palm 结晶；全部主要定理在纯 Lean 4.36.0 内核中无条件验证，无可信计算基外的数值神谕。
+**一句话核心结论：** 对于二维未截断 Lennard–Jones (12,6) 势，本文给出自由密度下每粒子体能量的精确下界与热力学极限，并证明无条件严格周期全局唯一性（无任何先验间距或距离假设）、无条件有限 $N$ 离壳有序对控制与局部/Palm 结晶，全部主要定理在纯 Lean 4.36.0 内核中端到端验证（33 个模块、1 488 个公开定理），无可信计算基外的数值神谕。
 
-- 英文原题：*Exact Zero-Gap Crystallization for the Two-Dimensional Untruncated Lennard–Jones $(12,6)$ Potential via a Laplace–Split Modulo-36 Atomic Certificate*
-- 论文： [main.pdf](./main.pdf)（LaTeX 源：[main.tex](./main.tex)，参考文献：[refs.bib](./refs.bib)）
+- 英文原题：*Exact Zero-Gap Crystallization for the Two-Dimensional Untruncated Lennard–Jones $(12,6)$ Potential: Periodic Global Uniqueness, Finite-$N$ Local Crystallization, and Zero-Oracle Pure Lean 4 Kernel Verification*
+- 论文： [main.pdf](./main.pdf)（37 页；LaTeX 源：[main.tex](./main.tex)，参考文献：[refs.bib](./refs.bib)）
 - Lean 4 形式化目录：[`lean/Conjectures/LJCrystallization/Lean/`](../../lean/Conjectures/LJCrystallization/Lean/)
 
 ## 1. 背景与长期存在的“高墙”
@@ -41,6 +41,27 @@ $$
 $$
 它们表明下界不是逼近出来的数值，而是由显式函数恒等式精确锁定的。
 
+### 2.1 与 Colbrook (2026) 的逐定理差异
+
+独立的前置预印本 Colbrook（2026 年 10 月 31 日 Zenodo 预印本）已经得到平面 $(12,6)$ 自由密度有限下界与热力学极限，并在其曲率认证中使用了局部严格正性；本文对这些共同结果不主张原创性（核心插值骨架同样继承自 OpenAI 2026）。本文明确主张的原创贡献仅为以下三类：**无条件严格周期全局唯一性**（Theorem 1.4）、**无条件有限 $N$ 结构结晶**（离壳有序对计数 Theorem 1.5、局部严格双射 Theorem 1.6、经验 Palm 收敛 Theorem 1.8：对三角晶格 $O(2)$-不变有界连续柱观测量直接收敛，对一般有界连续柱观测量经 $SO(2)$ 平均后收敛），以及**零外部数值神谕的端到端纯 Lean 4.36.0 内核验证**（33 个模块、1 488 个公开定理，仅依赖 `propext`、`Classical.choice`、`Quot.sound`）。
+
+| 结果或构件 | Colbrook (2026) | 本文 |
+|---|---|---|
+| 自由密度下界 $E_{\mathrm{LJ}}(X)/N\ge e_{\mathrm{tri}}$ | 已建立 | 已建立（Theorem 1.2） |
+| 热力学极限 $\lim_{N\to\infty}E_{\mathrm{LJ}}^{*}(N)/N=e_{\mathrm{tri}}$ | 已建立 | 已建立（Theorem 1.3） |
+| 模 36 原子插值骨架与原点标度恒等式 | 使用 | 使用，不主张原创 |
+| 原空间松弛的局部严格正性 | 用于曲率认证 | 用于严格离壳正性 |
+| 无先验距离/间距假设的周期全局唯一性 | 未声称 | 无条件成立（Theorem 1.4） |
+| 有限 $N$ 离壳对控制与局部构型收敛 | 未声称 | 无条件成立（Theorem 1.5–1.6） |
+| 经验 Palm 收敛（有界连续柱观测量：$O(2)$-不变直接收敛；一般情形经 $SO(2)$ 平均） | 未声称 | 无条件成立（Theorem 1.8） |
+| 证明检查与可信计算基 | 外部区间算术程序 | 零神谕纯 Lean 4.36.0 内核（33 模块、1 488 定理） |
+
+### 2.2 明确的范围边界
+
+- 有限 $N$ 局部与 Palm 结晶结论（Theorem 1.6、1.8）允许宏观多晶粒与 $o(N)$ 边界/晶界缺陷，不声称单个有限 $N$ 基态是全局无缺陷单晶。
+- 下列问题仍然开放，本文不予声称：任意非周期无穷零温基态的唯一性；有限 $N$ 基态的全局单晶刚性；尖锐表面能与 Wulff 渐近（独立伴随 Stage 5 论文给出固定三角晶格有限子集的表面能下界，离晶格构型与尖锐 Wulff 渐近仍开放）；正温度相变；以及三维情形。
+- 一维定理（Theorem 1.10）是独立伴随结果；$(2m,m)$ 族（Theorem 1.11）仅 $m=6$ 有完整无穷尾证明，$m\in\{4,5,7,8,10\}$ 只是 40 位有效数字有限块观测。
+
 ## 3. 证明架构
 
 ### 3.1 Laplace 分裂与变号权重
@@ -56,7 +77,7 @@ $\Pi(s)=\prod_{a\in I}(2\sin\tfrac{\pi}{36}(s-a))^2$ 上，其中 $I$ 是 $q(m,n
 
 ### 3.3 从严格离壳余量到周期唯一性与有限 $N$ 结晶
 
-证书的原空间松弛在原晶格壳层外严格为正。周期情形下，对任意周期构型取任意基底的有限盒子并让盒子增大，任意非零差向量在盒内出现次数线性增长；若该差向量落在非容许壳层上，每个粒子都会有正的 $O(1)$ 余量，与能量趋于 $e_{\mathrm{tri}}$ 矛盾。因此所有差向量都落在模 $36$ 容许壳层上。再结合局部能量引理（一个点若至多有三个最近邻则能量严格高于 $e_{\mathrm{tri}}$）、四点引理（四个单位邻点必产生单位等边三角形）、等边刚性引理与真子集严格性，便得到周期唯一性：周期最优构型必为 $a^{*}A_2$ 的欧氏等距像。
+证书的原空间松弛在模 $36$ 容许壳层之外严格为正（该容许壳层集合严格包含真实三角晶格壳层）。周期情形下，对任意周期构型取任意基底的有限盒子并让盒子增大，任意非零差向量在盒内出现次数线性增长；若该差向量落在非容许壳层上，每个粒子都会有正的 $O(1)$ 余量，与能量趋于 $e_{\mathrm{tri}}$ 矛盾。因此所有差向量都落在模 $36$ 容许壳层上。再结合局部能量引理（一个点若至多有三个最近邻则能量严格高于 $e_{\mathrm{tri}}$）、四点引理（四个单位邻点必产生单位等边三角形）、等边刚性引理与真子集严格性，便得到周期唯一性：周期最优构型必为 $a^{*}A_2$ 的欧氏等距像。
 
 有限 $N$ 情形下，严格离壳余量在紧集上给出一致正下界，从而离壳有序对数目满足 $\#\mathcal B(X_N;R_0,\delta)=O_{R_0,\delta}(N\eta_N)=o(N)$。再用两阶段几何清洗、$\delta$ 无关的圆盘堆积、局部二分（无三角形则付 $O(1)$ 能量惩罚；有三角形则紧性“吸附”到三角晶格，缺一个格点则付正的空位罚），最后用固定事件的 Markov 分割证明 $1-o(1)$ 的粒子局部严格双射到旋转三角晶格，并得到经验 Palm 泛函的弱收敛。需要注意，各粒子允许有各自的方向 $Q_i$，因此该结论允许宏观多晶粒与 $o(N)$ 缺陷，并不声称单个有限 $N$ 基态是全局无缺陷单晶。
 
@@ -66,7 +87,7 @@ flowchart TD
     B --> C["在 α=1 分裂为 V_long 与 V_short，取对偶轮廓 W_short"]
     C --> D["取模 36 容许壳层 I，二阶 Hermite 匹配"]
     D --> E["20 维有限节点 + ℓ¹ 尾部：Schur–Neumann 压缩"]
-    E --> F["原子证书 (C1)–(C6)：原空间 J_R>0，对偶空间 J_H≥0"]
+    E --> F["原子证书 (C1)–(C6)：原空间在模 36 容许壳层外 J_R>0，对偶空间 J_H≥0"]
     F --> G["L¹ Poisson 求和与平衡恒等式：f̂_LJ(0)=0，-½ f_LJ(0)=e_tri"]
     G --> H["Bochner 恒等式：E_LJ(X)/N ≥ e_tri"]
     F --> I["严格离壳余量 → 周期全局唯一性"]
@@ -79,9 +100,9 @@ flowchart TD
 
 ## 4. Lean 4 形式化与信任边界
 
-全部主要二维定理（Thm 1.2–1.6、Thm 1.8，以及一维 Thm 1.10 对应的 `LJ1DExactZeroGap`）都在纯粹 Lean 4.36.0 内核中验证（注：Thm 1.11 仅在 $m=6$ 时归结为 Thm 1.2，其 $m\in\{4,5,7,8,10\}$ 部分为未形式化的有限块数值观测），入口模块包括 `FinalUnconditionalTheorem.lean`、`FinalStage4CrystallizationTheorem.lean` 与 `LJ1DExactZeroGap.lean`。关键声明包括 `lj2d_unconditional_exact_crystallization`、`lj2d_unconditional_periodic_global_uniqueness`、`lj2d_unconditional_strict_certificate`、`lj2d_unconditional_pair_excess_concentration`、`lj2d_unconditional_local_crystallization_nonshell`、`lj2d_unconditional_local_crystallization_collar`、`lj2d_unconditional_palm_o2_invariant` 与 `lj2d_unconditional_palm_so2_averaged`。形式化包括 $160$ 位整数二进制区间引擎、Ewald 分裂、$21$ 维加 $\ell^1$ 尾部压缩、$L^1$ Poisson 求和、核内盒证书和因子化正弦屏障。全部 $1\,488$ 个公开定理只依赖 `propext`、`Classical.choice`、`Quot.sound` 三个标准公理；可信计算基中没有 Python 脚本、浮点例程或外部数值神谕。两个独立的 Python 区间验证器（$55$ 位 / $186$ 比特与 $200$ 比特整数二进制）严格位于可信计算基之外，只作为交叉检查。
+全部主要二维定理（Thm 1.2–1.6、Palm 定理 Thm 1.8，以及一维 Thm 1.10 对应的 `LJ1DExactZeroGap`）都在纯粹 Lean 4.36.0 内核中验证（注：Thm 1.11 仅在 $m=6$ 时归结为 Thm 1.2，其 $m\in\{4,5,7,8,10\}$ 部分为未形式化的有限块数值观测），入口模块包括 `FinalUnconditionalTheorem.lean`、`FinalStage4CrystallizationTheorem.lean` 与 `LJ1DExactZeroGap.lean`。关键声明包括 `lj2d_unconditional_exact_crystallization`、`lj2d_unconditional_periodic_global_uniqueness`、`lj2d_unconditional_strict_certificate`、`lj2d_unconditional_pair_excess_concentration`、`lj2d_unconditional_local_crystallization_nonshell`、`lj2d_unconditional_local_crystallization_collar`、`lj2d_unconditional_palm_o2_invariant` 与 `lj2d_unconditional_palm_so2_averaged`。形式化包括 $160$ 位整数二进制区间引擎、Ewald 分裂、$21$ 维加 $\ell^1$ 尾部压缩、$L^1$ Poisson 求和、核内盒证书和因子化正弦屏障。全部 $1\,488$ 个公开定理只依赖 `propext`、`Classical.choice`、`Quot.sound` 三个标准公理；可信计算基中没有 Python 脚本、浮点例程或外部数值神谕。两个独立的 Python 区间验证器（$55$ 位 / $186$ 比特与 $200$ 比特整数二进制）严格位于可信计算基之外，只作为交叉检查。
 
-边界同样明确：三维情形不在本文定理范围内，只是 `float64` 有限基诊断；$(2m,m)$ 族中只有 $m=6$ 有完整无穷尾证明，$m\in\{4,5,7,8,10\}$ 仅是 $40$ 位有效数字的有限块观测，不声称下界；早期 $47$ 项 Laguerre–Gaussian 基准只作数值参考；有限 $N$ 结论允许多晶粒与 $o(N)$ 缺陷，不声称全局单晶刚性，也不处理正温度相变。
+边界同样明确：三维情形不在本文定理范围内，只是 `float64` 有限基诊断；$(2m,m)$ 族中只有 $m=6$ 有完整无穷尾证明，$m\in\{4,5,7,8,10\}$ 仅是 $40$ 位有效数字的有限块观测，不声称下界；早期 $47$ 项 Laguerre–Gaussian 基准只作数值参考；有限 $N$ 结论允许多晶粒与 $o(N)$ 缺陷，不声称全局单晶刚性，也不处理正温度相变。任意非周期无穷零温基态的唯一性、有限 $N$ 基态的全局单晶刚性、离晶格尖锐表面能与 Wulff 渐近（伴随 Stage 5 论文仅处理固定三角晶格有限子集的表面能下界）以及正温度情形均保持开放。
 
 ## 5. 意义与开放问题
 
@@ -89,14 +110,16 @@ flowchart TD
 
 ## 6. 快速导读路线
 
-- **§1 Introduction**：问题定义、主定理（Thm 1.2–1.8、1.10、1.11）、与 Colbrook 及既有工作的关系。
-- **§2 Two mechanisms that fail**：局部 Delaunay 方法的平坦三角形反例、三维诊断、直接高斯叠加失败。
-- **§3 The Laplace-split modulo-36 atomic certificate**：§3.1 归一化、Laplace 分裂与对偶轮廓；§3.2 插值问题；§3.3 有限原子系统及其解；§3.4 压缩与原子证书（含 Theorem 3.7）；§3.5 $(0,\infty)$ 上的符号认证；§3.6 精确零间隙与普适下界证明。
-- **§4 Unconditional strict periodic uniqueness and finite-cluster attainment**：周期零余量、局部能量、刚性、严格性、有限簇可达性、能量景观表。
-- **§5 Finite-$N$ statistical, local configuration, and empirical Palm crystallization**：离壳底、几何清洗、Case A/B 二分、Markov 分割与 Palm 收敛。
-- **§6 Exact closed-form crystallization in one dimension and the $(2m,m)$ family**：一维精确零间隙定理与 $(2m,m)$ 族观测。
-- **§7 Pure-kernel formal verification in Lean 4 and independent cross-checks**：$33$ 个模块表、Lean 验证组件、外部区间交叉检查与可信计算基边界。
-- **§8 Conclusion, open problems, and acknowledgements**：结果总结、四个开放问题、AI 辅助方法说明。
-- **Appendix A Auxiliary analytic lemmas**：正弦因子对数凹性、原点斜率转移与符号认证并集引理。
+页码对应重编译后的 37 页 `main.pdf`：
+
+- **§1 Introduction（pp. 2–9）**：问题定义、主定理（Thm 1.2–1.6、1.8、1.10、1.11，pp. 5–8）、与 Colbrook 及既有工作的逐定理差异（讨论见 pp. 4–5，Table 1 在 p. 5）。
+- **§2 Two mechanisms that fail（pp. 9–11）**：局部 Delaunay 方法的平坦三角形反例（Table 2，p. 10）、三维诊断、直接高斯叠加失败。
+- **§3 The Laplace-split modulo-36 atomic certificate（pp. 11–20；Figure 2 浮至 p. 21）**：§3.1 归一化、Laplace 分裂与对偶轮廓；§3.2 插值问题；§3.3 有限原子系统及其解；§3.4 压缩与原子证书（含 Theorem 3.7）；§3.5 $(0,\infty)$ 上的符号认证；§3.6 精确零间隙与普适下界证明。
+- **§4 Unconditional strict periodic uniqueness and finite-cluster attainment（pp. 20–25）**：周期零余量、局部能量、刚性、严格性、有限簇可达性、能量景观表。
+- **§5 Finite-$N$ statistical, local configuration, and empirical Palm crystallization（pp. 25–29）**：离壳底、几何清洗、Case A/B 二分、Markov 分割与 Palm 收敛。
+- **§6 Exact closed-form crystallization in one dimension and the $(2m,m)$ family（pp. 30–32）**：一维精确零间隙定理与 $(2m,m)$ 族观测。
+- **§7 Pure-kernel formal verification in Lean 4 and independent cross-checks（pp. 32–34）**：$33$ 个模块表（Table 8，p. 33），Lean 验证组件、外部区间交叉检查与可信计算基边界。
+- **§8 Conclusion, open problems, and acknowledgements（pp. 34–35）**：结果总结、四个开放问题、AI 辅助方法说明。
+- **Appendix A Auxiliary analytic lemmas（pp. 36–37）**：正弦因子对数凹性、原点斜率转移与符号认证并集引理。
 
 关键文件：论文源 [`main.tex`](./main.tex)，构建产物 [`main.pdf`](./main.pdf)，四张图在 [`figures/`](./figures/)，核内验证模块在 [`lean/Conjectures/LJCrystallization/Lean/`](../../lean/Conjectures/LJCrystallization/Lean/)，审计脚本在 [`evidence/LJCrystallization/scripts/verify_all.sh`](../../evidence/LJCrystallization/scripts/verify_all.sh)。
