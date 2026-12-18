@@ -134,7 +134,7 @@
 
 ## `manuscripts/` —— arXiv 投稿级稿件（21 篇）
 
-[`manuscripts/`](manuscripts/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 21 个 PDF、436 页**，
+[`manuscripts/`](manuscripts/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 21 个 PDF、437 页**，
 每篇在同一目录内附带 LaTeX 源文件（`main.tex`、参考文献、配图源文件或绘图数据）以及独立的中文深度解读
 （`README.zh-CN.md`）。每个包单独用 `tectonic` 即可复现编译，不含任何 TeX 构建中间产物。这里是论文成稿，
 不是 Lean 形式化层——形式化套件位于 `lean/Papers/`、`lean/Conjectures/` 与 `workspaces/`。
@@ -142,12 +142,12 @@
 以下按科学问题体量、理论广度与形式化完整度将 21 篇稿件组织为四个梯队。逐篇范围边界、Lean 目录入口与构建说明见索引
 [`manuscripts/README.md`](manuscripts/README.md)。
 
-### Tier 1 — 旗舰突破（2 篇，55 页）
+### Tier 1 — 旗舰突破（2 篇，56 页）
 
 | # | 稿件 | 页数 | 核心科学贡献 |
 |---|---|---:|---|
-| 1 | [二维未截断 Lennard–Jones (12,6) 势的零间隙结晶定理](manuscripts/lj2d-crystallization-arxiv/main.pdf) · [中文解读](manuscripts/lj2d-crystallization-arxiv/README.zh-CN.md) | 36 | 纯 Lean 4.36.0 内核证明（零外部数值预言机）：在 Colbrook 独立给出的体能量与热力学极限突破基础上，证毕三角格点 $a^\star A_2$ 的无条件严格周期唯一性以及有限 $N$ 局部、统计与 Palm 结晶。 |
-| 2 | [全局 Perdew–Sun 精确交换上界（$F_x < 1.174$ 与 $C/2^{1/3} < 0.867$）](manuscripts/perdew-sun-exact-exchange-arxiv/main.pdf) · [中文解读](manuscripts/perdew-sun-exact-exchange-arxiv/README.zh-CN.md) | 19 | 5,237 个 Lean 4.36.0 模块无条件证毕 $C < 1.09235112$ 与 $F_x < 1.17390748$（闭合至 $C_1$ 间隙的 $99.660\%$），覆盖全部有限秩、可数秩、迹类与紧自伴单粒子密度矩阵 $0 \le T \le 1$。 |
+| 1 | [二维未截断 Lennard–Jones (12,6) 势的零间隙结晶定理](manuscripts/lj2d-crystallization-arxiv/main.pdf) · [中文解读](manuscripts/lj2d-crystallization-arxiv/README.zh-CN.md) | 37 | 纯 Lean 4.36.0 内核证明（零外部数值预言机）：在 Colbrook 独立给出的体能量与热力学极限突破基础上，证毕三角格点 $a^\star A_2$ 的无条件严格周期唯一性以及有限 $N$ 局部、统计与 Palm 结晶。 |
+| 2 | [全局 Perdew–Sun 精确交换上界（$F_x < 1.174$ 与 $C/2^{1/3} < 0.867$）](manuscripts/perdew-sun-exact-exchange-arxiv/main.pdf) · [中文解读](manuscripts/perdew-sun-exact-exchange-arxiv/README.zh-CN.md) | 19 | 5,237 个 Lean 4.36.0 模块全内核无条件证毕 $C < 1.09235112$（$C/2^{1/3} < 0.867 \implies F_x < 1.174$），覆盖全部有限秩、可数秩、迹类与紧自伴单粒子密度矩阵 $0 \le T \le 1$（正文逐项对照 Ye Li 2026-12 预印本 `arXiv:2612.19596v2`）。 |
 
 ### Tier 2 — 重大猜想解决与基础理论进展（5 篇，129 页）
 

@@ -144,7 +144,7 @@ Minimal-import classical statements an external reader can re-prove without `che
 ## `manuscripts/` — arXiv-ready manuscripts (21)
 
 [`manuscripts/`](manuscripts/) holds a compiled manuscript for each frontier conjecture development above:
-**21 PDFs, 436 pages in total**, each paired with its LaTeX sources (`main.tex`, bibliography,
+**21 PDFs, 437 pages in total**, each paired with its LaTeX sources (`main.tex`, bibliography,
 figure sources or plot data) and a standalone Chinese deep-dive guide (`README.zh-CN.md`) in the
 same directory. Every package builds on its own with `tectonic` and carries no TeX build
 intermediates. This is the typeset output, not the Lean layer — the formalization suites live in
@@ -154,12 +154,12 @@ The 21 manuscripts are organized below into four curated tiers by scientific sco
 completeness. Full per-manuscript scope boundaries, Lean module links, and rebuild instructions live
 in [`manuscripts/README.md`](manuscripts/README.md).
 
-### Tier 1 — Flagship Breakthroughs (2 manuscripts, 55 pages)
+### Tier 1 — Flagship Breakthroughs (2 manuscripts, 56 pages)
 
 | # | Manuscript | Pages | Scientific highlight |
 |---|---|---:|---|
-| 1 | [Exact Zero-Gap Crystallization for the 2D Untruncated Lennard–Jones (12,6) Potential](manuscripts/lj2d-crystallization-arxiv/main.pdf) · [中文解读](manuscripts/lj2d-crystallization-arxiv/README.zh-CN.md) | 36 | Pure Lean 4.36.0 kernel proof (zero external numerical oracles) of the exact bulk energy (following Colbrook's independent breakthrough), unconditional strict periodic uniqueness at $a^\star A_2$, and finite-$N$ local/statistical/Palm crystallization. |
-| 2 | [Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$, $C/2^{1/3} < 0.867$)](manuscripts/perdew-sun-exact-exchange-arxiv/main.pdf) · [中文解读](manuscripts/perdew-sun-exact-exchange-arxiv/README.zh-CN.md) | 19 | Unconditional 5,237-module Lean 4.36.0 proof of $C < 1.09235112$ and $F_x < 1.17390748$ (closing $99.660\%$ of the gap to $C_1$) for all finite-rank, countable-rank, trace-class, and compact 1-RDMs $0 \le T \le 1$. |
+| 1 | [Exact Zero-Gap Crystallization for the 2D Untruncated Lennard–Jones (12,6) Potential](manuscripts/lj2d-crystallization-arxiv/main.pdf) · [中文解读](manuscripts/lj2d-crystallization-arxiv/README.zh-CN.md) | 37 | Pure Lean 4.36.0 kernel proof (zero external numerical oracles) of unconditional strict periodic uniqueness at $a^\star A_2$ and finite-$N$ local, statistical, and empirical Palm crystallization, extending Colbrook's independent bulk-energy breakthrough. |
+| 2 | [Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$, $C/2^{1/3} < 0.867$)](manuscripts/perdew-sun-exact-exchange-arxiv/main.pdf) · [中文解读](manuscripts/perdew-sun-exact-exchange-arxiv/README.zh-CN.md) | 19 | Unconditional 5,237-module pure Lean 4.36.0 kernel proof of $C < 1.09235112$ ($C/2^{1/3} < 0.867 \implies F_x < 1.174$) across all finite-rank, countable-rank, trace-class, and compact 1-RDMs $0 \le T \le 1$ (benchmarked against Ye Li's Dec 2026 `arXiv:2612.19596v2` preprint). |
 
 ### Tier 2 — Major Resolutions and Foundational Advances (5 manuscripts, 129 pages)
 
