@@ -36,10 +36,10 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\In}{\operatorname{In}}
 \newcommand{\srg}{\operatorname{srg}}
-\newcommand{\code}[1]{{\ttfamily\small\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\code}[1]{{\ttfamily\def\_{\textunderscore\allowbreak}#1}}
 \newcommand{\pathcode}[1]{\nolinkurl{#1}}
 \urlstyle{tt}
-\renewcommand{\UrlFont}{\ttfamily\footnotesize}
+\renewcommand{\UrlFont}{\ttfamily}
 \setlength{\emergencystretch}{1.8em}
 \newcommand{\ind}[1]{\mathbf{1}_{#1}}
 
@@ -51,7 +51,6 @@
 \setlength{\abovedisplayshortskip}{1pt plus 1pt}
 \setlength{\belowdisplayshortskip}{1pt plus 1pt}
 \renewcommand{\arraystretch}{0.95}
-\linespread{0.93}
 \setlist{itemsep=0pt,parsep=0pt,topsep=2pt}
 \captionsetup{skip=3pt}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
@@ -756,27 +755,28 @@ To keep the trusted computing base minimal while certifying $31$ finite non-squa
 \begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
   \item \emph{Logarithm certification}: $\log r \le u$ reduces via $64$-fold scaling (\code{upperScale} $= 2^{24}$, \code{baseScale} $= 2^{40}$, \code{argumentScale} $= 2^{30}$) to three integer cross-multiplication inequalities (\code{checkLog}), sound via Mathlib's $8$-th-order exponential Taylor bound \code{Real.exp\_bound}.
   \item \emph{Root isolation and irreducibility}: \code{checkIsolation} verifies sign changes on disjoint rational boxes (intermediate value theorem); \code{checkIrreducible} certifies $\Q[X]$-irreducibility of monic integer polynomials of degree $\le 5$ with roots in $[-d, d]$ by ruling out integer roots and testing remainders against candidate quadratics $X^2 + aX + b$ with $b \mid c_0$, $|b| \le d^2$, $|a| \le 2d$.
-  \item \emph{Soundness}: \code{checkCertificate\_sound} proves that \code{checkCertificate c = true} reduce inside the Lean kernel via \code{by decide +kernel} (never \code{native\_decide}) implies the lower-median bound unconditionally for degree~$d$. External Python generators lie outside the trusted computing base.
+  \item \emph{Soundness}: \code{checkCertificate\_sound} proves that \code{checkCertificate c = true} reduced inside the Lean kernel via \code{by decide +kernel} (never \code{native\_decide}) implies the lower-median bound unconditionally for degree~$d$. External Python generators lie outside the trusted computing base.
 \end{enumerate}
 
 \subsection{Theorem-to-Lean Traceability and Axiom Audit}
 \label{subsec:traceability}
 
 \begin{sloppypar}
-All \textbf{$64$ exported public theorems} are built via \code{lake build Conjectures} (or \code{bash scripts/build\_all.sh}), audited per module via \code{bash scripts/verify\_axioms.sh} \code{--profile standard\_only <Module> <FQN>...}, and repository-wide via \code{python3 -B scripts/check\_repo.py}. By directory they split into $7$ in \pathcode{Conjectures/Mohar/General/}, $53$ in \pathcode{Conjectures/Mohar/Extensions/}, and $4$ in \pathcode{Conjectures/Mohar/D4/Main.lean}; by namespace into $17$ in \code{MoharGeneral} (as \pathcode{Extensions/NonProjectivePlaneGaps.lean} exports $10$ declarations in namespace \code{MoharGeneral}), $43$ in \code{MoharExtensions}, and $4$ in \code{MoharD4}. Table~\ref{tab:traceability} maps each Lean-verified component to its module, declarations, and line counts; the remaining analytic and exact-rational components---Theorems~\ref{thm:conj64}(c--e), \ref{thm:non-pp-gaps}(b--c), and~\ref{thm:sixth-defect}---are verified by explicit proofs and exact rational certificates as summarized in Section~\ref{subsec:status}.
+All \textbf{$64$ exported public theorems} are built via \code{lake build Conjectures} (or \code{bash scripts/build\_all.sh}), audited per module via \code{bash scripts/verify\_axioms.sh -{}-profile standard\_only <Module> <FQN>...}, and repository-wide via \code{python3 -B scripts/check\_repo.py}. By directory they split into $7$ in \pathcode{Conjectures/Mohar/General/}, $53$ in \pathcode{Conjectures/Mohar/Extensions/}, and $4$ in \pathcode{Conjectures/Mohar/D4/Main.lean}; by namespace into $17$ in \code{MoharGeneral} (as \pathcode{Extensions/NonProjectivePlaneGaps.lean} exports $10$ declarations in namespace \code{MoharGeneral}), $43$ in \code{MoharExtensions}, and $4$ in \code{MoharD4}. Table~\ref{tab:traceability} maps each Lean-verified component to its module, declarations, and line counts; the remaining analytic and exact-rational components---Theorems~\ref{thm:conj64}(c--e), \ref{thm:non-pp-gaps}(b--c), and~\ref{thm:sixth-defect}---are verified by explicit proofs and exact rational certificates as summarized in Section~\ref{subsec:status}.
 \end{sloppypar}
 
 \begin{table}[htbp]
 \centering
-\tiny
+\scriptsize
 \setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{15.9cm} @{}}
 \toprule
 \textbf{Traceability ($64$ declarations, $52$ unique modules, $12{,}559$ LOC; all pass static escape scan and \code{standard\_only} axiom audit)} \\
 \midrule
 Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 3$); \pathcode{Conjectures/Mohar/General/MoharTheorem.lean} (+45 deps), $8{,}807$ LOC, $5$ exports: \code{mohar\_neg\_tail\_lt}, \code{mohar\_lower\_bound}, \code{mohar\_median\_bounds}, \code{mohar\_median\_abs\_bounds}, \code{mohar\_median\_abs\_bounds\_fin}. \\
 Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 2$); \pathcode{Conjectures/Mohar/General/MoharAllD.lean}, $155$ LOC, $2$: \code{mohar\_median\_abs\_bounds\_ge\_two}, \code{mohar\_median\_abs\_bounds\_ge\_two\_fin}. \\
-Thm.~\ref{thm:mohar-all-d} ($d = 4$); \pathcode{Conjectures/Mohar/D4/Main.lean} (+5 deps), $2{,}600$ LOC, $4$: \code{mohar\_d4\_neg\_tail\_lt\_general}, \code{mohar\_d4\_neg\_tail\_lt}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three\_general}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three}. \\
+Thm.~\ref{thm:mohar-all-d} ($d = 4$); \pathcode{Conjectures/Mohar/D4/Main.lean} (+5 deps), $2{,}599$ LOC, $4$: \code{mohar\_d4\_neg\_tail\_lt\_general}, \code{mohar\_d4\_neg\_tail\_lt}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three\_general}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three}. \\
 Thm.~\ref{thm:conj64}(a); \pathcode{Conjectures/Mohar/Extensions/Conjecture64Disproof.lean}, $208$ LOC, $9$: \code{petersenRook\_lower\_median\_le\_neg\_two}, \code{conjecture64\_disproved}, \code{not\_conjecture64} (+6). \\
 Thm.~\ref{thm:conj64}(b); \pathcode{Conjectures/Mohar/Extensions/Conjecture64Connected.lean}, $301$ LOC, $8$: \code{connectedWitness\_connected}, \code{connectedWitness\_lower\_median\_eq\_neg\_two}, \code{conjecture64\_connected\_disproved}, \code{not\_conjecture64\_connected} (+4). \\
 Thm.~\ref{thm:conj62}(a); \pathcode{Conjectures/Mohar/Extensions/Conjecture62Girth.lean}, $676$ LOC, $5$: \code{mohar\_d4\_girth7\_median\_abs\_le\_five\_fourths}, \code{mohar\_d4\_girth7\_median\_abs\_le\_sqrt\_two}, \code{mohar\_d4\_tf\_sparse\_cycles\_le\_seven\_fifths} (+2). \\
@@ -784,11 +784,11 @@ Thm.~\ref{thm:conj62}(b--d); \pathcode{Conjectures/Mohar/Extensions/Conjecture62
 Thm.~\ref{thm:non-pp-gaps}(a), Thm.~\ref{thm:br6}; \pathcode{Conjectures/Mohar/Extensions/NonProjectivePlaneGaps.lean}, $1{,}375$ LOC, $10$: \code{bruck\_ryser\_order\_six}, \code{not\_hasProjectivePlane\_six}, \code{projectivePlane\_spectral\_defect}, \code{mohar\_d4\_connected\_nonbipartite\_upper\_gap}, \code{mohar\_d7\_upper\_gap}, \code{mohar\_d7\_triangle\_free\_lower\_gap}, \code{mohar\_d11\_upper\_gap}, \code{mohar\_d11\_triangle\_free\_lower\_gap} (+2). \\
 \bottomrule
 \end{tabular}
-\caption{Traceability from Lean-verified theorem components to modules (under \pathcode{Conjectures/Mohar/\{D4,General,Extensions\}/} in \code{FormalChem}; namespaces: \code{MoharD4} for \pathcode{D4/}, \code{MoharGeneral} for \pathcode{General/} and \pathcode{Extensions/NonProjectivePlaneGaps.lean}, \code{MoharExtensions} for the other four \pathcode{Extensions/} modules). Analytic/exact-rational components are classified in Section~\ref{subsec:status}. \code{D4} ($6$ modules, $2{,}599$~LOC) is imported by \code{MoharTheorem.lean} and counted once inside the $47$-module ($8{,}965$~LOC) \code{MoharAllD} dependency graph; adding the $5$ \code{Extensions} modules ($3{,}594$~LOC) yields $52$ modules and $12{,}559$~LOC.}
+\caption{Traceability from Lean-verified theorem components to modules (under \code{Conjectures/Mohar/\{D4,General,Extensions\}/} in \code{FormalChem}; namespaces: \code{MoharD4} for \pathcode{D4/}, \code{MoharGeneral} for \pathcode{General/} and \pathcode{Extensions/NonProjectivePlaneGaps.lean}, \code{MoharExtensions} for the other four \pathcode{Extensions/} modules). Analytic/exact-rational components are classified in Section~\ref{subsec:status}. \code{D4} ($6$ modules, $2{,}599$~LOC) is imported by \code{MoharTheorem.lean} and counted once inside the $47$-module ($8{,}965$~LOC) \code{MoharAllD} dependency graph; adding the $5$ \code{Extensions} modules ($3{,}594$~LOC) yields $52$ modules and $12{,}559$~LOC.}
 \label{tab:traceability}
 \end{table}
 
-Static scans confirm zero occurrences of \code{sorry}, \code{sorryAx}, \code{admit}, \code{native\_decide}, \code{axiom}, \code{unsafe}, \code{implemented\_by}, \code{extern}, or \code{csimp}. Axiom audits via \pathcode{scripts/check\_repo.py} and \pathcode{scripts/verify\_axioms.sh --profile standard\_only} show all $64$ declarations have axioms within $\{\text{\code{propext}},\; \text{\code{Classical.choice}},\; \text{\code{Quot.sound}}\}$. All $52$ modules build via \pathcode{bash scripts/build\_all.sh} (\code{lake build Conjectures}); non-Lean rational certificates live in the companion research archive.
+Static scans confirm zero occurrences of \code{sorry}, \code{sorryAx}, \code{admit}, \code{native\_decide}, \code{axiom}, \code{unsafe}, \code{implemented\_by}, \code{extern}, or \code{csimp}. Axiom audits via \code{scripts/check\_repo.py} and \code{scripts/verify\_axioms.sh -{}-profile standard\_only} show all $64$ declarations have axioms within $\{\text{\code{propext}},\; \text{\code{Classical.choice}},\; \text{\code{Quot.sound}}\}$. All $52$ modules build via \code{bash scripts/build\_all.sh} (\code{lake build Conjectures}); non-Lean rational certificates live in the companion research archive.
 
 % ============================================================================
 \section{Open Problems}
