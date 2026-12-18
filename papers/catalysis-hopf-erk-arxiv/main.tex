@@ -625,7 +625,7 @@ Bounding each entry of $q^7\,B\,M(u)\,T$ over $[l/q,h/q]$ by integers row by row
 
 \subsection{Exported theorems, reproduction, and axiom audit}
 
-The eight theorems exported by \texttt{CatalysisHopfERK.\allowbreak ERK.\allowbreak Statement} are listed in Table~\ref{tab:theorems}. Once \texttt{ChemPaperLib} is built, all $32$ ERK modules (with the companion \texttt{FeliuKaihnsa} suite) compile via \texttt{lake build} \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}, and the repository checks invoke \path{scripts/check_repo.py} and \path{scripts/verify_axioms.sh}:
+The eight theorems exported by \texttt{CatalysisHopfERK.\allowbreak ERK.\allowbreak Statement} are listed in Table~\ref{tab:theorems}. Once \texttt{ChemPaperLib} is built, all $32$ ERK modules (with the companion \texttt{FeliuKaihnsa} suite) compile directly in-tree via \texttt{lake build} \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}; in the upstream \texttt{FormalChem} platform, the repository audit harness invokes \path{scripts/check_repo.py} and \path{scripts/verify_axioms.sh} (not bundled in this research archive, which ships \path{scripts/check_statement_hashes.py}):
 {\footnotesize
 \begin{verbatim}
 bash scripts/verify_axioms.sh --profile standard_only \
@@ -667,8 +667,8 @@ Lean declaration & Mathematical statement\\
 
 The Lean proofs are completely self-contained: witness rates, rational brackets, and integer similarity certificates are encoded directly in Lean, and root existence in each bracket is proved by exact sign changes of $P$ and the intermediate value theorem. Two categories of auxiliary material lie outside the Lean kernel:
 \begin{enumerate}
-\item The exact count of $1$ right-half-plane eigenvalue at the saddles ($u_2,u_4$ in the full network and $u_2$ in $\kon=0$) is certified externally by outward-rounded rational interval Routh tables (\texttt{certificates.json}), not inside Lean (which already proves the sharp stability upper bounds and the Hurwitz stability of all designated stable states).
-\item Exploratory Python scripts used during witness discovery and display-table/figure generation (\path{scripts/erk_steady_states/search.py}, \path{certify.py}, \path{make_tables.py}, \path{make_figures.py}) are not bundled in \path{Conjectures/CatalysisHopfERK/}, and the decimal display tables and $100$-digit residuals are not premises of any formal proof. All Lean proof modules and repository audit scripts (\path{scripts/verify_axioms.sh}, \path{scripts/check_repo.py}) are distributed and directly runnable in-tree.
+\item The exact count of $1$ right-half-plane eigenvalue at the saddles ($u_2,u_4$ in the full network and $u_2$ in $\kon=0$) is certified externally by outward-rounded rational interval Routh tables (\texttt{certificates.json}, not distributed in this repository), not inside Lean (which already proves the sharp stability upper bounds and the Hurwitz stability of all designated stable states).
+\item Exploratory Python scripts used during witness discovery and display-table/figure generation (\path{scripts/erk_steady_states/search.py}, \path{certify.py}, \path{make_tables.py}, \path{make_figures.py}) are not bundled in \path{Conjectures/CatalysisHopfERK/}, and the decimal display tables and $100$-digit residuals are not premises of any formal proof. All $32$ Lean proof modules are distributed and directly buildable in-tree; the upstream axiom-audit harness (\path{scripts/verify_axioms.sh}, \path{scripts/check_repo.py}) belongs to the parent \texttt{FormalChem} platform and is not bundled in this archive (though any standard Lean~4 \texttt{\#print axioms} check reproduces the same three-axiom footprint).
 \end{enumerate}
 
 \section{Discussion}\label{sec:discussion}

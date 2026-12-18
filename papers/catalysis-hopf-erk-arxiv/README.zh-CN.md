@@ -54,7 +54,7 @@ $P_7$ 有 7 个实根（Table 4）：1 个负根（$u \approx -0.1716$）、1 �
 1. **有效参数约简与一维有理参数化（§3.1，Lemmas 1–3）**：18 个速率常数仅通过 13 个无量纲比值 $a_1,\dots,a_{13}$（eq. (3)）进入稳态方程。利用稳态方程的线性组合，特别是由 5 个物种方程联立消去 $m_3 x_8$ 导出的催化通量平衡 $k_{\mathrm{cat}} x_7 = l_{\mathrm{cat}} x_5$（即 $x_7 = a_1 x_5$），全部 12 个物种浓度可显式写成 $(u, z, y) = (x_2/x_3, x_3, x_5)$ 的有理函数（eqs. (7)–(8)），构成正稳态与正三元组 $(u,z,y)$ 的双射。固定 $(c_1,c_2,c_3)$ 后，消去 $z = c_3 - By > 0$ 使 $c_1 = (A+B)y + Hy/(c_3-By)$ 在 $y \in (0, c_3/B)$ 上严格单调递增，故映射 $x \mapsto u = x_2/x_3$ 在相容类内单射。
 2. **单变量消元与两个结构性排除根（§3.2，Lemmas 4–8、Theorem 9）**：消去 $(y,z)$ 并清分母得到多项式 $P(u)$（eq. (12)），其首项系数恒正，且当 $a_8 > 0$ 时 $\deg P = 7$、当 $a_8 = 0$ 时 $\deg P = 5$（Lemma 5），恰好吻合混合体积。关键在于两个结构性根恒不能贡献正稳态：其一，由 $P(0) = (-r)\eta(0)d(0) > 0$ 与奇数次正首项推出必存在负实根 $u_{\mathrm{neg}} < 0$（Lemma 6）；其二，二次方程 (15) 的较大根 $f_-(u) > 1$ 定义了一条 $z < 0$ 的非物理支，其激酶总量 $E_-(u)$ 连续地从 $+\infty$ 降至 $-\infty$，必在某 $u_* > 0$ 处取到 $c_2$ 且满足 $P(u_*) = 0$（Lemma 7）。无除法恒等式 $c_3 d(u) n_r(u) = z d(u)^2$ 表明物理支上 $d n_r \ge 0$ 而非物理支上 $d n_r \le 0$：若 $u_*$ 不落在物理根集中则直接占去第二个根；若重合则必有 $u_* = r$ 且 $(X-r)^2 \mid P$，按重数计仍至少占去两个根。从而 $|S| + 2 \le \deg P$。
 3. **行列式–斜率恒等式与稳定态交错上界（§3.3，Lemmas 10–12、Theorem 13）**：在化学计量空间 $\mathcal{S} = \ker(c_1,c_2,c_3)$ 上考察 $9\times 9$ 约化雅可比 $J_{\mathrm{red}}$。选取由物理支切向量 $\frac{d}{du}x(u)$、偏导 $\partial_z x, \partial_y x$ 及 9 个从属物种基构成的 12 列标架，将雅可比化为上块三角阵，其中 $3\times 3$ 守恒总量块行列式正比于 $E_+'(u)$，而 $9\times 9$ 动力学余子式恒满足 $\det K(u) < 0$，由此得到 $\det J_{\mathrm{red}}(x(u)) = -C(u)E_+'(u)$（$C(u) > 0$）。对 $9$ 维实矩阵而言，Hurwitz 稳定强制 $\det J_{\mathrm{red}} < 0$（Lemma 11），即每个稳定稳态必是连续曲线 $E_+(u)$ 对水平线 $c_2$ 的**向上穿越**（$E_+'(u) > 0$，Figure 2）。任意两次相邻向上穿越之间必然夹有至少一次向下穿越（Lemma 12），故 $2|S_{\mathrm{stab}}| \le m + 1$，立即给出稳定态上限 $3$ 与 $2$。
-4. **精确有理根隔离与整数区间 Gershgorin 稳定性证书（§4–§6.1）**：避免任何浮点特征值假设，论文在宽为 $q^{-1} = 10^{-12}$ 的有理区间 $[l/q, h/q]$ 内先以端点异号与介值定理锁定实根，再清分母将 $J_{\mathrm{red}}(x(u))$ 化为次数不超过 7 的整系数多项式矩阵 $M(u)$。通过人工构造的整数矩阵 $T, B$（元素不超过 8 位数）在 Lean 中严格核验精确恒等式 $TB = d\,I_9$（完整网络三个稳定态的缩放整数 $d(u_1), d(u_3), d(u_5)$ 均约 70 位，见 §6.1），从而 $B M(u) T$ 与 $J_{\mathrm{red}}$ 正比相似；最后逐行对 $q^7 B M(u) T$ 做整数区间定界并应用 Gershgorin 圆盘定理，由内核 `decide` 证明全部圆盘严格落入开左半平面。两个鞍点“恰有 1 个右半平面特征值”的精细计数则由外部向外舍入有理区间 Routh 表（`certificates.json`）独立确认。
+4. **精确有理根隔离与整数区间 Gershgorin 稳定性证书（§4–§6.1）**：避免任何浮点特征值假设，论文先用精确有理隔离区间上的端点异号与介值定理锁定各实根（其中送入 Gershgorin 证书的稳定态根——完整网络 3 个、$k_{\mathrm{on}}=0$ 子网络 2 个——取宽为 $q^{-1} = 10^{-12}$ 的有理区间 $[l/q, h/q]$，其余鞍点根采用表 4 所列较宽的精确有理区间），再清分母将 $J_{\mathrm{red}}(x(u))$ 化为次数不超过 7 的整系数多项式矩阵 $M(u)$。通过人工构造的整数矩阵 $T, B$（元素不超过 8 位数）在 Lean 中严格核验精确恒等式 $TB = d\,I_9$（完整网络三个稳定态的缩放整数 $d(u_1), d(u_3), d(u_5)$ 均约 70 位，见 §6.1），从而 $B M(u) T$ 与 $J_{\mathrm{red}}$ 正比相似；最后逐行对 $q^7 B M(u) T$ 做整数区间定界并应用 Gershgorin 圆盘定理，由内核 `decide` 证明全部圆盘严格落入开左半平面。两个鞍点“恰有 1 个右半平面特征值”的精细计数则由外部向外舍入有理区间 Routh 表（`certificates.json`，未随本仓库分发）独立确认。
 
 ```mermaid
 flowchart TD
@@ -90,12 +90,12 @@ flowchart TD
 | `erkKonZero_atMost_two_stable_posEquilibria` | $k_{\mathrm{on}}=0$ 子网络任一相容类至多 2 个 Hurwitz 稳定正稳态 |
 | `erkKonZero_attains_three_posEquilibria_two_stable` | $k_{\mathrm{on}}=0$ 见证完备刻画该相容类全部正稳态及全部稳定子集（双向等价） |
 
-在完成依赖库 `ChemPaperLib` 编译后，可通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 32 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件），并通过仓库脚本 `scripts/verify_axioms.sh --profile standard_only` 与 `scripts/check_repo.py` 进行审计。全部 8 项主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。
+在完成依赖库 `ChemPaperLib` 编译后，可在本仓库内直接通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 32 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件）；上游 `FormalChem` 平台提供的自动化审计脚本 `scripts/verify_axioms.sh --profile standard_only` 与 `scripts/check_repo.py` 未随本归档仓库打包分发（本仓库随附 `scripts/check_statement_hashes.py`，且在 Lean 4 中直接对各声明执行 `#print axioms` 即可独立复核相同公理集）。全部 8 项主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。
 
 ### 严格信任边界（§6.3）
 
 论文清晰界定了 Lean 内核已核验与外部辅助计算的边界：
-1. **鞍点精确不稳定维数位于内核之外**：Lean 内核已完整证明所有正稳态数上界、稳定稳态数上界，以及指定稳定态（完整网络 3 个、$k_{\mathrm{on}}=0$ 子网络 2 个）的 Hurwitz 稳定性；但各鞍点（完整网络 $u_2, u_4$ 与 $k_{\mathrm{on}}=0$ 子网络 $u_2$）“恰有 1 个右半平面特征值”的细粒度结论不是 Lean 命题，而是通过有理隔离区间上的向外舍入区间 Routh 表（`certificates.json`）在 Lean 外独立认证。
+1. **鞍点精确不稳定维数位于内核之外**：Lean 内核已完整证明所有正稳态数上界、稳定稳态数上界，以及指定稳定态（完整网络 3 个、$k_{\mathrm{on}}=0$ 子网络 2 个）的 Hurwitz 稳定性；但各鞍点（完整网络 $u_2, u_4$ 与 $k_{\mathrm{on}}=0$ 子网络 $u_2$）“恰有 1 个右半平面特征值”的细粒度结论不是 Lean 命题，而是通过有理隔离区间上的向外舍入区间 Routh 表（`certificates.json`，未随本仓库分发）在 Lean 外独立认证。
 2. **数值展示与搜索脚本非证明前提**：用于探索见证、生成论文十位展示表、绘图及 100 位 `mpmath` 残差复核（ODE 残差 $\le 6.43\times 10^{-101}$，守恒偏差 $\le 1.19\times 10^{-91}$）的辅助 Python 脚本（`scripts/erk_steady_states/search.py`、`certify.py`、`make_tables.py`、`make_figures.py`）未随 `Conjectures/CatalysisHopfERK/` 打包分发，且不构成任何形式证明的前提；所有有理速率、隔离区间与整数相似矩阵证书均直接编码于可独立复现的 Lean 源码中。
 
 ---
