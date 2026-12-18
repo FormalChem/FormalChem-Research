@@ -1273,7 +1273,7 @@ all four thread limits set to $1$:
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
 nice -n 10 python3 -B \
-  Conjectures/LJ8GlobalMin/lj8_master_verify/verify_all_non_cs.py \
+  evidence/LJ8GlobalMin/scripts/verify_all_non_cs.py \
   --workers 8 --include-cs lj8_cs_localize_v5
 \end{verbatim}
 This replays the census, separation and row-family stress tests, subcluster
@@ -1290,12 +1290,12 @@ false, all five boolean proof flags (\code{all\_non\_cs\_excluded},
 manifest SHA-256 files verified (\code{manifest\_sha256\_files\_verified}: the
 $458$ exclusion-stage files plus \code{benchmarks.json}).
 
-Separately (as default \texttt{lake build} omits \code{Conjectures/LJ8GlobalMin/}),
-compile the four Lean modules with \texttt{lake env lean} and audit axioms via
+Separately (as bare \texttt{lake build} has no default target for \code{lean/Conjectures/LJ8GlobalMin/}),
+compile the four Lean modules with \texttt{lake build Conjectures.LJ8GlobalMin.Main} and audit axioms via
 \code{scripts/verify\_axioms.sh}. As an illustrative two-declaration spot check:
 \begin{verbatim}
-LEAN_PATH="Conjectures/LJ8GlobalMin/Lean/.olean" \
-./scripts/verify_axioms.sh LJ8RigidityUniqueness \
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.LJ8GlobalMin.LJ8RigidityUniqueness \
   LJ8RigidityUniqueness.lj8_global_uniqueness_assembly \
   LJ8RigidityUniqueness.certificate_gram_error_margin
 \end{verbatim}
@@ -1311,9 +1311,9 @@ and (2)~outside the $459$-file manifest, the Stage~3--5 table snapshots
 (\code{tables.json}, \code{tables\_sdp.json}), separation/row-family check
 inputs and receipts, all five $\Cs$ localisation trees
 (\code{localization\_tree*.json.gz}) and local/rigidity certificates, the four
-Lean~4.34.1 sources with pinned \code{lakefile} and axiom logs, all no-Clarabel
-verification scripts, and this paper's sources plus
-\code{master\_full\_lj8\_report.json}.
+Lean~4.34.1 sources with pinned \code{lakefile} and axiom logs (tracked under \code{lean/Conjectures/LJ8GlobalMin/}), all no-Clarabel
+verification scripts (\code{evidence/LJ8GlobalMin/scripts/}), and this paper's sources plus
+\code{evidence/LJ8GlobalMin/manifest/master\_full\_lj8\_report.json}.
 
 \subsection{Discussion, limitations, and outlook}
 

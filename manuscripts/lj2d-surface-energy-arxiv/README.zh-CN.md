@@ -4,7 +4,7 @@
 
 **论文文件**：[main.pdf](./main.pdf)（源文件 [main.tex](./main.tex)，参考文献 [refs.bib](./refs.bib)）
 
-**形式化代码目录**：`Conjectures/LJCrystallization/Stage5SurfaceEnergy/`
+**形式化代码目录**：[`lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/`](../../lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/)
 
 **一句话核心结论**：对任意有限集合 $T\subset a^{*}A_{2}$，记 $N=|T|$，在未截断二维 Lennard–Jones $(12,6)$ 势与最优晶格间距 $a^{*}$ 下，表面能超额满足
 $$E_{\mathrm{LJ}}(T)-N e_{\mathrm{tri}}\;\ge\;3.9053398016173\,\sqrt{N}-0.52322,$$
@@ -116,4 +116,4 @@ flowchart TD
 9. **§9–§10 结果边界与结论**：已确立内容、未解决问题及与体相理论的关系。
 10. **附录 A 与附录 B**：有理常数的算术细节，以及定理到 Lean 声明的逐条索引表。
 
-配套源码入口：论文源文件 `papers/lj2d-surface-energy-arxiv/main.tex`，Lean 模块位于 `Conjectures/LJCrystallization/Stage5SurfaceEnergy/`，语句哈希核验脚本位于 `scripts/check_statement_hashes.py`。
+配套源码入口：论文源文件 [`manuscripts/lj2d-surface-energy-arxiv/main.tex`](./main.tex)，Lean 模块位于 [`lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/`](../../lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/)，审计摘要位于 [`evidence/LJCrystallization/Stage5SurfaceEnergy/AUDIT_SUMMARY.json`](../../evidence/LJCrystallization/Stage5SurfaceEnergy/AUDIT_SUMMARY.json)，语句哈希核验脚本位于 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)。

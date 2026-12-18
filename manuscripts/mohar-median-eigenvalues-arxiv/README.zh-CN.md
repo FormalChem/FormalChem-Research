@@ -4,7 +4,7 @@
 
 - **英文原题**：*Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps*
 - **论文全文**：[main.pdf](./main.pdf)（19 页） · [main.tex](./main.tex) · [references.bib](./references.bib)
-- **Lean 4 形式化目录**：[`Conjectures/Mohar/`](../../Conjectures/Mohar/)（`General/`、`Extensions/`、`D4/`，共 64 条导出声明）
+- **Lean 4 形式化目录**：[`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)（`General/`、`Extensions/`、`D4/`，共 64 条导出声明）
 
 ---
 
@@ -108,4 +108,4 @@ flowchart TD
 4. **§4.1–§4.4**：先看 Theorem 4.1 的 $6$ 阶 Bruck–Ryser 有理证明，再看 $P_d^2$ 缺陷、$Q(x)$ 第六矩缺陷与高三角形/中三角形线性规划相变窗口。
 5. **§5–§6**：按围长、三次线图、诱导子图判据、8 阶矩不可行与 $n\le12$ 普查阅读猜想 6.2 的部分结果，并核对 §6.2 的 Lean 模块与声明表；最后阅读 §7 的五个开放问题。
 
-关键文件：`main.tex` 为论文源文件（19 页），`main.pdf` 为编译结果，`scripts/check_statement_hashes.py` 用于复核仓库声明哈希；Lean 4 代码位于 [`Conjectures/Mohar/`](../../Conjectures/Mohar/)，解析与有理证书脚本位于论文所在的研究档案目录中。
+关键文件：`main.tex` 为论文源文件（19 页），`main.pdf` 为编译结果，[`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 用于复核仓库声明哈希；Lean 4 代码位于 [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)，解析与有理证书脚本位于论文所在的研究档案目录中。

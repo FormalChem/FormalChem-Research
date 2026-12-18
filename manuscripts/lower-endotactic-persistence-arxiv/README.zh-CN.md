@@ -4,7 +4,7 @@
 
 - **英文原题**：*Uniform Persistence of Bounded Trajectories in Arbitrary-Dimension Lower-Endotactic Reaction Networks*
 - **论文全文**：[main.pdf](./main.pdf)（21 页） · [main.tex](./main.tex) · [references.bib](./references.bib)
-- **Lean 4 形式化目录**：[`Conjectures/LowerEndotacticPersistence/`](../../Conjectures/LowerEndotacticPersistence/)（7 个模块，1,444 行代码，零 `sorry`）
+- **Lean 4 形式化目录**：[`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)（7 个模块，1,444 行代码，零 `sorry`）
 
 ---
 
@@ -85,7 +85,7 @@ flowchart TD
 
 本文核心证明已全部在 Lean 4.36.0 与 Mathlib 4.36.0 中完成机器核验（§6，Tables 3–4），体现出两个显著特征：
 
-- **可复现的核验规模与公理审计**：主开发位于 [`Conjectures/LowerEndotacticPersistence/`](../../Conjectures/LowerEndotacticPersistence/)，共 7 个模块、**1,444 行** Lean 代码，零 `sorry`，在 `-DautoImplicit=false`、`-DrelaxedAutoImplicit=false` 与 `-DwarningAsError=true` 下零警告编译。通过仓库脚本 `scripts/verify_axioms.sh` 对 14 个核心导出定理执行 `standard_only` 公理检查，确认全部仅依赖 Mathlib 标准基础公理 `{propext, Classical.choice, Quot.sound}`。其中单边仿射证书（Proposition 3）与基础间隙引理（Lemmas 5–6）复用自只读的 71 模块 Apache 2.0 第三方库（源自 OpenAI Result 149 commit `1581d4c`，经 Lv 等人仅调整路径与命名空间而保持数学不变）。
+- **可复现的核验规模与公理审计**：主开发位于 [`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)，共 7 个模块、**1,444 行** Lean 代码，零 `sorry`，在 `-DautoImplicit=false`、`-DrelaxedAutoImplicit=false` 与 `-DwarningAsError=true` 下零警告编译。通过仓库脚本 `scripts/verify_axioms.sh` 对 14 个核心导出定理执行 `standard_only` 公理检查，确认全部仅依赖 Mathlib 标准基础公理 `{propext, Classical.choice, Quot.sound}`。其中单边仿射证书（Proposition 3）与基础间隙引理（Lemmas 5–6）复用自只读的 71 模块 Apache 2.0 第三方库（源自 OpenAI Result 149 commit `1581d4c`，经 Lv 等人仅调整路径与命名空间而保持数学不变）。
 - **语句忠实性**：Lean 中的主定理声明 `uniform_persistence_of_lowerEndotactic_caratheodory` 显式携带维数条件 $d \ge 1$ 与先验上界 $x_i(t) \le M$，杜绝任何隐式假设；`BlowUp3D.lean` 中的向量场与源得分直接由反应集求和展开推导，而非直接公理化；无全局正解定理（Theorem 2）直接由 Mathlib 的导数符号单调性推出，不依赖常微分方程最大解存在定理。
 
 **忠实的信任边界（4 项经典分析补充未纳入 Lean 4 内核）**：论文在 §6.2 中明确标出了 4 处以经典数学手算证明、刻意未纳入形式化内核的补充结论：
