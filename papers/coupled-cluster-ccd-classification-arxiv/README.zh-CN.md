@@ -31,7 +31,7 @@ $Z(d,v)$ 是这 $M$ 个反对称化二分和二次式 $Q_{H,V}$ 的公共零点�
 | 形式 Fulton–Segre delta 和 | $\Delta_{\mathrm{FS}}(Z(4,11))=\sum_{k=0}^{126}\Delta(\sigma_{35})(k)=93\cdot 2^{35}-1=3\,195\,455\,668\,223$ | Theorem 3.9, Remark 3.11 |
 | 无分类支撑–秩三分 | 任意域上非零三向量 $\operatorname{supp}\in\{3,5,\ge 6\}$，无支撑 4；$\operatorname{rank}\psi_\omega\in\{6,10,\ge 12\}$；边距 $61<62$ | Theorem 5.3, 5.5 |
 | 四阶 CCSD 分岔边界 | $\varphi(r)$ 严格凸，唯一临界点 $r^\ast$ 与 $\beta_0$ 无关；$\exists r\ge 0,\ \varphi(r)<0 \iff \beta_0<\beta_{\mathrm{crit}}$；四次判别式猜测被显式反例否定 | Theorem 7.2, 7.4, 7.7 |
-| 五电子方法边界 | 任意特征零域上 $Z(5,11)$ 可约、非等维（分量维数 $80,80,79$），无正则序列排序 | Theorem 8.1–8.3 |
+| 五电子方法边界 | 任意特征零域上 $Z(5,11)$ 可约；在 $\mathbb{C}$ 上非等维（分量维数 $80,80,79$）且无正则序列排序 | Theorem 8.1–8.3 |
 
 **主公式 1（完全交判据与分类）**：
 
