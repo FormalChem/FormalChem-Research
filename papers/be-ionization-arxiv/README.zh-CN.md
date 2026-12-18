@@ -62,7 +62,7 @@ $$2\tau_0+2\tau_1+(N-4)\tau_2+Ng-\frac12 U_0
    $$\sum_{1\le i<j\le N}\frac{r_i^2+r_j^2+\tfrac12}{d_{ij}}-4R\ge\frac{4N}{7}.$$
    其中 $\delta_N=(791N-5427)/1000$，$\delta_7=11/100>0$，而 $\delta_6=-681/1000<0$——这正是方法停在 $N=6$ 的算术原因。
 
-3. **四份一维 Riccati 上解证书（第 6 节，Pillar P3）。** 在临界指数 $\tau=-3/8$ 以下取三个阈值 $\tau_0,\tau_1,\tau_2$，把约化径向多项式 $R_{\mathrm{seg}}$ 在每个结点区间上用深度 0 的 Bernstein 系数非负性检验；四份证书 `certS0`、`certS1`、`certS2`、`certP0` 共含 $29+73+55+3=160$ 个有理区间，分别钉住 $\NegIndex(q_{0,\tau_0})=0$、$\NegIndex(q_{0,\tau_1})\le1$、$\NegIndex(q_{0,\tau_2})\le2$ 和 $\NegIndex(q_{1,\tau_2})=0$，再由离心单调性推出所有 $\ell\ge1$ 的消失。Riccati 上解可以直观地看成预先给定一条“势垒曲线”，配方后保证径向算子负谱的维数受切口数限制。
+3. **四份一维 Riccati 上解证书（第 6 节，Pillar P3）。** 在临界指数 $\tau=-3/8$ 以下取三个阈值 $\tau_0,\tau_1,\tau_2$，把约化径向多项式 $R_{\mathrm{seg}}$ 在每个结点区间上用深度 0 的 Bernstein 系数非负性检验；四份证书 `certS0`、`certS1`、`certS2`、`certP0` 共含 $29+73+55+3=160$ 个有理区间，分别钉住 $\operatorname{NegIndex}(q_{0,\tau_0})=0$、$\operatorname{NegIndex}(q_{0,\tau_1})\le1$、$\operatorname{NegIndex}(q_{0,\tau_2})\le2$ 和 $\operatorname{NegIndex}(q_{1,\tau_2})=0$，再由离心单调性推出所有 $\ell\ge1$ 的消失。Riccati 上解可以直观地看成预先给定一条“势垒曲线”，配方后保证径向算子负谱的维数受切口数限制。
 
 4. **Pauli/Ky Fan 占据计数与复合移除（第 3 节）。** 加权恒等式在截断下给出 $M_{\beta,U}[u_R]$ 的极限上界；Liouville 代换 $\psi=\sqrt a\,\varphi$ 把一维径向指标与三维算子 $h_0$ 联系起来；Pauli 原理以 Ky Fan 迹界的形式把三个阈值转换为对所有费米子 $u$ 成立的
    $$\sum_{i=1}^N\langle u,(h_0+g)_iu\rangle\ge\bigl(2\tau_0+2\tau_1+(N-4)\tau_2+Ng\bigr)\|u\|^2.$$
@@ -84,7 +84,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-所有有限维命题都在 Lean 4.34.1 内核中复核，同时与 Python 精确有理数算术交叉验证。形式化由 7 个模块组成（`Bernstein`、`NeutralBeTrial`、`HomogeneousBe7`、`RadialRiccati`、`SpectralFramework`、`RiccatiData`、`Main`），共 $1{,}328$ 行，完整构建约 $251\ \text{s}$；23 个登记声明全部通过公理审计，公理集恰好为
+所有有限维命题都在 Lean 4.34.1 内核中复核，同时与 Python 精确有理数算术交叉验证。形式化由 7 个模块组成（`Bernstein`、`NeutralBeTrial`、`HomogeneousBe7`、`RadialRiccati`、`SpectralFramework`、`RiccatiData`、`Main`），共 1,328 行，完整构建约 251 s；23 个登记声明全部通过公理审计，公理集恰好为
 
 $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 
@@ -101,8 +101,8 @@ $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 | `hvz_mono` | $E(N,4)\le E(N-1,4)$，$N\ge2$ | HVZ 定理（Teschl 2009 Thm. 11.2；Nam 2012），已确立 |
 | `rayleigh_ritz_1s2_2s2` | $E(4,4)\le\text{Slater–Condon 能量}(\alpha,\gamma)$ | 极小极大原理 + Slater–Condon 规则，已确立 |
 | `quadratic_removal_constant_screen` | $\beta=1/2$、无矩、常数屏蔽；推出 $E(N)=E(N-1)$ 及阈值本征函数缺失 | **本文 Theorem 3.9 在正文完整证明**（Field 3） |
-| `radial_index_mono_ell` | $\NegIndex(q_{\ell,\tau})\le\NegIndex(q_{1,\tau})$，$\ell\ge1$ | 二次型单调性/极小极大，已确立 |
-| `riccati_supersolution` | $\texttt{RiccatiCertValid}\,c\Rightarrow\NegIndex\le\#\text{cuts}$ | Barta–Sturm 上解判据，正文 Lemma 6.1–6.2；参见 Shelley 等附录 D.2，已确立 |
+| `radial_index_mono_ell` | $\operatorname{NegIndex}(q_{\ell,\tau})\le\operatorname{NegIndex}(q_{1,\tau})$，$\ell\ge1$ | 二次型单调性/极小极大，已确立 |
+| `riccati_supersolution` | $\texttt{RiccatiCertValid}\,c\Rightarrow\operatorname{NegIndex}\le\#\text{cuts}$ | Barta–Sturm 上解判据，正文 Lemma 6.1–6.2；参见 Shelley 等附录 D.2，已确立 |
 
 因此准确说法是：**有限维部件（Bernstein 判据、试探能量、11 叶证书、Legendre–Laplace 核、切线估计、常数屏蔽、四份 Riccati 证书及其检验器可靠性）是无条件内核定理；四个主定理是相对于显式五字段谱接口的内核定理；HVZ 定理、多体极小极大原理、无限维上解判据以及 Field 3/Field 5 的解析证明并未在 Lean 中形式化，其中 Field 3 就是正文 Theorem 3.9。** 这一边界在论文第 8 节、第 10 节和 `Conjectures/BeIonization/README.md` 中均有明确定义，不把“相对接口验证”说成“从零假设证明谱理论”。
 
@@ -123,14 +123,14 @@ $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\app
 | 内容 | 位置（改后 24 页版） | 说明 |
 |---|---|---|
 | 摘要、历史与主定理 | 第 1 节（p.1–4） | Theorem 1.1（主定理）、Theorem 1.2（复合判据）与四支柱概览 |
-| 单位约定与负谱指数 | 第 2 节（p.4–5） | Hartree/Rydberg/单位拉普拉斯归一化；$\Ncal$ 值负指数 |
-| 复合移除—占据判据 | 第 3 节（p.5–11） | 3.1 加权形式与一体分解；3.2 Part A 截断二次权重恒等式；3.3 Part B Liouville 代换与径向约化；3.4 Part C Pauli/Ky Fan 占据；3.5 判据的装配证明（Theorem 3.9） |
-| 支柱 P1：中性铍试探函数 | 第 4 节（p.11–12） | $1s^22s^2$ 试探自旋量、精确 Slater–Condon 能量、$-289/20$ 上界 |
+| 单位约定与负谱指数 | 第 2 节（p.4–5） | Hartree/Rydberg/单位拉普拉斯归一化；$\mathbb{N}_\infty$ 值负指数 |
+| 复合移除—占据判据 | 第 3 节（p.5–10） | 3.1 加权形式与一体分解；3.2 Part A 截断二次权重恒等式；3.3 Part B Liouville 代换与径向约化；3.4 Part C Pauli/Ky Fan 占据；3.5 判据的装配证明（Theorem 3.9） |
+| 支柱 P1：中性铍试探函数 | 第 4 节（p.11） | $1s^22s^2$ 试探自旋量、精确 Slater–Condon 能量、$-289/20$ 上界 |
 | 支柱 P2：$N\ge7$ 常数屏蔽 | 第 5 节（p.12–14） | 两体约化、11 叶 Bernstein 证书、Legendre–Laplace 核、切线估计、常数屏蔽定理 |
-| 支柱 P3：四份 Riccati 证书 | 第 6 节（p.14–17） | 上解判据、多切口指数界、约化多项式、连接条件、尾项与四证书表 |
+| 支柱 P3：四份 Riccati 证书 | 第 6 节（p.14–16） | 上解判据、多切口指数界、约化多项式、连接条件、尾项与四证书表 |
 | 主定理装配与余量结构 | 第 7 节（p.17） | Theorem 1.1 的证明；$+49/200\ \text{Ha}$ 余量与斜率 $6/35$ |
 | Lean 4 形式化与来源分级 | 第 8 节（p.17–18） | 7 模块表、4 个主定理、五字段谱接口与来源表、公理审计 |
-| $N=6$ 障碍与展望 | 第 9 节（p.18–21） | 四面体通道、第三矩、IMS 外隙、精确负见证、开放问题 |
+| $N=6$ 障碍与展望 | 第 9 节（p.18–20） | 四面体通道、第三矩、IMS 外隙、精确负见证、开放问题 |
 | AI 辅助研究与验证披露 | 第 10 节（p.21–22） | 两阶段流程、验证链、人工责任与审计记录 |
 | 复现命令 | 第 11 节（p.22–23） | 精确有理重放、Lean 数据再生成、公理审计与重新编译 |
 | Bernstein 正性判据 | 附录 A（p.23） | 一维/二维 Bernstein 系数与判据 |
