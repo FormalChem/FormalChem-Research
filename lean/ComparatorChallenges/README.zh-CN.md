@@ -5,7 +5,7 @@
 
 面向 FormalChem 头条结论的最小导入、自包含 Lean 4 陈述目标，参考 `openai/math` 中的 comparator challenges。
 
-> **当前状态：** 共八份挑战。一份已证——[`ComplexBalancedGAC.lean`](ComplexBalancedGAC.lean)，登记条目 `M1-GAC-Comparator`，其声明为 `comparator_globalAttractor`，经 [`Papers/ComplexBalancedGAC/ComparatorAdapter.lean`](../Papers/ComplexBalancedGAC/ComparatorAdapter.lean) 在 `standard_only` 公理下 `proved`。另七份为 `statement_audited`：每份以一个已证见证对应一个尚未证明的一般命题，经独立审查并固定在 `scripts/statement_hashes.json` 中，一般命题本身在仓内尚无证明。
+> **当前状态：** 共八份挑战。一份已证——[`ComplexBalancedGAC.lean`](ComplexBalancedGAC.lean)，登记条目 `M1-GAC-Comparator`，其声明为 `comparator_globalAttractor`，经 [`lean/Papers/ComplexBalancedGAC/ComparatorAdapter.lean`](../Papers/ComplexBalancedGAC/ComparatorAdapter.lean) 在 `standard_only` 公理下 `proved`。另七份为 `statement_audited`：每份以一个已证见证对应一个尚未证明的一般命题，经独立审查并固定在 [`registry/statement_hashes.json`](../../registry/statement_hashes.json) 中，一般命题本身在仓内尚无证明。
 
 | 挑战 | 域 | 陈述要求什么 | Lean 声明 |
 |---|---|---|---|
@@ -25,11 +25,11 @@
 
 ## 规范
 
-每个挑战位于 `ComparatorChallenges/<ChallengeSlug>/`，或作为独立的 `ComparatorChallenges/<ChallengeSlug>.lean`。
+每个挑战位于 `lean/ComparatorChallenges/<ChallengeSlug>/`，或作为独立的 `lean/ComparatorChallenges/<ChallengeSlug>.lean`（Lean 模块名 `ComparatorChallenges.<ChallengeSlug>`）。
 
 1. **最小导入。** 只用 Lean core 与 Mathlib，以及（确实必要时的）零公理的、经审计的 `Chemlib` 定义。不得含证明工程辅助、自定义战术或非标准公理。
 2. **显式物理假设。** 每个经验或范围假设（质量作用、Butler–Volmer 动力学、位点守恒、平均场相互作用、理想溶液化学势）都以类型化参数或假设结构出现在挑战签名中。解答必须在完全相同的全称陈述上成立，不得加强假设或特化参数。
-3. **零 `sorry` 解答。** 每个被主张的解答都在挑战陈述下零 `sorry` 编译。挑战文件可以包含已证见证；一般命题的证明放在独立文件中。独立的语义审计记录只读归档于 [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md)。
+3. **零 `sorry` 解答。** 每个被主张的解答都在挑战陈述下零 `sorry` 编译。挑战文件可以包含已证见证；一般命题的证明放在独立文件中。独立的语义审计记录只读归档于 [`../../docs/AUDIT_ARCHIVE.md`](../../docs/AUDIT_ARCHIVE.md)。
 
 `autoImplicit = false` 与 `relaxedAutoImplicit = false` 在 `lakefile.toml` 中全项目设置，所以挑战里的未绑定标识符会报错，而不是被悄悄泛化。
 
@@ -45,7 +45,7 @@
 
    Lean 内核逐条核对证明与陈述类型。挑战文件使用最小导入（Lean core 与 Mathlib，以及在确实必要时经审计的 `chemlib` 定义），不含项目自定义战术。
 
-2. **声明锁。** 受审计的陈述源码以哈希锁定于 [`../scripts/statement_hashes.json`](../scripts/statement_hashes.json)，用于确认仓内陈述与受审计版本逐字节一致：
+2. **声明锁。** 受审计的陈述源码以哈希锁定于 [`../../registry/statement_hashes.json`](../../registry/statement_hashes.json)，用于确认仓内陈述与受审计版本逐字节一致：
 
    ```bash
    python3 -B scripts/check_statement_hashes.py
@@ -53,7 +53,7 @@
 
    逐文件打印一行，仅当全部摘要一致时退出码为 `0`。
 
-3. **审计归档。** 独立双盲语义审计记录只读归档于 [`../docs/AUDIT_ARCHIVE.md`](../docs/AUDIT_ARCHIVE.md)，含双方裁决与保守的联合裁决。
+3. **审计归档。** 独立双盲语义审计记录只读归档于 [`../../docs/AUDIT_ARCHIVE.md`](../../docs/AUDIT_ARCHIVE.md)，含双方裁决与保守的联合裁决。
 
 七个 `statement_audited` 挑战将一个未证的一般命题与一个已证见证配对；声明锁与审计归档都不为一般命题提供证明，因为本仓并无该证明。
 

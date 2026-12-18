@@ -57,7 +57,7 @@ The three theorems have different hypothesis sets and should not be read as one 
 
 ## External provenance
 
-The persistence machinery is built on vendored Apache-2.0 modules adapted from `openai/math` and `BitMiracle-AI/detailed-balance-gac`, pinned by commit SHA, compiled as `GACPersistence` and scanned by CI. The kernel audit covers the four declarations this entry registers, whose transitive axiom sets include anything they use from that tree; it does not audit every theorem in the vendored files. See [`vendor/openai-math-persistence/ATTRIBUTION.md`](../../vendor/openai-math-persistence/ATTRIBUTION.md).
+The persistence machinery is built on vendored Apache-2.0 modules adapted from `openai/math` and `BitMiracle-AI/detailed-balance-gac`, pinned by commit SHA, compiled as `GACPersistence` and scanned by CI. The kernel audit covers the four declarations this entry registers, whose transitive axiom sets include anything they use from that tree; it does not audit every theorem in the vendored files. See [`vendor/openai-math-persistence/ATTRIBUTION.md`](../../../vendor/openai-math-persistence/ATTRIBUTION.md).
 
 `marpaia/crnt-lean` (MIT) reports an independent Lean 4 formalization of the same conjecture, stating a general result alongside documentation that lists proof routes still to be completed. FormalChem acknowledges it as prior art, has **not** reproduced or audited it here, and nothing in this suite depends on it.
 

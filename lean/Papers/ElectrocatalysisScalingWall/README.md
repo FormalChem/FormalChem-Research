@@ -60,4 +60,4 @@ scripts/verify_axioms.sh --profile standard_only Papers.ElectrocatalysisScalingW
 
 ## Not formalized
 
-Kinetic overpotentials, potential-dependent coverages, explicit solvent and interfacial field effects, and the microscopic origin of the scaling relation are outside this suite. The statement file is hash-locked in `scripts/statement_hashes.json`; changing it requires updating the lock in the same reviewed commit.
+Kinetic overpotentials, potential-dependent coverages, explicit solvent and interfacial field effects, and the microscopic origin of the scaling relation are outside this suite. The statement file is hash-locked in [`registry/statement_hashes.json`](../../../registry/statement_hashes.json); changing it requires updating the lock in the same reviewed commit.
