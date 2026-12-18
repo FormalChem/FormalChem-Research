@@ -38,13 +38,14 @@ and [Repository layout and build scope](#repository-layout-and-build-scope)).
 
 | Layer | Repository | Role |
 |---|---|---|
-| Core library | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | The strictly audited, human-gated foundation (dual-blind review). Everything else depends on it. |
-| Platform | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | The open, high-throughput incubation platform where new chemistry is formalized on top of `chemlib`, and matured results feed back upstream. |
-| Research archive | **`FormalChem-Research`** (this repository) | A consolidated, citable snapshot of the project's research deliverables — paper suites, frontier conjecture developments, and comparator challenges — assembled as one self-contained Lean package. |
+| Core library | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | The strictly audited, human-gated foundation (dual-blind review); `v0.9.0` ships **152 modules**, **142 proved catalog entries**, and **2,723 kernel-verified theorems**. Everything else depends on it. |
+| Platform | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | The open, high-throughput incubation platform where new chemistry is formalized on top of `chemlib@v0.9.0` and matured results feed back upstream; **386 proved entries** and **7,934 kernel-verified theorems** (the two core repositories together hold **528 proved entries / 10,657 theorems**), with [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md), **25 claimable open tasks** in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml), and the built-in [`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI. |
+| Research archive | **`FormalChem-Research`** (this repository) | A consolidated, citable snapshot of the project's research deliverables — paper suites, frontier conjecture developments, and comparator challenges — assembled as one self-contained Lean package (**31 research entries / 1,118 registered declarations**, pinned to `chemlib@v0.5.0`), alongside the independent PDE track [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE). |
 
 The division mirrors `mathlib ↔ downstream projects` in the Lean ecosystem: `chemlib` is the slow,
-audited base; `FormalChem` is the fast platform; this archive is where the resulting research is
-kept together for building, reading, and citation.
+audited base; `FormalChem` is the fast platform; this archive and `FormalChem-PDE` carry the
+resulting research for building, reading, and citation. The public portal is
+[`FormalChem/formalchem.github.io`](https://github.com/FormalChem/formalchem.github.io).
 
 ### Public portal
 
@@ -61,10 +62,14 @@ This archive is a historical research snapshot: [`lakefile.toml`](lakefile.toml)
 so the archived conjectures and papers reproduce unchanged. The active core dual-repository stack
 ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) and
 [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)) has since advanced to
-`chemlib@v0.9.0` and provides a collaboration protocol for human and AI collaborators:
-[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md),
-[`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker), and
-[`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims).
+`chemlib@v0.9.0`; concurrent human and AI work follows
+[`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) in
+`FormalChem/FormalChem`, where tasks from
+[`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml)
+are claimed by commenting on the corresponding open issue (`#102`–`#126`) or with the built-in
+[`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI
+(`uv tool install "git+https://github.com/FormalChem/FormalChem.git#subdirectory=tools/worker"`,
+then `formalchem claim acquire TASK-01`).
 
 ---
 
