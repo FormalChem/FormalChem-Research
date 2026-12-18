@@ -1,6 +1,6 @@
 # 全局 Perdew–Sun 精确交换上界（$F_x < 1.174$ 与 $C/2^{1/3} < 0.867$）的全秩与紧算子 Lean 4 机器证明
 
-> **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖全部有限秩、可数秩、迹类以及一般紧正自伴算子——我们在 **Lean 4.36.0 内核中无条件证毕**单自旋精确交换常数满足 $C < 1.09235112$，从而同时严格跨越两条全球密度泛函理论基准线：$C/2^{1/3} < 0.86699966 < 0.867$ 且 $F_x = C/C_{\mathrm{Dirac}} < 1.17390748 < 1.174$，将 Lewin–Lieb–Seiringer（2022）到 Lane–Emden 猜想常数 $C_1$ 之间的历史缝隙缩减了 **$99.660\%$**。
+> **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖有限秩、可数秩、迹类以及一般紧正自伴算子（经由显式谱表示与谱密度形式化）——我们在 **Lean 4.36.0 内核中零外部数值预言机地证毕**单自旋精确交换常数满足 $C < 1.09235112$，给出 $C/2^{1/3} < 0.86699966 < 0.867$，并由此直接蕴含略宽的全局增强因子基准 $F_x = C/C_{\mathrm{Dirac}} < 1.17390748 < 1.174$，将 Lewin–Lieb–Seiringer（2022）到 Lane–Emden 猜想常数 $C_1$ 之间的差距缩减了 **$99.660\%$**。与同期 Ye Li 预印本（`arXiv:2612.19596v2`，报告 $C \le 1.091840$ 及全部双电子 Slater 行列式的 $C_1$ 尖锐界，尚待同行评审及其计算证书的独立核验）相比，本文的独特贡献在于**纯 Lean 4.36.0 内核端到端全链认证**（5,237 模块、122,460 条审计声明）以及**面向连续算子与四类嵌套 1-RDM 的显式泛函形式化**。
 >
 > - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact One-Body Density Matrices*（19 页，[阅读全文 `main.pdf`](main.pdf) | [LaTeX 源码 `main.tex`](main.tex)）
 > - **Lean 4 形式化目录**：[`workspaces/PerdewSunFx/Stage7CClosure/`](../../workspaces/PerdewSunFx/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，严格仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`）
@@ -18,36 +18,37 @@ $$-E_x[\gamma] \;:=\; \frac{1}{2}\iint_{\mathbb{R}^3\times\mathbb{R}^3} \frac{\l
 
 本文专门研究上式中的精确交换常数 $C_{\mathrm{pol}}$，以及与其等价的两个标准归一化口径：自旋非极化（闭壳层）常数 $C_{\mathrm{unpol}} = C_{\mathrm{pol}}/2^{1/3}$，以及相对于 Dirac 均匀电子气交换常数 $C_{\mathrm{Dirac}} = \frac{3}{4}(6/\pi)^{1/3} \approx 0.9305257363$ 的全局交换增强因子 $F_x = C_{\mathrm{pol}}/C_{\mathrm{Dirac}}$。
 
-在非经验泛函设计中，Perdew、Ruzsinszky、Sun 与 Burke（2014）及 Sun 等人（2015）在 SCAN 泛函中将单轨道极值作为关键精确约束，提出全局增强因子阈值 $F_x = 1.174$（对应 $C_{\mathrm{PS}} \approx 1.0924372$）；Perdew 与 Sun（2022）及 Crisostomo 等人（2023）进一步给出更严格的非极化十进制基准 $C_{\mathrm{unpol}} = 0.867$（对应 $C_{0.867} = 0.867\cdot 2^{1/3} \approx 1.0923516$，$F_x \approx 1.17390794$），并猜想单轨道（$N=1$）Lane–Emden $n=3$ 多方球常数 $C_1 \approx 1.0918171858$（$F_x(C_1) \approx 1.1733337$）就是一切电子基态的最优普适上界。
+在非经验泛函设计中，Perdew、Ruzsinszky、Sun 与 Burke（2014）及 Sun 等人（2015）在 SCAN 泛函中将单轨道极值作为关键精确约束，提出全局增强因子阈值 $F_x = 1.174$（对应 $C_{\mathrm{PS}} \approx 1.0924372$）；Perdew 与 Sun（2022）及 Crisostomo 等人（2023）进一步给出略更严格的非极化十进制基准 $C_{\mathrm{unpol}} = 0.867$（对应 $C_{0.867} = 0.867\cdot 2^{1/3} \approx 1.0923516$，$F_x \approx 1.17390794$），并猜想单轨道（$N=1$）Lane–Emden $n=3$ 多方球常数 $C_1 \approx 1.0918171858$（$F_x(C_1) \approx 1.1733337$）就是一切电子基态的最优普适上界。需要强调的是，$0.867$ 与 $1.174$ 并非两条独立的物理阈值，而是同一单自旋不等式的两种相近数值归一化口径：由于 $C_{0.867}$ 比 $C_{\mathrm{PS}}$ 紧约 $8.57\times 10^{-5}$，证明 $C/2^{1/3} < 0.867$ 即直接蕴含 $F_x = C/C_{\mathrm{Dirac}} < 1.174$。
 
 然而，严格的数学证明长期被一堵结构性高墙挡在门外。经典交换不等式仅用到交换空穴 $P(x,y) := \lvert\gamma(x,y)\rvert^2$ 的标量性质——逐点界 $0 \le P(x,y) \le \rho(x)\rho(y)$ 与边际求和规则 $\int P(x,y)\,\mathrm{d}y \le \rho(x)$。Lewin、Lieb 与 Seiringer（2022）指出，任何只依赖单点加性控制函数去上界化 $1/\lvert x-y\rvert$ 的方法，在均匀电子气处必然触及**负关联加性包络势垒**：
 
 $$C_{\mathrm{barrier}} \;=\; \frac{3}{2}\left(\frac{\pi}{6}\right)^{1/3} \;\approx\; 1.2089939655 \qquad (F_x \approx 1.2992590).$$
 
-因此，此前已发表的全部一般密度严格上界——Lewin–Lieb–Seiringer（2022）的 $C_{\mathrm{pol}} \le 1.2490$（$F_x \le 1.3423$）以及 Ye Li（2026）的 $C_{\mathrm{pol}} \le 1.2097$（$F_x \approx 1.3000$）——均严格位于这堵高墙之上，与 $F_x < 1.174$ 和 $C/2^{1/3} < 0.867$ 之间隔着一条看似难以逾越的鸿沟。
+因此，已发表的同行评审一般密度上界——Lewin–Lieb–Seiringer（2022）的 $C_{\mathrm{pol}} \le 1.2490$（$F_x \le 1.3423$）以及 Ye Li（Phys. Rev. A, 2026）的 $C_{\mathrm{pol}} \le 1.2097$（$F_x \approx 1.3000$）——均严格位于这堵高墙之上。与此同时，在 2026 年 12 月的公开预印本中，Ye Li（`arXiv:2612.19596`：v1 于 2026 年 12 月 12 日报告 $C \le 1.0935$；v2 于 2026 年 12 月 15 日报告 $C \le 1.091840$，即 $C - C_1 < 2.3\times 10^{-5}$，并建立了全部双电子 Slater 行列式含同自旋双轨道情形的 $C_1$ 尖锐界）给出了数值上更紧的界；该预印本目前尚待同行评审及其计算证书的独立核验。
 
 ---
 
 ## 二、核心结论速览
 
-在 Lean 4.36.0 内核中，本文构造并严格验证了具有 55 位分子与 54 位分母的精确有理常数 $C := \texttt{Stage7C.C} = 1.0923511199999999\ldots$（论文式 (2.7)），证明对 $L^2(\mathbb{R}^3,\mathbb{C})$ 上全部四类嵌套 1-RDM（任意有限秩、可数秩、迹类及紧正自伴算子 $0 \le T \le 1$，论文 Theorems 2.5–2.8），精确交换不等式无条件成立且同时满足：
+在 Lean 4.36.0 内核中，本文构造并严格验证了具有 55 位分子与 54 位分母的精确有理常数 $C := \texttt{Stage7C.C} = 1.0923511199999999\ldots$（论文式 (2.7)），证明对 $L^2(\mathbb{R}^3,\mathbb{C})$ 上全部四类嵌套 1-RDM（任意有限秩、可数秩、迹类及经谱表示刻画的紧正自伴算子 $0 \le T \le 1$，论文 Theorems 2.5–2.8；其中广义实数形式无需任何可积性假设，有限实值 Bochner 形式假设 $\rho^{4/3}\in L^1(\mathbb{R}^3)$ 且在非迹类可数秩情形保留 $\rho^\infty$ 几乎处处有限条件），精确交换不等式成立且满足：
 
-$$C < 1.09235112, \qquad \frac{C}{2^{1/3}} < 0.86699966 < 0.867, \qquad F_x = \frac{C}{C_{\mathrm{Dirac}}} < 1.17390748 < 1.174.$$
+$$C < 1.09235112, \qquad \frac{C}{2^{1/3}} < 0.86699966 < 0.867 \;\Longrightarrow\; F_x = \frac{C}{C_{\mathrm{Dirac}}} < 1.17390748 < 1.174.$$
 
-该结果相对 $C_{0.867}$ 留出 $4.303\times 10^{-7}$ 的严格余量，相对 $C_{\mathrm{PS}}$ 留出 $8.609\times 10^{-5}$ 的严格余量，将 Lewin–Lieb–Seiringer（$1.2490$）到 $C_1$ 之间的差距缩减了 $(1.2490 - C)/(1.2490 - C_1) = 99.6603\%$。下表与 `main.pdf` Table 1 逐字对应，汇总了精确交换常数的演进脉络：
+该结果相对 $C_{0.867}$ 留出 $4.303\times 10^{-7}$ 的严格余量，相对 $C_{\mathrm{PS}}$ 留出 $8.609\times 10^{-5}$ 的严格余量，将 Lewin–Lieb–Seiringer（$1.2490$）到 $C_1$ 之间的差距缩减了 $(1.2490 - C)/(1.2490 - C_1) = 99.6603\%$。下表与 `main.pdf` Table 1 逐行对应，汇总了精确交换常数的演进脉络与各自验证基础：
 
 | 上界来源 / 基准 | 单自旋 $C_{\mathrm{pol}}$ | 非极化 $C_{\mathrm{unpol}}$ | 增强因子 $F_x$ | 验证基础 |
 | :--- | ---: | ---: | ---: | :--- |
 | Lewin–Lieb–Seiringer (2022) | $1.2490$ | $0.99133$ | $1.3423$ | 已发表解析证明 |
-| Ye Li (2026) | $1.2097$ | $0.96014$ | $1.3000$ | 已发表解析 + 证书 |
+| Ye Li (PRA 2026) | $1.2097$ | $0.96014$ | $1.3000$ | 已发表解析 + 证书 |
 | 加性包络势垒 $C_{\mathrm{barrier}}$ | $1.2089940$ | $0.9595792$ | $1.2992590$ | 均匀电子气加性极限 |
 | 早期 `M1MellinCertified` (`workspaces/PerdewSunFx/SchurPSD/lean/`) | $1.1410331$ | $0.9056386$ | $1.2262241$ | Lean 4 内核（有限/迹类） |
 | 伴随工作 `lean/Conjectures/PerdewSunFx/Sub120/`（5 通道） | $1.1158556$ | $0.8856552$ | $1.1991668$ | Lean 4 内核（有限秩） |
 | 全局 SCAN 基准 $F_x = 1.174$ | $1.0924372$ | $0.8670680$ | $1.1740000$ | 对比目标线 |
-| 非极化十进制基准 $0.867$ | $1.0923516$ | $0.8670000$ | $1.1739079$ | 对比目标线 |
+| 非极化十进制基准 $0.867$ | $1.0923516$ | $0.8670000$ | $1.1739079$ | 对比目标线（强于 $1.174$） |
 | **本文（`workspaces/PerdewSunFx/Stage7CClosure/`）** | **$< 1.09235112$** | **$< 0.86699966$** | **$< 1.17390748$** | **Lean 4.36.0 内核（全秩与紧算子）** |
 | 独立 C++17/`Arb` 记录（`6a_break_0867`） | $\le 1.0922911$ | $\le 0.8669520$ | $\le 1.1738430$ | 非 Lean SSE2 + `Arb` |
-| 猜想最优值 $C_1$（Lane–Emden $n=3$） | $1.0918172$ | $0.8665759$ | $1.1733337$ | 单轨道极值（尚未证毕） |
+| Ye Li (2026 年 12 月预印本，`arXiv:2612.19596v2`) | $\le 1.091840$ | $\le 0.8665940$ | $\le 1.1733582$ | 公开预印本（计算证书待同行评审与独立核验） |
+| 猜想最优值 $C_1$（Lane–Emden $n=3$） | $1.0918172$ | $0.8665759$ | $1.1733337$ | 单轨道极值（$N \ge 3$ 与一般 $0 \le T \le 1$ 尚未证毕） |
 
 *(注：经典多体间接库仑 Lieb–Oxford 常数 $C_{\mathrm{LO}}$ 属于另一问题，例如 Lieb–Oxford（1981）、Chan–Handy（1999）、Lewin–Lieb–Seiringer（2022）与 Pálsson（2026）突破离子球值的多体进展均针对关联多体间接库仑能，不与上表的单粒子精确交换常数混排。)*
 
@@ -77,7 +78,7 @@ flowchart TD
 为什么经典加性方法卡在 $1.208994$？物理上，把交换空穴 $P(x,y)$ 当作普通非负函数处理，等于丢掉了费米子波函数之间的**相位相干性**。实际上，由于 $\gamma$ 是半正定核，其逐点模平方（Hadamard / Schur 积）$P(x,y) = \gamma(x,y)\overline{\gamma(x,y)}$ 必然仍是半正定积分核。这意味着只要在主对偶不等式（式 (3.2)）中引入满足 $\iint F(x,y)P(x,y)\,\mathrm{d}x\,\mathrm{d}y \ge 0$ 的对称核 $F$，即便 $F(x,y)$ 在空间大片区域取**负值**，整个积分依然非负——就像一组精准调谐的声学反相滤波器，专门抵消库仑势 $1/(2\lvert x-y\rvert)$ 在中长程振荡区间多出来的正余量。
 
 本文构造了尺度协变的**复 Hermitian Schur–Bochner 证书** `Stage7C.certificate`，共包含 **37 个半正定谱块**（无任何残余正则化参数 $\varepsilon$）：
-- **30 个 Laguerre–Mellin 块（102 行，每块秩 $\le 8$）**：覆盖 $8$ 个高斯宽度 $p_i \in [1/25, 800]$、径向配对次数达 $12$ 的半整数 Laguerre 多项式，并乘以复 Mellin 相因子 $t^{i\omega}$（$\omega = k/8$）。引入复数振幅同时激活了反对称的 $\sin(\omega\log t)$ 通道与对称的 $\cos(\omega\log t)$ 通道，这是同步跨过 $1.174$ 与 $0.867$ 的决定性一步；
+- **30 个 Laguerre–Mellin 块（102 行，每块秩 $\le 8$）**：覆盖 $8$ 个高斯宽度 $p_i \in [1/25, 800]$、径向配对次数达 $12$ 的半整数 Laguerre 多项式，并乘以复 Mellin 相因子 $t^{i\omega}$（$\omega = k/8$）。引入复数振幅同时激活了反对称的 $\sin(\omega\log t)$ 通道与对称的 $\cos(\omega\log t)$ 通道，这是将核验证上界推进至 $C/2^{1/3} < 0.867$（从而满足 $F_x < 1.174$）的关键一步；
 - **7 个 Yukawa 块（21 行，每块秩 $\le 6$）**：覆盖 $14$ 个指数衰减率（最慢通道 $y_0 = 1/256$，其余 13 个在 $[1/32, 500]$）；
 - **1,997 节点（1,996 段）分段线性径向轮廓 $h(u)$**：支撑在 $[0, 1024]$ 上，其精确有理矩 $\int_0^\infty u\,h(u)\,\mathrm{d}u$ 与阻尼项 $\alpha$、接触代价 $c_0$ 之和在精确有理算术中恒等于 `Stage7C.C`（Table 2）。由此，三维无限维算子不等式严格化归为 $(t,u) \in (0,1]\times(0,\infty)$ 上的二维切片不等式（式 (3.7)）。
 
@@ -106,10 +107,10 @@ flowchart TD
 整个形式化工程归档于 `workspaces/PerdewSunFx/Stage7CClosure/`（连同同目录下的 `SchurPSD/lean/` 与 `Stage7BridgeRepair/` 中的 25 个解析前置模块），在 **Lean 4.36.0 + Mathlib v4.36.0** 下以严格编译标志（`-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`）构建，并由 `verify.py` 执行静态源码扫描、隔离临时目录冷编译与全环境 `Lean.collectAxioms` 审计：
 
 - **规模与公理基**：共 **5,237 个 Lean 模块**（**227,270 行**代码）与 **122,460 条**经内核审计的声明（其中有限秩主链冷编译涵盖 5,235 模块 / 122,317 声明，算子延拓层 `TraceClass.lean` 与 `UnconditionalTraceClass.lean` 新增 143 声明）；全局零 `sorry`、零 `admit`、零自定义公理、零 `native_decide`、零 `ofReduceBool`、零 `trustCompiler`，全部声明的公理并集严格限于标准三公理 **`{propext, Classical.choice, Quot.sound}`**。
-- **独立复现与算力开销**：在预编译 Mathlib v4.36.0 环境下，纯 CPU（零 GPU）执行 `python3 -B verify.py ../../../.lake/packages -j 32`，32 核从零冷编译并审计全链耗时约 **2.7 小时**（$9{,}802\;\mathrm{s}$），单进程峰值常驻内存 **10.81 GiB**；增量编译算子延拓层并重跑全量公理审计仅需单核约 **42 秒**。
-- **验证口径严格区分**：我们在论文 Section 7.4 中将 Lean 内核证毕的 `Stage7C.C`（$< 1.09235112$）与独立的非 Lean C++17/`Arb` 数值记录（66 块 / 222 行 / 463,961 叶，$C \le 1.0922910773$，$F_x \le 1.1738430$）严格区分，绝不混为一谈。
+- **独立复现与算力开销**：在预编译 Mathlib v4.36.0 环境下，纯 CPU（零 GPU）执行 `python3 -B verify.py ../../../.lake/packages -j 32`，32 核从零冷编译并审计全链耗时约 **2.7 小时**（9,802 s），单进程峰值常驻内存 **10.81 GiB**；增量编译算子延拓层并重跑全量公理审计仅需单核约 **42 秒**。
+- **验证口径严格区分**：我们在论文 Section 1、Table 1 与 Section 7.4 中将 Lean 4.36.0 内核证毕的 `Stage7C.C`（$< 1.09235112$）与独立的非 Lean C++17/`Arb` 数值记录（66 块 / 222 行 / 463,961 叶，$C \le 1.0922910773$，$F_x \le 1.1738430$）严格区分，并在 Section 1、Table 1 与 Section 8（Problem 8.1）中将其与 Ye Li 2026 年 12 月预印本（`arXiv:2612.19596v2`，$C \le 1.091840$，尚待同行评审与计算证书独立核验）逐项对照，绝不混为一谈。
 - **诚实的信任边界与三大开放问题（Section 8）**：Lean 内核保证了从形式化定义到 Theorems 2.5–2.8 的全部逻辑与数值推理无懈可击；至于形式化定义与 DFT 物理对象的一致性及文献对照，则由人类作者与跨模型审查共同负责。以下三个问题仍属**尚未解决且本文未宣称证明**的开放边界：
-  1. **Lane–Emden 常数 $C_1$ 的尖锐达到性（Problem 8.1）**：本文 Lean 上界距离 $C_1$ 仍余约 $5.339\times 10^{-4}$（总缝隙的最后 $0.34\%$）；即使对双轨道（$N=2$）非球对称行列式，彻底抹平这最后千分之三的缝隙很可能需要在成对 Schur–Bochner 锥之外引入更高阶多体约束。
+  1. **$N \ge 3$ 与一般算子 $0 \le T \le 1$ 在 $C_1$ 处的尖锐达到性，以及更紧上界的纯 Lean 4 内核形式化（Problem 8.1）**：针对 $N=2$，Ye Li 的 2026 年 12 月预印本（`arXiv:2612.19596v2`）已给出全部双电子 Slater 行列式（含同自旋双轨道行列式）在 $C_1$ 处的尖锐上界，并报告一般密度上界 $C \le 1.091840$（$C - C_1 < 2.3\times 10^{-5}$），目前尚待同行评审与计算证书独立核验；本文 Lean 4.36.0 内核上界距离 $C_1$ 尚余约 $5.339\times 10^{-4}$（非 Lean C++17/`Arb` 记录余 $4.739\times 10^{-4}$）。对一般 $N \ge 3$ 行列式及所有 $0 \le T \le 1$ 算子的 $C_1$ 尖锐达到性，以及将 $N=2$ 尖锐定理和 $1.091840$ 级别更紧上界完全装入纯 Lean 4 内核形式化，均仍属开放问题。
   2. **逐点局域 SCAN 不等式（Problem 8.2）**：本文证明的是全局积分不等式，并不蕴含依赖能量密度规范选取的逐点局域约束 $F_x(\mathbf{r}) \le 1.174$。
   3. **多体间接库仑 Lieb–Oxford 常数 $C_{\mathrm{LO}}$（Problem 8.3）**：本文定理仅适用于 Kohn–Sham / 1-RDM 精确交换泛函，不直接适用于关联 $N$ 电子波函数的多体间接库仑能。
 
@@ -117,16 +118,16 @@ flowchart TD
 
 ## 五、学术意义与快速导读路线
 
-在数学物理与 DFT 理论层面，本文首次在全秩与紧正自伴算子的一般框架下，严格证明了全局精确交换增强因子严格小于 $1.174$ 且自旋非极化常数严格小于 $0.867$，为非经验半局域泛函的精确交换约束提供了无条件数学基础；在计算机辅助证明方法论上，复 Hermitian Schur–Bochner 对偶、基数打包多项式单次取模求值与变阶 Lobatto 全纯配置的组合，也展示了如何在不依赖外部数值预言机的情况下，于交互式定理证明器内核中完成大规模高精度二维超越函数认证。
+在数学物理、密度泛函理论与形式化验证的交叉层面，本文的核心价值集中在两个互补方向：其一，实现了**零外部数值预言机的端到端纯 Lean 4.36.0 内核认证**（5,237 模块、122,460 条声明，严格依赖 `{propext, Classical.choice, Quot.sound}`），将复 Hermitian Schur–Bochner 对偶、80 位精确有符号定点算术、基数打包多项式单次取模求值与变阶 Lobatto 全纯配置完整装入定理证明器内核，无条件证毕 $C/2^{1/3} < 0.867$（从而直接蕴含 $F_x < 1.174$）；其二，提供了**显式的连续算子形式化框架**，经由单调收敛 / Fatou 传递与内核证毕的 $L^2(\mathbb{R}^3,\mathbb{C})$ 谱定理，将有限秩结果推广至可数秩、迹类与紧正自伴算子 $0 \le T \le 1$，并清晰区分广义实数零假设、有限 Bochner $\rho^{4/3}\in L^1$ 假设与谱密度表述。
 
 以下导读表按读者需求精准对应最终 19 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
 
 | 读者关注点 | 推荐阅读章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 2–4，Table 1）、Sec. 2.2–2.3（pp. 6–7） | `Objective.lean`、`Unconditional.lean` |
-| **精读四类 1-RDM 精确定义与主定理** | Sec. 2（pp. 4–7，Defs. 2.1, 2.2, 2.4，Rem. 2.3，Thms. 2.5–2.8） | `SchurPSDDuality.lean`、`TraceClass.lean`、`UnconditionalTraceClass.lean` |
-| **理解复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 7–9，Table 2） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
-| **查看二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 9–11） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
-| **深入了解 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 11–12） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
-| **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 12–14） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
-| **核查模块清单、公理审计与开放边界** | Sec. 7–8（pp. 14–17，Table 3）、Appendix A（pp. 17–18，Table 4） | `verify.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
+| **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 2–4）与 Table 1（p. 5）、Sec. 2.2–2.3（pp. 6–8） | `Objective.lean`、`Unconditional.lean` |
+| **精读四类 1-RDM 精确定义与主定理** | Sec. 2（pp. 4–8，Defs. 2.1, 2.2, 2.4，Rem. 2.3，Thms. 2.5–2.8） | `SchurPSDDuality.lean`、`TraceClass.lean`、`UnconditionalTraceClass.lean` |
+| **理解复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 8–10，Table 2） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
+| **查看二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 10–11） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
+| **深入了解 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 11–13） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
+| **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 13–14） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
+| **核查模块清单、公理审计与开放边界** | Sec. 7–8（pp. 14–17，Table 3）、Appendix A（p. 18，Table 4） | `verify.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |

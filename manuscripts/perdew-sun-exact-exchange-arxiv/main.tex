@@ -112,36 +112,45 @@ $\Cdirac = \frac{3}{4}(6/\pi)^{1/3} \approx 0.9305257363$, the Perdew--Sun
 tight-exchange programme seeks sharp universal upper bounds on the single-spin
 constant $C$, its spin-unpolarized counterpart $C/2^{1/3}$, and the global
 enhancement factor $\Fx = C/\Cdirac$ near the conjectured Lane--Emden $n=3$
-value $C_1 = 1.091817185786\ldots$ ($\Fx(C_1) \approx 1.1733337$).  Whereas
-previously published general-density bounds---Lewin--Lieb--Seiringer
-($C \le 1.2490$) and Li ($C \le 1.2097$)---lie above the additive-envelope
-barrier $\frac{3}{2}(\pi/6)^{1/3} \approx 1.208994$, and our earlier
-formalizations reached $\Fx < 1.20$ ($C \le 1.1158556$), we present a
-zero-hypothesis, kernel-verified \LeanV{} proof crossing \emph{both} global
-Perdew--Sun decimal thresholds simultaneously:
+value $C_1 = 1.091817185786\ldots$ ($\Fx(C_1) \approx 1.1733337$).  Whereas peer-reviewed general-density bounds---Lewin--Lieb--Seiringer
+($C \le 1.2490$) and Li (Phys.\ Rev.\ A, 2026; $C \le 1.2097$)---lie above the
+additive-envelope barrier $\frac{3}{2}(\pi/6)^{1/3} \approx 1.208994$, and our
+earlier formalizations reached $\Fx < 1.20$ ($C \le 1.1158556$), a contemporary
+public preprint by Ye~Li (\code{arXiv:2612.19596v2}, December 2026, pending
+peer review and independent verification of its computational certificate)
+reports a tighter bound $C \le 1.091840$ ($C - C_1 < 2.3\times 10^{-5}$) and
+sharp attainment at $C_1$ for all two-electron Slater determinants.  Complementing
+analytic and floating-point computer-assisted studies, we present an end-to-end,
+zero-oracle \LeanV{} kernel proof establishing
 \[
   C < 1.09235112,\qquad
-  \frac{C}{2^{1/3}} < 0.86699966 < 0.867,\qquad
+  \frac{C}{2^{1/3}} < 0.86699966 < 0.867
+  \quad\Longrightarrow\quad
   \Fx = \frac{C}{\Cdirac} < 1.17390748 < 1.174,
 \]
-closing $99.660\%$ of the gap from Lewin--Lieb--Seiringer to $C_1$.
+where the unpolarized $0.867$ benchmark is slightly tighter and directly implies
+$\Fx < 1.174$, closing $99.660\%$ of the gap from Lewin--Lieb--Seiringer to
+$C_1$.
 
-Three kernel-checked layers compose the proof without external numeric oracles:
-(i)~a scale-covariant complex Hermitian Schur--Bochner duality pairing $37$
-positive semidefinite spectral blocks ($30$ paired-degree-$12$ Laguerre--Mellin
-blocks over $8$ Gaussian widths and $7$ Yukawa blocks over $14$ decay rates,
-with an isolated negative contact column at rate $1/256$) against a
-$1{,}997$-knot piecewise-linear profile reduces the 3D operator inequality to a
-two-variable residual on $(0,1] \times (0,\infty)$; (ii)~a direct nonpositivity
-engine ($u\,\mathrm{complexResidual} \le 0$) discharges all $58$ small-scale
-panels, $134/134$ radial tail slabs, and $133/133$ temporal bands covering all
-$18{,}057/18{,}057$ interior leaves (using $80$-bit signed fixed-point radial
-arithmetic with exponential cutoff $64$, radix-packed polynomial evaluation,
-and variable-order Chebyshev--Lobatto collocation on the hardest $62$ bands);
-and (iii)~finite-rank truncation, Fatou's lemma (handling Lean's
-\code{ENNReal.\allowbreak toReal} $\top = 0$ convention), and a Lean-proved $L^2(\R^3,\C)$
-spectral theorem lift the bound unconditionally from finite-rank to all
-countable-rank, trace-class, and compact positive self-adjoint $0 \le T \le 1$.
+Our distinctive contributions are twofold.  First, we provide an
+\emph{end-to-end pure \LeanV{} kernel certification with zero external numeric
+oracles}: (i)~a scale-covariant complex Hermitian Schur--Bochner duality
+pairing $37$ PSD spectral blocks ($30$ paired-degree-$12$ Laguerre--Mellin
+blocks over $8$ widths and $7$ Yukawa blocks over $14$ rates, with an isolated
+negative contact column at rate $1/256$) against a $1{,}997$-knot profile;
+(ii)~a direct nonpositivity engine ($u\,\mathrm{complexResidual} \le 0$)
+discharging all $58$ small-scale panels, $134/134$ tail slabs, and $133/133$
+bands ($18{,}057/18{,}057$ leaves) via $80$-bit exact dyadic arithmetic (cutoff
+$64$), radix-packed polynomial evaluation, and variable-order
+Chebyshev--Lobatto collocation on the hardest $62$ bands; and (iii)~a
+measure-theoretic monotone-convergence/Fatou bridge.  Second, we establish an
+\emph{explicit continuous-operator formalization} covering finite-rank and
+countable-rank Pauli 1-RDMs, trace-class 1-RDMs, and compact or trace-class
+positive self-adjoint operators $0 \le T \le 1$ on $L^2(\R^3,\C)$ via spectral
+representations: extended-real bounds hold without integrability assumptions,
+finite real-valued bounds assume $\rho^{4/3}\in L^1$ (handling Lean's
+\code{ENNReal.\allowbreak toReal} $\top = 0$ convention), and operator-level
+statements are formulated for spectral densities.
 
 The development in \code{workspaces/\allowbreak PerdewSunFx/\allowbreak Stage7CClosure/\allowbreak } spans
 $5{,}237$ \LeanV{} modules ($227{,}270$ lines) and $122{,}460$ audited kernel
@@ -149,8 +158,10 @@ declarations under Mathlib~v4.36.0, with zero \code{sorry}, \code{admit},
 custom axioms, \code{native\_decide}, \code{ofReduceBool}, or
 \code{trustCompiler}, and axiom closure strictly
 \code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}.  Three distinct questions
-remain open and unclaimed: sharp attainment at $C_1$ (remaining gap
-$\approx 5.34\times 10^{-4}$ in $C$), the pointwise local SCAN inequality
+remain open and unclaimed: sharp attainment at $C_1$ for general $N \ge 3$ and
+all operators $0 \le T \le 1$ (as well as pure \Lean{} kernel formalization of
+the $N=2$ sharp result and of bounds as tight as $1.091840$; our current kernel
+gap is $\approx 5.34\times 10^{-4}$ in $C$), the pointwise local SCAN inequality
 $\Fx(\mathbf{r}) \le 1.174$, and the many-body Lieb--Oxford constant
 $C_{\mathrm{LO}}$.
 \end{abstract}
@@ -220,9 +231,11 @@ Four benchmarks appear across the DFT and mathematical physics literature
 \item \textbf{Unpolarized decimal threshold $0.867$}
   (\cite{PerdewSun2022}, Eq.~(34); \cite{Crisostomo2023}, Eq.~(36)):
   $C_{0.867} := 0.867 \cdot 2^{1/3} = 1.0923515502589\ldots$,
-  $\Fx(C_{0.867}) = 1.1739079400\ldots$.  Since $C_{0.867} < C_{\mathrm{PS}}$
-  by $\approx 8.57\times 10^{-5}$, crossing $C/2^{1/3} < 0.867$ is strictly
-  stronger than $\Fx < 1.174$.
+  $\Fx(C_{0.867}) = 1.1739079400\ldots$.  These two numbers are closely spaced
+  normalizations of the same single-spin inequality rather than independent
+  physical thresholds: since $C_{0.867} < C_{\mathrm{PS}}$ by
+  $\approx 8.57\times 10^{-5}$, establishing $C/2^{1/3} < 0.867$ is slightly
+  tighter and directly implies $\Fx = C/\Cdirac < 1.174$.
 \item \textbf{Sharp one-orbital Lane--Emden ($n=3$) constant $C_1$}
   \cite{Lieb1983,PerdewSun2022}: for $N=1$, $\abs{\gamma(x,y)}^2 =
   \rho(x)\rho(y)$, giving the sharp Hardy--Littlewood--Sobolev / Lane--Emden
@@ -234,7 +247,9 @@ Four benchmarks appear across the DFT and mathematical physics literature
   \]
   conjectured by Perdew and Sun \cite{PerdewSun2022} to be optimal for all
   spin-unpolarized electronic ground states (with $N=2$ highlighted as the
-  first open test in \cite{Crisostomo2023}).
+  first test case in \cite{Crisostomo2023}, and subsequently addressed for
+  two-electron Slater determinants in Ye~Li's December 2026 preprint
+  \cite{Li2026NearlyTight}).
 \item \textbf{Pointwise SCAN local bound $\Fx(\mathbf{r}) \le 1.174$}
   \cite{Sun2015}: a pointwise condition on a local exchange energy density,
   logically distinct from and \emph{not} implied by \eqref{eq:exchange-bound}.
@@ -251,12 +266,20 @@ barrier \cite{Lewin2022}
   \;=\; 1.2089939655\ldots
   \label{eq:barrier}
 \end{equation}
-Both published general-density bounds---Lewin, Lieb, and Seiringer
+Both peer-reviewed general-density bounds---Lewin, Lieb, and Seiringer
 \cite{Lewin2022} ($\Cpol \le 1.2490$, $\Fx \le 1.3423$) and Ye~Li
-\cite{Li2026} ($\Cpol \le 1.2097$, $\Fx \approx 1.3000$)---lie strictly above
-\eqref{eq:barrier}.  Conversely, P\'alsson \cite{Palsson2026} recently pushed
-the many-body constant $C_{\mathrm{LO}}$ below the ion-sphere value while
-noting single-determinant exact exchange as an open frontier.
+\cite{Li2026} (Phys.\ Rev.\ A, 2026; $\Cpol \le 1.2097$,
+$\Fx \approx 1.3000$)---lie strictly above \eqref{eq:barrier}.  Independently
+and contemporaneously, Ye~Li posted a December 2026 preprint
+\cite{Li2026NearlyTight} (v1 on 12~December 2026 reporting
+$\Cpol \le 1.0935$; v2 on 15~December 2026 reporting $\Cpol \le 1.091840$,
+i.e., $\Cpol - C_1 < 2.3\times 10^{-5}$, and establishing the sharp constant
+$C_1$ for all two-electron Slater determinants, including same-spin two-orbital
+determinants); that public preprint is pending peer review and independent
+verification of its computational certificate.  Conversely, P\'alsson
+\cite{Palsson2026} recently pushed the many-body constant $C_{\mathrm{LO}}$
+below the ion-sphere value while noting single-determinant exact exchange as an
+open frontier.
 
 \subsection{Summary of contributions}
 
@@ -265,47 +288,57 @@ $0 \le T \le 1$: because $\gamma$ is positive semidefinite, its Hadamard
 (Schur) square $P(x,y) = \abs{\gamma(x,y)}^2$ is itself a positive semidefinite
 integral kernel.  Our earlier Lean~4 formalizations exploited this to reach
 $\Cpol \le 1.1410331$ (real Gaussian--Mellin) and $\Cpol \le 1.1158556$
-($\Fx < 1.20$, scale-localized sine-window \cite{FormalChemSub120}).  Here we
-advance to a full complex Hermitian Laguerre--Mellin and Yukawa Schur--Bochner
-framework verified end-to-end in \LeanV{}, while eliminating the finite-rank
-restriction:
+($\Fx < 1.20$, scale-localized sine-window \cite{FormalChemSub120}).  While
+Ye~Li's preprint \cite{Li2026NearlyTight} reports a numerically tighter
+constant via an unrefereed computational certificate, the present manuscript
+establishes two complementary, formally certified advances verified end-to-end
+inside the \LeanV{} kernel:
 \begin{enumerate}
-\item \textbf{Simultaneous crossing of both global thresholds
-  (Theorems~\ref{thm:targets}--\ref{thm:main-finite}).}
-  For the exact rational constant $C := \code{Stage7C.\allowbreak C}$ in \eqref{eq:exact-C}
-  ($55$-digit numerator, $54$-digit denominator), we prove unconditionally
-  $C < 1.09235112$, $C/2^{1/3} < 0.86699966 < 0.867$, and
-  $\Fx < 1.17390748 < 1.174$, closing $99.660\%$ of the gap from
-  Lewin--Lieb--Seiringer ($1.2490$) to $C_1$.
-\item \textbf{All-rank and operator-level generality
-  (Theorems~\ref{thm:countable-trace}--\ref{thm:compact-operator}).}
-  The bound holds unconditionally across four nested classes: finite-rank Pauli
-  1-RDMs (\code{FiniteRankRDM N}, arbitrary $N\in\N$), countable-rank Pauli
-  1-RDMs (\code{CountableRankRDM}, in zero-hypothesis $\ENN$ form and Bochner
-  form handling \code{ENNReal.\allowbreak toReal} $\top = 0$), trace-class 1-RDMs
-  (\code{TraceClassRDM}, automatically discharging a.e.\ finiteness), and
-  compact or trace-class positive self-adjoint operators $0 \le T \le 1$ on
-  $L^2(\R^3,\C)$ via a Lean-proved spectral decomposition.
-\item \textbf{Pure-kernel interior closure
-  (Sections~\ref{sec:partition}--\ref{sec:sign80}).}
-  Direct nonpositivity ($u\,\widetilde{\mathcal{R}} \le 0$, i.e.,
-  $u\,\mathrm{complexResidual} \le 0$) closes all
-  $58$ small-scale panels, $134/134$ tail slabs, and $133/133$ temporal bands
-  ($18{,}057/18{,}057$ leaves) inside the \LeanV{} kernel via $80$-bit signed
-  fixed-point radial arithmetic (cutoff $64$), radix-packed polynomial
-  evaluation, and variable-order Chebyshev--Lobatto collocation.
-\item \textbf{Full auditability and scope separation
-  (Sections~\ref{sec:verification}--\ref{sec:open}).}
-  All $5{,}237$ modules ($227{,}270$ lines) and $122{,}460$ declarations pass
-  \code{Lean.\allowbreak collectAxioms} auditing with strictly the three standard axioms.
-  We separate the Lean-proved bound from our tighter non-Lean C++17/\code{Arb}
-  record ($C \le 1.0922910773$, $\Fx \le 1.173843$) and state all open
-  boundaries explicitly.
+\item \textbf{End-to-end pure \LeanV{} kernel certification with zero external
+  numeric oracles (Theorems~\ref{thm:targets}--\ref{thm:main-finite},
+  Sections~\ref{sec:duality}--\ref{sec:sign80}).}
+  For the exact rational constant $C := \code{Stage7C.\allowbreak C}$ in
+  \eqref{eq:exact-C} ($55$-digit numerator, $54$-digit denominator), we prove
+  $C < 1.09235112$ and $C/2^{1/3} < 0.86699966 < 0.867$, which directly implies
+  $\Fx = C/\Cdirac < 1.17390748 < 1.174$ (closing $99.660\%$ of the gap from
+  Lewin--Lieb--Seiringer to $C_1$).  Every step---the $37$-block complex
+  Hermitian Laguerre--Mellin and Yukawa Schur--Bochner certificate, the
+  $1{,}997$-knot piecewise-linear profile, direct nonpositivity
+  ($u\,\widetilde{\mathcal{R}} \le 0$) across all $58$ small-scale panels,
+  $134/134$ tail slabs, and $133/133$ temporal bands ($18{,}057/18{,}057$
+  interior leaves) using $80$-bit exact dyadic arithmetic, radix-packed
+  polynomial evaluation, and variable-order Chebyshev--Lobatto collocation, and
+  the measure-theoretic monotone-convergence/Fatou bridge---is checked strictly
+  inside the \LeanV{} kernel across $5{,}237$ modules ($227{,}270$ lines) and
+  $122{,}460$ audited declarations under
+  $\{\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.\allowbreak sound}\}$.
+\item \textbf{Explicit continuous-operator formalization across four nested
+  1-RDM classes (Theorems~\ref{thm:countable-trace}--\ref{thm:compact-operator},
+  Section~\ref{sec:trace-class}).}
+  The kernel-verified bound extends from finite-rank Pauli 1-RDMs
+  (\code{FiniteRankRDM N}, arbitrary $N\in\N$) to countable-rank Pauli 1-RDMs
+  (\code{CountableRankRDM}), trace-class 1-RDMs (\code{TraceClassRDM},
+  automatically discharging a.e.\ finiteness), and compact or trace-class
+  positive self-adjoint operators $0 \le T \le 1$ on $L^2(\R^3,\C)$ via a
+  Lean-proved spectral representation.  Domain hypotheses are separated
+  explicitly: extended-real ($\ENN$) bounds hold with zero integrability
+  hypotheses, finite real-valued (Bochner) bounds assume
+  $\rho^{4/3} \in L^1(\R^3)$ (plus a.e.\ finiteness of $\rho^\infty$ in the
+  non-trace-class countable case, accounting for Lean's
+  \code{ENNReal.\allowbreak toReal} $\top = 0$ convention), and operator-level
+  statements are formulated in terms of spectral densities.
+\item \textbf{Transparent separation of verification footings and open
+  boundaries (Sections~\ref{sec:verification}--\ref{sec:open}).}
+  We distinguish our \LeanV{} kernel theorem ($C < 1.09235112$) from our
+  separate non-Lean C++17/\code{Arb} record ($C \le 1.0922910773$,
+  $\Fx \le 1.1738430$) and from Ye~Li's tighter December 2026 preprint bound
+  ($C \le 1.091840$, \cite{Li2026NearlyTight}), and state explicitly what
+  remains open both analytically and in proof-assistant formalization.
 \end{enumerate}
 
-Table~\ref{tab:comparison} places this theorem alongside prior published
-bounds, earlier Lean milestones, our non-Lean C++17/\code{Arb} record, and the
-conjectured optimum $C_1$.
+Table~\ref{tab:comparison} places our \LeanV{} theorem alongside prior
+peer-reviewed bounds, earlier Lean milestones, our non-Lean C++17/\code{Arb}
+record, Ye~Li's December 2026 preprint, and the conjectured optimum $C_1$.
 
 \begin{table}[htbp]
 \centering
@@ -316,7 +349,7 @@ conjectured optimum $C_1$.
 Bound / source & $\Cpol$ & $\Cunpol$ & $\Fx$ & Verification footing \\
 \midrule
 Lewin--Lieb--Seiringer (2022) \cite{Lewin2022} & $1.2490$ & $0.99133$ & $1.3423$ & Published analytic proof \\
-Ye Li (2026) \cite{Li2026} & $1.2097$ & $0.96014$ & $1.3000$ & Published analytic + cert. \\
+Ye Li (PRA 2026) \cite{Li2026} & $1.2097$ & $0.96014$ & $1.3000$ & Published analytic + cert. \\
 Additive-envelope barrier \cite{Lewin2022} & $1.2089940$ & $0.9595792$ & $1.2992590$ & Uniform-gas additive limit \\
 \code{M1MellinCertified} (\code{SchurPSD/\allowbreak }) & $1.1410331$ & $0.9056386$ & $1.2262241$ & Lean~4 kernel (finite/trace) \\
 \code{Sub120/\allowbreak } (5 channels \cite{FormalChemSub120}) & $1.1158556$ & $0.8856552$ & $1.1991668$ & Lean~4 kernel (finite rank) \\
@@ -324,6 +357,7 @@ Global threshold $\Fx = 1.174$ \cite{Perdew2014} & $1.0924372$ & $0.8670680$ & $
 Unpolarized $0.867$ \cite{PerdewSun2022,Crisostomo2023} & $1.0923516$ & $0.8670000$ & $1.1739079$ & Comparison benchmark \\
 \textbf{This work (\code{Stage7CClosure/\allowbreak })} & $\mathbf{< 1.09235112}$ & $\mathbf{< 0.86699966}$ & $\mathbf{< 1.17390748}$ & \textbf{Lean~4.36.0 (all ranks)} \\
 C++17/\code{Arb} (\code{6a\_break\_0867}) & $\le 1.0922911$ & $\le 0.8669520$ & $\le 1.1738430$ & Non-Lean SSE2 + \code{Arb} \\
+Ye Li (Dec.\ 2026) \cite{Li2026NearlyTight} & $\le 1.091840$ & $\le 0.8665940$ & $\le 1.1733582$ & Preprint (comp.\ cert.) \\
 Conjectured optimum $C_1$ \cite{PerdewSun2022} & $1.0918172$ & $0.8665759$ & $1.1733337$ & Lane--Emden $n=3$ (open) \\
 \bottomrule
 \end{tabular}
@@ -331,8 +365,11 @@ Conjectured optimum $C_1$ \cite{PerdewSun2022} & $1.0918172$ & $0.8665759$ & $1.
 normalizations ($\Cpol$, $\Cunpol = \Cpol/2^{1/3}$, $\Fx = \Cpol/\Cdirac$).
 The \LeanV{} kernel theorem of \code{Stage7CClosure/\allowbreak } (under
 \code{workspaces/\allowbreak PerdewSunFx/\allowbreak }) is kept strictly distinct
-from the tighter non-Lean C++17/\code{Arb} certificate in
-\code{evidence/\allowbreak PerdewSunFx/\allowbreak SchurPSD/\allowbreak stage6\_track\_6a\_break\_0867/\allowbreak };
+from both our tighter non-Lean C++17/\code{Arb} certificate in
+\code{evidence/\allowbreak PerdewSunFx/\allowbreak SchurPSD/\allowbreak stage6\_track\_6a\_break\_0867/\allowbreak }
+and Ye~Li's December 2026 preprint \cite{Li2026NearlyTight} (v1: $1.0935$;
+v2: $1.091840$, $C - C_1 < 2.3\times 10^{-5}$, pending peer review and
+independent verification of its computational certificate);
 \code{Sub120/\allowbreak } resides under \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak },
 and \code{SchurPSD/\allowbreak lean/\allowbreak } under \code{workspaces/\allowbreak PerdewSunFx/\allowbreak }.}
 \label{tab:comparison}
@@ -660,8 +697,8 @@ The \code{PerdewSunSchurPSD6} bridge (\code{S6Laguerre.\allowbreak lean},
   $m_\omega(t) = t^{i\omega} = e^{i\omega\log t}$ ($\overline{m_\omega(t^{-1})}
   = m_\omega(t)$, $\abs{m_\omega(t)} = 1$).  Complex feature amplitudes
   $v_{\ell,j}\in\C$ activate the antisymmetric $\sin(\omega\log t)$ channel
-  alongside $\cos(\omega\log t)$, which is crucial for crossing both
-  $\Fx < 1.174$ and $C/2^{1/3} < 0.867$.
+  alongside $\cos(\omega\log t)$, which is crucial for crossing
+  $C/2^{1/3} < 0.867$ (and hence $\Fx < 1.174$).
 \item \textbf{Laguerre--Mellin blocks ($E$-family, paired degree $12$):}
   $n_E$ Gaussian widths $\{p_m\}_{m=0}^{n_E-1}$ and single-side radial orders
   $d \in \{0,\dots,6\}$ (\code{Fin nE} $\times$ \code{Fin 7}) yield 3D Fourier
@@ -728,8 +765,10 @@ as
   \;\le\; \frac{1}{2}\left(a^7\,\frac{h(ar)}{ar} + b^7\,\frac{h(br)}{br}\right).
 \]
 Integrating over $S_n \times S_n$, evaluating
-$\int_{\R^3} a^4\,\frac{h(a\abs{x-y})}{a\abs{x-y}}\dd y =
-4\pi\,\rho(x)^{4/3}\int_0^\infty u\,h(u)\dd u$ in spherical coordinates,
+$\int_{\R^3} a^7\,\frac{h(a\abs{x-y})}{a\abs{x-y}}\dd y =
+4\pi\,\rho(x)^{4/3}\int_0^\infty u\,h(u)\dd u$ in spherical coordinates
+(via $z = a(y-x)$, $\dd y = a^{-3}\dd z$, $u = \abs{z}$, and
+$a^7\cdot a^{-3} = a^4 = \rho(x)^{4/3}$),
 combining with \eqref{eq:trunc-contact}, and letting $n \to \infty$ by monotone
 convergence yields the exact bridge
 (\code{PerdewSunSchurPSD6.\allowbreak s7\_global\_exchange\_bound\_of\_repaired\_bridge} in
@@ -1281,22 +1320,34 @@ and \code{workspaces/\allowbreak PerdewSunFx/\allowbreak }, explicitly separated
 \noindent\textbf{Proved unconditionally in \LeanV{}.}
 Every finite-rank Pauli 1-RDM, countable-rank Pauli 1-RDM, trace-class 1-RDM,
 and compact or trace-class positive self-adjoint operator $0 \le T \le 1$ on
-$L^2(\R^3,\C)$ obeys \eqref{eq:exchange-bound} with exact rational constant
-$C = \code{Stage7C.\allowbreak C} < 1.09235112$, simultaneously establishing
-$C/2^{1/3} < 0.867$ and $\Fx = C/\Cdirac < 1.174$.
+$L^2(\R^3,\C)$ (formulated via its spectral representation and spectral
+density) obeys \eqref{eq:exchange-bound} with exact rational constant
+$C = \code{Stage7C.\allowbreak C} < 1.09235112$, yielding
+$C/2^{1/3} < 0.86699966 < 0.867$ and consequently
+$\Fx = C/\Cdirac < 1.17390748 < 1.174$ (in extended-real $\ENN$ form without
+integrability hypotheses, and in finite Bochner form whenever
+$\rho^{4/3} \in L^1(\R^3)$, together with a.e.\ finiteness of $\rho^\infty$ in
+the non-trace-class countable case).
 
 \medskip
 \noindent\textbf{Open problems not claimed here.}
 
-\begin{problem}[Sharp attainment at the Lane--Emden constant $C_1$]
+\begin{problem}[Sharp attainment at $C_1$ for $N \ge 3$ and general $0 \le T \le 1$, and kernel formalization of tighter bounds]
 \label{prob:c1}
 Determine whether the optimal universal single-spin exact-exchange constant
-over all $0 \le T \le 1$ on $L^2(\R^3,\C)$ equals $C_1 = 1.0918171857861821\ldots$
-\cite{PerdewSun2022,Crisostomo2023}.  A gap of
-$C - C_1 \approx 5.339\times 10^{-4}$ remains ($4.739\times 10^{-4}$ for the
-non-Lean C++17/\code{Arb} record).  Closing this final $0.34\%$---even for
-non-radial rank-$2$ ($N=2$) determinants---likely requires constraints beyond
-the pairwise Schur--Bochner cone.
+over all $N \ge 3$ Slater determinants and all operators $0 \le T \le 1$ on
+$L^2(\R^3,\C)$ equals $C_1 = 1.0918171857861821\ldots$
+\cite{PerdewSun2022,Crisostomo2023}.  For $N = 2$, Ye~Li's December 2026
+preprint \cite{Li2026NearlyTight} establishes the sharp constant $C_1$ for all
+two-electron Slater determinants (including same-spin two-orbital determinants)
+and reports a general-density upper bound $C \le 1.091840$
+($C - C_1 < 2.3\times 10^{-5}$), pending peer review and independent
+verification of its computational certificate.  For our \LeanV{} kernel
+certificate, a gap of $C - C_1 \approx 5.339\times 10^{-4}$ remains
+($4.739\times 10^{-4}$ for the non-Lean C++17/\code{Arb} record).  Both sharp
+attainment at $C_1$ for general $N \ge 3$ and all operators $0 \le T \le 1$,
+and pure \Lean{} kernel formalization of the $N = 2$ sharp result and of bounds
+as tight as $1.091840$, remain open.
 \end{problem}
 
 \begin{problem}[Pointwise local SCAN enhancement inequality]
