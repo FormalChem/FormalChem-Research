@@ -4,7 +4,7 @@
 
 - **英文原题：** *Rigorous Global Optimality and Uniqueness of Two-Dimensional Untruncated Lennard–Jones Clusters for $N = 5, 6, 7$ via Exact Spectral Gram Relaxations*
 - **论文 PDF：** [main.pdf](./main.pdf)（12 页；源文件 [main.tex](./main.tex)）
-- **Lean 4 形式化目录：** [`Conjectures/MorseAnd2DLJ/`](../../Conjectures/MorseAnd2DLJ/)
+- **Lean 4 形式化目录：** [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)
 
 ## 一、背景与问题难点
 
@@ -58,7 +58,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-形式化部分位于 `Conjectures/MorseAnd2DLJ/`，包含三个二维相关模块：`GeneralSoundnessKernel.lean`（867 行，31 条公开定理，覆盖一般 $(d,N)$ 的 $K^{(d)}(W)\succeq0$、中心化 Gram、秩-$d$ 矩、Shor 提升、线性与半定对偶及 Farkas 可靠性、弱边与顶点删除界）、`GeneralRigidityUniqueness.lean`（1183 行，33 条公开定理，覆盖 Procrustes 对齐、Gram 到 Procrustes 位移、32 片 Taylor 积分矫顽性、Gershgorin 正定性、带 `CollisionFree` 限制的 `GlobalMinimizer`、`hexclude` 与抽象唯一性装配）以及 `LJ2DSeparationAndWitness.lean`（559 行，19 条公开定理，覆盖 Lennard–Jones 单调性、短弱分支消除、二维 $\mathrm{LJ}_3$ 的精确最优性与唯一性、$N=4$ 至 $8$ 的有理见证、星形预算 $r_{\min}$、轴向力、维里与四点引理）。三个模块均可独立编译（`exit=0`），并通过 `verify_axioms.sh` 审计：83 条二维相关公开定理（连同伴随 Morse 模块共 106 条）仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`，无 `sorry`、无 `native_decide`、无自定义公理，且编译时启用 `-DautoImplicit=false` 与 `-DrelaxedAutoImplicit=false`。
+形式化部分位于 `lean/Conjectures/MorseAnd2DLJ/`，包含三个二维相关模块：`GeneralSoundnessKernel.lean`（867 行，31 条公开定理，覆盖一般 $(d,N)$ 的 $K^{(d)}(W)\succeq0$、中心化 Gram、秩-$d$ 矩、Shor 提升、线性与半定对偶及 Farkas 可靠性、弱边与顶点删除界）、`GeneralRigidityUniqueness.lean`（1183 行，33 条公开定理，覆盖 Procrustes 对齐、Gram 到 Procrustes 位移、32 片 Taylor 积分矫顽性、Gershgorin 正定性、带 `CollisionFree` 限制的 `GlobalMinimizer`、`hexclude` 与抽象唯一性装配）以及 `LJ2DSeparationAndWitness.lean`（559 行，19 条公开定理，覆盖 Lennard–Jones 单调性、短弱分支消除、二维 $\mathrm{LJ}_3$ 的精确最优性与唯一性、$N=4$ 至 $8$ 的有理见证、星形预算 $r_{\min}$、轴向力、维里与四点引理）。三个模块均可独立编译（`exit=0`），并通过 `verify_axioms.sh` 审计：83 条二维相关公开定理（连同伴随 Morse 模块共 106 条）仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`，无 `sorry`、无 `native_decide`、无自定义公理，且编译时启用 `-DautoImplicit=false` 与 `-DrelaxedAutoImplicit=false`。
 
 **信任边界必须明确：** 三个层次在论文第 4 节表 4 中逐项列出。A 层是上述 Lean 4.36.0 框架，它机械核验所有代数与几何基础引理以及抽象全局装配定理，但**不**在 Lean 内核中逐图实例化 $N=5,6,7$ 的证书；B 层是无求解器精确 Python 重放（`python3 -B -S`、`NoClarabel`、`fractions.Fraction` 与 160-bit 二进算术），它信任 CPython 解释器、标准库整数与有理算术以及重放与模型构造代码的正确性，Clarabel 仅离线用于提议对偶，处于可信计算基之外；C 层的外部文献常数依赖为空，全部归纳下界自包含地来自 Lean 验证的 $L_2=-1$、$L_3=-3$。
 
@@ -86,4 +86,4 @@ flowchart TD
 | 讨论与展望 | 第 6 节（p.11–12） | 成核路径、算法要点与 $N\ge8$ 展望 |
 | AI 工具声明与参考文献 | p.12 | 透明披露与完整引文 |
 
-**关键文件：** 论文源文件 [`main.tex`](./main.tex) 与 [`main.pdf`](./main.pdf)；Lean 模块位于 [`Conjectures/MorseAnd2DLJ/`](../../Conjectures/MorseAnd2DLJ/)；认证元数据为 [`certificates/manifest.json`](../../Conjectures/MorseAnd2DLJ/certificates/manifest.json) 与 [`certificates/master_lj2d_4_7_report.json`](../../Conjectures/MorseAnd2DLJ/certificates/master_lj2d_4_7_report.json)。
+**关键文件：** 论文源文件 [`main.tex`](./main.tex) 与 [`main.pdf`](./main.pdf)；Lean 模块位于 [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)；认证元数据为 [`evidence/MorseAnd2DLJ/certificates/manifest.json`](../../evidence/MorseAnd2DLJ/certificates/manifest.json) 与 [`evidence/MorseAnd2DLJ/certificates/master_lj2d_4_7_report.json`](../../evidence/MorseAnd2DLJ/certificates/master_lj2d_4_7_report.json)。

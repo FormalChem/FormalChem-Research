@@ -4,7 +4,7 @@
 
 - **英文原题**：*Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher–Horowitz Nonequilibrium Response Conjectures*
 - **论文全文（19 页 PDF）**：[`main.pdf`](./main.pdf)（源码 [`main.tex`](./main.tex)）
-- **Lean 4 形式化代码库**：[`Conjectures/FancherHorowitz/`](../../Conjectures/FancherHorowitz/)
+- **Lean 4 形式化代码库**：[`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)
 
 ---
 
@@ -98,10 +98,10 @@ flowchart TD
 
 ## 4. Lean 4 形式化与诚实的信任边界
 
-全部机械化验证代码位于 [`Conjectures/FancherHorowitz/`](../../Conjectures/FancherHorowitz/)，基于 **Lean 4 `v4.36.0`** 与 **Mathlib `v4.36.0`**，通过仓库根目录 `lakefile.toml` 中的 `Conjectures.FancherHorowitz.+` 统一编译：
+全部机械化验证代码位于 [`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)，基于 **Lean 4 `v4.36.0`** 与 **Mathlib `v4.36.0`**，通过仓库根目录 `lakefile.toml` 中的 `Conjectures.FancherHorowitz.+` 统一编译：
 
 - **总体规模**：共 **$39$ 个 `.lean` 源文件、$21{,}315$ 行代码、$318$ 个公开 `theorem` 声明**（详见 `main.pdf` Table 3）：
-  - **基础库（24 个文件，20,052 行，224 个公开定理）**：包含入口 `Main.lean` 与 $23$ 个库模块（其中 $63$ 项主定理登记于 `formalization.yaml`，另有 $775$ 条私有辅助引理），覆盖 $\mathrm{A}\iff\mathrm{B}$、$N\le 4$ 与 $K_4$-minor-free 双重阈值、$G_{5,8}$ 反例与严格分离、无限正类与多重图提升、伴随三线性对偶与二分划层次、以及 $Q_3$ 勘误的有限速率逼近证明。
+  - **基础库（24 个文件，20,052 行，224 个公开定理）**：包含入口 `Main.lean` 与 $23$ 个库模块（其中 $63$ 项主定理登记于 [`registry/formalization.yaml`](../../registry/formalization.yaml)，另有 $775$ 条私有辅助引理），覆盖 $\mathrm{A}\iff\mathrm{B}$、$N\le 4$ 与 $K_4$-minor-free 双重阈值、$G_{5,8}$ 反例与严格分离、无限正类与多重图提升、伴随三线性对偶与二分划层次、以及 $Q_3$ 勘误的有限速率逼近证明。
   - **`FixedWDAndSI1/` 扩展（15 个文件，1,263 行，94 个公开定理）**：包含汇总模块 `FixedWDAndSI1.lean`、$13$ 个理论与证书模块（$17$ 个私有定理、$59$ 个公开定义/缩写），以及实时公理审计脚本 `FixedWDAndSI1/Audit.lean`。对 $G_{5,8}$ ($12$)、$H_{5,8}$ ($12$)、$K_4$ ($346$)、$C_6+3$ 弦 ($8$) 与 $K_{2,3}$ ($264$) 五个基准图总计 $319{,}464$ 个树族中的全部 **$642/642$** 个唯一族，以 `decide +kernel` 完成逐根整数主导与双根父交换完备性验证（`perRootSI1_642`，见 Table 2）。
 - **内核审计与标准公理**：全部 $39$ 个文件满足 **`0 sorry`、`0 admit`、`0 native_decide`、`0` 自定义公理、`0 unsafe/implemented_by/extern`、`0 _private.`**，开启 `autoImplicit=false` 与 `relaxedAutoImplicit=false`，经 `Lean.collectAxioms` 实时扫描确认所有核心定理与 `FixedWDAndSI1/` 传递导入的常量均仅依赖 Lean 4 标准经典三公理 `propext`、`Classical.choice` 与 `Quot.sound`。
 

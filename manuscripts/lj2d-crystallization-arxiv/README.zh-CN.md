@@ -4,7 +4,7 @@
 
 - 英文原题：*Exact Zero-Gap Crystallization for the Two-Dimensional Untruncated Lennard–Jones $(12,6)$ Potential via a Laplace–Split Modulo-36 Atomic Certificate*
 - 论文： [main.pdf](./main.pdf)（LaTeX 源：[main.tex](./main.tex)，参考文献：[refs.bib](./refs.bib)）
-- Lean 4 形式化目录：[`Conjectures/LJCrystallization/Lean/`](../../Conjectures/LJCrystallization/Lean/)
+- Lean 4 形式化目录：[`lean/Conjectures/LJCrystallization/Lean/`](../../lean/Conjectures/LJCrystallization/Lean/)
 
 ## 1. 背景与长期存在的“高墙”
 
@@ -99,4 +99,4 @@ flowchart TD
 - **§8 Conclusion, open problems, and acknowledgements**：结果总结、四个开放问题、AI 辅助方法说明。
 - **Appendix A Auxiliary analytic lemmas**：正弦因子对数凹性、原点斜率转移与符号认证并集引理。
 
-关键文件：论文源 [`main.tex`](./main.tex)，构建产物 [`main.pdf`](./main.pdf)，四张图在 [`figures/`](./figures/)，核内验证模块在 [`Conjectures/LJCrystallization/Lean/`](../../Conjectures/LJCrystallization/Lean/)。
+关键文件：论文源 [`main.tex`](./main.tex)，构建产物 [`main.pdf`](./main.pdf)，四张图在 [`figures/`](./figures/)，核内验证模块在 [`lean/Conjectures/LJCrystallization/Lean/`](../../lean/Conjectures/LJCrystallization/Lean/)，审计脚本在 [`evidence/LJCrystallization/scripts/verify_all.sh`](../../evidence/LJCrystallization/scripts/verify_all.sh)。

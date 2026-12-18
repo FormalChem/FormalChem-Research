@@ -4,7 +4,7 @@
 
 - **英文原题**：*Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard–Jones Cluster*
 - **论文全文**：[`main.pdf`](./main.pdf)（18 页修订版）｜TeX 源码：[`main.tex`](./main.tex)
-- **Lean 4 形式化与证书代码目录**：[`Conjectures/LJ8GlobalMin/`](../../Conjectures/LJ8GlobalMin/)
+- **Lean 4 形式化与证书代码目录**：[`lean/Conjectures/LJ8GlobalMin/`](../../lean/Conjectures/LJ8GlobalMin/)（验证脚本与清单位于 [`evidence/LJ8GlobalMin/`](../../evidence/LJ8GlobalMin/)）
 
 ---
 
@@ -98,7 +98,7 @@ flowchart TD
 1. **Trust Layer A（Lean 4.34.1 内核与 Mathlib，条件式逻辑装配）**：
    形式化包含四个模块（`LJ8SoundnessKernel`、`LJ8UpperAndSeparation`、`LJ8SparseGraphExclusion`、`LJ8RigidityUniqueness`），共 **78 条显式公共定理**加 **7 条 `SlicedHessianCertificate` 结构生成引理**（`LJ8*.verify-axioms.log` 合计 85 条审计条目），无 `sorry`、无 `native_decide`，所有定理仅依赖标准经典公理 `[propext, Classical.choice, Quot.sound]`。主装配定理 `lj8_global_uniqueness_assembly`（Theorem 2.5）以**抽象全称假设**（`hsep`、`hincident`、`hexclude`、`hleaves` 等）为前提，经 Lean 内核严格推导出 $E_8(X) = E_8(Y)$ 与 $X \cong Y$。需要指出的是，Lean 并不在内核内部执行 Python 证书回放，也不读取 JSON 收据；Lean 核验的是“假设成立则唯一性成立”这一逻辑蕴含。
 2. **Trust Layer B（无求解器精确有理数回放层）**：
-   独立的 Python 验证脚本 `verify_all_non_cs.py` 使用 Python `Fraction` 精确有理数算术重放全部组合普查、36 类力剖面区间盒、525 条子团簇表项、10 阶段非 $C_s$ 对偶/Farkas 证书以及 $C_s$ 局域化树与 32 切片刚性球证书。验证过程**不调用任何外部半定规划求解器**（代码显式断言 `clarabel_imported == false`），彻底消除了浮点求解器容差误差；同时附带分离恒等式压力测试与 9 模型行族健全性检查（零违例）。单次完整回放耗时 $3\,927.85\,\text{s}$，峰值内存约 $2.495\,\text{GiB}$，校验 459 个 SHA-256 清单文件全部通过。
+   独立的 Python 验证脚本 [`evidence/LJ8GlobalMin/scripts/verify_all_non_cs.py`](../../evidence/LJ8GlobalMin/scripts/verify_all_non_cs.py) 使用 Python `Fraction` 精确有理数算术重放全部组合普查、36 类力剖面区间盒、525 条子团簇表项、10 阶段非 $C_s$ 对偶/Farkas 证书以及 $C_s$ 局域化树与 32 切片刚性球证书。验证过程**不调用任何外部半定规划求解器**（代码显式断言 `clarabel_imported == false`），彻底消除了浮点求解器容差误差；同时附带分离恒等式压力测试与 9 模型行族健全性检查（零违例）。单次完整回放耗时 $3\,927.85\,\text{s}$，峰值内存约 $2.495\,\text{GiB}$，校验 459 个 SHA-256 清单文件全部通过。
 3. **Trust Layer C（外部已发表常数依赖）**：
    本证明引入了 Li (2026) 的 4 个已发表精确常数：小团簇能量下界 $L_5 = -71123847/7812500$、$L_6 = -3267/257$、$L_7 = -165053841681/10^{10}$ 以及构型无关直径界 $D_8 < 24827/10000$（后者在驻点上亦由本文本地重验，而 $L_5, L_6, L_7$ 作为子团簇表种子并未在本仓库中重新证明）。我们的回放确认了基于这组常数的 525 条子团簇表与归档快照完全一致（`exact_agreement = true`）；若这 4 个外部常数本身存在误差，主定理将随之失效——这是本结果不可消除的外部依赖。
 
@@ -113,11 +113,11 @@ flowchart TD
 ### 按兴趣快速导读 `main.pdf` 与仓库文件
 
 - **10 分钟把握全局**：阅读 `main.pdf` **Section 1**（第 2–4 页，含 Theorem 1.1、Remark 1.3 与 Figure 1 总体架构图）及 **Section 8.2**（第 14–15 页，Table 6 信任边界总表）。
-- **关注存在性、维里恒等式与 Lean 装配接口**：阅读 **Section 2**（第 4–6 页，Propositions 2.2–2.3 与 Theorem 2.5），对照 [`Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean`](../../Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean) 与 [`LJ8RigidityUniqueness.lean`](../../Conjectures/LJ8GlobalMin/LJ8RigidityUniqueness.lean)。
+- **关注存在性、维里恒等式与 Lean 装配接口**：阅读 **Section 2**（第 4–6 页，Propositions 2.2–2.3 与 Theorem 2.5），对照 [`lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean) 与 [`LJ8RigidityUniqueness.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8RigidityUniqueness.lean)。
 - **深入计算证明各层细节**：
   - 见证构型与 Krawczyk 驻点：**Section 3**（第 6–8 页，Table 1）
   - 驻点分离与轴向力剖面：**Section 4**（第 8–9 页，Theorem 4.1）
   - Burnside 普查与删点界：**Section 5**（第 9–10 页，Proposition 5.1）
   - $1\,055$ 张非 $C_s$ 图分阶段排除：**Section 6**（第 10–11 页，Table 2）
   - 32 切片刚性球、Procrustes 对齐与 5 版局域化树：**Section 7**（第 11–13 页，Tables 3–4 与 Figure 2）
-- **复现验证与查阅精确有理常数**：查阅 **Section 9.1**（第 15–16 页，两条独立复现命令与归档清单）、**Appendix A**（第 17 页，全部精确有理常数汇总）与 **Appendix B**（第 17 页，核心 Lean 声明索引），以及项目说明 [`Conjectures/LJ8GlobalMin/README.md`](../../Conjectures/LJ8GlobalMin/README.md)。
+- **复现验证与查阅精确有理常数**：查阅 **Section 9.1**（第 15–16 页，两条独立复现命令与归档清单）、**Appendix A**（第 17 页，全部精确有理常数汇总）与 **Appendix B**（第 17 页，核心 Lean 声明索引），以及项目说明 [`lean/Conjectures/LJ8GlobalMin/README.md`](../../lean/Conjectures/LJ8GlobalMin/README.md)。
