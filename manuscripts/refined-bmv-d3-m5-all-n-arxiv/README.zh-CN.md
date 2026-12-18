@@ -4,7 +4,7 @@
 
 - **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，16 pp.）
 - **论文正文**：[`main.pdf`](main.pdf)（LaTeX 源码 [`main.tex`](main.tex)，参考文献 [`refs.bib`](refs.bib)）
-- **Lean 4 形式化目录**：[`Conjectures/RefinedBMV/Phase7D3M5AllN/`](../../Conjectures/RefinedBMV/Phase7D3M5AllN/)（零假设顶层导出 [`AllN.lean`](../../Conjectures/RefinedBMV/Phase7D3M5AllN/AllN.lean)，一键复现与公理审计脚本 [`verify.py`](../../Conjectures/RefinedBMV/Phase7D3M5AllN/verify.py)）
+- **Lean 4 形式化目录**：[`workspaces/RefinedBMV/Phase7D3M5AllN/`](../../workspaces/RefinedBMV/Phase7D3M5AllN/)（零假设顶层导出 [`AllN.lean`](../../workspaces/RefinedBMV/Phase7D3M5AllN/AllN.lean)，一键复现与公理审计脚本 [`verify.py`](../../workspaces/RefinedBMV/Phase7D3M5AllN/verify.py)）
 
 ---
 
@@ -95,7 +95,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 
 ## 四、Lean 4 形式化与信任边界
 
-整个证明以独立裸模块工作区归档于 [`Conjectures/RefinedBMV/Phase7D3M5AllN/`](../../Conjectures/RefinedBMV/Phase7D3M5AllN/)，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0** 编译，每模块均开启严格选项 `-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` 并保持隔离 `LEAN_PATH`：
+整个证明以独立裸模块工作区归档于 [`workspaces/RefinedBMV/Phase7D3M5AllN/`](../../workspaces/RefinedBMV/Phase7D3M5AllN/)，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0** 编译，每模块均开启严格选项 `-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` 并保持隔离 `LEAN_PATH`：
 
 - **规模统计（表 4）**：共 **5,100 个 Lean 模块**、**193,762 行源码**，分为两部分：基础定义、桥接、谱/单纯形/图卡/Newton 引擎、42 张率表与 $1\le n\le 50$ 有限阶证书共 **1,334 个模块**（47,537 行）；全阶尾部引擎（20 模块）与 42 张图卡尾部证书（3,746 模块）共 **3,766 个模块**（146,225 行）。
 - **自动化公理审计**：运行 `verify.py` 会在干净临时目录按拓扑序重编全部 5,100 个模块并生成 `Audit.lean` 导入所有模块，对全部本地模块的 `data.constNames` 逐一执行 `Lean.collectAxioms`，审计输出为：
@@ -119,7 +119,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 
 ### 独立复现与快速导读路线（对应 16 页 `main.pdf`）
 
-在已构建 Mathlib v4.36.0（位于 `.lake/packages/`）的仓库检出中，进入 `Conjectures/RefinedBMV/Phase7D3M5AllN/` 执行 `python3 -B verify.py ../../../.lake/packages [workers]`（默认 10 进程），即可完整重编全部 5,100 个模块并重跑 `Audit.lean` 公理审计（仅当 `nonstandard=0` 时返回退出码 `0`）。
+在已构建 Mathlib v4.36.0（位于 `.lake/packages/`）的仓库检出中，进入 `workspaces/RefinedBMV/Phase7D3M5AllN/` 执行 `python3 -B verify.py ../../../.lake/packages [workers]`（默认 10 进程），即可完整重编全部 5,100 个模块并重跑 `Audit.lean` 公理审计（仅当 `nonstandard=0` 时返回退出码 `0`）。
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键结果与对应 Lean 模块 |
 |---|---|---|

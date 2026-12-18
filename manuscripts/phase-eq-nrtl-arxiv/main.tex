@@ -1045,28 +1045,25 @@ auditable mathematical foundation for multicomponent phase-stability screening.
 \section*{Data and code availability}
 % ===========================================================================
 
-All Lean~4.34.1 sources, scripts, and certificates reside under
-\path{Conjectures/PhaseEqThermo/} at \CodeArchiveURL:
+All Lean~4.34.1 sources reside under \path{lean/Conjectures/PhaseEqThermo/}
+and the interval certificates under
+\path{evidence/PhaseEqThermo/certificates/} at \CodeArchiveURL:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
 \item \textbf{Lean modules:} the five files \texttt{Defs}, \texttt{Wilson},
 \texttt{TsubokaKatayama}, \texttt{RegularSolution}, and \texttt{NRTL}
-(\texttt{.lean}, \(66\)--\(1797\) lines each; \(106\) public theorems), isolated
-from the main repository build manifest and depending only on Mathlib and the
-three standard axioms.
-\item {\sloppy\textbf{Interval scripts and certificates:}
-\path{scripts/phase_certificate.py}, \path{scripts/nrtl_llle_certify.py}, and
-\path{scripts/regular_solution_analysis.py} (Python standard library only:
-\texttt{decimal}, \texttt{json}, \texttt{fractions}; zero external dependencies),
-generating \path{certificates/nrtl_llle_cert.json} and
-\path{certificates/regular_llle_analysis.json} (Tables~\ref{tab:nrtl-cert}
-and~\ref{tab:reg-cert}).\par}
-\item \textbf{Reproduction (offline):} running
-\texttt{bash }\path{Conjectures/PhaseEqThermo/scripts/verify_all.sh} executes the
-forbidden-token scan, compiles all five modules, and audits every public
-theorem's transitive axioms, printing
-\texttt{=== ALL LEAN CHECKS PASSED: 106 public theorems audited ===}. Appending
-\texttt{-{}-with-python} re-runs both certification scripts in a temporary
-directory to confirm exact certificate regeneration.
+(\texttt{.lean}, \(66\)--\(1797\) lines each; \(106\) public theorems), built as
+root Lake modules under \texttt{Conjectures.PhaseEqThermo} and depending only
+on Mathlib and the three standard axioms.
+\item {\sloppy\textbf{Interval certificates:}
+\path{evidence/PhaseEqThermo/certificates/nrtl_llle_cert.json} and
+\path{evidence/PhaseEqThermo/certificates/regular_llle_analysis.json}
+(Tables~\ref{tab:nrtl-cert} and~\ref{tab:reg-cert}), computed with Python
+standard-library directed-rounding interval arithmetic (\texttt{decimal},
+\texttt{json}, \texttt{fractions}; zero external dependencies).\par}
+\item \textbf{Reproduction:} from the repository root,
+\path{lake build Conjectures.PhaseEqThermo.Main} compiles all five modules, and
+\path{scripts/verify_axioms.sh --all-registered} audits the transitive axioms of
+every registered declaration against the compiled \texttt{.olean} artefacts.
 \end{itemize}
 
 % ===========================================================================

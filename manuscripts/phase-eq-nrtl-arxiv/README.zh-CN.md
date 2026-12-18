@@ -4,7 +4,7 @@
 
 - **英文原题**：*A Machine-Verified Sufficient Criterion for Strict Convexity of the General $n$-Component NRTL Gibbs Energy of Mixing*（FormalChem Collaboration, Preprint, 15 pp.）
 - **论文正文**：[`main.pdf`](main.pdf)（源码入口 [`main.tex`](main.tex)）
-- **Lean 4 形式化目录**：[`Conjectures/PhaseEqThermo/`](../../Conjectures/PhaseEqThermo/)（核心模块 [`Defs.lean`](../../Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../Conjectures/PhaseEqThermo/NRTL.lean)，伴随模型 [`Wilson.lean`](../../Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../Conjectures/PhaseEqThermo/RegularSolution.lean)）
+- **Lean 4 形式化目录**：[`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)（核心模块 [`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)，伴随模型 [`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)）
 
 ---
 
@@ -84,13 +84,13 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全套 Lean 4.34.1 形式化代码位于 [`Conjectures/PhaseEqThermo/`](../../Conjectures/PhaseEqThermo/)，包含 5 个独立编译模块——[`Defs.lean`](../../Conjectures/PhaseEqThermo/Defs.lean)（4 条）、[`Wilson.lean`](../../Conjectures/PhaseEqThermo/Wilson.lean)（23 条）、[`TsubokaKatayama.lean`](../../Conjectures/PhaseEqThermo/TsubokaKatayama.lean)（14 条）、[`RegularSolution.lean`](../../Conjectures/PhaseEqThermo/RegularSolution.lean)（40 条）与 [`NRTL.lean`](../../Conjectures/PhaseEqThermo/NRTL.lean)（25 条），共计 **106 条公开定理**（核心三模块占 52 条）。全部源文件零 `sorry`、零 `admit`、零自定义 `axiom`、零 `native_decide`，逐条定理针对编译后的 `.olean` 工件审计其传递公理集，均严格落于标准公理集 `{propext, Classical.choice, Quot.sound}` 之内。
+全套 Lean 4.34.1 形式化代码位于 [`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)，包含 5 个独立编译模块——[`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)（4 条）、[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)（23 条）、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)（14 条）、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)（40 条）与 [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)（25 条），共计 **106 条公开定理**（核心三模块占 52 条）。全部源文件零 `sorry`、零 `admit`、零自定义 `axiom`、零 `native_decide`，逐条定理针对编译后的 `.olean` 工件审计其传递公理集，均严格落于标准公理集 `{propext, Classical.choice, Quot.sound}` 之内。
 
 论文严格区分三层证据，并明确披露四项信任与适用边界（备注 3.6、备注 5.4、第 7 节与第 8.2 节）：
 
 1. **内核证明与论文桥接的边界**：Lean 内核直接验证的是“逐元谓词 `NRTLConvexityBound` 且 $2(1+d)b<1\implies$ 严格凸与无分相”（`nrtlGmix_strictConvexOn_of_bound` 等）；对任意非对称矩阵，从定义 3.1 的显式列振荡 $(d,b)$ 推导至 `NRTLConvexityBound` 由正文中的端点凸性短证明完成，未单独写成通用矩阵的内核引理。但在对称参数族上，$d=(1-q)/(2q)$、$b=t/(2q)$ 满足 `NRTLConvexityBound` 已在内核中直接实例化证明（`nrtl_symmetric_curvature_parameters`），且 $\tau=3/4,\ \alpha=1/5$ 案例已在内核端到端完成严格凸与无分相证明。
 2. **“充分非必要”与开单纯形的精确边界**：判据 $(\star)$ 是单侧证书，其失效既不意味非凸也不预示分相。例如在 $\alpha=0,\ t=1$ 处，$d=0,\ b=1/2,\ 2(1+d)b=1$ 使严格不等式 $(\star)$ 失效，但二元体系 $g''(x)=(2x-1)^2/[x(1-x)]\ge 0$ 仅在中点取零而在 $(0,1)$ 上仍严格凸，三元对称情形（$\omega=2t=2$）的开单纯形严格凸性也已由内核定理 `regSym_strictConvex` 直接验证；另一方面，在 $\tau=5\log 2$ 处 $(\star)$ 失效且确实存在三元 LLLE。两者合在一起表明，违背 $(\star)$ 仅代表“缺少证书”。同时，全部定理均限定于所有组分严格为正的开单纯形 $\Delta_{\circ}^{n-1}$，边界痕量极限需单独处理。
-3. **三层证据严格隔离**：第一层是零数值输入的 Lean 内核定理；第二层是独立于 Lean 内核的 $160$-bit 有向舍入区间证书（使用 Python 标准库 `decimal.Decimal` 编写，输出归档于 [`nrtl_llle_cert.json`](../../Conjectures/PhaseEqThermo/certificates/nrtl_llle_cert.json) 与 [`regular_llle_analysis.json`](../../Conjectures/PhaseEqThermo/certificates/regular_llle_analysis.json)，其可靠性依赖区间算术实现、Krawczyk 包含与分支定界终止，未形式化进 Lean）；第三层是浮点评测诊断（如 $6912$ 条随机方向扫描及对称正规溶液约 $\omega\approx 2.574$ 处的 1D 凸包扫描），仅作诊断参考，不支撑任何定理或证书。
+3. **三层证据严格隔离**：第一层是零数值输入的 Lean 内核定理；第二层是独立于 Lean 内核的 $160$-bit 有向舍入区间证书（使用 Python 标准库 `decimal.Decimal` 编写，输出归档于 [`nrtl_llle_cert.json`](../../evidence/PhaseEqThermo/certificates/nrtl_llle_cert.json) 与 [`regular_llle_analysis.json`](../../evidence/PhaseEqThermo/certificates/regular_llle_analysis.json)，其可靠性依赖区间算术实现、Krawczyk 包含与分支定界终止，未形式化进 Lean）；第三层是浮点评测诊断（如 $6912$ 条随机方向扫描及对称正规溶液约 $\omega\approx 2.574$ 处的 1D 凸包扫描），仅作诊断参考，不支撑任何定理或证书。
 4. **模型维度与无量纲范围**：严格凸性判据适用于任意组分数 $n\ge 2$，但多液相存在性构造仅针对三元（$n=3$）；全文均以无量纲参数 $(\alpha,\tau,\omega)$ 表述，未将参数映射到具体化学体系数据库或基准化运行加速比。
 
 ---
@@ -104,9 +104,9 @@ flowchart TD
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键图表 / 对应源码与证书 |
 |---|---|---|
 | 10 分钟掌握主结果、创新边界与工程定位 | 第 1 节（pp. 1–3）、第 8 节（pp. 12–13） | — |
-| 理解开单纯形、TPD 等价性、列约定与二阶导数恒等式 | 第 2 节（pp. 3–4）：定理 2.6、备注 2.9、定理 2.11–2.12 | [`Defs.lean`](../../Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../Conjectures/PhaseEqThermo/NRTL.lean) |
-| 精读 $O(n^2)$ 严格凸性判据、信任边界与预筛流程 | 第 3 节（pp. 4–6）：定义 3.1–3.2、定理 3.3–3.4、推论 3.5、备注 3.6 | [`NRTL.lean`](../../Conjectures/PhaseEqThermo/NRTL.lean) |
-| 查看对称截面标定、$\alpha\to 0$ 精确紧致性与随机检验 | 第 4 节（pp. 6–8）：定理 4.1、备注 4.2、命题 4.3 | 图 1（p. 8）；[`NRTL.lean`](../../Conjectures/PhaseEqThermo/NRTL.lean) |
-| 精读三元三液相平衡（LLLE）存在证明与 $160$-bit 证书 | 第 5 节（pp. 8–9）：命题 5.1、定理 5.2–5.3、备注 5.4 | 表 1（p. 9）；[`nrtl_llle_cert.json`](../../Conjectures/PhaseEqThermo/certificates/nrtl_llle_cert.json) |
-| 查阅 Wilson / Tsuboka–Katayama / 三元正规溶液伴随套件 | 第 6 节（pp. 9–11） | 表 2（p. 11）；[`Wilson.lean`](../../Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../Conjectures/PhaseEqThermo/RegularSolution.lean)、[`regular_llle_analysis.json`](../../Conjectures/PhaseEqThermo/certificates/regular_llle_analysis.json) |
+| 理解开单纯形、TPD 等价性、列约定与二阶导数恒等式 | 第 2 节（pp. 3–4）：定理 2.6、备注 2.9、定理 2.11–2.12 | [`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
+| 精读 $O(n^2)$ 严格凸性判据、信任边界与预筛流程 | 第 3 节（pp. 4–6）：定义 3.1–3.2、定理 3.3–3.4、推论 3.5、备注 3.6 | [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
+| 查看对称截面标定、$\alpha\to 0$ 精确紧致性与随机检验 | 第 4 节（pp. 6–8）：定理 4.1、备注 4.2、命题 4.3 | 图 1（p. 8）；[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
+| 精读三元三液相平衡（LLLE）存在证明与 $160$-bit 证书 | 第 5 节（pp. 8–9）：命题 5.1、定理 5.2–5.3、备注 5.4 | 表 1（p. 9）；[`nrtl_llle_cert.json`](../../evidence/PhaseEqThermo/certificates/nrtl_llle_cert.json) |
+| 查阅 Wilson / Tsuboka–Katayama / 三元正规溶液伴随套件 | 第 6 节（pp. 9–11） | 表 2（p. 11）；[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)、[`regular_llle_analysis.json`](../../evidence/PhaseEqThermo/certificates/regular_llle_analysis.json) |
 | 核对验证架构、三层证据与全部定理索引 | 第 7 节（p. 12）、数据与声明（p. 13）、附录 A（p. 14） | 表 3（p. 14） |
