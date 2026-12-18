@@ -34,7 +34,7 @@ $$C_{\mathrm{barrier}} \;=\; \frac{3}{2}\left(\frac{\pi}{6}\right)^{1/3} \;\appr
 
 $$C < 1.09235112, \qquad \frac{C}{2^{1/3}} < 0.86699966 < 0.867 \;\Longrightarrow\; F_x = \frac{C}{C_{\mathrm{Dirac}}} < 1.17390748 < 1.174.$$
 
-该结果相对 $C_{0.867}$ 留出 $4.303\times 10^{-7}$ 的严格余量，相对 $C_{\mathrm{PS}}$ 留出 $8.609\times 10^{-5}$ 的严格余量，将 Lewin–Lieb–Seiringer（$1.2490$）到 $C_1$ 之间的差距缩减了 $(1.2490 - C)/(1.2490 - C_1) = 99.6603\%$。下表与 `main.pdf` Table 1 逐字对应，汇总了精确交换常数的演进脉络与各自验证基础：
+该结果相对 $C_{0.867}$ 留出 $4.303\times 10^{-7}$ 的严格余量，相对 $C_{\mathrm{PS}}$ 留出 $8.609\times 10^{-5}$ 的严格余量，将 Lewin–Lieb–Seiringer（$1.2490$）到 $C_1$ 之间的差距缩减了 $(1.2490 - C)/(1.2490 - C_1) = 99.6603\%$。下表与 `main.pdf` Table 1 逐行对应，汇总了精确交换常数的演进脉络与各自验证基础：
 
 | 上界来源 / 基准 | 单自旋 $C_{\mathrm{pol}}$ | 非极化 $C_{\mathrm{unpol}}$ | 增强因子 $F_x$ | 验证基础 |
 | :--- | ---: | ---: | ---: | :--- |
@@ -108,7 +108,7 @@ flowchart TD
 
 - **规模与公理基**：共 **5,237 个 Lean 模块**（**227,270 行**代码）与 **122,460 条**经内核审计的声明（其中有限秩主链冷编译涵盖 5,235 模块 / 122,317 声明，算子延拓层 `TraceClass.lean` 与 `UnconditionalTraceClass.lean` 新增 143 声明）；全局零 `sorry`、零 `admit`、零自定义公理、零 `native_decide`、零 `ofReduceBool`、零 `trustCompiler`，全部声明的公理并集严格限于标准三公理 **`{propext, Classical.choice, Quot.sound}`**。
 - **独立复现与算力开销**：在预编译 Mathlib v4.36.0 环境下，纯 CPU（零 GPU）执行 `python3 -B verify.py ../../../.lake/packages -j 32`，32 核从零冷编译并审计全链耗时约 **2.7 小时**（9,802 s），单进程峰值常驻内存 **10.81 GiB**；增量编译算子延拓层并重跑全量公理审计仅需单核约 **42 秒**。
-- **验证口径严格区分**：我们在论文 Section 1、Table 1 与 Section 7.4 中将 Lean 4.36.0 内核证毕的 `Stage7C.C`（$< 1.09235112$）与独立的非 Lean C++17/`Arb` 数值记录（66 块 / 222 行 / 463,961 叶，$C \le 1.0922910773$，$F_x \le 1.1738430$），以及 Ye Li 2026 年 12 月预印本（`arXiv:2612.19596v2`，$C \le 1.091840$，尚待同行评审与计算证书独立核验）严格区分，绝不混为一谈。
+- **验证口径严格区分**：我们在论文 Section 1、Table 1 与 Section 7.4 中将 Lean 4.36.0 内核证毕的 `Stage7C.C`（$< 1.09235112$）与独立的非 Lean C++17/`Arb` 数值记录（66 块 / 222 行 / 463,961 叶，$C \le 1.0922910773$，$F_x \le 1.1738430$）严格区分，并在 Section 1、Table 1 与 Section 8（Problem 8.1）中将其与 Ye Li 2026 年 12 月预印本（`arXiv:2612.19596v2`，$C \le 1.091840$，尚待同行评审与计算证书独立核验）逐项对照，绝不混为一谈。
 - **诚实的信任边界与三大开放问题（Section 8）**：Lean 内核保证了从形式化定义到 Theorems 2.5–2.8 的全部逻辑与数值推理无懈可击；至于形式化定义与 DFT 物理对象的一致性及文献对照，则由人类作者与跨模型审查共同负责。以下三个问题仍属**尚未解决且本文未宣称证明**的开放边界：
   1. **$N \ge 3$ 与一般算子 $0 \le T \le 1$ 在 $C_1$ 处的尖锐达到性，以及更紧上界的纯 Lean 4 内核形式化（Problem 8.1）**：针对 $N=2$，Ye Li 的 2026 年 12 月预印本（`arXiv:2612.19596v2`）已给出全部双电子 Slater 行列式（含同自旋双轨道行列式）在 $C_1$ 处的尖锐上界，并报告一般密度上界 $C \le 1.091840$（$C - C_1 < 2.3\times 10^{-5}$），目前尚待同行评审与计算证书独立核验；本文 Lean 4.36.0 内核上界距离 $C_1$ 尚余约 $5.339\times 10^{-4}$（非 Lean C++17/`Arb` 记录余 $4.739\times 10^{-4}$）。对一般 $N \ge 3$ 行列式及所有 $0 \le T \le 1$ 算子的 $C_1$ 尖锐达到性，以及将 $N=2$ 尖锐定理和 $1.091840$ 级别更紧上界完全装入纯 Lean 4 内核形式化，均仍属开放问题。
   2. **逐点局域 SCAN 不等式（Problem 8.2）**：本文证明的是全局积分不等式，并不蕴含依赖能量密度规范选取的逐点局域约束 $F_x(\mathbf{r}) \le 1.174$。
@@ -124,7 +124,7 @@ flowchart TD
 
 | 读者关注点 | 推荐阅读章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 2–5，Table 1）、Sec. 2.2–2.3（pp. 6–8） | `Objective.lean`、`Unconditional.lean` |
+| **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 2–4）与 Table 1（p. 5）、Sec. 2.2–2.3（pp. 6–8） | `Objective.lean`、`Unconditional.lean` |
 | **精读四类 1-RDM 精确定义与主定理** | Sec. 2（pp. 4–8，Defs. 2.1, 2.2, 2.4，Rem. 2.3，Thms. 2.5–2.8） | `SchurPSDDuality.lean`、`TraceClass.lean`、`UnconditionalTraceClass.lean` |
 | **理解复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 8–10，Table 2） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
 | **查看二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 10–11） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
