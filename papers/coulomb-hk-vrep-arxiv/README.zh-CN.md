@@ -1,6 +1,6 @@
 # 三维库仑系统的定量 Hohenberg–Kohn 反演：响应本质谱与纯态 $v$-可表示性理论
 
-> 一句话结论：把单体外势到相互作用基态密度的映射提升到保留两个空间导数的 Sobolev 密度空间后，三体库仑系统（及其 Kohn–Sham 正则化）的线性化响应呈现“乘法算子 $2\rho$ 加紧扰动”的结构；据此既可得到带尖锐常数的局部与全空间定量 Hohenberg–Kohn 稳定性，也能在环面与开空间上给出全部 $(N,q,\lambda)$ 情形的纯态/集合 $v$-可表示性分类。
+> 一句话结论：把单体外势到相互作用基态密度的映射提升到保留两个空间导数的 Sobolev 密度空间后，三维库仑系统（及其 Kohn–Sham 正则化）的线性化响应呈现“乘法算子 $2\rho$ 加紧扰动”的结构；据此既可得到带尖锐常数的局部与全空间定量 Hohenberg–Kohn 稳定性，也能在环面与开空间上给出全部 $(N,q,\lambda)$ 情形的纯态/集合 $v$-可表示性分类。
 
 **英文原题：** Quantitative Hohenberg--Kohn inversion for three-dimensional Coulomb systems: an essential-spectrum theory of pure-state $v$-representability
 **论文：** [main.pdf](main.pdf)（55 页）
