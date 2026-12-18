@@ -8,7 +8,7 @@ licenseFiles = ["LICENSE"]
 
 # Research archive: heavy libraries are built per-module on demand, so the bare
 # `lake build` has no default target. Build an explicit module, e.g.
-#   lake build Conjectures.CoupledCluster.Stage10Closure
+#   lake build Conjectures.CoupledCluster.Stage10Closure.WedgeCoordinates
 defaultTargets = []
 
 # Pure Lean package (no local C extensions, native_decide disabled); .olean
@@ -48,32 +48,15 @@ globs = ["GAC.Persistence.+"]
 # Companion paper suites (8 sets); no root .lean file, submodules only.
 [[lean_lib]]
 name = "Papers"
+srcDir = "lean"
 roots = []
 globs = ["Papers.+"]
 
-# Frontier conjecture developments; no root .lean file, submodules only.
-#
-# The globs deliberately enumerate the subtrees that build against this
-# package's namespace, so that `lake build Conjectures` stays green. A handful
-# of directories under Conjectures/ are self-contained development workspaces
-# with their own non-rooted module tops (for example `import Foundation`,
-# `import AllNCubicCore`, `import W4_CoupledCluster`); they are compiled
-# separately with a raw `lean` + LEAN_PATH harness, not through this lakefile,
-# and are excluded from these globs:
-#
-#   Conjectures/RefinedBMV/lean*              (lean, lean_alln*, lean_phase5_*)
-#   Conjectures/RefinedBMV/Phase7D3M5AllN     (bare module tops; mutually exclusive LEAN_PATH; run `python3 -B verify.py ../../../.lake/packages`)
-#   Conjectures/RefinedBMV/phase4a_design
-#   Conjectures/RefinedBMV/phase5_design
-#   Conjectures/CoupledCluster/stage10_design (lean_skeletons)
-#   Conjectures/PerdewSunFx/SchurPSD          (PerdewSunSchurPSD, PerdewSunSchurPSD6)
-#   Conjectures/PerdewSunFx/Stage7BridgeRepair (standalone Stage 7 analytic bridge repair against SchurPSD/lean)
-#   Conjectures/PerdewSunFx/Stage7CClosure    (standalone Stage 7C pure-Lean closure workspace; run `python3 -B verify.py ../../../.lake/packages`)
-#
-# See "Repository layout and build scope" in README.md for the exact directory
-# and command of each standalone workspace.
+# Standalone modules use isolated LEAN_PATHs under workspaces/ (registry/workspaces.json).
+# CoupledCluster stages 1–9 use evidence/CoupledCluster/scripts/verify_all.sh.
 [[lean_lib]]
 name = "Conjectures"
+srcDir = "lean"
 roots = []
 globs = [
   'Conjectures.BeIonization.+',
@@ -109,5 +92,6 @@ globs = [
 # Classic hard-theorem comparator challenges; no root .lean file, submodules only.
 [[lean_lib]]
 name = "ComparatorChallenges"
+srcDir = "lean"
 roots = []
 globs = ["ComparatorChallenges.+"]
