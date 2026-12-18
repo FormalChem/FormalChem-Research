@@ -26,7 +26,7 @@ $$
 | 最优间距与密度 | $a^{*}=(Z_{A_2}(12)/Z_{A_2}(6))^{1/6}=0.990193636287355\ldots$；$\rho^{*}=1.1776848995095848\ldots$ |
 | 一维伴随定理 | $e_{\mathrm{tri}}^{(1)}=-\zeta(6)^2/\zeta(12)=-715/691=-1.0347322720694645441\ldots$ |
 | 周期全局唯一性 | 任意周期构型若每粒子能量为 $e_{\mathrm{tri}}$，必为 $a^{*}A_2$ 的欧氏等距像 |
-| 有限 $N$ 结晶 | 离壳有序对数 $O_{R_0,\delta}(N\eta_N)=o(N)$；$1-o(1)$ 粒子的局部邻域严格双射到旋转三角晶格 |
+| 有限 $N$ 结晶 | 离壳有序对数 $\#\mathcal B(X_N;R_0,\delta)=O_{R_0,\delta}(N\eta_N)=o(N)$；$1-o(1)$ 粒子的局部邻域严格双射到旋转三角晶格 |
 | Lean 4 验证规模 | $33$ 个生产模块，$26\,728$ 行，$1\,488$ 个公开定理，$224$ 个公开数据定义，$10/10$ 精确签名检查 |
 | 三维诊断 | $e_{\mathrm{HCP}}=-8.61107118$，$e_{\mathrm{FCC}}=-8.61020023$；有限基 `float64` 线性规划停在 $-9.13157219$，尚差 $0.52050$ |
 
@@ -41,7 +41,7 @@ $$
 $$
 它们表明下界不是逼近出来的数值，而是由显式函数恒等式精确锁定的。
 
-## 3. 证明的灵魂
+## 3. 证明架构
 
 ### 3.1 Laplace 分裂与变号权重
 
@@ -52,11 +52,11 @@ $\Pi(s)=\prod_{a\in I}(2\sin\tfrac{\pi}{36}(s-a))^2$ 上，其中 $I$ 是 $q(m,n
 
 ### 3.2 魔术函数、对偶壳层与零间隙
 
-插值节点取**全部模 $36$ 容许壳层**，而非只取平衡晶格实际占据的壳层；在每个壳层做二阶 Hermite 匹配。于是原空间松弛函数与原空间对偶松弛的差在壳层处有二重零点，符号由屏障 $\Pi$ 与显式曲率包络决定。未知系数分成 $20$ 个有限节点自由度与 $\ell^1(\mathcal T;\mathbb R^2)$ 尾部自由度，耦合系统用 Schur–Neumann 压缩求解，压缩因子小于 $1.4\times10^{-6}$，有限数据全部是精确有理数。随后用一维 $L^1$ Poisson 求和与平衡恒等式证明 $\widehat f_{\mathrm{LJ}}(0)=0$ 与 $-\tfrac12 f_{\mathrm{LJ}}(0)=e_{\mathrm{tri}}$，Bochner 恒等式立刻给出普适下界 $E_{\mathrm{LJ}}(X)/N\ge e_{\mathrm{tri}}$。这里 $f_{\mathrm{LJ}}$ 就是二维版本的显式“魔术函数”，它对偶轮廓的壳层间距 $k_1=1/(b a^{*})=1.1661$ 比原晶格第一壳层 $a^{*}=0.9902$ 更远——对偶构型的这种“稀释”正是构造要克服的定量障碍。
+插值节点取**全部模 $36$ 容许壳层**，而非只取平衡晶格实际占据的壳层；在每个壳层做二阶 Hermite 匹配。于是原空间松弛 $V_{\mathrm{short}}-F_1$ 与对偶空间松弛 $W_{\mathrm{short}}+F_2$ 各自在容许壳层处有二重零点，符号由屏障 $\Pi$ 与显式曲率包络决定。未知系数分成 $20$ 个有限节点自由度与 $\ell^1(\mathcal T;\mathbb R^2)$ 尾部自由度，耦合系统用 Schur–Neumann 压缩求解，压缩因子小于 $1.4\times10^{-6}$，有限数据全部是精确有理数。随后用一维 $L^1$ Poisson 求和与平衡恒等式证明 $\widehat f_{\mathrm{LJ}}(0)=0$ 与 $-\tfrac12 f_{\mathrm{LJ}}(0)=e_{\mathrm{tri}}$，Bochner 恒等式立刻给出普适下界 $E_{\mathrm{LJ}}(X)/N\ge e_{\mathrm{tri}}$。这里 $f_{\mathrm{LJ}}$ 就是二维版本的显式“魔术函数”，它对偶轮廓的壳层间距 $k_1=1/(b a^{*})=1.1661$ 比原晶格第一壳层 $a^{*}=0.9902$ 更远——对偶构型的这种“稀释”正是构造要克服的定量障碍。
 
 ### 3.3 从严格离壳余量到周期唯一性与有限 $N$ 结晶
 
-证书的原空间松弛在原晶格壳层外严格为正。周期情形下，对任意周期构型取任意基底的有限盒子并让盒子增大，任意非零差向量在盒内出现次数线性增长；若该差向量落在非容许壳层上，每个粒子都会有正的 O(1) 余量，与能量趋于 $e_{\mathrm{tri}}$ 矛盾。因此所有差向量都落在模 $36$ 容许壳层上。再结合局部能量引理（一个点若至多有三个最近邻则能量严格高于 $e_{\mathrm{tri}}$）、四点引理（四个单位邻点必产生单位等边三角形）、等边刚性引理与真子集严格性，便得到周期唯一性：周期最优构型必为 $a^{*}A_2$ 的欧氏等像。
+证书的原空间松弛在原晶格壳层外严格为正。周期情形下，对任意周期构型取任意基底的有限盒子并让盒子增大，任意非零差向量在盒内出现次数线性增长；若该差向量落在非容许壳层上，每个粒子都会有正的 $O(1)$ 余量，与能量趋于 $e_{\mathrm{tri}}$ 矛盾。因此所有差向量都落在模 $36$ 容许壳层上。再结合局部能量引理（一个点若至多有三个最近邻则能量严格高于 $e_{\mathrm{tri}}$）、四点引理（四个单位邻点必产生单位等边三角形）、等边刚性引理与真子集严格性，便得到周期唯一性：周期最优构型必为 $a^{*}A_2$ 的欧氏等距像。
 
 有限 $N$ 情形下，严格离壳余量在紧集上给出一致正下界，从而离壳有序对数目满足 $\#\mathcal B(X_N;R_0,\delta)=O_{R_0,\delta}(N\eta_N)=o(N)$。再用两阶段几何清洗、$\delta$ 无关的圆盘堆积、局部二分（无三角形则付 $O(1)$ 能量惩罚；有三角形则紧性“吸附”到三角晶格，缺一个格点则付正的空位罚），最后用固定事件的 Markov 分割证明 $1-o(1)$ 的粒子局部严格双射到旋转三角晶格，并得到经验 Palm 泛函的弱收敛。需要注意，各粒子允许有各自的方向 $Q_i$，因此该结论允许宏观多晶粒与 $o(N)$ 缺陷，并不声称单个有限 $N$ 基态是全局无缺陷单晶。
 
@@ -73,25 +73,25 @@ flowchart TD
     F --> J["离壳有序对计数 + 几何清洗 → 局部与 Palm 结晶"]
 ```
 
-## 3.4 为什么这套证书能够“零间隙”
+### 3.4 为什么这套证书能够“零间隙”
 
 许多数值方法只能把下界做到离真值差一个正数间隙；一旦存在间隙，热力学极限究竟是否等于三角晶格能量就仍未确定。本文的关键在于把“接近”变成恒等式：一方面，有限块系数由精确有理数给定，尾部由压缩映射唯一确定；另一方面，原空间与对偶空间的符号由有限个一维区间证书和两个因子化正弦屏障共同覆盖，覆盖区间为 $(0,0.04]$、$14$ 个半胞 $[0.04,14.5]$ 以及无界尾部 $[14.5,23)$、$[23,\infty)$。最紧的安全因子是 $1.5927$（在 $[14.5,23)$ 上），最小半胞安全因子是 $1.658$（在 $[3.5,4]$ 上），原点斜率的核内下界为 $44$，均留有余量。于是最终得到的是严格离壳正性与精确等式，而不是依赖网格采样的数值逼近；这也解释了为什么二维结果能完全在 Lean 4 内核中检查，而不把浮点或外部数值程序放入可信计算基。
 
 ## 4. Lean 4 形式化与信任边界
 
-全部主定理（Thm 1.2–1.8 与 1.11，以及一维 Thm 1.10 对应的 `LJ1DExactZeroGap`）都在纯粹 Lean 4.36.0 内核中验证，入口模块包括 `FinalUnconditionalTheorem.lean`、`FinalStage4CrystallizationTheorem.lean` 与 `LJ1DExactZeroGap.lean`。关键声明包括 `lj2d_unconditional_exact_crystallization`、`lj2d_unconditional_periodic_global_uniqueness`、`lj2d_unconditional_strict_certificate`、`lj2d_unconditional_pair_excess_concentration`、`lj2d_unconditional_local_crystallization_nonshell`、`lj2d_unconditional_local_crystallization_collar`、`lj2d_unconditional_palm_o2_invariant` 与 `lj2d_unconditional_palm_so2_averaged`。形式化包括 $160$ 位整数二进制区间引擎、Ewald 分裂、$21$ 维加 $\ell^1$ 尾部压缩、$L^1$ Poisson 求和、核内盒证书和因子化正弦屏障。全部 $1\,488$ 个公开定理只依赖 `propext`、`Classical.choice`、`Quot.sound` 三个标准公理；可信计算基中没有 Python 脚本、浮点例程或外部数值神谕。两个独立的 Python 区间验证器（$55$ 位 / $186$ 比特与 $200$ 比特整数二进制）严格位于可信计算基之外，只作为交叉检查。
+全部主要二维定理（Thm 1.2–1.6、Thm 1.8，以及一维 Thm 1.10 对应的 `LJ1DExactZeroGap`）都在纯粹 Lean 4.36.0 内核中验证（注：Thm 1.11 仅在 $m=6$ 时归结为 Thm 1.2，其 $m\in\{4,5,7,8,10\}$ 部分为未形式化的有限块数值观测），入口模块包括 `FinalUnconditionalTheorem.lean`、`FinalStage4CrystallizationTheorem.lean` 与 `LJ1DExactZeroGap.lean`。关键声明包括 `lj2d_unconditional_exact_crystallization`、`lj2d_unconditional_periodic_global_uniqueness`、`lj2d_unconditional_strict_certificate`、`lj2d_unconditional_pair_excess_concentration`、`lj2d_unconditional_local_crystallization_nonshell`、`lj2d_unconditional_local_crystallization_collar`、`lj2d_unconditional_palm_o2_invariant` 与 `lj2d_unconditional_palm_so2_averaged`。形式化包括 $160$ 位整数二进制区间引擎、Ewald 分裂、$21$ 维加 $\ell^1$ 尾部压缩、$L^1$ Poisson 求和、核内盒证书和因子化正弦屏障。全部 $1\,488$ 个公开定理只依赖 `propext`、`Classical.choice`、`Quot.sound` 三个标准公理；可信计算基中没有 Python 脚本、浮点例程或外部数值神谕。两个独立的 Python 区间验证器（$55$ 位 / $186$ 比特与 $200$ 比特整数二进制）严格位于可信计算基之外，只作为交叉检查。
 
 边界同样明确：三维情形不在本文定理范围内，只是 `float64` 有限基诊断；$(2m,m)$ 族中只有 $m=6$ 有完整无穷尾证明，$m\in\{4,5,7,8,10\}$ 仅是 $40$ 位有效数字的有限块观测，不声称下界；早期 $47$ 项 Laguerre–Gaussian 基准只作数值参考；有限 $N$ 结论允许多晶粒与 $o(N)$ 缺陷，不声称全局单晶刚性，也不处理正温度相变。
 
 ## 5. 意义与开放问题
 
-这篇论文把二维未截断 Lennard–Jones 问题的自由密度体能量、周期唯一性与有限 $N$ 统计结晶统一到一个完全形式化的证明体系中，并把“数值上很接近”提升为“内核中精确为零间隙”。主要开放问题包括：三维 $(12,6)$ 势的基态是否为六角密堆积（有限基两对 Fourier 规划仍留下 $0.52050$ 的间隙）；有限 $N$ 精确基态是否具有全局单晶刚性与尖锐 $O(\sqrt N)$ Wulff 表面能渐近；正温度相图与非周期零余量平稳点过程；以及一般 $(p,q)$ 指数对与压缩固定密度最优性。
+这篇论文把二维未截断 Lennard–Jones 问题的自由密度体能量、周期唯一性与有限 $N$ 统计结晶统一到一个完全形式化的证明体系中，并把“数值上很接近”提升为“内核中精确为零间隙”。主要开放问题包括：三维 $(12,6)$ 势的基态是否为六角密堆积（有限基两点 Fourier 规划仍留下 $0.52050$ 的间隙）；有限 $N$ 精确基态是否具有全局单晶刚性与尖锐 $O(\sqrt N)$ Wulff 表面能渐近；正温度相图与非周期零余量平稳点过程；以及一般 $(p,q)$ 指数对与压缩固定密度最优性。
 
 ## 6. 快速导读路线
 
 - **§1 Introduction**：问题定义、主定理（Thm 1.2–1.8、1.10、1.11）、与 Colbrook 及既有工作的关系。
 - **§2 Two mechanisms that fail**：局部 Delaunay 方法的平坦三角形反例、三维诊断、直接高斯叠加失败。
-- **§3 The Laplace-split modulo-36 atomic certificate**：§3.1 Laplace 分解；§3.2 对偶轮廓与插值；§3.3 有限原子系统；§3.4 压缩；§3.5 原子证书 Theorem 3.7；§3.6 符号认证（$0<\infty$）；§3.7 零间隙与普适下界证明。
+- **§3 The Laplace-split modulo-36 atomic certificate**：§3.1 归一化、Laplace 分裂与对偶轮廓；§3.2 插值问题；§3.3 有限原子系统及其解；§3.4 压缩与原子证书（含 Theorem 3.7）；§3.5 $(0,\infty)$ 上的符号认证；§3.6 精确零间隙与普适下界证明。
 - **§4 Unconditional strict periodic uniqueness and finite-cluster attainment**：周期零余量、局部能量、刚性、严格性、有限簇可达性、能量景观表。
 - **§5 Finite-$N$ statistical, local configuration, and empirical Palm crystallization**：离壳底、几何清洗、Case A/B 二分、Markov 分割与 Palm 收敛。
 - **§6 Exact closed-form crystallization in one dimension and the $(2m,m)$ family**：一维精确零间隙定理与 $(2m,m)$ 族观测。

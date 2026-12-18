@@ -55,10 +55,7 @@
 \newcommand{\Zsix}{Z_{\Tri}(6)}
 \newcommand{\Dd}{\,\mathrm{d}}
 \newcommand{\eps}{\varepsilon}
-\makeatletter
-\DeclareRobustCommand{\leanm}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}\@leanm#1\@nil\endgroup}}
-\def\@leanm#1{\ifx#1\@nil\else#1\allowbreak\expandafter\@leanm\fi}
-\makeatother
+\DeclareRobustCommand{\leanm}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
 
 \title{\bfseries Exact Zero-Gap Crystallization for the Two-Dimensional\\[2pt]
 Untruncated Lennard--Jones $(12,6)$ Potential\\[2pt]
@@ -422,7 +419,7 @@ so $\LongV'(s)=O(s^{-4})=O(|u|^{-8})$. The split thus separates the algebraic ta
 This is \eqref{eq:laplace-s} split at $\alpha=1$; absolute convergence follows from the Gaussian factor and $\tilde w(\alpha)=O(\alpha^{5})$ ($\alpha\to\infty$), $O(\alpha^{2})$ ($\alpha\to0$). Integration by parts gives $\int_1^\infty t^m e^{-xt}\Dd t=e^{-x}x^{-1}(1+O(x^{-1}))$, yielding \eqref{eq:short-decay}; the endpoint expansion at $t=1$ gives \eqref{eq:long-decay}.
 
 \begin{proposition}[Profile transform]\label{prop:profile}
-Let $w:(0,\infty)\to\mathbb{C}$ be measurable with $\int_{0}^{\infty}|w(\alpha)|\bigl(1+\alpha^{-1}\bigr)\Dd\alpha<\infty$, and set $\widehat F(\xi)=\int_0^\infty w(\alpha)e^{-\pi\alpha|\xi|^2}\Dd\alpha$ (the Fourier transform of $F(x)=w(|x|^2)$ in radial form). Then $F\in L^{1}(\R^{2})$ is radial and, with $\widehat F(\xi)=\widehat F(|\xi|)$,
+Let $w:(0,\infty)\to\mathbb{C}$ be measurable with $\int_{0}^{\infty}|w(\alpha)|\bigl(1+\alpha^{-1}\bigr)\Dd\alpha<\infty$, and set $F(x)=\int_{0}^{\infty}w(\alpha)e^{-\pi\alpha|x|^{2}}\Dd\alpha$. Then $F\in L^{1}(\R^{2})$, its Fourier transform is radial, and with $\widehat F(\xi)=\widehat F(|\xi|)$,
 \begin{equation}\label{eq:profile-ft}
 \widehat F(|\xi|)=\int_{0}^{\infty}\frac{w(1/\beta)}{\beta}\,e^{-\pi\beta|\xi|^{2}}\Dd\beta .
 \end{equation}
@@ -673,7 +670,7 @@ There exist real-analytic functions $F_1,F_2:(0,\infty)\to\R$, extending continu
 \end{enumerate}
 \end{theorem}
 
-Properties \textup{(C1)}--\textup{(C6)} are proved in the pure Lean~4.36.0 kernel (culminating in \leanm{lj2d\_unconditional\_strict\_certificate} in \leanm{FinalUnconditionalTheorem.lean}) via \leanm{LJMod36Operators}, \leanm{LJOperatorNumericCert}, \leanm{LJEwaldConstants}, \leanm{LJBoxCerts.Shard0}--\leanm{Shard6}, and \leanm{LJSineBarrier}; two independent external verifiers confirm every constant, norm, margin, and tail ratio.
+Properties \textup{(C1)}--\textup{(C6)} are proved in the pure Lean~4.36.0 kernel (culminating in \leanm{lj2d\_unconditional\_strict\_certificate} in \leanm{Final\allowbreak Unconditional\allowbreak Theorem.lean}) via \leanm{LJMod36\allowbreak Operators}, \leanm{LJOperator\allowbreak NumericCert}, \leanm{LJEwald\allowbreak Constants}, \leanm{LJBoxCerts.\allowbreak Shard0}--\leanm{Shard6}, and \leanm{LJSine\allowbreak Barrier}; two independent external verifiers confirm every constant, norm, margin, and tail ratio.
 
 \subsection{Sign certification over \texorpdfstring{$(0,\infty)$}{(0,inf)}}\label{sec:sign}
 
@@ -1001,7 +998,7 @@ An independent $47$-term Laguerre--Gaussian benchmark, checked in \texttt{np.flo
 -\tfrac12 f_{40}(0)=-3.3821244802,\qquad
 \etri-\bigl(-\tfrac12f_{40}(0)\bigr)=+1.002\times10^{-6},
 \end{equation}
-with gaps $2.42\times10^{-5}$, $3.53\times10^{-6}$, $1.00\times10^{-6}$ for $24$, $32$, $40$ modes. In Lean, \leanm{LJ2DExplicitCertSoundness} formalises a rationalised \leanm{f40Rat} enforcing the exact order-six tail identity over $\mathbb{Q}$, proving $f_{40}\le\VLj$ on $0<r\le1/20$ and $r\ge1000$ and $\widehat{f_{40}}(k)\ge0$ for $k\ge1000$; the rest are hypotheses of \leanm{lj2d\_explicit\_f40\_global\_lower\_bound} (\leanm{hinv}, \leanm{hrMid}, \leanm{hkMid}). Sampling stops at $r=300$, $k=25$; the benchmark plays no role in the modulo-36 proof.
+with gaps $2.42\times10^{-5}$, $3.53\times10^{-6}$, $1.00\times10^{-6}$ for $24$, $32$, $40$ modes. In Lean, \leanm{LJ2D\allowbreak ExplicitCert\allowbreak Soundness} formalises a rationalised \leanm{f40Rat} enforcing the exact order-six tail identity over $\mathbb{Q}$, proving $f_{40}\le\VLj$ on $0<r\le1/20$ and $r\ge1000$ and $\widehat{f_{40}}(k)\ge0$ for $k\ge1000$; the rest are hypotheses of \leanm{lj2d\_explicit\_f40\_global\_lower\_bound} (\leanm{hinv}, \leanm{hrMid}, \leanm{hkMid}). Sampling stops at $r=300$, $k=25$; the benchmark plays no role in the modulo-36 proof.
 
 \begin{figure}[t]
 \centering
@@ -1011,7 +1008,7 @@ with gaps $2.42\times10^{-5}$, $3.53\times10^{-6}$, $1.00\times10^{-6}$ for $24$
 
 The penalty $0.37$ of the best five-coordinated competitor far exceeds the $1.6$ to $10^{-6}$ certification margins, but a coarser argument does not suffice: the difficulty is obtaining \emph{equality} in the free-density bound, since any positive gap leaves the exact thermodynamic limit undetermined.
 
-\section{Finite-\texorpdfstring{$N$}{N} statistical, local configuration,\\ and empirical Palm crystallization}\label{sec:finite-cryst}
+\section{Finite-\texorpdfstring{$N$}{N} statistical, local configuration,\texorpdfstring{\\ }{ }and empirical Palm crystallization}\label{sec:finite-cryst}
 
 Steps mirror \leanm{LJStage4Defs}, \leanm{LJFiniteExcessAndPacking}, \leanm{LJLocalRigidityAndVacancy}, \leanm{LJEmpiricalPalmConvergence}, and \leanm{FinalStage4CrystallizationTheorem}.
 
@@ -1301,15 +1298,15 @@ For $m=6$ the table is backed by Section~\ref{sec:sign} and Theorem~\ref{thm:mai
 
 \section{Pure-kernel formal verification in Lean~4 and independent cross-checks}\label{sec:formal}
 
-\subsection{Pure-kernel Lean~4.36.0 architecture ($33$ modules, zero external TCB)}
+\subsection{Pure-kernel Lean~4.36.0 architecture (\texorpdfstring{$33$}{33} modules, zero external TCB)}
 
 The proof of Theorems~\ref{thm:main-lb}--\ref{thm:main-palm} and Theorem~\ref{thm:main-1d} is verified inside the pure Lean~4.36.0 kernel on top of Mathlib across $33$ modules totalling $26\,728$ lines, $1\,488$ non-internal public theorems, and $224$ public data definitions (Table~\ref{tab:lean}), compiled under strict checking with zero \leanm{ofReduceBool}, \leanm{implemented\_by}, \leanm{extern}, \leanm{unsafe}, or \leanm{opaque}, and zero benchmark imports. A mechanical transitive axiom audit confirms all $1\,488$ theorems depend only on \leanm{propext}, \leanm{Classical.choice}, and \leanm{Quot.sound}, with \texttt{dep\_skews = 0}, $10/10$ exact signature checks passing, and zero external numerical oracles in the trusted computing base.
 
 \begin{table}[t]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedleft\arraybackslash}p{0.05\textwidth}>{\raggedleft\arraybackslash}p{0.06\textwidth}>{\raggedleft\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.425\textwidth}@{}}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedleft\arraybackslash}p{0.045\textwidth}>{\raggedleft\arraybackslash}p{0.06\textwidth}>{\raggedleft\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.485\textwidth}@{}}
 \toprule
 Subsystem & Mod. & Thms & Lines & Modules \& declarations \\
 \midrule
@@ -1363,7 +1360,7 @@ result & pass & pass \\
 
 We state the trusted computing base and claim boundary:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em,itemsep=1pt,topsep=2pt]
-\item \emph{Trusted computing base of all main theorems (Theorems~\ref{thm:main-lb}--\ref{thm:main-palm} and Theorem~\ref{thm:main-1d})}: solely the Lean~4.36.0 type-checking kernel, the axioms $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$, and inspection that the definitions in \leanm{FinalUnconditionalTheorem.lean}, \leanm{FinalStage4CrystallizationTheorem.lean}, and \leanm{LJ1DExactZeroGap.lean} ($\VLj$, $E_{\Lj}$, $\Tri$, $\Zsix$, $\Ztwelve$, periodic configurations, off-shell pairs, local bijections, and empirical Palm functionals) faithfully encode the statements in Section~\ref{sec:intro}. Zero Python scripts, floating-point routines, external numerical oracles, or paper-only analytic bridges remain in the trusted computing base.
+\item \emph{Trusted computing base of all main theorems (Theorems~\ref{thm:main-lb}--\ref{thm:main-palm} and Theorem~\ref{thm:main-1d})}: solely the Lean~4.36.0 type-checking kernel, the axioms $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$, and inspection that the definitions in \leanm{Final\allowbreak Unconditional\allowbreak Theorem.lean}, \leanm{FinalStage4\allowbreak Crystallization\allowbreak Theorem.lean}, and \leanm{LJ1D\allowbreak ExactZeroGap.lean} ($\VLj$, $E_{\Lj}$, $\Tri$, $\Zsix$, $\Ztwelve$, periodic configurations, off-shell pairs, local bijections, and empirical Palm functionals) faithfully encode the statements in Section~\ref{sec:intro}. Zero Python scripts, floating-point routines, external numerical oracles, or paper-only analytic bridges remain in the trusted computing base.
 \item \emph{Items outside the theorem scope (diagnostics and observations)}: the finite-block $40$-digit scan for $m\in\{4,5,7,8,10\}$ in Table~\ref{tab:family} (Remark~\ref{rem:family-status}), the double-precision Delaunay search in Table~\ref{tab:delaunay}, the relaxed defect energies in Table~\ref{tab:competitors}, the finite-basis $f_{40}$ benchmark \eqref{eq:f40}, and the three-dimensional \texttt{float64} linear-program diagnostic \eqref{eq:3d} are numerical observations and diagnostics; none enters any proof of Theorems~\ref{thm:main-lb}--\ref{thm:main-palm} or Theorem~\ref{thm:main-1d}.
 \item \emph{Finite-$N$ geometric scope}: as in Remark~\ref{rem:polycrystal-scope}, Theorems~\ref{thm:main-local}--\ref{thm:main-palm} prove bulk local crystallization for a $1-o(1)$ fraction and empirical Palm convergence along arbitrary asymptotically optimal sequences; they permit macroscopic polycrystalline grains and $o(N)$ boundary/grain-boundary defects, and make no claim of global defect-free monocrystalline rigidity for individual finite-$N$ ground states.
 \end{enumerate}
@@ -1427,7 +1424,7 @@ for $s\in[u,v]\setminus\{m\}$, extending continuously to $s=m$ with anchor contr
 \end{lemma}
 
 \begin{proof}
-Factor $g_m$ as in \eqref{eq:anchor-factor}. The anchor factor extends to an even positive smooth function with value $1$ at $s=m$, so $g_m$ extends with $g_m(m)=Q_m>0$. Each factor $(2\sin\kappa(s-a))^{2}$ ($a\ne m$) contributes $-2\kappa^{2}\csc^{2}\kappa(s-a)<0$ to $(\log g_m)''$; the anchor contributes the first term of \eqref{eq:quotient-second}, which is $\le0$ because $|\sin w|\le|w|$ gives $\csc^{2}w\ge w^{-2}$ at $w=\kappa(s-m)$ (limit $-\tfrac23$ at $w=0$). Hence $(\log g_m)''\le0$.
+Factor $g_m$ as in \eqref{eq:anchor-factor}. The anchor factor extends to an even positive smooth function with value $4\kappa^{2}$ at $s=m$, so $g_m$ extends with $g_m(m)=Q_m>0$. Each factor $(2\sin\kappa(s-a))^{2}$ ($a\ne m$) contributes $-2\kappa^{2}\csc^{2}\kappa(s-a)<0$ to $(\log g_m)''$; the anchor contributes the first term of \eqref{eq:quotient-second}, which is $\le0$ because $|\sin w|\le|w|$ gives $\csc^{2}w\ge w^{-2}$ at $w=\kappa(s-m)$ (limit $-\tfrac23$ at $w=0$). Hence $(\log g_m)''\le0$.
 \end{proof}
 
 Lemma~\ref{lem:sine-logconcave-quotient} gives the sharpest endpoint bounds for $\Pi(s)/(s-m)^{2}$.
@@ -1440,7 +1437,7 @@ Let $0<\delta\le1$ and $J=\widetilde J+\Delta J$ on $[0,\delta]$, with $\Delta J
 The mean value theorem on $\Delta J'$ between $t$ and $1$ gives $\Delta J'(t)=-\int_t^1\Delta J''(u)\Dd u\ge-2M_0(1-t)$, so $J'(t)=\widetilde J'(t)+\Delta J'(t)\ge c_0-2M_0(1-t)\ge c_0-2M_0\ge0$ since $\delta\le1$. Thus $J$ is nondecreasing on $[0,\delta]$ with $J(0)=0$, giving $J\ge0$; if $c_0>2M_0$ then $J'(t)\ge c_0-2M_0>0$, so $J(t)>0$ for $t\in(0,\delta]$.
 \end{proof}
 
-Inside the kernel, \leanm{LJBoxCerts.Shard0} certifies $\widetilde J_H'(s)\ge44$ on $(0,1/25)$, and \leanm{LJPeriodicUniquenessBridge.\allowbreak origin\_slope\_transfer\_nonneg\_right} applies the mean value theorem with $c_0=44\ge2M_0$ to conclude $J_H\ge0$ on $[0,1/25]$ (safety factor $44/0.28331\approx155.3$ against the external $M_0\le0.14166$, $2M_0\le0.28331$). Outside the trusted computing base, the $55$-digit cross-checker reports $\widetilde J_H'(s)\ge44.736$ (exact slope $>44.45$, safety factor $157.9$) and $J_R\ge2.7\times10^{8}$, whereas \leanm{Shard0} certifies $\widetilde J_R(s)>\mathrm{tail\_curv\_err}(0)$ on $(0,1/25]$.
+Inside the kernel, \leanm{LJBoxCerts.\allowbreak Shard0} certifies $\widetilde J_H'(s)\ge44$ on $(0,1/25)$, and \leanm{LJPeriodic\allowbreak Uniqueness\allowbreak Bridge.\allowbreak origin\_slope\_transfer\_nonneg\_right} applies the mean value theorem with $c_0=44\ge2M_0$ to conclude $J_H\ge0$ on $[0,1/25]$ (safety factor $44/0.28331\approx155.3$ against the external $M_0\le0.14166$, $2M_0\le0.28331$). Outside the trusted computing base, the $55$-digit cross-checker reports $\widetilde J_H'(s)\ge44.736$ (exact slope $>44.45$, safety factor $157.9$) and $J_R\ge2.7\times10^{8}$, whereas \leanm{Shard0} certifies $\widetilde J_R(s)>\mathrm{tail\_curv\_err}(0)$ on $(0,1/25]$.
 
 \begin{lemma}[Union bound for the sign certification]\label{lem:cover}
 Suppose \textup{(C1)}--\textup{(C3)} hold, and that (a) on $(0,\delta]$ ($\delta=1/25$), Lemma~\ref{lem:origin} holds with $J_H(0)=0$ and $c_0>2M_0$, while $\widetilde J_R>M_0$ with $\Delta J_R(1)=\Delta J_R'(1)=0$, $|\Delta J_R''|\le2M_0$ on $[0,1]$; (b) on $[0.04,0.5]$, $\widetilde J_H(s)>M_0s(2-s)+10^{-18}$ with $|\Delta J_H(0)|\le10^{-18}$, $\Delta J_H'(1)=0$, $|\Delta J_H''|\le2M_0$ on $[0,1]$; (c) on every remaining half-cell of $[0.04,14.5]$, Lemma~\ref{lem:transfer} holds with strict margin $c>M$ ($c/M\ge1.658$); (d) on $[14.5,23)$ and $[23,\infty)$, \eqref{eq:tails} holds with $C_{\mathrm{abs}}\bar b>K$ (safety factors $\ge1.5927$, $\ge5.739$). Then $J_R\ge0$ on $(0,\infty)$ and $J_H\ge0$ on $[0,\infty)$, strictly positive for $s>0$, $s\notin\mathcal N$.
