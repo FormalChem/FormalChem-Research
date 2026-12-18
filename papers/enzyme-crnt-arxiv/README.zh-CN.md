@@ -109,7 +109,7 @@ flowchart TD
 | 10 分钟把握两项猜想动机、定理陈述与证明总览 | Abstract（p. 1）、§1（pp. 1–3，Theorems 1–2 在 p. 2） | `JoshiNguyenConj91Full.lean`、`VassenaConj31.lean` |
 | 精读 Part I 模型构造、平衡态唯一性与必要性证明 | §2.1–§2.2（pp. 3–4，Remark 3 在 p. 3） | `CycleNetwork.lean`、`CycleConvergence.lean` |
 | 精读 Part I 实 Lyapunov 提升与单鼓包 Baire 逆向流 | §2.3（pp. 4–6，Definition 4 与 Steps 1–2 在 p. 5，Steps 3–4 在 p. 6） | `MatrixLifting.lean`、`LyapunovLifting.lean`、`LyapunovInstability.lean`、`JoshiNguyenConj91.lean` |
-| 精读 Part II 16 维雅可比、双支路稳定与 $v_6$ 同伦约化 | §3.1–§3.3（pp. 6–9，Proposition 5 在 p. 7，Proposition 6 在 p. 8） | `VassenaBoundary15D.lean`、`VassenaGPlus16D.lean`、`VassenaReduction16D.lean` |
+| 精读 Part II 16 维雅可比、双支路稳定与 $v_6$ 同伦约化 | §3.1–§3.3（pp. 6–8，Proposition 5 在 p. 7，Proposition 6 在 p. 8） | `VassenaBoundary15D.lean`、`VassenaGPlus16D.lean`、`VassenaReduction16D.lean` |
 | 精读 Part II 34 面 / 17 射线树与 64 分片纯内核带证书 | §3.4–§3.5（pp. 9–10） | `VassenaFaceCore16D.lean`、`VassenaPolyEngine.lean`、`VassenaRayCerts16D.lean`、`VassenaLeafCerts16D.lean`、`VassenaHalfTree16D.lean`、`VassenaBandFast*`、`VassenaBandShard00..63.lean`、`VassenaBandCert16D.lean` |
 | 核对模块清单、声明索引、公理审计与信任边界 | §4（pp. 10–12，Table 1 在 p. 11，Tables 2–3 在 p. 12） | `scripts/verify_axioms.sh` |
 | 方法学讨论、AI 协助披露、复现命令与参考文献 | §5（p. 11）、AI-assistance statement（pp. 11–12）、Appendix A & References（p. 13） | — |
