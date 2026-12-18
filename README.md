@@ -138,13 +138,58 @@ Minimal-import classical statements an external reader can re-prove without `che
 ## `papers/` — arXiv-ready manuscripts (21)
 
 [`papers/`](papers/) holds a compiled manuscript for each frontier conjecture development above:
-**21 PDFs, 661 pages in total**, each with its LaTeX sources (`main.tex`, bibliography, figure
-sources or plot data) in the same directory. Every package builds on its own with `tectonic` and
-carries no TeX build intermediates. This is the typeset output, not the Lean layer — the
-formalization suites live in `Papers/` and `Conjectures/`.
+**21 PDFs, 437 pages in total**, each paired with its LaTeX sources (`main.tex`, bibliography,
+figure sources or plot data) and a standalone Chinese deep-dive guide (`README.zh-CN.md`) in the
+same directory. Every package builds on its own with `tectonic` and carries no TeX build
+intermediates. This is the typeset output, not the Lean layer — the formalization suites live in
+`Papers/` and `Conjectures/`.
 
-The index, with per-manuscript page counts and the exact scope boundary each paper states for itself,
-is [`papers/README.md`](papers/README.md).
+The 21 manuscripts are organized below into four curated tiers by scientific scope and formalization
+completeness. Full per-manuscript scope boundaries, Lean module links, and rebuild instructions live
+in [`papers/README.md`](papers/README.md).
+
+### Tier 1 — Flagship Breakthroughs (2 manuscripts, 55 pages)
+
+| # | Manuscript | Pages | Scientific highlight |
+|---|---|---:|---|
+| 1 | [Exact Zero-Gap Crystallization for the 2D Untruncated Lennard–Jones (12,6) Potential](papers/lj2d-crystallization-arxiv/main.pdf) · [中文解读](papers/lj2d-crystallization-arxiv/README.zh-CN.md) | 36 | Pure Lean 4.36.0 kernel proof (zero external numerical oracles) of the exact bulk energy (following Colbrook's independent breakthrough), unconditional strict periodic uniqueness at $a^\star A_2$, and finite-$N$ local/statistical/Palm crystallization. |
+| 2 | [Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$, $C/2^{1/3} < 0.867$)](papers/perdew-sun-exact-exchange-arxiv/main.pdf) · [中文解读](papers/perdew-sun-exact-exchange-arxiv/README.zh-CN.md) | 19 | Unconditional 5,237-module Lean 4.36.0 proof of $C < 1.09235112$ and $F_x < 1.17390748$ (closing $99.660\%$ of the gap to $C_1$) for all finite-rank, countable-rank, trace-class, and compact 1-RDMs $0 \le T \le 1$. |
+
+### Tier 2 — Major Resolutions and Foundational Advances (5 manuscripts, 129 pages)
+
+| # | Manuscript | Pages | Scientific highlight |
+|---|---|---:|---|
+| 3 | [Uniform Persistence of Bounded Trajectories in Arbitrary-Dimension Lower-Endotactic Reaction Networks](papers/lower-endotactic-persistence-arxiv/main.pdf) · [中文解读](papers/lower-endotactic-persistence-arxiv/README.zh-CN.md) | 21 | Uniform species persistence bounds in every dimension $d \ge 1$ under an a priori trajectory bound, paired with a seven-reaction finite-time blow-up example showing the bound is necessary. |
+| 4 | [Resolution of Mohar's Median Eigenvalue Conjecture and Quantitative Spectral Gaps](papers/mohar-median-eigenvalues-arxiv/main.pdf) · [中文解读](papers/mohar-median-eigenvalues-arxiv/README.zh-CN.md) | 19 | Proves $|\lambda_h|,|\lambda_\ell| \le \sqrt{d-1}$ for every graph of maximum degree $\le d$ ($d \ge 2$), refutes the average-degree variant, and establishes quantitative spectral gaps ($d=11$ conditional on no projective plane of order 10). |
+| 5 | [Quantitative Hohenberg–Kohn Inversion for 3D Coulomb Systems](papers/coulomb-hk-vrep-arxiv/main.pdf) · [中文解读](papers/coulomb-hk-vrep-arxiv/README.zh-CN.md) | 60 | Essential-spectrum response theory, global ensemble $v$-representability on $\mathbb{T}^3$, and a pure-state diffeomorphism for interacting two-electron singlets (analytic continuum PDE core with staged Lean certificate suite). |
+| 6 | [Machine-Checked Resolutions of Two Open Conjectures in Enzymatic CRNT](papers/enzyme-crnt-arxiv/main.pdf) · [中文解读](papers/enzyme-crnt-arxiv/README.zh-CN.md) | 13 | Complete kernel-checked proofs of Joshi–Nguyen Conjecture 9.1 for arbitrary cycle lengths and Vassena Conjecture 3.1 over the full unconstrained 16-parameter dual futile cycle. |
+| 7 | [Unconditional Refined BMV Lower-Bound Conjecture at $d=3, m=5$ for All $n \ge 1$](papers/refined-bmv-d3-m5-all-n-arxiv/main.pdf) · [中文解读](papers/refined-bmv-d3-m5-all-n-arxiv/README.zh-CN.md) | 16 | Unconditional 5,100-module Lean 4.36.0 proof of the refined BMV lower bound for $d=3, m=5$ across every order $n \ge 1$ and the quintic continuum limit for all $3\times 3$ Hermitian/PSD pairs. |
+
+### Tier 3 — Significant Advances and General Methods (9 manuscripts, 165 pages)
+
+| # | Manuscript | Pages | Scientific highlight |
+|---|---|---:|---|
+| 8 | [The Müller Lower-Bound Conjecture Fails for Physical Spin $q = 2$](papers/muller-q2-atomic-arxiv/main.pdf) · [中文解读](papers/muller-q2-atomic-arxiv/README.zh-CN.md) | 22 | Explicit Neon-like single-nucleus counterexample for all $Z \ge 933\,035\,176\,847$, two-sided continuum disproof of CHF, and sharp exponent $\alpha_c = 1/2$ (analytic continuum operator chain with kernel-checked finite-dimensional layer). |
+| 9 | [Global Optimality and Uniqueness of the 8-Particle 3D Morse Cluster at $\rho = 3$](papers/morse8-global-optimality-arxiv/main.pdf) · [中文解读](papers/morse8-global-optimality-arxiv/README.zh-CN.md) | 25 | Unconditional 9,280-module pure-kernel proof of uniqueness of the $D_{2d}$ snub disphenoid via 56,426 quadratic certificates (full regeneration requires the external `morse3d` archive). |
+| 10 | [Complete Intersection Classification of the CCD Truncated Cluster Variety](papers/coupled-cluster-ccd-classification-arxiv/main.pdf) · [中文解读](papers/coupled-cluster-ccd-classification-arxiv/README.zh-CN.md) | 17 | Exact complete-intersection classification of $Z(d,v)$ for all $4 \le d \le v$, unconditional $Z(4,11)$ with Fulton–Segre delta sum $93\cdot 2^{35}-1$, quartic CCSD bifurcation boundary, and five-electron boundary where $Z(5,11)$ is reducible over characteristic zero and non-equidimensional over $\mathbb{C}$ (dimensions $80,80,79$). |
+| 11 | [Sharp Thresholds and Adjoint Trilinear Duality for Fancher–Horowitz Response Conjectures](papers/fancher-horowitz-tur-arxiv/main.pdf) · [中文解读](papers/fancher-horowitz-tur-arxiv/README.zh-CN.md) | 19 | Proves rate-only conjectures for $N \le 4$ and $K_4$-minor-free graphs, refutes them for $N \ge 5$, and adds fixed-$(W,d)$ structural theorems plus 642/642 kernel-checked per-root SI-1 certificates. |
+| 12 | [Unconditional Asymptotic Neutrality $N_c(Z) \le Z + 160\,Z^{6/7}$](papers/universal-ionization-67-arxiv/main.pdf) · [中文解读](papers/universal-ionization-67-arxiv/README.zh-CN.md) | 14 | Zero-hypothesis Lean 4 proof of $N_c(Z) \le Z + 160\,Z^{6/7}$ for every nuclear charge $Z \ge 1$ under standard axioms only. |
+| 13 | [Tristability and Five Positive Steady States in the Full ERK Phosphorylation Network](papers/catalysis-hopf-erk-arxiv/main.pdf) · [中文解读](papers/catalysis-hopf-erk-arxiv/README.zh-CN.md) | 16 | Refutes Obatake–Shiu–Tang–Torres Conjecture 5.10 with an explicit $(5,3)$ tristable witness and proves exact $(5,3)$ and $k_{\mathrm{on}}=0$ $(3,2)$ maxima. |
+| 14 | [Unbounded Failure of Log-Concavity and Catacondensed Unimodality for Clar Cover Polynomials](papers/zz-unimodality-log-concavity-arxiv/main.pdf) · [中文解读](papers/zz-unimodality-log-concavity-arxiv/README.zh-CN.md) | 15 | Proves unbounded log-concavity failure on a comb family alongside unconditional kernel-verified weak unimodality for every catacondensed benzenoid system (pericondensed systems remain open). |
+| 15 | [Complete Intersection Classification of the CCSD Truncated Cluster Variety](papers/ccsd-complete-intersection-arxiv/main.pdf) · [中文解读](papers/ccsd-complete-intersection-arxiv/README.zh-CN.md) | 18 | Classifies $Z_{\mathrm{CCSD}}(d,v)$ over every algebraically closed field of characteristic zero as a complete intersection exactly for $(3,3),(3,4),(3,5),(4,4)$, with two integral $60\times 60$ five-electron fibre-rank certificates. |
+| 16 | [Strict Global Kinetic–Thermodynamic Limits in Multi-Step Electrocatalysis](papers/electrocatalysis-limits-arxiv/main.pdf) · [中文解读](papers/electrocatalysis-limits-arxiv/README.zh-CN.md) | 19 | Sabatier/scaling ceilings, a unicyclic Tafel-curvature no-go theorem with a kernel-verified parallel two-cycle escape witness at $\eta_0 = \ln 64$, and a 7-step CO₂RR/HER selectivity ceiling (ideal kinetics). |
+
+### Tier 4 — Specialized Results and Rigorous Benchmarks (5 manuscripts, 88 pages)
+
+| # | Manuscript | Pages | Scientific highlight |
+|---|---|---:|---|
+| 17 | [An Improved Rigorous Ionization Bound for Beryllium ($N_c(4) \le 6$)](papers/be-ionization-arxiv/main.pdf) · [中文解读](papers/be-ionization-arxiv/README.zh-CN.md) | 24 | Tightens Lieb's 1984 bound from $8$ to $N_c(4) \le 6$ via an $N$-uniform constant-screen proof with a $+49/200$ Ha margin (Lean theorems verified relative to an analytically proved five-field spectral interface). |
+| 18 | [Exact Global Optimality and Uniqueness of the 8-Particle 3D Lennard–Jones Cluster](papers/lj8-global-optimality-arxiv/main.pdf) · [中文解读](papers/lj8-global-optimality-arxiv/README.zh-CN.md) | 18 | Establishes unique global optimality of the $C_s$ capped pentagonal bipyramid with energy width $9.31\times 10^{-46}$ via Lean abstract implication plus solver-free exact-rational replay. |
+| 19 | [Rigorous Global Optimality of 2D Untruncated Lennard–Jones Clusters ($N = 5, 6, 7$)](papers/lj2d-clusters-and-morse-arxiv/main.pdf) · [中文解读](papers/lj2d-clusters-and-morse-arxiv/README.zh-CN.md) | 12 | Exact global optimality and uniqueness modulo $\mathrm{E}(2)\times S_N$ for planar untruncated $(12,6)$ clusters at $N=5,6,7$ via exact spectral Gram relaxations. |
+| 20 | [Shell-Resolved $O(\sqrt{N})$ Surface-Energy Lower Bounds for 2D Lennard–Jones Lattice Patches](papers/lj2d-surface-energy-arxiv/main.pdf) · [中文解读](papers/lj2d-surface-energy-arxiv/README.zh-CN.md) | 19 | Pure-kernel lower bound $E_{\mathrm{LJ}}(T) - N e_{\mathrm{LJ}} \ge 3.9053398016173\sqrt{N} - 0.52322$ on the fixed triangular lattice $a^\star\mathfrak{T}$ (`"off_lattice": false`; off-lattice rigidity remains open). |
+| 21 | [Machine-Verified Strict Convexity Criterion for the $n$-Component NRTL Gibbs Energy](papers/phase-eq-nrtl-arxiv/main.pdf) · [中文解读](papers/phase-eq-nrtl-arxiv/README.zh-CN.md) | 15 | Explicit closed-form $O(n^2)$ sufficient criterion ruling out phase splits for any $n$, paired with a kernel-checked ternary witness showing non-necessity. |
+
+For complete scope disclosures, exact Lean directory pointers, status labels, and `tectonic` build commands, see [`papers/README.md`](papers/README.md).
 
 ---
 
