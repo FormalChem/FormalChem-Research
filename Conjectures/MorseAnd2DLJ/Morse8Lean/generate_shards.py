@@ -436,6 +436,10 @@ theorem {name}_bound (prior : SevenFloor) (X : Shape) (h : Physical {mask} X) :
 
 
 def projected_source(mask, rows):
+    # Lean's code generator traverses the flattened tree. The 4,851-node
+    # archive for graph 7 exceeds the depth used for the smaller trees.
+    rec_depth = 131072 if len(rows) > 2048 else 16384
+
     def emit(i):
         row = rows[str(i)]
         if row["kind"] == "split":
@@ -454,7 +458,7 @@ def projected_source(mask, rows):
     return f"""import Conjectures.MorseAnd2DLJ.Morse8Lean.StarBox
 import Conjectures.MorseAnd2DLJ.Morse8Lean.ArchiveForce
 namespace Morse8
-set_option maxRecDepth 16384
+set_option maxRecDepth {rec_depth}
 set_option maxHeartbeats 12000000
 {root_support_source(mask, rows["0"]["root_box"])}
 {force_source(mask,rows["0"])}
