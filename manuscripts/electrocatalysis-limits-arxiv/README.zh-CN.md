@@ -4,7 +4,7 @@
 
 - **英文原题**：*Strict Global Kinetic–Thermodynamic Limits in Nonequilibrium Multi-Step Electrocatalysis*（FormalChem Collaboration, Preprint, 19 pp.）
 - **论文正文**：[`main.pdf`](main.pdf)（源码入口 [`main.tex`](main.tex)）
-- **Lean 4 形式化源码**：[`Conjectures/ElectrocatalysisGlobalLimits/`](../../Conjectures/ElectrocatalysisGlobalLimits/)（顶层审计入口 [`Statement.lean`](../../Conjectures/ElectrocatalysisGlobalLimits/Statement.lean)）
+- **Lean 4 形式化源码**：[`lean/Conjectures/ElectrocatalysisGlobalLimits/`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/)（顶层审计入口 [`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean)）
 
 ---
 
@@ -82,7 +82,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-本工作在 **Lean 4.36.0 + Mathlib** 中构建了与论文结构严格一一对应的形式化库，共包含 **51 条顶层定理声明**，由 [`Statement.lean`](../../Conjectures/ElectrocatalysisGlobalLimits/Statement.lean) 统一导出（本归档仓库通过 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 锁定声明摘要；上游开发的公理审计脚本 `scripts/verify_axioms.sh` 未随本归档分发）：
+本工作在 **Lean 4.36.0 + Mathlib** 中构建了与论文结构严格一一对应的形式化库，共包含 **51 条顶层定理声明**，由 [`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean) 统一导出（本归档仓库通过 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 锁定声明摘要；并以 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh) 执行公理审计）：
 
 - **模块分布**：`Core`（5 条）、`CompatOER`（3 条）、`SabatierLSR`（18 条）、`TafelNoGo`（16 条）、`NonlinearCO2RR`（9 条），总计 $5+3+18+16+9=51$ 条。
 - **公理与编译洁净度**：全程开启 `-DwarningAsError=true`，零 `sorry`、零 `admitAx`、零自定义公理，全部声明仅依赖 Lean 标准三条公理（`propext`、`Classical.choice`、`Quot.sound`）。所有定量不等式均在连续实参数空间上全称量化，不含拟合常数，并在需要处将 $n_i\ge 0$、$\alpha_i\in[0,1]$ 等物理前提显式写入定理类型签名（如定理 2A(iii)、3B、3C）。
@@ -106,8 +106,8 @@ flowchart TD
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键图表 / 对应 Lean 模块 |
 |---|---|---|
 | 10 分钟把握物理动机与全局脉络 | 第 1 节（pp. 1–3）、第 7 节（p. 16） | — |
-| 理解通用 $m$ 步指数族与 OER 基准兼容 | 第 2 节（pp. 3–4）：引理 C0、定理 C1–C3 | [`Core.lean`](../../Conjectures/ElectrocatalysisGlobalLimits/Core.lean)、[`CompatOER.lean`](../../Conjectures/ElectrocatalysisGlobalLimits/CompatOER.lean) |
-| 精读 Sabatier 上限、1/670 折损与截断误差 | 第 3 节（pp. 5–8）：定理 1A、1A-het、1B；附录 A（p. 17） | 图 1（p. 8）；[`SabatierLSR.lean`](../../Conjectures/ElectrocatalysisGlobalLimits/SabatierLSR.lean) |
-| 精读 Tafel 负方差禁行定理与并联逃逸 | 第 4 节（pp. 8–11）：定理 2A–2C | 图 2（p. 11）；[`TafelNoGo.lean`](../../Conjectures/ElectrocatalysisGlobalLimits/TafelNoGo.lean) |
-| 精读七步 $\mathrm{CO_2RR}/\mathrm{HER}$ 竞争数与弹性压缩 | 第 5 节（pp. 10–14）：定理 3A–3C | 图 3（p. 14）；[`NonlinearCO2RR.lean`](../../Conjectures/ElectrocatalysisGlobalLimits/NonlinearCO2RR.lean) |
-| 催化剂设计准则、代理模型约束与形式化审计 | 第 6 节（pp. 14–16）、附录 B–C（pp. 17–18） | 表 1（p. 16）、表 2（p. 17）、51 条声明索引（p. 18）；[`Statement.lean`](../../Conjectures/ElectrocatalysisGlobalLimits/Statement.lean) |
+| 理解通用 $m$ 步指数族与 OER 基准兼容 | 第 2 节（pp. 3–4）：引理 C0、定理 C1–C3 | [`Core.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Core.lean)、[`CompatOER.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/CompatOER.lean) |
+| 精读 Sabatier 上限、1/670 折损与截断误差 | 第 3 节（pp. 5–8）：定理 1A、1A-het、1B；附录 A（p. 17） | 图 1（p. 8）；[`SabatierLSR.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/SabatierLSR.lean) |
+| 精读 Tafel 负方差禁行定理与并联逃逸 | 第 4 节（pp. 8–11）：定理 2A–2C | 图 2（p. 11）；[`TafelNoGo.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/TafelNoGo.lean) |
+| 精读七步 $\mathrm{CO_2RR}/\mathrm{HER}$ 竞争数与弹性压缩 | 第 5 节（pp. 10–14）：定理 3A–3C | 图 3（p. 14）；[`NonlinearCO2RR.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/NonlinearCO2RR.lean) |
+| 催化剂设计准则、代理模型约束与形式化审计 | 第 6 节（pp. 14–16）、附录 B–C（pp. 17–18） | 表 1（p. 16）、表 2（p. 17）、51 条声明索引（p. 18）；[`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean) |

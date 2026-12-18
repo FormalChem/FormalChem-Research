@@ -4,8 +4,8 @@
 
 - **英文原题：** *An Improved Rigorous Ionization Bound for Beryllium ($N_c(4)\le 6$) via a Zero-Box Constant-Screen Proof and Machine-Checked Certificates in Lean 4*
 - **论文 PDF：** [main.pdf](./main.pdf)（24 页；源文件 [main.tex](./main.tex)）
-- **Lean 4 形式化目录：** [`Conjectures/BeIonization/`](../../Conjectures/BeIonization/)
-- **证书数据：** [`Conjectures/BeIonization/cert/`](../../Conjectures/BeIonization/cert/)
+- **Lean 4 形式化目录：** [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)
+- **证书数据：** [`evidence/BeIonization/cert/`](../../evidence/BeIonization/cert/)
 
 ## 一、背景：一道悬了四十年的“原子最多能带几个电子”
 
@@ -104,7 +104,7 @@ $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 | `radial_index_mono_ell` | $\operatorname{NegIndex}(q_{\ell,\tau})\le\operatorname{NegIndex}(q_{1,\tau})$，$\ell\ge1$ | 二次型单调性/极小极大，已确立 |
 | `riccati_supersolution` | $\texttt{RiccatiCertValid}\,c\Rightarrow\operatorname{NegIndex}\le\#\text{cuts}$ | Barta–Sturm 上解判据，正文 Lemma 6.1–6.2；参见 Shelley 等附录 D.2，已确立 |
 
-因此准确说法是：**有限维部件（Bernstein 判据、试探能量、11 叶证书、Legendre–Laplace 核、切线估计、常数屏蔽、四份 Riccati 证书及其检验器可靠性）是无条件内核定理；四个主定理是相对于显式五字段谱接口的内核定理；HVZ 定理、多体极小极大原理、无限维上解判据以及 Field 3/Field 5 的解析证明并未在 Lean 中形式化，其中 Field 3 就是正文 Theorem 3.9。** 这一边界在论文第 8 节、第 10 节和 `Conjectures/BeIonization/README.md` 中均有明确定义，不把“相对接口验证”说成“从零假设证明谱理论”。
+因此准确说法是：**有限维部件（Bernstein 判据、试探能量、11 叶证书、Legendre–Laplace 核、切线估计、常数屏蔽、四份 Riccati 证书及其检验器可靠性）是无条件内核定理；四个主定理是相对于显式五字段谱接口的内核定理；HVZ 定理、多体极小极大原理、无限维上解判据以及 Field 3/Field 5 的解析证明并未在 Lean 中形式化，其中 Field 3 就是正文 Theorem 3.9。** 这一边界在论文第 8 节、第 10 节和 `lean/Conjectures/BeIonization/README.md` 中均有明确定义，不把“相对接口验证”说成“从零假设证明谱理论”。
 
 另一个值得强调的验证细节是：Riccati 证书的初始数值来自双精度射击，但最终证书被转换成有限多个精确有理数，所有 Bernstein 系数与尾部 Taylor 系数都在有理/整数算术中判定；浮点轨迹即使有缺陷，也只能产生一个通不过精确检验的证书。因此证明链不依赖浮点近似，也不依赖随机种子。
 
@@ -135,4 +135,4 @@ $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\app
 | 复现命令 | 第 11 节（p.22–23） | 精确有理重放、Lean 数据再生成、公理审计与重新编译 |
 | Bernstein 正性判据 | 附录 A（p.23） | 一维/二维 Bernstein 系数与判据 |
 
-**关键文件：** 论文源文件 [`main.tex`](./main.tex) 与 [`main.pdf`](./main.pdf)；Lean 模块位于 [`Conjectures/BeIonization/`](../../Conjectures/BeIonization/)（`Bernstein.lean`、`NeutralBeTrial.lean`、`HomogeneousBe7.lean`、`RadialRiccati.lean`、`SpectralFramework.lean`、`RiccatiData.lean`、`Main.lean`）；精确证书数据为 [`cert/riccati_certs.json`](../../Conjectures/BeIonization/cert/riccati_certs.json) 与 [`cert/homogeneous_leaves.json`](../../Conjectures/BeIonization/cert/homogeneous_leaves.json)。
+**关键文件：** 论文源文件 [`main.tex`](./main.tex) 与 [`main.pdf`](./main.pdf)；Lean 模块位于 [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)（`Bernstein.lean`、`NeutralBeTrial.lean`、`HomogeneousBe7.lean`、`RadialRiccati.lean`、`SpectralFramework.lean`、`RiccatiData.lean`、`Main.lean`）；精确证书数据为 [`evidence/BeIonization/cert/riccati_certs.json`](../../evidence/BeIonization/cert/riccati_certs.json) 与 [`evidence/BeIonization/cert/homogeneous_leaves.json`](../../evidence/BeIonization/cert/homogeneous_leaves.json)。

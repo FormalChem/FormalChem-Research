@@ -4,7 +4,7 @@
 
 - **英文原题**：*Complete Intersection Classification of the CCSD Truncated Cluster Variety: Kernel-Verified Geometry of the Affine Zero Locus of the Singles-and-Doubles Exponential, and Two Integral Fibre-Matrix Rank Certificates at Five Electrons*（FormalChem Collaboration, Preprint, 18 pp.）
 - **论文正文**：[`main.pdf`](main.pdf)（源码入口 [`main.tex`](main.tex)，参考文献 [`refs.bib`](refs.bib)）
-- **Lean 4 形式化源码**：[`Conjectures/CoupledCluster/Stage11CCSD/`](../../Conjectures/CoupledCluster/Stage11CCSD/)
+- **Lean 4 形式化源码**：[`lean/Conjectures/CoupledCluster/Stage11CCSD/`](../../lean/Conjectures/CoupledCluster/Stage11CCSD/)
 
 ---
 
@@ -105,7 +105,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-形式化位于 `Conjectures/CoupledCluster/Stage11CCSD/`，固定于 `leanprover/lean4:v4.36.0` 与 Mathlib v4.36.0（引用 Lean4、Mathlib2020），共 **42 个模块、5211 行、359 条非私有顶层声明**（另有 41 条私有辅助声明）；第 10 节（表 2）给出模块布局，附录 A 汇总四个正例的认证不变量，附录 B（表 4）给出声明索引。内核验证清单如下：
+形式化位于 `lean/Conjectures/CoupledCluster/Stage11CCSD/`，固定于 `leanprover/lean4:v4.36.0` 与 Mathlib v4.36.0（引用 Lean4、Mathlib2020），共 **42 个模块、5211 行、359 条非私有顶层声明**（另有 41 条私有辅助声明）；第 10 节（表 2）给出模块布局，附录 A 汇总四个正例的认证不变量，附录 B（表 4）给出声明索引。内核验证清单如下：
 
 - **公理审计**：无 `sorry`、无 `admit`、无自定义 `axiom`、无 `native_decide`；全部可判定步骤使用 `decide +kernel`，即由 Lean 内核而非编译代码求值；`Audit.lean` 对覆盖各论证层的 36 条关键声明执行 `#print axioms`，全部报告为恰好 `[propext, Classical.choice, Quot.sound]`，不存在编译代码信任路径或外部实现。
 - **声明的精确范围**：全部陈述针对约化仿射概形 $\operatorname{Spec}K[\mathrm{Var}]/I$（注 1.2），维数即仿射 Krull 维数；对象是加权齐次方程的仿射零点集，而非射影簇。

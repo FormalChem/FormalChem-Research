@@ -4,7 +4,7 @@
 
 - **英文原题**：*Tristability and five positive steady states in the full ERK dual-site phosphorylation network: disproof of Conjecture 5.10 and a complete Lean 4 formalization*
 - **论文全文**：[main.pdf](./main.pdf)（16 页） · [main.tex](./main.tex) · [refs.bib](./refs.bib)
-- **Lean 4 形式化目录**：[`Conjectures/CatalysisHopfERK/`](../../Conjectures/CatalysisHopfERK/)（核心 ERK 证明位于 [`Conjectures/CatalysisHopfERK/ERK/`](../../Conjectures/CatalysisHopfERK/ERK/)，共 32 个模块、8 个导出主定理，零 `sorry`）
+- **Lean 4 形式化目录**：[`lean/Conjectures/CatalysisHopfERK/`](../../lean/Conjectures/CatalysisHopfERK/)（核心 ERK 证明位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，共 32 个模块、8 个导出主定理，零 `sorry`）
 
 ---
 
@@ -75,7 +75,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全部主定理已在 **Lean 4.36.0**（`leanprover/lean4:v4.36.0`）与 **Mathlib `v4.36.0`** 中完成自包含形式化（§6，Tables 10–11），位于 [`Conjectures/CatalysisHopfERK/ERK/`](../../Conjectures/CatalysisHopfERK/ERK/)，分为网络定义、参数约简、分支几何、雅可比与稳定性、见证与证书、组装导出 6 层共 **32 个模块**。
+全部主定理已在 **Lean 4.36.0**（`leanprover/lean4:v4.36.0`）与 **Mathlib `v4.36.0`** 中完成自包含形式化（§6，Tables 10–11），位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，分为网络定义、参数约简、分支几何、雅可比与稳定性、见证与证书、组装导出 6 层共 **32 个模块**。
 
 ### 导出主定理清单（`CatalysisHopfERK.ERK.Statement`）
 
@@ -90,13 +90,13 @@ flowchart TD
 | `erkKonZero_atMost_two_stable_posEquilibria` | $k_{\mathrm{on}}=0$ 子网络任一相容类至多 2 个 Hurwitz 稳定正稳态 |
 | `erkKonZero_attains_three_posEquilibria_two_stable` | $k_{\mathrm{on}}=0$ 见证完备刻画该相容类全部正稳态及全部稳定子集（双向等价） |
 
-在完成依赖库 `ChemPaperLib` 编译后，可在本仓库内直接通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 32 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件）；上游 `FormalChem` 平台提供的自动化审计脚本 `scripts/verify_axioms.sh --profile standard_only` 与 `scripts/check_repo.py` 未随本归档仓库打包分发（本仓库随附 `scripts/check_statement_hashes.py`，且在 Lean 4 中直接对各声明执行 `#print axioms` 即可独立复核相同公理集）。全部 8 项主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。
+在完成依赖库 `ChemPaperLib` 编译后，可在本仓库内直接通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 32 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件）；本仓库随附自动化审计脚本 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)（`--profile standard_only`）、[`scripts/check_repo.py`](../../scripts/check_repo.py) 与 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)，也可在 Lean 4 中直接对各声明执行 `#print axioms` 独立复核相同公理集。全部 8 项主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。
 
 ### 严格信任边界（§6.3）
 
 论文清晰界定了 Lean 内核已核验与外部辅助计算的边界：
 1. **鞍点精确不稳定维数位于内核之外**：Lean 内核已完整证明所有正稳态数上界、稳定稳态数上界，以及指定稳定态（完整网络 3 个、$k_{\mathrm{on}}=0$ 子网络 2 个）的 Hurwitz 稳定性；但各鞍点（完整网络 $u_2, u_4$ 与 $k_{\mathrm{on}}=0$ 子网络 $u_2$）“恰有 1 个右半平面特征值”的细粒度结论不是 Lean 命题，而是通过有理隔离区间上的向外舍入区间 Routh 表（`certificates.json`，未随本仓库分发）在 Lean 外独立认证。
-2. **数值展示与搜索脚本非证明前提**：用于探索见证、生成论文十位展示表、绘图及 100 位 `mpmath` 残差复核（ODE 残差 $\le 6.43\times 10^{-101}$，守恒偏差 $\le 1.19\times 10^{-91}$）的辅助 Python 脚本（`scripts/erk_steady_states/search.py`、`certify.py`、`make_tables.py`、`make_figures.py`）未随 `Conjectures/CatalysisHopfERK/` 打包分发，且不构成任何形式证明的前提；所有有理速率、隔离区间与整数相似矩阵证书均直接编码于可独立复现的 Lean 源码中。
+2. **数值展示与搜索脚本非证明前提**：用于探索见证、生成论文十位展示表、绘图及 100 位 `mpmath` 残差复核（ODE 残差 $\le 6.43\times 10^{-101}$，守恒偏差 $\le 1.19\times 10^{-91}$）的辅助 Python 脚本（`scripts/erk_steady_states/search.py`、`certify.py`、`make_tables.py`、`make_figures.py`）未随 `lean/Conjectures/CatalysisHopfERK/` 打包分发，且不构成任何形式证明的前提；所有有理速率、隔离区间与整数相似矩阵证书均直接编码于可独立复现的 Lean 源码中。
 
 ---
 
