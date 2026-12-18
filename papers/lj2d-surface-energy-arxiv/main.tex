@@ -6,6 +6,7 @@
 \usepackage{array}
 \usepackage{microtype}
 \usepackage[font=small,labelfont=bf]{caption}
+\usepackage[section]{placeins}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.7ex}
@@ -67,6 +68,7 @@ All Lean~4 modules cited here are archived publicly at
 \begin{document}
 
 \maketitle
+\vspace{-1.8ex}
 
 \begin{abstract}
 \sloppy
@@ -214,7 +216,7 @@ Then
 
 Theorem~\ref{thm:F} is \leanm{threeExits\_sq} and \leanm{threeExits\_pure} (the quantity \eqref{eq:threeExits} being \leanm{threeExits}). Its point is that the \emph{same} numerical constant $12$ holds for every direction $d$, including directions of arbitrarily large length; summing against the bond weight over all $d$ produces the all-shell theorem.
 
-\begin{theorem}[Exact-shell structure at the optimal scale]\label{prop:S}
+\begin{proposition}[Exact-shell structure at the optimal scale]\label{prop:S}
 There exists a strict certificate $z$ such that, with $f=f_{\Lj}(z)$ the associated radial minorant and $\widehat f$ its Fourier transform,
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.9em,itemsep=2pt,topsep=3pt]
 \item (\emph{primal shell equality}) for every admissible shell index $n$ and every $x\in\R^{2}$ with $\|x\|^{2}=n\,\astarrp{2}$,
@@ -231,7 +233,7 @@ f\bigl(\ell^{-1}x\bigr)=\VLj(\|x\|);
 \end{equation}
 where $\pth{i}$ enumerates the physical sites of $T$.
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 Proposition~\ref{prop:S} is \leanm{lj2d\_proposition\_s}; its clauses are \leanm{primal\_node}, \leanm{physical\_dual\_node} and \leanm{spectral\_cut}, with specialisations \leanm{primal\_lattice}, \leanm{dual\_lattice} and pair exactness \leanm{patch\_pair\_exact}. It documents the structure behind $\etri$ and is \emph{not} used in Theorems~\ref{thm:A}--\ref{thm:F} (Remark~\ref{rem:role-S}).
 
@@ -733,7 +735,7 @@ where $\pth{1},\dots,\pth{N}$ are the physical sites of $T$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:S}]
-The clauses are assembled in \leanm{lj2d\_proposition\_s} from a single certificate supplied by the unconditional existence theorem of \cite{HuCompanion}: the first is Theorem~\ref{thm:primal} in node form, the second and third are the dual statements, and the third is also Theorem~\ref{thm:spectral}. That $n$ ranges over nodes is essential: off the admissible set the primal slack is strictly positive, so the certificate is a strict minorant rather than an interpolant.
+The four clauses are assembled in \leanm{lj2d\_proposition\_s} from a single certificate supplied by the unconditional existence theorem of \cite{HuCompanion}: the first is Theorem~\ref{thm:primal} in node form, the second and third are the two dual statements (\leanm{dual\_lattice} and \leanm{physical\_dual\_node}), and the fourth is Theorem~\ref{thm:spectral}. That $n$ ranges over nodes is essential: off the admissible set the primal slack is strictly positive, so the certificate is a strict minorant rather than an interpolant.
 \end{proof}
 
 \begin{remark}[Logical role of Proposition~\ref{prop:S}]\label{rem:role-S}
@@ -812,7 +814,7 @@ This appendix records the arithmetic behind the rational constants of Theorems~\
 
 \paragraph{The bulk constant.} Lemma~\ref{lem:bulk} supplies $e_{0}=3.382123478611066$ as a certified lower bound for $-\etri$. From $Z_{\Tri}(6)=6\zeta(3)L(3,\chi_{-3})=6.3758815527\ldots$ and $Z_{\Tri}(12)=6\zeta(6)L(6,\chi_{-3})=6.0098139279\ldots$, one gets $t=\astarrp{-6}=Z_{\Tri}(6)/Z_{\Tri}(12)=1.0609116404\ldots$ and $-\etri=Z_{\Tri}(6)t/2=3.3821234786\ldots$.
 
-\paragraph{The all-shell constant.} The algebraic constant behind Theorem~\ref{thm:A} is $\frac{2e_{0}}{\sqrt3}=3.9053398016173049\ldots$; the rational $c_{1}=39053398016173/10^{13}$ $=3.9053398016173$ lies below it by $4.9\times10^{-15}$. Up to rounding, the offset is the interpolation constant $c_{1}-e_{0}$:
+\paragraph{The all-shell constant.} The algebraic constant behind Theorem~\ref{thm:A} is $2e_{0}/\sqrt3 = 3.9053398016173049\ldots$; the rational $c_{1}=39053398016173/10^{13} = 3.9053398016173$ lies below it by $4.9\times10^{-15}$. Up to rounding, the offset is the interpolation constant $c_{1}-e_{0}$:
 \begin{gather*}
 c_{1}-e_{0}=3.9053398016173-3.382123478611066=0.5232163\ldots,\\
 c_{0}=0.52322\;>\;c_{1}-e_{0}.
@@ -829,9 +831,10 @@ Thus $c_{0}$ is the \emph{upward} rounding of the difference; rounding $c_{0}$ u
 
 Table~\ref{tab:index} lists every theorem of the paper against its carrier declaration. Names are exactly those declared in the six files.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
 \begin{tabular}{@{}ll@{}}
 \toprule
 Statement & Declaration \\
@@ -871,6 +874,7 @@ Proposition~\ref{prop:S} (exact shells) & \leanm{lj2d\_proposition\_s} \\
 \label{tab:index}
 \end{table}
 
+\FloatBarrier
 \begingroup\footnotesize\setlength{\bibsep}{0pt}
 \bibliographystyle{plainnat}
 \bibliography{refs}

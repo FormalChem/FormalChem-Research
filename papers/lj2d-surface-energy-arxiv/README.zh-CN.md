@@ -49,7 +49,7 @@ $$E_{\mathrm{LJ}}(T)-N e_{\mathrm{tri}}\;\ge\;\tfrac12\bigl|V_{\mathrm{LJ}}(a^{*
 证明完全离散，由三个相互衔接的机制构成。
 
 **（一）壳层分解与精确切分恒等式。** 记键权 $\mathrm{bond}(d)=-V_{\mathrm{LJ}}(\|\iota(d)\|)$，其中 $\iota(p)=a^{*}(m u_{1}+n u_{2})$。关键恒等式为
-$$E_{\mathrm{LJ}}(T)-N e_{\mathrm{tri}}=\mathrm{cut}(T),\qquad \mathrm{cut}(T)=\frac12\sum_{p\in T}\ \sideset{}{'}\sum_{q\in\mathbb{Z}^{2}\setminus T}\mathrm{bond}(q-p),$$
+$$E_{\mathrm{LJ}}(T)-N e_{\mathrm{tri}}=\mathrm{cut}(T),\qquad \mathrm{cut}(T)=\frac12\sum_{p\in T}\sum_{q\in\mathbb{Z}^{2}\setminus T}\mathrm{bond}(q-p),$$
 以及按位移重排
 $$\sum_{d\in\mathbb{Z}^{2}}\bigl(\#\partial_{d}T\bigr)\,\mathrm{bond}(d)=2\,\mathrm{cut}(T).$$
 对长程势而言，$\mathrm{cut}(T)$ 中深内部项的贡献接近体相量 $-2e_{\mathrm{tri}}$，只有 $O(\sqrt{N})$ 的残差存活；按位移重排把这一体相大小的和改写为边界出口计数，从而使表面估计成为可能。
