@@ -130,12 +130,56 @@
 
 ## `papers/` —— arXiv 投稿级稿件（21 篇）
 
-[`papers/`](papers/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 21 个 PDF、661 页**，
-每篇在同一目录内附带 LaTeX 源文件（`main.tex`、参考文献、配图源文件或绘图数据）。每个包单独用
-`tectonic` 即可复现编译，不含任何 TeX 构建中间产物。这里是论文成稿，不是 Lean 形式化层——
-形式化套件位于 `Papers/` 与 `Conjectures/`。
+[`papers/`](papers/) 为上述每项前沿猜想工作收录一篇已编译的完整稿件：**共 21 个 PDF、437 页**，
+每篇在同一目录内附带 LaTeX 源文件（`main.tex`、参考文献、配图源文件或绘图数据）以及独立的中文深度解读
+（`README.zh-CN.md`）。每个包单独用 `tectonic` 即可复现编译，不含任何 TeX 构建中间产物。这里是论文成稿，
+不是 Lean 形式化层——形式化套件位于 `Papers/` 与 `Conjectures/`。
 
-逐篇页数、以及每篇自述的范围与未决边界，见索引 [`papers/README.md`](papers/README.md)。
+以下按科学问题体量、理论广度与形式化完整度将 21 篇稿件组织为四个梯队。逐篇范围边界、Lean 目录入口与构建说明见索引
+[`papers/README.md`](papers/README.md)。
+
+### Tier 1 — 旗舰突破（2 篇，55 页）
+
+| # | 稿件 | 页数 | 核心科学贡献 |
+|---|---|---:|---|
+| 1 | [二维未截断 Lennard–Jones (12,6) 势的零间隙结晶定理](papers/lj2d-crystallization-arxiv/main.pdf) · [中文解读](papers/lj2d-crystallization-arxiv/README.zh-CN.md) | 36 | 纯 Lean 4.36.0 内核证明（零外部数值预言机）：在 Colbrook 独立给出的体能量与热力学极限突破基础上，证毕三角格点 $a^\star A_2$ 的无条件严格周期唯一性以及有限 $N$ 局部、统计与 Palm 结晶。 |
+| 2 | [全局 Perdew–Sun 精确交换上界（$F_x < 1.174$ 与 $C/2^{1/3} < 0.867$）](papers/perdew-sun-exact-exchange-arxiv/main.pdf) · [中文解读](papers/perdew-sun-exact-exchange-arxiv/README.zh-CN.md) | 19 | 5,237 个 Lean 4.36.0 模块无条件证毕 $C < 1.09235112$ 与 $F_x < 1.17390748$（闭合至 $C_1$ 间隙的 $99.660\%$），覆盖全部有限秩、可数秩、迹类与紧自伴单粒子密度矩阵 $0 \le T \le 1$。 |
+
+### Tier 2 — 重大猜想解决与基础理论进展（5 篇，129 页）
+
+| # | 稿件 | 页数 | 核心科学贡献 |
+|---|---|---:|---|
+| 3 | [任意维下端向反应网络的有界轨迹一致持久性](papers/lower-endotactic-persistence-arxiv/main.pdf) · [中文解读](papers/lower-endotactic-persistence-arxiv/README.zh-CN.md) | 21 | 在先验轨迹上界下对任意维度 $d \ge 1$ 建立对初态、速率历程与时间一致的物种持久下界，并构造 7 反应有限时间爆破反例证明该上界条件不可去除。 |
+| 4 | [Mohar 中位数特征值猜想的完整解决与定量谱隙](papers/mohar-median-eigenvalues-arxiv/main.pdf) · [中文解读](papers/mohar-median-eigenvalues-arxiv/README.zh-CN.md) | 19 | 对全部最大度 $\le d$（$d \ge 2$）有限图证毕 $|\lambda_h|,|\lambda_\ell| \le \sqrt{d-1}$，反驳平均度松弛版本，并给出定量谱隙（$d=11$ 依赖于不存在 10 阶射影平面）。 |
+| 5 | [三维库仑体系的定量 Hohenberg–Kohn 反演与纯态 $v$-可表示性](papers/coulomb-hk-vrep-arxiv/main.pdf) · [中文解读](papers/coulomb-hk-vrep-arxiv/README.zh-CN.md) | 60 | 建立响应算子本质谱理论、三维环面 $\mathbb{T}^3$ 上的全局系综 $v$-可表示性及两电子单态纯态微分同胚（连续 PDE 核心在正文中解析证明，配套阶段性 Lean 证书套件）。 |
+| 6 | [酶催化化学反应网络理论两项公开猜想的机器验证解答](papers/enzyme-crnt-arxiv/main.pdf) · [中文解读](papers/enzyme-crnt-arxiv/README.zh-CN.md) | 13 | 内核完整证毕任意环长的 Joshi–Nguyen 猜想 9.1 与无质量作用约束的全 16 参数双无效循环 Vassena 猜想 3.1。 |
+| 7 | [精细 BMV 下界猜想在 $d=3, m=5$ 全阶数 $n \ge 1$ 及五次连续极限的无条件证明](papers/refined-bmv-d3-m5-all-n-arxiv/main.pdf) · [中文解读](papers/refined-bmv-d3-m5-all-n-arxiv/README.zh-CN.md) | 16 | 5,100 个 Lean 4.36.0 模块无条件证毕 $d=3, m=5$ 全正整数阶 $n \ge 1$ 及五次连续极限的精细 BMV 下界不等式，覆盖全部 $3\times 3$ 复 Hermitian 与半正定矩阵对。 |
+
+### Tier 3 — 重要专题突破与通用方法（9 篇，165 页）
+
+| # | 稿件 | 页数 | 核心科学贡献 |
+|---|---|---:|---|
+| 8 | [物理自旋 $q=2$ 下 Müller 下界猜想的显式反例](papers/muller-q2-atomic-arxiv/main.pdf) · [中文解读](papers/muller-q2-atomic-arxiv/README.zh-CN.md) | 22 | 构造覆盖全部 $Z \ge 933\,035\,176\,847$ 的类氖单核原子反例、CHF 双侧连续反证及锐指数 $\alpha_c = 1/2$（连续算子链在正文解析证明，有限维不等式层经 Lean 内核检验）。 |
+| 9 | [三维八粒子 Morse 团簇（$\rho = 3$）全局最优性与唯一性的全内核证明](papers/morse8-global-optimality-arxiv/main.pdf) · [中文解读](papers/morse8-global-optimality-arxiv/README.zh-CN.md) | 25 | 9,280 个模块全内核无条件证毕 $D_{2d}$ 扭棱锲形体的全局唯一最优性，含 56,426 枚二次证书（完整再生需外部 `morse3d` 归档）。 |
+| 10 | [CCD 截断耦合簇代数簇的完全交分类](papers/coupled-cluster-ccd-classification-arxiv/main.pdf) · [中文解读](papers/coupled-cluster-ccd-classification-arxiv/README.zh-CN.md) | 17 | 完整分类 $4 \le d \le v$ 的 $Z(d,v)$ 完全交性，无条件确定临界情形 $Z(4,11)$ 及其形式 Fulton–Segre 差和 $93\cdot 2^{35}-1$、给出四次 CCSD 分岔边界，并界定五电子边界（$Z(5,11)$ 在任意特征零域上可约，在 $\mathbb{C}$ 上非等维，分量维数 $80,80,79$）。 |
+| 11 | [Fancher–Horowitz 非平衡响应猜想的尖锐阈值与伴随三线性对偶](papers/fancher-horowitz-tur-arxiv/main.pdf) · [中文解读](papers/fancher-horowitz-tur-arxiv/README.zh-CN.md) | 19 | 证毕 $N \le 4$ 与无 $K_4$-子式图的纯速率猜想并反驳 $N \ge 5$，扩展固定 $(W,d)$ 结构定理及五张图 642/642 条内核验证的逐根 SI-1 证书。 |
+| 12 | [对一切核电荷的无条件显式渐近中性界 $N_c(Z) \le Z + 160\,Z^{6/7}$](papers/universal-ionization-67-arxiv/main.pdf) · [中文解读](papers/universal-ionization-67-arxiv/README.zh-CN.md) | 14 | 零假设、仅标准三公理的 Lean 4 证明，对全部核电荷 $Z \ge 1$ 确立显式超额界 $N_c(Z) \le Z + 160\,Z^{6/7}$。 |
+| 13 | [完整 ERK 双位点磷酸化网络中的三稳态与五个正稳态](papers/catalysis-hopf-erk-arxiv/main.pdf) · [中文解读](papers/catalysis-hopf-erk-arxiv/README.zh-CN.md) | 16 | 构造显式 $(5,3)$ 三稳态见证反驳 Obatake–Shiu–Tang–Torres 猜想 5.10，并证毕完整网络 $(5,3)$ 与 $k_{\mathrm{on}}=0$ 子网 $(3,2)$ 的精确上界。 |
+| 14 | [苯系烃 Clar 覆盖多项式的对数凹性无界失效与顺接系统无条件单峰性](papers/zz-unimodality-log-concavity-arxiv/main.pdf) · [中文解读](papers/zz-unimodality-log-concavity-arxiv/README.zh-CN.md) | 15 | 在梳状家族上证毕对数凹性无界失效，并无条件内核证毕全部顺接苯系物的弱单峰性（一般近环稠合体系仍开放）。 |
+| 15 | [CCSD 截断耦合簇代数簇的完全交分类](papers/ccsd-complete-intersection-arxiv/main.pdf) · [中文解读](papers/ccsd-complete-intersection-arxiv/README.zh-CN.md) | 18 | 在任意特征零代数闭域上判定 $Z_{\mathrm{CCSD}}(d,v)$ 恰在 $(3,3),(3,4),(3,5),(4,4)$ 处为完全交，并给出五电子 $60\times 60$ 纤维矩阵的两枚整系数秩证书。 |
+| 16 | [非平衡多步电催化中的严格全局动力学–热力学极限](papers/electrocatalysis-limits-arxiv/main.pdf) · [中文解读](papers/electrocatalysis-limits-arxiv/README.zh-CN.md) | 19 | 确立单环 Sabatier/标度上限、单环 Tafel 曲率禁行定理与 $\eta_0 = \ln 64$ 处经内核验证的双环并行正曲率逃逸见证，以及 7 步 CO₂RR/HER 选择性上限（理想动力学框架）。 |
+
+### Tier 4 — 专项成果与严格基准（5 篇，88 页）
+
+| # | 稿件 | 页数 | 核心科学贡献 |
+|---|---|---:|---|
+| 17 | [铍原子改进严格电离界（$N_c(4) \le 6$）](papers/be-ionization-arxiv/main.pdf) · [中文解读](papers/be-ionization-arxiv/README.zh-CN.md) | 24 | 以 $N$-一致常数屏蔽论证与 $+49/200$ Ha 占据余量将 Lieb 1984 界从 $8$ 收紧至 $N_c(4) \le 6$（Lean 定理相对正文中解析证明的五字段谱接口验证）。 |
+| 18 | [八粒子三维 Lennard–Jones 团簇的精确全局最优性与唯一性](papers/lj8-global-optimality-arxiv/main.pdf) · [中文解读](papers/lj8-global-optimality-arxiv/README.zh-CN.md) | 18 | 证明 $C_s$ 加帽五角双锥的唯一全局最优性，能量区间宽度 $9.31\times 10^{-46}$（Lean 抽象蕴含层 + 无求解器精确有理数重放）。 |
+| 19 | [二维未截断 Lennard–Jones 团簇（$N=5,6,7$）的严格全局最优性与唯一性](papers/lj2d-clusters-and-morse-arxiv/main.pdf) · [中文解读](papers/lj2d-clusters-and-morse-arxiv/README.zh-CN.md) | 12 | 借助精确谱 Gram 松弛证毕平面未截断 $(12,6)$ 团簇在 $N=5,6,7$ 时模 $\mathrm{E}(2)\times S_N$ 的全局最优性与唯一性。 |
+| 20 | [二维未截断 Lennard–Jones 有限三角晶格片的壳层分解 $O(\sqrt{N})$ 表面能下界](papers/lj2d-surface-energy-arxiv/main.pdf) · [中文解读](papers/lj2d-surface-energy-arxiv/README.zh-CN.md) | 19 | 纯内核证毕固定三角格点 $a^\star\mathfrak{T}$ 上的表面能下界 $E_{\mathrm{LJ}}(T) - N e_{\mathrm{LJ}} \ge 3.9053398016173\sqrt{N} - 0.52322$（`"off_lattice": false`，离格点刚性仍开放）。 |
+| 21 | [通用 $n$ 组分 NRTL 混合吉布斯自由能严格凸性的机器验证充分判据](papers/phase-eq-nrtl-arxiv/main.pdf) · [中文解读](papers/phase-eq-nrtl-arxiv/README.zh-CN.md) | 15 | 给出任意 $n$ 组分显式 $O(n^2)$ 闭式充分判据以排除分相，并附内核验证的三元三液见证说明其非必要条件。 |
+
+各篇完整范围声明、精确 Lean 目录链接、状态标签与 `tectonic` 编译命令，详见 [`papers/README.md`](papers/README.md)。
 
 ---
 
