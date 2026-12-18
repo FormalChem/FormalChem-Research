@@ -108,5 +108,5 @@ flowchart TD
 | 精读 $O(n^2)$ 严格凸性判据、信任边界与预筛流程 | 第 3 节（pp. 4–6）：定义 3.1–3.2、定理 3.3–3.4、推论 3.5、备注 3.6 | [`NRTL.lean`](../../Conjectures/PhaseEqThermo/NRTL.lean) |
 | 查看对称截面标定、$\alpha\to 0$ 精确紧致性与随机检验 | 第 4 节（pp. 6–8）：定理 4.1、备注 4.2、命题 4.3 | 图 1（p. 8）；[`NRTL.lean`](../../Conjectures/PhaseEqThermo/NRTL.lean) |
 | 精读三元三液相平衡（LLLE）存在证明与 $160$-bit 证书 | 第 5 节（pp. 8–9）：命题 5.1、定理 5.2–5.3、备注 5.4 | 表 1（p. 9）；[`nrtl_llle_cert.json`](../../Conjectures/PhaseEqThermo/certificates/nrtl_llle_cert.json) |
-| 查阅 Wilson / Tsuboka–Katayama / 三元正规溶液伴随套件 | 第 6 节（pp. 9–12） | 表 2（p. 11）；[`Wilson.lean`](../../Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../Conjectures/PhaseEqThermo/RegularSolution.lean)、[`regular_llle_analysis.json`](../../Conjectures/PhaseEqThermo/certificates/regular_llle_analysis.json) |
+| 查阅 Wilson / Tsuboka–Katayama / 三元正规溶液伴随套件 | 第 6 节（pp. 9–11） | 表 2（p. 11）；[`Wilson.lean`](../../Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../Conjectures/PhaseEqThermo/RegularSolution.lean)、[`regular_llle_analysis.json`](../../Conjectures/PhaseEqThermo/certificates/regular_llle_analysis.json) |
 | 核对验证架构、三层证据与全部定理索引 | 第 7 节（p. 12）、数据与声明（p. 13）、附录 A（p. 14） | 表 3（p. 14） |
