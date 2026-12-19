@@ -1,0 +1,130 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BenchTools
+wall_s=0.44 peak_KiB=523888
+BenchData
+wall_s=25.45 peak_KiB=763916
+WeightRoots
+type checking took 428ms
+'link0' depends on axioms: [propext]
+type checking took 398ms
+'link1' depends on axioms: [propext]
+type checking took 410ms
+'link2' depends on axioms: [propext]
+type checking took 414ms
+'link3' depends on axioms: [propext]
+type checking took 374ms
+'link4' depends on axioms: [propext]
+type checking took 320ms
+'link5' depends on axioms: [propext]
+type checking took 348ms
+'link6' depends on axioms: [propext]
+type checking took 366ms
+'link7' depends on axioms: [propext]
+type checking took 360ms
+'link8' depends on axioms: [propext]
+type checking took 350ms
+'link9' depends on axioms: [propext]
+cumulative profiling times:
+	.olean serialization 4.05ms
+	attribute application 0.0827ms
+	elaboration 10.3ms
+	fix level params 0.0619ms
+	instantiate metavars 0.0676ms
+	let-to-have transformation 0.0501ms
+	linting 2.7ms
+	parsing 2.37ms
+	process pre-definitions 1.67ms
+	share common exprs 0.144ms
+	tactic execution 3.29ms
+	type checking 3.77s
+	typeclass inference 4.38ms
+wall_s=4.14 peak_KiB=579320
+DirectLeaves
+type checking took 334ms
+'leaves' depends on axioms: [propext]
+cumulative profiling times:
+	.olean serialization 3.27ms
+	attribute application 0.00798ms
+	elaboration 3.57ms
+	fix level params 0.00991ms
+	instantiate metavars 0.0209ms
+	let-to-have transformation 0.0122ms
+	linting 0.44ms
+	parsing 0.459ms
+	process pre-definitions 0.0919ms
+	share common exprs 0.0547ms
+	tactic execution 0.385ms
+	type checking 334ms
+	typeclass inference 0.834ms
+wall_s=0.68 peak_KiB=712452
+RootProducts
+type checking took 466ms
+'cell0_10' depends on axioms: [propext]
+type checking took 443ms
+'cell1_11' depends on axioms: [propext]
+type checking took 422ms
+'cell5_14' depends on axioms: [propext]
+type checking took 437ms
+'cell16_23' depends on axioms: [propext]
+type checking took 430ms
+'cell23_24' depends on axioms: [propext]
+type checking took 442ms
+'cell0_25' depends on axioms: [propext]
+type checking took 441ms
+'cell1_35' depends on axioms: [propext]
+type checking took 452ms
+'cell7_40' depends on axioms: [propext]
+type checking took 462ms
+'cell12_45' depends on axioms: [propext]
+type checking took 448ms
+'cell20_49' depends on axioms: [propext]
+cumulative profiling times:
+	.olean serialization 4.44ms
+	attribute application 0.0968ms
+	elaboration 11.5ms
+	fix level params 0.0911ms
+	instantiate metavars 0.0878ms
+	let-to-have transformation 0.0642ms
+	linting 3.13ms
+	parsing 2.42ms
+	process pre-definitions 1.31ms
+	share common exprs 0.24ms
+	tactic execution 3.17ms
+	type checking 4.44s
+	typeclass inference 3.13ms
+wall_s=4.82 peak_KiB=654500
+
+$ cat Actual.lean
+import Stage8Universal.Core.Rows
+import Stage8Universal.Core.RootsD128_0
+open Stage8Universal.Core Stage8Universal.D128.Basis
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+set_option exponentiation.threshold 2000000
+def readG (i j : Nat) : Int := (((g0_10[i]?.getD 0) >>> (64*j)) % 2^64 : Nat) - (2^63:Int)
+
+def H : List (List Int) := [
+  [5807366531, 5930121646, 6056387573, 6186222205, 6319597819, 6456412979, 6596504428, 6739658987, 6885625452],
+  [5807366531, 5930121646, 6056387573, 6186222205, 6319597819, 6456412979, 6596504428, 6739658987, 6885625452],
+  [5807420224, 5930172264, 6056388885, 6186130617, 6319372648, 6456016719, 6595903027, 6738822119, 6884526796],
+  [5807527610, 5930273499, 6056391507, 6185947442, 6318922307, 6455224201, 6594700224, 6737148382, 6882329484],
+  [5807612876, 5930350791, 6056322619, 6185602095, 6318178956, 6453970847, 6592835237, 6734581323, 6878981941],
+  [5807524395, 5930255018, 6056036578, 6184953407, 6317006917, 6452127508, 6590186499, 6731008036, 6874381018],
+  [5807037045, 5929764889, 6055317384, 6183792164, 6315205283, 6449503138, 6586574409, 6726261980, 6868374874],
+  [5805856844, 5928591729, 6053883616, 6181846183, 6312513138, 6445850156, 6581766830, 6720128608, 6860768740],
+  [5803627882, 5926386635, 6051395803, 6178787904, 6308617361, 6440872458, 6575487305, 6712353788, 6851333535],
+  [5799941512, 5922749960, 6047466199, 6174244444, 6303162958, 6434236027, 6567425935, 6702654942, 6839817260],
+  [5794347731, 5917243050, 6041670871, 6167810037, 6295765846, 6425582043, 6557252818, 6690734806, 6825959077]]
+def readH (i j : Nat) := (H[i]?.getD [])[j]?.getD 0
+def root : Box := ⟨0,71538049024,370776473600,411041792000,false⟩
+def leaf : Box := ⟨0,71538049024,390909132800,411041792000,false⟩
+set_option profiler true
+set_option profiler.threshold 10
+theorem actual : Rows.compareProfile 60 leaf
+  (Rows.split 60 (Rows.base 60 220 root readG) true true) readH = true := by decide +kernel
+#print axioms actual
+
+
+$ /usr/bin/time -f "elapsed=%e maxrss=%M" timeout 180 lean -j1 -DautoImplicit=false -DwarningAsError=true Actual.lean
+Command exited with non-zero status 124
+elapsed=180.19 maxrss=34039920
