@@ -7,20 +7,25 @@ set_option exponentiation.threshold 3000000
 set_option Elab.async false
 
 def base20_0 : Nat := baseWord 20 0
-theorem prep20_0 : Prepared 20 0 :=
-  prepared 20 0 base20_0 (by decide +kernel) (by decide +kernel)
+theorem init20_0 : initialOK (boxAt 20 0) (cachedGrid 20 0) base20_0 = true ∧
+    basicTree 20 0 base20_0 = true := by constructor <;> decide +kernel
+theorem prep20_0 : Prepared 20 0 := Or.inr ⟨base20_0,init20_0⟩
 def base20_1 : Nat := baseWord 20 1
-theorem prep20_1 : Prepared 20 1 :=
-  prepared 20 1 base20_1 (by decide +kernel) (by decide +kernel)
+theorem init20_1 : initialOK (boxAt 20 1) (cachedGrid 20 1) base20_1 = true ∧
+    basicTree 20 1 base20_1 = true := by constructor <;> decide +kernel
+theorem prep20_1 : Prepared 20 1 := Or.inr ⟨base20_1,init20_1⟩
 def base20_2 : Nat := baseWord 20 2
-theorem prep20_2 : Prepared 20 2 :=
-  prepared 20 2 base20_2 (by decide +kernel) (by decide +kernel)
+theorem init20_2 : initialOK (boxAt 20 2) (cachedGrid 20 2) base20_2 = true ∧
+    basicTree 20 2 base20_2 = true := by constructor <;> decide +kernel
+theorem prep20_2 : Prepared 20 2 := Or.inr ⟨base20_2,init20_2⟩
 def base20_3 : Nat := baseWord 20 3
-theorem prep20_3 : Prepared 20 3 :=
-  prepared 20 3 base20_3 (by decide +kernel) (by decide +kernel)
+theorem init20_3 : initialOK (boxAt 20 3) (cachedGrid 20 3) base20_3 = true ∧
+    basicTree 20 3 base20_3 = true := by constructor <;> decide +kernel
+theorem prep20_3 : Prepared 20 3 := Or.inr ⟨base20_3,init20_3⟩
 def base20_4 : Nat := baseWord 20 4
-theorem prep20_4 : Prepared 20 4 :=
-  prepared 20 4 base20_4 (by decide +kernel) (by decide +kernel)
+theorem init20_4 : initialOK (boxAt 20 4) (cachedGrid 20 4) base20_4 = true ∧
+    basicTree 20 4 base20_4 = true := by constructor <;> decide +kernel
+theorem prep20_4 : Prepared 20 4 := Or.inr ⟨base20_4,init20_4⟩
 theorem prep20_5 : Prepared 20 5 := Or.inl (by decide +kernel)
 theorem prep20_6 : Prepared 20 6 := Or.inl (by decide +kernel)
 theorem prep20_7 : Prepared 20 7 := Or.inl (by decide +kernel)

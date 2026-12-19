@@ -84,12 +84,15 @@ def build(tmp, env, files, workers):
         (r"AxisRadial\d+|AxisAngular\d+", 74, "basis_row", 49),
         (r"SimpleD128", 652, "unsplit_simple_leaf", 1),
         (r"LeavesD128_\d+", 548, "packed_base_and_basic_tree", 24),
+        (r"ProfileD128_\d+_\d+", 3322, "profile_leaf", 43),
+        (r"SimpleD128|LeavesD128_\d+|ProfileD128_\d+_\d+", 4316, "leaf_including_base", 68),
     ]:
         times = [duration for module, duration in elapsed.items()
                  if re.fullmatch(pattern, module.split(".")[-1])]
         if len(times) == shards:
             print(f"{label} count={n} worker_wall_s={sum(times):.3f} "
                   f"ms_per_{label}={1000*sum(times)/n:.3f}", flush=True)
+    print(f"build_worker_wall_s={sum(elapsed.values()):.3f}", flush=True)
     return peaks
 
 
@@ -156,6 +159,11 @@ COMPONENTS = [
     "D128.Basis.AxisCheck.all_radial", "D128.Basis.AxisCheck.all_angular",
     "D128.Basis.AxisCheck.radial_sound", "D128.Basis.AxisCheck.angular_sound",
     "D128.Basis.AxisCheck.intermediate_bound", "D128.zip_index", "D128.cachedGrid_eq",
+    "D128.Candidate.peel", "D128.Candidate.under_le", "D128.Candidate.positive_score",
+    "D128.Candidate.formula", "D128.Candidate.realClear_floor",
+    "D128.Candidate.compare_of_margin", "D128.Candidate.minorant_of_lower",
+    "D128.Candidate.profile_sound", "D128.Candidate.plan_sound", "D128.Candidate.ready_all",
+    "D128.all_certified_boxes", "D128.exchange",
     "D128.initial_sound", "D128.floorOn_le", "D128.coarse_bound", "D128.basic_sound",
     "D128.prepared_all", "D128.method_counts", "D128.certified_of_profiles", "D128.exchange_of_profiles",
     "Core.Bisect.split_sound", "Core.Bisect.floor_bound", "Bernstein.compare_constant",
@@ -239,6 +247,8 @@ def main():
         print(f"peak_worker_KiB={max(peaks.values())} "
               f"peak_core_KiB={max(p for n, p in peaks.items() if '.Core.' in n)} "
               f"peak_analytic_KiB={max(p for n, p in peaks.items() if '.Analytic.' in n)}", flush=True)
+        if any(rss > 2 * 1024**2 for n, rss in peaks.items() if ".Core." in n):
+            raise SystemExit("Core worker exceeded 2 GiB")
         audit(tmp, env, sorted(new), COMPONENTS)
         print(f"components_verified wall_s={time.monotonic()-start:.2f}", flush=True)
         try:

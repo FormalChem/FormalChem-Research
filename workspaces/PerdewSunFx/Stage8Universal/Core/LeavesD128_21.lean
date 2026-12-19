@@ -7,14 +7,17 @@ set_option exponentiation.threshold 3000000
 set_option Elab.async false
 
 def base21_0 : Nat := baseWord 21 0
-theorem prep21_0 : Prepared 21 0 :=
-  prepared 21 0 base21_0 (by decide +kernel) (by decide +kernel)
+theorem init21_0 : initialOK (boxAt 21 0) (cachedGrid 21 0) base21_0 = true ∧
+    basicTree 21 0 base21_0 = true := by constructor <;> decide +kernel
+theorem prep21_0 : Prepared 21 0 := Or.inr ⟨base21_0,init21_0⟩
 def base21_1 : Nat := baseWord 21 1
-theorem prep21_1 : Prepared 21 1 :=
-  prepared 21 1 base21_1 (by decide +kernel) (by decide +kernel)
+theorem init21_1 : initialOK (boxAt 21 1) (cachedGrid 21 1) base21_1 = true ∧
+    basicTree 21 1 base21_1 = true := by constructor <;> decide +kernel
+theorem prep21_1 : Prepared 21 1 := Or.inr ⟨base21_1,init21_1⟩
 def base21_2 : Nat := baseWord 21 2
-theorem prep21_2 : Prepared 21 2 :=
-  prepared 21 2 base21_2 (by decide +kernel) (by decide +kernel)
+theorem init21_2 : initialOK (boxAt 21 2) (cachedGrid 21 2) base21_2 = true ∧
+    basicTree 21 2 base21_2 = true := by constructor <;> decide +kernel
+theorem prep21_2 : Prepared 21 2 := Or.inr ⟨base21_2,init21_2⟩
 theorem prep21_3 : Prepared 21 3 := Or.inl (by decide +kernel)
 theorem prep21_4 : Prepared 21 4 := Or.inl (by decide +kernel)
 theorem prep21_5 : Prepared 21 5 := Or.inl (by decide +kernel)

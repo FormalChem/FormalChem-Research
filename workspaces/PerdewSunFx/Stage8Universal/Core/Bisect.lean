@@ -157,4 +157,3 @@ theorem pick_digit {v : Bool} {j i : Nat} (hj : j ≤ degree (!v)) (hi : i ≤ d
       · rw [ite_eq_right hl,Nat.and_zero]
 
 end Stage8Universal.Core.Bisect
-

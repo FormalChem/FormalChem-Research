@@ -156,4 +156,3 @@ theorem input_eq (g : List ℕ) : input g = Basis.readGrid g := by
   rfl
 
 end Stage8Universal.D128
-

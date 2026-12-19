@@ -103,4 +103,3 @@ theorem fromSegment {P : Nat → Prop} {i n : Nat} (h : Segment P i n) :
     · exact ih h.2 j (by omega) (by omega)
 
 end Stage8Universal.D128
-

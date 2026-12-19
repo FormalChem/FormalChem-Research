@@ -7,8 +7,9 @@ set_option exponentiation.threshold 3000000
 set_option Elab.async false
 
 def base23_0 : Nat := baseWord 23 0
-theorem prep23_0 : Prepared 23 0 :=
-  prepared 23 0 base23_0 (by decide +kernel) (by decide +kernel)
+theorem init23_0 : initialOK (boxAt 23 0) (cachedGrid 23 0) base23_0 = true ∧
+    basicTree 23 0 base23_0 = true := by constructor <;> decide +kernel
+theorem prep23_0 : Prepared 23 0 := Or.inr ⟨base23_0,init23_0⟩
 theorem prep23_1 : Prepared 23 1 := Or.inl (by decide +kernel)
 theorem prep23_2 : Prepared 23 2 := Or.inl (by decide +kernel)
 theorem prep23_3 : Prepared 23 3 := Or.inl (by decide +kernel)

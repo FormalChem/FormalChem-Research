@@ -1,3 +1,5 @@
+import Stage8Universal.Core.AllProfiles
+import Stage8Universal.Analytic.ProfileCertificate
 import Stage8Universal.Core.AllBases
 import Stage8Universal.Analytic.BasicTree
 import Stage8Universal.Analytic.PackedTree
@@ -270,6 +272,51 @@ theorem certified_of_profiles
 theorem exchange_of_profiles
     (h : ∀ i < 24, ∀ j < 50, ProfileCertificate i j) : ExchangeBound C :=
   exchange_of_certified_boxes (certified_of_profiles h)
+
+theorem all_certified_boxes : ∀ p ∈ boxes.zip trees, CertifiedBox p.1 p.2 := by
+  apply certified_of_remaining
+  intro i hi j hj hn
+  obtain h | ⟨x,⟨hx,hb⟩,hp⟩ := Candidate.ready_all i hi j hj
+  · exact (hn h).elim
+  have hm := initial_sound hx
+  rw [input_eq] at hm
+  exact basic_sound profile hm hb (Candidate.plan_sound M profile hm hp)
+
+theorem exchange : ExchangeBound C :=
+  exchange_of_certified_boxes all_certified_boxes
+
+open PerdewSunSchurPSD Stage7C
+open scoped ENNReal InnerProductSpace
+
+theorem finiteRank_exchange {N : ℕ} (γ : FiniteRankRDM N) :
+    extendedExchangeMagnitude γ ≤ ENNReal.ofReal C * extendedDensityMoment γ :=
+  exchange γ
+
+theorem countable_extended_exchange (γ : CountableRankRDM) :
+    countableExtendedExchangeMagnitude γ ≤ ENNReal.ofReal C * countableExtendedDensityMoment γ :=
+  ExchangeBound.countableRank exchange C_pos γ
+
+theorem traceClass_exchange (δ : TraceClassRDM)
+    (hi : Integrable fun x => countableDensityReal δ.toCountableRankRDM x ^ (4/3:ℝ)) :
+    countableExchangeMagnitude δ.toCountableRankRDM ≤
+      C * ∫ x, countableDensityReal δ.toCountableRankRDM x ^ (4/3:ℝ) ∧
+    2 * countableExchangeMagnitude δ.toCountableRankRDM ≤
+      spin C * ∫ x, (2 * countableDensityReal δ.toCountableRankRDM x) ^ (4/3:ℝ) :=
+  ExchangeBound.traceClass exchange C_pos δ hi
+
+theorem compact_operator_exchange (S : OrbitalL2 →L[ℂ] OrbitalL2)
+    (hk : IsCompactOperator S) (h0 : 0 ≤ S) (h1 : S ≤ 1) :
+    ∃ (γ : CountableRankRDM) (b : HilbertBasis ℕ ℂ OrbitalL2),
+      SpectralRepresentation S γ b ∧
+      countableExtendedExchangeMagnitude γ ≤ ENNReal.ofReal C * countableExtendedDensityMoment γ ∧
+      2 * countableExtendedExchangeMagnitude γ ≤ ENNReal.ofReal (spin C) *
+        ∫⁻ x, (2 * countableDensity γ x) ^ (4/3:ℝ) :=
+  ExchangeBound.compact_operator exchange C_pos S hk h0 h1
+
+theorem unpolarized_exchange (γ : CountableRankRDM) :
+    2 * countableExtendedExchangeMagnitude γ ≤ ENNReal.ofReal (spin C) *
+      ∫⁻ x, (2 * countableDensity γ x) ^ (4/3:ℝ) :=
+  ExchangeBound.unpolarized exchange C_pos γ
 
 theorem enhancement_factor : enhancement C < 1173526710847 / 10^12 := Fx_lt
 

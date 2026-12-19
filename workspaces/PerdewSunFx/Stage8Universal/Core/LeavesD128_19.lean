@@ -7,29 +7,37 @@ set_option exponentiation.threshold 3000000
 set_option Elab.async false
 
 def base19_0 : Nat := baseWord 19 0
-theorem prep19_0 : Prepared 19 0 :=
-  prepared 19 0 base19_0 (by decide +kernel) (by decide +kernel)
+theorem init19_0 : initialOK (boxAt 19 0) (cachedGrid 19 0) base19_0 = true ∧
+    basicTree 19 0 base19_0 = true := by constructor <;> decide +kernel
+theorem prep19_0 : Prepared 19 0 := Or.inr ⟨base19_0,init19_0⟩
 def base19_1 : Nat := baseWord 19 1
-theorem prep19_1 : Prepared 19 1 :=
-  prepared 19 1 base19_1 (by decide +kernel) (by decide +kernel)
+theorem init19_1 : initialOK (boxAt 19 1) (cachedGrid 19 1) base19_1 = true ∧
+    basicTree 19 1 base19_1 = true := by constructor <;> decide +kernel
+theorem prep19_1 : Prepared 19 1 := Or.inr ⟨base19_1,init19_1⟩
 def base19_2 : Nat := baseWord 19 2
-theorem prep19_2 : Prepared 19 2 :=
-  prepared 19 2 base19_2 (by decide +kernel) (by decide +kernel)
+theorem init19_2 : initialOK (boxAt 19 2) (cachedGrid 19 2) base19_2 = true ∧
+    basicTree 19 2 base19_2 = true := by constructor <;> decide +kernel
+theorem prep19_2 : Prepared 19 2 := Or.inr ⟨base19_2,init19_2⟩
 def base19_3 : Nat := baseWord 19 3
-theorem prep19_3 : Prepared 19 3 :=
-  prepared 19 3 base19_3 (by decide +kernel) (by decide +kernel)
+theorem init19_3 : initialOK (boxAt 19 3) (cachedGrid 19 3) base19_3 = true ∧
+    basicTree 19 3 base19_3 = true := by constructor <;> decide +kernel
+theorem prep19_3 : Prepared 19 3 := Or.inr ⟨base19_3,init19_3⟩
 def base19_4 : Nat := baseWord 19 4
-theorem prep19_4 : Prepared 19 4 :=
-  prepared 19 4 base19_4 (by decide +kernel) (by decide +kernel)
+theorem init19_4 : initialOK (boxAt 19 4) (cachedGrid 19 4) base19_4 = true ∧
+    basicTree 19 4 base19_4 = true := by constructor <;> decide +kernel
+theorem prep19_4 : Prepared 19 4 := Or.inr ⟨base19_4,init19_4⟩
 def base19_5 : Nat := baseWord 19 5
-theorem prep19_5 : Prepared 19 5 :=
-  prepared 19 5 base19_5 (by decide +kernel) (by decide +kernel)
+theorem init19_5 : initialOK (boxAt 19 5) (cachedGrid 19 5) base19_5 = true ∧
+    basicTree 19 5 base19_5 = true := by constructor <;> decide +kernel
+theorem prep19_5 : Prepared 19 5 := Or.inr ⟨base19_5,init19_5⟩
 def base19_6 : Nat := baseWord 19 6
-theorem prep19_6 : Prepared 19 6 :=
-  prepared 19 6 base19_6 (by decide +kernel) (by decide +kernel)
+theorem init19_6 : initialOK (boxAt 19 6) (cachedGrid 19 6) base19_6 = true ∧
+    basicTree 19 6 base19_6 = true := by constructor <;> decide +kernel
+theorem prep19_6 : Prepared 19 6 := Or.inr ⟨base19_6,init19_6⟩
 def base19_7 : Nat := baseWord 19 7
-theorem prep19_7 : Prepared 19 7 :=
-  prepared 19 7 base19_7 (by decide +kernel) (by decide +kernel)
+theorem init19_7 : initialOK (boxAt 19 7) (cachedGrid 19 7) base19_7 = true ∧
+    basicTree 19 7 base19_7 = true := by constructor <;> decide +kernel
+theorem prep19_7 : Prepared 19 7 := Or.inr ⟨base19_7,init19_7⟩
 theorem prep19_8 : Prepared 19 8 := Or.inl (by decide +kernel)
 theorem prep19_9 : Prepared 19 9 := Or.inl (by decide +kernel)
 theorem prep19_10 : Prepared 19 10 := Or.inl (by decide +kernel)

@@ -7,38 +7,49 @@ set_option exponentiation.threshold 3000000
 set_option Elab.async false
 
 def base18_0 : Nat := baseWord 18 0
-theorem prep18_0 : Prepared 18 0 :=
-  prepared 18 0 base18_0 (by decide +kernel) (by decide +kernel)
+theorem init18_0 : initialOK (boxAt 18 0) (cachedGrid 18 0) base18_0 = true ∧
+    basicTree 18 0 base18_0 = true := by constructor <;> decide +kernel
+theorem prep18_0 : Prepared 18 0 := Or.inr ⟨base18_0,init18_0⟩
 def base18_1 : Nat := baseWord 18 1
-theorem prep18_1 : Prepared 18 1 :=
-  prepared 18 1 base18_1 (by decide +kernel) (by decide +kernel)
+theorem init18_1 : initialOK (boxAt 18 1) (cachedGrid 18 1) base18_1 = true ∧
+    basicTree 18 1 base18_1 = true := by constructor <;> decide +kernel
+theorem prep18_1 : Prepared 18 1 := Or.inr ⟨base18_1,init18_1⟩
 def base18_2 : Nat := baseWord 18 2
-theorem prep18_2 : Prepared 18 2 :=
-  prepared 18 2 base18_2 (by decide +kernel) (by decide +kernel)
+theorem init18_2 : initialOK (boxAt 18 2) (cachedGrid 18 2) base18_2 = true ∧
+    basicTree 18 2 base18_2 = true := by constructor <;> decide +kernel
+theorem prep18_2 : Prepared 18 2 := Or.inr ⟨base18_2,init18_2⟩
 def base18_3 : Nat := baseWord 18 3
-theorem prep18_3 : Prepared 18 3 :=
-  prepared 18 3 base18_3 (by decide +kernel) (by decide +kernel)
+theorem init18_3 : initialOK (boxAt 18 3) (cachedGrid 18 3) base18_3 = true ∧
+    basicTree 18 3 base18_3 = true := by constructor <;> decide +kernel
+theorem prep18_3 : Prepared 18 3 := Or.inr ⟨base18_3,init18_3⟩
 def base18_4 : Nat := baseWord 18 4
-theorem prep18_4 : Prepared 18 4 :=
-  prepared 18 4 base18_4 (by decide +kernel) (by decide +kernel)
+theorem init18_4 : initialOK (boxAt 18 4) (cachedGrid 18 4) base18_4 = true ∧
+    basicTree 18 4 base18_4 = true := by constructor <;> decide +kernel
+theorem prep18_4 : Prepared 18 4 := Or.inr ⟨base18_4,init18_4⟩
 def base18_5 : Nat := baseWord 18 5
-theorem prep18_5 : Prepared 18 5 :=
-  prepared 18 5 base18_5 (by decide +kernel) (by decide +kernel)
+theorem init18_5 : initialOK (boxAt 18 5) (cachedGrid 18 5) base18_5 = true ∧
+    basicTree 18 5 base18_5 = true := by constructor <;> decide +kernel
+theorem prep18_5 : Prepared 18 5 := Or.inr ⟨base18_5,init18_5⟩
 def base18_6 : Nat := baseWord 18 6
-theorem prep18_6 : Prepared 18 6 :=
-  prepared 18 6 base18_6 (by decide +kernel) (by decide +kernel)
+theorem init18_6 : initialOK (boxAt 18 6) (cachedGrid 18 6) base18_6 = true ∧
+    basicTree 18 6 base18_6 = true := by constructor <;> decide +kernel
+theorem prep18_6 : Prepared 18 6 := Or.inr ⟨base18_6,init18_6⟩
 def base18_7 : Nat := baseWord 18 7
-theorem prep18_7 : Prepared 18 7 :=
-  prepared 18 7 base18_7 (by decide +kernel) (by decide +kernel)
+theorem init18_7 : initialOK (boxAt 18 7) (cachedGrid 18 7) base18_7 = true ∧
+    basicTree 18 7 base18_7 = true := by constructor <;> decide +kernel
+theorem prep18_7 : Prepared 18 7 := Or.inr ⟨base18_7,init18_7⟩
 def base18_8 : Nat := baseWord 18 8
-theorem prep18_8 : Prepared 18 8 :=
-  prepared 18 8 base18_8 (by decide +kernel) (by decide +kernel)
+theorem init18_8 : initialOK (boxAt 18 8) (cachedGrid 18 8) base18_8 = true ∧
+    basicTree 18 8 base18_8 = true := by constructor <;> decide +kernel
+theorem prep18_8 : Prepared 18 8 := Or.inr ⟨base18_8,init18_8⟩
 def base18_9 : Nat := baseWord 18 9
-theorem prep18_9 : Prepared 18 9 :=
-  prepared 18 9 base18_9 (by decide +kernel) (by decide +kernel)
+theorem init18_9 : initialOK (boxAt 18 9) (cachedGrid 18 9) base18_9 = true ∧
+    basicTree 18 9 base18_9 = true := by constructor <;> decide +kernel
+theorem prep18_9 : Prepared 18 9 := Or.inr ⟨base18_9,init18_9⟩
 def base18_10 : Nat := baseWord 18 10
-theorem prep18_10 : Prepared 18 10 :=
-  prepared 18 10 base18_10 (by decide +kernel) (by decide +kernel)
+theorem init18_10 : initialOK (boxAt 18 10) (cachedGrid 18 10) base18_10 = true ∧
+    basicTree 18 10 base18_10 = true := by constructor <;> decide +kernel
+theorem prep18_10 : Prepared 18 10 := Or.inr ⟨base18_10,init18_10⟩
 theorem prep18_11 : Prepared 18 11 := Or.inl (by decide +kernel)
 theorem prep18_12 : Prepared 18 12 := Or.inl (by decide +kernel)
 theorem prep18_13 : Prepared 18 13 := Or.inl (by decide +kernel)

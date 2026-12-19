@@ -9,6 +9,8 @@ def offset : Int := 2^62
 def sample (v s : Bool) (k n x : Nat) :=
   if s then pick v n x else pick v k (x <<< (64*(step v*k)))
 
+/-- Read an entire boundary at each de Casteljau iteration. The right
+    boundary already occupies its final lanes. -/
 def edges (v s : Bool) : Nat → Nat → Nat → Nat
   | k, 0, x => sample v s k 0 x
   | k, n+1, x =>
@@ -250,4 +252,3 @@ def verify (credit : Method → Box → Nat) :=
   check (fun m b x => nonnegative x (grant credit m b))
 
 end Stage8Universal.Core.Bisect
-

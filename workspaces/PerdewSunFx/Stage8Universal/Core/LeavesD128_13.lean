@@ -7,77 +7,101 @@ set_option exponentiation.threshold 3000000
 set_option Elab.async false
 
 def base13_0 : Nat := baseWord 13 0
-theorem prep13_0 : Prepared 13 0 :=
-  prepared 13 0 base13_0 (by decide +kernel) (by decide +kernel)
+theorem init13_0 : initialOK (boxAt 13 0) (cachedGrid 13 0) base13_0 = true ∧
+    basicTree 13 0 base13_0 = true := by constructor <;> decide +kernel
+theorem prep13_0 : Prepared 13 0 := Or.inr ⟨base13_0,init13_0⟩
 def base13_1 : Nat := baseWord 13 1
-theorem prep13_1 : Prepared 13 1 :=
-  prepared 13 1 base13_1 (by decide +kernel) (by decide +kernel)
+theorem init13_1 : initialOK (boxAt 13 1) (cachedGrid 13 1) base13_1 = true ∧
+    basicTree 13 1 base13_1 = true := by constructor <;> decide +kernel
+theorem prep13_1 : Prepared 13 1 := Or.inr ⟨base13_1,init13_1⟩
 def base13_2 : Nat := baseWord 13 2
-theorem prep13_2 : Prepared 13 2 :=
-  prepared 13 2 base13_2 (by decide +kernel) (by decide +kernel)
+theorem init13_2 : initialOK (boxAt 13 2) (cachedGrid 13 2) base13_2 = true ∧
+    basicTree 13 2 base13_2 = true := by constructor <;> decide +kernel
+theorem prep13_2 : Prepared 13 2 := Or.inr ⟨base13_2,init13_2⟩
 def base13_3 : Nat := baseWord 13 3
-theorem prep13_3 : Prepared 13 3 :=
-  prepared 13 3 base13_3 (by decide +kernel) (by decide +kernel)
+theorem init13_3 : initialOK (boxAt 13 3) (cachedGrid 13 3) base13_3 = true ∧
+    basicTree 13 3 base13_3 = true := by constructor <;> decide +kernel
+theorem prep13_3 : Prepared 13 3 := Or.inr ⟨base13_3,init13_3⟩
 def base13_4 : Nat := baseWord 13 4
-theorem prep13_4 : Prepared 13 4 :=
-  prepared 13 4 base13_4 (by decide +kernel) (by decide +kernel)
+theorem init13_4 : initialOK (boxAt 13 4) (cachedGrid 13 4) base13_4 = true ∧
+    basicTree 13 4 base13_4 = true := by constructor <;> decide +kernel
+theorem prep13_4 : Prepared 13 4 := Or.inr ⟨base13_4,init13_4⟩
 def base13_5 : Nat := baseWord 13 5
-theorem prep13_5 : Prepared 13 5 :=
-  prepared 13 5 base13_5 (by decide +kernel) (by decide +kernel)
+theorem init13_5 : initialOK (boxAt 13 5) (cachedGrid 13 5) base13_5 = true ∧
+    basicTree 13 5 base13_5 = true := by constructor <;> decide +kernel
+theorem prep13_5 : Prepared 13 5 := Or.inr ⟨base13_5,init13_5⟩
 def base13_6 : Nat := baseWord 13 6
-theorem prep13_6 : Prepared 13 6 :=
-  prepared 13 6 base13_6 (by decide +kernel) (by decide +kernel)
+theorem init13_6 : initialOK (boxAt 13 6) (cachedGrid 13 6) base13_6 = true ∧
+    basicTree 13 6 base13_6 = true := by constructor <;> decide +kernel
+theorem prep13_6 : Prepared 13 6 := Or.inr ⟨base13_6,init13_6⟩
 def base13_7 : Nat := baseWord 13 7
-theorem prep13_7 : Prepared 13 7 :=
-  prepared 13 7 base13_7 (by decide +kernel) (by decide +kernel)
+theorem init13_7 : initialOK (boxAt 13 7) (cachedGrid 13 7) base13_7 = true ∧
+    basicTree 13 7 base13_7 = true := by constructor <;> decide +kernel
+theorem prep13_7 : Prepared 13 7 := Or.inr ⟨base13_7,init13_7⟩
 def base13_8 : Nat := baseWord 13 8
-theorem prep13_8 : Prepared 13 8 :=
-  prepared 13 8 base13_8 (by decide +kernel) (by decide +kernel)
+theorem init13_8 : initialOK (boxAt 13 8) (cachedGrid 13 8) base13_8 = true ∧
+    basicTree 13 8 base13_8 = true := by constructor <;> decide +kernel
+theorem prep13_8 : Prepared 13 8 := Or.inr ⟨base13_8,init13_8⟩
 def base13_9 : Nat := baseWord 13 9
-theorem prep13_9 : Prepared 13 9 :=
-  prepared 13 9 base13_9 (by decide +kernel) (by decide +kernel)
+theorem init13_9 : initialOK (boxAt 13 9) (cachedGrid 13 9) base13_9 = true ∧
+    basicTree 13 9 base13_9 = true := by constructor <;> decide +kernel
+theorem prep13_9 : Prepared 13 9 := Or.inr ⟨base13_9,init13_9⟩
 def base13_10 : Nat := baseWord 13 10
-theorem prep13_10 : Prepared 13 10 :=
-  prepared 13 10 base13_10 (by decide +kernel) (by decide +kernel)
+theorem init13_10 : initialOK (boxAt 13 10) (cachedGrid 13 10) base13_10 = true ∧
+    basicTree 13 10 base13_10 = true := by constructor <;> decide +kernel
+theorem prep13_10 : Prepared 13 10 := Or.inr ⟨base13_10,init13_10⟩
 def base13_11 : Nat := baseWord 13 11
-theorem prep13_11 : Prepared 13 11 :=
-  prepared 13 11 base13_11 (by decide +kernel) (by decide +kernel)
+theorem init13_11 : initialOK (boxAt 13 11) (cachedGrid 13 11) base13_11 = true ∧
+    basicTree 13 11 base13_11 = true := by constructor <;> decide +kernel
+theorem prep13_11 : Prepared 13 11 := Or.inr ⟨base13_11,init13_11⟩
 def base13_12 : Nat := baseWord 13 12
-theorem prep13_12 : Prepared 13 12 :=
-  prepared 13 12 base13_12 (by decide +kernel) (by decide +kernel)
+theorem init13_12 : initialOK (boxAt 13 12) (cachedGrid 13 12) base13_12 = true ∧
+    basicTree 13 12 base13_12 = true := by constructor <;> decide +kernel
+theorem prep13_12 : Prepared 13 12 := Or.inr ⟨base13_12,init13_12⟩
 def base13_13 : Nat := baseWord 13 13
-theorem prep13_13 : Prepared 13 13 :=
-  prepared 13 13 base13_13 (by decide +kernel) (by decide +kernel)
+theorem init13_13 : initialOK (boxAt 13 13) (cachedGrid 13 13) base13_13 = true ∧
+    basicTree 13 13 base13_13 = true := by constructor <;> decide +kernel
+theorem prep13_13 : Prepared 13 13 := Or.inr ⟨base13_13,init13_13⟩
 def base13_14 : Nat := baseWord 13 14
-theorem prep13_14 : Prepared 13 14 :=
-  prepared 13 14 base13_14 (by decide +kernel) (by decide +kernel)
+theorem init13_14 : initialOK (boxAt 13 14) (cachedGrid 13 14) base13_14 = true ∧
+    basicTree 13 14 base13_14 = true := by constructor <;> decide +kernel
+theorem prep13_14 : Prepared 13 14 := Or.inr ⟨base13_14,init13_14⟩
 def base13_15 : Nat := baseWord 13 15
-theorem prep13_15 : Prepared 13 15 :=
-  prepared 13 15 base13_15 (by decide +kernel) (by decide +kernel)
+theorem init13_15 : initialOK (boxAt 13 15) (cachedGrid 13 15) base13_15 = true ∧
+    basicTree 13 15 base13_15 = true := by constructor <;> decide +kernel
+theorem prep13_15 : Prepared 13 15 := Or.inr ⟨base13_15,init13_15⟩
 def base13_16 : Nat := baseWord 13 16
-theorem prep13_16 : Prepared 13 16 :=
-  prepared 13 16 base13_16 (by decide +kernel) (by decide +kernel)
+theorem init13_16 : initialOK (boxAt 13 16) (cachedGrid 13 16) base13_16 = true ∧
+    basicTree 13 16 base13_16 = true := by constructor <;> decide +kernel
+theorem prep13_16 : Prepared 13 16 := Or.inr ⟨base13_16,init13_16⟩
 def base13_17 : Nat := baseWord 13 17
-theorem prep13_17 : Prepared 13 17 :=
-  prepared 13 17 base13_17 (by decide +kernel) (by decide +kernel)
+theorem init13_17 : initialOK (boxAt 13 17) (cachedGrid 13 17) base13_17 = true ∧
+    basicTree 13 17 base13_17 = true := by constructor <;> decide +kernel
+theorem prep13_17 : Prepared 13 17 := Or.inr ⟨base13_17,init13_17⟩
 def base13_18 : Nat := baseWord 13 18
-theorem prep13_18 : Prepared 13 18 :=
-  prepared 13 18 base13_18 (by decide +kernel) (by decide +kernel)
+theorem init13_18 : initialOK (boxAt 13 18) (cachedGrid 13 18) base13_18 = true ∧
+    basicTree 13 18 base13_18 = true := by constructor <;> decide +kernel
+theorem prep13_18 : Prepared 13 18 := Or.inr ⟨base13_18,init13_18⟩
 def base13_19 : Nat := baseWord 13 19
-theorem prep13_19 : Prepared 13 19 :=
-  prepared 13 19 base13_19 (by decide +kernel) (by decide +kernel)
+theorem init13_19 : initialOK (boxAt 13 19) (cachedGrid 13 19) base13_19 = true ∧
+    basicTree 13 19 base13_19 = true := by constructor <;> decide +kernel
+theorem prep13_19 : Prepared 13 19 := Or.inr ⟨base13_19,init13_19⟩
 def base13_20 : Nat := baseWord 13 20
-theorem prep13_20 : Prepared 13 20 :=
-  prepared 13 20 base13_20 (by decide +kernel) (by decide +kernel)
+theorem init13_20 : initialOK (boxAt 13 20) (cachedGrid 13 20) base13_20 = true ∧
+    basicTree 13 20 base13_20 = true := by constructor <;> decide +kernel
+theorem prep13_20 : Prepared 13 20 := Or.inr ⟨base13_20,init13_20⟩
 def base13_21 : Nat := baseWord 13 21
-theorem prep13_21 : Prepared 13 21 :=
-  prepared 13 21 base13_21 (by decide +kernel) (by decide +kernel)
+theorem init13_21 : initialOK (boxAt 13 21) (cachedGrid 13 21) base13_21 = true ∧
+    basicTree 13 21 base13_21 = true := by constructor <;> decide +kernel
+theorem prep13_21 : Prepared 13 21 := Or.inr ⟨base13_21,init13_21⟩
 def base13_22 : Nat := baseWord 13 22
-theorem prep13_22 : Prepared 13 22 :=
-  prepared 13 22 base13_22 (by decide +kernel) (by decide +kernel)
+theorem init13_22 : initialOK (boxAt 13 22) (cachedGrid 13 22) base13_22 = true ∧
+    basicTree 13 22 base13_22 = true := by constructor <;> decide +kernel
+theorem prep13_22 : Prepared 13 22 := Or.inr ⟨base13_22,init13_22⟩
 def base13_23 : Nat := baseWord 13 23
-theorem prep13_23 : Prepared 13 23 :=
-  prepared 13 23 base13_23 (by decide +kernel) (by decide +kernel)
+theorem init13_23 : initialOK (boxAt 13 23) (cachedGrid 13 23) base13_23 = true ∧
+    basicTree 13 23 base13_23 = true := by constructor <;> decide +kernel
+theorem prep13_23 : Prepared 13 23 := Or.inr ⟨base13_23,init13_23⟩
 theorem prep13_24 : Prepared 13 24 := Or.inl (by decide +kernel)
 theorem prep13_25 : Prepared 13 25 := Or.inl (by decide +kernel)
 theorem prep13_26 : Prepared 13 26 := Or.inl (by decide +kernel)
