@@ -82,7 +82,8 @@ def build(tmp, env, files, workers):
     for pattern, n, label, shards in [
         (r"RootsD128_\d+", 1200, "root", 8),
         (r"AxisRadial\d+|AxisAngular\d+", 74, "basis_row", 49),
-        (r"SimpleD128", 652, "simple_leaf", 1),
+        (r"SimpleD128", 652, "unsplit_simple_leaf", 1),
+        (r"LeavesD128_\d+", 548, "packed_base_and_basic_tree", 24),
     ]:
         times = [duration for module, duration in elapsed.items()
                  if re.fullmatch(pattern, module.split(".")[-1])]
@@ -155,6 +156,10 @@ COMPONENTS = [
     "D128.Basis.AxisCheck.all_radial", "D128.Basis.AxisCheck.all_angular",
     "D128.Basis.AxisCheck.radial_sound", "D128.Basis.AxisCheck.angular_sound",
     "D128.Basis.AxisCheck.intermediate_bound", "D128.zip_index", "D128.cachedGrid_eq",
+    "D128.initial_sound", "D128.floorOn_le", "D128.coarse_bound", "D128.basic_sound",
+    "D128.prepared_all", "D128.method_counts", "D128.certified_of_profiles", "D128.exchange_of_profiles",
+    "Core.Bisect.split_sound", "Core.Bisect.floor_bound", "Bernstein.compare_constant",
+    "Bernstein.packed_leaf", "Bernstein.packed_tree", "D128.certified_packed",
     "Core.Simple.simple_sound", "D128.simpleRows_ok", "D128.simple_count", "D128.simple_box",
     "D128.Basis.packedC_eq", "D128.Basis.precomputed", "D128.Basis.gridValues_eq",
     "Core.Contraction.padded_middle",

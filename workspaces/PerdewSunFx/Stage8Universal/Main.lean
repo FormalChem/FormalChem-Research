@@ -1,3 +1,6 @@
+import Stage8Universal.Core.AllBases
+import Stage8Universal.Analytic.BasicTree
+import Stage8Universal.Analytic.PackedTree
 import Stage8Universal.Core.GridValues
 import Stage8Universal.Analytic.VerifiedAxes
 import Stage8Universal.Analytic.Simple
@@ -221,6 +224,14 @@ theorem certified_of_tree {i j : ℕ} (hi : i < 24) (hj : j < 50)
   rw [cachedGrid_eq hi hj] at ht
   exact ⟨i,j,a,b,ha,hb,hr _ rfl,hu _ rfl rfl,ba,bb,bm,ht⟩
 
+theorem certified_packed {i j x : ℕ} {credit : Method → Box → ℕ}
+    (hi : i < 24) (hj : j < 50)
+    (hx : Bisect.Models x (Rows.base 60 220 (boxAt i j) (Basis.readGrid (cachedGrid i j))))
+    (hv : Bisect.verify credit (treeAt i j) (boxAt i j) x = true)
+    (hc : Credits M pieces T credit (treeAt i j) (boxAt i j)) :
+    CertifiedBox (boxAt i j) (treeAt i j) :=
+  certified_of_tree hi hj (all_radial i hi) (all_angular j hj) (packed_tree hx hv hc)
+
 theorem simple_tree {i j : ℕ} (hi : i < 24)
     (hj : j ∈ simpleRows[i]?.getD []) : TreeCertificate i j := by
   have row := List.all_eq_true.mp simpleRows_ok i (List.mem_range.mpr hi)
@@ -240,6 +251,25 @@ theorem certified_of_remaining
   by_cases hmem : j ∈ simpleRows[i]?.getD []
   · exact simple_box hi hj hmem
   · exact certified_of_tree hi hj (all_radial i hi) (all_angular j hj) (h i hi j hj hmem)
+
+def ProfileCertificate (i j : ℕ) :=
+  ProfileLeaves M (treeAt i j) (boxAt i j)
+    (Rows.base 60 220 (boxAt i j) (Basis.readGrid (cachedGrid i j)))
+
+theorem certified_of_profiles
+    (h : ∀ i < 24, ∀ j < 50, ProfileCertificate i j) :
+    ∀ p ∈ boxes.zip trees, CertifiedBox p.1 p.2 := by
+  apply certified_of_remaining
+  intro i hi j hj hj'
+  obtain hs | ⟨x,hx,hb⟩ := prepared_all i hi j hj
+  · exact (hj' hs).elim
+  have hm := initial_sound hx
+  rw [input_eq] at hm
+  exact basic_sound profile hm hb (h i hi j hj)
+
+theorem exchange_of_profiles
+    (h : ∀ i < 24, ∀ j < 50, ProfileCertificate i j) : ExchangeBound C :=
+  exchange_of_certified_boxes (certified_of_profiles h)
 
 theorem enhancement_factor : enhancement C < 1173526710847 / 10^12 := Fx_lt
 
