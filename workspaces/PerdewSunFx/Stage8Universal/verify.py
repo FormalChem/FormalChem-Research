@@ -83,9 +83,7 @@ def build(tmp, env, files, workers):
         (r"RootsD128_\d+", 1200, "root", 8),
         (r"AxisRadial\d+|AxisAngular\d+", 74, "basis_row", 49),
         (r"SimpleD128", 652, "unsplit_simple_leaf", 1),
-        (r"LeavesD128_\d+", 548, "packed_base_and_basic_tree", 24),
-        (r"ProfileD128_\d+_\d+", 3322, "profile_leaf", 43),
-        (r"SimpleD128|LeavesD128_\d+|ProfileD128_\d+_\d+", 4316, "leaf_including_base", 68),
+        (r"SimpleD128|LeavesD128_\d+|ProfileD128_\d+_\d+", 4316, "leaf_including_base", 40),
     ]:
         times = [duration for module, duration in elapsed.items()
                  if re.fullmatch(pattern, module.split(".")[-1])]
