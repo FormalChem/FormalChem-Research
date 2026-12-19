@@ -1,0 +1,438 @@
+import Stage8Universal.Core.ProfileCheck
+
+namespace Stage8Universal.D128
+set_option maxHeartbeats 0
+set_option maxRecDepth 32768
+set_option exponentiation.threshold 3000000
+set_option Elab.async false
+
+def base4_0 : Nat := baseWord 4 0
+theorem init4_0 : initialOK (boxAt 4 0) (cachedGrid 4 0) base4_0 = true ∧
+    basicTree 4 0 base4_0 = true := by constructor <;> decide +kernel
+theorem prep4_0 : Prepared 4 0 := Or.inr ⟨base4_0,init4_0⟩
+def base4_1 : Nat := baseWord 4 1
+theorem init4_1 : initialOK (boxAt 4 1) (cachedGrid 4 1) base4_1 = true ∧
+    basicTree 4 1 base4_1 = true := by constructor <;> decide +kernel
+theorem prep4_1 : Prepared 4 1 := Or.inr ⟨base4_1,init4_1⟩
+def base4_2 : Nat := baseWord 4 2
+theorem init4_2 : initialOK (boxAt 4 2) (cachedGrid 4 2) base4_2 = true ∧
+    basicTree 4 2 base4_2 = true := by constructor <;> decide +kernel
+theorem prep4_2 : Prepared 4 2 := Or.inr ⟨base4_2,init4_2⟩
+def base4_3 : Nat := baseWord 4 3
+theorem init4_3 : initialOK (boxAt 4 3) (cachedGrid 4 3) base4_3 = true ∧
+    basicTree 4 3 base4_3 = true := by constructor <;> decide +kernel
+theorem prep4_3 : Prepared 4 3 := Or.inr ⟨base4_3,init4_3⟩
+def base4_4 : Nat := baseWord 4 4
+theorem init4_4 : initialOK (boxAt 4 4) (cachedGrid 4 4) base4_4 = true ∧
+    basicTree 4 4 base4_4 = true := by constructor <;> decide +kernel
+theorem prep4_4 : Prepared 4 4 := Or.inr ⟨base4_4,init4_4⟩
+def base4_5 : Nat := baseWord 4 5
+theorem init4_5 : initialOK (boxAt 4 5) (cachedGrid 4 5) base4_5 = true ∧
+    basicTree 4 5 base4_5 = true := by constructor <;> decide +kernel
+theorem prep4_5 : Prepared 4 5 := Or.inr ⟨base4_5,init4_5⟩
+def base4_6 : Nat := baseWord 4 6
+theorem init4_6 : initialOK (boxAt 4 6) (cachedGrid 4 6) base4_6 = true ∧
+    basicTree 4 6 base4_6 = true := by constructor <;> decide +kernel
+theorem prep4_6 : Prepared 4 6 := Or.inr ⟨base4_6,init4_6⟩
+def base4_7 : Nat := baseWord 4 7
+theorem init4_7 : initialOK (boxAt 4 7) (cachedGrid 4 7) base4_7 = true ∧
+    basicTree 4 7 base4_7 = true := by constructor <;> decide +kernel
+theorem prep4_7 : Prepared 4 7 := Or.inr ⟨base4_7,init4_7⟩
+def base4_8 : Nat := baseWord 4 8
+theorem init4_8 : initialOK (boxAt 4 8) (cachedGrid 4 8) base4_8 = true ∧
+    basicTree 4 8 base4_8 = true := by constructor <;> decide +kernel
+theorem prep4_8 : Prepared 4 8 := Or.inr ⟨base4_8,init4_8⟩
+def base4_9 : Nat := baseWord 4 9
+theorem init4_9 : initialOK (boxAt 4 9) (cachedGrid 4 9) base4_9 = true ∧
+    basicTree 4 9 base4_9 = true := by constructor <;> decide +kernel
+theorem prep4_9 : Prepared 4 9 := Or.inr ⟨base4_9,init4_9⟩
+def base4_10 : Nat := baseWord 4 10
+theorem init4_10 : initialOK (boxAt 4 10) (cachedGrid 4 10) base4_10 = true ∧
+    basicTree 4 10 base4_10 = true := by constructor <;> decide +kernel
+theorem prep4_10 : Prepared 4 10 := Or.inr ⟨base4_10,init4_10⟩
+def base4_11 : Nat := baseWord 4 11
+theorem init4_11 : initialOK (boxAt 4 11) (cachedGrid 4 11) base4_11 = true ∧
+    basicTree 4 11 base4_11 = true := by constructor <;> decide +kernel
+theorem prep4_11 : Prepared 4 11 := Or.inr ⟨base4_11,init4_11⟩
+def base4_12 : Nat := baseWord 4 12
+theorem init4_12 : initialOK (boxAt 4 12) (cachedGrid 4 12) base4_12 = true ∧
+    basicTree 4 12 base4_12 = true := by constructor <;> decide +kernel
+theorem prep4_12 : Prepared 4 12 := Or.inr ⟨base4_12,init4_12⟩
+def base4_13 : Nat := baseWord 4 13
+theorem init4_13 : initialOK (boxAt 4 13) (cachedGrid 4 13) base4_13 = true ∧
+    basicTree 4 13 base4_13 = true := by constructor <;> decide +kernel
+theorem prep4_13 : Prepared 4 13 := Or.inr ⟨base4_13,init4_13⟩
+def base4_14 : Nat := baseWord 4 14
+theorem init4_14 : initialOK (boxAt 4 14) (cachedGrid 4 14) base4_14 = true ∧
+    basicTree 4 14 base4_14 = true := by constructor <;> decide +kernel
+theorem prep4_14 : Prepared 4 14 := Or.inr ⟨base4_14,init4_14⟩
+def base4_15 : Nat := baseWord 4 15
+theorem init4_15 : initialOK (boxAt 4 15) (cachedGrid 4 15) base4_15 = true ∧
+    basicTree 4 15 base4_15 = true := by constructor <;> decide +kernel
+theorem prep4_15 : Prepared 4 15 := Or.inr ⟨base4_15,init4_15⟩
+def base4_16 : Nat := baseWord 4 16
+theorem init4_16 : initialOK (boxAt 4 16) (cachedGrid 4 16) base4_16 = true ∧
+    basicTree 4 16 base4_16 = true := by constructor <;> decide +kernel
+theorem prep4_16 : Prepared 4 16 := Or.inr ⟨base4_16,init4_16⟩
+def base4_17 : Nat := baseWord 4 17
+theorem init4_17 : initialOK (boxAt 4 17) (cachedGrid 4 17) base4_17 = true ∧
+    basicTree 4 17 base4_17 = true := by constructor <;> decide +kernel
+theorem prep4_17 : Prepared 4 17 := Or.inr ⟨base4_17,init4_17⟩
+def base4_18 : Nat := baseWord 4 18
+theorem init4_18 : initialOK (boxAt 4 18) (cachedGrid 4 18) base4_18 = true ∧
+    basicTree 4 18 base4_18 = true := by constructor <;> decide +kernel
+theorem prep4_18 : Prepared 4 18 := Or.inr ⟨base4_18,init4_18⟩
+def base4_19 : Nat := baseWord 4 19
+theorem init4_19 : initialOK (boxAt 4 19) (cachedGrid 4 19) base4_19 = true ∧
+    basicTree 4 19 base4_19 = true := by constructor <;> decide +kernel
+theorem prep4_19 : Prepared 4 19 := Or.inr ⟨base4_19,init4_19⟩
+def base4_20 : Nat := baseWord 4 20
+theorem init4_20 : initialOK (boxAt 4 20) (cachedGrid 4 20) base4_20 = true ∧
+    basicTree 4 20 base4_20 = true := by constructor <;> decide +kernel
+theorem prep4_20 : Prepared 4 20 := Or.inr ⟨base4_20,init4_20⟩
+def base4_21 : Nat := baseWord 4 21
+theorem init4_21 : initialOK (boxAt 4 21) (cachedGrid 4 21) base4_21 = true ∧
+    basicTree 4 21 base4_21 = true := by constructor <;> decide +kernel
+theorem prep4_21 : Prepared 4 21 := Or.inr ⟨base4_21,init4_21⟩
+def base4_22 : Nat := baseWord 4 22
+theorem init4_22 : initialOK (boxAt 4 22) (cachedGrid 4 22) base4_22 = true ∧
+    basicTree 4 22 base4_22 = true := by constructor <;> decide +kernel
+theorem prep4_22 : Prepared 4 22 := Or.inr ⟨base4_22,init4_22⟩
+def base4_23 : Nat := baseWord 4 23
+theorem init4_23 : initialOK (boxAt 4 23) (cachedGrid 4 23) base4_23 = true ∧
+    basicTree 4 23 base4_23 = true := by constructor <;> decide +kernel
+theorem prep4_23 : Prepared 4 23 := Or.inr ⟨base4_23,init4_23⟩
+def base4_24 : Nat := baseWord 4 24
+theorem init4_24 : initialOK (boxAt 4 24) (cachedGrid 4 24) base4_24 = true ∧
+    basicTree 4 24 base4_24 = true := by constructor <;> decide +kernel
+theorem prep4_24 : Prepared 4 24 := Or.inr ⟨base4_24,init4_24⟩
+theorem prep4_25 : Prepared 4 25 := Or.inl (by decide +kernel)
+theorem prep4_26 : Prepared 4 26 := Or.inl (by decide +kernel)
+theorem prep4_27 : Prepared 4 27 := Or.inl (by decide +kernel)
+theorem prep4_28 : Prepared 4 28 := Or.inl (by decide +kernel)
+theorem prep4_29 : Prepared 4 29 := Or.inl (by decide +kernel)
+theorem prep4_30 : Prepared 4 30 := Or.inl (by decide +kernel)
+theorem prep4_31 : Prepared 4 31 := Or.inl (by decide +kernel)
+theorem prep4_32 : Prepared 4 32 := Or.inl (by decide +kernel)
+theorem prep4_33 : Prepared 4 33 := Or.inl (by decide +kernel)
+theorem prep4_34 : Prepared 4 34 := Or.inl (by decide +kernel)
+theorem prep4_35 : Prepared 4 35 := Or.inl (by decide +kernel)
+theorem prep4_36 : Prepared 4 36 := Or.inl (by decide +kernel)
+theorem prep4_37 : Prepared 4 37 := Or.inl (by decide +kernel)
+theorem prep4_38 : Prepared 4 38 := Or.inl (by decide +kernel)
+theorem prep4_39 : Prepared 4 39 := Or.inl (by decide +kernel)
+theorem prep4_40 : Prepared 4 40 := Or.inl (by decide +kernel)
+def base4_41 : Nat := baseWord 4 41
+theorem init4_41 : initialOK (boxAt 4 41) (cachedGrid 4 41) base4_41 = true ∧
+    basicTree 4 41 base4_41 = true := by constructor <;> decide +kernel
+theorem prep4_41 : Prepared 4 41 := Or.inr ⟨base4_41,init4_41⟩
+def base4_42 : Nat := baseWord 4 42
+theorem init4_42 : initialOK (boxAt 4 42) (cachedGrid 4 42) base4_42 = true ∧
+    basicTree 4 42 base4_42 = true := by constructor <;> decide +kernel
+theorem prep4_42 : Prepared 4 42 := Or.inr ⟨base4_42,init4_42⟩
+def base4_43 : Nat := baseWord 4 43
+theorem init4_43 : initialOK (boxAt 4 43) (cachedGrid 4 43) base4_43 = true ∧
+    basicTree 4 43 base4_43 = true := by constructor <;> decide +kernel
+theorem prep4_43 : Prepared 4 43 := Or.inr ⟨base4_43,init4_43⟩
+def base4_44 : Nat := baseWord 4 44
+theorem init4_44 : initialOK (boxAt 4 44) (cachedGrid 4 44) base4_44 = true ∧
+    basicTree 4 44 base4_44 = true := by constructor <;> decide +kernel
+theorem prep4_44 : Prepared 4 44 := Or.inr ⟨base4_44,init4_44⟩
+def base4_45 : Nat := baseWord 4 45
+theorem init4_45 : initialOK (boxAt 4 45) (cachedGrid 4 45) base4_45 = true ∧
+    basicTree 4 45 base4_45 = true := by constructor <;> decide +kernel
+theorem prep4_45 : Prepared 4 45 := Or.inr ⟨base4_45,init4_45⟩
+def base4_46 : Nat := baseWord 4 46
+theorem init4_46 : initialOK (boxAt 4 46) (cachedGrid 4 46) base4_46 = true ∧
+    basicTree 4 46 base4_46 = true := by constructor <;> decide +kernel
+theorem prep4_46 : Prepared 4 46 := Or.inr ⟨base4_46,init4_46⟩
+def base4_47 : Nat := baseWord 4 47
+theorem init4_47 : initialOK (boxAt 4 47) (cachedGrid 4 47) base4_47 = true ∧
+    basicTree 4 47 base4_47 = true := by constructor <;> decide +kernel
+theorem prep4_47 : Prepared 4 47 := Or.inr ⟨base4_47,init4_47⟩
+def base4_48 : Nat := baseWord 4 48
+theorem init4_48 : initialOK (boxAt 4 48) (cachedGrid 4 48) base4_48 = true ∧
+    basicTree 4 48 base4_48 = true := by constructor <;> decide +kernel
+theorem prep4_48 : Prepared 4 48 := Or.inr ⟨base4_48,init4_48⟩
+def base4_49 : Nat := baseWord 4 49
+theorem init4_49 : initialOK (boxAt 4 49) (cachedGrid 4 49) base4_49 = true ∧
+    basicTree 4 49 base4_49 = true := by constructor <;> decide +kernel
+theorem prep4_49 : Prepared 4 49 := Or.inr ⟨base4_49,init4_49⟩
+
+theorem prep4 : ∀ j < 50, Prepared 4 j := by
+  have h : Segment (Prepared 4) 0 50 :=
+    ⟨prep4_0, prep4_1, prep4_2, prep4_3, prep4_4,
+     prep4_5, prep4_6, prep4_7, prep4_8, prep4_9,
+     prep4_10, prep4_11, prep4_12, prep4_13, prep4_14,
+     prep4_15, prep4_16, prep4_17, prep4_18, prep4_19,
+     prep4_20, prep4_21, prep4_22, prep4_23, prep4_24,
+     prep4_25, prep4_26, prep4_27, prep4_28, prep4_29,
+     prep4_30, prep4_31, prep4_32, prep4_33, prep4_34,
+     prep4_35, prep4_36, prep4_37, prep4_38, prep4_39,
+     prep4_40, prep4_41, prep4_42, prep4_43, prep4_44,
+     prep4_45, prep4_46, prep4_47, prep4_48, prep4_49, True.intro⟩
+  exact fun j hj => fromSegment h j (Nat.zero_le _) hj
+
+end Stage8Universal.D128
+
+namespace Stage8Universal.D128.Candidate
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+set_option exponentiation.threshold 15000000
+set_option Elab.async false
+
+theorem pr4_4_0 : Plan (.leaf .profile) ((((((((boxAt 4 4).child true false).child true false).child false false).child true false).child false false).child true false).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true false base4_4))))))) :=
+  .profile ⟨9066243829,11256095018,212822817264234599260013497155584,223004024108522519514752839843840,263265461967868894226010848886784,272297191711339423332539943616512,299029284015475765632770366242816,332782343245354405100740128276480⟩ ⟨5529641431,5677088195,79308215695195163219158941111393,80753024310678450516189642036321,82749392703535854671510221689953,85267565104333361509854406317153,83544964813973624598159839007841,84431087847248400558965572047969⟩ (by decide +kernel)
+theorem pr4_4_1 : Plan (.leaf .profile) ((((((((boxAt 4 4).child true false).child true false).child false false).child true false).child false false).child true false).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true false base4_4))))))) :=
+  .profile ⟨9066243829,11256095018,212822817264234599260013497155584,223004024108522519514752839843840,263265461967868894226010848886784,272297191711339423332539943616512,299029284015475765632770366242816,332782343245354405100740128276480⟩ ⟨5386277031,5628047509,75480637045934102403727512043520,75555526547872545663803619016704,78804329930400099259974114344960,75913691710103986385824822329344,84394648703740117522641196154880,84222795561134308184005445419008⟩ (by decide +kernel)
+theorem pr4_4_2 : Plan (.leaf .profile) (((((((boxAt 4 4).child true false).child true false).child false false).child true false).child false false).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true false base4_4)))))) :=
+  .profile ⟨9066243829,11256095018,212822817264234599260013497155584,223004024108522519514752839843840,263265461967868894226010848886784,272297191711339423332539943616512,299029284015475765632770366242816,332782343245354405100740128276480⟩ ⟨5386277031,5628047509,75480637045934102403727512043520,75555526547872545663803619016704,78804329930400099259974114344960,75913691710103986385824822329344,84394648703740117522641196154880,84222795561134308184005445419008⟩ (by decide +kernel)
+theorem pr4_4_3 : Plan (.leaf .profile) ((((((boxAt 4 4).child true false).child true false).child false false).child true false).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true false base4_4))))) :=
+  .profile ⟨9066243829,11256095018,212822817264234599260013497155584,223004024108522519514752839843840,263265461967868894226010848886784,272297191711339423332539943616512,299029284015475765632770366242816,332782343245354405100740128276480⟩ ⟨5271298547,5557979469,73491436932512480635971560957998,75070990859447319209112928675886,76266504938505921541168312248366,73758309783907546544358694742062,77366377240716974981402103277614,80886112286250316952273139951662⟩ (by decide +kernel)
+theorem pr4_4_4 : Plan (.leaf .profile) (((((boxAt 4 4).child true false).child true false).child false false).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true false base4_4)))) :=
+  .profile ⟨9038938247,9548306858,209412205082376794632379759946061,214241745009434532832702640253261,218001825809139872843326386170189,222709759676011908052752044747085,227887938506089627317285802568013,233272010047947610314311754148173⟩ ⟨5113743555,5502176494,68859916470770175340967917768006,70991420418254871322458527878470,73527904775044764570673644817734,76255405155790935529175209463110,73945119069385966915558871387462,78147662820055861406823047744838⟩ (by decide +kernel)
+theorem pr4_4_5 : Plan (.leaf .profile) ((((boxAt 4 4).child true false).child true false).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide true false base4_4))) :=
+  .profile ⟨9066243829,11256095018,212822817264234599260013497155584,223004024108522519514752839843840,263265461967868894226010848886784,272297191711339423332539943616512,299029284015475765632770366242816,332782343245354405100740128276480⟩ ⟨4889766370,5438870742,63862714350820724944001019730104,66068310494711159290743367194808,68007549498876733191777220352184,71267683864002551082383090964664,77600326530094753309245497989304,74925592495637913829698171099320⟩ (by decide +kernel)
+theorem pr4_4_6 : Plan (.leaf .profile) (((boxAt 4 4).child true false).child true true) (Core.Bisect.divide true true (Core.Bisect.divide true false base4_4)) :=
+  .profile ⟨8529083005,9486892619,184298388004767115306763889132904,192068731156187652913587540444520,202171688145230667356315507737960,205695592428370131584872629388648,220169830865399676716554077848936,230061032359779179598436893443432⟩ ⟨4502438007,5386277031,51832254388393720759473441603584,58277423149778253705969408147456,68676998285581875435062092103680,59678007962088320916543089147904,75217145067085034447383868473344,75490918212792242305981464182784⟩ (by decide +kernel)
+theorem pr4_4_7 : Plan (.leaf .profile) (((boxAt 4 4).child true true).child true false) (Core.Bisect.divide true false (Core.Bisect.divide true true base4_4)) :=
+  .profile ⟨7879266513,9004876015,160050597918715638086426523860992,170648757159056154961214357635072,178158748754626631650862446936064,180037251244914350528141425901568,197467367228495257595082161782784,207750214290159771323653968363520⟩ ⟨4367590869,5036638378,49864727816901196655094780326885,47773212690553280419330747200485,59846103996048718458945686664165,61864394408704088275933183276005,63812205139570838326408912761829,66910675495115258194180156617701⟩ (by decide +kernel)
+theorem pr4_4_8 : Plan (.leaf .profile) ((((boxAt 4 4).child true true).child true true).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide true true base4_4))) :=
+  .profile ⟨7664434523,8273733713,150407907764541284538510925361700,154861095532743739454428540039716,162195409608107326569394868580900,167109897801651901774467259691556,171127589001988091225270218125860,175165750490864002822238138266148⟩ ⟨4336123511,4767708436,49509372170673397606420424786040,47781866467728312123141205360760,51498221281058842081517905739896,55892369471029057939200800292984,58857952940804168726038420488312,61115004682803359459282171560056⟩ (by decide +kernel)
+theorem pr4_4_9 : Plan (.leaf .profile) ((((boxAt 4 4).child true true).child true true).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide true true base4_4))) :=
+  .profile ⟨7854352678,8473792496,158862894473123937267658742533708,164840992797525479072834657160780,169945776829868867832110118571596,173572809133407924173203228560972,177430992604147287410470175870540,182130189144365486441574480711244⟩ ⟨4146205357,4567649653,47559482685449975931374206998369,42596449897067452176394206336865,54943987630736949583312446838625,48111546472631968035973307586401,49177139803540188652870658709345,54341062543523384970421702514529⟩ (by decide +kernel)
+theorem plan4_4 : Plan (treeAt 4 4) (boxAt 4 4) base4_4 :=
+  (.fork (.fork (.fork (.fork (.fork (.fork (.fork pr4_4_0 pr4_4_1) pr4_4_2) pr4_4_3) pr4_4_4) pr4_4_5) pr4_4_6) (.fork pr4_4_7 (.fork pr4_4_8 pr4_4_9)))
+
+theorem pr4_5_0 : Plan (.leaf .profile) ((((boxAt 4 5).child true false).child true false).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true false base4_5))) :=
+  .profile ⟨6988082777,7879266513,124600982106189937106823560560640,130184305287657905830742242361344,143458191717983190709036799492096,142131776259319001899440403382272,151682478105072649569686391881728,160073405091516786864219110768640⟩ ⟨4125110599,4526041667,48097950740091329136354969249632,40785872073714782978884363609952,53204172966791224866604245837664,49677686292312986167482161555296,48912568834177915265858924963680,52716796506603876582728841815904⟩ (by decide +kernel)
+theorem pr4_5_1 : Plan (.leaf .profile) ((((((boxAt 4 5).child true false).child true false).child false true).child true false).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide true false base4_5))))) :=
+  .profile ⟨7658474653,7949311756,150170594735347905471480737879073,152477200221696881147229204436001,155015518884187430871646258123809,157831320633406642812561029649441,160747740805721066778834515055649,163201330510004701189258164884513⟩ ⟨4135394939,4336123512,47902218285631891585168853326150,45052389917907362070428571818310,46355553876941298055317299288390,47954885723382358023723762473286,48939673809949407354481773795654,49509372184864157217256489507142⟩ (by decide +kernel)
+theorem pr4_5_2 : Plan (.leaf .profile) ((((((boxAt 4 5).child true false).child true false).child false true).child true false).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide true false base4_5))))) :=
+  .profile ⟨7751065566,8044270834,154081288175831208747071974742032,156651726002099270344357151053840,159634170814086456370625042782224,162382333471931595907471938492432,164851740815653332530457167861776,167125049563202407109969258289168⟩ ⟨4042804026,4241164435,46688927053057842808075300335824,48733931281187039155557148618960,48871165340649966696283294888144,44651612487967784403077185892560,46327826881506179990095061283024,47353898612222453215751860875472⟩ (by decide +kernel)
+theorem pr4_5_3 : Plan (.leaf .profile) (((((boxAt 4 5).child true false).child true false).child false true).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide true false base4_5)))) :=
+  .profile ⟨6988082777,7879266513,124600982106189937106823560560640,130184305287657905830742242361344,143458191717983190709036799492096,142131776259319001899440403382272,151682478105072649569686391881728,160073405091516786864219110768640⟩ ⟨3944434613,4227985853,40641722616056768150959090339749,39529146135697101662380080009125,58101505586898690162298161762213,38883345809890240443373214535589,49741628062530371992289981796261,44978751505707103869117329084325⟩ (by decide +kernel)
+theorem pr4_5_4 : Plan (.leaf .profile) (((((boxAt 4 5).child true false).child true true).child false false).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide true false base4_5)))) :=
+  .profile ⟨6988082777,7879266513,124600982106189937106823560560640,130184305287657905830742242361344,143458191717983190709036799492096,142131776259319001899440403382272,151682478105072649569686391881728,160073405091516786864219110768640⟩ ⟨4027122743,4305786587,45762935865970812169561194900028,49460429849323122338486566267452,49710482312174935856091252140604,40151682536757277248970067814972,47825979473396607003049174510140,48980246244924011913349407189564⟩ (by decide +kernel)
+theorem pr4_5_5 : Plan (.leaf .profile) ((((((boxAt 4 5).child true false).child true true).child false false).child true true).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide true false base4_5))))) :=
+  .profile ⟨6953088086,7206443812,123490567534660197093372576895972,124819320852145370390377220510692,126853293197013196591723489760228,129137943586373862441605723034596,131405782228399201883955832263652,133564850593167544402623788979172⟩ ⟨4019827877,4203506954,45256180089641247503242464205475,47918138185115990140430224857763,49262102972600672698233939172003,47413614475024346695250319383203,45969664628235963653000835766947,46585829181825387951722967210659⟩ (by decide +kernel)
+theorem pr4_5_6 : Plan (.leaf .profile) ((((((boxAt 4 5).child true false).child true true).child false false).child true true).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide true false base4_5))))) :=
+  .profile ⟨6988082777,7879266513,124600982106189937106823560560640,130184305287657905830742242361344,143458191717983190709036799492096,142131776259319001899440403382272,151682478105072649569686391881728,160073405091516786864219110768640⟩ ⟨3933682078,4115314849,41051316812906112501005197734883,38206205109613536206486892934115,46250441656538686184258325148643,47381028056985229722385158468579,48407581852813358017841351586787,48193806847272392802633413784547⟩ (by decide +kernel)
+theorem pr4_5_7 : Plan (.leaf .profile) (((((boxAt 4 5).child true false).child true true).child false true).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide true false base4_5)))) :=
+  .profile ⟨6988082777,7879266513,124600982106189937106823560560640,130184305287657905830742242361344,143458191717983190709036799492096,142131776259319001899440403382272,151682478105072649569686391881728,160073405091516786864219110768640⟩ ⟨3850738533,4125110600,40616723497972696536696464205382,42382829693033336137587273098822,29859273235331859239461520270918,46208294846630615020056178189894,48862971356722105986115735774790,48097950726150034235207011657286⟩ (by decide +kernel)
+theorem pr4_5_8 : Plan (.leaf .profile) (((((boxAt 4 5).child true false).child true true).child false true).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide true false base4_5)))) :=
+  .profile ⟨6988082777,7879266513,124600982106189937106823560560640,130184305287657905830742242361344,143458191717983190709036799492096,142131776259319001899440403382272,151682478105072649569686391881728,160073405091516786864219110768640⟩ ⟨3761390482,4027122744,37125200577192489333238847732065,39202440714350885844951747230049,41666574713795600579823697623393,43782756411558648566224172054881,33924888531549388895006822988129,45762935932314081774918651836769⟩ (by decide +kernel)
+theorem pr4_5_9 : Plan (.leaf .profile) ((((((boxAt 4 5).child true true).child true false).child false false).child true false).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true true base4_5))))) :=
+  .profile ⟨6795415189,7039233885,119600724518059375160966387034982,120519085540632620408552066083686,121645380804798542758545153289062,122542837118610504665467350903654,124951345902761413231853099510630,126162713504439961758291663743846⟩ ⟨3928671559,4105973676,41215421365700202750177576613603,37505553101378554534702218868451,45301968518256091664826961098467,47092999721266321372813407680227,48190463625240900864646608189155,48217251543126301661315377788643⟩ (by decide +kernel)
+theorem pr4_5_10 : Plan (.leaf .profile) (((((((boxAt 4 5).child true true).child true false).child false false).child true false).child false true).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true true base4_5)))))) :=
+  .profile ⟨6958505358,7125379683,123666240217388807942556975819844,124593003188236679736784887147588,125771506687709800760252547132484,127135339954146933047142952397892,128578923825349566385133975956548,130039252289084116092805641071684⟩ ⟨3888569164,4019827878,41492980542169369603024285171399,41799319309089753985427807764167,37061385600298798706287659024071,40778607657128025767035612004039,43353921079178590240434900008647,45256180162103455157242156908231⟩ (by decide +kernel)
+theorem pr4_5_11 : Plan (.leaf .profile) (((((((boxAt 4 5).child true true).child true false).child false false).child true false).child false true).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true true base4_5)))))) :=
+  .profile ⟨6879607487,7043663206,121392517009469560646921399025845,122191788701340409538856716320949,123128949918998644246255092089013,124286646325965068786339212411061,125228115475986149958996683636917,126590650720715556849949161013429⟩ ⟨3844479261,3973727012,40408616596531724405657247040125,41294132399001529791748321723005,41924746696808181428295102513789,42009660242443122018011927167613,38697362763993773477462576611965,41607709132260121854849613185661⟩ (by decide +kernel)
+theorem pr4_5_12 : Plan (.leaf .profile) (((((boxAt 4 5).child true true).child true false).child false false).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide true true base4_5)))) :=
+  .profile ⟨6644734720,6963799786,116233535300521173886383064325027,118328941775072041188148282629027,119024306148267933776770196020131,119737467574599876312624811973539,121753410476043127331027542317987,123838970900034639022549645106083⟩ ⟨3759232381,4012863858,37041109819823224886936724565141,39011488478446260157776745720981,41350243663184490644889410989205,43449172524973769205346020355221,35108896134951622028332639710357,44733730154454060362034660502677⟩ (by decide +kernel)
+theorem pr4_5_13 : Plan (.leaf .profile) (((((boxAt 4 5).child true true).child true false).child false true).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide true true base4_5)))) :=
+  .profile ⟨6963799785,7297671280,123838970867352269584133743134360,125641084384719620585883428144792,128730438050004470912015249393304,131857806314559688130335163762328,134697656583987670223997170566808,137281837891211814184957158835864⟩ ⟨3376828505,3939633256,31577962204215542727552381485056,28160627203452830502035975569408,37287904403709833064432701276160,26922971134482199774341745344512,45866400437516588361436452880384,40810202689765389762335789285376⟩ (by decide +kernel)
+theorem pr4_5_14 : Plan (.leaf .profile) ((((((boxAt 4 5).child true true).child true false).child false true).child true true).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide true true base4_5))))) :=
+  .profile ⟨6809385582,7047992084,119869964312133491752384855024889,120808699325944864183795674260729,121897170296574180959386002793721,122973130381453484017059699369209,125067023479558202330640569869561,126652847374554593452216632222969⟩ ⟨3376828505,3939633256,31577962204215542727552381485056,28160627203452830502035975569408,37287904403709833064432701276160,26922971134482199774341745344512,45866400437516588361436452880384,40810202689765389762335789285376⟩ (by decide +kernel)
+theorem pr4_5_15 : Plan (.leaf .profile) ((((((boxAt 4 5).child true true).child true false).child false true).child true true).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide true true base4_5))))) :=
+  .profile ⟨6891711014,7132184382,121695175344312472851629995974138,122930057066871133835130598055418,124495828949546400229834851606010,125891944966790759720464093797882,128229785320833555911118348606970,130337230480430963859391592259066⟩ ⟨3376828505,3939633256,31577962204215542727552381485056,28160627203452830502035975569408,37287904403709833064432701276160,26922971134482199774341745344512,45866400437516588361436452880384,40810202689765389762335789285376⟩ (by decide +kernel)
+theorem pr4_5_16 : Plan (.leaf .profile) (((boxAt 4 5).child true true).child true true) (Core.Bisect.divide true true (Core.Bisect.divide true true base4_5)) :=
+  .profile ⟨6362569487,6974036446,106122657272952068677311617427702,110150133766762448102925119383798,114807732757993287077096431413494,120472686088991075296206625564918,118481108432673408979829238655222,124173350896044802180504068942070⟩ ⟨3376828505,3939633256,31577962204215542727552381485056,28160627203452830502035975569408,37287904403709833064432701276160,26922971134482199774341745344512,45866400437516588361436452880384,40810202689765389762335789285376⟩ (by decide +kernel)
+theorem plan4_5 : Plan (treeAt 4 5) (boxAt 4 5) base4_5 :=
+  (.fork (.fork (.fork pr4_5_0 (.fork (.fork pr4_5_1 pr4_5_2) pr4_5_3)) (.fork (.fork pr4_5_4 (.fork pr4_5_5 pr4_5_6)) (.fork pr4_5_7 pr4_5_8))) (.fork (.fork (.fork (.fork pr4_5_9 (.fork pr4_5_10 pr4_5_11)) pr4_5_12) (.fork pr4_5_13 (.fork pr4_5_14 pr4_5_15))) pr4_5_16))
+
+theorem pr4_6_0 : Plan (.leaf .profile) ((((boxAt 4 6).child true false).child false false).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false base4_6))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3376828505,3939633256,31577962204215542727552381485056,28160627203452830502035975569408,37287904403709833064432701276160,26922971134482199774341745344512,45866400437516588361436452880384,40810202689765389762335789285376⟩ (by decide +kernel)
+theorem pr4_6_1 : Plan (.leaf .profile) (((((boxAt 4 6).child true false).child false false).child true true).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true false base4_6)))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3376828505,3939633256,31577962204215542727552381485056,28160627203452830502035975569408,37287904403709833064432701276160,26922971134482199774341745344512,45866400437516588361436452880384,40810202689765389762335789285376⟩ (by decide +kernel)
+theorem pr4_6_2 : Plan (.leaf .profile) ((((((boxAt 4 6).child true false).child false false).child true true).child false true).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true false base4_6))))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3376828505,3939633256,31577962204215542727552381485056,28160627203452830502035975569408,37287904403709833064432701276160,26922971134482199774341745344512,45866400437516588361436452880384,40810202689765389762335789285376⟩ (by decide +kernel)
+theorem pr4_6_3 : Plan (.leaf .profile) ((((((boxAt 4 6).child true false).child false false).child true true).child false true).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true false base4_6))))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3314046061,3455145406,31513380636248407675049043936256,32278985488293839692106304439296,32429229671757849591838726276096,29905033468888931936908161696768,30746264844408607435535099479040,30908161011711366914373975917568⟩ (by decide +kernel)
+theorem pr4_6_4 : Plan (.leaf .profile) (((((boxAt 4 6).child true false).child false true).child true false).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true false base4_6)))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3375351591,3599598518,31623670796749664121593681643762,30209053188008803105458591336690,30826308432130419202501978065138,31421976789889453598300579268850,31992150371943253858888848738546,32745230370347743003707030341874⟩ (by decide +kernel)
+theorem pr4_6_5 : Plan (.leaf .profile) (((((boxAt 4 6).child true false).child false true).child true false).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true false base4_6)))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3299777942,3520768994,31067612452459713748260786420463,32616780054231966078653534976751,29816037213558196827847462894319,30547360452241241374556036676335,31006184214902646353552799578863,31583146428101359749034976623343⟩ (by decide +kernel)
+theorem pr4_6_6 : Plan (.leaf .profile) (((((boxAt 4 6).child true false).child false true).child true true).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true false base4_6)))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3241470002,3450925241,28569807534035604142369195526041,30353181304678427005735327336345,32910519379202675366699591894937,32890737392567742130373015209881,29288906691013108383717367580569,30885902917792001381884296005529⟩ (by decide +kernel)
+theorem pr4_6_7 : Plan (.leaf .profile) (((((boxAt 4 6).child true false).child false true).child true true).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true false base4_6)))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3168893943,3375351592,27231024989996767076308760646391,25493564003114540518989878776567,29335778923904076597423031177975,31332091372707000374566510646007,32844268971292099870721820054263,31668266324151529262644998165239⟩ (by decide +kernel)
+theorem pr4_6_8 : Plan (.leaf .profile) (((((boxAt 4 6).child true true).child false false).child true false).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true true base4_6)))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3257418296,3459198181,29279705944507433670555911420534,31121271002842108018983450016374,33052301858048199863740646128246,30765391955191313771213127514742,30510440771068203206216694987382,30933112791655923265853572872822⟩ (by decide +kernel)
+theorem pr4_6_9 : Plan (.leaf .profile) (((((boxAt 4 6).child true true).child false false).child true false).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true true base4_6)))) :=
+  .profile ⟨5628047509,6753657011,84183370892002519929685991751680,83383275148859100024165472665600,107343016343151185868649622667264,95275075148443330816383467388928,115961318263274842201045367521280,118916340303716536954010506100736⟩ ⟨3187611103,3386622122,27364830013794078955614096819395,26764682294145820491969081345219,30246425300137074901164554421443,31877860120803753717569078133955,33007232557919042216903245006019,31202063916015852847497250309315⟩ (by decide +kernel)
+theorem pr4_6_10 : Plan (.leaf .profile) ((((((boxAt 4 6).child true true).child false false).child true true).child false false).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true base4_6))))) :=
+  .profile ⟨5528882925,5704156981,79271199262527564161096558904802,80975187258774109989660742190562,83459043786744224259300992288226,85584407674960034549055608128994,82964012114461441811478535013858,84870154691030510064991798363618⟩ ⟨3196444146,3327225489,27407991148355987017557939017281,27372189989432878005053373503041,28829295720889781948608192665153,30234525859229122664908052452929,31336947117161230853921519654465,31813975280048138992844226647617⟩ (by decide +kernel)
+theorem pr4_6_11 : Plan (.leaf .profile) ((((((((boxAt 4 6).child true true).child false false).child true true).child false false).child true true).child false false).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true base4_6))))))) :=
+  .profile ⟨5386277031,5628047509,75480637045934102403727512043520,75555526547872545663803619016704,78804329930400099259974114344960,75913691710103986385824822329344,84394648703740117522641196154880,84222795561134308184005445419008⟩ ⟨3200000000,3376828505,27413853559347941562017164296192,27575853971113068478565158223872,30241958835999469993384583626752,31765138471673621071446012854272,32698517199785899153177020727296,31624819370840261308256970866688⟩ (by decide +kernel)
+theorem pr4_6_12 : Plan (.leaf .profile) ((((((((boxAt 4 6).child true true).child false false).child true true).child false false).child true true).child false false).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true base4_6))))))) :=
+  .profile ⟨5386277031,5628047509,75480637045934102403727512043520,75555526547872545663803619016704,78804329930400099259974114344960,75913691710103986385824822329344,84394648703740117522641196154880,84222795561134308184005445419008⟩ ⟨3171331664,3234670478,27250570612819708876176318954149,27350564689545191240998400195237,27429946096137146583550376966821,27196819996596028893553326717605,27787412876416481976187844197029,28289673518093328046404407818917⟩ (by decide +kernel)
+theorem pr4_6_13 : Plan (.leaf .profile) (((((((boxAt 4 6).child true true).child false false).child true true).child false false).child true true).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true base4_6)))))) :=
+  .profile ⟨5386277031,5628047509,75480637045934102403727512043520,75555526547872545663803619016704,78804329930400099259974114344960,75913691710103986385824822329344,84394648703740117522641196154880,84222795561134308184005445419008⟩ ⟨3137710748,3230694398,26932332798545765952307670758449,27134805821982053169081746404401,27304414251576121991895392924721,27431308204582046516244058682417,27140187185150041122481582847025,28136313771141059941127386248241⟩ (by decide +kernel)
+theorem pr4_6_14 : Plan (.leaf .profile) (((((boxAt 4 6).child true true).child false false).child true true).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true true base4_6)))) :=
+  .profile ⟨5494533719,5773964174,77883802027585379638257714665645,77885381679811545747815191746733,86989806783749760507335367661741,82302157651897793540731021760685,84945351217274789591029932562605,86675231627066411736012628629677⟩ ⟨3070468914,3257418297,26062716366320895684826545239720,26605200593743630557914546026152,27088015947714320525922516580008,27454999661074977448637924095656,26544555289487341605832608429736,29279705990140445382972825122472⟩ (by decide +kernel)
+theorem pr4_6_15 : Plan (.leaf .profile) (((boxAt 4 6).child true true).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true true base4_6)) :=
+  .profile ⟨5561775553,6148137618,81121131580305134309523057315100,81239571089634619054651263978780,87081975513688071816141664455964,92064618231524599332031404215580,95936020163155254977515850861852,99519394735521365400837059022108⟩ ⟨2935985247,3314046062,23973113096781624971295509953213,25150307984810450354757846678205,26403790266354669485802903550653,27578732024270480350325283994301,25422775851842281907613279173309,31513380663378404011069631871677⟩ (by decide +kernel)
+theorem plan4_6 : Plan (treeAt 4 6) (boxAt 4 6) base4_6 :=
+  (.fork (.fork (.fork pr4_6_0 (.fork pr4_6_1 (.fork pr4_6_2 pr4_6_3))) (.fork (.fork pr4_6_4 pr4_6_5) (.fork pr4_6_6 pr4_6_7))) (.fork (.fork (.fork pr4_6_8 pr4_6_9) (.fork (.fork pr4_6_10 (.fork (.fork pr4_6_11 pr4_6_12) pr4_6_13)) pr4_6_14)) pr4_6_15))
+
+theorem pr4_7_0 : Plan (.leaf .profile) (boxAt 4 7) base4_7 :=
+  .profile ⟨4723062815,5696259221,59868111076359841816351736681656,65663056569837251381724025017528,67451778331429171755862051345592,66342447866273051192272963327160,72526324312146749083346798466232,84723462329466401962409133429944⟩ ⟨2555020632,3204952582,19038280557014536935357604052624,20611613767750434944479365316240,21959338653140688725783213915792,23606247437607244881359392358032,26941344287510681392451433676432,27434264618744397214779272216208⟩ (by decide +kernel)
+theorem plan4_7 : Plan (treeAt 4 7) (boxAt 4 7) base4_7 :=
+  pr4_7_0
+
+theorem pr4_8_0 : Plan (.leaf .profile) ((boxAt 4 8).child true false) (Core.Bisect.divide true false base4_8) :=
+  .profile ⟨4430537634,4957129757,49613372069787377901309734036282,52044006304291249180169392759610,58404592286945963132504552907578,61229191148551488210855082206010,63079223835027075089021180191546,65204628799304918407764001563450⟩ ⟨2251219003,3200000000,14689453774653343342593891631104,17619452896481368398534105104384,21180127133931551391802753810432,19891854829589481970718642012160,26561948077792254858493423517696,27431168298756494466800926326784⟩ (by decide +kernel)
+theorem pr4_8_1 : Plan (.leaf .profile) ((boxAt 4 8).child true true) (Core.Bisect.divide true true base4_8) :=
+  .profile ⟨4172134467,4650107527,46629145794230779262328754822980,44926284712418072001024538599236,57771814531950604969024348380996,42305468577809311038955396685636,54058993783857647183355937972036,57473672928797169712203153956676⟩ ⟨2251219003,3200000000,14689453774653343342593891631104,17619452896481368398534105104384,21180127133931551391802753810432,19891854829589481970718642012160,26561948077792254858493423517696,27431168298756494466800926326784⟩ (by decide +kernel)
+theorem plan4_8 : Plan (treeAt 4 8) (boxAt 4 8) base4_8 :=
+  (.fork pr4_8_0 pr4_8_1)
+
+theorem pr4_9_0 : Plan (.leaf .profile) (((boxAt 4 9).child true false).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true false base4_9)) :=
+  .profile ⟨3938067475,4275516404,40870478934859363638118665710050,37410606748214274503767394642402,57442267495759842670731074234850,40579832236113841751584001255906,46521379124332413863088404064738,48267863718886934408651443038690⟩ ⟨2227946095,2463750507,14334736945253348441431786184898,15042373429470200193237512675522,15815953429850760129473511219394,16557168344854614479395364593858,17241679965881657405429081759938,17876587485545813110704571998402⟩ (by decide +kernel)
+theorem pr4_9_1 : Plan (.leaf .profile) (((boxAt 4 9).child true false).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true false base4_9)) :=
+  .profile ⟨4035649431,4378898340,46295369364251842281932018522629,50307897269876516064743424629253,38610354209069852908521898482181,48439232789095551664583002135045,49430121557474299866093646092805,49957627281334307246572916546053⟩ ⟨2130364140,2360368571,13011117188248565804872081866752,13633690079102880753209864880128,14345815342211322858592519847936,14791784924106833250248772550656,15689708502619576922273507966976,16389966839175965903191994793984⟩ (by decide +kernel)
+theorem pr4_9_2 : Plan (.leaf .profile) (((boxAt 4 9).child true true).child false false) (Core.Bisect.divide false false (Core.Bisect.divide true true base4_9)) :=
+  .profile ⟨3728868778,4035649432,35923158564200172858990629044120,38043847083460184802305629831064,40918809990426860297259557142424,44145153388055623870189906247576,33402245448142178300902066962328,46295369422701090187431063142296⟩ ⟨2109592760,2325528052,12737565096705060001794346552653,13290085498632646721539293416781,13929445470982440947749156130125,14420041412023642268352291638605,15178991405242666834253075811661,15852518463717316297334543191373⟩ (by decide +kernel)
+theorem pr4_9_3 : Plan (.leaf .profile) (((boxAt 4 9).child true true).child false true) (Core.Bisect.divide false true (Core.Bisect.divide true true base4_9)) :=
+  .profile ⟨3821266968,4133231387,39547064216128688571253485177453,42001356860765342135278098680429,27790291693797079311282348722797,45283782673207086304057551719021,49332089213669360745764899752557,47952712704246967652403982600813⟩ ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ (by decide +kernel)
+theorem plan4_9 : Plan (treeAt 4 9) (boxAt 4 9) base4_9 :=
+  (.fork (.fork pr4_9_0 pr4_9_1) (.fork pr4_9_2 pr4_9_3))
+
+theorem pr4_10_0 : Plan (.leaf .profile) (boxAt 4 10) base4_10 :=
+  .profile ⟨3363591836,3913665159,31919867893426817740656500782937,27451935095752755462012200793945,37123579625489321405885786339161,27512286885826026977690495989593,42755562033637001256196333090649,41515830201259605400084185331545⟩ ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ (by decide +kernel)
+theorem plan4_10 : Plan (treeAt 4 10) (boxAt 4 10) base4_10 :=
+  pr4_10_0
+
+theorem pr4_11_0 : Plan (.leaf .profile) ((boxAt 4 11).child true false) (Core.Bisect.divide true false base4_11) :=
+  .profile ⟨3202798289,3530285715,27432799466338772480515076802527,28016357777308595878069339178975,36605685450647611073245493086175,27119335692499957666313573779423,30826569787642699327326029105119,31709453644368890210693244536799⟩ ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ (by decide +kernel)
+theorem pr4_11_1 : Plan (.leaf .profile) ((boxAt 4 11).child true true) (Core.Bisect.divide true true base4_11) :=
+  .profile ⟨3056676557,3361523514,25859578366298732517904876206525,26769976686712517717519537699261,27553444880309743759697893816765,24119274230743692463780154472893,32702480893568307256607130679741,31947785816032545904703300073917⟩ ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ (by decide +kernel)
+theorem plan4_11 : Plan (treeAt 4 11) (boxAt 4 11) base4_11 :=
+  (.fork pr4_11_0 pr4_11_1)
+
+theorem pr4_12_0 : Plan (.leaf .profile) (boxAt 4 12) base4_12 :=
+  .profile ⟨2794628323,3208160238,21928521110068424915637937500118,23020888660562017706830483288022,24262311301010538541049493974998,25715243822254229422702754918358,27174987917547254467626330877910,27445039638502791416022375460822⟩ ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ (by decide +kernel)
+theorem plan4_12 : Plan (treeAt 4 12) (boxAt 4 12) base4_12 :=
+  pr4_12_0
+
+theorem pr4_13_0 : Plan (.leaf .profile) (boxAt 4 13) base4_13 :=
+  .profile ⟨2251219003,3200000000,14689453774653343342593891631104,17619452896481368398534105104384,21180127133931551391802753810432,19891854829589481970718642012160,26561948077792254858493423517696,27431168298756494466800926326784⟩ ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ (by decide +kernel)
+theorem plan4_13 : Plan (treeAt 4 13) (boxAt 4 13) base4_13 :=
+  pr4_13_0
+
+theorem pr4_14_0 : Plan (.leaf .profile) (boxAt 4 14) base4_14 :=
+  .profile ⟨2251219003,3200000000,14689453774653343342593891631104,17619452896481368398534105104384,21180127133931551391802753810432,19891854829589481970718642012160,26561948077792254858493423517696,27431168298756494466800926326784⟩ ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ (by decide +kernel)
+theorem plan4_14 : Plan (treeAt 4 14) (boxAt 4 14) base4_14 :=
+  pr4_14_0
+
+theorem pr4_15_0 : Plan (.leaf .profile) (boxAt 4 15) base4_15 :=
+  .profile ⟨2194036208,2486831513,13931571245466964717949112544372,14584674030832741839645422382196,15647584855293316029828490849396,16580933411086582974228383132788,17417756147667474034051381455988,18182645665903712048669546245236⟩ ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ (by decide +kernel)
+theorem plan4_15 : Plan (treeAt 4 15) (boxAt 4 15) base4_15 :=
+  pr4_15_0
+
+theorem pr4_16_0 : Plan (.leaf .profile) (boxAt 4 16) base4_16 :=
+  .profile ⟨2037381329,2302768904,11916973610959407202113661067596,12441494968743631142500352811340,13112462225634038534146068472140,13933476679734386433467628544332,14601434930683484955035707269452,15496033127895636795584848486732⟩ ⟨1102155854,1295633653,7312820763377884871924519652464,6487928989085684404859105299568,6190826011883845064673581452400,6223996498142584600205243042928,6452102307893445442671090453616,6784769381907124430197434731632⟩ (by decide +kernel)
+theorem plan4_16 : Plan (treeAt 4 16) (boxAt 4 16) base4_16 :=
+  pr4_16_0
+
+theorem pr4_17_0 : Plan (.leaf .profile) (boxAt 4 17) base4_17 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨1025865243,1203125000,9822908974861922832031025703315,10579352673014213424986568763795,11311681127561984159113526356371,2631404467849293834386467694995,6350320221025854910296200030611,6339477435435128130636525054355⟩ (by decide +kernel)
+theorem plan4_17 : Plan (treeAt 4 17) (boxAt 4 17) base4_17 :=
+  pr4_17_0
+
+theorem pr4_18_0 : Plan (.leaf .profile) (boxAt 4 18) base4_18 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨844207125,1125609501,12099190477454995960512242515968,6898056518451095778462644830208,7977231108250406855376476569600,9274322750446494050152836235264,11632360901134830006990947745792,10780130496978142216220026339328⟩ (by decide +kernel)
+theorem plan4_18 : Plan (treeAt 4 18) (boxAt 4 18) base4_18 :=
+  pr4_18_0
+
+theorem pr4_19_0 : Plan (.leaf .profile) (boxAt 4 19) base4_19 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨844207125,1125609501,12099190477454995960512242515968,6898056518451095778462644830208,7977231108250406855376476569600,9274322750446494050152836235264,11632360901134830006990947745792,10780130496978142216220026339328⟩ (by decide +kernel)
+theorem plan4_19 : Plan (treeAt 4 19) (boxAt 4 19) base4_19 :=
+  pr4_19_0
+
+theorem pr4_20_0 : Plan (.leaf .profile) (boxAt 4 20) base4_20 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨835770528,975543261,12855793632729758819700252239409,9962856445018491451795662857777,8677367277798066567625341560369,8285539305007009200678916482609,8434656208443407032515825657393,8850860504370912416558831527473⟩ (by decide +kernel)
+theorem plan4_20 : Plan (treeAt 4 20) (boxAt 4 20) base4_20 :=
+  pr4_20_0
+
+theorem pr4_21_0 : Plan (.leaf .profile) (boxAt 4 21) base4_21 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨782324863,912335959,12537198516909547020405064169894,13568442671355247357524565916070,14278122976026375503687934114214,9079245677276948421164330482086,9148664629199741132204443531686,8732597649633047777023605438886⟩ (by decide +kernel)
+theorem plan4_21 : Plan (treeAt 4 21) (boxAt 4 21) base4_21 :=
+  pr4_21_0
+
+theorem pr4_22_0 : Plan (.leaf .profile) (boxAt 4 22) base4_22 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨732741617,853994104,10684824795778608656686738544893,11329211236898424689049655548157,12460904836692157974420058511613,13846448002338915564953207281917,14536671962168615941582547294461,10892188496986137591831269972221⟩ (by decide +kernel)
+theorem plan4_22 : Plan (treeAt 4 22) (boxAt 4 22) base4_22 :=
+  pr4_22_0
+
+theorem pr4_23_0 : Plan (.leaf .profile) (boxAt 4 23) base4_23 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ (by decide +kernel)
+theorem plan4_23 : Plan (treeAt 4 23) (boxAt 4 23) base4_23 :=
+  pr4_23_0
+
+theorem pr4_24_0 : Plan (.leaf .profile) (boxAt 4 24) base4_24 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ (by decide +kernel)
+theorem plan4_24 : Plan (treeAt 4 24) (boxAt 4 24) base4_24 :=
+  pr4_24_0
+
+theorem pr4_41_0 : Plan (.leaf .profile) (((boxAt 4 41).child false false).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false false base4_41)) :=
+  .profile ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem plan4_41 : Plan (treeAt 4 41) (boxAt 4 41) base4_41 :=
+  (.fork (.fork (.simple _ _) pr4_41_0) (.simple _ _))
+
+theorem pr4_42_0 : Plan (.leaf .profile) (((((boxAt 4 42).child false false).child true false).child false false).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false false base4_42)))) :=
+  .profile ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem pr4_42_1 : Plan (.leaf .profile) (((((boxAt 4 42).child false false).child true false).child false false).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false false base4_42)))) :=
+  .profile ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem pr4_42_2 : Plan (.leaf .profile) (((((boxAt 4 42).child false false).child true false).child false true).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false false base4_42)))) :=
+  .profile ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem pr4_42_3 : Plan (.leaf .profile) (((((boxAt 4 42).child false false).child true false).child false true).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false false base4_42)))) :=
+  .profile ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem pr4_42_4 : Plan (.leaf .profile) (((boxAt 4 42).child false false).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false false base4_42)) :=
+  .profile ⟨804937541,854455680,13255221237062355472256858937358,13451512775421129016269756782606,13469987614877221788924007766030,13193767297702538009243758188558,11949563639214977274530071664654,11225415572676360255209225410574⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem pr4_42_5 : Plan (.leaf .profile) (((((boxAt 4 42).child false true).child true false).child false false).child true false) (Core.Bisect.divide true false (Core.Bisect.divide false false (Core.Bisect.divide true false (Core.Bisect.divide false true base4_42)))) :=
+  .profile ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem pr4_42_6 : Plan (.leaf .profile) (((((boxAt 4 42).child false true).child true false).child false true).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false true (Core.Bisect.divide true false (Core.Bisect.divide false true base4_42)))) :=
+  .profile ⟨819891039,844828874,13355158423187287736093799830315,13310814890548062492873569555243,13190952809807787792646823170859,12976601395896064312082405479211,12645223132158902155129618387755,12023460097024172079497647706923⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem pr4_42_7 : Plan (.leaf .profile) (((boxAt 4 42).child false true).child true true) (Core.Bisect.divide true true (Core.Bisect.divide false true base4_42)) :=
+  .profile ⟨824883207,875116408,13278960090267793133986187808456,13058408333733870696703984635592,11857222696563238624980842286792,11084867501949147647025376890568,10432934608891905584291893972680,9924928406486022719093638926024⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem plan4_42 : Plan (treeAt 4 42) (boxAt 4 42) base4_42 :=
+  (.fork (.fork (.fork (.fork pr4_42_0 pr4_42_1) (.fork pr4_42_2 pr4_42_3)) pr4_42_4) (.fork (.fork (.fork pr4_42_5 (.simple _ _)) (.fork (.simple _ _) pr4_42_6)) pr4_42_7))
+
+theorem pr4_43_0 : Plan (.leaf .profile) (boxAt 4 43) base4_43 :=
+  .profile ⟨833794951,938349691,12962151230418021215153460773404,10853679937551678730646370026012,9520700456063368181164303614492,8813601111313668845168132522524,8534451049166097121877351367196,8540286081287659790447646769692⟩ ⟨422103562,562804750,9164473559595155869042441453568,10635372967184823064631130980352,10782580555714906740170566926336,4751775358010109085358093238272,22578105119591228108160060358656,18149455804199198897964150947840⟩ (by decide +kernel)
+theorem plan4_43 : Plan (treeAt 4 43) (boxAt 4 43) base4_43 :=
+  pr4_43_0
+
+theorem pr4_44_0 : Plan (.leaf .profile) (boxAt 4 44) base4_44 :=
+  .profile ⟨844207125,1125609501,12099190477454995960512242515968,6898056518451095778462644830208,7977231108250406855376476569600,9274322750446494050152836235264,11632360901134830006990947745792,10780130496978142216220026339328⟩ ⟨483647380,565209188,10394238948189192323233975900528,11088153856683239692636648642928,12803511509047007411129815406960,16401939203411468178812947405168,21200496879466536447883677538672,17499615341906223970107946965360⟩ (by decide +kernel)
+theorem plan4_44 : Plan (treeAt 4 44) (boxAt 4 44) base4_44 :=
+  pr4_44_0
+
+theorem pr4_45_0 : Plan (.leaf .profile) (boxAt 4 45) base4_45 :=
+  .profile ⟨844207125,1125609501,12099190477454995960512242515968,6898056518451095778462644830208,7977231108250406855376476569600,9274322750446494050152836235264,11632360901134830006990947745792,10780130496978142216220026339328⟩ ⟨517775472,604367294,13935690873894845952017502157404,15735271312941478908993151023708,22221594232528172513287086651996,15457399786481835069147639560796,14678743623409384675690398726748,13375031407778520330034222578268⟩ (by decide +kernel)
+theorem plan4_45 : Plan (treeAt 4 45) (boxAt 4 45) base4_45 :=
+  pr4_45_0
+
+theorem pr4_46_0 : Plan (.leaf .profile) (boxAt 4 46) base4_46 :=
+  .profile ⟨1023440323,1147543110,9771136728558658582947925530896,10301237955055785119902839544080,10830322705193388290356521670928,11174661918367559580790721550608,4904442876788380052562904291600,6611156202658281014645872597264⟩ ⟨553647335,645655528,18768347071579374470989413236664,16110165392101199788998720372664,14152821439565487355229505994680,12800162388837897825907669090232,11812694914621757132685857669048,11136944592893671833422316060600⟩ (by decide +kernel)
+theorem plan4_46 : Plan (treeAt 4 46) (boxAt 4 46) base4_46 :=
+  pr4_46_0
+
+theorem pr4_47_0 : Plan (.leaf .profile) (boxAt 4 47) base4_47 :=
+  .profile ⟨1093358144,1225195192,10906945589586633536524095772016,4785368536332607170330645943664,6510845121717724262172419085680,6332869015114063993532927890800,6297633583619616946696509904240,6365465376232023633012623070576⟩ ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ (by decide +kernel)
+theorem plan4_47 : Plan (treeAt 4 47) (boxAt 4 47) base4_47 :=
+  pr4_47_0
+
+theorem pr4_48_0 : Plan (.leaf .profile) (boxAt 4 48) base4_48 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ (by decide +kernel)
+theorem plan4_48 : Plan (treeAt 4 48) (boxAt 4 48) base4_48 :=
+  pr4_48_0
+
+theorem pr4_49_0 : Plan (.leaf .profile) (boxAt 4 49) base4_49 :=
+  .profile ⟨1125609501,2251219003,6886953056894279696447745032192,3478031446324584616550991921152,15593461240049835444540782149632,7258822894440129303032681725952,11338444842969296093597449322496,14814520842393325651419388182528⟩ ⟨562804750,844207125,17973709643836172019866626162688,9116411044527763513867855986688,11813508517271299072858687275008,4576029197647082207260568453120,17429537678951912119094269181952,12228403738430924419361635565568⟩ (by decide +kernel)
+theorem plan4_49 : Plan (treeAt 4 49) (boxAt 4 49) base4_49 :=
+  pr4_49_0
+
+end Stage8Universal.D128.Candidate
