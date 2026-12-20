@@ -23,7 +23,7 @@ Toolchain and pinned dependencies (recorded in [`lean-toolchain`](../lean-toolch
 
 | Layer | Path | Role | Footprint |
 |---|---|---|---|
-| **1. Research studies** | [`studies/`](../studies/) | One directory per study: compiled paper (`paper/`), English landing page (`README.md`), Chinese guide (`README.zh-CN.md`), and — where present — `workspaces/` and `evidence/`. Indexed by [`registry/studies.json`](../registry/studies.json). | 21 studies, 21 PDFs (437 pages), 12,509 `.lean` files in bundled workspaces and 71 archived `.lean` files in evidence. |
+| **1. Research studies** | [`studies/`](../studies/) | One directory per study: compiled paper (`paper/`), English landing page (`README.md`), Chinese guide (`README.zh-CN.md`), and — where present — `workspaces/` and `evidence/`. Indexed by [`registry/studies.json`](../registry/studies.json). | 21 studies, 21 PDFs (439 pages), 12,509 `.lean` files in bundled workspaces and 71 archived `.lean` files in evidence. |
 | **2. Root Lean sources** | [`lean/`](../lean/) | Root-namespaced Lean 4 libraries (`Papers.*`, `ComparatorChallenges.*`, `Conjectures.*`), built through [`lakefile.toml`](../lakefile.toml) (`srcDir = "lean"`). | 1,863 `.lean` files: `Papers` (66), `ComparatorChallenges` (8), `Conjectures` (1,789: 1,512 root-buildable + 277 Stage 1–9 `CoupledCluster/CC*.lean` modules). |
 | **3. Documentation** | [`docs/`](../docs/) | Getting-started guide, unified catalog, architecture, reproducibility guide, frozen audit archive, and historical archive. | [`GETTING_STARTED.md`](GETTING_STARTED.md), [`CATALOG.md`](CATALOG.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), frozen [`AUDIT_ARCHIVE.md`](AUDIT_ARCHIVE.md), and [`archive/`](archive/) (`Papers/`, `registry/453b87f/`). |
 | **4. Registries** | [`registry/`](../registry/) | Authoritative catalogs and cryptographic statement locks consumed by the verification scripts. | 4 files: [`studies.json`](../registry/studies.json), [`formalization.yaml`](../registry/formalization.yaml), [`workspaces.json`](../registry/workspaces.json), [`statement_hashes.json`](../registry/statement_hashes.json). |
@@ -46,7 +46,7 @@ In [`lakefile.toml`](../lakefile.toml), the three in-house libraries `Papers`, `
 
 ### 1. Root Lake Libraries vs. Standalone Workspaces
 
-- **Root Lake libraries (`lakefile.toml`, 1,656 modules):**
+- **Root Lake libraries (`lakefile.toml`, 1,657 modules):**
   - `GACPersistence` (`vendor/openai-math-persistence/lean`, 71 modules)
   - `Papers` (`lean/Papers`, 66 modules across 8 paper suites)
   - `ComparatorChallenges` (`lean/ComparatorChallenges`, 8 minimal-import challenge files)

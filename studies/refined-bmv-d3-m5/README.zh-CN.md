@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：尽管 Cha 与 Lee（2026）已在 $3\times 3$ 矩阵与 $(n,m)=(5,5)$ 处否证了精致 Bessis–Moussa–Villani（BMV）猜想的配套上界，本文无条件证明了在 $d=3, m=5$ 整条射线上，均匀分布词不等式 $(E_{n,5})$、指数下界 $(L_{n,5})$ 与对称指数下界 $(L_{5,n})$ 对所有整数 $n\ge 1$ 成立，并由控制收敛定理推出完整的五次连续极限不等式 $0\le \Delta_{\mathrm{cont},5}(H,B)$；全部证明在 Lean 4.36.0 中跨越 5,100 个模块、36,844 个内核环境常量完成形式化验证，仅依赖三条标准公理。
 
-- **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，16 pp.）
+- **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，17 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（LaTeX 源码 [`main.tex`](paper/main.tex)，参考文献 [`refs.bib`](paper/refs.bib)）
 - **Lean 4 形式化目录**：[`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/)（零假设顶层导出 [`AllN.lean`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/AllN.lean)，一键复现与公理审计脚本 [`verify.py`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py)）
 
@@ -95,7 +95,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 
 ## 四、Lean 4 形式化与信任边界
 
-整个证明以独立裸模块工作区归档于 [`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/)，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0** 编译，每模块均开启严格选项 `-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` 并保持隔离 `LEAN_PATH`：
+整个证明以独立工作区归档于 [`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/)，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0** 编译，每模块均开启严格选项 `-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` 并保持隔离 `LEAN_PATH`：
 
 - **规模统计（表 4）**：共 **5,100 个 Lean 模块**、**193,762 行源码**，分为两部分：基础定义、桥接、谱/单纯形/图卡/Newton 引擎、42 张率表与 $1\le n\le 50$ 有限阶证书共 **1,334 个模块**（47,537 行）；全阶尾部引擎（20 模块）与 42 张图卡尾部证书（3,746 模块）共 **3,766 个模块**（146,225 行）。
 - **自动化公理审计**：运行 `verify.py` 会在干净临时目录按拓扑序重编全部 5,100 个模块并生成 `Audit.lean` 导入所有模块，对全部本地模块的 `data.constNames` 逐一执行 `Lean.collectAxioms`，审计输出为：
@@ -117,7 +117,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 ### 学术意义
 在精致 BMV 猜想的上界于 $(3,5,5)$ 被否证之后，本文证明了其下界不仅在 $(3,5,5)$ 处成立，而且沿整条 $d=3, m=5$ 射线对所有 $n\ge 1$ 及 $n\to\infty$ 的五次连续极限无条件成立，清晰刻画了该猜想上下界的不对称结构。在方法论层面，本文展示了一套面向参数无穷族非负性问题的可机检范式：以精确代数分解保留半正定锥边界、以双轴 Newton 指数基和定期距供体转移克服非逐点正枢轴、再通过无进位基数打包与度劈分 Bernstein 单纯形分块在定理证明器内核中关闭全参数族。
 
-### 独立复现与快速导读路线（对应 16 页 `main.pdf`）
+### 独立复现与快速导读路线（对应 17 页 `main.pdf`）
 
 在已构建 Mathlib v4.36.0（位于 `.lake/packages/`）的仓库检出中，进入 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` 执行 `python3 -B verify.py ../../../../.lake/packages [workers]`（默认 10 进程），即可完整重编全部 5,100 个模块并重跑 `Audit.lean` 公理审计（仅当 `nonstandard=0` 时返回退出码 `0`）。
 
@@ -129,4 +129,4 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 | 了解指数谱去分母与 42 图卡构造 | 第 4 节（pp. 8–9）：表 2、引理 4.1 | `Spectrum.lean`、`Source.lean`、`Charts.lean` |
 | 精读 $1\le n\le 50$ 三区间基数打包认证 | 第 5 节（pp. 9–10） | `RadixCore.lean`、`ThroughFifty.lean`、`EnvelopeCore.lean` |
 | 精读 $n\ge 51$ 双轴 Newton 基与供体转移 | 第 6 节（pp. 10–12）：引理 6.1、表 3 | `Newton.lean`、`EqualSpacing.lean`、`Transfers.lean`、`TailRemainder.lean` |
-| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 12–14，表 4）、第 9 节（pp. 14–15）、附录 A（p. 15，表 5） | `verify.py`、`Audit.lean`（36,844 常量审计） |
+| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 12–14，表 4）、第 9 节（pp. 14–15）、附录 A（pp. 15–16，表 5 在 p. 16） | `verify.py`、`Audit.lean`（36,844 常量审计） |

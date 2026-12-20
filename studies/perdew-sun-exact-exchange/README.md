@@ -23,7 +23,7 @@ python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.p
 
 ## Contents
 
-- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/` — `Stage7CClosure/`, `Stage8N2Sharp/`, `Stage8Universal/`, `SchurPSD/lean/`, and `Stage7BridgeRepair/`.
 - `evidence/` — Schur PSD certificates and replay records, historical `paper_archive/`, and audit artifacts.
 

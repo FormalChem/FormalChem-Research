@@ -5,7 +5,7 @@ from math import prod, comb
 from pathlib import Path
 import sys
 import flint
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "evidence/general_m_frontier_r5"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "evidence/general_m_frontier_r5"))
 import verify_d3_quartic_zero_gap as r5
 
 ctx = flint.fmpz_mpoly_ctx.get(("U", "V"), "lex")

@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖有限秩、可数秩、迹类以及一般紧正自伴算子（经由显式谱表示与谱密度形式化）——我们在 **Lean 4.36.0 内核中零外部数值预言机地证毕**单自旋精确交换常数满足 $C < 1.09235112$，给出 $C/2^{1/3} < 0.86699966 < 0.867$，并由此直接蕴含略宽的全局增强因子基准 $F_x = C/C_{\mathrm{Dirac}} < 1.17390748 < 1.174$，将 Lewin–Lieb–Seiringer（2022）到 Lane–Emden 猜想常数 $C_1$ 之间的差距缩减了 **$99.660\%$**。与同期 Ye Li 预印本（`arXiv:2612.19596v2`，报告 $C \le 1.091840$ 及全部双电子 Slater 行列式的 $C_1$ 尖锐界，尚待同行评审及其计算证书的独立核验）相比，本文的独特贡献在于**纯 Lean 4.36.0 内核端到端全链认证**（5,237 模块、122,460 条审计声明）以及**面向连续算子与四类嵌套 1-RDM 的显式泛函形式化**。
 >
-> - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact One-Body Density Matrices*（19 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
+> - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact One-Body Density Matrices*（20 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
 > - **Lean 4 形式化目录**：[`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，严格仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`）
 > - **Stage 8 已合并进展**：[`studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/) 给出双电子尖锐界（`sharp_constants : C2 = C1 ∧ 1091817185 / 10^9 < C1`，19 个模块、476 条审计声明），[`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/) 给出通用 $D=128$ 轮廓证书的无条件证明（`C < 1091996806736 / 10^12`，即 $C < 1.091996806736$，$F_x < 1.173526710847$；204 个 Stage 8 模块），两者均仅依赖标准三公理。更一般的高维轮廓（如 $D=512$）尚未形式化，本文不作宣称。
 
@@ -111,7 +111,7 @@ flowchart TD
 - **独立复现与算力开销**：在预编译 Mathlib v4.36.0 环境下，纯 CPU（零 GPU）执行 `python3 -B verify.py ../../../../.lake/packages -j 32`，32 核从零冷编译并审计全链耗时约 **2.7 小时**（9,802 s），单进程峰值常驻内存 **10.81 GiB**；增量编译算子延拓层并重跑全量公理审计仅需单核约 **42 秒**。
 - **验证口径严格区分**：我们在论文 Section 1、Table 1 与 Section 7.4 中将 Lean 4.36.0 内核证毕的 `Stage7C.C`（$< 1.09235112$）与独立的非 Lean C++17/`Arb` 数值记录（66 块 / 222 行 / 463,961 叶，$C \le 1.0922910773$，$F_x \le 1.1738430$）严格区分，并在 Section 1、Table 1 与 Section 8（Problem 8.1）中将其与 Ye Li 2026 年 12 月预印本（`arXiv:2612.19596v2`，$C \le 1.091840$，尚待同行评审与计算证书独立核验）逐项对照，绝不混为一谈。
 - **诚实的信任边界与三大开放问题（Section 8）**：Lean 内核保证了从形式化定义到 Theorems 2.5–2.8 的全部逻辑与数值推理无懈可击；至于形式化定义与 DFT 物理对象的一致性及文献对照，则由人类作者与跨模型审查共同负责。以下三个问题仍属**尚未解决且本文未宣称证明**的开放边界：
-  1. **$N \ge 3$ 与一般算子 $0 \le T \le 1$ 在 $C_1$ 处的尖锐达到性，以及更紧上界的纯 Lean 4 内核形式化（Problem 8.1）**：针对 $N=2$，Ye Li 的 2026 年 12 月预印本（`arXiv:2612.19596v2`）已给出全部双电子 Slater 行列式（含同自旋双轨道行列式）在 $C_1$ 处的尖锐上界，并报告一般密度上界 $C \le 1.091840$（$C - C_1 < 2.3\times 10^{-5}$），目前尚待同行评审与计算证书独立核验；本文 Lean 4.36.0 内核上界距离 $C_1$ 尚余约 $5.339\times 10^{-4}$（非 Lean C++17/`Arb` 记录余 $4.739\times 10^{-4}$）。对一般 $N \ge 3$ 行列式及所有 $0 \le T \le 1$ 算子的 $C_1$ 尖锐达到性，以及将 $N=2$ 尖锐定理和 $1.091840$ 级别更紧上界完全装入纯 Lean 4 内核形式化，均仍属开放问题。
+  1. **$N \ge 3$ 与一般算子 $0 \le T \le 1$ 在 $C_1$ 处的尖锐达到性，以及 $1.091840$ 级别更紧上界的纯 Lean 4 内核形式化（Problem 8.1）**：针对 $N=2$，Ye Li 的 2026 年 12 月预印本（`arXiv:2612.19596v2`）给出了全部双电子 Slater 行列式在 $C_1$ 处的尖锐上界，并报告一般密度上界 $C \le 1.091840$（$C - C_1 < 2.3\times 10^{-5}$）；在本仓库已合并的 Stage 8 进展中，双电子尖锐界（$C_2 = C_1 > 1.091817185$）已在 `Stage8N2Sharp` 完成纯 Lean 4.36.0 无条件证明，通用 $D=128$ 轮廓上界（$C < 1.091996806736$）已在 `Stage8Universal` 完成纯 Lean 4.36.0 无条件证明。对一般 $N \ge 3$ 行列式及所有 $0 \le T \le 1$ 算子的 $C_1$ 尖锐达到性，以及将更高维轮廓（如 $D=512$）与 $1.091840$ 级别更紧上界完全装入纯 Lean 4 内核形式化，仍属开放问题。
   2. **逐点局域 SCAN 不等式（Problem 8.2）**：本文证明的是全局积分不等式，并不蕴含依赖能量密度规范选取的逐点局域约束 $F_x(\mathbf{r}) \le 1.174$。
   3. **多体间接库仑 Lieb–Oxford 常数 $C_{\mathrm{LO}}$（Problem 8.3）**：本文定理仅适用于 Kohn–Sham / 1-RDM 精确交换泛函，不直接适用于关联 $N$ 电子波函数的多体间接库仑能。
 
@@ -121,7 +121,7 @@ flowchart TD
 
 在数学物理、密度泛函理论与形式化验证的交叉层面，本文的核心价值集中在两个互补方向：其一，实现了**零外部数值预言机的端到端纯 Lean 4.36.0 内核认证**（5,237 模块、122,460 条声明，严格依赖 `{propext, Classical.choice, Quot.sound}`），将复 Hermitian Schur–Bochner 对偶、80 位精确有符号定点算术、基数打包多项式单次取模求值与变阶 Lobatto 全纯配置完整装入定理证明器内核，无条件证毕 $C/2^{1/3} < 0.867$（从而直接蕴含 $F_x < 1.174$）；其二，提供了**显式的连续算子形式化框架**，经由单调收敛 / Fatou 传递与内核证毕的 $L^2(\mathbb{R}^3,\mathbb{C})$ 谱定理，将有限秩结果推广至可数秩、迹类与紧正自伴算子 $0 \le T \le 1$，并清晰区分广义实数零假设、有限 Bochner $\rho^{4/3}\in L^1$ 假设与谱密度表述。
 
-以下导读表按读者需求精准对应最终 19 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
+以下导读表按读者需求精准对应最终 20 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
 
 | 读者关注点 | 推荐阅读章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
@@ -131,4 +131,4 @@ flowchart TD
 | **查看二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 10–11） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
 | **深入了解 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 11–13） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
 | **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 13–14） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
-| **核查模块清单、公理审计与开放边界** | Sec. 7–8（pp. 14–17，Table 3）、Appendix A（p. 18，Table 4） | `verify.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
+| **核查模块清单、公理审计与开放边界** | Sec. 7–8（pp. 14–17，Table 3）、Appendix A（pp. 18–19，Table 4 在 p. 19） | `verify.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
