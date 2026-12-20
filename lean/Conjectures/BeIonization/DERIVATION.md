@@ -1,6 +1,6 @@
 # A Machine-Verified Derivation of the Beryllium Ionization Bound $N_c(4) \le 6$
 
-**A GitHub-rendered companion to the Lean 4 formalization suite [`Conjectures/BeIonization/`](.) and the manuscript [`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex).**
+**A GitHub-rendered companion to the Lean 4 formalization suite [`Conjectures/BeIonization/`](.) and the manuscript [`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex).**
 
 This document reconstructs, step by step, the complete mathematical argument behind the formal statement
 
@@ -25,7 +25,7 @@ The proof is a single $N$-uniform instance of Lieb's removal strategy carried wi
 3. four one-dimensional Riccati supersolution certificates ($160$ rational Bernstein intervals: `BeIonization.RiccatiData.certS0_valid`, `BeIonization.RiccatiData.certS1_valid`, `BeIonization.RiccatiData.certS2_valid`, `BeIonization.RiccatiData.certP0_valid`), which yield the radial negative-index bounds at three thresholds via the explicit interface fields `BeIonization.AtomicSpectralModel.riccati_supersolution` ([`SpectralFramework.lean`](SpectralFramework.lean#L78)) and `BeIonization.AtomicSpectralModel.radial_index_mono_ell` ([`SpectralFramework.lean`](SpectralFramework.lean#L70));
 4. a spin-$\tfrac12$ Pauli/Ky Fan occupation count that assembles the one-body data into an energy margin of $+\tfrac{49}{200} = +0.245$ Ha at $N = 7$, rising with slope $\tfrac{6}{35}$ in $N$.
 
-In items 1–3, the exact-rational certificates themselves — namely the trial-energy arithmetic bound `slater1s22s2Energy 4 1 ≤ -289/20` (`BeIonization.NeutralBeTrial.neutral_be_upper_bound`), the constant screen `BeIonization.HomogeneousBe7.constant_screen_ge_seven`, and the four `RiccatiCertValid` certificates — are unconditional theorems of the Lean kernel. Passing the trial-energy bound to $E(4,4)$ (`M.E 4`), converting the Riccati certificates into radial negative-index bounds, and assembling all four hypotheses into $N_c(4) \le 6$ are kernel-verified **relative to** the explicit five-field spectral interface `BeIonization.AtomicSpectralModel` ([`SpectralFramework.lean`](SpectralFramework.lean)); the two non-textbook fields of that interface are proved analytically in [`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) and are not themselves formalized. Section 2 states this trust boundary precisely.
+In items 1–3, the exact-rational certificates themselves — namely the trial-energy arithmetic bound `slater1s22s2Energy 4 1 ≤ -289/20` (`BeIonization.NeutralBeTrial.neutral_be_upper_bound`), the constant screen `BeIonization.HomogeneousBe7.constant_screen_ge_seven`, and the four `RiccatiCertValid` certificates — are unconditional theorems of the Lean kernel. Passing the trial-energy bound to $E(4,4)$ (`M.E 4`), converting the Riccati certificates into radial negative-index bounds, and assembling all four hypotheses into $N_c(4) \le 6$ are kernel-verified **relative to** the explicit five-field spectral interface `BeIonization.AtomicSpectralModel` ([`SpectralFramework.lean`](SpectralFramework.lean)); the two non-textbook fields of that interface are proved analytically in [`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) and are not themselves formalized. Section 2 states this trust boundary precisely.
 
 ---
 
@@ -37,7 +37,7 @@ In Hartree atomic units the nonrelativistic $N$-electron atom with nuclear charg
 
 $$H_{N,Z} = -\frac12 \sum_{i=1}^N \Delta_{x_i} - Z \sum_{i=1}^N \frac{1}{|x_i|} + \sum_{1 \le i < j \le N} \frac{1}{|x_i - x_j|},$$
 
-the Friedrichs extension of the quadratic form $\mathfrak{q}_N$ on $\bigwedge^N H^1(\mathbb{R}^3;\mathbb{C}^2)$ (antisymmetric, spin-$\tfrac12$ fermions). We write $r_i = |x_i|$, $d_{ij} = |x_i - x_j|$, $R = \sum_i r_i$, and abbreviate $E(N) := E(N,4)$ with $E(0) = 0$. The hydrogenic ground state is $-Z^2/2$; the kinetic coefficient is $\tfrac12$. See [`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) §2 for the equivalence with the unit-Laplacian and Rydberg normalizations: $N_c$ and all eigenfunction statements are normalization-invariant because they depend only on comparisons of energies and the signs of spectral gaps.
+the Friedrichs extension of the quadratic form $\mathfrak{q}_N$ on $\bigwedge^N H^1(\mathbb{R}^3;\mathbb{C}^2)$ (antisymmetric, spin-$\tfrac12$ fermions). We write $r_i = |x_i|$, $d_{ij} = |x_i - x_j|$, $R = \sum_i r_i$, and abbreviate $E(N) := E(N,4)$ with $E(0) = 0$. The hydrogenic ground state is $-Z^2/2$; the kinetic coefficient is $\tfrac12$. See [`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) §2 for the equivalence with the unit-Laplacian and Rydberg normalizations: $N_c$ and all eigenfunction statements are normalization-invariant because they depend only on comparisons of energies and the signs of spectral gaps.
 
 ### 1.2 The negative ionization number
 
@@ -80,7 +80,7 @@ The record carries three data fields — `E : ℕ → ℝ` (the energies $E(N,4)
 
 The exact Lean signatures appear in [`SpectralFramework.lean`](SpectralFramework.lean) lines 30–81.
 
-**Field 3** (`quadratic_removal_constant_screen`, lines 50–64) is the composite core lemma of this work: cutoff quadratic-weight removal ($\beta = \tfrac12$, no moments, constant screen) adapted from Shelley–Yang–Tartakovsky (2026), fused with the spin-$\tfrac12$ Pauli/Ky Fan occupation bound generalized to all $N \ge 4$. Its full analytic proof is [`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) §3 (Theorem `thm:criterion`); it is **not** formalized. **Field 5** (`riccati_supersolution`) is the index criterion of [`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) §5 (`lem:multicut`), proved by completing the square on $k+1$ subintervals; likewise not formalized. The *hypothesis* $\mathtt{RiccatiCertValid}$ that Field 5 consumes **is** fully kernel-checked (§4.5).
+**Field 3** (`quadratic_removal_constant_screen`, lines 50–64) is the composite core lemma of this work: cutoff quadratic-weight removal ($\beta = \tfrac12$, no moments, constant screen) adapted from Shelley–Yang–Tartakovsky (2026), fused with the spin-$\tfrac12$ Pauli/Ky Fan occupation bound generalized to all $N \ge 4$. Its full analytic proof is [`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) §3 (Theorem `thm:criterion`); it is **not** formalized. **Field 5** (`riccati_supersolution`) is the index criterion of [`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) §5 (`lem:multicut`), proved by completing the square on $k+1$ subintervals; likewise not formalized. The *hypothesis* $\mathtt{RiccatiCertValid}$ that Field 5 consumes **is** fully kernel-checked (§4.5).
 
 **Scope of what is and is not claimed.** The unconditional kernel content (19 of the 23 declarations) comprises the exact-rational Bernstein criteria, the trial energy and orthogonality, the constant screen for all $N \ge 7$, the Riccati checker soundness and the four certificate validities. The four headline theorems of [`Main.lean`](Main.lean) are kernel-verified relative to `M`; the analytic content of Fields 3 and 5 is carried in the manuscript. The bound claimed is exactly $N_c(4) \le 6$: the cases $N = 5,6$ are left open and no lower bound $N_c(4) \ge 6$ is asserted.
 
@@ -157,7 +157,7 @@ These six are exactly the registered declarations of module `Conjectures.BeIoniz
 
 ### 4.1 The composite removal-and-occupation criterion (interface Field 3)
 
-This is the spine of the argument: it converts the four certificate facts (a)–(d) into the two spectral conclusions. In Lean it is the hypothesis field `quadratic_removal_constant_screen` of `AtomicSpectralModel` ([`SpectralFramework.lean`](SpectralFramework.lean) lines 50–64); its analytic proof is [`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) §3. The criterion states: for $N \ge 4$ and reals $U_0, g, \tau_0, \tau_1, \tau_2, \varepsilon$ with $\tau_0 < \tau_1 < \tau_2$, $\varepsilon > 0$, if
+This is the spine of the argument: it converts the four certificate facts (a)–(d) into the two spectral conclusions. In Lean it is the hypothesis field `quadratic_removal_constant_screen` of `AtomicSpectralModel` ([`SpectralFramework.lean`](SpectralFramework.lean) lines 50–64); its analytic proof is [`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) §3. The criterion states: for $N \ge 4$ and reals $U_0, g, \tau_0, \tau_1, \tau_2, \varepsilon$ with $\tau_0 < \tau_1 < \tau_2$, $\varepsilon > 0$, if
 
 - **(a)** $E(N-1) \le U_0$;
 - **(b)** $\displaystyle \sum_{i<j} \frac{r_i^2 + r_j^2 + \tfrac12}{d_{ij}} - 4R \ge Ng$ for all configurations with pairwise distinct coordinates;
@@ -170,7 +170,7 @@ The analytic proof has three parts. Put the quadratic weight $a(r) = r^2 + \beta
 
 $$M_{\beta,U}[u] = \frac12\sum_i \int a(r_i)\,|\nabla_i u|^2 + \int\Bigl[\sum_{i<j}\frac{r_i^2+r_j^2+\beta}{d_{ij}} - 4\sum_i\Bigl(r_i+\frac{\beta}{r_i}\Bigr) - \frac{3N}{2} - \beta U\Bigr]|u|^2.$$
 
-**Part A (removal identity).** For an eigenfunction $H_{N,4}\Psi = E\Psi$ with $E \le E(N-1) \le U$, testing the eigenvalue equation against the cutoff weighted vectors $r_i^2\chi_R^2\Psi$ and $\chi_R^2\Psi$ (with the antisymmetry-restoring projection argument of [`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) §3.2) and summing over $i$ with $\Delta_i(r_i^2)=6$ gives $\limsup_{R\to\infty} M_{\beta,U}[u_R] \le 0$, where $u_R = \chi_R\Psi$. The divergent-looking weight is never evaluated in the limit — only the cutoff error $\propto \int_{A_R}|\Psi|^2 \to 0$ is estimated.
+**Part A (removal identity).** For an eigenfunction $H_{N,4}\Psi = E\Psi$ with $E \le E(N-1) \le U$, testing the eigenvalue equation against the cutoff weighted vectors $r_i^2\chi_R^2\Psi$ and $\chi_R^2\Psi$ (with the antisymmetry-restoring projection argument of [`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) §3.2) and summing over $i$ with $\Delta_i(r_i^2)=6$ gives $\limsup_{R\to\infty} M_{\beta,U}[u_R] \le 0$, where $u_R = \chi_R\Psi$. The divergent-looking weight is never evaluated in the limit — only the cutoff error $\propto \int_{A_R}|\Psi|^2 \to 0$ is estimated.
 
 **Part B (one-body decomposition).** With $\beta = \tfrac12$ the kinetic terms of $M_{\beta,U}$ and of the one-body form
 $\langle v, h_0 v\rangle = \tfrac12\int a(|x|)|\nabla v|^2 - \int(2/|x| + \tfrac32)|v|^2$
@@ -236,7 +236,7 @@ For $N \ge 7$, $\delta_N \ge \delta_7 = \tfrac{11}{100} > 0$, and AM–GM gives 
 
 ### 4.4 The radial reduction and why $\tau = -\tfrac38$ is critical
 
-The one-body operator $h_0$ with the weighted form $\tfrac12\int a|\nabla v|^2 - \int(2/r + \tfrac32)|v|^2$, $a = r^2 + \tfrac12$, is turned into a one-dimensional problem by the Liouville substitution $\psi = a^{1/2}\varphi$ ([`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) §3.4, `lem:subst`). This produces the reduced radial potential
+The one-body operator $h_0$ with the weighted form $\tfrac12\int a|\nabla v|^2 - \int(2/r + \tfrac32)|v|^2$, $a = r^2 + \tfrac12$, is turned into a one-dimensional problem by the Liouville substitution $\psi = a^{1/2}\varphi$ ([`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) §3.4, `lem:subst`). This produces the reduced radial potential
 
 $$V_\tau(r) = -\frac{2}{r\,a(r)} - \frac{\tau}{a(r)} - \frac{r^2}{2\,a(r)^2}, \qquad a(r) = \frac12 + r^2,$$
 
@@ -252,7 +252,7 @@ Hypothesis (c) needs the radial negative indices at $\tau_0 = -\tfrac{102}{25}$,
 
 $$y(r) = \frac{\ell+1}{r} + \sum_{m=1}^{k}\frac{1}{r - c_m} + z(r) \ \text{ on } (0, R_{\mathrm{end}}), \qquad y(r) = \frac{\alpha_{\mathrm{tail}}}{r} \ \text{ on } [R_{\mathrm{end}}, \infty),$$
 
-with $z$ continuous piecewise-affine through a rational knot table. If $y' + y^2 \le 2W_{\tau,\ell}$ holds a.e. away from the $k$ cut points and $y$ has simple poles of residue $1$ at the cuts, completing the square on the $k+1$ subintervals gives $q_{\ell,\tau}[u] \ge 0$ for all $u$ vanishing at the cuts, whence $\mathrm{NegIndex}(q_{\ell,\tau}) \le k$ ([`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) §5, `lem:multicut`; this is interface Field 5 `riccati_supersolution`).
+with $z$ continuous piecewise-affine through a rational knot table. If $y' + y^2 \le 2W_{\tau,\ell}$ holds a.e. away from the $k$ cut points and $y$ has simple poles of residue $1$ at the cuts, completing the square on the $k+1$ subintervals gives $q_{\ell,\tau}[u] \ge 0$ for all $u$ vanishing at the cuts, whence $\mathrm{NegIndex}(q_{\ell,\tau}) \le k$ ([`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) §5, `lem:multicut`; this is interface Field 5 `riccati_supersolution`).
 
 **The decidable certificate.** [`RadialRiccati.lean`](RadialRiccati.lean) encodes a certificate as `RiccatiCert` ($\ell$, $\tau$, cuts, $\alpha_{\mathrm{tail}}$, knots) and reduces the supersolution inequality on each knot interval to the nonnegativity of an exact-rational polynomial `riccatiSegmentPoly` (the reduced form $R_{\mathrm{seg}}$, obtained by multiplying $2W_{\tau,\ell} - (y'+y^2)$ by the positive factor $r\,a^2 Q^2$), and the tail to `riccatiTailPoly` on $[R_{\mathrm{end}},\infty)$ ([`RadialRiccati.lean`](RadialRiccati.lean) lines 36–51). The decidable structural predicate `structureAndJunctions` enforces the junction conditions (knot abscissae strictly increasing, each cut present as a knot with the pole-cancelling ordinate, head/tail ordinates fixed by the residue bookkeeping). The Boolean checker `checkRiccatiCert` combines `decide (structureAndJunctions s)`, a per-segment `checkBernstein1D`, and a `shiftPoly`-nonnegativity test of the tail. Its soundness is the sole registered theorem of the module:
 
@@ -345,7 +345,7 @@ rg -nw 'sorry|admit|axiom|native_decide|ofReduceBool' Conjectures/BeIonization -
 
 which returns no match (exit status `1`).
 
-**Machine-readable certificate data** live in [`cert/`](../../../evidence/BeIonization/cert/): `homogeneous_leaves.json` (the $11$-leaf subdivision tree of Pillar P2) and `riccati_certs.json` (the rational knot tables of the four Riccati certificates of Pillar P3). The companion manuscript [`paper/main.tex`](../../../evidence/BeIonization/paper_archive/main.tex) carries the full analytic proofs of interface Fields 3 and 5, the exact-arithmetic tables, and the diagnosis of the open obstruction at $N = 6$.
+**Machine-readable certificate data** live in [`cert/`](../../../studies/be-ionization/evidence/cert/): `homogeneous_leaves.json` (the $11$-leaf subdivision tree of Pillar P2) and `riccati_certs.json` (the rational knot tables of the four Riccati certificates of Pillar P3). The companion manuscript [`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) carries the full analytic proofs of interface Fields 3 and 5, the exact-arithmetic tables, and the diagnosis of the open obstruction at $N = 6$.
 
 ---
 

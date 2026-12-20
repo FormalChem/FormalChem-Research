@@ -1,0 +1,1171 @@
+% !TEX program = pdflatex
+% ChemRxiv submission source. Standard pdflatex + bibtex pipeline; no XeTeX/LuaTeX-only packages.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{tikz}
+\usepackage[round,sort,compress]{natbib}
+\setlength{\emergencystretch}{2.5em}
+\tolerance=1500
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+% ---------------------------------------------------------------------------
+% Author and archive metadata (ChemRxiv submission).
+% ---------------------------------------------------------------------------
+\newcommand{\ManuscriptAuthors}{FormalChem Collaboration}
+\newcommand{\ManuscriptAffiliations}{Oasis Era}
+\newcommand{\ManuscriptEmail}{hkq@lvzhou.tech}
+\newcommand{\CodeArchiveURL}{\url{https://github.com/FormalChem/FormalChem-Research}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Lean identifiers: allow line breaks after underscores so long declaration
+% names do not produce overfull boxes.
+\newcommand{\LeanUnderscore}{\textunderscore\allowbreak}
+\newcommand{\Lean}[1]{\begingroup\let\_\LeanUnderscore\texttt{#1}\endgroup}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\TPD}{\mathrm{TPD}}
+\newcommand{\gE}{g^{E}}
+\newcommand{\Dsimplex}{\Delta^{n-1}_{\circ}}
+\newcommand{\DsimplexThree}{\Delta^{2}_{\circ}}
+
+\title{\bfseries A Machine-Verified Sufficient Criterion for Strict Convexity of the
+General \(n\)-Component NRTL Gibbs Energy of Mixing}
+
+\author{%
+  \ManuscriptAuthors\thanks{Project supervision and scholarly responsibility: Keqin Hu (\ManuscriptAffiliations, \texttt{\ManuscriptEmail}). AI-assisted research note: this work was carried out with collaborative multi-model AI assistance from \textbf{Gemini, Claude, and GPT} across multi-agent orchestration, Lean~4 formal proof engineering, directed-rounding interval certification, technical drafting, and independent cross-model review. Every formal theorem is independently machine-checked by the Lean~4.34.1 kernel, and Keqin Hu assumes full scientific responsibility for the manuscript (see the AI-Assisted Research and Writing Disclosure and Acknowledgements).}\\
+  \ManuscriptAffiliations\\
+  \texttt{\ManuscriptEmail}%
+}
+\date{\today}
+
+\hypersetup{%
+  pdfauthor={FormalChem Collaboration},
+  pdftitle={A Machine-Verified Sufficient Criterion for Strict Convexity of the General n-Component NRTL Gibbs Energy of Mixing},
+  pdfsubject={NRTL phase stability; strict convexity; formal verification in Lean 4},
+  pdfkeywords={NRTL; phase stability; tangent plane distance; strict convexity; formal verification; Lean 4}%
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deciding whether a fluid-phase Gibbs-energy model admits a phase split typically
+requires global minimization of the nonconvex tangent plane distance (TPD), at a
+cost that grows rapidly with the number of components \(n\). We establish an
+explicit, closed-form \emph{sufficient} criterion for strict convexity of the
+general \(n\)-component NRTL molar Gibbs energy of mixing with a fully asymmetric
+interaction matrix, computed directly from the tabulated parameters in
+\(O(n^{2})\) arithmetic via a denominator oscillation \(d\) and a
+\(\tau\)-weighted oscillation \(b\). The Lean~4.34.1 kernel verifies that the
+per-entry curvature predicate \texttt{NRTLConvexityBound} together with
+\(2(1+d)b<1\) implies strict convexity on the open composition simplex
+\(\Dsimplex\), excluding any finite phase split and any interior common-tangent
+equilibrium for arbitrary \(n\); the bridge from the closed-form column
+oscillations \((d,b)\) to that predicate is a short paper-level endpoint-convexity
+argument (and is instantiated directly inside the kernel for the symmetric
+family). Throughout, the criterion is \emph{sufficient, not necessary}, requires a
+\emph{strict} inequality, and holds on the \emph{open} simplex \(\Dsimplex\). The
+proof combines an exact directional second-derivative identity for the rational
+NRTL excess term with a sharp \(L^{1}\) lower bound for the ideal entropy
+curvature. On the symmetric cross-section \(G_{ij}=q\), \(\tau_{ij}=t\), the
+criterion reduces to \(t(1+q)<2q^{2}\) and becomes exactly tight for binary
+demixing as \(\alpha\to 0\). We pair this sufficiency theorem with a
+kernel-checked ternary liquid--liquid--liquid equilibrium witness at physical
+parameters (\(\alpha=1/5,\ \tau=5\log 2\)) where the criterion provably fails,
+alongside companion formalisations of the Wilson, Tsuboka--Katayama, and regular
+ternary solution models and independent \(160\)-bit interval certificates. The
+suite comprises \(106\) public Lean~4.34.1 theorems with zero \texttt{sorry},
+zero \texttt{native\_decide}, and only the standard axioms
+\texttt{\{propext, Classical.choice, Quot.sound\}}.
+\end{abstract}
+
+\vspace{0.3em}
+\noindent\textbf{Keywords:} NRTL; phase stability; tangent plane distance; strict
+convexity; formal verification; Lean~4; global optimization; process systems
+engineering.
+
+% ===========================================================================
+\section{Introduction}
+% ===========================================================================
+
+Phase-stability testing in process systems engineering reduces to Michelsen's
+tangent-plane-distance (TPD) problem \citep{michelsen1982}: given a molar Gibbs
+energy of mixing \(g\) and a feed \(z\), determine whether
+\(\TPD(w;z)=\sum_{i=1}^{n}w_i(\mu_i(w)-\mu_i(z))\ge 0\) holds over the
+composition simplex. Because this minimization is nonconvex in \(n-1\) variables,
+with diverging boundary chemical potentials and a number of local minima that
+grows generically with \(n\), rigorous guarantees rely on global interval
+branch-and-bound and multi-start search \citep{hua1998,tessier2000,xu2005}. In
+flowsheet simulation, however, the same parameter set is queried thousands of
+times in comfortably stable regimes where no demixing occurs. An inexpensive
+algebraic certificate that discharges stability outright whenever \(g\) is
+globally strictly convex reserves global search for the parameter regimes where
+it is genuinely needed.
+
+The Non-Random Two-Liquid (NRTL) model \citep{renon1968} is the standard
+activity-coefficient model for strongly nonideal and partially miscible mixtures
+that the older Wilson equation \citep{wilson1964} structurally cannot split. Its
+excess Gibbs energy is a rational function of composition,
+\(g^{E}/(RT)=\sum_i x_i N_i(x)/D_i(x)\) with linear forms
+\(D_i(x)=\sum_k G_{ki}x_k\), \(N_i(x)=\sum_k \tau_{ki}G_{ki}x_k\), and
+\(G_{ij}=\exp(-\alpha_{ij}\tau_{ij})\). While the binary liquid--liquid boundary
+has been mapped numerically and by empirical correlation \citep{labarta2022}, for
+\(n\ge 3\) the parameter space has dimension \(n(n-1)\) before symmetry,
+curvature is matrix-valued, and interior demixing can occur even when every
+binary edge is completely miscible \citep{meijering1950}. No closed-form
+sufficient stability certificate in the tabulated NRTL parameters appears to be
+available for general \(n\).
+
+\paragraph{Headline result and contributions.}
+We establish an explicit, closed-form \(O(n^{2})\) sufficient criterion for
+strict convexity of the general \(n\)-component NRTL model with a fully
+asymmetric interaction matrix, paired with a kernel-checked ternary
+three-liquid equilibrium witness showing that sufficiency is not necessity:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
+\item \textbf{Closed-form \(O(n^{2})\) sufficient criterion}
+(Section~\ref{sec:criterion}): two column-oscillation scalars \(d,b\) computed
+directly from \((\tau,G)\) satisfy \(2(1+d)b<1\implies\) strict convexity of
+\(g^{\mathrm{NRTL}}\) on \(\Dsimplex\), ruling out all finite phase splits and
+interior common tangents for any \(n\). The condition is \emph{sufficient, not
+necessary}, holds with a \emph{strict} inequality, and applies on the \emph{open}
+simplex \(\Dsimplex\).
+\item \textbf{Exact curvature derivation}
+(Sections~\ref{sec:nrtl}--\ref{sec:criterion}): an exact directional
+second-derivative identity collapses the rational excess curvature to linear
+functionals of the direction, paired with a sharp \(L^{1}\) lower bound
+\(\sum_i v_i^{2}/x_i\ge\|v\|_1^{2}\) whose equality is attained in the interior
+of \(\DsimplexThree\).
+\item \textbf{Symmetric calibration and exact \(\alpha\to 0\) tightness}
+(Section~\ref{sec:calibration}): on \(G_{ij}=q,\ \tau_{ij}=t\) we obtain
+\(d=(1-q)/(2q)\), \(b=t/(2q)\), calibrate against exact binary-edge and
+ternary-centre spinodals, and prove that as \(\alpha\to 0\) the criterion's open
+supremum coincides with the exact binary demixing threshold \(t=1\).
+\item \textbf{Machine verification and ternary LLLE witness}
+(Sections~\ref{sec:llle}--\ref{sec:verification}): \(106\) public Lean~4.34.1
+theorems (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms
+only) verify the criterion, a ternary liquid--liquid--liquid equilibrium
+existence theorem at physical parameters (\(\alpha=1/5,\ \tau=5\log 2\)) where
+the criterion fails, and companion models, supplemented by \(160\)-bit
+directed-rounding interval certificates.
+\end{enumerate}
+
+\paragraph{Scope of novelty.}
+The single mathematical novelty claim of this paper is the explicit analytic
+sufficient condition \(2(1+d)b<1\) for strict convexity of general \(n\)-component
+asymmetric NRTL, together with its Lean~4 formalisation (the kernel implication
+from the per-entry predicate \Lean{NRTLConvexityBound} and \(2(1+d)b<1\)) on the
+open simplex \(\Dsimplex\) with strict inequality and no converse. The unified
+\(106\)-theorem formalisation suite and reproducible harness are engineering
+deliverables; classical results formalised therein are explicitly credited:
+global convexity of the Wilson equation \citep{wilson1964,privat2024}, the
+Tsuboka--Katayama volume correction and its equal-volume degeneracy
+\citep{tsuboka1975}, Meijering's interior miscibility island
+\citep{meijering1950}, the symmetric regular-ternary tricritical threshold
+\(\omega=18/7\) \citep{xin2026,kulske2020}, Stadtherr's interval-verification
+paradigm for excess-Gibbs stability \citep{hua1998,tessier2000,xu2005}, and
+numerical binary NRTL phase-region maps \citep{labarta2022}.
+
+% ===========================================================================
+\section{Thermodynamic setting and exact NRTL structure}\label{sec:nrtl}
+% ===========================================================================
+
+Throughout, \(n\ge 2\), indices \(i,k\) range over \(\{1,\dots,n\}\), and
+identifiers in \texttt{typewriter} denote Lean~4 declarations indexed in
+Appendix~\ref{app:index}.
+
+\subsection{Open simplex, tangent plane distance, and phase splits}\label{sec:setting}
+
+\begin{definition}[Open composition simplex]\label{def:simplex}
+\(\Dsimplex \;=\; \{x\in\R^{n} : x_i>0 \text{ for all } i,\ \textstyle\sum_i x_i = 1\}\).
+\end{definition}
+
+\begin{proposition}[\Lean{convex\_openSimplex}]\label{prop:convex}
+\(\Dsimplex\) is convex.
+\end{proposition}
+
+Restricting to the open simplex is deliberate: the ideal entropy degenerates and
+chemical potentials diverge on the boundary, where limiting arguments are needed
+separately. Every statement below therefore concerns strictly positive
+compositions unless explicitly noted.
+
+\begin{definition}[Tangent plane distance]\label{def:tpd}
+For a chemical-potential field \(\mu\) and a gradient field \(\nabla g\),
+\begin{equation}
+\TPD_{\mu}(x;z) = \sum_{i} x_i\bigl(\mu_i(x)-\mu_i(z)\bigr),
+\qquad
+\TPD_{\nabla g}(x;z) = g(x)-g(z)-\sum_{i}(\partial_i g)(z)\,(x_i-z_i).
+\label{eq:tpd}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[\Lean{tpdFromGrad\_eq\_tpdFromChemPot}]\label{prop:tpd-equiv}
+Suppose \(\mu\) satisfies the Euler identity \(\sum_i w_i\mu_i(w)=g(w)\) on the
+positive orthant. Then \(\TPD_{\nabla g}(x;z)=\TPD_{\mu}(x;z)\) (with
+\(\partial_i g\) replaced by \(\mu_i\)) for all \(x,z\) in the positive orthant.
+Since \(\mu=\nabla g\) holds for NRTL (Proposition~\ref{prop:euler}), Wilson, and
+the regular solution, both forms coincide with the physical TPD.
+\end{proposition}
+
+\begin{definition}[Phase split and common-tangent equilibrium]\label{def:split}\label{def:cte}
+A \(k\)-phase split of \(z\in\Dsimplex\) consists of weights \(\alpha_r>0\)
+(\(\sum_r\alpha_r=1\)) and phases \(p_1,\dots,p_k\in\Dsimplex\) with
+\(\sum_r\alpha_r p_r=z\), at least two \(p_r\) distinct, and
+\(\sum_r\alpha_r g(p_r)\le g(z)\). A pair \((x,y)\) is a common-tangent
+equilibrium for \(\mu\) if \(x,y\in\Dsimplex\), \(x\ne y\),
+\(\mu_i(x)=\mu_i(y)\) for all \(i\), and \(\TPD_\mu(w;x)\ge 0\) for all
+\(w\in\Dsimplex\).
+\end{definition}
+
+\begin{theorem}[\Lean{StrictConvexOn\_no\_phase\_split}]\label{thm:no-split}
+If \(g\) is strictly convex on \(\Dsimplex\), then no \(k\)-phase split of any
+\(z\in\Dsimplex\) exists, for any \(k\).
+\end{theorem}
+
+Theorem~\ref{thm:no-split} converts positive curvature directly into the absence
+of equilibria uniformly in \(k\): strict convexity forces any nontrivial convex
+combination of distinct phases strictly above the chord, contradicting
+Definition~\ref{def:split}.
+
+\subsection{NRTL definitions and the column convention}
+
+Because \(G=\exp(-\alpha\odot\tau)\) depends on \(\alpha\odot\tau\) while the
+numerator \(N_i\) carries an explicit factor of \(\tau\), we parameterise the
+model by \((\tau,G)\) with \(G_{ij}=\exp(-\alpha_{ij}\tau_{ij})\) understood.
+
+\begin{definition}[NRTL model]\label{def:nrtl}
+For \(\alpha,\tau\in\R^{n\times n}\) with \(G_{ij}=\exp(-\alpha_{ij}\tau_{ij})\)
+and \(S(x)=\sum_i x_i\), define
+\begin{align}
+D_i(x) &= \sum_{k=1}^{n} G_{ki}\,x_k, \qquad
+N_i(x) = \sum_{k=1}^{n} \tau_{ki}\,G_{ki}\,x_k, \qquad
+r_i(x) = \frac{N_i(x)}{D_i(x)},\\
+\gE(x) &= \sum_{i=1}^{n} x_i\,\frac{N_i(x)}{D_i(x)},
+\qquad
+g^{\mathrm{NRTL}}(x) = \sum_{i=1}^{n} x_i\log\frac{x_i}{S(x)} + \gE(x).
+\label{eq:gmix}
+\end{align}
+\end{definition}
+
+\begin{proposition}[\Lean{nrtlGmix\_homogeneous}, \Lean{nrtlGmix\_simplex}]\label{prop:homog}
+\(g^{\mathrm{NRTL}}(cx)=c\,g^{\mathrm{NRTL}}(x)\) for every \(c>0\), and on
+\(\Dsimplex\) (where \(S\equiv 1\))
+\(g^{\mathrm{NRTL}}(x)=\sum_i x_i\log x_i+\gE(x)\).
+\end{proposition}
+
+\begin{remark}[Column convention and asymmetric \(G\)]\label{rem:asym}
+The standard convention \(\alpha_{ij}=\alpha_{ji}\) does \emph{not} make \(G\)
+symmetric: \(G_{ij}=G_{ji}\) holds if and only if
+\(\alpha_{ij}\tau_{ij}=\alpha_{ji}\tau_{ji}\), which fails whenever
+\(\tau_{ij}\ne\tau_{ji}\) at nonzero \(\alpha\). For example, with
+\(\alpha_{12}=\alpha_{21}=0.2\), \(\tau_{12}=1\), \(\tau_{21}=2\), we get
+\(G_{12}=e^{-0.2}\approx 0.81873\) versus \(G_{21}=e^{-0.4}\approx 0.67032\) (an
+\(18\%\) difference); at \(x=(0.7,0.3)\) the column convention gives
+\(\gE=0.50936\) whereas transposing both matrices gives \(\gE=0.54782\) (\(7.6\%\)
+relative shift). Following Renon and Prausnitz's \(D_i=\sum_k G_{ki}x_k\), all
+oscillations in Section~\ref{sec:criterion} are therefore computed along a
+\emph{fixed column} \(i\) (varying the first index \(k\)), and may not be
+replaced by row oscillations.
+\end{remark}
+
+\begin{proposition}[\Lean{nrtl\_euler}, \Lean{nrtl\_hasFDerivAt}]\label{prop:euler}
+For \(G_{ij}>0\) and \(x\) in the positive orthant, \(\nabla g^{\mathrm{NRTL}}(x)=\mu(x)\)
+and \(\sum_i x_i\mu_i(x)=g^{\mathrm{NRTL}}(x)\), where
+\[
+\mu_i(x) = \log\frac{x_i}{S(x)} + \frac{N_i}{D_i}
+ + \sum_{j=1}^{n}\frac{x_j\,G_{ij}}{D_j}\Bigl(\tau_{ij}-\frac{N_j}{D_j}\Bigr).
+\]
+\end{proposition}
+
+\subsection{Exact directional second derivative and sharp \texorpdfstring{\(L^{1}\)}{L1} ideal bound}
+
+Despite the rational form of \(\gE\), the directional second derivative along any
+line in composition space collapses to the four linear functionals \(D, N,
+D^{(v)}, N^{(v)}\).
+
+\begin{theorem}[\Lean{nrtl\_second\_deriv}]\label{thm:d2}
+Let \(G_{ij}>0\), \(x\in\Dsimplex\), and \(v\in\R^{n}\) with \(\sum_i v_i=0\).
+Set \(D^{(v)}_i=\sum_k G_{ki}v_k\) and \(N^{(v)}_i=\sum_k\tau_{ki}G_{ki}v_k\).
+Then
+\begin{equation}
+D^{2}g^{\mathrm{NRTL}}(x)[v,v]
+=\underbrace{\sum_{i=1}^{n}\frac{v_i^{2}}{x_i}}_{\text{ideal}}
+\;+\;\underbrace{2\sum_{i=1}^{n}
+\Bigl(v_i-x_i\frac{D^{(v)}_i}{D_i}\Bigr)
+\frac{N^{(v)}_i-r_i\,D^{(v)}_i}{D_i}}_{\text{excess} \;=\; \mathcal{E}(x,v)} .
+\label{eq:d2}
+\end{equation}
+\end{theorem}
+
+The excess term \(\mathcal{E}(x,v)\) is denoted \Lean{nrtlExcessSecondDeriv}.
+The ideal term is controlled sharply by the \(L^{1}\) norm of \(v\):
+
+\begin{theorem}[\Lean{nrtl\_ideal\_curvature\_lower}, \Lean{nrtl\_ideal\_curvature\_sharp}]\label{thm:l1}\label{thm:l1-sharp}
+For every \(x\in\Dsimplex\) and \(v\in\R^{n}\),
+\[
+\Bigl(\sum_{i=1}^{n} |v_i|\Bigr)^{2} \;\le\; \sum_{i=1}^{n}\frac{v_i^{2}}{x_i}.
+\]
+Equality is attained in the interior of the simplex: at
+\(x=(1/2,1/4,1/4)\in\DsimplexThree\) and \(v=(1/2,-1/4,-1/4)\) one has
+\(\sum_i v_i=0\), \(v\ne 0\), and
+\(\bigl(\sum_i|v_i|\bigr)^{2}=\sum_i v_i^{2}/x_i=1\).
+\end{theorem}
+
+\begin{proof}[Sketch]
+With \(L=\sum_i|v_i|\) and \(\sum_i x_i=1\), expanding
+\(\sum_i(|v_i|-Lx_i)^{2}/x_i\ge 0\) yields \(L^{2}\le\sum_i v_i^{2}/x_i\); direct
+substitution verifies the witness.
+\end{proof}
+
+Because equality is attained at an interior tangent direction, no constant larger
+than \(1\) can multiply \(\|v\|_1^{2}\) uniformly; all residual slack in the
+criterion below resides in the excess-curvature estimate.
+
+% ===========================================================================
+\section{The \texorpdfstring{\(O(n^{2})\)}{O(n2)} strict-convexity criterion and prescreening workflow}\label{sec:criterion}
+% ===========================================================================
+
+\subsection{Oscillation parameters and the certified predicate}
+
+\begin{definition}[Oscillation parameters]\label{def:db}
+For each column \(i\) let \(\osc_k(y_k)=\max_k y_k-\min_k y_k\) and set
+\[
+\delta_i(d) = \frac{\osc_k\bigl(G_{ki}\bigr)}{2\min_k G_{ki}},
+\qquad
+\delta_i(b) = \max_{r\in\{\min_k\tau_{ki},\ \max_k\tau_{ki}\}}
+\frac{\osc_k\bigl(G_{ki}(\tau_{ki}-r)\bigr)}{2\min_k G_{ki}},
+\]
+with \(d=\max_i \delta_i(d)\) and \(b=\max_i \delta_i(b)\).
+\end{definition}
+
+Testing only the two extreme shifts \(r\in\{\min_k\tau_{ki},\max_k\tau_{ki}\}\)
+is exact, not an approximation: for fixed \(i\),
+\(r\mapsto\osc_k\bigl(G_{ki}(\tau_{ki}-r)\bigr)\) is the difference of a maximum
+and a minimum of affine functions of \(r\), hence convex in \(r\), so it attains
+its maximum over \([\min_k\tau_{ki},\max_k\tau_{ki}]\) at an endpoint. Both \(d\)
+and \(b\) require only \(O(n^{2})\) arithmetic operations and \(O(n)\) workspace,
+with no iteration or eigenvalue solve.
+
+\begin{definition}[The certified predicate \Lean{NRTLConvexityBound}]\label{def:bound}
+\(\mathrm{Bound}(\tau,G,d,b)\) is the conjunction of \(d\ge 0\), \(b\ge 0\),
+\[
+G_{ji}-G_{ki}\;\le\;2d\,G_{mi}
+\qquad(\forall\,i,j,k,m),
+\]
+and
+\[
+G_{ji}(\tau_{ji}-\tau_{\ell i})-G_{ki}(\tau_{ki}-\tau_{\ell i})\;\le\;2b\,G_{mi}
+\qquad(\forall\,i,j,k,\ell,m).
+\]
+\end{definition}
+
+Universal quantification over \(m\) allows the entrywise bounds to survive
+averaging against composition weights \(x_m\) and \(G_{mi}x_m\). Since
+\(G_{mi}\ge\min_k G_{ki}\) and endpoint convexity covers every intermediate shift
+\(r=\tau_{\ell i}\), the explicit pair \((d,b)\) of Definition~\ref{def:db}
+always satisfies Definition~\ref{def:bound}. That passage is a short paper-level
+argument; the Lean kernel theorems take \(\mathrm{Bound}(\tau,G,d,b)\) directly
+as their hypothesis (Remark~\ref{rem:scope}).
+
+\subsection{Excess curvature bound and main theorem}
+
+\begin{theorem}[\Lean{nrtl\_excess\_curvature\_bound}]\label{thm:excess}
+If \(\mathrm{Bound}(\tau,G,d,b)\) holds, \(G_{ij}>0\), \(x\in\Dsimplex\), and
+\(\sum_i v_i=0\), then the excess term \(\mathcal{E}(x,v)\) of \eqref{eq:d2}
+satisfies
+\[
+\bigl|\,\mathcal{E}(x,v)\,\bigr|
+\;\le\;2(1+d)\,b\Bigl(\sum_{i=1}^{n}|v_i|\Bigr)^{2}.
+\]
+\end{theorem}
+
+\begin{proof}[Sketch]
+Put \(L=\sum_i|v_i|\). Averaging the two inequalities of
+Definition~\ref{def:bound} against \(x_m\) and \(G_{mi}x_m\) yields the decoupled
+estimates \(|D^{(v)}_i/D_i|\le dL\) (denominator variation) and
+\(|(N^{(v)}_i-r_i D^{(v)}_i)/D_i|\le bL\) (shifted numerator variation).
+Using \(|v_i-x_i D^{(v)}_i/D_i|\le |v_i|+x_i dL\) and \(\sum_i x_i=1\) gives
+\(|\mathcal{E}(x,v)|\le 2\sum_i(|v_i|+x_i dL)\,bL=2(1+d)bL^{2}\).
+\end{proof}
+
+\begin{theorem}[Strict convexity criterion, \Lean{nrtlGmix\_strictConvexOn\_of\_bound}]\label{thm:main}
+Let \(G_{ij}>0\) for all \(i,j\), let \(\mathrm{Bound}(\tau,G,d,b)\)
+(\Lean{NRTLConvexityBound}) hold, and suppose
+\begin{equation}
+2\bigl(1+d\bigr)\,b \;<\; 1 .
+\label{eq:star}
+\tag{$\star$}
+\end{equation}
+Then \(g^{\mathrm{NRTL}}\) is strictly convex on the open composition simplex
+\(\Dsimplex\). The inequality is strict, and the condition is sufficient and not
+necessary: no converse is asserted.
+\end{theorem}
+
+\begin{proof}
+By Theorems~\ref{thm:d2}, \ref{thm:l1}, and~\ref{thm:excess}, for any
+\(x\in\Dsimplex\) and nonzero tangent \(v\) (\(\sum_i v_i=0\), \(L=\sum_i|v_i|>0\)),
+\[
+D^{2}g^{\mathrm{NRTL}}(x)[v,v]
+\ge \sum_{i=1}^{n}\frac{v_i^{2}}{x_i}-2(1+d)b\,L^{2}
+\ge \bigl(1-2(1+d)b\bigr)\,L^{2} > 0.
+\]
+Strict positivity along every line segment inside the convex set \(\Dsimplex\)
+(Proposition~\ref{prop:convex}) yields strict convexity on \(\Dsimplex\).
+\end{proof}
+
+\begin{corollary}[\Lean{nrtl\_no\_phase\_split\_of\_bound}, \Lean{nrtl\_no\_common\_tangent\_of\_bound}]\label{cor:nosplit}\label{cor:nocut}
+Under the hypotheses of Theorem~\ref{thm:main} and \eqref{eq:star}, no finite
+\(k\)-phase split of any composition exists (for any \(k\)), and no interior
+common-tangent equilibrium exists.
+\end{corollary}
+
+\begin{remark}[Kernel boundary versus paper bridge]\label{rem:scope}
+The Lean~4.34.1 kernel checks Theorem~\ref{thm:main} and
+Corollary~\ref{cor:nosplit} directly from \Lean{NRTLConvexityBound} and
+\eqref{eq:star}. Passing from the explicit oscillations of
+Definition~\ref{def:db} to \Lean{NRTLConvexityBound} for arbitrary matrices is
+the paper-level endpoint-convexity argument above, not a separate general kernel
+lemma. On the symmetric cross-section of Section~\ref{sec:calibration}, however,
+the closed forms \(d=(1-q)/(2q)\), \(b=t/(2q)\) \emph{are} instantiated inside
+the kernel (\Lean{nrtl\_symmetric\_curvature\_parameters}), and the concrete
+ternary instance \(\tau=3/4,\ \alpha=1/5\) is discharged end-to-end in the kernel
+(\Lean{nrtl\_ternary\_three\_quarters\_strictConvex},
+\Lean{nrtl\_ternary\_three\_quarters\_no\_phase\_split}).
+\end{remark}
+
+\paragraph{Three load-bearing qualifiers.}
+Every invocation of \eqref{eq:star} carries three exact boundaries:
+(i)~\textbf{Open simplex}: \(\Dsimplex\) excludes boundary compositions;
+(ii)~\textbf{Strict inequality}: at equality \(2(1+d)b=1\) the proof delivers
+only nonnegative curvature, which alone does not exclude phase splits; and
+(iii)~\textbf{Sufficient, not necessary}: failure of \eqref{eq:star} implies
+neither nonconvexity nor demixing. Specifically, at \(\alpha=0,\ t=1\) we have
+\(d=0,\ b=1/2,\ 2(1+d)b=1\) so \eqref{eq:star} fails, yet \(g^{\mathrm{NRTL}}\)
+remains strictly convex on the open simplex---for \(n=2\),
+\(g''(x)=(2x-1)^{2}/[x(1-x)]\ge 0\) vanishes only at the isolated midpoint
+\(x=1/2\), and for \(n=3\) (\(\omega=2t=2\)), strict convexity on
+\(\DsimplexThree\) is kernel-checked directly in \Lean{regSym\_strictConvex}
+(where the quadratic face forms \(2u(1-u)\) vanish only at boundary endpoints).
+Conversely, Section~\ref{sec:llle} exhibits \(\tau=5\log 2\), where
+\eqref{eq:star} fails and a three-liquid equilibrium exists. Failure of
+\eqref{eq:star} is therefore purely the absence of a certificate.
+
+\subsection{An \texorpdfstring{\(O(n^{2})\)}{O(n2)} prescreening workflow}\label{sec:workflow}
+
+Theorem~\ref{thm:main} operates upstream of a conventional global TPD solver:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
+\item \textbf{Assemble} \(G_{ij}=\exp(-\alpha_{ij}\tau_{ij})\) in \(O(n^{2})\).
+\item \textbf{Oscillate} along each column \(i\) for \(k\mapsto G_{ki}\) and
+\(k\mapsto G_{ki}(\tau_{ki}-r)\) at the two extreme shifts \(r\), forming \(d,b\)
+via Definition~\ref{def:db} in \(O(n^{2})\) time and \(O(n)\) workspace.
+\item \textbf{Test} \eqref{eq:star}: if \(2(1+d)b<1\) (open simplex
+\(\Dsimplex\), strict inequality, sufficient not necessary), \emph{return
+stable}---strict convexity holds and neither phase splits nor interior common
+tangents exist (Corollary~\ref{cor:nosplit}).
+\item \textbf{Search} otherwise using the standard global fallback (interval
+branch-and-bound, multi-start local TPD minimization, or continuation).
+\end{enumerate}
+
+The negative branch is unconditional across all phase counts \(k\); the positive
+branch is never a diagnosis of instability. Structurally, two matrix passes in
+\(O(n^{2})\) arithmetic avoid a nonconvex global search whose cost is not
+polynomially bounded in \(n\); we make no quantitative runtime speed-up claim, as
+the two have not been benchmarked on a common workload.
+
+% ===========================================================================
+\section{Calibration on the symmetric cross-section}\label{sec:calibration}
+% ===========================================================================
+
+\subsection{Closed-form parameters and three thresholds}
+
+Consider the symmetric family \(G_{ii}=1\), \(G_{ij}=q\) and \(\tau_{ij}=t\) for
+\(i\ne j\), with \(0<q\le 1\) and \(t\ge 0\), realised by
+\(\alpha_{ij}=\alpha,\ \tau_{ij}=t,\ q=e^{-\alpha t}\)
+(\Lean{nrtl\_symmetric\_matrix}).
+
+\begin{theorem}[\Lean{nrtl\_symmetric\_curvature\_parameters}]\label{thm:symparams}
+For \(0<q\le 1\) and \(t\ge 0\), the pair \(d=(1-q)/(2q)\) and \(b=t/(2q)\)
+satisfies \(\mathrm{Bound}(\tau,G,d,b)\).
+\end{theorem}
+
+Criterion~\eqref{eq:star} therefore reduces to the single scalar inequality
+\begin{equation}
+m(t) \;=\; 2\Bigl(1+\frac{1-q}{2q}\Bigr)\frac{t}{2q}
+\;=\; \frac{t\,(1+q)}{2q^{2}} \;<\; 1
+\qquad\Longleftrightarrow\qquad
+t\,(1+q) < 2q^{2}.
+\label{eq:symcrit}
+\end{equation}
+At \(\alpha=1/5\) (\(q=e^{-t/5}\)), three distinct thresholds govern this
+cross-section (Figure~\ref{fig:margin}):
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em,topsep=0.2em]
+\item \textbf{Certificate threshold \(t_{\mathrm{suff}}=0.78721122\ldots\):}
+unique positive root of \(t(1+e^{-t/5})=2e^{-2t/5}\) (floating-point bisection
+in \path{nrtl_llle_certify.py}, not a kernel theorem). Every \(t<t_{\mathrm{suff}}\)
+is certified strictly convex on \(\Dsimplex\) by Theorem~\ref{thm:main}; for
+instance, \(\tau=3/4\) is discharged end-to-end in Lean
+(\Lean{nrtl\_ternary\_three\_quarters\_strictConvex},
+\Lean{nrtl\_ternary\_three\_quarters\_no\_phase\_split}).
+\item \textbf{Binary-midpoint spinodal \(t_{\mathrm{bin}}=1.14326710\ldots\):}
+by \(x\leftrightarrow 1-x\) symmetry the binary edge has midpoint curvature
+\begin{equation}
+g''(1/2) \;=\; 4 - \frac{32\,t\,q^{2}}{(1+q)^{3}},
+\label{eq:bincurv}
+\end{equation}
+giving the spinodal equation \(8tq^{2}=(1+q)^{3}\) (root computed by \(60\)-digit
+directed-rounding interval bisection in \path{nrtl_llle_certify.py}). The same
+script argues via Cauchy--Schwarz and Jensen that the first global loss of
+convexity on the symmetric cross-section occurs at this binary midpoint; that
+reduction is analytic and numerical, not a kernel theorem.
+\item \textbf{Ternary-centre spinodal \(t_{\mathrm{tern}}=1.55042006\ldots\):}
+at \(x=(1/3,1/3,1/3)\) every tangent direction \(v\) satisfies
+\[
+D^{2}g^{\mathrm{NRTL}}(x)[v,v]
+=\Bigl(3-\frac{54\,t\,q^{2}}{(1+2q)^{3}}\Bigr)\sum_{i=1}^{3} v_i^{2},
+\]
+yielding \((1+2q)^{3}=18tq^{2}\). Both displayed curvature formulas are
+paper-level analytic derivations; \(t_{\mathrm{bin}}\) and \(t_{\mathrm{tern}}\)
+are numerical roots.
+\end{itemize}
+
+The three thresholds satisfy \(t_{\mathrm{suff}}<t_{\mathrm{bin}}<t_{\mathrm{tern}}\),
+with ratios
+\[
+\frac{t_{\mathrm{suff}}}{t_{\mathrm{bin}}}=0.68856\ldots\ (68.9\%),
+\qquad
+\frac{t_{\mathrm{suff}}}{t_{\mathrm{tern}}}=0.50774\ldots\ (50.8\%).
+\]
+Thus, in the prescreening workflow of Section~\ref{sec:workflow}, all
+\(t<0.78721\) are certified outright, while in the bounded band
+\(0.78721<t<1.14327\) the prescreen is silent and the global solver runs even
+though the model remains convex. The margin \(m(t)\) increases smoothly across
+unity, reaching \(m(t_{\mathrm{bin}})=1.6216\ldots\) and
+\(m(t_{\mathrm{tern}})=2.4983\ldots\).
+
+\begin{remark}[Spinodal versus binodal coverage]\label{rem:coverage}
+The ratios above compare a sufficient condition with \emph{spinodal} (local
+convexity loss) thresholds rather than general coexistence onsets. For asymmetric
+systems the binodal encloses the spinodal, so global demixing starts no later
+than the local spinodal; the symmetric binary is special in that binodal and
+spinodal meet at the critical midpoint \(x=1/2\), consistent with strict
+convexity for all \(t<t_{\mathrm{bin}}\). Spinodal ratios should therefore not
+be read as the captured fraction of the coexistence boundary for general
+asymmetric models.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=5.2cm,y=1.90cm,font=\small]
+  % axes
+  \draw[->,thick] (0,0) -- (1.72,0) node[right] {$\tau$};
+  \draw[->,thick] (0,0) -- (0,2.75) node[above] {$m(\tau)$};
+  \foreach \x/\lab in {0.4/0.4,0.8/0.8,1.2/1.2,1.6/1.6}
+     \draw (\x,0) -- (\x,-0.045) node[below,font=\scriptsize] {\lab};
+  \foreach \y/\lab in {1/1,2/2}
+     \draw (0,\y) -- (-0.015,\y) node[left,font=\scriptsize] {\lab};
+  % criterion curve: m(t) = t(1+q)/(2q^2), q = exp(-t/5)
+  \draw[very thick,blue!55!black]
+    plot[smooth] coordinates {
+      (0.000,0.0000) (0.040,0.0405) (0.080,0.0819) (0.120,0.1244) (0.160,0.1679)
+      (0.200,0.2124) (0.240,0.2580) (0.280,0.3047) (0.320,0.3524) (0.360,0.4013)
+      (0.400,0.4514) (0.440,0.5026) (0.480,0.5550) (0.520,0.6086) (0.560,0.6635)
+      (0.600,0.7196) (0.640,0.7771) (0.680,0.8358) (0.720,0.8959) (0.760,0.9574)
+      (0.800,1.0203) (0.840,1.0846) (0.880,1.1503) (0.920,1.2176) (0.960,1.2863)
+      (1.000,1.3566) (1.040,1.4285) (1.080,1.5020) (1.120,1.5771) (1.160,1.6539)
+      (1.200,1.7324) (1.240,1.8126) (1.280,1.8946) (1.320,1.9785) (1.360,2.0641)
+      (1.400,2.1517) (1.440,2.2411) (1.480,2.3325) (1.520,2.4259) (1.560,2.5214)
+      (1.600,2.6189)};
+  % threshold line
+  \draw[dashed,thick,red!70!black] (0,1) -- (1.66,1);
+  \node[red!70!black,font=\scriptsize,anchor=south east] at (1.66,1.02) {$m=1$};
+  % thresholds: m(t_suff)=1.0000, m(t_bin)=1.6216, m(t_tern)=2.4983
+  \draw[dotted,thick] (0.7872,0) -- (0.7872,1.0);
+  \draw[dotted,thick] (1.1433,0) -- (1.1433,1.6216);
+  \draw[dotted,thick] (1.5504,0) -- (1.5504,2.4983);
+  \fill[black] (0.7872,1.0) circle[radius=2.2pt];
+  \fill[black] (1.1433,1.6216) circle[radius=1.9pt];
+  \fill[black] (1.5504,2.4983) circle[radius=1.9pt];
+  \node[font=\scriptsize,anchor=east] at (0.772,0.28) {$t_{\mathrm{suff}}$};
+  \node[font=\scriptsize,anchor=east] at (1.128,0.28) {$t_{\mathrm{bin}}$};
+  \node[font=\scriptsize,anchor=east] at (1.535,0.28) {$t_{\mathrm{tern}}$};
+  \node[font=\scriptsize,anchor=west,blue!55!black] at (0.28,1.95) {$m(\tau)=\dfrac{\tau(1+q)}{2q^{2}}$};
+\end{tikzpicture}
+\caption{Criterion margin $m(t)=t(1+q)/(2q^{2})$, $q=e^{-t/5}$, on the symmetric
+cross-section with $\alpha=1/5$. Criterion~\eqref{eq:star} (open simplex, strict
+inequality, sufficient not necessary) holds exactly for
+$t<t_{\mathrm{suff}}=0.78721\ldots$ (dot on $m=1$). Dotted verticals mark the
+binary-edge spinodal $t_{\mathrm{bin}}=1.14327\ldots$ ($m=1.6216\ldots$) and
+ternary-centre spinodal $t_{\mathrm{tern}}=1.55042\ldots$ ($m=2.4983\ldots$).}
+\label{fig:margin}
+\end{figure}
+
+\subsection{Exact tightness as \texorpdfstring{\(\alpha\to 0\)}{alpha -> 0} and numerical corroboration}
+
+\begin{proposition}\label{prop:alpha0}
+At \(\alpha=0\) (\(q=1\)), one has \(d=0\), \(b=t/2\), and \eqref{eq:star}
+becomes \(t<1\). In this Margules/regular-solution limit
+\(\gE(x)=\sum_i x_i\sum_j\tau_{ji}x_j\), so for the symmetric binary
+\(\gE(x_1,x_2)=2t\,x_1x_2\), \(g''(x)=1/x+1/(1-x)-4t\), and
+\(g''(1/2)=4(1-t)\). Hence the certified region \(t<1\) coincides exactly with
+open-domain global positive definiteness (\(g''(x)>0\) on \((0,1)\)), differing
+from strict convexity \(t\le 1\) only at the isolated endpoint \(t=1\) where
+\(g''(x)=(2x-1)^{2}/[x(1-x)]\ge 0\) vanishes solely at \(x=1/2\); loss of
+convexity begins at \(t>1\).
+\end{proposition}
+
+\begin{proof}
+Set \(q=1\) in \eqref{eq:bincurv}, or differentiate
+\(x\log x+(1-x)\log(1-x)+2t\,x(1-x)\) directly.
+\end{proof}
+
+As \(\alpha\) increases from \(0\), \(q\) departs from \(1\) and the denominator
+oscillation \(d\) widens the gap. For the symmetric ternary at \(\alpha=0\), the
+centre spinodal sits at \(\omega_{\mathrm{c}}=2t=3\) (\(t=3/2\)), so
+\eqref{eq:star} covers two thirds of the range: while the \(L^{1}\) bound is
+sharp in the ternary interior (Theorem~\ref{thm:l1-sharp}), the excess estimate
+loses a constant factor in higher dimensions.
+
+To gauge bulk tightness beyond the symmetric section, the excess bound of
+Theorem~\ref{thm:excess} was sampled directly in floating point (seed \(827011\),
+\(n\in\{3,4,7\}\), \(6912\) random admissible directions): every direction
+satisfied \(|\mathcal{E}(x,v)|/[2(1+d)b\|v\|_1^{2}]\le 1\)
+(\texttt{violations}~\(=0\)), with largest observed ratio \(0.8576745\). All
+\(2952\) sampled directions satisfying \eqref{eq:star} had strictly positive
+total curvature, whereas directions violating \eqref{eq:star} showed both signs.
+This diagnostic floating-point scan is not a proof, but shows that the excess
+estimate is attained to within roughly \(86\%\) generically.
+
+% ===========================================================================
+\section{Beyond sufficiency: a ternary three-liquid equilibrium}\label{sec:llle}
+% ===========================================================================
+
+\subsection{Physical witness, separable reduction, and existence theorem}
+
+Set \(\alpha=1/5\) and \(\tau=5\log 2\approx 3.47\) (within the physical range
+for partially miscible organic--water mixtures), so \(G_{ij}=1/2\) off the
+diagonal (\Lean{nrtl\_LLLE\_matrix}). By Theorem~\ref{thm:symparams} with
+\(q=1/2\),
+\[
+d=\frac{1}{2}, \qquad b=5\log 2, \qquad
+2(1+d)b = 15\log 2 \approx 10.397,
+\]
+so \eqref{eq:star} fails by an order of magnitude. At these parameters the
+denominators decouple completely, yielding an exact separable reduction with no
+approximation:
+
+\begin{proposition}[\Lean{nrtl\_LLLE\_simplex\_formula}]\label{prop:separable}
+For \(\alpha=1/5\), \(\tau=5\log 2\), and \(x\in\DsimplexThree\),
+\[
+D_i(x)=\frac{1+x_i}{2}, \qquad
+N_i(x)=\frac{5\log 2}{2}(1-x_i), \qquad
+g^{\mathrm{NRTL}}(x)=\sum_{i=1}^{3}\Bigl(x_i\log x_i+5\log 2\,\frac{x_i(1-x_i)}{1+x_i}\Bigr).
+\]
+\end{proposition}
+
+\begin{theorem}[\Lean{nrtl\_symmetric\_strict\_LLLE}]\label{thm:llle}
+For \(\alpha=1/5\) and \(\tau=5\log 2\), there exist distinct
+\(x,y,z\in\DsimplexThree\) satisfying \(\mu_i(x)=\mu_i(y)=\mu_i(z)\)
+(\(i=1,2,3\)) and \(\TPD_\mu(w;x)\ge 0\) for all \(w\in\DsimplexThree\), i.e., a
+strict three-liquid equilibrium (\(\mathrm{IsThreePhaseEquilibriumNRTL}\)).
+\end{theorem}
+
+\begin{proof}[Proof structure (purely analytic, zero numerical input)]
+By compactness, \(g^{\mathrm{NRTL}}\) attains a global minimum on the closed
+simplex. Three steps complete the proof: (1)~\emph{Interiority}: if any
+coordinate vanished, shifting infinitesimal mass into it strictly lowers the
+energy (\Lean{edge\_descent}, \Lean{min\_interior});
+(2)~\emph{Non-centrality}: the equimolar point is not globally optimal, proved
+against a pure vertex via \(\log 3<\log 4\) (\Lean{nonconstant\_min});
+(3)~\emph{Equilibrium}: Lagrangian stationarity at an interior global minimum
+gives \(\mu_i=\text{const}\) (\Lean{contact\_at\_min}), so the three cyclic
+permutations of an asymmetric minimiser are distinct phases sharing equal energy,
+equal chemical potentials, and globally nonnegative TPD.
+\end{proof}
+
+Two companion kernel theorems certify local and global instability explicitly at
+\(c=(1/3,1/3,1/3)\) and the cyclic permutations \(p_0,p_1,p_2\) of
+\((1/2,1/4,1/4)\):
+
+\begin{theorem}[\Lean{nrtl\_LLLE\_negative\_tpd}, \Lean{nrtl\_LLLE\_not\_convex}]\label{thm:negtpd}\label{thm:notconvex}
+At \(\alpha=1/5,\ \tau=5\log 2\), \(\TPD_{\mu}(p_k;c)<0\) and
+\(g^{\mathrm{NRTL}}(p_k)<g^{\mathrm{NRTL}}(c)\) for each \(k\in\{0,1,2\}\).
+Since \(\frac{1}{3}(p_0+p_1+p_2)=c\), \(g^{\mathrm{NRTL}}\) is nonconvex on
+\(\DsimplexThree\) and the equimolar feed is unstable.
+\end{theorem}
+
+\subsection{\texorpdfstring{\(160\)}{160}-bit interval certificates}
+
+Because Theorem~\ref{thm:llle} is existential, we independently certify concrete
+equilibrium coordinates using \(60\)-digit directed-rounding interval arithmetic
+(relative phase width below \(2^{-160}\)). The same verification pipeline applies
+to the four regular-solution witnesses of Section~\ref{sec:companion}:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
+\item \textbf{Krawczyk inclusion:} contraction factor \(\rho<1\) and strict
+interior inclusion on the six pairwise chemical-potential balance equations
+certify root existence and uniqueness.
+\item \textbf{Phase width:} every root coordinate has relative width
+\(<2^{-160}\).
+\item \textbf{Local strict convexity:} positive interval lower bounds on
+\(H_{11}\) and \(\det H_{\mathrm{red}}\) over a box around each root certify
+local positive definiteness.
+\item \textbf{Non-degeneracy:} strictly positive pairwise \(L^{1}\) separation
+and nonzero signed double area rule out coincident or collinear phases.
+\item \textbf{Global TPD:} dyadic-triangle branch-and-bound over the closed
+simplex (analytic tangent lower bound plus quadratic Taylor remainder) terminates
+with \emph{zero} unresolved leaves and a strictly positive TPD lower bound
+outside the local boxes.
+\item \textbf{Identity residual (regular-solution witnesses only):} interval
+re-evaluation confirms that the spinodal polynomial identity \eqref{eq:spinodal}
+encloses zero at each root (omitted for NRTL).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{\(160\)-bit interval certificates for ternary NRTL three-liquid
+equilibria. Columns report upper bound on the Krawczyk contraction factor,
+minimum pairwise \(L^{1}\) root separation, minimum lower bounds on reduced
+Hessian determinant at roots and over local boxes, certified exterior TPD lower
+bound, and branch-and-bound leaves/maximum depth (zero unresolved leaves). Values
+are rounded conservatively; exact \(60\)-digit enclosures reside in
+\texttt{nrtl\_llle\_cert.json}.}
+\label{tab:nrtl-cert}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+witness & contraction & \(L^{1}\) sep & root \(\det H\) & box $\det H$ & TPD & leaves/depth \\
+\midrule
+fully asymmetric & \(4.61\times10^{-50}\) & \(1.83522\) & \(560.03\) & \(22.881\) & \(6.11\times10^{-5}\) & 391 / 7 \\
+symmetric & \(3.52\times10^{-50}\) & \(1.96365\) & \(22711.59\) & \(5593.46\) & \(1.31\times10^{-4}\) & 277 / 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:nrtl-cert}, the fully asymmetric witness uses
+\(\alpha_{12}=0.2\), \(\alpha_{13}=0.3\), \(\alpha_{23}=0.25\) and
+\((\tau_{12},\tau_{13};\tau_{21},\tau_{23};\tau_{31},\tau_{32})=(2.3,2.6;2.4,2.5;2.7,2.8)\),
+yielding three symmetry-unrelated phases
+\[
+(0.93904,\,0.02891,\,0.03205),\quad
+(0.02677,\,0.94653,\,0.02671),\quad
+(0.02895,\,0.02080,\,0.95025).
+\]
+For the symmetric witness (\(\alpha=1/5,\ \tau=5\log 2\)), the three phases are
+the cyclic permutations of \((0.98788,\,0.00606,\,0.00606)\)---extremely dilute
+in two components, where the rational form of \eqref{eq:gmix} makes naive
+Hessian evaluation fragile.
+
+\begin{remark}[Independence of the two layers]\label{rem:cert-status}
+These interval certificates are reproducible numerical verifications whose
+soundness rests on the directed-rounding \texttt{decimal.Decimal} implementation,
+Krawczyk inclusion, and branch-and-bound termination, not on the Lean kernel.
+Conversely, Theorem~\ref{thm:llle} uses no floating point. Neither layer replaces
+the other.
+\end{remark}
+
+% ===========================================================================
+\section{Companion formalisation suite}\label{sec:companion}
+% ===========================================================================
+
+The NRTL development shares its formalisation infrastructure with three classical
+models that sharply contrast unconditional convexity against controlled
+nonconvexity.
+
+\subsection{Wilson: unconditional strict convexity}
+
+For the Wilson model \citep{wilson1964},
+\(g_\Lambda(x)=\sum_i x_i\log\bigl(x_i/(\Lambda x)_i\bigr)\) with
+\((\Lambda x)_i=\sum_j\Lambda_{ij}x_j\), convexity on the positive orthant holds
+whenever \(\Lambda_{ij}\ge 0\) with every row containing a positive entry
+(\Lean{wilsonGmix\_convexOn\_posOrthant\_of\_nonneg}), via a real perspective
+inequality (\Lean{perspective\_log\_convex}) whose equality case is \(u/a=v/b\).
+Entrywise positivity \(\Lambda_{ij}>0\) is \emph{sufficient} for the ray equality
+characterisation
+\[
+g_\Lambda\bigl((1-t)x+ty\bigr)=(1-t)g_\Lambda(x)+tg_\Lambda(y)
+\iff \exists c>0:\ y=cx
+\qquad (t\in(0,1))
+\]
+(\Lean{wilsonGmix\_eq\_iff\_ray}), which immediately implies strict convexity on
+\(\Dsimplex\) (\Lean{wilsonGmix\_strictConvexOn\_openSimplex}). Positivity is not
+necessary (\(\Lambda=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\)
+gives \(g=x_1\log x_1\), still strictly convex on the simplex), whereas merely
+nonnegative matrices allow degeneracy (\(\Lambda=I\) gives \(g_I\equiv 0\)). We
+also formalise a closed-form positive-definite TPD identity,
+\[
+\TPD_\Lambda^{\mathrm{Wilson}}(x;z)
+=\sum_{i=1}^{n} x_i\Bigl(\log r_i+\frac{1}{r_i}-1\Bigr)\;\ge\; 0,
+\qquad r_i=\frac{x_i(\Lambda z)_i}{z_i(\Lambda x)_i},
+\]
+vanishing iff \(x=z\) (\Lean{wilson\_tpd\_closed}, \Lean{wilson\_tpd\_nonneg},
+\Lean{wilson\_tpd\_zero\_iff}), immediately implying no negative TPD, injective
+chemical potentials, no interior common tangent, and no finite phase split for
+any \(k\) (\Lean{wilson\_no\_phase\_split}). While global convexity is classical
+\citep{wilson1964,privat2024}, this provides a kernel-checked statement for
+arbitrary \(n\ge 2\) and positive \(\Lambda\) together with the closed-form TPD.
+
+\subsection{Tsuboka--Katayama: where convexity breaks}
+
+The Tsuboka--Katayama volume correction \citep{tsuboka1975},
+\[
+g^{\mathrm{TK}}_{\Lambda,v}(x)=g_\Lambda(x)+\sum_{i=1}^{n} x_i\log\frac{\sum_j x_j v_j}{v_i\sum_j x_j},
+\]
+remains degree-one homogeneous (\Lean{tkWilsonGmix\_homogeneous}) and vanishes
+identically when \(v_i\equiv c\) (\Lean{tkWilsonGmix\_equal\_volumes}),
+preserving no-split stability (\Lean{tkWilson\_no\_phase\_split\_equal\_volumes}).
+For unequal volumes, \(\log(\sum_j x_j v_j)\) is concave on \(\Dsimplex\) for all
+\(n\ge 2\): strictly concave for \(n=2\) (second derivative
+\(-(v_1-v_2)^{2}/[xv_1+(1-x)v_2]^{2}<0\)) and non-strictly concave for \(n\ge 3\)
+(affine along tangents \(h\) with \(\sum_j h_j=\sum_j v_j h_j=0\)). Either way it
+can break convexity. At \(\Lambda=\bigl(\begin{smallmatrix}1&1/64\\1/64&1\end{smallmatrix}\bigr)\)
+and \(v=(1,8)\), the kernel certifies \(g(1/4)+g(3/4)<2g(1/2)\)
+(\Lean{tkWilson\_binary\_midpoint\_violation},
+\Lean{tkWilson\_binary\_not\_convex}), negative TPD at \(x=(3/4,1/4)\) relative
+to the midpoint (\Lean{tkWilson\_binary\_negative\_tpd}), and a two-phase
+common-tangent equilibrium strictly inside the open simplex
+(\Lean{tkWilson\_binary\_common\_tangent}). Strict interiority relies on the
+diverging entropy slope \(1+\log t\to-\infty\) as \(t\to 0^{+}\)
+(\Lean{entropy\_endpoint}); numerically the two phases lie at
+\(x_1\approx 0.002278\) and \(x_1\approx 0.999957\), showing why proof beats
+visual inspection near the boundary.
+
+\subsection{Regular ternary solutions: spinodals, islands, and thresholds}
+
+For the regular ternary solution with \(\omega=(\omega_{12},\omega_{23},\omega_{31})\),
+the reduced Hessian determinant obeys the exact cubic identity
+(\Lean{regHessDet\_spinodal})
+\begin{equation}
+\det H_{\mathrm{red}}\cdot x_1x_2x_3
+= 1 - 2\sum_{i<j}\omega_{ij}x_ix_j - \Delta(\omega)\,x_1x_2x_3,
+\qquad
+\Delta(\omega)=\sum_{i<j}\omega_{ij}^{2}-2\sum_{\mathrm{cyc}}\omega_{ij}\omega_{jk}.
+\label{eq:spinodal}
+\end{equation}
+Global positive definiteness is equivalent to positivity of three univariate
+quadratics \(F_k(t)=2-\omega_{ij}t-\omega_{ik}(1-t)+\omega_{jk}t(1-t)\) on
+\((0,1)\) with endpoint nonnegativity (\Lean{regGlobal\_posDef\_iff}), and
+equivalently to closed discriminant inequalities
+(\Lean{regGlobal\_posDef\_discriminant\_iff}). Meijering's interior miscibility
+island \citep{meijering1950} is certified at \(\omega=(-4,1.9,1.9)\): all three
+binary edges are convex (\(\omega_{ij}<2\)), yet at \(z=(1/4,1/4,1/2)\) the
+spinodal polynomial equals \(-9/10\) (\Lean{regIsland\_spinodal}) and the model
+is nonconvex (\Lean{regIsland\_not\_convex})---certifying interior nonconvexity
+(not, at these parameters, a full three-liquid construction).
+
+For the symmetric case \(\omega_{ij}\equiv\omega\), the kernel establishes the
+full threshold chain: strict convexity for \(\omega\le 2\)
+(\Lean{regSym\_strictConvex}); centre curvature \((3-\omega)\sum_i v_i^{2}\),
+positive definite iff \(\omega<3\) (\Lean{regCenter\_curvature},
+\Lean{regCenter\_posDef\_iff}); and four-phase contact at \(\omega=4\log 2\),
+where the centre and the permutations of \((2/3,1/6,1/6)\) share a chemical
+potential, attain global minimum \(-\log 3+\tfrac{4}{3}\log 2\), and the three
+ordered points form a strict three-liquid equilibrium
+(\Lean{regFourPhase\_contacts}, \Lean{regFourPhase\_global},
+\Lean{regFourPhase\_minimum\_value}, \Lean{regFourPhase\_LLLE}). Two pure
+parameter bounds hold without symmetry: three-phase coexistence holds whenever
+\(\min_{i<j}\omega_{ij}>\tfrac{9}{2}\log 3\approx 4.944\)
+(\Lean{regThreePhase\_of\_large\_pairs}), whereas
+\(|\omega_{23}|+|\omega_{12}-\omega_{31}|\le\tfrac{1}{4}\) (and its cyclic
+variants) excludes three-phase coexistence regardless of the third parameter
+(\Lean{regStrip\_no\_LLLE}, \Lean{regStrip\_no\_LLLE\_cyclic}), proved by
+reducing to a univariate profile with strictly positive fourth derivative (at
+most two zeros versus three required by LLLE).
+
+On the isosceles section \(\omega_{12}=\omega_{13}=\alpha,\ \omega_{23}=\beta\),
+longitudinal relaxation gives effective quadratic and quartic coefficients
+\(C_2, C_4\) (\Lean{regIso\_effective\_quartic}); the local necessary conditions
+\(C_2=C_4=0\) define a closed-form \emph{candidate} tricritical locus
+\[
+\beta=\frac{2}{s}, \qquad \alpha=\frac{1}{4s}+\frac{1}{2(1-s)}
+\]
+(\Lean{regIso\_tcp\_iff}), intersecting the symmetric line \(\alpha=\beta\)
+uniquely at \(s=7/9,\ \alpha=\beta=18/7\) (\Lean{regIso\_tcp\_symmetric\_iff}),
+matching the classical threshold \citep{xin2026,kulske2020}. Because positive
+sixth-order curvature and global tangent support are verified on the certificate
+side rather than in \Lean{regIso\_tcp\_iff}, the curve is reported strictly as a
+candidate tricritical locus.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{\(160\)-bit interval certificates for ternary regular-solution
+three-liquid equilibria with $\omega=(\omega_{12},\omega_{23},\omega_{31})$.
+Columns follow Table~\ref{tab:nrtl-cert}; ``box $H_{11}$'' and ``box $\det H$''
+give minimum lower bounds over local boxes, and ``TPD'' reports the conservative
+exterior bound \(\min(\text{exterior},\text{boundary\_strip})\) (for
+\((-40,2.1,2.1)\), exterior is \(2.75\times10^{-16}\) and boundary strip is
+\(4.55\times10^{-28}\), yielding \(4.55\times10^{-28}\); in all other rows here
+and in Table~\ref{tab:nrtl-cert}, boundary strip exceeds exterior). All rows have
+zero unresolved leaves; exact \(60\)-digit data are in
+\texttt{regular\_\allowbreak llle\_\allowbreak analysis.json}. Magnitudes vary
+over many orders of scale across witnesses and are compared only in sign and
+relative order.}
+\label{tab:reg-cert}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\(\omega\) & contraction & \(L^{1}\) sep & root \(\det H\) & box \(H_{11}\) & box $\det H$ & TPD & leaves/depth \\
+\midrule
+\((3.5,3.5,3.5)\) & \(5.77\times10^{-50}\) & \(1.73870\) & \(285.18\) & \(12.377\) & \(146.97\) & \(9.04\times10^{-6}\) & 172 / 7 \\
+\((3.1,3.3,3.6)\) & \(1.23\times10^{-49}\) & \(1.62642\) & \(91.74\) & \(12.760\) & \(40.801\) & \(1.90\times10^{-7}\) & 172 / 7 \\
+\((2.75,2.75,2.75)\) & \(6.38\times10^{-49}\) & \(0.60760\) & \(0.15844\) & \(0.45481\) & \(0.04956\) & \(2.90\times10^{-8}\) & 1501 / 8 \\
+\((-40,2.1,2.1)\) & \(1.10\times10^{-42}\) & \(0.57474\) & \(1974.76\) & \(0.20623\) & \(1035.44\) & \(4.55\times10^{-28}\) & 7672 / 19 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:reg-cert} certifies four regular-solution LLLE witnesses. Notably,
+\(\omega=11/4\) lies strictly between the tricritical point \(18/7\) and the
+four-phase point \(4\log 2\) (\Lean{regTilted\_parameter\_interval}), with
+distinct phases
+\[
+(0.30780,\,0.34610,\,0.34610),\quad
+(0.17303,\,0.64990,\,0.17707),\quad
+(0.17303,\,0.17707,\,0.64990)
+\]
+and a genuinely tilted supporting plane whose common chemical potentials are
+enclosed in disjoint intervals (\(\mu_1\approx -0.190076\),
+\(\mu_2=\mu_3\approx -0.178125\)), matching the kernel structural theorem
+\Lean{regTilted\_support\_below\_center} (a tilted support plane touching an
+interior point lies strictly below the energy at the centre).
+
+% ===========================================================================
+\section{Verification architecture and evidence layers}\label{sec:verification}
+% ===========================================================================
+
+The Lean~4.34.1 formalisation spans five isolated modules---\Lean{Defs} (4 public
+theorems), \Lean{Wilson} (23), \Lean{TsubokaKatayama} (14),
+\Lean{RegularSolution} (40), and \Lean{NRTL} (25)---totalling \(106\) public
+theorems (\(52\) in the core triad \Lean{Defs}, \Lean{Wilson}, \Lean{NRTL}).
+Three verification guarantees hold across all five files:
+(1)~\textbf{no placeholders}: a textual scan finds zero occurrences of
+\texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide};
+(2)~\textbf{per-theorem axiom audit}: every public theorem's transitive axiom set
+is individually checked to be a subset of
+\texttt{\{propext, Classical.choice, Quot.sound\}}; and
+(3)~\textbf{isolated build}: the modules compile outside the repository's main
+build manifest into a dedicated output directory, and the axiom audit runs
+against compiled \texttt{.olean} artefacts.
+
+Three distinct evidence layers are kept strictly separated throughout this paper:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
+\item \textbf{Kernel-checked theorems} (Theorems~\ref{thm:no-split},
+\ref{thm:d2}, \ref{thm:l1}, \ref{thm:excess}, \ref{thm:main}, \ref{thm:symparams},
+\ref{thm:llle}, \ref{thm:negtpd}, Corollary~\ref{cor:nosplit}, and
+Section~\ref{sec:companion}): machine-checked derivations from standard axioms
+with zero numerical input.
+\item \textbf{\(160\)-bit interval certificates} (Tables~\ref{tab:nrtl-cert}
+and~\ref{tab:reg-cert}): reproducible directed-rounding verifications independent
+of Lean, whose soundness rests on the interval implementation (not itself
+formalised).
+\item \textbf{Floating-point diagnostics} (the \(6912\)-direction scan of
+Section~\ref{sec:calibration} and exploratory 1D hull scans locating the
+symmetric regular-solution LLE onset near \(\omega\approx 2.574\)): diagnostic
+only; no theorem or certificate depends on them.
+\end{itemize}
+
+% ===========================================================================
+\section{Related work, limitations, and conclusion}\label{sec:discussion}
+% ===========================================================================
+
+\subsection{Related work}
+
+Michelsen's TPD formulation \citep{michelsen1982} motivated a major line of
+rigorous global stability solvers led by Stadtherr and co-workers
+\citep{hua1998,tessier2000,xu2005}, who apply interval Newton methods and
+generalised bisection to NRTL and general excess-Gibbs models. Our interval
+certificates follow that paradigm (Krawczyk inclusion, interval Hessians,
+branch-and-bound), contributing a dependency-free machine-readable implementation
+that complements a kernel proof rather than serving as the sole layer of rigour.
+Among local-composition models, the structural convexity of the Wilson equation
+\citep{wilson1964} under positive parameters was revisited recently by
+\citet{privat2024}, and the binary NRTL phase-equilibrium landscape has been
+mapped numerically and by empirical correlation \citep{labarta2022}. By contrast,
+the general-\(n\) asymmetric NRTL convexity domain lacked an explicit closed-form
+sufficient condition in the tabulated parameters. On the multiphase side,
+Meijering's interior miscibility island \citep{meijering1950} and the symmetric
+regular-ternary tricritical threshold \(\omega=18/7\) \citep{xin2026,kulske2020}
+are classical; on the formal side, we are not aware of a comparable
+machine-checked formalisation of an activity-coefficient model's convexity
+domain.
+
+\subsection{Limitations and conclusion}
+
+Five limitations delimit what the criterion and suite cover:
+(1)~\textbf{Open simplex}: all theorems restrict to strictly positive
+compositions; trace-component boundary limits require separate proofs (as in
+Section~\ref{sec:companion}).
+(2)~\textbf{Sufficiency only}: narrowing the gap between \(t_{\mathrm{suff}}\)
+and the true stability boundary at general \(\alpha\) requires sharper
+excess-curvature bounds, since the \(L^{1}\) ideal bound is already sharp
+(Theorem~\ref{thm:l1-sharp}).
+(3)~\textbf{External interval layer}: internalising directed-rounding intervals,
+Krawczyk inclusion, and branch-and-bound termination inside Lean remains future
+infrastructure work.
+(4)~\textbf{Ternary multiphase existence}: while the convexity criterion holds
+for arbitrary \(n\), our three-liquid constructions cover \(n=3\); four-phase
+equilibria and higher-dimensional Meijering islands remain open.
+(5)~\textbf{Dimensionless parameters}: mapping dimensionless
+\((\alpha,\tau,\omega)\) to specific chemical systems (polymers, ionic liquids,
+associating mixtures) and interactive phase-diagram software lies outside this
+work.
+
+In summary, the explicit \(O(n^{2})\) inequality \(2(1+d)b<1\) provides a
+machine-verified algebraic prescreen that discharges phase stability for general
+\(n\)-component asymmetric NRTL models across all phase counts simultaneously,
+subject to its three exact qualifiers (open simplex \(\Dsimplex\), strict
+inequality, sufficient not necessary) and the clear boundary between the
+Lean~4.34.1 kernel implication (from \Lean{NRTLConvexityBound}) and the
+paper-level endpoint-convexity bridge (instantiated inside the kernel on the
+symmetric cross-section). Paired with exact \(\alpha\to 0\) binary tightness, a
+kernel-checked ternary LLLE witness at \(\alpha=1/5,\ \tau=5\log 2\), and six
+\(160\)-bit interval certificates, the \(106\)-theorem suite establishes an
+auditable mathematical foundation for multicomponent phase-stability screening.
+
+% ===========================================================================
+\section*{Data and code availability}
+% ===========================================================================
+
+All Lean~4.34.1 sources reside under \path{lean/Conjectures/PhaseEqThermo/}
+and the interval certificates under
+\path{studies/phase-eq-nrtl/evidence/certificates/} at \CodeArchiveURL:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
+\item \textbf{Lean modules:} the five files \texttt{Defs}, \texttt{Wilson},
+\texttt{TsubokaKatayama}, \texttt{RegularSolution}, and \texttt{NRTL}
+(\texttt{.lean}, \(66\)--\(1797\) lines each; \(106\) public theorems), built as
+root Lake modules under \texttt{Conjectures.PhaseEqThermo} and depending only
+on Mathlib and the three standard axioms.
+\item {\sloppy\textbf{Interval certificates:}
+\path{studies/phase-eq-nrtl/evidence/certificates/nrtl_llle_cert.json} and
+\path{studies/phase-eq-nrtl/evidence/certificates/regular_llle_analysis.json}
+(Tables~\ref{tab:nrtl-cert} and~\ref{tab:reg-cert}), computed with Python
+standard-library directed-rounding interval arithmetic (\texttt{decimal},
+\texttt{json}, \texttt{fractions}; zero external dependencies).\par}
+\item \textbf{Reproduction:} from the repository root,
+\path{lake build Conjectures.PhaseEqThermo.Main} compiles all five modules, and
+\path{scripts/verify_axioms.sh --all-registered} audits the transitive axioms of
+every registered declaration against the compiled \texttt{.olean} artefacts.
+\end{itemize}
+
+% ===========================================================================
+\section*{AI-assisted research and writing disclosure and acknowledgements}
+% ===========================================================================
+
+We acknowledge the collaborative contributions of \textbf{Gemini, Claude, and
+GPT}, while project lead Keqin Hu (\ManuscriptAffiliations,
+\texttt{\ManuscriptEmail}) retains full intellectual and scientific
+responsibility for the manuscript:
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
+\item \textbf{Gemini} coordinated the multi-agent workflow scheduling literature
+checks, proof engineering, certification, technical drafting, and cross-model
+review.
+\item \textbf{Claude (Claude Opus~5.5 and Sonnet~5.5)} drafted and revised the
+English manuscript and technical report, and performed independent cross-model
+audits of formal statements, interval certificates, and novelty boundaries.
+\item \textbf{GPT (Codex)} implemented and iterated on the Lean~4 proof scripts
+(lemma decomposition, tactic selection, proof repair) and the \(160\)-bit
+directed-rounding interval scripts under human direction, and served as an
+independent heterogeneous reviewer of the manuscript and bibliography.
+\end{enumerate}
+These tools do not displace machine verification: every theorem carrying a Lean
+declaration name was independently checked by the Lean~4.34.1 kernel (no
+\texttt{sorry}, no \texttt{native\_decide}, standard axioms only), and every
+numerical certificate was independently recomputed by the directed-rounding
+interval scripts. Unverified model assertions are not counted as evidence, and
+claims failing verification were removed rather than softened.
+
+% ===========================================================================
+\clearpage
+\appendix
+\section{Index of formal statements}\label{app:index}
+% ===========================================================================
+
+Table~\ref{tab:index} maps the principal statements in the text to their
+kernel-checked Lean~4 declarations.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.95}
+\caption{Lean~4 declarations underlying the results of this paper, grouped by
+module. All rows are public theorems audited for their transitive axiom set
+(Section~\ref{sec:verification}), except \Lean{NRTLConvexityBound} which is a
+\emph{definition} (Definition~\ref{def:bound}). Private helper lemmas cited in
+the text---\Lean{edge\_descent}, \Lean{min\_interior}, \Lean{nonconstant\_min},
+\Lean{contact\_at\_min} (Section~\ref{sec:llle}) and \Lean{entropy\_endpoint}
+(Section~\ref{sec:companion})---are internal and not counted among the \(106\)
+public theorems; other cited public theorems such as
+\Lean{perspective\_log\_convex} are omitted from the table for brevity.}
+\label{tab:index}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+\toprule
+Paper statement & Lean declaration \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Defs (4)}}\\
+Prop.~\ref{prop:convex} & \Lean{convex\_openSimplex} \\
+Prop.~\ref{prop:tpd-equiv} & \Lean{tpdFromGrad\_eq\_tpdFromChemPot} \\
+Thm.~\ref{thm:no-split} & \Lean{StrictConvexOn\_no\_phase\_split} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{NRTL (25)}}\\
+Prop.~\ref{prop:homog} & \Lean{nrtlGmix\_homogeneous}, \Lean{nrtlGmix\_simplex} \\
+Prop.~\ref{prop:euler} & \Lean{nrtl\_euler}, \Lean{nrtl\_hasFDerivAt} \\
+Thm.~\ref{thm:d2} & \Lean{nrtl\_second\_deriv} \\
+Thm.~\ref{thm:l1} & \Lean{nrtl\_ideal\_curvature\_lower}, \Lean{nrtl\_ideal\_curvature\_sharp} \\
+Thm.~\ref{thm:excess} & \Lean{nrtl\_excess\_curvature\_bound} \\
+Def.~\ref{def:bound} & \Lean{NRTLConvexityBound} \\
+Thm.~\ref{thm:main} & \Lean{nrtlGmix\_strictConvexOn\_of\_bound} \\
+Cor.~\ref{cor:nosplit} & \Lean{nrtl\_no\_phase\_split\_of\_bound}, \Lean{nrtl\_no\_common\_tangent\_of\_bound} \\
+Thm.~\ref{thm:symparams} & \Lean{nrtl\_symmetric\_curvature\_parameters} \\
+\S\ref{sec:calibration}, \(\tau=3/4\) & \Lean{nrtl\_ternary\_three\_quarters\_strictConvex} \\
+\S\ref{sec:calibration}, \(\tau=3/4\) no split & \Lean{nrtl\_ternary\_three\_quarters\_no\_phase\_split} \\
+Prop.~\ref{prop:separable} & \Lean{nrtl\_LLLE\_simplex\_formula} \\
+Thm.~\ref{thm:llle} & \Lean{nrtl\_symmetric\_strict\_LLLE} \\
+Thm.~\ref{thm:negtpd} & \Lean{nrtl\_LLLE\_negative\_tpd}, \Lean{nrtl\_LLLE\_not\_convex} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Wilson (23)}}\\
+\S\ref{sec:companion}, nonnegative \(\Lambda\) & \Lean{wilsonGmix\_convexOn\_posOrthant\_of\_nonneg} \\
+\S\ref{sec:companion}, strict convexity & \Lean{wilsonGmix\_strictConvexOn\_openSimplex}, \Lean{wilsonGmix\_eq\_iff\_ray} \\
+Closed-form TPD & \Lean{wilson\_tpd\_closed}, \Lean{wilson\_tpd\_nonneg}, \Lean{wilson\_tpd\_zero\_iff} \\
+No phase split & \Lean{wilson\_no\_phase\_split} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{TsubokaKatayama (14)}}\\
+Equal volumes & \Lean{tkWilson\_no\_phase\_split\_equal\_volumes} \\
+Binary nonconvexity & \Lean{tkWilson\_binary\_not\_convex}, \Lean{tkWilson\_binary\_common\_tangent} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{RegularSolution (40)}}\\
+Spinodal identity & \Lean{regHessDet\_spinodal} \\
+Global positive definiteness & \Lean{regGlobal\_posDef\_iff}, \Lean{regGlobal\_posDef\_discriminant\_iff} \\
+Meijering island & \Lean{regIsland\_spinodal}, \Lean{regIsland\_not\_convex} \\
+Symmetric thresholds & \Lean{regSym\_strictConvex}, \Lean{regCenter\_posDef\_iff} \\
+Four-phase contact & \Lean{regFourPhase\_contacts}, \Lean{regFourPhase\_LLLE} \\
+Sufficient / exclusion bounds & \Lean{regThreePhase\_of\_large\_pairs}, \Lean{regStrip\_no\_LLLE\_cyclic} \\
+Candidate tricritical locus & \Lean{regIso\_tcp\_iff}, \Lean{regIso\_tcp\_symmetric\_iff} \\
+Tilted support \& ordering & \Lean{regTilted\_support\_below\_center}, \Lean{regTilted\_parameter\_interval} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

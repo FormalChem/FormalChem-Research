@@ -10,7 +10,7 @@ from projection_data import UNIT, code_of, initial
 
 
 def groups(n, *, load_rows=True):
-    path = (Path(__file__).resolve().parents[4] / "evidence/MorseAnd2DLJ/morse8_data"
+    path = (Path(__file__).resolve().parents[4] / "studies/morse8-global-optimality/evidence/morse8_data"
             / "orbit_coefficients.json")
     base = [group for group in json.loads(path.read_text()) if group['n']==n]
     files = sorted(path.with_name("orbits").glob(f"{n}_*.json"))

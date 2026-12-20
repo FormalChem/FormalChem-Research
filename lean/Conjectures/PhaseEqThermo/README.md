@@ -7,7 +7,7 @@ criterion for strict convexity of the general $n$-component NRTL Gibbs energy of
 mixing with a fully asymmetric interaction matrix, together with machine-checked
 companions for the Wilson equation, the Tsuboka–Katayama volume-corrected Wilson
 equation, and the symmetric and asymmetric regular ternary solution. A companion
-manuscript in ChemRxiv submission format is included under [`paper/`](../../../evidence/PhaseEqThermo/paper_archive/).
+manuscript in ChemRxiv submission format is included under [`paper/`](../../../studies/phase-eq-nrtl/evidence/paper_archive/).
 
 > **Verification status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **5 Lean modules**
 > carrying **106 kernel-verified public theorems**, all with `standard_only`
@@ -261,12 +261,12 @@ formalized as general kernel statements:
    argument; the kernel proves the implication, not the cost accounting.
 
 **Lightweight numerical certificates (not kernel objects).** Two JSON files in
-[`certificates/`](../../../evidence/PhaseEqThermo/certificates/) record independent high-precision verifications:
+[`certificates/`](../../../studies/phase-eq-nrtl/evidence/certificates/) record independent high-precision verifications:
 
 | File | Contents | Scope |
 |---|---|---|
-| [`certificates/nrtl_llle_cert.json`](../../../evidence/PhaseEqThermo/certificates/nrtl_llle_cert.json) | Krawczyk existence/uniqueness for the six chemical-potential equality equations — three components, for each of the two phase pairs — together with phase widths, local convexity boxes, non-degeneracy, and global TPD by branch-and-bound, for **two** ternary NRTL three-liquid witnesses (one fully asymmetric, one symmetric) | corroborates the numerical witnesses quoted in the manuscript; independent of Lean |
-| [`certificates/regular_llle_analysis.json`](../../../evidence/PhaseEqThermo/certificates/regular_llle_analysis.json) | The same procedure for **four** regular-solution witnesses, plus interval re-evaluation of the spinodal polynomial identity at each root | exploratory/numerical analysis of the regular-solution landscape |
+| [`certificates/nrtl_llle_cert.json`](../../../studies/phase-eq-nrtl/evidence/certificates/nrtl_llle_cert.json) | Krawczyk existence/uniqueness for the six chemical-potential equality equations — three components, for each of the two phase pairs — together with phase widths, local convexity boxes, non-degeneracy, and global TPD by branch-and-bound, for **two** ternary NRTL three-liquid witnesses (one fully asymmetric, one symmetric) | corroborates the numerical witnesses quoted in the manuscript; independent of Lean |
+| [`certificates/regular_llle_analysis.json`](../../../studies/phase-eq-nrtl/evidence/certificates/regular_llle_analysis.json) | The same procedure for **four** regular-solution witnesses, plus interval re-evaluation of the spinodal polynomial identity at each root | exploratory/numerical analysis of the regular-solution landscape |
 
 Both files use 60-decimal-digit arithmetic with relative width below
 $2^{-160}$ and directed rounding. They record the root boxes, the Krawczyk images
@@ -299,17 +299,17 @@ them.
 | [`RegularSolution.lean`](RegularSolution.lean) | Regular ternary solution: spinodal identity, global positive-definiteness criteria, Meijering island, symmetric threshold chain, parameter-only LLLE criteria, candidate tricritical locus | 40 |
 | [`NRTL.lean`](NRTL.lean) | NRTL: exact directional second derivative, sharp ideal bound, excess curvature bound, the strict convexity criterion, kernel-instantiated parameters, ternary three-liquid equilibrium where the criterion fails | 25 |
 | [`Main.lean`](Main.lean) | Aggregate import module | — |
-| [`certificates/`](../../../evidence/PhaseEqThermo/certificates/) | Two JSON numerical certificates (independent of the kernel) | — |
-| [`paper/`](../../../evidence/PhaseEqThermo/paper_archive/) | Companion manuscript ([`main.tex`](../../../evidence/PhaseEqThermo/paper_archive/main.tex)) and bibliography ([`refs.bib`](../../../evidence/PhaseEqThermo/paper_archive/refs.bib)) | — |
+| [`certificates/`](../../../studies/phase-eq-nrtl/evidence/certificates/) | Two JSON numerical certificates (independent of the kernel) | — |
+| [`paper/`](../../../studies/phase-eq-nrtl/evidence/paper_archive/) | Companion manuscript ([`main.tex`](../../../studies/phase-eq-nrtl/evidence/paper_archive/main.tex)) and bibliography ([`refs.bib`](../../../studies/phase-eq-nrtl/evidence/paper_archive/refs.bib)) | — |
 | **Total** | | **106** |
 
 ---
 
 ## Companion Manuscript
 
-[`paper/main.tex`](../../../evidence/PhaseEqThermo/paper_archive/main.tex) is a complete ChemRxiv submission source
+[`paper/main.tex`](../../../studies/phase-eq-nrtl/evidence/paper_archive/main.tex) is a complete ChemRxiv submission source
 (standard `pdflatex` + `bibtex` pipeline, no XeTeX/LuaTeX-only packages) with
-bibliography [`paper/refs.bib`](../../../evidence/PhaseEqThermo/paper_archive/refs.bib). It presents the criterion, its
+bibliography [`paper/refs.bib`](../../../studies/phase-eq-nrtl/evidence/paper_archive/refs.bib). It presents the criterion, its
 derivation, the calibration on the symmetric cross-section, the ternary
 three-liquid counterexample, the certificate methodology and the companion
 models. The manuscript's Lean identifiers — `Defs`, `Wilson`,

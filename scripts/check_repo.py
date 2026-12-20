@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the tracked layout, registries, manuscripts and live Lean declarations."""
+"""Check the tracked layout, registries, studies and live Lean declarations."""
 import argparse
 from html import unescape
 import json
@@ -22,8 +22,8 @@ except ImportError:  # Python 3.10
 ROOT = Path(__file__).resolve().parents[1]
 LINK_FILES = (
     "README*.md",
-    "manuscripts/README.md",
-    "manuscripts/*/README.zh-CN.md",
+    "studies/README.md",
+    "studies/*/README*.md",
     "docs/*.md",
     "lean/Conjectures/README*.md",
     "lean/Conjectures/*/README*.md",
@@ -34,6 +34,7 @@ LINK_FILES = (
 FROZEN_DOCS = {"docs/AUDIT_ARCHIVE.md"}
 TEX_SUFFIXES = (".aux", ".bbl", ".blg", ".log", ".fls", ".fdb_latexmk", ".out", ".toc",
                 ".synctex.gz", ".lof", ".lot", ".bcf", ".run.xml", ".nav", ".snm", ".vrb")
+PATH_PREFIXES = ("lean/", "studies/", "docs/", "scripts/")
 
 
 def registry_paths(node):
@@ -44,13 +45,19 @@ def registry_paths(node):
             elif key == "commands":
                 for command in value:
                     for arg in shlex.split(command):
-                        if arg.startswith(("lean/", "evidence/", "workspaces/", "scripts/")):
+                        if arg.startswith(PATH_PREFIXES):
                             yield arg
             else:
                 yield from registry_paths(value)
     elif isinstance(node, list):
         for item in node:
             yield from registry_paths(item)
+
+
+def command_paths(command):
+    for arg in shlex.split(command):
+        if arg.startswith(PATH_PREFIXES):
+            yield arg
 
 
 def collisions():
@@ -92,6 +99,34 @@ def broken_links():
                     yield f"{doc.relative_to(ROOT)} -> {target}"
 
 
+def study_registry_problems(studies):
+    problems = []
+    if len(studies) != 21:
+        problems.append(f"expected 21 studies in registry/studies.json, found {len(studies)}")
+    slugs = [s.get("slug") for s in studies]
+    if len(set(slugs)) != len(slugs):
+        problems.append("duplicate slug in registry/studies.json")
+    for study in studies:
+        slug = study.get("slug")
+        for key in ("slug", "title", "domain", "tier", "verification_level", "paper_pdf",
+                    "zh_guide", "lean_targets", "workspace_verify_cmd"):
+            if not study.get(key):
+                problems.append(f"{slug}: missing field {key}")
+        for key in ("paper_pdf", "zh_guide"):
+            value = study.get(key)
+            if isinstance(value, str) and not (ROOT / value).is_file():
+                problems.append(f"{slug}: {key} path missing: {value}")
+        for target in study.get("lean_targets", []):
+            if not (ROOT / target).exists():
+                problems.append(f"{slug}: lean_target missing: {target}")
+        commands = study.get("verify_commands") or [study.get("workspace_verify_cmd", "")]
+        for command in commands:
+            for arg in command_paths(command):
+                if not (ROOT / arg).exists():
+                    problems.append(f"{slug}: verify command path missing: {arg}")
+    return problems
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-axioms", action="store_true")
@@ -112,19 +147,31 @@ def main():
 
     catalog = yaml.safe_load((ROOT / "registry/formalization.yaml").read_text())
     workspaces = json.loads((ROOT / "registry/workspaces.json").read_text())
+    studies_doc = json.loads((ROOT / "registry/studies.json").read_text())
+    studies = studies_doc["studies"]
     paths = registry_paths([catalog, workspaces])
     check("registry paths", (str(p) for p in paths if not isinstance(p, str) or not p
                              or not (ROOT / p).resolve().is_relative_to(ROOT) or not (ROOT / p).exists()))
+    check("study registry", study_registry_problems(studies))
     check("case collisions", collisions())
     if not args.skip_links:
         check("broken relative links", broken_links())
 
-    papers = sorted(p for p in (ROOT / "manuscripts").glob("*-arxiv") if p.is_dir())
-    pdfs = [p for p in papers if (p / "main.pdf").is_file()]
-    print(f"manuscripts: {len(pdfs)}/21 PDFs", flush=True)
-    if len(papers) != 21 or len(pdfs) != 21:
-        errors.append(f"expected 21 manuscript directories with main.pdf, found {len(papers)} directories and {len(pdfs)} PDFs")
-    check("TeX intermediates", (str(p.relative_to(ROOT)) for p in (ROOT / "manuscripts").rglob("*")
+    study_dirs = sorted(p for p in (ROOT / "studies").iterdir() if p.is_dir())
+    papers = [p for p in study_dirs if (p / "paper").is_dir()]
+    pdfs = [p for p in papers if (p / "paper" / "main.pdf").is_file()]
+    en_readmes = [p for p in study_dirs if (p / "README.md").is_file()]
+    zh_readmes = [p for p in study_dirs if (p / "README.zh-CN.md").is_file()]
+    print(f"studies: {len(study_dirs)} directories, {len(pdfs)}/21 PDFs, "
+          f"{len(en_readmes)}/21 English READMEs, {len(zh_readmes)}/21 Chinese READMEs", flush=True)
+    if len(study_dirs) != 21 or len(pdfs) != 21 or len(en_readmes) != 21 or len(zh_readmes) != 21:
+        errors.append(f"expected 21 study directories each with paper/main.pdf, README.md and README.zh-CN.md; "
+                      f"found {len(study_dirs)} directories, {len(pdfs)} PDFs, "
+                      f"{len(en_readmes)} English READMEs, {len(zh_readmes)} Chinese READMEs")
+    for old in ("manuscripts", "workspaces", "evidence"):
+        if (ROOT / old).exists():
+            errors.append(f"legacy top-level directory still present: {old}/")
+    check("TeX intermediates", (str(p.relative_to(ROOT)) for paper in papers for p in (paper / "paper").rglob("*")
                                 if p.is_file() and p.name.endswith(TEX_SUFFIXES)))
 
     config = tomllib.loads((ROOT / "lakefile.toml").read_text())

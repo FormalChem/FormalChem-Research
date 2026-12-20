@@ -1,0 +1,1482 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\abovedisplayskip}{3pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{1pt plus 1pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\jot}{2pt}
+\captionsetup{skip=4pt}
+\makeatletter
+\def\thm@space@setup{\thm@preskip=3pt \thm@postskip=3pt}
+\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\newcommand{\Tri}{A_2}
+\newcommand{\Lj}{\mathrm{LJ}}
+\newcommand{\etri}{e_{\mathrm{tri}}}
+\newcommand{\astarr}{a^{*}}
+\newcommand{\fhat}{\widehat{f}}
+\newcommand{\VLj}{V_{\mathrm{LJ}}}
+\newcommand{\LongV}{V_{\mathrm{long}}}
+\newcommand{\ShortV}{V_{\mathrm{short}}}
+\newcommand{\ShortW}{W_{\mathrm{short}}}
+\newcommand{\Per}{\mathcal{P}}
+\newcommand{\ellJ}{\ell}
+\newcommand{\Ztwelve}{Z_{\Tri}(12)}
+\newcommand{\Zsix}{Z_{\Tri}(6)}
+\newcommand{\Dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\DeclareRobustCommand{\leanm}[1]{\texttt{\begingroup\renewcommand{\_}{\textunderscore\allowbreak}#1\endgroup}}
+
+\title{\bfseries Exact Zero-Gap Crystallization for the Two-Dimensional\\[2pt]
+Untruncated Lennard--Jones $(12,6)$ Potential\\[2pt]
+Periodic Global Uniqueness, Finite-$N$ Local Crystallization,\\[2pt]
+and Zero-Oracle Pure Lean~4 Kernel Verification}
+
+\author{FormalChem Collaboration\thanks{%
+Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \texttt{hkq@lvzhou.tech}).
+This work was carried out with substantial AI collaboration.
+The mathematical exploration, the symbolic and interval-certification code, the Lean~4 formalization, and the independent cross-model verification were developed jointly under the direction of Keqin Hu together with three large language models.
+Keqin Hu directs the research programme and bears full scholarly responsibility for every mathematical claim, every proof, and every error it contains.
+All Lean~4 modules and interval-verification scripts will be archived publicly at
+\url{https://github.com/FormalChem/FormalChem-Research}.}\\[6pt]
+\normalsize Oasis Era\\
+\normalsize\texttt{hkq@lvzhou.tech}}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\sloppy\noindent
+We give a complete, unconditional solution of the two-dimensional free-density bulk energy problem and unconditional bulk local and statistical crystallization for the untruncated Lennard--Jones $(12,6)$ potential $\VLj(r)=r^{-12}-2r^{-6}$, verified inside the pure Lean~4.36.0 kernel. For every $N\ge 1$ and every injective $N$-point configuration $X\subset\R^2$,
+\[
+\frac{E_{\Lj}(X)}{N}\;\ge\;\etri\;=\;-\frac{\Zsix^{2}}{2\Ztwelve}\;=\;-3.382123478611066\ldots,
+\]
+and $\lim_{N\to\infty}E_{\Lj}^{*}(N)/N=\etri$, approached by finite clusters of $\astarr\Tri$, $\astarr=(\Ztwelve/\Zsix)^{1/6}=0.990193636287355\ldots$. The proof combines a Laplace-split representation of the potential with a modulo-36 atomic interpolation certificate matched to second order at every shell, solved by a contractive Schur--Neumann fixed point with exact rational origin parameters, and an exact $L^{1}$ Poisson-summation equilibrium identity giving $-\tfrac12 f_{\Lj}(0)=\etri$ and $\widehat{f_{\Lj}}(0)=0$. Strict off-shell positivity of the primal slack yields: (i)~\emph{unconditional strict periodic global uniqueness}: every periodic configuration of energy per particle $\etri$ is a Euclidean image of $\astarr\Tri$, with no a priori restriction on distances or spacing; and (ii)~\emph{finite-$N$ statistical, local configuration, and empirical Palm crystallization}: along every asymptotically optimal sequence $E_{\Lj}(X_N)/N\to\etri$ (with $\eta_N:=E_{\Lj}(X_N)/N-\etri\to0$), for every fixed $R_0>0$ and $\delta>0$ there are $O_{R_0,\delta}(N\eta_N)=o(N)$ ordered off-shell pairs within radius $R_0$ (hard-core exclusion $|x_i-x_j|\ge\astarr-\delta$ except on $o(N)$ particles), a $1-o(1)$ fraction of particles have neighbourhoods converging with exact bijection, zero vacancies, and zero interstitials to rotated copies of $\astarr\Tri$ on every non-shell ball and every arbitrary-radius ball up to an $\eps$-collar, and the empirical Palm functional converges to the rooted $O(2)$-invariant triangular-lattice Palm distribution---directly for triangular-lattice $O(2)$-invariant observables, and after $SO(2)$ averaging for general bounded continuous cylinder observables, the lattice $SO(2)$-average equalling its $O(2)$-average (allowing macroscopic polycrystalline grains and $o(N)$ defects).
+
+The two-dimensional proof, with a closed-form one-dimensional companion $\etri^{(1)}=-715/691$, is verified inside the pure Lean~4.36.0 kernel across $33$ modules ($1\,488$ non-internal public theorems, $224$ public data definitions, $10/10$ exact signature checks), depending only on \leanm{propext}, \leanm{Classical.choice}, \leanm{Quot.sound}, with zero external numerical oracles in the trusted computing base; all constants, norms, half-cell inequalities, and tail barriers are independently cross-checked outside it by two zero-oracle interval verifiers ($55$-digit/$186$-bit and $200$-bit dyadic).
+
+Relative to the independent 31 October 2026 Zenodo preprint of Colbrook, which already obtains the finite lower bound and the thermodynamic limit and uses local strict positivity in its curvature certification, our claimed original contributions are specifically the structural rigidity and crystallization theorems (unconditional strict periodic global uniqueness and the finite-$N$ pair, local configuration, and Palm theorems) and the zero-oracle end-to-end pure Lean~4.36.0 kernel verification (Section~\ref{sec:intro}, Table~\ref{tab:colbrook-delta}). Our finite-$N$ local and Palm results allow macroscopic polycrystalline grains and $o(N)$ defects; uniqueness of arbitrary aperiodic infinite zero-temperature ground states, global defect-free monocrystallinity of individual finite-$N$ ground states, sharp surface-energy asymptotics (for finite subsets of the fixed triangular lattice, a lower bound is established in our companion Stage~5 paper, leaving off-lattice configurations and sharp Wulff asymptotics open), positive temperature, and three dimensions remain open.
+
+Two companion studies are included: a numerical survey of the $(2m,m)$ family, where only $m=6$ carries an infinite-tail proof (for $m\in\{4,5,7,8,10\}$ the finite-block construction is evaluated at $40$ digits on $239$ points as an observation, not a theorem); and a quantitative obstruction study showing that over the searched triples and tested exponents $m\in\{6,7,8,9,10,11,12,14,16,20,30\}$, Theil's Delaunay functional admits a flat-triangle counterexample at $m=6$ and is nonnegative for tested $m\ge7$, while in three dimensions a finite-basis \texttt{float64} two-point Fourier linear program leaves a gap of $0.52050$ below the hexagonal close-packed energy $-8.611071$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+
+Throughout, $r$ denotes distance in units of the pair-potential minimum $2^{1/6}\sigma$ and energies are in units of the well depth $\epsilon$, so that $4\epsilon[(\sigma/r)^{12}-(\sigma/r)^{6}]$ takes the normalised form
+\begin{equation}\label{eq:lj}
+\VLj(r)=r^{-12}-2r^{-6},\qquad r>0,\qquad \VLj(1)=-1,
+\end{equation}
+extended by $\VLj(0)=+\infty$. For $N\ge 1$ and $X=\{x_1,\dots,x_N\}\subset\R^2$ write
+\begin{equation}\label{eq:energy}
+E_{\Lj}(X)\;=\;\sum_{1\le i<j\le N}\VLj\bigl(|x_i-x_j|\bigr),
+\qquad
+E_{\Lj}^{*}(N)\;=\;\inf_{|X|=N}E_{\Lj}(X),
+\end{equation}
+where the infimum may be taken over distinct points. The \emph{free-density} crystallization problem asks for
+\begin{equation}\label{eq:limit}
+e_{\Lj}^{*}\;:=\;\lim_{N\to\infty}\frac{E_{\Lj}^{*}(N)}{N},
+\end{equation}
+and for a description of the configurations attaining it. For the $a$-scaled triangular lattice $\Tri=\{m(1,0)+n(\tfrac12,\tfrac{\sqrt3}{2}):m,n\in\Z\}$,
+\begin{equation}\label{eq:elat}
+\begin{aligned}
+e(a)&\;=\;\tfrac12\bigl(\Ztwelve a^{-12}-2\Zsix a^{-6}\bigr),\\
+\Zsix&=\sum_{(m,n)\ne(0,0)}\frac{1}{q(m,n)^{3}},\qquad
+\Ztwelve=\sum_{(m,n)\ne(0,0)}\frac{1}{q(m,n)^{6}},
+\end{aligned}
+\end{equation}
+with $q(m,n)=m^2+mn+n^2$; both Epstein sums equal $6\zeta(k)L(k,\chi_{-3})$ at $k=3,6$, where $\chi_{-3}$ is the non-trivial character modulo $3$.
+
+\begin{proposition}\label{prop:lattice-min}
+For all $a>0$,
+\begin{equation}\label{eq:excess}
+e(a)-\etri=\frac{\bigl(\Ztwelve a^{-6}-\Zsix\bigr)^{2}}{2\Ztwelve}\;\ge\;0,
+\qquad
+\etri=-\frac{\Zsix^{2}}{2\Ztwelve}=-3.3821234786110663019\ldots,
+\end{equation}
+with equality if and only if $a=\astarr=(\Ztwelve/\Zsix)^{1/6}=0.9901936362873551871\ldots$. Consequently $\astarr\Tri$ has energy per particle $\etri$, density $\rho^{*}=1/(b(\astarr)^{2})=1.1776848995095848\ldots$ with $b=\sqrt3/2$, and nearest-neighbour distance $\astarr$.
+\end{proposition}
+
+\begin{proof}
+With $t=a^{-6}$, $\tfrac12(\Ztwelve t^{2}-2\Zsix t)=-\Zsix^{2}/(2\Ztwelve)+\tfrac{1}{2\Ztwelve}(\Ztwelve t-\Zsix)^{2}$, vanishing precisely at $t=\Zsix/\Ztwelve$ and positive otherwise.
+\end{proof}
+
+Proposition~\ref{prop:lattice-min} is elementary; the crystallization conjecture is that no non-lattice configuration does better and that asymptotically optimal finite configurations must locally crystallize into $\astarr\Tri$. In two dimensions this has remained open for \eqref{eq:lj}; we prove the free-density lower bound, thermodynamic limit, strict periodic global uniqueness, and finite-$N$ statistical, local configuration, and empirical Palm crystallization inside the pure Lean~4.36.0 kernel with zero external numerical oracles in the trusted computing base (Section~\ref{sec:formal}).
+
+\subsection{Context and prior results}
+
+In one dimension, Gardner and Radin \cite{GardnerRadin1979} proved that finite Lennard--Jones ground states exist uniquely and converge to a periodic chain; Theorem~\ref{thm:main-1d} gives an explicit zero-gap magic function and an unconditional Lean~4 proof of the bound $-715/691$. In two and three dimensions the geometric proofs decompose space into local cells: Radin \cite{Radin1981} proved triangular-lattice minimality for soft disks, Theil \cite{Theil2006} proved that for short-range deep narrow-well potentials the thermodynamic ground-state energy per particle equals that of the triangular lattice (not the fixed-$N$ minimiser), and Flatley and Theil \cite{FlatleyTheil2015} obtained a face-centred cubic analogue with three-body terms. Blanc and Lewin \cite{BlancLewin2015} record the untruncated potential as open in two and three dimensions.
+
+The Fourier-analytic family develops in three steps: Cohn and Elkies \cite{CohnElkies2003} introduced the Euclidean linear-programming method via Poisson summation; Cohn and Kumar \cite{CohnKumar2007} extended it to potential energies (radial $f\le V$ with $\widehat f\ge0$ bounds the energy per particle below by $-\tfrac12f(0)$) and posed universal optimality; Cohn, Kumar, Miller, Radchenko and Viazovska \cite{CKMRV2022} built the magic-function machinery for $E_8$ and Leech, while OpenAI \cite{OpenAIMath090} proved the planar unit-density completely monotone $A_2$ theorem by an atomic certificate with a Lean~4 formalization. For planar lattices, B\'etermin and Zhang \cite{BeterminZhang2015} proved triangular-lattice optimality among Bravais lattices for Thomas--Fermi potentials and high fixed density $(2m,m)$ potentials, while Proposition~3.5 of \cite{BeterminZhang2015} rules out global optimality at low fixed density (local non-optimality in \cite{Betermin2018}); B\'etermin \cite{Betermin2023} proved free-density lattice optimality by computer assistance. Hardin and Tenpas \cite{HardinTenpas2025} proved optimality for small-motif periodic classes, Lebl\'e \cite{Lebele2025} proved local fixed-density optimality, and Faulhuber and Petersen \cite{FaulhuberPetersen2026} established uniqueness among periodic universal optimizers.
+
+The closest antecedent is the independent preprint of Colbrook \cite{Colbrook2026} (31 October 2026; public Zenodo preprint, pending peer review and independent verification), obtaining the planar $(12,6)$ free-density lower bound and thermodynamic limit by adapting the September 2026 atomic Gaussian interpolation family of \cite{OpenAIMath090} to the sign-changing Laplace density and certifying the minorant by external interval-arithmetic programs. Colbrook already obtains the finite lower bound and the thermodynamic limit, uses the core skeleton inherited from \cite{OpenAIMath090}---modulo-36 residue set, two damping rates, periodic plus non-periodic tail basis, a two-region split at $14.5$ and $23$, and the scaling derivative identity fixing $f(0)$---and uses local strict positivity in his curvature certification; we claim no originality for those ingredients. This work was developed independently and differs in structure, scope, and trusted computing base. Our claimed original contributions beyond \cite{Colbrook2026} are:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em,itemsep=1pt,topsep=2pt]
+\item \emph{Unconditional strict periodic global uniqueness} (Theorem~\ref{thm:main-unique}): every periodic configuration attaining $\etri$ is a Euclidean image of $\astarr\Tri$, with no a priori restriction on distances or spacing;
+\item \emph{Unconditional finite-$N$ structural crystallization} (Theorems~\ref{thm:main-pair}--\ref{thm:main-palm}): quantitative off-shell pair control $\#\mathcal B(X_N;R_0,\delta)=O_{R_0,\delta}(N\eta_N)=o(N)$, local triangular-lattice configuration convergence with exact bijection, zero vacancies, and zero interstitials, and empirical Palm convergence along every asymptotically optimal sequence---directly for triangular-lattice $O(2)$-invariant bounded continuous cylinder observables and after $SO(2)$ averaging for general bounded continuous cylinder observables;
+\item \emph{Zero-oracle end-to-end pure Lean~4.36.0 kernel verification}: the entire two-dimensional proof is verified inside the kernel across $33$ modules ($1\,488$ public theorems, $224$ data definitions, $10/10$ exact signature checks), depending only on \leanm{propext}, \leanm{Classical.choice}, \leanm{Quot.sound}, with zero \leanm{ofReduceBool} and zero external numerical oracles; this includes $160$-bit dyadic interval arithmetic, Ewald splitting, a $21$-dimensional plus $\ell^{1}$ tail Schur--Neumann contraction with exact rational origin data \eqref{eq:fixed-rationals}, $L^{1}$ Poisson summation, box certificates on $(0,14.5]$, and factored sine barriers on $[14.5,\infty)$ (two independent Python interval verifiers sit strictly outside the trusted computing base as cross-checks).
+\end{enumerate}
+Table~\ref{tab:colbrook-delta} records the theorem-by-theorem delta. We are equally explicit about what is not claimed: Theorems~\ref{thm:main-local}--\ref{thm:main-palm} establish bulk local and statistical crystallization along arbitrary asymptotically optimal sequences and therefore allow macroscopic polycrystalline grains and $o(N)$ boundary and grain-boundary defects; uniqueness of arbitrary aperiodic infinite zero-temperature ground states, global defect-free monocrystalline rigidity for individual finite-$N$ ground states, sharp surface-energy asymptotics (a lower bound on finite subsets of the fixed triangular lattice is proved in our companion Stage~5 paper, while off-lattice configurations and sharp Wulff asymptotics remain open), positive temperature, and three dimensions remain open (Section~\ref{sec:conclusion}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.255\textwidth}>{\raggedright\arraybackslash}p{0.315\textwidth}>{\raggedright\arraybackslash}p{0.355\textwidth}@{}}
+\toprule
+Result or ingredient & Colbrook \cite{Colbrook2026} & This paper \\
+\midrule
+Free-density lower bound $E_{\Lj}(X)/N\ge\etri$ & established & established (Theorem~\ref{thm:main-lb}) \\
+Thermodynamic limit $\lim_{N\to\infty}E_{\Lj}^{*}(N)/N=\etri$ & established & established (Theorem~\ref{thm:main-limit}) \\
+Modulo-36 atomic interpolation skeleton and origin-scaling identity & used & used; no originality claimed \\
+Local strict positivity of the primal slack & used in curvature certification & used; strict off-shell positivity \\
+Periodic global uniqueness with no a priori distance or spacing assumption & not claimed & unconditional (Theorem~\ref{thm:main-unique}) \\
+Finite-$N$ off-shell pair control and local configuration convergence & not claimed & unconditional (Theorems~\ref{thm:main-pair}--\ref{thm:main-local}) \\
+Empirical Palm convergence (bounded continuous cylinder observables: $O(2)$-invariant directly; general after $SO(2)$ averaging) & not claimed & unconditional (Theorem~\ref{thm:main-palm}) \\
+Proof verification and trusted computing base & external interval-arithmetic programs & zero-oracle pure Lean~4.36.0 kernel ($33$ modules, $1\,488$ theorems) \\
+\bottomrule
+\end{tabular}
+\caption{Theorem-by-theorem delta relative to the independent 31 October 2026 Zenodo preprint of Colbrook \cite{Colbrook2026}. We acknowledge explicitly that \cite{Colbrook2026} already obtains the finite lower bound and thermodynamic limit and uses local strict positivity in its curvature certification; the original contributions claimed here are strictly the three items in Section~\ref{sec:intro}: periodic global uniqueness, finite-$N$ structural crystallization, and zero-oracle pure Lean~4.36.0 kernel verification (with Theorem~\ref{thm:main-1d} included as an independent one-dimensional companion).}\label{tab:colbrook-delta}
+\end{table}
+A third strand studies finite clusters and Wulff/Winterbottom shapes: Friedrich and Kreutz \cite{FriedrichKreutz2023} prove finite crystallization via stratification; Friedrich, Kreutz, and Stefanelli \cite{FriedrichKreutz2025} prove crystallization in the Winterbottom shape and sharp fluctuation laws; De Luca and Friesecke \cite{DeLucaFriesecke2018} developed the discrete Gauss--Bonnet method converting local coordination defects into a global penalty; and B\'etermin, De Luca and Petrache \cite{BDP2021} gave the first square-lattice crystallization proof for a pure two-body potential.
+
+\subsection{Why universal optimality does not settle the problem}
+
+Universal optimality results \cite{CohnKumar2007,HardinTenpas2025,Lebele2025,OpenAIMath090,FaulhuberPetersen2026} concern $f(r)=g(r^{2})$ with $g$ completely monotone, a nonnegative superposition of Gaussians $e^{-tr^{2}}$. The physical $(12,6)$ potential is not of this type: its Laplace representation (Section~\ref{sec:certificate}) is
+\begin{equation}\label{eq:laplace-intro}
+\VLj(\ellJ|x|)=\int_{0}^{\infty}\tilde w(\alpha)\,e^{-\pi\alpha|x|^{2}}\Dd\alpha,
+\qquad
+\tilde w(\alpha)=C_{\mathrm{pos}}\alpha^{5}-C_{\mathrm{neg}}\alpha^{2},
+\end{equation}
+with $C_{\mathrm{pos}},C_{\mathrm{neg}}>0$, $\tilde w<0$ on $(0,\alpha_0)$ and $\tilde w>0$ on $(\alpha_0,\infty)$, $\alpha_0=1.3331574\ldots$: a \emph{difference} of two completely monotone functions. At fixed density the triangular lattice \emph{minimises} both $\sum r^{-12}$ and $\sum r^{-6}$, hence \emph{maximises} $-2\sum r^{-6}$; applying the parts separately gives opposing inequalities. Moreover the problem is at \emph{free} density, with no density constraint to convert fixed-density statements into a lower bound.
+
+The atomic-certificate architecture of \cite{OpenAIMath090} is nevertheless the right one, adapted as in \cite{Colbrook2026}: one lattice interpolation operator matched to second order at the shells with nonnegative Fourier transform (the Lean formalization of \cite{OpenAIMath090} excludes the periodic equality case, supplied in \cite{FaulhuberPetersen2026}). Passing to $(12,6)$ requires (i) the sign-changing weight \eqref{eq:laplace-intro}, motivating a single Laplace-split system with common damping; (ii) the equilibrium identity $-\tfrac12f_{\Lj}(0)=\etri$, $\widehat{f_{\Lj}}(0)=0$; and (iii) strict periodic uniqueness from zero primal excess and Lean-formalised rigidity.
+
+\subsection{Main results}
+
+All two-dimensional theorems below (Theorems~\ref{thm:main-lb}--\ref{thm:main-palm}) and Theorem~\ref{thm:main-1d} are proved unconditionally inside the pure Lean~4.36.0 kernel (flagship modules \leanm{FinalUnconditionalTheorem}, \leanm{FinalStage4CrystallizationTheorem}, \leanm{LJ1DExactZeroGap}; Section~\ref{sec:formal}), depending only on \leanm{propext}, \leanm{Classical.choice}, and \leanm{Quot.sound}, with zero external numerical oracles.
+
+\begin{theorem}[Universal lower bound]\label{thm:main-lb}
+For every $N\ge 1$ and every injective configuration $X=\{x_1,\dots,x_N\}\subset\R^{2}$,
+\begin{equation}\label{eq:main-lb}
+\frac{E_{\Lj}(X)}{N}\;\ge\;\etri\;=\;-\frac{\Zsix^{2}}{2\Ztwelve}\;=\;-3.3821234786110663019\ldots
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Thermodynamic limit]\label{thm:main-limit}
+The infima \eqref{eq:energy} satisfy $E_{\Lj}^{*}(N)/N\ge\etri$ for all $N\ge1$, and
+\begin{equation}\label{eq:main-limit}
+\lim_{N\to\infty}\frac{E_{\Lj}^{*}(N)}{N}\;=\;\etri .
+\end{equation}
+The limit is approached along explicit finite subsets of $\astarr\Tri$.
+\end{theorem}
+
+\begin{theorem}[Unconditional strict periodic global uniqueness]\label{thm:main-unique}
+Let $\Per\subset\R^{2}$ be a periodic point set with rank-two period lattice and $M\ge1$ points per fundamental cell whose energy per particle equals $\etri$. Then there is a Euclidean isometry $T$ of $\R^{2}$ with $\Per=T(\astarr\Tri)$.
+\end{theorem}
+
+Theorems~\ref{thm:main-lb}--\ref{thm:main-unique} correspond to \leanm{lj2d\_unconditional\_\allowbreak exact\_\allowbreak crystallization} and \leanm{lj2d\_unconditional\_\allowbreak periodic\_\allowbreak global\_\allowbreak uniqueness} in \leanm{FinalUnconditionalTheorem.lean}. Theorem~\ref{thm:main-unique} assumes nothing on distances or spacing: strict off-shell positivity, inset-box periodic convergence, and $\astarr\ge0.98$ force every periodic minimiser into the admissible modulo-36 shell spectrum at scale $\astarr$.
+
+For the finite-$N$ results, let
+\[
+\mathcal N=\{n\in\N:\ n\ge1,\ n\!\!\mod 36\in I\},\qquad
+I=\{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\},
+\]
+and for $X=\{x_1,\dots,x_N\}\subset\R^{2}$ and $R_0,\delta>0$ define the ordered \emph{off-shell pairs}
+\begin{equation}\label{eq:bad-pairs-def}
+\mathcal B(X;R_0,\delta)
+:=\Bigl\{(i,j)\in\{1,\dots,N\}^{2}:\ i\ne j,\ |x_i-x_j|\le R_0,\ \forall m\in\mathcal N,\ \bigl||x_i-x_j|-\astarr\sqrt m\bigr|\ge\delta\Bigr\}.
+\end{equation}
+For every fixed $R_0\ge\astarr$ and $\delta>0$, every ordered pair with $i\ne j$ and $|x_i-x_j|\le\astarr-\delta$ lies in $\mathcal B(X;R_0,\delta)$; hence $\#\mathcal B(X_N;R_0,\delta)=O_{R_0,\delta}(N\eta_N)=o(N)$ in Theorem~\ref{thm:main-pair} enforces both shell concentration up to $R_0$ and hard-core exclusion $|x_i-x_j|\ge\astarr-\delta$ for all but at most $o(N)$ exceptional particles.
+
+\begin{theorem}[Quantitative off-shell pair-distance concentration]\label{thm:main-pair}
+For every fixed $R_0>0$ and $\delta>0$ there is $c=c(R_0,\delta)>0$ such that for every $N\ge1$ and every injective $N$-point configuration $X\subset\R^{2}$,
+\begin{equation}\label{eq:pair-excess}
+\#\mathcal B(X;R_0,\delta)\;\le\;\frac{2N}{c}\Bigl(\frac{E_{\Lj}(X)}{N}-\etri\Bigr).
+\end{equation}
+Consequently, along every sequence of injective $N$-point configurations $(X_N)_{N\ge1}$ with $\eta_N:=E_{\Lj}(X_N)/N-\etri\to 0$, one has $\#\mathcal B(X_N;R_0,\delta)=O_{R_0,\delta}(N\eta_N)=o(N)$, i.e.
+\begin{equation}\label{eq:pair-excess-zero}
+\lim_{N\to\infty}\frac{\#\mathcal B(X_N;R_0,\delta)}{N}\;=\;0,
+\end{equation}
+and (taking $R_0\ge\astarr$) hard-core exclusion $|x_i-x_j|\ge\astarr-\delta$ holds for all particles except at most $o(N)$ exceptional particles.
+\end{theorem}
+
+For $R>0$, write $\mathcal L_R:=\astarr\Tri\cap\overline B_R(0)=\{p\in\astarr\Tri:\ |p|\le R\}$.
+
+\begin{theorem}[Finite-$N$ local configuration crystallization]\label{thm:main-local}
+Let $(X_N)_{N\ge1}$ be any sequence of injective $N$-point configurations $X_N=\{x_1^{(N)},\dots,x_N^{(N)}\}\subset\R^{2}$ with $\lim_{N\to\infty}E_{\Lj}(X_N)/N=\etri$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em,itemsep=3pt,topsep=3pt]
+\item \textup{(Exact non-shell ball convergence)} For every non-shell radius $R>0$---that is, $R\notin\{|p|:\ p\in\astarr\Tri\}$---and every $\eps>0$, let $\mathcal G^{\mathrm{ns}}_{N}(R,\eps)\subseteq\{1,\dots,N\}$ be the set of indices $i$ for which there exist a linear isometry $Q\in O(2)$ and a bijection
+\[
+\varphi:\ \mathcal L_R\;\xrightarrow{\;\sim\;}\;\bigl\{j\in\{1,\dots,N\}:\ |x_j^{(N)}-x_i^{(N)}|\le R\bigr\}
+\]
+satisfying $\varphi(0)=i$ and $|(x_{\varphi(p)}^{(N)}-x_i^{(N)})-Qp|<\eps$ for all $p\in\mathcal L_R$. Then
+\begin{equation}\label{eq:local-nonshell}
+\lim_{N\to\infty}\frac{\#\mathcal G^{\mathrm{ns}}_{N}(R,\eps)}{N}\;=\;1.
+\end{equation}
+In particular, for a $1-o(1)$ fraction of particles, the shifted $R$-ball $(X_N-x_i^{(N)})\cap\overline B_R(0)$ has Hausdorff distance less than $\eps$ from $Q(\mathcal L_R)$ with exact site-by-site multiplicity.
+\item \textup{(Arbitrary-radius collar-matched convergence)} For \emph{every} $R>0$ and every $0<\eps<\astarr/4$, let $\mathcal G^{\mathrm{col}}_{N}(R,\eps)\subseteq\{1,\dots,N\}$ be the set of indices $i$ for which there exist $Q\in O(2)$, a subset $S\subseteq\{1,\dots,N\}$ satisfying
+\[
+\bigl\{j:\ |x_j^{(N)}-x_i^{(N)}|\le R-\eps\bigr\}\;\subseteq\;S\;\subseteq\;\bigl\{j:\ |x_j^{(N)}-x_i^{(N)}|\le R+\eps\bigr\},
+\]
+and a bijection $\varphi:\mathcal L_R\xrightarrow{\sim}S$ with $\varphi(0)=i$ and $|(x_{\varphi(p)}^{(N)}-x_i^{(N)})-Qp|<\eps$ for all $p\in\mathcal L_R$ (hence zero vacancies and zero interstitials up to the $\eps$-collar at radius $R$). Then
+\begin{equation}\label{eq:local-collar}
+\lim_{N\to\infty}\frac{\#\mathcal G^{\mathrm{col}}_{N}(R,\eps)}{N}\;=\;1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Necessity of the $\eps$-collar at exact shell radii]\label{rem:collar-necessity}
+In Theorem~\ref{thm:main-local}(b), the $\eps$-collar cannot be removed when $R=\astarr\sqrt q$ is an exact lattice shell radius: the uniformly dilated clusters $X_N=(1+1/N)Y_N$ (with $Y_N\subset\astarr\Tri$ as in Theorem~\ref{thm:clusters}) satisfy $E_{\Lj}(X_N)/N\to\etri$, yet for every interior site $i$ every neighbour on the sphere $|p|=R$ is displaced to radius $(1+1/N)R>R$, leaving the uncollared closed ball with strictly fewer points than $\mathcal L_R$. At every non-shell radius $R\notin\{|p|:p\in\astarr\Tri\}$ there is positive clearance $\rho=\inf_{p\in\astarr\Tri}||p|-R|>0$, and the collar collapses to part~(a).
+\end{remark}
+
+Shifting each configuration to place the reference particle at the origin gives a rooted empirical Palm distribution, not $E(2)$-translation-invariant and need not be $O(2)$-invariant without averaging (fixed-orientation clusters yield a limit concentrated on a single oriented lattice), while the lattice $SO(2)$-average already equals its full $O(2)$-average by reflection symmetry. Given $\varphi=(\varphi_1,\dots,\varphi_m)\in C_c(\R^{2})^{m}$ and $U\in O(2)$, set
+\begin{equation}\label{eq:palm-sums}
+\Sigma_{X,i}(\varphi;U):=\Bigl(\sum_{j=1}^{N}\varphi_k\bigl(U(x_j-x_i)\bigr)\Bigr)_{k=1}^{m}\in\R^{m},
+\qquad
+\Sigma_{\Tri}(\varphi;Q):=\Bigl(\sum_{p\in\astarr\Tri}\varphi_k(Qp)\Bigr)_{k=1}^{m}\in\R^{m},
+\end{equation}
+and let $R_\theta\in SO(2)$ be rotation by $\theta\in[0,2\pi)$ and $J(u_1,u_2)=(u_1,-u_2)\in O(2)\setminus SO(2)$ reflection in the horizontal axis.
+
+\begin{theorem}[Empirical Palm convergence for local observables]\label{thm:main-palm}
+Let $(X_N)_{N\ge1}$ be any sequence of injective $N$-point configurations with $\lim_{N\to\infty}E_{\Lj}(X_N)/N=\etri$. Let $m\ge1$, $\varphi_1,\dots,\varphi_m\in C_c(\R^{2})$, and let $F:\R^{m}\to\R$ be continuous and bounded.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em,itemsep=3pt,topsep=3pt]
+\item \textup{($O(2)$-invariant observables)} If $F(\Sigma_{\Tri}(\varphi;Q))=F(\Sigma_{\Tri}(\varphi;I))$ for every $Q\in O(2)$, then
+\begin{equation}\label{eq:palm-o2}
+\lim_{N\to\infty}\frac{1}{N}\sum_{i=1}^{N}F\bigl(\Sigma_{X_N,i}(\varphi;I)\bigr)\;=\;F\bigl(\Sigma_{\Tri}(\varphi;I)\bigr).
+\end{equation}
+\item \textup{($SO(2)$-averaged general observables and $SO(2)=O(2)$ symmetry)} Without any invariance hypothesis on $F$,
+\begin{equation}\label{eq:palm-so2}
+\lim_{N\to\infty}\frac{1}{N}\sum_{i=1}^{N}\frac{1}{2\pi}\int_{0}^{2\pi}F\bigl(\Sigma_{X_N,i}(\varphi;R_\theta)\bigr)\Dd\theta
+\;=\;\frac{1}{2\pi}\int_{0}^{2\pi}F\bigl(\Sigma_{\Tri}(\varphi;R_\theta)\bigr)\Dd\theta .
+\end{equation}
+Moreover, the $SO(2)$-average of the triangular lattice equals its full $O(2)$-average:
+\begin{equation}\label{eq:palm-so2-eq-o2}
+\frac12\Bigl(\frac{1}{2\pi}\int_{0}^{2\pi}F\bigl(\Sigma_{\Tri}(\varphi;R_\theta)\bigr)\Dd\theta
++\frac{1}{2\pi}\int_{0}^{2\pi}F\bigl(\Sigma_{\Tri}(\varphi;R_\theta\circ J)\bigr)\Dd\theta\Bigr)
+\;=\;\frac{1}{2\pi}\int_{0}^{2\pi}F\bigl(\Sigma_{\Tri}(\varphi;R_\theta)\bigr)\Dd\theta,
+\end{equation}
+because $J$ preserves $\astarr\Tri$ via the lattice involution $(m,n)\mapsto(m+n,-n)$.
+\end{enumerate}
+\end{theorem}
+
+Theorems~\ref{thm:main-pair}--\ref{thm:main-palm} correspond 1-to-1 to the declarations \leanm{lj2d\_unconditional\_pair\_excess\_concentration}, \leanm{lj2d\_unconditional\_pair\_excess\_tendsto\_zero}, \leanm{lj2d\_unconditional\_local\_crystallization\_nonshell}, \leanm{lj2d\_unconditional\_local\_crystallization\_collar}, \leanm{lj2d\_unconditional\_palm\_o2\_invariant}, \leanm{lj2d\_unconditional\_palm\_so2\_averaged}, and \leanm{lj2d\_lattice\_palm\_so2\_eq\_o2} in \leanm{FinalStage4CrystallizationTheorem.lean}.
+
+\begin{remark}[Scope of finite-$N$ structural crystallization]\label{rem:polycrystal-scope}
+Theorems~\ref{thm:main-local} and~\ref{thm:main-palm} establish \emph{bulk local} and \emph{statistical} crystallization along arbitrary asymptotically optimal sequences. Because $Q_i\in O(2)$ may depend on $i$, they permit macroscopic polycrystalline grains of distinct orientations and $o(N)$ boundary and grain-boundary defects. No claim is made that an individual finite-$N$ ground state is a globally rigid defect-free monocrystal; global monocrystalline rigidity and sharp $O(\sqrt N)$ Wulff surface asymptotics remain open (Section~\ref{sec:conclusion}).
+\end{remark}
+
+\begin{theorem}[One-dimensional exact zero gap]\label{thm:main-1d}
+Let $V_1(r)=r^{-12}-2r^{-6}$ and $E_1(X)=\sum_{i<j}V_1(|x_i-x_j|)$ for $X\subset\R$. Then for every $N\ge1$ and every $N$-point $X\subset\R$,
+\begin{equation}\label{eq:1d-bound}
+\frac{E_1(X)}{N}\;\ge\;\etri^{(1)}\;=\;-\frac{\zeta(6)^{2}}{\zeta(12)}\;=\;-\frac{715}{691}\;=\;-1.0347322720694645441\ldots,
+\end{equation}
+with equality in the limit along the integer lattice of spacing $a_1^{*}=(\zeta(12)/\zeta(6))^{1/6}=0.9971792638858069273\ldots$. The bound is proved unconditionally inside Lean~4.36.0: the band-limited spectrum $\widehat F_{1}$ is even, compactly supported, given on $[0,1]$ by the degree-thirteen rational polynomial $\widehat F_1(k)=k^{2}(1-k)^{3}Q_{8}(k)$ and zero for $|k|\ge1$, the primal slack factorises as
+\begin{equation}\label{eq:1d-gap}
+V_1\bigl(a_1^{*}|x|\bigr)-F_{1}(x)=\sin^{2}(\pi x)\,\mathrm{gapFactor}\bigl((2\pi x)^{-1}\bigr)\;>\;0
+\qquad (x\in\R\setminus\Z),
+\end{equation}
+with $\mathrm{gapFactor}(u)=u^{4}\cdot\frac{2882880}{477481}\bigl(142+8105u^{2}+346080u^{4}+10810800u^{6}+216216000u^{8}+2594592000u^{10}\bigr)$, and the fourth-order coefficient is $\pi^{2}C_4=-25585560/477481$, i.e.\ $C_4=-5.429240584\ldots$
+\end{theorem}
+
+\begin{theorem}[The $(2m,m)$ family at the physical exponent]\label{thm:main-family}
+Let $V_m(r)=r^{-2m}-2r^{-m}$ and let $\etri(m)$ be the triangular-lattice energy per particle of $V_m$ at its optimal spacing. For $m=6$, the modulo-36 atomic construction produces a minorant of $V_6$ whose real-space and dual-space slacks are nonnegative on all of $(0,\infty)$, as certified by outward-rounded interval arithmetic; this is Theorem~\ref{thm:main-lb}. For $m\in\{4,5,7,8,10\}$ no theorem is claimed: the same construction, with the same rational data structure, evaluated at $40$ significant digits on the $239$ sample points $s\in\{0.1,0.2,\dots,23.9\}$, has both slacks nonnegative to the level of the arithmetic on that finite grid, but unbounded tails are not analysed, no interval certificate is produced, and no lower bound on $E_m(X)/N$ is asserted. The barrier coefficient $C_2(m)$ is positive throughout the scanned range, decreasing from $0.13024$ at $m=4$ to $0.08377$ at $m=10$.
+\end{theorem}
+
+\begin{remark}[Three dimensions]
+The corresponding two-point Fourier relaxation does not close the gap in $\R^{3}$: the finite-basis free-density linear program of Section~\ref{sec:obstruction} returns $-9.131572$, while the hexagonal close-packed and face-centred cubic lattices have energies per particle $e_{\mathrm{HCP}}=-8.611071$ and $e_{\mathrm{FCC}}=-8.610200$, leaving a gap of $0.5205$. That figure is \texttt{float64} output with small constraint violations, a numerical diagnostic and not a rigorous bound; no claim is made that two-point methods fail in $\R^{3}$, and no claim is made about the $\R^{3}$ ground state.
+\end{remark}
+
+\subsection{Organisation and strategy}
+
+Section~\ref{sec:obstruction} explains why the local Delaunay and naive Gaussian-superposition mechanisms fail quantitatively on $(12,6)$; Section~\ref{sec:certificate} constructs the certificate and proves Theorems~\ref{thm:main-lb} and~\ref{thm:main-limit}; Section~\ref{sec:uniqueness} proves Theorem~\ref{thm:main-unique} and finite-cluster attainment; Section~\ref{sec:finite-cryst} proves Theorems~\ref{thm:main-pair}--\ref{thm:main-palm}; Section~\ref{sec:1d} treats Theorem~\ref{thm:main-1d} and Theorem~\ref{thm:main-family}; Section~\ref{sec:formal} describes the Lean~4 formalization and trusted computing base; Section~\ref{sec:conclusion} lists open problems. The Bochner identity reduces Theorem~\ref{thm:main-lb} to a radial $f_{\Lj}\le\VLj$ with $\widehat{f_{\Lj}}\ge0$ and $-\tfrac12f_{\Lj}(0)=\etri$; Hermite interpolation reduces both sign statements to one-dimensional inequalities on $(0,14.5]$ and $[14.5,23)$, $[23,\infty)$, certified in Lean and cross-checked externally. Strict off-shell positivity then supplies periodic uniqueness and finite-$N$ crystallization. At free density there is no diagonal density term; the equilibrium identity states that no gap is lost.
+\section{Two mechanisms that fail, and why}\label{sec:obstruction}
+
+\subsection{The local Delaunay mechanism and its quantitative obstruction}
+
+Theil's method \cite{Theil2006} triangulates the plane by Delaunay triangles and compensates for the lack of a confining volume constraint by a pressure term. With $\mu^{*}=-\sqrt3\,\VLj'(\astarr)/\astarr>0$ the equilibrium pressure, one studies
+\begin{equation}\label{eq:theil-functional}
+f_{\mu^{*}}(\ell_1,\ell_2,\ell_3)
+=\tfrac12\bigl(\VLj(\ell_1)+\VLj(\ell_2)+\VLj(\ell_3)\bigr)
++\mu^{*}\bigl(\mathrm{Area}(\ell_1,\ell_2,\ell_3)-A_{\mathrm{tri}}^{*}\bigr),
+\end{equation}
+where $A^{*}_{\mathrm{tri}}=\tfrac{\sqrt3}{4}(\astarr)^{2}$, and requires the equilateral triangle $(\astarr,\astarr,\astarr)$ to be the global minimiser over all triples satisfying the triangle inequality.
+
+For $(12,6)$ this fails by an explicit margin. The non-nearest-neighbour tail accounts for $11.63\%$ of the cohesive energy ($-0.393254$ out of $-3.382123$), far from the narrow-well regime. At $\astarr=0.990193636$,
+\begin{equation}\label{eq:theil-numbers}
+\VLj'(\astarr)=-0.7831422,\qquad
+\mu^{*}=1.3698756,\qquad
+A^{*}_{\mathrm{tri}}=0.4245618,\qquad
+\mu^{*}A^{*}_{\mathrm{tri}}=0.5815968 .
+\end{equation}
+The area credit exceeds $\tfrac12|\VLj(\astarr)|=0.4981449$, the cost of breaking one nearest-neighbour bond, so the degenerate flat triangle $(1,1,2)$ (zero area, full credit) has excess
+\begin{equation}\label{eq:flat-excess}
+f_{\mu^{*}}(1,1,2)-f_{\mu^{*}}(\astarr,\astarr,\astarr)=-0.1026651<0 .
+\end{equation}
+At the scaled sides $(\astarr,\astarr,2\astarr)$ the excess is $-0.0998913<0$; both beat the equilateral triangle by roughly $0.10$. A double-precision grid search in $(l_1,l_2,\theta)$ with multi-start \texttt{L-BFGS-B} polishing returns $-0.1027242$, with local minimiser near $(0.9987,0.9987,1.9974)$: an explicit counterexample over the searched ranges, not a proof that no other local method works. Acute triangles remain governed by the equilateral one (searched minimal excess nonnegative), so the failure comes from the flattening degeneracy---the wide attractive well versus the area term.
+
+For $m\in\{6,7,8,9,10,11,12,14,16,20,30\}$ the same \texttt{float64} search gives a minimal excess negative at $m=6$ and nonnegative for tested $m\ge7$ (Table~\ref{tab:delaunay}). We claim no threshold $m_c$ and no failure below $m=6$; the search establishes that at $m=6$ the equilateral triangle is \emph{not} the minimiser (the flat triangle beats it), while no negative excess was found for tested $m\ge7$. This is the quantitative sense in which the classical geometric route, as tested, is unavailable at $(12,6)$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$m$ & $\astarr_m$ & $\mu_m^{*}$ & $\mu_m^{*}A^{*}_{\mathrm{tri}}$ & flat $(1,1,2)$ excess & minimal excess \\
+\midrule
+$\mathbf{6}$ & $\mathbf{0.990194}$ & $\mathbf{1.36988}$ & $\mathbf{0.58160}$ & $\mathbf{-0.10267}$ & $\mathbf{-0.10272}$ \\
+$7$ & $0.995510$ & $0.80810$ & $0.34678$ & $+0.14390$ & $0.00000$ \\
+$8$ & $0.997866$ & $0.48811$ & $0.21046$ & $+0.28520$ & $0.00000$ \\
+$10$ & $0.999479$ & $0.18202$ & $0.07874$ & $+0.42025$ & $0.00000$ \\
+$12$ & $0.999864$ & $0.06804$ & $0.02945$ & $+0.47030$ & $0.00000$ \\
+$16$ & $0.999989$ & $0.00931$ & $0.00403$ & $+0.49595$ & $0.00000$ \\
+\bottomrule
+\end{tabular}
+\caption{The pressure-compensated Delaunay functional \eqref{eq:theil-functional} for representative exponents from $m\in\{6,7,8,9,10,11,12,14,16,20,30\}$; the flat triangle is favoured at $m=6$ and disfavoured for tested $m\ge7$ (\texttt{float64} output, not a proven threshold).}\label{tab:delaunay}
+\end{table}
+
+\subsection{The three-dimensional contrast}
+
+In $\R^{3}$, for the untruncated $(12,6)$ potential,
+\begin{equation}\label{eq:3d}
+e_{\mathrm{HCP}}=-8.61107118,\qquad
+e_{\mathrm{FCC}}=-8.61020023,\qquad
+e_{\mathrm{FCC}}-e_{\mathrm{HCP}}=+0.000871,
+\end{equation}
+a genuine two-way competition at the $0.01\%$ level. The finite-basis free-density Fourier relaxation of Section~\ref{sec:gaussian-superposition} returns $-9.13157219$, and the fixed-density variant at $\rho_{\mathrm{HCP}}=1.54366$ returns $-9.13156820$; both leave a gap of $0.52050$ to $e_{\mathrm{HCP}}$. These are \texttt{float64} linear-program outputs with small constraint violations: a numerical diagnostic, not a rigorous bound. We make no claim in $\R^{3}$ beyond this.
+
+\subsection{Why naive Gaussian superposition fails}\label{sec:gaussian-superposition}
+
+The representation \eqref{eq:laplace-intro} writes $\VLj(\ellJ|x|)$ as a Gaussian superposition with weight $\tilde w(\alpha)$. Superposing single-Gaussian minorants of \cite{OpenAIMath090} against $\tilde w$ fails in the tested construction: a Gaussian of parameter $\alpha$ interpolates on the lattice scaled by $\sqrt\alpha$, with real- and dual-space slacks decaying like $\alpha$ and $\alpha^{-1}$; since $\tilde w$ is negative on $(0,\alpha_0)$ and positive on $(\alpha_0,\infty)$ ($\alpha_0=1.3331574$), no single exponential envelope dominates the superposed slack. We do not assert no other scheme could work.
+
+Quantitatively, an order-$30$ Laguerre--Gaussian program (HiGHS) at $44$ Gauss--Legendre nodes on $\beta\in[1,10]$ (using $\beta\leftrightarrow1/\beta$ duality for $\alpha\in[0.1,10]$), superposed against $\tilde w$ on a $920$-entry ($919$ distinct) grid $S_1\subset[0.25,36]$, gives
+\begin{equation}\label{eq:superposition-fail}
+\min_{s\in S_1}\bigl(\ShortV(s)-F_{1}(s)\bigr)=-4.95\times10^{-6},\qquad
+\min_{s\in S_1}\bigl(\ShortW(s)+F_{2}(s)\bigr)=-1.92\times10^{-5},
+\end{equation}
+($277$ and $201$ entries below $-10^{-11}$). A second test with $60$ nodes ($30$ on $[1,4]$, $30$ on $[4,25]$) on an $840$-entry ($839$ distinct) grid $S_2\subset[0.25,32]$, rescaling families by $e^{\pi\beta r_1^{2}}$, raises the minimum to $-2.3\times10^{-12}$ but fails the equilibrium condition
+\begin{equation}\label{eq:equilibrium}
+\widehat{f_{\Lj}}(0)=\ShortW(0)+F_2(0)=0,
+\end{equation}
+since the rescaled candidate has $\widehat{f_{\Lj}}(0)=-0.05243$: no nonnegative Fourier transform is produced and the dual bound misses $\etri$. (All numbers are truncated \texttt{float64} quadratures and LP approximations; the negative verdict is scoped to these constructions.) A valid minorant with the wrong origin value is non-sharp; one with the right origin value and a sign violation gives nothing. Reconciling both succeeds by replacing the continuous superposition with a single atomic system whose damping is fixed once for both halves.
+
+That construction uses \emph{one} finite atomic family, with damping $H=27/50$ on the short-range side and $h=17/50$ on the barrier term, interpolating both halves at the lattice shells. The two divided slacks then decay at the common rate $e^{-\pi hs}$, and their signs are decided by a single barrier
+\begin{equation}\label{eq:barrier-intro}
+\Pi(s)=\prod_{a\in I}\bigl(2\sin\tfrac{\pi}{36}(s-a)\bigr)^{2}\;\ge\;0,
+\end{equation}
+vanishing to second order at the admissible shells. The system is contractive with exact rational finite data; interpolating at \emph{all} admissible shells modulo $36$ leaves a $20\times20$ finite system with contractive Schur-complement tail and makes \eqref{eq:barrier-intro} vanish exactly where the slacks need double zeros.
+
+\section{The Laplace-split modulo-36 atomic certificate}\label{sec:certificate}
+
+\subsection{Normalisation, Laplace split, and the dual profile}\label{sec:normalisation}
+
+Let $b=\sqrt3/2$, $\Tri=\Z(1,0)\oplus\Z(\tfrac12,b)$, so $q(m,n)=|m(1,0)+n(\tfrac12,b)|^{2}=m^{2}+mn+n^{2}$. Set $\Lambda=b^{-1/2}\Tri$, $\ellJ=\astarr\sqrt b$, $\astarr=(\Ztwelve/\Zsix)^{1/6}$, with
+\begin{equation}\label{eq:Vell}
+V_\ellJ(x)=\VLj(\ellJ|x|),\qquad s(x)=b|x|^{2},\qquad \ellJ\Lambda=\astarr\Tri.
+\end{equation}
+Then $\Lambda$ has covolume $1$ and minimal distance $b^{-1/2}$; its conjugate $\Lambda^{*}$ also has covolume $1$ and equals $b^{-1/2}\Tri$ rotated by $30^{\circ}$ (not $b^{1/2}\Tri$, of covolume $3/4$). Both have squared norms $s$ over $q(m,n)$, and since $z-z'=\ellJ\lambda$ with $|z-z'|=\ellJ|\lambda|$, the energy of a configuration in $\astarr\Tri$ equals that in $\Lambda$.
+
+\begin{proposition}[Laplace representation]\label{prop:laplace}
+For $\ellJ>0$, $r>0$,
+\begin{equation}\label{eq:laplace}
+\VLj(\ellJ r)=\int_{0}^{\infty}\tilde w(\alpha)\,e^{-\pi\alpha r^{2}}\Dd\alpha,\qquad
+\tilde w(\alpha)=C_{\mathrm{pos}}\alpha^{5}-C_{\mathrm{neg}}\alpha^{2},
+\end{equation}
+with $C_{\mathrm{pos}}=\pi^{6}/(120\ellJ^{12})$ and $C_{\mathrm{neg}}=\pi^{3}/\ellJ^{6}$. The weight changes sign exactly once, at
+$\alpha_0=(C_{\mathrm{neg}}/C_{\mathrm{pos}})^{1/3}=(120\ellJ^{6}/\pi^{3})^{1/3}=1.3331574261\ldots$,
+being negative on $(0,\alpha_0)$ and positive on $(\alpha_0,\infty)$. In the $s$-coordinate,
+\begin{equation}\label{eq:laplace-s}
+V_\ellJ\bigl(b^{-1/2}\sqrt s\bigr)=\int_{0}^{\infty}\tilde w(\alpha)\,e^{-\frac{\pi}{b}\alpha s}\Dd\alpha
+\qquad (s>0).
+\end{equation}
+\end{proposition}
+
+Indeed $\int_0^\infty\alpha^m e^{-\pi\alpha r^2}\Dd\alpha=m!/(\pi r^2)^{m+1}$ turns \eqref{eq:laplace} into $(\ellJ r)^{-12}-2(\ellJ r)^{-6}$; the sign change follows from $\tilde w=\alpha^2(C_{\mathrm{pos}}\alpha^3-C_{\mathrm{neg}})$ and $r^2=s/b$ gives \eqref{eq:laplace-s}. Numerically $C_{\mathrm{pos}}=21.3743358481018887\ldots$, $C_{\mathrm{neg}}=50.6450422230273853\ldots$, $\ellJ^2=0.8491235647297703\ldots$, $\alpha_0>1$.
+
+\begin{proposition}[Laplace split]\label{prop:split}
+For $s>0$ define
+\begin{equation}\label{eq:split}
+\LongV(s)=\int_{0}^{1}\tilde w(\alpha)e^{-\frac{\pi}{b}\alpha s}\Dd\alpha,\qquad
+\ShortV(s)=\int_{1}^{\infty}\tilde w(\alpha)e^{-\frac{\pi}{b}\alpha s}\Dd\alpha .
+\end{equation}
+Then $V_\ellJ\bigl(b^{-1/2}\sqrt s\bigr)=\LongV(s)+\ShortV(s)$, both integrals converge absolutely, and with $x=\pi s/b$ and $s=b|u|^{2}$,
+\begin{equation}\label{eq:short-decay}
+\ShortV(s)=(C_{\mathrm{pos}}-C_{\mathrm{neg}})\,e^{-x}x^{-1}\bigl(1+O(x^{-1})\bigr),
+\end{equation}
+\begin{equation}\label{eq:long-decay}
+\LongV(s)=-2C_{\mathrm{neg}}x^{-3}+120C_{\mathrm{pos}}x^{-6}+O(e^{-x}/x)
+=-\frac{2\ellJ^{-6}}{|u|^{6}}+\frac{\ellJ^{-12}}{|u|^{12}}+O\Bigl(\frac{e^{-\pi|u|^{2}}}{|u|^{2}}\Bigr),
+\end{equation}
+so $\LongV'(s)=O(s^{-4})=O(|u|^{-8})$. The split thus separates the algebraic tail of the potential from its exponentially small remainder.
+\end{proposition}
+
+This is \eqref{eq:laplace-s} split at $\alpha=1$; absolute convergence follows from the Gaussian factor and $\tilde w(\alpha)=O(\alpha^{5})$ ($\alpha\to\infty$), $O(\alpha^{2})$ ($\alpha\to0$). Integration by parts gives $\int_1^\infty t^m e^{-xt}\Dd t=e^{-x}x^{-1}(1+O(x^{-1}))$, yielding \eqref{eq:short-decay}; the endpoint expansion at $t=1$ gives \eqref{eq:long-decay}.
+
+\begin{proposition}[Profile transform]\label{prop:profile}
+Let $w:(0,\infty)\to\mathbb{C}$ be measurable with $\int_{0}^{\infty}|w(\alpha)|\bigl(1+\alpha^{-1}\bigr)\Dd\alpha<\infty$, and set $F(x)=\int_{0}^{\infty}w(\alpha)e^{-\pi\alpha|x|^{2}}\Dd\alpha$. Then $F\in L^{1}(\R^{2})$, its Fourier transform is radial, and with $\widehat F(\xi)=\widehat F(|\xi|)$,
+\begin{equation}\label{eq:profile-ft}
+\widehat F(|\xi|)=\int_{0}^{\infty}\frac{w(1/\beta)}{\beta}\,e^{-\pi\beta|\xi|^{2}}\Dd\beta .
+\end{equation}
+The induced map $(Tw)(\beta)=w(1/\beta)/\beta$ is an involution.
+\end{proposition}
+
+The transform of $e^{-\pi\alpha|x|^{2}}$ is $\alpha^{-1}e^{-\pi|\xi|^{2}/\alpha}$; Fubini applies since $\int_0^\infty|w(\alpha)|\alpha^{-1}\Dd\alpha<\infty$, and $\beta=1/\alpha$ gives \eqref{eq:profile-ft}, with $T(Tw)=w$.
+
+\begin{corollary}[The dual half]\label{cor:dual-half}
+The Fourier transform of $\LongV$ has radial profile
+\begin{equation}\label{eq:Wshort}
+\ShortW(s)=\int_{1}^{\infty}\frac{\tilde w(1/\beta)}{\beta}\,e^{-\frac{\pi}{b}\beta s}\Dd\beta
+=C_{\mathrm{pos}}E_{6}\bigl(\tfrac{\pi s}{b}\bigr)-C_{\mathrm{neg}}E_{3}\bigl(\tfrac{\pi s}{b}\bigr),
+\end{equation}
+where $E_{n}(x)=\int_{1}^{\infty}\beta^{-n}e^{-x\beta}\Dd\beta$. In particular $\ShortW$ extends continuously to $s=0$ with $\ShortW(0)=C_{\mathrm{pos}}/5-C_{\mathrm{neg}}/2=-21.047654\ldots$ and decays like $(C_{\mathrm{pos}}-C_{\mathrm{neg}})e^{-x}/x$ with $x=\pi s/b$ (while $\widehat{\ShortW}=\LongV$) \cite[\S 6.11]{Henrici1977}.
+\end{corollary}
+
+Apply Proposition~\ref{prop:profile} to $w=\tilde w\mathbf 1_{(0,1)}$, whose transform has weight $C_{\mathrm{pos}}\beta^{-6}-C_{\mathrm{neg}}\beta^{-3}$ on $(1,\infty)$; the value at zero and decay are standard for $E_n$.
+
+\subsection{The interpolation problem}\label{sec:interpolation}
+
+Let $\kappa=\pi/36$ and $I=\{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\}\subset\Z/36\Z$, the residues modulo $36$ attained by $q(m,n)$. Write $\mathcal N=\{n\in\N:\ n\ge1,\ n\bmod36\in I\}$, $\mathsf f=\{1,3,4,7,9,12,13,16,19,21\}$, and $\mathcal T=\mathcal N\setminus\mathsf f$. The barrier
+\begin{equation}\label{eq:Pi}
+\Pi(s)=\prod_{a\in I}\Bigl(2\sin\frac{\pi}{36}(s-a)\Bigr)^{2}
+\end{equation}
+is $36$-periodic, nonnegative, with double zeros exactly on $36\Z+I$ and spectrum supported on $j/18$, $-15\le j\le15$. For $a\in I$ (and $n\in\mathcal N\cup\{0\}$ via $Q_n:=Q_{n\bmod36}$, $D_n:=D_{n\bmod36}$) define $Q_a>0$, $D_a\in\R$ by
+\begin{equation}\label{eq:QD}
+\Pi(a+u)=Q_au^{2}\bigl(1+D_au+O(u^{2})\bigr)\qquad(u\to0),
+\end{equation}
+so $Q_a=4\kappa^{2}\prod_{c\in I\setminus\{a\}}(2\sin\kappa(a-c))^{2}$ and $D_a=2\kappa\sum_{c\in I\setminus\{a\}}\cot\kappa(a-c)$. Its Fourier expansion is $\Pi(s)=\sum_{j=-15}^{15}P_j e^{i\pi js/18}$, $P_{-j}=\overline{P_j}$, $P_0\in\R$; the spectrum is Hermitian but \emph{not} real ($\Pi(1)=0$ while $\Pi(-1)=\Pi(35)>0$). With $b_j=1+\mathbf 1_{j\ne0}$ and $V_j=b_jP_j$, every real expression below is $\operatorname{Re}\sum_{j=0}^{15}V_j e^{i\pi js/18}$.
+
+The interpolant cannot be $36$-periodic, since a periodic atom matched at $n$ would equal $Q_n$ at $n+36$; the atoms therefore carry $e^{-\pi\eta s}$ with
+\begin{equation}\label{eq:dampings}
+H=\frac{27}{50},\qquad h=\frac{17}{50},\qquad \eta=H-h=\frac15,
+\end{equation}
+and atoms attached to $n,n+36,\dots$ are attenuated by $e^{-36\pi\eta}$, so tail data lie in $\ell^{1}(\mathcal T;\R^{2})$. Hermite matching (second order) gives $\ShortV-F_1$ double zeros (Lemma~\ref{lem:jet}) and lets the interpolated lattice energy inherit the critical point at $s=1$ (Section~\ref{sec:zerogap}).
+
+\subsection{The finite atomic system and its solution}\label{sec:finite-system}
+
+In the undivided variable the atoms are $e^{-\pi Hs}e^{2\pi ijs/36}$ and conjugates plus the damped barrier $e^{-\pi hs}\Pi(s)$; being Gaussian, their transforms are atoms, so $\widehat F_1=F_2$ can hold. With $h<H$ the divided slacks
+\begin{equation}\label{eq:divided}
+J_R(s)=e^{\pi hs}\bigl(\ShortV(s)-F_1(s)\bigr),\qquad
+J_H(s)=e^{\pi hs}\bigl(\ShortW(s)+F_2(s)\bigr)
+\end{equation}
+decay like $e^{-\pi\eta s}$ on the atom part while the barrier contributes the bounded nonnegative factor $\Pi$.
+
+For $n\in\mathcal N\cup\{0\}$ define the $36$-periodic cardinals
+\begin{equation}\label{eq:cardinals}
+A_n(s)=\kappa^{2}\Pi(s)\csc^{2}\bigl(\kappa(s-n)\bigr)
+=4\kappa^{2}\!\!\prod_{a\in I\setminus\{n\bmod36\}}\!\!\bigl(2\sin\kappa(s-a)\bigr)^{2},
+\qquad
+B_n(s)=\kappa\,\Pi(s)\cot\bigl(\kappa(s-n)\bigr),
+\end{equation}
+of degree at most $15$, satisfying
+\begin{equation}\label{eq:cardinal-props}
+\begin{aligned}
+&A_n(n)=Q_n,\quad A_n'(n)=Q_nD_n,\quad A_n(m)=A_n'(m)=0,\\
+&B_n(n)=0,\quad B_n'(n)=Q_n,\quad B_n(m)=B_n'(m)=0.
+\end{aligned}
+\end{equation}
+for $m\in36\Z+I$, $m\not\equiv n\pmod{36}$ (at $m=n\pm36r$: $A_n(m)=Q_n$, $A_n'(m)=Q_nD_n$, $B_n=B_n'=0$). The damped atoms $M^{c}_n=e^{-\pi\eta s}A_n$, $M^{d}_n=e^{-\pi\eta s}B_n$ satisfy $M^{\tau}_n(s)=\operatorname{Re}\sum_{j=0}^{15}\alpha^{(\tau)}_{n,j}e^{-\pi\eta s}e^{2\pi ijs/36}$ with
+\begin{equation}\label{eq:atom-coefficients}
+\alpha^{(c)}_{n,j}=-4\kappa^{2}b_j\!\!\sum_{l=j+1}^{15}\!(l-j)P_l e^{2\pi i(l-j)n/36},\qquad
+\alpha^{(d)}_{n,j}=i\kappa b_j\Bigl(P_j+2\!\!\sum_{l=j+1}^{15}\!P_l e^{2\pi i(l-j)n/36}\Bigr).
+\end{equation}
+Finite-node atoms carry damping $H$; the profile $e^{-\pi hs}C_j\Pi(s)$ and tail atoms at $n\in\mathcal T$ carry damping $h$. A finite-node atom at $n\in\mathsf f\cup\{0\}$ takes at the repeated node $n'=n+36r\in\mathcal T$ the value $e^{-36\pi\eta r}M^{\tau}_n(n)$, restored by the tail unknowns. For $n\in\mathcal T$ use
+\begin{equation}\label{eq:tail-cardinals}
+\widetilde A_n(s)=\frac{\Pi(s)}{(s-n)^{2}},\qquad \widetilde B_n(s)=\frac{\Pi(s)}{s-n}\qquad(n\in\mathcal T).
+\end{equation}
+Since $\Pi''(n)=2Q_{n\bmod36}$ and $\Pi'''(n)=6Q_{n\bmod36}D_{n\bmod36}$, these satisfy $\widetilde A_n(n)=Q_{n\bmod36}$, $\widetilde A_n'(n)=Q_{n\bmod36}D_{n\bmod36}$, $\widetilde B_n(n)=0$, $\widetilde B_n'(n)=Q_{n\bmod36}$, and vanish to second order at every other point of $(\mathcal N\cup\{0\})\setminus\{n\}$. Expanding $\Pi$ at $s=n$ gives
+\begin{equation}\label{eq:pw-tail}
+\widetilde A_n(s)=\int_{-5/6}^{5/6}\mu^{(c)}_n(t)\,e^{i\pi ts}\Dd t,\qquad
+\widetilde B_n(s)=\int_{-5/6}^{5/6}\mu^{(d)}_n(t)\,e^{i\pi ts}\Dd t,
+\end{equation}
+with dephased amplitudes piecewise linear and piecewise constant on $[-5/6,5/6]$; integrating $|\mu^{(\tau)}_n(t)|$ over the shell $[(j-1)/18,j/18]\cup[-j/18,-(j-1)/18]$ yields the $n$-independent bounds
+\[
+W_{j,c}=2\Bigl(\frac{\pi}{18}\Bigr)^{2}\sum_{l=j}^{15}\Bigl(l-j+\frac12\Bigr)|P_l|,\qquad
+W_{j,d}=\frac{2\pi}{18}\sum_{l=j}^{15}|P_l|
+\]
+($W_{0,c}=W_{0,d}=0$, $\sum_{j=1}^{15}W_{j,\tau}\le\|W\|\le118.91$); the tail basis has no repeated-node leakage and leaves $U_j(0)=c_{j,0}Q_0$ untouched.
+
+\begin{lemma}[Monotonicity of the transformed tail kernel]\label{lem:psi-monotone}
+For a transformed tail atom of physical damping $k=h=17/50$, target division damping $v\in\{H,h\}$, and frequency $t\in[-5/6,5/6]$, set $X(t)=[b^{2}(h^{2}+t^{2})]^{-1}$, $c_v=b^{-2}-2hv>0$, $d_b(X)=\pi\sqrt{v^{2}+c_v X}$, and
+\[
+\psi_{n,v}(X)=\frac{1+|D_{n\bmod36}|+d_b(X)}{Q_{n\bmod36}}\,\sqrt{X}\,e^{-\pi(hX-v)n}\qquad(n\ge1,\ n\bmod36\in I).
+\]
+Then $X(t)\ge X_{\min}=[b^{2}(h^{2}+(5/6)^{2})]^{-1}=1.64600\ldots$ throughout $|t|\le5/6$, with $\pi h X_{\min}=1.75816\ldots>1$, and
+\[
+\frac{\partial}{\partial X}\log\psi_{n,v}(X)\;<\;\frac{1}{X}-\pi h n\;\le\;\frac{1-\pi h X_{\min}}{X_{\min}}\;<\;0
+\qquad(n\ge1,\ n\bmod36\in I,\ X\ge X_{\min}).
+\]
+For $v=h$, $hX_{\min}-h=0.21964\ldots>0$, so $(1-e^{-36\pi(hX-h)})^{-1}$ also decreases in $X$. Hence on each band $|t|\in[t_{j-1},t_j]$, both $\sum_{n\in\mathsf f}\psi_{n,H}(X(t))$ and $(1-e^{-36\pi(hX(t)-h)})^{-1}\sum_{m\in\mathcal T_0}\psi_{m,h}(X(t))$ are maximised at $|t|=t_j$, justifying $\sum_{j=1}^{15}W_{j,\tau}\,g(t_j)$.
+\end{lemma}
+
+\begin{proof}
+Since $d_b'(X)/d_b(X)=c_v/(2(v^{2}+c_v X))<1/(2X)$, $\partial_X\log(1+|D_{n\bmod36}|+d_b(X))<1/(2X)$; adding $\partial_X\log\sqrt X=1/(2X)$ and $-\partial_X(\pi(hX-v)n)$ gives $\partial_X\log\psi_{n,v}(X)<X^{-1}-\pi hn\le X_{\min}^{-1}-\pi h<0$. As $X(t)$ decreases in $|t|$ and $36\pi(hX-h)$ increases in $X$, both kernels increase in $|t|$, so band suprema occur at $|t|=t_j$.
+\end{proof}
+
+The certificate is the folded pair
+\begin{equation}\label{eq:U}
+\mathcal F_1=U_1+\widehat U_2,\qquad \mathcal F_2=U_2+\widehat U_1,
+\end{equation}
+where
+\begin{equation}\label{eq:U1}
+U_j(s)=e^{-\pi Hs}U^{\mathrm f}_j(s)+e^{-\pi hs}\bigl(C_j\,\Pi(s)+U^{\mathrm t}_j(s)\bigr),
+\end{equation}
+with $U^{\mathrm f}_j(s)=\sum_{n\in\mathsf f}(c_{j,n}A_n+d_{j,n}B_n)+c_{j,0}A_0$ ($d_{j,0}=0$) and $U^{\mathrm t}_j(s)=\sum_{n\in\mathcal T}(w^{c}_{j,n}\widetilde A_n+w^{d}_{j,n}\widetilde B_n)$. The symbol $\widehat U_j$ is the radial Fourier transform of $x\mapsto U_j(b|x|^{2})$, atom by atom: a damped atom $(k,v,t)$ becomes
+\begin{equation}\label{eq:atom-transform}
+T(k,v,t)=\Bigl(kX_k,\ v,\ -tX_k\Bigr),\qquad X_k=\frac{1}{b^{2}(k^{2}+t^{2})},\qquad \lambda(k,t)=\frac{k+it}{b(k^{2}+t^{2})},
+\end{equation}
+\begin{sloppypar}
+multiplied by $\lambda(k,t)$. Using $\int_{\R^{2}}e^{-\pi\alpha|x|^{2}}e^{-2\pi i\langle x,\xi\rangle}\Dd x=\alpha^{-1}e^{-\pi|\xi|^{2}/\alpha}$, $T$ is an involution with $X_{kX_k}=1/X_k$ and $\lambda(k,t)\lambda(kX_k,-tX_k)=1$. For each tail column, \eqref{eq:pw-tail} gives $\int\int|\mu^{(\tau)}_n(t)e^{-\pi(h-it)b|x|^{2}}|\Dd x\Dd t\le\|W\|/(hb)$, and similarly on the transformed side; Fubini and absolute summation against $w_j\in\ell^{1}(\mathcal T;\R^{2})$ give $\widehat{\widehat U_j}=U_j$ and $\widehat{\mathcal F_1}=\mathcal F_2$ identically---\textup{(C3)} is a property of the ansatz.
+\end{sloppypar}
+
+At every node $n\in\mathcal N$ data are read in the coordinates
+\begin{equation}\label{eq:Hermite-map}
+\mathcal H_n[\phi]=\Bigl(\frac{\phi(n)}{Q_{n\bmod36}},\ \frac{\phi'(n)-D_{n\bmod36}\,\phi(n)}{Q_{n\bmod36}}\Bigr)\in\R^{2}.
+\end{equation}
+At $n\in\mathsf f$ multiply $\mathcal F_1=\ShortV$, $\mathcal F_2=-\ShortW$ by $e^{\pi Hs}$ before applying $\mathcal H_n$; since $e^{\pi Hs}e^{-\pi hs}(C_j\Pi+U^{\mathrm t}_j)$ vanishes to second order there, $u_j=(\mathcal H_n[e^{\pi Hs}U_j])_{n\in\mathsf f}=((c_{j,n},d_{j,n}))_{n\in\mathsf f}\in\R^{20}$. Truncating ($w_1=w_2=0$),
+\begin{equation}\label{eq:finite-collocation}
+a_1=R a_2+R_0\gamma_2+Y_1,\qquad
+a_2=R a_1+R_0\gamma_1+Y_2,
+\end{equation}
+with $\gamma_j=(c_{j,0},0,C_j)$, $Y_1=(\mathcal H_n[e^{\pi Hs}\ShortV])_{n\in\mathsf f}$, $Y_2=(\mathcal H_n[-e^{\pi Hs}\ShortW])_{n\in\mathsf f}$. At $m\in\mathcal T$ multiply by $e^{\pi hs}$: $U^{\mathrm t}_j$ delivers $w_j=((w^{c}_{j,m},w^{d}_{j,m}))_{m\in\mathcal T}\in\ell^{1}(\mathcal T;\R^{2})$, $C_j\Pi$ vanishes to second order, and $e^{-\pi\eta s}U^{\mathrm f}_j$ survives only at repeated nodes $m=n+36r$. With $\mathsf A^{\tau}_m$ ($m\in\mathsf f\cup\{0\}$) and $\mathsf a^{\tau}_m$ ($m\in\mathcal T$) the damped finite and tail cardinals, the operators of \eqref{eq:coupled} are:
+\begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=2pt]
+\item $R\in\R^{20\times20}$, $R_{(n,\sigma),(m,\tau)}=-[\mathcal H_n[e^{\pi Hs}\widehat{\mathsf A^{\tau}_m}]]_\sigma$ ($n,m\in\mathsf f$, $v=H$);
+\item $R_0\in\R^{20\times3}$ with columns $-\mathcal H_n[e^{\pi Hs}\widehat{\mathsf A^{c}_0}]$, $-\mathcal H_n[e^{\pi Hs}\widehat{\mathsf A^{d}_0}]$, $-\mathcal H_n[e^{\pi Hs}\widehat{e^{-\pi hs}\Pi}]$;
+\item $B_{(n,\sigma),(m,\tau)}=-[\mathcal H_n[e^{\pi Hs}\widehat{\mathsf a^{\tau}_m}]]_\sigma$ ($n\in\mathsf f$, $m\in\mathcal T$, $v=H$), and $C_{(m,\sigma),(n,\tau)}=-[\mathcal H_m[e^{\pi hs}\widehat{\mathsf A^{\tau}_n}]]_\sigma$ ($m\in\mathcal T$, $n\in\mathsf f$, $v=h$), with the origin column $c_{j,0}\mathsf A^{c}_0$ entering the tail residual with the same bound;
+\item $D_{(m,\sigma),(n,\tau)}=-[\mathcal H_m[e^{\pi hs}\widehat{\mathsf a^{\tau}_n}]]_\sigma$ ($m,n\in\mathcal T$, $v=h$), bounded through $W_{j,c},W_{j,d}$, geometric decay across $36$-periods, and Lemma~\ref{lem:psi-monotone};
+\item $A$: at $m=n+36r\in\mathcal T$ ($n\in\mathsf f$, and analogously $n=0$) the column $(c_{j,n},d_{j,n})$ enters as $e^{-\pi\eta m}(c_{j,n},d_{j,n}-\pi\eta c_{j,n})$, with $\ell^{1}$ column norm $\le\sum_{r\ge1}(1+\pi\eta)e^{-36\pi\eta r}\le2.4447228\times10^{-10}$.
+\end{itemize}
+The tail targets $Y_{\mathcal T,1}=(\mathcal H_m[e^{\pi hs}\ShortV])_{m\in\mathcal T}$, $Y_{\mathcal T,2}=(\mathcal H_m[-e^{\pi hs}\ShortW])_{m\in\mathcal T}$, and $K_{TV}$ enter $s_1,s_2$; they are bounded without signed cancellation by interval evaluation of $\mathcal T_0=\{25,27,\dots,57\}$ and positive majorants propagated by $e^{-36\pi(b^{-1}-h)}/(1-e^{-36\pi(b^{-1}-h)})$. The unknowns $(w_1,w_2)$ are the unique fixed-point data reproducing the Hermite data at every $n\in\mathcal N$; the chosen data are
+\begin{equation}\label{eq:fixed-rationals}
+\begin{gathered}
+c_{1,0}=c_{2,0}=\frac{12471189}{10^{6}},\qquad
+C_1=-\frac{116604}{10^{6}},\qquad
+C_2=+\frac{116604}{10^{6}},\\
+C_{\mathrm{abs}}:=|C_1|=|C_2|=\frac{116604}{10^{6}}=0.116604.
+\end{gathered}
+\end{equation}
+Constant columns cancel in the sum ($C_1+C_2=0$) and add in the difference ($C_1-C_2=-2C_{\mathrm{abs}}$); $I\mp R$ are invertible with $\ell^{1}$ inverses bounded by $16.16$, $3.89$. The finite system does not determine $J_H(0)=0$; that comes from Proposition~\ref{prop:equilibrium}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Value (interval certified) & Lean~4 kernel $2^{-160}$ enclosure \\
+\midrule
+$\Zsix=6\zeta(3)L(3,\chi_{-3})$ & $6.3758815528298469067$ & width $\le 9.2\times 10^{-41}$ (Ewald) \\
+$\Ztwelve=6\zeta(6)L(6,\chi_{-3})$ & $6.0098139279661081502$ & width $\le 9.2\times 10^{-41}$ (Ewald) \\
+$\astarr=(\Ztwelve/\Zsix)^{1/6}$ & $0.9901936362873551871$ & width $\le 4.9\times 10^{-42}$; $\astarr\ge 98/100$ \\
+$\ellJ^{2}=b(\astarr)^{2}$ & $0.8491235647297703441$ & width $\le 8.4\times 10^{-42}$ \\
+$\rho^{*}=1/\ellJ^{2}$ & $1.1776848995095848$ & derived from $\ellJ^{2}$ \\
+$\etri=-\Zsix^{2}/(2\Ztwelve)$ & $-3.3821234786110663020$ & width $\le 1.5\times 10^{-40}$ \\
+$C_{\mathrm{pos}}=\pi^{6}/(120\ellJ^{12})$ & $21.3743358481018887143$ & width $\le 1.3\times 10^{-39}$ \\
+$C_{\mathrm{neg}}=\pi^{3}/\ellJ^{6}$ & $50.6450422230273853458$ & width $\le 1.5\times 10^{-39}$ \\
+$\alpha_0=(C_{\mathrm{neg}}/C_{\mathrm{pos}})^{1/3}$ & $1.3331574261$ & derived from $C_{\mathrm{pos}},C_{\mathrm{neg}}$ \\
+$C_1=-C_2$ & $-0.116604,\ +0.116604$ & exact rational, \eqref{eq:fixed-rationals} \\
+$c_{1,0}=c_{2,0}$ & $12.471189$ & exact rational, \eqref{eq:fixed-rationals} \\
+\bottomrule
+\end{tabular}
+\caption{Certificate constants, evaluated in Lean~4.36.0 by Ewald splitting and theta Poisson summation in $160$-bit dyadic intervals (\leanm{LJA2ThetaPoisson}, \leanm{LJEwaldConstants}, \leanm{LJKernelIV}) and independently enclosed by two zero-oracle interval verifiers.}\label{tab:constants}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Block & Meaning & Interval-computed & Lean rational \\
+\midrule
+$\|B\|$ & value block & $334.7021823$ & $335$ \\
+$\|C\|$ & upper projection & $6.8935\times10^{-15}$ & $7/10^{15}$ \\
+$\|A\|$ & lower projection & $2.4447228\times10^{-10}$ & $244473/10^{15}$ \\
+$\|D\|$ & tail diagonal & $2.2094596\times10^{-8}$ & $23/10^{9}$ \\
+$\|K_{TV}\|$ & tail coupling & $1.2617113\times10^{-7}$ & $127/10^{9}$ \\
+$\|W\|$ & tail weight & $118.9065124$ & --- \\
+$\|(I-R)^{-1}\|$ & sum inverse & $16.1529428$ & $404/25$ \\
+$\|(I+R)^{-1}\|$ & difference inverse & $3.8821910$ & $389/100$ \\
+$\|C\|+\|A\|=\beta_{\mathrm{res}}$ & residual coupling & $2.4448\times10^{-10}$ & $245/10^{12}$ \\
+$\sum_{i}\|a_i\|$ & finite data norm & $91.2661834$ & $92$ \\
+$\|Y_{\mathcal T}\|$ & tail residual & $1.8055060\times10^{-29}$ & $10^{-25}$ \\
+\midrule
+$\rho_{+}$ & sum contraction & $1.343853\times10^{-6}$ & $<14/10^{7}$ \\
+$\rho_{-}$ & difference contraction & $3.397654\times10^{-7}$ & $<4/10^{7}$ \\
+$a_{\mathrm{tail}}$ & tail coefficient bound & $3.70248\times10^{-8}$ & $<38/10^{9}$ \\
+$\delta_{\mathrm{af}}$ & finite coefficient error & $9.392884\times10^{-5}$ & $<96/10^{6}$ \\
+\bottomrule
+\end{tabular}
+\caption{Operator norms and contraction/error bounds: column three outward-rounded interval bounds, column four coarser rational thresholds proved in Lean; contraction uses $\beta=25/10^{11}$, the finite error $\beta_{\mathrm{res}}=245/10^{12}$ of \eqref{eq:beta-residual}.}\label{tab:norms}
+\end{table}
+
+\subsection{Contraction and the certificate}\label{sec:contraction}
+
+Splitting into finite and tail parts, the interpolation equations read
+\begin{equation}\label{eq:coupled}
+\begin{aligned}
+u_1&=Ru_2+Bw_2+r_1,\qquad u_2=Ru_1+Bw_1+r_2,\\
+w_1&=Cu_2+Dw_2-Au_1+s_1,\qquad w_2=Cu_1+Dw_1-Au_2+s_2,
+\end{aligned}
+\end{equation}
+with residuals $r_i,s_i$; sum and difference coordinates diagonalise the self-dual symmetry.
+
+\begin{lemma}[Schur--Neumann contraction]\label{lem:schur}
+Assume $(I-R)$ and $(I+R)$ are invertible with inverses bounded by $N_+$ and $N_-$, and let
+\begin{equation}\label{eq:rho}
+\rho_{\pm}=\delta+\|B\|\bigl(\|C\|+\|A\|\bigr)N_\pm,\qquad \delta\ge\|D\|.
+\end{equation}
+If $\rho_{\pm}<1$ then \eqref{eq:coupled} has a unique solution; moreover, for any $(a_1,a_2)$ satisfying $a_1=Ra_2+r_1$, $a_2=Ra_1+r_2$, with
+$d_+=\|(C-A)(a_1+a_2)+(s_1+s_2)\|$ and $d_-=\|(-C-A)(a_1-a_2)+(s_1-s_2)\|$,
+\begin{equation}\label{eq:error-bounds}
+\|w_i\|\le\frac12\Bigl(\frac{d_+}{1-\rho_+}+\frac{d_-}{1-\rho_-}\Bigr),\qquad
+\|u_i-a_i\|\le\frac12\Bigl(N_+\|B\|\frac{d_+}{1-\rho_+}+N_-\|B\|\frac{d_-}{1-\rho_-}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $u_\pm=u_1\pm u_2$, $w_\pm=w_1\pm w_2$, $r_\pm=r_1\pm r_2$, $s_\pm=s_1\pm s_2$. Adding and subtracting gives $(I-R)u_+=Bw_++r_+$, $w_+=(C-A)u_++Dw_++s_+$ and $(I+R)u_-=-Bw_-+r_-$, $w_-=(-C-A)u_--Dw_-+s_-$. Since $\|C-A\|,\|-C-A\|\le\|C\|+\|A\|$, substituting gives $w_\pm=K_\pm w_\pm+y_\pm$ with $\|K_\pm\|\le\rho_\pm<1$, hence uniqueness and \eqref{eq:error-bounds}.
+\end{proof}
+
+With Table~\ref{tab:norms}, coarse $\beta=25/10^{11}$,
+\begin{equation}\label{eq:contraction-numbers}
+\rho_+\le\tfrac{23}{10^{9}}+335\cdot\tfrac{25}{10^{11}}\cdot\tfrac{1616}{100}
+=1.3764\times10^{-6}<\tfrac{14}{10^{7}},\qquad
+\rho_-\le\tfrac{23}{10^{9}}+335\cdot\tfrac{25}{10^{11}}\cdot\tfrac{389}{100}
+=3.487875\times10^{-7}<\tfrac{4}{10^{7}}
+\end{equation}
+(\leanm{lj\_mod36\_contraction\_certified}). Interval evaluation gives $\rho_+\le1.343853\times10^{-6}$, $\rho_-\le3.397654\times10^{-7}$, $a_{\mathrm{tail}}\le3.70248\times10^{-8}$, $\delta_{\mathrm{af}}\le9.392884\times10^{-5}$; with the tighter
+\begin{equation}\label{eq:beta-residual}
+\|C\|+\|A\|\le\frac{7}{10^{15}}+\frac{244473}{10^{15}}\le\frac{245}{10^{12}}=: \beta_{\mathrm{res}}\le\beta,
+\end{equation}
+\leanm{lj\_mod36\_tail\_and\_finite\_error\_certified} proves $a_{\mathrm{tail}}<38/10^{9}$ and $\delta_{\mathrm{af}}<96/10^{6}$, while \leanm{lj\_mod36\_schur\_error\_bounds} takes $\|C\|\le7/10^{15}$, $\|A\|\le244473/10^{15}$ separately. The coupling loses nearly six orders of magnitude; since the coefficients depend on $\astarr$ and the Epstein sums only through \eqref{eq:coupled}, they are solved numerically and the error bounds propagated through the residual curvature via $\delta_{\mathrm{af}}$, $a_{\mathrm{tail}}$.
+
+\begin{theorem}[Atomic certificate]\label{thm:certificate}
+There exist real-analytic functions $F_1,F_2:(0,\infty)\to\R$, extending continuously to $s=0$, such that with $\ShortV,\ShortW$ as in \eqref{eq:split},\eqref{eq:Wshort} and $J_R,J_H$ as in \eqref{eq:divided}:
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \textup{(Interpolation)} For every $n\in\mathcal N$, $F_1(n)=\ShortV(n)$, $F_1'(n)=\ShortV'(n)$, $F_2(n)=-\ShortW(n)$ and $F_2'(n)=-\ShortW'(n)$.
+\item \textup{(Structure)} $F_1,F_2$ are of the form \eqref{eq:U} with damping $H$ on the atomic part, $h$ on the barrier part, and rational data \eqref{eq:fixed-rationals}.
+\item \textup{(Self-duality)} $\widehat F_1=F_2$ in the sense of Proposition~\ref{prop:profile}.
+\item \textup{(Real-space sign)} $J_R(s)>0$ for $s\notin\mathcal N$, $J_R(s)=0$ for $s\in\mathcal N$.
+\item \textup{(Dual-space sign)} $J_H(s)\ge0$ for all $s\ge0$, with $J_H(s)=0$ for $s\in\mathcal N\cup\{0\}$ (and $J_H(s)>0$ for $s\in[\tfrac1{25},\infty)\setminus\mathcal N$; strict positivity on $(0,\tfrac1{25}]$ also follows from the slope margin $44>2M_0$ via Lemma~\ref{lem:origin}).
+\item \textup{(Origin slope)} on $(0,\tfrac1{25})$, $\widetilde J_H'(s)\ge44$ (certified in \leanm{LJBoxCerts.Shard0}), where $44>2M_0$; with $J_H(0)=0$ from Proposition~\ref{prop:equilibrium}, \leanm{LJPeriodicUniquenessBridge.\allowbreak origin\_slope\_transfer\_nonneg\_right} transfers this to $J_H(s)\ge0$ on $[0,\tfrac1{25}]$.
+\end{enumerate}
+\end{theorem}
+
+Properties \textup{(C1)}--\textup{(C6)} are proved in the pure Lean~4.36.0 kernel (culminating in \leanm{lj2d\_unconditional\_strict\_certificate} in \leanm{Final\allowbreak Unconditional\allowbreak Theorem.lean}) via \leanm{LJMod36\allowbreak Operators}, \leanm{LJOperator\allowbreak NumericCert}, \leanm{LJEwald\allowbreak Constants}, \leanm{LJBoxCerts.\allowbreak Shard0}--\leanm{Shard6}, and \leanm{LJSine\allowbreak Barrier}; two independent external verifiers confirm every constant, norm, margin, and tail ratio.
+
+\subsection{Sign certification over \texorpdfstring{$(0,\infty)$}{(0,inf)}}\label{sec:sign}
+
+\begin{lemma}[Deleted-jet bound]\label{lem:jet}
+Let $I_{m,v}$ be the closed interval with endpoints $m$ and $m+v$, and let $\varphi\in C^{2}(I_{m,v})$ with $|\varphi''|\le2M$ and $\varphi(m)=\varphi'(m)=0$. Then $|\varphi(m+v)|\le Mv^{2}$.
+\end{lemma}
+
+\begin{lemma}[Sign transfer]\label{lem:transfer}
+Let $J=\widetilde J+\Delta J$ on $I_{m,v}$, with $\Delta J(m)=\Delta J'(m)=0$ and $|\Delta J''|\le2M$. If $\widetilde J(m+v)\ge cv^{2}$ and $c\ge M$, then $J(m+v)\ge0$; if $c>M$ and $v\ne0$, then $J(m+v)>0$.
+\end{lemma}
+
+Both follow from Taylor's theorem at order one. Here $\widetilde J$ is the barrier term and $\Delta J=J-\widetilde J$ the residual, bounded through $\tau(s)=L\delta_{\mathrm{af}}+T a_{\mathrm{tail}}$. The primal barrier is $C_1\Pi$ ($C_1<0$, giving $C_{\mathrm{abs}}\Pi$ after multiplying by $-e^{\pi hs}$); the dual barrier is $C_2\Pi$ ($C_2>0$); both have double zeros at admissible nodes.
+
+\emph{Origin, $0<s\le0.04$.} In Lean, \leanm{LJBoxCerts.Shard0} certifies
+\begin{equation}\label{eq:origin-numbers}
+\widetilde J_H'(s)\ge 44>2M_0\qquad\text{on }(0,0.04)
+\end{equation}
+over $40$ subintervals (and $\widetilde J_R(s)>\mathrm{tail\_curv\_err}(0)$ on $(0,0.04]$); $\Delta J_H'(1)=0$ because $s=1$ is a finite node with the same collocation. With $J_H(0)=0$, \leanm{LJPeriodicUniquenessBridge.\allowbreak origin\_slope\_transfer\_nonneg\_right} gives $J_H\ge0$ on $[0,0.04]$. The external $55$-digit verifier gives $M_0\le0.14166$, $\widetilde J_H'\ge44.736$ (ratio $157.9$), $|\widetilde J_H(0)|\le10^{-18}$.
+
+\emph{Half-cells, $0.04\le s\le14.5$.} The fourteen cells
+\[
+\begin{gathered}
+[0.04,1],[1,2],[2,3],[3,3.5],[3.5,4],[4,5.5],[5.5,7],\\
+[7,8],[8,9],[9,10.5],[10.5,12],[12,12.5],[12.5,13],[13,14.5]
+\end{gathered}
+\]
+are certified against the anchor $m\in\{1,3,4,7,9,12,13\}$ at one end via
+\begin{equation}\label{eq:divided-remainder}
+U_m[\widetilde J](s)=\int_{0}^{1}(1-t)\,\widetilde J''\bigl(m+t(s-m)\bigr)\Dd t
+=\frac{\widetilde J(s)-\widetilde J(m)-\widetilde J'(m)(s-m)}{(s-m)^{2}}.
+\end{equation}
+Near the anchor ($|s-m|\le0.04$), $U_m[\widetilde J](s)\ge\tfrac12\min_{[m,s]}\widetilde J''$; away from it, $\widetilde J(s)/(s-m)^{2}$ is compared with $\tau(\min(m,s))$. On $[0.04,0.5]$ the dual remainder is anchored at the simple zero $0$ of $J_H$: $|\widetilde J_H(0)|\le10^{-18}$, $\Delta J_H'(1)=0$, $|\Delta J_H''|\le2M_0$ give $|\Delta J_H(s)|\le M_0s(2-s)+10^{-18}$. Both verifiers enforce the larger of $\tau(0)s(2-s)+10^{-18}$ and $\tau(0)(1-s)^{2}$ on boxes with left endpoint $\le0.5$, and the $m=1$ bound on $[0.5,1]$; the smallest safety factor is $1.658$ on $[3.5,4]$ (Table~\ref{tab:halfcells}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cell & Boxes & $\min U_m[\widetilde J_R]$ & $\min U_m[\widetilde J_H]$ & Safety \\
+\midrule
+$[0.04,1.00]$ & $86$ & $9.2714$ & $0.60832$ & $4.294$ \\
+$[1.00,2.00]$ & $80$ & $0.70053$ & $0.094326$ & $22.08$ \\
+$[2.00,3.00]$ & $102$ & $0.23470$ & $0.0064529$ & $4.896$ \\
+$[3.00,3.50]$ & $101$ & $0.054167$ & $0.0039923$ & $3.029$ \\
+$[3.50,4.00]$ & $98$ & $0.053580$ & $0.0021852$ & $1.658$ \\
+$[4.00,5.50]$ & $102$ & $0.093691$ & $0.0053361$ & $4.048$ \\
+$[5.50,7.00]$ & $75$ & $0.068233$ & $0.0028101$ & $2.132$ \\
+$[7.00,8.00]$ & $69$ & $0.042835$ & $0.019827$ & $15.04$ \\
+$[8.00,9.00]$ & $64$ & $0.042197$ & $0.020153$ & $15.29$ \\
+$[9.00,10.50]$ & $68$ & $0.039669$ & $0.018429$ & $13.98$ \\
+$[10.50,12.00]$ & $75$ & $0.016335$ & $0.014164$ & $10.74$ \\
+$[12.00,12.50]$ & $67$ & $0.010387$ & $0.0090493$ & $527.1$ \\
+$[12.50,13.00]$ & $64$ & $0.0086385$ & $0.0073822$ & $430.0$ \\
+$[13.00,14.50]$ & $71$ & $0.0081160$ & $0.0065966$ & $384.2$ \\
+\midrule
+total & $1122$ & \multicolumn{2}{c}{global min.\ $\ge1.5927$ on $[14.5,23)$} & \\
+\bottomrule
+\end{tabular}
+\caption{Certified downward-rounded lower bounds for $U_m[\widetilde J_R]$, $U_m[\widetilde J_H]$ on the fourteen half-cells in $55$-digit ($186$-bit) outward-rounded interval arithmetic (truncated below the certified values); on $[0.04,0.5]$ the smaller of direct remainder and origin-normalised margin is recorded. Safety factor $=$ certified barrier divided by certified curvature error, global minimum $\ge1.5927$.}\label{tab:halfcells}
+\end{table}
+
+\emph{Unbounded tails.} For $s\ge14.5$, write $J(s)=C_{\mathrm{abs}}\Pi(s)+J_0(s)$ with $J_0$ having a double zero at an admissible anchor $m$ and $|J_0''|\le2K$ between $m$ and $s$. By Lemma~\ref{lem:jet} it suffices that $\Pi(s)\ge\bar b(s-m)^{2}$ and $C_{\mathrm{abs}}\bar b\ge K$. With
+\begin{equation}\label{eq:anchor-factor}
+\frac{\Pi(s)}{(s-m)^{2}}=\Bigl(\frac{2\sin\kappa(s-m)}{s-m}\Bigr)^{2}\prod_{\substack{a\in I\\ a\not\equiv m}}\bigl(2\sin\kappa(s-a)\bigr)^{2},
+\end{equation}
+the anchor factor extends smoothly to $s=m$ with value $4\kappa^{2}>0$, $|s-m|<\pi/\kappa$, and the other factors stay between admissible residues. Since $(\log\sin^{2}(\kappa(s-a)))''=-2\kappa^{2}\csc^{2}(\kappa(s-a))<0$ and $(\log((2\sin\kappa(s-m))/(s-m))^{2})''\le0$ (using $|\sin u|\le|u|$), Lemma~\ref{lem:sine-logconcave-quotient} makes $\Pi(s)/(s-m)^{2}$ log-concave on the half-cell, its minimum at $s=m$ (value $Q_{m\bmod36}$) or the far endpoint. By $36$-periodicity:
+\begin{equation}\label{eq:tails}
+\begin{aligned}
+&14.5\le s\le23:\quad \min\frac{\Pi(s)}{(s-m)^{2}}=3.1305433465\ldots,\quad C_{\mathrm{abs}}\cdot3.1305433465\ldots=0.365033876\ldots,\\
+&\hspace{8em}K\le0.2291853,\quad\text{ratio}\ge1.5927,\\
+&s\ge23:\quad \min\frac{\Pi(s)}{(s-m)^{2}}=0.0547865797\ldots,\quad C_{\mathrm{abs}}\cdot0.0547865797\ldots=0.006388334\ldots,\\
+&\hspace{8em}K\le0.0011131,\quad\text{ratio}\ge5.739.
+\end{aligned}
+\end{equation}
+In Lean, \leanm{LJSineBarrier.lean} uses the factored route \leanm{product\_split}, \leanm{slope\_le}, \leanm{log\_rest\_concave} (via \leanm{sine\_sq\_factor\_log\_concave}), and \leanm{cell\_lower} to certify $\bar b=3$ on $[14.5,23)$ (\leanm{sineProduct\_middle\_lower}) and $\bar b=54/1000$ on $[23,\infty)$ (\leanm{sineProduct\_far\_lower}) with \leanm{LJPeriodicUniquenessBridge.\allowbreak strict\_tail\_margins}: $C_{\mathrm{abs}}\cdot3=0.349812>0.234767\ldots$ and $C_{\mathrm{abs}}\cdot54/1000=0.006296616>0.00113797\ldots$. External verifiers also confirm $\bar b=313/100$ on $[14.5,23)$.
+
+On the fourteen half-cells, for every primal cell and every dual cell outside $[0.04,0.5]$, both $J$ and $\widetilde J$ vanish to second order at $m\in\mathsf f$, so $J(s)=U_m[J](s)(s-m)^{2}$ and $U_m[J](s)\ge\inf U_m[\widetilde J]-\tau(\min(m,s))$ with $\inf U_m[\widetilde J]>\tau(\min(m,s))$ (safety factor $\ge1.658$); on $[0.04,0.5]$, $\widetilde J_H(s)>\max\{M_0s(2-s)+10^{-18},M_0(1-s)^{2}\}\ge|\Delta J_H(s)|$. The seams $s=2,3.5,5.5,8,10.5,12.5,14.5$ are shared endpoints. On $(0,0.04]$ the kernel certifies $J_R>0$, $J_H\ge0$; for $s\ge14.5$, $J(s)\ge(C_{\mathrm{abs}}\bar b-K)(s-m)^{2}>0$ off $\mathcal N$. Hence
+\begin{equation}\label{eq:strict}
+J_R(s)>0\quad\text{for all }s\in(0,\infty)\setminus\mathcal N,
+\qquad\text{and}\qquad
+J_H(s)\ge0\quad\text{for all }s\in[0,\infty),
+\end{equation}
+with $J_H(0)=0$ by Proposition~\ref{prop:equilibrium} and $J_H$ strictly increasing on $(0,0.04)$ by \textup{(C6)}.
+
+\subsection{Exact zero gap and proof of the universal lower bound}\label{sec:zerogap}
+
+Let $f_{\Lj}$ be the minorant defined by
+\begin{equation}\label{eq:f-pair}
+f_{\Lj}(s)=\LongV(s)+F_1(s),\qquad
+\widehat{f_{\Lj}}(s)=\ShortW(s)+F_2(s)=e^{-\pi hs}J_H(s).
+\end{equation}
+By \textup{(C5)}, $\widehat{f_{\Lj}}\ge0$; by \textup{(C4)},
+\begin{equation}\label{eq:primal-slack}
+V_\ellJ\bigl(b^{-1/2}\sqrt s\bigr)-f_{\Lj}(s)=\ShortV(s)-F_1(s)=e^{-\pi hs}J_R(s)\ \ge\ 0
+\qquad(s>0).
+\end{equation}
+
+\begin{proposition}[Equilibrium identity]\label{prop:equilibrium}
+Let $E_{\mathrm{lat}}(l)=\tfrac12\sum_{\lambda\in\Lambda\setminus\{0\}}f_{\Lj}(l^{2}s(\lambda))$ be the energy per particle of $l\Lambda$ for $f_{\Lj}$. Then
+\begin{equation}\label{eq:poisson}
+f_{\Lj}(0)+2E_{\mathrm{lat}}(l)=l^{-2}\widehat{f_{\Lj}}(0)+R_{\mathrm{dual}}(l)\qquad(l>0),
+\end{equation}
+where $R_{\mathrm{dual}}(l)=l^{-2}\cdot2E^{\mathrm{dual}}_{\mathrm{lat}}(1/l)$ is the dual lattice sum, with $R_{\mathrm{dual}}(1)=0$, $R_{\mathrm{dual}}'(1)=0$. Consequently
+\begin{equation}\label{eq:zero-gap}
+\widehat{f_{\Lj}}(0)=0\qquad\text{and}\qquad -\tfrac12f_{\Lj}(0)=\etri .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $F=f_{\Lj}(s(\cdot))$. On the primal side, \eqref{eq:long-decay} and \textup{(C4)} give, for $|u|\ge1$ and $l$ in a compact subinterval of $(0,\infty)$, $f_{\Lj}(bl^{2}|u|^{2})=O(|u|^{-6})$ and $\frac{\Dd}{\Dd l}f_{\Lj}(lu)=O(|u|^{-6})$, so both lattice sums converge absolutely and locally uniformly. On the dual side, \textup{(C5)} gives $\widehat{f_{\Lj}}(b|\xi|^{2}/l^{2})=O(e^{-\pi hb|\xi|^{2}/l^{2}})$ uniformly, with the $l$-derivative carrying the same Gaussian factor times a polynomial; both are summable over $\Lambda^{*}$. Since $F$ is continuous and bounded by $C(1+|x|)^{-6}$, its periodisation is bounded and continuous, and $L^{1}$ Poisson summation at $x=0$ is \eqref{eq:poisson}; local uniform convergence permits differentiation under the sum at $l=1$ (Lean: \leanm{LJA2ThetaPoisson}, \leanm{LJMod36PoissonDeriv}, \leanm{LJMod36RawPoissonBridge}, \leanm{lj\_raw\_zero\_gap\_equilibrium}).
+
+The profile $\widehat{f_{\Lj}}$ has double zeros at every shell of $\Lambda^{*}$ by Hermite matching $F_2(n)=-\ShortW(n)$, $F_2'(n)=-\ShortW'(n)$, the shells being $q\in\mathcal N$; hence $2E^{\mathrm{dual}}_{\mathrm{lat}}(1)$ and its $l$-derivative vanish. Since $F_1(n)=\ShortV(n)$, $F_1'(n)=\ShortV'(n)$ at every admissible node, $E_{\mathrm{lat}}'(1)$ equals the derivative of $e(a)$ at $a=\astarr$, which vanishes by Proposition~\ref{prop:lattice-min}. Differentiating \eqref{eq:poisson} at $l=1$ gives $\widehat{f_{\Lj}}(0)=0$; inserting this and $E_{\mathrm{lat}}(1)=\etri$ gives $f_{\Lj}(0)+2\etri=0$.
+\end{proof}
+
+Thus $J_H(0)=0$ follows from the equilibrium identity, not finite interpolation, which is why \textup{(C6)} lists only the derivative bound; the finite block alone reproduces $-\tfrac12f_{\Lj}(0)$ to $7.1\times10^{-20}$ and $\widehat{f_{\Lj}}(0)$ to $1.4\times10^{-19}$ at $55$ digits.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-lb}]
+Let $X=\{x_1,\dots,x_N\}\subset\R^{2}$ have distinct points and $y_i=\ellJ^{-1}x_i$. By Proposition~\ref{prop:profile} and \eqref{eq:f-pair}, $f_{\Lj}(s(\cdot))$ has Fourier transform $\widehat{f_{\Lj}}(s(\cdot))\ge0$ and $f_{\Lj}(s(u))\le V_\ellJ(u)$ for $u\ne0$ by \eqref{eq:primal-slack}. Bochner's identity gives
+\[
+\sum_{i\ne j}V_\ellJ(y_i-y_j)\ \ge\ \sum_{i\ne j}f_{\Lj}\bigl(s(y_i-y_j)\bigr)
+=\int_{\R^{2}}\widehat{f_{\Lj}}\bigl(s(\xi)\bigr)\Bigl|\sum_{j=1}^{N}e^{-2\pi i\langle y_j,\xi\rangle}\Bigr|^{2}\Dd\xi-Nf_{\Lj}(0)\ge-Nf_{\Lj}(0),
+\]
+so $E_{\Lj}(X)/N\ge-\tfrac12f_{\Lj}(0)=\etri$ by Proposition~\ref{prop:equilibrium}; rescaling back preserves the energy by \eqref{eq:Vell}.
+\end{proof}
+
+At free density there is no diagonal term $\widehat f(0)$; with a density constraint $\rho$, $\widehat f_{\Lj}(0)=0$ gives $\etri$ at every density.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_zero_gap_atomic_certificate.pdf}
+\caption{The radial certificate in $s=b|x|^{2}$. (a) Finite-block divided remainders $\widetilde J_R$ (primal) and $\widetilde J_H$ (dual) on the first period with barrier $C_{\mathrm{abs}}\Pi(s)=0.11660\,\Pi(s)$; curves are the finite reference from \eqref{eq:finite-collocation} (origin parameter $C_2=0.1166037522\ldots$, indistinguishable from \eqref{eq:fixed-rationals}). They vanish to second order at $\mathsf f=\{1,3,4,7,9,12,13,16,19,21\}$ (dotted), whereas the complete slacks have double zeros at all of $\mathcal N$; data below $3\times10^{-5}$ are floored and the axis cut at $10^{-4}$. (b) $55$-digit interval-certified safety ratios, piecewise constant on covering cells; the line at $1.0$ is positivity, the minimum $1.593$ is on $[14.5,23)$, the origin ratio is $157.9$, $[23,\infty)$ has ratio $5.74$.}\label{fig:cert}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_magic_function_and_dual_shells.pdf}
+\caption{The minorant and its Fourier transform. (a) Tangency of $r^{-12}-2r^{-6}$ (solid) and $f_{\Lj}=\LongV+F_1$ (dashed) near the shells $q=1,3,4,7,9$ in units of $r_{\min}=2^{1/6}\sigma$ (shells at $\astarr\sqrt q$). Curves use the finite-block evaluator without tail correction, indistinguishable from the exact minorant since $\|\delta u_i\|_{1}<10^{-4}$, $\|w_i\|_{1}<4\times10^{-8}$; double zeros appear at $\mathsf f$, not all of $\mathcal N$. Inset: the slack $V_{\Lj}-f_{\Lj}\ge0$. (b) Dual-space nonnegativity: $\widehat{f_{\Lj}}\ge0$ with a \emph{simple} zero in $s=k^{2}$ at the origin ($\widehat{f_{\Lj}}(0)=0$; the finite-block curve gives $-1.409\times10^{-19}$ at $k=0$) and $\widetilde J_H'(s)\ge44>2M_0$ on $(0,1/25)$ by \textup{(C6)}; double zeros at the dual shells of $(\astarr\Tri)^{*}$, the first at $k_1=1/(ba^{*})=1.1661$, farther out than $\astarr=0.9902$.}\label{fig:magic}
+\end{figure}
+
+\section{Unconditional strict periodic uniqueness and finite-cluster attainment}\label{sec:uniqueness}
+
+\subsection{Zero excess and the admissible distance class}
+
+\begin{proposition}[Zero excess forces the admissible modulo-36 shell spectrum]\label{prop:zero-excess}
+Let $\Per\subset\R^{2}$ be a periodic point set with rank-two period lattice $L=\Z v_1\oplus\Z v_2$ and finite motif of cardinality $M\ge1$, and suppose its energy per particle equals $\etri$. Then every nonzero difference of two points of $\Per$ satisfies
+\begin{equation}\label{eq:distance-class}
+|x-y|^{2}=(\astarr)^{2}q
+\qquad\text{for some }q\ge1\text{ with }q\!\!\mod 36\in I .
+\end{equation}
+In particular $|x-y|\ge\astarr$ for all distinct $x,y\in\Per$, and no pair has squared distance $2(\astarr)^{2}$.
+\end{proposition}
+
+\begin{proof}
+With $x_i=\ellJ y_i$, the rescaled Bochner excess identity (\leanm{bochner\_lj\_rescaled\_excess\_ge}) gives, for every finite collision-free $X\subset\R^{2}$,
+\begin{equation}\label{eq:excess-identity}
+\begin{split}
+\frac{E_{\Lj}(X)}{N}-\etri=\frac{1}{2N}\sum_{i\ne j}\Bigl(\VLj(|x_i-x_j|)-f_{\Lj}\bigl(\ellJ^{-1}(x_i-x_j)\bigr)\Bigr)\\
++\frac{1}{2N}\int_{\R^{2}}\widehat{f_{\Lj}}\bigl(b|\xi|^{2}\bigr)\Bigl|\sum_{j=1}^{N}e^{-2\pi i\langle \ellJ^{-1}x_j,\xi\rangle}\Bigr|^{2}\Dd\xi ,
+\end{split}
+\end{equation}
+where the pair term equals $e^{-\pi hs}J_R(s)$ at $s=|x_i-x_j|^{2}/(\astarr)^{2}$ and both terms are nonnegative by \textup{(C4)}--\textup{(C5)}.
+
+Let $x_1,\dots,x_M$ represent the motif modulo $L$, and let $\Per_K:=\{x_m+k_1 v_1+k_2 v_2:\ 1\le m\le M,\ (k_1,k_2)\in[-K,K]^{2}\cap\Z^{2}\}$ contain $N_K=M(2K+1)^{2}$ points (\leanm{periodicBox\_collisionFree}). Sites are uniformly discrete (\leanm{periodic\_sites\_uniformly\_discrete}); every offset $d=(d_1,d_2)\in\Z^{2}$ has inset-box overlap $(2K+1-|d_1|)_{+}(2K+1-|d_2|)_{+}$, whose ratio to $(2K+1)^{2}$ tends to $1$ (\leanm{inset\_card\_le}), so $\lim_{K\to\infty}E_{\Lj}(\Per_K)/N_K=e(\Per)=\etri$ by dominated convergence (\leanm{periodic\_box\_energy\_tendsto}).
+
+Fix $w=x_0-y_0\in(\Per-\Per)\setminus\{0\}$ with $x_0=x_{m_0}+\lambda_0$, $y_0=x_{m_1}+\lambda_1$, $d=\lambda_0-\lambda_1=d_1v_1+d_2v_2\in L$. For $K\ge\max(|d_1|,|d_2|)$ the inset box yields at least $(2K+1-|d_1|)(2K+1-|d_2|)=\frac{N_K}{M}(1-O(K^{-1}))$ ordered pairs in $\Per_K\times\Per_K$ with difference $w$. Dropping the nonnegative integral and other pair terms in \eqref{eq:excess-identity} gives
+\[
+\frac{E_{\Lj}(\Per_K)}{N_K}-\etri
+\;\ge\;\frac{(2K+1-|d_1|)(2K+1-|d_2|)}{2M(2K+1)^{2}}\,e^{-\pi hs_w}J_R(s_w),
+\qquad s_w=\frac{|w|^{2}}{(\astarr)^{2}}.
+\]
+Letting $K\to\infty$ forces $J_R(s_w)=0$; by \eqref{eq:strict}, $s_w\in\mathcal N$, i.e.\ $|w|^{2}=(\astarr)^{2}q$ with $q\ge1$, $q\bmod36\in I$ (\leanm{periodic\_zero\_excess\_forces\_mod36\_shells}). Since $2\notin I$, no pair has squared distance $2(\astarr)^{2}$.
+\end{proof}
+
+The strict form \eqref{eq:strict} is proved by \leanm{lj2d\_unconditional\_strict\_certificate} (combining \leanm{LJBoxCerts.Shard0}--\leanm{Shard6} and \leanm{LJSineBarrier}); Proposition~\ref{prop:zero-excess} is \leanm{periodic\_zero\_excess\_forces\_mod36\_shells} in \leanm{LJPeriodicUniquenessBridge.lean}.
+
+\subsection{Local energy, rigidity, and strictness}
+
+\begin{lemma}[Local energy bound]\label{lem:local}
+Let $a\ge0.98$, $x\in\R^{2}$ and $P\subset\R^{2}$ with $x\in P$ and $|y-z|\ge a$ for all distinct $y,z\in P$. Suppose that (i) at most three points of $P$ are at distance exactly $a$ from $x$, and (ii) every other point of $P$ is at distance at least $\sqrt3\,a$ from $x$. Then $E_{\mathrm{loc}}(x)=\sum_{y\in P\setminus\{x\}}\VLj(|y-x|)$ is summable and
+\begin{equation}\label{eq:local-bound}
+E_{\mathrm{loc}}(x)\;\ge\;-3-\frac{4}{a^{6}\bigl(\sqrt3-\tfrac12\bigr)^{4}}\;>\;-\frac{13}{2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Nearest neighbours contribute $\VLj(a)\ge-1$ each ($\VLj(r)=r^{-6}(r^{-6}-2)\ge-1$). Let $P_{\mathrm{tail}}=\{y\in P:\ |y-x|\ge\sqrt3\,a\}$ and $Y\subset P_{\mathrm{tail}}$ finite. Scaling by $a$, the points $(y-x)/a$ have radius $t_y\ge\sqrt3$ with disjoint disks of radius $1/2$. With $b=1.73<\sqrt3$ and $Y_t=\{y\in Y:\ t_y<t\}$ ($t>b$), area comparison gives
+\begin{equation}\label{eq:annulus-count}
+\frac{\#Y_t}{4}\ \le\ \Bigl(t+\frac12\Bigr)^{2}-\Bigl(b-\frac12\Bigr)^{2},
+\qquad\text{i.e.}\qquad
+\#Y_t\le 4\Bigl[\Bigl(t+\frac12\Bigr)^{2}-\Bigl(b-\frac12\Bigr)^{2}\Bigr]
+\end{equation}
+(\leanm{annulus\_count}). Since $2t^{-6}=\int_{t}^{\infty}12u^{-7}\Dd u$ and $t_y\ge\sqrt3>b$,
+\[
+\sum_{y\in Y}2t_y^{-6}=\int_{b}^{\infty}12t^{-7}N(t)\Dd t
+\le\int_{b}^{\infty}\Bigl(48t^{-5}+48t^{-6}+\bigl(12-48(b-\tfrac12)^{2}\bigr)t^{-7}\Bigr)\Dd t,
+\]
+using $48(t+\tfrac12)^{2}=48t^{2}+48t+12$. Evaluating at $b$ gives
+\begin{equation}\label{eq:lean-tail-constant}
+\sum_{y\in Y}2t_y^{-6}\ \le\ \frac{12}{b^{4}}+\frac{48}{5b^{5}}+8\Bigl(\frac14-\bigl(b-\tfrac12\bigr)^{2}\Bigr)\frac{1}{b^{6}} ,
+\end{equation}
+the constant of \leanm{separated\_tail\_sum\_bound}. At $b=1.73$ the terms are $1.33966$, $0.61950$, $-0.37686$, so $\sum_{y\in P_{\mathrm{tail}}}2t_y^{-6}\le1.582305$ and $\sum t_y^{-12}$ converges; also $\sqrt3-\tfrac12=1.23205\ldots>6/5$ gives $4/(\sqrt3-\tfrac12)^{4}=1.73598\ldots>1.582305$. Using $\VLj(r)\ge-2r^{-6}$ and $|y-x|=at_y$,
+\[
+E_{\mathrm{loc}}(x)\ \ge\ -3-\frac{2}{a^{6}}\sum_{y\in P_{\mathrm{tail}}}t_y^{-6}
+\ \ge\ -3-\frac{1.582305}{a^{6}}
+\ >\ -3-\frac{4}{a^{6}(\sqrt3-\frac12)^{4}} .
+\]
+Since $a^{6}\ge0.98^{6}>0.8858$, this is $\ge-3-1.73599/0.8858=-4.960>-\tfrac{13}{2}$ (\leanm{annulus\_count}, \leanm{moment\_tail}, \leanm{separated\_tail\_sum\_bound}, \leanm{no\_equilateral\_local\_energy\_lower\_bound}).
+\end{proof}
+
+\begin{lemma}[Four neighbours force a unit triangle]\label{lem:four}
+Let $a>0$, $x_0\in\R^{2}$ and $y_0,\dots,y_3\in\R^{2}$ with $|y_i-x_0|=a$. Suppose that for all $i\ne j$ there is an integer $q\ge1$, $q\ne2$, with $|y_i-y_j|^{2}=q\,a^{2}$. Then
+\begin{equation}\label{eq:unit-triangle}
+\exists\,i\ne j:\quad |y_i-y_j|=a .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Otherwise $v_i=y_i-x_0$ has $|v_i|=a$ and $|v_i-v_j|^{2}=qa^{2}$ with $q\ge3$, so $2\langle v_i,v_j\rangle=2a^{2}-qa^{2}\le-a^{2}$, hence $0\le|\sum_{i=0}^{3}v_i|^{2}\le4a^{2}-6a^{2}=-2a^{2}$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Rigidity]\label{lem:rigid}
+Let $a>0$, $p_0,p_1,p_2\in\R^{2}$ with $|p_1-p_0|=|p_2-p_0|=|p_1-p_2|=a$, and $P\ni p_0,p_1,p_2$ such that for all distinct $y,z\in P$ there is $q\in\N$, $q\ge1$, with $|y-z|^{2}=qa^{2}$. Then
+\begin{equation}\label{eq:rigid}
+\forall z\in P\ \ \exists m,n\in\Z:\qquad z=p_0+m(p_1-p_0)+n(p_2-p_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Translate and scale to $p_0=0$, $a=1$, $p_1=e_1$, $p_2=e_2$ unit vectors with $\langle e_1,e_2\rangle=\tfrac12$. For $w=\alpha e_1+\beta e_2\in P$, integrality of $|w|^{2}$, $|w-e_1|^{2}$, $|w-e_2|^{2}$ gives $2\alpha+\beta\in\Z$, $\alpha+2\beta\in\Z$, hence $\alpha-\beta\in\Z$. With $\beta=\alpha-m$ we get $3\alpha\in\Z$, so $\alpha=A/3$, $\beta=B/3$, $B=A-3m$; then $|w|^{2}=(A^{2}+AB+B^{2})/9=A^{2}/3-Am+m^{2}\in\Z$, so $3\mid A^{2}$, hence $\alpha,\beta\in\Z$ (\leanm{equilateral\_triangle\_rigidity}).
+\end{proof}
+
+\begin{lemma}[Strictness]\label{lem:strict}
+Let $a\ge0.891$ and let $P\subset a\Tri$ be a proper subset periodic with a finite motif. Then the energy per particle of $P$ for $\VLj$ is strictly larger than $e(a)$, hence strictly larger than $\etri$.
+\end{lemma}
+
+\begin{proof}
+For $a\ge0.891>2^{-1/6}$ and $q\ge1$, $a^{2}q>2^{-1/3}$, so $(a\sqrt q)^{6}>1/2$ and
+\begin{equation}\label{eq:pair-negative}
+\VLj(a\sqrt q)=(a\sqrt q)^{-6}\bigl((a\sqrt q)^{-6}-2\bigr)<0 .
+\end{equation}
+Every $x\in P$ satisfies $E_{\mathrm{loc},P}(x)\ge\sum_{y\in a\Tri\setminus\{x\}}\VLj(|y-x|)=2e(a)$, strictly if $x$ has a neighbour in $a\Tri\setminus P$. Such a point exists, since otherwise $P$ would be closed under the six unit lattice translations, hence equal to $a\Tri$. Averaging over the motif gives energy per particle $>e(a)\ge\etri$.
+\end{proof}
+
+\subsection{Proof of unconditional strict periodic uniqueness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-unique}]
+Let $\Per\subset\R^{2}$ be periodic with rank-two period lattice, finite motif of cardinality $M\ge1$, and energy per particle $\etri$. By Proposition~\ref{prop:zero-excess}, every distinct pair has $|x-y|^{2}=(\astarr)^{2}q$ with $q\ge1$, $q\bmod36\in I$; so $q=1$ is permitted and $q\ne2$. Also $\astarr\ge0.98>0.891$ (\leanm{LJEwaldConstants.a\_star\_ge\_98\_100}).
+
+\emph{Step 1.} For motif points $x_1,\dots,x_M$,
+\begin{equation}\label{eq:local-average}
+\frac{1}{2M}\sum_{i=1}^{M}E_{\mathrm{loc}}(x_i)=\text{energy per particle of }\Per=\etri .
+\end{equation}
+If every point had at most three neighbours at distance $\astarr$, every other neighbour would have distance $\astarr\sqrt q$ with $q\ge3$, at least $\sqrt3\,\astarr$; Lemma~\ref{lem:local} with $a=\astarr\ge0.98$ would give $E_{\mathrm{loc}}(x_i)>-\tfrac{13}{2}$, so \eqref{eq:local-average} would give energy per particle $>-\tfrac{13}{4}=-3.25>\etri$, a contradiction. Hence some $x_0\in\Per$ has four neighbours at distance $\astarr$.
+
+\emph{Steps 2--4.} Lemma~\ref{lem:four} makes two of them a unit triangle; Lemma~\ref{lem:rigid} gives a Euclidean isometry $T$ with $\Per\subseteq T(\astarr\Tri)$. If $P=T^{-1}\Per\subsetneq\astarr\Tri$, Lemma~\ref{lem:strict} ($\astarr\ge0.98>0.891$) gives energy per particle $>e(\astarr)=\etri$, a contradiction. Hence $\Per=T(\astarr\Tri)$.
+\end{proof}
+
+The proof is verified in the pure kernel as \leanm{lj2d\_unconditional\_periodic\_global\_uniqueness} in \leanm{FinalUnconditionalTheorem.lean} (calling \leanm{lj2d\_periodic\_uniqueness\_of\_strict\_certificate} in \leanm{LJPeriodicUniquenessBridge.lean} and \leanm{a2\_periodic\_global\_uniqueness} in \leanm{LJ2DAnalyticBridgeAndUniqueness.lean}).
+
+\subsection{Finite-cluster attainment}
+
+\begin{theorem}[Finite-cluster attainment]\label{thm:clusters}
+For every $N\ge1$ there is a configuration $X_N\subset\astarr\Tri$ of $N$ distinct points with
+\begin{equation}\label{eq:cluster-limit}
+\frac{E_{\Lj}(X_N)}{N}\ \longrightarrow\ \etri\qquad(N\to\infty).
+\end{equation}
+Together with Theorem~\ref{thm:main-lb} this proves Theorem~\ref{thm:main-limit}.
+\end{theorem}
+
+\begin{proof}
+With $\mathrm{unpair}:\N\to\N\times\N$ \leanm{Nat.unpair} and \leanm{a2Cluster}, put
+\begin{equation}\label{eq:cluster}
+X_N=\astarr\bigl\{m(1,0)+n(\tfrac12,b):\ (m,n)=\mathrm{unpair}(k),\ 0\le k<N\bigr\},\qquad N\ge1.
+\end{equation}
+Since $\mathrm{unpair}$ is a bijection onto $\N^{2}$, the points are distinct (\leanm{a2Cluster\_collisionFree}). For $d=(d_1,d_2)$,
+\begin{equation}\label{eq:cluster-shell}
+|X_N(k)-X_N(k')|^{2}=(\astarr)^{2}q(d_1,d_2)=(\astarr)^{2}\,|d|^{2}_{\Tri},\qquad q(d_1,d_2)=d_1^{2}+d_1d_2+d_2^{2},
+\end{equation}
+with $q(d)=0$ iff $k=k'$. Let $\mathcal N_N(d)=\#\{k<N:\ \mathrm{unpair}(k)+d\in\mathrm{unpair}(\{0,\dots,N-1\})\}$ and $c_N(d)=\mathcal N_N(d)/N$; then $\frac{E_{\Lj}(X_N)}{N}=\frac12\sum_{d\ne0}c_N(d)\,\VLj(\astarr\sqrt{q(d_1,d_2)})$. The set $\mathrm{unpair}(\{0,\dots,N-1\})$ lies between square blocks of sides $\lfloor\sqrt N\rfloor$ and $\lfloor\sqrt{2N}\rfloor$, so for fixed $d$ and sufficiently large $N$ ($\lfloor\sqrt N\rfloor\ge\max(|d_1|,|d_2|)$),
+\[
+\mathcal N_N(d)\ \ge\ \bigl(\lfloor\sqrt N\rfloor-|d_1|\bigr)\bigl(\lfloor\sqrt N\rfloor-|d_2|\bigr)\ =\ N+O(\sqrt N)
+\]
+(formalized via the weaker square lower bound $(\lfloor\sqrt N\rfloor-2(|d_1|+|d_2|))_+^{2}$ in \leanm{overlap\_lower}), while $0\le\mathcal N_N(d)\le N$. Hence $c_N(d)\to1$ for fixed $d$ (\leanm{density\_tendsto}) and $0\le c_N(d)\le1$ (\leanm{density\_le\_one}). Since $\sum_{d\ne0}|\VLj(\astarr\sqrt{q(d_1,d_2)})|<+\infty$, dominated convergence together with Proposition~\ref{prop:lattice-min} directly yields
+\[
+\lim_{N\to\infty}\frac{E_{\Lj}(X_N)}{N}=\frac12\sum_{d\ne0}\VLj\bigl(\astarr|d|_{\Tri}\bigr)=e(\astarr)=\etri
+\]
+(\leanm{a2Cluster\_energy\_tendsto}); no explicit convergence rate in $N$ is claimed or formalized.
+\end{proof}
+
+\subsection{The energy landscape around the minimiser}
+
+Table~\ref{tab:competitors} records competing structures and defect penalties: every competitor lies at least $0.37$ above $\etri$ per particle and every defect costs at least $1.43$ per core (monovacancy $3.373$), far above the certificate's slack.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Structure or defect & coordination & energy per particle & penalty relative to $\etri$ \\
+\midrule
+triangular $\astarr\Tri$ & $6$ & $-3.38212348$ & $0$ \\
+elongated triangular $3^{3}.4^{2}$ & $5$ & $-3.01143304$ & $+0.37069044$ \\
+snub square $3^{2}.4.3.4$ & $5$ & $-3.00754209$ & $+0.37458139$ \\
+square $\Z^{2}$ & $4$ & $-2.67044279$ & $+0.71168069$ \\
+kagome & $4$ & $-2.28983754$ & $+1.09228594$ \\
+honeycomb & $3$ & $-1.81615398$ & $+1.56596950$ \\
+one-dimensional chain & $2$ & $-1.03473227$ & $+2.34739121$ \\
+\midrule
+monovacancy ($N=319$, relaxed) & --- & --- & $+3.3726$ per vacancy \\
+interstitial ($N=321$, relaxed) & --- & --- & $+15.3544$ per interstitial \\
+divacancy $5$--$7$ quadrupole ($N=478$) & --- & --- & $+1.4345$ per core \\
+separated $5$--$7$ dipoles ($N=476$) & --- & --- & $+5.1917$ per dipole \\
+$\Sigma7$ tilt boundary at $21.79^{\circ}$ ($N=166$) & --- & --- & $+1.8646$ per unit length \\
+\bottomrule
+\end{tabular}
+\caption{Competing periodic structures and defect energies for the untruncated $(12,6)$ potential. Lattice energies are direct sums cross-checked against Epstein closed forms to $3.5\times10^{-13}$; defect energies are periodic-boundary relaxations with gradient norms below $2.4\times10^{-5}$.}\label{tab:competitors}
+\end{table}
+
+At fixed density $\rho$ the certificate gives the constant bound $\etri$ for every $\rho$; for $\rho<\rho^{*}$ this is sharp in the limit by phase separation into a droplet of $\astarr\Tri$ and vacuum, while for $\rho>\rho^{*}$ the compressed branch $e_{A_2}(\rho)$ is a variational upper bound of open sharpness. The dashed curve of Figure~\ref{fig:landscape}(b) is \texttt{float64} Fourier--LP output, \emph{not} a certified bound: it exceeds $e_{A_2}(\rho)$ by $3.9\times10^{-4}$ at $\rho=1.50$ and $1.2\times10^{-2}$ at $\rho=2.20$.
+
+An independent $47$-term Laguerre--Gaussian benchmark, checked in \texttt{np.float64} on $59\,997$ primal and $54\,499$ dual grid points with Brent polishing, satisfies
+\begin{equation}\label{eq:f40}
+-\tfrac12 f_{40}(0)=-3.3821244802,\qquad
+\etri-\bigl(-\tfrac12f_{40}(0)\bigr)=+1.002\times10^{-6},
+\end{equation}
+with gaps $2.42\times10^{-5}$, $3.53\times10^{-6}$, $1.00\times10^{-6}$ for $24$, $32$, $40$ modes. In Lean, \leanm{LJ2D\allowbreak ExplicitCert\allowbreak Soundness} formalises a rationalised \leanm{f40Rat} enforcing the exact order-six tail identity over $\mathbb{Q}$, proving $f_{40}\le\VLj$ on $0<r\le1/20$ and $r\ge1000$ and $\widehat{f_{40}}(k)\ge0$ for $k\ge1000$; the rest are hypotheses of \leanm{lj2d\_explicit\_f40\_global\_lower\_bound} (\leanm{hinv}, \leanm{hrMid}, \leanm{hkMid}). Sampling stops at $r=300$, $k=25$; the benchmark plays no role in the modulo-36 proof.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_energy_landscape_and_routes.pdf}
+\caption{The energy landscape. (a) Excess above $\etri$ for the structures of Table~\ref{tab:competitors}; the triangular lattice sits at the certified zero. Inset: convergence of the finite-basis Laguerre program (gap from $2.4\times10^{-5}$ at size $24$ to $1.0\times10^{-6}$ at $40$) against the exact certificate (gap identically zero). (b) Fixed-density phase diagram on $\rho\in[0.80,1.55]$ (scan to $2.20$): $A_2$ branch $e_{A_2}(\rho)$ (solid) and finite-basis Fourier LP output (dashed), not a certified lower bound, exceeding $e_{A_2}(\rho)$ by $3.9\times10^{-4}$ at $\rho=1.50$ and $1.2\times10^{-2}$ at $\rho=2.20$. The certificate gives $\etri$ at every density, sharp in the limit for $\rho<\rho^{*}=1.1777$; for $\rho>\rho^{*}$ the solid curve is an upper bound of open sharpness. The star marks the free-density minimiser.}\label{fig:landscape}
+\end{figure}
+
+The penalty $0.37$ of the best five-coordinated competitor far exceeds the $1.6$ to $10^{-6}$ certification margins, but a coarser argument does not suffice: the difficulty is obtaining \emph{equality} in the free-density bound, since any positive gap leaves the exact thermodynamic limit undetermined.
+
+\section{Finite-\texorpdfstring{$N$}{N} statistical, local configuration,\texorpdfstring{\\ }{ }and empirical Palm crystallization}\label{sec:finite-cryst}
+
+Steps mirror \leanm{LJStage4Defs}, \leanm{LJFiniteExcessAndPacking}, \leanm{LJLocalRigidityAndVacancy}, \leanm{LJEmpiricalPalmConvergence}, and \leanm{FinalStage4CrystallizationTheorem}.
+
+\subsection{Continuous off-shell excess floor and pair-distance concentration}
+
+\begin{lemma}[Continuous off-shell excess floor]\label{lem:off-shell-floor}
+For every $R_0>0$ and $\delta>0$ there exists $c=c(R_0,\delta)>0$ such that every nonzero $x\in\R^{2}$ with $|x|\le R_0$ and $\bigl||x|-\astarr\sqrt m\bigr|\ge\delta$ for all $m\in\mathcal N$ obeys
+\begin{equation}\label{eq:off-shell-floor}
+\VLj(|x|)-f_{\Lj}\bigl(\ellJ^{-1}x\bigr)\;\ge\;c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\begin{sloppypar}
+By Theorem~\ref{thm:certificate}, $\widehat{f_{\Lj}}\in L^{1}(\R^{2})$ is nonnegative with cosine inversion $f_{\Lj}(u)=\int_{\R^{2}}\widehat{f_{\Lj}}(\xi)\cos(2\pi\langle u,\xi\rangle)\Dd\xi$; dominated convergence gives global continuity and
+\begin{equation}\label{eq:f-global-bound}
+|f_{\Lj}(u)|\;\le\;\int_{\R^{2}}\widehat{f_{\Lj}}(\xi)\Dd\xi\;=\;f_{\Lj}(0)\qquad(u\in\R^{2})
+\end{equation}
+(\leanm{abs\_f\_LJ\_le}). The radial excess $E_{\mathrm{rad}}(r):=\VLj(r)-f_{\Lj}(\ellJ^{-1}(r,0))$ is continuous on $(0,\infty)$ with $E_{\mathrm{rad}}(r)\ge r^{-12}-2r^{-6}-f_{\Lj}(0)\to+\infty$ as $r\to0^{+}$ (\leanm{radialExcess\_at\_zero}). Choose $t>0$ with $E_{\mathrm{rad}}\ge1$ on $(0,t)$, put $r_{\min}:=\min(t,R_0/2)>0$. On the compact set $K:=[r_{\min},R_0]\cap\bigcap_{m\in\mathcal N}\{r:\ |r-\astarr\sqrt m|\ge\delta\}$, $r>0$ and $r^{2}\ne m(\astarr)^{2}$, so $E_{\mathrm{rad}}>0$; let $c_K>0$ be its minimum (or $c=1$ if $K=\emptyset$), and $c=\min(1,c_K)$ proves \eqref{eq:off-shell-floor} (\leanm{exists\_off\_shell\_excess\_floor}).
+\end{sloppypar}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-pair}]
+Let $c=c(R_0,\delta)$ be from Lemma~\ref{lem:off-shell-floor}. In \eqref{eq:excess-identity} every pair term is nonnegative and each $(i,j)\in\mathcal B(X;R_0,\delta)$ contributes at least $c$; dropping the Fourier integral gives
+\[
+\frac{E_{\Lj}(X)}{N}-\etri\;\ge\;\frac{1}{2N}\sum_{i\ne j}\Bigl(\VLj(|x_i-x_j|)-f_{\Lj}\bigl(\ellJ^{-1}(x_i-x_j)\bigr)\Bigr)
+\;\ge\;\frac{c}{2N}\,\#\mathcal B(X;R_0,\delta),
+\]
+which rearranges to \eqref{eq:pair-excess} (\leanm{pair\_excess\_concentration\_of\_cert}); dividing by $N$ and letting $N\to\infty$ gives \eqref{eq:pair-excess-zero} (\leanm{pair\_excess\_tendsto\_zero\_of\_cert}).
+\end{proof}
+
+\subsection{Geometric cleaning and local energy dichotomy}
+
+Fix $R_1\ge 2\astarr$, $0<\delta\le\min(\astarr/100,1/100)$. For injective $X$, define the bad-endpoint, clean-1, and clean-2 sets:
+\begin{equation}\label{eq:cleaning-sets}
+B_1:=\bigl\{i:\ \exists j,\ (i,j)\in\mathcal B(X;2R_1,\delta)\bigr\},\quad
+C:=B_1^{c},\quad
+G:=\bigl\{i\in C:\ \forall j\in B_1,\ |x_i-x_j|>R_1\bigr\},
+\end{equation}
+noting $|B_1|\le\#\mathcal B(X;2R_1,\delta)$ by projection onto the first coordinate.
+
+\begin{proposition}[Uniform separation, $\delta$-independent packing, and clean-1 average energy]\label{prop:cleaning}
+Assume $R_1\ge 2\astarr$, $0<\delta\le\min(\astarr/100,1/100)$, and set
+\[
+K_{\mathrm{pack}}(r):=\Bigl\lceil\Bigl(\frac{4r}{\astarr}+1\Bigr)^{2}\Bigr\rceil,\quad
+C_{\mathrm{dyad}}(b):=\frac{36}{b^{2}}\cdot\frac{16}{15},\quad
+C_{\mathrm{far}}:=2\,C_{\mathrm{dyad}}\Bigl(\frac{97}{100}\Bigr),\quad
+C_{\mathrm{pack}}:=C_{\mathrm{far}}\Bigl(\frac{97}{100}\Bigr)^{-4}.
+\]
+Then for every $N\ge1$ and every injective $N$-point $X\subset\R^{2}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item Every $i\in C$ satisfies $|x_i-x_j|\ge\astarr-\delta\ge97/100$ for all $j\ne i$, and every distinct pair $i,j\in C$ with $|x_i-x_j|\le 2R_1$ lies within $\delta$ of some $\astarr\sqrt m$, $m\in\mathcal N$.
+\item For every $i\in G$ and $j$ with $|x_j-x_i|\le R_1$, one has $j\in C$.
+\item For every $x\in\R^{2}$ and $r\ge0$, $\#\{i\in C:\ |x_i-x|\le r\}\le K_{\mathrm{pack}}(r)$, and $|G^{c}|\le(1+K_{\mathrm{pack}}(R_1))|B_1|$.
+\item For every $j\in B_1$, $\sum_{i\in C}\VLj(|x_i-x_j|)\ge -C_{\mathrm{pack}}$; and for every $i\in C$, $\sum_{j\in C,\ |x_j-x_i|>R_1}|\VLj(|x_i-x_j|)|\le C_{\mathrm{far}}\,R_1^{-4}$.
+\item With $e_i^{(C)}:=\sum_{j\in C\setminus\{i\}}\VLj(|x_i-x_j|)$,
+\begin{equation}\label{eq:clean-avg-excess}
+\frac{1}{N}\sum_{i\in C}\bigl(e_i^{(C)}-2\etri\bigr)
+\;\le\;2\Bigl(\frac{E_{\Lj}(X)}{N}-\etri\Bigr)+2C_{\mathrm{pack}}\frac{|B_1|}{N}.
+\end{equation}
+\end{enumerate}
+Along any asymptotically optimal sequence $(X_N)$, both $|G^{c}|/N\to0$ and the right-hand side of \eqref{eq:clean-avg-excess} vanish.
+\end{proposition}
+
+\begin{proof}
+(i) If $i\in C$, $j\ne i$ had $|x_i-x_j|<\astarr-\delta$, then $|x_i-x_j|\le2R_1$ and $\astarr\sqrt m\ge\astarr$, forcing $(i,j)\in\mathcal B(X;2R_1,\delta)$ and $i\in B_1$; $\astarr-\delta\ge97/100$, and the $2R_1$ assertion follows. (ii) Immediate from $G$. (iii) Disks $B(x_i,(\astarr-\delta)/2)$ ($i\in S\subseteq C\cap\overline B_r(x)$) are disjoint by (i) and lie in $B(x,r+(\astarr-\delta)/2)$, so $|S|\le(2r/(\astarr-\delta)+1)^{2}\le K_{\mathrm{pack}}(r)$ (\leanm{disk\_packing\_card}, \leanm{cleanOne\_card\_le}); then $G^{c}\subseteq B_1\cup\bigcup_{j\in B_1}\{i\in C:\ |x_i-x_j|\le R_1\}$ gives the bound. (iv) For a $b$-separated set with $|x_i-x|\ge\rho\ge b/2$, dyadic annuli give
+\[
+\sum_{i\in S}|x_i-x|^{-6}\le\sum_{k=0}^{\infty}\Bigl(\frac{6\cdot2^{k}\rho}{b}\Bigr)^{2}(2^{k}\rho)^{-6}
+=\frac{36}{b^{2}}\rho^{-4}\sum_{k=0}^{\infty}16^{-k}=C_{\mathrm{dyad}}(b)\,\rho^{-4}
+\]
+(\leanm{dyadic\_inverse\_sixth\_bound}). With $b=\rho=97/100$ and $\VLj\ge-2r^{-6}$ this gives the cross bound (\leanm{cleanOne\_cross\_lower}); with $b=97/100$, $\rho=R_1\ge2\astarr>1$, and $|\VLj(r)|\le2r^{-6}$ for $r\ge1$ the far-field bound (\leanm{cleanOne\_far\_tail}). (v) Partitioning pairs gives $E_{\Lj}(X)=\frac12\sum_{i\in C}e_i^{(C)}+\sum_{j\in B_1}\sum_{i\in C}\VLj(|x_i-x_j|)+E_{\Lj}(X|_{B_1})$ (\leanm{energy\_split}); $E_{\Lj}(X|_{B_1})\ge|B_1|\etri$, so with (iv) and $|C|+|B_1|=N$,
+\[
+\frac12\sum_{i\in C}\bigl(e_i^{(C)}-2\etri\bigr)\le\bigl(E_{\Lj}(X)-N\etri\bigr)+C_{\mathrm{pack}}|B_1|
+\]
+(\leanm{cleanOne\_avg\_excess\_le}); multiplying by $2/N$ yields \eqref{eq:clean-avg-excess} and the asymptotics follow from Theorem~\ref{thm:main-pair}.
+\end{proof}
+
+For $i\in C$ define $S_i:=\{x_j-x_i:\ j\in C,\ |x_j-x_i|\le R_1\}$; it contains a \emph{$\delta$-near-equilateral triangle at the origin} if there exist $u,v\in S_i$ with $||u|-\astarr|\le\delta$, $||v|-\astarr|\le\delta$, $||u-v|-\astarr|\le\delta$ (\leanm{HasNearEquilateral}).
+
+\begin{lemma}[Case A: no near-equilateral triangle forces an $O(1)$ penalty]\label{lem:case-a}
+Let $R_1\ge 2\astarr$, $0<\delta\le\min(\astarr/100,\,1/100)$, and $i\in C$. If $S_i$ contains no $\delta$-near-equilateral triangle at the origin, then
+\begin{equation}\label{eq:case-a}
+e_i^{(C)}\;\ge\;2\etri+\frac15 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:cleaning}(i) and $2\notin I$, every $j\in C\setminus\{i\}$ with $|x_j-x_i|\le 2R_1$ has either $||x_j-x_i|-\astarr|\le\delta$ or $|x_j-x_i|\ge\sqrt3\,\astarr-\delta$. For $A=\{j:\ ||x_j-x_i|-\astarr|\le\delta\}$, if four distinct $j_1,\dots,j_4\in A$ existed, $u_k=x_{j_k}-x_i$ would satisfy $|u_k|\le\astarr+\delta$, $|u_k-u_l|\le2R_1$, and $|u_k-u_l|\ge\sqrt3\,\astarr-\delta$ for $k\ne l$, so
+\[
+\begin{aligned}
+0\le\Bigl|\sum_{k=1}^{4}u_k\Bigr|^{2}&=4\sum_{k=1}^{4}|u_k|^{2}-\sum_{1\le k<l\le 4}|u_k-u_l|^{2}\\
+&\le16(\astarr+\delta)^{2}-6(\sqrt3\,\astarr-\delta)^{2}
+\le\bigl(16(1.01)^{2}-6(1.70)^{2}\bigr)(\astarr)^{2}<0,
+\end{aligned}
+\]
+a contradiction (\leanm{four\_near\_neighbors\_contradiction}). Thus $|A|\le3$ and $\sum_{j\in A}\VLj(|x_j-x_i|)\ge-3$. Every remaining $j$ satisfies $|x_j-x_i|\ge\sqrt3\,b$ with $b:=\astarr-\delta\ge97/100$, and $C$ is pairwise $b$-separated; rescaling Lemma~\ref{lem:local} by $b$ gives
+\[
+e_i^{(C)}\;\ge\;-3-\frac{4}{b^{6}(\sqrt3-\tfrac12)^{4}}\;>\;-\frac{532}{100}\;>\;2\etri+\frac15
+\]
+(\leanm{separated\_energy\_gap}, \leanm{case\_a\_energy\_lower}), since $2\etri<-13/2$.
+\end{proof}
+
+Define $A:\Z^{2}\to\Tri\subset\R^{2}$ by
+\begin{equation}\label{eq:a2-map}
+A(m,n):=\Bigl(m+\frac{n}{2},\,\frac{\sqrt{3}}{2}\,n\Bigr)\qquad\bigl((m,n)\in\Z^{2}\bigr)
+\end{equation}
+(\leanm{a2Vec}, \leanm{a2Pt} in \leanm{LJStage4Defs.lean}), so $\astarr A(\Z^{2})=\astarr\Tri$ and $|\astarr A(m,n)|^{2}=(\astarr)^{2}(m^{2}+mn+n^{2})$.
+
+\begin{lemma}[Case B: compactness snapping and strict vacancy penalty]\label{lem:case-b}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item For every $R_1\ge 2\astarr$ and $\eta>0$, there exists $\delta=\delta(R_1,\eta)$ with $0<\delta\le\min(\astarr/100,\,1/100)$ such that every finite $S\subset\overline B_{R_1}(0)$ with $0\in S$, $|S|\le K_{\mathrm{pack}}(R_1)$, a $\delta$-near-equilateral triangle at $0$, and all distinct pair distances within $\delta$ of $\{\astarr\sqrt m:\ m\in\mathcal N\}$ admits $Q\in O(2)$ and an injection $y:S\hookrightarrow\Z^{2}$ with $y(0)=(0,0)$ and $|z-Q(\astarr A(y(z)))|<\eta$.
+\item For every $R>0$, the lattice vacancy floor
+\begin{equation}\label{eq:vacancy-floor}
+\mu(R):=\min\Bigl(\{1\}\cup\bigl\{|\VLj(|p|)|:\ p\in\mathcal L_R\setminus\{0\}\bigr\}\Bigr)\;>\;0
+\end{equation}
+is positive, and $\VLj$ is Lipschitz on $[97/100,\infty)$ with constant $L_V:=12(100/97)^{13}+12(100/97)^{7}$. If $i\in C$ admits $(Q,y)$ as in \textup{(a)} for $S=S_i$ at $R_1\ge 2\astarr$ and accuracy $\eta>0$, then
+\begin{equation}\label{eq:case-b-base}
+e_i^{(C)}\;\ge\;2\etri-C_{\mathrm{far}}R_1^{-4}-K_{\mathrm{pack}}(R_1)\,L_V\,\eta,
+\end{equation}
+and if moreover some nonzero $p\in\mathcal L_R\setminus\{0\}$ is omitted from $\astarr A(y(S_i))$, then
+\begin{equation}\label{eq:case-b-vacancy}
+e_i^{(C)}\;\ge\;2\etri+\mu(R)-C_{\mathrm{far}}R_1^{-4}-K_{\mathrm{pack}}(R_1)\,L_V\,\eta .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For fixed $k\le K_{\mathrm{pack}}(R_1)$ and marked triple $(o,u,v)$, argue by contradiction along $\delta_n\to0^{+}$ with configurations $x^{(n)}\in(\overline B_{R_1}(0))^{k}$ failing the conclusion; compactness gives $x^{(n_r)}\to p$ with $p_o=0$, $|p_u|=|p_v|=|p_u-p_v|=\astarr$, and every distinct pair satisfying $|p_j-p_l|^{2}=q(\astarr)^{2}$ (\leanm{limit\_shell}). The linear map sending $(1,0),(\tfrac12,\tfrac{\sqrt3}{2})$ to $(\astarr)^{-1}p_u,(\astarr)^{-1}p_v$ is an isometry $Q\in O(2)$ (\leanm{exact\_equilateral\_frame}), and Lemma~\ref{lem:rigid} forces $p_j=Q(\astarr A(y_j))$ for a unique injection $y$ with $y_o=(0,0)$; for large $r$, $|x_j^{(n_r)}-p_j|<\eta$, a contradiction. Intersecting thresholds gives $\delta(R_1,\eta)$ (\leanm{near\_equilateral\_compactness\_snap}).
+
+(b) Since $\astarr\ge98/100>2^{-1/6}$, every nonzero lattice site has $\VLj(|p|)<0$ by \eqref{eq:pair-negative}, so $\mu(R)>0$ (\leanm{vacancyFloor\_pos}); every finite $U\subseteq\Z^{2}$ obeys $\sum_{q\in U\setminus\{0\}}\VLj(|\astarr A(q)|)\ge2\etri$ (\leanm{lattice\_patch\_bound}), increasing by at least $\mu(R)$ when a nonzero site in $\mathcal L_R$ is omitted (\leanm{lattice\_vacancy\_penalty}). On $[97/100,\infty)$, $|\VLj'(r)|\le L_V$ (\leanm{ljPotential\_lipschitz}). Every $j\in C\setminus\{i\}$ within $R_1$ has $|x_j-x_i|\ge97/100$ and $\bigl||x_j-x_i|-|\astarr A(y_j)|\bigr|<\eta$, so $\VLj(|x_j-x_i|)\ge\VLj(|\astarr A(y_j)|)-L_V\eta$. Summing over $\le K_{\mathrm{pack}}(R_1)$ sites and adding Proposition~\ref{prop:cleaning}(iv) gives \eqref{eq:case-b-base}--\eqref{eq:case-b-vacancy} (\leanm{case\_b\_energy\_lower}).
+\end{proof}
+
+\subsection{Markov split and proof of Theorem~\ref{thm:main-local}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-local}]
+Fix $(R,\eps)$ ($0<\eps<\astarr/4$ in (b); arbitrary $\eps>0$ with $\rho:=\inf_{p\in\astarr\Tri}||p|-R|>0$ in (a), putting $\rho=\astarr/4$ in (b)). Let $\mathcal G_N$ be $\mathcal G_N^{\mathrm{ns}}$ or $\mathcal G_N^{\mathrm{col}}$, fix $\tau>0$, and set $\gamma:=\min(\tfrac15,\mu(R))>0$. Choose acyclically (\leanm{choose\_errors}): $R_1\ge\max(2\astarr,R+2)$ with $C_{\mathrm{far}}R_1^{-4}\le\min(\tau\gamma/16,\gamma/4)$; then $\eta\in(0,\min(\eps,\rho,\astarr/4))$ with $K_{\mathrm{pack}}(R_1)L_V\eta\le\min(\tau\gamma/16,\gamma/4)$; then $\delta=\delta(R_1,\eta)$ from Lemma~\ref{lem:case-b}(a). Let $C,G\subseteq C$ be as in \eqref{eq:cleaning-sets}, $f_i:=e_i^{(C)}-2\etri$. By Lemmas~\ref{lem:case-a} and~\ref{lem:case-b}(b), every $i\in C$ satisfies
+\begin{equation}\label{eq:markov-floor}
+f_i\;\ge\;-\frac{\tau\gamma}{8}.
+\end{equation}
+Let $i\in G$ with $i\notin\mathcal G_N$; we claim $f_i\ge\gamma/2$. In Case~A, $f_i\ge1/5\ge\gamma/2$. In Case~B, Lemma~\ref{lem:case-b}(a) gives $Q\in O(2)$, $y:S_i\hookrightarrow\Z^{2}$ with $y(0)=(0,0)$ and $|(x_j-x_i)-Q(\astarr A(y_j))|<\eta$ for $j\in C$ within $R_1$. Since $i\in G$, Proposition~\ref{prop:cleaning}(ii) gives $S_i=(X_N-x_i)\cap\overline B_{R_1}(0)$. If $\astarr A(y(S_i))$ covered $\mathcal L_R$, restricting $(\astarr A\circ y)^{-1}$ would yield a bijection $\varphi:\mathcal L_R\to S$ with $\varphi(0)=i$, $|(x_{\varphi(p)}-x_i)-Qp|<\eta<\eps$, hence $i\in\mathcal G_N^{\mathrm{col}}(R,\eps)$ and, in (a), $j\in S\iff|x_j-x_i|\le R$ since $\eta<\rho$, so $i\in\mathcal G_N^{\mathrm{ns}}(R,\eps)$ (\leanm{vacancy\_free\_geometry}), a contradiction. Hence some nonzero site is omitted, and \eqref{eq:case-b-vacancy} gives
+\begin{equation}\label{eq:markov-bad}
+f_i\;\ge\;\mu(R)-\frac{\gamma}{4}-\frac{\gamma}{4}\;\ge\;\frac{\gamma}{2}.
+\end{equation}
+Set $D:=G\cap\mathcal G_N^{c}\subseteq C$. For large $N$, Proposition~\ref{prop:cleaning} gives $\frac{1}{N}\sum_{i\in C}f_i<\tau\gamma/8$ and $|G^{c}|/N<\tau/2$. Splitting $\sum_{i\in C}f_i$ over $D$ and $C\setminus D$ and applying \eqref{eq:markov-floor}--\eqref{eq:markov-bad} (\leanm{markov\_split}) yields
+\[
+\frac{|D|}{N}\cdot\frac{\gamma}{2}-\frac{\tau\gamma}{8}
+\le\frac{1}{N}\sum_{i\in C}f_i<\frac{\tau\gamma}{8},
+\]
+so $|D|/N<\tau/2$. Since $\mathcal G_N^{c}\subseteq G^{c}\cup D$, $|\mathcal G_N^{c}|/N\le|G^{c}|/N+|D|/N<\tau$, hence $|\mathcal G_N|/N\to1$ as $\tau>0$ was arbitrary (\leanm{local\_concentration}).
+\end{proof}
+
+The orientation $Q=Q_i$ is local to each site: Theorem~\ref{thm:main-local} permits macroscopic polycrystalline grains separated by $o(N)$ defects (cf.\ Remark~\ref{rem:polycrystal-scope}).
+
+\subsection{Empirical Palm convergence and proof of Theorem~\ref{thm:main-palm}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-palm}]
+Let $\varphi=(\varphi_1,\dots,\varphi_m)\in C_c(\R^{2})^{m}$ and $F:\R^{m}\to\R$ continuous with $|F|\le M_F$. Since $\bigcup_k\operatorname{supp}(\varphi_k)$ is compact, there is $R>0$ with $\varphi_k(x)=0$ for $|x|>R-1$ (\leanm{exists\_palm\_cutoff}); in particular $\Sigma_{\Tri}(\varphi;Q)=\sum_{p\in\mathcal L_R}\psi(Qp)$, where $\psi:=(\varphi_1,\dots,\varphi_m)$. Fix $\eta>0$. On $\overline B_{R+1}(0)$, $\psi$ is uniformly continuous and bounded by $M_\psi$, and every sum $\sum_{p\in\mathcal L_R}\psi(z_p)$ with $|z_p|\le R+1$ lies in $B_{\mathrm{box}}:=\overline B_{|\mathcal L_R|M_\psi}(0)$, where $F$ is uniformly continuous. Choosing $\delta>0$ from these continuities gives (\leanm{matched\_sum\_control})
+\[
+\bigl|F\bigl(\textstyle\sum_{p\in\mathcal L_R}\psi(z_p)\bigr)-F\bigl(\textstyle\sum_{p\in\mathcal L_R}\psi(w_p)\bigr)\bigr|\;<\;\eta
+\]
+whenever $|z_p|,|w_p|\le R+1$ and $|z_p-w_p|<\delta$. Set $\eps:=\min(\delta,1/2,\astarr/8)\in(0,\astarr/4)$. At every $i\in\mathcal G_N^{\mathrm{col}}(R,\eps)$ with isometry $Q$ and bijection $\varphi:\mathcal L_R\to S$, every $j\notin S$ has $|x_j-x_i|>R-\eps\ge R-1$, so $\varphi_k(U(x_j-x_i))=0$; thus $\Sigma_{X_N,i}(\varphi;U)=\sum_{p\in\mathcal L_R}\psi(U(x_{\varphi(p)}-x_i))$ with $|U(x_{\varphi(p)}-x_i)|\le R+1$ and $|U(x_{\varphi(p)}-x_i)-UQp|<\eps\le\delta$, whence uniformly for $U\in O(2)$ (\leanm{collar\_observable\_control})
+\begin{equation}\label{eq:collar-palm-control}
+\bigl|F\bigl(\Sigma_{X_N,i}(\varphi;U)\bigr)-F\bigl(\Sigma_{\Tri}(\varphi;UQ)\bigr)\bigr|\;<\;\eta .
+\end{equation}
+In (a), applying \eqref{eq:collar-palm-control} with $U=I$ gives $|F(\Sigma_{X_N,i}(\varphi;I))-F(\Sigma_{\Tri}(\varphi;I))|<\eta$ for every $i\in\mathcal G_N^{\mathrm{col}}(R,\eps)$. In (b), every $Q\in O(2)$ equals $R_\alpha$ or $R_\alpha\circ J$ (\leanm{linearIsometryEquiv\_point2\_eq\_rot\_or\_refl}). Since $J(m(1,0)+n(\tfrac12,\tfrac{\sqrt3}{2}))=(m+n)(1,0)-n(\tfrac12,\tfrac{\sqrt3}{2})$, the involution $(m,n)\mapsto(m+n,-n)$ preserves $\mathcal L_R$ and gives $\Sigma_{\Tri}(\varphi;U\circ J)=\Sigma_{\Tri}(\varphi;U)$ (\leanm{reflX\_a2Pt}, \leanm{latticeSum\_reflX}). With $R_\theta\circ R_\alpha=R_{\theta+\alpha}$ and $2\pi$-periodicity, for every $Q\in O(2)$,
+\[
+\frac{1}{2\pi}\int_{0}^{2\pi}F\bigl(\Sigma_{\Tri}(\varphi;R_\theta Q)\bigr)\Dd\theta
+=\frac{1}{2\pi}\int_{0}^{2\pi}F\bigl(\Sigma_{\Tri}(\varphi;R_\theta)\bigr)\Dd\theta
+\]
+(\leanm{lattice\_palm\_integral\_eq\_of\_isometry}), simultaneously giving \eqref{eq:palm-so2-eq-o2} (\leanm{lattice\_palm\_so2\_eq\_o2}) and, upon averaging \eqref{eq:collar-palm-control} over $\theta$, the bound $\eta$ for the averaged observable at every $i\in\mathcal G_N^{\mathrm{col}}(R,\eps)$. Writing $g_i$ for the per-site observable and $c_{\mathrm{lat}}$ for its lattice limit, splitting over $\mathcal G_N^{\mathrm{col}}(R,\eps)$ and its complement gives (\leanm{empirical\_error\_bound})
+\[
+\Bigl|\frac{1}{N}\sum_{i=1}^{N}g_i-c_{\mathrm{lat}}\Bigr|
+\le\eta+\Bigl(1-\frac{\#\mathcal G_N^{\mathrm{col}}(R,\eps)}{N}\Bigr)\cdot 2M_F .
+\]
+By Theorem~\ref{thm:main-local}(b) the second term vanishes; since $\eta>0$ was arbitrary, \eqref{eq:palm-o2} and \eqref{eq:palm-so2} follow (\leanm{palm\_o2\_invariant\_of\_collar}, \leanm{palm\_so2\_averaged\_of\_collar}).
+\end{proof}
+
+\section{Exact closed-form crystallization in one dimension and the \texorpdfstring{$(2m,m)$}{(2m,m)} family}\label{sec:1d}
+
+\subsection{The one-dimensional theorem}
+
+In one dimension the same architecture collapses to closed form: $\widehat F_1$ is a rational polynomial of degree thirteen on $[0,1]$, the slack factorises exactly, and no interval arithmetic is needed.
+
+\begin{theorem}\label{thm:1d}
+Let $V_1(r)=r^{-12}-2r^{-6}$, $E_1(X)=\sum_{i<j}V_1(|x_i-x_j|)$ for finite $X\subset\R$, and
+\begin{equation}\label{eq:1d-constants}
+a_1=\Bigl(\frac{\zeta(12)}{\zeta(6)}\Bigr)^{1/6},\qquad
+\etri^{(1)}=-\frac{\zeta(6)^{2}}{\zeta(12)}=-\frac{715}{691}.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $E_1(X)/N\ge\etri^{(1)}$ for every $N\ge1$ and every $N$-point $X\subset\R$;
+\item the chain $X_N=a_1\{0,1,\dots,N-1\}$ satisfies $E_1(X_N)/N\to\etri^{(1)}$;
+\item the bound is produced by an explicit band-limited minorant $F_1$ with spectrum
+\begin{equation}\label{eq:1d-spectrum}
+\widehat F_1(k)=k^{2}(1-k)^{3}Q_{8}(k),\qquad 0\le k\le1,\qquad \widehat F_1(k)=0 \text{ for } |k|\ge1,
+\end{equation}
+where
+\begin{multline}\label{eq:Q8}
+Q_{8}(k)=\frac{30030}{477481}\Bigl(568+164(1-k)^{8}+2940k(1-k)^{7}+13911k^{2}(1-k)^{6}+30440k^{3}(1-k)^{5}\\
++35780k^{4}(1-k)^{4}+23384k^{5}(1-k)^{3}+8035k^{6}(1-k)^{2}+1136k^{7}(1-k)\Bigr)>0;
+\end{multline}
+\item the primal slack admits the exact factorisation \eqref{eq:1d-gap}, so $F_1(x)<V_1(a_1|x|)$ for every $x\notin\Z$;
+\item $F_1$ is the fourth-order asymptotic minorant at the lattice scale:
+\begin{equation}\label{eq:1d-C4}
+x^{4}F_1(x)-\frac{C_4}{\pi^{2}}\sin^{2}(\pi x)\longrightarrow0\quad(x\to\infty),
+\qquad
+\pi^{2}C_4=-\frac{25585560}{477481},\quad C_4=-5.429240584\ldots
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (i)--(v)]
+\emph{Bochner.} With $y_i:=x_i/a_1$, any $\widehat f_1\in L^{1}(\R)$ with $\widehat f_1\ge0$, cosine inversion, and $f_1\le V_1(a_1|\cdot|)$ satisfies, for collision-free $X$,
+\[
+2E_1(X)\ge\int_{\R}\widehat f_1(k)\Bigl|\sum_{j=1}^{N}e^{2\pi iy_jk}\Bigr|^{2}\Dd k-Nf_1(0)\ge-Nf_1(0),
+\]
+whence $E_1(X)/N\ge-\tfrac12f_1(0)$ (\leanm{bochner\_1d\_lj\_lower\_bound\_rescaled}).
+
+\emph{The spectrum.} $F_1$ is the even band-limited function with
+\begin{equation}\label{eq:1d-interp}
+F_1(n)=V_1(a_1|n|),\qquad F_1'(n)=a_1\operatorname{sgn}(n)\,V_1'\bigl(a_1|n|\bigr)\qquad(n\in\Z\setminus\{0\})
+\end{equation}
+(\leanm{F1D\_interpolates\_lattice}, \leanm{F1D\_hermite\_contact}). Poisson summation converts the integer data into moment conditions on $\widehat F_1$; cancelling powers of $\pi$ gives on $[0,1]$
+\begin{multline}\label{eq:1d-bernoulli}
+\widehat F_1(k)=(1-k)\Bigl(-2\etri^{(1)}-\frac{a_1^{-12}(2\pi)^{12}}{12!}B_{12}(k)
+-\frac{2a_1^{-6}(2\pi)^{6}}{6!}B_{6}(k)\Bigr)\\
+-\frac{1}{\pi}\Bigl(\frac{12a_1^{-12}(2\pi)^{13}}{2\cdot13!}B_{13}(k)
++\frac{12a_1^{-6}(2\pi)^{7}}{2\cdot7!}B_{7}(k)\Bigr)
+\end{multline}
+(\leanm{fHat1DPoly\_eq\_bernoulli}). Here $(1-k)$ multiplies even-order terms (second-order contact at $k=1$), while $B_7,B_{13}$ carry third-order contact. Substituting $B_6=1/42$, $B_{12}=-691/2730$, $a_1^{-6}=675675/(691\pi^{6})$ reduces \eqref{eq:1d-bernoulli} to \eqref{eq:1d-spectrum} (\leanm{fHat1DPoly\_factored}). The half-integral
+\begin{equation}\label{eq:1d-half-integral}
+\int_{0}^{1}\widehat F_1(k)\Dd k=\frac{715}{691}
+\end{equation}
+is computed term by term (\leanm{fHat1DPoly\_half\_integral}), giving $F_1(0)=2\int_0^1\widehat F_1$ and $-\tfrac12F_1(0)=\etri^{(1)}$ (\leanm{F1D\_zero}).
+
+\emph{Positivity.} The Bernstein expansion \eqref{eq:Q8} has positive coefficients and nonnegative basis functions $k^{i}(1-k)^{8-i}$ \cite{Szego1939}, so $Q_8\ge30030\cdot568/477481>0$ (\leanm{Q8\_pos\_on\_unit\_interval}); hence $\widehat F_1\ge0$, vanishing to second order at $k=0$ and third order at $k=1$.
+
+\emph{Exact slack.} For $t=2\pi x\ne0$, thirteen integrations by parts give
+\begin{equation}\label{eq:1d-cosine}
+2\int_{0}^{1}\widehat F_1(k)\cos(tk)\Dd k
+=\Bigl(\frac{675675\cdot64}{691}\Bigr)^{2}t^{-12}-2\Bigl(\frac{675675\cdot64}{691}\Bigr)t^{-6}
+-\frac{1-\cos t}{2}\,\mathrm{gapFactor}(t^{-1})
+\end{equation}
+(\leanm{cosine\_integral\_exact}). Since $(1-\cos t)/2=\sin^{2}(\pi x)$, this is \eqref{eq:1d-gap} (\leanm{F1D\_gap\_exact}); every coefficient of $\mathrm{gapFactor}$ is positive, so the slack is strictly positive off $\Z$ and vanishes to second order at $\Z$ (\leanm{F1D\_strict\_minorant\_off\_lattice}). Statement (ii) follows from $\sum_{n\ge1}V_1(a_1n)=\etri^{(1)}$ and its Ces\`aro mean (\leanm{latticeChain\_energy\_per\_particle\_tendsto}). At $u=(2\pi x)^{-1}$,
+\[
+\mathrm{gapFactor}(u)=u^{4}\cdot\frac{2882880}{477481}\cdot142\bigl(1+O(u^{2})\bigr)
+=16\bigl|\pi^{2}C_4\bigr|\,u^{4}\bigl(1+O(u^{2})\bigr)
+\]
+since $2882880\cdot142=16\cdot25585560$ exactly. Hence $x^{4}\mathrm{gapFactor}((2\pi x)^{-1})\to|C_4|/\pi^{2}$ and, as $x^{4}V_1(a_1|x|)\to0$, $x^{4}F_1(x)-\frac{C_4}{\pi^{2}}\sin^{2}(\pi x)\to0$ with $C_4=-25585560/(477481\pi^{2})$ (\leanm{F1D\_asymptotic\_fourth\_order}). Thus the contact at each integer is second order through $\sin^{2}(\pi x)$, while the envelope is fourth order:
+$V_1(a_1|x|)-F_1(x)\sim\frac{|C_4|}{\pi^{2}}\frac{\sin^{2}(\pi x)}{x^{4}}$ as $|x|\to\infty$ (Figure~\ref{fig:1d}(a)).
+\end{proof}
+
+In one dimension the slack factorises into a nonnegative trigonometric factor times a polynomial with positive coefficients and \eqref{eq:1d-half-integral} is rational; in two dimensions the slack is a difference of an integral over $(1,\infty)$ and a damped atomic series, a continuum problem requiring Section~\ref{sec:sign}.
+
+\subsection{The \texorpdfstring{$(2m,m)$}{2m,m} family}
+
+Repeating the construction for $V_m(r)=r^{-2m}-2r^{-m}$ (which enters only through $C_{\mathrm{pos}},C_{\mathrm{neg}}$ and $\astarr_m$) gives Table~\ref{tab:family}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$m$ & $\astarr_m$ & $\etri(m)$ & $C_2(m)$ & $\min J_R$ & $\min J_H$ \\
+\midrule
+$4$ & $0.9432618281$ & $-4.8703466789$ & $0.1302172791$ & $-2.8\times10^{-35}$ & $-2.9\times10^{-35}$ \\
+$5$ & $0.9773957808$ & $-3.7904114356$ & $0.1219991918$ & $-5.8\times10^{-35}$ & $-2.8\times10^{-35}$ \\
+$\mathbf{6}$ & $\mathbf{0.9901936363}$ & $\mathbf{-3.3821234786}$ & $\mathbf{0.1166037522}$ & $\mathbf{-1.0\times10^{-34}}$ & $\mathbf{-2.8\times10^{-35}}$ \\
+$7$ & $0.9955099222$ & $-3.1967535494$ & $0.1095076747$ & $-1.4\times10^{-34}$ & $-2.7\times10^{-35}$ \\
+$8$ & $0.9978655620$ & $-3.1048575321$ & $0.1009408357$ & $-1.6\times10^{-34}$ & $-2.6\times10^{-35}$ \\
+$10$ & $0.9994793078$ & $-3.0314672402$ & $0.0837686187$ & $-1.9\times10^{-34}$ & $-2.7\times10^{-35}$ \\
+\bottomrule
+\end{tabular}
+\caption{The $(2m,m)$ family. $C_2(m)$ is the barrier coefficient of the dual interpolant, positive throughout the tested range; for $m=6$ the proof uses $C_2=116604/10^{6}$. The last two columns give observed minima of the divided slacks over the finite-block scan $s\in\{0.1,0.2,\dots,23.9\}$ at $40$ significant digits, at the level of the arithmetic and nowhere else.}\label{tab:family}
+\end{table}
+
+\begin{remark}[Status of the family statement]\label{rem:family-status}
+For $m=6$ the table is backed by Section~\ref{sec:sign} and Theorem~\ref{thm:main-lb}. For $m\in\{4,5,7,8,10\}$ the construction is evaluated at $40$ digits on $239$ points of $(0,24)$ with nonnegative slacks to the level of the arithmetic, but no infinite-tail certificate exists (tails $[24,\infty)$ are analysed for $m=6$ alone): these are $40$-digit finite-block observations, not theorems, with no lower bound on $E_m(X)/N$. The barrier coefficient stays positive down to $m=4$, whereas the local Delaunay mechanism already fails at $m=6$; the atomic certificate is not a rescaled version of the classical local argument.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_1d_and_2m_m_universality.pdf}
+\caption{(a) The one-dimensional magic function $\widehat F_1(k)=k^{2}(1-k)^{3}Q_8(k)$ on $[0,1]$, positive inside, vanishing to second order at $k=0$ and third order at $k=1$. Inset: exact slack $R_{1}(x)=V_1(a_1x)-F_1(x)$ from \leanm{F1D\_gap\_exact} with envelope $|C_4|\sin^{2}(\pi x)/(\pi^{2}x^{4})$, $|C_4|=25585560/(477481\pi^{2})=5.429240584\ldots$, agreeing closely for $x\ge2$ (ratio $3.02$ at $x=1.25$). (b) The $(2m,m)$ family: finite-block barrier coefficient $C_2(m)$ (solid) stays positive down to $m=4$ over $s\in(0,24)$ at $40$ digits, whereas the Delaunay excess of the flat triangle $(1,1,2)$ (dashed) is negative at $m=6$ and positive from $m=7$ on; no tail certificate for $m\ne6$.}\label{fig:1d}
+\end{figure}
+
+\section{Pure-kernel formal verification in Lean~4 and independent cross-checks}\label{sec:formal}
+
+\subsection{Pure-kernel Lean~4.36.0 architecture (\texorpdfstring{$33$}{33} modules, zero external TCB)}
+
+The proof of Theorems~\ref{thm:main-lb}--\ref{thm:main-palm} and Theorem~\ref{thm:main-1d} is verified inside the pure Lean~4.36.0 kernel on top of Mathlib across $33$ modules totalling $26\,728$ lines, $1\,488$ non-internal public theorems, and $224$ public data definitions (Table~\ref{tab:lean}), compiled under strict checking with zero \leanm{ofReduceBool}, \leanm{implemented\_by}, \leanm{extern}, \leanm{unsafe}, or \leanm{opaque}, and zero benchmark imports. A mechanical transitive axiom audit confirms all $1\,488$ theorems depend only on \leanm{propext}, \leanm{Classical.choice}, and \leanm{Quot.sound}, with \texttt{dep\_skews = 0}, $10/10$ exact signature checks passing, and zero external numerical oracles in the trusted computing base.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedleft\arraybackslash}p{0.045\textwidth}>{\raggedleft\arraybackslash}p{0.06\textwidth}>{\raggedleft\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.485\textwidth}@{}}
+\toprule
+Subsystem & Mod. & Thms & Lines & Modules \& declarations \\
+\midrule
+Foundations, Bochner kernel, 1D exact theorem \& legacy benchmark & $5$ & $209$ & $3\,290$ & \leanm{LJBochnerKernel} ($23$), \leanm{LJMod36AtomicCert} ($58$), \leanm{LJ1DExactZeroGap} ($57$), \leanm{LJ2DExplicitCertSoundness} ($33$), \leanm{LJ2DAnalyticBridgeAndUniqueness} ($38$) \\
+\addlinespace[2pt]
+$160$-bit kernel interval engine, Ewald splitting \& constants & $5$ & $290$ & $4\,459$ & \leanm{LJKernelIV} ($168$; $2^{-160}$ \leanm{RI}, scaled $F_n(x)=e^x E_n(x)$, $K=94$ asymptotic), \leanm{LJA2ThetaPoisson} ($59$), \leanm{LJEwaldData} ($16$), \leanm{LJEwaldSpectral} ($12$), \leanm{LJEwaldConstants} ($35$; \leanm{a\_star\_ge\_98\_100}) \\
+\addlinespace[2pt]
+Modulo-36 spectrum, $21$D+tail contraction \& $L^{1}$ Poisson bridge & $6$ & $727$ & $11\,884$ & \leanm{LJMod36Spectral} ($233$), \leanm{LJMod36Operators} ($325$; \leanm{schur\_solution}), \leanm{LJMod36PoissonDeriv} ($37$), \leanm{LJMod36RawPoissonBridge} ($10$), \leanm{LJOperatorWitnessData} ($224$ data defs), \leanm{LJOperatorNumericCert} ($122$) \\
+\addlinespace[2pt]
+Kernel box certificates, sine barriers \& bulk/periodic assembly & $12$ & $150$ & $5\,034$ & \leanm{LJBoxCerts.Common} ($112$), \leanm{CollapsedData} ($2$), \leanm{Shard0}--\leanm{Shard6} ($8$; $40$ origin + $257$ half-cell boxes), \leanm{LJSineBarrier} ($8$), \leanm{LJPeriodicUniquenessBridge} ($17$), \leanm{FinalUnconditionalTheorem} ($3$) \\
+\addlinespace[2pt]
+Finite-$N$ statistical, local configuration \& empirical Palm & $5$ & $112$ & $2\,061$ & \leanm{LJStage4Defs} ($33$), \leanm{LJFiniteExcessAndPacking} ($43$), \leanm{LJLocalRigidityAndVacancy} ($16$), \leanm{LJEmpiricalPalmConvergence} ($11$), \leanm{FinalStage4CrystallizationTheorem} ($9$) \\
+\midrule
+total (all PASS, $3$ std.\ axioms) & $33$ & $1\,488$ & $26\,728$ & $+224$ public data defs; \texttt{dep\_skews = 0}; $10/10$ exact signatures PASS \\
+\bottomrule
+\end{tabular}
+\caption{Pure Lean~4.36.0 architecture across all $33$ production modules. Theorem counts enumerate non-internal public declarations from the compiled environment (\texttt{.thmInfo}) via \texttt{studies/\allowbreak lj2d-crystallization/\allowbreak evidence/\allowbreak scripts/\allowbreak verify\_all.sh}; every theorem passes a transitive axiom audit against $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$ only, with $10/10$ exact zero-extra-hypothesis signatures.}\label{tab:lean}
+\end{table}
+
+The discharge rests on six components: (1) the $160$-bit dyadic engine \leanm{LJKernelIV} (intervals scaled by $2^{160}$, kernel-verified arithmetic, elementary functions, matrix inverses, $F_n=e^xE_n$ by order-$K=94$ expansion for $x\ge100$, error $\le778\times10^{-39}$ at $n=6$); (2) Ewald splitting and constants \leanm{LJA2\allowbreak Theta\allowbreak Poisson}, \leanm{LJEwald\allowbreak Constants}, proving theta Poisson summation and evaluating all constants in $2^{-160}$ intervals of width below $1.5\times10^{-39}$, including \leanm{a\_star\_ge\_98\_100}; (3) the $21$D+tail contraction and $L^1$ Poisson bridge \leanm{LJMod36\allowbreak Spectral}--\leanm{LJMod36\allowbreak Raw\allowbreak Poisson\allowbreak Bridge}, certifying norms, inverses and envelopes and proving $L^1$ inversion, Poisson summation, $\widehat{f_{\Lj}}(0)=0$, $-\tfrac12f_{\Lj}(0)=\etri$; (4) box certificates on $(0,14.5]$: \leanm{Shard0} and \leanm{Shard1}--\leanm{Shard6} in $257$ boxes; (5) factored sine barriers \leanm{LJSineBarrier} giving $\bar b=3$ and $54/1000$; (6) flagship assembly \leanm{Final\allowbreak Unconditional\allowbreak Theorem} and \leanm{FinalStage4\allowbreak Crystallization\allowbreak Theorem}.
+
+\subsection{Independent external interval cross-checks (outside the trusted computing base)}
+
+All constants, norms, half-cell margins, and tail ratios are cross-checked outside the trusted computing base by two zero-oracle interval verifiers. The first is outward-rounded \texttt{mpmath}~1.3.0 at \texttt{dps}$=55$ ($186$-bit), with directed rounding in binary64 and $35$-digit decimal strings and constants from closed forms ($162.66\,\mathrm{s}$). The second is a pure-integer dyadic verifier at $200$ bits ($10.58\,\mathrm{s}$). Both cross-check the rational thresholds in \leanm{LJMod36AtomicCert.lean} ($64$ declarations, $98$ interval checks plus $20$ exact rational checks).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & External cross-check 1 & External cross-check 2 \\
+\midrule
+role & external cross-check (outside TCB) & external cross-check (outside TCB) \\
+arithmetic & $55$ digits ($186$-bit) interval & $200$-bit integer dyadic \\
+implementation & \texttt{mpmath}~1.3.0, \texttt{dps}$=55$ & no library; integer only \\
+special-function oracles & none: closed forms, & none: all enclosures \\ & Ap\'ery, Euler--Maclaurin, $E_n$ & from scratch \\
+half-cell boxes & $1\,122$ & $249$ (own cover) \\
+re-proof of published bounds & --- & $275$ boxes ($14$ cells) \\
+origin subintervals/boxes & $40$ subintervals & $40$ boxes \\
+wall time & $162.66\ \mathrm{s}$ & $10.58\ \mathrm{s}$ \\
+half-cell bounds & reference (directed rounding) & all $14$ re-certified \\
+Lean-source structured audit & $64$ decl., $98$ int.\ + $20$ exact & $64$ decl., $98$ int.\ + $20$ exact \\
+strong-endpoint directed checks & $81$ bin64 + $81$ dec35 exported & $81/81$ bin64, $81/81$ dec35 ($0$ err.) \\
+result & pass & pass \\
+\bottomrule
+\end{tabular}
+\caption{The two independent external interval cross-checks (outside the trusted computing base): $83$ rounded-interval overlaps, $81/81$ directed binary64 and $81/81$ $35$-digit decimal checks (zero wrong-direction roundings), $118$ structured transcription checks against \leanm{LJMod36AtomicCert.lean}, and independent re-certification of the origin slope and all fourteen half-cell bounds ($1\,122$ boxes vs.\ $249$ and $275$, complementing the $257$ kernel boxes).}\label{tab:verifiers}
+\end{table}
+
+\subsection{Exact trusted computing base and claim boundary}\label{sec:boundary}
+
+We state the trusted computing base and claim boundary:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+\item \emph{Trusted computing base of all main theorems (Theorems~\ref{thm:main-lb}--\ref{thm:main-palm} and Theorem~\ref{thm:main-1d})}: solely the Lean~4.36.0 type-checking kernel, the axioms $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$, and inspection that the definitions in \leanm{Final\allowbreak Unconditional\allowbreak Theorem.lean}, \leanm{FinalStage4\allowbreak Crystallization\allowbreak Theorem.lean}, and \leanm{LJ1D\allowbreak ExactZeroGap.lean} ($\VLj$, $E_{\Lj}$, $\Tri$, $\Zsix$, $\Ztwelve$, periodic configurations, off-shell pairs, local bijections, and empirical Palm functionals) faithfully encode the statements in Section~\ref{sec:intro}. Zero Python scripts, floating-point routines, external numerical oracles, or paper-only analytic bridges remain in the trusted computing base.
+\item \emph{Items outside the theorem scope (diagnostics and observations)}: the finite-block $40$-digit scan for $m\in\{4,5,7,8,10\}$ in Table~\ref{tab:family} (Remark~\ref{rem:family-status}), the double-precision Delaunay search in Table~\ref{tab:delaunay}, the relaxed defect energies in Table~\ref{tab:competitors}, the finite-basis $f_{40}$ benchmark \eqref{eq:f40}, and the three-dimensional \texttt{float64} linear-program diagnostic \eqref{eq:3d} are numerical observations and diagnostics; none enters any proof of Theorems~\ref{thm:main-lb}--\ref{thm:main-palm} or Theorem~\ref{thm:main-1d}.
+\item \emph{Finite-$N$ geometric scope}: as in Remark~\ref{rem:polycrystal-scope}, Theorems~\ref{thm:main-local}--\ref{thm:main-palm} prove bulk local crystallization for a $1-o(1)$ fraction and empirical Palm convergence along arbitrary asymptotically optimal sequences; they permit macroscopic polycrystalline grains and $o(N)$ boundary/grain-boundary defects, and make no claim of global defect-free monocrystalline rigidity for individual finite-$N$ ground states.
+\end{enumerate}
+
+\subsection{Reproducibility}
+
+All $33$ Lean~4.36.0 modules (under \texttt{lean/\allowbreak Conjectures/\allowbreak LJCrystallization/\allowbreak Lean/}), the audit driver \texttt{studies/\allowbreak lj2d-crystallization/\allowbreak evidence/\allowbreak scripts/\allowbreak verify\_all.sh} (zero-forgery hygiene and zero benchmark imports across all $33$ modules, dependency consistency with \texttt{dep\_skews = 0}, $1\,488$ non-internal public theorems---$1\,376$ core/certificate plus $112$ finite-$N$---$224$ public data definitions, batched axiom audits, and $10/10$ exact signature checks), the two external interval cross-checkers, and the figure scripts will be archived publicly and tagged upon submission at \texttt{https://github.com/FormalChem/FormalChem-Research}. The archive is being prepared; we make no claim that it is already on the default branch.
+
+\section{Conclusion, open problems, and acknowledgements}\label{sec:conclusion}
+
+\subsection{What has been proved}
+
+For the two-dimensional untruncated $(12,6)$ potential at free density we have established, inside the pure Lean~4.36.0 kernel with zero external numerical trusted computing base: (i) the exact lower bound $E_{\Lj}(X)/N\ge\etri$ and $\lim_{N\to\infty}E_{\Lj}^{*}(N)/N=\etri$ along explicit clusters of $\astarr\Tri$ (Theorems~\ref{thm:main-lb}--\ref{thm:main-limit}); (ii) unconditional strict periodic global uniqueness (Theorem~\ref{thm:main-unique}); (iii) unconditional quantitative finite-$N$ statistical, local configuration, and empirical Palm crystallization along every asymptotically optimal sequence (Theorems~\ref{thm:main-pair}--\ref{thm:main-palm}); and (iv) an exact closed-form one-dimensional companion theorem (Theorem~\ref{thm:1d}). For $(2m,m)$, $m=6$ is proved in full while $m\in\{4,5,7,8,10\}$ is a $40$-digit finite-block observation with no lower bound asserted (Theorem~\ref{thm:main-family}). The mechanism is a single folded atomic system with common damping on both Laplace-split halves and Hermite matching at every admissible modulo-36 shell, exact with strictly positive slacks off the shells.
+
+\subsection{Open problems}
+
+\begin{problem}[Three-dimensional crystallization]
+Prove or disprove that the ground state of the untruncated $(12,6)$ potential in $\R^{3}$ is the hexagonal close-packed lattice ($-8.61107118$ per particle, below face-centred cubic at $-8.61020023$). The finite-basis \texttt{float64} two-point Fourier program stops at $-9.13157219$, a gap of $0.52050$; this does not rule out all two-point bounds, but motivates three-point positive-semidefinite relaxations adapted to close-packed stacking.
+\end{problem}
+
+\begin{problem}[Global monocrystalline rigidity and Wulff asymptotics]
+Theorems~\ref{thm:main-local}--\ref{thm:main-palm} allow polycrystalline grains and $o(N)$ defects. For exact finite-$N$ ground states, establish (or refute) global monocrystalline rigidity, sharp $O(\sqrt N)$ surface asymptotics, Wulff convergence, and $O(N^{3/4})$ boundary fluctuations analogous to \cite{FriedrichKreutz2023,FriedrichKreutz2025}.
+\end{problem}
+
+\begin{problem}[Positive-temperature transitions and non-periodic zero-excess processes]
+At $\beta^{-1}>0$, characterise the phase diagram (crystalline or hexatic order, melting). At zero temperature, characterise all shift-invariant point processes with energy per particle $\etri$: whether a non-periodic process achieves zero excess remains open.
+\end{problem}
+
+\begin{problem}[Other exponents and compressed fixed-density optimality]
+For $m\in\{4,5,7,8,10\}$ the construction is observed positive on a finite block but not certified on the unbounded tail (Remark~\ref{rem:family-status}); the exact threshold of $m$ (and $(p,q)$) for an exact two-point certificate remains open. At fixed density $\rho>\rho^{*}$, whether the compressed triangular lattice $e_{\Tri}(\rho)$ is the exact ground-state energy per particle also remains open.
+\end{problem}
+
+\subsection{AI-assisted research methodology and author responsibility}\label{sec:ai}
+
+This work is a human-directed, AI-collaborative research programme. The research question, free-density formulation, decision to abandon the local Delaunay route, and proof architecture were set by the project lead, Keqin Hu (Oasis Era, \texttt{hkq@lvzhou.tech}). The exploration, interval-certification code, Lean~4 formalization, and adversarial cross-checking were carried out with three large language models; claims that did not survive re-derivation or formal verification were discarded. No mathematical claim rests on the authority of a language model: every main theorem is proved unconditionally inside the pure Lean~4.36.0 kernel with a mechanical transitive axiom audit against the three standard axioms only, and all external cross-checks and diagnostics are demarcated in Section~\ref{sec:boundary}. Keqin Hu has verified the logical structure of every argument and accepts full scholarly responsibility for any error.
+
+\subsection*{Acknowledgements}
+
+We thank the developers of Lean~4 and Mathlib and the authors of the prior works cited here, in particular \cite{OpenAIMath090}, \cite{Colbrook2026}, and \cite{CKMRV2022}. The computational work used a single multi-core workstation without GPU acceleration. All code, formal proofs and certificate data will be archived publicly and tagged upon submission at \url{https://github.com/FormalChem/FormalChem-Research}.
+
+\appendix
+
+\section{Auxiliary analytic lemmas}\label{app:aux}
+
+\begin{lemma}[Log-concavity of a single sine-square factor]\label{lem:sine-logconcave}
+Let $\kappa>0$ and $a\in I$. On any interval $[u,v]$ not containing a zero of $\sin\kappa(s-a)$, put $g_a(s)=\bigl(2\sin\kappa(s-a)\bigr)^{2}$. Then $s\mapsto\log g_a(s)$ is concave on $[u,v]$, and $g_a(s)\ge\min\{g_a(u),g_a(v)\}$ there.
+\end{lemma}
+
+\begin{proof}
+With $x=\kappa(s-a)$, $g_a=4\sin^{2}x$ and $(\log g_a)''=-2\kappa^{2}/\sin^{2}x<0$. Concavity of $\log g_a$ and $s=(1-\theta)u+\theta v$ give the endpoint bound by Jensen's inequality.
+\end{proof}
+
+\begin{lemma}[Log-concavity of the divided barrier]\label{lem:sine-logconcave-quotient}
+Let $\kappa=\pi/36$, $m\in I$, and let $[u,v]$ contain $m$ with $|s-m|<\pi/\kappa$ and $\kappa(s-a)\notin\pi\Z$ for every $a\in I\setminus\{m\}$. Then $g_m(s)=\Pi(s)/(s-m)^{2}$ extends smoothly to $s=m$ with $g_m(m)=Q_m>0$, is positive and log-concave on $[u,v]$, and satisfies
+\begin{equation}\label{eq:quotient-second}
+\frac{\Dd^{2}}{\Dd s^{2}}\log g_m(s)
+=2\Bigl(\frac{1}{(s-m)^{2}}-\kappa^{2}\csc^{2}\kappa(s-m)\Bigr)
+-\sum_{a\in I\setminus\{m\}}2\kappa^{2}\csc^{2}\kappa(s-a)\ \le\ 0
+\end{equation}
+for $s\in[u,v]\setminus\{m\}$, extending continuously to $s=m$ with anchor contribution $-\tfrac23\kappa^{2}<0$.
+\end{lemma}
+
+\begin{proof}
+Factor $g_m$ as in \eqref{eq:anchor-factor}. The anchor factor extends to an even positive smooth function with value $4\kappa^{2}$ at $s=m$, so $g_m$ extends with $g_m(m)=Q_m>0$. Each factor $(2\sin\kappa(s-a))^{2}$ ($a\ne m$) contributes $-2\kappa^{2}\csc^{2}\kappa(s-a)<0$ to $(\log g_m)''$; the anchor contributes the first term of \eqref{eq:quotient-second}, which is $\le0$ because $|\sin w|\le|w|$ gives $\csc^{2}w\ge w^{-2}$ at $w=\kappa(s-m)$ (limit $-\tfrac23$ at $w=0$). Hence $(\log g_m)''\le0$.
+\end{proof}
+
+Lemma~\ref{lem:sine-logconcave-quotient} gives the sharpest endpoint bounds for $\Pi(s)/(s-m)^{2}$.
+
+\begin{lemma}[Origin slope transfer]\label{lem:origin}
+Let $0<\delta\le1$ and $J=\widetilde J+\Delta J$ on $[0,\delta]$, with $\Delta J\in C^{2}([0,1])$, $|\Delta J''|\le2M_0$ on $[0,1]$, $\Delta J'(1)=0$ and $J(0)=0$. Suppose $\widetilde J$ is differentiable on $[0,\delta]$ with $\widetilde J'(t)\ge c_0$ there, and $c_0\ge2M_0$. Then $J\ge0$ on $[0,\delta]$; if moreover $c_0>2M_0$, then $J'(t)>0$ and $J(t)>0$ for all $t\in(0,\delta]$.
+\end{lemma}
+
+\begin{proof}
+The mean value theorem on $\Delta J'$ between $t$ and $1$ gives $\Delta J'(t)=-\int_t^1\Delta J''(u)\Dd u\ge-2M_0(1-t)$, so $J'(t)=\widetilde J'(t)+\Delta J'(t)\ge c_0-2M_0(1-t)\ge c_0-2M_0\ge0$ since $\delta\le1$. Thus $J$ is nondecreasing on $[0,\delta]$ with $J(0)=0$, giving $J\ge0$; if $c_0>2M_0$ then $J'(t)\ge c_0-2M_0>0$, so $J(t)>0$ for $t\in(0,\delta]$.
+\end{proof}
+
+Inside the kernel, \leanm{LJBoxCerts.\allowbreak Shard0} certifies $\widetilde J_H'(s)\ge44$ on $(0,1/25)$, and \leanm{LJPeriodic\allowbreak Uniqueness\allowbreak Bridge.\allowbreak origin\_slope\_transfer\_nonneg\_right} applies the mean value theorem with $c_0=44\ge2M_0$ to conclude $J_H\ge0$ on $[0,1/25]$ (safety factor $44/0.28331\approx155.3$ against the external $M_0\le0.14166$, $2M_0\le0.28331$). Outside the trusted computing base, the $55$-digit cross-checker reports $\widetilde J_H'(s)\ge44.736$ (exact slope $>44.45$, safety factor $157.9$) and $J_R\ge2.7\times10^{8}$, whereas \leanm{Shard0} certifies $\widetilde J_R(s)>\mathrm{tail\_curv\_err}(0)$ on $(0,1/25]$.
+
+\begin{lemma}[Union bound for the sign certification]\label{lem:cover}
+Suppose \textup{(C1)}--\textup{(C3)} hold, and that (a) on $(0,\delta]$ ($\delta=1/25$), Lemma~\ref{lem:origin} holds with $J_H(0)=0$ and $c_0>2M_0$, while $\widetilde J_R>M_0$ with $\Delta J_R(1)=\Delta J_R'(1)=0$, $|\Delta J_R''|\le2M_0$ on $[0,1]$; (b) on $[0.04,0.5]$, $\widetilde J_H(s)>M_0s(2-s)+10^{-18}$ with $|\Delta J_H(0)|\le10^{-18}$, $\Delta J_H'(1)=0$, $|\Delta J_H''|\le2M_0$ on $[0,1]$; (c) on every remaining half-cell of $[0.04,14.5]$, Lemma~\ref{lem:transfer} holds with strict margin $c>M$ ($c/M\ge1.658$); (d) on $[14.5,23)$ and $[23,\infty)$, \eqref{eq:tails} holds with $C_{\mathrm{abs}}\bar b>K$ (safety factors $\ge1.5927$, $\ge5.739$). Then $J_R\ge0$ on $(0,\infty)$ and $J_H\ge0$ on $[0,\infty)$, strictly positive for $s>0$, $s\notin\mathcal N$.
+\end{lemma}
+
+\begin{proof}
+Every $s>0$ lies in one of the four regimes (interior or shared closed seam). (a) Lemma~\ref{lem:origin} gives $J_H(s)>0$; for $J_R$, Lemma~\ref{lem:jet} on $[s,1]$ anchored at $m=1$ gives $|\Delta J_R(s)|\le M_0(1-s)^{2}\le M_0$, so $J_R(s)>0$. (b) Integrating $|\Delta J_H'(t)|\le2M_0(1-t)$ gives $|\Delta J_H(s)|\le M_0s(2-s)+10^{-18}<\widetilde J_H(s)$. (c) Lemma~\ref{lem:transfer} gives $J(s)\ge0$, strictly when $s\ne m$. (d) Lemma~\ref{lem:sine-logconcave-quotient} gives $\Pi(s)/(s-m)^{2}\ge\bar b$, and Lemma~\ref{lem:jet} with \eqref{eq:tails} gives $J(s)\ge(C_{\mathrm{abs}}\bar b-K)(s-m)^{2}\ge0$, strictly when $s\ne m$. Since the closed regimes cover $(0,\infty)$ and $J_H(0)=0$ by Proposition~\ref{prop:equilibrium}, the conclusion follows.
+\end{proof}
+
+{\footnotesize
+\setlength{\bibsep}{0pt plus 0.3ex}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+}
+
+\end{document}

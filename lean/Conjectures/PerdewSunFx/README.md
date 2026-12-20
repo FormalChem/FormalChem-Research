@@ -7,10 +7,10 @@ It contains **two complementary Lean 4.36.0 formalization milestones** (both zer
 1. **Flagship Unconditional All-Rank & Compact-Operator Proof (`Stage7CClosure/` + `Stage7BridgeRepair/` + `SchurPSD/lean/`, standalone workspace — 5,237 modules, 122,460 audited declarations):** proves unconditionally in the Lean 4.36.0 kernel that
    $$-E_x[\gamma] \le C \int_{\mathbb{R}^3} \rho(x)^{4/3}\,\mathrm{d}x, \qquad C < 1.09235112, \qquad \frac{C}{2^{1/3}} < 0.86699966 < 0.867, \qquad F_x = \frac{C}{C_{\mathrm{Dirac}}} < 1.17390748 < 1.174,$$
    closing **99.660%** of the gap from Lewin–Lieb–Seiringer ($1.2490$) to the Lane–Emden $n = 3$ constant $C_1 = 1.091817185786\ldots$, simultaneously for **every finite-rank Pauli 1-RDM, every countable-rank Pauli 1-RDM, every trace-class 1-RDM, and every compact or trace-class positive self-adjoint operator $0 \le T \le 1$ on $L^2(\mathbb{R}^3, \mathbb{C})$**.
-   - **arXiv-ready manuscript:** [`manuscripts/perdew-sun-exact-exchange-arxiv/main.pdf`](../../../manuscripts/perdew-sun-exact-exchange-arxiv/main.pdf) ([`main.tex`](../../../manuscripts/perdew-sun-exact-exchange-arxiv/main.tex), 19 pages).
+   - **arXiv-ready manuscript:** [`studies/perdew-sun-exact-exchange/paper/main.pdf`](../../../studies/perdew-sun-exact-exchange/paper/main.pdf) ([`main.tex`](../../../studies/perdew-sun-exact-exchange/paper/main.tex), 19 pages).
 
 2. **Root-Buildable Catalog Suite (`Sub120/`, `N2Bridge/`, `Core/`, `N2/` — 290 modules, 61 registered declarations in [`formalization.yaml`](../../../registry/formalization.yaml)):** archives the earlier scale-localized sine-window milestone ($C_{\mathrm{pol}} \le 1.1158556$, $F_x < 1.20$, breaking the additive-envelope barrier $\frac{3}{2}(\pi/6)^{1/3} \approx 1.208994$) and the exact three-dimensional two-electron Bloch-sphere identity and conditional radial transfer theorem (`N2Bridge/`).
-   - **Earlier milestone manuscript:** preserved intact in [`paper/main.tex`](../../../evidence/PerdewSunFx/paper_archive/main.tex).
+   - **Earlier milestone manuscript:** preserved intact in [`paper/main.tex`](../../../studies/perdew-sun-exact-exchange/evidence/paper_archive/main.tex).
 
 ---
 
@@ -85,14 +85,14 @@ We keep verification tiers strictly separate and never conflate non-Lean records
 
 | Path | Contents | Modules | Build Mode |
 |---|---|---:|---|
-| [`Stage7CClosure/`](../../../workspaces/PerdewSunFx/Stage7CClosure/) | Unconditional `F_x < 1.174` / `C/2^(1/3) < 0.867` closure (37-block complex Laguerre–Mellin + Yukawa cert, 133/133 bands, 18,057/18,057 leaves, 80-bit Lobatto engine, `TraceClass.lean`, `UnconditionalTraceClass.lean`) | 5,212 | Standalone (`verify.py`) |
-| [`Stage7BridgeRepair/`](../../../workspaces/PerdewSunFx/Stage7BridgeRepair/) | Repaired analytic bridge (`S7DirectTailDecay`, `S7SmallScaleSplit`, `S7Assembly`) | 3 | Prerequisite of `Stage7CClosure` |
-| [`SchurPSD/`](../../../workspaces/PerdewSunFx/SchurPSD/lean/) | 48-module standalone Lean workspace (`lean/PerdewSunSchurPSD/` 34-module baseline + `lean/PerdewSunSchurPSD6/` 14-module complex analytic bridge; 22 modules in `Stage7CClosure` transitive base) + non-Lean C++17/`Arb` certificates and report | 48 | Standalone / Prerequisite |
+| [`Stage7CClosure/`](../../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/) | Unconditional `F_x < 1.174` / `C/2^(1/3) < 0.867` closure (37-block complex Laguerre–Mellin + Yukawa cert, 133/133 bands, 18,057/18,057 leaves, 80-bit Lobatto engine, `TraceClass.lean`, `UnconditionalTraceClass.lean`) | 5,212 | Standalone (`verify.py`) |
+| [`Stage7BridgeRepair/`](../../../studies/perdew-sun-exact-exchange/workspaces/Stage7BridgeRepair/) | Repaired analytic bridge (`S7DirectTailDecay`, `S7SmallScaleSplit`, `S7Assembly`) | 3 | Prerequisite of `Stage7CClosure` |
+| [`SchurPSD/`](../../../studies/perdew-sun-exact-exchange/workspaces/SchurPSD/lean/) | 48-module standalone Lean workspace (`lean/PerdewSunSchurPSD/` 34-module baseline + `lean/PerdewSunSchurPSD6/` 14-module complex analytic bridge; 22 modules in `Stage7CClosure` transitive base) + non-Lean C++17/`Arb` certificates and report | 48 | Standalone / Prerequisite |
 | [`Sub120/`](Sub120/) | Earlier 5-channel sine-window `F_x < 1.20` formalization (7 registered theorems) | 234 | Root `lake build` |
 | [`N2Bridge/`](N2Bridge/) | Two-electron Bloch-sphere identity and conditional radial transfer theorem (54 registered theorems) | 18 | Root `lake build` |
 | [`Core/`](Core/) & [`N2/`](N2/) | Shared radial analyser and $N=2$ supporting machinery + `Main.lean` | 38 | Root `lake build` |
-| [`certificates/`](../../../evidence/PerdewSunFx/certificates/) | Earlier `Sub120/` and exact-rational numerical records | — | Data |
-| [`paper/`](../../../evidence/PerdewSunFx/paper_archive/) | Preserved companion manuscript for the earlier `Sub120/` ($F_x < 1.20$) and `N2Bridge/` milestone | — | LaTeX source |
+| [`certificates/`](../../../studies/perdew-sun-exact-exchange/evidence/certificates/) | Earlier `Sub120/` and exact-rational numerical records | — | Data |
+| [`paper/`](../../../studies/perdew-sun-exact-exchange/evidence/paper_archive/) | Preserved companion manuscript for the earlier `Sub120/` ($F_x < 1.20$) and `N2Bridge/` milestone | — | LaTeX source |
 
 ---
 
