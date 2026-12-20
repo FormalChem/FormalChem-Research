@@ -9,7 +9,7 @@ SCALE = 10**12
 
 
 def partitions():
-    sys.path.insert(0, str(HERE.parents[3] / 'evidence/MorseAnd2DLJ/m8_engine/morse3d'))
+    sys.path.insert(0, str(HERE.parents[3] / 'studies/morse8-global-optimality/evidence/m8_engine/morse3d'))
     import morse3_separation as sep
     splits = {}
 

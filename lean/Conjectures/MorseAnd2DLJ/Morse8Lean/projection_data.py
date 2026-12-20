@@ -221,7 +221,7 @@ end Morse8
 
 
 def coefficients():
-    return json.loads((Path(__file__).resolve().parents[4] / "evidence/MorseAnd2DLJ/morse8_data"
+    return json.loads((Path(__file__).resolve().parents[4] / "studies/morse8-global-optimality/evidence/morse8_data"
             / "projection_coefficients.json").read_text())
 
 

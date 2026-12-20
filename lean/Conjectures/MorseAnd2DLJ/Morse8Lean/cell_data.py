@@ -9,7 +9,7 @@ from projection_data import code_of, curve_source, matrix_source
 
 
 def cells(n, mask):
-    data = (Path(__file__).resolve().parents[4] / "evidence/MorseAnd2DLJ/morse8_data"
+    data = (Path(__file__).resolve().parents[4] / "studies/morse8-global-optimality/evidence/morse8_data"
             / "cell_coefficients.json")
     return [row for row in json.loads(data.read_text())
             if (row['n'], row['mask']) == (n, mask)]

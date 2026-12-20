@@ -16,7 +16,7 @@ from pathlib import Path
 import re
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "evidence/MorseAnd2DLJ/m8_engine"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "studies/morse8-global-optimality/evidence/m8_engine"))
 TARGET = Fraction(-2204290079, 100000000)
 
 

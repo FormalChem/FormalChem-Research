@@ -85,7 +85,7 @@ The global-optimality claims for planar $\mathrm{LJ}_5$, $\mathrm{LJ}_6$, and $\
    - the exact rational witness upper bounds for $\mathrm{LJ}_4$–$\mathrm{LJ}_8$ and Morse $\mathrm{M}_8$ ($\mathrm{D}_{2d}$ and $\mathrm{C}_s$), the Morse energy crossover $\rho^* \in (3, 6)$, witness non-congruence, and the conditional $\mathrm{M}_8$ structural phase transition.
 
 2. **Layer 2 — External Interval-Arithmetic & Rational Certificate Replay (198 Bodies, SHA-256 Pinned):**
-   The concrete numerical exclusion trees, localization leaves, star-budget computations, and lifted LP/SDP dual rows instantiating the hypotheses of the Lean assembly theorems for planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$ are generated and replayed outside the Lean kernel. Their SHA-256 digests are pinned in [`certificates/manifest.json`](../../../evidence/MorseAnd2DLJ/certificates/manifest.json) (198 entries: $N=4$: 3; $N=5$: 8; $N=6$: 43; $N=7$: 144), and the author-run replay summary is recorded in [`certificates/master_lj2d_4_7_report.json`](../../../evidence/MorseAnd2DLJ/certificates/master_lj2d_4_7_report.json) (`status: verified`, `total_failures: 0`, `open_leaves: 0`, `uniqueness_proved: true` at every level, with minimum-separation radius $r_{\min} = 2237/2500$ and rigidity radius $R_{\max} = 1/32$):
+   The concrete numerical exclusion trees, localization leaves, star-budget computations, and lifted LP/SDP dual rows instantiating the hypotheses of the Lean assembly theorems for planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$ are generated and replayed outside the Lean kernel. Their SHA-256 digests are pinned in [`certificates/manifest.json`](../../../studies/morse8-global-optimality/evidence/certificates/manifest.json) (198 entries: $N=4$: 3; $N=5$: 8; $N=6$: 43; $N=7$: 144), and the author-run replay summary is recorded in [`certificates/master_lj2d_4_7_report.json`](../../../studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json) (`status: verified`, `total_failures: 0`, `open_leaves: 0`, `uniqueness_proved: true` at every level, with minimum-separation radius $r_{\min} = 2237/2500$ and rigidity radius $R_{\max} = 1/32$):
 
 | $N$ | Proved Lower Bound $L_N$ (Layer 2 Report) | Kernel-Verified Upper Bound (Layer 1 Lean) | Non-Candidate Graphs Excluded | Open Leaves |
 |---:|---|---|---:|---:|
@@ -740,7 +740,7 @@ bash scripts/verify_axioms.sh --profile standard_only \
   MorseSeparationAndTransition.morse8_structural_phase_transition
 ```
 
-For the external computer-assisted certificate layer (198 bodies supporting planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$), file-integrity digests are pinned in [`certificates/manifest.json`](../../../evidence/MorseAnd2DLJ/certificates/manifest.json) and the recorded replay summary is in [`certificates/master_lj2d_4_7_report.json`](../../../evidence/MorseAnd2DLJ/certificates/master_lj2d_4_7_report.json). Once the external archive is fetched, digest integrity can be verified with:
+For the external computer-assisted certificate layer (198 bodies supporting planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$), file-integrity digests are pinned in [`certificates/manifest.json`](../../../studies/morse8-global-optimality/evidence/certificates/manifest.json) and the recorded replay summary is in [`certificates/master_lj2d_4_7_report.json`](../../../studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json). Once the external archive is fetched, digest integrity can be verified with:
 
 ```bash
 sha256sum -c <(PYTHONDONTWRITEBYTECODE=1 python3 -B - <<'PY'

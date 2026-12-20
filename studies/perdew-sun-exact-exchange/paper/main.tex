@@ -1,0 +1,1465 @@
+% ---------------------------------------------------------------------------
+%  arXiv preprint source.
+%  Build:  tectonic -X compile main.tex     (pdflatex + bibtex compatible)
+% ---------------------------------------------------------------------------
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\emergencystretch}{4em}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+            pdfauthor={FormalChem Collaboration},
+            pdftitle={Unconditional Machine-Checked Proof of the Global Perdew-Sun
+                      Exact-Exchange Bounds (Fx < 1.174 and C / 2^(1/3) < 0.867)
+                      for All Finite-Rank, Trace-Class, and Compact One-Body
+                      Density Matrices},
+            pdfkeywords={Lieb-Oxford inequality, Perdew-Sun conjecture,
+                         exact exchange, density functional theory,
+                         Schur-Bochner duality, compact operators,
+                         computer-assisted proof, Lean 4}]{hyperref}
+
+% --- Spacing & list hygiene -------------------------------------------------
+\setlist{itemsep=2pt, topsep=3pt, parsep=0pt}
+\titlespacing*{\section}{0pt}{1.6ex plus 0.3ex minus 0.2ex}{0.7ex plus 0.1ex}
+\titlespacing*{\subsection}{0pt}{1.1ex plus 0.2ex minus 0.1ex}{0.45ex plus 0.1ex}
+\titlespacing*{\paragraph}{0pt}{0.6ex plus 0.1ex}{0.6em}
+\setcounter{tocdepth}{1}
+
+% --- Author metadata --------------------------------------------------------
+\newcommand{\ManuscriptAuthor}{FormalChem Collaboration}
+\newcommand{\ManuscriptAffiliation}{Oasis Era}
+\newcommand{\ManuscriptEmail}{\href{mailto:hkq@lvzhou.tech}{hkq@lvzhou.tech}}
+\newcommand{\RepoURL}{\url{https://github.com/FormalChem/FormalChem-Research}}
+
+% --- Theorem environments ---------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\numberwithin{equation}{section}
+
+% --- Notation ---------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ENN}{\mathbb{R}_{\ge 0}^\infty}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Cpol}{C_{\mathrm{pol}}}
+\newcommand{\Cunpol}{C_{\mathrm{unpol}}}
+\newcommand{\Cdirac}{C_{\mathrm{Dirac}}}
+\newcommand{\Fx}{F_x}
+\newcommand{\Ex}{E_x}
+\newcommand{\Lean}{\textsf{Lean}~4}
+\newcommand{\LeanV}{\textsf{Lean}~4.36.0}
+\newcommand{\codeus}{\textunderscore\allowbreak}
+\newcommand{\code}[1]{\texttt{\let\_\codeus #1}}
+
+\allowdisplaybreaks
+
+\begin{document}
+
+\title{\bfseries Unconditional Machine-Checked Proof of the Global\\
+Perdew--Sun Exact-Exchange Bounds
+(\texorpdfstring{$F_x < 1.174$}{Fx < 1.174} and
+\texorpdfstring{$C / 2^{1/3} < 0.867$}{C / 2\^{}(1/3) < 0.867})\\
+for All Finite-Rank, Trace-Class, and Compact\\
+One-Body Density Matrices}
+
+\author{\ManuscriptAuthor\thanks{Project supervision, research direction, and
+verification review: Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
+Prepared with AI-assisted proof exploration, \textsf{Lean}~4 formalization,
+manuscript drafting, and independent cross-model technical auditing by
+\textbf{Claude, Gemini, and GPT}; Keqin~Hu assumes full scientific and academic
+responsibility for all claims and proofs.  The self-contained formal development
+is publicly archived at \RepoURL{} under
+\texttt{studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/}.}\\[2pt]
+\small \ManuscriptAffiliation \quad$\cdot$\quad \ManuscriptEmail}
+
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+For a single spin channel in $\R^3$, let $0 \le T \le 1$ be any admissible
+fermionic one-body reduced density matrix on $L^2(\R^3,\C)$ with density
+$\rho(x) = \gamma(x,x)$ and Slater (Hartree--Fock) exact-exchange magnitude
+$-\Ex[\gamma] = \frac{1}{2}\iint_{\R^3\times\R^3}\abs{\gamma(x,y)}^2
+\abs{x-y}^{-1}\dd x\dd y$.  Relative to the Dirac constant
+$\Cdirac = \frac{3}{4}(6/\pi)^{1/3} \approx 0.9305257363$, the Perdew--Sun
+tight-exchange programme seeks sharp universal upper bounds on the single-spin
+constant $C$, its spin-unpolarized counterpart $C/2^{1/3}$, and the global
+enhancement factor $\Fx = C/\Cdirac$ near the conjectured Lane--Emden $n=3$
+value $C_1 = 1.091817185786\ldots$ ($\Fx(C_1) \approx 1.1733337$).  Whereas peer-reviewed general-density bounds---Lewin--Lieb--Seiringer
+($C \le 1.2490$) and Li (Phys.\ Rev.\ A, 2026; $C \le 1.2097$)---lie above the
+additive-envelope barrier $\frac{3}{2}(\pi/6)^{1/3} \approx 1.208994$, and our
+earlier formalizations reached $\Fx < 1.20$ ($C \le 1.1158556$), a contemporary
+public preprint by Ye~Li (\code{arXiv:2612.19596v2}, December 2026, pending
+peer review and independent verification of its computational certificate)
+reports a tighter bound $C \le 1.091840$ ($C - C_1 < 2.3\times 10^{-5}$) and
+sharp attainment at $C_1$ for all two-electron Slater determinants.  Complementing
+analytic and floating-point computer-assisted studies, we present an end-to-end,
+zero-oracle \LeanV{} kernel proof establishing
+\[
+  C < 1.09235112,\qquad
+  \frac{C}{2^{1/3}} < 0.86699966 < 0.867
+  \quad\Longrightarrow\quad
+  \Fx = \frac{C}{\Cdirac} < 1.17390748 < 1.174,
+\]
+where the unpolarized $0.867$ benchmark is slightly tighter and directly implies
+$\Fx < 1.174$, closing $99.660\%$ of the gap from Lewin--Lieb--Seiringer to
+$C_1$.
+
+Our distinctive contributions are twofold.  First, we provide an
+\emph{end-to-end pure \LeanV{} kernel certification with zero external numeric
+oracles}: (i)~a scale-covariant complex Hermitian Schur--Bochner duality
+pairing $37$ PSD spectral blocks ($30$ paired-degree-$12$ Laguerre--Mellin
+blocks over $8$ widths and $7$ Yukawa blocks over $14$ rates, with an isolated
+negative contact column at rate $1/256$) against a $1{,}997$-knot profile;
+(ii)~a direct nonpositivity engine ($u\,\mathrm{complexResidual} \le 0$)
+discharging all $58$ small-scale panels, $134/134$ tail slabs, and $133/133$
+bands ($18{,}057/18{,}057$ leaves) via $80$-bit exact dyadic arithmetic (cutoff
+$64$), radix-packed polynomial evaluation, and variable-order
+Chebyshev--Lobatto collocation on the hardest $62$ bands; and (iii)~a
+measure-theoretic monotone-convergence/Fatou bridge.  Second, we establish an
+\emph{explicit continuous-operator formalization} covering finite-rank and
+countable-rank Pauli 1-RDMs, trace-class 1-RDMs, and compact or trace-class
+positive self-adjoint operators $0 \le T \le 1$ on $L^2(\R^3,\C)$ via spectral
+representations: extended-real bounds hold without integrability assumptions,
+finite real-valued bounds assume $\rho^{4/3}\in L^1$ (handling Lean's
+\code{ENNReal.\allowbreak toReal} $\top = 0$ convention), and operator-level
+statements are formulated for spectral densities.
+
+The development \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak } spans
+$5{,}237$ \LeanV{} modules ($227{,}270$ lines) and $122{,}460$ audited kernel
+declarations under Mathlib~v4.36.0, with zero \code{sorry}, \code{admit},
+custom axioms, \code{native\_decide}, \code{ofReduceBool}, or
+\code{trustCompiler}, and axiom closure strictly
+\code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}.  Three distinct questions
+remain open and unclaimed: sharp attainment at $C_1$ for general $N \ge 3$ and
+all operators $0 \le T \le 1$ (as well as pure \Lean{} kernel formalization of
+the $N=2$ sharp result and of bounds as tight as $1.091840$; our current kernel
+gap is $\approx 5.34\times 10^{-4}$ in $C$), the pointwise local SCAN inequality
+$\Fx(\mathbf{r}) \le 1.174$, and the many-body Lieb--Oxford constant
+$C_{\mathrm{LO}}$.
+\end{abstract}
+
+{\small\tableofcontents}
+
+% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+% ===========================================================================
+
+\subsection{Exact-exchange versus many-body Lieb--Oxford constants}
+
+Bounding fermionic Coulomb exchange energy solely by the local electron density
+$\rho$ is a cornerstone of mathematical physics and density functional theory
+(DFT) \cite{Dirac1930,Hohenberg1964,Kohn1965,Lieb1979,LiebOxford1981}.  Two
+mathematically distinct universal constants must be separated carefully:
+\begin{enumerate}
+\item The \emph{many-body Lieb--Oxford constant} $C_{\mathrm{LO}}$ bounds the
+  total indirect Coulomb energy (direct Hartree energy minus full many-body
+  repulsion) over arbitrary $N$-electron wavefunctions or mixed states
+  \cite{Lieb1979,LiebOxford1981,ChanHandy1999,BenguriaBleyLoss2012,Lewin2022,
+  Li2026,Palsson2026}.
+\item The \emph{Kohn--Sham (Slater/Hartree--Fock) exact-exchange constant}
+  $\Cpol$ bounds the pure Fock exchange energy of a single-spin fermionic
+  one-body reduced density matrix (1-RDM) $0 \le T \le 1$ on $L^2(\R^3,\C)$
+  with kernel $\gamma(x,y)$ and density $\rho(x) = \gamma(x,x)$:
+  \begin{equation}
+    -\Ex[\gamma]
+    \;:=\; \frac{1}{2}\iint_{\R^3\times\R^3}
+      \frac{\abs{\gamma(x,y)}^2}{\abs{x-y}}\dd x\dd y
+    \;\le\; \Cpol \int_{\R^3} \rho(x)^{4/3}\dd x.
+    \label{eq:exchange-bound}
+  \end{equation}
+\end{enumerate}
+This manuscript addresses exclusively $\Cpol$ in \eqref{eq:exchange-bound} and
+its spin-unpolarized and Dirac-normalized forms, which enter non-empirical
+semilocal DFT functionals such as PBE and SCAN
+\cite{Perdew1996,Perdew2014,Sun2015}.
+
+\subsection{Global thresholds and the additive-envelope barrier}
+
+Relative to the spin-polarized Dirac exchange constant \cite{Dirac1930}
+\begin{equation}
+  \Cdirac \;:=\; \frac{3}{4}\left(\frac{6}{\pi}\right)^{1/3}
+  \;=\; 0.9305257363491\ldots,
+  \qquad
+  \Cdirac^3 \;=\; \frac{81}{32\pi},
+  \label{eq:c-dirac}
+\end{equation}
+any single-spin constant $C$ yields the \emph{spin-unpolarized} (closed-shell)
+constant $\Cunpol = C / 2^{1/3}$ (two identical spin channels of total density
+$2\rho$ and exchange $2(-\Ex[\gamma])$) and the \emph{global exchange
+enhancement factor}
+\begin{equation}
+  \Fx \;=\; \frac{C}{\Cdirac}
+  \;=\; \frac{C/2^{1/3}}{\frac{3}{4}(3/\pi)^{1/3}}.
+  \label{eq:fx-def}
+\end{equation}
+Four benchmarks appear across the DFT and mathematical physics literature
+\cite{Perdew2014,Sun2015,PerdewSun2022,Crisostomo2023}:
+\begin{enumerate}
+\item \textbf{Global enhancement threshold $\Fx = 1.174$}
+  \cite{Perdew2014,Sun2015}:
+  $C_{\mathrm{PS}} := 1.174\,\Cdirac = 1.0924372144738\ldots$,
+  $C_{\mathrm{PS}}/2^{1/3} = 0.8670679914\ldots$.
+\item \textbf{Unpolarized decimal threshold $0.867$}
+  (\cite{PerdewSun2022}, Eq.~(34); \cite{Crisostomo2023}, Eq.~(36)):
+  $C_{0.867} := 0.867 \cdot 2^{1/3} = 1.0923515502589\ldots$,
+  $\Fx(C_{0.867}) = 1.1739079400\ldots$.  These two numbers are closely spaced
+  normalizations of the same single-spin inequality rather than independent
+  physical thresholds: since $C_{0.867} < C_{\mathrm{PS}}$ by
+  $\approx 8.57\times 10^{-5}$, establishing $C/2^{1/3} < 0.867$ is slightly
+  tighter and directly implies $\Fx = C/\Cdirac < 1.174$.
+\item \textbf{Sharp one-orbital Lane--Emden ($n=3$) constant $C_1$}
+  \cite{Lieb1983,PerdewSun2022}: for $N=1$, $\abs{\gamma(x,y)}^2 =
+  \rho(x)\rho(y)$, giving the sharp Hardy--Littlewood--Sobolev / Lane--Emden
+  polytrope value
+  \[
+    C_1 = 1.0918171857861821\ldots,\quad
+    C_1/2^{1/3} = 0.8665758746\ldots,\quad
+    \Fx(C_1) = 1.1733336792\ldots,
+  \]
+  conjectured by Perdew and Sun \cite{PerdewSun2022} to be optimal for all
+  spin-unpolarized electronic ground states (with $N=2$ highlighted as the
+  first test case in \cite{Crisostomo2023}, and subsequently addressed for
+  two-electron Slater determinants in Ye~Li's December 2026 preprint
+  \cite{Li2026NearlyTight}).
+\item \textbf{Pointwise SCAN local bound $\Fx(\mathbf{r}) \le 1.174$}
+  \cite{Sun2015}: a pointwise condition on a local exchange energy density,
+  logically distinct from and \emph{not} implied by \eqref{eq:exchange-bound}.
+\end{enumerate}
+
+Classical proofs use only the scalar properties $0 \le P(x,y) \le
+\rho(x)\rho(y)$ and $\int P(x,y)\dd y \le \rho(x)$ of the exchange hole
+$P(x,y) := \abs{\gamma(x,y)}^2$.  Any additive one-point majorant of
+$\abs{x-y}^{-1}$ saturates on the uniform electron gas at the negative-correlation
+barrier \cite{Lewin2022}
+\begin{equation}
+  C_{\mathrm{barrier}}
+  \;=\; \frac{3}{2}\left(\frac{\pi}{6}\right)^{1/3}
+  \;=\; 1.2089939655\ldots
+  \label{eq:barrier}
+\end{equation}
+Both peer-reviewed general-density bounds---Lewin, Lieb, and Seiringer
+\cite{Lewin2022} ($\Cpol \le 1.2490$, $\Fx \le 1.3423$) and Ye~Li
+\cite{Li2026} (Phys.\ Rev.\ A, 2026; $\Cpol \le 1.2097$,
+$\Fx \approx 1.3000$)---lie strictly above \eqref{eq:barrier}.  Independently
+and contemporaneously, Ye~Li posted a December 2026 preprint
+\cite{Li2026NearlyTight} (v1 on 12~December 2026 reporting
+$\Cpol \le 1.0935$; v2 on 15~December 2026 reporting $\Cpol \le 1.091840$,
+i.e., $\Cpol - C_1 < 2.3\times 10^{-5}$, and establishing the sharp constant
+$C_1$ for all two-electron Slater determinants, including same-spin two-orbital
+determinants); that public preprint is pending peer review and independent
+verification of its computational certificate.  Conversely, P\'alsson
+\cite{Palsson2026} recently pushed the many-body constant $C_{\mathrm{LO}}$
+below the ion-sphere value while noting single-determinant exact exchange as an
+open frontier.
+
+\subsection{Summary of contributions}
+
+Breaking \eqref{eq:barrier} requires retaining a non-scalar consequence of
+$0 \le T \le 1$: because $\gamma$ is positive semidefinite, its Hadamard
+(Schur) square $P(x,y) = \abs{\gamma(x,y)}^2$ is itself a positive semidefinite
+integral kernel.  Our earlier Lean~4 formalizations exploited this to reach
+$\Cpol \le 1.1410331$ (real Gaussian--Mellin) and $\Cpol \le 1.1158556$
+($\Fx < 1.20$, scale-localized sine-window \cite{FormalChemSub120}).  While
+Ye~Li's preprint \cite{Li2026NearlyTight} reports a numerically tighter
+constant via an unrefereed computational certificate, the present manuscript
+establishes two complementary, formally certified advances verified end-to-end
+inside the \LeanV{} kernel:
+\begin{enumerate}
+\item \textbf{End-to-end pure \LeanV{} kernel certification with zero external
+  numeric oracles (Theorems~\ref{thm:targets}--\ref{thm:main-finite},
+  Sections~\ref{sec:duality}--\ref{sec:sign80}).}
+  For the exact rational constant $C := \code{Stage7C.\allowbreak C}$ in
+  \eqref{eq:exact-C} ($55$-digit numerator, $54$-digit denominator), we prove
+  $C < 1.09235112$ and $C/2^{1/3} < 0.86699966 < 0.867$, which directly implies
+  $\Fx = C/\Cdirac < 1.17390748 < 1.174$ (closing $99.660\%$ of the gap from
+  Lewin--Lieb--Seiringer to $C_1$).  Every step---the $37$-block complex
+  Hermitian Laguerre--Mellin and Yukawa Schur--Bochner certificate, the
+  $1{,}997$-knot piecewise-linear profile, direct nonpositivity
+  ($u\,\widetilde{\mathcal{R}} \le 0$) across all $58$ small-scale panels,
+  $134/134$ tail slabs, and $133/133$ temporal bands ($18{,}057/18{,}057$
+  interior leaves) using $80$-bit exact dyadic arithmetic, radix-packed
+  polynomial evaluation, and variable-order Chebyshev--Lobatto collocation, and
+  the measure-theoretic monotone-convergence/Fatou bridge---is checked strictly
+  inside the \LeanV{} kernel across $5{,}237$ modules ($227{,}270$ lines) and
+  $122{,}460$ audited declarations under
+  $\{\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.\allowbreak sound}\}$.
+\item \textbf{Explicit continuous-operator formalization across four nested
+  1-RDM classes (Theorems~\ref{thm:countable-trace}--\ref{thm:compact-operator},
+  Section~\ref{sec:trace-class}).}
+  The kernel-verified bound extends from finite-rank Pauli 1-RDMs
+  (\code{FiniteRankRDM N}, arbitrary $N\in\N$) to countable-rank Pauli 1-RDMs
+  (\code{CountableRankRDM}), trace-class 1-RDMs (\code{TraceClassRDM},
+  automatically discharging a.e.\ finiteness), and compact or trace-class
+  positive self-adjoint operators $0 \le T \le 1$ on $L^2(\R^3,\C)$ via a
+  Lean-proved spectral representation.  Domain hypotheses are separated
+  explicitly: extended-real ($\ENN$) bounds hold with zero integrability
+  hypotheses, finite real-valued (Bochner) bounds assume
+  $\rho^{4/3} \in L^1(\R^3)$ (plus a.e.\ finiteness of $\rho^\infty$ in the
+  non-trace-class countable case, accounting for Lean's
+  \code{ENNReal.\allowbreak toReal} $\top = 0$ convention), and operator-level
+  statements are formulated in terms of spectral densities.
+\item \textbf{Transparent separation of verification footings and open
+  boundaries (Sections~\ref{sec:verification}--\ref{sec:open}).}
+  We distinguish our \LeanV{} kernel theorem ($C < 1.09235112$) from our
+  separate non-Lean C++17/\code{Arb} record ($C \le 1.0922910773$,
+  $\Fx \le 1.1738430$) and from Ye~Li's tighter December 2026 preprint bound
+  ($C \le 1.091840$, \cite{Li2026NearlyTight}), and state explicitly what
+  remains open both analytically and in proof-assistant formalization.
+\end{enumerate}
+
+Table~\ref{tab:comparison} places our \LeanV{} theorem alongside prior
+peer-reviewed bounds, earlier Lean milestones, our non-Lean C++17/\code{Arb}
+record, Ye~Li's December 2026 preprint, and the conjectured optimum $C_1$.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Bound / source & $\Cpol$ & $\Cunpol$ & $\Fx$ & Verification footing \\
+\midrule
+Lewin--Lieb--Seiringer (2022) \cite{Lewin2022} & $1.2490$ & $0.99133$ & $1.3423$ & Published analytic proof \\
+Ye Li (PRA 2026) \cite{Li2026} & $1.2097$ & $0.96014$ & $1.3000$ & Published analytic + cert. \\
+Additive-envelope barrier \cite{Lewin2022} & $1.2089940$ & $0.9595792$ & $1.2992590$ & Uniform-gas additive limit \\
+\code{M1MellinCertified} (\code{SchurPSD/\allowbreak }) & $1.1410331$ & $0.9056386$ & $1.2262241$ & Lean~4 kernel (finite/trace) \\
+\code{Sub120/\allowbreak } (5 channels \cite{FormalChemSub120}) & $1.1158556$ & $0.8856552$ & $1.1991668$ & Lean~4 kernel (finite rank) \\
+Global threshold $\Fx = 1.174$ \cite{Perdew2014} & $1.0924372$ & $0.8670680$ & $1.1740000$ & Comparison benchmark \\
+Unpolarized $0.867$ \cite{PerdewSun2022,Crisostomo2023} & $1.0923516$ & $0.8670000$ & $1.1739079$ & Comparison benchmark \\
+\textbf{This work (\code{Stage7CClosure/\allowbreak })} & $\mathbf{< 1.09235112}$ & $\mathbf{< 0.86699966}$ & $\mathbf{< 1.17390748}$ & \textbf{Lean~4.36.0 (all ranks)} \\
+C++17/\code{Arb} (\code{6a\_break\_0867}) & $\le 1.0922911$ & $\le 0.8669520$ & $\le 1.1738430$ & Non-Lean SSE2 + \code{Arb} \\
+Ye Li (Dec.\ 2026) \cite{Li2026NearlyTight} & $\le 1.091840$ & $\le 0.8665940$ & $\le 1.1733582$ & Preprint (comp.\ cert.) \\
+Conjectured optimum $C_1$ \cite{PerdewSun2022} & $1.0918172$ & $0.8665759$ & $1.1733337$ & Lane--Emden $n=3$ (open) \\
+\bottomrule
+\end{tabular}
+\caption{Progression of universal exact-exchange upper bounds in all three
+normalizations ($\Cpol$, $\Cunpol = \Cpol/2^{1/3}$, $\Fx = \Cpol/\Cdirac$).
+The \LeanV{} kernel theorem of \code{Stage7CClosure/\allowbreak } (under
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }) is kept strictly distinct
+from both our tighter non-Lean C++17/\code{Arb} certificate in
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak evidence/\allowbreak SchurPSD/\allowbreak stage6\_track\_6a\_break\_0867/\allowbreak }
+and Ye~Li's December 2026 preprint \cite{Li2026NearlyTight} (v1: $1.0935$;
+v2: $1.091840$, $C - C_1 < 2.3\times 10^{-5}$, pending peer review and
+independent verification of its computational certificate);
+\code{Sub120/\allowbreak } resides under \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak },
+and \code{SchurPSD/\allowbreak lean/\allowbreak } under \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }.}
+\label{tab:comparison}
+\end{table}
+
+% ===========================================================================
+\section{Operator Classes, Conventions, and Main Theorems}
+\label{sec:statements}
+% ===========================================================================
+
+Throughout the formalization, physical space is
+\code{Space := EuclideanSpace} $\R$ \code{(Fin 3)} with Lebesgue measure
+\code{volume}, pair space is \code{PairSpace := Space} $\times$ \code{Space}
+with product Lebesgue measure, and the single-particle Hilbert space is
+\code{OrbitalL2 := Lp} $\C$ \code{2 (volume : Measure Space)}.
+
+\subsection{Exact formal definitions of the four 1-RDM classes}
+
+We formalize four nested classes of admissible fermionic 1-RDMs obeying
+$0 \le \nu_i \le 1$, matching \code{SchurPSDDuality.\allowbreak lean} and
+\code{TraceClass.\allowbreak lean} verbatim.
+
+\begin{definition}[Finite-rank Pauli 1-RDM, \code{FiniteRankRDM N}]
+\label{def:finite-rank}
+For any $N\in\N$, a \code{FiniteRankRDM N} consists of occupations
+$\nu : \mathrm{Fin}\,N \to \R$ with $0 \le \nu_i \le 1$ and orbitals
+$\varphi : \mathrm{Fin}\,N \to \R^3 \to \C$ such that for all
+$i,j\in\mathrm{Fin}\,N$, the overlap $x \mapsto \overline{\varphi_i(x)}
+\varphi_j(x)$ is Lebesgue integrable and satisfies
+$\int_{\R^3}\overline{\varphi_i(x)}\varphi_j(x)\dd x = \delta_{ij}$.
+Its kernel (\code{gamma}), density (\code{density}), exchange hole
+(\code{exchangeHole}), Bochner exchange magnitude (\code{exchangeMagnitude}),
+and extended-real exchange magnitude / density moment
+(\code{extendedExchangeMagnitude}, \code{extendedDensityMoment}) are
+\begin{align}
+  \gamma(x,y) &:= \sum_{i=0}^{N-1}\nu_i\,\varphi_i(x)\overline{\varphi_i(y)},
+  &
+  \rho(x) &:= \sum_{i=0}^{N-1}\nu_i\,\abs{\varphi_i(x)}^2,
+  \label{eq:finite-basics}\\
+  P(x,y) &:= \abs{\gamma(x,y)}^2,
+  &
+  \mathcal{E}[\gamma] &:= \int_{\R^3}\!\int_{\R^3}
+    \frac{P(x,y)}{2\abs{x-y}}\dd y\dd x,
+  \label{eq:finite-real}\\
+  \mathcal{E}^\infty[\gamma] &:= \int^-_{\R^3\times\R^3}
+    \mathrm{ofReal}\!\left(\frac{P(x,y)}{2\abs{x-y}}\right)\dd(x,y),
+  &
+  \mathcal{I}^\infty[\gamma] &:= \int^-_{\R^3}
+    \mathrm{ofReal}\!\left(\rho(x)^{4/3}\right)\dd x. \label{eq:finite-ext}
+\end{align}
+\end{definition}
+
+Definition~\ref{def:finite-rank} covers both Slater determinants
+($\nu_i \equiv 1$) and general ensemble 1-RDMs ($0 \le \nu_i \le 1$) without
+regularity, symmetry, or finite-energy assumptions beyond $L^2$-orthonormality;
+even individual measurability of $\varphi_i$ is omitted, since overlap
+integrability is invariant under arbitrary nonmeasurable unit-modulus phases
+$u(x)$ ($\abs{u(x)} = 1$).
+
+\begin{definition}[Countable-rank and trace-class 1-RDMs, \code{CountableRankRDM} and \code{TraceClassRDM}]
+\label{def:countable-trace}
+A \code{CountableRankRDM} $\gamma$ consists of $\nu : \N \to \R$ with
+$0 \le \nu_n \le 1$ and $\varphi : \N \to \R^3 \to \C$ satisfying overlap
+integrability and $\int_{\R^3}\overline{\varphi_i(x)}\varphi_j(x)\dd x =
+\delta_{ij}$ for all $i,j\in\N$.  In \code{TraceClass.\allowbreak lean}, its densities,
+kernel, exchange hole, extended functionals, and Bochner exchange magnitude are
+\begin{align}
+  \rho^\infty(x) &:= \sum_{n=0}^\infty \mathrm{ofReal}\!\bigl(\nu_n\abs{\varphi_n(x)}^2\bigr) \in \ENN,
+  &
+  \rho_{\R}(x) &:= (\rho^\infty(x)).\code{toReal} \in [0,\infty), \label{eq:cnt-rho}\\
+  \gamma(x,y) &:= \sum_{n=0}^\infty \nu_n\,\varphi_n(x)\overline{\varphi_n(y)} \in \C,
+  &
+  P^\infty(x,y) &:= \mathrm{ofReal}\!\bigl(\abs{\gamma(x,y)}^2\bigr) \in \ENN, \label{eq:cnt-gamma}\\
+  \mathcal{E}^\infty_{\mathrm{cnt}}[\gamma] &:= \int^-_{\R^3\times\R^3}
+    \mathrm{ofReal}\!\left(\frac{1}{2\abs{x-y}}\right) P^\infty(x,y)\dd(x,y),
+  &
+  \mathcal{I}^\infty_{\mathrm{cnt}}[\gamma] &:= \int^-_{\R^3}
+    \bigl(\rho^\infty(x)\bigr)^{4/3}\dd x, \label{eq:cnt-ext}
+\end{align}
+with Bochner integral
+$\mathcal{E}_{\mathrm{cnt}}[\gamma] := \int_{\R^3}\!\int_{\R^3}
+\frac{\abs{\gamma(x,y)}^2}{2\abs{x-y}}\dd y\dd x$.
+A \code{TraceClassRDM} $\delta$ extends \code{CountableRankRDM} by the finite-trace
+condition \code{summable\_occ : Summable occ} ($\sum_{n=0}^\infty \nu_n < \infty$).
+\end{definition}
+
+\begin{remark}[Lean's \code{ENNReal.\allowbreak toReal} $\top = 0$ convention]
+\label{rem:toreal}
+Because Mathlib defines \code{ENNReal.\allowbreak toReal} $\top = 0$, a set of positive
+measure where $\rho^\infty(x) = \top$ would be silently dropped in
+$\int \rho_{\R}(x)^{4/3}\dd x$.  In \code{TraceClass.\allowbreak lean} we therefore prove
+the exact domain equivalence (\code{countable\_moment\_ne\_top\_iff}):
+\[
+  \mathcal{I}^\infty_{\mathrm{cnt}}[\gamma] \neq \top
+  \;\iff\;
+  \bigl(\forall^{\mathrm{a.e.}}\,x,\ \rho^\infty(x) < \top\bigr)
+  \;\land\;
+  \mathrm{Integrable}\bigl(x \mapsto \rho_{\R}(x)^{4/3}\bigr).
+\]
+Bochner statements for \code{CountableRankRDM} keep the explicit hypothesis
+$\forall^{\mathrm{a.e.}}\,x,\ \rho^\infty(x) < \top$; for
+\code{TraceClassRDM}, Tonelli's theorem gives
+$\int^-\rho^\infty = \sum_n \mathrm{ofReal}(\nu_n) < \top$, discharging a.e.\
+finiteness automatically (\code{TraceClassRDM.\allowbreak density\_lt\_top\_ae}).  Extended-real
+statements require no finiteness or integrability hypothesis.
+\end{remark}
+
+\begin{definition}[Spectral representation on $L^2(\R^3,\C)$]
+\label{def:spectral-rep}
+For a continuous linear operator $T : L^2(\R^3,\C) \to L^2(\R^3,\C)$, a
+\code{CountableRankRDM} $\gamma$, and a Hilbert basis
+$b : \mathrm{HilbertBasis}\ \N\ \C\ \mathrm{OrbitalL2}$,
+\code{SpectralRepresentation} $T\,\gamma\,b$ asserts that for all $n\in\N$,
+\[
+  \gamma.\varphi(n) = (b_n : \R^3 \to \C)
+  \qquad\text{and}\qquad
+  T(b_n) = \gamma.\nu(n)\cdot b_n,
+\]
+implying the norm-convergent expansion
+$T f = \sum_{n=0}^\infty (\nu_n\langle b_n, f\rangle)b_n$
+(\code{SpectralRepresentation.\allowbreak hasSum}).  In Mathlib's Loewner order, $0 \le T$
+encodes positivity and hence self-adjointness
+(\code{ContinuousLinearMap.\allowbreak nonneg\_iff\_isPositive}), and $T \le 1$ encodes
+$0 \le 1 - T$.
+\end{definition}
+
+\subsection{The exact rational constant and threshold conversions}
+
+The single-spin constant certified in \code{Stage7CClosure/\allowbreak Objective.\allowbreak lean} is
+the exact rational number ($55$-digit numerator, $54$-digit denominator)
+\begin{equation}
+  C \;:=\;
+  \frac{1088987767448256003590016516291247329005352527828459227}
+       {996920996838686904677855295210258432000000000000000000}
+  \;=\; 1.0923511199999999\ldots
+  \label{eq:exact-C}
+\end{equation}
+(\code{Stage7C.\allowbreak C}).  Using integer arithmetic and Mathlib's $20$-digit upper
+bound \code{Real.\allowbreak pi\_lt\_d20} ($\pi < 6283185307179586477 / (2\times 10^{18})$,
+\code{Stage7C.\allowbreak pi\_upper}), we verify:
+
+\begin{theorem}[Exact threshold conversions: \code{Stage7C.\allowbreak C\_lt}, \code{Stage7C.\allowbreak targets}]
+\label{thm:targets}
+Let $C = \code{Stage7C.\allowbreak C}$ be given by \eqref{eq:exact-C}.  Then
+\begin{align}
+  C &< \frac{109235112}{100000000} \;=\; 1.09235112, \label{eq:c-lt}\\
+  \frac{C}{2^{1/3}} &< \frac{866999658503320374}{10^{18}} \;<\; 0.86699966 \;<\; 0.867,
+  \label{eq:unpol-lt}\\
+  \Fx = \frac{C}{\frac{3}{4}(6/\pi)^{1/3}}
+    &< \frac{1173907477600585971}{10^{18}} \;<\; 1.17390748 \;<\; 1.174.
+  \label{eq:fx-lt}
+\end{align}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Strict monotonicity of $x \mapsto x^3$ on $[0,\infty)$ clears cube roots in
+\code{Stage7C.\allowbreak targets}: \eqref{eq:unpol-lt} reduces to the exact rational
+inequality $C^3 < 2\cdot (866999658503320374 / 10^{18})^3$ (independent of
+$\pi$), and \eqref{eq:fx-lt} reduces to
+$C^3 \cdot \frac{32\pi}{81} < (1173907477600585971 / 10^{18})^3$, discharged by
+substituting \code{Stage7C.\allowbreak pi\_upper} and calling \code{norm\_num}.
+\end{proof}
+
+Numerically, $C$ clears $C_{0.867} = 0.867\cdot 2^{1/3}$ by
+$4.303\times 10^{-7}$ ($3.415\times 10^{-7}$ in $C/2^{1/3}$), clears
+$C_{\mathrm{PS}} = 1.174\,\Cdirac$ by $8.609\times 10^{-5}$
+($9.252\times 10^{-5}$ in $\Fx$), and closes
+$(1.2490 - C)/(1.2490 - C_1) = 99.6603\%$ of the gap from
+Lewin--Lieb--Seiringer to $C_1$.
+
+\subsection{Main theorems across all four operator classes}
+
+We now state the main exchange-bound theorems exported from
+\code{Unconditional.\allowbreak lean} and
+\code{UnconditionalTraceClass.\allowbreak lean} inside
+\code{Stage7CClosure/}.
+
+\begin{theorem}[Unconditional finite-rank bounds; \code{Unconditional.\allowbreak lean}]
+\label{thm:main-finite}
+Let $C = \code{Stage7C.\allowbreak C}$ be given by \eqref{eq:exact-C}.  For every
+$N \in \N$ and every $\gamma : \code{FiniteRankRDM N}$:
+\begin{enumerate}
+\item (\code{extended\_exchange\_unconditional},
+  \code{extended\_unpolarized\_unconditional}; zero hypotheses)
+  Both extended-real bounds hold unconditionally:
+  \[
+    \mathcal{E}^\infty[\gamma] \;\le\; \mathrm{ofReal}(C)\cdot \mathcal{I}^\infty[\gamma],
+    \qquad
+    2\,\mathcal{E}^\infty[\gamma] \;\le\; \mathrm{ofReal}\!\left(\frac{C}{2^{1/3}}\right)
+    \int^-_{\R^3} \mathrm{ofReal}\!\bigl((2\rho(x))^{4/3}\bigr)\dd x.
+  \]
+\item (\code{exchange\_unconditional}, \code{unpolarized\_unconditional})
+  Whenever $x \mapsto \rho(x)^{4/3}$ is Lebesgue integrable on $\R^3$, the
+  exchange integral is finite and satisfies
+  \[
+    \mathcal{E}[\gamma] \;\le\; C\int_{\R^3}\rho(x)^{4/3}\dd x,
+    \qquad
+    2\,\mathcal{E}[\gamma] \;\le\; \frac{C}{2^{1/3}}\int_{\R^3}(2\rho(x))^{4/3}\dd x.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional countable-rank and trace-class bounds; \code{UnconditionalTraceClass.\allowbreak lean}]
+\label{thm:countable-trace}
+Let $C = \code{Stage7C.\allowbreak C}$.
+\begin{enumerate}
+\item For every $\gamma : \code{CountableRankRDM}$ (no trace or integrability
+  hypothesis), \code{countable\_extended\_exchange\_unconditional} and
+  \code{countable\_extended\_unpolarized\_unconditional} prove
+  \[
+    \mathcal{E}^\infty_{\mathrm{cnt}}[\gamma]
+      \;\le\; \mathrm{ofReal}(C)\cdot \mathcal{I}^\infty_{\mathrm{cnt}}[\gamma],
+    \qquad
+    2\,\mathcal{E}^\infty_{\mathrm{cnt}}[\gamma]
+      \;\le\; \mathrm{ofReal}\!\left(\frac{C}{2^{1/3}}\right)
+        \int^-_{\R^3}\bigl(2\rho^\infty(x)\bigr)^{4/3}\dd x.
+  \]
+\item For every $\gamma : \code{CountableRankRDM}$ with
+  $\forall^{\mathrm{a.e.}}\,x,\ \rho^\infty(x) < \top$ and
+  $\rho_{\R}^{4/3} \in L^1(\R^3)$, \code{countable\_exchange\_unconditional} and
+  \code{countable\_unpolarized\_unconditional} prove
+  \[
+    \mathcal{E}_{\mathrm{cnt}}[\gamma]
+      \;\le\; C\int_{\R^3}\rho_{\R}(x)^{4/3}\dd x,
+    \qquad
+    2\,\mathcal{E}_{\mathrm{cnt}}[\gamma]
+      \;\le\; \frac{C}{2^{1/3}}\int_{\R^3}(2\rho_{\R}(x))^{4/3}\dd x.
+  \]
+\item For every $\delta : \code{TraceClassRDM}$ with
+  $\rho_{\R}^{4/3} \in L^1(\R^3)$, a.e.\ finiteness is discharged
+  automatically, yielding \code{traceClass\_exchange\_unconditional} and
+  \code{traceClass\_unpolarized\_unconditional}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional operator-level spectral theorem and bounds on $L^2(\R^3,\C)$; \code{UnconditionalTraceClass.\allowbreak lean}]
+\label{thm:compact-operator}
+Let $T : L^2(\R^3,\C) \to L^2(\R^3,\C)$ be any compact continuous linear
+operator with $0 \le T \le 1$ in the Loewner order.
+\begin{enumerate}
+\item (\code{compact\_operator\_exchange\_unconditional}) There exist a
+  \code{CountableRankRDM} $\gamma$ and a Hilbert basis
+  $b : \mathrm{HilbertBasis}\ \N\ \C\ L^2(\R^3,\C)$ with
+  \code{SpectralRepresentation} $T\,\gamma\,b$ satisfying both unconditional
+  extended-real bounds:
+  \[
+    \mathcal{E}^\infty_{\mathrm{cnt}}[\gamma] \le \mathrm{ofReal}(C)\cdot\mathcal{I}^\infty_{\mathrm{cnt}}[\gamma],
+    \qquad
+    2\,\mathcal{E}^\infty_{\mathrm{cnt}}[\gamma] \le \mathrm{ofReal}\!\left(\frac{C}{2^{1/3}}\right)
+    \int^-_{\R^3}\bigl(2\rho^\infty(x)\bigr)^{4/3}\dd x.
+  \]
+\item (\code{traceClass\_operator\_exchange\_unconditional}) If moreover $T$ is
+  trace-class ($\sum_{n=0}^\infty \RePart\langle b_n, T b_n\rangle < \infty$
+  for every Hilbert basis $b$), there exist a \code{TraceClassRDM} $\delta$ and
+  a Hilbert basis $b$ with
+  \code{SpectralRepresentation} $T\,(\delta.\code{toCountable\allowbreak RankRDM})\,b$
+  satisfying the extended-real bounds above and, whenever
+  $\rho_{\R}^{4/3} \in L^1(\R^3)$, both Bochner bounds with constants $C$ and
+  $C/2^{1/3}$.
+\end{enumerate}
+\end{theorem}
+
+% ===========================================================================
+\section{The Scale-Covariant Complex Schur--Bochner Duality Framework}
+\label{sec:duality}
+% ===========================================================================
+
+\subsection{Breaking the additive-envelope barrier via Schur positivity}
+
+For any $\gamma : \code{FiniteRankRDM N}$, the exchange hole
+$P(x,y) = \abs{\gamma(x,y)}^2$ expands as
+\begin{equation}
+  P(x,y) \;=\; \sum_{i,j=0}^{N-1} \nu_i \nu_j\,
+  \bigl(\varphi_i(x)\overline{\varphi_j(x)}\bigr)\,
+  \overline{\bigl(\varphi_i(y)\overline{\varphi_j(y)}\bigr)}.
+  \label{eq:hole-psd}
+\end{equation}
+Integrating \eqref{eq:hole-psd} against any admissible complex test function
+$g(x)\overline{g(y)}$ (\code{AdmissibleTest} $\gamma\,g$) yields
+(\code{schur\_psd\_rank1\_nonneg}, \code{SchurPSDDuality.\allowbreak lean})
+\[
+  \RePart \iint_{\R^3\times\R^3} P(x,y)\,g(x)\overline{g(y)}\dd x\dd y
+  \;=\; \sum_{i,j=0}^{N-1}\nu_i\nu_j
+    \left\lvert\int_{\R^3}\varphi_i(x)\overline{\varphi_j(x)}\,g(x)\dd x\right\rvert^2
+  \;\ge\; 0.
+\]
+Combining Schur positive-semidefiniteness with the marginal bound
+$\int P(x,y)\dd y \le \rho(x)$ (\code{integral\_exchangeHole\_le\_density}) and
+pointwise bound $0 \le P(x,y) \le \rho(x)\rho(y)$
+(\code{exchangeHole\_le\_density\_mul}) gives the master duality inequality
+(\code{schur\_psd\_exchange\_dual}): for any price $\lambda : \R^3 \to [0,\infty)$
+and any real kernel $F(x,y)$ with $\iint F(x,y)P(x,y)\dd x\dd y \ge 0$,
+\begin{equation}
+  \mathcal{E}[\gamma]
+  \;\le\; \int_{\R^3}\lambda(x)\rho(x)\dd x
+    \;+\; \iint_{\R^3\times\R^3}\rho(x)\rho(y)
+      \left(\frac{1}{2\abs{x-y}} + F(x,y) - \frac{\lambda(x)+\lambda(y)}{2}\right)_+\dd x\dd y.
+  \label{eq:master-dual}
+\end{equation}
+Additive-envelope proofs set $F \equiv 0$ and stall at
+$C_{\mathrm{barrier}} \approx 1.208994$; a negative-capable Schur-PSD kernel
+$F$ cancels the long-range excess in pair space and drives the dual objective
+below $C_{0.867}$.
+
+\subsection{Scale-covariant complex Hermitian Laguerre--Mellin and Yukawa kernels}
+
+Setting the local inverse length scale $a(x) := \rho(x)^{1/3}$
+(\code{densityScale}) and $\lambda(x) = \alpha\,a(x)$ ($\alpha > 0$), we take
+$F(x,y) = F_{\mathrm{off}}\bigl(a(x), a(y), \abs{x-y}\bigr)$ to be symmetric
+and scale-covariant:
+\begin{equation}
+  F_{\mathrm{off}}(a,b,r) = F_{\mathrm{off}}(b,a,r),
+  \qquad
+  F_{\mathrm{off}}(sa,sb,r/s) = s\,F_{\mathrm{off}}(a,b,r)
+  \quad (s > 0).
+  \label{eq:scale-cov}
+\end{equation}
+The \code{PerdewSunSchurPSD6} bridge (\code{S6Laguerre.\allowbreak lean},
+\code{S6Phase.\allowbreak lean}, \code{S6ComplexGram.\allowbreak lean}, \code{S6ComplexSchur.\allowbreak lean},
+\code{S6YukawaUniform.\allowbreak lean}) formalizes the complex Hermitian family
+\code{ComplexCertSpec}:
+\begin{itemize}
+\item \textbf{Complex Mellin phasor modulation (\code{CMode.\allowbreak phasor}):} each
+  block $B$ carries frequency $\omega \in \R$ and Mellin phasor
+  $m_\omega(t) = t^{i\omega} = e^{i\omega\log t}$ ($\overline{m_\omega(t^{-1})}
+  = m_\omega(t)$, $\abs{m_\omega(t)} = 1$).  Complex feature amplitudes
+  $v_{\ell,j}\in\C$ activate the antisymmetric $\sin(\omega\log t)$ channel
+  alongside $\cos(\omega\log t)$, which is crucial for crossing
+  $C/2^{1/3} < 0.867$ (and hence $\Fx < 1.174$).
+\item \textbf{Laguerre--Mellin blocks ($E$-family, paired degree $12$):}
+  $n_E$ Gaussian widths $\{p_m\}_{m=0}^{n_E-1}$ and single-side radial orders
+  $d \in \{0,\dots,6\}$ (\code{Fin nE} $\times$ \code{Fin 7}) yield 3D Fourier
+  transforms of $\norm{k}^{2d}e^{-c\norm{k}^2}$ in terms of half-integer
+  Laguerre polynomials $d!\,L_d^{(1/2)}$ (\code{S6Laguerre.\allowbreak lag}) of paired
+  degree $d+e \le 12$, entering via \code{hermiteEntry6} (\code{hermitePair6},
+  \code{hermiteSingle6}).
+\item \textbf{Yukawa blocks ($Y$-family):} $n_Y$ decay rates
+  $\{y_m\}_{m=0}^{n_Y-1}$ generate Fourier features $(\norm{k}^2 + (y_m a)^2)^{-1}$,
+  producing Yukawa kernels $r^{-1}e^{-y_m a r}$ and confluent double-pole
+  limits $\varphi(z) = \int_0^1 e^{-sz}\dd s$ (\code{yukawaSingle},
+  \code{yukawaPair}, \code{yukawaEntry6}), whose exact $L^2$ Fourier--Bessel
+  representation is proved uniformly without damping $\varepsilon$ in
+  \code{S6YukawaUniform.\allowbreak lean}.
+\item \textbf{Contact column $v_0$ and undamped cost $c_0$:} each rank-$\ell$
+  row carries a constant-in-$k$ amplitude $v_{0,\ell}\in\C$ (a spatial Dirac
+  delta at $x=y$), contributing total contact cost
+  \begin{equation}
+    c_0(\code{cs})
+    \;:=\; \sum_{b,\ell}\abs{(E_b).v_{0,\ell}}^2
+      \;+\; \sum_{b,\ell}\abs{(Y_b).v_{0,\ell}}^2
+    \qquad (\code{c0C}).
+    \label{eq:c0-def}
+  \end{equation}
+\end{itemize}
+
+For each block $B$ with Hermitian Gram matrix $H = V^* V \succeq 0$
+(\code{S6ComplexGram.\allowbreak gram\_quadratic\_eq}), taking the real part of the
+off-diagonal pairing $(ab)^{-1} m_\omega(b/a)\sum_\ell \langle D_\ell(a),
+D_\ell(b)\rangle$ produces a symmetric, scale-covariant real kernel
+$F_{\mathrm{off}} = \code{complexOffDiagKernel cs}$ satisfying undamped contact
+positivity on every density truncation $S_n = \{x\in\R^3 : n^{-1} \le a(x) \le n\}$
+(\code{S6Assembly.\allowbreak complex\_contact\_psd\_on\_mellinTruncation}, with the
+$\varepsilon \to 0^+$ limit already taken in \code{S6YukawaUniform.\allowbreak lean}):
+\begin{equation}
+  0 \;\le\; c_0(\code{cs})\int_{S_n}\rho(x)^{4/3}\dd x
+    \;+\; \iint_{S_n\times S_n} F_{\mathrm{off}}\bigl(a(x),a(y),\abs{x-y}\bigr)\,
+      P(x,y)\dd x\dd y.
+  \label{eq:trunc-contact}
+\end{equation}
+
+\subsection{Reduction to the two-variable $(t,u)$ slice inequality}
+
+For scale ratio $t \in (0,1]$ ($b/a \le 1$) and dimensionless radius $u > 0$
+($ar$), define the reduced kernel residual (\code{kernelResidual}):
+\begin{equation}
+  \mathcal{R}_{\alpha,\code{cs}}(t,u)
+  \;:=\; 2t^3\left(\frac{1}{2u} + F_{\mathrm{off}}(1,t,u) - \frac{\alpha}{2}(1+t)\right).
+  \label{eq:kernel-residual}
+\end{equation}
+Suppose $h : \R \to [0,\infty)$ has $u \mapsto u\,h(u)$ integrable on
+$(0,\infty)$ and satisfies the \emph{reduced slice inequality} for all
+$(t,u) \in (0,1] \times (0,\infty)$:
+\begin{equation}
+  \mathcal{R}_{\alpha,\code{cs}}(t,u)
+  \;\le\; \frac{h(u)}{u} + t^7\,\frac{h(tu)}{tu}.
+  \label{eq:reduced-slice}
+\end{equation}
+By \code{mellin\_majorant\_lift} (\code{M1AllDensityMaster.\allowbreak lean}), symmetry and
+\eqref{eq:scale-cov} lift \eqref{eq:reduced-slice} to all $(a,b,r) \in (0,\infty)^3$
+as
+\[
+  a^3 b^3 \left(\frac{1}{2r} + F_{\mathrm{off}}(a,b,r) - \frac{\alpha}{2}(a+b)\right)_+
+  \;\le\; \frac{1}{2}\left(a^7\,\frac{h(ar)}{ar} + b^7\,\frac{h(br)}{br}\right).
+\]
+Integrating over $S_n \times S_n$, evaluating
+$\int_{\R^3} a^7\,\frac{h(a\abs{x-y})}{a\abs{x-y}}\dd y =
+4\pi\,\rho(x)^{4/3}\int_0^\infty u\,h(u)\dd u$ in spherical coordinates
+(via $z = a(y-x)$, $\dd y = a^{-3}\dd z$, $u = \abs{z}$, and
+$a^7\cdot a^{-3} = a^4 = \rho(x)^{4/3}$),
+combining with \eqref{eq:trunc-contact}, and letting $n \to \infty$ by monotone
+convergence yields the exact bridge
+(\code{PerdewSunSchurPSD6.\allowbreak s7\_global\_exchange\_bound\_of\_repaired\_bridge} in
+\code{Stage7BridgeRepair/\allowbreak S7Assembly.\allowbreak lean}): whenever
+\begin{equation}
+  \alpha \;+\; c_0(\code{cs}) \;+\; 4\pi \int_0^\infty u\,h(u)\dd u \;\le\; C,
+  \label{eq:budget}
+\end{equation}
+every $\gamma : \code{FiniteRankRDM N}$ obeys
+$\mathcal{E}^\infty[\gamma] \le \mathrm{ofReal}(C)\cdot\mathcal{I}^\infty[\gamma]$.
+
+\subsection{The 37-block \code{Stage7C.\allowbreak certificate} and exact budget}
+
+Unlike our non-Lean $66$-block / $222$-row C++17/\code{Arb} search certificate
+(Section~\ref{sec:verification}), \code{Stage7C.\allowbreak certificate}
+(\code{Certificate.\allowbreak lean}, \code{Factors.\allowbreak lean}) is a compact dyadic-rational
+$37$-block Hermitian PSD certificate engineered for kernel verification:
+\begin{itemize}
+\item $n_E = 8$ Gaussian widths $p_i = \code{pN}\;i / 2^{35} \in [1/25, 800]$
+  (\code{rateE\_range}) paired with radial orders $0\dots 6$ ($56$ radial
+  features plus $1$ contact column per block), forming $n_{BE} = 30$ complex
+  phasor blocks (\code{blocksE}, $102$ factor rows, rank $\le 8$).
+\item $n_Y = 14$ Yukawa rates $y_i = \code{yN}\;i / 2^{35}$ with slowest rate
+  $y_0 = 1/256$ (\code{rateY\_zero}) and remaining $13$ rates in $[1/32, 500]$
+  (\code{rateY\_range}), forming $n_{BY} = 7$ complex phasor blocks
+  (\code{blocksY}, $21$ factor rows, rank $\le 6$).
+\item Eighth-integer phasor frequencies $\omega = k/8$
+  (\code{CMode.\allowbreak phasor (b.\allowbreak freq /\allowbreak  8)}).
+\item Piecewise-linear excess profile $h = \code{Stage7C.\allowbreak profile}$
+  (\code{Knots.\allowbreak lean}, \code{Profile.\allowbreak lean}) over $1{,}996$ dyadic segments
+  ($1{,}997$ knots on $[0,1024]$, $h(0) = 51547063337317 / 2^{47} \approx
+  0.3662639$, vanishing on $(1024,\infty)$), with closed-form rational moment
+  $\int_0^\infty u\,h(u)\dd u$ (\code{profile\_integral}).
+\end{itemize}
+Table~\ref{tab:budget} records the exact rational budget verified in
+\code{Stage7C.\allowbreak budget} (\code{Objective.\allowbreak lean}); using \code{Stage7C.\allowbreak pi\_upper},
+the three components sum identically in $\Q$ to \code{Stage7C.\allowbreak C} in
+\eqref{eq:exact-C}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Budget component & Exact Lean rational expression & Decimal value \\
+\midrule
+Damping $\alpha$ (\code{damping}) & $51222766366769 / 2^{46}$ & $0.727919290949\ldots$ \\
+Contact cost $c_0$ (\code{contact\_cost}) & $54899929631835153597077 / 2^{77}$ & $0.363297259376\ldots$ \\
+Profile moment $\int_0^\infty u\,h(u)\dd u$ & $180016389197461693101434148195751 / (6\cdot 2^{118})$ & $9.02861860510\times 10^{-5}$ \\
+Profile cost $4\pi_{\mathrm{up}}\!\int_0^\infty u\,h(u)\dd u$ & $\pi_{\mathrm{up}} = 6283185307179586477 / (2\times 10^{18})$ & $1.13456967527\times 10^{-3}$ \\
+\midrule
+\textbf{Total upper bound \code{Stage7C.\allowbreak C}} & \textbf{Exact rational \eqref{eq:exact-C}} & $\mathbf{1.0923511199999999\ldots}$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact rational cost decomposition of \code{Stage7C.\allowbreak certificate}
+verified in \code{Stage7C.\allowbreak budget} (\code{Objective.\allowbreak lean}).  The sum of
+\code{damping}, \code{contact\_cost}, and $4\pi_{\mathrm{up}}\cdot
+\code{momentN}/(6\cdot 2^{118})$ equals \code{Stage7C.\allowbreak C} identically.}
+\label{tab:budget}
+\end{table}
+
+% ===========================================================================
+\section{Analytic Partition of the Reduced $(t, u)$ Domain}
+\label{sec:partition}
+% ===========================================================================
+
+To prove \eqref{eq:reduced-slice} on $(0,1] \times (0,\infty)$, the
+\code{Stage7BridgeRepair/} bridge (\code{S7DirectTailDecay.\allowbreak lean},
+\code{S7SmallScaleSplit.\allowbreak lean}, \code{S7Assembly.\allowbreak lean})
+partitions the half-strip along exact rational boundaries into three gapless
+regions: (1)~the \textbf{small-scale strip} $(0, t_0] \times (0, 768]$ with
+$t_0 = 2^{-25} = 1 / 33554432$ (\code{threshold}); (2)~the \textbf{large-radius
+tail slabs} $u \ge U_{\mathrm{slab}}(b)$ ($1$ zero-endpoint slab on $(0, t_0]$
+with $U_{\mathrm{slab}} = 768$ plus $133$ positive-endpoint slabs matched
+one-to-one with the temporal bands on $(t_0, 1]$); and (3)~the \textbf{compact
+interior} $\bigcup_{b=0}^{132} (t_b^-, t_b^+] \times (0, U_{\mathrm{slab}}(b)]$
+($133$ temporal bands, $18{,}057$ rational leaf boxes).
+
+\subsection{Direct nonpositivity reformulation}
+
+Define the full residual with both excess-profile subtractions
+(\code{S6ComplexGram.\allowbreak complex\allowbreak Residual}):
+\begin{equation}
+  \widetilde{\mathcal{R}}(t,u)
+  \;:=\; \mathcal{R}_{\alpha,\code{cs}}(t,u)
+    - \frac{h(u)}{u} - \frac{t^6\,h(tu)}{u}.
+  \label{eq:complex-residual}
+\end{equation}
+For $u > 0$, \eqref{eq:reduced-slice} is equivalent to the \emph{scaled direct
+nonpositivity inequality}
+\begin{equation}
+  u\,\widetilde{\mathcal{R}}(t,u) \;\le\; 0,
+  \label{eq:direct-nonpos}
+\end{equation}
+removing the $1/u$ Coulomb pole at $u \to 0^+$ (since $2t^3\cdot\frac{1}{2u}$
+multiplies by $u$ to $t^3$).  In \code{Stage7CClosure/\allowbreak }, \code{LeafNonpos z}
+and \code{BandNonpos b} assert \eqref{eq:direct-nonpos} on
+$(z.ta, z.tb] \times (z.uc, z.ud]$ and on every leaf of band $b$.  Unlike an
+earlier auxiliary degree-$16$ polynomial-enclosure interface, \code{LeafNonpos}
+allows any sound local proof method---interval evaluation, factored Taylor
+bounds, Abel-summed projections, or variable-order Chebyshev--Lobatto
+collocation---to compose directly into \code{s7\_reduced\_slice}.
+
+\subsection{Small-scale strip ($t \le 2^{-25}$, $0 < u \le 768$): 58 panels}
+
+On $(0, t_0] \times (0, 768]$ ($t_0 = 2^{-25}$), the $t^3$ factor renders the
+kernel residual tiny once Laguerre and Yukawa sums are dominated against
+positive lower floors of $h(u)$.  In \code{S7SmallScaleSplit.\allowbreak lean}, each radial
+panel $[u_{k-1}, u_k]$ is certified via a positive floor $f_k \le h(u)$ and
+majorant $t_0^2\bigl(t_0 + 2\,\code{s7SmallScaleSpecBound}(\code{cs}, t_0,
+u_{k-1}, u_k)\bigr) \le f_k$.  In \code{Stage7CClosure/\allowbreak Small.\allowbreak lean} and
+\code{FloorData.\allowbreak lean}, all \textbf{$58$ radial panels} covering $(0, 768]$ are
+discharged in the kernel by \code{Stage7C.\allowbreak small} (\code{decide +kernel} plus
+rational algebra).
+
+\subsection{Large-radius tail slabs ($134/134$): isolated negative slowest Yukawa ray}
+
+For $u \ge U_{\mathrm{slab}}(b)$, $h(u)$ may vanish, requiring
+$\frac{1}{2u} + F_{\mathrm{off}}(1,t,u) \le \frac{\alpha}{2}(1+t)$ directly.
+On the $133$ positive-endpoint slabs ($t \in (a_0, t_{\mathrm{hi}}]$,
+$a_0 > 0$), damping $\frac{\alpha}{2}(1+t)$ and exponential decay dominate
+$1/(2u)$; \code{TailClosure.\allowbreak lean} and \code{TailSlabs00}--\code{TailSlabs16}
+certify all $133$ slabs via \code{posTailSpecBound}.
+
+On the zero-endpoint slab ($t \in (0, 2^{-25}]$, $u \ge 768$), $t \to 0^+$
+prevents uniform exponential decay of $t$-scaled Yukawa columns.
+\code{S7DirectTailDecay.\allowbreak lean} and \code{Stage7CClosure/\allowbreak Direct.\allowbreak lean} resolve
+this structurally by isolating the slowest Yukawa column ($y_0 = 1/256$):
+\begin{itemize}
+\item By \code{y\_slow\_vanish} (\code{Certificate.\allowbreak lean}), every Yukawa block row
+  vanishes in column $0$ \emph{except} row $\ell = 5$ of block $b = 0$
+  (frequency $\omega = 0$).
+\item By \code{y\_last}, that unique row has exact entries $v_{5,0} = -1/8$ and
+  $v_{0,5} = 1/32768$, giving an exact \emph{negative} direct contact
+  contribution (\code{Stage7C.\allowbreak slowest}):
+  \[
+    \code{s6DirectSlowest}\;\code{certificate}\;0
+    \;=\; y_0^2 \cdot \left(-\frac{1}{8}\cdot\frac{1}{32768}\right)
+    \;=\; -\frac{1}{2^{34}} \;=\; -\frac{1}{17179869184}.
+  \]
+\item For $u \ge 768$, all faster Yukawa columns ($y_i \ge 1/32$) decay
+  exponentially faster than $e^{-u/256}$, with combined magnitude bounded by
+  $4\times 10^{-11}$ (\code{Stage7C.\allowbreak faster}), strictly overwhelmed by the
+  negative slowest column (\code{Stage7C.\allowbreak direct}).
+\end{itemize}
+Combined with \code{TailClosure.\allowbreak lean}, \code{Stage7C.\allowbreak tail\_checks} and
+\code{Stage7C.\allowbreak tail\_unconditional} prove all \textbf{$134/134$ tail slabs}
+unconditionally.
+
+\subsection{Compact interior partition: 133 bands and 18,057 leaves}
+
+The compact interior $(2^{-25}, 1] \times (0, U_{\mathrm{slab}}(b)]$ is tiled
+in \code{Cover00.\allowbreak lean}--\code{Cover13.\allowbreak lean} and \code{RationalCover.\allowbreak lean} by
+\textbf{$133$ consecutive dyadic temporal bands} covering $(2^{-25}, 1]$ and
+totaling \textbf{$18{,}057$ rational leaf boxes}; band-to-slab matching,
+monotonicity, and exact coverage are verified by \code{Stage7C.\allowbreak compact\_ok}.
+
+% ===========================================================================
+\section{The Kernel-Verified Interior Engine and 80-Bit Lobatto Closure}
+\label{sec:sign80}
+% ===========================================================================
+
+Discharging $18{,}057$ transcendental 2D leaf inequalities inside the \Lean{}
+kernel---without \code{native\_decide} or external floating-point oracles---splits
+across the $133$ bands into two complementary regimes: bands $0\dots 70$
+($71$ bands) and bands $71\dots 132$ ($62$ bands).
+
+\subsection{Multi-stage closure of bands $0\dots 70$ (\code{SignPrefix.\allowbreak lean})}
+
+On bands $0\dots 70$ ($t$ small to moderate), a six-stage cascade of reflected
+arithmetic engines proves \code{LeafNonpos} on progressively harder cells:
+\begin{enumerate}
+\item \textbf{Reflected dyadic screening (\code{Dyadic}, \code{Signed*}):}
+  $128$-bit signed fixed-point evaluations clear easy cells with large margin.
+\item \textbf{Factored log-time Taylor expansions (\code{Factored*},
+  \code{SeparableBernstein.\allowbreak lean}):} decouples slow radial evaluation from
+  $\log t$ phasor oscillations across each temporal strip.
+\item \textbf{Full-matrix Abel-summed projections (\code{Full*},
+  \code{FullSignedSeparable.\allowbreak lean}):} captures cancellation inside the full
+  Hermitian sum before taking interval envelopes.
+\item \textbf{General-$t$ translated radial bases (\code{General*},
+  \code{GeneralKernel.\allowbreak lean}):} centers expansions at band-adapted base radii.
+\item \textbf{Adaptive packed dot products (\code{Adaptive*}):} combines
+  carry-bounded integer-packed dot products with two-sided piecewise-linear
+  minorants of $h(u)$ and $h(tu)$.
+\item \textbf{Outer-cutoff exterior certification (\code{Sign*},
+  \code{SignExterior00}--\code{SignExterior12}):} clears cells above per-band
+  radial threshold \code{r.\allowbreak cut} and closes remaining cells on bands $0\dots 70$.
+\end{enumerate}
+\code{SignPrefix.\allowbreak lean} merges these five certified band lists in exact strip
+order to prove \code{Sign.\allowbreak initial\_complete}, closing all $71$ bands
+$0\dots 70$ unconditionally.
+
+\subsection{Closing bands $71\dots 132$ via 80-bit signed radial and Lobatto collocation (\code{Sign80})}
+
+On the hardest $62$ bands ($71\dots 132$, where $t \to 1$ and oscillatory terms
+cancel tightly near the active contact ridge), low-order intervals suffer from
+the dependency problem.  The \code{Sign80} engine closes all $62$ bands via
+three integrated kernel-verified mechanisms:
+
+\paragraph{80-bit signed fixed-point arithmetic and cutoff $64$.}
+\code{Sign80Arithmetic.\allowbreak lean} and \code{Sign80Bounds.\allowbreak lean} represent reals by
+signed fixed-point intervals at precision $2^{-80}$ (backed by a $256$-bit
+internal reference unit for elementary functions).  Exponentials $e^{-x}$ use
+an exact cutoff at $x \ge 64$:
+\[
+  x \ge 64 \;\implies\; 0 \le e^{-x} \le e^{-64} \le \code{tail64}\cdot 2^{-256}
+  \le 2^{-80}
+  \qquad (\code{Sign80Bounds.\allowbreak tail64\_le}),
+\]
+immediately returning $[0, 2^{-80}]$ without series evaluation in fast Gaussian
+and Yukawa tails.
+
+\paragraph{Radix-packed polynomial evaluation.}
+In \code{Sign80Packed.\allowbreak lean}, each degree-$\le 12$ radial Laguerre polynomial is
+pre-packed into one natural number in radix $\code{base} = 2^{1664}$ (splitting
+signed endpoints into four nonnegative accumulators \code{lp, ln, hp, hn} to
+avoid inner-loop subtraction).  Since $X \equiv x \pmod{X - x}$, evaluating the
+entire degree-$12$ polynomial at $x < \code{cap} = 2^{122}$ reduces in the Lean
+kernel to a \emph{single} GMP-backed remainder \code{Nat.\allowbreak mod word (base - x)}
+(\code{Sign80.\allowbreak Packed.\allowbreak atArg}), giving an order-of-magnitude speedup over Horner
+evaluation.
+
+\paragraph{Variable-order Chebyshev--Lobatto collocation with holomorphic remainder.}
+On each tile $[t_a, t_b] \times [u_c, u_d]$, the piecewise-linear profile
+$h(u) + t^6 h(tu)$ is lower-bounded directly by exact secants
+(\code{Packed.\allowbreak price\_le}), while the smooth kernel term is collocated on an
+$(m+1) \times (n+1)$ Chebyshev--Lobatto grid (\code{Sign80Interpolation.\allowbreak lean},
+\code{Sign80.\allowbreak lean}):
+\begin{itemize}
+\item \code{Sign80MeshTable.\allowbreak lean} verifies Lebesgue constants and nodal bounds
+  by \code{decide +kernel} for all even orders
+  $\code{orders} = [2, 4, 6, 8, 10, 12, 14, 16]$.
+\item The complex Cauchy envelope
+  \code{complexScaledSmoothResidual\_holomorphic\_envelope}
+  (\code{PerdewSunSchurPSD6/\allowbreak S6ChebyshevLobatto.\allowbreak lean},
+  instantiated in \code{Sign80Interpolation.\allowbreak lean}) bounds
+  interpolation error uniformly over $[t_a, t_b] \times [u_c, u_d]$ via
+  analyticity radii $r_t = t_a/2$, $r_u$ and holomorphic envelope $M$.
+\item At each temporal node $t_i$, one shared phase frame (\code{Sign80Nodes*},
+  $979$ modules) is reused across all radial tiles in the band (\code{ValidRow}).
+\item \code{Stage7C.\allowbreak Sign80.\allowbreak Lobatto.\allowbreak tile\_nonpos} combines the nodal check
+  (\code{nodes}), interpolation error bound, and profile minorants to yield
+  \code{LeafNonpos}, and \code{Lobatto.\allowbreak complete} closes the band.
+\end{itemize}
+Across bands $71\dots 132$ assembled in \code{Sign80Batches.\allowbreak lean}
+(\code{Sign80.\allowbreak certified}): $60$ bands are closed by \code{Lobatto.\allowbreak complete}
+($1$ at $m=10$, $5$ at $m=12$, $25$ at $m=14$, $29$ at $m=16$, with radial order
+$n \in \{2,4,6,8,10,12,14,16\}$), and $2$ bands (\code{Band075},
+\code{Band125}) are closed directly by fixed-order packed evaluation
+(\code{Packed.\allowbreak complete}).
+
+\subsection{Assembly of the zero-hypothesis finite-rank theorems}
+
+In \code{Stage7CClosure/\allowbreak Unconditional.\allowbreak lean}, \code{Sign80.\allowbreak certified} discharges
+the sole remaining predicate \code{RemainingSign7C11} in four lines:
+\begin{small}
+\begin{verbatim}
+theorem remaining_sign_unconditional : RemainingSign7C11 := by
+  have solved := Sign80.certified
+  intro z hz
+  obtain <r, hr, hz, _> := hz
+  exact solved r hr (Sign.region_planned hr) z
+    ((Dyad.row_partition r.plan.1.1 z).mpr (.inr hz))
+\end{verbatim}
+\end{small}
+(using ASCII \code{<...>} for Lean tuple pattern matching).  Feeding
+\code{remaining\_sign\_unconditional} into \code{bridge\_of\_7c11},
+\code{reduced\_slice\_of\_7c11}, \code{extended\_exchange\_of\_7c11},
+\code{exchange\_of\_7c11}, and \code{unpolarized\_of\_7c11} yields all seven
+unconditional theorems of \code{Unconditional.\allowbreak lean} (five zero-hypothesis
+slice, bridge, and $\ENN$ theorems plus two Bochner $L^{4/3}$ theorems),
+proving Theorem~\ref{thm:main-finite}.
+
+% ===========================================================================
+\section{Extension to Countable-Rank, Trace-Class, and Compact Self-Adjoint Operators}
+\label{sec:trace-class}
+% ===========================================================================
+
+We lift Theorem~\ref{thm:main-finite} inside the \LeanV{} kernel to arbitrary
+countable-rank Pauli 1-RDMs, trace-class 1-RDMs, and compact or trace-class
+positive self-adjoint operators $0 \le T \le 1$ on $L^2(\R^3,\C)$
+(\code{TraceClass.\allowbreak lean}, \code{UnconditionalTraceClass.\allowbreak lean}).
+
+\subsection{Finite-rank truncation and Fatou transfer}
+
+For $\gamma : \code{CountableRankRDM}$ and $N\in\N$, let
+$\gamma_N := \code{truncate}\;\gamma\;N : \code{FiniteRankRDM N}$ restrict
+$\nu,\varphi$ to $\{0,\dots,N-1\}$.  Nonnegativity of $\nu_n\abs{\varphi_n(x)}^2$
+implies monotone convergence of truncated densities to $\rho^\infty(x)$
+(\code{density\_truncate\_mono}, \code{tendsto\_density\_truncate}), whence
+\begin{equation}
+  \mathcal{I}^\infty[\gamma_N]
+  \;\le\; \mathcal{I}^\infty_{\mathrm{cnt}}[\gamma]
+  \qquad \forall N\in\N
+  \qquad (\code{extendedDensityMoment\_truncate\_le}).
+  \label{eq:moment-mono}
+\end{equation}
+Although $\gamma_N(x,y)$ is not monotone due to complex interference, for any
+$(x,y)$ with $\rho^\infty(x), \rho^\infty(y) < \top$, Cauchy--Schwarz bounds
+partial absolute sums uniformly by $\sqrt{\rho_{\R}(x)\rho_{\R}(y)}$
+(\code{summable\_norm\_countableGamma}), giving $\gamma_N(x,y) \to \gamma(x,y)$
+(\code{tendsto\_gamma\_truncate}).  When $\rho^\infty < \top$ a.e.\ on $\R^3$,
+quasi-measure preservation of coordinate projections yields
+$\abs{\gamma_N(x,y)}^2 / (2\abs{x-y}) \to \abs{\gamma(x,y)}^2 / (2\abs{x-y})$
+a.e.\ on $\R^3\times\R^3$ (\code{tendsto\_energy}), so Fatou's lemma
+(\code{lintegral\_liminf\_le'}) gives
+(\code{countableExtendedExchangeMagnitude\_le\_liminf}):
+\begin{equation}
+  \mathcal{E}^\infty_{\mathrm{cnt}}[\gamma]
+  \;\le\; \liminf_{N\to\infty} \mathcal{E}^\infty[\gamma_N].
+  \label{eq:fatou}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:countable-trace}(1)]
+For any finite-rank constant $c > 0$ (in particular $c = C > 0$ by
+\code{Stage7C.\allowbreak C\_pos}), if $\mathcal{I}^\infty_{\mathrm{cnt}}[\gamma] = \top$
+then $\mathrm{ofReal}(c)\cdot\top = \top$ is trivial.  Otherwise
+\code{density\_lt\_top\_ae\_of\_moment} gives $\forall^{\mathrm{a.e.}}\,x,\
+\rho^\infty(x) < \top$; combining \eqref{eq:fatou}, Theorem~\ref{thm:main-finite},
+and \eqref{eq:moment-mono} yields
+(\code{countable\_extended\_exchange\_of\_finiteRank}):
+\[
+  \mathcal{E}^\infty_{\mathrm{cnt}}[\gamma]
+  \;\le\; \liminf_{N\to\infty}\bigl(\mathrm{ofReal}(c)\cdot \mathcal{I}^\infty[\gamma_N]\bigr)
+  \;\le\; \mathrm{ofReal}(c)\cdot \mathcal{I}^\infty_{\mathrm{cnt}}[\gamma].
+\]
+The unpolarized bound follows from
+$(2\rho^\infty)^{4/3} = 2\cdot 2^{1/3}(\rho^\infty)^{4/3}$
+(\code{countable\_extended\_unpolarized\_of\_finiteRank}).
+\end{proof}
+
+Because \code{CountableRankRDM} assumes overlap integrability rather than
+individual measurability of $\varphi_i$,
+\code{countableExchangeHole\_aemeasurable} proves a.e.\ measurability of
+$P^\infty(x,y) = \mathrm{ofReal}(\abs{\gamma(x,y)}^2)$ by factoring
+$\abs{\sum_i a_i}^2 = \sum_i\sum_j a_i\overline{a_j}$ under Lean's totalized
+\code{tsum}, where each term
+$\nu_i\nu_j(\overline{\varphi_j(x)}\varphi_i(x))(\overline{\varphi_i(y)}\varphi_j(y))$
+depends solely on measurable overlaps.
+
+\subsection{Bochner bounds and trace-class automatic finiteness}
+
+Assuming $\forall^{\mathrm{a.e.}}\,x,\ \rho^\infty(x) < \top$ and
+$\rho_{\R}^{4/3} \in L^1(\R^3)$, we have
+$\mathcal{I}^\infty_{\mathrm{cnt}}[\gamma] = \mathrm{ofReal}(\int \rho_{\R}^{4/3}) < \top$
+(\code{moment\_eq\_ofReal}), so the extended-real bound forces joint
+integrability of $(2\abs{x-y})^{-1}\abs{\gamma(x,y)}^2$ on $\R^3\times\R^3$
+(\code{countable\_exchange\_integrable\_of\_finiteRank}); Fubini's theorem
+(\code{integral\_prod}) then yields \code{countable\_exchange\_of\_finiteRank} and
+\code{countable\_unpolarized\_of\_finiteRank}.  For $\delta : \code{TraceClassRDM}$,
+Tonelli's theorem (\code{lintegral\_countableDensity}) gives
+$\int^-_{\R^3} \rho^\infty(x)\dd x = \sum_{n=0}^\infty \mathrm{ofReal}(\nu_n) < \top$,
+proving $\forall^{\mathrm{a.e.}}\,x,\ \rho^\infty(x) < \top$ automatically
+(\code{TraceClassRDM.\allowbreak density\_lt\_top\_ae}) and establishing
+Theorem~\ref{thm:countable-trace}(2)--(3).
+
+\subsection{Exact embedding of finite-rank 1-RDMs and genuine infinite support}
+
+To confirm strict generalization without representative distortion,
+\code{FiniteRankRDM.\allowbreak toCountable\allowbreak RankRDM} embeds any
+\code{FiniteRankRDM N} into \code{CountableRankRDM}, keeping the first $N$
+orbitals and occupations \emph{pointwise identical} and appending unoccupied
+orthonormal orbitals ($\nu_n = 0$ for $n \ge N$).  Because individual
+$\varphi_i$ need not be measurable, \code{measurable\_phase} constructs by
+finite induction a pointwise unit-modulus phase $u : \R^3 \to \C$
+($\abs{u(x)}=1$) such that $u\varphi_i \in L^2(\R^3,\C)$ for all $i < N$;
+infinite-dimensionality of $L^2(\R^3,\C)$ (proved from disjoint unit balls in
+\code{basis\_infinite}) lets \code{extend\_orthonormal} complete
+$\{u\varphi_i\}_{i<N}$ to a countable orthonormal sequence $\{w_n\}_{n\in\N}$,
+and multiplying back by $\overline{u(x)}$ restores the exact $\varphi_i$
+($i < N$) while preserving densities, kernels, and exchange integrals
+identically (\code{countableDensity\_eq}, \code{countableGamma\_eq},
+\code{countable\allowbreak ExchangeMagnitude\_eq}).  Conversely,
+\code{exists\_traceClassRDM\_infinite\_support} constructs a \code{TraceClassRDM}
+with geometric occupations $\nu_n = 2^{-n} > 0$ for all $n\in\N$, witnessing
+genuine infinite rank.
+
+\subsection{Spectral theorem for compact positive self-adjoint $0 \le T \le 1$ on $L^2(\R^3,\C)$}
+
+Finally, \code{TraceClass.\allowbreak lean} bridges orbital series to operator theory on
+$L^2(\R^3,\C)$ in three steps:
+\begin{enumerate}
+\item \textbf{Countable eigenbasis (\code{compact\_eigenbasis},
+  \code{compact\_nat\_eigenbasis}):} For a compact symmetric operator $T$ on a
+  complex Hilbert space $E$, distinct eigenspaces $S_\mu$ are closed and
+  mutually orthogonal, and Mathlib's
+  \code{ContinuousLinearMap.\allowbreak orthogonalComplement\_iSup\_eigenspaces\_eq\_bot}
+  ensures density of their direct sum, yielding an orthonormal eigenbasis
+  $\{b_i\}_{i\in I}$ (including $\mu = 0$).  On $L^2(\R^3,\C)$, separability
+  forces countability (\code{orthonormal\_countable}: disjoint radius-$1/2$
+  balls) while \code{basis\_infinite} forces infinitude, giving $I \simeq \N$
+  and a Hilbert eigenbasis $b : \mathrm{HilbertBasis}\ \N\ \C\ L^2(\R^3,\C)$.
+\item \textbf{Pauli bounds (\code{exists\_countableRankRDM\_of\_compact}):}
+  $0 \le T$ yields positivity, symmetry, and real eigenvalues
+  $\mu_n = \langle b_n, T b_n\rangle \ge 0$; $T \le 1$ yields
+  $\RePart\langle b_n,(1-T)b_n\rangle = 1 - \mu_n \ge 0$, so $0 \le \mu_n \le 1$.
+  Choosing $L^2$ representatives $\varphi_n = (b_n : \R^3 \to \C)$ produces a
+  \code{CountableRankRDM} $\gamma$ with \code{SpectralRepresentation} $T\,\gamma\,b$.
+\item \textbf{Trace-class refinement}
+  (\code{exists\_traceClassRDM\_of\_compact}): if
+  $\sum_{n=0}^\infty \RePart\langle b_n, T b_n\rangle < \infty$ holds on every
+  Hilbert basis, applying it to the eigenbasis gives $\sum_n \mu_n < \infty$,
+  upgrading $\gamma$ to a \code{TraceClassRDM} $\delta$.
+\end{enumerate}
+Composing with Theorem~\ref{thm:countable-trace} proves
+Theorem~\ref{thm:compact-operator}.
+
+% ===========================================================================
+\section{Formal Verification, Scale, Reproducibility, and Companion Archive}
+\label{sec:verification}
+% ===========================================================================
+
+\subsection{Toolchain, compiler discipline, and module inventory}
+
+The self-contained formalization resides in
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/} (with its
+$25$ prerequisite modules under \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak SchurPSD/\allowbreak lean/} and
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7BridgeRepair/}) at \RepoURL{}.  It builds
+against \textbf{\LeanV{}} and \textbf{Mathlib~v4.36.0}
+(\code{leanprover/\allowbreak lean4:v4.36.0}) under strict flags enforced by
+\code{verify.\allowbreak py} (\code{-j1}, \code{-DautoImplicit=false},
+\code{-DrelaxedAutoImplicit=false}, \code{-DwarningAsError=true}).
+Table~\ref{tab:modules} inventories all \textbf{$5{,}237$ modules}
+($227{,}270$ lines of Lean source).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}rr>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Module group & Modules & Lines & Key representatives \\
+\midrule
+Analytic prerequisites: \code{PerdewSunSchurPSD} & $8$ & $4{,}554$ & \code{SchurPSDDuality}, \code{M1AllDensityMaster}, \code{M1ContactBridge}, \code{M1MellinCertData*} \\
+Analytic prerequisites: \code{PerdewSunSchurPSD6} & $14$ & $15{,}401$ & \code{S6Laguerre}, \code{S6ComplexGram}, \code{S6YukawaUniform}, \code{S6ChebyshevLobatto}, \code{S6Assembly} \\
+Analytic prerequisites: \code{Stage7BridgeRepair} & $3$ & $604$ & \code{S7DirectTailDecay}, \code{S7SmallScaleSplit}, \code{S7Assembly} \\
+\midrule
+\textbf{Subtotal: prerequisites} & \textbf{25} & \textbf{20,559} & (transitive import base) \\
+\midrule
+Stage~7C non-numbered core, engines, \& stage drivers (incl.\ \code{Reduced7C*}, excl.\ \code{Sign80*} and endpoints) & $234$ & $19{,}427$ & \code{Certificate}, \code{Profile}, \code{Objective}, \code{Direct}, \code{Small}, \code{TailClosure}, \code{SeparableBernstein}, \code{AdaptiveCover}, \code{Reduced7C11} \\
+Stage~7C numbered data/batch shards (all other digit-suffixed modules, excl.\ \code{Sign80*} and \code{Reduced7C*}) & $3{,}778$ & $125{,}453$ & \code{Cover00}--\code{13}, \code{TailSlabs*}, \code{Interior*}, \code{Refined*}, \code{Signed*}, \code{Factored*}, \code{Full*}, \code{General*}, \code{Adaptive*}, \code{Sign*} \\
+Stage~7C-12 \code{Sign80*} engine \& $62$-band closure (all \code{Sign80*.lean} modules) & $1{,}197$ & $60{,}972$ & \code{Sign80}, \code{Sign80Packed}, \code{Sign80Interpolation}, \code{Sign80Batches}, $979$ \code{Sign80Nodes*}, $62$ each of \code{Sign80Band/\allowbreak Checks/\allowbreak Data*} \\
+Unconditional assembly \& operator extensions & $3$ & $859$ & \code{Unconditional}, \code{TraceClass}, \code{UnconditionalTraceClass} \\
+\midrule
+\textbf{Subtotal: \code{Stage7CClosure}} & \textbf{5,212} & \textbf{206,711} & $133/133$ bands, $18{,}057/18{,}057$ leaves \\
+\midrule
+\textbf{Grand total} & \textbf{5,237} & \textbf{227,270} & $122{,}460$ audited declarations \\
+\bottomrule
+\end{tabular}
+\caption{Exact breakdown of all $5{,}237$ \LeanV{} modules ($227{,}270$ lines)
+in the transitive dependency closure audited by
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak verify.\allowbreak py}.}
+\label{tab:modules}
+\end{table}
+
+\subsection{Automated \code{Lean.\allowbreak collectAxioms} audit and trusted computing base}
+
+On every run, \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak verify.\allowbreak py} performs
+three checks:
+\begin{enumerate}
+\item \textbf{Static scan (\code{scan}):} rejects any occurrence of
+  \code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide},
+  \code{ofReduceBool}, \code{trustCompiler}, \code{unsafe},
+  \code{implemented\_by}, \code{extern}, \code{partial}, \code{sorryAx}, or
+  local filesystem paths across all $5{,}237$ Lean files and Python scripts.
+\item \textbf{Clean build (\code{build}):} compiles all modules from scratch in
+  a fresh \code{tempfile.\allowbreak TemporaryDirectory} with \code{-DwarningAsError=true},
+  logging wall time and peak RSS (\code{/\allowbreak usr/\allowbreak bin/\allowbreak time -f "\%M"}).
+\item \textbf{Exhaustive axiom audit (\code{audit}):} compiles an
+  \code{Audit.\allowbreak lean} importing all $5{,}237$ modules, verifies every module is
+  loaded and non-empty, rejects any \code{.axiomInfo} declaration and any
+  \code{unsafe} declaration in Stage~7C (permitting only the three
+  compiler-generated prerequisite constructor-index auxiliaries
+  \code{ModMode.\allowbreak ctorIdx.\_impl}, \code{CMode.\allowbreak ctorIdx.\_impl}, and
+  \code{TailBranch.\allowbreak ctorIdx.\_impl}, whose axioms are still inspected), invokes
+  \code{Lean.\allowbreak collectAxioms} on every kernel constant across all $5{,}237$
+  modules, aborts if any axiom outside
+  $\{\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.\allowbreak sound}\}$ appears, and
+  runs \code{\#print axioms} on all headline declarations (including all $7$
+  theorems in \code{Unconditional.\allowbreak lean} and all $9$ declarations in
+  \code{UnconditionalTraceClass.\allowbreak lean}).
+\end{enumerate}
+The total audited count is \textbf{$122{,}460$ declarations}: $122{,}317$ from
+the $5{,}235$-module cold finite-rank rebuild plus $143$ across
+\code{TraceClass.\allowbreak lean} ($134$) and \code{UnconditionalTraceClass.\allowbreak lean} ($9$),
+with \code{nonstandard=0} and axiom union strictly
+\code{[propext, Classical.\allowbreak choice, Quot.\allowbreak sound]}.  The trusted computing base is
+strictly the \LeanV{} kernel, Mathlib~v4.36.0, and human semantic verification
+of Definitions~\ref{def:finite-rank}--\ref{def:spectral-rep} and
+\eqref{eq:exact-C}.
+
+\subsection{Independent reproduction and resource envelope}
+
+With prebuilt Mathlib~v4.36.0 in \code{.lake/\allowbreak packages/\allowbreak }, an independent reader
+can execute a cold rebuild and full axiom audit from
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak } via
+\begin{small}
+\begin{verbatim}
+python3 -B verify.py ../../../../.lake/packages -j 32
+\end{verbatim}
+\end{small}
+(supporting \code{-j 1} through \code{-j 32}, default $12$).  On $32$ CPU cores
+(pure CPU, zero GPU), the $5{,}235$-module finite-rank cold rebuild takes
+\textbf{$\approx 2.7$ hours} ($9{,}802\;\mathrm{s}$ wall time) with peak
+per-process RSS \textbf{$10.81\;\mathrm{GiB}$}; incrementally compiling
+\code{TraceClass.\allowbreak lean} and \code{UnconditionalTraceClass.\allowbreak lean} and re-running
+the full axiom audit takes \textbf{$\approx 42\;\mathrm{s}$} on one core.
+
+\subsection{Companion developments in \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak } and \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }}
+
+We keep three distinct lines of work across \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak }
+and \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }, explicitly separated by verification footing:
+\begin{enumerate}
+\item \textbf{This work (\code{Stage7CClosure/\allowbreak } + \code{Stage7BridgeRepair/\allowbreak } +
+  \code{SchurPSD/\allowbreak lean/\allowbreak }, \LeanV{} kernel):} unconditional all-rank and
+  compact-operator proof of $C < 1.09235112$,
+  $C/2^{1/3} < 0.86699966 < 0.867$, and $\Fx < 1.17390748 < 1.174$ across
+  $5{,}237$ modules ($122{,}460$ declarations).
+\item \textbf{Earlier Lean formalizations:} \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak Sub120/\allowbreak } ($234$ modules,
+  companion manuscript \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak evidence/\allowbreak paper\_archive/\allowbreak main.\allowbreak tex}
+  \cite{FormalChemSub120}) proves $\Cpol \le 1.1158556$ ($\Fx < 1.20$) for
+  finite-rank Slater determinants, alongside \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak N2Bridge/\allowbreak } ($18$ modules,
+  $54$ theorems) giving the exact 3D $N=2$ Bloch-sphere identity and
+  conditional radial transfer ($\kappa_{\mathrm{Lean}} = 1/1000$);
+  \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD/} ($34$-module
+  frozen baseline) records the earlier real Gaussian--Mellin bound
+  $C \le 1.141033081649$, uniform M2 bound $C \le 1.038715$, low-contrast
+  theorem, and method obstructions.
+\item \textbf{Separate non-Lean C++17/\code{Arb} record and variational
+  searches:} \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak evidence/\allowbreak SchurPSD/\allowbreak stage6\_track\_6a\_break\_0867/\allowbreak } is a
+  $66$-block, $222$-row certificate verified outside Lean by x86-64 SSE2
+  directed-rounding C++17 interval arithmetic ($463{,}961$ leaves, conservative
+  DCT remainder, $0$ FMA / $0$ x87 / $0$ external transcendentals) and
+  $192$-bit \code{Arb} ball audits, reaching $C \le 1.0922910773$
+  ($C/2^{1/3} \le 0.8669520026$, $\Fx \le 1.1738430$, closing $99.6985\%$ of
+  the LLS-to-$C_1$ gap); it is \emph{not} kernel-checked in Lean.  Independent
+  variational searches (Gaussian-basis, axisymmetric double Lane--Emden
+  overlap, complex vortex, and \code{PySCF} scans) approach $C_1$ from below
+  ($C_1 - R \approx 9.46\times 10^{-17}$) without exceeding $C_1$.
+\end{enumerate}
+
+% ===========================================================================
+\section{Scope Boundaries and Open Problems}
+\label{sec:open}
+% ===========================================================================
+
+\noindent\textbf{Proved unconditionally in \LeanV{}.}
+Every finite-rank Pauli 1-RDM, countable-rank Pauli 1-RDM, trace-class 1-RDM,
+and compact or trace-class positive self-adjoint operator $0 \le T \le 1$ on
+$L^2(\R^3,\C)$ (formulated via its spectral representation and spectral
+density) obeys \eqref{eq:exchange-bound} with exact rational constant
+$C = \code{Stage7C.\allowbreak C} < 1.09235112$, yielding
+$C/2^{1/3} < 0.86699966 < 0.867$ and consequently
+$\Fx = C/\Cdirac < 1.17390748 < 1.174$ (in extended-real $\ENN$ form without
+integrability hypotheses, and in finite Bochner form whenever
+$\rho^{4/3} \in L^1(\R^3)$, together with a.e.\ finiteness of $\rho^\infty$ in
+the non-trace-class countable case).
+
+\medskip
+\noindent\textbf{Open problems not claimed here.}
+
+\begin{problem}[Sharp attainment at $C_1$ for $N \ge 3$ and general $0 \le T \le 1$, and kernel formalization of tighter bounds]
+\label{prob:c1}
+Determine whether the optimal universal single-spin exact-exchange constant
+over all $N \ge 3$ Slater determinants and all operators $0 \le T \le 1$ on
+$L^2(\R^3,\C)$ equals $C_1 = 1.0918171857861821\ldots$
+\cite{PerdewSun2022,Crisostomo2023}.  For $N = 2$, Ye~Li's December 2026
+preprint \cite{Li2026NearlyTight} establishes the sharp constant $C_1$ for all
+two-electron Slater determinants (including same-spin two-orbital determinants)
+and reports a general-density upper bound $C \le 1.091840$
+($C - C_1 < 2.3\times 10^{-5}$), pending peer review and independent
+verification of its computational certificate.  For our \LeanV{} kernel
+certificate, a gap of $C - C_1 \approx 5.339\times 10^{-4}$ remains
+($4.739\times 10^{-4}$ for the non-Lean C++17/\code{Arb} record).  Both sharp
+attainment at $C_1$ for general $N \ge 3$ and all operators $0 \le T \le 1$,
+and pure \Lean{} kernel formalization of the $N = 2$ sharp result and of bounds
+as tight as $1.091840$, remain open.
+\end{problem}
+
+\begin{problem}[Pointwise local SCAN enhancement inequality]
+\label{prob:local-scan}
+Theorems~\ref{thm:main-finite}--\ref{thm:compact-operator} bound the
+\emph{global} integrated exchange energy $-\Ex[\gamma]$ against
+$\int \rho^{4/3}\dd x$; they do \emph{not} imply the gauge-dependent pointwise
+local inequality $\Fx(\mathbf{r}) \le 1.174$ used in semilocal meta-GGAs such
+as SCAN \cite{Sun2015}.
+\end{problem}
+
+\begin{problem}[Many-body indirect Coulomb Lieb--Oxford constant $C_{\mathrm{LO}}$]
+\label{prob:many-body}
+Our bounds apply to the Kohn--Sham / 1-RDM exact-exchange functional
+$-\Ex[\gamma] = \frac{1}{2}\iint \abs{\gamma(x,y)}^2 \abs{x-y}^{-1}\dd x\dd y$,
+not to the full correlated many-body indirect Coulomb energy; determining the
+sharp $C_{\mathrm{LO}}$ (recently shown below the ion-sphere value
+\cite{Palsson2026}) remains an independent open problem.
+\end{problem}
+
+% ===========================================================================
+\section{AI-Assisted Research Disclosure and Acknowledgements}
+\label{sec:ai}
+% ===========================================================================
+
+\paragraph{Scope and roles.}
+This work was carried out within the FormalChem programme with substantial AI
+assistance: \textbf{Claude} (Anthropic) and \textbf{GPT} (OpenAI) contributed
+to complex Hermitian Schur--Bochner exploration, engineering of the $80$-bit
+signed radial, radix-packed, and Lobatto kernel engines, the
+\code{TraceClass.\allowbreak lean} Fatou and $L^2(\R^3,\C)$ spectral-theorem formalization,
+and \LeanV{} builds and \code{Lean.\allowbreak collectAxioms} audits; \textbf{Gemini}
+(Google) and cross-model reviewers performed independent blind audits of
+top-level signatures, soundness bridges, \code{ENNReal.\allowbreak toReal} $\top = 0$
+handling, scope boundaries, and manuscript traceability, and assisted with
+manuscript drafting.
+
+\paragraph{Machine verification versus human assertion.}
+The \LeanV{} kernel checks every logical inference from
+\code{FiniteRankRDM}, \code{CountableRankRDM}, \code{TraceClassRDM},
+\code{SpectralRepresentation}, and \code{Stage7C.\allowbreak C} to
+Theorems~\ref{thm:targets}--\ref{thm:compact-operator}, and \code{verify.\allowbreak py}
+checks that all $122{,}460$ declarations across $5{,}237$ modules depend only
+on \code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}.  Faithfulness of the
+formal definitions to physical DFT functionals and accuracy of literature
+comparisons in Section~\ref{sec:intro} are human judgements reviewed across
+models rather than machine-checked assertions.
+
+\paragraph{Acknowledgements and scholarly responsibility.}
+Project supervision, research direction, verification review, and full
+scholarly responsibility rest with \textbf{Keqin~Hu} (\ManuscriptAffiliation,
+\ManuscriptEmail).  We thank the maintainers of \Lean{} \cite{deMoura2021} and
+Mathlib \cite{mathlib2020} for the measure-theoretic, functional-analytic, and
+spectral-theory infrastructure on which this formalization rests.
+
+% ===========================================================================
+\appendix
+\section{Principal Kernel Declaration Index}
+\label{app:decls}
+% ===========================================================================
+
+Table~\ref{tab:decl-index} indexes the principal \LeanV{} declarations cited in
+this manuscript; module paths are relative to \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Declaration & Module & Role \\
+\midrule
+\code{Stage7C.\allowbreak C}, \code{pi\_upper}, \code{budget}, \code{C\_lt}, \code{targets} & \code{Stage7CClosure/\allowbreak Objective.\allowbreak lean} & Exact rational $C$, budget, $C/2^{1/3}<0.867$, $\Fx<1.174$ \\
+\code{remaining\_sign\_unconditional}, \code{bridge\_unconditional}, \code{reduced\_slice\_unconditional} & \code{Stage7CClosure/\allowbreak Unconditional.\allowbreak lean} & Zero-hypothesis closure of all $133/133$ bands \& slice \\
+\code{extended\_exchange\_unconditional}, \code{extended\_unpolarized\_unconditional} & \code{Stage7CClosure/\allowbreak Unconditional.\allowbreak lean} & Unconditional $\ENN$ bounds for \code{FiniteRankRDM N} \\
+\code{exchange\_unconditional}, \code{unpolarized\_unconditional} & \code{Stage7CClosure/\allowbreak Unconditional.\allowbreak lean} & Bochner $L^{4/3}$ bounds for \code{FiniteRankRDM N} \\
+\code{countable\_extended\_exchange\_unconditional}, \code{countable\_extended\_unpolarized\_unconditional} & \code{Stage7CClosure/\allowbreak UnconditionalTraceClass.\allowbreak lean} & Zero-hypothesis $\ENN$ bounds for \code{CountableRankRDM} \\
+\code{countable\_exchange\_unconditional}, \code{countable\_unpolarized\_unconditional} & \code{Stage7CClosure/\allowbreak UnconditionalTraceClass.\allowbreak lean} & Bochner bounds for \code{CountableRankRDM} (a.e.\ finite $\rho$) \\
+\code{traceClass\_exchange\_unconditional}, \code{traceClass\_unpolarized\_unconditional} & \code{Stage7CClosure/\allowbreak UnconditionalTraceClass.\allowbreak lean} & Unconditional Bochner bounds for \code{TraceClassRDM} \\
+\code{compact\_operator\_exchange\_unconditional} & \code{Stage7CClosure/\allowbreak UnconditionalTraceClass.\allowbreak lean} & Spectral rep.\ + $\ENN$ bounds for compact $0\le T\le 1$ \\
+\code{traceClass\_operator\_exchange\_unconditional} & \code{Stage7CClosure/\allowbreak UnconditionalTraceClass.\allowbreak lean} & Spectral rep.\ + $\ENN$/Bochner bounds for trace-class $0\le T\le 1$ \\
+\code{CountableRankRDM}, \code{TraceClassRDM}, \code{truncate}, \code{countable\_moment\_ne\_top\_iff} & \code{Stage7CClosure/\allowbreak TraceClass.\allowbreak lean} & Countable/trace-class data \& \code{toReal} $\top=0$ domain \\
+\code{countableExtendedExchangeMagnitude\_le\_liminf}, \code{countable\_extended\_exchange\_of\_finiteRank} & \code{Stage7CClosure/\allowbreak TraceClass.\allowbreak lean} & Cauchy--Schwarz + Fatou transfer from finite rank \\
+\code{FiniteRankRDM.\allowbreak toCountableRankRDM}, \code{exists\_traceClassRDM\_infinite\_support} & \code{Stage7CClosure/\allowbreak TraceClass.\allowbreak lean} & Exact injective embedding \& infinite-rank witness \\
+\code{SpectralRepresentation}, \code{exists\_countableRankRDM\_of\_compact}, \code{exists\_traceClassRDM\_of\_compact} & \code{Stage7CClosure/\allowbreak TraceClass.\allowbreak lean} & $L^2(\R^3,\C)$ compact \& trace-class spectral theorem \\
+\code{certificate}, \code{contact\_cost}, \code{y\_slow\_vanish}, \code{y\_last} & \code{Stage7CClosure/\allowbreak Certificate.\allowbreak lean} & 37-block \code{ComplexCertSpec} \& isolated slowest ray \\
+\code{profile}, \code{profile\_nonneg}, \code{profile\_integral} & \code{Stage7CClosure/\allowbreak Profile.\allowbreak lean} & 1,997-knot radial profile \& exact rational moment \\
+\code{slowest}, \code{faster}, \code{direct} & \code{Stage7CClosure/\allowbreak Direct.\allowbreak lean} & Zero-endpoint direct tail decay ($U=768$) \\
+\code{small}, \code{checked\_panels} & \code{Stage7CClosure/\allowbreak Small.\allowbreak lean} & All $58$ small-scale panels ($t \le 2^{-25}$) \\
+\code{tail\_checks}, \code{tail\_unconditional} & \code{Stage7CClosure/\allowbreak TailClosure.\allowbreak lean} & All $134/134$ radial tail slabs \\
+\code{Sign.\allowbreak initial\_complete} & \code{Stage7CClosure/\allowbreak SignPrefix.\allowbreak lean} & Multi-stage closure of bands $0\dots 70$ \\
+\code{Sign80.\allowbreak Lobatto.\allowbreak tile\_nonpos}, \code{Sign80.\allowbreak Lobatto.\allowbreak complete}, \code{Sign80.\allowbreak certified} & \code{Stage7CClosure/\allowbreak Sign80.\allowbreak lean}, \code{Sign80Batches.\allowbreak lean} & 80-bit variable-order Lobatto closure of bands $71\dots 132$ \\
+\code{s7\_reduced\_slice}, \code{S7BridgeOK}, \code{s7\_global\_exchange\_bound\_of\_repaired\_bridge} & \code{Stage7BridgeRepair/\allowbreak S7Assembly.\allowbreak lean} & Exact analytic bridge from $(t,u)$ slice to $\ENN$ bound \\
+\code{complexOffDiagKernel}, \code{c0C}, \code{complexResidual} & \code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD6/\allowbreak S6ComplexGram.\allowbreak lean} & Complex Hermitian Laguerre--Mellin + Yukawa kernel \\
+\code{complex\_contact\_psd\_on\_mellinTruncation} & \code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD6/\allowbreak S6Assembly.\allowbreak lean} & Undamped truncated contact positivity on $S_n$ \\
+\code{FiniteRankRDM}, \code{schur\_psd\_rank1\_nonneg}, \code{schur\_psd\_exchange\_dual} & \code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD/\allowbreak SchurPSDDuality.\allowbreak lean} & Schur--PSD duality foundation \\
+\code{mellin\_majorant\_lift} & \code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD/\allowbreak M1AllDensityMaster.\allowbreak lean} & Scale-covariant $(t,u) \to (a,b,r)$ lifting theorem \\
+\bottomrule
+\end{tabular}
+\caption{Principal kernel declarations verified across
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak } and its analytic prerequisites.}
+\label{tab:decl-index}
+\end{table}
+
+% ===========================================================================
+\FloatBarrier
+{\small
+\setlength{\bibsep}{2pt plus 1pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+}
+% ===========================================================================
+
+\end{document}

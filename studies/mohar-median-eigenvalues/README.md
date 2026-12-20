@@ -1,0 +1,31 @@
+# Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps
+
+Resolution of Mohar's median eigenvalue conjecture, disproof of the average-degree variant, and quantitative spectral gaps. The main theorem establishes $|\lambda_h|, |\lambda_\ell| \le \sqrt{d-1}$ for every graph of maximum degree $\le d$ and every integer $d \ge 2$.
+
+- **Domain (chemlib):** `Structure`
+- **Verification:** Full Lean Kernel
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
+- **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
+- **Lean sources:** [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)
+- **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
+
+## Key result
+
+The $d = 11$ gap is conditional on no projective plane of order 10, and Acharya-Jiang-Zhang Conjecture 6.2 is bounded rather than settled. Several analytic and exact-rational corollaries are proved outside Lean and documented in the paper.
+
+## Verify
+
+```bash
+lake build Conjectures.Mohar.General.MoharAllD Conjectures.Mohar.General.MoharTheorem Conjectures.Mohar.D4.Main Conjectures.Mohar.Extensions.Conjecture64Disproof Conjectures.Mohar.Extensions.Conjecture64Connected Conjectures.Mohar.Extensions.Conjecture62Girth Conjectures.Mohar.Extensions.Conjecture62Extensions Conjectures.Mohar.Extensions.NonProjectivePlaneGaps
+```
+
+## Contents
+
+- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
+- `evidence/` — historical working drafts in `paper_archive/`.
+
+## See also
+
+Lean sources: [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/).
+- Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
+- Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

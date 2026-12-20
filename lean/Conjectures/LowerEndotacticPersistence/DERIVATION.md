@@ -4,7 +4,7 @@
 
 This document is a self-contained mathematical derivation of the results formalized in
 `Conjectures/LowerEndotacticPersistence/`. It accompanies the manuscript
-[`paper/main.tex`](../../../evidence/LowerEndotacticPersistence/paper_archive/main.tex) and the seven Lean 4 modules of the suite, and it is written
+[`paper/main.tex`](../../../studies/lower-endotactic-persistence/evidence/paper_archive/main.tex) and the seven Lean 4 modules of the suite, and it is written
 to be read directly on GitHub: every displayed formula uses standard `$...$` / `$$...$$`
 delimiters with no custom macros, and every derivation step is anchored to the unique Lean
 declaration that verifies it, together with a link into the source file.
@@ -753,8 +753,8 @@ registration.
 **Source layout.** All modules are under
 [`Conjectures/LowerEndotacticPersistence/`](.): `Defs.lean`, `LowerEndotactic.lean`,
 `CaratheodoryMono.lean`, `OneSidedBarrier.lean`, `Main.lean`, `Examples/BlowUp3D.lean`,
-`GMASRegime2A.lean`. The companion manuscript is [`paper/main.tex`](../../../evidence/LowerEndotacticPersistence/paper_archive/main.tex) with
-bibliography [`paper/references.bib`](../../../evidence/LowerEndotacticPersistence/paper_archive/references.bib).
+`GMASRegime2A.lean`. The companion manuscript is [`paper/main.tex`](../../../studies/lower-endotactic-persistence/evidence/paper_archive/main.tex) with
+bibliography [`paper/references.bib`](../../../studies/lower-endotactic-persistence/evidence/paper_archive/references.bib).
 
 **Registry check.** The repository checker validates the registry, metadata, public hygiene,
 statement hashes, and Lean source scan:

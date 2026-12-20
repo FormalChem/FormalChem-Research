@@ -1,6 +1,6 @@
 # Universal Non-Asymptotic Atomic Ionization Bounds via Elementary Cosine Sum-of-Squares Certificates: Complete Mathematical Derivation
 
-This document provides a self-contained, GitHub-renderable mathematical derivation accompanying the companion manuscript [`paper/main.tex`](../../../evidence/UniversalIonization/paper_archive/main.tex) and the nine Lean 4 modules in `Conjectures/UniversalIonization/` (`Conjecture-UniversalIonization`, domain `QuantumChemistry`, registered in [`formalization.yaml`](../../../registry/formalization.yaml#L1019-L1107)). Every algebraic step, rational enclosure, and kernel-checked certificate is anchored to its exact Lean 4 fully qualified name (FQN) and source location.
+This document provides a self-contained, GitHub-renderable mathematical derivation accompanying the companion manuscript [`paper/main.tex`](../../../studies/universal-ionization-67/evidence/paper_archive/main.tex) and the nine Lean 4 modules in `Conjectures/UniversalIonization/` (`Conjecture-UniversalIonization`, domain `QuantumChemistry`, registered in [`formalization.yaml`](../../../registry/formalization.yaml#L1019-L1107)). Every algebraic step, rational enclosure, and kernel-checked certificate is anchored to its exact Lean 4 fully qualified name (FQN) and source location.
 
 ---
 
@@ -842,7 +842,7 @@ Building `MainTheorems` transitively compiles all nine modules in dependency ord
 
 ### 6.2 Independent Pure-Integer Certificate Re-Verification
 
-The standalone Python script [`scripts/verify_exact_dyadic_certs.py`](../../../evidence/UniversalIonization/scripts/verify_exact_dyadic_certs.py) implements the exact same pure-integer $S = 2^{40}$ fixed-point interval arithmetic as [`IntervalArith.lean`](IntervalArith.lean) and [`SecantConcavity.lean`](SecantConcavity.lean) (zero floating-point operations), independently verifying the curvature budgets, tail bounds, adaptive dyadic leaf partitions, and post-penalty integer margins for C1, C2, and C3:
+The standalone Python script [`scripts/verify_exact_dyadic_certs.py`](../../../studies/universal-ionization-67/evidence/scripts/verify_exact_dyadic_certs.py) implements the exact same pure-integer $S = 2^{40}$ fixed-point interval arithmetic as [`IntervalArith.lean`](IntervalArith.lean) and [`SecantConcavity.lean`](SecantConcavity.lean) (zero floating-point operations), independently verifying the curvature budgets, tail bounds, adaptive dyadic leaf partitions, and post-penalty integer margins for C1, C2, and C3:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B Conjectures/UniversalIonization/scripts/verify_exact_dyadic_certs.py

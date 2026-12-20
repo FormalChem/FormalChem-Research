@@ -53,14 +53,14 @@ The suite contains **52 Lean 4 modules** (with **8 entry modules** exporting **6
 | [`D4/`](D4/) | Standalone $d = 4$ lower-median certificate (polynomial bounds, moments, algebraic integrality, main theorem) | 6 | `D4.Main` (4) |
 | [`General/`](General/) | Complete proof of Mohar's conjecture for all $d \ge 2$: `LargeD.lean`, `UpperAndSquare.lean`, `SmallDegreesAll.lean`, 29 finite-degree certificates under `SmallDegrees/`, `MoharTheorem.lean`, `MoharAllD.lean` | 41 | `General.MoharTheorem` (5), `General.MoharAllD` (2) |
 | [`Extensions/`](Extensions/) | Conjecture 6.4 disproofs (disconnected and connected), quantitative non-projective-plane and $d = 4$ spectral gaps, Conjecture 6.2 structural bounds and degree-$\le 8$ moment no-go theorem | 5 | `Extensions.Conjecture64Disproof` (9), `Extensions.Conjecture64Connected` (8), `Extensions.Conjecture62Girth` (5), `Extensions.Conjecture62Extensions` (21), `Extensions.NonProjectivePlaneGaps` (10) |
-| [`paper/`](../../../evidence/Mohar/paper_archive/) | Companion manuscript ([`main.tex`](../../../evidence/Mohar/paper_archive/main.tex)) and bibliography ([`references.bib`](../../../evidence/Mohar/paper_archive/references.bib)) | — | — |
+| [`paper/`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/) | Companion manuscript ([`main.tex`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/main.tex)) and bibliography ([`references.bib`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/references.bib)) | — | — |
 | **Total** | | **52** | **8 entry modules / 64 verified declarations** |
 
 ---
 
 ## Companion Manuscript
 
-[`paper/main.tex`](../../../evidence/Mohar/paper_archive/main.tex) and [`paper/references.bib`](../../../evidence/Mohar/paper_archive/references.bib) contain the companion manuscript detailing the proofs, constructions, and exact rational certificates. The Lean namespaces `MoharD4`, `MoharGeneral`, and `MoharExtensions` cited in the manuscript correspond directly to the FormalChem module paths:
+[`paper/main.tex`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/main.tex) and [`paper/references.bib`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/references.bib) contain the companion manuscript detailing the proofs, constructions, and exact rational certificates. The Lean namespaces `MoharD4`, `MoharGeneral`, and `MoharExtensions` cited in the manuscript correspond directly to the FormalChem module paths:
 
 | Manuscript Prefix / Namespace | FormalChem Module Path |
 |---|---|
