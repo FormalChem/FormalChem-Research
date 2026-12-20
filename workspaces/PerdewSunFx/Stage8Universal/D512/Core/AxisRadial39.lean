@@ -1,0 +1,100 @@
+import Stage8Universal.D512.Core.AxesD512_7
+import Stage8Universal.D512.Core.AxisWeights
+namespace Stage8Universal.D512.Basis.AxisCheck
+open Core
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+set_option Elab.async false
+set_option exponentiation.threshold 50000
+
+def x39 : Data := xTaylor 39
+theorem xr39_0 : block (radChecks 39 x39) 0 80 = true := radBlock_to_block 39 x39 0 80 (by decide +kernel)
+theorem xr39_1 : block (radChecks 39 x39) 80 80 = true := radBlock_to_block 39 x39 80 80 (by decide +kernel)
+theorem xr39_2 : block (radChecks 39 x39) 160 80 = true := radBlock_to_block 39 x39 160 80 (by decide +kernel)
+theorem xr39_3 : block (radChecks 39 x39) 240 80 = true := radBlock_to_block 39 x39 240 80 (by decide +kernel)
+theorem xr39_4 : block (radChecks 39 x39) 320 80 = true := radBlock_to_block 39 x39 320 80 (by decide +kernel)
+theorem xr39_5 : block (radChecks 39 x39) 400 80 = true := radBlock_to_block 39 x39 400 80 (by decide +kernel)
+theorem xr39_6 : block (radChecks 39 x39) 480 80 = true := radBlock_to_block 39 x39 480 80 (by decide +kernel)
+theorem xr39_7 : block (radChecks 39 x39) 560 80 = true := radBlock_to_block 39 x39 560 80 (by decide +kernel)
+theorem xr39_8 : block (radChecks 39 x39) 640 80 = true := radBlock_to_block 39 x39 640 80 (by decide +kernel)
+theorem xr39_9 : block (radChecks 39 x39) 720 80 = true := radBlock_to_block 39 x39 720 80 (by decide +kernel)
+theorem xr39_10 : block (radChecks 39 x39) 800 80 = true := radBlock_to_block 39 x39 800 80 (by decide +kernel)
+theorem xr39_11 : block (radChecks 39 x39) 880 80 = true := radBlock_to_block 39 x39 880 80 (by decide +kernel)
+theorem xr39_12 : block (radChecks 39 x39) 960 65 = true := radBlock_to_block 39 x39 960 65 (by decide +kernel)
+theorem xr39 : radialOK (xcell 39) (read x39) = true :=
+  radFull (merge (n := 1025) (merge (n := 960) (merge (n := 880) (merge (n := 800) (merge (n := 720) (merge (n := 640) (merge (n := 560) (merge (n := 480) (merge (n := 400) (merge (n := 320) (merge (n := 240) (merge (n := 160) xr39_0 xr39_1 rfl rfl) xr39_2 rfl rfl) xr39_3 rfl rfl) xr39_4 rfl rfl) xr39_5 rfl rfl) xr39_6 rfl rfl) xr39_7 rfl rfl) xr39_8 rfl rfl) xr39_9 rfl rfl) xr39_10 rfl rfl) xr39_11 rfl rfl) xr39_12 rfl rfl) (by decide +kernel)
+
+def xv39 : PackedRows := xPacked 39
+theorem xt39_0 : block (taylorOK (evenRows (read x39)) xv39) 0 65 = true := taylorBlock_sound 2 (by decide +kernel) x39 xv39 0 65 (by decide +kernel)
+theorem xt39_1 : block (taylorOK (evenRows (read x39)) xv39) 65 65 = true := taylorBlock_sound 2 (by decide +kernel) x39 xv39 65 65 (by decide +kernel)
+theorem xt39_2 : block (taylorOK (evenRows (read x39)) xv39) 130 65 = true := taylorBlock_sound 2 (by decide +kernel) x39 xv39 130 65 (by decide +kernel)
+theorem xt39_3 : block (taylorOK (evenRows (read x39)) xv39) 195 65 = true := taylorBlock_sound 2 (by decide +kernel) x39 xv39 195 65 (by decide +kernel)
+theorem xt39_4 : block (taylorOK (evenRows (read x39)) xv39) 260 65 = true := taylorBlock_sound 2 (by decide +kernel) x39 xv39 260 65 (by decide +kernel)
+theorem xt39_5 : block (taylorOK (evenRows (read x39)) xv39) 325 65 = true := taylorBlock_sound 2 (by decide +kernel) x39 xv39 325 65 (by decide +kernel)
+theorem xt39_6 : block (taylorOK (evenRows (read x39)) xv39) 390 65 = true := taylorBlock_sound 2 (by decide +kernel) x39 xv39 390 65 (by decide +kernel)
+theorem xt39_7 : block (taylorOK (evenRows (read x39)) xv39) 455 59 = true := taylorBlock_sound 2 (by decide +kernel) x39 xv39 455 59 (by decide +kernel)
+theorem xt39 : every (taylorOK (evenRows (read x39)) xv39) 514 = true := full (merge (n := 514) (merge (n := 455) (merge (n := 390) (merge (n := 325) (merge (n := 260) (merge (n := 195) (merge (n := 130) xt39_0 xt39_1 rfl rfl) xt39_2 rfl rfl) xt39_3 rfl rfl) xt39_4 rfl rfl) xt39_5 rfl rfl) xt39_6 rfl rfl) xt39_7 rfl rfl)
+theorem xc39_0 : block (columnOK false false xv39 ws radial39) 0 1 = true := by decide +kernel
+theorem xc39_1 : block (columnOK false false xv39 ws radial39) 1 1 = true := by decide +kernel
+theorem xc39_2 : block (columnOK false false xv39 ws radial39) 2 1 = true := by decide +kernel
+theorem xc39_3 : block (columnOK false false xv39 ws radial39) 3 1 = true := by decide +kernel
+theorem xc39_4 : block (columnOK false false xv39 ws radial39) 4 1 = true := by decide +kernel
+theorem xc39_5 : block (columnOK false false xv39 ws radial39) 5 1 = true := by decide +kernel
+theorem xc39_6 : block (columnOK false false xv39 ws radial39) 6 1 = true := by decide +kernel
+theorem xc39_7 : block (columnOK false false xv39 ws radial39) 7 1 = true := by decide +kernel
+theorem xc39_8 : block (columnOK false false xv39 ws radial39) 8 1 = true := by decide +kernel
+theorem xc39_9 : block (columnOK false false xv39 ws radial39) 9 1 = true := by decide +kernel
+theorem xc39_10 : block (columnOK false false xv39 ws radial39) 10 1 = true := by decide +kernel
+theorem xc39_11 : block (columnOK false false xv39 ws radial39) 11 1 = true := by decide +kernel
+theorem xc39_12 : block (columnOK false false xv39 ws radial39) 12 1 = true := by decide +kernel
+theorem xc39_13 : block (columnOK false false xv39 ws radial39) 13 1 = true := by decide +kernel
+theorem xc39_14 : block (columnOK false false xv39 ws radial39) 14 1 = true := by decide +kernel
+theorem xc39_15 : block (columnOK false false xv39 ws radial39) 15 1 = true := by decide +kernel
+theorem xc39_16 : block (columnOK false false xv39 ws radial39) 16 1 = true := by decide +kernel
+theorem xc39_17 : block (columnOK false false xv39 ws radial39) 17 1 = true := by decide +kernel
+theorem xc39_18 : block (columnOK false false xv39 ws radial39) 18 1 = true := by decide +kernel
+theorem xc39_19 : block (columnOK false false xv39 ws radial39) 19 1 = true := by decide +kernel
+theorem xc39_20 : block (columnOK false false xv39 ws radial39) 20 1 = true := by decide +kernel
+theorem xc39_21 : block (columnOK false false xv39 ws radial39) 21 1 = true := by decide +kernel
+theorem xc39_22 : block (columnOK false false xv39 ws radial39) 22 1 = true := by decide +kernel
+theorem xc39_23 : block (columnOK false false xv39 ws radial39) 23 1 = true := by decide +kernel
+theorem xc39_24 : block (columnOK false false xv39 ws radial39) 24 1 = true := by decide +kernel
+theorem xc39_25 : block (columnOK false false xv39 ws radial39) 25 1 = true := by decide +kernel
+theorem xc39_26 : block (columnOK false false xv39 ws radial39) 26 1 = true := by decide +kernel
+theorem xc39_27 : block (columnOK false false xv39 ws radial39) 27 1 = true := by decide +kernel
+theorem xc39_28 : block (columnOK false false xv39 ws radial39) 28 1 = true := by decide +kernel
+theorem xc39_29 : block (columnOK false false xv39 ws radial39) 29 1 = true := by decide +kernel
+theorem xc39_30 : block (columnOK false false xv39 ws radial39) 30 1 = true := by decide +kernel
+theorem xc39_31 : block (columnOK false false xv39 ws radial39) 31 1 = true := by decide +kernel
+theorem xc39_32 : block (columnOK false false xv39 ws radial39) 32 1 = true := by decide +kernel
+theorem xc39_33 : block (columnOK false false xv39 ws radial39) 33 1 = true := by decide +kernel
+theorem xc39_34 : block (columnOK false false xv39 ws radial39) 34 1 = true := by decide +kernel
+theorem xc39_35 : block (columnOK false false xv39 ws radial39) 35 1 = true := by decide +kernel
+theorem xc39_36 : block (columnOK false false xv39 ws radial39) 36 1 = true := by decide +kernel
+theorem xc39_37 : block (columnOK false false xv39 ws radial39) 37 1 = true := by decide +kernel
+theorem xc39_38 : block (columnOK false false xv39 ws radial39) 38 1 = true := by decide +kernel
+theorem xc39_39 : block (columnOK false false xv39 ws radial39) 39 1 = true := by decide +kernel
+theorem xc39_40 : block (columnOK false false xv39 ws radial39) 40 1 = true := by decide +kernel
+theorem xc39_41 : block (columnOK false false xv39 ws radial39) 41 1 = true := by decide +kernel
+theorem xc39_42 : block (columnOK false false xv39 ws radial39) 42 1 = true := by decide +kernel
+theorem xc39_43 : block (columnOK false false xv39 ws radial39) 43 1 = true := by decide +kernel
+theorem xc39_44 : block (columnOK false false xv39 ws radial39) 44 1 = true := by decide +kernel
+theorem xc39_45 : block (columnOK false false xv39 ws radial39) 45 1 = true := by decide +kernel
+theorem xc39_46 : block (columnOK false false xv39 ws radial39) 46 1 = true := by decide +kernel
+theorem xc39_47 : block (columnOK false false xv39 ws radial39) 47 1 = true := by decide +kernel
+theorem xc39_48 : block (columnOK false false xv39 ws radial39) 48 1 = true := by decide +kernel
+theorem xc39_49 : block (columnOK false false xv39 ws radial39) 49 1 = true := by decide +kernel
+theorem xc39_50 : block (columnOK false false xv39 ws radial39) 50 1 = true := by decide +kernel
+theorem xc39_51 : block (columnOK false false xv39 ws radial39) 51 1 = true := by decide +kernel
+theorem xc39_52 : block (columnOK false false xv39 ws radial39) 52 1 = true := by decide +kernel
+theorem xc39_53 : block (columnOK false false xv39 ws radial39) 53 1 = true := by decide +kernel
+theorem xc39_54 : block (columnOK false false xv39 ws radial39) 54 1 = true := by decide +kernel
+theorem xc39_55 : block (columnOK false false xv39 ws radial39) 55 1 = true := by decide +kernel
+theorem xc39_56 : block (columnOK false false xv39 ws radial39) 56 1 = true := by decide +kernel
+theorem xc39_57 : block (columnOK false false xv39 ws radial39) 57 1 = true := by decide +kernel
+theorem xc39_58 : block (columnOK false false xv39 ws radial39) 58 1 = true := by decide +kernel
+theorem xc39_59 : block (columnOK false false xv39 ws radial39) 59 1 = true := by decide +kernel
+theorem xc39_60 : block (columnOK false false xv39 ws radial39) 60 1 = true := by decide +kernel
+theorem xc39 : every (columnOK false false xv39 ws radial39) 61 = true := full (merge (n := 61) (merge (n := 60) (merge (n := 59) (merge (n := 58) (merge (n := 57) (merge (n := 56) (merge (n := 55) (merge (n := 54) (merge (n := 53) (merge (n := 52) (merge (n := 51) (merge (n := 50) (merge (n := 49) (merge (n := 48) (merge (n := 47) (merge (n := 46) (merge (n := 45) (merge (n := 44) (merge (n := 43) (merge (n := 42) (merge (n := 41) (merge (n := 40) (merge (n := 39) (merge (n := 38) (merge (n := 37) (merge (n := 36) (merge (n := 35) (merge (n := 34) (merge (n := 33) (merge (n := 32) (merge (n := 31) (merge (n := 30) (merge (n := 29) (merge (n := 28) (merge (n := 27) (merge (n := 26) (merge (n := 25) (merge (n := 24) (merge (n := 23) (merge (n := 22) (merge (n := 21) (merge (n := 20) (merge (n := 19) (merge (n := 18) (merge (n := 17) (merge (n := 16) (merge (n := 15) (merge (n := 14) (merge (n := 13) (merge (n := 12) (merge (n := 11) (merge (n := 10) (merge (n := 9) (merge (n := 8) (merge (n := 7) (merge (n := 6) (merge (n := 5) (merge (n := 4) (merge (n := 3) (merge (n := 2) xc39_0 xc39_1 rfl rfl) xc39_2 rfl rfl) xc39_3 rfl rfl) xc39_4 rfl rfl) xc39_5 rfl rfl) xc39_6 rfl rfl) xc39_7 rfl rfl) xc39_8 rfl rfl) xc39_9 rfl rfl) xc39_10 rfl rfl) xc39_11 rfl rfl) xc39_12 rfl rfl) xc39_13 rfl rfl) xc39_14 rfl rfl) xc39_15 rfl rfl) xc39_16 rfl rfl) xc39_17 rfl rfl) xc39_18 rfl rfl) xc39_19 rfl rfl) xc39_20 rfl rfl) xc39_21 rfl rfl) xc39_22 rfl rfl) xc39_23 rfl rfl) xc39_24 rfl rfl) xc39_25 rfl rfl) xc39_26 rfl rfl) xc39_27 rfl rfl) xc39_28 rfl rfl) xc39_29 rfl rfl) xc39_30 rfl rfl) xc39_31 rfl rfl) xc39_32 rfl rfl) xc39_33 rfl rfl) xc39_34 rfl rfl) xc39_35 rfl rfl) xc39_36 rfl rfl) xc39_37 rfl rfl) xc39_38 rfl rfl) xc39_39 rfl rfl) xc39_40 rfl rfl) xc39_41 rfl rfl) xc39_42 rfl rfl) xc39_43 rfl rfl) xc39_44 rfl rfl) xc39_45 rfl rfl) xc39_46 rfl rfl) xc39_47 rfl rfl) xc39_48 rfl rfl) xc39_49 rfl rfl) xc39_50 rfl rfl) xc39_51 rfl rfl) xc39_52 rfl rfl) xc39_53 rfl rfl) xc39_54 rfl rfl) xc39_55 rfl rfl) xc39_56 rfl rfl) xc39_57 rfl rfl) xc39_58 rfl rfl) xc39_59 rfl rfl) xc39_60 rfl rfl)
+theorem xl39 : link 514 false false (evenRows (read x39)) xv39 ws radial39 = true :=
+  linkFull xt39 xc39 (by decide +kernel)
