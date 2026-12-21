@@ -129,19 +129,32 @@ Standalone workspaces declare bare (unprefixed) module tops and compile with iso
 
 ### Perdew–Sun Exact-Exchange Workspaces (`studies/perdew-sun-exact-exchange/workspaces/`)
 
-- **Stage 7C unconditional closure** (5,237 Lean 4.36.0 modules = 25 prerequisites + 5,212 Stage 7C modules, 122,460 audited declarations, `-DwarningAsError=true`):
+- **Stage 8 universal $D=128$ and $D=512$ certificates (`Stage8Universal`) and sharp two-electron bound (`Stage8N2Sharp`)**:
+
+  ```bash
+  # Exact two-electron sharp constant C2 = C1 > 1.091817185 (19 audited modules, 476 declarations):
+  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages
+
+  # Universal D=128 certificate: C < 1.091996806736, C/2^(1/3) < 0.866718439880, F_x < 1.173526710847
+  # (204 Stage 8 modules, 21,498 audited declarations; record: Stage8Universal/Verification.txt):
+  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages
+
+  # Universal D=512 certificate: C < 1.091839549855 < 1.091840, C/2^(1/3) < 0.866593625011, F_x < 1.173357712963
+  # (3,585-module closure: 3,555 D=512 modules + 30 shared prerequisites; 248,610 audited declarations;
+  # record: Stage8Universal/Verification.D512.txt):
+  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6
+  ```
+
+  The `Stage8Universal/verify.py` driver accepts `-j 1..32` (default 8); `verify_d512.py` accepts `-j 1..12` (default 8) and an optional `--work-dir` for a persistent build cache. Both report `errors=0`, `warnings=0`, `nonstandard=0`, and standard axioms only.
+
+  The `D=128` record (`Stage8Universal/Verification.txt`) is a full end-to-end cold build and audit run (cold-build worker-wall 16,445.7 s; full verification run wall time 1,120.50 s at 24 workers). The `D=512` record (`Stage8Universal/Verification.D512.txt`) was produced in staged cached batches (`LeavesD512 + AllBases`, `ProfileD512 + AllProfiles`, remaining `Analytic + Main`) followed by a cached full verification and axiom audit (`build_worker_wall_s=0.000`, wall time 21.55 s, `nonstandard=0`), not a single end-to-end cold build. `Stage7CClosure/` has no `Verification.txt` record; its verification is driven by `Stage7CClosure/verify.py`.
+
+- **Stage 7C unconditional closure** (5,237 Lean 4.36.0 modules = 25 prerequisites + 5,212 Stage 7C modules, 122,460 audited declarations, `-DwarningAsError=true`; earlier all-rank and compact-operator bound $C < 1.09235112$, superseded numerically by Stage 8):
 
   ```bash
   PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages
   # Optional worker count (-j 1..32, default 12):
   PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages -j 12
-  ```
-
-- **Stage 8 sharp two-electron bound (`Stage8N2Sharp`) and universal $D=128$ profile proof (`Stage8Universal`)**:
-
-  ```bash
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages
   ```
 
 - **SchurPSD 48-module workspace** (34-module baseline + 14-module continuous-analysis bridge; prebuilt-olean audit & stage-6 scripts):

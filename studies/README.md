@@ -27,7 +27,7 @@ and — where applicable — its `workspaces/` and `evidence/`. Studies are tagg
 | [`coulomb-hk-vrep/`](coulomb-hk-vrep/) | [PDF](coulomb-hk-vrep/paper/main.pdf) | [中文](coulomb-hk-vrep/README.zh-CN.md) | Lean Cert + Analytic Paper | Quantitative Hohenberg-Kohn inversion for 3D Coulomb systems |
 | [`coupled-cluster-ccd/`](coupled-cluster-ccd/) | [PDF](coupled-cluster-ccd/paper/main.pdf) | [中文](coupled-cluster-ccd/README.zh-CN.md) | Full Lean Kernel | Complete intersection classification of the CCD truncated cluster variety |
 | [`muller-q2-atomic/`](muller-q2-atomic/) | [PDF](muller-q2-atomic/paper/main.pdf) | [中文](muller-q2-atomic/README.zh-CN.md) | Lean Cert + Analytic Paper | Müller lower-bound conjecture fails for physical spin $q=2$ |
-| [`perdew-sun-exact-exchange/`](perdew-sun-exact-exchange/) | [PDF](perdew-sun-exact-exchange/paper/main.pdf) | [中文](perdew-sun-exact-exchange/README.zh-CN.md) | Full Lean Kernel | Global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ (Stage 7C + Stage 8) |
+| [`perdew-sun-exact-exchange/`](perdew-sun-exact-exchange/) | [PDF](perdew-sun-exact-exchange/paper/main.pdf) | [中文](perdew-sun-exact-exchange/README.zh-CN.md) | Full Lean Kernel | Global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ (Stage 8 $D=512$: $C < 1.091839549855 < 1.091840$; $C_2 = C_1$) |
 | [`universal-ionization-67/`](universal-ionization-67/) | [PDF](universal-ionization-67/paper/main.pdf) | [中文](universal-ionization-67/README.zh-CN.md) | Full Lean Kernel | $N_c(Z) \le Z + 160\,Z^{6/7}$ for every nuclear charge $Z \ge 1$ |
 
 ### `MaterialsAndSolidState` (2)

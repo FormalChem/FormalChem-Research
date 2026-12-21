@@ -6,7 +6,7 @@ A five-minute path from opening the repository to verifying a result.
 
 Each directory under [`studies/`](../studies/) is one self-contained research study:
 
-- `paper/main.pdf` — the compiled manuscript (439 pages across all 21 studies).
+- `paper/main.pdf` — the compiled manuscript (444 pages across all 21 studies).
 - `README.md` — a one-page English landing page with the key result and verification command.
 - `README.zh-CN.md` — a Chinese deep-dive guide.
 - `evidence/` and `workspaces/` — verification artifacts and standalone Lean developments, where present.
@@ -30,7 +30,7 @@ Without `--dry-run` the script runs the study's verification command(s) from the
 
 ```bash
 python3 -B scripts/verify.py lj2d-crystallization        # rooted verifier (Lean rebuild + axiom audit)
-python3 -B scripts/verify.py perdew-sun-exact-exchange   # Stage 7C + Stage 8 workspace verifiers
+python3 -B scripts/verify.py perdew-sun-exact-exchange   # Stage 8 (D=128, D=512, N=2) + Stage 7C workspace verifiers
 python3 -B scripts/verify.py morse8-global-optimality    # Morse8Lean generator + audit
 ```
 
