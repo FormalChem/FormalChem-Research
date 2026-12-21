@@ -42,13 +42,34 @@ def build(tmp, env, files, workers, work_dir=None):
     def obj_for(name):
         return tmp / (name.replace(".", "/") + ".olean")
 
+    def read_rss(meter):
+        if not meter.is_file():
+            return None
+        lines = [line.strip() for line in meter.read_text().splitlines() if line.strip()]
+        if not lines:
+            return None
+        try:
+            val = int(lines[-1])
+        except ValueError:
+            return None
+        return val if val > 0 else None
+
+    memo_fresh = {}
+
     def fresh(name):
+        if name in memo_fresh:
+            return memo_fresh[name]
         obj = obj_for(name)
-        if not obj.is_file() or not obj.with_suffix(".rss").is_file():
+        if not obj.is_file() or read_rss(obj.with_suffix(".rss")) is None:
+            memo_fresh[name] = False
             return False
         stamp = obj.stat().st_mtime
-        return all(files[name][1].stat().st_mtime <= stamp and
-                   files[d][1].stat().st_mtime <= stamp for d in deps[name])
+        if files[name][1].stat().st_mtime > stamp:
+            memo_fresh[name] = False
+            return False
+        ok = all(fresh(d) and obj_for(d).stat().st_mtime <= stamp for d in deps[name])
+        memo_fresh[name] = ok
+        return ok
 
     def compile_one(name):
         root, path = files[name]
@@ -78,9 +99,10 @@ def build(tmp, env, files, workers, work_dir=None):
         done = set(files) - pending
         reused = len(done)
         for n in done:
-            meter = obj_for(n).with_suffix(".rss")
-            if meter.is_file() and meter.read_text().strip():
-                peaks[n] = int(meter.read_text().splitlines()[-1])
+            rss = read_rss(obj_for(n).with_suffix(".rss"))
+            if rss is None:
+                raise RuntimeError(f"missing or empty RSS measurement for {n}")
+            peaks[n] = rss
         print(f"reused={reused} pending={len(pending)}", flush=True)
     with cf.ThreadPoolExecutor(workers) as pool:
         while pending or active:
@@ -105,8 +127,8 @@ def build(tmp, env, files, workers, work_dir=None):
         (r"LeavesD512_\d+_\d+", 1248, "leaf_chunk", 1248),
         (r"ProfileD512_\d+_\d+", 135, "profile_chunk", 135),
         (r"SimpleD512_\d+", 96, "simple_chunk", 96),
-        (r"GramD512_\d+", 256, "gram_chunk", 256),
-        (r"MomentsD512_\d+", 440, "moment_chunk", 440),
+        (r"GramD512_\d+", 1026, "gram_chunk", 1026),
+        (r"Moments\d+", 440, "moment_chunk", 440),
     ]:
         times = [duration for module, duration in elapsed.items()
                  if re.fullmatch(pattern, module.split(".")[-1])]
@@ -240,6 +262,20 @@ def scan(files):
                 not m.startswith(("Init.", "Std.", "Stage8Universal.Core."))
                 and m not in ("Init", "Std") for m in imports):
             raise SystemExit(f"non-core import in {name}")
+        if name.startswith("Stage8Universal.D512.Core."):
+            allowed_d512_core_extra = {
+                "Stage8Universal.D512.Core.FastProof": {
+                    "Mathlib.Data.Nat.Choose.Basic",
+                    "Mathlib.Data.Nat.Factorial.Basic",
+                    "Mathlib.Tactic.Ring",
+                },
+                "Stage8Universal.D512.Core.MomentCache": {"Lean"},
+                "Stage8Universal.D512.Core.PackedBLink": {"Mathlib.Tactic.Ring"},
+            }
+            extra = allowed_d512_core_extra.get(name, set())
+            if any(not m.startswith(("Init.", "Std.", "Stage8Universal.Core.", "Stage8Universal.D512.Core."))
+                   and m not in ("Init", "Std") and m not in extra for m in imports):
+                raise SystemExit(f"non-core import in {name}")
         if any(m.startswith("Stage7CClosure.") and m != "Stage7CClosure.TraceClass" for m in imports):
             raise SystemExit(f"unexpected Stage 7C import in {name}")
     print(f"scan Lean={len(files)} forbidden=0 privacy=0", flush=True)

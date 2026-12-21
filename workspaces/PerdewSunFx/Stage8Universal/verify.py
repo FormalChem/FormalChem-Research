@@ -238,7 +238,8 @@ def main():
         if "version " + VERSION + "," not in version:
             raise SystemExit("unexpected Lean version")
         files = sources()
-        new = {n: info for n, info in files.items() if n.startswith("Stage8Universal.")}
+        new = {n: info for n, info in files.items()
+               if n.startswith("Stage8Universal.") and not n.startswith("Stage8Universal.D512.")}
         closure = dependencies(files, new)
         scan(closure)
         peaks = build(tmp, env, closure, args.workers)
