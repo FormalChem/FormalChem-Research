@@ -1,0 +1,909 @@
+Stage 8 Universal D=512 exact exchange verification record
+===========================================================
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Proof closure: 3,585 Lean modules
+  3,555 D=512 modules:
+    3,429 D512.Core: 1,248 LeavesD512_*, 135 ProfileD512_*, 2,046 remaining Core modules
+      125 D512.Analytic modules
+        1 D512.Main
+   30 shared Stage8Universal / SchurPSD / Stage7CClosure prerequisites
+  verify_d512.py reports: prerequisites=3 stage8=3582 (the 3 non-Stage8Universal prerequisites)
+
+Unconditional results (no certificate hypotheses; kernel-checked):
+  D512.C_lt          : C < 1091839549855 / 10^12 = 1.091839549855
+  D512.spin_lt       : spin C < 866593625011 / 10^12 = 0.866593625011   (spin C = C / 2^(1/3))
+  D512.Fx_lt         : enhancement C < 1173357712963 / 10^12 = 1.173357712963
+  D512.finiteRank_exchange, D512.countable_extended_exchange,
+  D512.traceClass_exchange, D512.compact_operator_exchange,
+  D512.unpolarized_exchange, D512.enhancement_factor
+
+Source scan: Lean=3585 forbidden=0 privacy=0 (sorry=0, admit=0, axiom=0,
+native_decide=0, ofReduceBool=0, Lean.trustCompiler=0, unsafe=0,
+implemented_by=0, extern=0, partial=0, sorryAx=0, csimp=0)
+
+Kernel axiom audit (full Lean.collectAxioms over every declaration of every module):
+  components: modules=3582 declarations=248610
+              axioms=#[propext, Classical.choice, Quot.sound] nonstandard=0
+  headlines : modules=1 declarations=76
+              axioms=#[propext, Classical.choice, Quot.sound] nonstandard=0
+
+Build timings (pure CPU, PYTHONDONTWRITEBYTECODE=1 python3 -B):
+  LeavesD512 + AllBases (72 modules, -j10):
+    worker_wall_s=1217.2, max_peak_KiB=4,767,716 (4.55 GiB)
+  ProfileD512 + AllProfiles (109 profiles + AllProfiles, -j5):
+    worker_wall_s=31938.9 + 34308.0 + 1477.5 = 67,724.4
+    max_peak_KiB=13,307,928 (12.69 GiB, AllProfiles)
+  D512.Analytic remaining + D512.Main (-j6):
+    worker_wall_s=144.0, max_peak_KiB=16,756,772 (15.98 GiB, D512.Main)
+  Overall peak worker RSS: 16,756,772 KiB (15.98 GiB)
+  Full cached verification run: wall_s=21.55, errors=0, warnings=0, nonstandard=0
+
+Full verification and audit output (verify_d512.py -j 6 --work-dir /tmp/d512work/build):
+============================================================================
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+scan Lean=3585 forbidden=0 privacy=0
+reused=3585 pending=0
+build_worker_wall_s=0.000
+peak_worker_KiB=16756772 peak_core_KiB=13307928 peak_analytic_KiB=8151092
+Lean.collectAxioms modules=3582 declarations=248610 axioms=#[propext, Classical.choice, Quot.sound] nonstandard=0
+Stage8Universal.D512.Bernstein.initial_polynomial (c h : ℤ) (x y : ℕ → ℤ) (h0 : x 0 = 2 ^ 79) (g0 : y 0 = 0)
+  (hx :
+    ∀ (k : ℕ),
+      x (k + 1) =
+        (x k * Stage8Universal.D512.Bernstein.initialU c - y k * Stage8Universal.D512.Bernstein.initialV c).tdiv
+          (Stage8Universal.D512.Bernstein.initialD c))
+  (hy :
+    ∀ (k : ℕ),
+      y (k + 1) =
+        (y k * Stage8Universal.D512.Bernstein.initialU c + x k * Stage8Universal.D512.Bernstein.initialV c).tdiv
+          (Stage8Universal.D512.Bernstein.initialD c))
+  (j : ℕ) (a b : ℕ → ℤ) (ha : a 0 = x j) (hb : b 0 = y j) :
+  ‖Stage8Universal.angularPolynomial 60 a b 0 -
+        2 ^ 79 * Complex.exp (↑(Stage8Universal.phase (↑c) (↑h) (↑j) 0) * Complex.I)‖ ≤
+    2 * ↑j
+'Stage8Universal.D512.Bernstein.initial_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Bernstein.radial_table {c : ℤ} {h : ℕ} {z : Stage8Universal.Core.Box} (f : ℕ → ℕ → ℤ)
+  (hc : ↑c * ↑Stage8Universal.Core.Q = (↑z.r + ↑z.t) * ↑Stage8Universal.Core.gridScale)
+  (hh : ↑h * ↑Stage8Universal.Core.Q = (↑z.t - ↑z.r) * ↑Stage8Universal.Core.gridScale)
+  (hr : z.r ≤ Stage8Universal.Core.Q) (ht : z.t ≤ Stage8Universal.Core.Q)
+  (h0 : ∀ (t : ℝ), Stage8Universal.eval 60 (f 0) t = 2 ^ 79)
+  (h1 : ∀ (t : ℝ), Stage8Universal.eval 60 (f 1) t = 2 ^ 64 * (↑c + ↑h * t))
+  (hs : ∀ (i : ℕ), f (i + 2) = Stage8Universal.radialStep c h (f i) (f (i + 1)))
+  (hf : ∀ j < 514, ∀ k ≤ 60, |f (2 * j) k| ≤ 2 ^ 97)
+  (he : ∑ i ∈ Finset.range 1025, (1025 - i) * Stage8Universal.Core.radialCharge 60 h (f (i + 1) 60) ≤ 35883151) :
+  Stage8Universal.Bernstein.Radial 512 60 35883151 z fun j => Stage8Universal.D512.Bernstein.converted (f (2 * j))
+'Stage8Universal.D512.Bernstein.radial_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Bernstein.angular_table {c h : ℤ} {z : Stage8Universal.Core.Box} (a b : Stage8Universal.Core.Table)
+  (x y : ℕ → ℤ) (hc : ↑c * ↑Stage8Universal.Core.Q = (↑z.u + ↑z.v) * ↑Stage8Universal.Core.gridScale)
+  (hh : ↑h * ↑Stage8Universal.Core.Q = (↑z.v - ↑z.u) * ↑Stage8Universal.Core.gridScale)
+  (hc' : |↑c| ≤ 2 * ↑Stage8Universal.Core.gridScale) (h0 : x 0 = 2 ^ 79) (g0 : y 0 = 0)
+  (hx :
+    ∀ (k : ℕ),
+      x (k + 1) =
+        (x k * Stage8Universal.D512.Bernstein.initialU c - y k * Stage8Universal.D512.Bernstein.initialV c).tdiv
+          (Stage8Universal.D512.Bernstein.initialD c))
+  (hy :
+    ∀ (k : ℕ),
+      y (k + 1) =
+        (y k * Stage8Universal.D512.Bernstein.initialU c + x k * Stage8Universal.D512.Bernstein.initialV c).tdiv
+          (Stage8Universal.D512.Bernstein.initialD c))
+  (ha0 : ∀ k < 1026, a k 0 = x (k + 1)) (hb0 : ∀ k < 1026, b k 0 = y (k + 1))
+  (ha :
+    ∀ k < 1026,
+      ∀ i < 60,
+        a k (i + 1) =
+          Stage8Universal.Core.angleCoeff c h (↑(k + 1)) (↑i) (a k i) (Stage8Universal.prev (a k) i) (-b k i))
+  (hb :
+    ∀ k < 1026,
+      ∀ i < 60,
+        b k (i + 1) =
+          Stage8Universal.Core.angleCoeff c h (↑(k + 1)) (↑i) (b k i) (Stage8Universal.prev (b k) i) (a k i))
+  (hf : ∀ k < 1026, ∀ i ≤ 60, |b k i| ≤ 2 ^ 97)
+  (he :
+    ∀ k < 1026,
+      2 * 60 * (60 + 1) +
+            Stage8Universal.angularRemainder c h (↑(k + 1)) (a k) (b k) 60 / (4 * ↑Stage8Universal.Core.gridScale ^ 2) +
+          2 * ↑(k + 1) ≤
+        9372) :
+  Stage8Universal.Bernstein.Angular 512 60 9372 z
+    (Stage8Universal.D512.Bernstein.oriented z.inv fun k => Stage8Universal.D512.Bernstein.converted (b k))
+'Stage8Universal.D512.Bernstein.angular_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.offsets_ok :
+  Stage8Universal.D512.Basis.positive Stage8Universal.D512.Basis.packedC = true ∧
+    Stage8Universal.D512.Basis.xs.all Stage8Universal.D512.Basis.positive = true ∧
+      Stage8Universal.D512.Basis.ys.all Stage8Universal.D512.Basis.positive = true ∧
+        Stage8Universal.D512.Basis.ms.all Stage8Universal.D512.Basis.positive = true
+'Stage8Universal.D512.Basis.offsets_ok' does not depend on any axioms
+Stage8Universal.D512.Basis.decode_contractions (i j : ℕ) (a b : Stage8Universal.Core.Table)
+  (hx : Stage8Universal.D512.Basis.xrow i = Stage8Universal.D512.Basis.front a)
+  (hy : Stage8Universal.D512.Basis.yrow j = Stage8Universal.D512.Basis.back 1026 b)
+  (ha : ∀ k < 514, ∀ p < 61, |a k p| ≤ 2 ^ 60 + 1) (hb : ∀ k < 1026, ∀ p < 61, |b k p| ≤ 2 ^ 60 + 1)
+  (hm : ∀ k < 514, ∀ p < 61, |Stage8Universal.D512.Basis.intermediate b k p| ≤ 2 ^ 61)
+  (hmL1 : ∀ p < 61, ∑ k ∈ Finset.range 514, (Stage8Universal.D512.Basis.intermediate b k p).natAbs ≤ 2 ^ 63)
+  (hmid : Stage8Universal.D512.Basis.AxisCheck.intermediateOK (Stage8Universal.D512.Basis.yrow j) = true) :
+  Stage8Universal.Bernstein.Precontracted 512 60 Stage8Universal.D512.Ctab b
+      (Stage8Universal.D512.Basis.intermediate b) ∧
+    Stage8Universal.Bernstein.Contracted 512 60 a (Stage8Universal.D512.Basis.intermediate b)
+      (Stage8Universal.D512.Basis.readGrid (Stage8Universal.D512.Basis.gridTable i j))
+'Stage8Universal.D512.Basis.decode_contractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Bernstein.bern_value_error {k : ℕ} (hk : k ≤ 60) {x : ℝ} (hx : x ∈ Set.Icc 0 1) :
+  |Stage8Universal.Bernstein.value x (fun i => ↑(Stage8Universal.D512.Basis.bern i k) / 2 ^ 94) 60 0 -
+        (2 * x - 1) ^ k| ≤
+    1 / 2 ^ 94
+'Stage8Universal.D512.Bernstein.bern_value_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Bernstein.fixed_error (f : ℕ → ℤ) (i : ℕ) :
+  |↑(Stage8Universal.D512.Basis.fixed (Stage8Universal.Core.Rows.tab 60 f)
+              (Stage8Universal.Core.Rows.tab 60 (Stage8Universal.D512.Basis.bern i))) /
+          2 ^ 58 -
+        ∑ k ∈ Finset.range 61, ↑(f k) / 2 ^ 79 * (↑(Stage8Universal.D512.Basis.bern i k) / 2 ^ 94)| ≤
+    2 / 2 ^ 58
+'Stage8Universal.D512.Bernstein.fixed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Bernstein.axis_error (f : ℕ → ℤ) (hf : ∀ i ≤ 60, |f i| ≤ 2 ^ 97) {x : ℝ} (hx : x ∈ Set.Icc 0 1)
+  (v : ℝ) {e : ℕ} (h : |Stage8Universal.eval 60 f (2 * x - 1) - 2 ^ 79 * v| ≤ ↑e) :
+  |v - Stage8Universal.Bernstein.sample 60 58 x (Stage8Universal.D512.Bernstein.converted f)| ≤
+    Stage8Universal.Laguerre.axisError 60 e
+'Stage8Universal.D512.Bernstein.axis_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Bernstein.radial_eval {c : ℤ} {h : ℕ} (f : ℕ → ℕ → ℤ)
+  (hs : ∀ (i : ℕ), f (i + 2) = Stage8Universal.radialStep c h (f i) (f (i + 1))) {t r : ℝ} (ht : |t| ≤ 1) (hr : |r| ≤ 1)
+  (hp : (↑c + ↑h * t) / ↑Stage8Universal.Core.gridScale = 2 * r) (h0 : Stage8Universal.eval 60 (f 0) t = 2 ^ 79)
+  (h1 : Stage8Universal.eval 60 (f 1) t = 2 ^ 79 * r) (j : ℕ) :
+  |Stage8Universal.eval 60 (f (j + 1)) t - 2 ^ 79 * Real.cos (↑(j + 1) * Real.arccos r)| ≤
+    ∑ i ∈ Finset.range j, (↑j - ↑i) * ↑(Stage8Universal.Core.radialCharge 60 h (f (i + 1) 60))
+'Stage8Universal.D512.Bernstein.radial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Bernstein.angle_eval (c h j : ℤ) (x y : ℕ → ℤ) (hc : |↑c| ≤ 2 * ↑Stage8Universal.Core.gridScale)
+  (hx : ∀ k < 60, x (k + 1) = Stage8Universal.Core.angleCoeff c h j (↑k) (x k) (Stage8Universal.prev x k) (-y k))
+  (hy : ∀ k < 60, y (k + 1) = Stage8Universal.Core.angleCoeff c h j (↑k) (y k) (Stage8Universal.prev y k) (x k)) {t : ℝ}
+  (ht : |t| ≤ 1) {e : ℕ}
+  (he :
+    2 * 60 * (60 + 1) + Stage8Universal.angularRemainder c h j x y 60 / (4 * ↑Stage8Universal.Core.gridScale ^ 2) +
+        ‖Stage8Universal.angularPolynomial 60 x y 0 -
+            2 ^ 79 * Complex.exp (↑(Stage8Universal.phase (↑c) (↑h) (↑j) 0) * Complex.I)‖ ≤
+      ↑e) :
+  |Stage8Universal.eval 60 y t - 2 ^ 79 * Real.sin (Stage8Universal.phase (↑c) (↑h) (↑j) t)| ≤ ↑e
+'Stage8Universal.D512.Bernstein.angle_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Bernstein.reciprocal_sine (u : ℝ) (hu : 0 < u) (k : ℕ) :
+  Real.sin (↑(k + 1) * (2 * Real.arctan u⁻¹)) = (-1) ^ k * Real.sin (↑(k + 1) * (2 * Real.arctan u))
+'Stage8Universal.D512.Bernstein.reciprocal_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.exchange_of_certified_boxes
+  (h : ∀ p ∈ Stage8Universal.D512.boxes.zip Stage8Universal.D512.trees, Stage8Universal.D512.CertifiedBox p.1 p.2) :
+  Stage8Universal.ExchangeBound Stage8Universal.D512.C
+'Stage8Universal.D512.exchange_of_certified_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.certified_of_tree {i j : ℕ} (hi : i < 96) (hj : j < 194)
+  (hx : Stage8Universal.D512.Basis.AxisCheck.RadialCertificate i)
+  (hy : Stage8Universal.D512.Basis.AxisCheck.AngularCertificate j) (ht : Stage8Universal.D512.TreeCertificate i j) :
+  Stage8Universal.D512.CertifiedBox (Stage8Universal.D512.boxAt i j) (Stage8Universal.D512.treeAt i j)
+'Stage8Universal.D512.certified_of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.certified_of_remaining
+  (h : ∀ i < 96, ∀ j < 194, j ∉ Stage8Universal.D512.simpleRows[i]?.getD [] → Stage8Universal.D512.TreeCertificate i j)
+  (p : Stage8Universal.Core.Box × Stage8Universal.Core.Tree) :
+  p ∈ Stage8Universal.D512.boxes.zip Stage8Universal.D512.trees → Stage8Universal.D512.CertifiedBox p.1 p.2
+'Stage8Universal.D512.certified_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.AxisCheck.all_radial (i : ℕ) (hi : i < 96) :
+  Stage8Universal.D512.Basis.AxisCheck.RadialCertificate i
+'Stage8Universal.D512.Basis.AxisCheck.all_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.AxisCheck.all_angular (j : ℕ) (hj : j < 194) :
+  Stage8Universal.D512.Basis.AxisCheck.AngularCertificate j
+'Stage8Universal.D512.Basis.AxisCheck.all_angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.AxisCheck.all_angular_mid (j : ℕ) (hj : j < 194) :
+  Stage8Universal.D512.Basis.AxisCheck.intermediateOK (Stage8Universal.D512.Basis.yrow j) = true
+'Stage8Universal.D512.Basis.AxisCheck.all_angular_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.AxisCheck.radial_certificate (i : ℕ) {f : Stage8Universal.Core.Table}
+  {vs : Stage8Universal.D512.Basis.AxisCheck.PackedRows}
+  (hr : Stage8Universal.D512.Basis.AxisCheck.radialOK (Stage8Universal.D512.Basis.AxisCheck.xcell i) f = true)
+  (hl :
+    Stage8Universal.D512.Basis.AxisCheck.link 514 false false (Stage8Universal.D512.Basis.AxisCheck.evenRows f) vs
+        Stage8Universal.D512.Basis.AxisCheck.ws (Stage8Universal.D512.Basis.xrow i) =
+      true) :
+  Stage8Universal.D512.Basis.AxisCheck.RadialCertificate i
+'Stage8Universal.D512.Basis.AxisCheck.radial_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.AxisCheck.angular_certificate (j : ℕ) {a b : Stage8Universal.Core.Table}
+  {vs : Stage8Universal.D512.Basis.AxisCheck.PackedRows}
+  (hr : Stage8Universal.D512.Basis.AxisCheck.angularOK (Stage8Universal.D512.Basis.AxisCheck.ycell j) a b = true)
+  (hl :
+    Stage8Universal.D512.Basis.AxisCheck.link 1026 true (Stage8Universal.D512.Basis.AxisCheck.flip j) b vs
+        Stage8Universal.D512.Basis.AxisCheck.ws (Stage8Universal.D512.Basis.yrow j) =
+      true)
+  (hmid : Stage8Universal.D512.Basis.AxisCheck.intermediateOK (Stage8Universal.D512.Basis.yrow j) = true) :
+  Stage8Universal.D512.Basis.AxisCheck.AngularCertificate j
+'Stage8Universal.D512.Basis.AxisCheck.angular_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.intermediate_bound {b : Stage8Universal.Core.Table} {j : ℕ}
+  (he : Stage8Universal.D512.Basis.yrow j = Stage8Universal.D512.Basis.back 1026 b)
+  (hb : ∀ k < 1026, ∀ i < 61, |b k i| ≤ 2 ^ 60 + 1)
+  (hmid : Stage8Universal.D512.Basis.AxisCheck.intermediateOK (Stage8Universal.D512.Basis.yrow j) = true) (k : ℕ) :
+  k < 514 → ∀ p < 61, |Stage8Universal.D512.Basis.intermediate b k p| ≤ 2 ^ 61
+'Stage8Universal.D512.Basis.intermediate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.zip_index {p : Stage8Universal.Core.Box × Stage8Universal.Core.Tree}
+  (h : p ∈ Stage8Universal.D512.boxes.zip Stage8Universal.D512.trees) :
+  ∃ i < 96, ∃ j < 194, p = (Stage8Universal.D512.boxAt i j, Stage8Universal.D512.treeAt i j)
+'Stage8Universal.D512.zip_index' depends on axioms: [propext, Quot.sound]
+Stage8Universal.D512.cachedGrid_eq {i j : ℕ} (hi : i < 96) (hj : j < 194) :
+  Stage8Universal.D512.cachedGrid i j = Stage8Universal.D512.Basis.gridTable i j
+'Stage8Universal.D512.cachedGrid_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.peel {q d : ℤ} {n : ℕ} (hd : -2 ^ 2047 < d ∧ d < 2 ^ 2047)
+  (h : Stage8Universal.D512.Candidate.passes (n + 1) (d + Stage8Universal.D512.Candidate.X * q) = true) :
+  0 ≤ d ∧ Stage8Universal.D512.Candidate.passes n q = true
+'Stage8Universal.D512.Candidate.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.under_le {p : Stage8Universal.D512.Candidate.PieceData}
+  {ps : List Stage8Universal.Core.Piece} {l m d : ℕ} {t M : ℝ} (hp : Stage8Universal.D512.Candidate.bounded p = true)
+  (hc : Stage8Universal.D512.Candidate.under p l ps = true) (hs : Stage8Universal.D512.Candidate.allBounded l ps = true)
+  (ho : Stage8Universal.Core.ordered Stage8Universal.D512.T m d l ps = true) (h₀ : Stage8Universal.Profile.node l ≤ t)
+  (h₁ : ↑p.l ≤ t * ↑Stage8Universal.Core.U) (h₂ : t * ↑Stage8Universal.Core.U ≤ ↑p.r) (h₃ : l < p.r) :
+  Stage8Universal.D512.Candidate.evalPiece p t ≤ Stage8Universal.Profile.H M l ps t
+'Stage8Universal.D512.Candidate.under_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.positive_score {b : Stage8Universal.Core.Box}
+  {p m : Stage8Universal.D512.Candidate.PieceData} {x : ℕ} {a : Stage8Universal.Core.Table}
+  (ha : Stage8Universal.Core.Bisect.Models x a) (hz : Stage8Universal.D512.Candidate.legal b = true)
+  (hp : Stage8Universal.D512.Candidate.bounded p = true) (hm : Stage8Universal.D512.Candidate.bounded m = true)
+  (hs :
+    Stage8Universal.D512.Candidate.passes (63 * (61 + Stage8Universal.D512.Candidate.extra b + 1))
+        (Stage8Universal.D512.Candidate.score b x p m) =
+      true) :
+  ∃ g,
+    Stage8Universal.D512.Candidate.cleared b a p m =
+        Stage8Universal.D512.Candidate.blend 62 (61 + Stage8Universal.D512.Candidate.extra b) g ∧
+      ∀ i ≤ 62, ∀ j ≤ 61 + Stage8Universal.D512.Candidate.extra b, 0 ≤ g i j
+'Stage8Universal.D512.Candidate.positive_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.formula {b : Stage8Universal.Core.Box} {p m : Stage8Universal.D512.Candidate.PieceData}
+  (hz : Stage8Universal.D512.Candidate.legal b = true) (hp : Stage8Universal.D512.Candidate.bounded p = true)
+  (hm : Stage8Universal.D512.Candidate.bounded m = true) (x y : ℝ) (hw : 0 < Stage8Universal.Bernstein.pos b.u b.v y) :
+  Stage8Universal.D512.Candidate.realNum b p m x y / ↑(Stage8Universal.D512.Candidate.profileDen b p m) =
+    Stage8Universal.Bernstein.factor b y ^ Stage8Universal.D512.Candidate.extra b *
+      Stage8Universal.D512.Candidate.RealCredit p m b x y
+'Stage8Universal.D512.Candidate.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.realClear_floor {b : Stage8Universal.Core.Box} (hu : b.u ≤ b.v) (hv : 0 < b.v)
+  (f : ℕ → ℤ) (k i : ℕ) :
+  i ≤ 61 + k → Stage8Universal.D512.Candidate.realClear b f k i ≤ ↑(Stage8Universal.Core.clearDirect 61 b f k i) + ↑k
+'Stage8Universal.D512.Candidate.realClear_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.compare_of_margin {b : Stage8Universal.Core.Box} {a : Stage8Universal.Core.Table}
+  (hz : Stage8Universal.D512.Candidate.legal b = true) (f : ℕ → ℕ → ℝ)
+  (h :
+    ∃ g,
+      (∀ (x y : ℝ),
+          Stage8Universal.D512.Candidate.blend 62 (61 + Stage8Universal.D512.Candidate.extra b) g x y =
+            Stage8Universal.Bernstein.factor b y ^ Stage8Universal.D512.Candidate.extra b *
+                  Stage8Universal.D512.Candidate.surfaceInt a x y +
+                Stage8Universal.D512.Candidate.blend 10 (Stage8Universal.D512.Candidate.order b) f x y -
+              10) ∧
+        ∀ i ≤ 62, ∀ j ≤ 61 + Stage8Universal.D512.Candidate.extra b, 0 ≤ g i j) :
+  Stage8Universal.Core.Rows.compareProfile 60 b a (Stage8Universal.D512.Candidate.trunc f) = true
+'Stage8Universal.D512.Candidate.compare_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.minorant_of_lower {b : Stage8Universal.Core.Box}
+  {p m : Stage8Universal.D512.Candidate.PieceData} {a d : ℕ} (M : ℝ)
+  (ho : Stage8Universal.Core.ordered Stage8Universal.D512.T a d 0 Stage8Universal.D512.pieces = true)
+  (hz : Stage8Universal.D512.Candidate.legal b = true)
+  (hp : Stage8Universal.D512.Candidate.covers b (Stage8Universal.Core.Q + b.r) (Stage8Universal.Core.Q + b.t) p = true)
+  (hm : Stage8Universal.D512.Candidate.covers b (Stage8Universal.Core.Q - b.t) (Stage8Universal.Core.Q - b.r) m = true)
+  {f : ℕ → ℕ → ℝ}
+  (hf :
+    Stage8Universal.D512.Candidate.normalized b p m =
+      Stage8Universal.D512.Candidate.blend 10 (Stage8Universal.D512.Candidate.order b) f) :
+  Stage8Universal.Bernstein.Minorant M Stage8Universal.D512.pieces Stage8Universal.D512.T b
+    (Stage8Universal.D512.Candidate.trunc f)
+'Stage8Universal.D512.Candidate.minorant_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.profile_sound {b : Stage8Universal.Core.Box}
+  {p m : Stage8Universal.D512.Candidate.PieceData} {i d x : ℕ} {a : Stage8Universal.Core.Table} (M : ℝ)
+  (ho : Stage8Universal.Core.ordered Stage8Universal.D512.T i d 0 Stage8Universal.D512.pieces = true)
+  (ha : Stage8Universal.Core.Bisect.Models x a) (h : Stage8Universal.D512.Candidate.certify b x p m = true) :
+  Stage8Universal.Bernstein.Evidence M Stage8Universal.D512.pieces Stage8Universal.D512.T 60 b a
+    Stage8Universal.Core.Method.profile
+'Stage8Universal.D512.Candidate.profile_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.plan_sound {t : Stage8Universal.Core.Tree} {b : Stage8Universal.Core.Box} {i d x : ℕ}
+  {a : Stage8Universal.Core.Table} (M : ℝ)
+  (ho : Stage8Universal.Core.ordered Stage8Universal.D512.T i d 0 Stage8Universal.D512.pieces = true)
+  (ha : Stage8Universal.Core.Bisect.Models x a) (h : Stage8Universal.D512.Candidate.Plan t b x) :
+  Stage8Universal.D512.ProfileLeaves M t b a
+'Stage8Universal.D512.Candidate.plan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.ready_all (i : ℕ) : i < 96 → ∀ j < 194, Stage8Universal.D512.Candidate.Ready i j
+'Stage8Universal.D512.Candidate.ready_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.all_certified_boxes (p : Stage8Universal.Core.Box × Stage8Universal.Core.Tree) :
+  p ∈ Stage8Universal.D512.boxes.zip Stage8Universal.D512.trees → Stage8Universal.D512.CertifiedBox p.1 p.2
+'Stage8Universal.D512.all_certified_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.exchange : Stage8Universal.ExchangeBound Stage8Universal.D512.C
+'Stage8Universal.D512.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.initial_sound {z : Stage8Universal.Core.Box} {g : List ℕ} {x : ℕ}
+  (h : Stage8Universal.D512.initialOK z g x = true) :
+  Stage8Universal.Core.Bisect.Models x (Stage8Universal.Core.Rows.base 60 220 z (Stage8Universal.D512.input g))
+'Stage8Universal.D512.initial_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.floorOn_le {a m d : ℕ} {ps : List Stage8Universal.Core.Piece} {t : ℝ} {l h u v : ℕ}
+  (ok : Stage8Universal.Core.ordered Stage8Universal.D512.T m d a ps = true) (M : ℝ)
+  (ha : Stage8Universal.Profile.node a ≤ t) (ht : t ≤ Stage8Universal.Profile.node Stage8Universal.D512.T)
+  (hn : a < Stage8Universal.D512.T) (hl : ↑l ≤ t * ↑v) (hh : t * ↑u ≤ ↑h) :
+  ↑(Stage8Universal.D512.floorOn l h u v a ps) / ↑Stage8Universal.Core.V ≤ Stage8Universal.Profile.H M a ps t
+'Stage8Universal.D512.floorOn_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.coarse_bound {z : Stage8Universal.Core.Box} {m d : ℕ}
+  (ok : Stage8Universal.Core.ordered Stage8Universal.D512.T m d 0 Stage8Universal.D512.pieces = true) (M : ℝ)
+  (hz : Stage8Universal.D512.available z = true) {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1)
+  (ha :
+    Stage8Universal.Bernstein.OnChart Stage8Universal.D512.T z.inv (Stage8Universal.Bernstein.pos z.r z.t x)
+      (Stage8Universal.Bernstein.pos z.u z.v y)) :
+  ↑(Stage8Universal.D512.coarse z) ≤
+    Stage8Universal.Bernstein.correction M Stage8Universal.D512.pieces z.inv (Stage8Universal.Bernstein.pos z.r z.t x)
+      (Stage8Universal.Bernstein.pos z.u z.v y)
+'Stage8Universal.D512.coarse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.basic_sound {M : ℝ} {m d : ℕ}
+  (ok : Stage8Universal.Core.ordered Stage8Universal.D512.T m d 0 Stage8Universal.D512.pieces = true)
+  {t : Stage8Universal.Core.Tree} {b : Stage8Universal.Core.Box} {a : Stage8Universal.Core.Table} {x : ℕ}
+  (hx : Stage8Universal.Core.Bisect.Models x a)
+  (hb : Stage8Universal.Core.Bisect.check Stage8Universal.D512.basic t b x = true)
+  (hp : Stage8Universal.D512.ProfileLeaves M t b a) :
+  Stage8Universal.Bernstein.CheckedTree M Stage8Universal.D512.pieces Stage8Universal.D512.T 60 t b a
+'Stage8Universal.D512.basic_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.prepared_all (i : ℕ) : i < 96 → ∀ j < 194, Stage8Universal.D512.Prepared i j
+'Stage8Universal.D512.prepared_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Candidate.method_counts :
+  (Stage8Universal.D512.Candidate.leavesOf fun x =>
+        match x with
+        | Stage8Universal.Core.Method.simple => 1
+        | x => 0) =
+      12945 ∧
+    (Stage8Universal.D512.Candidate.leavesOf fun x =>
+          match x with
+          | Stage8Universal.Core.Method.coarse => 1
+          | x => 0) =
+        3370 ∧
+      (Stage8Universal.D512.Candidate.leavesOf fun x =>
+            match x with
+            | Stage8Universal.Core.Method.tail => 1
+            | x => 0) =
+          107 ∧
+        (Stage8Universal.D512.Candidate.leavesOf fun x =>
+            match x with
+            | Stage8Universal.Core.Method.profile => 1
+            | x => 0) =
+          22893
+'Stage8Universal.D512.Candidate.method_counts' depends on axioms: [propext]
+Stage8Universal.D512.certified_of_profiles (h : ∀ i < 96, ∀ j < 194, Stage8Universal.D512.ProfileCertificate i j)
+  (p : Stage8Universal.Core.Box × Stage8Universal.Core.Tree) :
+  p ∈ Stage8Universal.D512.boxes.zip Stage8Universal.D512.trees → Stage8Universal.D512.CertifiedBox p.1 p.2
+'Stage8Universal.D512.certified_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.exchange_of_profiles (h : ∀ i < 96, ∀ j < 194, Stage8Universal.D512.ProfileCertificate i j) :
+  Stage8Universal.ExchangeBound Stage8Universal.D512.C
+'Stage8Universal.D512.exchange_of_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Core.Bisect.split_sound {x : ℕ} {a : Stage8Universal.Core.Table}
+  (ha : Stage8Universal.Core.Bisect.Models x a) (v s : Bool) :
+  Stage8Universal.Core.Bisect.Models (Stage8Universal.Core.Bisect.divide v s x)
+    (Stage8Universal.Core.Rows.split 60 a v s)
+'Stage8Universal.Core.Bisect.split_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Core.Bisect.floor_bound {x c : ℕ} {a : Stage8Universal.Core.Table}
+  (ha : Stage8Universal.Core.Bisect.Models x a) (h : Stage8Universal.Core.Bisect.nonnegative x c = true) (i : ℕ) :
+  i ≤ 62 → ∀ j ≤ 61, 0 ≤ a i j + ↑c
+'Stage8Universal.Core.Bisect.floor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.compare_constant {b : Stage8Universal.Core.Box} {a : Stage8Universal.Core.Table} {c : ℕ}
+  (h : ∀ i ≤ 62, ∀ j ≤ 61, 0 ≤ a i j + ↑c) (hu : b.u ≤ b.v) (hv : 0 < b.v) :
+  (Stage8Universal.Core.Rows.compareProfile 60 b a fun x x_1 => ↑c) = true
+'Stage8Universal.Bernstein.compare_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.packed_leaf {M : ℝ} {ps : List Stage8Universal.Core.Piece} {T : ℕ}
+  {credit : Stage8Universal.Core.Method → Stage8Universal.Core.Box → ℕ} {m : Stage8Universal.Core.Method}
+  {b : Stage8Universal.Core.Box} {a : Stage8Universal.Core.Table} {x : ℕ} (ha : Stage8Universal.Core.Bisect.Models x a)
+  (h : Stage8Universal.Core.Bisect.nonnegative x (Stage8Universal.Core.Bisect.grant credit m b) = true)
+  (hc : Stage8Universal.Bernstein.Credit M ps T credit b m) : Stage8Universal.Bernstein.Evidence M ps T 60 b a m
+'Stage8Universal.Bernstein.packed_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.packed_tree {M : ℝ} {ps : List Stage8Universal.Core.Piece} {T : ℕ}
+  {credit : Stage8Universal.Core.Method → Stage8Universal.Core.Box → ℕ} {t : Stage8Universal.Core.Tree}
+  {b : Stage8Universal.Core.Box} {a : Stage8Universal.Core.Table} {x : ℕ} (ha : Stage8Universal.Core.Bisect.Models x a)
+  (h : Stage8Universal.Core.Bisect.verify credit t b x = true)
+  (hc : Stage8Universal.Bernstein.Credits M ps T credit t b) : Stage8Universal.Bernstein.CheckedTree M ps T 60 t b a
+'Stage8Universal.Bernstein.packed_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.certified_packed {i j x : ℕ} {credit : Stage8Universal.Core.Method → Stage8Universal.Core.Box → ℕ}
+  (hi : i < 96) (hj : j < 194)
+  (hx :
+    Stage8Universal.Core.Bisect.Models x
+      (Stage8Universal.Core.Rows.base 60 220 (Stage8Universal.D512.boxAt i j)
+        (Stage8Universal.D512.Basis.readGrid (Stage8Universal.D512.cachedGrid i j))))
+  (hv :
+    Stage8Universal.Core.Bisect.verify credit (Stage8Universal.D512.treeAt i j) (Stage8Universal.D512.boxAt i j) x =
+      true)
+  (hc :
+    Stage8Universal.Bernstein.Credits Stage8Universal.D512.M Stage8Universal.D512.pieces Stage8Universal.D512.T credit
+      (Stage8Universal.D512.treeAt i j) (Stage8Universal.D512.boxAt i j)) :
+  Stage8Universal.D512.CertifiedBox (Stage8Universal.D512.boxAt i j) (Stage8Universal.D512.treeAt i j)
+'Stage8Universal.D512.certified_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Simple.simple_sound {z : Stage8Universal.Core.Box} {g : List ℕ} {t : Stage8Universal.Core.Tree}
+  (h : Stage8Universal.D512.isSimple t = true) (hg : Stage8Universal.D512.Simple.test z g = true) (M : ℝ)
+  (ps : List Stage8Universal.Core.Piece) (T : ℕ) :
+  Stage8Universal.Bernstein.CheckedTree M ps T 60 t z
+    (Stage8Universal.Core.Rows.base 60 220 z (Stage8Universal.D512.Basis.readGrid g))
+'Stage8Universal.D512.Simple.simple_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.simpleRows_ok :
+  ((List.range 96).all fun i =>
+      (Stage8Universal.D512.simpleRows[i]?.getD []).all (Stage8Universal.D512.simpleCheck i)) =
+    true
+'Stage8Universal.D512.simpleRows_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.simple_count :
+  (List.map List.length Stage8Universal.D512.simpleRows).sum = 10533 ∧
+    (Stage8Universal.D512.simpleRows.all fun js => decide (js.Nodup ∧ ∀ j ∈ js, j < 194)) = true
+'Stage8Universal.D512.simple_count' depends on axioms: [propext]
+Stage8Universal.D512.simple_box {i j : ℕ} (hi : i < 96) (hj : j < 194)
+  (h : j ∈ Stage8Universal.D512.simpleRows[i]?.getD []) :
+  Stage8Universal.D512.CertifiedBox (Stage8Universal.D512.boxAt i j) (Stage8Universal.D512.treeAt i j)
+'Stage8Universal.D512.simple_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.packedC_eq : Stage8Universal.D512.Basis.packedC = Stage8Universal.D512.Basis.matrixRows
+'Stage8Universal.D512.Basis.packedC_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.precomputed :
+  List.map Stage8Universal.D512.Basis.precontract Stage8Universal.D512.Basis.ys = Stage8Universal.D512.Basis.ms
+'Stage8Universal.D512.Basis.precomputed' depends on axioms: [propext]
+Stage8Universal.D512.Basis.gridValues_eq :
+  List.map (fun i => List.map (Stage8Universal.D512.Basis.gridTable i) (List.range 194)) (List.range 96) =
+    Stage8Universal.D512.Basis.gridValues
+'Stage8Universal.D512.Basis.gridValues_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Core.Contraction.padded_middle {w n A B l r : ℕ} {x y : ℕ → ℕ} (hl : l ≤ A) (hr : r ≤ B)
+  (hx : ∀ i < n, x i ≤ A) (hy : ∀ j < n, y j ≤ B) (hsize : (n + 2) * (n + 2) * (A * B) < 2 ^ w) :
+  Stage8Universal.Core.Contraction.middle w (n + 2) (l + 2 ^ w * Stage8Universal.Core.Contraction.forward w n x)
+      (r + 2 ^ w * Stage8Universal.Core.Contraction.backward w n y) =
+    ∑ i ∈ Finset.range n, x i * y i
+'Stage8Universal.Core.Contraction.padded_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.moments_eq_fast :
+  List.map (fun n => Stage8Universal.D512.wMomentFast 512 1344 3328 64 n Stage8Universal.D512.gramLines)
+      (List.range 1023) =
+    Stage8Universal.D512.moments
+'Stage8Universal.D512.moments_eq_fast' depends on axioms: [propext, Quot.sound]
+Stage8Universal.D512.moments_eq_momentsR : Stage8Universal.D512.moments = Stage8Universal.D512.momentsR
+'Stage8Universal.D512.moments_eq_momentsR' depends on axioms: [propext]
+Stage8Universal.Core.cachedColumns_eq {d bits w wd : ℕ} {ls ms : List ℤ} (hw : 0 < w)
+  (hm : List.map (Stage8Universal.Core.momentPacked d bits w ls) (List.range (2 * d - 1)) = ms) (k : ℕ) (vs : List ℤ) :
+  Stage8Universal.Core.cachedColumns d w wd ms k vs = Stage8Universal.Core.verifyColumns d bits w wd ls k vs
+'Stage8Universal.Core.cachedColumns_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Core.window_eq (bits k : ℕ) (z : ℤ) (h : 0 < bits * k) :
+  Stage8Universal.Core.window bits k z = Stage8Universal.Core.digit bits k z
+'Stage8Universal.Core.window_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Core.Rows.base_eq (n err : ℕ) (box : Stage8Universal.Core.Box) (g : Stage8Universal.Core.Table) :
+  Stage8Universal.Core.Rows.base n err box g = Stage8Universal.Core.base n err box g
+'Stage8Universal.Core.Rows.base_eq' depends on axioms: [propext, Quot.sound]
+Stage8Universal.Core.Rows.split_eq (n : ℕ) (a : Stage8Universal.Core.Table) (v s : Bool) :
+  Stage8Universal.Core.Rows.split n a v s = Stage8Universal.Core.split n a v s
+'Stage8Universal.Core.Rows.split_eq' depends on axioms: [propext, Quot.sound]
+Stage8Universal.Core.Rows.compareProfile_eq (n : ℕ) (b : Stage8Universal.Core.Box) (a h : Stage8Universal.Core.Table) :
+  Stage8Universal.Core.Rows.compareProfile n b a h = Stage8Universal.Core.compareProfile n b a h
+'Stage8Universal.Core.Rows.compareProfile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Core.Contraction.middle_eq {w n A B : ℕ} {x y : ℕ → ℕ} (hn : 0 < n) (hx : ∀ i < n, x i ≤ A)
+  (hy : ∀ j < n, y j ≤ B) (hsize : n * n * (A * B) < 2 ^ w) :
+  Stage8Universal.Core.Contraction.middle w n (Stage8Universal.Core.Contraction.forward w n x)
+      (Stage8Universal.Core.Contraction.backward w n y) =
+    ∑ i ∈ Finset.range n, x i * y i
+'Stage8Universal.Core.Contraction.middle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Core.Contraction.entry_eq {w n A B s p q : ℕ} {x y : ℕ → ℕ} {a b : ℕ → ℤ} {u v : ℤ} (hn : 0 < n)
+  (hx : ∀ i < n, x i ≤ A) (hy : ∀ j < n, y j ≤ B) (hsize : n * n * (A * B) < 2 ^ w) (ha : ∀ i < n, ↑(x i) = a i + u)
+  (hb : ∀ i < n, ↑(y i) = b i + v) (hc : ↑p + ↑q = ∑ i ∈ Finset.range n, (a i * v + b i * u + u * v))
+  (hl : -2 ^ (s + 63) ≤ ∑ i ∈ Finset.range n, a i * b i) :
+  ↑(Stage8Universal.Core.Contraction.entry w n s (Stage8Universal.Core.Contraction.forward w n x) p
+          (Stage8Universal.Core.Contraction.backward w n y) q) -
+      2 ^ 63 =
+    (∑ i ∈ Finset.range n, a i * b i) / 2 ^ s
+'Stage8Universal.Core.Contraction.entry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.partition :
+  Stage8Universal.Core.contiguous 0 Stage8Universal.D512.radialGrid = true ∧
+    Stage8Universal.Core.contiguous 0 Stage8Universal.D512.angleGrid = true ∧
+      Stage8Universal.Core.matched Stage8Universal.D512.boxes Stage8Universal.D512.trees = true
+'Stage8Universal.D512.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.counts :
+  Stage8Universal.D512.boxes.length = 18624 ∧
+    Stage8Universal.D512.trees.length = 18624 ∧
+      (List.map Stage8Universal.Core.Tree.size Stage8Universal.D512.trees).sum = 39315
+'Stage8Universal.D512.counts' depends on axioms: [propext]
+Stage8Universal.Bernstein.tree_cover {P : Stage8Universal.Core.Method → Bool → ℝ → ℝ → ℝ → Prop}
+  {R : Bool → ℝ → ℝ → ℝ → Prop} {n : ℕ} {t : Stage8Universal.Core.Tree} {b : Stage8Universal.Core.Box}
+  {a : Stage8Universal.Core.Table}
+  (hP : ∀ (m : Stage8Universal.Core.Method) (v : Bool) (x y z : ℝ), P m v x y z → R v x y z)
+  (mono : ∀ (v : Bool) (x y z z' : ℝ), z ≤ z' → R v x y z → R v x y z') (hv : t.valid b = true)
+  (h : Stage8Universal.Bernstein.Leaves P n t b a) : Stage8Universal.Bernstein.Local R n b a
+'Stage8Universal.Bernstein.tree_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.charts_of_partition {G : ℝ → ℝ → ℝ} {M : ℝ} {ps : List Stage8Universal.Core.Piece}
+  {n err T : ℕ} {xs ys : List Stage8Universal.Core.Interval} {ts : List Stage8Universal.Core.Tree}
+  (hx : Stage8Universal.Core.contiguous 0 xs = true) (hy : Stage8Universal.Core.contiguous 0 ys = true)
+  (ht : Stage8Universal.Core.matched (Stage8Universal.Core.roots xs ys) ts = true)
+  (h :
+    ∀ p ∈ (Stage8Universal.Core.roots xs ys).zip ts,
+      ∃ g,
+        Stage8Universal.Bernstein.KernelUpper G n err T p.1 g ∧
+          Stage8Universal.Bernstein.Leaves (fun x => Stage8Universal.Bernstein.Paid M ps T) n p.2 p.1
+            (Stage8Universal.Core.base n err p.1 g)) :
+  Stage8Universal.Profile.ChartsHold G M ps T
+'Stage8Universal.Bernstein.charts_of_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.checked_leaves {T m d n : ℕ} {ps : List Stage8Universal.Core.Piece}
+  {t : Stage8Universal.Core.Tree} {b : Stage8Universal.Core.Box} {a : Stage8Universal.Core.Table} (hT : 0 < T)
+  (hd : 0 < d) (ho : Stage8Universal.Core.ordered T m d 0 ps = true)
+  (h : Stage8Universal.Bernstein.CheckedTree (↑m / ↑d) ps T n t b a) :
+  Stage8Universal.Bernstein.Leaves (fun x => Stage8Universal.Bernstein.Paid (↑m / ↑d) ps T) n t b a
+'Stage8Universal.Bernstein.checked_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.kernel_upper {d n eA eB err T : ℕ} {C a b m g : Stage8Universal.Core.Table}
+  {z : Stage8Universal.Core.Box} (hA : Stage8Universal.Bernstein.Radial d n eA z a)
+  (hB : Stage8Universal.Bernstein.Angular d n eB z b) (hm : Stage8Universal.Bernstein.Precontracted d n C b m)
+  (hg : Stage8Universal.Bernstein.Contracted d n a m g)
+  (he :
+    (↑d + 2) * (2 * ↑d + 2) / 2 ^ 56 +
+        Stage8Universal.Laguerre.contractionError d C (Stage8Universal.Laguerre.axisError n eA)
+          (Stage8Universal.Laguerre.axisError n eB) ≤
+      ↑err / 2 ^ 44) :
+  Stage8Universal.Bernstein.KernelUpper (Stage8Universal.Profile.matrixUpper d C) n err T z g
+'Stage8Universal.Bernstein.kernel_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.charts_of_roots
+  (h : ∀ p ∈ Stage8Universal.D512.boxes.zip Stage8Universal.D512.trees, Stage8Universal.D512.RootEvidence p.1 p.2) :
+  Stage8Universal.Profile.ChartsHold (Stage8Universal.Profile.matrixUpper 512 Stage8Universal.D512.Ctab)
+    Stage8Universal.D512.M Stage8Universal.D512.pieces Stage8Universal.D512.T
+'Stage8Universal.D512.charts_of_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.exchange_of_roots
+  (h : ∀ p ∈ Stage8Universal.D512.boxes.zip Stage8Universal.D512.trees, Stage8Universal.D512.RootEvidence p.1 p.2) :
+  Stage8Universal.ExchangeBound Stage8Universal.D512.C
+'Stage8Universal.D512.exchange_of_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.F_x : Stage8Universal.enhancement Stage8Universal.D512.C < 1173357712963 / 10 ^ 12
+'Stage8Universal.D512.F_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.radial_residual (c : ℤ) (h n : ℕ) (a b : ℕ → ℤ) {t : ℝ} (ht : |t| ≤ 1) :
+  |Stage8Universal.eval n (Stage8Universal.radialStep c h a b) t + Stage8Universal.eval n a t -
+        (↑c + ↑h * t) / ↑Stage8Universal.Core.gridScale * Stage8Universal.eval n b t| ≤
+    ↑(Stage8Universal.Core.radialCharge n h (b n))
+'Stage8Universal.radial_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.angle_divisions (c h j : ℤ) (n : ℕ) (x y : ℕ → ℤ) (hc : |↑c| ≤ 2 * ↑Stage8Universal.Core.gridScale)
+  {t : ℝ} (ht : |t| ≤ 1) :
+  (∑ k ∈ Finset.range n,
+        (|Stage8Universal.angleResidual c h j (↑k) (x k) (Stage8Universal.prev x k) (-y k)| +
+            |Stage8Universal.angleResidual c h j (↑k) (y k) (Stage8Universal.prev y k) (x k)|) *
+          |t| ^ k) /
+      (4 * ↑Stage8Universal.Core.gridScale ^ 2 + (↑c + ↑h * t) ^ 2) ≤
+    2 * ↑n * (↑n + 1)
+'Stage8Universal.angle_divisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.matrix_floor (d width wd j : ℕ) (hwd : 0 < wd) (z : ℤ) :
+  have a :=
+    (↑(Stage8Universal.Core.digit (2 * width) (d + 1 + j) z) * if j = 0 then 1 else 2) /
+      (↑wd * 10 ^ 44 * 2 ^ (3 * (2 * d + 2)));
+  0 ≤ a - ↑(Stage8Universal.Core.matrixEntry d width wd j z) / 2 ^ 56 ∧
+    a - ↑(Stage8Universal.Core.matrixEntry d width wd j z) / 2 ^ 56 < 1 / 2 ^ 56
+'Stage8Universal.matrix_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.row_shift (cs : List ℤ) {a b : ℝ} (hab : a + b = 1) (w : ℝ) :
+  Stage8Universal.Laguerre.rowG cs a b w =
+    ∑ i ∈ Finset.range cs.length,
+      ∑ j ∈ Finset.range cs.length,
+        Stage8Universal.Laguerre.mode cs a i * Stage8Universal.Laguerre.mode cs b j *
+          (↑(i + j + 3).factorial * Stage8Universal.Laguerre.shifted (i + j + 4) w)
+'Stage8Universal.Laguerre.row_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Ctab_eq_cached (j : ℕ) (hj : j < 514) (k : ℕ) (hk : k < 1026) :
+  Stage8Universal.D512.Ctab j (k + 1) =
+    Stage8Universal.Core.matrixEntry 512 3328 Stage8Universal.D512.weightDen j
+      (Stage8Universal.Core.shiftPacked 512 1344 3328 (k + 1) Stage8Universal.D512.gramLines 1023)
+'Stage8Universal.D512.Ctab_eq_cached' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Ctab_bound (j : ℕ) (hj : j < 514) (k : ℕ) (hk : k < 1026) :
+  (Stage8Universal.D512.Ctab j (k + 1)).natAbs ≤ 32 * 2 ^ 56
+'Stage8Universal.D512.Ctab_bound' depends on axioms: [propext, Quot.sound]
+Stage8Universal.D512.contraction_budget :
+  (512 + 2) * (2 * 512 + 2) / 2 ^ 56 +
+      Stage8Universal.Laguerre.contractionError 512 Stage8Universal.D512.Ctab
+        (Stage8Universal.Laguerre.axisError 60 35883151) (Stage8Universal.Laguerre.axisError 60 9372) ≤
+    220 / 2 ^ 44
+'Stage8Universal.D512.contraction_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.spectrum_digit {d bits k width j : ℕ} (ls : List ℤ)
+  (hs : ∀ i < d, ∀ j < d, Stage8Universal.Core.gramEntry bits i j ls = Stage8Universal.Core.gramEntry bits j i ls)
+  (hb : ∀ l < 2 * d + 3, 2 * |(Stage8Universal.Laguerre.spectrum d bits k ls).coeff (2 * l)| + 1 ≤ 2 ^ (2 * width))
+  (hj : j < d + 2) :
+  Stage8Universal.Core.digit (2 * width) (d + 1 + j) (Stage8Universal.Core.shiftPacked d bits width k ls (2 * d - 1)) =
+    (Stage8Universal.Laguerre.spectrum d bits k ls).coeff (2 * (d + 1 + j))
+'Stage8Universal.Laguerre.spectrum_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.series_eq_harmonic (d bits wd : ℕ) (ls : List ℤ) (φ w : ℝ)
+  (hs : ∀ i < d, ∀ j < d, Stage8Universal.Core.gramEntry bits i j ls = Stage8Universal.Core.gramEntry bits j i ls) :
+  ∑ i ∈ Finset.range d,
+      ∑ j ∈ Finset.range d,
+        Stage8Universal.Laguerre.momentTerm wd i j ((1 + Real.cos φ) / 2) ((1 - Real.cos φ) / 2) w
+          (Stage8Universal.Core.gramEntry bits i j ls) =
+    Stage8Universal.Laguerre.kernelSeries d bits wd ls φ w
+'Stage8Universal.Laguerre.series_eq_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.matrix_error {d bits width wd : ℕ} (ls : List ℤ) (hwd : 0 < wd)
+  (hs : ∀ i < d, ∀ j < d, Stage8Universal.Core.gramEntry bits i j ls = Stage8Universal.Core.gramEntry bits j i ls)
+  (hb : 2 * Stage8Universal.Laguerre.columnBound d bits + 1 ≤ 2 ^ (2 * width)) (φ w : ℝ) :
+  |Stage8Universal.Laguerre.kernelSeries d bits wd ls φ w -
+        Stage8Universal.Laguerre.roundedSeries d
+          (fun j k =>
+            Stage8Universal.Core.matrixEntry d width wd j
+              (Stage8Universal.Core.shiftPacked d bits width k ls (2 * d - 1)))
+          φ w| ≤
+    (↑d + 2) * (2 * ↑d + 2) / 2 ^ 56
+'Stage8Universal.Laguerre.matrix_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.contracted_charts {d bits width wd n eA eB : ℕ} {ls : List ℤ} {C : ℕ → ℕ → ℤ}
+  (hs : ∀ i < d, ∀ j < d, Stage8Universal.Core.gramEntry bits i j ls = Stage8Universal.Core.gramEntry bits j i ls)
+  (hwd : 0 < wd) (hb : 2 * Stage8Universal.Laguerre.columnBound d bits + 1 ≤ 2 ^ (2 * width))
+  (hc :
+    ∀ j < d + 2,
+      ∀ k < 2 * d + 2,
+        C j (k + 1) =
+          Stage8Universal.Core.matrixEntry d width wd j
+            (Stage8Universal.Core.shiftPacked d bits width (k + 1) ls (2 * d - 1)))
+  {φ w g E : ℝ} {A B M : ℕ → ℝ}
+  (hA : ∀ j < d + 2, |Real.cos (2 * ↑j * φ) - A j| ≤ Stage8Universal.Laguerre.axisError n eA)
+  (hB : ∀ k < 2 * d + 2, |Real.sin (↑(k + 1) * (2 * Real.arctan w)) - B k| ≤ Stage8Universal.Laguerre.axisError n eB)
+  (hM : ∀ j < d + 2, |∑ k ∈ Finset.range (2 * d + 2), ↑(C j (k + 1)) / 2 ^ 56 * B k - M j| ≤ 1 / 2 ^ 48)
+  (hg : |∑ j ∈ Finset.range (d + 2), A j * M j - g| ≤ 1 / 2 ^ 44)
+  (he :
+    (↑d + 2) * (2 * ↑d + 2) / 2 ^ 56 +
+        Stage8Universal.Laguerre.contractionError d C (Stage8Universal.Laguerre.axisError n eA)
+          (Stage8Universal.Laguerre.axisError n eB) ≤
+      E) :
+  Stage8Universal.Laguerre.kernelSeries d bits wd ls φ w ≤ g + E
+'Stage8Universal.Laguerre.contracted_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.exchange_of_table_charts
+  (hc :
+    Stage8Universal.Profile.ChartsHold (Stage8Universal.Profile.matrixUpper 512 Stage8Universal.D512.Ctab)
+      Stage8Universal.D512.M Stage8Universal.D512.pieces Stage8Universal.D512.T) :
+  Stage8Universal.ExchangeBound Stage8Universal.D512.C
+'Stage8Universal.D512.exchange_of_table_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.recurrence_bound (e r : ℕ → ℝ) {x : ℝ} (hx : |x| ≤ 1) (h0 : e 0 = 0) (h1 : e 1 = 0)
+  (hr : ∀ (i : ℕ), |e (i + 2) - 2 * x * e (i + 1) + e i| ≤ r i) (n : ℕ) :
+  |e (n + 1)| ≤ ∑ i ∈ Finset.range n, (↑n - ↑i) * r i
+'Stage8Universal.recurrence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.angular_error (c h j : ℤ) (x y : ℕ → ℤ) (n : ℕ) (hc : |↑c| ≤ 2 * ↑Stage8Universal.Core.gridScale)
+  (hx : ∀ k < n, x (k + 1) = Stage8Universal.Core.angleCoeff c h j (↑k) (x k) (Stage8Universal.prev x k) (-y k))
+  (hy : ∀ k < n, y (k + 1) = Stage8Universal.Core.angleCoeff c h j (↑k) (y k) (Stage8Universal.prev y k) (x k)) {t : ℝ}
+  (ht : |t| ≤ 1) (A : ℂ) :
+  ‖Stage8Universal.angularPolynomial n x y t -
+        A * Complex.exp (↑(Stage8Universal.phase (↑c) (↑h) (↑j) t) * Complex.I)‖ ≤
+    2 * ↑n * (↑n + 1) + Stage8Universal.angularRemainder c h j x y n / (4 * ↑Stage8Universal.Core.gridScale ^ 2) +
+      ‖Stage8Universal.angularPolynomial n x y 0 -
+          A * Complex.exp (↑(Stage8Universal.phase (↑c) (↑h) (↑j) 0) * Complex.I)‖
+'Stage8Universal.angular_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.gram_exact {i j : ℕ} (hi : i < 512) (hj : j < 512) :
+  Stage8Universal.Core.gramEntry 1344 i j
+      (List.map
+        (fun l =>
+          Stage8Universal.Core.gramLine 1344 l (Stage8Universal.Core.packedFactors 1344 Stage8Universal.D512.factors))
+        (List.range 512)) =
+    Stage8Universal.Laguerre.rawGram i (j + 3) Stage8Universal.D512.factors * (-2) ^ (i + j)
+'Stage8Universal.D512.gram_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.kernel_eq :
+  Stage8Universal.Laguerre.G Stage8Universal.D512.weightDen Stage8Universal.D512.factors =
+    Stage8Universal.Laguerre.seriesKernel 512 1344 Stage8Universal.D512.weightDen Stage8Universal.D512.gramLines
+'Stage8Universal.D512.kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.exchange_of_series_charts
+  (h :
+    Stage8Universal.Profile.ChartsHold
+      (Stage8Universal.Laguerre.seriesKernel 512 1344 Stage8Universal.D512.weightDen Stage8Universal.D512.gramLines)
+      Stage8Universal.D512.M Stage8Universal.D512.pieces Stage8Universal.D512.T) :
+  Stage8Universal.ExchangeBound Stage8Universal.D512.C
+'Stage8Universal.D512.exchange_of_series_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.table_nonneg {a : Stage8Universal.Core.Table} {m n : ℕ}
+  (ha : Stage8Universal.Core.nonnegative m n a = true) {x y : ℝ} (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  0 ≤ Stage8Universal.Bernstein.value x (fun i => Stage8Universal.Bernstein.value y (fun j => ↑(a i j)) n 0) m 0
+'Stage8Universal.Bernstein.table_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.split_left {x : ℝ} (hx : x ∈ Set.Icc 0 1) (f : ℕ → ℤ) (n : ℕ) :
+  Stage8Universal.Bernstein.value x (fun i => ↑(Stage8Universal.Core.subdivide n f false i)) n 0 ≤
+    Stage8Universal.Bernstein.value (x / 2) (fun i => ↑(f i)) n 0
+'Stage8Universal.Bernstein.split_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.split_right {x : ℝ} (hx : x ∈ Set.Icc 0 1) (f : ℕ → ℤ) (n : ℕ) :
+  Stage8Universal.Bernstein.value x (fun i => ↑(Stage8Universal.Core.subdivide n f true i)) n 0 ≤
+    Stage8Universal.Bernstein.value ((1 + x) / 2) (fun i => ↑(f i)) n 0
+'Stage8Universal.Bernstein.split_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.linear_lower {x : ℝ} (hx : x ∈ Set.Icc 0 1) (l r d : ℤ) (hd : 0 < d) (f : ℕ → ℤ) (n : ℕ) :
+  Stage8Universal.Bernstein.value x (fun i => ↑(Stage8Universal.Core.linear n l r d f i)) (n + 1) 0 ≤
+    ((1 - x) * ↑l + x * ↑r) / ↑d * Stage8Universal.Bernstein.value x (fun i => ↑(f i)) n 0
+'Stage8Universal.Bernstein.linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.split_table (n : ℕ) (a : Stage8Universal.Core.Table) (vertical right : Bool) {x y : ℝ}
+  (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  Stage8Universal.Bernstein.surface (n + 2) (n + 1) x y (Stage8Universal.Core.split n a vertical right) ≤
+    Stage8Universal.Bernstein.surface (n + 2) (n + 1)
+      (if vertical = true then x else Stage8Universal.Bernstein.half right x)
+      (if vertical = true then Stage8Universal.Bernstein.half right y else y) a
+'Stage8Universal.Bernstein.split_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.base_le (n err : ℕ) (b : Stage8Universal.Core.Box) (g : Stage8Universal.Core.Table) {x y : ℝ}
+  (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) :
+  Stage8Universal.Bernstein.surface (n + 2) (n + 1) x y (Stage8Universal.Core.base n err b g) ≤
+    (2 * ↑Stage8Universal.Core.B / 3 * if b.inv = true then 1 else Stage8Universal.Bernstein.pos b.u b.v y) -
+      (if b.inv = true then Stage8Universal.Bernstein.pos b.u b.v y else 1) *
+          (1 - Stage8Universal.Bernstein.pos b.r b.t x ^ 2) *
+        (Stage8Universal.Bernstein.surface n n x y g + ↑Stage8Universal.Core.B + ↑err)
+'Stage8Universal.Bernstein.base_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Bernstein.compare_le (n : ℕ) (b : Stage8Universal.Core.Box) (a h : Stage8Universal.Core.Table) {x y : ℝ}
+  (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) (hc : Stage8Universal.Core.compareProfile n b a h = true) :
+  0 ≤
+    (Stage8Universal.Bernstein.factor b y ^ if b.inv = true then 0 else 8) *
+        Stage8Universal.Bernstein.surface (n + 2) (n + 1) x y a +
+      Stage8Universal.Bernstein.surface 10 (if b.inv = true then 9 else 8) x y h
+'Stage8Universal.Bernstein.compare_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Core.store_error (hi lo lh ll : ℤ) :
+  0 ≤ Stage8Universal.Core.numerator hi lo lh ll - Stage8Universal.Core.store hi lo lh ll * 2 ^ 115 ∧
+    Stage8Universal.Core.numerator hi lo lh ll - Stage8Universal.Core.store hi lo lh ll * 2 ^ 115 < 2 * 2 ^ 115
+'Stage8Universal.Core.store_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.shape :
+  Stage8Universal.D512.factors.length = 186 ∧
+    (Stage8Universal.D512.factors.all fun f => f.coeff.length == 512) = true ∧ Stage8Universal.D512.pieces.length = 446
+'Stage8Universal.D512.shape' depends on axioms: [propext]
+Stage8Universal.D512.norm_eq : Stage8Universal.Core.energy Stage8Universal.D512.factors = Stage8Universal.D512.norm
+'Stage8Universal.D512.norm_eq' depends on axioms: [propext]
+Stage8Universal.D512.profile_ok :
+  Stage8Universal.Core.ordered Stage8Universal.D512.T
+      (Stage8Universal.Core.energyDen Stage8Universal.D512.weightDen + Stage8Universal.D512.norm)
+      (Stage8Universal.Core.energyDen Stage8Universal.D512.weightDen) 0 Stage8Universal.D512.pieces =
+    true
+'Stage8Universal.D512.profile_ok' does not depend on any axioms
+Stage8Universal.Laguerre.orthogonal (n k : ℕ) :
+  MeasureTheory.IntegrableOn (Stage8Universal.Laguerre.product n k) (Set.Ioi 0) MeasureTheory.volume ∧
+    ∫ (t : ℝ) in Set.Ioi 0, Stage8Universal.Laguerre.product n k t = if n = k then Stage8Universal.Laguerre.κ n else 0
+'Stage8Universal.Laguerre.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.feature_norm (cs : List ℤ) :
+  ∫ (t : ℝ) in Set.Ioi 0, t * Stage8Universal.Laguerre.feature cs t ^ 2 =
+    ↑(Stage8Universal.Core.normNum 0 cs) / (16 * 10 ^ 44)
+'Stage8Universal.Laguerre.feature_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.G_bound (wd : ℕ) (fs : List Stage8Universal.Core.Factor) {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+  |Stage8Universal.Laguerre.G wd fs y x| ≤ ↑(Stage8Universal.Core.energy fs) / ↑(Stage8Universal.Core.energyDen wd)
+'Stage8Universal.Laguerre.G_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.gram_slice (α : ℝ) (wd : ℕ) (hα : 0 < α) (fs : List Stage8Universal.Core.Factor) {θ u : ℝ}
+  (hθ : 0 < θ) (hu : 0 < u) :
+  Stage8Universal.gram (Stage8Universal.Laguerre.rows α wd hα fs) 1 θ u =
+    Stage8Universal.Laguerre.G wd fs (α * u) (α * (θ * u)) / (2 * u)
+'Stage8Universal.Laguerre.gram_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Laguerre.reduction (α : ℝ) (wd : ℕ) (hα : 0 < α) (fs : List Stage8Universal.Core.Factor) (T : ℕ)
+  (ps : List Stage8Universal.Core.Piece) (hd : 0 < wd)
+  (hc :
+    Stage8Universal.Profile.ChartsHold (Stage8Universal.Laguerre.G wd fs)
+      (↑(Stage8Universal.Core.energyDen wd + Stage8Universal.Core.energy fs) / ↑(Stage8Universal.Core.energyDen wd)) ps
+      T) :
+  Stage8Universal.Reduction α
+    (↑(Stage8Universal.Core.energyDen wd + Stage8Universal.Core.energy fs) / ↑(Stage8Universal.Core.energyDen wd)) T ps
+'Stage8Universal.Laguerre.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.gram_exchange {R N : ℕ} (rows : Fin R → Stage8Universal.FourierRow)
+  (γ : PerdewSunSchurPSD.FiniteRankRDM N)
+  (hρ : MeasureTheory.Integrable (fun x => PerdewSunSchurPSD.density γ x ^ (4 / 3)) MeasureTheory.volume) :
+  MeasureTheory.Integrable
+      (fun z =>
+        Stage8Universal.gram rows (PerdewSunSchurPSD.densityScale γ z.1) (PerdewSunSchurPSD.densityScale γ z.2)
+            ‖z.1 - z.2‖ *
+          PerdewSunSchurPSD.exchangeHole γ z.1 z.2)
+      MeasureTheory.volume ∧
+    0 ≤
+      ∫ (x : PerdewSunSchurPSD.Space) (y : PerdewSunSchurPSD.Space),
+        Stage8Universal.gram rows (PerdewSunSchurPSD.densityScale γ x) (PerdewSunSchurPSD.densityScale γ y) ‖x - y‖ *
+          PerdewSunSchurPSD.exchangeHole γ x y
+'Stage8Universal.gram_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Profile.knot_lower {l r M : ℝ} {a : ℕ} {p : Stage8Universal.Core.Piece}
+  {ps : List Stage8Universal.Core.Piece}
+  (hl : l ≤ Stage8Universal.Profile.segment a p (Stage8Universal.Profile.node p.right))
+  (hr : r ≤ Stage8Universal.Profile.H M p.right ps (Stage8Universal.Profile.node p.right)) :
+  min l r ≤ Stage8Universal.Profile.segment a p (Stage8Universal.Profile.node p.right) ∧
+    min l r ≤ Stage8Universal.Profile.H M p.right ps (Stage8Universal.Profile.node p.right) ∧
+      min l r ≤ Stage8Universal.Profile.H M a (p :: ps) (Stage8Universal.Profile.node p.right)
+'Stage8Universal.Profile.knot_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Profile.all_pairs {T m d : ℕ} {ps : List Stage8Universal.Core.Piece} (hT : 0 < T) (hd : 0 < d)
+  (ho : Stage8Universal.Core.ordered T m d 0 ps = true) {G : ℝ → ℝ → ℝ}
+  (hG : ∀ (y x : ℝ), 0 < x → x ≤ y → 1 + G y x ≤ ↑m / ↑d) (hc : Stage8Universal.Profile.ChartsHold G (↑m / ↑d) ps T)
+  {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) :
+  0 ≤ Stage8Universal.Profile.residual G (Stage8Universal.Profile.g (↑m / ↑d) ps) x y
+'Stage8Universal.Profile.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.Profile.g_integral {T m d : ℕ} {ps : List Stage8Universal.Core.Piece} (M : ℝ) (hT : 0 < T)
+  (ho : Stage8Universal.Core.ordered T m d 0 ps = true) :
+  ∫ (x : ℝ) in Set.Ioi 0, x * Stage8Universal.Profile.g M ps x = Stage8Universal.Profile.objective T M ps
+'Stage8Universal.Profile.g_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.integral_xg :
+  ∫ (x : ℝ) in Set.Ioi 0, x * Stage8Universal.Profile.g Stage8Universal.D512.M Stage8Universal.D512.pieces x =
+    Stage8Universal.D512.I
+'Stage8Universal.D512.integral_xg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.C_lt : Stage8Universal.D512.C < 1091839549855 / 10 ^ 12
+'Stage8Universal.D512.C_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.spin_lt : Stage8Universal.spin Stage8Universal.D512.C < 866593625011 / 10 ^ 12
+'Stage8Universal.D512.spin_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Fx_lt : Stage8Universal.enhancement Stage8Universal.D512.C < 1173357712963 / 10 ^ 12
+'Stage8Universal.D512.Fx_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.exchange_of_charts (hc : Stage8Universal.D512.DomainInequality) :
+  Stage8Universal.ExchangeBound Stage8Universal.D512.C
+'Stage8Universal.D512.exchange_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.ExchangeBound.countableRank {c : ℝ} (h : Stage8Universal.ExchangeBound c) (hc : 0 < c)
+  (γ : Stage7C.CountableRankRDM) :
+  Stage7C.countableExtendedExchangeMagnitude γ ≤ ENNReal.ofReal c * Stage7C.countableExtendedDensityMoment γ
+'Stage8Universal.ExchangeBound.countableRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.ExchangeBound.traceClass {c : ℝ} (h : Stage8Universal.ExchangeBound c) (hc : 0 < c)
+  (δ : Stage7C.TraceClassRDM)
+  (hi :
+    MeasureTheory.Integrable (fun x => Stage7C.countableDensityReal δ.toCountableRankRDM x ^ (4 / 3))
+      MeasureTheory.volume) :
+  Stage7C.countableExchangeMagnitude δ.toCountableRankRDM ≤
+      c * ∫ (x : PerdewSunSchurPSD.Space), Stage7C.countableDensityReal δ.toCountableRankRDM x ^ (4 / 3) ∧
+    2 * Stage7C.countableExchangeMagnitude δ.toCountableRankRDM ≤
+      Stage8Universal.spin c *
+        ∫ (x : PerdewSunSchurPSD.Space), (2 * Stage7C.countableDensityReal δ.toCountableRankRDM x) ^ (4 / 3)
+'Stage8Universal.ExchangeBound.traceClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.ExchangeBound.compact_operator {c : ℝ} (h : Stage8Universal.ExchangeBound c) (hc : 0 < c)
+  (T : ↥Stage7C.OrbitalL2 →L[ℂ] ↥Stage7C.OrbitalL2) (hk : IsCompactOperator ⇑T) (h0 : 0 ≤ T) (h1 : T ≤ 1) :
+  ∃ γ b,
+    Stage7C.SpectralRepresentation T γ b ∧
+      Stage7C.countableExtendedExchangeMagnitude γ ≤ ENNReal.ofReal c * Stage7C.countableExtendedDensityMoment γ ∧
+        2 * Stage7C.countableExtendedExchangeMagnitude γ ≤
+          ENNReal.ofReal (Stage8Universal.spin c) *
+            ∫⁻ (x : PerdewSunSchurPSD.Space), (2 * Stage7C.countableDensity γ x) ^ (4 / 3)
+'Stage8Universal.ExchangeBound.compact_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.ExchangeBound.unpolarized {c : ℝ} (h : Stage8Universal.ExchangeBound c) (hc : 0 < c)
+  (γ : Stage7C.CountableRankRDM) :
+  2 * Stage7C.countableExtendedExchangeMagnitude γ ≤
+    ENNReal.ofReal (Stage8Universal.spin c) *
+      ∫⁻ (x : PerdewSunSchurPSD.Space), (2 * Stage7C.countableDensity γ x) ^ (4 / 3)
+'Stage8Universal.ExchangeBound.unpolarized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.ctab_l1_eq :
+  ∑ j ∈ Finset.range 514, ∑ k ∈ Finset.range 1026, (Stage8Universal.D512.Ctab j (k + 1)).natAbs = 1680045819790954273845
+'Stage8Universal.D512.ctab_l1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.coefficientMass_eq :
+  Stage8Universal.Laguerre.coefficientMass 512 Stage8Universal.D512.Ctab = 1680045819790954273845 / 2 ^ 56
+'Stage8Universal.D512.coefficientMass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.angular_hmL1 {b : Stage8Universal.Core.Table} {j : ℕ} (hj : j < 194)
+  (hb : ∀ k < 1026, ∀ p < 61, |b k p| ≤ 2 ^ 60 + 1)
+  (hm : ∀ k < 514, ∀ p < 61, |Stage8Universal.D512.Basis.intermediate b k p| ≤ 2 ^ 61)
+  (hy : Stage8Universal.D512.Basis.yrow j = Stage8Universal.D512.Basis.back 1026 b)
+  (hmid : Stage8Universal.D512.Basis.AxisCheck.intermediateOK (Stage8Universal.D512.Basis.yrow j) = true) (p : ℕ) :
+  p < 61 → ∑ k ∈ Finset.range 514, (Stage8Universal.D512.Basis.intermediate b k p).natAbs ≤ 2 ^ 63
+'Stage8Universal.D512.Basis.angular_hmL1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Basis.pre_l1_intermediate {b : Stage8Universal.Core.Table} {j : ℕ} (hj : j < 194)
+  (he :
+    Stage8Universal.D512.Basis.mrow j = Stage8Universal.D512.Basis.back 514 (Stage8Universal.D512.Basis.intermediate b))
+  (hm : ∀ k < 514, ∀ p < 61, |Stage8Universal.D512.Basis.intermediate b k p| ≤ 2 ^ 61) (p : ℕ) :
+  p < 61 → ∑ k ∈ Finset.range 514, (Stage8Universal.D512.Basis.intermediate b k p).natAbs ≤ 2 ^ 63
+'Stage8Universal.D512.Basis.pre_l1_intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.tail_mass :
+  Stage8Universal.D512.M =
+    93216452235131922193661162089103544904160722364454899683305560022660264438679 /
+      4000000000000000000000000000000000000000000000000000000000000000000000000
+'Stage8Universal.D512.tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.objective_value :
+  Stage8Universal.D512.I =
+    158932547520184230722097442538576934821442011336582282028803154117272014757508264438679 /
+      5178691263993307996403868595453728000000000000000000000000000000000000000000000000000000
+'Stage8Universal.D512.objective_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+components_verified wall_s=13.90
+Lean.collectAxioms modules=1 declarations=76 axioms=#[propext, Classical.choice, Quot.sound] nonstandard=0
+Stage8Universal.D512.finiteRank_exchange {N : ℕ} (γ : PerdewSunSchurPSD.FiniteRankRDM N) :
+  PerdewSunSchurPSD.extendedExchangeMagnitude γ ≤
+    ENNReal.ofReal Stage8Universal.D512.C * PerdewSunSchurPSD.extendedDensityMoment γ
+'Stage8Universal.D512.finiteRank_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.countable_extended_exchange (γ : Stage7C.CountableRankRDM) :
+  Stage7C.countableExtendedExchangeMagnitude γ ≤
+    ENNReal.ofReal Stage8Universal.D512.C * Stage7C.countableExtendedDensityMoment γ
+'Stage8Universal.D512.countable_extended_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.traceClass_exchange (δ : Stage7C.TraceClassRDM)
+  (hi :
+    MeasureTheory.Integrable (fun x => Stage7C.countableDensityReal δ.toCountableRankRDM x ^ (4 / 3))
+      MeasureTheory.volume) :
+  Stage7C.countableExchangeMagnitude δ.toCountableRankRDM ≤
+      Stage8Universal.D512.C *
+        ∫ (x : PerdewSunSchurPSD.Space), Stage7C.countableDensityReal δ.toCountableRankRDM x ^ (4 / 3) ∧
+    2 * Stage7C.countableExchangeMagnitude δ.toCountableRankRDM ≤
+      Stage8Universal.spin Stage8Universal.D512.C *
+        ∫ (x : PerdewSunSchurPSD.Space), (2 * Stage7C.countableDensityReal δ.toCountableRankRDM x) ^ (4 / 3)
+'Stage8Universal.D512.traceClass_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.compact_operator_exchange (S : ↥Stage7C.OrbitalL2 →L[ℂ] ↥Stage7C.OrbitalL2)
+  (hk : IsCompactOperator ⇑S) (h0 : 0 ≤ S) (h1 : S ≤ 1) :
+  ∃ γ b,
+    Stage7C.SpectralRepresentation S γ b ∧
+      Stage7C.countableExtendedExchangeMagnitude γ ≤
+          ENNReal.ofReal Stage8Universal.D512.C * Stage7C.countableExtendedDensityMoment γ ∧
+        2 * Stage7C.countableExtendedExchangeMagnitude γ ≤
+          ENNReal.ofReal (Stage8Universal.spin Stage8Universal.D512.C) *
+            ∫⁻ (x : PerdewSunSchurPSD.Space), (2 * Stage7C.countableDensity γ x) ^ (4 / 3)
+'Stage8Universal.D512.compact_operator_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.unpolarized_exchange (γ : Stage7C.CountableRankRDM) :
+  2 * Stage7C.countableExtendedExchangeMagnitude γ ≤
+    ENNReal.ofReal (Stage8Universal.spin Stage8Universal.D512.C) *
+      ∫⁻ (x : PerdewSunSchurPSD.Space), (2 * Stage7C.countableDensity γ x) ^ (4 / 3)
+'Stage8Universal.D512.unpolarized_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.enhancement_factor : Stage8Universal.enhancement Stage8Universal.D512.C < 1173357712963 / 10 ^ 12
+'Stage8Universal.D512.enhancement_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.exchange : Stage8Universal.ExchangeBound Stage8Universal.D512.C
+'Stage8Universal.D512.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.all_certified_boxes (p : Stage8Universal.Core.Box × Stage8Universal.Core.Tree) :
+  p ∈ Stage8Universal.D512.boxes.zip Stage8Universal.D512.trees → Stage8Universal.D512.CertifiedBox p.1 p.2
+'Stage8Universal.D512.all_certified_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.profile :
+  Stage8Universal.Core.ordered Stage8Universal.D512.T Stage8Universal.D512.numerator Stage8Universal.D512.denominator 0
+      Stage8Universal.D512.pieces =
+    true
+'Stage8Universal.D512.profile' depends on axioms: [propext]
+Stage8Universal.D512.tail_mass :
+  Stage8Universal.D512.M =
+    93216452235131922193661162089103544904160722364454899683305560022660264438679 /
+      4000000000000000000000000000000000000000000000000000000000000000000000000
+'Stage8Universal.D512.tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.objective_value :
+  Stage8Universal.D512.I =
+    158932547520184230722097442538576934821442011336582282028803154117272014757508264438679 /
+      5178691263993307996403868595453728000000000000000000000000000000000000000000000000000000
+'Stage8Universal.D512.objective_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.C_pos : 0 < Stage8Universal.D512.C
+'Stage8Universal.D512.C_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.C_lt : Stage8Universal.D512.C < 1091839549855 / 10 ^ 12
+'Stage8Universal.D512.C_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.spin_lt : Stage8Universal.spin Stage8Universal.D512.C < 866593625011 / 10 ^ 12
+'Stage8Universal.D512.spin_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stage8Universal.D512.Fx_lt : Stage8Universal.enhancement Stage8Universal.D512.C < 1173357712963 / 10 ^ 12
+'Stage8Universal.D512.Fx_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+prerequisites=3 stage8=3582 workers=6 wall_s=21.55 errors=0 warnings=0 nonstandard=0
+EXIT=0
