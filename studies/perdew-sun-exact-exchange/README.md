@@ -1,30 +1,31 @@
 # Unconditional Machine-Checked Proof of the Global Perdew-Sun Exact-Exchange Bounds (F_x < 1.174 and C / 2^(1/3) < 0.867)
 
-Unconditional machine-checked proof of the global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ for all finite-rank, trace-class, and compact one-body density matrices. Stage 7C closes $C < 1.09235112$ over 5,237 Lean 4.36.0 modules (122,460 audited declarations); the merged Stage 8 developments are archived alongside it: `Stage8N2Sharp` (sharp two-electron bound) and `Stage8Universal` (universal $D=128$ profile proof, $C < 1.091996806736$).
+Unconditional machine-checked proof of the global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ for all finite-rank, trace-class, and compact one-body density matrices. Stage 8 closes $C < 1.091839549855 < 1.091840$ (unpolarized $C/2^{1/3} < 0.866593625011$, enhancement $F_x < 1.173357712963$) over a 3,585-module pure Lean 4.36.0 closure (3,555 $D=512$ modules plus 30 shared prerequisites; 248,610 audited declarations), together with the intermediate $D=128$ bound $C < 1.091996806736$ (204 Stage 8 modules, 21,498 declarations) and the exact two-electron constant $C_2 = C_1 > 1.091817185$ (`Stage8N2Sharp`, 19 modules, 476 declarations). The earlier Stage 7C development remains the all-rank and compact-operator framework with $C < 1.09235112$ (5,237 modules, 122,460 declarations).
 
 - **Domain (chemlib):** `QuantumChemistry`
 - **Verification:** Full Lean Kernel
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/PerdewSunFx/`](../../lean/Conjectures/PerdewSunFx/) · [`workspaces/Stage7CClosure/`](workspaces/Stage7CClosure/) · [`workspaces/Stage8N2Sharp/`](workspaces/Stage8N2Sharp/) · [`workspaces/Stage8Universal/`](workspaces/Stage8Universal/)
+- **Lean sources:** [`lean/Conjectures/PerdewSunFx/`](../../lean/Conjectures/PerdewSunFx/) · [`workspaces/Stage8Universal/`](workspaces/Stage8Universal/) · [`workspaces/Stage8N2Sharp/`](workspaces/Stage8N2Sharp/) · [`workspaces/Stage7CClosure/`](workspaces/Stage7CClosure/)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
 
-Stage 7C proves the full-rank and compact-operator bound with standard axioms only and zero external numerical oracles. Stage 8 universal phase 1 is an unconditional pure Lean 4.36.0 proof with $C < 1.091996806736$. Sharp attainment at $C_1$ for $N \ge 3$ and the many-body Lieb-Oxford constant remain open.
+Stage 8 proves, in pure Lean 4.36.0 with standard axioms only and zero external numerical oracles, the universal all-rank and compact-operator bound $C < 1091839549855 / 10^{12} = 1.091839549855 < 1.091840$ ($D=512$), matching Ye Li's December 2026 preprint numerically while covering all compact positive contractions $0 \le S \le 1$. `Stage8N2Sharp` proves the exact two-electron sharp constant $C_2 = C_1 > 1.091817185$. Sharp attainment at $C_1$ for $N \ge 3$ and all compact $0 \le T \le 1$, the remaining gap $1.091839549855 - C_1 \approx 2.24 \times 10^{-5}$, and the many-body Lieb-Oxford constant remain open.
 
 ## Verify
 
 ```bash
-python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages
 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages
 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages
+python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6
+python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages
 ```
 
 ## Contents
 
-- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
-- `workspaces/` — `Stage7CClosure/`, `Stage8N2Sharp/`, `Stage8Universal/`, `SchurPSD/lean/`, and `Stage7BridgeRepair/`.
+- `paper/` — 25-page manuscript source, bibliography and compiled `main.pdf`.
+- `workspaces/` — `Stage8Universal/` (including `D512/`), `Stage8N2Sharp/`, `Stage7CClosure/`, `SchurPSD/lean/`, and `Stage7BridgeRepair/`.
 - `evidence/` — Schur PSD certificates and replay records, historical `paper_archive/`, and audit artifacts.
 
 ## See also

@@ -25,7 +25,8 @@
             pdfkeywords={Lieb-Oxford inequality, Perdew-Sun conjecture,
                          exact exchange, density functional theory,
                          Schur-Bochner duality, compact operators,
-                         computer-assisted proof, Lean 4}]{hyperref}
+                         Bernstein certificate, computer-assisted proof,
+                         Lean 4}]{hyperref}
 
 % --- Spacing & list hygiene -------------------------------------------------
 \setlist{itemsep=2pt, topsep=3pt, parsep=0pt}
@@ -92,9 +93,12 @@ verification review: Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
 Prepared with AI-assisted proof exploration, \textsf{Lean}~4 formalization,
 manuscript drafting, and independent cross-model technical auditing by
 \textbf{Claude, Gemini, and GPT}; Keqin~Hu assumes full scientific and academic
-responsibility for all claims and proofs.  The self-contained formal development
-is publicly archived at \RepoURL{} under
-\texttt{studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/}.}\\[2pt]
+responsibility for all claims and proofs.  The self-contained formal
+developments are publicly archived at \RepoURL{} under
+\texttt{studies/perdew-sun-exact-exchange/workspaces/}:
+\texttt{Stage8Universal/} ($D=128$ and $D=512$ universal certificates),
+\texttt{Stage8N2Sharp/} (exact two-electron constant), and
+\texttt{Stage7CClosure/} (all-rank and compact-operator framework).}\\[2pt]
 \small \ManuscriptAffiliation \quad$\cdot$\quad \ManuscriptEmail}
 
 \date{\today}
@@ -112,58 +116,67 @@ $\Cdirac = \frac{3}{4}(6/\pi)^{1/3} \approx 0.9305257363$, the Perdew--Sun
 tight-exchange programme seeks sharp universal upper bounds on the single-spin
 constant $C$, its spin-unpolarized counterpart $C/2^{1/3}$, and the global
 enhancement factor $\Fx = C/\Cdirac$ near the conjectured Lane--Emden $n=3$
-value $C_1 = 1.091817185786\ldots$ ($\Fx(C_1) \approx 1.1733337$).  Whereas peer-reviewed general-density bounds---Lewin--Lieb--Seiringer
-($C \le 1.2490$) and Li (Phys.\ Rev.\ A, 2026; $C \le 1.2097$)---lie above the
+value $C_1 = 1.091817185786\ldots$ ($\Fx(C_1) \approx 1.1733337$).  Whereas
+peer-reviewed general-density bounds---Lewin--Lieb--Seiringer ($C \le 1.2490$)
+and Li (Phys.\ Rev.\ A, 2026; $C \le 1.2097$)---lie above the
 additive-envelope barrier $\frac{3}{2}(\pi/6)^{1/3} \approx 1.208994$, and our
 earlier formalizations reached $\Fx < 1.20$ ($C \le 1.1158556$), a contemporary
 public preprint by Ye~Li (\code{arXiv:2612.19596v2}, December 2026, pending
 peer review and independent verification of its computational certificate)
 reports a tighter bound $C \le 1.091840$ ($C - C_1 < 2.3\times 10^{-5}$) and
-sharp attainment at $C_1$ for all two-electron Slater determinants.  Complementing
-analytic and floating-point computer-assisted studies, we present an end-to-end,
-zero-oracle \LeanV{} kernel proof establishing
-\[
-  C < 1.09235112,\qquad
-  \frac{C}{2^{1/3}} < 0.86699966 < 0.867
-  \quad\Longrightarrow\quad
-  \Fx = \frac{C}{\Cdirac} < 1.17390748 < 1.174,
-\]
-where the unpolarized $0.867$ benchmark is slightly tighter and directly implies
-$\Fx < 1.174$, closing $99.660\%$ of the gap from Lewin--Lieb--Seiringer to
-$C_1$.
+sharp attainment at $C_1$ for all two-electron Slater determinants.
 
-Our distinctive contributions are twofold.  First, we provide an
-\emph{end-to-end pure \LeanV{} kernel certification with zero external numeric
-oracles}: (i)~a scale-covariant complex Hermitian Schur--Bochner duality
-pairing $37$ PSD spectral blocks ($30$ paired-degree-$12$ Laguerre--Mellin
-blocks over $8$ widths and $7$ Yukawa blocks over $14$ rates, with an isolated
-negative contact column at rate $1/256$) against a $1{,}997$-knot profile;
-(ii)~a direct nonpositivity engine ($u\,\mathrm{complexResidual} \le 0$)
-discharging all $58$ small-scale panels, $134/134$ tail slabs, and $133/133$
-bands ($18{,}057/18{,}057$ leaves) via $80$-bit exact dyadic arithmetic (cutoff
-$64$), radix-packed polynomial evaluation, and variable-order
-Chebyshev--Lobatto collocation on the hardest $62$ bands; and (iii)~a
-measure-theoretic monotone-convergence/Fatou bridge.  Second, we establish an
-\emph{explicit continuous-operator formalization} covering finite-rank and
-countable-rank Pauli 1-RDMs, trace-class 1-RDMs, and compact or trace-class
-positive self-adjoint operators $0 \le T \le 1$ on $L^2(\R^3,\C)$ via spectral
-representations: extended-real bounds hold without integrability assumptions,
-finite real-valued bounds assume $\rho^{4/3}\in L^1$ (handling Lean's
-\code{ENNReal.\allowbreak toReal} $\top = 0$ convention), and operator-level
-statements are formulated for spectral densities.
+We present an end-to-end, zero-oracle \LeanV{} kernel proof of the Stage~8
+bounds, which match Ye~Li's $1.091840$ record numerically while strictly
+strengthening both the trusted computing base and the operator class:
+\begin{enumerate}
+\item \textbf{Universal all-rank and compact-operator bound
+  (\code{Stage8Universal}, $D=512$; Theorem~\ref{thm:stage8-universal}).}
+  For every finite-rank Pauli 1-RDM, countable-rank Pauli 1-RDM, trace-class
+  1-RDM, and compact positive contraction $0 \le S \le 1$ on $L^2(\R^3,\C)$
+  (with zero certificate hypotheses),
+  \[
+    \begin{aligned}
+    C &< \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840,\\
+    \frac{C}{2^{1/3}} &< \frac{866593625011}{10^{12}} = 0.866593625011 < 0.867,\\
+    \Fx &< \frac{1173357712963}{10^{12}} = 1.173357712963 < 1.174.
+    \end{aligned}
+  \]
+  The certificate is a Fourier--Laguerre--Bochner kernel-checked Gram/Laguerre
+  series reduction combined with a piecewise-quintic Bernstein profile witness;
+  its $3{,}585$-module closure ($3{,}555$ $D=512$ modules plus $30$ shared
+  prerequisites) contains $248{,}610$ kernel-audited declarations and reduces
+  the leaf count by a factor of $2{,}872$ relative to Ye~Li's piecewise-affine
+  witness.  An intermediate $D=128$ certificate ($204$ Stage~8 modules,
+  $21{,}498$ audited declarations) proves $C < 1.091996806736$,
+  $C/2^{1/3} < 0.866718439880$, and $\Fx < 1.173526710847$.
+\item \textbf{Exact two-electron sharp constant (\code{Stage8N2Sharp};
+  Theorem~\ref{thm:stage8-n2}).}
+  $C_2 = C_1$ and $C_1 > 1.091817185$ unconditionally in pure \LeanV{},
+  covering arbitrary complex orthogonal orbital pairs, non-radial same-spin
+  determinants, and doubly occupied states ($19$ audited modules, $476$
+  declarations).
+\end{enumerate}
 
-The development \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak } spans
-$5{,}237$ \LeanV{} modules ($227{,}270$ lines) and $122{,}460$ audited kernel
-declarations under Mathlib~v4.36.0, with zero \code{sorry}, \code{admit},
-custom axioms, \code{native\_decide}, \code{ofReduceBool}, or
-\code{trustCompiler}, and axiom closure strictly
-\code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}.  Three distinct questions
-remain open and unclaimed: sharp attainment at $C_1$ for general $N \ge 3$ and
-all operators $0 \le T \le 1$ (as well as pure \Lean{} kernel formalization of
-the $N=2$ sharp result and of bounds as tight as $1.091840$; our current kernel
-gap is $\approx 5.34\times 10^{-4}$ in $C$), the pointwise local SCAN inequality
-$\Fx(\mathbf{r}) \le 1.174$, and the many-body Lieb--Oxford constant
-$C_{\mathrm{LO}}$.
+Our earlier \code{Stage7CClosure/\allowbreak } development---$5{,}237$ \LeanV{}
+modules ($227{,}270$ lines) and $122{,}460$ audited kernel declarations,
+proving $C < 1.09235112$, $C/2^{1/3} < 0.86699966 < 0.867$, and
+$\Fx < 1.17390748 < 1.174$ for all four operator classes---remains the
+formalization of the scale-covariant complex Hermitian Schur--Bochner duality
+framework ($37$ PSD spectral blocks, $1{,}997$-knot piecewise-linear profile,
+$80$-bit signed fixed-point arithmetic with radix-packed polynomial evaluation
+and variable-order Chebyshev--Lobatto collocation, $133/133$ temporal bands
+and $18{,}057/18{,}057$ leaves) and is now superseded numerically by Stage~8.
+All Stage~8 and Stage~7C developments depend only on
+\code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}, with zero
+\code{sorry}, \code{admit}, custom axioms, \code{native\_decide},
+\code{ofReduceBool}, or \code{trustCompiler}.
+
+Three distinct questions remain open and unclaimed: sharp attainment at $C_1$
+for general $N \ge 3$ and all compact $0 \le T \le 1$ (together with closing
+the remaining $2.24\times 10^{-5}$ gap between $1.091839549855$ and $C_1$),
+the pointwise local SCAN inequality $\Fx(\mathbf{r}) \le 1.174$, and the
+many-body Lieb--Oxford constant $C_{\mathrm{LO}}$.
 \end{abstract}
 
 {\small\tableofcontents}
@@ -276,7 +289,12 @@ $\Cpol \le 1.0935$; v2 on 15~December 2026 reporting $\Cpol \le 1.091840$,
 i.e., $\Cpol - C_1 < 2.3\times 10^{-5}$, and establishing the sharp constant
 $C_1$ for all two-electron Slater determinants, including same-spin two-orbital
 determinants); that public preprint is pending peer review and independent
-verification of its computational certificate.  Conversely, P\'alsson
+verification of its computational certificate.  Our Stage~8 kernel
+development (Section~\ref{sec:stage8}) now matches this $1.091840$ record
+numerically ($C < 1.091839549855 < 1.091840$) while covering all compact
+positive contractions $0 \le S \le 1$ rather than only finite-rank Slater
+determinants, and it also kernel-formalizes the exact two-electron constant
+$C_2 = C_1$ independently of \cite{Li2026NearlyTight}.  Conversely, P\'alsson
 \cite{Palsson2026} recently pushed the many-body constant $C_{\mathrm{LO}}$
 below the ion-sphere value while noting single-determinant exact exchange as an
 open frontier.
@@ -288,15 +306,44 @@ $0 \le T \le 1$: because $\gamma$ is positive semidefinite, its Hadamard
 (Schur) square $P(x,y) = \abs{\gamma(x,y)}^2$ is itself a positive semidefinite
 integral kernel.  Our earlier Lean~4 formalizations exploited this to reach
 $\Cpol \le 1.1410331$ (real Gaussian--Mellin) and $\Cpol \le 1.1158556$
-($\Fx < 1.20$, scale-localized sine-window \cite{FormalChemSub120}).  While
-Ye~Li's preprint \cite{Li2026NearlyTight} reports a numerically tighter
-constant via an unrefereed computational certificate, the present manuscript
-establishes two complementary, formally certified advances verified end-to-end
-inside the \LeanV{} kernel:
+($\Fx < 1.20$, scale-localized sine-window \cite{FormalChemSub120}).  The
+present manuscript reports two generations of pure \LeanV{} kernel
+certificates: the Stage~7C framework, which remains the all-rank and
+compact-operator formalization, and the numerically tighter Stage~8
+developments, which supersede it in $C$ and add the exact two-electron sharp
+constant:
 \begin{enumerate}
-\item \textbf{End-to-end pure \LeanV{} kernel certification with zero external
-  numeric oracles (Theorems~\ref{thm:targets}--\ref{thm:main-finite},
-  Sections~\ref{sec:duality}--\ref{sec:sign80}).}
+\item \textbf{Stage~8 universal all-rank and compact-operator bound
+  (Theorem~\ref{thm:stage8-universal}, Section~\ref{sec:stage8}).}
+  In \code{Stage8Universal/\allowbreak }, the $D=512$ certificate proves, with
+  zero certificate hypotheses,
+  \[
+    \begin{aligned}
+    C &< \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840,\\
+    \frac{C}{2^{1/3}} &< \frac{866593625011}{10^{12}} = 0.866593625011 < 0.867,\\
+    \Fx &< \frac{1173357712963}{10^{12}} = 1.173357712963 < 1.174
+    \end{aligned}
+  \]
+  for every finite-rank, countable-rank, trace-class, and compact positive
+  contraction $0 \le S \le 1$ on $L^2(\R^3,\C)$.  The proof is a
+  Fourier--Laguerre--Bochner kernel-checked Gram/Laguerre series reduction
+  combined with a piecewise-quintic Bernstein profile witness; the
+  $3{,}585$-module closure ($3{,}555$ $D=512$ modules plus $30$ shared
+  prerequisites) contains $248{,}610$ kernel-audited declarations and reduces
+  the leaf count by a factor of $2{,}872$ relative to Ye~Li's piecewise-affine
+  witness.  The intermediate $D=128$ certificate ($204$ Stage~8 modules,
+  $21{,}498$ audited declarations) proves $C < 1.091996806736$,
+  $C/2^{1/3} < 0.866718439880$, and $\Fx < 1.173526710847$.
+\item \textbf{Stage~8 exact two-electron sharp constant
+  (Theorem~\ref{thm:stage8-n2}, Section~\ref{sec:stage8}).}
+  In \code{Stage8N2Sharp/\allowbreak }, \code{sharp\_constants} proves
+  $C_2 = C_1$ and $C_1 > 1.091817185$ unconditionally, covering arbitrary
+  complex orthogonal orbital pairs, non-radial same-spin determinants, and
+  doubly occupied states ($19$ audited modules, $476$ declarations).
+\item \textbf{Stage~7C end-to-end pure \LeanV{} kernel certification and
+  continuous-operator formalization
+  (Theorems~\ref{thm:targets}--\ref{thm:compact-operator},
+  Sections~\ref{sec:duality}--\ref{sec:trace-class}).}
   For the exact rational constant $C := \code{Stage7C.\allowbreak C}$ in
   \eqref{eq:exact-C} ($55$-digit numerator, $54$-digit denominator), we prove
   $C < 1.09235112$ and $C/2^{1/3} < 0.86699966 < 0.867$, which directly implies
@@ -312,38 +359,35 @@ inside the \LeanV{} kernel:
   inside the \LeanV{} kernel across $5{,}237$ modules ($227{,}270$ lines) and
   $122{,}460$ audited declarations under
   $\{\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.\allowbreak sound}\}$.
-\item \textbf{Explicit continuous-operator formalization across four nested
-  1-RDM classes (Theorems~\ref{thm:countable-trace}--\ref{thm:compact-operator},
-  Section~\ref{sec:trace-class}).}
-  The kernel-verified bound extends from finite-rank Pauli 1-RDMs
-  (\code{FiniteRankRDM N}, arbitrary $N\in\N$) to countable-rank Pauli 1-RDMs
-  (\code{CountableRankRDM}), trace-class 1-RDMs (\code{TraceClassRDM},
-  automatically discharging a.e.\ finiteness), and compact or trace-class
-  positive self-adjoint operators $0 \le T \le 1$ on $L^2(\R^3,\C)$ via a
-  Lean-proved spectral representation.  Domain hypotheses are separated
-  explicitly: extended-real ($\ENN$) bounds hold with zero integrability
-  hypotheses, finite real-valued (Bochner) bounds assume
-  $\rho^{4/3} \in L^1(\R^3)$ (plus a.e.\ finiteness of $\rho^\infty$ in the
-  non-trace-class countable case, accounting for Lean's
+  The bound extends from finite-rank Pauli 1-RDMs (\code{FiniteRankRDM N},
+  arbitrary $N\in\N$) to countable-rank Pauli 1-RDMs (\code{CountableRankRDM}),
+  trace-class 1-RDMs (\code{TraceClassRDM}, automatically discharging a.e.\
+  finiteness), and compact or trace-class positive self-adjoint operators
+  $0 \le T \le 1$ on $L^2(\R^3,\C)$ via a Lean-proved spectral representation.
+  Domain hypotheses are separated explicitly: extended-real ($\ENN$) bounds
+  hold with zero integrability hypotheses, finite real-valued (Bochner) bounds
+  assume $\rho^{4/3} \in L^1(\R^3)$ (plus a.e.\ finiteness of $\rho^\infty$ in
+  the non-trace-class countable case, accounting for Lean's
   \code{ENNReal.\allowbreak toReal} $\top = 0$ convention), and operator-level
   statements are formulated in terms of spectral densities.
 \item \textbf{Transparent separation of verification footings and open
   boundaries (Sections~\ref{sec:verification}--\ref{sec:open}).}
-  We distinguish our \LeanV{} kernel theorem ($C < 1.09235112$) from our
+  We distinguish the Stage~8 \LeanV{} kernel theorems ($C < 1.091839549855$,
+  $C_2 = C_1$) from the earlier Stage~7C kernel bound ($C < 1.09235112$), our
   separate non-Lean C++17/\code{Arb} record ($C \le 1.0922910773$,
-  $\Fx \le 1.1738430$) and from Ye~Li's tighter December 2026 preprint bound
+  $\Fx \le 1.1738430$), and Ye~Li's December 2026 preprint bound
   ($C \le 1.091840$, \cite{Li2026NearlyTight}), and state explicitly what
   remains open both analytically and in proof-assistant formalization.
 \end{enumerate}
 
-Table~\ref{tab:comparison} places our \LeanV{} theorem alongside prior
+Table~\ref{tab:comparison} places our \LeanV{} theorems alongside prior
 peer-reviewed bounds, earlier Lean milestones, our non-Lean C++17/\code{Arb}
 record, Ye~Li's December 2026 preprint, and the conjectured optimum $C_1$.
 
 \begin{table}[htbp]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrl@{}}
 \toprule
 Bound / source & $\Cpol$ & $\Cunpol$ & $\Fx$ & Verification footing \\
@@ -355,19 +399,26 @@ Additive-envelope barrier \cite{Lewin2022} & $1.2089940$ & $0.9595792$ & $1.2992
 \code{Sub120/\allowbreak } (5 channels \cite{FormalChemSub120}) & $1.1158556$ & $0.8856552$ & $1.1991668$ & Lean~4 kernel (finite rank) \\
 Global threshold $\Fx = 1.174$ \cite{Perdew2014} & $1.0924372$ & $0.8670680$ & $1.1740000$ & Comparison benchmark \\
 Unpolarized $0.867$ \cite{PerdewSun2022,Crisostomo2023} & $1.0923516$ & $0.8670000$ & $1.1739079$ & Comparison benchmark \\
-\textbf{This work (\code{Stage7CClosure/\allowbreak })} & $\mathbf{< 1.09235112}$ & $\mathbf{< 0.86699966}$ & $\mathbf{< 1.17390748}$ & \textbf{Lean~4.36.0 (all ranks)} \\
+\textbf{Stage~8 $D=512$ (\code{Stage8Universal})} & $\mathbf{< 1.09183955}$ & $\mathbf{< 0.86659363}$ & $\mathbf{< 1.17335771}$ & \textbf{Lean~4.36.0 (all ranks)} \\
+Stage~8 $D=128$ (\code{Stage8Universal}) & $< 1.09199681$ & $< 0.86671844$ & $< 1.17352671$ & Lean~4.36.0 (all ranks) \\
+Stage~7C (\code{Stage7CClosure/\allowbreak }) & $< 1.09235112$ & $< 0.86699966$ & $< 1.17390748$ & Lean~4.36.0 (all ranks) \\
 C++17/\code{Arb} (\code{6a\_break\_0867}) & $\le 1.0922911$ & $\le 0.8669520$ & $\le 1.1738430$ & Non-Lean SSE2 + \code{Arb} \\
 Ye Li (Dec.\ 2026) \cite{Li2026NearlyTight} & $\le 1.091840$ & $\le 0.8665940$ & $\le 1.1733582$ & Preprint (comp.\ cert.) \\
-Conjectured optimum $C_1$ \cite{PerdewSun2022} & $1.0918172$ & $0.8665759$ & $1.1733337$ & Lane--Emden $n=3$ (open) \\
+Stage~8 $N=2$ (\code{Stage8N2Sharp}) & $C_2 = C_1$ & $0.8665759$ & $1.1733337$ & Lean~4.36.0 ($N=2$ exact) \\
+Conjectured optimum $C_1$ \cite{PerdewSun2022} & $1.0918172$ & $0.8665759$ & $1.1733337$ & Lane--Emden $n=3$ (open for $N\ge 3$) \\
 \bottomrule
 \end{tabular}
 \caption{Progression of universal exact-exchange upper bounds in all three
 normalizations ($\Cpol$, $\Cunpol = \Cpol/2^{1/3}$, $\Fx = \Cpol/\Cdirac$).
-The \LeanV{} kernel theorem of \code{Stage7CClosure/\allowbreak } (under
-\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }) is kept strictly distinct
-from both our tighter non-Lean C++17/\code{Arb} certificate in
+The \LeanV{} kernel theorem of Stage~8 \code{Stage8Universal/\allowbreak }
+($D=512$, under
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak })
+matches Ye~Li's December 2026 preprint numerically while covering all compact
+$0 \le T \le 1$; Stage~7C \code{Stage7CClosure/\allowbreak } is the earlier
+kernel milestone superseded numerically by Stage~8.  Both are kept strictly
+distinct from our non-Lean C++17/\code{Arb} certificate in
 \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak evidence/\allowbreak SchurPSD/\allowbreak stage6\_track\_6a\_break\_0867/\allowbreak }
-and Ye~Li's December 2026 preprint \cite{Li2026NearlyTight} (v1: $1.0935$;
+and from Ye~Li's December 2026 preprint \cite{Li2026NearlyTight} (v1: $1.0935$;
 v2: $1.091840$, $C - C_1 < 2.3\times 10^{-5}$, pending peer review and
 independent verification of its computational certificate);
 \code{Sub120/\allowbreak } resides under \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak },
@@ -630,6 +681,61 @@ operator with $0 \le T \le 1$ in the Loewner order.
   $\rho_{\R}^{4/3} \in L^1(\R^3)$, both Bochner bounds with constants $C$ and
   $C/2^{1/3}$.
 \end{enumerate}
+\end{theorem}
+
+\subsection{Stage 8 main theorems: exact two-electron constant and universal $D=512$ bounds}
+\label{sec:stage8-statements}
+
+Stage~8 exports two families of unconditional kernel theorems that supersede
+Theorem~\ref{thm:targets} numerically while reusing the operator-class
+definitions of Section~\ref{sec:statements} and the spectral-transfer layer of
+Section~\ref{sec:trace-class}.
+
+\begin{theorem}[Stage~8 exact two-electron sharp constant; \code{Stage8N2Sharp/\allowbreak Main.\allowbreak lean}]
+\label{thm:stage8-n2}
+In \code{Stage8N2Sharp/\allowbreak }, \code{sharp\_constants} proves
+\[
+  C_2 = C_1 \quad\land\quad \frac{1091817185}{10^9} < C_1
+  \qquad (\text{i.e. } C_2 = C_1 > 1.091817185).
+\]
+Moreover:
+\begin{enumerate}
+\item (\code{rank2\_sharp}, \code{complex\_pair\_sharp}) every fully occupied
+  rank-$2$ \code{FiniteRankRDM 2} with $\rho^{4/3}\in L^1(\R^3)$, and every
+  complex orthogonal orbital pair $\psi : \mathrm{Fin}\,2 \to \R^3 \to \C$ with
+  $\rho^{4/3}\in L^1(\R^3)$, obeys
+  $\mathcal{E}[\gamma] \le C_1 \int_{\R^3}\rho(x)^{4/3}\dd x$, covering
+  non-radial same-spin determinants;
+\item (\code{unpolarized}, \code{doubly\_occupied}, \code{spin\_exchange})
+  every normalized orbital, including a doubly occupied state, obeys
+  $2\mathcal{E}[\gamma] \le (C_1/2^{1/3})\int_{\R^3}(2\rho(x))^{4/3}\dd x$;
+\item (\code{C2\_as\_pairs}, \code{C1\_le\_C2}, \code{C2\_le\_C1}) the
+  variational constants agree: $C_2 = C_1$.
+\end{enumerate}
+The development is audited over $19$ modules ($476$ declarations) and $4$
+prerequisites.
+\end{theorem}
+
+\begin{theorem}[Stage~8 universal all-rank and compact-operator bounds; \code{Stage8Universal/\allowbreak }]
+\label{thm:stage8-universal}
+For $D \in \{128, 512\}$, \code{Stage8Universal} defines an exact rational
+constant $C_D$ and proves, with zero certificate hypotheses,
+\begin{align}
+  D=128:\quad & C < \frac{1091996806736}{10^{12}} = 1.091996806736 < 1.0920, \notag\\
+  & \frac{C}{2^{1/3}} < \frac{866718439880}{10^{12}} = 0.866718439880 < 0.867, \notag\\
+  & \Fx < \frac{1173526710847}{10^{12}} = 1.173526710847 < 1.174; \notag\\
+  D=512:\quad & C < \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840, \notag\\
+  & \frac{C}{2^{1/3}} < \frac{866593625011}{10^{12}} = 0.866593625011 < 0.867, \notag\\
+  & \Fx < \frac{1173357712963}{10^{12}} = 1.173357712963 < 1.174. \notag
+\end{align}
+In both developments \code{exchange} proves \code{ExchangeBound C}, and the
+headline theorems \code{finiteRank\_exchange},
+\code{countable\_extended\_exchange}, \code{traceClass\_exchange},
+\code{compact\_operator\_exchange}, \code{unpolarized\_exchange}, and
+\code{enhancement\_factor} (with \code{C\_lt}, \code{spin\_lt},
+\code{Fx\_lt}) extend the bound to every finite-rank, countable-rank,
+trace-class, and compact positive contraction $0 \le S \le 1$ on
+$L^2(\R^3,\C)$.
 \end{theorem}
 
 % ===========================================================================
@@ -1179,6 +1285,186 @@ Composing with Theorem~\ref{thm:countable-trace} proves
 Theorem~\ref{thm:compact-operator}.
 
 % ===========================================================================
+\section{Stage 8: Exact Two-Electron Constant and the Universal $D=512$ Kernel Certificate}
+\label{sec:stage8}
+% ===========================================================================
+
+Stage~8 supersedes Stage~7C numerically while retaining the same zero-oracle
+kernel discipline.  It consists of two developments under
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }:
+\code{Stage8N2Sharp/\allowbreak } for the exact two-electron constant, and
+\code{Stage8Universal/\allowbreak } for the universal $D=128$ and $D=512$
+certificates.  Both build against \textbf{\LeanV{}} and
+\textbf{Mathlib~v4.36.0} under the same strict flags
+(\code{-j1}, \code{-DautoImplicit=false}, \code{-DrelaxedAutoImplicit=false},
+\code{-DwarningAsError=true}) and are audited by dedicated \code{verify.\allowbreak py}
+drivers that scan sources, perform a clean isolated build, and run
+\code{Lean.\allowbreak collectAxioms} over every declaration.
+
+\subsection{Exact two-electron sharp constant $C_2 = C_1$ (\code{Stage8N2Sharp})}
+
+The two-electron sharp result is established in $19$ audited modules ($476$
+declarations, $4$ prerequisites; $23$ Lean files scanned including
+prerequisites) and exports \code{sharp\_constants}:
+\[
+  C_2 = C_1 \;\land\; \frac{1091817185}{10^9} < C_1.
+\]
+The proof proceeds through a variational characterization.  Let $C_1$ be the
+supremum of $\mathrm{hartreeEnergy}(f)/\mathrm{densityMoment}(f)$ over unit
+densities $f$ (\code{oneSet}), and let $C_2$ be the corresponding supremum over
+fully occupied rank-$2$ 1-RDMs (\code{twoSet}); \code{C2\_as\_pairs} rewrites
+$C_2$ as a supremum over complex orthonormal orbital pairs
+$\psi : \mathrm{Fin}\,2 \to \R^3 \to \C$ and
+$\mathrm{negExchange}(\psi)/\mathrm{densityMoment}(\mathrm{pairDensity}\,\psi)$.
+The Lane--Emden bound \code{laneEmden\_C1} gives the lower comparison
+$C_1 \le C_2$ (\code{C1\_le\_C2}) by embedding a one-orbital density as a pair.
+The upper comparison $C_2 \le C_1$ (\code{C2\_le\_C1}) is
+\code{rank2\_exchange\_le}, which rests on four kernel-checked algebraic and
+measure-theoretic pillars:
+\begin{itemize}
+\item \code{scalarS54} and its scaled/homogeneous forms: on the unit sphere
+  $s \in \R^3$, $\sum_{i=1}^3\bigl(\abs{1+\sqrt{3}\,s_i}^{8/3} +
+  \abs{1-\sqrt{3}\,s_i}^{8/3}\bigr) \le 3\cdot 4^{4/3}$, with the matching
+  two-point trial profile (\code{trial}, \code{trial\_eq}, \code{trial\_le});
+\item \code{fillmore3D}: every real symmetric $3\times 3$ matrix $A$ with
+  $\Tr A = 2$ is orthogonally similar to $\frac{2}{3}I_3$;
+\item \code{signedCoulomb}: the Coulomb quadratic form is nonnegative on
+  \code{HasCoulombEnergy} functions, and \code{balance} rotates any zero-mean
+  triple field $d$ with $\abs{d(x)} = \rho(x)$ into an equal-channel field
+  $g$ with $\int g_i^2/\rho = 2/3$;
+\item \code{hartree\_identity}: the Hartree energy of a unit density is
+  decomposed exactly into the $2/3$-balanced channel energy.
+\end{itemize}
+The quantitative lower bound \code{C1\_gt\_1091817185} is obtained from an
+explicit Bernstein-polynomial radial trial density (\code{TrialData},
+\code{TrialIntegrals}, \code{TrialRatio}, \code{C1LowerBound}) whose rational
+radial integrals \code{integralA}, \code{integralB}, \code{integralD} and cube
+ratio \code{ratio\_cube} are kernel-checked.  The complex-pair transfer
+\code{complex\_pair\_le} and \code{complex\_pair\_sharp} covers arbitrary
+complex orthogonal orbital pairs, hence non-radial same-spin determinants;
+\code{unpolarized}, \code{doubly\_occupied}, and \code{spin\_exchange} cover
+doubly occupied states and the spin-unpolarized normalization.  All
+declarations depend only on
+$\{\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.\allowbreak sound}\}$.
+
+\subsection{Universal $D=128$ and $D=512$ Fourier--Laguerre--Bochner certificates (\code{Stage8Universal})}
+
+The Stage~8 universal certificates replace the Stage~7C piecewise-linear
+profile and $80$-bit Chebyshev--Lobatto engine with a compact
+Fourier--Laguerre--Bochner reduction whose numerical kernel is a
+piecewise-quintic Bernstein profile witness.  The architecture is shared
+between $D=128$ and $D=512$:
+\begin{enumerate}
+\item \textbf{Exact Gram/Laguerre series reduction.}  The certificate is an
+  exact integer Gram matrix of a Laguerre basis of dimension $D$.  The kernel
+  proves \code{gram\_exact} (the packed integer Gram entries equal
+  $\mathrm{rawGram}\,i\,(j+3)\,(-2)^{i+j}$ without carry),
+  \code{gramLines\_eq}, and \code{kernel\_eq}: the infinite-dimensional kernel
+  \code{Laguerre.G} equals the finite series kernel
+  \code{Laguerre.seriesKernel D ...}.  \code{exchange\_of\_series\_charts},
+  \code{exchange\_of\_matrix}, and \code{exchange\_of\_table\_charts} reduce
+  \code{ExchangeBound C} to \code{ChartsHold} for the upper-triangular matrix
+  \code{matrixUpper D Ctab}.
+\item \textbf{Analytic envelopes and exact rational budget.}  Laurent
+  expansion, contraction error, axis/root/leaf bounds, and the transfer
+  theorem (\code{transfer}, \code{Laguerre.reduction}) turn \code{ChartsHold}
+  into \code{ExchangeBound C}.  The constant is the exact rational
+  $C = \mathrm{cost}\,\alpha\,I$ with $\alpha = 2\,\mathrm{limit}/3$ and
+  $\mathrm{limit} = 1091996806736/10^{12}$ ($D=128$) or
+  $1091839549855/10^{12}$ ($D=512$); \code{C\_lt}, \code{spin\_lt}, and
+  \code{Fx\_lt} convert it into the three decimal benchmarks.  For $D=512$ the
+  contraction budget is
+  $\frac{(512+2)(2\cdot 512+2)}{2^{56}} + \mathrm{contractionError} \le
+  \frac{220}{2^{44}}$ (\code{contraction\_budget}).
+\item \textbf{Exact domain partition and leaf certificates.}  The $(t,u)$
+  domain is partitioned into rational boxes; each root carries radial and
+  angular tables with integer entries bounded by $2^{60}+1$ (and intermediate
+  products by $2^{61}$), and each leaf is discharged by a \code{CheckedTree}.
+  For $D=128$ the partition has $24 \times 50 = 1{,}200$ boxes and trees with
+  $4{,}316$ leaves ($652$ simple leaves, kernel-decided by \code{simple\_count});
+  for $D=512$ it has $96 \times 194 = 18{,}624$ boxes and trees with $39{,}315$
+  leaves ($10{,}533$ simple leaves).  \code{all\_certified\_boxes} and
+  \code{exchange} assemble the root evidence into \code{ExchangeBound C}.
+\item \textbf{Piecewise-quintic Bernstein profile witness.}  Each profile piece
+  is stored as six integer Bernstein coefficients $(a,b,c,d,e,f)$ defining
+  \[
+    P_p(x,y) = a y^5 + 5 b x y^4 + 10 c x^2 y^3 + 10 d x^3 y^2 + 5 e x^4 y + f x^5,
+    \qquad x = n - l d,\quad y = r d - n,
+  \]
+  with integer denominator $d$ (\code{QuinticForm}).  \code{quintic\_floor}
+  proves $p.\mathrm{floor}/V \le \mathrm{quintic}\,p\,x$ on $[0,1]$, and
+  \code{ProfileReduction} proves the exact integral
+  $\int_0^1 \mathrm{quintic}\,p = p.\mathrm{total}/(6V)$.  The modules
+  \code{ProfileLower}, \code{ProfileSurface}, \code{ProfileScore},
+  \code{ProfileMargin}, and \code{ProfileCertificate} discharge all profile
+  leaves.  This degree-$5$ Bernstein witness reduces the leaf count by a factor
+  of $2{,}872$ relative to Ye~Li's piecewise-affine witness
+  \cite{Li2026NearlyTight}.
+\end{enumerate}
+Table~\ref{tab:stage8} records the exact module, declaration, partition, and
+resource inventory of the Stage~8 developments.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+Quantity & \code{Stage8N2Sharp} & \code{Stage8Universal} $D=128$ & \code{Stage8Universal} $D=512$ \\
+\midrule
+Audited modules & $19$ & $204$ & $3{,}582$ ($3{,}585$-module closure) \\
+\quad of which $D$-specific & --- & $204$ Stage~8 modules & $3{,}555$ $D=512$ modules \\
+\quad shared prerequisites & $4$ & $3$ & $30$ ($27$ Stage~8 + $3$ SchurPSD/Stage~7C) \\
+Audited declarations & $476$ & $21{,}498$ & $248{,}610$ (+$76$ headline) \\
+Lean files scanned & $23$ & $207$ & $3{,}585$ \\
+Rational limit $C$ & $C_2 = C_1 > 1.091817185$ & $1.091996806736$ & $1.091839549855$ \\
+Unpolarized $C/2^{1/3}$ & --- & $0.866718439880$ & $0.866593625011$ \\
+Enhancement $\Fx$ & --- & $1.173526710847$ & $1.173357712963$ \\
+Boxes / trees & --- & $1{,}200$ & $18{,}624$ \\
+Leaves (simple) & --- & $4{,}316$ ($652$) & $39{,}315$ ($10{,}533$) \\
+Peak worker RSS & --- & $7.0\;\mathrm{GiB}$ & $15.98\;\mathrm{GiB}$ \\
+\bottomrule
+\end{tabular}
+\caption{Stage~8 inventory.  All three developments are pure \LeanV{} kernel
+proofs with zero external numeric oracles, \code{sorry}=0, \code{admit}=0,
+\code{native\_decide}=0, and axiom closure strictly
+\code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}.  The
+$D=512$ closure contains $3{,}555$ $D=512$ modules ($3{,}429$ Core: $1{,}248$
+\code{LeavesD512}, $135$ \code{ProfileD512}, $2{,}046$ remaining; $125$
+Analytic; $1$ Main) plus $30$ shared prerequisites.}
+\label{tab:stage8}
+\end{table}
+
+\subsection{Honest comparison with Ye~Li's December 2026 preprint}
+\label{sec:stage8-comparison}
+
+Ye~Li's v2 preprint \cite{Li2026NearlyTight} reports the numerical record
+$C \le 1.091840$ ($C - C_1 < 2.3\times 10^{-5}$) from a floating-point
+computer-assisted certificate and establishes $C_1$ for all two-electron Slater
+determinants.  Our Stage~8 results are deliberately compared on three axes:
+\begin{itemize}
+\item \textbf{Numerical bound.}  $D=512$ proves
+  $C < 1.091839549855 < 1.091840$, matching the $12$-digit record of
+  \cite{Li2026NearlyTight} and leaving a gap of $2.24\times 10^{-5}$ to $C_1$.
+\item \textbf{Trusted computing base.}  The entire proof is checked by the
+  \LeanV{} kernel against Mathlib~v4.36.0 with standard axioms only; no
+  external floating-point oracle, C++17 program, or \code{Arb} library sits in
+  the trusted computing base.  In contrast, the preprint's computational
+  certificate is pending peer review and independent verification.
+\item \textbf{Operator class.}  The Stage~8 $D=512$ theorem holds for all
+  compact positive contractions $0 \le S \le 1$ on $L^2(\R^3,\C)$, including
+  countable-rank, trace-class, and infinite-rank spectral densities, whereas
+  the preprint's sharp two-electron statement concerns finite-rank Slater
+  determinants.  Our independent \code{Stage8N2Sharp} development also
+  kernel-formalizes the exact two-electron constant $C_2 = C_1$ and its
+  quantitative lower bound.
+\end{itemize}
+What remains open is stated precisely in Section~\ref{sec:open}: sharp
+attainment at $C_1$ for general $N \ge 3$ Slater determinants and all compact
+$0 \le T \le 1$, and closing the tiny $2.24\times 10^{-5}$ gap between
+$1.091839549855$ and $C_1$.
+
+% ===========================================================================
 \section{Formal Verification, Scale, Reproducibility, and Companion Archive}
 \label{sec:verification}
 % ===========================================================================
@@ -1186,15 +1472,21 @@ Theorem~\ref{thm:compact-operator}.
 \subsection{Toolchain, compiler discipline, and module inventory}
 
 The self-contained formalization resides in
-\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/} (with its
-$25$ prerequisite modules under \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak SchurPSD/\allowbreak lean/} and
-\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7BridgeRepair/}) at \RepoURL{}.  It builds
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }
+under \RepoURL{}.  The Stage~7C framework lives in
+\code{Stage7CClosure/\allowbreak } (with its $25$ prerequisite modules under
+\code{SchurPSD/\allowbreak lean/\allowbreak } and
+\code{Stage7BridgeRepair/\allowbreak }), while Stage~8 adds
+\code{Stage8N2Sharp/\allowbreak } and \code{Stage8Universal/\allowbreak }
+(including the $D=512$ closure under
+\code{Stage8Universal/\allowbreak D512/\allowbreak }).  All developments build
 against \textbf{\LeanV{}} and \textbf{Mathlib~v4.36.0}
 (\code{leanprover/\allowbreak lean4:v4.36.0}) under strict flags enforced by
-\code{verify.\allowbreak py} (\code{-j1}, \code{-DautoImplicit=false},
-\code{-DrelaxedAutoImplicit=false}, \code{-DwarningAsError=true}).
-Table~\ref{tab:modules} inventories all \textbf{$5{,}237$ modules}
-($227{,}270$ lines of Lean source).
+the workspace \code{verify.\allowbreak py} drivers (\code{-j1},
+\code{-DautoImplicit=false}, \code{-DrelaxedAutoImplicit=false},
+\code{-DwarningAsError=true}).  Table~\ref{tab:modules} inventories the
+$5{,}237$ modules ($227{,}270$ lines of Lean source) of the Stage~7C
+framework; Table~\ref{tab:stage8} inventories the Stage~8 developments.
 
 \begin{table}[htbp]
 \centering
@@ -1279,16 +1571,48 @@ per-process RSS \textbf{$10.81\;\mathrm{GiB}$}; incrementally compiling
 \code{TraceClass.\allowbreak lean} and \code{UnconditionalTraceClass.\allowbreak lean} and re-running
 the full axiom audit takes \textbf{$\approx 42\;\mathrm{s}$} on one core.
 
+The Stage~8 developments have their own isolated drivers, run from their
+workspace directory:
+\begin{small}
+\begin{verbatim}
+python3 -B Stage8N2Sharp/verify.py
+python3 -B Stage8Universal/verify.py
+python3 -B Stage8Universal/verify_d512.py -j 6
+\end{verbatim}
+\end{small}
+\code{Stage8N2Sharp/\allowbreak verify.\allowbreak py} audits $19$ modules ($476$
+declarations; wall time $154.56\;\mathrm{s}$ at $8$ workers).
+\code{Stage8Universal/\allowbreak verify.\allowbreak py} audits $204$ modules
+($21{,}498$ declarations; cold-build worker-wall $16{,}445.7\;\mathrm{s}$,
+peak worker RSS $7.0\;\mathrm{GiB}$, full verification run
+$1{,}120.50\;\mathrm{s}$ at $24$ workers).  \code{verify\_d512.\allowbreak py}
+audits the $3{,}585$-module closure ($3{,}582$ Stage~8 modules, $248{,}610$
+declarations, plus $76$ re-audited headline declarations; cold-build
+worker-wall $1{,}217.2\;\mathrm{s}$ for leaves and bases, $67{,}724.4\;\mathrm{s}$
+for profiles, and $144.0\;\mathrm{s}$ for the remaining analytic modules and
+main theorem; peak RSS $15.98\;\mathrm{GiB}$; cached verification run
+$21.55\;\mathrm{s}$).  All three report \code{errors=0}, \code{warnings=0},
+\code{nonstandard=0}.
+
 \subsection{Companion developments in \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak } and \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }}
 
-We keep three distinct lines of work across \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak }
+We keep four distinct lines of work across \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak }
 and \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }, explicitly separated by verification footing:
 \begin{enumerate}
-\item \textbf{This work (\code{Stage7CClosure/\allowbreak } + \code{Stage7BridgeRepair/\allowbreak } +
-  \code{SchurPSD/\allowbreak lean/\allowbreak }, \LeanV{} kernel):} unconditional all-rank and
-  compact-operator proof of $C < 1.09235112$,
+\item \textbf{Stage~8 universal and two-electron kernel proofs
+  (\code{Stage8Universal/\allowbreak } and \code{Stage8N2Sharp/\allowbreak },
+  \LeanV{} kernel):} unconditional all-rank and compact-operator bounds
+  $C < 1.091839549855 < 1.091840$ ($D=512$; $C/2^{1/3} < 0.866593625011 < 0.867$,
+  $\Fx < 1.173357712963 < 1.174$), $C < 1.091996806736$ ($D=128$), and the exact
+  two-electron constant $C_2 = C_1 > 1.091817185$; $3{,}585$-module $D=512$
+  closure with $248{,}610$ audited declarations.
+\item \textbf{Stage~7C framework (\code{Stage7CClosure/\allowbreak } +
+  \code{Stage7BridgeRepair/\allowbreak } +
+  \code{SchurPSD/\allowbreak lean/\allowbreak }, \LeanV{} kernel):} the
+  earlier all-rank and compact-operator proof of $C < 1.09235112$,
   $C/2^{1/3} < 0.86699966 < 0.867$, and $\Fx < 1.17390748 < 1.174$ across
-  $5{,}237$ modules ($122{,}460$ declarations).
+  $5{,}237$ modules ($122{,}460$ declarations), together with the complex
+  Hermitian Schur--Bochner duality and $80$-bit Lobatto engine.
 \item \textbf{Earlier Lean formalizations:} \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak Sub120/\allowbreak } ($234$ modules,
   companion manuscript \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak evidence/\allowbreak paper\_archive/\allowbreak main.\allowbreak tex}
   \cite{FormalChemSub120}) proves $\Cpol \le 1.1158556$ ($\Fx < 1.20$) for
@@ -1321,38 +1645,47 @@ and \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\
 Every finite-rank Pauli 1-RDM, countable-rank Pauli 1-RDM, trace-class 1-RDM,
 and compact or trace-class positive self-adjoint operator $0 \le T \le 1$ on
 $L^2(\R^3,\C)$ (formulated via its spectral representation and spectral
-density) obeys \eqref{eq:exchange-bound} with exact rational constant
-$C = \code{Stage7C.\allowbreak C} < 1.09235112$, yielding
-$C/2^{1/3} < 0.86699966 < 0.867$ and consequently
-$\Fx = C/\Cdirac < 1.17390748 < 1.174$ (in extended-real $\ENN$ form without
-integrability hypotheses, and in finite Bochner form whenever
-$\rho^{4/3} \in L^1(\R^3)$, together with a.e.\ finiteness of $\rho^\infty$ in
-the non-trace-class countable case).
+density) obeys \eqref{eq:exchange-bound} with the Stage~8 $D=512$ exact
+rational constant $C = \code{Stage8Universal.\allowbreak D512.\allowbreak C} <
+1.091839549855 < 1.091840$, yielding $C/2^{1/3} < 0.866593625011 < 0.867$ and
+consequently $\Fx = C/\Cdirac < 1.173357712963 < 1.174$ (in extended-real
+$\ENN$ form without integrability hypotheses, and in finite Bochner form
+whenever $\rho^{4/3} \in L^1(\R^3)$, together with a.e.\ finiteness of
+$\rho^\infty$ in the non-trace-class countable case).  The intermediate
+$D=128$ certificate proves $C < 1.091996806736$; Stage~7C proves the same
+all-rank and compact-operator statement with $C < 1.09235112$.  In addition,
+\code{Stage8N2Sharp} proves the exact two-electron constant $C_2 = C_1$ and
+$C_1 > 1.091817185$ unconditionally, including complex orbital pairs,
+non-radial same-spin determinants, and doubly occupied states.
 
 \medskip
 \noindent\textbf{Open problems not claimed here.}
 
-\begin{problem}[Sharp attainment at $C_1$ for $N \ge 3$ and general $0 \le T \le 1$, and kernel formalization of tighter bounds]
+\begin{problem}[Sharp attainment at $C_1$ for $N \ge 3$ and all compact $0 \le T \le 1$; closing the remaining $2.24\times 10^{-5}$ gap]
 \label{prob:c1}
 Determine whether the optimal universal single-spin exact-exchange constant
-over all $N \ge 3$ Slater determinants and all operators $0 \le T \le 1$ on
-$L^2(\R^3,\C)$ equals $C_1 = 1.0918171857861821\ldots$
+over all $N \ge 3$ Slater determinants and all compact operators $0 \le T \le 1$
+on $L^2(\R^3,\C)$ equals $C_1 = 1.0918171857861821\ldots$
 \cite{PerdewSun2022,Crisostomo2023}.  For $N = 2$, Ye~Li's December 2026
 preprint \cite{Li2026NearlyTight} establishes the sharp constant $C_1$ for all
 two-electron Slater determinants (including same-spin two-orbital determinants)
 and reports a general-density upper bound $C \le 1.091840$
 ($C - C_1 < 2.3\times 10^{-5}$), pending peer review and independent
-verification of its computational certificate.  For our \LeanV{} kernel
-certificate, a gap of $C - C_1 \approx 5.339\times 10^{-4}$ remains
-($4.739\times 10^{-4}$ for the non-Lean C++17/\code{Arb} record).  Both sharp
-attainment at $C_1$ for general $N \ge 3$ and all operators $0 \le T \le 1$,
-and pure \Lean{} kernel formalization of the $N = 2$ sharp result and of bounds
-as tight as $1.091840$, remain open.
+verification of its computational certificate; our \code{Stage8N2Sharp}
+development independently kernel-formalizes the exact two-electron constant
+$C_2 = C_1 > 1.091817185$, and our \code{Stage8Universal} $D=512$ certificate
+proves $C < 1.091839549855 < 1.091840$ for all compact $0 \le S \le 1$, matching
+the preprint's numerical record inside the \LeanV{} kernel.  The remaining
+kernel gap to $C_1$ is $1.091839549855 - C_1 \approx 2.24\times 10^{-5}$
+($1.80\times 10^{-4}$ for $D=128$, $5.339\times 10^{-4}$ for Stage~7C, and
+$4.739\times 10^{-4}$ for the non-Lean C++17/\code{Arb} record).  Both sharp
+attainment at $C_1$ for general $N \ge 3$ and all compact $0 \le T \le 1$, and
+closing the remaining $2.24\times 10^{-5}$ gap in pure \Lean{}, remain open.
 \end{problem}
 
 \begin{problem}[Pointwise local SCAN enhancement inequality]
 \label{prob:local-scan}
-Theorems~\ref{thm:main-finite}--\ref{thm:compact-operator} bound the
+Theorems~\ref{thm:stage8-universal} and~\ref{thm:compact-operator} bound the
 \emph{global} integrated exchange energy $-\Ex[\gamma]$ against
 $\int \rho^{4/3}\dd x$; they do \emph{not} imply the gauge-dependent pointwise
 local inequality $\Fx(\mathbf{r}) \le 1.174$ used in semilocal meta-GGAs such
@@ -1377,7 +1710,9 @@ sharp $C_{\mathrm{LO}}$ (recently shown below the ion-sphere value
 This work was carried out within the FormalChem programme with substantial AI
 assistance: \textbf{Claude} (Anthropic) and \textbf{GPT} (OpenAI) contributed
 to complex Hermitian Schur--Bochner exploration, engineering of the $80$-bit
-signed radial, radix-packed, and Lobatto kernel engines, the
+signed radial, radix-packed, and Lobatto kernel engines, the Stage~8
+Fourier--Laguerre--Bochner Gram/Laguerre reduction and piecewise-quintic
+Bernstein witness, the \code{Stage8N2Sharp} two-electron formalization, the
 \code{TraceClass.\allowbreak lean} Fatou and $L^2(\R^3,\C)$ spectral-theorem formalization,
 and \LeanV{} builds and \code{Lean.\allowbreak collectAxioms} audits; \textbf{Gemini}
 (Google) and cross-model reviewers performed independent blind audits of
@@ -1388,10 +1723,14 @@ manuscript drafting.
 \paragraph{Machine verification versus human assertion.}
 The \LeanV{} kernel checks every logical inference from
 \code{FiniteRankRDM}, \code{CountableRankRDM}, \code{TraceClassRDM},
-\code{SpectralRepresentation}, and \code{Stage7C.\allowbreak C} to
-Theorems~\ref{thm:targets}--\ref{thm:compact-operator}, and \code{verify.\allowbreak py}
-checks that all $122{,}460$ declarations across $5{,}237$ modules depend only
-on \code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}.  Faithfulness of the
+\code{SpectralRepresentation}, and the Stage~8 rational constants to
+Theorems~\ref{thm:stage8-n2}--\ref{thm:stage8-universal} and
+Theorems~\ref{thm:targets}--\ref{thm:compact-operator}, and the workspace
+\code{verify.\allowbreak py} drivers check that all $122{,}460$ Stage~7C
+declarations ($5{,}237$ modules), all $21{,}498$ $D=128$ declarations ($204$
+modules), all $248{,}610$ $D=512$ declarations ($3{,}582$ modules), and all
+$476$ \code{Stage8N2Sharp} declarations ($19$ modules) depend only on
+\code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}.  Faithfulness of the
 formal definitions to physical DFT functionals and accuracy of literature
 comparisons in Section~\ref{sec:intro} are human judgements reviewed across
 models rather than machine-checked assertions.
@@ -1446,10 +1785,17 @@ Declaration & Module & Role \\
 \code{complex\_contact\_psd\_on\_mellinTruncation} & \code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD6/\allowbreak S6Assembly.\allowbreak lean} & Undamped truncated contact positivity on $S_n$ \\
 \code{FiniteRankRDM}, \code{schur\_psd\_rank1\_nonneg}, \code{schur\_psd\_exchange\_dual} & \code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD/\allowbreak SchurPSDDuality.\allowbreak lean} & Schur--PSD duality foundation \\
 \code{mellin\_majorant\_lift} & \code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD/\allowbreak M1AllDensityMaster.\allowbreak lean} & Scale-covariant $(t,u) \to (a,b,r)$ lifting theorem \\
+\midrule
+\code{sharp\_constants}, \code{C2\_eq\_C1}, \code{C1\_gt\_1091817185}, \code{rank2\_sharp}, \code{complex\_pair\_sharp}, \code{unpolarized}, \code{doubly\_occupied}, \code{spin\_exchange} & \code{Stage8N2Sharp/\allowbreak Main.\allowbreak lean}, \code{VariationalC1.\allowbreak lean} & Exact $C_2 = C_1 > 1.091817185$; $N=2$ sharp bounds for complex pairs \& doubly occupied states \\
+\code{scalarS54}, \code{fillmore3D}, \code{signedCoulomb}, \code{balance}, \code{hartree\_identity} & \code{Stage8N2Sharp/\allowbreak ScalarS54.\allowbreak lean}, \code{Fillmore3D.\allowbreak lean}, \code{SignedCoulomb.\allowbreak lean}, \code{Balance.\allowbreak lean}, \code{Energy.\allowbreak lean} & Algebraic and measure-theoretic pillars of $C_2 \le C_1$ \\
+\code{D512.C\_lt}, \code{spin\_lt}, \code{Fx\_lt}, \code{exchange}, \code{finiteRank\_exchange}, \code{countable\_extended\_exchange}, \code{traceClass\_exchange}, \code{compact\_operator\_exchange}, \code{unpolarized\_exchange}, \code{enhancement\_factor} & \code{Stage8Universal/\allowbreak D512/\allowbreak Main.\allowbreak lean} & $C < 1.091839549855$, $C/2^{1/3} < 0.866593625011$, $\Fx < 1.173357712963$; unconditional all-rank \& compact bounds \\
+\code{D128.C\_lt}, \code{spin\_lt}, \code{Fx\_lt}, \code{exchange}, \code{compact\_operator\_exchange} & \code{Stage8Universal/\allowbreak Main.\allowbreak lean} & Intermediate $D=128$ certificate: $C < 1.091996806736$ \\
+\code{quintic\_floor}, \code{quintic}, \code{ProfileReduction}, \code{all\_certified\_boxes}, \code{counts}, \code{simple\_count} & \code{Stage8Universal/\allowbreak Analytic/\allowbreak QuinticForm.\allowbreak lean}, \code{D512/\allowbreak Main.\allowbreak lean}, \code{D512/\allowbreak Core/\allowbreak Partition.\allowbreak lean} & Piecewise-quintic Bernstein witness; $18{,}624$ boxes, $39{,}315$ leaves, $10{,}533$ simple leaves \\
 \bottomrule
 \end{tabular}
 \caption{Principal kernel declarations verified across
-\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak } and its analytic prerequisites.}
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak },
+\code{Stage8N2Sharp/\allowbreak }, \code{Stage8Universal/\allowbreak }, and their analytic prerequisites.}
 \label{tab:decl-index}
 \end{table}
 
