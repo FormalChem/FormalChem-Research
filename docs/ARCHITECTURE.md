@@ -6,13 +6,13 @@ Toolchain and pinned upstream dependencies (recorded in [`lean-toolchain`](../le
 
 - **Lean**: `v4.36.0` (`leanprover/lean4:v4.36.0`)
 - **Mathlib**: `v4.36.0` (`fc4f59e5`)
-- **chemlib**: `v0.5.0` (`bfd1d9fc`, [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib))
+- **chemlib**: `v0.19.0` (`edecf69b`, [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib))
 
-This archive is a historical research snapshot: [`lakefile.toml`](../lakefile.toml) remains locked
-to `FormalChem/chemlib@v0.5.0` and Lean `v4.36.0` so the archived conjectures and papers reproduce
-unchanged. The active core dual-repository stack ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)
-and [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)) has since advanced to
-`chemlib@v0.9.0`; concurrent human and AI work follows
+This archive pins [`lakefile.toml`](../lakefile.toml) to `FormalChem/chemlib@v0.19.0` and Lean
+`v4.36.0` so the archived conjectures and papers reproduce against the current audited core release.
+The active core dual-repository stack ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)
+and [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)) shares this `chemlib@v0.19.0`
+baseline; concurrent human and AI work follows
 [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) in
 `FormalChem/FormalChem`, where tasks from
 [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml)

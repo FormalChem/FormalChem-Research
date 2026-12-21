@@ -7,7 +7,7 @@
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
   <img alt="Mathlib v4.36.0" src="https://img.shields.io/badge/Mathlib-v4.36.0-1f6feb?style=flat-square">
-  <img alt="chemlib v0.5.0" src="https://img.shields.io/badge/chemlib-v0.5.0-6f42c1?style=flat-square">
+  <img alt="chemlib v0.19.0" src="https://img.shields.io/badge/chemlib-v0.19.0-6f42c1?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square">
 </p>
 
@@ -38,9 +38,9 @@ and [Repository layout and build scope](#repository-layout-and-build-scope)).
 
 | Layer | Repository | Role |
 |---|---|---|
-| Core library | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | The strictly audited, human-gated foundation (dual-blind review); `v0.9.0` ships **152 modules**, **142 proved catalog entries**, and **2,723 kernel-verified theorems**. Everything else depends on it. |
-| Platform | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | The open, high-throughput incubation platform where new chemistry is formalized on top of `chemlib@v0.9.0` and matured results feed back upstream; **386 proved entries** and **7,934 kernel-verified theorems** (the two core repositories together hold **528 proved entries / 10,657 theorems**), with [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md), **25 claimable open tasks** in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml), and the built-in [`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI. |
-| Research archive | **`FormalChem-Research`** (this repository) | A consolidated, citable snapshot of the project's research deliverables — paper suites, frontier conjecture developments, and comparator challenges — assembled as one self-contained Lean package (**31 research entries / 1,118 registered declarations**, pinned to `chemlib@v0.5.0`), alongside the independent PDE track [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE). |
+| Core library | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | The strictly audited, human-gated foundation (dual-blind review); `v0.19.0` ships **193 modules**, **175 proved catalog entries**, **3,338 kernel-verified theorems**, and **12 `Chemlib.Foundations.Premises` declarations**. Everything else depends on it. |
+| Platform | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | The open, high-throughput incubation platform where new chemistry is formalized on top of `chemlib@v0.19.0` and matured results feed back upstream; **362 proved entries** and **7,328 kernel-verified theorems** (the two core repositories together hold **537 proved entries / 10,666 theorems**), with [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md), **25 claimable open tasks** in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml), and the built-in [`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI. |
+| Research archive | **`FormalChem-Research`** (this repository) | A consolidated, citable snapshot of the project's research deliverables — paper suites, frontier conjecture developments, and comparator challenges — assembled as one self-contained Lean package (**31 research entries / 1,118 registered declarations**, pinned to `chemlib@v0.19.0`), alongside the independent PDE track [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE). |
 
 The division mirrors `mathlib ↔ downstream projects` in the Lean ecosystem: `chemlib` is the slow,
 audited base; `FormalChem` is the fast platform; this archive and `FormalChem-PDE` carry the
@@ -57,12 +57,13 @@ kernel-verified declarations) — together with the open-conjecture list in
 
 ### Version anchor
 
-This archive is a historical research snapshot: [`lakefile.toml`](lakefile.toml) stays locked to
-[`FormalChem/chemlib@v0.5.0`](https://github.com/FormalChem/chemlib/tree/v0.5.0) and Lean `v4.36.0`
-so the archived conjectures and papers reproduce unchanged. The active core dual-repository stack
+This archive pins [`lakefile.toml`](lakefile.toml) to
+[`FormalChem/chemlib@v0.19.0`](https://github.com/FormalChem/chemlib/tree/v0.19.0) and Lean `v4.36.0`
+so the archived conjectures and papers reproduce against the current audited core release. The
+active core dual-repository stack
 ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) and
-[`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)) has since advanced to
-`chemlib@v0.9.0`; concurrent human and AI work follows
+[`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)) shares this `chemlib@v0.19.0`
+baseline; concurrent human and AI work follows
 [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) in
 `FormalChem/FormalChem`, where tasks from
 [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml)
@@ -236,7 +237,7 @@ relevant directory READMEs; nothing in this archive reproduces or depends on tha
 
 ## Repository layout and build scope
 
-Toolchain: **Lean `v4.36.0`**, **Mathlib `v4.36.0`** (`fc4f59e5`), **`chemlib@v0.5.0`** (`bfd1d9fc`),
+Toolchain: **Lean `v4.36.0`**, **Mathlib `v4.36.0`** (`fc4f59e5`), **`chemlib@v0.19.0`** (`edecf69b`),
 pinned in [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json).
 
 The repository is organized into eight top-level layers — [`lean/`](lean/), [`workspaces/`](workspaces/),

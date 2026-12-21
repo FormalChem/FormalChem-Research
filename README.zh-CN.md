@@ -7,7 +7,7 @@
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
   <img alt="Mathlib v4.36.0" src="https://img.shields.io/badge/Mathlib-v4.36.0-1f6feb?style=flat-square">
-  <img alt="chemlib v0.5.0" src="https://img.shields.io/badge/chemlib-v0.5.0-6f42c1?style=flat-square">
+  <img alt="chemlib v0.19.0" src="https://img.shields.io/badge/chemlib-v0.19.0-6f42c1?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square">
 </p>
 
@@ -34,9 +34,9 @@
 
 | 层级 | 仓库 | 角色 |
 |---|---|---|
-| 核心库 | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | 严格审核、以人把关的基础库（双盲评审）；`v0.9.0` 含 **152 个模块**、**142 条 proved 目录条目**与 **2,723 条内核验证定理**。其余一切都依赖它。 |
-| 平台 | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | 开放、高吞吐的孵化平台，在 `chemlib@v0.9.0` 之上形式化新的化学，成熟成果再回流上游；含 **386 条 proved 条目**与 **7,934 条内核验证定理**（核心双仓合计 **528 条 proved 条目 / 10,657 条定理**），并提供 [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md)、[`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml) 中的 **25 条可认领开放任务**，以及内置 [`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI。 |
-| 研究归档 | **`FormalChem-Research`**（本仓库） | 把项目的研究交付物——论文套件、前沿猜想攻关、对照挑战——整合为一个自洽、可引用的 Lean 包（**31 条研究条目 / 1,118 条已登记声明**，锁定 `chemlib@v0.5.0`），并与独立 PDE 轨 [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE) 并行。 |
+| 核心库 | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | 严格审核、以人把关的基础库（双盲评审）；`v0.19.0` 含 **193 个模块**、**175 条 proved 目录条目**、**3,338 条内核验证定理**与 **12 条 `Chemlib.Foundations.Premises` 声明**。其余一切都依赖它。 |
+| 平台 | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | 开放、高吞吐的孵化平台，在 `chemlib@v0.19.0` 之上形式化新的化学，成熟成果再回流上游；含 **362 条 proved 条目**与 **7,328 条内核验证定理**（核心双仓合计 **537 条 proved 条目 / 10,666 条定理**），并提供 [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md)、[`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml) 中的 **25 条可认领开放任务**，以及内置 [`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) CLI。 |
+| 研究归档 | **`FormalChem-Research`**（本仓库） | 把项目的研究交付物——论文套件、前沿猜想攻关、对照挑战——整合为一个自洽、可引用的 Lean 包（**31 条研究条目 / 1,118 条已登记声明**，锁定 `chemlib@v0.19.0`），并与独立 PDE 轨 [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE) 并行。 |
 
 这一分工对应 Lean 生态中 `mathlib ↔ 下游项目` 的关系：`chemlib` 是缓慢、经审核的基座；`FormalChem` 是
 快速平台；本归档与 `FormalChem-PDE` 则承载由此产出的研究成果，便于编译、阅读与引用。公开门户为
@@ -51,10 +51,10 @@
 
 ### 版本锚点
 
-本仓库是历史研究快照：[`lakefile.toml`](lakefile.toml) 保持锁定
-[`FormalChem/chemlib@v0.5.0`](https://github.com/FormalChem/chemlib/tree/v0.5.0) 与 Lean `v4.36.0`，
-以保证既有的猜想与论文可原样复现。活跃的核心双仓栈（[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)
-与 [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)）已演进至 `chemlib@v0.9.0`；
+本仓库将 [`lakefile.toml`](lakefile.toml) 锁定于
+[`FormalChem/chemlib@v0.19.0`](https://github.com/FormalChem/chemlib/tree/v0.19.0) 与 Lean `v4.36.0`，
+以保证既有的猜想与论文在当前经审核的核心版本上原样复现。活跃的核心双仓栈（[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)
+与 [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)）以 `chemlib@v0.19.0` 为共同基线；
 人类与 AI 的并发协作遵循 `FormalChem/FormalChem` 中的
 [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md)，
 [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml)
@@ -219,7 +219,7 @@
 
 ## 仓库布局与构建范围
 
-工具链：**Lean `v4.36.0`**、**Mathlib `v4.36.0`**（`fc4f59e5`）、**`chemlib@v0.5.0`**（`bfd1d9fc`），锁定于
+工具链：**Lean `v4.36.0`**、**Mathlib `v4.36.0`**（`fc4f59e5`）、**`chemlib@v0.19.0`**（`edecf69b`），锁定于
 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
 
 本仓库采用八层顶层布局——[`lean/`](lean/)、[`workspaces/`](workspaces/)、[`manuscripts/`](manuscripts/)、
