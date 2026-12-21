@@ -19,7 +19,7 @@
 
 ## At a Glance
 
-- **What this repository delivers:** 21 research studies under [`studies/`](studies/) — 444 pages of compiled manuscripts, 1,863 Lean 4 source files, standalone proof workspaces, and verification evidence — covering electronic structure, molecular geometry, reaction-network theory, statistical mechanics, thermodynamics, electrocatalysis, and mathematical chemistry.
+- **What this repository delivers:** 21 research studies under [`studies/`](studies/) — 445 pages of compiled manuscripts, 1,863 Lean 4 source files, standalone proof workspaces, and verification evidence — covering electronic structure, molecular geometry, reaction-network theory, statistical mechanics, thermodynamics, electrocatalysis, and mathematical chemistry.
 - **How it fits the FormalChem stack:**
 
   | Repository | Role |
@@ -33,7 +33,7 @@
 ## Featured Highlights
 
 - **2D Lennard–Jones Crystallization** — exact zero-gap crystallization for the two-dimensional untruncated (12,6) potential: periodic global uniqueness at $a^\star A_2$, finite-$N$ local crystallization, and a zero-oracle pure-kernel proof (33 modules, 1,488 theorems). [Study](studies/lj2d-crystallization/) · [PDF](studies/lj2d-crystallization/paper/main.pdf) · [中文解读](studies/lj2d-crystallization/README.zh-CN.md)
-- **Perdew–Sun Exact Exchange** — unconditional kernel proof of $F_x < 1.174$ and $C/2^{1/3} < 0.867$ for all finite-rank, trace-class, and compact one-body density matrices: Stage 8 $D=512$ proves $C < 1.091839549855 < 1.091840$ ($F_x < 1.173357712963$, 3,585-module closure, 248,610 audited declarations), matching Ye Li's December 2026 preprint numerically while covering all compact positive contractions; `Stage8N2Sharp` proves the exact two-electron constant $C_2 = C_1 > 1.091817185$. [Study](studies/perdew-sun-exact-exchange/) · [PDF](studies/perdew-sun-exact-exchange/paper/main.pdf) · [中文解读](studies/perdew-sun-exact-exchange/README.zh-CN.md)
+- **Perdew–Sun Exact Exchange** — unconditional kernel proof of $F_x < 1.174$ and $C/2^{1/3} < 0.867$ for all finite-rank, trace-class, and compact one-body density matrices: Stage 8 $D=512$ proves $C < 1.091839549855 < 1.091840$ ($F_x < 1.173357712963$, 3,585-module closure, 248,610 audited declarations), matching Ye Li's six-decimal rounded headline ($\le 1.091840$) while covering all compact positive contractions; `Stage8N2Sharp` proves the exact two-electron constant $C_2 = C_1 > 1.091817185$. [Study](studies/perdew-sun-exact-exchange/) · [PDF](studies/perdew-sun-exact-exchange/paper/main.pdf) · [中文解读](studies/perdew-sun-exact-exchange/README.zh-CN.md)
 - **3D Morse $M_8(3.0)$** — unconditional global optimality and uniqueness of the eight-particle three-dimensional Morse cluster at $\rho = 3$ (`Morse8.unique_unconditional`; 9,280 modules). [Study](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文解读](studies/morse8-global-optimality/README.zh-CN.md)
 - **Refined BMV at $d = 3, m = 5$** — unconditional resolution for all orders $n \ge 1$ and the quintic continuum limit (5,100 modules, 42/42 boundary charts). [Study](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文解读](studies/refined-bmv-d3-m5/README.zh-CN.md)
 

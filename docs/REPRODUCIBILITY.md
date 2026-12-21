@@ -147,6 +147,8 @@ Standalone workspaces declare bare (unprefixed) module tops and compile with iso
 
   The `Stage8Universal/verify.py` driver accepts `-j 1..32` (default 8); `verify_d512.py` accepts `-j 1..12` (default 8) and an optional `--work-dir` for a persistent build cache. Both report `errors=0`, `warnings=0`, `nonstandard=0`, and standard axioms only.
 
+  The `D=128` record (`Stage8Universal/Verification.txt`) is a full end-to-end cold build and audit run (cold-build worker-wall 16,445.7 s; full verification run wall time 1,120.50 s at 24 workers). The `D=512` record (`Stage8Universal/Verification.D512.txt`) was produced in staged cached batches (`LeavesD512 + AllBases`, `ProfileD512 + AllProfiles`, remaining `Analytic + Main`) followed by a cached full verification and axiom audit (`build_worker_wall_s=0.000`, wall time 21.55 s, `nonstandard=0`), not a single end-to-end cold build. `Stage7CClosure/` has no `Verification.txt` record; its verification is driven by `Stage7CClosure/verify.py`.
+
 - **Stage 7C unconditional closure** (5,237 Lean 4.36.0 modules = 25 prerequisites + 5,212 Stage 7C modules, 122,460 audited declarations, `-DwarningAsError=true`; earlier all-rank and compact-operator bound $C < 1.09235112$, superseded numerically by Stage 8):
 
   ```bash

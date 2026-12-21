@@ -11,7 +11,7 @@ Unconditional machine-checked proof of the global Perdew-Sun exact-exchange boun
 
 ## Key result
 
-Stage 8 proves, in pure Lean 4.36.0 with standard axioms only and zero external numerical oracles, the universal all-rank and compact-operator bound $C < 1091839549855 / 10^{12} = 1.091839549855 < 1.091840$ ($D=512$), matching Ye Li's December 2026 preprint numerically while covering all compact positive contractions $0 \le S \le 1$. `Stage8N2Sharp` proves the exact two-electron sharp constant $C_2 = C_1 > 1.091817185$. Sharp attainment at $C_1$ for $N \ge 3$ and all compact $0 \le T \le 1$, the remaining gap $1.091839549855 - C_1 \approx 2.24 \times 10^{-5}$, and the many-body Lieb-Oxford constant remain open.
+Stage 8 proves, in pure Lean 4.36.0 with standard axioms only and zero external numerical oracles, the universal all-rank and compact-operator bound $C < 1091839549855 / 10^{12} = 1.091839549855 < 1.091840$ ($D=512$), matching Ye Li's six-decimal rounded headline ($\le 1.091840$; eq. S41 gives $1.091839180624$) while covering all compact positive contractions $0 \le S \le 1$. `Stage8N2Sharp` proves the exact two-electron sharp constant $C_2 = C_1 > 1.091817185$. Sharp attainment at $C_1$ for $N \ge 3$ and all compact $0 \le T \le 1$, the remaining gap $1.091839549855 - C_1 \approx 2.24 \times 10^{-5}$, and the many-body Lieb-Oxford constant remain open.
 
 ## Verify
 
@@ -24,7 +24,7 @@ python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py
 
 ## Contents
 
-- `paper/` — 25-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 26-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/` — `Stage8Universal/` (including `D512/`), `Stage8N2Sharp/`, `Stage7CClosure/`, `SchurPSD/lean/`, and `Stage7BridgeRepair/`.
 - `evidence/` — Schur PSD certificates and replay records, historical `paper_archive/`, and audit artifacts.
 

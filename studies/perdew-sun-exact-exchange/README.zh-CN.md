@@ -1,8 +1,8 @@
 # 全局 Perdew–Sun 精确交换上界（$F_x < 1.174$ 与 $C/2^{1/3} < 0.867$）的全秩与紧算子 Lean 4 机器证明
 
-> **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖有限秩、可数秩、迹类以及一般紧正自旋收缩算子（经由显式谱表示与谱密度形式化）——我们在 **Lean 4.36.0 内核中零外部数值预言机地证毕** Stage 8 通用上界：$C < 1091839549855/10^{12} = 1.091839549855 < 1.091840$，$C/2^{1/3} < 866593625011/10^{12} = 0.866593625011 < 0.867$，并由此直接蕴含全局增强因子基准 $F_x = C/C_{\mathrm{Dirac}} < 1173357712963/10^{12} = 1.173357712963 < 1.174$。该数值上与同期 Ye Li 预印本（`arXiv:2612.19596v2`，报告 $C \le 1.091840$，尚待同行评审及其计算证书的独立核验）的纪录一致，同时在信任基础（纯 Lean 4.36.0 内核，无 C++17/`Arb`）与算子类（全部紧正收缩算子 $0 \le S \le 1$，不限于有限秩 Slater 行列式）两方面严格更强；独立的 `Stage8N2Sharp` 开发还在纯 Lean 4.36.0 中无条件证毕双电子尖锐常数 $C_2 = C_1 > 1.091817185$。
+> **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖有限秩、可数秩、迹类以及一般紧正自旋收缩算子（经由显式谱表示与谱密度形式化）——我们在 **Lean 4.36.0 内核中零外部数值预言机地证毕** Stage 8 通用上界：$C < 1091839549855/10^{12} = 1.091839549855 < 1.091840$，$C/2^{1/3} < 866593625011/10^{12} = 0.866593625011 < 0.867$，并由此直接蕴含全局增强因子基准 $F_x = C/C_{\mathrm{Dirac}} < 1173357712963/10^{12} = 1.173357712963 < 1.174$。该数值与同期 Ye Li 预印本（`arXiv:2612.19596v2`，六位小数舍入标题为 $C \le 1.091840$；其式 S41 给出更精确的 $1.091839180624$，比本文的 $1.091839549855$ 紧 $0.000000369231$；计算证书基于 C++17 辅助的整数与有理算术，尚待同行评审与独立核验）的六位小数舍入标题一致，同时在信任基础（纯 Lean 4.36.0 内核，无 C++17/`Arb`）与算子类（全部紧正收缩算子 $0 \le S \le 1$，不限于有限秩 Slater 行列式）两方面严格更强；独立的 `Stage8N2Sharp` 开发还在纯 Lean 4.36.0 中无条件证毕双电子尖锐常数 $C_2 = C_1 > 1.091817185$。
 >
-> - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact One-Body Density Matrices*（25 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
+> - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact One-Body Density Matrices*（26 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
 > - **Stage 8 通用证明（当前主结果）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/) 给出 $D=512$ 轮廓证书（3,585 个 Lean 4.36.0 模块的闭包：3,555 个 $D=512$ 模块与 30 个共享前置模块；248,610 条内核审计声明）及 $D=128$ 中间证书（204 个 Stage 8 模块、21,498 条审计声明），两者均仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`；[`studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/) 给出双电子尖锐界（`sharp_constants : C2 = C1 ∧ 1091817185 / 10^9 < C1`，19 个模块、476 条审计声明）。
 > - **Stage 7C 框架（早期里程碑）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，5,237 个模块、122,460 条审计声明）给出 $C < 1.09235112$、$C/2^{1/3} < 0.86699966 < 0.867$ 与 $F_x < 1.17390748 < 1.174$，建立了复 Hermitian Schur–Bochner 对偶与全秩/紧算子延拓框架；其数值上界已被 Stage 8 严格改进。
 
@@ -33,7 +33,7 @@ $$C_{\mathrm{barrier}} \;=\; \frac{3}{2}\left(\frac{\pi}{6}\right)^{1/3} \;\appr
 
 ### 1. Stage 8 通用上界与双电子尖锐常数（当前主结果）
 
-在 Lean 4.36.0 内核中，`Stage8Universal` 针对 $D=512$ 轮廓证书构造了精确有理常数并证明（零证书假设，论文 Theorem 2.10、Section 7、Table 3）：
+在 Lean 4.36.0 内核中，`Stage8Universal` 针对 $D=512$ 轮廓证书构造了实常数 $C_D = \mathrm{cost}\,\alpha\,I$（其定义参数为精确有理数 `limit = 1091839549855/10^{12}`；$C_D$ 本身不是精确有理数），并证明（零证书假设，论文 Theorem 2.10、Section 7、Table 3）：
 
 $$C < \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840, \qquad \frac{C}{2^{1/3}} < \frac{866593625011}{10^{12}} = 0.866593625011 < 0.867, \qquad F_x < \frac{1173357712963}{10^{12}} = 1.173357712963 < 1.174.$$
 
@@ -43,7 +43,7 @@ $$C < \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840, \qquad \frac{C}
 
 $$C_2 = C_1 \quad\land\quad \frac{1091817185}{10^9} < C_1,$$
 
-覆盖任意复正交轨道对、非径向同自旋行列式以及双占据态。
+覆盖任意复正交归一轨道对（满足 $L^2$、正交归一与 $\rho^{4/3}\in L^1(\mathbb{R}^3)$ 假设）、非径向同自旋行列式以及双占据态。
 
 ### 2. Stage 7C 全秩与紧算子框架（早期里程碑）
 
@@ -62,10 +62,10 @@ Stage 7C 的规模为 5,237 个模块（227,270 行）与 122,460 条审计声�
 | 伴随工作 `lean/Conjectures/PerdewSunFx/Sub120/`（5 通道） | $1.1158556$ | $0.8856552$ | $1.1991668$ | Lean 4 内核（有限秩） |
 | 全局 SCAN 基准 $F_x = 1.174$ | $1.0924372$ | $0.8670680$ | $1.1740000$ | 对比目标线 |
 | 非极化十进制基准 $0.867$ | $1.0923516$ | $0.8670000$ | $1.1739079$ | 对比目标线（强于 $1.174$） |
-| **Stage 8 $D=512$（`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`）** | **$< 1.09183955$** | **$< 0.86659363$** | **$< 1.17335771$** | **Lean 4.36.0 内核（全秩与紧算子）** |
-| Stage 8 $D=128$（`Stage8Universal/`） | $< 1.09199681$ | $< 0.86671844$ | $< 1.17352671$ | Lean 4.36.0 内核（全秩与紧算子） |
+| **Stage 8 $D=512$（`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`）** | **$< 1.09183955$** | **$< 0.86659363$** | **$< 1.17335772$** | **Lean 4.36.0 内核（全秩与紧算子）** |
+| Stage 8 $D=128$（`Stage8Universal/`） | $< 1.09199681$ | $< 0.86671844$ | $< 1.17352672$ | Lean 4.36.0 内核（全秩与紧算子） |
 | Stage 7C（`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`） | $< 1.09235112$ | $< 0.86699966$ | $< 1.17390748$ | Lean 4.36.0 内核（全秩与紧算子） |
-| 独立 C++17/`Arb` 记录（`6a_break_0867`） | $\le 1.0922911$ | $\le 0.8669520$ | $\le 1.1738430$ | 非 Lean SSE2 + `Arb` |
+| 独立 C++17/`Arb` 记录（`6a_break_0867`） | $\le 1.0922911$ | $\le 0.8669521$ | $\le 1.1738430$ | 非 Lean SSE2 + `Arb` |
 | Ye Li (2026 年 12 月预印本，`arXiv:2612.19596v2`) | $\le 1.091840$ | $\le 0.8665940$ | $\le 1.1733582$ | 公开预印本（计算证书待同行评审与独立核验） |
 | Stage 8 双电子尖锐界（`Stage8N2Sharp/`） | $C_2 = C_1$ | $0.8665759$ | $1.1733337$ | Lean 4.36.0 内核（$N=2$ 精确） |
 | 猜想最优值 $C_1$（Lane–Emden $n=3$） | $1.0918172$ | $0.8665759$ | $1.1733337$ | 单轨道极值（$N \ge 3$ 与一般紧算子尚未证毕） |
@@ -105,9 +105,9 @@ flowchart TD
 
 `Stage8N2Sharp` 建立 $C_1$（单位密度上的 Hartree 能量与密度矩之比的上确界 `oneSet`）与 $C_2$（满占据秩 2 的 1-RDM 的上确界 `twoSet`）之间的变分等价：
 
-- `C2_as_pairs` 将 $C_2$ 改写为复正交轨道对 $\psi$ 的 $\mathrm{negExchange}(\psi)/\mathrm{densityMoment}(\mathrm{pairDensity}\,\psi)$ 上确界；
-- `laneEmden_C1` 给出下比较 $C_1 \le C_2$（`C1_le_C2`）；上比较 $C_2 \le C_1$（`C2_le_C1`）由 `rank2_exchange_le` 完成；
-- 四个代数与测度论支柱：`scalarS54`（单位球面 $s \in \mathbb{R}^3$ 上 $\sum_{i=1}^3(\lvert 1+\sqrt{3}s_i\rvert^{8/3}+\lvert 1-\sqrt{3}s_i\rvert^{8/3}) \le 3\cdot 4^{4/3}$）、`fillmore3D`（任意迹为 2 的实对称 $3\times 3$ 矩阵正交相似于 $\frac{2}{3}I_3$）、`signedCoulomb` 与 `balance`（零均值三通道场旋转至等通道矩 $2/3$）、`hartree_identity`；
+- `C2_as_pairs` 将 $C_2$ 改写为复正交归一轨道对 $\psi$（满足 $\psi_i \in L^2(\mathbb{R}^3)$、$\int \overline{\psi_i}\psi_j = \delta_{ij}$ 以及 $\rho^{4/3} \in L^1(\mathbb{R}^3)$ 可积假设）的 $\mathrm{negExchange}(\psi)/\mathrm{densityMoment}(\mathrm{pairDensity}\,\psi)$ 上确界；
+- `laneEmden_C1` 给出上比较 $C_2 \le C_1$（`C2_le_C1`，经由 `rank2_sharp` 与 `rank2_exchange_le`）；下比较 $C_1 \le C_2$（`C1_le_C2`）由 `ratio_le_C2` 的截断极限（在球上积分并归一化）完成；
+- 四个代数与测度论支柱：`scalarS54`（单位球面 $s \in \mathbb{R}^3$ 上 $\sum_{i=1}^3(\lvert 1+\sqrt{3}s_i\rvert^{8/3}+\lvert 1-\sqrt{3}s_i\rvert^{8/3}) \le 3\cdot 4^{4/3}$）、`fillmore3D`（任意迹为 2 的实对称 $3\times 3$ 矩阵正交相似于一个三个对角元均等于 $2/3$ 的实对称矩阵，即等对角约化）、`signedCoulomb` 与 `balance`（零均值三通道场旋转至等通道矩 $2/3$）、`hartree_identity`；
 - 定量下界 `C1_gt_1091817185` 来自显式 Bernstein 多项式径向试探密度（`TrialData`、`TrialIntegrals`、`TrialRatio`、`C1LowerBound`）及其精确有理积分；
 - 复轨道对与非径向同自旋情形由 `complex_pair_le`、`complex_pair_sharp` 覆盖；双占据态与自旋非极化由 `unpolarized`、`doubly_occupied`、`spin_exchange` 覆盖。
 
@@ -115,17 +115,17 @@ flowchart TD
 
 `Stage8Universal` 以 Fourier–Laguerre–Bochner 精确 Gram/Laguerre 级数约化取代 Stage 7C 的分段线性轮廓与 80 位 Lobatto 引擎，并用分段五次 Bernstein 轮廓见证完成叶节点认证：
 
-1. **精确 Gram/Laguerre 级数约化**：`gram_exact` 证明打包整数 Gram 矩阵元等于 $\mathrm{rawGram}\,i\,(j+3)\,(-2)^{i+j}$ 且无进位；`kernel_eq` 证明 `Laguerre.G` 等于有限级数核 `Laguerre.seriesKernel D ...`；`exchange_of_series_charts`、`exchange_of_matrix`、`exchange_of_table_charts` 将 `ExchangeBound C` 归约为上三角矩阵 `matrixUpper D Ctab` 上的 `ChartsHold`。
+1. **精确 Gram/Laguerre 级数约化**：`gram_exact` 证明打包整数 Gram 矩阵元等于 $\mathrm{rawGram}\,i\,(j+3)\,(-2)^{i+j}$ 且无进位；`kernel_eq` 证明 `Laguerre.G` 等于有限级数核 `Laguerre.seriesKernel D ...`；`exchange_of_series_charts`、`exchange_of_matrix`、`exchange_of_table_charts` 将 `ExchangeBound C` 归约为带误差项的级数上界函数 `matrixUpper D Ctab`（即 $\mathrm{roundedSeries}\,D\,\code{Ctab}\,(\arccos((y-x)/(x+y)))\,(6xy/(x+y))+((D+2)(2D+2))/2^{56}$）上的 `ChartsHold`。
 2. **解析包络与精确有理预算**：Laurent 展开、收缩误差、轴/根/叶界与转移定理将 `ChartsHold` 化为 `ExchangeBound C`；$D=512$ 的收缩预算为 $\frac{(512+2)(2\cdot 512+2)}{2^{56}} + \mathrm{contractionError} \le \frac{220}{2^{44}}$（`contraction_budget`）；`C_lt`、`spin_lt`、`Fx_lt` 给出三条十进制基准。
 3. **精确区域划分与叶证书**：$D=128$ 划分为 $24 \times 50 = 1{,}200$ 个盒与树、4,316 个叶（652 个简单叶，`simple_count` 内核判定）；$D=512$ 划分为 $96 \times 194 = 18{,}624$ 个盒与树、39,315 个叶（10,533 个简单叶）。每个根携带径向与角向整数表（元素界 $2^{60}+1$，中间乘积界 $2^{61}$），由 `all_certified_boxes` 与 `exchange` 装配为 `ExchangeBound C`。
 4. **分段五次 Bernstein 轮廓见证**：每个轮廓片段以六个整数 Bernstein 系数 $(a,b,c,d,e,f)$ 表示
    $$P_p(x,y) = a y^5 + 5 b x y^4 + 10 c x^2 y^3 + 10 d x^3 y^2 + 5 e x^4 y + f x^5, \qquad x = n - l d,\quad y = r d - n,$$
-   由 `QuinticForm` 证明表示精确，`quintic_floor` 证明 $p.\mathrm{floor}/V \le \mathrm{quintic}\,p\,x$，`ProfileReduction` 证明精确积分 $\int_0^1 \mathrm{quintic}\,p = p.\mathrm{total}/(6V)$；`ProfileLower`、`ProfileSurface`、`ProfileScore`、`ProfileMargin` 与 `ProfileCertificate` 完成全部轮廓叶。相较 Ye Li 的分段仿射见证，该五次 Bernstein 见证将叶数减少为原来的 $1/2{,}872$。
+   由 `QuinticForm` 证明表示精确；在模块 `Analytic/ProfileReduction.lean` 中，`quintic_floor` 证明 $p.\mathrm{floor}/V \le \mathrm{quintic}\,p\,x$，`segment_integral`、`H_integral` 与 `g_integral` 证明精确轮廓积分；`ProfileLower`、`ProfileSurface`、`ProfileScore`、`ProfileMargin` 与 `ProfileCertificate` 完成全部轮廓叶。该五次 Bernstein 见证在 $D=128$ 下为 4,316 个内核检验叶，在 $D=512$ 下为 18,624 个根盒上的 39,315 个内核检验叶。
 
 ### 4. 与 Ye Li 预印本的诚实对照（Section 7.3）
 
-- **数值界**：$D=512$ 证明 $C < 1.091839549855 < 1.091840$，与 `arXiv:2612.19596v2` 的 12 位纪录一致；距 $C_1$ 尚余 $1.091839549855 - C_1 \approx 2.24 \times 10^{-5}$。
-- **信任基础**：全部证明由 Lean 4.36.0 内核在 Mathlib v4.36.0 上以标准三公理检验，可信计算基础中不含外部浮点预言机、C++17 程序或 `Arb` 库；该预印本的计算证书尚待同行评审与独立核验。
+- **数值界**：$D=512$ 证明 $C < 1.091839549855 < 1.091840$，与 Ye Li 的六位小数舍入标题（$\le 1.091840$）一致；但未舍入数值并不相同：`arXiv:2612.19596v2` 式 S41 给出 $1.091839180624$，比本文的 $1.091839549855$ 紧 $0.000000369231$；本文界距 $C_1$ 尚余 $1.091839549855 - C_1 \approx 2.24 \times 10^{-5}$。
+- **信任基础**：全部证明由 Lean 4.36.0 内核在 Mathlib v4.36.0 上以标准三公理检验，可信计算基础中不含外部浮点预言机、C++17 程序或 `Arb` 库；Ye Li 预印本的计算证书基于 C++17 辅助的整数与有理算术，尚待同行评审与独立核验。
 - **算子类**：Stage 8 定理适用于 $L^2(\mathbb{R}^3,\mathbb{C})$ 上全部紧正收缩算子 $0 \le S \le 1$（含可数秩、迹类与无穷秩谱密度），而预印本的尖锐双电子结论针对有限秩 Slater 行列式；独立的 `Stage8N2Sharp` 亦已在纯 Lean 4.36.0 中证毕 $C_2 = C_1$ 及其定量下界。
 
 ---
@@ -150,7 +150,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspace
 PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages
 ```
 
-对应的验证记录分别归档于 `Stage8Universal/Verification.txt`（$D=128$）、`Stage8Universal/Verification.D512.txt`（$D=512$）、`Stage8N2Sharp/Verification.txt` 与 `Stage7CClosure/Verification.txt`。$D=512$ 的完整缓存验证运行 wall time 为 21.55 s，冷编译各阶段 worker-wall 分别为 1,217.2 s（LeavesD512 + AllBases，-j10）、67,724.4 s（ProfileD512 + AllProfiles，-j5）与 144.0 s（其余 Analytic 与 Main，-j6），整体峰值 worker RSS 为 15.98 GiB。
+对应的验证记录归档于 `Stage8Universal/Verification.txt`（$D=128$）、`Stage8Universal/Verification.D512.txt`（$D=512$）与 `Stage8N2Sharp/Verification.txt`（`Stage7CClosure/` 下不存在 `Verification.txt`，其复现与审计由 `verify.py` 执行）。$D=128$ 具有完整的端到端冷编译记录（冷编译 worker-wall 16,445.7 s，完整验证运行 wall time 1,120.50 s，24 workers）。$D=512$ 并非单次端到端冷编译，而是分阶段缓存构建（worker-wall 分别为 1,217.2 s（LeavesD512 + AllBases，-j10）、67,724.4 s（ProfileD512 + AllProfiles，-j5）与 144.0 s（其余 Analytic 与 Main，-j6），整体峰值 worker RSS 为 15.98 GiB），随后执行一次缓存完整验证与公理审计（`build_worker_wall_s=0.000`，wall time 21.55 s，`nonstandard=0`）。
 
 ### 3. 诚实的信任边界与开放问题（论文 Section 9）
 
@@ -164,19 +164,19 @@ Lean 内核保证了从形式化定义到 Stage 8 Theorems 2.9–2.10 与 Stage 
 
 ## 五、学术意义与快速导读路线
 
-在数学物理、密度泛函理论与形式化验证的交叉层面，本研究的核心价值集中在三个互补方向：其一，Stage 8 在 **零外部数值预言机的纯 Lean 4.36.0 内核**中证毕 $C < 1.091839549855 < 1.091840$、$C/2^{1/3} < 0.866593625011 < 0.867$ 与 $F_x < 1.173357712963 < 1.174$，在数值上与 Ye Li 预印本一致，同时以纯内核认证覆盖全部紧正收缩算子 $0 \le S \le 1$；其二，`Stage8N2Sharp` 在纯 Lean 4.36.0 中无条件证毕双电子尖锐常数 $C_2 = C_1 > 1.091817185$；其三，Stage 7C 建立了复 Hermitian Schur–Bochner 对偶、80 位 Lobatto 引擎与显式连续算子形式化框架，并经单调收敛 / Fatou 传递与内核证毕的 $L^2(\mathbb{R}^3,\mathbb{C})$ 谱定理覆盖四类嵌套 1-RDM。
+在数学物理、密度泛函理论与形式化验证的交叉层面，本研究的核心价值集中在三个互补方向：其一，Stage 8 在 **零外部数值预言机的纯 Lean 4.36.0 内核**中证毕 $C < 1.091839549855 < 1.091840$、$C/2^{1/3} < 0.866593625011 < 0.867$ 与 $F_x < 1.173357712963 < 1.174$，其数值与 Ye Li 预印本的六位小数舍入标题（$\le 1.091840$）一致（其式 S41 的未舍入值 $1.091839180624$ 略紧），同时以纯内核认证覆盖全部紧正收缩算子 $0 \le S \le 1$；其二，`Stage8N2Sharp` 在纯 Lean 4.36.0 中无条件证毕双电子尖锐常数 $C_2 = C_1 > 1.091817185$；其三，Stage 7C 建立了复 Hermitian Schur–Bochner 对偶、80 位 Lobatto 引擎与显式连续算子形式化框架，并经单调收敛 / Fatou 传递与内核证毕的 $L^2(\mathbb{R}^3,\mathbb{C})$ 谱定理覆盖四类嵌套 1-RDM。
 
-以下导读表按读者需求精准对应最终 25 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
+以下导读表按读者需求精准对应最终 26 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
 
 | 读者关注点 | 推荐阅读章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
 | **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 3–5）与 Table 1（p. 6）、Sec. 2.2–2.4（pp. 7–9） | `Stage8Universal/D512/Main.lean`、`Stage8N2Sharp/Main.lean`、`Objective.lean` |
 | **精读四类 1-RDM 定义与 Stage 7C/Stage 8 主定理** | Sec. 2（pp. 5–9，Defs. 2.1–2.4，Thms. 2.5–2.10） | `SchurPSDDuality.lean`、`TraceClass.lean`、`UnconditionalTraceClass.lean`、`Stage8Universal/Main.lean` |
-| **理解 Stage 8 双电子尖锐界 $C_2 = C_1$** | Sec. 7.1（p. 16） | `Stage8N2Sharp/VariationalC1.lean`、`ScalarS54.lean`、`Fillmore3D.lean`、`Balance.lean` |
-| **理解 Stage 8 $D=128$ / $D=512$ 通用证书与五次 Bernstein 见证** | Sec. 7.2（pp. 17–18）、Table 3（p. 18） | `Stage8Universal/D512/Main.lean`、`Analytic/QuinticForm.lean`、`Analytic/ProfileReduction.lean`、`D512/Core/Partition.lean` |
-| **查看 Stage 8 与 Ye Li 预印本的对照** | Sec. 7.3（p. 18） | `Stage8Universal/Verification.D512.txt` |
-| **理解 Stage 7C 复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 9–11，Table 2 在 p. 12） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
-| **查看 Stage 7C 二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 11–13） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
+| **理解 Stage 8 双电子尖锐界 $C_2 = C_1$** | Sec. 7.1（p. 17） | `Stage8N2Sharp/VariationalC1.lean`、`ScalarS54.lean`、`Fillmore3D.lean`、`Balance.lean` |
+| **理解 Stage 8 $D=128$ / $D=512$ 通用证书与五次 Bernstein 见证** | Sec. 7.2（pp. 17–18）、Table 3（p. 19） | `Stage8Universal/D512/Main.lean`、`Analytic/QuinticForm.lean`、`Analytic/ProfileReduction.lean`、`D512/Core/Partition.lean` |
+| **查看 Stage 8 与 Ye Li 预印本的对照** | Sec. 7.3（pp. 18–19） | `Stage8Universal/Verification.D512.txt` |
+| **理解 Stage 7C 复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 10–12，Table 2 在 p. 12） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
+| **查看 Stage 7C 二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 12–13） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
 | **深入了解 Stage 7C 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 13–15） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
 | **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 15–16） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
-| **核查模块清单、公理审计与开放边界** | Sec. 8–9（pp. 19–23，Table 4 在 p. 20）、Appendix A（pp. 23–24，Table 5 在 p. 24） | `verify.py`、`verify_d512.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
+| **核查模块清单、公理审计与开放边界** | Sec. 8–9（pp. 19–23，Table 4 在 p. 20）、Appendix A（pp. 24–25，Table 5 在 p. 25） | `verify.py`、`verify_d512.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
