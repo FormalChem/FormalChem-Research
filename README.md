@@ -19,7 +19,7 @@
 
 ## At a Glance
 
-- **What this repository delivers:** 21 research studies under [`studies/`](studies/) — 445 pages of compiled manuscripts, 1,863 Lean 4 source files, standalone proof workspaces, and verification evidence — covering electronic structure, molecular geometry, reaction-network theory, statistical mechanics, thermodynamics, electrocatalysis, and mathematical chemistry.
+- **What this repository delivers:** 21 research studies under [`studies/`](studies/) — 444 pages of compiled manuscripts, 1,863 Lean 4 source files, standalone proof workspaces, and verification evidence — covering electronic structure, molecular geometry, reaction-network theory, statistical mechanics, thermodynamics, electrocatalysis, and mathematical chemistry.
 - **How it fits the FormalChem stack:**
 
   | Repository | Role |
