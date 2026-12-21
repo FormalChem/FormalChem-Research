@@ -7,7 +7,7 @@
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
   <img alt="Mathlib v4.36.0" src="https://img.shields.io/badge/Mathlib-v4.36.0-1f6feb?style=flat-square">
-  <img alt="chemlib v0.9.0" src="https://img.shields.io/badge/chemlib-v0.9.0-6f42c1?style=flat-square">
+  <img alt="chemlib v0.19.0" src="https://img.shields.io/badge/chemlib-v0.19.0-6f42c1?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square">
 </p>
 
@@ -95,7 +95,7 @@ vendor/     openai-math-persistence（Apache-2.0）
 - **文档：** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) · [`studies/README.md`](studies/README.md)
 - **完整目录：** [`docs/CATALOG.md`](docs/CATALOG.md) —— 包含 8 套基础 `lean/Papers/` 论文形式化、8 项 `lean/ComparatorChallenges/` 经典对照挑战以及哈希锁定的开放目标 `SquareLatticeSAW`，同样按 `chemlib` 官方领域分组。
 - **声明锁与审计：** 19 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)；历史双盲语义审计记录保存于 [`docs/AUDIT_ARCHIVE.md`](docs/AUDIT_ARCHIVE.md)。
-- **工具链：** Lean `v4.36.0`、Mathlib `v4.36.0`、[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.9.0`，锁定于 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
+- **工具链：** Lean `v4.36.0`、Mathlib `v4.36.0`、[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.19.0`，锁定于 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
 
 ## 许可与引用
 

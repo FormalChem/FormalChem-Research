@@ -7,7 +7,7 @@
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
   <img alt="Mathlib v4.36.0" src="https://img.shields.io/badge/Mathlib-v4.36.0-1f6feb?style=flat-square">
-  <img alt="chemlib v0.9.0" src="https://img.shields.io/badge/chemlib-v0.9.0-6f42c1?style=flat-square">
+  <img alt="chemlib v0.19.0" src="https://img.shields.io/badge/chemlib-v0.19.0-6f42c1?style=flat-square">
   <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square">
 </p>
 
@@ -95,7 +95,7 @@ vendor/     openai-math-persistence (Apache-2.0)
 - **Documentation:** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) · [`studies/README.md`](studies/README.md)
 - **Complete catalog:** [`docs/CATALOG.md`](docs/CATALOG.md) — includes the 8 foundational `lean/Papers/` suites, the 8 `lean/ComparatorChallenges/` statement targets, and the hash-locked open target `SquareLatticeSAW`, all grouped by `chemlib` domain.
 - **Statement lock & audit:** 19 audited statement files are pinned byte-for-byte in [`registry/statement_hashes.json`](registry/statement_hashes.json); the historical dual-blind semantic-audit record is preserved in [`docs/AUDIT_ARCHIVE.md`](docs/AUDIT_ARCHIVE.md).
-- **Toolchain:** Lean `v4.36.0`, Mathlib `v4.36.0`, [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.9.0`, pinned in [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json).
+- **Toolchain:** Lean `v4.36.0`, Mathlib `v4.36.0`, [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.19.0`, pinned in [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json).
 
 ## License and Citation
 
