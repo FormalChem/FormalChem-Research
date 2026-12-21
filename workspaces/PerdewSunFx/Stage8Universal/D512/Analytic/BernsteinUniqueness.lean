@@ -2,7 +2,7 @@ import Stage8Universal.D512.Analytic.ProfileRatio
 
 noncomputable section
 namespace Stage8Universal.D512.Candidate
-open Finset Bernstein
+open Finset Stage8Universal.Bernstein
 set_option maxHeartbeats 1200000
 
 def polyOf (n : ℕ) (f : ℕ → ℝ) : Polynomial ℝ :=

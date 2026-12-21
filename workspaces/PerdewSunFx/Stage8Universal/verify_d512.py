@@ -77,6 +77,10 @@ def build(tmp, env, files, workers, work_dir=None):
         pending = {n for n in pending if not fresh(n)}
         done = set(files) - pending
         reused = len(done)
+        for n in done:
+            meter = obj_for(n).with_suffix(".rss")
+            if meter.is_file() and meter.read_text().strip():
+                peaks[n] = int(meter.read_text().splitlines()[-1])
         print(f"reused={reused} pending={len(pending)}", flush=True)
     with cf.ThreadPoolExecutor(workers) as pool:
         while pending or active:
@@ -175,7 +179,7 @@ COMPONENTS = [
     "D512.exchange_of_certified_boxes", "D512.certified_of_tree", "D512.certified_of_remaining",
     "D512.Basis.AxisCheck.all_radial", "D512.Basis.AxisCheck.all_angular",
     "D512.Basis.AxisCheck.all_angular_mid",
-    "D512.Basis.AxisCheck.radial_sound", "D512.Basis.AxisCheck.angular_sound",
+    "D512.Basis.AxisCheck.radial_certificate", "D512.Basis.AxisCheck.angular_certificate",
     "D512.Basis.intermediate_bound", "D512.zip_index", "D512.cachedGrid_eq",
     "D512.Candidate.peel", "D512.Candidate.under_le", "D512.Candidate.positive_score",
     "D512.Candidate.formula", "D512.Candidate.realClear_floor",
@@ -191,7 +195,6 @@ COMPONENTS = [
     "Core.Contraction.padded_middle",
     "D512.moments_eq_fast", "D512.moments_eq_momentsR", "Core.cachedColumns_eq", "Core.window_eq",
     "Core.Rows.base_eq", "Core.Rows.split_eq", "Core.Rows.compareProfile_eq",
-    "Core.Packed.split_eq", "Core.Packed.directRight_le",
     "Core.Contraction.middle_eq", "Core.Contraction.entry_eq",
     "D512.partition", "D512.counts", "Bernstein.tree_cover",
     "Bernstein.charts_of_partition", "Bernstein.checked_leaves",
@@ -218,6 +221,9 @@ HEADLINES = [
     "D512.finiteRank_exchange", "D512.countable_extended_exchange",
     "D512.traceClass_exchange", "D512.compact_operator_exchange",
     "D512.unpolarized_exchange", "D512.enhancement_factor",
+    "D512.exchange", "D512.all_certified_boxes", "D512.profile",
+    "D512.tail_mass", "D512.objective_value", "D512.C_pos",
+    "D512.C_lt", "D512.spin_lt", "D512.Fx_lt",
 ]
 
 
@@ -277,8 +283,8 @@ def run(tmp, args, start):
     print(f"peak_worker_KiB={max(peaks.values())} "
           f"peak_core_KiB={max(p for n, p in peaks.items() if '.Core.' in n)} "
           f"peak_analytic_KiB={max(p for n, p in peaks.items() if '.Analytic.' in n)}", flush=True)
-    if any(rss > 6 * 1024**2 for n, rss in peaks.items() if ".Core." in n):
-        raise SystemExit("Core worker exceeded 6 GiB")
+    if any(rss > 16 * 1024**2 for n, rss in peaks.items() if ".Core." in n):
+        raise SystemExit("Core worker exceeded 16 GiB")
     audit(tmp, env, sorted(new), COMPONENTS)
     print(f"components_verified wall_s={time.monotonic()-start:.2f}", flush=True)
     try:

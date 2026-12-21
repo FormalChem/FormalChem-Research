@@ -45,7 +45,7 @@ theorem tail_mass :
     M = 93216452235131922193661162089103544904160722364454899683305560022660264438679 /
       4000000000000000000000000000000000000000000000000000000000000000000000000 := by
   rw [M, numerator, norm_eq]
-  norm_num [denominator, energyDen, weightDen, D512.norm]
+  norm_num [denominator, energyDen, weightDen, D512.norm, D512.norm0, D512.norm1, D512.norm2, D512.norm3, D512.norm4, D512.norm5]
 
 theorem objective_value :
     I = 158932547520184230722097442538576934821442011336582282028803154117272014757508264438679 /
@@ -160,7 +160,11 @@ theorem gridValues_eq :
 
 end Basis
 
-open Bernstein
+open Stage8Universal.Bernstein
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 200000 in
+theorem roots_eq_boxes : Core.roots radialGrid angleGrid = boxes := by rfl
 
 /-- Data required at one root of the fixed D512 partition. -/
 def RootEvidence (z : Box) (t : Tree) : Prop :=
@@ -171,8 +175,10 @@ def RootEvidence (z : Box) (t : Tree) : Prop :=
 
 theorem charts_of_roots (h : ∀ p ∈ boxes.zip trees, RootEvidence p.1 p.2) :
     ChartsHold (matrixUpper 512 Ctab) M pieces T := by
-  refine charts_of_partition (n := 60) (err := 220) partition.1 partition.2.1 partition.2.2 ?_
+  refine charts_of_partition (n := 60) (err := 220) (xs := radialGrid) (ys := angleGrid)
+    partition.1 partition.2.1 (by rw [roots_eq_boxes]; exact partition.2.2) ?_
   intro p hp
+  rw [roots_eq_boxes] at hp
   obtain ⟨a,b,m,g,ha,hb,hm,hg,ht⟩ := h p hp
   rw [Rows.base_eq] at ht
   refine ⟨g,kernel_upper ha hb hm hg ?_,?_⟩

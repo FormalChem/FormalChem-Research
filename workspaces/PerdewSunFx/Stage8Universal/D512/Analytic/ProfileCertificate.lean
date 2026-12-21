@@ -1,7 +1,7 @@
 import Stage8Universal.D512.Analytic.ProfileMargin
 noncomputable section
 namespace Stage8Universal.D512.Candidate
-open Stage8Universal.Core Bernstein Finset
+open Stage8Universal.Core Stage8Universal.Bernstein Finset
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 8192
 

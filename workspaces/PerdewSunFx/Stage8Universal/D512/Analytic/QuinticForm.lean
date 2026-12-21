@@ -2,7 +2,7 @@ import Stage8Universal.D512.Analytic.ProfileDigits
 
 noncomputable section
 namespace Stage8Universal.D512.Candidate
-open Stage8Universal.Core Bernstein
+open Stage8Universal.Core Stage8Universal.Bernstein
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 3000
@@ -45,31 +45,31 @@ theorem controls {p : PieceData} (h : bounded p = true) :
   simp only [← Int.natCast_natAbs]
   exact_mod_cast h
 
-theorem range52 {p : PieceData} (h : bounded p = true) :
-    (p.l:ℤ) ≤ 2^52 ∧ (p.r:ℤ) ≤ 2^52 := by
+theorem range53 {p : PieceData} (h : bounded p = true) :
+    (p.l:ℤ) ≤ 2^53 ∧ (p.r:ℤ) ≤ 2^53 := by
   have h₁ := (controls h).1
   have h₂ := (controls h).2.1
-  have : T ≤ 2^52 := by decide +kernel
+  have : T ≤ 2^53 := by decide +kernel
   omega
 
 theorem denom_bounds {p : PieceData} (h : bounded p = true) :
-    0 < denom p ∧ |denom p| ≤ 2^260 := by
+    0 < denom p ∧ |denom p| ≤ 2^265 := by
   have h₁ := (controls h).1
-  have h₂ := (range52 h).2
+  have h₂ := (range53 h).2
   have ht : (0:ℤ) < (p.r:ℤ)-p.l := by omega
   unfold denom
   refine ⟨by positivity,?_⟩
   rw [abs_pow,abs_of_pos ht]
-  exact (pow_le_pow_left₀ ht.le (by omega : (p.r:ℤ)-p.l ≤ 2^52) 5).trans (by norm_num)
+  exact (pow_le_pow_left₀ ht.le (by omega : (p.r:ℤ)-p.l ≤ 2^53) 5).trans (by norm_num)
 
 theorem terms {p : PieceData} (hp : bounded p = true)
-    (hx : Represents m n z (2^135) f) (hy : Represents m n w (2^135) g) :
+    (hx : Represents m n z (2^136) f) (hy : Represents m n w (2^136) g) :
     Represents (m*5) (n*5)
       (p.a*w^5+5*p.b*z*w^4+10*p.c*z^2*w^3+10*p.d*z^3*w^2+5*p.e*z^4*w+p.f*z^5)
-      (2^792) (fun x y => P p (f x y) (g x y)) := by
+      (2^797) (fun x y => P p (f x y) (g x y)) := by
   obtain ⟨_,_,ha,hb,hc,hd,he,hf⟩ := controls hp
   have ht (i j : ℕ) (h : i+j=5) (a k : ℤ) (ha : |a| ≤ 2^112) (hk : 0 ≤ k) :
-      Represents (m*5) (n*5) (k*a*z^i*w^j) (k*2^112*(2^135)^5)
+      Represents (m*5) (n*5) (k*a*z^i*w^j) (k*2^112*(2^136)^5)
         (fun x y => (k:ℝ)*a*(f x y)^i*(g x y)^j) := by
     have u := (((hx.pow i).mul (hy.pow j)).scale (k*a))
     rw [← Nat.mul_add,← Nat.mul_add,h,← pow_add,h,abs_mul,abs_of_nonneg hk] at u
@@ -82,16 +82,16 @@ theorem terms {p : PieceData} (hp : bounded p = true)
     (ht 4 1 rfl p.e 5 he (by decide +kernel))).add
     (ht 5 0 rfl p.f 1 hf (by decide +kernel))
   simpa only [P,Int.cast_one,Int.cast_ofNat,pow_zero,pow_one,one_mul,mul_one] using
-    h.relax (B := 2^792) (by decide +kernel)
+    h.relax (B := 2^797) (by decide +kernel)
 
 theorem polynomial {p : PieceData} (hp : bounded p = true)
     (hx : Represents m n z (2^113) f) (hy : Represents m n w (2^82) g) :
-    Represents (m*5) (n*5) (poly p z w) (2^792) (fun x y => realPoly p (f x y) (g x y)) := by
-  have h (u : ℕ) (hu : (u:ℤ) ≤ 2^52) : |(u:ℤ)| *2^82 ≤ 2^134 := by
+    Represents (m*5) (n*5) (poly p z w) (2^797) (fun x y => realPoly p (f x y) (g x y)) := by
+  have h (u : ℕ) (hu : (u:ℤ) ≤ 2^53) : |(u:ℤ)| *2^82 ≤ 2^135 := by
     rw [abs_of_nonneg (by positivity : 0 ≤ (u:ℤ))]
     omega
-  have a := hx.sub ((hy.scale p.l).relax (h _ (range52 hp).1))
-  have b := ((hy.scale p.r).relax (h _ (range52 hp).2)).sub hx
+  have a := hx.sub ((hy.scale p.l).relax (h _ (range53 hp).1))
+  have b := ((hy.scale p.r).relax (h _ (range53 hp).2)).sub hx
   simpa only [poly,realPoly,Int.cast_natCast] using
     terms hp (a.relax (by decide +kernel)) (b.relax (by decide +kernel))
 

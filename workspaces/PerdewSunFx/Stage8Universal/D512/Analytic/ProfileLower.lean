@@ -2,7 +2,7 @@ import Stage8Universal.D512.Analytic.QuinticForm
 
 noncomputable section
 namespace Stage8Universal.D512.Candidate
-open Stage8Universal.Core Bernstein Profile
+open Stage8Universal.Core Stage8Universal.Bernstein Profile
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 3000
@@ -37,9 +37,9 @@ theorem compare_le {p s : PieceData} (hp : bounded p = true) (hs : bounded s = t
     evalPiece p t ≤ evalPiece s t := by
   let l := max p.l s.l
   let r := min p.r s.r
-  have h₁ : (l:ℤ) ≤ 2^52 := by unfold l; rw [Nat.cast_max]; exact max_le_iff.mpr ⟨(range52 hp).1,(range52 hs).1⟩
-  have h₂ : (r:ℤ) ≤ 2^52 := by
-    exact le_trans (by exact_mod_cast min_le_left p.r s.r) (range52 hp).2
+  have h₁ : (l:ℤ) ≤ 2^53 := by unfold l; rw [Nat.cast_max]; exact max_le_iff.mpr ⟨(range53 hp).1,(range53 hs).1⟩
+  have h₂ : (r:ℤ) ≤ 2^53 := by
+    exact le_trans (by exact_mod_cast min_le_left p.r s.r) (range53 hp).2
   let f (x : ℝ) := (1-x)*l+x*r
   have hm : Represents 1 0 ((l:ℤ)+r*X) (2^113) (fun x _ => f x) := by
     have h := horiz l r
@@ -48,7 +48,7 @@ theorem compare_le {p s : PieceData} (hp : bounded p = true) (hs : bounded s = t
       omega)
   have hd := oneX.relax (B := 2^82) (by decide +kernel)
   have hh := ((polynomial hs hm hd).scale (denom p)).sub ((polynomial hp hm hd).scale (denom s))
-  have bound : |denom p| * 2^792 + |denom s| * 2^792 < 2^2047 := by
+  have bound : |denom p| * 2^797 + |denom s| * 2^797 < 2^2047 := by
     have := (denom_bounds hp).2
     have := (denom_bounds hs).2
     omega

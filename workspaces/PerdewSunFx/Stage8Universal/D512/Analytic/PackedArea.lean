@@ -2,7 +2,7 @@ import Stage8Universal.D512.Analytic.QuinticForm
 
 noncomputable section
 namespace Stage8Universal.D512.Candidate
-open Stage8Universal.Core Bernstein Finset
+open Stage8Universal.Core Stage8Universal.Bernstein Finset
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 3000

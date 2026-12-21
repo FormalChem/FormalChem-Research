@@ -3,7 +3,7 @@ import Stage8Universal.D512.Analytic.ProfileCharts
 
 noncomputable section
 namespace Stage8Universal.D512.Candidate
-open Stage8Universal.Core Bernstein
+open Stage8Universal.Core Stage8Universal.Bernstein
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 3000
@@ -74,7 +74,7 @@ theorem ratio_forms (hz : legal b = true) :
         (oneX.mul hw).relax (B := 2^82) (by decide +kernel)
 
 theorem scaled_part (hz : legal b = true) (hp : bounded p = true) (hm : bounded m = true) :
-    Represents 10 5 (part b p m) (2^1307) (rPart b p m) := by
+    Represents 10 5 (part b p m) (2^1317) (rPart b p m) := by
   obtain ⟨ha,hb,_⟩ := axis_forms hz
   obtain ⟨hu,hd⟩ := ratio_forms hz
   have h₁ := polynomial hp ((hu.mul ha).relax (by decide +kernel)) hd
@@ -84,19 +84,19 @@ theorem scaled_part (hz : legal b = true) (hp : bounded p = true) (hm : bounded 
   have h := ((ha.scale (B:ℤ)).mul hb).mul
     ((((hb.pow 3).mul h₁).mul h₄).add (((ha.pow 3).mul h₂).mul h₃))
   unfold rPart
-  simpa only [part,Int.cast_natCast] using h.relax (B := 2^1307) (by decide +kernel)
+  simpa only [part,Int.cast_natCast] using h.relax (B := 2^1317) (by decide +kernel)
 
 theorem numerator_form (hz : legal b = true) (hp : bounded p = true) (hm : bounded m = true) :
-    Represents 10 (order b) (profileNum b p m) (2^1471) (realNum b p m) := by
+    Represents 10 (order b) (profileNum b p m) (2^1481) (realNum b p m) := by
   have h := scaled_part hz hp hm
   obtain ⟨_,_,hw⟩ := axis_forms hz
   unfold order profileNum realNum
   split
   · exact (h.mul (hw.pow 4)).relax (by decide +kernel)
-  · simpa only [one_pow] using (h.mul (oneY.pow 3)).relax (B := 2^1471) (by decide +kernel)
+  · simpa only [one_pow] using (h.mul (oneY.pow 3)).relax (B := 2^1481) (by decide +kernel)
 
 theorem den_bounds (hz : legal b = true) (hp : bounded p = true) (hm : bounded m = true) :
-    0 < profileDen b p m ∧ |profileDen b p m| ≤ 2^1401 := by
+    0 < profileDen b p m ∧ |profileDen b p m| ≤ 2^1411 := by
   have hv : 0 < (V:ℤ) := by decide +kernel
   have hq : 0 < (Q:ℤ) := by decide +kernel
   rw [legal,decide_eq_true_eq] at hz
@@ -109,7 +109,7 @@ theorem den_bounds (hz : legal b = true) (hp : bounded p = true) (hm : bounded m
   rw [abs_of_pos pos,profileDen]
   rw [abs_of_pos ha] at ha'
   rw [abs_of_pos hb] at hb'
-  refine le_trans (b := 2*(V:ℤ)*2^260*2^260*(Q:ℤ)^19) ?_ (by decide +kernel)
+  refine le_trans (b := 2*(V:ℤ)*2^265*2^265*(Q:ℤ)^19) ?_ (by decide +kernel)
   have pow : (if b.inv then (Q:ℤ)^19 else (Q:ℤ)^2*b.v^8) ≤ (Q:ℤ)^19 := by
     split
     · exact le_rfl
