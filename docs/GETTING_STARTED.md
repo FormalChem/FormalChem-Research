@@ -53,7 +53,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms # layou
 `check_repo.py --skip-axioms` validates the 19 statement-lock digests, every path in the
 registries, the 21 study directories (PDFs, English and Chinese READMEs), zero broken relative
 links, zero case collisions, and zero TeX intermediates. Drop `--skip-axioms` to also run the live
-Lean axiom audit of all 1,118 registered declarations (across 108 module groups).
+Lean axiom audit of all 1,118 registered `verified_declarations` across 108 module groups (with 18 `audited_declarations` across 8 module groups cataloged separately for the `statement_audited` entries).
 
 ## 4. Build Lean libraries directly
 
