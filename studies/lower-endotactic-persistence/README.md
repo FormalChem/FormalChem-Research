@@ -11,7 +11,7 @@ Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotac
 
 ## Key result
 
-An explicit seven-reaction network with **no global positive solution** (machine-checked, Theorem 2) shows the a priori trajectory bound cannot be removed; the finite-time explosion is its classical analytical complement (Proposition 4.7), not a Lean theorem. The development has 7 modules and 1,444 lines of Lean, zero `sorry`, with standard axioms only.
+An explicit seven-reaction network with **no global positive solution** (machine-checked, Theorem 2) shows the a priori trajectory bound cannot be removed; the finite-time explosion is its classical analytical complement (Proposition 7), not a Lean theorem. The development has 7 modules and 1,444 lines of Lean, zero `sorry`, with standard axioms only.
 
 ## Verify
 
