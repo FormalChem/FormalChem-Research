@@ -16,6 +16,10 @@ Theorem U bounds any periodic occupation measure by the static unicyclic flux at
 
 The formalization comprises five Lean 4.36 modules under `lean/Conjectures/DynamicElectrocatalysis/` (1,901 lines, 280 environment constants, `nonstandard=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The Lean modules and the eight-file toolkit `tools/dynamic_electrocatalysis/` are publicly available at `github.com/FormalChem/FormalChem-Research` on branch `research/integration` at commit `10999010` (full SHA `109990101068c2d093ab484a783b7816c9f25796`), pending review and a pull request to merge into `main`.
 
+## Data gaps and retained assumptions
+
+Missing public parameters are recorded explicitly rather than filled in: the D7 experimental frequency and potential window, the D3/D4 frequency and potential window, and the D8 cell voltage/TOF require the original SI; D2's $E_{\mathrm{thermo}}=1.15$~V and $J_{\max}=1$~s$^{-1}$ are explicit illustrative assumptions to be replaced and recomputed if measured values are reported; all $C_{\mathrm{dl}}$ values are reported with the $10$--$40~\mu\mathrm{F\,cm^{-2}}$ sensitivity band.
+
 ## Verify
 
 ```bash
@@ -24,7 +28,7 @@ lake build Conjectures.DynamicElectrocatalysis.Statement
 
 ## Contents
 
-- `paper/` — 25-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
+- `paper/` — 26-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
 
 ## See also
 

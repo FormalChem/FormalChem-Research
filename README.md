@@ -28,7 +28,7 @@
 
 ## At a Glance
 
-- **23 self-contained studies** under [`studies/`](studies/) — **493 compiled paper pages**, a Chinese deep-dive guide for every study, and **10,549 in-house Lean 4 files**: **1,535** in the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,461) and **9,014** in bundled study workspaces and evidence, plus **71** vendored `GACPersistence` modules (**1,606 root Lake modules** in total).
+- **23 self-contained studies** under [`studies/`](studies/) — **496 compiled paper pages**, a Chinese deep-dive guide for every study, and **10,549 in-house Lean 4 files**: **1,535** in the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,461) and **9,014** in bundled study workspaces and evidence, plus **71** vendored `GACPersistence` modules (**1,606 root Lake modules** in total).
 - **Verification standard:** every kernel-checked theorem has zero `sorry`, no custom axioms, and depends only on `{propext, Classical.choice, Quot.sound}`. Each study states its own trust boundary — what is proved in the Lean kernel, what is certified by exact-arithmetic replay, and what is proved analytically in the paper. Nineteen audited statement files are byte-locked in [`registry/statement_hashes.json`](registry/statement_hashes.json).
 
 | Repository | Role |

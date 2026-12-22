@@ -4,7 +4,7 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`main.pdf`](paper/main.pdf)（23 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（25 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（7 模块，3,812 行，393 环境常量，`NONSTANDARD=0`）
 - **开源诊断工具**：[`tools/mechanism_falsify/`](../../tools/mechanism_falsify/)（9 文件，4,728 行）
 - **公开归档**：已推送至 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `10999010`，全长 `109990101068c2d093ab484a783b7816c9f25796`），待审定后提 PR 合入 `main`；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
@@ -19,6 +19,15 @@
 2. **吸引 Frumkin 相互作用的精确阈值与反演下界**（定理 B）：排斥相互作用（$g\ge0$）在准平衡单循环模型中保持负曲率；吸引相互作用（$g=-\Gamma<0$）在准平衡模型当且仅当 $\Gamma>1/\max(\gamma,1-\gamma)\in[1,2]$ 时产生正曲率，两步全动力学模型阈值则为 $\Gamma>1/\max(\gamma_1,\gamma_2)$，并在 $\alpha_1=\alpha_2$ 处退化；峰值曲率可反演为精确包络 $\Gamma_{\min}(m)$ 与闭式三次下界 $\Gamma_{\mathrm{lo}}(m)=4(1-y_*)$。
 3. **反应级数–传递系数锥**（定理 C）：对所有电化学步单循环，无决速步不等式 $r_-\alpha_{\rm app}\le p_k\le r_+\alpha_{\rm app}$ 成立；并给出并行路径曲率逃逸、选择性斜率盒界，以及任意线性动力学网络的生成树响应盒界、射线方差恒等式与 Popoviciu 上界，并桥接至全 $N$ 主导族极限。
 
+**叙事定位（紧边界排伪筛选 / 排除法压缩机理空间）**：上述物理前提（理想单循环、产物活度缓冲、非负表观反应级数、无吸引 Frumkin、全电化学步）不是随意堆砌的窄限制，而是数学上紧的排伪家族边界——每拿掉一条都有真实物理反例（吸引 Frumkin 打破 A3、并行双路径打破 A3、零电子化学步打破 C1 锥、反应物中毒导致负反应级数）。真实电催化体系往往偏离理想单循环，因此观测到正曲率或锥外偏移可零参数一票否决整类常规解释，将机理搜索空间压缩到少数可检验的突破通道。排伪逻辑是**单向的**：负曲率不能证实理想单循环；正曲率排伪“理想单循环 + 一阶传质 + 排斥 Frumkin”，但本身不能区分吸引 Frumkin、并行双路径与表面重构。因此定理 B 的反演下界 $\Gamma_{\mathrm{lo}}(m)$ 是**条件性下界**：若仍试图用单循环准平衡 Frumkin 模型解释该正曲率，所需吸引耦合强度至少为 $\Gamma_{\mathrm{lo}}(m)$；若反演值逼近或超过稳定分支上限 $4$，则连稳定单值 Frumkin 单循环亦被排除。
+
+### 形式化颗粒度与信任边界
+
+- **定理 A**：`unicyclic_logFlux_jointlyConcave` 从定义无条件证毕 $\nabla^2 G\preceq0$；耦合边界层定理 `unicyclic_coupled_curvature_nonpos` 因 Mathlib 尚无多元 $C^2$ 隐函数二阶导链式展开，将二阶链式展开 `hF2`（标准 $C^2$ 隐函数光滑性下成立）与本征反应物偏导非负 `hb_nonneg`（$\partial_{\sigma_k}\ln j_k\ge0$，排除中毒型负反应级数体系）作为显式正则性与单调性前提传入。
+- **定理 B**：准平衡 Frumkin 模型（B1、B2、B3）在 Lean 中端到端调用 `chemlib` 的 `frumkinTheta`/`frumkinResponse` 并对实函数求 `deriv` 证明（限定稳定单值分支 $-4<g$ 即 $\Gamma<4$，不含相变滞回）；两步不可逆全动力学模型（`TwoStepFrumkinParams`）在 Lean 中形式化的是解析化简后的闭式曲率函数 `twoStepCurvatureScalar` 的阈值与 $\alpha_1=\alpha_2$ 退化结论，从两步稳态方程求两次隐函数导数化出该闭式公式在论文正文给出（未在 Lean 内对接 `deriv`）。
+- **定理 C2**：`selectivity_slope_box_bound` 沿用 `UnicyclicECatParams` 的每步单电子前提（$\forall i, pA.n_i=1$ 与 $\forall i, pB.n_i=1$），不直接覆盖含纯化学步或多电子协同步的并行选择性。
+- **数学层与统计层分层**：Lean 4.36 内核认证的是无噪声确定性极化曲线上的精确微分不等式；面向噪声实验数据的局部三次回归、数据驱动带宽选择与同时 sup-$t$ 95% 置信带属于 Python 统计诊断层，非 Lean 形式化证明对象。
+
 ---
 
 ## 2. 编译核验结果
@@ -31,7 +40,7 @@
 - **0 Overfull `\hbox`**
 - **0 Float too large**
 - 仅保留 1 条 `inputenc` 在 UTF-8 引擎下被忽略的提示与若干 Underfull `\hbox` 排版提示（不影响版面与内容）
-- `pdfinfo main.pdf`：**Pages 23**，Page size 595.28 × 841.89 pts (A4)
+- `pdfinfo main.pdf`：**Pages 25**，Page size 595.28 × 841.89 pts (A4)
 
 ---
 

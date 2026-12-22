@@ -28,7 +28,7 @@
 
 ## 一览
 
-- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **493 页已编译论文**，每项研究均配有中文深度导读，并包含 **10,549 个自研 Lean 4 文件**：其中 **1,535** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,461），**9,014** 个位于各研究的独立工作区与验证证据目录，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,606** 个）。
+- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **496 页已编译论文**，每项研究均配有中文深度导读，并包含 **10,549 个自研 Lean 4 文件**：其中 **1,535** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,461），**9,014** 个位于各研究的独立工作区与验证证据目录，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,606** 个）。
 - **验证标准：** 每条经内核检验的定理均无 `sorry`、无自定义公理，且仅依赖 `{propext, Classical.choice, Quot.sound}`。每项研究均明确其信任边界 —— 哪些结论由 Lean 内核证明、哪些由精确算术重放认证、哪些在论文中解析证明。19 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)。
 
 | 仓库 | 定位 |
