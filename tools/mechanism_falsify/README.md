@@ -16,8 +16,8 @@ confidence bounds and physical implications.
 
 | file | role |
 |---|---|
-| `theorems.py` | Structured theorem registry (`A1_KL`, `A2_ConstOrder`, `A3_MultiReactant`, `Ohmic_Conservative`, `B1_FrumkinRepulsive`, `B2_FrumkinQEThreshold`, `B3_FrumkinGammaLowerBound`, `C1_OrderAlphaCoupling`, `C2_SelectivityBox`) with executable premise gates. Premises not supplied or false never yield `falsified`. |
-| `estimator.py` | Local-cubic regression (default) or Savitzky–Golay smoothing of `ln j` vs `E`; estimates `alpha_app(E) = (1/f) d ln j/dE` and curvature `d alpha_app/dE`; parametric error-bar or residual bootstrap (fixed seed, B=500 default); one-sided 95% bounds; `M_low = max_E lower_CI`. |
+| `theorems.py` | Structured theorem registry (`A1_KL`, `A2_ConstOrder`, `A3_MultiReactant`, `Ohmic_Conservative`, `B1_FrumkinRepulsive`, `B2_FrumkinQEThreshold`, `B3_FrumkinGammaLowerBound`, `C1_OrderAlphaCoupling`, `C2_SelectivityBox`) with executable premise gates. Premises not supplied or false never yield `falsified`. A3/B1/B2/B3 require the `Ohmic_Conservative` gate plus `u_positive`, `j_positive` and a positive-slope anodic branch; C1 requires strictly validated step tables (`n > 0`, `0 < alpha <= 1`, `nu >= 0`) and `0 <= r_min <= r_max`. |
+| `estimator.py` | Local-cubic regression (default) or Savitzky–Golay smoothing of `ln j` vs `E`; estimates `alpha_app(E) = (1/f) d ln j/dE` and curvature `d alpha_app/dE`; parametric error-bar or residual bootstrap (fixed seed, B=500 default); simultaneous sup-t 95% confidence band with numerical zero tolerance `curv_atol = 1e-4` V⁻¹; `M_low = max(0, max_E curv_low_sim - curv_atol)`. |
 | `frumkin_inversion.py` | Exact QE envelope `Gamma_min(m)` (B(iii)) and closed-form cubic lower bound `Gamma_lo(m)` (solves `4 m y^3 + 4 y - 3 = 0`). The guaranteed lower bound always uses `M_low`; the point estimate is also reported. |
 | `falsify.py` | Core `analyze()` and CLI `python3 -m tools.mechanism_falsify.falsify`. |
 | `models.py` | Synthetic ground-truth mechanism generators used by validation (explicitly `synthetic_ground_truth`). |
@@ -37,12 +37,18 @@ CSV columns:
 
 * required: `E_V`, `j_mA_cm2` (or `j_A_cm2`);
 * optional: `j_err` / `j_err_mA_cm2` (mA cm⁻²), `c_M` (reactant concentration,
-  enables the C1 reaction-order cone test; ≥ 3 levels), `FE` or two product
-  columns `FE_1`/`FE_2` (`FE_A`/`FE_B`).
+  enables the C1 reaction-order cone test; ≥ 3 levels), and an explicit
+  two-product column pair `FE_A`/`FE_B`, `FE_1`/`FE_2` or `j_A`/`j_B` for C2
+  selectivity (a single `FE` column is never treated as a selectivity ratio).
 
-Metadata JSON keys (all optional): `T_K` (default 298.15), `R_u` (Ω cm²),
-`j_L` (mA cm⁻²; scalar, list or dict for multi-species), `stoich_bounds`
-(`{"r_min": ..., "r_max": ...}` or `{"steps": [{"n": ..., "nu": ..., "alpha": ...}, ...]}`),
+Metadata JSON keys (all optional): `T_K` (default 298.15; non-positive values
+raise an explicit error), `R_u` (Ω cm²; negative/non-finite values fail the
+`Ohmic_Conservative` gate rather than raising), `j_L` (mA cm⁻²; scalar, list or
+dict for multi-species), `stoich_bounds` (`{"r_min": ..., "r_max": ...}` with
+`0 <= r_min <= r_max`, or `{"steps": [{"n": ..., "nu": ..., "alpha": ...}, ...]}`
+strictly validated), `target_reactant_index` (default 0; aligns a single `c_M`
+column to one reactant when the step table declares several species),
+`selectivity_alpha_bounds` (`{"A": [lo, hi], "B": [lo, hi]}` with `lo <= hi`),
 `ir_corrected`, `reference_c_M`, `assumptions`, `dataset_id`, `source`,
 `data_type`.
 
@@ -93,7 +99,9 @@ Outputs (outside the repository): synthetic CSVs, CLI JSON reports,
 
 * All validation curves are deterministic synthetic models
   (`synthetic_ground_truth`) with fixed seeds and 1–3% relative current noise;
-  they are not experimental data.
+  they are not experimental data.  Scenario 6 (`zero_curvature_boundary`) is a
+  zero-curvature / C1 cone-boundary null model used to verify family-wise
+  false-positive control (noiseless run plus 2% noise Monte Carlo).
 * Literature entries are feature-level demonstrations with DOIs from
   `project_lit_p2_mechanism_falsification.md`; no discrete `(E, j)` points or
   confidence intervals are fabricated (`raw_curve_digitized = false`).

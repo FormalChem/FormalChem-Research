@@ -40,8 +40,10 @@ import numpy as np
 
 from . import __version__
 from .estimator import (  # noqa: F401
+    CURV_ATOL,
     DerivativeEstimate,
     estimate_derivatives,
+    simultaneous_band,
     smooth_ln_j_at_data,
     tafel_f,
 )
@@ -126,8 +128,22 @@ def load_csv(path: str | Path) -> dict:
         err_col = next((c for c in ("j_err", "j_err_mA_cm2", "sigma_j", "j_sigma")
                         if c in fields), None)
         c_col = "c_M" if "c_M" in fields else None
-        fe_cols = [c for c in fields if c.upper() in {"FE_1", "FE_2", "FE_A", "FE_B", "FE1", "FE2"}]
-        fe_single = "FE" in fields and not fe_cols
+        # explicit two-product column pairs (dual-product selectivity only)
+        fe_pair = None
+        for pair in (("FE_A", "FE_B"), ("FE_1", "FE_2"), ("FE1", "FE2"),
+                     ("j_A", "j_B"), ("j_1", "j_2")):
+            if pair[0] in fields and pair[1] in fields:
+                fe_pair = pair
+                break
+        if fe_pair is not None:
+            fe_cols = [fe_pair[0], fe_pair[1]]
+            fe_single = False
+        elif "FE" in fields:
+            fe_cols = []
+            fe_single = True
+        else:
+            fe_cols = []
+            fe_single = False
 
         E, j, j_err, c, fe = [], [], [], [], []
         dropped = 0
@@ -227,11 +243,29 @@ def _listify(value: Any) -> list[float]:
     return [float(value)]
 
 
-def parse_stoich_bounds(meta: dict) -> dict | None:
-    """Parse ``stoich_bounds`` metadata for C1.
+def _parse_nu_value(raw: Any) -> tuple[list[float] | None, str]:
+    """Return ``(values, issue)`` with issue in {'', 'missing', 'nonfinite'}."""
+    if raw is None:
+        return None, "missing"
+    vals = raw if isinstance(raw, (list, tuple)) else [raw]
+    out: list[float] = []
+    for v in vals:
+        fv = _to_float(v)
+        if fv is None:
+            return None, "nonfinite"
+        out.append(fv)
+    return out, ""
 
-    Returns ``{"r_min": [...], "r_max": [...], "zero_n_steps": bool,
-    "source": ...}`` or ``None`` if not provided / not computable.
+
+def parse_stoich_bounds(meta: dict) -> dict | None:
+    """Parse and strictly validate ``stoich_bounds`` metadata for C1.
+
+    Every step must satisfy ``n > 0``, ``0 < alpha <= 1`` and ``nu >= 0``.
+    Missing / non-finite fields map to ``unknown`` premise states; finite
+    out-of-range values map to ``violated``.  Manually supplied ``r_min`` /
+    ``r_max`` must satisfy ``0 <= r_min <= r_max``.  Returns a dict with
+    ``r_min``/``r_max`` (``None`` when not computable),
+    ``premise_overrides`` and ``stoich_bounds_valid``.
     """
     sb = meta.get("stoich_bounds")
     if sb is None:
@@ -239,23 +273,103 @@ def parse_stoich_bounds(meta: dict) -> dict | None:
     if isinstance(sb, dict) and "steps" in sb:
         steps = sb["steps"]
         if not isinstance(steps, list) or not steps:
-            return None
-        n_vals, alpha_vals, nu_lists = [], [], []
+            return {
+                "r_min": None, "r_max": None, "zero_n_steps": False,
+                "invalid_steps": ["steps must be a non-empty list"],
+                "premise_overrides": {"stoich_bounds_valid": None},
+                "stoich_bounds_valid": None, "valid": False, "source": "steps",
+            }
+        n_vals: list[float] = []
+        alpha_vals: list[float] = []
+        nu_lists: list[list[float]] = []
+        issues: list[str] = []
         zero_n = False
-        for st in steps:
-            n = _to_float(st.get("n"))
-            alpha = _to_float(st.get("alpha", 1.0))
-            if n is None or alpha is None:
-                return None
-            if n <= 0.0:
+        n_ok = alpha_ok = nu_ok = True
+        state_electrochem: bool | None = True
+        state_alpha: bool | None = True
+        state_nu: bool | None = True
+        for idx, st in enumerate(steps):
+            if not isinstance(st, dict):
+                issues.append(f"step {idx}: not an object")
+                n_ok = alpha_ok = nu_ok = False
+                if state_electrochem is not False:
+                    state_electrochem = None
+                if state_alpha is not False:
+                    state_alpha = None
+                if state_nu is not False:
+                    state_nu = None
+                continue
+            # --- n ---
+            raw_n = st.get("n")
+            n = _to_float(raw_n)
+            if raw_n is None:
+                issues.append(f"step {idx}: missing n")
+                n_ok = False
+                if state_electrochem is not False:
+                    state_electrochem = None
+            elif n is None:
+                issues.append(f"step {idx}: non-finite n")
+                n_ok = False
+                if state_electrochem is not False:
+                    state_electrochem = None
+            elif n <= 0.0:
+                issues.append(f"step {idx}: n <= 0")
                 zero_n = True
-            nu = st.get("nu", 0.0)
-            nu_l = [float(v) for v in nu] if isinstance(nu, (list, tuple)) else [float(nu)]
-            n_vals.append(n)
-            alpha_vals.append(alpha)
-            nu_lists.append(nu_l)
-        if zero_n:
-            return {"r_min": None, "r_max": None, "zero_n_steps": True, "source": "steps"}
+                n_ok = False
+                state_electrochem = False
+            # --- alpha ---
+            raw_a = st.get("alpha")
+            alpha = _to_float(raw_a)
+            if raw_a is None:
+                issues.append(f"step {idx}: missing alpha")
+                alpha_ok = False
+                if state_alpha is not False:
+                    state_alpha = None
+            elif alpha is None:
+                issues.append(f"step {idx}: non-finite alpha")
+                alpha_ok = False
+                if state_alpha is not False:
+                    state_alpha = None
+            elif not (0.0 < alpha <= 1.0):
+                issues.append(f"step {idx}: alpha outside (0, 1]")
+                alpha_ok = False
+                state_alpha = False
+            # --- nu ---
+            raw_nu = st.get("nu")
+            nu_vals, nu_issue = _parse_nu_value(raw_nu)
+            if nu_issue:
+                issues.append(f"step {idx}: {nu_issue} nu")
+                nu_ok = False
+                if state_nu is not False:
+                    state_nu = None
+            else:
+                assert nu_vals is not None
+                if any(v < 0.0 for v in nu_vals):
+                    issues.append(f"step {idx}: nu < 0")
+                    nu_ok = False
+                    state_nu = False
+            n_vals.append(n if n is not None else math.nan)
+            alpha_vals.append(alpha if alpha is not None else math.nan)
+            nu_lists.append(nu_vals if nu_vals is not None else [])
+        overrides: dict[str, Any] = {}
+        if state_electrochem is not True:
+            overrides["all_steps_electrochemical"] = state_electrochem
+        if state_alpha is not True:
+            overrides["alpha_in_0_1"] = state_alpha
+        if state_nu is not True:
+            overrides["nu_nonnegative"] = state_nu
+        if not (n_ok and alpha_ok and nu_ok):
+            sb_valid = (
+                False if any(st is False for st in
+                             (state_electrochem, state_alpha, state_nu))
+                else None
+            )
+            overrides["stoich_bounds_valid"] = sb_valid
+            return {
+                "r_min": None, "r_max": None, "zero_n_steps": zero_n,
+                "invalid_steps": issues, "premise_overrides": overrides,
+                "stoich_bounds_valid": sb_valid, "valid": False, "source": "steps",
+            }
         q = max(len(v) for v in nu_lists)
         r_min, r_max = [], []
         for k in range(q):
@@ -266,35 +380,92 @@ def parse_stoich_bounds(meta: dict) -> dict | None:
                 ratios_max.append(nu_k / (alpha * n))
             r_min.append(float(min(ratios_min)))
             r_max.append(float(max(ratios_max)))
-        return {"r_min": r_min, "r_max": r_max, "zero_n_steps": False, "source": "steps"}
+        bounds_ok = all(
+            math.isfinite(lo) and math.isfinite(hi) and 0.0 <= lo <= hi
+            for lo, hi in zip(r_min, r_max)
+        )
+        if not bounds_ok:
+            overrides["stoich_bounds_valid"] = False
+        return {
+            "r_min": r_min, "r_max": r_max, "zero_n_steps": zero_n,
+            "invalid_steps": issues, "premise_overrides": overrides,
+            "stoich_bounds_valid": True if bounds_ok else False,
+            "valid": bool(bounds_ok), "source": "steps",
+        }
     if isinstance(sb, dict):
-        if "r_max" not in sb:
+        if "r_max" not in sb or sb.get("r_max") is None:
             return None
-        r_min = sb.get("r_min", 0.0)
-        r_max = sb.get("r_max")
-        if r_max is None:
-            return None
+        r_min_raw = sb.get("r_min", 0.0)
+        if r_min_raw is None:
+            r_min_raw = 0.0
         try:
-            r_min_l = _listify(r_min)
-            r_max_l = _listify(r_max)
+            r_min_l = _listify(r_min_raw)
+            r_max_l = _listify(sb.get("r_max"))
         except (TypeError, ValueError):
-            return None
+            return {
+                "r_min": None, "r_max": None, "zero_n_steps": False,
+                "invalid_steps": ["non-numeric r_min/r_max"],
+                "premise_overrides": {"stoich_bounds_valid": None},
+                "stoich_bounds_valid": None, "valid": False, "source": "r_min/r_max",
+            }
+        if any(not math.isfinite(v) for v in r_min_l + r_max_l):
+            return {
+                "r_min": None, "r_max": None, "zero_n_steps": False,
+                "invalid_steps": ["non-finite r_min/r_max"],
+                "premise_overrides": {"stoich_bounds_valid": None},
+                "stoich_bounds_valid": None, "valid": False, "source": "r_min/r_max",
+            }
         if len(r_min_l) != len(r_max_l):
             if len(r_min_l) == 1:
                 r_min_l = r_min_l * len(r_max_l)
             elif len(r_max_l) == 1:
                 r_max_l = r_max_l * len(r_min_l)
             else:
-                return None
-        return {"r_min": r_min_l, "r_max": r_max_l, "zero_n_steps": False, "source": "r_min/r_max"}
+                return {
+                    "r_min": None, "r_max": None, "zero_n_steps": False,
+                    "invalid_steps": ["r_min/r_max length mismatch"],
+                    "premise_overrides": {"stoich_bounds_valid": None},
+                    "stoich_bounds_valid": None, "valid": False, "source": "r_min/r_max",
+                }
+        bad = [(lo, hi) for lo, hi in zip(r_min_l, r_max_l)
+               if not (0.0 <= lo <= hi)]
+        if bad:
+            return {
+                "r_min": None, "r_max": None, "zero_n_steps": False,
+                "invalid_steps": [f"bounds violate 0 <= r_min <= r_max: {bad}"],
+                "premise_overrides": {"stoich_bounds_valid": False},
+                "stoich_bounds_valid": False, "valid": False, "source": "r_min/r_max",
+            }
+        return {
+            "r_min": r_min_l, "r_max": r_max_l, "zero_n_steps": False,
+            "invalid_steps": [], "premise_overrides": {},
+            "stoich_bounds_valid": True, "valid": True, "source": "r_min/r_max",
+        }
     if isinstance(sb, (list, tuple)) and len(sb) == 2:
-        try:
-            r_min_l = _listify(sb[0])
-            r_max_l = _listify(sb[1])
-        except (TypeError, ValueError):
-            return None
-        return {"r_min": r_min_l, "r_max": r_max_l, "zero_n_steps": False, "source": "pair"}
+        return parse_stoich_bounds({"stoich_bounds": {"r_min": sb[0], "r_max": sb[1]}})
     return None
+
+
+def _validate_selectivity_bounds(meta: dict) -> tuple[bool | None, dict | None, str | None]:
+    """Validate ``selectivity_alpha_bounds`` = {'A': [lo, hi], 'B': [lo, hi]}."""
+    raw = meta.get("selectivity_alpha_bounds")
+    if raw is None:
+        return None, None, "selectivity_alpha_bounds not provided"
+    if not isinstance(raw, dict) or "A" not in raw or "B" not in raw:
+        return False, None, "selectivity_alpha_bounds must be a dict with 'A' and 'B' pairs"
+    parsed: dict[str, list[float]] = {}
+    for key in ("A", "B"):
+        pair = raw[key]
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+            return False, None, f"selectivity_alpha_bounds['{key}'] must be a [lo, hi] pair"
+        lo = _to_float(pair[0])
+        hi = _to_float(pair[1])
+        if lo is None or hi is None:
+            return False, None, f"selectivity_alpha_bounds['{key}'] must contain finite numbers"
+        if lo > hi:
+            return False, None, f"selectivity_alpha_bounds['{key}'] must satisfy lo <= hi"
+        parsed[key] = [lo, hi]
+    return True, parsed, None
 
 
 # ---------------------------------------------------------------------------
@@ -407,6 +578,7 @@ def _estimate_reaction_orders(
         "p_k": p_pt,
         "lower": p_lo,
         "upper": p_hi,
+        "p_boot": p_bt if Y_bt is not None else None,
         "c_levels_M": c_levels,
         "reference_c_M": ref_c,
         "reference_group_index": ref_idx,
@@ -473,13 +645,30 @@ def analyze(
     c_arr = np.asarray(c_M, dtype=float) if c_M is not None else None
     if E.size != j.size:
         raise ValueError("E and j must have equal length")
-    T_K = _to_float(meta.get("T_K", 298.15)) or 298.15
-    if T_K <= 0:
+    raw_T = meta.get("T_K", 298.15)
+    if raw_T is None:
+        T_K = 298.15
+    else:
+        T_K_val = _to_float(raw_T)
+        if T_K_val is None:
+            raise ValueError("T_K must be a finite positive number")
+        T_K = T_K_val
+    if T_K <= 0.0:
         raise ValueError("T_K must be positive")
     f = tafel_f(T_K)
-    R_u = _to_float(meta.get("R_u", meta.get("R_u_ohm_cm2")))
-    if R_u is not None and R_u < 0.0:
-        raise ValueError("R_u must be non-negative")
+    raw_Ru = meta.get("R_u", meta.get("R_u_ohm_cm2"))
+    R_u = _to_float(raw_Ru)
+    R_u_invalid = False
+    if raw_Ru is not None and R_u is None:
+        R_u_invalid = True
+        warnings.append(
+            "R_u provided but non-finite/non-numeric; Ohmic_Conservative premise is unknown."
+        )
+    elif R_u is not None and R_u < 0.0:
+        R_u_invalid = True
+        warnings.append(
+            "R_u < 0 is physically invalid; Ohmic_Conservative premise is violated."
+        )
     jL_raw = meta.get("j_L", meta.get("j_L_mA_cm2"))
     jL_numbers = _numbers(jL_raw)
     jL_min = min(jL_numbers) if jL_numbers else None
@@ -488,12 +677,19 @@ def analyze(
     assumptions = dict(DEFAULT_ASSUMPTIONS)
     assumptions.update(meta.get("assumptions") or {})
     sb = parse_stoich_bounds(meta)
-    if sb is not None and sb.get("zero_n_steps"):
-        assumptions["all_steps_electrochemical"] = False
-        warnings.append(
-            "stoich_bounds.steps contains a zero-electron step (n <= 0); "
-            "the C1 premise gate is violated (verdict unknown for that family)."
-        )
+    if sb is not None:
+        for key, val in (sb.get("premise_overrides") or {}).items():
+            if val is not True:
+                assumptions[key] = val
+        if sb.get("zero_n_steps"):
+            warnings.append(
+                "stoich_bounds.steps contains a zero-electron step (n <= 0); "
+                "the C1 premise gate is violated (verdict unknown for that family)."
+            )
+        if sb.get("invalid_steps"):
+            warnings.append(
+                "stoich_bounds validation issues: " + "; ".join(sb["invalid_steps"])
+            )
 
     # --- data validity -----------------------------------------------------
     finite_mask = np.isfinite(E) & np.isfinite(j)
@@ -539,8 +735,9 @@ def analyze(
         E_work = E.copy()
     if ir_corrected_flag:
         ir_method = "input_already_corrected"
-    elif R_u is None:
-        warnings.append(M7_WARNING)
+    elif R_u is None or R_u_invalid:
+        if not R_u_invalid:
+            warnings.append(M7_WARNING)
     elif R_u > 0.0 and not ir_applied and data_valid:
         warnings.append(
             "R_u provided but E is treated as measured (uncorrected) potential per M7: "
@@ -588,6 +785,7 @@ def analyze(
                 "_alpha_pt": alpha_pt,
                 "_alpha_lo": alpha_lo,
                 "_alpha_hi": alpha_hi,
+                "_p_boot": ro.get("p_boot"),
             }
         else:
             main_est = estimate_derivatives(
@@ -595,8 +793,8 @@ def analyze(
                 seed=seed, trim_fraction=trim_fraction, n_grid=n_grid,
                 confidence=confidence,
             )
-        # selectivity (two FE columns)
-        if FE is not None and FE_columns:
+        # selectivity: strictly requires two product columns (FE_A/FE_B or j_A/j_B)
+        if FE is not None and FE_columns and len(FE_columns) >= 2:
             fe_arr = np.asarray(FE, dtype=float)
             if fe_arr.ndim == 2 and fe_arr.shape[1] >= 2:
                 ratio = fe_arr[:, 0] / fe_arr[:, 1]
@@ -619,24 +817,11 @@ def analyze(
                         "upper": slope_hi.tolist(),
                         "max_abs": float(np.max(np.abs(slope_pt))),
                     }
-            elif fe_arr.ndim == 2 and fe_arr.shape[1] == 1:
-                fe1 = fe_arr[:, 0]
-                good = np.isfinite(fe1) & (fe1 > 0)
-                if np.sum(good) >= 8:
-                    est_sel = estimate_derivatives(
-                        E_work[good], fe1[good], None, T_K=T_K, method=method,
-                        n_boot=min(n_boot, 300), seed=seed + 31,
-                        trim_fraction=trim_fraction, n_grid=n_grid,
-                        confidence=confidence,
-                    )
-                    selectivity_slope = {
-                        "definition": f"d ln({FE_columns[0]})/dE",
-                        "E_V": est_sel.E.tolist(),
-                        "value": (est_sel.alpha_app * f).tolist(),
-                        "lower": (est_sel.alpha_lower * f).tolist(),
-                        "upper": (est_sel.alpha_upper * f).tolist(),
-                        "max_abs": float(np.max(np.abs(est_sel.alpha_app * f))),
-                    }
+        elif FE is not None and FE_columns:
+            warnings.append(
+                "single FE column present: d ln(FE)/dE is not the two-product selectivity "
+                "ratio d ln(J_A/J_B)/dE; C2 is not tested (verdict unknown)."
+            )
 
     # --- premise context ---------------------------------------------------
     ln_j = np.log(j) if data_valid else None
@@ -664,15 +849,17 @@ def analyze(
         if c_finite.size:
             c_all_positive = bool(np.all(c_finite > 0.0))
             conc_present = len(np.unique(np.round(np.log(c_finite), 9))) >= 3
-    stoich_bounds_provided = bool(sb is not None and sb.get("r_min") is not None
-                                  and sb.get("r_max") is not None)
+    stoich_bounds_provided = bool(sb is not None)
+    stoich_bounds_valid = sb.get("stoich_bounds_valid") if sb is not None else None
+    alpha_bounds_valid, alpha_bounds_parsed, alpha_bounds_reason = _validate_selectivity_bounds(meta)
+    branch_anodic = bool(branch == "anodic") if data_valid else None
 
     # ohmic gate values
     g_nonnegative = None
     denominator_positive = None
     if main_est is not None:
         g_nonnegative = bool(np.all(main_est.alpha_app >= 0.0))
-        if R_u is not None and R_u >= 0.0:
+        if R_u is not None and R_u >= 0.0 and not R_u_invalid:
             j_at_grid = np.interp(main_est.E, E_work, j) / 1000.0  # A/cm^2
             g_grid = main_est.alpha_app * f  # d ln j / d E_work
             if ir_applied or ir_corrected_flag:
@@ -698,6 +885,7 @@ def analyze(
         "R_u_nonnegative": (None if R_u is None else bool(R_u >= 0.0)),
         "g_nonnegative": g_nonnegative,
         "denominator_positive": denominator_positive,
+        "branch_anodic": branch_anodic,
         "frumkin_QE_model": assumptions.get("frumkin_QE_model"),
         "frumkin_repulsive": assumptions.get("frumkin_repulsive"),
         "frumkin_g_gt_minus4": assumptions.get("frumkin_g_gt_minus4"),
@@ -710,12 +898,17 @@ def analyze(
         "alpha_in_0_1": assumptions.get("alpha_in_0_1"),
         "nu_nonnegative": assumptions.get("nu_nonnegative"),
         "stoich_bounds_provided": stoich_bounds_provided,
+        "stoich_bounds_valid": stoich_bounds_valid,
         "concentration_series_present": bool(conc_present and c_all_positive),
         "linear_network": assumptions.get("linear_network"),
         "unit_electron_number": assumptions.get("unit_electron_number"),
-        "alpha_bounds_provided": bool(isinstance(meta.get("selectivity_alpha_bounds"), dict)),
-        "selectivity_data_present": bool(selectivity_slope is not None),
+        "alpha_bounds_provided": alpha_bounds_valid,
+        "selectivity_data_present": bool(
+            selectivity_slope is not None and alpha_bounds_valid is True
+        ),
     }
+    ohmic_gate = check_premises("Ohmic_Conservative", context)
+    context["ohmic_conservative"] = ohmic_gate["status"]
     gates = {tid: check_premises(tid, context) for tid in THEOREMS}
 
     # --- diagnostics payload ----------------------------------------------
@@ -753,9 +946,15 @@ def analyze(
             "sigma_lnj_median": main_est.sigma_lnj_median,
             "n_boot": main_est.n_boot,
             "seed": main_est.seed,
+            "simultaneous_band": True,
+            "q_sup_t": main_est.q_sim,
+            "curv_atol_V_inv": CURV_ATOL,
+            "M_low_simultaneous_raw": main_est.M_low_raw,
             "definition": (
-                "one-sided 95% bootstrap bounds (5th/95th percentiles); "
-                "M_low = max_E lower_CI(d alpha_app / dE) is the conservative decision statistic"
+                "simultaneous sup-t 95% bootstrap band: curv_low_sim(E) = "
+                "curv(E) - q_0.95 * sigma(E), q_0.95 from the bootstrap sup statistic "
+                "max_E (curv_b - curv)/sigma; M_low = max(0, max_E curv_low_sim - curv_atol) "
+                "with curv_atol = 1e-4 V^-1 is the conservative decision statistic"
             ),
         }
         M_hat = main_est.M_hat
@@ -763,10 +962,10 @@ def analyze(
         M_high = main_est.M_high
         E_at_max = main_est.E_at_max
         E_at_max_low = main_est.E_at_max_low
-        if main_est.M_hat > 0.0 and main_est.M_low <= 0.0:
+        if main_est.M_hat > CURV_ATOL and main_est.M_low <= 0.0:
             warnings.append(
                 f"positive point-estimate curvature ({main_est.M_hat:.4g} V^-1) is not "
-                f"significant at the one-sided 95% level (lower bound {main_est.M_low:.4g} V^-1); "
+                f"significant at the simultaneous 95% level (lower bound {main_est.M_low:.4g} V^-1); "
                 "no falsification is claimed."
             )
 
@@ -778,7 +977,8 @@ def analyze(
 
     inv = None
     if main_est is not None:
-        inv = inversion_report(main_est.M_hat, main_est.M_low, f)
+        M_hat_eff = main_est.M_hat if main_est.M_hat > CURV_ATOL else 0.0
+        inv = inversion_report(M_hat_eff, main_est.M_low, f)
         diagnostics["frumkin_inversion"] = inv
 
     # --- mechanism-family verdicts ----------------------------------------
@@ -966,7 +1166,7 @@ def analyze(
                 "implication": THEOREMS["B3_FrumkinGammaLowerBound"].implication,
             }
             interaction_requirements.append(entry)
-    elif M_hat is not None and M_hat > 0.0:
+    elif M_hat is not None and M_hat > CURV_ATOL:
         status, prem_status = "unknown", "satisfied"
         evidence = (
             f"point estimate of max curvature is {M_hat:+.4g} V^-1 but the one-sided 95% lower "
@@ -1003,51 +1203,102 @@ def analyze(
         "stoich_bounds_used": sb,
         "violation": None,
     }
-    if reaction_orders is not None and stoich_bounds_provided:
+    if (reaction_orders is not None and stoich_bounds_provided
+            and sb.get("r_min") is not None and sb.get("r_max") is not None):
         p_pt = np.asarray(reaction_orders["p_k"])
         p_lo = np.asarray(reaction_orders["lower"])
         p_hi = np.asarray(reaction_orders["upper"])
         a_pt = reaction_orders["_alpha_pt"]
         a_lo = reaction_orders["_alpha_lo"]
         a_hi = reaction_orders["_alpha_hi"]
-        r_min = np.asarray(sb["r_min"], dtype=float)
-        r_max = np.asarray(sb["r_max"], dtype=float)
-        # use the most permissive bounds across reactants when several are declared
-        r_min_eff = float(np.min(r_min))
-        r_max_eff = float(np.max(r_max))
-        upper_margin = p_lo - r_max_eff * a_hi
-        lower_margin = p_hi - r_min_eff * a_lo
-        max_upper_violation = float(np.max(upper_margin))
-        min_lower_violation = float(np.min(lower_margin))
-        violated_idx = np.where((upper_margin > 0.0) | (lower_margin < 0.0))[0]
-        violation_detected = bool(violated_idx.size > 0)
-        c1_diag.update({
-            "tested": True,
-            "E_V": reaction_orders["E_V"],
-            "p_k": reaction_orders["p_k"],
-            "p_lower": reaction_orders["lower"],
-            "p_upper": reaction_orders["upper"],
-            "alpha_app": a_pt.tolist(),
-            "alpha_lower": a_lo.tolist(),
-            "alpha_upper": a_hi.tolist(),
-            "r_min": r_min_eff,
-            "r_max": r_max_eff,
-            "upper_margin": upper_margin.tolist(),
-            "lower_margin": lower_margin.tolist(),
-            "max_upper_violation": max_upper_violation,
-            "min_lower_violation": min_lower_violation,
-            "violation_detected": violation_detected,
-            "n_violating_grid_points": int(violated_idx.size),
-            "E_at_first_violation_V": float(reaction_orders["E_V"][violated_idx[0]]) if violation_detected else None,
-        })
-        if violation_detected:
-            c1_diag["violation"] = {
-                "type": "upper" if max_upper_violation > 0.0 else "lower",
+        Eg = np.asarray(reaction_orders["E_V"])
+        r_min_all = np.asarray(sb["r_min"], dtype=float)
+        r_max_all = np.asarray(sb["r_max"], dtype=float)
+        q_species = int(r_min_all.size)
+        raw_k = meta.get("target_reactant_index", meta.get("reactant_index", 0))
+        k_val = _to_float(raw_k)
+        target_k = int(k_val) if (k_val is not None and float(k_val).is_integer()) else 0
+        if target_k < 0 or target_k >= q_species:
+            c1_diag["reason"] = (
+                f"target_reactant_index={target_k} out of range for {q_species} reactant species"
+            )
+        else:
+            r_min_eff = float(r_min_all[target_k])
+            r_max_eff = float(r_max_all[target_k])
+            if q_species > 1:
+                warnings.append(
+                    f"stoich_bounds declare {q_species} reactant species with a single c_M "
+                    f"column; C1 aligns to target_reactant_index={target_k} (default 0)."
+                )
+            order_atol = 1e-4
+            upper_margin_pt = p_pt - r_max_eff * a_pt
+            lower_margin_pt = r_min_eff * a_pt - p_pt
+            p_boot = reaction_orders.get("_p_boot")
+            alpha_boot_ref = main_est.alpha_boot if main_est is not None else None
+            use_sim = bool(
+                p_boot is not None and alpha_boot_ref is not None
+                and p_boot.ndim == 2 and p_boot.shape[1] >= 2
+                and alpha_boot_ref.ndim == 2
+                and alpha_boot_ref.shape[1] == p_boot.shape[1]
+            )
+            if use_sim:
+                alpha_bt = _interp_matrix(main_est.E, alpha_boot_ref, Eg)
+                up_b = p_boot - r_max_eff * alpha_bt
+                lo_b = r_min_eff * alpha_bt - p_boot
+                # simultaneous LOWER confidence bounds on the cone violation
+                # quantities (margin > 0 means outside the cone)
+                up_decision, _, q_up = simultaneous_band(
+                    upper_margin_pt, up_b, confidence)
+                lo_decision, _, q_lo = simultaneous_band(
+                    lower_margin_pt, lo_b, confidence)
+            else:
+                q_up = q_lo = None
+                # fallback without bootstrap: pointwise one-sided lower bounds
+                up_decision = p_lo - r_max_eff * a_hi
+                lo_decision = r_min_eff * a_lo - p_hi
+            max_upper_violation = float(np.max(up_decision))
+            max_lower_violation = float(np.max(lo_decision))
+            violated_mask = (up_decision > order_atol) | (lo_decision > order_atol)
+            violated_idx = np.where(violated_mask)[0]
+            violation_detected = bool(violated_idx.size > 0)
+            c1_diag.update({
+                "tested": True,
+                "E_V": reaction_orders["E_V"],
+                "p_k": reaction_orders["p_k"],
+                "p_lower": reaction_orders["lower"],
+                "p_upper": reaction_orders["upper"],
+                "alpha_app": a_pt.tolist(),
+                "alpha_lower": a_lo.tolist(),
+                "alpha_upper": a_hi.tolist(),
+                "r_min": r_min_eff,
+                "r_max": r_max_eff,
+                "reactant_index": target_k,
+                "n_reactant_species": q_species,
+                "upper_margin": upper_margin_pt.tolist(),
+                "lower_margin": lower_margin_pt.tolist(),
                 "max_upper_violation": max_upper_violation,
-                "min_lower_violation": min_lower_violation,
-            }
+                "max_lower_violation": max_lower_violation,
+                "min_lower_violation": -max_lower_violation,
+                "violation_detected": violation_detected,
+                "simultaneous_band": use_sim,
+                "q_sup_t_up": q_up,
+                "q_sup_t_lo": q_lo,
+                "order_atol": order_atol,
+                "n_violating_grid_points": int(violated_idx.size),
+                "E_at_first_violation_V": float(Eg[violated_idx[0]]) if violation_detected else None,
+            })
+            if violation_detected:
+                c1_diag["violation"] = {
+                    "type": "upper" if max_upper_violation > order_atol else "lower",
+                    "max_upper_violation": max_upper_violation,
+                    "max_lower_violation": max_lower_violation,
+                    "min_lower_violation": -max_lower_violation,
+                }
     elif reaction_orders is not None:
-        c1_diag["reason"] = "stoich_bounds not provided"
+        if sb is not None and sb.get("invalid_steps"):
+            c1_diag["reason"] = "stoich_bounds invalid: " + "; ".join(sb["invalid_steps"])
+        else:
+            c1_diag["reason"] = "stoich_bounds not provided"
 
     diagnostics["c1_order_alpha_cone"] = c1_diag
 
@@ -1057,21 +1308,27 @@ def analyze(
         status_c1, prem_c1 = "unknown", g_c1["status"]
         failed = [k for k, v in g_c1["premises"].items() if v["state"] != "satisfied"]
         ev_c1 = f"premise gate not satisfied (C1): {', '.join(failed)}"
+    elif not c1_diag.get("tested"):
+        status_c1, prem_c1 = "unknown", "satisfied"
+        ev_c1 = f"C1 not tested: {c1_diag.get('reason', 'reaction-order or stoich bounds unavailable')}"
     elif c1_diag.get("violation_detected"):
         status_c1, prem_c1 = "falsified", "satisfied"
         ev_c1 = (
-            f"p_k is outside [r_min alpha_app, r_max alpha_app] with r_min={c1_diag['r_min']}, "
-            f"r_max={c1_diag['r_max']}: max upper violation = {c1_diag['max_upper_violation']:+.4g}, "
-            f"min lower violation = {c1_diag['min_lower_violation']:+.4g} "
-            f"({c1_diag['n_violating_grid_points']} grid points violate with one-sided 95% bounds; "
-            f"first at E = {c1_diag['E_at_first_violation_V']:.4g} V)"
+            f"p_k is outside the cone [r_min alpha_app, r_max alpha_app] with r_min={c1_diag['r_min']}, "
+            f"r_max={c1_diag['r_max']} (reactant index {c1_diag.get('reactant_index')}): "
+            f"simultaneous sup-t upper violation = {c1_diag['max_upper_violation']:+.4g}, "
+            f"lower violation = {c1_diag['max_lower_violation']:+.4g} "
+            f"(order_atol={c1_diag['order_atol']:g}; {c1_diag['n_violating_grid_points']} grid "
+            f"points violate; first at E = {c1_diag['E_at_first_violation_V']:.4g} V)"
         )
     else:
         status_c1, prem_c1 = "consistent", "satisfied"
         ev_c1 = (
-            f"p_k lies inside [r_min alpha_app, r_max alpha_app] with r_min={c1_diag['r_min']}, "
-            f"r_max={c1_diag['r_max']} (max upper margin {c1_diag['max_upper_violation']:+.4g}, "
-            f"min lower margin {c1_diag['min_lower_violation']:+.4g}); no cone violation detected"
+            f"p_k lies inside the cone [r_min alpha_app, r_max alpha_app] with r_min={c1_diag['r_min']}, "
+            f"r_max={c1_diag['r_max']} (reactant index {c1_diag.get('reactant_index')}; simultaneous "
+            f"sup-t max upper violation {c1_diag['max_upper_violation']:+.4g}, max lower violation "
+            f"{c1_diag['max_lower_violation']:+.4g}, order_atol={c1_diag['order_atol']:g}); "
+            "no cone violation detected"
         )
     entry_c1 = {
         "family": fam_id,
@@ -1096,29 +1353,25 @@ def analyze(
     fam_id = "parallel_branch_selectivity"
     g_c2 = gates["C2_SelectivityBox"]
     c2_diag: dict[str, Any] = {"tested": False, "status": "unknown", "box": None}
-    alpha_bounds = meta.get("selectivity_alpha_bounds")
-    if selectivity_slope is not None and isinstance(alpha_bounds, dict):
-        try:
-            a_min, a_max = [float(v) for v in alpha_bounds["A"]]
-            b_min, b_max = [float(v) for v in alpha_bounds["B"]]
-            box_lo = f * (a_min - b_max)
-            box_hi = f * (a_max - b_min)
-            sl_lo = np.asarray(selectivity_slope["lower"])
-            sl_hi = np.asarray(selectivity_slope["upper"])
-            viol = bool(np.any((sl_lo > box_hi) | (sl_hi < box_lo)))
-            c2_diag.update({
-                "tested": True,
-                "box": [box_lo, box_hi],
-                "slope_min": float(np.min(sl_lo)),
-                "slope_max": float(np.max(sl_hi)),
-                "violation_detected": viol,
-            })
-        except (KeyError, TypeError, ValueError):
-            c2_diag["reason"] = "selectivity_alpha_bounds must have 'A' and 'B' pairs"
+    if selectivity_slope is not None and alpha_bounds_valid is True:
+        a_min, a_max = alpha_bounds_parsed["A"]
+        b_min, b_max = alpha_bounds_parsed["B"]
+        box_lo = f * (a_min - b_max)
+        box_hi = f * (a_max - b_min)
+        sl_lo = np.asarray(selectivity_slope["lower"])
+        sl_hi = np.asarray(selectivity_slope["upper"])
+        viol = bool(np.any((sl_lo > box_hi) | (sl_hi < box_lo)))
+        c2_diag.update({
+            "tested": True,
+            "box": [box_lo, box_hi],
+            "slope_min": float(np.min(sl_lo)),
+            "slope_max": float(np.max(sl_hi)),
+            "violation_detected": viol,
+        })
     elif selectivity_slope is None:
-        c2_diag["reason"] = "two FE columns not present"
+        c2_diag["reason"] = "two product columns not present"
     else:
-        c2_diag["reason"] = "selectivity_alpha_bounds not provided"
+        c2_diag["reason"] = alpha_bounds_reason or "selectivity_alpha_bounds not provided"
     if not data_valid or selectivity_slope is None:
         status_c2, prem_c2, ev_c2 = "unknown", "unknown", "selectivity data not available"
     elif g_c2["status"] != "satisfied":

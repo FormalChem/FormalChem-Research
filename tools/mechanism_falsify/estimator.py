@@ -23,11 +23,23 @@ normal) bootstrap perturbs ``ln j`` with ``N(0, sigma_j / j)``.  Otherwise a
 residual bootstrap resamples residuals of the smooth fit.  The random seed is
 fixed.  Reported bounds are one-sided 95% bounds (5th and 95th percentiles).
 
-``M_hat = max_E curvature_point(E)`` and the conservative decision statistic
-``M_low = max_E curvature_lower(E)`` (maximum of the pointwise one-sided lower
-bounds, which is <= the 5th percentile of the bootstrap distribution of the
-maximum and therefore controls noise false positives).  ``M_boot_q05`` /
-``M_boot_q95`` (percentiles of ``max_E curvature_b(E)``) are also reported.
+Decision statistic
+-----------------
+A pointwise 5% quantile taken at the maximum over a dense grid does not control
+the family-wise false-positive rate.  We therefore construct a simultaneous
+sup-t lower band: with bootstrap curvature replicates ``curv_b(E)``, pointwise
+standard error ``sigma(E)`` and the standardised supremum statistic
+
+    Z^(b) = max_E (curv_b(E) - curv(E)) / (sigma(E) + eps),
+
+the one-sided ``confidence`` critical value ``q`` is the corresponding quantile
+of ``Z^(b)`` and the simultaneous lower band is
+``curv_low_sim(E) = curv(E) - q * sigma(E)``.  The conservative decision
+statistic is ``M_low = max(0, max_E curv_low_sim(E) - curv_atol)`` with a
+numerical zero tolerance ``curv_atol = 1e-4`` V^-1 so that spline round-off on
+a truly zero-curvature curve cannot trigger a falsification.  ``M_boot_q05`` /
+``M_boot_q95`` (percentiles of ``max_E curvature_b(E)``) are reported for
+reference only.
 """
 from __future__ import annotations
 
@@ -44,6 +56,29 @@ except Exception:  # pragma: no cover
 
 F_CONST = 96485.33212  # C mol^-1
 R_CONST = 8.314462618  # J mol^-1 K^-1
+CURV_ATOL = 1e-4  # V^-1 numerical zero tolerance for curvature decisions
+_ORDER_ATOL_DEFAULT = 1e-4
+
+
+def simultaneous_band(point: np.ndarray, boot: np.ndarray | None,
+                      confidence: float = 0.95) -> tuple[np.ndarray, np.ndarray, float]:
+    """Simultaneous sup-t confidence band from bootstrap replicates.
+
+    Returns ``(lower, upper, q)`` where ``lower = point - q*sigma``,
+    ``upper = point + q*sigma`` and ``q`` is the one-sided ``confidence``
+    quantile of ``max_E (boot_b(E) - point(E)) / (sigma(E) + eps)``.
+    """
+    point = np.asarray(point, dtype=float)
+    if boot is None or boot.ndim != 2 or boot.shape[1] < 2:
+        return point.copy(), point.copy(), 0.0
+    sigma = np.std(boot, axis=1, ddof=1)
+    sigma = np.where(np.isfinite(sigma), sigma, 0.0)
+    denom = sigma + 1e-12
+    z = np.max((boot - point[:, None]) / denom[:, None], axis=0)
+    q = float(np.percentile(z, 100.0 * confidence))
+    if not math.isfinite(q) or q < 0.0:
+        q = 0.0
+    return point - q * sigma, point + q * sigma, q
 
 
 def tafel_f(T_K: float) -> float:
@@ -79,6 +114,11 @@ class DerivativeEstimate:
     f_V_inv: float
     n_points: int
     ln_j_boot: np.ndarray | None = None
+    alpha_boot: np.ndarray | None = None
+    curv_boot: np.ndarray | None = None
+    q_sim: float = 0.0
+    M_low_raw: float = 0.0
+    curv_atol: float = CURV_ATOL
 
     def to_dict(self) -> dict:
         return {
@@ -197,7 +237,6 @@ def _gcv_select_bandwidth(t: np.ndarray, y: np.ndarray, sigma: np.ndarray | None
         if sigma is not None:
             # weighted GCV with known relative variance
             var = np.maximum(sigma ** 2, 1e-24)
-            denom = (1.0 - lev / np.maximum(w.sum(axis=1), 1e-12))
             # normalised residuals by sigma; effective dof approx sum(lev)
             score = np.mean((resid ** 2) / var) / max(1e-6, (1.0 - np.mean(lev)) ** 2)
         else:
@@ -428,7 +467,6 @@ def estimate_derivatives(
     Eg = Emin + tg * span
 
     rng = np.random.default_rng(seed)
-    lo_pct = 100.0 * (1.0 - confidence) / 2.0 * 2.0  # one-sided 95% -> 5
     # one-sided bounds at 95%: lower = (1-confidence)*100 = 5th percentile
     lower_q = 100.0 * (1.0 - confidence)
     upper_q = 100.0 * confidence
@@ -461,17 +499,22 @@ def estimate_derivatives(
             curv_b = (2.0 * coef_b[:, 2, :] / (h * span) ** 2) / f
             alpha_lower = np.percentile(alpha_b, lower_q, axis=1)
             alpha_upper = np.percentile(alpha_b, upper_q, axis=1)
-            curv_lower = np.percentile(curv_b, lower_q, axis=1)
-            curv_upper = np.percentile(curv_b, upper_q, axis=1)
+            curv_lower, curv_upper, q_sim = simultaneous_band(
+                curvature, curv_b, confidence)
             max_b = np.max(curv_b, axis=0)
             M_boot_q05 = float(np.percentile(max_b, lower_q))
             M_boot_q95 = float(np.percentile(max_b, upper_q))
             ln_j_boot = coef_b[:, 0, :]
+            alpha_boot = alpha_b
+            curv_boot = curv_b
         else:
             alpha_lower = alpha_upper = alpha
             curv_lower = curv_upper = curvature
             M_boot_q05 = M_boot_q95 = float(np.max(curvature))
             ln_j_boot = None
+            alpha_boot = None
+            curv_boot = None
+            q_sim = 0.0
     else:
         # Savitzky-Golay on a uniform resampling of ln j
         n_uniform = max(20, min(400, 2 * n))
@@ -518,24 +561,30 @@ def estimate_derivatives(
                 curv_b[:, b] = np.interp(Eg, E_u, d2_b[:, b] / f)
             alpha_lower = np.percentile(alpha_b, lower_q, axis=1)
             alpha_upper = np.percentile(alpha_b, upper_q, axis=1)
-            curv_lower = np.percentile(curv_b, lower_q, axis=1)
-            curv_upper = np.percentile(curv_b, upper_q, axis=1)
+            curv_lower, curv_upper, q_sim = simultaneous_band(
+                curvature, curv_b, confidence)
             max_b = np.max(curv_b, axis=0)
             M_boot_q05 = float(np.percentile(max_b, lower_q))
             M_boot_q95 = float(np.percentile(max_b, upper_q))
             ln_j_boot = np.empty((n_grid, n_boot))
             for b in range(n_boot):
                 ln_j_boot[:, b] = np.interp(Eg, E_u, Yb[:, b])
+            alpha_boot = alpha_b
+            curv_boot = curv_b
         else:
             alpha_lower = alpha_upper = alpha
             curv_lower = curv_upper = curvature
             M_boot_q05 = M_boot_q95 = float(np.max(curvature))
             ln_j_boot = None
+            alpha_boot = None
+            curv_boot = None
+            q_sim = 0.0
 
     idx_max = int(np.argmax(curvature))
     idx_max_low = int(np.argmax(curv_lower))
     M_hat = float(curvature[idx_max])
-    M_low = float(curv_lower[idx_max_low])
+    M_low_raw = float(np.max(curv_lower))
+    M_low = max(0.0, M_low_raw - CURV_ATOL)
     M_high = float(np.max(curv_upper))
 
     return DerivativeEstimate(
@@ -563,4 +612,9 @@ def estimate_derivatives(
         f_V_inv=f,
         n_points=int(n),
         ln_j_boot=ln_j_boot,
+        alpha_boot=alpha_boot,
+        curv_boot=curv_boot,
+        q_sim=float(q_sim),
+        M_low_raw=M_low_raw,
+        curv_atol=CURV_ATOL,
     )

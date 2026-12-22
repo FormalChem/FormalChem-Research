@@ -19,6 +19,9 @@ Models
 4. ``zero_electron_chemical_step``: unicyclic two-step model with n = (1, 0)
    (blueprint M4 counterexample); the early-onset plateau yields p_k/alpha_app
    outside any all-electrochemical unicyclic stoichiometric cone.
+5. ``zero_curvature_boundary``: single-step boundary model with zero true
+   curvature and reaction order p = 1 = 2 * 0.5 lying exactly on the C1 cone
+   upper boundary (used for false-positive control checks).
 """
 from __future__ import annotations
 
@@ -476,6 +479,84 @@ def zero_electron_chemical_step(
             "true_mechanism_has_zero_electron_step": True,
             "expected_families": {
                 "unicyclic_all_electrochemical_with_stoich_bounds": "falsified",
+            },
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Scenario 6: zero-curvature / C1 cone-boundary null model
+# ---------------------------------------------------------------------------
+
+def zero_curvature_boundary(
+    n_points_per_c: int = 120,
+    noise_rel: float = 0.0,
+    rng: np.random.Generator | None = None,
+    T_K: float = 298.15,
+    eta_range: tuple[float, float] = (-0.04, 0.12),
+    c_values: tuple[float, ...] = (0.5, 0.75, 1.0, 1.5, 2.0),
+) -> dict:
+    """Single-step boundary model with exactly zero curvature.
+
+    ``j = c * exp(0.5 * f * (eta - 0.1))`` with ``n = 1``, ``nu = 1``,
+    ``alpha = 0.5``: true curvature is identically 0 and the true reaction
+    order ``p = 1 = r_max * alpha_app = 2 * 0.5`` lies exactly on the upper
+    boundary of the C1 stoichiometric cone.
+    """
+    f = tafel_f(T_K)
+    eta = np.linspace(eta_range[0], eta_range[1], n_points_per_c)
+    E_parts, j_parts, c_parts = [], [], []
+    for c in c_values:
+        j_c = float(c) * np.exp(0.5 * f * (eta - 0.1))
+        E_parts.append(eta.copy())
+        j_parts.append(j_c)
+        c_parts.append(np.full(eta.size, float(c)))
+    E_all = np.concatenate(E_parts)
+    j_true = np.concatenate(j_parts)
+    c_arr = np.concatenate(c_parts)
+    if noise_rel > 0.0:
+        if rng is None:
+            rng = np.random.default_rng(20261226)
+        j_obs = j_true * np.exp(rng.normal(0.0, noise_rel, size=j_true.size))
+    else:
+        j_obs = j_true.copy()
+    j_sigma = noise_rel * j_true if noise_rel > 0.0 else None
+    return {
+        "label": "synthetic_ground_truth",
+        "scenario": "zero_curvature_boundary",
+        "E_V": E_all,
+        "j_mA_cm2": j_obs,
+        "j_err_mA_cm2": j_sigma,
+        "c_M": c_arr,
+        "j_true_mA_cm2": j_true,
+        "meta": {
+            "T_K": T_K,
+            "R_u": 0.0,
+            "j_L": 500.0,
+            "stoich_bounds": {"steps": [{"n": 1.0, "nu": 1.0, "alpha": 0.5}]},
+            "reference_c_M": 1.0,
+            "assumptions": {
+                "branch": "anodic",
+                "unicyclic": True,
+                "all_steps_electrochemical": True,
+                "alpha_in_0_1": True,
+                "nu_nonnegative": True,
+            },
+            "data_type": "synthetic_ground_truth",
+            "model": (
+                "single-step boundary model j = c * exp(0.5 f (eta - 0.1)): "
+                "zero true curvature, true p = 1 on the C1 cone upper boundary"
+            ),
+        },
+        "truth": {
+            "expected": "consistent",
+            "true_curvature_V_inv": 0.0,
+            "true_order_p": 1.0,
+            "r_max_times_alpha_app": 1.0,
+            "expected_families": {
+                "ideal_unicyclic_plus_first_order_mass_transport": "consistent",
+                "frumkin_repulsive_single_cycle": "consistent",
+                "unicyclic_all_electrochemical_with_stoich_bounds": "consistent",
             },
         },
     }

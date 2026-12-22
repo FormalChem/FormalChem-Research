@@ -9,9 +9,11 @@ Key honesty rules implemented here:
 
 * Every theorem carries a structured premise gate.  A premise that is false or
   unknown can never yield ``falsified``; the family verdict is ``unknown``.
-* Curvature decisions use a one-sided 95% *lower* confidence bound
-  ``M_low = max_E lower_CI(d alpha_app / dE)`` (never the raw finite-difference
-  point estimate).
+* Curvature decisions use a simultaneous sup-t 95% *lower* confidence band
+  with a numerical zero tolerance (``M_low = max(0, max_E curv_low_sim - 1e-4)``),
+  never a pointwise quantile or the raw finite-difference point estimate.
+* C1 reaction-order cone violations use a simultaneous sup-t lower confidence
+  band with the same zero tolerance (``order_atol = 1e-4``).
 * Positive uncompensated ohmic drop ``R_u >= 0`` can only make the measured
   curvature more negative (when ``1 + R_u j g > 0``).  Hence an observed
   positive curvature remains conservative falsification evidence even without

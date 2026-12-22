@@ -4,9 +4,11 @@
 Runs:
 * theorem-level checks of the Frumkin inversion (exact QE envelope table,
   closed-form cubic lower bound);
-* five synthetic ground-truth landmark scenarios (noise Monte Carlo: 1-3%
-  relative current noise, false-positive rate / recall, conservative Frumkin
-  lower bound);
+* six synthetic ground-truth landmark scenarios, including scenario 6
+  (zero-curvature / C1 cone-boundary null: noiseless check plus 2% noise
+  Monte Carlo for family-wise false-positive control); noise Monte Carlo at
+  1-3% relative current noise, false-positive rate / recall, conservative
+  Frumkin lower bound;
 * CLI self-checks (--help, --version, per-scenario JSON reports, error exit);
 * literature feature-level demonstrations (clearly labelled, not digitized);
 * three 300 dpi PNG + vector PDF figures;
@@ -110,6 +112,9 @@ def _base_scenarios(seed: int) -> list[tuple[str, dict]]:
         ("scenario5_cone_violation_chemical_step",
          models.zero_electron_chemical_step(n_points_per_c=150, noise_rel=0.02,
                                             rng=np.random.default_rng(seed + 15))),
+        ("scenario6_zero_curvature_boundary_noiseless",
+         models.zero_curvature_boundary(n_points_per_c=120, noise_rel=0.0,
+                                        rng=np.random.default_rng(seed + 16))),
     ]
     return specs
 
@@ -305,6 +310,10 @@ def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int) -> dict:
             lambda rel, rng: models.zero_electron_chemical_step(n_points_per_c=150, noise_rel=rel, rng=rng),
             "cone",
         ),
+        "scenario6_zero_curvature_boundary": (
+            lambda rel, rng: models.zero_curvature_boundary(n_points_per_c=120, noise_rel=rel, rng=rng),
+            "zero_curv",
+        ),
     }
     results: dict = {}
     rng_master = np.random.default_rng(seed + 50000)
@@ -313,7 +322,7 @@ def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int) -> dict:
         rows = []
         t0 = time.time()
         for i in range(n_trials):
-            rel = noise_levels[i % len(noise_levels)]
+            rel = 0.02 if kind == "zero_curv" else noise_levels[i % len(noise_levels)]
             d = gen(rel, rng)
             rep = analyze(
                 d["E_V"], d["j_mA_cm2"], d.get("j_err_mA_cm2"), d.get("c_M"),
@@ -349,7 +358,7 @@ def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int) -> dict:
         fam_c1 = "unicyclic_all_electrochemical_with_stoich_bounds"
         summary: dict = {
             "n_trials": n_trials,
-            "noise_levels_rel": noise_levels,
+            "noise_levels_rel": [0.02] if kind == "zero_curv" else noise_levels,
             "bootstrap_replicates_per_trial": mc_bootstrap,
             "elapsed_s": round(dt, 2),
             "family_status_counts": fam_counts,
@@ -408,10 +417,29 @@ def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int) -> dict:
         if kind == "cone":
             recall_c1 = sum(1 for r in rows if r["verdicts"][fam_c1] == "falsified")
             spurious_a3 = sum(1 for r in rows if r["verdicts"][fam_a3] == "falsified")
+            spurious_b1 = sum(1 for r in rows if r["verdicts"][fam_b1] == "falsified")
             summary.update({
                 "recall_falsify_C1_cone": recall_c1 / n_trials,
                 "recall_count": recall_c1,
                 "spurious_A3_falsified_count": spurious_a3,
+                "false_positive_A3_rate": spurious_a3 / n_trials,
+                "false_positive_B1_rate": spurious_b1 / n_trials,
+            })
+        if kind == "zero_curv":
+            fp_a3 = sum(1 for r in rows if r["verdicts"][fam_a3] == "falsified")
+            fp_b1 = sum(1 for r in rows if r["verdicts"][fam_b1] == "falsified")
+            fp_c1 = sum(1 for r in rows if r["verdicts"][fam_c1] == "falsified")
+            summary.update({
+                "false_positive_A3_count": fp_a3,
+                "false_positive_A3_rate": fp_a3 / n_trials,
+                "false_positive_B1_count": fp_b1,
+                "false_positive_B1_rate": fp_b1 / n_trials,
+                "false_positive_C1_count": fp_c1,
+                "false_positive_C1_rate": fp_c1 / n_trials,
+                "consistent_A3_count": sum(1 for r in rows if r["verdicts"][fam_a3] == "consistent"),
+                "consistent_B1_count": sum(1 for r in rows if r["verdicts"][fam_b1] == "consistent"),
+                "consistent_C1_count": sum(1 for r in rows if r["verdicts"][fam_c1] == "consistent"),
+                "unknown_C1_count": sum(1 for r in rows if r["verdicts"][fam_c1] == "unknown"),
             })
         results[name] = {"summary": summary, "trials": rows}
     return results
@@ -518,7 +546,7 @@ def make_fig1(outdir: Path, base_specs: list[tuple[str, dict]], reports: dict,
                                                        fc=C_SURFACE, ec=C_GRID, lw=0.6))
     fig.suptitle(
         "Synthetic ground-truth landmark curves: Tafel response and apparent-$\\alpha$ curvature "
-        "(2% relative current noise; shaded bands: one-sided 95% bootstrap bounds)",
+        "(2% relative current noise; shaded bands: simultaneous sup-t 95% bootstrap bounds)",
         fontsize=11, color=C_INK, y=0.995,
     )
     fig.text(0.5, 0.005,
@@ -714,7 +742,9 @@ def write_report(outdir: Path, results: dict) -> Path:
     A("- OER/HER/CO2RR 文献条目标注 `literature_feature_demo`，`raw_curve_digitized=false`，"
       "仅使用 `project_lit_p2_mechanism_falsification.md` 中明确核实的经典特征值与 DOI，"
       "未编造任何离散 `(E, j)` 点或置信区间；定量曲率 `M` 与 `Γ_lo` 均标为 `null`。")
-    A("- 判定使用单侧 95% 下置信界；前提门控任一前提未知或不满足时一律返回 `unknown`。")
+    A("- 曲率判定使用同时 sup-t 95% 下置信带（Bootstrap 标准化上确界统计量临界值），"
+      "并附数值零容差 `curv_atol = 1e-4` V⁻¹；C1 锥检验同样使用同时上确界 Bootstrap 与 "
+      "`order_atol = 1e-4`。前提门控任一前提未知或不满足时一律返回 `unknown`。")
     A("")
     A("## 2. Frumkin 反演定理高精度核对（B(iii)）")
     A("")
@@ -733,7 +763,7 @@ def write_report(outdir: Path, results: dict) -> Path:
           f"{r['abs_error_exact']:.1e} | {r['theta_star']:.8f} | {r['Gamma_lo_cubic']:.10f} | "
           f"{r['Gamma_lo_cubic_blueprint']:.10f} |")
     A("")
-    A("## 3. 合成地标真值检验（5 类场景，2% 噪声基点 + 1%/2%/3% 噪声 Monte Carlo）")
+    A("## 3. 合成地标真值检验（6 类场景，含零曲率/锥边界场景 6；2% 噪声基点 + Monte Carlo）")
     A("")
     A("### 3.1 基点数据集 CLI 端到端判定（Bootstrap B=%d）" % results["config"]["base_bootstrap"])
     A("")
@@ -753,6 +783,8 @@ def write_report(outdir: Path, results: dict) -> Path:
         elif name.startswith("scenario5") and info.get("c1_cone"):
             extra = (f"C1 最大上界违例={info['c1_cone']['max_upper_violation']:.3f}，"
                      f"违例格点数={info['c1_cone']['n_violating_grid_points']}")
+        elif name.startswith("scenario6"):
+            extra = "无噪声零曲率边界（真曲率 0，真实 p=1=r_max·α_app 精确位于 C1 锥上界）"
         A(f"| {name} | {results['base_truth'][name]} | A3={v['ideal_unicyclic_plus_first_order_mass_transport']}, "
           f"B1={v['frumkin_repulsive_single_cycle']}, att={v['frumkin_attractive_single_cycle']}, "
           f"C1={v['unicyclic_all_electrochemical_with_stoich_bounds']} | "
@@ -767,13 +799,14 @@ def write_report(outdir: Path, results: dict) -> Path:
     A("### 3.2 噪声 Monte Carlo（每场景 %d 次，噪声 1%%/2%%/3%%，B=%d）"
       % (results["config"]["monte_carlo_trials"], results["config"]["mc_bootstrap"]))
     A("")
-    A("| 场景 | 假阳性率 (A3) | 假阳性率 (B1) | 召回率 | `M_low` 范围 (V⁻¹) | 备注 |")
-    A("|---|---|---|---|---|---|")
+    A("| 场景 | 假阳性率 (A3) | 假阳性率 (B1) | 假阳性率 (C1) | 召回率 | `M_low` 范围 (V⁻¹) | 备注 |")
+    A("|---|---|---|---|---|---|---|")
     mc = results["monte_carlo"]
     for name, block in mc.items():
         s = block["summary"]
         fp_a3 = s.get("false_positive_A3_rate")
         fp_b1 = s.get("false_positive_B1_rate")
+        fp_c1 = s.get("false_positive_C1_rate")
         recall = None
         note = ""
         if "recall_falsify_ideal_and_repulsive" in s:
@@ -787,27 +820,45 @@ def write_report(outdir: Path, results: dict) -> Path:
             note = f"M_low>0 次数={s['max_lower_ci_positive_count']}/{s['n_trials']}"
         elif "recall_falsify_C1_cone" in s:
             recall = s["recall_falsify_C1_cone"]
-            note = f"误报 A3={s['spurious_A3_falsified_count']}/{s['n_trials']}"
+            note = (f"误报 A3={s['spurious_A3_falsified_count']}/{s['n_trials']}，"
+                    f"误报 B1={s.get('false_positive_B1_rate', 0.0) * s['n_trials']:.0f}/{s['n_trials']}")
+        elif "false_positive_C1_rate" in s:
+            note = (f"2% 噪声；consistent A3/B1/C1 = "
+                    f"{s['consistent_A3_count']}/{s['consistent_B1_count']}/{s['consistent_C1_count']}，"
+                    f"unknown C1={s['unknown_C1_count']}")
         A(f"| {name} | {_fmt(fp_a3, 4) if fp_a3 is not None else '—'} | "
           f"{_fmt(fp_b1, 4) if fp_b1 is not None else '—'} | "
+          f"{_fmt(fp_c1, 4) if fp_c1 is not None else '—'} | "
           f"{_fmt(recall, 4) if recall is not None else '—'} | "
           f"[{_fmt(s['M_low_min'])}, {_fmt(s['M_low_max'])}] | {note} |")
     A("")
-    A("**验收核对**：")
+    A("**验收核对（以下均为本报告实测值）**：")
     mc1 = mc["scenario1_ideal_unicyclic_transport"]["summary"]
     mc2 = mc["scenario2_frumkin_repulsive_g2p5"]["summary"]
     mc3 = mc["scenario3_frumkin_attractive_gm2p8"]["summary"]
     mc4 = mc["scenario4_parallel_two_path"]["summary"]
     mc5 = mc["scenario5_cone_violation_chemical_step"]["summary"]
-    A(f"- 理想单循环 + 传质 + R_u：A3 假阳性率 = {mc1['false_positive_A3_rate']:.1%}（要求 0%）；"
-      f"B1 假阳性率 = {mc1['false_positive_B1_rate']:.1%}")
+    mc6 = mc["scenario6_zero_curvature_boundary"]["summary"]
+    A(f"- 理想单循环 + 传质 + R_u：A3 假阳性率 = {mc1['false_positive_A3_rate']:.1%}，"
+      f"B1 假阳性率 = {mc1['false_positive_B1_rate']:.1%}（实测）")
     A(f"- 排斥 Frumkin g=+2.5：A3 假阳性率 = {mc2['false_positive_A3_rate']:.1%}，"
-      f"B1 假阳性率 = {mc2['false_positive_B1_rate']:.1%}（要求 0%）")
+      f"B1 假阳性率 = {mc2['false_positive_B1_rate']:.1%}（实测）")
     A(f"- 吸引 Frumkin g=-2.8：A3+B1 排伪召回率 = {mc3['recall_falsify_ideal_and_repulsive']:.1%}；"
       f"Γ_low ≤ 2.8 比例 = {_fmt(mc3['gamma_low_le_true_fraction_among_positive'])}"
       f"（{mc3['gamma_low_le_true_count']}/{mc3['n_positive_M_low']}，要求 100%）")
     A(f"- 并行双路径：A3 排伪召回率 = {mc4['recall_falsify_ideal']:.1%}（要求 100%）")
-    A(f"- 反应级数–α 锥外违例：C1 排伪召回率 = {mc5['recall_falsify_C1_cone']:.1%}（要求 100%）")
+    A(f"- 反应级数–α 锥外违例：C1 排伪召回率 = {mc5['recall_falsify_C1_cone']:.1%}（要求 100%）；"
+      f"误报 A3 = {mc5.get('false_positive_A3_rate', 0.0):.1%}，"
+      f"误报 B1 = {mc5.get('false_positive_B1_rate', 0.0):.1%}")
+    s6_name = "scenario6_zero_curvature_boundary_noiseless"
+    v6 = base.get(s6_name, {}).get("verdicts", {})
+    A(f"- 零曲率边界场景 6（无噪声）：A3={v6.get('ideal_unicyclic_plus_first_order_mass_transport')}，"
+      f"B1={v6.get('frumkin_repulsive_single_cycle')}，"
+      f"C1={v6.get('unicyclic_all_electrochemical_with_stoich_bounds')}（要求三者均为 `consistent`）")
+    A(f"- 零曲率边界场景 6（2% 噪声 × {mc6['n_trials']} 次 Monte Carlo）："
+      f"A3 假阳性率 = {mc6['false_positive_A3_rate']:.1%}，"
+      f"B1 假阳性率 = {mc6['false_positive_B1_rate']:.1%}，"
+      f"C1 假阳性率 = {mc6['false_positive_C1_rate']:.1%}（要求 ≤10%，目标 ≤5%；实测值）")
     A("")
     A("## 4. 文献经典特征值示范（`literature_feature_demo`，非原始离散曲线）")
     A("")
@@ -816,13 +867,14 @@ def write_report(outdir: Path, results: dict) -> Path:
     for c in results["literature_cases"]["cases"]:
         dois = ", ".join(src["doi"] for src in c.get("sources", []))
         if c["case_id"].startswith("OER"):
-            feat = "OER Tafel 斜率 ~120 → ~40 mV/dec 下降"
-            concl = ("α_app 0.493 → 1.479（Δ>0，定性正曲率）；若为本征信号则排伪 A3 与 B1，"
-                     "需吸引 Frumkin/并行路径/结构重构；因缺数字化 E-j 点与 ΔE，"
-                     "`M_point`/`M_low`/`Γ_lo` 置空，门控 `unknown`")
-            quant = "α(120)=%.3f, α(40)=%.3f" % (
-                c["derived_quantities"]["alpha_app_at_120_mV_per_dec"],
-                c["derived_quantities"]["alpha_app_at_40_mV_per_dec"])
+            feat = "OER Tafel 斜率随过电位 ~30–60 → ~120 mV/dec 增大（负曲率）"
+            concl = ("α_app 随过电位减小，与理想单循环/覆盖度饱和（A3）及排斥 Frumkin（B1）一致，"
+                     "不构成排伪；仅当实验反常观测到斜率递减（正曲率）才触发 A3/B1 排伪；"
+                     "因缺数字化 E-j 点与 ΔE，`M_point`/`M_low`/`Γ_lo` 置空，门控 `unknown`")
+            quant = "α(30)=%.3f, α(60)=%.3f, α(120)=%.3f" % (
+                c["derived_quantities"]["alpha_app_at_30_mV_per_dec"],
+                c["derived_quantities"]["alpha_app_at_60_mV_per_dec"],
+                c["derived_quantities"]["alpha_app_at_120_mV_per_dec"])
         elif c["case_id"].startswith("HER"):
             feat = "HER 经典斜率 120/40/30 mV/dec（Volmer/Heyrovsky/Tafel）"
             concl = ("不同机理特征值，不是单条连续曲线；若单曲线随 η 递减则为正曲率；"

@@ -41,50 +41,65 @@ def build_literature_feature_cases() -> dict:
     cases: list[dict] = []
 
     # ------------------------------------------------------------------ 1
-    b_hi = 120.0  # mV/dec at lower overpotential
-    b_lo = 40.0   # mV/dec at higher overpotential
-    a_hi = alpha_from_tafel_slope(b_hi)
-    a_lo = alpha_from_tafel_slope(b_lo)
+    b_lo_lo = 30.0   # mV/dec at lower overpotential (30-60 mV/dec range)
+    b_lo_hi = 60.0
+    b_hi = 120.0     # mV/dec at higher overpotential
+    a_30 = alpha_from_tafel_slope(b_lo_lo)
+    a_60 = alpha_from_tafel_slope(b_lo_hi)
+    a_120 = alpha_from_tafel_slope(b_hi)
     cases.append({
-        "case_id": "OER_IrO2_NiFeLDH_tafel_slope_decrease_120_to_40",
-        "title": "OER on IrO2 / NiFe-LDH classes: reported Tafel slope decrease ~120 -> ~40 mV/dec",
+        "case_id": "OER_IrO2_NiFeLDH_tafel_slope_increase_30_60_to_120",
+        "title": (
+            "OER on IrO2 / NiFe-LDH classes: reported Tafel slope increases with overpotential "
+            "(~30-60 -> ~120 mV/dec)"
+        ),
         "data_type": "literature_feature_demo",
         "raw_curve_digitized": False,
         "quantitative_CI": None,
         "reported_feature": {
             "description": (
-                "Tafel slope decreases from ~120 mV/dec at low overpotential to ~40 mV/dec "
-                "at higher overpotential (OER slope drift on IrO2/RuO2/NiFe-LDH classes). "
+                "Literature reports for OER on IrO2 / RuO2 / NiFe-LDH classes that the Tafel "
+                "slope increases with increasing overpotential from ~30-60 mV/dec at low "
+                "overpotential to ~120 mV/dec at higher overpotential (Shinagawa et al. 2015; "
+                "Marshall & Vaisson-Bethune 2015; van der Heijden et al. 2024).  This corresponds "
+                "to decreasing alpha_app (negative curvature), consistent with the ideal "
+                "unicyclic + first-order mass-transport family and repulsive Frumkin behaviour.  "
                 "Reported as a qualitative literature feature, not a digitized curve."
             ),
-            "tafel_slope_low_overpotential_mV_per_dec": b_hi,
-            "tafel_slope_high_overpotential_mV_per_dec": b_lo,
+            "tafel_slope_low_overpotential_mV_per_dec_range": [b_lo_lo, b_lo_hi],
+            "tafel_slope_high_overpotential_mV_per_dec": b_hi,
             "potential_difference_dE_V": None,
         },
         "sources": [
-            {"doi": "10.1021/ja407115p", "citation": "McCrory et al., J. Am. Chem. Soc. 135, 16977 (2013)"},
-            {"doi": "10.1021/ja510442p", "citation": "McCrory et al., J. Am. Chem. Soc. 137, 4347 (2015)"},
-            {"doi": "10.1021/acsenergylett.4c00266", "citation": "van der Heijden et al., ACS Energy Lett. 9, 1871 (2024)"},
-            {"doi": "10.1016/j.elecom.2015.09.019", "citation": "Marshall & Vaisson-Bethune, Electrochem. Commun. 61, 23 (2015)"},
+            {"doi": "10.1038/srep13801",
+             "citation": "Shinagawa, Garcia-Esparza, Takanabe, Sci. Rep. 5, 13801 (2015)"},
+            {"doi": "10.1016/j.elecom.2015.09.019",
+             "citation": "Marshall & Vaisson-Bethune, Electrochem. Commun. 61, 23 (2015)"},
+            {"doi": "10.1021/acsenergylett.4c00266",
+             "citation": "van der Heijden et al., ACS Energy Lett. 9, 1871 (2024)"},
         ],
         "derived_quantities": {
-            "alpha_app_at_120_mV_per_dec": a_hi,
-            "alpha_app_at_40_mV_per_dec": a_lo,
-            "delta_alpha_per_potential_direction": a_lo - a_hi,
-            "qualitative_curvature_sign": "positive" if a_lo > a_hi else "negative",
+            "alpha_app_at_30_mV_per_dec": a_30,
+            "alpha_app_at_60_mV_per_dec": a_60,
+            "alpha_app_at_120_mV_per_dec": a_120,
+            "delta_alpha_60_to_120": a_120 - a_60,
+            "qualitative_curvature_sign": "negative" if a_120 < a_60 else "positive",
         },
         "diagnostic": {
             "status": "qualitative_feature_only",
-            "qualitative_positive_curvature_sign": bool(a_lo > a_hi),
+            "qualitative_positive_curvature_sign": bool(a_120 > a_60),
             "M_point_V_inv": None,
             "M_low_V_inv": None,
             "gamma_min_point": None,
             "gamma_min_lower_ci": None,
             "A3_family_implication": (
-                "If the slope decrease is intrinsic (not an iR/transport/measurement artefact), "
-                "the positive curvature region would falsify the ideal unicyclic + first-order "
-                "mass-transport family (A3) and the repulsive-Frumkin single-cycle family (B1), "
-                "and would require attractive Frumkin interaction, parallel pathways or surface "
+                "The literature-reported increase of Tafel slope from ~30-60 to ~120 mV/dec "
+                "with increasing overpotential is negative curvature (decreasing alpha_app) and "
+                "is CONSISTENT with the ideal unicyclic + first-order mass-transport family (A3) "
+                "and with repulsive Frumkin single cycles (B1); it is not a falsification signal.  "
+                "Only an anomalous experimental observation of a DECREASING Tafel slope (positive "
+                "curvature, increasing alpha_app) with increasing overpotential would falsify A3/B1 "
+                "and require attractive Frumkin interaction, parallel pathways or surface "
                 "reconstruction.  No quantitative Gamma lower bound is claimed without digitized "
                 "E-j points (missing Delta E and measurement uncertainty)."
             ),
@@ -92,8 +107,9 @@ def build_literature_feature_cases() -> dict:
             "caveats": (
                 "Literature review item 2.1 notes that slope drift is often misattributed to an "
                 "RDS switch; coverage changes, Frumkin interaction, surface reconstruction, "
-                "ohmic drop and mass transport can all contribute.  M7: observed positive "
-                "curvature is conservative falsification evidence only if not an artefact."
+                "ohmic drop and mass transport can all contribute.  M7: an observed positive "
+                "curvature is conservative falsification evidence only if not an artefact; the "
+                "usual reported OER slope increase is negative curvature and not such evidence."
             ),
         },
     })
@@ -107,8 +123,15 @@ def build_literature_feature_cases() -> dict:
     for name, b in slopes.items():
         a = alpha_map[name]
         # using the reported alpha itself as the step transfer coefficient:
-        r_min = 1.0
-        r_max = 1.0 / a if a > 0 else math.inf
+        valid_step = bool(a <= 1.0 + 1e-12)
+        r_min = 1.0 if valid_step else None
+        r_max = (1.0 / a) if (valid_step and a > 0) else None
+        order_cone_low = r_min * a if valid_step else None
+        order_cone_high = r_max * a if (valid_step and r_max is not None) else None
+        if (order_cone_low is not None and order_cone_high is not None
+                and order_cone_low > order_cone_high):
+            order_cone_low = None
+            order_cone_high = None
         cone_predictions[name] = {
             "tafel_slope_mV_per_dec": b,
             "alpha_app": a,
@@ -116,9 +139,9 @@ def build_literature_feature_cases() -> dict:
             "candidate_nu": 1.0,
             "r_min": r_min,
             "r_max": r_max,
-            "order_cone_low": r_min * a,
-            "order_cone_high": r_max * a if math.isfinite(r_max) else None,
-            "valid_C1_step_alpha_le_1": bool(a <= 1.0 + 1e-12),
+            "order_cone_low": order_cone_low,
+            "order_cone_high": order_cone_high,
+            "valid_C1_step_alpha_le_1": valid_step,
         }
     cases.append({
         "case_id": "HER_classical_tafel_slopes_Volmer_Heyrovsky_Tafel",
@@ -177,7 +200,7 @@ def build_literature_feature_cases() -> dict:
         },
         "sources": [
             {"doi": "10.1021/acsenergylett.3c00442",
-             "citation": "Watkins et al., ACS Energy Lett. (2023), Hydrodynamics Change Tafel Slopes in Electrochemical CO2 Reduction on Copper"},
+             "citation": "Watkins et al., ACS Energy Lett. 8, 2185-2192 (2023), Hydrodynamics Change Tafel Slopes in Electrochemical CO2 Reduction on Copper"},
         ],
         "derived_quantities": {},
         "diagnostic": {
