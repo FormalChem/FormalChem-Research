@@ -100,10 +100,30 @@ def build_report(args) -> dict:
     kp_hi, km_hi = rates_from_G(G0, Ea_vec, alpha_vec, nu_vec, n_vec, beta, f_th, eta_max)
     J_ss_eta_max = unicyclic_net_flux(kp_hi, km_hi)
     sab_ceiling = sabatier_ceiling(alpha, eta_max, nu_vec, Ea_vec, beta, f_th)
-    # A2 fast-limit upper bound at the pulse duty
-    a2 = a2_fast_limit_analysis(alpha, u_low, u_high, delta,
-                                nu=nu_vec, Ea=Ea_vec, beta=beta)
-    fast_upper = a2.get("max_G0_fast_upper_bound")
+    # A2 fast-limit upper bound at the pulse duty (strictly 0 < alpha < 1)
+    if 0.0 < alpha < 1.0:
+        a2 = a2_fast_limit_analysis(alpha, u_low, u_high, delta,
+                                    nu=nu_vec, Ea=Ea_vec, beta=beta)
+        fast_upper = a2.get("max_G0_fast_upper_bound")
+    else:
+        a2 = {
+            "alpha": float(alpha),
+            "u1": float(u_low),
+            "u2": float(u_high),
+            "delta": float(delta),
+            "u_bar": float(delta * u_low + (1.0 - delta) * u_high),
+            "u_eff": float("nan"),
+            "Phi": float("nan"),
+            "E_g": float("nan"),
+            "g_u_bar": float("nan"),
+            "jensen_gain_ratio": None,
+            "u_c": None,
+            "domain_ok": False,
+            "jensen_regime": "out_of_domain",
+            "max_G0_upper_bound_coeff": float("nan"),
+            "max_G0_equality_condition": "endpoint alpha in {0,1}: strict A2 statement does not apply",
+        }
+        fast_upper = None
     # Slow-limit static flux at the two endpoints (for the equal-alpha 2-step)
     J1 = unicyclic_net_flux(*rates_from_G(G0, Ea_vec, alpha_vec, nu_vec, n_vec,
                                           beta, f_th, eta_low))
@@ -152,8 +172,9 @@ def build_report(args) -> dict:
     if 0.0 < alpha < 1.0:
         convex_interval = (max(u_c, 0.0), "infinity")
         pulse_in_concave = bool(alpha < 0.5 and min(u_low, u_high) < u_c)
-        # Determine whether the pulse crosses the convexity threshold.
-        if alpha >= 0.5:
+        if not a2["domain_ok"]:
+            regime_text = "out of A2 domain (requires u(t) >= 0 and u_eff > 0): no gain/loss verdict"
+        elif alpha >= 0.5:
             regime_text = "positive half-line convex: Jensen gain expected"
         elif max(u_low, u_high) <= u_c:
             regime_text = "pulse entirely in concave region (0, u_c): Jensen loss expected"
@@ -302,8 +323,11 @@ def print_report(rep: dict) -> None:
     print(f"  u_bar = {b['u_bar']:.4f}, u_eff = {b['u_eff']:.4f}, Phi = {b['Phi']:.6f}")
     print(f"  convexity threshold u_c = 2 ln((1-alpha)/alpha) = {_fmt(b['u_c'])}")
     print(f"  E[g(u)] = {b['E_g']:.6f}, g(u_bar) = {b['g_u_bar']:.6f}")
-    print(f"  Jensen gain ratio = {b['jensen_gain_ratio']:.6f} "
-          f"({b['jensen_gain_percent']:+.3f}%), regime: {b['jensen_regime']}")
+    if b["jensen_gain_ratio"] is not None:
+        print(f"  Jensen gain ratio = {b['jensen_gain_ratio']:.6f} "
+              f"({b['jensen_gain_percent']:+.3f}%), regime: {b['jensen_regime']}")
+    else:
+        print(f"  Jensen gain ratio = N/A (regime: {b['jensen_regime']})")
     print(f"  regime: {b['regime_text']}")
     print(f"  domain u_eff > 0: {b['domain_ok']}")
     print(f"  max_G0 upper bound coefficient (A_+ - A_-): {b['max_G0_upper_bound_coeff']:.6f}")
@@ -432,7 +456,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--A-x", type=float, default=0.1,
                    help="binding-energy modulation half-amplitude A_x [eV]")
     p.add_argument("--beta", type=float, default=1.0,
-                   help="inverse temperature beta in eV^-1 (LSR exponent)")
+                   help="independent inverse-temperature parameter beta [eV^-1] for LSR/resonance example "
+                        "(default 1.0 follows blueprint numerical witnesses; NOT auto-linked to --temperature)")
     p.add_argument("--nu", type=float, default=1.0,
                    help="equal prefactor nu for the two-step LSR example")
     p.add_argument("--Ea", type=float, default=0.0,
@@ -455,6 +480,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.self_test:
         return run_self_test()
+    if not (0.0 < args.alpha < 1.0):
+        parser.error("--alpha must lie strictly in (0, 1) (endpoints alpha in {0, 1} are outside strict A2/Theorem U bounds)")
     rep = build_report(args)
     if args.json:
         print(json.dumps(rep, indent=2, ensure_ascii=False))

@@ -475,10 +475,18 @@ def a2_fast_limit_analysis(alpha: float, u1: float, u2: float, delta: float,
     E_g = float(delta * float(a2_g(u1, alpha)) +
                 (1.0 - delta) * float(a2_g(u2, alpha)))
     g_ubar = float(a2_g(u_bar, alpha))
-    gain_ratio = E_g / g_ubar if g_ubar != 0 else None
-    u_eff = math.log(A_plus / A_minus) if A_plus > A_minus else (
-        math.log(A_plus / A_minus) if A_plus > 0 and A_minus > 0 else float("nan"))
+    u_eff = math.log(A_plus / A_minus) if A_plus > 0 and A_minus > 0 else float("nan")
+    domain_ok = bool(u_eff > 0.0 and min(u1, u2) >= 0.0)
+    gain_ratio = (E_g / g_ubar) if (domain_ok and g_ubar > 0.0) else None
     Phi = float((A_plus ** (1.0 - alpha)) * (A_minus ** alpha))
+    if not domain_ok:
+        regime = "out_of_domain"
+    elif gain_ratio is not None and gain_ratio > 1.0 + 1e-12:
+        regime = "gain"
+    elif gain_ratio is not None and gain_ratio < 1.0 - 1e-12:
+        regime = "loss"
+    else:
+        regime = "neutral"
     out = {
         "alpha": float(alpha),
         "u1": float(u1),
@@ -493,10 +501,8 @@ def a2_fast_limit_analysis(alpha: float, u1: float, u2: float, delta: float,
         "g_u_bar": g_ubar,
         "jensen_gain_ratio": float(gain_ratio) if gain_ratio is not None else None,
         "u_c": a2_u_c(alpha),
-        "domain_ok": bool(u_eff > 0.0),
-        "jensen_regime": ("gain" if gain_ratio is not None and gain_ratio > 1.0 + 1e-12
-                          else ("loss" if gain_ratio is not None and gain_ratio < 1.0 - 1e-12
-                                else "neutral")),
+        "domain_ok": domain_ok,
+        "jensen_regime": regime,
         "max_G0_upper_bound_coeff": float(A_plus - A_minus),
         "max_G0_equality_condition": (
             "G_i^0 all equal AND nu_i*exp(-beta*Ea_i) all equal (R-P1 Major 1)"
