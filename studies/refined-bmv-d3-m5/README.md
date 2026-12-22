@@ -6,12 +6,12 @@ Unconditional resolution of the refined Bessis-Moussa-Villani lower-bound conjec
 - **Verification:** Full Lean Kernel
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/RefinedBMV/`](../../lean/Conjectures/RefinedBMV/) · [`workspaces/Phase7D3M5AllN/`](workspaces/Phase7D3M5AllN/)
+- **Lean sources:** [`workspaces/Phase7D3M5AllN/`](workspaces/Phase7D3M5AllN/) · companion [`lean/Conjectures/RefinedBMV/`](../../lean/Conjectures/RefinedBMV/)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
 
-`ConjectureE 3 n 5`, `ConjectureL 3 n 5`, and `ConjectureL 3 5 n` are proved for every integer $n \ge 1$, together with the continuum limit `0 ≤ continuousDefect 5 H B`. General $(d,m)$ regimes beyond $(3,5)$ remain open.
+`ConjectureE 3 n 5`, `ConjectureL 3 n 5`, and `ConjectureL 3 5 n` are proved for every integer $n \ge 1$, together with the continuum limit `0 ≤ continuousDefect 5 H B`. General $(d,m)$ regimes beyond $(3,5)$ remain open. The root-Lake companion modules under `lean/Conjectures/RefinedBMV/` are independent and not imported by `workspaces/Phase7D3M5AllN/`; they contain only conditional/asymptotic results (e.g. `d3_m5_unconditional_of_sigma_ge_prod` is conditional on `diagProd ≤ sigma`), none of Theorem 2.3. The `verify.py` output field `nonstandard=0` is a literal; the actual guarantee is the `throwError` abort.
 
 ## Verify
 
@@ -21,12 +21,12 @@ python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/p
 
 ## Contents
 
-- `paper/` — 17-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/Phase7D3M5AllN/` — the 5,100-module all-$n$ development and its `verify.py` runner.
-- `evidence/` — exploratory searches and reports; superseded `lean*` workspaces, design directories, and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
+- `evidence/` — contains `phase6_design/probes/certificate_dagger4_false.json` (the `dagger4` witness); superseded drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 
-Root-Lake companion modules: [`lean/Conjectures/RefinedBMV/`](../../lean/Conjectures/RefinedBMV/).
+Root-Lake companion modules: [`lean/Conjectures/RefinedBMV/`](../../lean/Conjectures/RefinedBMV/). These are **not** imported by `workspaces/Phase7D3M5AllN/`; they contain only conditional/asymptotic results and none of the four statements of Theorem 2.3. In particular `d3_m5_unconditional_of_sigma_ge_prod` is conditional on `diagProd ≤ sigma`, `conjectureE_eventually_of_leading_pos` is eventual with five premises (`0<M` greatest eigenvalue, `2≤m`, `0<leading`, Hermitian/PSD coupling), and `rankOne_E` covers only rank-one `B = σ vv*` for `m≥2` with `Even m ∨ 0 ≤ σ`.
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)
