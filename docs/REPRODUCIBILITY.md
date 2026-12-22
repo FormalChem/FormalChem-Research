@@ -33,7 +33,7 @@ Exits `0` only when all `19/19` digests match byte-for-byte. Pass `--manifest <p
 
 ### Repository structural integrity check
 
-Verifies the 19 statement hashes, every path in [`registry/studies.json`](../registry/studies.json), [`registry/formalization.yaml`](../registry/formalization.yaml) and [`registry/workspaces.json`](../registry/workspaces.json), the 21 study directories (`paper/main.pdf`, `README.md`, `README.zh-CN.md`), zero case-insensitive path collisions across `git ls-files`, zero broken relative links in live documentation, zero TeX intermediates, valid `srcDir` entries in [`lakefile.toml`](../lakefile.toml), and (unless `--skip-axioms` is passed) the live `--all-registered` Lean axiom audit:
+Verifies the 19 statement hashes, every path in [`registry/studies.json`](../registry/studies.json), [`registry/formalization.yaml`](../registry/formalization.yaml) and [`registry/workspaces.json`](../registry/workspaces.json), the 23 study directories (`paper/main.pdf`, `README.md`, `README.zh-CN.md`), zero case-insensitive path collisions across `git ls-files`, zero broken relative links in live documentation, zero TeX intermediates, valid `srcDir` entries in [`lakefile.toml`](../lakefile.toml), and (unless `--skip-axioms` is passed) the live `--all-registered` Lean axiom audit:
 
 ```bash
 # Structural checks only (no Lean invocation; fast)
@@ -50,7 +50,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py
 [`scripts/verify.py`](../scripts/verify.py) reads [`registry/studies.json`](../registry/studies.json) and exposes every study's verification command(s) uniformly:
 
 ```bash
-python3 -B scripts/verify.py --list                               # all 21 studies grouped by chemlib domain
+python3 -B scripts/verify.py --list                               # all 23 studies grouped by chemlib domain
 python3 -B scripts/verify.py lj2d-crystallization --dry-run       # print the exact command(s)
 python3 -B scripts/verify.py lj2d-crystallization                 # run the verification
 ```
@@ -67,7 +67,7 @@ python3 -B scripts/verify.py lj2d-crystallization                 # run the veri
 bash scripts/build_all.sh
 ```
 
-This builds `GACPersistence`, `Papers`, `ComparatorChallenges`, and `Conjectures` (1,574 root-buildable Lean modules in total), then prints the catalog of non-root `workspaces`, `rooted_verifiers`, and `external_archives` from [`registry/workspaces.json`](../registry/workspaces.json) that are not run by `build_all.sh`.
+This builds `GACPersistence`, `Papers`, `ComparatorChallenges`, and `Conjectures` (1,606 root-buildable Lean modules in total), then prints the catalog of non-root `workspaces`, `rooted_verifiers`, and `external_archives` from [`registry/workspaces.json`](../registry/workspaces.json) that are not run by `build_all.sh`.
 
 ### Build an individual library or module
 
@@ -240,7 +240,7 @@ cd studies/<slug>/paper
 tectonic -X compile main.tex
 ```
 
-For the full list of all 21 studies and their Lean mappings, see [`studies/README.md`](../studies/README.md).
+For the full list of all 23 studies and their Lean mappings, see [`studies/README.md`](../studies/README.md).
 
 ---
 

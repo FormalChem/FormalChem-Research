@@ -9,7 +9,7 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 | `MaterialsAndSolidState` | 2 | 0 | 0 | 0 |
 | `Structure` | 4 | 0 | 1 | 0 |
 | `Kinetics` | 3 | 3 | 2 | 0 |
-| `Electrochemistry` | 1 | 2 | 1 | 0 |
+| `Electrochemistry` | 3 | 2 | 1 | 0 |
 | `StatisticalMechanics` | 2 | 0 | 1 | 0 |
 | `Thermodynamics` | 1 | 0 | 1 | 0 |
 | `OrganicAndInorganic` | 1 | 0 | 0 | 0 |
@@ -18,7 +18,7 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 
 ---
 
-## 1. Frontier research studies (`studies/`, 21)
+## 1. Frontier research studies (`studies/`, 23)
 
 Each study bundles a compiled paper (`paper/`), an English landing page (`README.md`), a Chinese
 deep-dive guide (`README.zh-CN.md`), and its `workspaces/` and `evidence/` where present.
@@ -60,11 +60,13 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 | [`enzyme-crnt/`](../studies/enzyme-crnt/) | [PDF](../studies/enzyme-crnt/paper/main.pdf) | [中文](../studies/enzyme-crnt/README.zh-CN.md) | Full Lean Kernel | Two open conjectures in enzymatic chemical reaction network theory resolved |
 | [`lower-endotactic-persistence/`](../studies/lower-endotactic-persistence/) | [PDF](../studies/lower-endotactic-persistence/paper/main.pdf) | [中文](../studies/lower-endotactic-persistence/README.zh-CN.md) | Full Lean Kernel | Uniform persistence in arbitrary-dimension lower-endotactic reaction networks |
 
-### `Electrochemistry` (1)
+### `Electrochemistry` (3)
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
 | [`electrocatalysis-limits/`](../studies/electrocatalysis-limits/) | [PDF](../studies/electrocatalysis-limits/paper/main.pdf) | [中文](../studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic-thermodynamic limits in multi-step electrocatalysis |
+| [`dynamic-electrocatalysis/`](../studies/dynamic-electrocatalysis/) | [PDF](../studies/dynamic-electrocatalysis/paper/main.pdf) | [中文](../studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs |
+| [`mechanism-falsification/`](../studies/mechanism-falsification/) | [PDF](../studies/mechanism-falsification/paper/main.pdf) | [中文](../studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves |
 
 ### `StatisticalMechanics` (2)
 

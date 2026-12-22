@@ -1,0 +1,33 @@
+# Strict Limits and Design Rules for Pulsed Electrocatalysis: A Machine-Checked Envelope Theory from Pure-Potential No-Go to Capacitive Frequency Cutoffs
+
+A machine-checked envelope theory for pulsed electrocatalysis. The paper proves a universal dynamic envelope bound for any periodic occupation measure, a pure-potential pulsing no-go theorem, a binding-energy-modulation envelope with an exact two-step linear-scaling closed form, averaging limits with the convexity threshold $u_c = 2\ln[(1-\alpha)/\alpha]$, a slow-pulse selectivity bound, and an electrolyzer capacitive frequency cutoff.
+
+- **Domain (chemlib):** `Electrochemistry`
+- **Verification:** Full Lean Kernel
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
+- **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
+- **Lean sources:** [`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)
+- **Toolkit:** [`tools/dynamic_electrocatalysis/`](../../tools/dynamic_electrocatalysis/)
+- **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
+
+## Key result
+
+Theorem U bounds any periodic occupation measure by the static unicyclic flux at the pointwise rate envelope, for any waveform, frequency, period, and step count. Corollary 1 gives a pure-potential pulsing no-go with Sabatier and heterogeneous harmonic ceilings; Corollary 2 gives a binding-energy-modulation envelope, an exact two-step linear-scaling closed form, and a static-realizability no-go. Averaging limits A1--A3 locate the exact convexity threshold $u_c = 2\ln[(1-\alpha)/\alpha]$; C1 bounds slow-pulse selectivity; D2 and D2b give electrolyzer efficiency and galvanic net-power frequency cutoffs.
+
+The formalization comprises five Lean 4.36 modules under `lean/Conjectures/DynamicElectrocatalysis/` (1,901 lines, 280 environment constants, `nonstandard=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The Lean modules and the eight-file toolkit `tools/dynamic_electrocatalysis/` are publicly available at `github.com/FormalChem/FormalChem-Research` on branch `research/integration` at commit `10999010` (full SHA `109990101068c2d093ab484a783b7816c9f25796`), pending review and a pull request to merge into `main`.
+
+## Verify
+
+```bash
+lake build Conjectures.DynamicElectrocatalysis.Statement
+```
+
+## Contents
+
+- `paper/` — 25-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
+
+## See also
+
+Lean sources: [`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/).
+- Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
+- Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

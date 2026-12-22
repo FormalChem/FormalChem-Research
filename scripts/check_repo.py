@@ -98,8 +98,8 @@ def broken_links():
 
 def study_registry_problems(studies):
     problems = []
-    if len(studies) != 21:
-        problems.append(f"expected 21 studies in registry/studies.json, found {len(studies)}")
+    if len(studies) != 23:
+        problems.append(f"expected 23 studies in registry/studies.json, found {len(studies)}")
     slugs = [s.get("slug") for s in studies]
     if len(set(slugs)) != len(slugs):
         problems.append("duplicate slug in registry/studies.json")
@@ -159,10 +159,10 @@ def main():
     pdfs = [p for p in papers if (p / "paper" / "main.pdf").is_file()]
     en_readmes = [p for p in study_dirs if (p / "README.md").is_file()]
     zh_readmes = [p for p in study_dirs if (p / "README.zh-CN.md").is_file()]
-    print(f"studies: {len(study_dirs)} directories, {len(pdfs)}/21 PDFs, "
-          f"{len(en_readmes)}/21 English READMEs, {len(zh_readmes)}/21 Chinese READMEs", flush=True)
-    if len(study_dirs) != 21 or len(pdfs) != 21 or len(en_readmes) != 21 or len(zh_readmes) != 21:
-        errors.append(f"expected 21 study directories each with paper/main.pdf, README.md and README.zh-CN.md; "
+    print(f"studies: {len(study_dirs)} directories, {len(pdfs)}/23 PDFs, "
+          f"{len(en_readmes)}/23 English READMEs, {len(zh_readmes)}/23 Chinese READMEs", flush=True)
+    if len(study_dirs) != 23 or len(pdfs) != 23 or len(en_readmes) != 23 or len(zh_readmes) != 23:
+        errors.append(f"expected 23 study directories each with paper/main.pdf, README.md and README.zh-CN.md; "
                       f"found {len(study_dirs)} directories, {len(pdfs)} PDFs, "
                       f"{len(en_readmes)} English READMEs, {len(zh_readmes)} Chinese READMEs")
     for old in ("manuscripts", "workspaces", "evidence"):
