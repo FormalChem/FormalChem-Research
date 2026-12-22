@@ -64,7 +64,14 @@ def compile_source(box, path, name, source, deadline, emit=False):
         if emit:
             args += ["-o", f"/out/{name}.olean"]
         result = box.run([*args, f"{name}.lean"], path, out if emit else None, deadline=deadline)
-        messages = [json.loads(line) for line in result.stdout.splitlines()]
+        messages = []
+        for line in result.stdout.splitlines():
+            if not line.strip():
+                continue
+            try:
+                messages.append(json.loads(line))
+            except json.JSONDecodeError:
+                messages.append({"severity": "error", "data": f"non-json stdout: {line[:200]}", "pos": {"line": 0}})
         errors = [m for m in messages if m["severity"] == "error" or
                   (m["severity"] == "warning" and
                    any(word in m["data"] for word in ("sorry", "admit")))]
@@ -99,7 +106,6 @@ class Verifier:
 
             compile("Shared", task.shared, True)
             compile("Parse", guard.parser_source(task.scope, task.header, body, task.closing))
-            compile("Candidate", task.source(body))
             compile("Candidate", task.source(body), True)
             # Spec is deliberately unavailable to the candidate.
             if task.signature:

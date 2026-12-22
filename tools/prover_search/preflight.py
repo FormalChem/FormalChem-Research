@@ -140,6 +140,25 @@ def ledger_checks(folder):
         if reason == "overdue":
             require(row["actual_gpu_seconds"] >= 125, "overrun lost")
         print(reason, FROZEN, "reserved", 120, "measured", row["actual_gpu_seconds"])
+    # Verify _recover proactively reaps a verified own orphan process and reconciles conservatively.
+    reap_ledger = new_ledger(folder / "reap_orphan.json")
+    reap_ledger.reserve("lost_orphan", "B", [CPU], 120)
+    sleeper = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"], start_new_session=True)
+    try:
+        with reap_ledger.transaction() as data:
+            row = data["entries"][0]
+            row["proc_start_time"] -= 1
+            row["tracked_pids"] = [dict(pid=sleeper.pid, proc_start_time=proc_start(sleeper.pid))]
+        reap_ledger.reserve("after_reap", "C", [CPU], 120)
+        sleeper.wait(timeout=5)
+        data = json.loads(reap_ledger.path.read_text())
+        require(data["entries"][0]["status"] == "reconciled_conservative"
+                and data["entries"][0]["actual_gpu_seconds"] == 120, "orphan reap reconciliation failed")
+        print("crash orphan reaped and reconciled_conservative 120/120")
+    finally:
+        if sleeper.poll() is None:
+            sleeper.kill()
+            sleeper.wait()
 
 
 def orphan_check(folder):

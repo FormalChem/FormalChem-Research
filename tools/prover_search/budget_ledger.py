@@ -7,7 +7,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
-import tempfile
+import signal
 import time
 from uuid import uuid4
 
@@ -36,8 +36,11 @@ def utc():
 
 def proc_start(pid):
     try:
-        return int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[19])
-    except (FileNotFoundError, ProcessLookupError):
+        fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+        if fields[0] in ("Z", "X"):
+            return None
+        return int(fields[19])
+    except (FileNotFoundError, ProcessLookupError, IndexError, ValueError):
         return None
 
 
@@ -62,20 +65,56 @@ def elapsed(entry):
     return ((delta + 999_999_999) // 1_000_000_000) * entry["num_gpus"]
 
 
+def _reap_tracked_orphans(entry):
+    """Terminate verified own tracked PIDs (matched by boot_id + /proc starttime) on crash recovery."""
+    if entry.get("boot_id") != BOOT:
+        return
+    me = os.getpid()
+    tracked = [(p.get("pid"), p.get("proc_start_time")) for p in entry.get("tracked_pids", [])
+               if p.get("pid") and p.get("pid") != me and p.get("proc_start_time") is not None]
+    if not tracked:
+        return
+    for sig, wait_s in ((signal.SIGTERM, 1.5), (signal.SIGKILL, 1.0)):
+        live = [(pid, st) for pid, st in tracked if alive(pid, st)]
+        if not live:
+            return
+        for pid, st in live:
+            try:
+                fd = os.pidfd_open(pid)
+                try:
+                    if alive(pid, st):
+                        signal.pidfd_send_signal(fd, sig)
+                finally:
+                    os.close(fd)
+            except (ProcessLookupError, PermissionError, OSError):
+                pass
+        deadline = time.monotonic() + wait_s
+        while time.monotonic() < deadline:
+            if not any(alive(pid, st) for pid, st in live):
+                return
+            time.sleep(0.05)
+
+
 def write(path, data):
     data["updated_at"] = datetime.now(timezone(timedelta(hours=8))).isoformat()
-    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
-        tmp = Path(folder) / path.name
+    tmp = path.parent / f".{path.name}.tmp.{os.getpid()}.{uuid4().hex[:8]}"
+    try:
         with tmp.open("x") as out:
             json.dump(data, out, ensure_ascii=False, indent=2, allow_nan=False)
             out.flush()
             os.fsync(out.fileno())
         os.replace(tmp, path)
-        fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    except Exception:
         try:
-            os.fsync(fd)
-        finally:
-            os.close(fd)
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
 
 
 def seconds(value):
@@ -175,6 +214,7 @@ class Ledger:
                          actual_gpuh=None if measured is None else round(measured / 3600, 6),
                          settlement_note="live overrun or invalid clock")
             else:
+                _reap_tracked_orphans(e)
                 self._finish(e, "reconciled_conservative", "lost supervisor")
 
     def reserve(self, run_id, arm, cards, amount=None):

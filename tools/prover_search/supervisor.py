@@ -161,8 +161,11 @@ def supervise(ledger, run_id, arm, cards, command, *, amount=None, inventory=gpu
                 if gpu_guard.foreign(cards_now, e["gpu_uuids"], workers):
                     status, note = "aborted", "foreign_gpu_contention"
                     break
-                if ledger.update(attempt, tracked)["status"] == FROZEN:
-                    raise Blocked(FROZEN)
+                try:
+                    if ledger.update(attempt, tracked)["status"] == FROZEN:
+                        raise Blocked(FROZEN)
+                except BlockingIOError:
+                    pass
                 next_check = now + 10
             time.sleep(0.2)
     finally:
