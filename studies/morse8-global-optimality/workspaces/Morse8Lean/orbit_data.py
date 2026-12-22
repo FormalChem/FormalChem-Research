@@ -8,10 +8,11 @@ from cell_data import batches, header, emit_matrices
 from generate_shards import rat
 from projection_data import UNIT, code_of, initial
 
+HERE = Path(__file__).resolve().parent
+
 
 def groups(n, *, load_rows=True):
-    path = (Path(__file__).resolve().parents[4] / "studies/morse8-global-optimality/evidence/morse8_data"
-            / "orbit_coefficients.json")
+    path = HERE.parents[1] / "evidence/morse8_data/orbit_coefficients.json"
     base = [group for group in json.loads(path.read_text()) if group['n']==n]
     files = sorted(path.with_name("orbits").glob(f"{n}_*.json"))
     for f in files:

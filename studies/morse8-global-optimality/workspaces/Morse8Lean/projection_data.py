@@ -4,6 +4,7 @@ from itertools import combinations
 import json
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
 UNIT = 10**12
 
 
@@ -221,8 +222,8 @@ end Morse8
 
 
 def coefficients():
-    return json.loads((Path(__file__).resolve().parents[4] / "studies/morse8-global-optimality/evidence/morse8_data"
-            / "projection_coefficients.json").read_text())
+    path = HERE.parents[1] / "evidence/morse8_data/projection_coefficients.json"
+    return json.loads(path.read_text())
 
 
 def emit_projections(out):

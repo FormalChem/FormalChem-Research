@@ -11,6 +11,7 @@ import concurrent.futures as cf
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -22,8 +23,9 @@ from projection_data import emit_projections
 from seven_shards import emit_seven, joint_result
 
 HERE = Path(__file__).resolve().parent
-LEAN_ROOT = HERE.parents[2]
 REPO_ROOT = HERE.parents[3]
+LEAN_ROOT = REPO_ROOT / "lean"
+MORSE_DIR = Path("Conjectures/MorseAnd2DLJ")
 LEAN = Path.home() / ".elan/bin/lean"
 FLAGS = ["-j1", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true"]
 IMPORTS = re.compile(r"^import\s+([\w.]+)", re.M)
@@ -32,7 +34,7 @@ BAD = re.compile(r"\b(sorry|admit|axiom|native_decide|ofReduceBool|unsafe|implem
 BASE = ["GeneralSoundnessKernel", "GeneralRigidityUniqueness", "MorseSeparationAndTransition"]
 
 
-def audit(files, tmp):
+def audit(files, tmp, workspace):
     modules = sorted(files)
     commands = "".join(f"import {m}\n" for m in modules)
     exports = []
@@ -41,7 +43,7 @@ def audit(files, tmp):
         src = path.read_text()
         if BAD.search(src):
             raise ValueError(f"forbidden source construct in {path}")
-        if path.parent in (HERE, tmp):
+        if path.parent in (workspace, tmp):
             # Keep names of exported methods in nested namespaces. All of the
             # verified modules use Morse8 as their outer namespace.
             namespaces = []
@@ -129,13 +131,21 @@ run_cmd do
 
 
 def build(tmp, env, jobs, shards):
-    paths = [HERE.parent / f"{n}.lean" for n in BASE] + sorted(HERE.glob("*.lean"))
-    files = {".".join(p.relative_to(LEAN_ROOT).with_suffix("").parts): (LEAN_ROOT, p) for p in paths}
+    # Lean resolves symlinks before checking -R. Stage byte copies under the
+    # original module hierarchy so the audit reads exactly what Lean compiles.
+    src_root = tmp / "src"
+    workspace = src_root / MORSE_DIR / HERE.name
+    workspace.mkdir(parents=True)
+    for source in sorted(HERE.glob("*.lean")):
+        shutil.copyfile(source, workspace / source.name)
+    paths = [(LEAN_ROOT, LEAN_ROOT / MORSE_DIR / f"{n}.lean") for n in BASE]
+    paths.extend((src_root, p) for p in sorted(workspace.glob("*.lean")))
+    files = {".".join(p.relative_to(root).with_suffix("").parts): (root, p) for root, p in paths}
     meta = {r["module"]: r for r in shards}
     files.update({n: (tmp, tmp / f"{n}.lean") for n in meta})
     meta["Conjectures.MorseAnd2DLJ.Morse8Lean.GramRoots"] = dict(
         scope="physical_gram", records=len(gram_masks()))
-    files["Audit"] = (tmp, audit(files, tmp))
+    files["Audit"] = (tmp, audit(files, tmp, workspace))
     dependencies = {n: set(IMPORTS.findall(p.read_text())) & files.keys()
                     for n, (_, p) in files.items()}
     stats = defaultdict(list)
