@@ -1298,8 +1298,11 @@ Layer~C & $L_5,L_6,L_7$, $D_8<24827/10000$
         repository; whether those checks establish row validity on the whole box
         or only at sample points cannot be determined from this checkout. In
         the receipt \code{master\_cs\_localization\_receipt.json},
-        \code{graph\_localization\_proved} and \code{open\_leaves} are literal
-        flags written by the script; the substantive structural evidence is
+        \code{open\_leaves} and \code{graph\_localization\_proved} are derived
+        in \code{verify\_cs\_v5.py} from the unresolved frontier list
+        (\code{open\_count = len(rows)}, \code{open\_leaves = open\_count},
+        \code{graph\_localization\_proved = not rows}) and cross-checked against
+        the tree partition counts:
         \code{original\_subtrees} $=\{186\text{ closed},0\text{ open}\}$,
         \code{frontier} $=[]$, and the leaf accounting $2\,685+279=2\,964$.
   \item \emph{External smaller-cluster constants.} The four constants
@@ -1443,8 +1446,10 @@ the dyadic endpoints \code{strongHi} and \code{weakLo}
 ($2200352685077939/1125899906842624$), overlapping by $2^{-51}$ across $q^\ast$
 (\cref{sec:layer-b}). Lean defines \code{strongHi} and \code{weakLo} as constants
 (\code{LJ8SparseGraphExclusion.lean}) but contains no lemma asserting the overlap
-relation $\code{strongHi}-\code{weakLo}=2^{-51}$; that design relation is checked
-on the replay side. The witness energy \cref{eq:witness-energy} has
+relation $\code{strongHi}-\code{weakLo}=2^{-51}$; that exact rational
+arithmetic identity ($1/2251799813685248 = 2^{-51}$) is not explicitly
+asserted in the distributed replay scripts (if checked programmatically, any
+such assertion resides in the undistributed archived modules). The witness energy \cref{eq:witness-energy} has
 $8561$/$8560$-digit numerator/denominator
 (\code{cs\_upper\_bound\_witness.exact\_energy}), and the margin
 \cref{eq:margin} has $8559$/$8570$ digits (\code{margin\_below\_U\_exact}). The

@@ -116,7 +116,7 @@ export LJ8_ARCHIVE_ROOT=/path/to/unpacked/archive
 
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
-nice -n 10 python3 -B Conjectures/LJ8GlobalMin/scripts/verify_all_non_cs.py \
+nice -n 10 python3 -B studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py \
   --workers 8 --include-cs "$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5"
 ```
 
