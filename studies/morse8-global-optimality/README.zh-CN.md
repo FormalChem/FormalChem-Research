@@ -54,6 +54,23 @@ $$\texttt{GlobalMinimizer}\; E_8\; Y^\star \;\wedge\; \forall X \in (\mathbb{R}^
 | 临界 Gram 特征值下界 $\lambda_0$ | $5205831 / 4194304$ | $1.241166830$ | Sec. 2.2 / 6.2，`critical_gram` |
 | 局部刚性球半径 $R$ 与 Hessian 积分 | $R = 15/512$；积分 $= 91167/1024000$ | $0.029297$；$0.089030 > 0$ | Sec. 6.3，`local_certificate`、`total_positive` |
 
+## 验证命令
+
+默认命令仅做核心模块验证，不生成 `CombinedResult`，也不检查主定理 `unique_unconditional`：
+
+```bash
+python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages
+```
+
+完整主定理验证需外部 `morse3d` 归档（`--archives` 对应 `wave49/results_m8_rho3/archives`，`--clusters` 对应 `frozen_morse3d/results_base,results_m7_rho3`，见 `evidence/logs/phase15_kernel.log`）：
+
+```bash
+python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages \
+  --archives /path/to/results_m8_rho3/archives \
+  --clusters /path/to/morse3d \
+  -j 8
+```
+
 ---
 
 ## 三、证明架构：四大核心几何与代数思想

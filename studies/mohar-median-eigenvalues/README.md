@@ -11,7 +11,7 @@ Resolution of Mohar's median eigenvalue conjecture, disproof of the average-degr
 
 ## Key result
 
-The $d = 11$ gap is conditional on no projective plane of order 10, and Acharya-Jiang-Zhang Conjecture 6.2 is bounded rather than settled. Several analytic and exact-rational corollaries are proved outside Lean and documented in the paper.
+The $d = 11$ gap is conditional on no projective plane of order 10, and Acharya-Jiang-Zhang Conjecture 6.2 is bounded rather than settled. Several analytic and exact-rational corollaries are proved outside Lean and documented in the paper. For the 78-vertex girth-6 degree-8 moment no-go, the existence of the graph, its girth, and its trace tuple are supplied by external computation; Lean verifies the moment-matching measures and polynomial obstruction on that stored tuple.
 
 ## Verify
 

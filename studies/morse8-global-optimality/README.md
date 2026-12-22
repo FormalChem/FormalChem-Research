@@ -15,8 +15,19 @@ The full in-kernel verification spans 9,280 modules (2,253,101 declarations, 336
 
 ## Verify
 
+Core-only verification (does not generate `CombinedResult` and does not check `unique_unconditional`; it checks the hand-written core modules and the separation/Gram covers):
+
 ```bash
 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages
+```
+
+Full verification of `Morse8.unique_unconditional` (requires the external `morse3d` archive directories; the archived layout recorded in `evidence/logs/phase15_kernel.log` is `wave49/results_m8_rho3/archives` for `--archives` and `frozen_morse3d/results_base,results_m7_rho3` for `--clusters`):
+
+```bash
+python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages \
+  --archives /path/to/results_m8_rho3/archives \
+  --clusters /path/to/morse3d \
+  -j 8
 ```
 
 ## Contents
