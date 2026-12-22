@@ -1,8 +1,8 @@
 # 通用 $n$ 组分 NRTL 混合吉布斯自由能严格凸性的机器验证充分判据
 
-> **一句话核心结论**：针对交互参数矩阵完全非对称的通用 $n$ 组分 NRTL 模型，仅需由表列参数在 $O(n^2)$ 算术运算内计算两个列振荡标量 $(d,b)$，若满足严格不等式 $2(1+d)b<1$，则混合摩尔吉布斯自由能在开组成单纯形 $\Delta_{\circ}^{n-1}$ 上全局严格凸，从而对任意相数 $k$ 同步排除有限分相与内部公切平衡；该判据配以物理参数（$\alpha=1/5,\ \tau=5\log 2$）下的三元三液相平衡（LLLE）内核证明见证，明确界定其“充分非必要”边界，整套 106 条公开定理已通过 Lean 4.34.1 内核检验。
+> **一句话核心结论**：针对交互参数矩阵完全非对称的通用 $n$ 组分 NRTL 模型，仅需由表列参数在 $O(n^2)$ 算术运算内计算两个列振荡标量 $(d,b)$，若满足严格不等式 $2(1+d)b<1$，则混合摩尔吉布斯自由能在开组成单纯形 $\Delta_{\circ}^{n-1}$ 上全局严格凸，从而对任意相数 $k$ 同步排除有限分相与内部公切平衡；该判据配以物理参数（$\alpha=1/5,\ \tau=5\log 2$）下的三元三液相平衡（LLLE）内核证明见证，明确界定其“充分非必要”边界，整套 105 条公开定理已通过 Lean 4.36.0 内核检验；内核直接验证的是逐元谓词 `NRTLConvexityBound` 与 $2(1+d)b<1$ 推出严格凸性，由闭式列振荡 $(d,b)$ 推出该逐元谓词为论文级端点凸性论证，未在 Lean 中一般化形式化（仅在对称参数族上于内核直接实例化）。
 
-- **英文原题**：*A Machine-Verified Sufficient Criterion for Strict Convexity of the General $n$-Component NRTL Gibbs Energy of Mixing*（FormalChem Collaboration, Preprint, 15 pp.）
+- **英文原题**：*A Machine-Verified Sufficient Criterion for Strict Convexity of the General $n$-Component NRTL Gibbs Energy of Mixing, with a Paper-Level Closed-Form Reduction to Tabulated Parameters*（FormalChem Collaboration, Preprint, 15 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（源码入口 [`main.tex`](paper/main.tex)）
 - **Lean 4 形式化目录**：[`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)（核心模块 [`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)，伴随模型 [`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)）
 
@@ -84,7 +84,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全套 Lean 4.34.1 形式化代码位于 [`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)，包含 5 个独立编译模块——[`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)（4 条）、[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)（23 条）、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)（14 条）、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)（40 条）与 [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)（25 条），共计 **106 条公开定理**（核心三模块占 52 条）。全部源文件零 `sorry`、零 `admit`、零自定义 `axiom`、零 `native_decide`，逐条定理针对编译后的 `.olean` 工件审计其传递公理集，均严格落于标准公理集 `{propext, Classical.choice, Quot.sound}` 之内。
+全套 Lean 4.36.0 形式化代码位于 [`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)，包含 5 个由仓库主清单 `Conjectures.PhaseEqThermo.+` 构建的模块——[`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)（4 条）、[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)（22 条）、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)（14 条）、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)（40 条）与 [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)（25 条），共计 **105 条公开定理**（核心三模块占 51 条）。全部源文件零 `sorry`、零 `admit`、零自定义 `axiom`、零 `native_decide`，逐条定理针对编译后的 `.olean` 工件审计其传递公理集，均严格落于标准公理集 `{propext, Classical.choice, Quot.sound}` 之内。
 
 论文严格区分三层证据，并明确披露四项信任与适用边界（备注 3.6、备注 5.4、第 7 节与第 8.2 节）：
 

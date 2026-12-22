@@ -1,9 +1,9 @@
 # 完整 ERK 双位点磷酸化网络中的三稳态与五个正稳态：论文深度导读
 
-> **一句话核心结论**：针对完整 18 反应质量作用 ERK 双位点磷酸化网络，本文给出显式有理速率与守恒总量 $(c_1,c_2,c_3)=(107/25,37/10,1)$，证明其在同一相容类中存在恰 5 个正稳态且其中恰 3 个 Hurwitz 稳定（呈“稳定—鞍点—稳定—鞍点—稳定”交错分布），并证明普遍上界为 $(5,3)$，从而全面推翻 Obatake–Shiu–Tang–Torres（2019）猜想 5.10 的前半部分；同时给出 $k_{\mathrm{on}}=0$ 的 17 反应子网络显式 $(3,2)$ 见证与匹配上界，证实该猜想后半部分。全部计数上界、显式见证与指定稳态的 Hurwitz 稳定性均在 Lean 4.36.0 与 Mathlib 中完成机器核验。
+> **一句话核心结论**：针对完整 18 反应质量作用 ERK 双位点磷酸化网络，本文给出显式有理速率与守恒总量 $(c_1,c_2,c_3)=(107/25,37/10,1)$，证明其在同一相容类中存在恰 5 个正稳态且其中恰 3 个 Hurwitz 稳定（呈“稳定—鞍点—稳定—鞍点—稳定”交错分布；其中鞍点“恰含 1 个右半平面特征值”的计数依赖未随本仓库分发的向外舍入有理区间 Routh 证书 `certificates.json`，见论文 §6.3），并证明普遍上界为 $(5,3)$，从而全面推翻 Obatake–Shiu–Tang–Torres（2019）猜想 5.10 的前半部分；同时给出 $k_{\mathrm{on}}=0$ 的 17 反应子网络显式 $(3,2)$ 见证与匹配上界，证实该猜想后半部分。全部计数上界、显式见证与指定稳态的 Hurwitz 稳定性均在 Lean 4.36.0 与 Mathlib 中完成机器核验。
 
 - **英文原题**：*Tristability and five positive steady states in the full ERK dual-site phosphorylation network: disproof of Conjecture 5.10 and a complete Lean 4 formalization*
-- **论文全文**：[main.pdf](paper/main.pdf)（16 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（17 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/CatalysisHopfERK/`](../../lean/Conjectures/CatalysisHopfERK/)（核心 ERK 证明位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，共 32 个模块、8 个导出主定理，零 `sorry`）
 
 ---
@@ -90,7 +90,7 @@ flowchart TD
 | `erkKonZero_atMost_two_stable_posEquilibria` | $k_{\mathrm{on}}=0$ 子网络任一相容类至多 2 个 Hurwitz 稳定正稳态 |
 | `erkKonZero_attains_three_posEquilibria_two_stable` | $k_{\mathrm{on}}=0$ 见证完备刻画该相容类全部正稳态及全部稳定子集（双向等价） |
 
-在完成依赖库 `ChemPaperLib` 编译后，可在本仓库内直接通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 32 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件）；本仓库随附自动化审计脚本 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)（`--profile standard_only`）、[`scripts/check_repo.py`](../../scripts/check_repo.py) 与 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)，也可在 Lean 4 中直接对各声明执行 `#print axioms` 独立复核相同公理集。全部 8 项主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。
+在完成依赖库 `chemlib`（v0.20.0）编译后，可在本仓库内直接通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 32 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件）；本仓库随附自动化审计脚本 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)（`--profile standard_only`）、[`scripts/check_repo.py`](../../scripts/check_repo.py) 与 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)，也可在 Lean 4 中直接对各声明执行 `#print axioms` 独立复核相同公理集。全部 8 项主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。论文 Table 11 与 §6.2 同时注明：导出的四条计数上界定理在 Lean 中均以 `PosRates k`（18/17 个速率全为正）为前提，`Admissible`（$k_4 \ge 0$）形式仅存在于内部定理 `equilibrium_count`（`UpperBound.lean:59`）与 `stable_count`（`StableCount.lean:8`），不对外导出。
 
 ### 严格信任边界（§6.3）
 
@@ -108,7 +108,7 @@ Theorem 15 与 Corollary 16 表明，单个随机顺序双位点磷酸化循环�
 
 本文在 §7 指出若干局限（见证速率旨在证明网络容量而非拟合实测动力学；稳定性限于局部 Hurwitz 意义，全局吸引域与滞回路径仍属动力学猜想）并提出四个开放问题：（1）确定混合体积低于 7 的部分不可逆 ERK 子网络的精确极大值对；（2）刻画完整网络中支持 5 个稳态的参数区域规模与几何形态；（3）判定三个稳定稳态能否在同一相容类中与 Hopf 分岔共存；（4）将解析族穿越引理形式化，使该计数架构推广至一般多位点修饰循环。
 
-### 快速导读路线（对应 16 页 `main.pdf` 与 Lean 模块）
+### 快速导读路线（对应 17 页 `main.pdf` 与 Lean 模块）
 
 | 阅读目标 | 论文对应章节与页码（[main.pdf](paper/main.pdf)） | 对应 Lean 4 模块（`ERK/`） |
 | :--- | :--- | :--- |
