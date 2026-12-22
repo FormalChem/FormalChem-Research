@@ -2,7 +2,7 @@
 
 This directory contains the Lean 4 formalization suite (`Conjecture-Be-IonizationBound`, domain `QuantumChemistry`, status `proved`) for the improved negative-ionization bound of the nonrelativistic, spin-$\tfrac12$ beryllium Coulomb Hamiltonian: for every $N \ge 7$ the ground-state infimum satisfies $E(N,4) = E(N-1,4)$, and $H_{N,4}$ has no nonzero $L^2$ eigenfunction at any energy at or below $E(N-1,4)$. Since $N_c$ counts only strict energy lowering, this implies the bound $N_c(4) \le 6$; the implication is one-way, because $N_c(4) \le 6$ alone would still permit a threshold eigenfunction at some $N \ge 7$. The formal statement is therefore strictly stronger than the bound on $N_c$, and it says that $\mathrm{Be}^{3-}$, $\mathrm{Be}^{4-}, \ldots$ carry neither a bound state nor a threshold state.
 
-> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **7 Lean 4 modules** with **23 registered public theorems** audited under the `standard_only` axiom profile (`{propext, Classical.choice, Quot.sound}`), compiling with **zero `sorry`**, **zero `admit`**, **zero declared `axiom`**, **zero `native_decide`** and **zero `ofReduceBool`**. Nineteen of the 23 theorems are unconditional; the four headline theorems of `Main.lean` are proved relative to the explicit spectral interface described in [Trust Boundary](#trust-boundary-what-the-kernel-checks-and-what-is-assumed) below.
+> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **7 Lean 4 modules** with **23 registered public theorems** audited under the `standard_only` axiom profile (`{propext, Classical.choice, Quot.sound}`), compiling with **zero `sorry`**, **zero `admit`**, **zero declared `axiom`**, **zero `native_decide`** and **zero `ofReduceBool`**. Nineteen of the 23 theorems are unconditional; the four headline theorems of `Main.lean` are proved relative to the explicit spectral interface described in [Trust Boundary](#trust-boundary-what-the-kernel-checks-and-what-is-assumed) below. **No `Nonempty AtomicSpectralModel` witness is proved in Lean** (see the trust boundary), so non-vacuity of the four headline theorems is not machine-established.
 
 ---
 
@@ -54,9 +54,15 @@ This section states the boundary exactly; the result is not a proof of the spect
 | `rayleigh_ritz_1s2_2s2` | $E(4,4) \le \texttt{slater1s22s2Energy}\ \alpha\ \gamma$ for $\alpha, \gamma > 0$ | Min–max principle (Teschl 2009, Thm. 4.10) plus Slater–Condon rules — **standard, cited** |
 | `quadratic_removal_constant_screen` | $\beta = \tfrac12$, no moments, constant screen; concludes $E(N,4) = E(N-1,4)$ and absence of threshold eigenfunctions | — **proved in the companion manuscript, not machine-checked** |
 | `radial_index_mono_ell` | negative index of $q_{\ell,\tau}$ is $\le$ that of $q_{1,\tau}$ for $\ell \ge 1$ | Min–max monotonicity of semibounded quadratic forms (Teschl 2009) — **standard, cited** |
-| `riccati_supersolution` | $\texttt{RiccatiCertValid}\ c \Rightarrow \texttt{radialNegIndex}\ c.\ell\ c.\tau \le \#(c.\text{cuts})$ | Barta–Sturm supersolution index criterion — **proved in the companion manuscript** |
+| `riccati_supersolution` | $\texttt{RiccatiCertValid}\ c \Rightarrow \texttt{radialNegIndex}\ c.\ell\ c.\tau \le \#(c.\text{cuts})$ | Barta–Sturm supersolution index criterion — **proved in the companion manuscript** (Lemmas 6.1–6.2), with a related published criterion in Shelley–Yang–Tartakovsky 2026 Appendix D.2 (Hexagon 2611.00325v1; internal label not independently checkable here) |
 
-Field 3 is the composite core lemma of this work: quadratic-weight removal with a constant screen ($\beta = \tfrac12$, $J = \emptyset$) adapted from Shelley–Yang–Tartakovsky (2026, Prop. `prop:quadratic-removal`), together with the spin-$\tfrac12$ Pauli/Ky Fan occupation bound generalized to all $N \ge 4$. Its complete analytic proof is given in the manuscript text ($\S$"The criterion"), rather than delegated to a citation; that analytic proof is **not** formalized in Lean. Field 5 is proved as a lemma in the manuscript (completing the square on $k+1$ subintervals) and is likewise not formalized.
+Field 3 is the composite core lemma of this work: quadratic-weight removal with a constant screen ($\beta = \tfrac12$, $J = \emptyset$) adapted from Shelley–Yang–Tartakovsky (2026, Prop. `prop:quadratic-removal`), together with the spin-$\tfrac12$ Pauli/Ky Fan occupation bound generalized to all $N \ge 4$. Its complete analytic proof is given in the manuscript text ($\S$"The criterion"), rather than delegated to a citation; that analytic proof is **not** formalized in Lean. Field 3 is stated for $4 \le N$, but its screen hypothesis is unsatisfiable for $N \le 6$ (the regular-tetrahedral escape channel makes the left-hand side tend to $-\infty$ with coefficient $3\sqrt6 - 16 < 0$), so its effective range is $N \ge 7$, matching the instantiation in `Main.lean`. Field 5 is proved as a lemma in the manuscript (completing the square on $k+1$ subintervals) and is likewise not formalized.
+
+**Satisfiability of the interface is not established in Lean.** There is no `Nonempty AtomicSpectralModel` theorem in these modules. A trivial witness (e.g. `E := fun _ => 0`, `HasEigenLeThreshold := fun _ => False`, `radialNegIndex := fun _ _ => 0`) is blocked by Field 2, whose quantifier $\forall\alpha\,\gamma > 0$ would require a uniform lower bound on `slater1s22s2Energy α γ`; Lean proves only the single-point bound `slater1s22s2Energy 4 1 ≤ -289/20`. Consequently the four headline theorems are conditional on the existence of a model, and non-vacuity is not machine-checked. (`Main.lean` only instantiates $(\alpha,\gamma) = (4,1)$; weakening Field 2 to that single instance and adding a `Nonempty` witness would make satisfiability kernel-checked, but would change the registered statement hash.)
+
+**Riccati layer scope.** `RiccatiCertValid` asserts only nonnegativity of the segment and tail polynomials together with the node structure; the algebraic reduction $R_{\mathrm{seg}} = r a^2 Q^2 (2W - y' - y^2)$ of the manuscript (`lem:reduced`) is not formalized, and the passage from a supersolution to the negative-index bound is Field 5. `RadialRiccati.lean` contains a single theorem (`riccatiCertValid_of_check`).
+
+**Retained but unused declarations.** `Bernstein.boxes_sound` and `Bernstein.checkSubdivided_sound` are retained in `Bernstein.lean` but are not used by any downstream declaration.
 
 Consequently:
 
@@ -72,7 +78,7 @@ The 23 public theorems registered in [`formalization.yaml`](../../../registry/fo
 
 | Module | Registered declarations | Count |
 |---|---|---:|
-| `Conjectures.BeIonization.Bernstein` | `BeIonization.Bernstein.checkBernstein1D_sound`, `BeIonization.Bernstein.shiftPoly_eval`, `BeIonization.Bernstein.shiftPoly_nonneg`, `BeIonization.Bernstein.checkBernstein2D_sound`, `BeIonization.Bernstein.boxes_sound`, `BeIonization.Bernstein.checkSubdivided_sound` | 6 |
+| `Conjectures.BeIonization.Bernstein` | `BeIonization.Bernstein.checkBernstein1D_sound`, `BeIonization.Bernstein.shiftPoly_eval`, `BeIonization.Bernstein.shiftPoly_nonneg`, `BeIonization.Bernstein.checkBernstein2D_sound`, `BeIonization.Bernstein.boxes_sound` (retained, unused), `BeIonization.Bernstein.checkSubdivided_sound` (retained, unused) | 6 |
 | `Conjectures.BeIonization.NeutralBeTrial` | `BeIonization.NeutralBeTrial.orthogonality_moments`, `BeIonization.NeutralBeTrial.orthogonality_1s_2s`, `BeIonization.NeutralBeTrial.slater1s22s2Energy_4_1_eq`, `BeIonization.NeutralBeTrial.neutral_be_upper_bound` | 4 |
 | `Conjectures.BeIonization.HomogeneousBe7` | `BeIonization.HomogeneousBe7.minorant_square_nonneg`, `BeIonization.HomogeneousBe7.laplace_legendre_pair_bound`, `BeIonization.HomogeneousBe7.cauchy_pair_bound`, `BeIonization.HomogeneousBe7.constant_screen_ge_seven` | 4 |
 | `Conjectures.BeIonization.RadialRiccati` | `BeIonization.RadialRiccati.riccatiCertValid_of_check` | 1 |
@@ -97,13 +103,13 @@ Each of the 23 passes `scripts/verify_axioms.sh --profile standard_only`, which 
 | [`RiccatiData.lean`](RiccatiData.lean) | The four certificates as data and their kernel-checked validity proofs |
 | [`Main.lean`](Main.lean) | Assembly of the four headline theorems |
 | [`cert/`](../../../studies/be-ionization/evidence/cert/) | Machine-readable certificates: `homogeneous_leaves.json` (subdivision tree) and `riccati_certs.json` (rational knot tables) |
-| [`paper/`](../../../studies/be-ionization/paper/) | Companion manuscript [`main.tex`](../../../studies/be-ionization/paper/main.tex) ($38$ pages), bibliography [`refs.bib`](../../../studies/be-ionization/paper/refs.bib), build script |
+| [`paper/`](../../../studies/be-ionization/paper/) | Companion manuscript [`main.tex`](../../../studies/be-ionization/paper/main.tex) ($25$ pages), bibliography [`refs.bib`](../../../studies/be-ionization/paper/refs.bib), build script |
 
 ---
 
 ## Companion Manuscript
 
-[`paper/main.tex`](../../../studies/be-ionization/paper/main.tex) is the $38$-page manuscript prepared for ChemRxiv. It gives the analytic proofs of the two non-standard interface fields (quadratic-weight removal with constant screen and Pauli/Ky Fan occupation; Barta–Sturm Riccati supersolution), the derivation of the four rational certificates, the $11$-leaf screen certificate, the diagnosis of the obstruction at $N = 6$, and the complete statement-level crosswalk between the paper's theorem numbering and the Lean declarations in this directory.
+[`paper/main.tex`](../../../studies/be-ionization/paper/main.tex) is the $25$-page manuscript prepared for ChemRxiv. It gives the analytic proofs of the two non-standard interface fields (quadratic-weight removal with constant screen and Pauli/Ky Fan occupation; Barta–Sturm Riccati supersolution), the derivation of the four rational certificates, the $11$-leaf screen certificate, the diagnosis of the obstruction at $N = 6$, and the complete statement-level crosswalk between the paper's theorem numbering and the Lean declarations in this directory.
 
 ---
 

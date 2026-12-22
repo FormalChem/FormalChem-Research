@@ -3,7 +3,7 @@
 **一句话结论：** 对任意 $N\ge 7$，铍核（$Z=4$）的 $N$ 电子库仑哈密顿量满足 $E(N,4)=E(N-1,4)$，且在阈值 $E(N-1,4)$ 及以下不存在非零 $L^2$ 本征函数，从而 $N_c(4)\le 6$；证明的核心是一条对所有 $N\ge7$ 同时成立的常数屏蔽估计，以及 $N=7$ 处恰好为 $+49/200\ \text{Ha}=+0.245\ \text{Ha}$ 的占据余量。
 
 - **英文原题：** *An Improved Rigorous Ionization Bound for Beryllium ($N_c(4)\le 6$) via a Zero-Box Constant-Screen Proof and Machine-Checked Certificates in Lean 4*
-- **论文 PDF：** [main.pdf](paper/main.pdf)（24 页；源文件 [main.tex](paper/main.tex)）
+- **论文 PDF：** [main.pdf](paper/main.pdf)（25 页；源文件 [main.tex](paper/main.tex)）
 - **Lean 4 形式化目录：** [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)
 - **证书数据：** [`studies/be-ionization/evidence/cert/`](../../studies/be-ionization/evidence/cert/)
 
@@ -84,7 +84,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-所有有限维命题都在 Lean 4.34.1 内核中复核，同时与 Python 精确有理数算术交叉验证。形式化由 7 个模块组成（`Bernstein`、`NeutralBeTrial`、`HomogeneousBe7`、`RadialRiccati`、`SpectralFramework`、`RiccatiData`、`Main`），共 1,328 行，完整构建约 251 s；23 个登记声明全部通过公理审计，公理集恰好为
+所有有限维命题都在 Lean 4.36.0 内核中核验；独立的 Python 精确有理数重放脚本未随本归档分发。形式化由 7 个模块组成（`Bernstein`、`NeutralBeTrial`、`HomogeneousBe7`、`RadialRiccati`、`SpectralFramework`、`RiccatiData`、`Main`），共 1,331 行，完整构建约 251 s；23 个登记声明全部通过公理审计，公理集恰好为
 
 $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 
@@ -102,9 +102,11 @@ $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 | `rayleigh_ritz_1s2_2s2` | $E(4,4)\le\text{Slater–Condon 能量}(\alpha,\gamma)$ | 极小极大原理 + Slater–Condon 规则，已确立 |
 | `quadratic_removal_constant_screen` | $\beta=1/2$、无矩、常数屏蔽；推出 $E(N)=E(N-1)$ 及阈值本征函数缺失 | **本文 Theorem 3.9 在正文完整证明**（Field 3） |
 | `radial_index_mono_ell` | $\operatorname{NegIndex}(q_{\ell,\tau})\le\operatorname{NegIndex}(q_{1,\tau})$，$\ell\ge1$ | 二次型单调性/极小极大，已确立 |
-| `riccati_supersolution` | $\texttt{RiccatiCertValid}\,c\Rightarrow\operatorname{NegIndex}\le\#\text{cuts}$ | Barta–Sturm 上解判据，正文 Lemma 6.1–6.2；参见 Shelley 等附录 D.2，已确立 |
+| `riccati_supersolution` | $\texttt{RiccatiCertValid}\,c\Rightarrow\operatorname{NegIndex}\le\#\text{cuts}$ | Barta–Sturm 上解判据，正文 Lemma 6.1–6.2 完整证明；外部相关判据见 Shelley–Yang–Tartakovsky 2026 附录 D.2（Hexagon 2611.00325v1，内部标签在本仓不可核），文献已确立且本文正文证明 |
 
 因此准确说法是：**有限维部件（Bernstein 判据、试探能量、11 叶证书、Legendre–Laplace 核、切线估计、常数屏蔽、四份 Riccati 证书及其检验器可靠性）是无条件内核定理；四个主定理是相对于显式五字段谱接口的内核定理；HVZ 定理、多体极小极大原理、无限维上解判据以及 Field 3/Field 5 的解析证明并未在 Lean 中形式化，其中 Field 3 就是正文 Theorem 3.9。** 这一边界在论文第 8 节、第 10 节和 `lean/Conjectures/BeIonization/README.md` 中均有明确定义，不把“相对接口验证”说成“从零假设证明谱理论”。
+
+**接口可满足性未在 Lean 中建立：** 整个 Lean 开发没有 `Nonempty AtomicSpectralModel` 证明。平凡见证（如 $E\equiv0$、`HasEigenLeThreshold := fun _ => False`、`radialNegIndex := fun _ _ => 0`）被 Field 2 的全称量词 $\forall\alpha\,\gamma>0$ 阻塞——Lean 中只有单点界 `slater1s22s2Energy 4 1 ≤ -289/20`，不存在 `slater1s22s2Energy α γ` 的全局下界。因此四个主定理条件于模型存在，非空性未经机器核验（`Main.lean` 只用到 $(\alpha,\gamma)=(4,1)$ 一个实例）。此外，Field 3 写作 $4\le N$，但其屏蔽假设在 $N\le6$ 不可满足（正四面体通道系数 $3\sqrt6-16<0$），有效范围为 $N\ge7$；`RiccatiCertValid` 只断言段/尾多项式非负与结点结构，正文的代数约化 `lem:reduced` 未形式化；`Bernstein.boxes_sound` 与 `checkSubdivided_sound` 保留但未被任何下游声明使用。
 
 另一个值得强调的验证细节是：Riccati 证书的初始数值来自双精度射击，但最终证书被转换成有限多个精确有理数，所有 Bernstein 系数与尾部 Taylor 系数都在有理/整数算术中判定；浮点轨迹即使有缺陷，也只能产生一个通不过精确检验的证书。因此证明链不依赖浮点近似，也不依赖随机种子。
 
@@ -120,7 +122,7 @@ $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\app
 
 ## 六、快速导读路线
 
-| 内容 | 位置（改后 24 页版） | 说明 |
+| 内容 | 位置（改后 25 页版） | 说明 |
 |---|---|---|
 | 摘要、历史与主定理 | 第 1 节（p.1–4） | Theorem 1.1（主定理）、Theorem 1.2（复合判据）与四支柱概览 |
 | 单位约定与负谱指数 | 第 2 节（p.4–5） | Hartree/Rydberg/单位拉普拉斯归一化；$\mathbb{N}_\infty$ 值负指数 |

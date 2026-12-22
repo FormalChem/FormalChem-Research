@@ -11,7 +11,7 @@ Quantitative Hohenberg-Kohn inversion for three-dimensional Coulomb systems: an 
 
 ## Key result
 
-A kernel-verified Lean 4 certificate suite (114 public declarations across 9 core modules, standard axioms only) accompanies the analytic continuum PDE development. The continuum PDE pillars are proved in the paper; the representability regimes left open are classified in the Lean directory.
+A kernel-verified Lean 4 certificate suite (114 public declarations across 9 core modules, standard axioms only) accompanies the analytic continuum PDE development. The continuum PDE pillars are proved in the paper; the representability regimes left open are classified in `evidence/docs/DERIVATION.md` §4.5 and Sections 9--11 of the paper.
 
 ## Verify
 

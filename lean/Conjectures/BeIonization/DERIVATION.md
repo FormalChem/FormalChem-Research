@@ -76,7 +76,7 @@ The record carries three data fields — `E : ℕ → ℝ` (the energies $E(N,4)
 | `rayleigh_ritz_1s2_2s2` | $E(4,4) \le \mathtt{slater1s22s2Energy}\ \alpha\ \gamma$ for $\alpha,\gamma>0$ | Min–max + Slater–Condon — textbook |
 | `quadratic_removal_constant_screen` | the composite removal + Pauli/Ky Fan criterion | **proved analytically in the manuscript, not machine-checked** |
 | `radial_index_mono_ell` | $\mathrm{NegIndex}(q_{\ell,\tau}) \le \mathrm{NegIndex}(q_{1,\tau})$ for $\ell \ge 1$ | centrifugal min–max monotonicity — textbook |
-| `riccati_supersolution` | $\mathtt{RiccatiCertValid}\ c \Rightarrow \mathrm{NegIndex}(q_{c.\ell, c.\tau}) \le \#c.\mathrm{cuts}$ | Barta–Sturm supersolution criterion — **proved in the manuscript** |
+| `riccati_supersolution` | $\mathtt{RiccatiCertValid}\ c \Rightarrow \mathrm{NegIndex}(q_{c.\ell, c.\tau}) \le \#c.\mathrm{cuts}$ | Barta–Sturm supersolution criterion — **proved in the manuscript** (Lemmas 6.1–6.2), with a related published criterion in Shelley–Yang–Tartakovsky 2026 Appendix D.2 (Hexagon 2611.00325v1; internal label not independently checkable here) |
 
 The exact Lean signatures appear in [`SpectralFramework.lean`](SpectralFramework.lean) lines 30–81.
 

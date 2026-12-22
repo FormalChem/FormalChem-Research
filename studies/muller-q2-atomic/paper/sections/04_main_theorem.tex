@@ -180,7 +180,7 @@ Assume Step~\ref{st:gap}, translated Hardy, and $\Tr(TP)=2$. Then
 \norm{A}_{\HS}\;\le\;6\sqrt{\delta},\qquad
 \norm{\nabla A}_{\HS}\;\le\;16\sqrt{\delta}.
 \end{equation}
-The trace norm is a Wigner--Yanase estimate \cite{WignerYanase1963}; HS bounds control amplitude and gradient.
+The trace-norm bound $\norm{\gamma-P}_1\le4\sqrt{5e}$ is derived here (in Lean it enters as the explicit hypothesis \texttt{trace\_norm}); the constant is not attributed to \cite{WignerYanase1963}. HS bounds control amplitude and gradient.
 \end{step}
 
 \begin{step}[Core Coulomb bounds {\normalfont\texttt{core\_coulomb}}]
@@ -428,10 +428,20 @@ moreover $(6484/10^{6})<\EM-\Eex$ and $\Eex<\EM$. The axiom set is
 
 \paragraph{Non-vacuity and the interface.} The module
 \texttt{neon\_continuum\_model\_nonvacuous} constructs, for every $Z\ge Z_{\min}$, data
-satisfying every interface field, so the implications are not vacuous. The continuum
-inequalities of Section~\ref{sec:chain} are not reproved in Lean---that would need a
-Schr\"odinger-operator theory absent from Mathlib---but absorbed as explicit interface
-fields: Sturmian endpoints (Section~\ref{sec:sturmian}) and Sobolev/Hardy bounds (standard
-theorems, \cite{ReedSimon1975,Kato1995}). The formal statement is ``given these explicit
+satisfying every interface field, so the implications are not vacuous. The witness is
+degenerate: it takes constant functionals
+\texttt{muller := sphericalEnergy := fun \_ => scaledCore (1/Z)}, sets all numerical
+chain data (localisation, rounding, virtual, singles, core) to zero and the angular tail
+bound \texttt{tailMagnitude} to $0$, and uses a synthetic pair matrix (\texttt{pair} $=0$ on
+the diagonal and $1$ off it, giving $W=45$ rather than the physical bound $W\le34151.7$).
+The witness therefore establishes only that the interface is satisfiable; it is not evidence
+that a physical continuum model satisfies the interface, and it does not exercise the
+non-trivial constants of the chain. (The \texttt{heLikeContinuumModel\_nonempty} witness in
+\texttt{PowerFunctionalSharpThreshold.lean} is of the same degenerate type.)
+The continuum inequalities of Section~\ref{sec:chain} are not reproved in Lean---that would
+need a Schr\"odinger-operator theory absent from Mathlib---but absorbed as explicit interface
+fields: Sturmian endpoints (Section~\ref{sec:sturmian}) and Sobolev/Hardy bounds (translated
+Hardy and Ky Fan's principle as used in Steps~\ref{st:gap}--\ref{st:norms}; cf.\
+\cite{CFKS1987,FLSS2007}). The formal statement is ``given these explicit
 inputs, the conclusion follows by kernel-checked algebra and thresholds'';
 Section~\ref{sec:verification} tabulates what each tier carries.
