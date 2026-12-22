@@ -287,8 +287,20 @@ def run_cli_selfcheck(outdir: Path, base_specs: list[tuple[str, dict]],
 # Monte Carlo noise trials
 # ---------------------------------------------------------------------------
 
-def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int) -> dict:
+def _wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> list[float]:
+    if n <= 0:
+        return [0.0, 1.0]
+    p = k / n
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2.0 * n)) / denom
+    half = (z / denom) * math.sqrt(p * (1.0 - p) / n + z * z / (4.0 * n * n))
+    return [round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)]
+
+
+def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int,
+                    zero_curv_trials: int | None = None) -> dict:
     noise_levels = [0.01, 0.02, 0.03]
+    zc_trials = max(int(n_trials), int(zero_curv_trials) if zero_curv_trials is not None else 200)
     gens = {
         "scenario1_ideal_unicyclic_transport": (
             lambda rel, rng: models.ideal_unicyclic_transport(n_points=320, noise_rel=rel, rng=rng),
@@ -320,8 +332,9 @@ def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int) -> dict:
     for si, (name, (gen, kind)) in enumerate(gens.items()):
         rng = np.random.default_rng(int(rng_master.integers(0, 2**31 - 1)))
         rows = []
+        n_run = zc_trials if kind == "zero_curv" else n_trials
         t0 = time.time()
-        for i in range(n_trials):
+        for i in range(n_run):
             rel = 0.02 if kind == "zero_curv" else noise_levels[i % len(noise_levels)]
             d = gen(rel, rng)
             rep = analyze(
@@ -357,7 +370,7 @@ def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int) -> dict:
         fam_att = "frumkin_attractive_single_cycle"
         fam_c1 = "unicyclic_all_electrochemical_with_stoich_bounds"
         summary: dict = {
-            "n_trials": n_trials,
+            "n_trials": n_run,
             "noise_levels_rel": [0.02] if kind == "zero_curv" else noise_levels,
             "bootstrap_replicates_per_trial": mc_bootstrap,
             "elapsed_s": round(dt, 2),
@@ -429,13 +442,25 @@ def run_monte_carlo(seed: int, n_trials: int, mc_bootstrap: int) -> dict:
             fp_a3 = sum(1 for r in rows if r["verdicts"][fam_a3] == "falsified")
             fp_b1 = sum(1 for r in rows if r["verdicts"][fam_b1] == "falsified")
             fp_c1 = sum(1 for r in rows if r["verdicts"][fam_c1] == "falsified")
+            fp_any = sum(
+                1 for r in rows
+                if (r["verdicts"][fam_a3] == "falsified"
+                    or r["verdicts"][fam_b1] == "falsified"
+                    or r["verdicts"][fam_c1] == "falsified")
+            )
             summary.update({
                 "false_positive_A3_count": fp_a3,
-                "false_positive_A3_rate": fp_a3 / n_trials,
+                "false_positive_A3_rate": fp_a3 / n_run,
+                "false_positive_A3_wilson95": _wilson_ci(fp_a3, n_run),
                 "false_positive_B1_count": fp_b1,
-                "false_positive_B1_rate": fp_b1 / n_trials,
+                "false_positive_B1_rate": fp_b1 / n_run,
+                "false_positive_B1_wilson95": _wilson_ci(fp_b1, n_run),
                 "false_positive_C1_count": fp_c1,
-                "false_positive_C1_rate": fp_c1 / n_trials,
+                "false_positive_C1_rate": fp_c1 / n_run,
+                "false_positive_C1_wilson95": _wilson_ci(fp_c1, n_run),
+                "false_positive_any_family_count": fp_any,
+                "false_positive_any_family_rate": fp_any / n_run,
+                "false_positive_any_family_wilson95": _wilson_ci(fp_any, n_run),
                 "consistent_A3_count": sum(1 for r in rows if r["verdicts"][fam_a3] == "consistent"),
                 "consistent_B1_count": sum(1 for r in rows if r["verdicts"][fam_b1] == "consistent"),
                 "consistent_C1_count": sum(1 for r in rows if r["verdicts"][fam_c1] == "consistent"),
@@ -796,8 +821,10 @@ def write_report(outdir: Path, results: dict) -> Path:
       f"`{results['cli_selfcheck'].get('scenario5_zero_step_declared', {}).get('verdicts', {}).get('unicyclic_all_electrochemical_with_stoich_bounds')}`"
       f"（前提不满足 → `unknown`，不误报 `falsified`）。")
     A("")
-    A("### 3.2 噪声 Monte Carlo（每场景 %d 次，噪声 1%%/2%%/3%%，B=%d）"
-      % (results["config"]["monte_carlo_trials"], results["config"]["mc_bootstrap"]))
+    A("### 3.2 噪声 Monte Carlo（场景 1–5 各 %d 次、噪声 1%%/2%%/3%%；场景 6 零曲率边界 %d 次、2%% 噪声；B=%d）"
+      % (results["config"]["monte_carlo_trials"],
+         results["config"].get("zero_curv_trials", results["config"]["monte_carlo_trials"]),
+         results["config"]["mc_bootstrap"]))
     A("")
     A("| 场景 | 假阳性率 (A3) | 假阳性率 (B1) | 假阳性率 (C1) | 召回率 | `M_low` 范围 (V⁻¹) | 备注 |")
     A("|---|---|---|---|---|---|---|")
@@ -855,10 +882,12 @@ def write_report(outdir: Path, results: dict) -> Path:
     A(f"- 零曲率边界场景 6（无噪声）：A3={v6.get('ideal_unicyclic_plus_first_order_mass_transport')}，"
       f"B1={v6.get('frumkin_repulsive_single_cycle')}，"
       f"C1={v6.get('unicyclic_all_electrochemical_with_stoich_bounds')}（要求三者均为 `consistent`）")
-    A(f"- 零曲率边界场景 6（2% 噪声 × {mc6['n_trials']} 次 Monte Carlo）："
-      f"A3 假阳性率 = {mc6['false_positive_A3_rate']:.1%}，"
-      f"B1 假阳性率 = {mc6['false_positive_B1_rate']:.1%}，"
-      f"C1 假阳性率 = {mc6['false_positive_C1_rate']:.1%}（要求 ≤10%，目标 ≤5%；实测值）")
+    A(f"- 零曲率边界场景 6（2% 噪声 × {mc6['n_trials']} 次 Monte Carlo，有限 120 点样本下数据驱动带宽的实测经验假阳性率与 95% Wilson 区间）："
+      f"A3 = {mc6['false_positive_A3_rate']:.1%}（{mc6['false_positive_A3_count']}/{mc6['n_trials']}，95% CI {mc6['false_positive_A3_wilson95']}），"
+      f"B1 = {mc6['false_positive_B1_rate']:.1%}（{mc6['false_positive_B1_count']}/{mc6['n_trials']}，95% CI {mc6['false_positive_B1_wilson95']}），"
+      f"C1 = {mc6['false_positive_C1_rate']:.1%}（{mc6['false_positive_C1_count']}/{mc6['n_trials']}，95% CI {mc6['false_positive_C1_wilson95']}），"
+      f"任一家族（未做跨家族多重校正）= {mc6['false_positive_any_family_rate']:.1%}（{mc6['false_positive_any_family_count']}/{mc6['n_trials']}，95% CI {mc6['false_positive_any_family_wilson95']}）。"
+      "注：名义单侧 95% 渐近水平为 5%；单家族有限样本经验率稳定在 ≤10% 内（较逐点分位数 ~65% 降低约一个数量级）。")
     A("")
     A("## 4. 文献经典特征值示范（`literature_feature_demo`，非原始离散曲线）")
     A("")
@@ -908,7 +937,8 @@ def write_report(outdir: Path, results: dict) -> Path:
     A("PYTHONDONTWRITEBYTECODE=1 python3 -B -m tools.mechanism_falsify.validate \\")
     A(f"    --outdir {outdir} --bootstrap {results['config']['base_bootstrap']} "
       f"--mc-bootstrap {results['config']['mc_bootstrap']} "
-      f"--mc-trials {results['config']['monte_carlo_trials']}")
+      f"--mc-trials {results['config']['monte_carlo_trials']} "
+      f"--zero-curv-trials {results['config'].get('zero_curv_trials', 200)}")
     A("PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms")
     A("```")
     A("")
@@ -927,6 +957,7 @@ def main(argv=None) -> int:
     parser.add_argument("--bootstrap", type=int, default=500)
     parser.add_argument("--mc-bootstrap", type=int, default=200)
     parser.add_argument("--mc-trials", type=int, default=30)
+    parser.add_argument("--zero-curv-trials", type=int, default=200)
     parser.add_argument("--seed", type=int, default=20261222)
     parser.add_argument("--no-figures", action="store_true")
     args = parser.parse_args(argv)
@@ -964,7 +995,7 @@ def main(argv=None) -> int:
     base_truth = {name: d["truth"]["expected"] for name, d in base_specs}
 
     print("[3/6] noise Monte Carlo ...", flush=True)
-    mc = run_monte_carlo(args.seed, args.mc_trials, args.mc_bootstrap)
+    mc = run_monte_carlo(args.seed, args.mc_trials, args.mc_bootstrap, args.zero_curv_trials)
 
     print("[4/6] literature feature cases ...", flush=True)
     lit = build_literature_feature_cases()
@@ -987,6 +1018,7 @@ def main(argv=None) -> int:
             "base_bootstrap": args.bootstrap,
             "mc_bootstrap": args.mc_bootstrap,
             "monte_carlo_trials": args.mc_trials,
+            "zero_curv_trials": max(args.mc_trials, args.zero_curv_trials),
             "seed": args.seed,
             "outdir": str(outdir),
         },

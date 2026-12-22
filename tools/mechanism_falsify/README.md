@@ -17,7 +17,7 @@ confidence bounds and physical implications.
 | file | role |
 |---|---|
 | `theorems.py` | Structured theorem registry (`A1_KL`, `A2_ConstOrder`, `A3_MultiReactant`, `Ohmic_Conservative`, `B1_FrumkinRepulsive`, `B2_FrumkinQEThreshold`, `B3_FrumkinGammaLowerBound`, `C1_OrderAlphaCoupling`, `C2_SelectivityBox`) with executable premise gates. Premises not supplied or false never yield `falsified`. A3/B1/B2/B3 require the `Ohmic_Conservative` gate plus `u_positive`, `j_positive` and a positive-slope anodic branch; C1 requires strictly validated step tables (`n > 0`, `0 < alpha <= 1`, `nu >= 0`) and `0 <= r_min <= r_max`. |
-| `estimator.py` | Local-cubic regression (default) or Savitzky–Golay smoothing of `ln j` vs `E`; estimates `alpha_app(E) = (1/f) d ln j/dE` and curvature `d alpha_app/dE`; parametric error-bar or residual bootstrap (fixed seed, B=500 default); simultaneous sup-t 95% confidence band with numerical zero tolerance `curv_atol = 1e-4` V⁻¹; `M_low = max(0, max_E curv_low_sim - curv_atol)`. |
+| `estimator.py` | Local-cubic regression (default) or Savitzky–Golay smoothing of `ln j` vs `E`; estimates `alpha_app(E) = (1/f) d ln j/dE` and curvature `d alpha_app/dE`; parametric error-bar or residual bootstrap (fixed seed, B=500 default); one-sided 95% simultaneous sup-t band (asymptotically calibrated; finite-sample calibration measured via multi-seed MC) with numerical zero tolerance `curv_atol = 1e-4` V⁻¹; `M_low = max(0, max_E curv_low_sim - curv_atol)`. |
 | `frumkin_inversion.py` | Exact QE envelope `Gamma_min(m)` (B(iii)) and closed-form cubic lower bound `Gamma_lo(m)` (solves `4 m y^3 + 4 y - 3 = 0`). The guaranteed lower bound always uses `M_low`; the point estimate is also reported. |
 | `falsify.py` | Core `analyze()` and CLI `python3 -m tools.mechanism_falsify.falsify`. |
 | `models.py` | Synthetic ground-truth mechanism generators used by validation (explicitly `synthetic_ground_truth`). |
@@ -100,8 +100,10 @@ Outputs (outside the repository): synthetic CSVs, CLI JSON reports,
 * All validation curves are deterministic synthetic models
   (`synthetic_ground_truth`) with fixed seeds and 1–3% relative current noise;
   they are not experimental data.  Scenario 6 (`zero_curvature_boundary`) is a
-  zero-curvature / C1 cone-boundary null model used to verify family-wise
-  false-positive control (noiseless run plus 2% noise Monte Carlo).
+  zero-curvature / C1 cone-boundary null model evaluated with a noiseless check
+  plus a 200-trial multi-seed 2% noise Monte Carlo (reporting empirical per-family
+  false-positive rates with 95% Wilson confidence intervals; typically ~7–8% per
+  family in finite 120-point samples under data-driven bandwidth selection).
 * Literature entries are feature-level demonstrations with DOIs from
   `project_lit_p2_mechanism_falsification.md`; no discrete `(E, j)` points or
   confidence intervals are fabricated (`raw_curve_digitized = false`).

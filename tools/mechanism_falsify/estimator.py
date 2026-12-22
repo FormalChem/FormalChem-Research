@@ -26,9 +26,12 @@ fixed.  Reported bounds are one-sided 95% bounds (5th and 95th percentiles).
 Decision statistic
 -----------------
 A pointwise 5% quantile taken at the maximum over a dense grid does not control
-the family-wise false-positive rate.  We therefore construct a simultaneous
-sup-t lower band: with bootstrap curvature replicates ``curv_b(E)``, pointwise
-standard error ``sigma(E)`` and the standardised supremum statistic
+the family-wise false-positive rate.  We therefore construct a one-sided 95%
+simultaneous sup-t lower band (asymptotically calibrated; finite-sample
+empirical rates under data-driven bandwidth selection are quantified by
+multi-seed Monte Carlo in ``validate.py``): with bootstrap curvature replicates
+``curv_b(E)``, pointwise standard error ``sigma(E)`` and the standardised
+supremum statistic
 
     Z^(b) = max_E (curv_b(E) - curv(E)) / (sigma(E) + eps),
 

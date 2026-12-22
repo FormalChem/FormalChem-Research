@@ -988,9 +988,6 @@ def analyze(
     unknown_list: list[str] = []
     interaction_requirements: list[dict] = []
 
-    def _status_from_gate(gate: dict) -> str:
-        return "satisfied" if gate["status"] == "satisfied" else "unknown"
-
     # (1) Ideal unicyclic + first-order mass transport (A1/A2/A3)
     fam_id = "ideal_unicyclic_plus_first_order_mass_transport"
     g3 = gates["A3_MultiReactant"]
