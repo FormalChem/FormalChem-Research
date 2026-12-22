@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：尽管 Cha 与 Lee（2026）已在 $3\times 3$ 矩阵与 $(n,m)=(5,5)$ 处否证了精致 Bessis–Moussa–Villani（BMV）猜想的配套上界，本文无条件证明了在 $d=3, m=5$ 整条射线上，均匀分布词不等式 $(E_{n,5})$、指数下界 $(L_{n,5})$ 与对称指数下界 $(L_{5,n})$ 对所有整数 $n\ge 1$ 成立，并由控制收敛定理推出完整的五次连续极限不等式 $0\le \Delta_{\mathrm{cont},5}(H,B)$；全部证明在 Lean 4.36.0 中跨越 5,100 个模块、36,844 个内核环境常量完成形式化验证，仅依赖三条标准公理。
 
-- **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，17 pp.）
+- **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，18 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（LaTeX 源码 [`main.tex`](paper/main.tex)，参考文献 [`refs.bib`](paper/refs.bib)）
 - **Lean 4 形式化目录**：[`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/)（零假设顶层导出 [`AllN.lean`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/AllN.lean)，一键复现与公理审计脚本 [`verify.py`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py)）
 
@@ -45,7 +45,7 @@ $$
 | **定理 2.3 (iii)**<br>对称指数下界 $(L_{5,n})$ | 对所有整数 $n\ge 1$ 与 $\alpha,\beta\in\mathrm{Herm}_3(\mathbb{C})$，$\operatorname{Tr}(e^{5\alpha+n\beta})\le \mathcal{A}_{5,n}(e^\alpha,e^\beta)$ | `conjectureL_d3_5_all_n`<br>（类型 `RefinedBMV.ConjectureL 3 5 n`） |
 | **定理 2.3 (iv)**<br>五次连续极限 $(\mathcal{C}_5)$ | 对所有 $H\in\mathrm{Herm}_3(\mathbb{C})$ 与 $B\in\mathrm{PSD}_3(\mathbb{C})$，$0\le \Delta_{\mathrm{cont},5}(H,B)$ | `continuum_d3_m5`<br>（类型 `0 ≤ continuousDefect 5 H B`） |
 | **命题 2.4**<br>ALT–Lie–Trotter 桥接 | 对任意 $d,n\in\mathbb{N}, m\ge 1$，$(E_{n,m})\Rightarrow (L_{n,m})\Leftrightarrow (L_{m,n})$，完全从 Schur 三角化与局域指数逆自证 | `conjectureE_implies_conjectureL`、`conjectureL_symm`（`ArakiLiebThirring.lean`） |
-| **命题 2.5**<br>离散至连续桥接 | 若 $(E_{n,5})$ 对所有 $n\ge 1$ 成立，取 $A_n=e^{H/n}$ 并结合二项移位与控制收敛定理即得 $(\mathcal{C}_5)$ | `continuum_of_finite`（`MatrixReduction.lean`、`ContinuumLimit.lean`） |
+| **命题 2.5**<br>离散至连续桥接 | 若 $(E_{n,5})$ 对所有 $n\ge 1$ 成立，取 $A_n=e^{H/n}$ 并结合二项移位与控制收敛定理即得 $(\mathcal{C}_5)$ | `continuum_of_finite`（`MatrixReduction.lean:79`），其输入 `defect_limit` 来自 `ContinuumLimit.lean:69` |
 
 ---
 
@@ -117,9 +117,9 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 ### 学术意义
 在精致 BMV 猜想的上界于 $(3,5,5)$ 被否证之后，本文证明了其下界不仅在 $(3,5,5)$ 处成立，而且沿整条 $d=3, m=5$ 射线对所有 $n\ge 1$ 及 $n\to\infty$ 的五次连续极限无条件成立，清晰刻画了该猜想上下界的不对称结构。在方法论层面，本文展示了一套面向参数无穷族非负性问题的可机检范式：以精确代数分解保留半正定锥边界、以双轴 Newton 指数基和定期距供体转移克服非逐点正枢轴、再通过无进位基数打包与度劈分 Bernstein 单纯形分块在定理证明器内核中关闭全参数族。
 
-### 独立复现与快速导读路线（对应 17 页 `main.pdf`）
+### 独立复现与快速导读路线（对应 18 页 `main.pdf`）
 
-在已构建 Mathlib v4.36.0（位于 `.lake/packages/`）的仓库检出中，进入 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` 执行 `python3 -B verify.py ../../../../.lake/packages [workers]`（默认 10 进程），即可完整重编全部 5,100 个模块并重跑 `Audit.lean` 公理审计（仅当 `nonstandard=0` 时返回退出码 `0`）。
+在已构建 Mathlib v4.36.0（位于 `.lake/packages/`）的仓库检出中，进入 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` 执行 `python3 -B verify.py ../../../../.lake/packages [workers]`（默认 10 进程），即可完整重编全部 5,100 个模块并重跑 `Audit.lean` 公理审计（`verify.py` 输出中的 `nonstandard=0` 为字面量，真正的保证是遇到非允许公理即 `throwError` 中止；成功时退出码 `0`）。
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键结果与对应 Lean 模块 |
 |---|---|---|

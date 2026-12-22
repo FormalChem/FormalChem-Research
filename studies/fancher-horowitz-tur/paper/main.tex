@@ -136,15 +136,16 @@
 
 \date{December 2026}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Fancher and Horowitz~\cite{FancherHorowitz2026} conjectured that the nonequilibrium steady-state logarithmic response of any finite Markov jump network lies in the convex hull of responses from \emph{uniquely constructable} spanning-tree families (Eq.\,(6)), yielding universal sensitivity bounds (Eq.\,(8)), and that every uniquely constructable family is strictly dominant (SI Theorem~1, $\calU(G)=\calD(G)$). We resolve this hierarchy via analytical proofs, exact rational certificates, and a Lean~4 formalization~\cite{deMouraUllrich2021,Mathlib2020} of $39$ files ($21{,}315$ lines, $318$ public theorems: $24$-file base suite of $20{,}052$ lines / $224$ theorems plus $15$-file \codepath{FixedWDAndSI1/} extension of $1{,}263$ lines / $94$ theorems) over [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}].
+Fancher and Horowitz~\cite{FancherHorowitz2026} formulated the nonequilibrium steady-state logarithmic response bound of any finite Markov jump network in terms of \emph{uniquely constructable} spanning-tree families (Eqs.\,(6) and~(8)) and stated SI Theorem~1, $\calU(G)=\calD(G)$, with an analytic argument in their Supplementary Information. We resolve this hierarchy via analytical proofs, exact rational certificates, and a Lean~4 formalization~\cite{deMouraUllrich2021,Mathlib2020} of $58$ files ($24{,}407$ lines, $457$ public theorems: $24$-file base suite of $20{,}052$ lines / $224$ theorems, a $33$-file \codepath{FixedWDAndSI1/} extension of $3{,}427$ lines / $224$ theorems including the all-$N$ proof of SI Theorem~1, and the standalone \modname{BipartiteCutAllN.lean} of $928$ lines / $9$ theorems) over [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}].
 
-First, uncentered rate-only convexity (Conjecture~A) and centered $d$-independent Eq.\,(6) (Conjecture~B) coincide on all finite loopless directed (multi)graphs, with \textbf{two sharp thresholds}: (i)~\emph{state count} ($N \le 4$ vs.\ $N \ge 5$, \lean{sharp_dimension_threshold_AB}), proving A--C for all $N\le 4$ multigraphs via balanced fluxes ($K_4$: $93$ monomials into $78$ dominant families) while refuting A and B on all $K_N$ ($N\ge 5$) from an explicit $5$-state, $8$-arc witness $G_{5,8}$ (rates in $\{1,2\}^8$, gap $13/7125$) that still satisfies fixed-$(W,d)$ $\mathrm{C}'$ and~C ($\mathrm{A}\iff\mathrm{B}\subsetneq\mathrm{C}'\implies\mathrm{C}$); and (ii)~\emph{graph minor / treewidth} ($K_4$-minor-free $\tw\le 2$ vs.\ $\tw\ge 3$, \lean{sharp_minor_threshold_AB}), proving $\mathrm{A}_{\mathrm{dom}}$--C for all series-parallel multigraphs via Dirac's~(1952) theorem~\cite{Dirac1952} and double induction, alongside single-branching/bicyclic ($\beta_1\le 2$) and detailed-balance networks.
+First, uncentered rate-only convexity (Conjecture~A) and centered $d$-independent Eq.\,(6) (Conjecture~B) coincide on all finite loopless directed (multi)graphs, with \textbf{two sharp thresholds}: (i)~\emph{state count} ($N \le 4$ vs.\ $N \ge 5$, \lean{sharp_dimension_threshold_AB}), proving A--C for all $N\le 4$ multigraphs via balanced fluxes ($K_4$: $93$ monomials into $78$ dominant families) while refuting A and B on all $K_N$ ($N\ge 5$) from an explicit $5$-state, $8$-arc witness $G_{5,8}$ (rates in $\{1,2\}^8$, gap $13/7125$) that still satisfies fixed-$(W,d)$ $\mathrm{C}'$ and~C ($\mathrm{A}\iff\mathrm{B}\subsetneq\mathrm{C}'\implies\mathrm{C}$); and (ii)~\emph{graph minor / treewidth} ($K_4$-minor-free $\tw\le 2$ vs.\ $\tw\ge 3$, \lean{sharp_minor_threshold_AB}), proving $\mathrm{A}_{\mathrm{dom}}$--C for all series-parallel multigraphs via the classical degree-two lemma (Hadwiger~1943; Dirac~\cite{Dirac1952}; Duffin~\cite{Duffin1965}) and double induction, alongside single-branching/bicyclic ($\beta_1\le 2$) and detailed-balance networks. The formalization states this threshold as $K_4$-minor-freeness (\lean{NoK4Minor}); the equivalence with treewidth $\le 2$ for simple graphs is classical and is not formalized.
 
-Second, for fixed-$(W,d)$ Conjecture~C at all $N$, a determinant-free \emph{Adjoint Trilinear Collapse} $(u^\top P(W))_{a\to b}=q_{a\to b}(v_b-v_a)$ and Hahn--Banach duality prove $\mathrm{C}\iff\text{Eq.\,(8)}$ and an all-$N$ binary-cut hierarchy leaving only pure bipartite $\min(|L|,|R|)\ge 3$ open, while \codepath{FixedWDAndSI1/} proves in Lean~4 the Gibbs class decomposition, non-vertexhood of $|C|\ge 2$ classes in $\Newt(\calZ)$, log-linear ray face-average limits, the classwise gate, and unconditional $\calU(G)=\calF(G)\implies\mathrm{C}$. Third, we prove in Lean~4 that per-root dominance $\calD(G)$ equals multiset exposure with the same normal, kernel-verify $642/642$ SI-1 certificates across five graphs (\lean{perRootSI1_642}, \texttt{decide +kernel}), certify SI Theorem~1 externally for all $N\le 5$ multigraphs via $K_5$ ($21{,}589/21{,}589$), and prove a $Q_3$ minimum-sensitivity erratum ($1/4$ vs.\ $3/4$, via a Gray-code $8$-cycle and finite positive rates). Two open frontiers remain: general fixed-$(W,d)$ Conjecture~C ($N\ge 5$) and SI Theorem~1 ($N\ge 6$).
+Second, for fixed-$(W,d)$ Conjecture~C at all $N$, a determinant-free \emph{Adjoint Trilinear Collapse} $(u^\top P(W))_{a\to b}=q_{a\to b}(v_b-v_a)$ and Hahn--Banach duality prove $\mathrm{C}\iff\text{Eq.\,(8)}$ and an all-$N$ binary-cut hierarchy leaving only pure bipartite $\min(|L|,|R|)\ge 3$ open, while \codepath{FixedWDAndSI1/} proves in Lean~4 the Gibbs class decomposition, non-vertexhood of $|C|\ge 2$ classes in $\Newt(\calZ)$, log-linear ray face-average limits, the classwise gate, and unconditional $\calU(G)=\calF(G)\implies\mathrm{C}$. Third, we prove in Lean~4 that per-root dominance $\calD(G)$ equals multiset exposure with the same normal, kernel-verify $642/642$ SI-1 certificates across five graphs (\lean{perRootSI1_642}, \texttt{decide +kernel}), prove SI Theorem~1 for every finite directed (multi)graph with no bound on $N$ (\lean{all_N_si1}, \lean{all_N_multiSI1}) together with the support bound $|\operatorname{supp}(\sigma)|\le 2N-2$ (\lean{all_N_support_card_le}), cross-check the $N\le 5$ case externally via $K_5$ ($21{,}589/21{,}589$), and prove a $Q_3$ minimum-sensitivity erratum ($1/4$ vs.\ $3/4$, via a Gray-code $8$-cycle and finite positive rates). One open frontier remains: general fixed-$(W,d)$ Conjecture~C ($N\ge 5$).
 \end{abstract}
 
 \noindent\textbf{Keywords:} nonequilibrium steady state, Matrix-Tree Theorem, Markov jump networks, convex response bounds, $K_4$-minor-free graphs, treewidth, Lean~4 formalization.
@@ -199,7 +200,7 @@ Since $\ker(\Pi_\pi) = \ker(\Delta) = \operatorname{span}(\1)$ for every normali
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
 \renewcommand{\arraystretch}{1.05}
-\caption{Master summary of headline mathematical results and primary Lean~4 declarations ($39$ files, $21{,}315$ lines, $318$ public theorems, $0$ \texttt{sorry}, standard axiom base only; full inventory in \cref{tab:lean_inventory}).}
+\caption{Master summary of headline mathematical results and primary Lean~4 declarations ($58$ files, $24{,}407$ lines, $457$ public theorems, $0$ \texttt{sorry}, standard axiom base only; full inventory in \cref{tab:lean_inventory}).}
 \label{tab:main_theorems}
 \begin{tabularx}{\textwidth}{@{}L{2.65cm} Y L{4.65cm} c@{}}
 \toprule
@@ -278,7 +279,7 @@ Gray-code $8$-cycle dominant family gives $G_{000}=3, G_{111}=4$, cov.\ $1/4 < 3
 
 \begin{theorem}[Equivalence of Conjectures~A and~B]
 \label{thm:A_iff_B}
-For every finite loopless directed graph or parallel-channel directed multigraph $G = (V, E)$ and every $W \in \R_{>0}^E$, Conjecture~A holds at $W$ if and only if Conjecture~B holds at $W$, with identical feasible convex weights $\theta \in \Delta(\calU(G))$ (\lean{conjectureA_iff_conjectureB}, \lean{multiConjectureA_iff_multiConjectureB}).
+For every finite loopless directed graph or parallel-channel directed multigraph $G = (V, E)$ and every $W \in \R_{>0}^E$, Conjecture~A holds at $W$ if and only if Conjecture~B holds at $W$, with identical feasible convex weights $\theta \in \Delta(\calU(G))$. The simple-graph form \lean{conjectureA_iff_conjectureB} carries the hypothesis \lean{\_hW} ($\forall r,\ 0 < \mathrm{treeSum}\,G\,W\,r$) (positive root tree sums, automatic for $W\in\R_{>0}^E$ by \lean{treeSum_pos_of_connected}), whereas the multigraph form \lean{multiConjectureA_iff_multiConjectureB} has no such hypothesis.
 \end{theorem}
 
 \begin{proof}
@@ -406,7 +407,7 @@ For $k \ge 2$ and $a_1, \dots, a_k \ge 1$, let $\Theta(a_1, \dots, a_k)$ be the 
 
 \begin{theorem}[Generalized Theta Graphs and $K_{2,k}$]
 \label{thm:theta}
-For every $k \ge 2$ and $(a_1, \dots, a_k) \in \Z_{\ge 1}^k$, $\Theta(a_1, \dots, a_k)$---together with every strongly connected spanning subgraph and parallel-channel multigraph over it---obeys $\mathrm{A}_{\mathrm{dom}}$, A, B, C, and Eq.\,(8) unconditionally (\lean{conjectureADom_generalizedTheta}, \lean{conjectures_K2k}, \lean{multiConjectures_K2k_all_multigraphs}).
+For every $k \ge 2$ and $(a_1, \dots, a_k) \in \Z_{\ge 1}^k$ satisfying the non-degeneracy hypothesis \lean{hshort} ($\forall i\,j,\ a\,i = 1 \to a\,j = 1 \to i = j$; at most one path has length $1$), $\Theta(a_1, \dots, a_k)$ and every strongly connected spanning subgraph or parallel-channel multigraph over it obey $\mathrm{A}_{\mathrm{dom}}$, A, B, C, and Eq.\,(8) (\lean{conjectureADom_generalizedTheta}, \lean{conjectures_generalizedTheta}). The $K_{2,k}$ specialization $a_i\equiv 2$ (\lean{conjectures_K2k}, \lean{multiConjectures_K2k_all_multigraphs}) carries no such hypothesis.
 \end{theorem}
 
 \begin{proof}[Proof sketch (enumeration-free $F$-slice expansion)]
@@ -422,11 +423,11 @@ Alongside \modname{GeneralizedTheta.lean} ($2{,}197$ lines), \modname{ThetaK23Co
 \subsection{All \texorpdfstring{$K_4$}{K\_4}-Minor-Free (Treewidth \texorpdfstring{$\le 2$}{<= 2}) Multigraphs and Sharp Graph-Minor Threshold}
 \label{sec:tw2_complete}
 
-A finite simple undirected graph is \emph{series-parallel}~\cite{Duffin1965} (treewidth $\le 2$ / partial $2$-tree) iff it excludes $K_4$ as a minor. \modname{TreewidthTwoComplete.lean} ($2{,}416$ lines) formalizes \lean{underlyingUndir G}, \lean{HasK4Minor}, \lean{NoK4Minor}, and Dirac's~(1952) low-degree theorem~\cite{Dirac1952}:
+A finite simple undirected graph is \emph{series-parallel}~\cite{Duffin1965} (treewidth $\le 2$ / partial $2$-tree) iff it excludes $K_4$ as a minor. \modname{TreewidthTwoComplete.lean} ($2{,}416$ lines) formalizes \lean{underlyingUndir G}, \lean{HasK4Minor}, \lean{NoK4Minor}, and the classical low-degree lemma (Hadwiger~1943; Dirac~\cite{Dirac1952}; Duffin~\cite{Duffin1965}):
 
-\begin{theorem}[Dirac's 1952 Theorem and Minor Closure]
+\begin{theorem}[Low-Degree Lemma (Hadwiger 1943; Dirac 1952; Duffin 1965) and Minor Closure]
 \label{thm:dirac}
-The class \lean{NoK4Minor} is closed under subgraphs (\lean{noK4Minor_of_subgraph}) and connected-fiber contractions (\lean{noK4Minor_of_contract}). Every nonempty finite simple $K_4$-minor-free graph has a vertex of degree at most~$2$ (\lean{noK4Minor_exists_deg_le_two}), proved by strengthened induction outside a distinguished clique of size $\le 2$ (\lean{exists_small_degree_outside_clique}).
+The class \lean{NoK4Minor} is closed under subgraphs (\lean{noK4Minor_of_subgraph}) and connected-fiber contractions (\lean{noK4Minor_of_contract}). Every nonempty finite simple $K_4$-minor-free graph has a vertex of degree at most~$2$ (\lean{noK4Minor_exists_deg_le_two}), proved by strengthened induction outside a distinguished clique of size $\le 2$ (\lean{exists\_small\_\allowbreak degree\_outside\_clique}).
 \end{theorem}
 
 \begin{theorem}[Universal $K_4$-Minor-Free Theorem and Sharp Graph-Minor Threshold]
@@ -446,14 +447,14 @@ The module \modname{TreewidthTwoComplete.lean} proves both statements below (via
 \end{figure}
 
 \begin{proof}[Proof sketch of (1)]
-By parallel-channel lifting (\cref{sec:multigraph_lifting}), take a strongly connected loopless simple digraph $G$ with \lean{NoK4Minor (underlyingUndir G)}. Pass to the balanced flux $q_{uv} := A_u(W) W_{uv}$ (\lean{P_mat_balFlux}, \lean{balFlux_stationary}, \lean{balanced_treeSum_eq}), restrict to $H := \{(u,v) : q_{uv} > 0\} \subseteq G$ (preserving $K_4$-minor-freeness via \lean{noK4Minor_of_subgraph}), and induct strongly on $(N, m_+(q))$, where $m_+(q)$ is the positive-arc count (\lean{dominantMass_noK4Minor}; \cref{fig:tw2_induction}):
+By parallel-channel lifting (\cref{sec:multigraph_lifting}), take a strongly connected loopless simple digraph $G$ with \lean{NoK4Minor (underlyingUndir G)}. Pass to the balanced flux $q_{uv} := A_u(W) W_{uv}$ (\lean{P_mat_balFlux}, \lean{balFlux_stationary}, \lean{balanced\_\allowbreak treeSum\_eq}), restrict to $H := \{(u,v) : q_{uv} > 0\} \subseteq G$ (preserving $K_4$-minor-freeness via \lean{noK4Minor_of_subgraph}), and induct strongly on $(N, m_+(q))$, where $m_+(q)$ is the positive-arc count (\lean{dominantMass\_\allowbreak noK4Minor}; \cref{fig:tw2_induction}):
 \begin{itemize}[nosep,leftmargin=1.5em]
-  \item \emph{Case 1 (symmetric pair $q_{ab}, q_{ba} > 0$):} With $k := \min(q_{ab}, q_{ba}) > 0$, each tree weight splits identically (\lean{treeWeight_subtractPair}) into residual balanced flux $q_0 := q - k\,\1_{a\leftrightarrow b}$ (fewer positive arcs, \lean{subtractPair_count_lt}, inner IH) plus $k$ times the contracted multigraph \lean{contractedDigraph} merging $\{a,b\}$ ($N-1$ vertices, $K_4$-minor-free by \lean{noK4Minor_of_contract}, outer IH + lifting).
-  \item \emph{Case 2 (oriented $H$):} \Cref{thm:dirac} on \lean{underlyingUndir H} plus flow conservation yields a suppressible degree-$2$ vertex $v$ with unique path $u \to v \to w$ ($u \neq w$) and $q_{uv} = q_{vw} > 0$ (\lean{balancedFlux_exists_suppressible}). Contracting $(u,v)$ yields a balanced $K_4$-minor-free multigraph on $N-1$ vertices (\lean{dominantMass_suppression}) with identical weight factor $q_{uv} = q_{vw}$ for both $r \neq v$ and $r = v$ (outer IH + lifting).
+  \item \emph{Case 1 (symmetric pair $q_{ab}, q_{ba} > 0$):} With $k := \min(q_{ab}, q_{ba}) > 0$, each tree weight splits identically (\lean{treeWeight\_\allowbreak subtractPair}) into residual balanced flux $q_0 := q - k\,\1_{a\leftrightarrow b}$ (fewer positive arcs, \lean{subtractPair_count_lt}, inner IH) plus $k$ times the contracted multigraph \lean{contractedDigraph} merging $\{a,b\}$ ($N-1$ vertices, $K_4$-minor-free by \lean{noK4Minor_of_contract}, outer IH + lifting).
+  \item \emph{Case 2 (oriented $H$):} \Cref{thm:dirac} on \lean{underlyingUndir H} plus flow conservation yields a suppressible degree-$2$ vertex $v$ with unique path $u \to v \to w$ ($u \neq w$) and $q_{uv} = q_{vw} > 0$ (\lean{balancedFlux\_\allowbreak exists\_suppressible}). Contracting $(u,v)$ yields a balanced $K_4$-minor-free multigraph on $N-1$ vertices (\lean{dominantMass\_\allowbreak suppression}) with identical weight factor $q_{uv} = q_{vw}$ for both $r \neq v$ and $r = v$ (outer IH + lifting).
 \end{itemize}
 \end{proof}
 
-\Cref{thm:tw2_sharp} unifies all cycles $C_N$, cacti, $\Theta(a_1,\dots,a_k)$, $K_{2,k}$, outerplanar graphs, and $2$-trees (including \lean{Outerplanar_Fan_5}, \lean{Book_B3}, \lean{Double_Theta_6}, \lean{Outerplanar_Tri_6}) together with their strongly connected spanning subgraphs and multigraphs.
+\Cref{thm:tw2_sharp} unifies all cycles $C_N$, cacti, $\Theta(a_1,\dots,a_k)$, $K_{2,k}$, outerplanar graphs, and $2$-trees together with their strongly connected spanning subgraphs and multigraphs. Outerplanar graphs and $2$-trees are covered indirectly through the $K_4$-minor-free hypothesis; they are not formalized as separate named graph families.
 
 \subsection{Parallel-Channel Multigraph Lifting}
 \label{sec:multigraph_lifting}
@@ -462,7 +463,7 @@ By parallel-channel lifting (\cref{sec:multigraph_lifting}), take a strongly con
 \[
   P^{\mathrm{multi}}_{r,c}(W) = \frac{W_c}{\mathrm{aggRate}_W(u,v)}\, P^{\mathrm{simple}}_{r,(u,v)}(\mathrm{aggRate}_W)
 \]
-(\lean{multiTreeSum_eq_agg}, \lean{multiP_mat_eq_agg}), proves that fixing one channel per arc preserves both $\calU$ and $\calD$ (\lean{liftFamily_isUniquelyConstructable}, \lean{liftFamily_isDominant}), and lifts all simple-graph positive theorems by independent product-channel averaging; see \lean{multiConjectureA_of_underlying} and \lean{multiConjectureADom_of_underlying}.
+(\lean{multiTreeSum_eq_agg}, \lean{multiP_mat_eq_agg}), proves that fixing one channel per arc preserves both $\calU$ and $\calD$ (\lean{liftFamily_isUniquelyConstructable}, \lean{liftFamily_isDominant}), and lifts all simple-graph positive theorems by independent product-channel averaging; see \lean{multiConjectureA\_\allowbreak of\_underlying} and \lean{multiConjectureADom\_\allowbreak of\_underlying}. The factorization is proved internally in \modname{MultigraphLifting.lean}.
 
 %==============================================================================
 \section{Fixed-\texorpdfstring{$(W, d)$}{(W, d)} Conjecture~C: Adjoint Duality, Binary Cuts, and Kernel Gibbs Theory}
@@ -476,7 +477,7 @@ By parallel-channel lifting (\cref{sec:multigraph_lifting}), take a strongly con
 
 \begin{theorem}[Adjoint Trilinear Collapse]
 \label{thm:trilinear}
-For every finite loopless directed (multi)graph $G=(V,E)$, nonnegative rate vector $W$, vertex potential $v \in \R^V$ with adjoint observable $u := L(q(W))v \in \1^\perp$, $d \in \R^E$, and $\alpha \in \calF(G)$ (\lean{adjoint_edge_identity_all_N}, \lean{adjoint_trilinear_identity_all_N}, \lean{multi_adjoint_trilinear_gap_all_N}),
+For every finite loopless directed (multi)graph $G=(V,E)$, strictly positive rate vector $W$ (the formal statement uses $\forall c,\ 0 < W\,c$), vertex potential $v \in \R^V$ with adjoint observable $u := L(q(W))v \in \1^\perp$, $d \in \R^E$, and $\alpha \in \calF(G)$ (\lean{adjoint_edge_identity_all_N}, \lean{adjoint_trilinear_identity_all_N}, \lean{multi_adjoint_trilinear_gap_all_N}),
 \begin{equation}
   \big(u^\top P(W)\big)_{a \to b} = q_{a \to b}(v_b - v_a),
   \qquad
@@ -498,12 +499,12 @@ Expanding $u_r P_{r,(a\to b)}(W)$ over unicyclic functional digraphs containing 
 \label{thm:duality}
 Let $G=(V,E)$ be a finite loopless strongly connected digraph ($N \ge 1$) with $W \in \R_{>0}^E$ and $d \in \R^E$ (\modname{AdjointDualityC.lean}).
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \emph{(Strict accretivity \& surjectivity)} $\sum_r v_r (L(q)v)_r = \frac{1}{2}\sum_{a,b} q_{ab}(v_a-v_b)^2 \ge 0$, vanishing iff $v$ is constant (\lean{balLaplacian_quadratic_eq}, \lean{balLaplacian_strictly_accretive}). By rank-nullity, $v \mapsto L(q)v$ maps $\R^V$ surjectively onto $\1^\perp$ (\lean{adjObs_surjective_zeroSum}).
-  \item \emph{(Four-way equivalence)} Applying finite-dimensional Hahn--Banach separation (via \lean{geometric_hahn_banach_point_closed}), the following statements are equivalent:
+  \item \emph{(Strict accretivity \& surjectivity)} $\sum_r v_r (L(q)v)_r = \frac{1}{2}\sum_{a,b} q_{ab}(v_a-v_b)^2 \ge 0$, vanishing iff $v$ is constant (\lean{balLaplacian\_quadratic\_eq}, \lean{balLaplacian\_\allowbreak strictly\_accretive}). By rank-nullity, $v \mapsto L(q)v$ maps $\R^V$ surjectively onto $\1^\perp$ (\lean{adjObs_surjective_zeroSum}).
+  \item \emph{(Four-way equivalence)} Applying finite-dimensional Hahn--Banach separation (via Mathlib's \texttt{geometric\_hahn\_\allowbreak banach\_point\_closed}, imported from \texttt{Mathlib.Analysis.\allowbreak LocallyConvex.\allowbreak Separation}, not a declaration of this repository), the following statements are equivalent:
   (i)~\lean{ConjectureC G W d};
-  (ii)~$\forall u \in \1^\perp$, $\exists \alpha \in \calU(G)$, $u^\top F(W,d) \le u^\top G^\alpha(d)$ (\lean{conjectureC_iff_forall_zeroSum_bound});
-  (iii)~$\forall v \in \R^V$, $\exists \alpha \in \calU(G)$, $(L(q)v)^\top F(W,d) \le (L(q)v)^\top G^\alpha(d)$ (\lean{conjectureC_iff_forall_adjObs_bound});
-  (iv)~$\forall Q \in \R^V$, $\exists \alpha \in \calU(G)$, $\sum_j \pi_j Q_j \partial_\lambda \ln \pi_j \le \Cov_\pi(Q, G^\alpha(d))$ (\lean{conjectureC_iff_forall_eq8}, giving two-sided Eq.\,(8) via $\pm Q$).
+  (ii)~$\forall u \in \1^\perp$, $\exists \alpha \in \calU(G)$, $u^\top F(W,d) \le u^\top G^\alpha(d)$ (\lean{conjectureC\_iff\_forall\_\allowbreak zeroSum\_bound});
+  (iii)~$\forall v \in \R^V$, $\exists \alpha \in \calU(G)$, $(L(q)v)^\top F(W,d) \le (L(q)v)^\top G^\alpha(d)$ (\lean{conjectureC\_iff\_forall\_\allowbreak adjObs\_bound});
+  (iv)~$\forall Q \in \R^V$, $\exists \alpha \in \calU(G)$, $\sum_j \pi_j Q_j \partial_\lambda \ln \pi_j \le \Cov_\pi(Q, G^\alpha(d))$ (\lean{conjectureC\_iff\_forall\_\allowbreak eq8}, giving two-sided Eq.\,(8) via $\pm Q$).
   \item \emph{(Global-$W$ Bellman--Ford sufficiency \& minimax dual)} If there exist $\theta \in \Delta(\calU(G))$ and $\phi \in \R^V$ such that
   \begin{equation}
     \phi_a - \phi_b \;\le\; (v_a - v_b)\!\left(\sum_{\alpha \in \calU(G)} \theta^\alpha G^\alpha_a(d) + d_{a \to b}\right) \qquad \forall (a \to b) \in E,
@@ -548,7 +549,7 @@ Let $G=(V,E)$ be a finite loopless strongly connected directed (multi)graph ($N\
 On bidirected $K_{2,2}$ with $S=\{0,1\}$ and $d=(0,-3,0,-3,0,-3,0,1)$ along $(0,2),(0,3),(1,2),(1,3),(2,0),(2,1),(3,0),(3,1)$ (\cref{fig:binary_cut_k22}b), all $256$ families fail Global Cut Separation with margin $\le -2$: $G^\alpha_1+d_{1\to 3}\le -5 < -3 \le G^\alpha_2+d_{2\to 0}$ (\lean{not_gcs_K22_all_families}). Thus disconnected cuts genuinely require non-constant cycle potentials.
 \end{proposition}
 
-Modulo monochromatic SCC contraction and bipartite subdivision of acyclic monochromatic arcs, the exact open binary-cut frontier reduces to pure bipartite digraphs with $\min(|L|,|R|)\ge 3$.
+Modulo monochromatic SCC contraction and bipartite subdivision of acyclic monochromatic arcs, the exact open binary-cut frontier reduces to pure bipartite digraphs with $\min(|L|,|R|)\ge 3$. The standalone module \modname{BipartiteCutAllN.lean} (not imported by \modname{Main.lean}; independent target) compresses the remaining obligation to the existence of a dominant family with a binary-cut Bellman--Ford potential (\lean{bipartite_allN_conjectureC_of_exists_dominant_potential}), conditional on that existence; it does not close the $\min(|L|,|R|)\ge 3$ frontier.
 
 \subsection{Ruled-Out Proof Paths and Structural Obstructions}
 \label{sec:obstructions}
@@ -564,7 +565,7 @@ Four natural proof strategies for general Conjecture~C are explicitly refuted by
 \subsection{Gibbs Class Structure, Non-Vertexhood, Ray Limits, and Kernel SI-1 Exposure}
 \label{sec:gibbs_exposure_si1}
 
-The root-buildable Lean~4 extension \codepath{lean/Conjectures/FancherHorowitz/FixedWDAndSI1/} ($15$ files, $1{,}263$ lines, namespace \lean{FancherHorowitz.FixedWDAndSI1}) proves four general structural theorems on fixed-$(W,d)$ Conjecture~C together with the exact per-root dominance--exposure equivalence and $642/642$ kernel-checked SI-1 certificates.
+The root-buildable Lean~4 extension \codepath{lean/Conjectures/FancherHorowitz/FixedWDAndSI1/} ($33$ files including the barrel \modname{FixedWDAndSI1.lean}, $3{,}427$ lines, namespace \lean{FancherHorowitz.FixedWDAndSI1}) proves four general structural theorems on fixed-$(W,d)$ Conjecture~C together with the exact per-root dominance--exposure equivalence, $642/642$ kernel-checked SI-1 certificates, and the unconditional all-$N$ SI Theorem~1 (\cref{thm:all_n_si1}).
 
 \begin{proposition}[Gibbs Multiset-Class Decomposition; \modname{GibbsClassDecomposition.lean}]
 \label{prop:gibbs_class}
@@ -630,6 +631,19 @@ The modules \modname{Exposure.lean}, \modname{IntegerDominance.lean}, \modname{P
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}[All-$N$ SI Theorem~1 and Support Sparsity; \modname{FixedWDAndSI1/AllNSI1.lean} and \modname{FixedWDAndSI1.lean}]
+\label{thm:all_n_si1}
+For every $N$, every $G : \mathrm{Fin}\,N \to \mathrm{Fin}\,N \to \mathrm{Prop}$, and every tree family $\sigma$ (\lean{all_N_si1}, \lean{all_N_unique_iff_csf}, \lean{all_N_dominant_iff_csf}),
+\[
+  \sigma \in \calU(G) \;\iff\; \sigma \in \calD(G) \;\iff\; \sigma \text{ is cyclic-swap-free},
+\]
+with no looplessness, strong-connectivity, or $N\ge 1$ hypothesis. Moreover every uniquely constructable $\sigma$ satisfies the support bound $|\operatorname{supp}(\sigma)| \le 2N-2$ (\lean{all_N_support_card_le}). By support localization and multigraph lifting (\lean{si1_complete_iff}, \lean{multiSI1_of_underlying}), the same equivalence holds for every finite strongly connected directed multigraph (\lean{all_N_multiSI1}).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+\lean{unique_implies_csf} gives $\calU\subseteq\mathrm{CSF}$, \lean{csf_induction} produces an integer strictly dominant weight on the support, and \lean{csf_implies_dominant} yields $\mathrm{CSF}\subseteq\calD$; the converse $\calD\subseteq\calU$ is \lean{IsDominant.isUniquelyConstructable}. The support bound is the second component of \lean{csf_induction}, transported by \lean{supportArcs_eq}. Combining \lean{all_N_si1} with \lean{multiSI1_of_underlying} proves \lean{all_N_multiSI1}.
+\end{proof}
+
 \begin{table}[tbp]
 \centering
 \scriptsize
@@ -691,79 +705,64 @@ The Lean~4 theorems \lean{q3_erratum_refutation}, \lean{q3_finite_rate_sensitivi
 In \modname{Q3ErratumLimit.lean}, set $W_{\mathrm{base}}(M)$ ($M\ge 1$ on $C$, $1$ off $C$) and apply site-exit rescaling $\tau(u)=\pi_\varepsilon(u)/A_u(W_{\mathrm{base}}(M))$, hitting $\pi_\varepsilon$ ($\frac{1}{2}-\varepsilon$ on $\{000,111\}$, $\frac{\varepsilon}{3}$ elsewhere) identically (\lean{steadyState_W_rescaled_eq}) while preserving $P(W)$. Bounding the $8^7$ non-cycle trees by $M^6$ gives $|F_r(W_{\mathrm{rescaled}})-G_r(\alpha_{\mathrm{Gray}})| \le 7\cdot 8^7/M$ (\lean{F_vec_W_rescaled_close}) without determinants.
 \end{proof}
 
-At $M=256$ ($\gamma=8$) and $\varepsilon=10^{-5}$, exact integer rates $W'_e \in \{1, 256, 149997, 38399232\}$ (verified independently by Matrix-Tree and exact Gaussian elimination over $\Q$) yield $\pi_{000}=\pi_{111}=\frac{49999}{100000}$ and $\partial_\lambda\langle Q\rangle = \frac{680666243815142399}{2670279075916950000} \approx 0.2549045341 < \frac{3}{4}$. (This corrects the $Q_3$ extreme-family sensitivity count and is not a counterexample to Conjecture~C.)
+At $M=256$ ($\gamma=8$) and $\varepsilon=10^{-5}$, exact integer rates $W'_e \in \{1, 256, 149997, 38399232\}$ (verified independently by Matrix-Tree and exact Gaussian elimination over $\Q$) yield $\pi_{000}=\pi_{111}=\frac{49999}{100000}$ and $\partial_\lambda\langle Q\rangle = \frac{680666243815142399}{2670279075916950000} \approx 0.2549045341 < \frac{3}{4}$. (This corrects the $Q_3$ extreme-family sensitivity count and is not a counterexample to Conjecture~C.) The minimality of $1/4$ (as opposed to $3/4$) is established on paper via the $384^2$ census; the Lean theorem \lean{q3_erratum_refutation} provides the refutation witness only and does not formalize minimality.
 
 %==============================================================================
 \section{Machine-Checked Formalization in Lean~4 and Exact Rational Verification}
 \label{sec:formalization}
 %==============================================================================
 
-\subsection{Architecture and Audit Inventory of the \texorpdfstring{$39$}{39}-File Lean~4 Suite}
+\subsection{Architecture and Audit Inventory of the \texorpdfstring{$58$}{58}-File Lean~4 Suite}
 \label{sec:lean_arch}
 
-The Lean~4 suite under \codepath{lean/Conjectures/FancherHorowitz/} (\url{https://github.com/FormalChem/FormalChem-Research}) targets Lean~4 \texttt{v4.36.0} / Mathlib \texttt{v4.36.0}~\cite{deMouraUllrich2021,Mathlib2020} under the \lean{Conjectures.FancherHorowitz.+} glob in \texttt{lakefile.toml}, totaling \textbf{$39$ \texttt{.lean} files}, \textbf{$21{,}315$ lines}, and \textbf{$318$ public \texttt{theorem} declarations} (\cref{tab:lean_inventory}): (1)~the $24$-file base suite (\modname{Main.lean} + $23$ modules, $20{,}052$ lines, $224$ public theorems with $63$ in \codepath{registry/formalization.yaml}, $775$ private lemmas); and (2)~the $15$-file \codepath{FixedWDAndSI1/} extension (\modname{FixedWDAndSI1.lean} + $13$ modules + \modname{FixedWDAndSI1/Audit.lean}, $1{,}263$ lines, $94$ public theorems, $17$ private theorems, $59$ public defs/abbrevs, $15$ private defs, $2$ \texttt{DecidableRel} instances). Static and kernel audits confirm $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, $0$ custom \texttt{axiom}, $0$ \texttt{unsafe}/\texttt{implemented\_by}/\texttt{extern}, and $0$ \texttt{\_private.} references; finite checks use \texttt{decide +kernel}; all modules build under \lean{autoImplicit=false} and \lean{relaxedAutoImplicit=false}; every audited theorem (and every constant transitively imported by \modname{FixedWDAndSI1.lean}, checked live via \texttt{Lean.collectAxioms} in \modname{FixedWDAndSI1/Audit.lean}) uses only [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}]; and every module passed independent cross-model review.
+The Lean~4 suite under \codepath{lean/Conjectures/FancherHorowitz/} (\url{https://github.com/FormalChem/FormalChem-Research}) targets Lean~4 \texttt{v4.36.0} / Mathlib \texttt{v4.36.0}~\cite{deMouraUllrich2021,Mathlib2020} under the \lean{Conjectures.FancherHorowitz.+} glob in \texttt{lakefile.toml}, totaling \textbf{$58$ \texttt{.lean} files}, \textbf{$24{,}407$ lines}, and \textbf{$457$ public \texttt{theorem} declarations} (\cref{tab:lean_inventory}): (1)~the $24$-file base suite (\modname{Main.lean} + $23$ modules, $20{,}052$ lines, $224$ public theorems, $775$ private lemmas; the $63$ declarations registered in \codepath{registry/formalization.yaml} belong to this base suite, $20$ modules, and the extension declarations are not registered); (2)~the $33$-file \codepath{FixedWDAndSI1/} extension (\modname{FixedWDAndSI1.lean} + $32$ modules including \modname{FixedWDAndSI1/Audit.lean}, $3{,}427$ lines, $224$ public theorems, $31$ private theorems), containing the Gibbs--exposure theory, the $642/642$ per-root certificates, and the all-$N$ closure \lean{all_N_si1}, \lean{all_N_multiSI1}, \lean{si1_complete_iff}, and \lean{all_N_support_card_le}; and (3)~the standalone \modname{BipartiteCutAllN.lean} ($928$ lines, $9$ public theorems), which is not imported by \modname{Main.lean} and must be built as an independent target. 
+
+{\sloppy Static and kernel audits confirm $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, $0$ custom \texttt{axiom}, $0$ \texttt{unsafe}/\texttt{implemented\_by}/\texttt{extern}, and $0$ \texttt{\_private.}-prefixed references in the Lean sources; finite checks use \texttt{decide +kernel}; all modules build under \lean{autoImplicit=false} and \lean{relaxedAutoImplicit=false}; the all-$N$ extension was built and audited on branch \texttt{research/integration} at commit \texttt{10999010} via \texttt{lake build} \texttt{Conjectures.FancherHorowitz.}\allowbreak\texttt{FixedWDAndSI1} and \texttt{Lean.collectAxioms} in \modname{FixedWDAndSI1/Audit.lean} (\texttt{nonstandard=0}), using only [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}]; and every module passed independent cross-model review. The paper cites ten private helper declarations by name (nine names: \lean{P_mat_scale} is declared privately in two modules, together with \lean{exists\_small\_\allowbreak degree\_outside\_clique}, \lean{balanced\_\allowbreak treeSum\_eq}, \lean{dominantMass\_\allowbreak noK4Minor}, \lean{treeWeight\_\allowbreak subtractPair}, \lean{subtractPair_count_lt}, \lean{contractedDigraph}, \lean{balancedFlux\_\allowbreak exists\_suppressible}, and \lean{dominantMass\_\allowbreak suppression}); they are not exported. The formalization treats $d_e = \partial_\lambda \ln W_e$ as a free real parameter: \lean{logResponse} is defined algebraically, and the analytic fact that this algebraic expression equals the derivative of $\ln\pi$ is not formalized. Entropy production is not treated in this work.\par}
 
 \begin{table}[tbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.01}
-\caption{Complete $39$-file Lean~4 architecture and audit inventory (\texttt{v4.36.0} / Mathlib \texttt{v4.36.0}; $21{,}315$ lines, $318$ public theorems, $0$ \texttt{sorry}/\texttt{native\_decide}/custom axioms). The $5$ per-graph certificate modules in layer~6 are detailed individually in \cref{tab:si1_kernel_642}.}
+\renewcommand{\arraystretch}{0.94}
+\caption{Complete $58$-file Lean~4 architecture and audit inventory (\texttt{v4.36.0} / Mathlib \texttt{v4.36.0}; $24{,}407$ lines, $457$ public theorems, $0$ \texttt{sorry}/\texttt{native\_decide}/custom axioms). The $5$ per-graph certificate modules in layer~6 are detailed individually in \cref{tab:si1_kernel_642}.}
 \label{tab:lean_inventory}
-\begin{tabularx}{\textwidth}{@{}L{2.70cm} L{4.25cm} r r Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{2.55cm} L{4.75cm} r r Y@{}}
 \toprule
 \textbf{Layer} & \textbf{Module (\texttt{.lean})} & \textbf{Lines} & \textbf{Pub.\ Thms} & \textbf{Primary Contents} \\
 \midrule
 Root Entry & \leantbl{Main} & 23 & 0 & Barrel importing all 23 base library modules \\
 \midrule
-\multirow{4}{2.70cm}{\textbf{1. Core \& Lifting}}
-  & \leantbl{Defs} & 123 & 1 & Rooted trees, families, $\calU$, $\calD$, Conjectures A/B/C \\
-  & \leantbl{GeneralTheorems} & 173 & 5 & $\pi$-elimination, $\mathrm{A}\iff\mathrm{B}$, $\calD \subseteq \calU$ \\
-  & \leantbl{SubgraphClosure} & 1,072 & 4 & Spanning-subgraph closure \& suppression limit \\
-  & \leantbl{MultigraphLifting} & 704 & 25 & Parallel-channel factorization \& lifting \\
-\midrule
-\multirow{6}{2.70cm}{\textbf{2. Dimension Threshold \& Separation}}
-  & \leantbl{N3Complete} & 751 & 9 & Complete $N \le 3$ proof (SI Eqs.\,(S.14)--(S.24)) \\
-  & \leantbl{N4Complete} & 1,099 & 10 & Balanced-flux $K_4$ ($93$ mon.\ $\to 78\,\calD$), $N\le 4$ threshold \\
-  & \leantbl{RefutationAB} & 496 & 15 & Independent $6$-state, $11$-arc counterexample \leantbl{G_ce} \\
-  & \leantbl{RefutationAB_N5} & 546 & 20 & Minimal $5$-state, $8$-arc $G_{5,8}$ (\leantbl{G_n5}), gap $13/7125$ \\
-  & \leantbl{StrictSeparationN5} & 885 & 3 & Universal $\mathrm{C}'$ \& C on $G_{5,8}$; $\mathrm{A}\iff\mathrm{B}\subsetneq\mathrm{C}'$ \\
-  & \leantbl{RefutationCompleteGraphs} & 144 & 6 & Vertex attachment \& $K_N$ refutation for all $N \ge 5$ \\
-\midrule
-\multirow{7}{2.70cm}{\textbf{3. Minor Threshold \& Positive Families}}
-  & \leantbl{TreewidthTwoComplete} & 2,416 & 10 & Dirac (1952), $K_4$-minor-free induction, $\tw\le 2$ threshold \\
-  & \leantbl{BidirectedCycles} & 1,428 & 10 & $\calU(C_N)=\calD(C_N)$, conditioned-Bernoulli proof \\
-  & \leantbl{CactusClosure} & 1,192 & 15 & Cut-vertex wedge gluing \& all cactus subgraphs \\
-  & \leantbl{DetailedBalance} & 275 & 5 & Arbitrary-size detailed-balance $\mathrm{A}_{\mathrm{dom}}$ decomposition \\
-  & \leantbl{SingleBranching} & 492 & 11 & Plackett--Luce for single-branching \& $\beta_1\le 2$ \\
-  & \leantbl{ThetaK23Complete} & 1,414 & 8 & Unit-integer certificates for $K_{2,3}, \Theta(1,2,3)$ \\
-  & \leantbl{GeneralizedTheta} & 2,197 & 6 & Enumeration-free $F$-slice proof for all $\Theta(a_1,\dots,a_k), K_{2,k}$ \\
-\midrule
-\multirow{4}{2.70cm}{\textbf{4. Adjoint Duality \& Binary Cuts}}
-  & \leantbl{BinaryCutConjectureC} & 823 & 11 & Unicyclic bijection, Kirchhoff balance, trilinear collapse, 2-SC \\
-  & \leantbl{OneSidedBinaryCutC} & 1,053 & 18 & 1-sided SC, singletons, multigraphs, $K_{2,2}$ GCS refutation \\
-  & \leantbl{AdjointDualityC} & 380 & 11 & Strict accretivity, surjectivity, $\mathrm{C}\iff\text{Eq.\,(8)}$, Bellman--Ford \\
-  & \leantbl{BipartiteCutC} & 1,855 & 7 & Pure bipartite $\min(|L|,|R|)=2$, Voronoi SC, bidirected $N\le 5$ \\
-\midrule
-\multirow{2}{2.70cm}{\textbf{5. $Q_3$ Erratum}}
-  & \leantbl{Q3Erratum} & 155 & 10 & Gray-code $8$-cycle dominant family, $G_{000}=3, G_{111}=4$, cov.\ $1/4$ \\
-  & \leantbl{Q3ErratumLimit} & 356 & 4 & Determinant-free finite-rate limit $\partial_\lambda\langle Q\rangle \to 1/4 < 3/4$ \\
+\multirow{12}{2.55cm}{\textbf{1--5. Base suite (24 files)}}
+  & \leantbl{Defs}, \leantbl{GeneralTheorems} & 296 & 6 & Rooted trees, families, $\calU$, $\calD$; $\pi$-elimination, $\mathrm{A}\iff\mathrm{B}$ \\
+  & \leantbl{SubgraphClosure}, \leantbl{MultigraphLifting} & 1,776 & 29 & Spanning-subgraph closure; parallel-channel factorization \& lifting \\
+  & \leantbl{N3Complete}, \leantbl{N4Complete} & 1,850 & 19 & $N\le 3$; balanced-flux $K_4$ ($93$ mon.\ $\to 78\,\calD$), $N\le 4$ threshold \\
+  & \leantbl{RefutationAB}, \leantbl{RefutationAB_N5} & 1,042 & 35 & $G_{\mathrm{ce}}$; minimal $5$-state, $8$-arc $G_{5,8}$ (gap $13/7125$) \\
+  & \leantbl{StrictSeparationN5}, \leantbl{RefutationCompleteGraphs} & 1,029 & 9 & Universal $\mathrm{C}'$ \& C on $G_{5,8}$; vertex attachment \& $K_N$ for $N\ge 5$ \\
+  & \leantbl{TreewidthTwoComplete} & 2,416 & 10 & Low-degree lemma, $K_4$-minor-free induction (classical $\tw\le 2$ equivalence not formalized) \\
+  & \leantbl{BidirectedCycles}, \leantbl{CactusClosure} & 2,620 & 25 & $\calU(C_N)=\calD(C_N)$; cut-vertex wedge gluing \& cactus subgraphs \\
+  & \leantbl{DetailedBalance}, \leantbl{SingleBranching} & 767 & 16 & Detailed-balance decomposition; Plackett--Luce for $\beta_1\le 2$ \\
+  & \leantbl{ThetaK23Complete}, \leantbl{GeneralizedTheta} & 3,611 & 14 & Unit-integer certs.\ $K_{2,3},\Theta(1,2,3)$; $F$-slice proof for $\Theta$ (with \leantbl{hshort}) \& $K_{2,k}$ \\
+  & \leantbl{BinaryCutConjectureC}, \leantbl{OneSidedBinaryCutC} & 1,876 & 29 & Unicyclic bijection, trilinear collapse, 2-SC; 1-sided SC, singletons, $K_{2,2}$ GCS \\
+  & \leantbl{AdjointDualityC}, \leantbl{BipartiteCutC} & 2,235 & 18 & Strict accretivity, $\mathrm{C}\iff\text{Eq.\,(8)}$, Bellman--Ford; bipartite $\min=2$, Voronoi SC, bidirected $N\le 5$ \\
+  & \leantbl{Q3Erratum}, \leantbl{Q3ErratumLimit} & 511 & 14 & Gray-code $8$-cycle ($G_{000}=3,G_{111}=4$, cov.\ $1/4$); finite-rate limit $\to 1/4$ \\
 \midrule
 \textbf{Base Subtotal} & \textbf{24 files (23 modules + \leantbl{Main})} & \textbf{20,052} & \textbf{224} & \textbf{63 in \texttt{registry/\allowbreak formalization.yaml}; 775 priv.\ lemmas} \\
 \midrule
-\multirow{10}{2.70cm}{\textbf{6. \leantbl{FixedWDAndSI1} Extension (15 files)}}
-  & \leantbl{FixedWDAndSI1} (barrel) & 3 & 0 & Imports \leantbl{ClasswiseGate}, \leantbl{Exposure}, \leantbl{PerRootSI1Certificates} \\
-  & \leantbl{FixedWDAndSI1/GibbsClassDecomposition} & 138 & 14 & Gibbs law \& multiset-class decomposition ($6$ pub.\ defs) \\
-  & \leantbl{FixedWDAndSI1/NonUniqueNotVertex} & 113 & 6 & Swap midpoint; $|C|\ge 2$ non-vertexhood ($4$ pub.\ defs) \\
-  & \leantbl{FixedWDAndSI1/BoundaryLimits} & 104 & 6 & Log-linear ray convergence to face average ($1$ priv.\ thm) \\
-  & \leantbl{FixedWDAndSI1/ClasswiseGate} & 60 & 3 & Classwise sufficiency gate \& $\calU=\calF\implies\mathrm{C}$ \\
-  & \leantbl{FixedWDAndSI1/Exposure} & 78 & 4 & Equivalence of per-root dominance \& multiset exposure \\
-  & \leantbl{FixedWDAndSI1/IntegerDominance} & 160 & 6 & Signed integer log-rate certificates \& tree search ($18$ defs) \\
-  & \leantbl{FixedWDAndSI1/PairCoverage} & 133 & 4 & Two-root swap exclusions \& \leantbl{CertifiedSI1} ($1$ priv.\ thm) \\
+\multirow{8}{2.55cm}{\textbf{6. \leantbl{FixedWDAndSI1} Extension (33 files)}}
+  & \leantbl{FixedWDAndSI1} (barrel) & 16 & 1 & Imports the extension; exports \leantbl{all_N_multiSI1} \\
+  & \leantbl{GibbsClassDecomposition}, \leantbl{NonUniqueNotVertex}, \leantbl{BoundaryLimits}, \leantbl{ClasswiseGate} & 415 & 29 & Gibbs class law, $|C|\ge 2$ non-vertexhood, ray limits, classwise gate \\
+  & \leantbl{Exposure}, \leantbl{IntegerDominance}, \leantbl{PairCoverage} & 371 & 14 & Dominance--exposure equivalence; integer certificates; two-root swap exclusions \\
   & \leantbl{G5/H58/K4/Cycle6/K23Certificates} & 431 & 50 & $5$ files ($84/89/81/92/85$ L; $10$ pub., $3$ priv.\ thms each; \cref{tab:si1_kernel_642}) \\
-  & \leantbl{PerRootSI1Certificates} + \leantbl{Audit} & 43 & 1 & $18$+$25$ L; \leantbl{perRootSI1_642} \& live \texttt{Lean.collectAxioms} (\texttt{0} nonstd.) \\
+  & \leantbl{PerRootSI1Certificates} + \leantbl{Audit} & 43 & 1 & $18$+$25$ L; \leantbl{perRootSI1_642} \& live \texttt{Lean.collectAxioms} \\
+  & \leantbl{AllNSI1} + \leantbl{AllNSI1/*} & 1,222 & 92 & All-$N$ SI-1 (\leantbl{all_N_si1}), \leantbl{all_N_support_card_le}, \leantbl{csf_induction}, \leantbl{finite_si1} \\
+  & \leantbl{FixedWDAndSI1/SupportLocalization} & 438 & 13 & Support localization; \leantbl{si1_complete_iff}, \leantbl{multiSI1_of_underlying} \\
+  & \leantbl{K5OrbitalSI1} + \leantbl{K5Orbital/*} & 491 & 24 & $193$ orbits of $K_5$; \leantbl{allMargins} (\texttt{decide +kernel}), \leantbl{coverage}, \leantbl{si1} \\
 \midrule
-\textbf{Suite Total} & \textbf{39 files (24 base + 15 extension)} & \textbf{21,315} & \textbf{318} & \textbf{Ext.: 1,263 L, 94 pub.\ thms, 17 priv.\ thms, 59 pub.\ defs} \\
+\textbf{Extension Subtotal} & \textbf{33 files} & \textbf{3,427} & \textbf{224} & \textbf{31 priv.\ thms; includes all-$N$ SI-1 closure} \\
+\midrule
+\textbf{Standalone} & \leantbl{BipartiteCutAllN} & 928 & 9 & Conditional all-$N$ binary-cut potentials; \emph{not imported by} \leantbl{Main} \\
+\midrule
+\textbf{Suite Total} & \textbf{58 files (24 base + 33 extension + 1 standalone)} & \textbf{24,407} & \textbf{457} & \textbf{822 private theorems in total} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -779,7 +778,7 @@ Every finite loopless strongly connected directed graph and parallel-channel dir
 \end{theorem}
 
 \begin{proof}[Certificate summary and trust boundary]
-On bidirected $K_5$ ($125$ in-trees/root), external exact multiset convolution (\codepath{tensor_census.py}) enumerates all $125^5 = 30{,}517{,}578{,}125$ families and $33{,}588{,}555$ multisets, identifying $21{,}589$ unique families. All $21{,}589/21{,}589$ are strictly exposed as $\Newt(\calZ)$ vertices by exact integer normals ($17{,}077$ strict LPs, $0$ non-vertices/unresolved), replayed in Python integer arithmetic (\codepath{si1_and_sp_frontier/verify_fraction.py}). By \cref{thm:exposure_si1_642}(2) (\lean{isDominant_iff_exposed}), multiset exposure equals per-root dominance $\calD(G)$ with the same normal; embedding every $N\le 5$ digraph into $K_5$ (with $N\le 4$ also independently certified) and multigraph lifting complete the result. \emph{Trust boundary:} because this $K_5$ census is external and \codepath{tensor_census.py} / \codepath{verify_fraction.py} are not distributed in the FormalChem repository, \cref{thm:si1_n5} is not Lean-kernel-checked as a whole and cannot be replayed from the repository alone, unlike the self-contained $642/642$ kernel certificates in \cref{thm:exposure_si1_642}(3) (\lean{perRootSI1_642}).
+On bidirected $K_5$ ($125$ in-trees/root), external exact multiset convolution (\codepath{tensor_census.py}) enumerates all $125^5 = 30{,}517{,}578{,}125$ families and $33{,}588{,}555$ multisets, identifying $21{,}589$ unique families. All $21{,}589/21{,}589$ are strictly exposed as $\Newt(\calZ)$ vertices by exact integer normals ($17{,}077$ strict LPs, $0$ non-vertices/unresolved), replayed in Python integer arithmetic (\codepath{si1_and_sp_frontier/verify_fraction.py}). By \cref{thm:exposure_si1_642}(2) (\lean{isDominant_iff_exposed}), multiset exposure equals per-root dominance $\calD(G)$ with the same normal; embedding every $N\le 5$ digraph into $K_5$ (with $N\le 4$ also independently certified) and multigraph lifting complete the result. \emph{Trust boundary:} the external $K_5$ census (\codepath{tensor_census.py} / \codepath{verify_fraction.py}) is not distributed in the FormalChem repository, but it is no longer needed for the proof: $\calU=\calD$ for $N\le 5$ is kernel-checked via \lean{K5OrbitalSI1.si1} with \lean{SupportLocalization.si1_complete_iff} and \lean{multiSI1_of_underlying}, and in fact for all $N$ via \lean{all_N_si1} and \lean{all_N_multiSI1} (\cref{thm:all_n_si1}); the external census remains an independent cross-validation of the $K_5$ instance, alongside the self-contained $642/642$ kernel certificates in \cref{thm:exposure_si1_642}(3) (\lean{perRootSI1_642}).
 \end{proof}
 
 \begin{table}[tbp]
@@ -846,7 +845,7 @@ Refutes $\phi_R\equiv 0$ ($13$ certs., rescued by $(\phi_L,\phi_R)$), shifted Vo
 \label{sec:open_problems}
 %==============================================================================
 
-Two open frontiers remain after settling both rate-only thresholds ($N\le 4$ vs.\ $N\ge 5$ and $\tw\le 2$ vs.\ $\tw\ge 3$) in Lean~4:
+One open frontier remains after settling both rate-only thresholds ($N\le 4$ vs.\ $N\ge 5$ and $\tw\le 2$ vs.\ $\tw\ge 3$) and SI Theorem~1 (all $N$, \cref{thm:all_n_si1}) in Lean~4:
 
 \begin{enumerate}[label=\textbf{\arabic*.},nosep,leftmargin=1.6em]
   \item \textbf{Fixed-$(W,d)$ Conjecture~C for General Strongly Connected Digraphs ($N \ge 5$):}
@@ -855,12 +854,12 @@ Two open frontiers remain after settling both rate-only thresholds ($N\le 4$ vs.
     \item \emph{Pure bipartite binary cuts ($\min(|L|,|R|) \ge 3$):} With $\phi_R\equiv 0$, shifted-Voronoi original-$d$ separation, tropical sink-SCC condensation, proportional $\phi=c\psi$, and ridge minimization $F_\beta$ refuted by exact certificates, the surviving constructive candidates are \textbf{$R$-first lexicographic exposure ($\phi_L$)} and \textbf{equal-scale full incoming potential $(\phi_L,\phi_R)$} ($1{,}416/1{,}416$ passed), requiring a higher-dimensional tropical equilibrium generalization of $\lambda^*$ in \cref{thm:binary_cuts}(3).
     \item \emph{General multi-level potentials $v \in \R^V$:} Decide whether $\calP(v,d)\cap\calK(d)\neq\emptyset$ holds for all strongly connected digraphs at $N\ge 5$ (and whether $\mathrm{C}'$ ever separates from C). By the $4$-level \texttt{g\#28} obstruction, any proof must build multi-family mixtures $\theta(v,d)\in\Delta(\calD(G))$ overcoming cross-cut interference.
   \end{enumerate}
-  \item \textbf{SI Theorem~1 / Lemma~6 Three-Matroid Integrality Gap ($\calU(G)=\calD(G)$ for General $N \ge 6$):}
-  By \cref{thm:exposure_si1_642}(1)--(2), $\calD(G)$ is Lean-equivalent to strict $\Newt(\calZ)$-vertexhood with the same normal. SI Lemma~6 of~\cite{FancherHorowitz2026} covers only root-disjoint ($K=1$) Farkas certificates; resolving $K\ge 2$ asks whether the multi-arborescence polytope~\cite{Edmonds1967} $Q(m(\sigma)) = \{(x_1,\dots,x_N)\in \prod_k P_k : \sum_k x_k = m(\sigma)\}$ containing a fractional point must contain a second integer point. With $642/642$ kernel-checked families across five graphs (including $6$-state $C_6\cup\{(0,2),\allowbreak(2,4),\allowbreak(4,0)\}$), all $C_N$ proved in Lean~4, all $N\le 5$ multigraphs certified externally via $K_5$ ($21{,}589/21{,}589$), and $0$ non-vertices across $76{,}443$ ($N=5\text{--}8$) plus $7{,}086$ ($N=7,8$) unique families, the open frontier is general $N\ge 6$.
+  \item \textbf{SI Theorem~1 ($\calU(G)=\calD(G)$) --- resolved for all $N$:}
+  \Cref{thm:all_n_si1} proves \lean{all_N_si1} and \lean{all_N_multiSI1} in Lean~4 for arbitrary finite directed (multi)graphs with no bound on $N$, together with the support bound $|\operatorname{supp}(\sigma)|\le 2N-2$ (\lean{all_N_support_card_le}); the $N\le 5$ instance is additionally covered by \lean{K5OrbitalSI1.si1} and \lean{si1_complete_iff}. The earlier reduction via \cref{thm:exposure_si1_642}(1)--(2) to the multi-arborescence polytope~\cite{Edmonds1967} integrality question is therefore settled constructively by Edmonds-module contraction and integer weight lifting.
 \end{enumerate}
 
 \paragraph{Acknowledgments, AI-Assistance Statement, and Code Availability.}
-This work was conducted through a human--AI collaboration acknowledging \textbf{Gemini, Claude, and GPT} for proof discovery, search, Lean~4 formalization, cross-model verification, and manuscript preparation; \textbf{Keqin Hu} (Oasis Era; \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}) supervised the program and bears full scholarly responsibility. The $39$-file Lean~4 suite ($21{,}315$ lines, $318$ public theorems, including all proofs, witnesses, and $642/642$ kernel SI-1 certificates) is hosted at \url{https://github.com/FormalChem/FormalChem-Research} under \codepath{lean/Conjectures/FancherHorowitz/}; external census scripts (\codepath{verify_fraction.py}, \codepath{tensor_census.py}, and companion scripts) are not distributed in that repository.
+This work was conducted through a human--AI collaboration acknowledging \textbf{Gemini, Claude, and GPT} for proof discovery, search, Lean~4 formalization, cross-model verification, and manuscript preparation; \textbf{Keqin Hu} (Oasis Era; \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}) supervised the program and bears full scholarly responsibility. The $58$-file Lean~4 suite ($24{,}407$ lines, $457$ public theorems, including all proofs, witnesses, the $642/642$ kernel SI-1 certificates, and the all-$N$ SI-1 closure \lean{all_N_si1} / \lean{all_N_multiSI1} verified on branch \texttt{research/integration} at commit \texttt{10999010}) is hosted at \url{https://github.com/FormalChem/FormalChem-Research} under \codepath{lean/Conjectures/FancherHorowitz/}; external census scripts (\codepath{verify_fraction.py}, \codepath{tensor_census.py}, and companion scripts) are not distributed in that repository.
 
 %==============================================================================
 {\small
