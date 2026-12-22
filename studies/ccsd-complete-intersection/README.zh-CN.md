@@ -110,7 +110,7 @@ flowchart TD
 - **公理审计**：无 `sorry`、无 `admit`、无自定义 `axiom`、无 `native_decide`；全部可判定步骤使用 `decide +kernel`，即由 Lean 内核而非编译代码求值；`Audit.lean` 对覆盖各论证层的 36 条关键声明执行 `#print axioms`，全部报告为恰好 `[propext, Classical.choice, Quot.sound]`，不存在编译代码信任路径或外部实现。
 - **声明的精确范围**：全部陈述针对约化仿射概形 $\operatorname{Spec}K[\mathrm{Var}]/I$（注 1.2），维数即仿射 Krull 维数；对象是加权齐次方程的仿射零点集，而非射影簇。
 - **特征零假设**：所有维数论陈述携带 `[CharZero K]`，分类定理恰好收集 `[Field K]`、`[CharZero K]`、`[IsAlgClosed K]` 三条假设；分母 $2,3,4,6$ 的可逆性是正例与纤维方程的需要，反例中的计数 $(\mathrm D)$ 不依赖域，$(\mathrm S)$ 仅在分支存在步骤用代数闭性。少数不依赖该假设的声明在源码中标注 `omit [CharZero K]`（如 `ccsd_33_ideal`、`ccsd_excess_of_singles_off`）。
-- **未断言的内容**：四对之外不声称任何精确维数或分支数；除 $(3,3)$ 外不声称不可约性；不计算任何 CCSD 簇的耦合簇根数 $\mathrm{CCdeg}$ 或形式 Fulton–Segre delta 和；不给出正则序列或 Gröbner 基陈述；不处理正特征；五电子情形仅止于余秩 $4,6$ 两枚证书（问题 9.3、11.1、11.2）。
+- **未断言的内容**：四对之外不声称任何精确维数或分支数；除 $(3,3)$ 外不声称不可约性；Lean 开发不计算任何 CCSD 簇的耦合簇根数 $\mathrm{CCdeg}$ 或形式 Fulton–Segre delta 和（正文仅转述外置预解式对 $(3,3)$ 报告的 $\mathrm{CCdeg}=55$，未在 Lean 内核形式化）；不给出正则序列或 Gröbner 基陈述；不处理正特征；五电子情形仅止于余秩 $4,6$ 两枚证书（问题 9.3、11.1、11.2）。
 - **精确整数秩证书**：定理 9.1、9.2（`z511_rank_B_ge_56_witness`、`z511_corank6_rank_B_ge_54_witness`）在基轨迹 $Z_{410}$（由 15 条十八项乘积的分幂平方关系 $q_i$ 切出）上各给一个整数点，以结构化行列式为一证书（`MinorCertificate`）给下界，以显式整数零空间给上界，两侧相等且不含浮点或外部计算。声明名称带后缀 `ge` 是证明策略先得下界的痕迹，其陈述本身是精确秩等式，不含不等式。
 - **算法与审计的可复现性**：表 1 的分类总表与小对表格中的数值均由 $\mathcal{V},\mathcal{E}$ 的闭式有限算术得到，分类所依赖的每个值同时在库内由内核 `decide` 核验（如 `card_var`、`card_eqIndex`、`ranks34`、`ranks35`、`ranks44`）；审计脚本还将论文引用的每个 Lean 名称与 42 个模块逐行比对，限定名按末段解析。
 

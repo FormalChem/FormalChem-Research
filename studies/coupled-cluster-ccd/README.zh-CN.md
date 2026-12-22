@@ -1,9 +1,9 @@
 # 耦合簇双激发（CCD）截断簇的完全交分类：论文深度解读
 
-> **一句话核心结论**：对耦合簇双激发（CCD）振幅方程二次截断所定义的仿射簇 $Z(d,v)$，在全部 $4 \le d \le v$ 上，$Z(d,v)$ 为完全交当且仅当 $(d,v)$ 属于六个离散对 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$；临界情形 $Z(4,11)=Z(4,7)$ 被无条件证明为维数 $91=126-35$ 的完全交，其形式 Fulton–Segre delta 和为精确整数 $93\cdot 2^{35}-1=3\,195\,455\,668\,223$，且与一般哈密顿量耦合簇根数 $\mathrm{CCdeg}$ 严格区分；此外给出四阶关联 CCSD 的精确分岔边界，并证明五电子情形 $Z(5,11)$ 可约、非等维且不存在正则有序性，从而给出该方法的边界。
+> **一句话核心结论**：对耦合簇双激发（CCD）振幅方程二次截断所定义的仿射簇 $Z(d,v)$，在全部 $4 \le d \le v$ 上，$Z(d,v)$ 为完全交当且仅当 $(d,v)$ 属于六个离散对 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$；临界情形 $Z(4,11)=Z(4,7)$ 被无条件证明为维数 $91=126-35$ 的完全交，其形式 Fulton–Segre delta 和为精确整数 $93\cdot 2^{35}-1=3\,195\,455\,668\,223$，在完全交情形下等于一般哈密顿量耦合簇根数 $\mathrm{CCdeg}$；此外给出四阶关联 CCSD 的精确分岔边界，并证明五电子情形 $Z(5,11)$ 可约、非等维且不存在正则有序性，从而给出该方法的边界。
 
 - **英文原题**：*Complete Intersection Classification of the CCD Truncated Cluster Variety*
-- **论文全文**：[main.pdf](paper/main.pdf)（17 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（18 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）
 
 ---
@@ -45,7 +45,7 @@ $$\Delta_{\mathrm{FS}}\bigl(Z(d,v)\bigr):=\sum_{k=0}^{N}\Delta(\sigma_M)(k)=(N-M
 
 $$\beta_{\mathrm{crit}}=r^\ast-\frac{M_2}{2}(r^\ast)^2-\frac{M_3}{6}(r^\ast)^3-\frac{M_4}{24}(r^\ast)^4,\qquad \psi'(r^\ast)=M_2 r^\ast+\frac{M_3}{2}(r^\ast)^2+\frac{M_4}{6}(r^\ast)^3=1.$$
 
-需要特别区分 $\Delta_{\mathrm{FS}}$ 与一般哈密顿量耦合簇根数 $\mathrm{CCdeg}$：前者是完全交 Segre 级数的形式不变量，后者是截断振幅方程在一般哈密顿量下的复解总数（截断图的总次数）。Remark 3.11 给出最小两个四电子完全交的对照：$Z(4,8)$ 处 $\mathrm{CCdeg}=2$ 而 $\Delta_{\mathrm{FS}}=37\cdot 2-1=73$；$Z(4,9)$ 处 $\mathrm{CCdeg}=32=2^5$ 而 $\Delta_{\mathrm{FS}}=57\cdot 2^5-1=1\,823$。二者不可混同。
+在完全交情形下，形式 Fulton–Segre delta 和 $\Delta_{\mathrm{FS}}=(N-M+2)2^M-1$ 等于一般哈密顿量耦合簇根数 $\mathrm{CCdeg}$（截断图总次数 $\sum_i\delta_i$，即一般哈密顿量下截断振幅方程的复解总数）。需要与之区分的是最高 multidegree，即仿射切片次数 $\delta_m=2^{\min(m,M)}$：Remark 3.11 给出最小两个四电子完全交的对照：$Z(4,8)$ 处仿射切片次数为 $2$，而 $\mathrm{CCdeg}=\Delta_{\mathrm{FS}}=37\cdot 2-1=73$；$Z(4,9)$ 处仿射切片次数为 $32=2^5$，而 $\mathrm{CCdeg}=\Delta_{\mathrm{FS}}=57\cdot 2^5-1=1\,823$。
 
 六个完全交对的维数与 delta 和见论文 Table 1：$Z(4,8)$ 的 $(N,M)=(36,1)$、$\dim=35$、$\Delta_{\mathrm{FS}}=73$；$Z(4,9)$ 的 $(60,5)$、$55$、$1\,823$；$Z(4,10)$ 的 $(90,15)$、$75$、$2\,523\,135$；$Z(4,11)$ 的 $(126,35)$、$91$、$3\,195\,455\,668\,223$；$Z(4,12)$ 的 $(168,70)$、$98$、$118\,059\,162\,071\,741\,130\,342\,399$；$Z(5,10)$ 的 $(100,25)$、$75$、$2\,583\,691\,263$。表中每一行都对应一条核验过的维数定理与一条精确整数等式。
 
@@ -58,7 +58,7 @@ $$\beta_{\mathrm{crit}}=r^\ast-\frac{M_2}{2}(r^\ast)^2-\frac{M_3}{6}(r^\ast)^3-\
 3. **无分类的支撑–秩三分与严格边距（§5）**：在任意域上，通过各向同性剪切把一般三向量约化，证明非零三向量的支撑维数只能是 $3,5,\ge 6$（不存在支撑 $4$），楔积映射 $\psi_\omega$ 的秩相应为 $6,10,\ge 12$（Theorem 5.3）；由此得到统一严格边距 $\beta(\operatorname{supp}\omega)+3(21-\operatorname{rank}\psi_\omega)\le 61<62$（Theorem 5.5），且不依赖零锥分类与特征零假设。
 4. **形式 Segre 微积分、超余下降与五电子证书（§3.4, §6, §8）**：完全交情形的 delta 和由 Lemma 3.8 给出闭式：$\Delta(\sigma_r)(k)=2^{\min(k,r)}$ 且 $\sum_{k=0}^{m}\Delta(\sigma_r)(k)=(m-r+2)2^r-1$，其中 $\sigma_r$ 是 $\frac{2^r X^{r+1}}{(1+X)(1+2X)^r}$ 的系数序列。在超余玩具模型（Definition 6.1）中，带重数 $T$ 的超余分量使 delta 和相对完全交值恰下降 $(m-b+1)T$（Theorem 6.2），从而解释了为何完全交公式在五电子边界处会高估。五电子情形则通过 Syzygy 行列式与 Jacobian 行列式的显式有理点、模 $10007$ 的逆矩阵证书及 Rabinowitsch 型极小素理想，证明可约性（Theorem 8.1，核心恒等式为 $\operatorname{rank}\mathrm{Syz}+\operatorname{rank}J\le 75$）、$80,80,79$ 维三个分量（Theorem 8.2）与完全交前提的失效（Theorem 8.3）。四阶 CCSD 分岔（§7）则完全由一维凸性与精确平方因式分解完成：定理 7.2 证明 $\varphi$ 严格凸且 $r^\ast$ 与 $\beta_0$ 无关，定理 7.4 给出线性于 $\beta_0$ 的精确阈值，定理 7.7 用一组四个显式有理参数 $(M_2,M_3,M_4,\beta_0)$ 构造出判别式为正但 $\varphi$ 仍取负值的反例。
 
-需要强调，上述四条主线共享同一个形式化底座：所有二次式由组合枚举生成（`ccdQuad`、`quadFactors`、`quadSumOn`），双激发坐标的字典序编号 `excIndex` 被证明为与 $\mathrm{Fin}(N)$ 的等价，维数一律通过显式商环的 `ringKrullDim` 定义；因此每条几何结论都对应关于显式多项式的精确命题，而不是关于数值切线空间的近似。论文同时用两个最小完全交算例说明 $\Delta_{\mathrm{FS}}$ 与 $\mathrm{CCdeg}$ 的实质差异，并以形式化证明确保没有任何一步依赖未声明的正则性假设或数值采样。
+需要强调，上述四条主线共享同一个形式化底座：所有二次式由组合枚举生成（`ccdQuad`、`quadFactors`、`quadSumOn`），双激发坐标的字典序编号 `excIndex` 被证明为与 $\mathrm{Fin}(N)$ 的等价，维数一律通过显式商环的 `ringKrullDim` 定义；因此每条几何结论都对应关于显式多项式的精确命题，而不是关于数值切线空间的近似。论文同时用两个最小完全交算例说明仿射切片次数与 $\mathrm{CCdeg}$ 的区别（完全交情形下 $\Delta_{\mathrm{FS}}=\mathrm{CCdeg}$），并以形式化证明确保没有任何一步依赖未声明的正则性假设或数值采样。
 
 ```mermaid
 flowchart TD
@@ -86,7 +86,7 @@ flowchart TD
 
 内核检查的关键在于精确整数运算与显式证书：$93\cdot 2^{35}-1=3\,195\,455\,668\,223$ 由内核归约判定；秩下界由整数矩阵连同模素数（$\mathbb{Z}/10007$）右逆证书给出（`MinorCertificate`），而非作为公理断言；所有维数都落实到显式商环的 `ringKrullDim`。
 
-**五电子方法边界与诚实边界**：Theorem 8.1–8.3 证明 $Z(5,11)$ 可约、非等维且不存在正则序列排序，但论文明确不计算超余修正后的 Segre 不变量、$\mathrm{CCdeg}(Z(5,11))$，也不计算全支撑高余秩层 $D^{\mathrm{full}}_{\ge 10}$ 的余维（Problem 1.2）；同时包含单激发（$T_1$）的全局 CCSD 截断簇（Problem 1.3）亦未解决。形式化结果并不把抽样当作维数证据，且严格区分 $\Delta_{\mathrm{FS}}$ 与 $\mathrm{CCdeg}$。此外，论文的两条临界证明路线互相独立：§3 的投影路线依赖 $Z(4,12)$ 处 94 个零锥轨道的分类，§5 的支撑分层路线只使用任意域上的线性代数，二者分别落实在 `CCDProjection.lean` 与 `Z411SupportClosure.lean` 中，模块依赖图使这种独立性可以直接检查。
+**五电子方法边界与诚实边界**：Theorem 8.1–8.3 证明 $Z(5,11)$ 可约、非等维且不存在正则序列排序，但论文明确不计算超余修正后的 Segre 不变量、$\mathrm{CCdeg}(Z(5,11))$，也不计算全支撑高余秩层 $D^{\mathrm{full}}_{\ge 10}$ 的余维（Problem 1.2）；同时包含单激发（$T_1$）的全局 CCSD 截断簇（Problem 1.3）亦未解决。形式化结果并不把抽样当作维数证据；完全交情形下 $\Delta_{\mathrm{FS}}=\mathrm{CCdeg}$，而仿射切片次数 $\delta_m$ 不是 $\mathrm{CCdeg}$。此外，论文的两条临界证明路线互相独立：§3 的投影路线依赖 $Z(4,12)$ 处 94 个零锥轨道的分类，§5 的支撑分层路线只使用任意域上的线性代数，二者分别落实在 `CCDProjection.lean` 与 `Z411SupportClosure.lean` 中，模块依赖图使这种独立性可以直接检查。
 
 ---
 
