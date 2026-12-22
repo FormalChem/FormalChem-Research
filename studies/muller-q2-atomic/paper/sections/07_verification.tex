@@ -58,6 +58,20 @@ of Section~\ref{sec:main}, taking Sturmian endpoints and Sobolev/Hardy bounds as
 fields. The modules do not formalise Schr\"odinger-operator theory; those inputs appear as
 interface hypotheses carried by Sections~\ref{sec:sturmian}--\ref{sec:chain} and the present section.
 
+\paragraph{Literal constants and unformalized interfaces.} The $105$-digit Sturmian interval
+endpoints in \texttt{MullerQ2NeonContinuum.lean} are literal rationals; Lean contains no
+proposition linking them to the Sturmian computation, and \texttt{sturmian.py} with
+\texttt{sturmian\_o1\_certified.json} is not distributed with this repository. The
+\texttt{hylleraas} record is definitional (its \texttt{cross} field is defined as $A-d$), so
+the statement $|A|-d\approx1.1\times10^{-13}$ of Section~\ref{sec:main} is a numerical fact
+about the certificate endpoints, not a Lean theorem. On the CHF side, the six interface
+structures (\texttt{HydrogenIMSData}, \texttt{HydrogenSTOData}, \texttt{HydrogenCutoffData},
+\texttt{HydrogenTransitionData}, \texttt{CutoffHydrogenSite}, \texttt{NeutralH2TrialData})
+have no \texttt{Nonempty} witness in Lean; their satisfiability rests entirely on the
+analytic text. The Lean implication \texttt{chf\_h2plus\_continuum\_upper\_bound\_disproof}
+does not carry an explicit hypothesis $2L<R$ (Lean's division convention makes it true even
+where $R/2-L\le0$); the five certified instances $R\in\{20,24,32,48,64\}$ satisfy $2L<R$.
+
 \subsection{\texorpdfstring{Tier B: $105$-digit directed interval arithmetic}{Tier B:
 105-digit directed interval arithmetic}}
 The object \texttt{sturmian\_o1\_certified.json} ($2{,}585{,}832$ bytes) is the interval
@@ -117,8 +131,8 @@ B & Interval endpoints: $l\le14$ Galerkin with residual, $l=15\dots100$ exact ra
 Hardy sums, $l>100$ tail $10201/224450000$; $d=112/6561$, $g=1568/129140163$,
 $392/43046721$, $784/129140163$; $\mathrm{H}_2$/H$_2^+$ rationals &
 105-digit directed interval arithmetic, zero quadrature &
-Check endpoints embedded in the three modules (\texttt{sturmian.py} not distributed;
-Section~\ref{sec:data}) \\
+Endpoints are literal constants embedded in the Lean modules; the independent
+\texttt{sturmian.py} / JSON recomputation is not distributed (Section~\ref{sec:data}) \\
 C & Continuum PDE/operator inputs: translated Hardy, Ky Fan, M\"uller convexity
 \cite{FLSS2007}, natural-orbital pair Coulomb positivity, spherical averaging; plus the
 277-RDM $\times$ 79-check replay (binary64) &
@@ -137,7 +151,9 @@ unconditional.} Its hypothesis structures (\texttt{MullerSturmianData},
 \texttt{ExactSturmianData}, \texttt{HydrogenIMSData}, \texttt{CoreCoulombData}) absorb
 Tier B data and Tier C standard theorems; their strength is ``given these interfaces, the
 conclusion follows'', supported by Tier B (machine-checked intervals) and Tier C (cited
-results). (2) \textbf{The Tier C replay is not part of the formal chain}: it samples $79$
+results). The non-vacuity witnesses are degenerate (constant functionals, zero chain data,
+synthetic pair matrix), so they show satisfiability of the interfaces, not that a physical
+continuum model satisfies them. (2) \textbf{The Tier C replay is not part of the formal chain}: it samples $79$
 inequalities numerically, not an interval proof over a continuum of inputs. (3) \textbf{Tier
 D is illustrative only}: the $N\le6$ molecular scan found \emph{no} positive gap, which is
 not evidence against Theorem~\ref{thm:main}, which lives at $N=10$ and

@@ -106,7 +106,7 @@ occupation margin is at least $+49/200$~Ha $=+0.245$~Ha for all $N\ge7$, with
 equality at $N=7$, and grows with slope $\tau_2+g=6/35$.  All
 finite-dimensional components --- the $1$D/$2$D Bernstein criteria, the
 trial-energy bound, the screen inequality, the four Riccati certificates and
-the occupation arithmetic --- are verified by the \textsf{Lean}~4.34.1 kernel
+the occupation arithmetic --- are verified by the \textsf{Lean}~4.36.0 kernel
 with \code{propext}, \code{Classical.choice} and \code{Quot.sound} as the
 only axioms, with no \code{sorry}, \code{admit}, \code{axiom},
 \code{native\_decide} or \code{ofReduceBool}; the four headline theorems are
@@ -291,9 +291,9 @@ ordered-radius simplex used in earlier implementations
 \cite{nam2012,shelley2026}; the price is that the screen works only for
 $N\ge7$, where $7\cdot\frac{791}{1000}>5.427$.
 
-Every finite-dimensional claim is checked twice, by exact rational
-arithmetic in Python and by the \Lean{} kernel.  The seven Lean modules
-comprise $1{,}328$ lines and compile in $251$~s of wall time; $23$
+Every finite-dimensional claim is verified in the \Lean{} kernel; the independent
+exact-rational Python replay scripts are not included in this consolidated archive.
+The seven Lean modules comprise $1{,}331$ lines and compile in $251$~s of wall time; $23$
 declarations pass an axiom audit with exact axiom set
 $[\code{propext},\code{Classical.choice},\code{Quot.sound}]$, and no source
 contains \code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide} or
@@ -651,7 +651,7 @@ index is infinite only if $\tau>\ell(\ell+1)/2-\tfrac38$ (for $\ell=1$,
 $\tau>\tfrac58$, far above $\tau_2=-\tfrac25$).
 \end{remark}
 
-\subsection{Part C: fermionic Pauli/Ky~Fan occupation for arbitrary $N\ge4$}
+\subsection{Part C: fermionic Pauli/Ky~Fan occupation for arbitrary \texorpdfstring{$N\ge4$}{N >= 4}}
 \label{sec:pauli}
 
 The occupation bound is where $N$ enters the \emph{spectrum}: with three
@@ -893,7 +893,7 @@ occupation margins are exact; a tighter trial would improve the $N=7$ margin
 without extending $N$.
 
 % ===========================================================================
-\section{Pillar P2: the constant screen for all $N\ge7$}\label{sec:screen}
+\section{Pillar P2: the constant screen for all \texorpdfstring{$N\ge7$}{N >= 7}}\label{sec:screen}
 % ===========================================================================
 
 Hypothesis (b) needs a configuration-uniform lower bound for the weighted
@@ -1357,7 +1357,7 @@ leaving discriminant $\frac{17}{100}$ at $N=7$.
 \section{Formalization in Lean 4 and provenance grading}\label{sec:lean}
 
 All sources live in \code{lean/Conjectures/BeIonization/} and
-compile with \textsf{Lean}~4.34.1 \cite{demoura2021} against Mathlib
+compile with \textsf{Lean}~4.36.0 \cite{demoura2021} against Mathlib
 \cite{mathlib2020}.  The seven modules are listed in Table~\ref{tab:lean}.
 
 \begin{table}[t]
@@ -1367,12 +1367,12 @@ compile with \textsf{Lean}~4.34.1 \cite{demoura2021} against Mathlib
 \toprule
 module & lines & compile & content \\
 \midrule
-\code{Bernstein} & $299$ & $23$~s &
+\code{Bernstein} & $301$ & $23$~s &
 $1$D/$2$D integer-scaled Bernstein positivity, De Casteljau subdivision,
 Taylor-shift check; soundness \\
 \code{NeutralBeTrial} & $79$ & $26$~s &
 $1s/2s$ orthogonality, exact Slater--Condon energy, bound $\le-289/20$ \\
-\code{HomogeneousBe7} & $466$ & $61$~s &
+\code{HomogeneousBe7} & $467$ & $61$~s &
 $11$-leaf bivariate certificate, Legendre--Laplace kernels, Cauchy estimate,
 screen for $N\ge7$ \\
 \code{RadialRiccati} & $88$ & $23$~s &
@@ -1385,7 +1385,7 @@ four certificates as data and kernel-checked validity proofs \\
 \code{Main} & $61$ & $13$~s &
 assembly of the four headline theorems \\
 \midrule
-total & $1{,}328$ & $251$~s & full build and audit: $1{,}177.79$~s wall \\
+total & $1{,}331$ & $251$~s & full build and audit: $1{,}177.79$~s wall \\
 \bottomrule
 \end{tabular}
 \caption{Lean modules, sizes and compile times in the latest complete audit
@@ -1405,7 +1405,7 @@ four certified Riccati data, Lemma~\ref{lem:centrifugal} as
 \code{radial\_index\_mono\_ell}, and \code{constant\_screen\_ge\_seven}.
 
 No Lean \code{axiom} is declared: five statements of infinite-dimensional
-functional analysis absent from Mathlib 4.34.1 are passed as an explicit
+functional analysis absent from Mathlib 4.36.0 are passed as an explicit
 hypothesis, graded in Table~\ref{tab:prov}.
 
 \begin{table}[t]
@@ -1434,16 +1434,39 @@ form monotonicity, min--max \cite{teschl2009}:
 $\code{RiccatiCertValid}\,c\Rightarrow
 \code{radialNegIndex}\,c.\ell\,c.\tau\le\#c.\text{cuts}$ &
 Barta--Sturm criterion, Lemmas~\ref{lem:supersolution}
-and~\ref{lem:multicut}; cf.\ \cite[Appendix~D.2]{shelley2026}:
-\textbf{established} \\
+and~\ref{lem:multicut}: \textbf{proved in this manuscript}, with a related published
+criterion in \cite[Appendix~D.2]{shelley2026} (Hexagon 2611.00325v1; the internal label is
+not independently checkable here): established in the literature and proved here \\
 \bottomrule
 \end{tabular}
-\caption{Provenance grading of the five interface fields.  Fields 1, 2, 4, 5
-are standard results with named sources; Field 3 is proved analytically in
-this paper.  The interface is an explicit hypothesis of the four headline
+\caption{Provenance grading of the five interface fields.  Fields 1, 2, 4 are
+standard results with named sources; Field 3 is proved analytically in this
+paper; Field 5 is proved in this paper and also has a related published source.  The interface is an explicit hypothesis of the four headline
 theorems, not an axiom of the development.}
 \label{tab:prov}
 \end{table}
+
+\paragraph{Satisfiability of the interface and scope of Field~3.}
+The Lean development contains \emph{no} proof of \code{Nonempty AtomicSpectralModel}. A trivial
+witness (for example $E\equiv0$, \code{HasEigenLeThreshold} $:=\lambda\_\mapsto\mathrm{False}$,
+\code{radialNegIndex} $:=0$) is blocked by Field~2, whose universal quantifier
+$\forall\alpha\,\gamma>0$ requires a uniform lower bound on \code{slater1s22s2Energy} $\alpha\,\gamma$;
+no such global lower bound is proved in Lean (the only kernel-checked bound is the single
+point \code{slater1s22s2Energy} $4\,1\le-289/20$). Hence the four headline theorems are
+conditional on the existence of a model, and non-vacuity is not machine-established.
+(\code{Main.lean} only uses the instance $(\alpha,\gamma)=(4,1)$; weakening Field~2 to that
+single instance and adding \code{theorem atomicSpectralModel\_nonvacuous : Nonempty
+AtomicSpectralModel} would make satisfiability kernel-checked, at the cost of changing the
+registered statement hash.)
+Field~3 is stated for $4\le N$, but its screen hypothesis (b) is unsatisfiable for $N\le6$
+(for example, along the regular-tetrahedral escape channel the left-hand side tends to
+$-\infty$, with coefficient $3\sqrt6-16<0$), so its effective range is $N\ge7$, matching the
+instantiation in \code{Main.lean}. In the Riccati layer, \code{RiccatiCertValid} asserts only
+nonnegativity of the segment and tail polynomials plus the node structure; the algebraic
+reduction \code{lem:reduced} ($R_{\mathrm{seg}}=r a^2 Q^2(2W-y'-y^2)$) is not formalized, and
+the passage from a supersolution to the negative-index bound is Field~5.
+In \code{Bernstein.lean}, the declarations \code{boxes\_sound} and
+\code{checkSubdivided\_sound} are retained but unused by any downstream declaration.
 
 \begin{remark}[Why Field~3 is not attributed to a source]
 \label{rem:field3}
@@ -1479,8 +1502,10 @@ $[\code{propext},\code{Classical.choice},\code{Quot.sound}]$: $6$ in
 \code{RiccatiData} (unconditional) and $4$ in \code{Main} (conditional on
 $M$).  Scanning all seven sources for \code{sorry}, \code{admit},
 \code{axiom}, \code{native\_decide} and \code{ofReduceBool} returns zero
-matches, and regenerating \code{RiccatiData.lean} from
-\code{studies/\allowbreak be-ionization/\allowbreak evidence/\allowbreak cert/\allowbreak riccati\_certs.json} is byte-identical to the committed file.
+matches. The standalone generator that would regenerate \code{RiccatiData.lean} from
+\code{studies/\allowbreak be-ionization/\allowbreak evidence/\allowbreak cert/\allowbreak riccati\_certs.json} is not included in this consolidated archive; the committed
+\code{RiccatiData.lean} (its $160$ depth-zero rational intervals) is verified directly by the
+\code{decide +kernel} checks of the Lean kernel.
 
 The formalization certifies unconditionally the Bernstein criteria and
 soundness (\code{Bernstein}); the trial orthogonality and exact rational
@@ -1493,7 +1518,7 @@ theorem, the many-body min--max principle, or the infinite-dimensional
 supersolution criterion (Fields 1, 2, 4, 5, with named sources); Field 3 is
 proved on paper here.
 
-\section{Structural obstructions at $N=6$ ($\mathrm{Be}^{2-}$) and outlook}
+\section{Structural obstructions at \texorpdfstring{$N=6$ ($\mathrm{Be}^{2-}$)}{N=6 (Be2-)} and outlook}
 \label{sec:n6}
 
 The proof of Theorem~\ref{thm:main} fails at $N=6$ because
@@ -1668,7 +1693,7 @@ stage} (rational/integer arithmetic, unconditional), every output is
 converted to an exact rational, $R_{\mathrm{seg}}$ is formed exactly, its
 Bernstein coefficients are computed from \eqref{eq:bern-coeff}, and their
 signs are decided; the same data are re-emitted as \code{RiccatiData.lean}
-and re-checked by the \textsf{Lean}~4.34.1 kernel, which sees only rationals.
+and re-checked by the \textsf{Lean}~4.36.0 kernel, which sees only rationals.
 The soundness $\code{checkRiccatiCert}\Rightarrow\code{RiccatiCertValid}$ is
 an unconditional kernel-checked theorem (the passage from
 $\code{RiccatiCertValid}$ to $\NegIndex\le\#\text{cuts}$ is Field~5,
@@ -1683,9 +1708,10 @@ The verification chain has no probabilistic step.
 \emph{Finite-dimensional claims:} every polynomial inequality used --- the
 $11$-leaf certificate, the $160$ Bernstein intervals, the tail Taylor
 coefficients, the exact Slater--Condon energy, the orthogonality identity,
-the screen arithmetic and the occupation margin --- is evaluated in exact
-rational or integer arithmetic by the exact-rational replay script and
-independently by the \textsf{Lean}~4.34.1 kernel, with no floating point.  \emph{Formal
+the screen arithmetic and the occupation margin --- is verified in the
+\textsf{Lean}~4.36.0 kernel by exact rational or integer arithmetic, with no
+floating point; the independent exact-rational replay scripts are not included
+in this consolidated archive.  \emph{Formal
 statements:} the $23$ audited declarations depend only on \code{propext},
 \code{Classical.choice} and \code{Quot.sound}; no \code{sorry},
 \code{admit}, \code{axiom}, \code{native\_decide} or \code{ofReduceBool}
@@ -1702,10 +1728,10 @@ against the certificate data and Lean sources before submission.
 
 The certificate data are stored in machine-readable form under
 \code{studies/\allowbreak be-ionization/\allowbreak evidence/\allowbreak cert/\allowbreak } (\code{riccati\_certs.json} and \code{homogeneous\_leaves.json}) and
-replayed by a single command; the Lean data module is regenerated
-byte-identically from the JSON, and the verification audit log records
-the compile times, axiom sets and wall-clock totals quoted in
-Table~\ref{tab:lean}.  No \emph{proved} result depends on floating point:
+accompanied by exact rational certificate data; the standalone replay script and the
+generator of \code{RiccatiData.lean} are not included in this consolidated archive, and the
+committed Lean data module is verified directly by the kernel. The verification audit log
+records the compile times, axiom sets and wall-clock totals quoted in Table~\ref{tab:lean}.  No \emph{proved} result depends on floating point:
 the bound $N_c(4)\le6$, the exact Slater--Condon trial energy, the screen and
 occupation arithmetic, and the exact-rational negative witnesses of
 Section~\ref{sec:n6} are all exact; floating-point computation, an optimizer

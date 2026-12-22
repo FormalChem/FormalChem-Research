@@ -1,6 +1,6 @@
 # The Muller Lower-Bound Conjecture Fails for Physical Spin q = 2: A Certified Single-Nucleus Atomic Counterexample
 
-The Müller lower-bound conjecture fails for physical spin $q = 2$. An explicit closed-shell Neon-like counterexample satisfies $\mathcal{E}_M(10,Z) - E_{\mathrm{ex}}(10,Z) > 0$ for every integer $Z \ge 933{,}035{,}176{,}847$, giving a two-sided continuum disproof of CHF and the sharp exponent $\alpha_c = 1/2$.
+The Müller lower-bound conjecture fails for physical spin $q = 2$. An explicit closed-shell Neon-like counterexample satisfies $\mathcal{E}_M(10,Z) - E_{\mathrm{ex}}(10,Z) > 0$ for every integer $Z \ge 933{,}035{,}176{,}847$, giving a two-sided continuum disproof of CHF and the sharp exponent $\alpha_c = 1/2$ (the Lean 4 theorems are conditional on explicit continuum interface hypotheses; see Section 7 of the paper and the Lean directory README).
 
 - **Domain (chemlib):** `QuantumChemistry`
 - **Verification:** Lean Cert + Analytic Paper
@@ -21,8 +21,9 @@ lake build Conjectures.MullerQ2Atomic.Main
 
 ## Contents
 
-- `paper/` — 22-page manuscript source, section sources and compiled `main.pdf`.
-- `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
+- `paper/` — 23-page manuscript source, section sources and compiled `main.pdf`.
+
+(No `evidence/` directory is distributed in this checkout: the interval certificate `sturmian_o1_certified.json`, the `sturmian.py` / `verify_finite_z_chain.py` scripts, and the superseded `paper_archive/` drafts are not included here.)
 
 ## See also
 
