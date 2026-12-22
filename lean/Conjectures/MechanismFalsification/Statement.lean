@@ -16,11 +16,11 @@ parameter-free experimental mechanism falsification framework:
   directional second derivatives (`hessianQuad`).
 * `Conjectures.MechanismFalsification.Transport` — Theorem A: joint concavity of
   `log(fluxAt)` (`unicyclic_logFlux_jointlyConcave`), coupled boundary-layer
-  curvature No-Go (`coupled_curvature_identity`, `kl_curvature_nonpositive`,
-  `powerLaw_transport_curvature_nonpositive`), and uncompensated ohmic-drop
+  curvature No-Go (`coupled_curvature_identity`, `kl_curvature_nonpos`,
+  `const_order_transport_curvature_nonpos`), and uncompensated ohmic-drop
   conservatism (`ohmic_curvature_identity`, `ohmic_positive_curvature_implies_kinetic_positive`).
 * `Conjectures.MechanismFalsification.FrumkinCurvature` — Theorem B: repulsive
-  Frumkin No-Go (`frumkin_repulsive_curvature_nonpositive`), exact quasi-equilibrium
+  Frumkin No-Go (`frumkin_repulsive_curvature_neg`), exact quasi-equilibrium
   and two-step attractive positive-curvature thresholds (`frumkin_qe_threshold_iff`,
   `frumkin_twostep_threshold_iff`, `frumkin_twostep_no_positive_curvature_of_eq`),
   and peak-curvature cubic lower bound on `|g|` (`frumkin_gamma_lower_bound_of_peak`).
