@@ -15,7 +15,7 @@ Toolchain and pinned dependencies (recorded in [`lean-toolchain`](../lean-toolch
 
 - **Lean**: `v4.36.0` (`leanprover/lean4:v4.36.0`)
 - **Mathlib**: `v4.36.0` (`fc4f59e5`)
-- **chemlib**: `v0.19.0` (`edecf69b`, [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib))
+- **chemlib**: `v0.20.0` (`ac0b7dfe`, [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib))
 
 ---
 
