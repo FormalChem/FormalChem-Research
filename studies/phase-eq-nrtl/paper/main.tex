@@ -49,10 +49,11 @@
 \newcommand{\DsimplexThree}{\Delta^{2}_{\circ}}
 
 \title{\bfseries A Machine-Verified Sufficient Criterion for Strict Convexity of the
-General \(n\)-Component NRTL Gibbs Energy of Mixing}
+General \(n\)-Component NRTL Gibbs Energy of Mixing, with a Paper-Level
+Closed-Form Reduction to Tabulated Parameters}
 
 \author{%
-  \ManuscriptAuthors\thanks{Project supervision and scholarly responsibility: Keqin Hu (\ManuscriptAffiliations, \texttt{\ManuscriptEmail}). AI-assisted research note: this work was carried out with collaborative multi-model AI assistance from \textbf{Gemini, Claude, and GPT} across multi-agent orchestration, Lean~4 formal proof engineering, directed-rounding interval certification, technical drafting, and independent cross-model review. Every formal theorem is independently machine-checked by the Lean~4.34.1 kernel, and Keqin Hu assumes full scientific responsibility for the manuscript (see the AI-Assisted Research and Writing Disclosure and Acknowledgements).}\\
+  \ManuscriptAuthors\thanks{Project supervision and scholarly responsibility: Keqin Hu (\ManuscriptAffiliations, \texttt{\ManuscriptEmail}). AI-assisted research note: this work was carried out with collaborative multi-model AI assistance from \textbf{Gemini, Claude, and GPT} across multi-agent orchestration, Lean~4 formal proof engineering, directed-rounding interval certification, technical drafting, and independent cross-model review. Every formal theorem is independently machine-checked by the Lean~4.36.0 kernel, and Keqin Hu assumes full scientific responsibility for the manuscript (see the AI-Assisted Research and Writing Disclosure and Acknowledgements).}\\
   \ManuscriptAffiliations\\
   \texttt{\ManuscriptEmail}%
 }
@@ -60,7 +61,7 @@ General \(n\)-Component NRTL Gibbs Energy of Mixing}
 
 \hypersetup{%
   pdfauthor={FormalChem Collaboration},
-  pdftitle={A Machine-Verified Sufficient Criterion for Strict Convexity of the General n-Component NRTL Gibbs Energy of Mixing},
+  pdftitle={A Machine-Verified Sufficient Criterion for Strict Convexity of the General n-Component NRTL Gibbs Energy of Mixing, with a Paper-Level Closed-Form Reduction to Tabulated Parameters},
   pdfsubject={NRTL phase stability; strict convexity; formal verification in Lean 4},
   pdfkeywords={NRTL; phase stability; tangent plane distance; strict convexity; formal verification; Lean 4}%
 }
@@ -76,14 +77,15 @@ explicit, closed-form \emph{sufficient} criterion for strict convexity of the
 general \(n\)-component NRTL molar Gibbs energy of mixing with a fully asymmetric
 interaction matrix, computed directly from the tabulated parameters in
 \(O(n^{2})\) arithmetic via a denominator oscillation \(d\) and a
-\(\tau\)-weighted oscillation \(b\). The Lean~4.34.1 kernel verifies that the
+\(\tau\)-weighted oscillation \(b\). The Lean~4.36.0 kernel verifies that the
 per-entry curvature predicate \texttt{NRTLConvexityBound} together with
 \(2(1+d)b<1\) implies strict convexity on the open composition simplex
 \(\Dsimplex\), excluding any finite phase split and any interior common-tangent
-equilibrium for arbitrary \(n\); the bridge from the closed-form column
-oscillations \((d,b)\) to that predicate is a short paper-level endpoint-convexity
-argument (and is instantiated directly inside the kernel for the symmetric
-family). Throughout, the criterion is \emph{sufficient, not necessary}, requires a
+equilibrium for arbitrary \(n\); the kernel-verified step is this implication,
+while the passage from the closed-form column oscillations \((d,b)\) to the
+predicate \texttt{NRTLConvexityBound} is a paper-level endpoint-convexity
+argument, not formalized in general (it is instantiated directly inside the
+kernel only for the symmetric family). Throughout, the criterion is \emph{sufficient, not necessary}, requires a
 \emph{strict} inequality, and holds on the \emph{open} simplex \(\Dsimplex\). The
 proof combines an exact directional second-derivative identity for the rational
 NRTL excess term with a sharp \(L^{1}\) lower bound for the ideal entropy
@@ -94,7 +96,7 @@ kernel-checked ternary liquid--liquid--liquid equilibrium witness at physical
 parameters (\(\alpha=1/5,\ \tau=5\log 2\)) where the criterion provably fails,
 alongside companion formalisations of the Wilson, Tsuboka--Katayama, and regular
 ternary solution models and independent \(160\)-bit interval certificates. The
-suite comprises \(106\) public Lean~4.34.1 theorems with zero \texttt{sorry},
+suite comprises \(105\) public Lean~4.36.0 theorems with zero \texttt{sorry},
 zero \texttt{native\_decide}, and only the standard axioms
 \texttt{\{propext, Classical.choice, Quot.sound\}}.
 \end{abstract}
@@ -161,7 +163,7 @@ of \(\DsimplexThree\).
 ternary-centre spinodals, and prove that as \(\alpha\to 0\) the criterion's open
 supremum coincides with the exact binary demixing threshold \(t=1\).
 \item \textbf{Machine verification and ternary LLLE witness}
-(Sections~\ref{sec:llle}--\ref{sec:verification}): \(106\) public Lean~4.34.1
+(Sections~\ref{sec:llle}--\ref{sec:verification}): \(105\) public Lean~4.36.0
 theorems (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms
 only) verify the criterion, a ternary liquid--liquid--liquid equilibrium
 existence theorem at physical parameters (\(\alpha=1/5,\ \tau=5\log 2\)) where
@@ -175,7 +177,7 @@ sufficient condition \(2(1+d)b<1\) for strict convexity of general \(n\)-compone
 asymmetric NRTL, together with its Lean~4 formalisation (the kernel implication
 from the per-entry predicate \Lean{NRTLConvexityBound} and \(2(1+d)b<1\)) on the
 open simplex \(\Dsimplex\) with strict inequality and no converse. The unified
-\(106\)-theorem formalisation suite and reproducible harness are engineering
+\(105\)-theorem formalisation suite and reproducible harness are engineering
 deliverables; classical results formalised therein are explicitly credited:
 global convexity of the Wilson equation \citep{wilson1964,privat2024}, the
 Tsuboka--Katayama volume correction and its equal-volume degeneracy
@@ -439,7 +441,7 @@ common-tangent equilibrium exists.
 \end{corollary}
 
 \begin{remark}[Kernel boundary versus paper bridge]\label{rem:scope}
-The Lean~4.34.1 kernel checks Theorem~\ref{thm:main} and
+The Lean~4.36.0 kernel checks Theorem~\ref{thm:main} and
 Corollary~\ref{cor:nosplit} directly from \Lean{NRTLConvexityBound} and
 \eqref{eq:star}. Passing from the explicit oscillations of
 Definition~\ref{def:db} to \Lean{NRTLConvexityBound} for arbitrary matrices is
@@ -952,19 +954,20 @@ interior point lies strictly below the energy at the centre).
 \section{Verification architecture and evidence layers}\label{sec:verification}
 % ===========================================================================
 
-The Lean~4.34.1 formalisation spans five isolated modules---\Lean{Defs} (4 public
-theorems), \Lean{Wilson} (23), \Lean{TsubokaKatayama} (14),
-\Lean{RegularSolution} (40), and \Lean{NRTL} (25)---totalling \(106\) public
-theorems (\(52\) in the core triad \Lean{Defs}, \Lean{Wilson}, \Lean{NRTL}).
+The Lean~4.36.0 formalisation spans five modules---\Lean{Defs} (4 public
+theorems), \Lean{Wilson} (22), \Lean{TsubokaKatayama} (14),
+\Lean{RegularSolution} (40), and \Lean{NRTL} (25)---totalling \(105\) public
+theorems (\(51\) in the core triad \Lean{Defs}, \Lean{Wilson}, \Lean{NRTL}).
 Three verification guarantees hold across all five files:
 (1)~\textbf{no placeholders}: a textual scan finds zero occurrences of
 \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide};
 (2)~\textbf{per-theorem axiom audit}: every public theorem's transitive axiom set
 is individually checked to be a subset of
 \texttt{\{propext, Classical.choice, Quot.sound\}}; and
-(3)~\textbf{isolated build}: the modules compile outside the repository's main
-build manifest into a dedicated output directory, and the axiom audit runs
-against compiled \texttt{.olean} artefacts.
+(3)~\textbf{repository build}: the modules are built by the repository's main
+manifest (\texttt{Conjectures.PhaseEqThermo.+}) into the shared
+\texttt{.lake/build} output directory, and the axiom audit runs against compiled
+\texttt{.olean} artefacts.
 
 Three distinct evidence layers are kept strictly separated throughout this paper:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
@@ -1034,24 +1037,24 @@ machine-verified algebraic prescreen that discharges phase stability for general
 \(n\)-component asymmetric NRTL models across all phase counts simultaneously,
 subject to its three exact qualifiers (open simplex \(\Dsimplex\), strict
 inequality, sufficient not necessary) and the clear boundary between the
-Lean~4.34.1 kernel implication (from \Lean{NRTLConvexityBound}) and the
+Lean~4.36.0 kernel implication (from \Lean{NRTLConvexityBound}) and the
 paper-level endpoint-convexity bridge (instantiated inside the kernel on the
 symmetric cross-section). Paired with exact \(\alpha\to 0\) binary tightness, a
 kernel-checked ternary LLLE witness at \(\alpha=1/5,\ \tau=5\log 2\), and six
-\(160\)-bit interval certificates, the \(106\)-theorem suite establishes an
+\(160\)-bit interval certificates, the \(105\)-theorem suite establishes an
 auditable mathematical foundation for multicomponent phase-stability screening.
 
 % ===========================================================================
 \section*{Data and code availability}
 % ===========================================================================
 
-All Lean~4.34.1 sources reside under \path{lean/Conjectures/PhaseEqThermo/}
+All Lean~4.36.0 sources reside under \path{lean/Conjectures/PhaseEqThermo/}
 and the interval certificates under
 \path{studies/phase-eq-nrtl/evidence/certificates/} at \CodeArchiveURL:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
 \item \textbf{Lean modules:} the five files \texttt{Defs}, \texttt{Wilson},
 \texttt{TsubokaKatayama}, \texttt{RegularSolution}, and \texttt{NRTL}
-(\texttt{.lean}, \(66\)--\(1797\) lines each; \(106\) public theorems), built as
+(\texttt{.lean}, \(66\)--\(1797\) lines each; \(105\) public theorems), built as
 root Lake modules under \texttt{Conjectures.PhaseEqThermo} and depending only
 on Mathlib and the three standard axioms.
 \item {\sloppy\textbf{Interval certificates:}
@@ -1087,7 +1090,7 @@ directed-rounding interval scripts under human direction, and served as an
 independent heterogeneous reviewer of the manuscript and bibliography.
 \end{enumerate}
 These tools do not displace machine verification: every theorem carrying a Lean
-declaration name was independently checked by the Lean~4.34.1 kernel (no
+declaration name was independently checked by the Lean~4.36.0 kernel (no
 \texttt{sorry}, no \texttt{native\_decide}, standard axioms only), and every
 numerical certificate was independently recomputed by the directed-rounding
 interval scripts. Unverified model assertions are not counted as evidence, and
@@ -1113,7 +1116,7 @@ module. All rows are public theorems audited for their transitive axiom set
 \emph{definition} (Definition~\ref{def:bound}). Private helper lemmas cited in
 the text---\Lean{edge\_descent}, \Lean{min\_interior}, \Lean{nonconstant\_min},
 \Lean{contact\_at\_min} (Section~\ref{sec:llle}) and \Lean{entropy\_endpoint}
-(Section~\ref{sec:companion})---are internal and not counted among the \(106\)
+(Section~\ref{sec:companion})---are internal and not counted among the \(105\)
 public theorems; other cited public theorems such as
 \Lean{perspective\_log\_convex} are omitted from the table for brevity.}
 \label{tab:index}
@@ -1142,7 +1145,7 @@ Prop.~\ref{prop:separable} & \Lean{nrtl\_LLLE\_simplex\_formula} \\
 Thm.~\ref{thm:llle} & \Lean{nrtl\_symmetric\_strict\_LLLE} \\
 Thm.~\ref{thm:negtpd} & \Lean{nrtl\_LLLE\_negative\_tpd}, \Lean{nrtl\_LLLE\_not\_convex} \\
 \midrule
-\multicolumn{2}{@{}l}{\textit{Wilson (23)}}\\
+\multicolumn{2}{@{}l}{\textit{Wilson (22)}}\\
 \S\ref{sec:companion}, nonnegative \(\Lambda\) & \Lean{wilsonGmix\_convexOn\_posOrthant\_of\_nonneg} \\
 \S\ref{sec:companion}, strict convexity & \Lean{wilsonGmix\_strictConvexOn\_openSimplex}, \Lean{wilsonGmix\_eq\_iff\_ray} \\
 Closed-form TPD & \Lean{wilson\_tpd\_closed}, \Lean{wilson\_tpd\_nonneg}, \Lean{wilson\_tpd\_zero\_iff} \\

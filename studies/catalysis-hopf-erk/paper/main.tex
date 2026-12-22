@@ -62,7 +62,7 @@ Lean~4 formalization}
 
 \begin{abstract}
 \noindent
-Dual-site phosphorylation of ERK by MEK and dephosphorylation by MKP3 is the canonical disordered (random-order), partially processive modification cycle. For its full mass-action model---$12$ species, $14$ complexes, $18$ reactions, and $3$ conservation laws---Obatake, Shiu, Tang, and Torres (\emph{J.~Math.~Biol.} 79:1515--1549, 2019, Conjecture~5.10) conjectured that every compatibility class contains at most $3$ positive steady states, at most $2$ of them stable, both for the full network and after deleting the rebinding channel $\kon$. We disprove both assertions for the full network and confirm both for the $\kon=0$ subnetwork. For explicit rational rates and totals $(c_1,c_2,c_3)=(107/25,37/10,1)$, the full network admits exactly $5$ positive steady states in one compatibility class, $3$ of which are Hurwitz stable, interlacing as stable--saddle--stable--saddle--stable along the one-dimensional steady-state branch. Matching upper bounds show that $(5,3)$ is the exact maximum, settling the questions left open by Correia (2026) and establishing tristability in a single dual-site cycle without cascade feedback. For the $17$-reaction $\kon=0$ subnetwork we likewise give an explicit $(3,2)$ witness with matching upper bounds. All steady-state counts, stability upper bounds, and Hurwitz stability of the designated stable witnesses are formalized in Lean~4.36.0 with Mathlib ($32$ modules, $8$ main theorems, no \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only), using exact integer interval Gershgorin certificates on rational brackets of width $10^{-12}$; the exact single right-half-plane eigenvalue count at each saddle is additionally certified outside Lean by outward-rounded rational interval Routh tables.
+Dual-site phosphorylation of ERK by MEK and dephosphorylation by MKP3 is the canonical disordered (random-order), partially processive modification cycle. For its full mass-action model---$12$ species, $14$ complexes, $18$ reactions, and $3$ conservation laws---Obatake, Shiu, Tang, and Torres (\emph{J.~Math.~Biol.} 79:1515--1549, 2019, Conjecture~5.10) conjectured that every compatibility class contains at most $3$ positive steady states, at most $2$ of them stable, both for the full network and after deleting the rebinding channel $\kon$. We disprove both assertions for the full network and confirm both for the $\kon=0$ subnetwork. For explicit rational rates and totals $(c_1,c_2,c_3)=(107/25,37/10,1)$, the full network admits exactly $5$ positive steady states in one compatibility class, $3$ of which are Hurwitz stable, interlacing as stable--saddle--stable--saddle--stable along the one-dimensional steady-state branch (the saddle right-half-plane eigenvalue counts behind this interlacing rest on outward-rounded rational interval Routh certificates that are not distributed with this repository; see Section~\ref{sec:trust}). Matching upper bounds show that $(5,3)$ is the exact maximum, settling the questions left open by Correia (2026) and establishing tristability in a single dual-site cycle without cascade feedback. For the $17$-reaction $\kon=0$ subnetwork we likewise give an explicit $(3,2)$ witness with matching upper bounds. All steady-state counts, stability upper bounds, and Hurwitz stability of the designated stable witnesses are formalized in Lean~4.36.0 with Mathlib ($32$ modules, $8$ main theorems, no \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only), using exact integer interval Gershgorin certificates on rational brackets of width $10^{-12}$; the exact single right-half-plane eigenvalue count at each saddle is additionally certified outside Lean by outward-rounded rational interval Routh tables that are not distributed with this repository.
 \end{abstract}
 
 \vspace{0.3em}
@@ -493,11 +493,11 @@ $6$ & $(4.090005487610,\,4.090005487611)$ & $4.0900054876$ & stable ($u_5$)\\
 
 \subsection{Eigenvalues, branch geometry, and main theorem}
 
-Table~\ref{tab:eigen} lists all $5\times 9=45$ approximate eigenvalues of the reduced Jacobians, and Table~\ref{tab:summary} summarizes their stability invariants: states $u_1,u_3,u_5$ lie in the open left half-plane, while $u_2$ and $u_4$ each have one eigenvalue in the right half-plane. Two distinct certificates back these claims. First, the Hurwitz stability of $u_1,u_3,u_5$ is formally proved in Lean via exact integer interval Gershgorin bounds (Section~\ref{sec:formal}). Second, the exact count of ``one right-half-plane eigenvalue'' at each saddle is \emph{not} a Lean proposition; it is certified outside Lean by an outward-rounded rational interval Routh computation over the isolating brackets (\texttt{certificates.json}), whose first column exhibits exactly $1$ sign change at $u_2,u_4$ and $0$ at $u_1,u_3,u_5$.
+Table~\ref{tab:eigen} lists all $5\times 9=45$ approximate eigenvalues of the reduced Jacobians, and Table~\ref{tab:summary} summarizes their stability invariants: states $u_1,u_3,u_5$ lie in the open left half-plane, while $u_2$ and $u_4$ each have one eigenvalue in the right half-plane. Two distinct certificates back these claims. First, the Hurwitz stability of $u_1,u_3,u_5$ is formally proved in Lean via exact integer interval Gershgorin bounds (Section~\ref{sec:formal}). Second, the exact count of ``one right-half-plane eigenvalue'' at each saddle is \emph{not} a Lean proposition; it is certified outside Lean by an outward-rounded rational interval Routh computation over the isolating brackets (\texttt{certificates.json}, which is not distributed with this repository; Section~\ref{sec:trust}), whose first column exhibits exactly $1$ sign change at $u_2,u_4$ and $0$ at $u_1,u_3,u_5$.
 
 \begin{table}[htb]
 \centering
-\caption{All $45$ approximate eigenvalues of the reduced Jacobians at the five steady states of Table~\ref{tab:steady}. States $1,3,5$ ($u_1,u_3,u_5$) are Hurwitz stable; states $2,4$ ($u_2,u_4$) are saddles with one right-half-plane eigenvalue.}
+\caption{All $45$ approximate eigenvalues of the reduced Jacobians at the five steady states of Table~\ref{tab:steady}. States $1,3,5$ ($u_1,u_3,u_5$) are Hurwitz stable; states $2,4$ ($u_2,u_4$) are saddles with one right-half-plane eigenvalue. The saddle right-half-plane counts are certified externally by interval Routh computation (\texttt{certificates.json}, not distributed with this repository; Section~\ref{sec:trust}), not in Lean.}
 \label{tab:eigen}
 \input{tab_eigen_left.tex}
 
@@ -508,7 +508,7 @@ Table~\ref{tab:eigen} lists all $5\times 9=45$ approximate eigenvalues of the re
 \begin{table}[htb]
 \centering
 \small
-\caption{Stability summary for the five steady states: spectral abscissa $\max\real\lambda$, count of right-half-plane (RHP) eigenvalues, and sign changes in the first column of the interval Routh array.}
+\caption{Stability summary for the five steady states: spectral abscissa $\max\real\lambda$, count of right-half-plane (RHP) eigenvalues, and sign changes in the first column of the interval Routh array. The RHP counts and Routh sign changes at the saddles are certified externally by interval Routh computation (\texttt{certificates.json}, not distributed with this repository; Section~\ref{sec:trust}).}
 \label{tab:summary}
 \input{tab_summary.tex}
 \end{table}
@@ -518,7 +518,7 @@ Geometrically, the steady states in the class are the intersections of the physi
 \begin{figure}[htb]
 \centering
 \resizebox{0.82\textwidth}{!}{\input{fig_kinase_curve.tex}}
-\caption{Total kinase $E_+(u)$ along the physical branch for rates \eqref{eq:kappa} versus $u=x_2/x_3$ (log scale). The dashed line $c_2=37/10$ intersects the branch five times: filled circles mark the three upward crossings (certified Hurwitz stable) and open circles the two downward crossings (saddles). By Lemma~\ref{lem:slope} every stable state is an upward crossing; here all three upward crossings are stable.}
+\caption{Total kinase $E_+(u)$ along the physical branch for rates \eqref{eq:kappa} versus $u=x_2/x_3$ (log scale). The dashed line $c_2=37/10$ intersects the branch five times: filled circles mark the three upward crossings (certified Hurwitz stable) and open circles the two downward crossings (saddles). By Lemma~\ref{lem:slope} every stable state is an upward crossing; here all three upward crossings are stable. The saddle (downward-crossing) counts are certified externally by interval Routh computation (\texttt{certificates.json}, not distributed with this repository; Section~\ref{sec:trust}), not in Lean.}
 \label{fig:branch}
 \end{figure}
 
@@ -557,7 +557,7 @@ u_1\in\Big(\tfrac{27785215080}{10^{12}},\tfrac{27785215081}{10^{12}}\Big),\quad
 u_2\in\Big(\tfrac{20}{100},\tfrac{21}{100}\Big),\quad
 u_3\in\Big(\tfrac{544035028682}{10^{12}},\tfrac{544035028683}{10^{12}}\Big),
 \]
-approximated by $0.0277852151$, $0.2072077517$, and $0.5440350287$. Lifting via \eqref{eq:lift} gives the three positive steady states of Table~\ref{tab:konzero} with totals $(5,7/5,1)$ and reduced-Jacobian eigenvalues in Table~\ref{tab:konzero-eigen}. States $u_1$ and $u_3$ are Hurwitz stable ($0$ Routh sign changes, certified in Lean); state $u_2$ is a saddle ($1$ Routh sign change, certified by interval Routh).
+approximated by $0.0277852151$, $0.2072077517$, and $0.5440350287$. Lifting via \eqref{eq:lift} gives the three positive steady states of Table~\ref{tab:konzero} with totals $(5,7/5,1)$ and reduced-Jacobian eigenvalues in Table~\ref{tab:konzero-eigen}. States $u_1$ and $u_3$ are Hurwitz stable ($0$ Routh sign changes, certified in Lean); state $u_2$ is a saddle ($1$ Routh sign change, certified by interval Routh; \texttt{certificates.json}, not distributed with this repository; Section~\ref{sec:trust}).
 
 \begin{table}[htb]
 \centering
@@ -570,7 +570,7 @@ approximated by $0.0277852151$, $0.2072077517$, and $0.5440350287$. Lifting via 
 
 \begin{table}[htb]
 \centering
-\caption{All $27$ approximate eigenvalues of the reduced Jacobians at the three steady states of Table~\ref{tab:konzero}.}
+\caption{All $27$ approximate eigenvalues of the reduced Jacobians at the three steady states of Table~\ref{tab:konzero}. States $u_1,u_3$ are certified Hurwitz stable in Lean; the saddle count at $u_2$ is certified externally by interval Routh computation (\texttt{certificates.json}, not distributed with this repository; Section~\ref{sec:trust}).}
 \label{tab:konzero-eigen}
 \input{tab_konzero_eigen.tex}
 \end{table}
@@ -625,7 +625,7 @@ Bounding each entry of $q^7\,B\,M(u)\,T$ over $[l/q,h/q]$ by integers row by row
 
 \subsection{Exported theorems, reproduction, and axiom audit}
 
-The eight theorems exported by \texttt{CatalysisHopfERK.\allowbreak ERK.\allowbreak Statement} are listed in Table~\ref{tab:theorems}. Once \texttt{ChemPaperLib} is built, all $32$ ERK modules (with the companion \texttt{FeliuKaihnsa} suite) compile directly in-tree via \texttt{lake build} \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}; the repository audit harness invokes \path{scripts/check_repo.py} and \path{scripts/verify_axioms.sh} (both bundled in this repository together with \path{scripts/check_statement_hashes.py}):
+The eight theorems exported by \texttt{CatalysisHopfERK.\allowbreak ERK.\allowbreak Statement} are listed in Table~\ref{tab:theorems}. Once the \texttt{chemlib} dependency (v0.20.0) is built, all $32$ ERK modules (with the companion \texttt{FeliuKaihnsa} suite) compile directly in-tree via \texttt{lake build} \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}; the repository audit harness invokes \path{scripts/check_repo.py} and \path{scripts/verify_axioms.sh} (both bundled in this repository together with \path{scripts/check_statement_hashes.py}):
 {\footnotesize
 \begin{verbatim}
 bash scripts/verify_axioms.sh --profile standard_only \
@@ -640,12 +640,12 @@ bash scripts/verify_axioms.sh --profile standard_only \
   CatalysisHopfERK.ERK.erkKonZero_attains_three_posEquilibria_two_stable
 \end{verbatim}
 }%
-Under \texttt{--profile standard\_only}, the script builds the target module, verifies that each named declaration is a theorem in that module, prints \texttt{[standard\_only]} with its transitive axiom set, and fails if any axiom lies outside \texttt{\{propext, Classical.choice, Quot.sound\}}. All eight declarations pass with exit status~$0$ and print only \texttt{[propext, Classical.choice, Quot.sound]}; the directory contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom \texttt{axiom}.
+Under \texttt{--profile standard\_only}, the script builds the target module, verifies that each named declaration is a theorem in that module, prints \texttt{[standard\_only]} with its transitive axiom set, and fails if any axiom lies outside \texttt{\{propext, Classical.choice, Quot.sound\}}. All eight declarations pass with exit status~$0$ and print only \texttt{[propext, Classical.choice, Quot.sound]}; the directory contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom \texttt{axiom}. Note that the exported upper-bound theorems assume \texttt{PosRates} $k$ (all rates strictly positive), whereas the \texttt{Admissible} hypothesis $k_4\ge0$ appears only in the internal theorems \texttt{equilibrium\_count} (\texttt{UpperBound.lean:59}) and \texttt{stable\_count} (\texttt{StableCount.lean:8}), which are not exported.
 
 \begin{table}[htb]
 \centering
 \small
-\caption{The eight exported theorems in \texttt{CatalysisHopfERK.ERK.Statement}.}
+\caption{The eight exported theorems in \texttt{CatalysisHopfERK.ERK.Statement}. All exported theorems assume or exhibit \texttt{PosRates} $k$ (all $18$, respectively $17$, rates strictly positive); the \texttt{Admissible} form ($k_4\ge0$) is proved only in the internal theorems \texttt{equilibrium\_count} (\texttt{UpperBound.lean:59}) and \texttt{stable\_count} (\texttt{StableCount.lean:8}), which are not exported.}
 \label{tab:theorems}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
 \toprule
@@ -663,7 +663,7 @@ Lean declaration & Mathematical statement\\
 \end{tabular}
 \end{table}
 
-\subsection{Trust boundary}
+\subsection{Trust boundary}\label{sec:trust}
 
 The Lean proofs are completely self-contained: witness rates, rational brackets, and integer similarity certificates are encoded directly in Lean, and root existence in each bracket is proved by exact sign changes of $P$ and the intermediate value theorem. Two categories of auxiliary material lie outside the Lean kernel:
 \begin{enumerate}
@@ -674,7 +674,7 @@ The Lean proofs are completely self-contained: witness rates, rational brackets,
 \section{Discussion}\label{sec:discussion}
 
 \paragraph{Tristability without feedback.}
-Theorem~\ref{thm:main} and Corollary~\ref{cor:tristable} push multistationarity in a single disordered dual-site phosphorylation cycle from the well-known bistable regime \citep{markevich2004} to its structural maximum: three coexisting Hurwitz stable steady states separated by two saddles. In principle, a feedback-free modification cycle can therefore encode a three-level switch with two intervening thresholds and nested hysteresis; however, we prove only local Hurwitz stability, leaving global attractivity, basin geometry, and hysteresis realization as dynamical conjectures. Whether physiological cells exploit this tristable capacity remains an empirical question, but the theorem rules out any structural obstruction.
+Theorem~\ref{thm:main} and Corollary~\ref{cor:tristable} push multistationarity in a single disordered dual-site phosphorylation cycle from the well-known bistable regime \citep{markevich2004} to its structural maximum: three coexisting Hurwitz stable steady states separated by two saddles. In principle, a feedback-free modification cycle can therefore encode a three-level switch with two intervening thresholds and nested hysteresis; however, we prove only local Hurwitz stability (and the implication from Hurwitz stability to local asymptotic stability is the classical Lyapunov indirect method, likewise not formalized), leaving global attractivity, basin geometry, and hysteresis realization as dynamical conjectures. Whether physiological cells exploit this tristable capacity remains an empirical question, but the theorem rules out any structural obstruction.
 
 \paragraph{Why the physical maximum is $\deg P - 2$.}
 The mixed volumes $7$ (full) and $5$ ($\kon=0$) computed by \citet{obatake2019} give the Bernstein bound \citep{bernstein1975} on complex steady states and match $\deg P$ exactly (Lemma~\ref{lem:degree}). Theorem~\ref{thm:upper} explains why the positive steady-state maximum is always at least two below the mixed volume: one root is forced onto $(-\infty,0)$ (Lemma~\ref{lem:negative}) and a second onto the non-physical branch $z<0$ (Lemma~\ref{lem:ghost}, or as a double root at $u=r$ in the degenerate case). These two excluded roots are structural rather than accidental, accounting precisely for the exact counts $5=7-2$ and $3=5-2$ and explaining why Conjecture~5.10 underestimated the full-network capacity by $2$.

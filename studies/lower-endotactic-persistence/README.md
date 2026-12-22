@@ -11,18 +11,22 @@ Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotac
 
 ## Key result
 
-An explicit seven-reaction network with finite-time blow-up shows the a priori trajectory bound cannot be removed. The development has 7 modules and 1,444 lines of Lean, zero `sorry`, with standard axioms only.
+An explicit seven-reaction network with **no global positive solution** (machine-checked, Theorem 2) shows the a priori trajectory bound cannot be removed; the finite-time explosion is its classical analytical complement (Proposition 4.7), not a Lean theorem. The development has 7 modules and 1,444 lines of Lean, zero `sorry`, with standard axioms only.
 
 ## Verify
 
 ```bash
 lake build Conjectures.LowerEndotacticPersistence.Main
+lake build Conjectures.LowerEndotacticPersistence.GMASRegime2A
+lake build Conjectures.LowerEndotacticPersistence.Examples.BlowUp3D
 ```
+
+Building only `Conjectures.LowerEndotacticPersistence.Main` does **not** compile `GMASRegime2A` or `Examples/BlowUp3D` (8 of the 14 registered declarations live in those two modules); build all three targets (or `lake build Conjectures.LowerEndotacticPersistence`).
 
 ## Contents
 
-- `paper/` — 21-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
+- `paper/` — 22-page manuscript source, bibliography and compiled `main.pdf`.
+- No `evidence/` directory is distributed; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

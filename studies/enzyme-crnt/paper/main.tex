@@ -107,15 +107,21 @@ a single-bump Baire backward-flow theorem.
 
 \textbf{Part~II (Vassena Conjecture~3.1, \texttt{arXiv:2608.27081v2}).}
 For the $6\times 6$ reduced Jacobian $\Gred(\mathbf{p})$ of the sequential,
-distributive dual futile cycle under general monotone kinetics, we prove on
+distributive dual futile cycle under general monotone kinetics (the reduction
+from the reaction network to this sixteen-parameter matrix, including the
+independence of the sixteen parameters, is carried out on paper and is not
+formalized; $\Gred(\mathbf{p})$ is a literal matrix in the Lean development),
+we prove on
 $\mathbf{p} \in \RR_{>0}^{16}$---removing \textup{(MA1)}--\textup{(MA2)}---that
 $\det \Gred(\mathbf{p}) > 0$ implies Hurwitz stability
 (\lean{vassena\_conjecture\_3\_1}, \lean{vassena\_conjecture\_3\_1\_eigenvalue}).
 We prove two-branch stability of $g^+(s)$, reduce via $v_6$-homotopy to
 $N_6 \le R(u_+)$ on $\cfrak{6} \ge 0$, decompose the $16$D cone via a symmetric
 $34$-face / $17$-ray tree ($9$ ray and $4$ leaf certificates), and certify
-$D_0^+ + W_0(P_6 - 6N_6) \ge 0$ in the kernel across $64$ shards ($14{,}590$
-keys; $1{,}710{,}855$ monomials, $0$ negative).
+$D_0^+ + W_0(P_6 - 6N_6) \ge 0$ in the kernel across $64$ shards; the
+certificate is a per-key coefficient check, and the aggregate counts
+($14{,}590$ keys; $1{,}710{,}855$ monomials, $0$ negative) are reported by the
+generation script, not asserted in Lean.
 \end{abstract}
 
 % ===========================================================================
@@ -151,7 +157,10 @@ Two recent preprints isolate open problems at this boundary:
     $(A,B,C)$, two enzymes $(E,F)$, and four complexes $(U,V,X,Y)$, eliminating
     the three conservation laws under general monotone kinetics yields a
     $6\times 6$ reduced Jacobian $\Gred(\mathbf{p})$ parameterized by $16$
-    independent positive partial derivatives $\mathbf{p} \in \RR_{>0}^{16}$.
+    independent positive partial derivatives $\mathbf{p} \in \RR_{>0}^{16}$;
+    this network-to-matrix reduction and the independence of the sixteen
+    parameters are carried out on paper and are not formalized (in Lean,
+    $\Gred$ is a literal matrix).
     Vassena showed that mass-action steady states lie on a $14$D submanifold
     cut out by two hyperbolic constraints \textup{(MA1)}--\textup{(MA2)}
     precluding Hopf bifurcations, exhibited a parameter-rich Hopf bifurcation
@@ -261,8 +270,10 @@ $\dot{c}_i = \phi_i - J_i$ equals \lean{complexFlux}. Because
 (coincident reactant and product complexes) and $m=2$ require no special cases.
 
 \begin{remark}[Relaxation of the enzyme-usage hypothesis]
-Joshi and Nguyen~\cite{JoshiNguyen2026} assume every $a \in \mathrm{Fin}\,r$
-catalyzes at least one step. Removing this hypothesis (without requiring
+Our formalization does not assume that every enzyme label is used; this is a
+deliberate relaxation of the convention in \cite{JoshiNguyen2026} that each
+$a \in \mathrm{Fin}\,r$ catalyzes at least one step. Removing this hypothesis
+(without requiring
 $\sigma$ to hit \lean{none}) leaves unused enzymes constant ($\dot{e}_a = 0$)
 and ineligible for $2 \le \abs{\{i \mid \sigma(i) = \mathrm{some}\,a\}} < m$,
 so restricting Theorem~\ref{thm:jn91} to full-usage assignments recovers the
@@ -333,8 +344,10 @@ proves four steps:
     \begin{itemize}
       \item \emph{Single enzyme on the entire cycle}
         ($\exists a,\; \forall i,\; \sigma(i) = \mathrm{some}\,a$): the network
-        is weakly reversible and complex balanced. The Horn--Jackson relative
-        entropy~\cite{HornJackson1972,Feinberg1987}
+        is weakly reversible and complex balanced (these two properties of this
+        sub-case are established on paper and are not formalized in Lean).
+        The Horn--Jackson relative entropy~\cite{HornJackson1972} (see also
+        \cite{Feinberg1987})
         $V_{\mathrm{HJ}}(u) = \sum_{s \in \mathrm{CycleSpecies}} (u_s (\ln(u_s/x_s^*) - 1) + x_s^*)$
         decreases along trajectories with dissipation vanishing on
         $\RR_{>0}^{2m+r}$ only at equilibria, yielding global convergence by
@@ -516,7 +529,9 @@ phosphatase $F$ via complexes $(U,V,X,Y)$:
 Under general monotone kinetics, eliminating $[E]+[U]+[V]$, $[F]+[X]+[Y]$, and
 $[A]+[B]+[C]+[U]+[V]+[X]+[Y]$ via $Q_1 = [A]+[U]$ and $Q_2 = [C]+[X]$ yields
 the $6\times 6$ reduced Jacobian in coordinates $(Q_1, Q_2, U, V, Y, X)$
-(\lean{G\_red} in \lean{VassenaBoundary15D.lean}):
+(\lean{G\_red} in \lean{VassenaBoundary15D.lean}; the elimination and the
+independence of the sixteen parameters are carried out on paper and are not
+formalized, and $\Gred$ is a literal matrix in the Lean development):
 \begin{equation}
   \label{eq:Gred}
   \Gred(\mathbf{p}) =
@@ -672,7 +687,8 @@ Deforming $\mathbf{p}$ along $\mathbf{p}(t) := \lean{scaleV6}(\mathbf{p}, t)$
 $t$ with positive endpoints $\cfrak{6}(\mathbf{p}(0)) > 0$
 (Proposition~\ref{prop:gplus-stable}) and
 $\cfrak{6}(\mathbf{p}(1)) = \det\Gred(\mathbf{p}) > 0$, blocking real crossings
-at $s=0$. Since $\Gred(\mathbf{p}(0))$ is Hurwitz stable, root continuity yields
+at $s=0$. Since $\Gred(\mathbf{p}(0))$ is Hurwitz stable, compactness and connectedness
+of the parameter set yield
 (\lean{hurwitz\_of\_hybrid\_ge\_along\_v6\_homotopy} in
 \lean{VassenaFaceCore16D.lean}):
 
@@ -809,7 +825,10 @@ rewrite~\eqref{eq:band-poly} as four bilinear products:
   \qquad \ell_5 := \cfrak{1}\cfrak{4} - P_5.
 \end{equation}
 Expanded in the $16$ parameters,~\eqref{eq:four-products} has $1{,}710{,}855$
-monomials with strictly nonnegative integer coefficients ($0$ negative terms).
+monomials with strictly nonnegative integer coefficients ($0$ negative terms);
+these aggregate counts are reported by the generation script and are not
+asserted in Lean, whereas the kernel checks per-key coefficient nonnegativity
+on Cauchy slices via \lean{evalPoly8\_nonneg\_of\_coefficientCheck8}.
 \lean{VassenaBandFastCore.lean} (zero Mathlib imports, pure \texttt{Init}) and
 \lean{VassenaBandFastSemantics.lean} verify~\eqref{eq:band-poly} in the Lean
 kernel via four optimizations:
@@ -835,7 +854,7 @@ kernel via four optimizations:
     binomially back to $(u_2, u_3, v_5, v_6,\allowbreak x_8, x_9, y_{11}, y_{12})$
     (\lean{evalPoly8\_nonneg\_of\_coefficientCheck8}).
   \item \textbf{64 balanced shards.} All $14{,}590$ strictly increasing outer
-    keys are split across \lean{VassenaBandShard00.lean}--\lean{VassenaBandShard63.lean}
+    keys (a generation-script count, not a Lean assertion) are split across \lean{VassenaBandShard00.lean}--\lean{VassenaBandShard63.lean}
     ($227$--$228$ keys and $1{,}746$--$5{,}812$ lines per shard; $230{,}602$
     lines total), compiling in $4.98$ CPU-hours with peak RSS $\le 2.03$~GiB
     per shard.
@@ -885,7 +904,7 @@ non-shard imported modules additionally declare
     Vassena Conj.\ 3.1 core (Part~II) & 14 & 33{,}038 &
       15D/16D stability, reduction, faces, rays, leaves, half-tree, fast core \\
     Vassena band shards (Part~II) & 64 & 230{,}602 &
-      \lean{VassenaBandShard00}--\lean{63} ($14{,}590$ keys; $1{,}710{,}855$ monomials) \\
+      \lean{VassenaBandShard00}--\lean{63} ($14{,}590$ keys; $1{,}710{,}855$ monomials; counts reported by the generator, not Lean-asserted) \\
     \midrule
     \textbf{Imported proof closure} & \textbf{85} & \textbf{267{,}980} &
       Complete kernel-verified suite ($85/85$ \texttt{.olean} verified) \\
@@ -967,6 +986,35 @@ non-shard imported modules additionally declare
     \bottomrule
   \end{tabular}
 \end{table}
+
+\subsection{Trust boundary and metaprogramming}
+\label{sec:trust}
+
+The axiom audit above covers logical dependencies; the following elaboration
+mechanisms are part of the trusted proof-script base and are recorded here for
+completeness:
+\begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
+\item Five \lean{private partial def} \lean{MetaM} functions in
+  \lean{VassenaReduction16D.lean}: \lean{gapSummands} (line~1003),
+  \lean{gapGrade} (line~1013), \lean{reifyGapRing} (line~1079),
+  \lean{reifyGapAddition} (line~1151), and \lean{proveIndexPermutation}
+  (line~1159).
+\item A custom tactic syntax \lean{positive\_gap\_blocks} declared at
+  \lean{VassenaReduction16D.lean:1198}.
+\item Elaboration limits set in \lean{VassenaReduction16D.lean:1290--1292}:
+  \texttt{set\_option Elab.async false}, \texttt{maxHeartbeats 30000000}, and
+  \texttt{maxRecDepth 24000}.
+\item Per-shard \texttt{set\_option maxHeartbeats 0} in all $64$ shard files
+  (line~7 each) and in \lean{VassenaBandFastFactorChecks.lean} (line~5), which
+  removes the heartbeat limit during the band-polynomial checks.
+\item Cross-module private aliases created through \lean{addAlias} in
+  \lean{VassenaGPlus16D.lean:56--67}.
+\end{itemize}
+These are metaprogramming and elaboration conveniences; they add no axioms and
+do not change the kernel-checked statements, but they do affect elaboration
+time limits (in particular, the shards run with unbounded heartbeats). The
+unimported historical generator \lean{VassenaBandFastGen.lean} lies outside the
+proof closure as noted in Appendix~\ref{app:repro}.
 
 % ===========================================================================
 \section{Discussion and Outlook}
