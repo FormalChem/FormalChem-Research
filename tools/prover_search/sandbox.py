@@ -9,7 +9,7 @@ from time import monotonic
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLCHAIN = Path.home() / ".elan/toolchains/leanprover--lean4---v4.36.0"
-MEMORY = 12 * 1024**3
+MEMORY = 16 * 1024**3
 
 
 def precheck(workers):
