@@ -7,7 +7,7 @@
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
   <img alt="Mathlib v4.36.0" src="https://img.shields.io/badge/Mathlib-v4.36.0-1f6feb?style=flat-square">
-  <img alt="chemlib v0.9.0" src="https://img.shields.io/badge/chemlib-v0.9.0-6f42c1?style=flat-square">
+  <img alt="chemlib v0.19.0" src="https://img.shields.io/badge/chemlib-v0.19.0-6f42c1?style=flat-square">
   <img alt="License Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square">
 </p>
 
@@ -144,7 +144,7 @@ vendor/     openai-math-persistence（71 个模块，Apache-2.0）
 
 - **文档：** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) · [`docs/CATALOG.md`](docs/CATALOG.md) —— 完整目录同时收录基础 `lean/Papers/` 论文形式化与 `lean/ComparatorChallenges/` 经典对照挑战。
 - **不可变归档标签：** `v1.0-chemlib-v0.5.0-archive` 保存 `chemlib@v0.9.0` 之前的历史快照；`v2.0-pre-cleanup-archive` 保存清理前的完整目录树，包含已取代的探索性工作区与论文归档（可用 `git checkout v2.0-pre-cleanup-archive -- <path>` 取回）。
-- **工具链：** Lean `v4.36.0`、Mathlib `v4.36.0`、[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.9.0`，锁定于 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
+- **工具链：** Lean `v4.36.0`、Mathlib `v4.36.0`、[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.19.0`，锁定于 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
 
 <a id="citation"></a>
 ## 许可与引用
