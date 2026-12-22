@@ -11,7 +11,7 @@ Complete intersection classification of the CCD truncated cluster variety: kerne
 
 ## Key result
 
-For all $4 \le d \le v$, $Z(d,v)$ is classified as a complete intersection, with the unconditional critical case $Z(4,11)$ and its formal Fulton-Segre delta sum $93\cdot 2^{35}-1$. The method boundary at five electrons is delimited rather than crossed.
+For all $4 \le d \le v$, $Z(d,v)$ is classified as a complete intersection, with the unconditional critical case $Z(4,11)$ and its formal Fulton-Segre delta sum $93\cdot 2^{35}-1$ (which equals the generic-Hamiltonian coupled-cluster root count $\mathrm{CCdeg}$ in the complete-intersection cases). The method boundary at five electrons is delimited rather than crossed.
 
 ## Verify
 
@@ -22,7 +22,7 @@ bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh
 
 ## Contents
 
-- `paper/` — 17-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — the `Stage10Closure` verifier `scripts/verify_all.sh` and benchmark data; the superseded Stage 1–9 `CC*.lean` modules, `workspaces/stage10_design/`, and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also

@@ -3,7 +3,7 @@
 > **一句话核心结论**：对耦合簇双激发（CCD）振幅方程二次截断所定义的仿射簇 $Z(d,v)$，在全部 $4 \le d \le v$ 上，$Z(d,v)$ 为完全交当且仅当 $(d,v)$ 属于六个离散对 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$；临界情形 $Z(4,11)=Z(4,7)$ 被无条件证明为维数 $91=126-35$ 的完全交，其形式 Fulton–Segre delta 和为精确整数 $93\cdot 2^{35}-1=3\,195\,455\,668\,223$，在完全交情形下等于一般哈密顿量耦合簇根数 $\mathrm{CCdeg}$；此外给出四阶关联 CCSD 的精确分岔边界，并证明五电子情形 $Z(5,11)$ 可约、非等维且不存在正则有序性，从而给出该方法的边界。
 
 - **英文原题**：*Complete Intersection Classification of the CCD Truncated Cluster Variety*
-- **论文全文**：[main.pdf](paper/main.pdf)（17 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（18 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）
 
 ---
