@@ -7,7 +7,7 @@ criterion for strict convexity of the general $n$-component NRTL Gibbs energy of
 mixing with a fully asymmetric interaction matrix, together with machine-checked
 companions for the Wilson equation, the Tsuboka–Katayama volume-corrected Wilson
 equation, and the symmetric and asymmetric regular ternary solution. A companion
-manuscript in ChemRxiv submission format is included under [`paper/`](../../../studies/phase-eq-nrtl/evidence/paper_archive/).
+manuscript in ChemRxiv submission format is included under [`paper/`](../../../studies/phase-eq-nrtl/paper/).
 
 > **Verification status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **5 Lean modules**
 > carrying **106 kernel-verified public theorems**, all with `standard_only`
@@ -300,16 +300,16 @@ them.
 | [`NRTL.lean`](NRTL.lean) | NRTL: exact directional second derivative, sharp ideal bound, excess curvature bound, the strict convexity criterion, kernel-instantiated parameters, ternary three-liquid equilibrium where the criterion fails | 25 |
 | [`Main.lean`](Main.lean) | Aggregate import module | — |
 | [`certificates/`](../../../studies/phase-eq-nrtl/evidence/certificates/) | Two JSON numerical certificates (independent of the kernel) | — |
-| [`paper/`](../../../studies/phase-eq-nrtl/evidence/paper_archive/) | Companion manuscript ([`main.tex`](../../../studies/phase-eq-nrtl/evidence/paper_archive/main.tex)) and bibliography ([`refs.bib`](../../../studies/phase-eq-nrtl/evidence/paper_archive/refs.bib)) | — |
+| [`paper/`](../../../studies/phase-eq-nrtl/paper/) | Companion manuscript ([`main.tex`](../../../studies/phase-eq-nrtl/paper/main.tex)) and bibliography ([`refs.bib`](../../../studies/phase-eq-nrtl/paper/refs.bib)) | — |
 | **Total** | | **106** |
 
 ---
 
 ## Companion Manuscript
 
-[`paper/main.tex`](../../../studies/phase-eq-nrtl/evidence/paper_archive/main.tex) is a complete ChemRxiv submission source
+[`paper/main.tex`](../../../studies/phase-eq-nrtl/paper/main.tex) is a complete ChemRxiv submission source
 (standard `pdflatex` + `bibtex` pipeline, no XeTeX/LuaTeX-only packages) with
-bibliography [`paper/refs.bib`](../../../studies/phase-eq-nrtl/evidence/paper_archive/refs.bib). It presents the criterion, its
+bibliography [`paper/refs.bib`](../../../studies/phase-eq-nrtl/paper/refs.bib). It presents the criterion, its
 derivation, the calibration on the symmetric cross-section, the ternary
 three-liquid counterexample, the certificate methodology and the companion
 models. The manuscript's Lean identifiers — `Defs`, `Wilson`,

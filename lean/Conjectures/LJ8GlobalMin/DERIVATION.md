@@ -1,6 +1,6 @@
 # Exact Global Optimality and Uniqueness of the Eight-Particle 3D Lennard-Jones Cluster: Complete Mathematical Derivation
 
-> **Companion Document.** This derivation accompanies the manuscript [paper/main.tex](../../../studies/lj8-global-optimality/evidence/paper_archive/main.tex), the overview [README.md](README.md), and the four Lean 4.36.0 modules under `Conjectures/LJ8GlobalMin/` (catalog entry `Conjecture-LJ8-GlobalOptimality` in [formalization.yaml](../../../registry/formalization.yaml), domain `Structure`, status `proved`, axiom profile `standard_only`). Every formalized step below is anchored to its exact Lean fully qualified name (FQN) and source line.
+> **Companion Document.** This derivation accompanies the manuscript [paper/main.tex](../../../studies/lj8-global-optimality/paper/main.tex), the overview [README.md](README.md), and the four Lean 4.36.0 modules under `Conjectures/LJ8GlobalMin/` (catalog entry `Conjecture-LJ8-GlobalOptimality` in [formalization.yaml](../../../registry/formalization.yaml), domain `Structure`, status `proved`, axiom profile `standard_only`). Every formalized step below is anchored to its exact Lean fully qualified name (FQN) and source line.
 
 ## Executive Summary
 
@@ -76,7 +76,7 @@ Global minimality simultaneously supplies (i) sublevel membership $E_8(X) \le E_
 
 ### 1.4 Existence of a Collision-Free Global Minimizer
 
-Since $E_8$ diverges at collisions and $(\mathbb{R}^3)^8$ is non-compact, existence is established by a three-step compactness argument (Section 2 of [paper/main.tex](../../../studies/lj8-global-optimality/evidence/paper_archive/main.tex)):
+Since $E_8$ diverges at collisions and $(\mathbb{R}^3)^8$ is non-compact, existence is established by a three-step compactness argument (Section 2 of [paper/main.tex](../../../studies/lj8-global-optimality/paper/main.tex)):
 
 1. **Coercivity at collisions.** Let $(X^{(n)})$ be a centred minimizing sequence with $E_8(X^{(n)}) \to m = \inf E_8 < U_8 < -19$. If some pair has $q_{ij}^{(n)} = \rho \le \frac{1}{2}$, then every other pair contributes at least $-1$, giving $E_8(X^{(n)}) \ge \rho^{-6} - 2\rho^{-3} - 27 \ge 64 - 16 - 27 = 21$, impossible for large $n$. Thus $q_{ij}^{(n)} \ge \frac{1}{2}$ uniformly for all large $n$.
 2. **Non-dissociation.** If diameters $D^{(n)} = \max_{i,j} \lVert x_i^{(n)} - x_j^{(n)} \rVert$ were unbounded, passing to a subsequence where $r_{ij}^{(n)} \to r_{ij}^\infty \in (0, \infty]$ partitions $\{1, \dots, 8\}$ into bonded equivalence classes ($r_{ij}^\infty < \infty$). With at least two non-empty classes $S$ and $S^c$, cross interactions vanish as $v_{\mathrm{LJ}}(r) \to 0$, yielding $E_8(X^{(n)}) = E_{\lvert S \rvert}(X_S^{(n)}) + E_{8-\lvert S \rvert}(X_{S^c}^{(n)}) + o(1)$. Using the small-cluster minima $\inf E_1 = 0$, $\inf E_2 = -1$, $\inf E_3 = -3$, $\inf E_4 = -6$ and the published bounds $L_5, L_6, L_7$ (Section 2.2),
@@ -109,11 +109,11 @@ All constants appearing in the Lean modules and replay receipts are exact ration
 | Symbol / Lean Constant | Exact Rational Value | Decimal / Role | Source |
 |---|---|---|---|
 | $U_8$ (`energyUpper`, `witnessUpper`) | $-1982148919215 / 10^{11} = -396429783843 / 2 \cdot 10^{10}$ | $-19.82148919215$; global threshold | [LJ8RigidityUniqueness.lean#L19](LJ8RigidityUniqueness.lean#L19), [LJ8SparseGraphExclusion.lean#L14](LJ8SparseGraphExclusion.lean#L14) |
-| $L_5$ | $-71123847 / 7812500$ | $-9.103852416$; imported $N=5$ lower bound | Layer (C), [paper/main.tex](../../../studies/lj8-global-optimality/evidence/paper_archive/main.tex) |
-| $L_6$ | $-3267 / 257$ | $-12.7120622568\ldots$; imported $N=6$ lower bound | Layer (C), [paper/main.tex](../../../studies/lj8-global-optimality/evidence/paper_archive/main.tex) |
+| $L_5$ | $-71123847 / 7812500$ | $-9.103852416$; imported $N=5$ lower bound | Layer (C), [paper/main.tex](../../../studies/lj8-global-optimality/paper/main.tex) |
+| $L_6$ | $-3267 / 257$ | $-12.7120622568\ldots$; imported $N=6$ lower bound | Layer (C), [paper/main.tex](../../../studies/lj8-global-optimality/paper/main.tex) |
 | $L_7$ | $-165053841681 / 10^{10}$ | $-16.5053841681$; imported $N=7$ lower bound | [LJ8UpperAndSeparation.lean#L242](LJ8UpperAndSeparation.lean#L242) |
 | $r_{\min}$ (energy-only) | $83647 / 100000$ | $0.83647$; Lean energy-only lower bound | [LJ8UpperAndSeparation.lean#L245](LJ8UpperAndSeparation.lean#L245) |
-| $r_{\min}$ (energy + virial) | $42727 / 50000$ | $0.85454$; replay virial coarse bound | Layer (B), [paper/main.tex](../../../studies/lj8-global-optimality/evidence/paper_archive/main.tex) |
+| $r_{\min}$ (energy + virial) | $42727 / 50000$ | $0.85454$; replay virial coarse bound | Layer (B), [paper/main.tex](../../../studies/lj8-global-optimality/paper/main.tex) |
 | $r_{\min}$ (stationary) | $9013 / 10000$ | $0.9013$; strict separation threshold | [LJ8SparseGraphExclusion.lean#L10](LJ8SparseGraphExclusion.lean#L10), [LJ8RigidityUniqueness.lean#L1014](LJ8RigidityUniqueness.lean#L1014) |
 | $D_8$ (`diameterSq` $= D_8^2$) | $24827 / 10000$ | $2.4827$; strict diameter upper bound | [LJ8SparseGraphExclusion.lean#L13](LJ8SparseGraphExclusion.lean#L13) |
 | `strongLo` | $(9013 / 10000)^2$ | $0.81234169$; strong box lower endpoint | [LJ8SparseGraphExclusion.lean#L10](LJ8SparseGraphExclusion.lean#L10) |
@@ -127,7 +127,7 @@ All constants appearing in the Lean modules and replay receipts are exact ration
 | $D_{\max}$ (`distanceMax`) | $118891895548773518859280558688087399473031155 / 2^{154}$ | $0.0052063447\ldots$; distance-branch budget | [LJ8RigidityUniqueness.lean#L767-L768](LJ8RigidityUniqueness.lean#L767-L768) |
 | `gramMax` | $\frac{1390085600079257490743566029862016023445287649482808289812033087326391679230625317931896611561}{533996758980227520598755426542388028650676130589163192486760401955554931445160137505740521734144}$ | $2.6031723540 \times 10^{-3}$; centred-Gram budget | [LJ8RigidityUniqueness.lean#L770-L772](LJ8RigidityUniqueness.lean#L770-L772) |
 | `referenceErrorSq` | $7 / 365375409332725729550921208179070754913983135744$ | $1.915838 \times 10^{-47}$; reference error squared | [LJ8RigidityUniqueness.lean#L774](LJ8RigidityUniqueness.lean#L774) |
-| `criticalPointRadius` | $71464804 / 1440692591519955116215883414243200479240620250223$ | $4.9604478 \times 10^{-41}$; Krawczyk ball radius | Layer (B), [paper/main.tex](../../../studies/lj8-global-optimality/evidence/paper_archive/main.tex) |
+| `criticalPointRadius` | $71464804 / 1440692591519955116215883414243200479240620250223$ | $4.9604478 \times 10^{-41}$; Krawczyk ball radius | Layer (B), [paper/main.tex](../../../studies/lj8-global-optimality/paper/main.tex) |
 
 ### 2.3 Hypothesis-to-Certificate Discharge Map for Global Assembly
 

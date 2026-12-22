@@ -22,7 +22,7 @@ lake build Conjectures.BeIonization.Main
 ## Contents
 
 - `paper/` — 24-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — rational certificates (`cert/`) and the historical `paper_archive/`.
+- `evidence/` — rational certificates (`cert/`) and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also
 

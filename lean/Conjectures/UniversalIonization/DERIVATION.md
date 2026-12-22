@@ -1,6 +1,6 @@
 # Universal Non-Asymptotic Atomic Ionization Bounds via Elementary Cosine Sum-of-Squares Certificates: Complete Mathematical Derivation
 
-This document provides a self-contained, GitHub-renderable mathematical derivation accompanying the companion manuscript [`paper/main.tex`](../../../studies/universal-ionization-67/evidence/paper_archive/main.tex) and the nine Lean 4 modules in `Conjectures/UniversalIonization/` (`Conjecture-UniversalIonization`, domain `QuantumChemistry`, registered in [`formalization.yaml`](../../../registry/formalization.yaml#L1019-L1107)). Every algebraic step, rational enclosure, and kernel-checked certificate is anchored to its exact Lean 4 fully qualified name (FQN) and source location.
+This document provides a self-contained, GitHub-renderable mathematical derivation accompanying the companion manuscript [`paper/main.tex`](../../../studies/universal-ionization-67/paper/main.tex) and the nine Lean 4 modules in `Conjectures/UniversalIonization/` (`Conjecture-UniversalIonization`, domain `QuantumChemistry`, registered in [`formalization.yaml`](../../../registry/formalization.yaml#L1019-L1107)). Every algebraic step, rational enclosure, and kernel-checked certificate is anchored to its exact Lean 4 fully qualified name (FQN) and source location.
 
 ---
 

@@ -39,7 +39,7 @@ Verifies the 19 statement hashes, every path in [`registry/studies.json`](../reg
 # Structural checks only (no Lean invocation; fast)
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 
-# Full check including live Lean axiom audit of all 1,118 registered declarations
+# Full check including live Lean axiom audit of all 108 registered declarations
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py
 ```
 
@@ -67,7 +67,7 @@ python3 -B scripts/verify.py lj2d-crystallization                 # run the veri
 bash scripts/build_all.sh
 ```
 
-This builds `GACPersistence`, `Papers`, `ComparatorChallenges`, and `Conjectures` (1,657 root-buildable Lean modules in total), then prints the catalog of non-root `workspaces`, `rooted_verifiers`, and `external_archives` from [`registry/workspaces.json`](../registry/workspaces.json) that are not run by `build_all.sh`.
+This builds `GACPersistence`, `Papers`, `ComparatorChallenges`, and `Conjectures` (1,574 root-buildable Lean modules in total), then prints the catalog of non-root `workspaces`, `rooted_verifiers`, and `external_archives` from [`registry/workspaces.json`](../registry/workspaces.json) that are not run by `build_all.sh`.
 
 ### Build an individual library or module
 
@@ -115,7 +115,7 @@ scripts/verify_axioms.sh --profile standard_only \
 
 ### Audit all registered declarations from `registry/formalization.yaml`
 
-Audits all **1,118** `verified_declarations` across the 23 `proved` entries in [`registry/formalization.yaml`](../registry/formalization.yaml) (requires the root libraries to be built first):
+Audits all **108** `verified_declarations` across the 23 `proved` entries in [`registry/formalization.yaml`](../registry/formalization.yaml) (requires the root libraries to be built first):
 
 ```bash
 scripts/verify_axioms.sh --all-registered
@@ -147,34 +147,17 @@ Standalone workspaces declare bare (unprefixed) module tops and compile with iso
 
   The `Stage8Universal/verify.py` driver accepts `-j 1..32` (default 8); `verify_d512.py` accepts `-j 1..12` (default 8) and an optional `--work-dir` for a persistent build cache. Both report `errors=0`, `warnings=0`, `nonstandard=0`, and standard axioms only.
 
-  The `D=128` record (`Stage8Universal/Verification.txt`) is a full end-to-end cold build and audit run (cold-build worker-wall 16,445.7 s; full verification run wall time 1,120.50 s at 24 workers). The `D=512` record (`Stage8Universal/Verification.D512.txt`) was produced in staged cached batches (`LeavesD512 + AllBases`, `ProfileD512 + AllProfiles`, remaining `Analytic + Main`) followed by a cached full verification and axiom audit (`build_worker_wall_s=0.000`, wall time 21.55 s, `nonstandard=0`), not a single end-to-end cold build. `Stage7CClosure/` has no `Verification.txt` record; its verification is driven by `Stage7CClosure/verify.py`.
+  The `D=128` record (`Stage8Universal/Verification.txt`) is a full end-to-end cold build and audit run (cold-build worker-wall 16,445.7 s; full verification run wall time 1,120.50 s at 24 workers). The `D=512` record (`Stage8Universal/Verification.D512.txt`) was produced in staged cached batches (`LeavesD512 + AllBases`, `ProfileD512 + AllProfiles`, remaining `Analytic + Main`) followed by a cached full verification and axiom audit (`build_worker_wall_s=0.000`, wall time 21.55 s, `nonstandard=0`), not a single end-to-end cold build. The full Stage 7C closure and its verifier are preserved in the immutable tag `v2.0-pre-cleanup-archive`; only `Stage7CClosure/TraceClass.lean` is retained in the live tree.
 
-- **Stage 7C unconditional closure** (5,237 Lean 4.36.0 modules = 25 prerequisites + 5,212 Stage 7C modules, 122,460 audited declarations, `-DwarningAsError=true`; earlier all-rank and compact-operator bound $C < 1.09235112$, superseded numerically by Stage 8):
-
-  ```bash
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages
-  # Optional worker count (-j 1..32, default 12):
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages -j 12
-  ```
-
-- **SchurPSD 48-module workspace** (34-module baseline + 14-module continuous-analysis bridge; prebuilt-olean audit & stage-6 scripts):
+- **SchurPSD 48-module workspace** (34-module baseline + 14-module continuous-analysis bridge; prebuilt-olean audit):
 
   ```bash
   bash studies/perdew-sun-exact-exchange/workspaces/SchurPSD/lean/verify_all.sh --log .lake/schur-audit.log
-  bash studies/perdew-sun-exact-exchange/workspaces/SchurPSD/lean/verify_stage6_bridge.sh
-  bash studies/perdew-sun-exact-exchange/workspaces/SchurPSD/lean/verify_stage6_cert.sh
   ```
 
-- **Stage 7 bridge integer certificate replay**:
+### Refined BMV Workspace (`studies/refined-bmv-d3-m5/workspaces/`)
 
-  ```bash
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7BridgeRepair/replay_record.py \
-    studies/perdew-sun-exact-exchange/evidence/SchurPSD/stage6_track_6a_break_0867/record_cert_0867.json
-  ```
-
-### Refined BMV Workspaces (`studies/refined-bmv-d3-m5/workspaces/`)
-
-- **Phase 7 unconditional $d=3, m=5$, all $n \ge 1$ and continuum limit** (5,100 modules, 36,844 declarations, 42/42 boundary charts; uses its own isolated temporary `LEAN_PATH`, mutually exclusive with `studies/refined-bmv-d3-m5/workspaces/lean*`):
+- **Phase 7 unconditional $d=3, m=5$, all $n \ge 1$ and continuum limit** (5,100 modules, 36,844 declarations, 42/42 boundary charts; uses its own isolated temporary `LEAN_PATH`):
 
   ```bash
   PYTHONDONTWRITEBYTECODE=1 python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/packages
@@ -182,46 +165,30 @@ Standalone workspaces declare bare (unprefixed) module tops and compile with iso
   PYTHONDONTWRITEBYTECODE=1 python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/packages 10
   ```
 
-- **Unified runner for the `lean*` workspaces** (`core`, `r3`, `r5-sample`, `r5`, `alln`; optional `-j N`, default `2`):
+  Earlier `lean*` workspaces, the unified stage runner, and design-only directories are preserved in the immutable tag `v2.0-pre-cleanup-archive`.
 
-  ```bash
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/refined-bmv-d3-m5/workspaces/verify.py core
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/refined-bmv-d3-m5/workspaces/verify.py r3
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/refined-bmv-d3-m5/workspaces/verify.py r5-sample
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/refined-bmv-d3-m5/workspaces/verify.py r5
-  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/refined-bmv-d3-m5/workspaces/verify.py alln
-  ```
-
-  Notes from `studies/refined-bmv-d3-m5/workspaces/verify.py`:
-  - The `alln` profile requires `python-flint 0.9.0` and writes generated certificate modules under `.lake/bmv/generated/`.
-  - On Linux hosts with `/proc/sys/vm/max_map_count < 75000`, install `bubblewrap` (`bwrap`) so large `alln` imports can run through `lean_alln_box/small_imports.py`.
-  - Individual per-subdirectory `verify.sh` / `build.sh` entry points are also recorded in [`registry/workspaces.json`](../registry/workspaces.json).
-
-- **Design-only / prototype directories (not production proofs):**
-  - `studies/refined-bmv-d3-m5/workspaces/phase4a_design/` (`bash studies/refined-bmv-d3-m5/workspaces/phase4a_design/run_lean.sh PackedIdentity`)
-  - `studies/refined-bmv-d3-m5/workspaces/phase5_design/` (`source_only`)
-  - `studies/coupled-cluster-ccd/workspaces/stage10_design/` (`design_only`; `lean_skeletons/` contains intentional `sorry` placeholders)
+- **Morse 8-particle workspace (`studies/morse8-global-optimality/workspaces/Morse8Lean/`):** see [Section 6](#6-heavy-rooted-verifiers).
 
 ---
 
 ## 6. Heavy Rooted Verifiers
 
-These four suites live under `lean/Conjectures/` (root-namespaced) and provide dedicated build-and-audit drivers listed under `rooted_verifiers` in [`registry/workspaces.json`](../registry/workspaces.json):
+These four suites provide dedicated build-and-audit drivers listed under `rooted_verifiers` in [`registry/workspaces.json`](../registry/workspaces.json):
 
 ### 1. Morse 8-Particle Global Optimality (`Morse8Lean`)
 
 - **In-repository verification** (compiles the archived core modules plus dynamically generated separation and projection covers, then runs full `Lean.collectAxioms` audit):
 
   ```bash
-  PYTHONDONTWRITEBYTECODE=1 python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py .lake/packages
+  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages
   # Optional worker count (-j 1..16, default 1):
-  PYTHONDONTWRITEBYTECODE=1 python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py .lake/packages -j 8
+  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages -j 8
   ```
 
 - **Full 9,280-module regeneration** (requires external `morse3d` archive; see [Section 8](#8-external-certificate-archives-not-bundled-in-git)):
 
   ```bash
-  PYTHONDONTWRITEBYTECODE=1 python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py \
+  PYTHONDONTWRITEBYTECODE=1 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py \
     .lake/packages --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT"
   ```
 
@@ -235,19 +202,19 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B lean/Conjectures/UniversalIonization/Stage9
 PYTHONDONTWRITEBYTECODE=1 python3 -B lean/Conjectures/UniversalIonization/Stage9Unconditional67/verify.py . --jobs 4
 ```
 
-### 3. Coupled-Cluster Stages 1–9 (`CoupledCluster`, 277 modules)
+### 3. Coupled-Cluster Closure (`CoupledCluster`, 33 Stage10Closure modules)
 
-Builds stale or missing modules among the 277 top-level `lean/Conjectures/CoupledCluster/CC*.lean` files (Stages 1–9) and runs an environment-level transitive axiom audit:
+Builds stale or missing modules among the 33 `lean/Conjectures/CoupledCluster/Stage10Closure/` modules and runs an environment-level transitive axiom audit:
 
 ```bash
 bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh
-# Force clean rebuild of all 277 modules + audit:
+# Force clean rebuild of all Stage10Closure modules + audit:
 bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh --rebuild
 # Audit existing compiled oleans without recompiling:
 bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh --audit-only
 ```
 
-(Stages 10, 11, and 12 — `Stage10Closure`, `Stage11CCSD`, `Stage12CCdeg` — are part of the root `Conjectures` Lake library and build directly via `lake build`.)
+(Stages 11 and 12 — `Stage11CCSD` and `Stage12CCdeg` — are part of the root `Conjectures` Lake library and build directly via `lake build`. The superseded Stages 1–9 `CC*.lean` modules are preserved in the tag `v2.0-pre-cleanup-archive`.)
 
 ### 4. 2D Lennard–Jones Crystallization (`LJCrystallization`, 33 production modules)
 
@@ -283,6 +250,6 @@ Three research suites rely on large external certificate archives that exceed Gi
 
 | Archive | Manuscript | What IS in Git | What is EXTERNAL (not in Git) | Replay Command (once external archive is unpacked) |
 |---|---|---|---|---|
-| **`morse3d`** | [`studies/morse8-global-optimality/paper`](../studies/morse8-global-optimality/paper/) | 86 hand-written core Lean modules (3 shared foundation modules in `lean/Conjectures/MorseAnd2DLJ/` + 83 in `Morse8Lean/`), Python shard generators (`lean/Conjectures/MorseAnd2DLJ/Morse8Lean/`), 388 JSON summaries (`studies/morse8-global-optimality/evidence/morse8_data/`), and full kernel audit log (`studies/morse8-global-optimality/evidence/logs/phase15_kernel.log`). | Raw `morse3d` cluster and branch-and-bound certificate archives (`MORSE8_ARCHIVES`, `MORSE3D_ROOT`) needed to regenerate all 9,194 generated Lean shard modules (totaling 9,280 modules). | `PYTHONDONTWRITEBYTECODE=1 python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py .lake/packages --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT"` |
+| **`morse3d`** | [`studies/morse8-global-optimality/paper`](../studies/morse8-global-optimality/paper/) | 86 hand-written core Lean modules (3 shared foundation modules in `lean/Conjectures/MorseAnd2DLJ/` + 83 in `studies/morse8-global-optimality/workspaces/Morse8Lean/`), Python shard generators (`studies/morse8-global-optimality/workspaces/Morse8Lean/`), 388 JSON summaries (`studies/morse8-global-optimality/evidence/morse8_data/`), and full kernel audit log (`studies/morse8-global-optimality/evidence/logs/phase15_kernel.log`). | Raw `morse3d` cluster and branch-and-bound certificate archives (`MORSE8_ARCHIVES`, `MORSE3D_ROOT`) needed to regenerate all 9,194 generated Lean shard modules (totaling 9,280 modules). | `PYTHONDONTWRITEBYTECODE=1 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT"` |
 | **`lj2d`** | [`studies/lj2d-clusters-and-morse/paper`](../studies/lj2d-clusters-and-morse/paper/) | Lean soundness, rigidity, separation, and witness modules (`lean/Conjectures/MorseAnd2DLJ/`), SHA-256 certificate manifest (`studies/morse8-global-optimality/evidence/certificates/manifest.json`), and master report (`studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json`). | Raw `.json.gz` certificate bodies (`N4`–`N7`) and the external certifier binary/replay bundle. | External replay against `studies/morse8-global-optimality/evidence/certificates/manifest.json` (requires `certificate_bodies` and `external_certifier`). |
 | **`lj8`** | [`studies/lj8-global-optimality/paper`](../studies/lj8-global-optimality/paper/) | Lean abstract soundness, separation, sparse-graph exclusion, and global-uniqueness assembly (`lean/Conjectures/LJ8GlobalMin/`), reference manifests (`studies/lj8-global-optimality/evidence/manifest/`), and solver-free exact-rational replay script (`studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py`). | Unpacked certificate archive directory (`LJ8_ARCHIVE_ROOT`, containing `lj8_stage2` … `lj8_stage5` and `lj8_cs_localize_v5`), plus Python ≥ 3.11 with `numpy` and `scipy`. | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 nice -n 10 python3 -B studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py --workers 8 --include-cs "$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5"` |

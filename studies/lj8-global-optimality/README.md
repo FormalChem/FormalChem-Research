@@ -22,7 +22,7 @@ lake build Conjectures.LJ8GlobalMin.Main
 ## Contents
 
 - `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — certificate manifests, the exact-rational replay script `scripts/verify_all_non_cs.py`, and the historical `paper_archive/`.
+- `evidence/` — certificate manifests, the exact-rational replay script `scripts/verify_all_non_cs.py`, and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also
 

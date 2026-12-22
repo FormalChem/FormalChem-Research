@@ -137,3 +137,4 @@ Minimal-import statement targets; see [`lean/ComparatorChallenges/README.md`](..
 - Workspace and verifier inventory: [`registry/workspaces.json`](../registry/workspaces.json).
 - Statement-lock digests (19 files): [`registry/statement_hashes.json`](../registry/statement_hashes.json).
 - Repository checks: `python3 -B scripts/check_statement_hashes.py` and `python3 -B scripts/check_repo.py --skip-axioms`.
+- Immutable archive tags: `v1.0-chemlib-v0.5.0-archive` (historical pre-`chemlib@v0.9.0` snapshot) and `v2.0-pre-cleanup-archive` (complete pre-cleanup tree, including superseded exploratory workspaces and `paper_archive/` drafts; recover any path with `git checkout v2.0-pre-cleanup-archive -- <path>`).

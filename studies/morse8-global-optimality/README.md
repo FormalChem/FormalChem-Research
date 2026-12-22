@@ -6,7 +6,7 @@ Unconditional machine-checked proof of global optimality and uniqueness for the 
 - **Verification:** Full Lean Kernel
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/MorseAnd2DLJ/Morse8Lean/`](../../lean/Conjectures/MorseAnd2DLJ/Morse8Lean/) · [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)
+- **Lean sources:** [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/) · [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
@@ -16,16 +16,17 @@ The full in-kernel verification spans 9,280 modules (2,253,101 declarations, 336
 ## Verify
 
 ```bash
-python3 -B lean/Conjectures/MorseAnd2DLJ/Morse8Lean/verify.py .lake/packages
+python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages
 ```
 
 ## Contents
 
 - `paper/` — 24-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — `m8_engine/` generators, `morse8_data/` JSON summaries, `certificates/`, `logs/` and the historical `paper_archive/`.
+- `workspaces/Morse8Lean/` — 83 hand-written core Lean modules and the `verify.py` shard generator.
+- `evidence/` — `m8_engine/` generators, `morse8_data/` JSON summaries, `certificates/` and `logs/`; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 
-Lean sources: [`lean/Conjectures/MorseAnd2DLJ/Morse8Lean/`](../../lean/Conjectures/MorseAnd2DLJ/Morse8Lean/). The 2D cluster companion study is [`../lj2d-clusters-and-morse/`](../lj2d-clusters-and-morse/).
+Lean sources: [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/) and [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/). The 2D cluster companion study is [`../lj2d-clusters-and-morse/`](../lj2d-clusters-and-morse/).
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

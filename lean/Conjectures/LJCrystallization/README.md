@@ -4,7 +4,7 @@ This directory contains a pure-kernel Lean 4 formalization suite and accompanyin
 
 > **Verification Status (`Lean 4.36.0` / Mathlib):** **33 production Lean 4 modules** (**26,728 lines**), **1,488 non-internal Lean-Environment public theorems**, **224 public data definitions**, and **10/10 exact zero-extra-hypothesis top-level unconditional theorem signatures** ([`FinalUnconditionalTheorem.lean`](Lean/FinalUnconditionalTheorem.lean): 3; [`FinalStage4CrystallizationTheorem.lean`](Lean/FinalStage4CrystallizationTheorem.lean): 7), plus the closed-form 1D companion module [`LJ1DExactZeroGap.lean`](Lean/LJ1DExactZeroGap.lean). Every module compiles under `-DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false` with **zero `ofReduceBool`**, **zero external numerical oracles in the trusted computing base**, `dep_skews = 0`, and **standard foundational axioms only** (`{propext, Classical.choice, Quot.sound}`).
 
-For a complete, self-contained mathematical walkthrough anchored to Lean declaration names, see [`DERIVATION.md`](../../../studies/lj2d-crystallization/evidence/docs/DERIVATION.md). The full research manuscript source is [`paper/main.tex`](../../../studies/lj2d-crystallization/evidence/paper_archive/main.tex) (compiled locally to `paper/main.pdf` via `tectonic main.tex` with bibliography [`paper/refs.bib`](../../../studies/lj2d-crystallization/evidence/paper_archive/refs.bib)).
+For a complete, self-contained mathematical walkthrough anchored to Lean declaration names, see [`DERIVATION.md`](../../../studies/lj2d-crystallization/evidence/docs/DERIVATION.md). The full research manuscript source is [`paper/main.tex`](../../../studies/lj2d-crystallization/paper/main.tex) (compiled locally to `paper/main.pdf` via `tectonic main.tex` with bibliography [`paper/refs.bib`](../../../studies/lj2d-crystallization/paper/refs.bib)).
 
 ---
 
@@ -70,7 +70,7 @@ Our work was developed independently and contributes three distinct advances bey
 ### Honest scope and what is not claimed
 
 - **Polycrystalline grains and $o(N)$ defects:** In the finite-$N$ local configuration and empirical Palm theorems, the local orientation $Q_i \in O(2)$ is permitted to vary with the reference particle $i$. Consequently, these results explicitly allow finite-$N$ asymptotically optimal configurations to decompose into **macroscopic polycrystalline grains** of distinct orientations separated by **$o(N)$ boundary and grain-boundary defects**. We make **no claim** that an individual finite-$N$ global ground state forms a globally rigid, defect-free monocrystal across the entire plane; global monocrystalline rigidity and sharp $O(\sqrt{N})$ Wulff surface-energy asymptotics remain open problems.
-- **Diagnostics outside the theorem dependency chain:** Companion numerical studies documented in [`paper/main.tex`](../../../studies/lj2d-crystallization/evidence/paper_archive/main.tex)—namely the 40-digit finite-block scan on 239 sample points for $(2m,m)$ exponents $m \in \{4, 5, 7, 8, 10\}$ (no tail proof or lower bound asserted), the double-precision Delaunay flat-triangle counterexample at $m=6$, and the three-dimensional `float64` two-point Fourier linear-program diagnostic leaving a gap of $0.52050$ below $e_{\mathrm{HCP}} = -8.611071$—are strictly observations and diagnostics; none enters the proof of any theorem.
+- **Diagnostics outside the theorem dependency chain:** Companion numerical studies documented in [`paper/main.tex`](../../../studies/lj2d-crystallization/paper/main.tex)—namely the 40-digit finite-block scan on 239 sample points for $(2m,m)$ exponents $m \in \{4, 5, 7, 8, 10\}$ (no tail proof or lower bound asserted), the double-precision Delaunay flat-triangle counterexample at $m=6$, and the three-dimensional `float64` two-point Fourier linear-program diagnostic leaving a gap of $0.52050$ below $e_{\mathrm{HCP}} = -8.611071$—are strictly observations and diagnostics; none enters the proof of any theorem.
 
 ---
 
@@ -84,7 +84,7 @@ Our work was developed independently and contributes three distinct advances bey
 | Kernel box certificates, sine barriers & bulk/periodic assembly | 12 | 150 | 5,034 | [`LJBoxCerts/Common.lean`](Lean/LJBoxCerts/Common.lean), [`CollapsedData.lean`](Lean/LJBoxCerts/CollapsedData.lean), [`Shard0.lean`](Lean/LJBoxCerts/Shard0.lean)–[`Shard6.lean`](Lean/LJBoxCerts/Shard6.lean), [`LJSineBarrier.lean`](Lean/LJSineBarrier.lean), [`LJPeriodicUniquenessBridge.lean`](Lean/LJPeriodicUniquenessBridge.lean), [`FinalUnconditionalTheorem.lean`](Lean/FinalUnconditionalTheorem.lean) |
 | Finite-$N$ statistical, local configuration & empirical Palm crystallization | 5 | 112 | 2,061 | [`LJStage4Defs.lean`](Lean/LJStage4Defs.lean), [`LJFiniteExcessAndPacking.lean`](Lean/LJFiniteExcessAndPacking.lean), [`LJLocalRigidityAndVacancy.lean`](Lean/LJLocalRigidityAndVacancy.lean), [`LJEmpiricalPalmConvergence.lean`](Lean/LJEmpiricalPalmConvergence.lean), [`FinalStage4CrystallizationTheorem.lean`](Lean/FinalStage4CrystallizationTheorem.lean) |
 | **Total Lean production suite** | **33** | **1,488** | **26,728** | + **224** public data defs; **10/10** exact zero-extra-hypothesis flagship signatures PASS ([`verify_all.sh`](../../../studies/lj2d-crystallization/evidence/scripts/verify_all.sh), [`verify_all_axioms.log`](../../../studies/lj2d-crystallization/evidence/logs/verify_all_axioms.log)) |
-| Documentation & manuscript | — | — | — | [`DERIVATION.md`](../../../studies/lj2d-crystallization/evidence/docs/DERIVATION.md), [`paper/main.tex`](../../../studies/lj2d-crystallization/evidence/paper_archive/main.tex), [`paper/refs.bib`](../../../studies/lj2d-crystallization/evidence/paper_archive/refs.bib) |
+| Documentation & manuscript | — | — | — | [`DERIVATION.md`](../../../studies/lj2d-crystallization/evidence/docs/DERIVATION.md), [`paper/main.tex`](../../../studies/lj2d-crystallization/paper/main.tex), [`paper/refs.bib`](../../../studies/lj2d-crystallization/paper/refs.bib) |
 | External interval cross-checks (outside TCB) | — | — | — | [`19_phase1a_rigorous_iv_verifier.py`](../../../studies/lj2d-crystallization/evidence/scripts/19_phase1a_rigorous_iv_verifier.py), [`23_independent_dyadic_iv_crosscheck.py`](../../../studies/lj2d-crystallization/evidence/scripts/23_independent_dyadic_iv_crosscheck.py), [`24_generate_lean_kernel_certs.py`](../../../studies/lj2d-crystallization/evidence/scripts/24_generate_lean_kernel_certs.py) |
 
 ---
@@ -109,7 +109,7 @@ bash Lean/verify_all.sh --rebuild
 bash Lean/verify_all.sh
 ```
 
-To compile the manuscript source [`paper/main.tex`](../../../studies/lj2d-crystallization/evidence/paper_archive/main.tex) into `paper/main.pdf` in a subshell (preserving the current working directory so subsequent `scripts/` relative paths remain valid):
+To compile the manuscript source [`paper/main.tex`](../../../studies/lj2d-crystallization/paper/main.tex) into `paper/main.pdf` in a subshell (preserving the current working directory so subsequent `scripts/` relative paths remain valid):
 
 ```bash
 (cd paper && tectonic main.tex)
