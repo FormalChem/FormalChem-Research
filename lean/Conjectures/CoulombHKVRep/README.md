@@ -74,7 +74,7 @@ Every module below compiles cleanly with `-DwarningAsError=true`, and standard a
 | Path | Contents |
 |---|---|
 | [`docs/DERIVATION.md`](../../../studies/coulomb-hk-vrep/evidence/docs/DERIVATION.md) | Self-contained mathematical derivation guide (Theorems 1–11B) and complete 114-theorem index |
-| `studies/coulomb-hk-vrep/paper/` | Self-contained LaTeX manuscript [`paper/main.tex`](../../../studies/coulomb-hk-vrep/paper/main.tex) (1,512 lines); compiles locally to `paper/main.pdf` (60 pages) using the 9 vector PDF figures generated into `paper/figures/` by [`scripts/make_paper_figures.py`](../../../studies/coulomb-hk-vrep/evidence/scripts/make_paper_figures.py) |
+| `studies/coulomb-hk-vrep/paper/` | Self-contained LaTeX manuscript [`paper/main.tex`](../../../studies/coulomb-hk-vrep/paper/main.tex) (1,514 lines); compiles locally to `paper/main.pdf` (60 pages) using the 9 vector PDF figures generated into `paper/figures/` by [`scripts/make_paper_figures.py`](../../../studies/coulomb-hk-vrep/evidence/scripts/make_paper_figures.py) |
 | `studies/coulomb-hk-vrep/evidence/docs/` | Companion `FormalChem-PDE` handoff specification (`evidence/docs/FORMALCHEM_PDE_HANDOFF_SPEC.md`) and detailed working proof notes |
 | `studies/coulomb-hk-vrep/evidence/scripts/` | 12 pure-CPU numerical verification scripts (`exp1`–`exp12`, linked below), figure generator [`make_paper_figures.py`](../../../studies/coulomb-hk-vrep/evidence/scripts/make_paper_figures.py), and log checker [`verify_all_logs.py`](../../../studies/coulomb-hk-vrep/evidence/scripts/verify_all_logs.py) |
 | `studies/coulomb-hk-vrep/evidence/logs/` | 12 machine-readable JSON outputs (`exp1`–`exp12`, linked below) corresponding 1-to-1 to the numerical verification scripts |
