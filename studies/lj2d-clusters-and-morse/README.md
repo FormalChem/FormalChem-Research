@@ -1,6 +1,6 @@
 # Rigorous Global Optimality and Uniqueness of Two-Dimensional Untruncated Lennard-Jones Clusters for N = 5, 6, 7 via Exact Spectral Gram Relaxations
 
-Rigorous global optimality and uniqueness of two-dimensional untruncated Lennard-Jones clusters for $N = 5, 6, 7$ via exact spectral Gram relaxations. The Lean layer certifies the abstract soundness and assembly; a solver-free exact-rational replay certifies the 198 SHA-256 locked certificates.
+Rigorous global optimality and uniqueness of two-dimensional untruncated Lennard-Jones clusters for $N = 5, 6, 7$ via exact spectral Gram relaxations. The Lean layer certifies the abstract soundness and assembly (without per-graph instantiation, and with row-family validity in Lean only for the families listed in the paper's Table 4); an author-run, solver-independent exact-rational replay certifies the 198 SHA-256 locked certificates, whose bodies await public deposit. The 198 certificate bodies are not in this repository, so end-to-end replay requires the pending archive.
 
 - **Domain (chemlib):** `Structure`
 - **Verification:** Lean Kernel + Exact-Rational Replay
@@ -19,9 +19,11 @@ Global optimality and uniqueness modulo $\mathrm{E}(2) \times S_N$ for planar un
 lake build Conjectures.MorseAnd2DLJ.Main
 ```
 
+The replay script is distributed at [`../morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py`](../morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py); running it end-to-end additionally requires the 198 certificate bodies, which are not in this repository (pending external deposit).
+
 ## Contents
 
-- `paper/` — 12-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 15-page manuscript source, bibliography and compiled `main.pdf`.
 
 ## See also
 

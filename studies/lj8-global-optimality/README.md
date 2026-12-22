@@ -1,6 +1,6 @@
 # Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard-Jones Cluster
 
-Exact global optimality and uniqueness of the eight-particle three-dimensional Lennard-Jones cluster. Every global minimizer is congruent to the $C_s$ capped pentagonal bipyramid, with its energy enclosed to width $9.31\times 10^{-46}$.
+Exact global optimality and uniqueness of the eight-particle three-dimensional Lennard-Jones cluster. Every global minimizer is congruent to the $C_s$ capped pentagonal bipyramid, with its energy enclosed to width $9.31\times 10^{-46}$. (Verification layer: Lean kernel conditional assembly plus external exact-rational replay of the numerical hypotheses; the certificate archive is not yet publicly deposited.)
 
 - **Domain (chemlib):** `Structure`
 - **Verification:** Lean Kernel + Exact-Rational Replay
@@ -15,14 +15,16 @@ The Lean layer certifies that the stated abstract hypotheses imply the conclusio
 
 ## Verify
 
+Lean layer only (the main theorem additionally requires the external exact-rational replay against the certificate archive, which is not yet distributed):
+
 ```bash
 lake build Conjectures.LJ8GlobalMin.Main
 ```
 
 ## Contents
 
-- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — certificate manifests, the exact-rational replay script `scripts/verify_all_non_cs.py`, and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
+- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
+- `evidence/` — certificate manifests (`manifest/master_non_cs_manifest.json`, `manifest/master_cs_localization_receipt.json`, `manifest/master_full_lj8_report.json`) and the exact-rational replay scripts `scripts/verify_all_non_cs.py` and `scripts/verify_cs_v5.py`. The certificate bodies themselves are not in this repository.
 
 ## See also
 
