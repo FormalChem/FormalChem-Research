@@ -1,6 +1,6 @@
 # Unconditional Machine-Checked Proof of the Global Perdew-Sun Exact-Exchange Bounds (F_x < 1.174 and C / 2^(1/3) < 0.867)
 
-Unconditional machine-checked proof of the global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ for all finite-rank, trace-class, and compact one-body density matrices. Stage 8 closes $C < 1.091839549855 < 1.091840$ (unpolarized $C/2^{1/3} < 0.866593625011$, enhancement $F_x < 1.173357712963$) over a 3,585-module pure Lean 4.36.0 closure (3,555 $D=512$ modules plus 30 shared prerequisites; 248,610 audited declarations), together with the intermediate $D=128$ bound $C < 1.091996806736$ (204 Stage 8 modules, 21,498 declarations) and the exact two-electron constant $C_2 = C_1 > 1.091817185$ (`Stage8N2Sharp`, 19 modules, 476 declarations). The earlier Stage 7C development remains the all-rank and compact-operator framework with $C < 1.09235112$ (5,237 modules, 122,460 declarations).
+Unconditional machine-checked proof of the global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ for all finite-rank, trace-class, and compact one-body density matrices. Stage 8 closes $C < 1.091839549855 < 1.091840$ (unpolarized $C/2^{1/3} < 0.866593625011$, enhancement $F_x < 1.173357712963$) over a 3,585-module pure Lean 4.36.0 closure (3,555 $D=512$ modules plus 30 shared prerequisites; 248,610 audited declarations), together with the intermediate $D=128$ bound $C < 1.091996806736$ (204 Stage 8 modules, 21,498 declarations) and the exact two-electron constant $C_2 = C_1 > 1.091817185$ (`Stage8N2Sharp`, 19 modules, 476 declarations). The superseded Stage 7C closure ($C < 1.09235112$, 5,237 modules, 122,460 declarations) is preserved in the immutable tag `v2.0-pre-cleanup-archive`.
 
 - **Domain (chemlib):** `QuantumChemistry`
 - **Verification:** Full Lean Kernel
@@ -19,14 +19,13 @@ Stage 8 proves, in pure Lean 4.36.0 with standard axioms only and zero external 
 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages
 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages
 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6
-python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages
 ```
 
 ## Contents
 
 - `paper/` — 25-page manuscript source, bibliography and compiled `main.pdf`.
-- `workspaces/` — `Stage8Universal/` (including `D512/`), `Stage8N2Sharp/`, `Stage7CClosure/`, `SchurPSD/lean/`, and `Stage7BridgeRepair/`.
-- `evidence/` — Schur PSD certificates and replay records, historical `paper_archive/`, and audit artifacts.
+- `workspaces/` — `Stage8Universal/` (including `D512/`), `Stage8N2Sharp/`, `SchurPSD/lean/`, and `Stage7CClosure/TraceClass.lean`; the superseded bulk Stage 7C closure and `Stage7BridgeRepair/` analytic bridge are preserved in the tag `v2.0-pre-cleanup-archive`.
+- `evidence/` — Schur PSD certificates, replay records, and audit artifacts; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

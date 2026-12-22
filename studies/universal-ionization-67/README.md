@@ -22,7 +22,7 @@ python3 -B lean/Conjectures/UniversalIonization/Stage9Unconditional67/verify.py 
 ## Contents
 
 - `paper/` — 14-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — Stage 7/8/9 design notes, certificate scripts and probes, and the historical `paper_archive/`.
+- `evidence/` — certificate scripts and probes; superseded Stage 7/8 design notes and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

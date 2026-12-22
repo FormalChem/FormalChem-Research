@@ -30,8 +30,8 @@ Without `--dry-run` the script runs the study's verification command(s) from the
 
 ```bash
 python3 -B scripts/verify.py lj2d-crystallization        # rooted verifier (Lean rebuild + axiom audit)
-python3 -B scripts/verify.py perdew-sun-exact-exchange   # Stage 8 (D=128, D=512, N=2) + Stage 7C workspace verifiers
-python3 -B scripts/verify.py morse8-global-optimality    # Morse8Lean generator + audit
+python3 -B scripts/verify.py perdew-sun-exact-exchange   # Stage 8 universal D=128 / D=512 and two-electron sharp-constant verifiers
+python3 -B scripts/verify.py morse8-global-optimality    # Morse8Lean workspace verifier + audit
 ```
 
 Full Lean builds require the pinned toolchain (`leanprover/lean4:v4.36.0`) and prebuilt dependencies:
@@ -53,7 +53,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms # layou
 `check_repo.py --skip-axioms` validates the 19 statement-lock digests, every path in the
 registries, the 21 study directories (PDFs, English and Chinese READMEs), zero broken relative
 links, zero case collisions, and zero TeX intermediates. Drop `--skip-axioms` to also run the live
-Lean axiom audit of all 1,118 registered declarations.
+Lean axiom audit of all 1,118 registered `verified_declarations` across 108 module groups (with 18 `audited_declarations` across 8 module groups cataloged separately for the `statement_audited` entries).
 
 ## 4. Build Lean libraries directly
 
@@ -75,7 +75,7 @@ exact command for each is in `registry/studies.json` and printed by `scripts/ver
 ```text
 studies/    21 self-contained studies (paper/, README.md, README.zh-CN.md, evidence/, workspaces/)
 lean/       Lean 4 sources: Papers/ (8), ComparatorChallenges/ (8), Conjectures/ (root library)
-docs/       This guide, CATALOG.md, ARCHITECTURE.md, REPRODUCIBILITY.md, AUDIT_ARCHIVE.md, archive/
+docs/       This guide, CATALOG.md, ARCHITECTURE.md, REPRODUCIBILITY.md
 registry/   studies.json, workspaces.json, formalization.yaml, statement_hashes.json
 scripts/    verify.py, check_repo.py, check_statement_hashes.py, verify_axioms.sh, build_all.sh
 vendor/     Read-only third-party proof base (openai-math-persistence, Apache-2.0)
@@ -84,3 +84,7 @@ vendor/     Read-only third-party proof base (openai-math-persistence, Apache-2.
 Every formalized result is checked with zero `sorry` and the standard axiom set
 `{propext, Classical.choice, Quot.sound}`; each paper states its own trust boundary (what is
 kernel-checked, what is certified by exact-arithmetic replay, and what is proved analytically).
+
+Superseded drafts, exploratory workspaces, and the historical audit archive are preserved in the
+immutable tag `v2.0-pre-cleanup-archive` (`git checkout v2.0-pre-cleanup-archive -- <path>`);
+`v1.0-chemlib-v0.5.0-archive` holds the pre-`chemlib@v0.9.0` snapshot.

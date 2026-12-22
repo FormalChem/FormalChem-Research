@@ -22,7 +22,7 @@ lake build Conjectures.MullerQ2Atomic.Main
 ## Contents
 
 - `paper/` — 22-page manuscript source, section sources and compiled `main.pdf`.
-- `evidence/` — historical working drafts in `paper_archive/`.
+- `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also
 

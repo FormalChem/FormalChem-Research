@@ -1,6 +1,6 @@
 # Complete Intersection Classification of the CCD Truncated Cluster Variety: Kernel-Verified Geometry of Z(d,v) and the Critical Case Z(4,11)
 
-Complete intersection classification of the CCD truncated cluster variety: kernel-verified geometry of $Z(d,v)$, the critical case $Z(4,11)$, and the quartic CCSD bifurcation boundary. The paper's own 33 production modules sit in `Stage10Closure/`; Stages 1–9 (277 modules) are verified by the evidence script, and Stages 11–12 are root Lake modules.
+Complete intersection classification of the CCD truncated cluster variety: kernel-verified geometry of $Z(d,v)$, the critical case $Z(4,11)$, and the quartic CCSD bifurcation boundary. The paper's own 33 production modules sit in `Stage10Closure/` and are built and audited by `studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh`; Stages 11–12 are root Lake modules.
 
 - **Domain (chemlib):** `QuantumChemistry`
 - **Verification:** Full Lean Kernel
@@ -23,8 +23,7 @@ bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh
 ## Contents
 
 - `paper/` — 17-page manuscript source, bibliography and compiled `main.pdf`.
-- `workspaces/stage10_design/` — design notes, certificates and Lean skeletons.
-- `evidence/` — the Stage 1–9 verifier `scripts/verify_all.sh`, benchmark data and the historical `paper_archive/`.
+- `evidence/` — the `Stage10Closure` verifier `scripts/verify_all.sh` and benchmark data; the superseded Stage 1–9 `CC*.lean` modules, `workspaces/stage10_design/`, and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

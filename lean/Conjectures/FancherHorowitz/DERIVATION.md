@@ -1,6 +1,6 @@
 # The Fancher–Horowitz Nonequilibrium Response Conjectures: A Complete Machine-Checked Derivation
 
-*A GitHub-readable derivation companion to [`paper/main.tex`](../../../studies/fancher-horowitz-tur/evidence/paper_archive/main.tex) and the 24-file Lean 4 suite `Conjecture-FancherHorowitz-TUR`. Every derivation step is anchored to the exact kernel-verified Lean declaration that discharges it, with a link to the module in which that declaration lives. All mathematics below renders natively on GitHub.*
+*A GitHub-readable derivation companion to [`paper/main.tex`](../../../studies/fancher-horowitz-tur/paper/main.tex) and the 24-file Lean 4 suite `Conjecture-FancherHorowitz-TUR`. Every derivation step is anchored to the exact kernel-verified Lean declaration that discharges it, with a link to the module in which that declaration lives. All mathematics below renders natively on GitHub.*
 
 ---
 
@@ -367,7 +367,7 @@ python3 -B scripts/check_repo.py
 
 `scripts/verify_axioms.sh` confirms, per declaration, that it resolves to a theorem defined in its registered module and that its complete axiom set lies in `{propext, Classical.choice, Quot.sound}`; it rejects `sorryAx`, `Lean.ofReduceBool`, and `Lean.trustCompiler`. No `sorry`, `admit`, `native_decide`, custom `axiom`, `unsafe`, `implemented_by`, or `extern` appears in the $24$ source files; finite combinatorial checks use trusted kernel reduction (`decide +kernel`).
 
-**Trust boundary.** The remaining boundary is definitional: the Lean predicates `ConjectureA`, `ConjectureB`, `ConjectureC` are named after the source paper's Eq. (6), and the correspondence between those definitions and the paper's prose is a human review step, not machine-checked. The companion analytical proofs, exact rational certificates, and the full result-to-declaration mapping are in [`paper/main.tex`](../../../studies/fancher-horowitz-tur/evidence/paper_archive/main.tex). Items reported there but *not* kernel-checked here — notably the $\mathcal{U}(G)=\mathcal{D}(G)$ census for $N\le5$ and the pure-bipartite $\min(|L|,|R|)\ge3$ campaigns — are computational certificates whose replay script is not distributed with this repository; see [`README.md`](README.md) for the complete honest-scope statement.
+**Trust boundary.** The remaining boundary is definitional: the Lean predicates `ConjectureA`, `ConjectureB`, `ConjectureC` are named after the source paper's Eq. (6), and the correspondence between those definitions and the paper's prose is a human review step, not machine-checked. The companion analytical proofs, exact rational certificates, and the full result-to-declaration mapping are in [`paper/main.tex`](../../../studies/fancher-horowitz-tur/paper/main.tex). Items reported there but *not* kernel-checked here — notably the $\mathcal{U}(G)=\mathcal{D}(G)$ census for $N\le5$ and the pure-bipartite $\min(|L|,|R|)\ge3$ campaigns — are computational certificates whose replay script is not distributed with this repository; see [`README.md`](README.md) for the complete honest-scope statement.
 
 ---
 

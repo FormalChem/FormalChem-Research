@@ -22,7 +22,7 @@ lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.V
 ## Contents
 
 - `paper/` — 13-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — derivation notes, source records and the historical `paper_archive/`.
+- `evidence/` — derivation notes, source records and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also
 

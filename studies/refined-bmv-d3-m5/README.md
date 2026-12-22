@@ -17,14 +17,13 @@ Unconditional resolution of the refined Bessis-Moussa-Villani lower-bound conjec
 
 ```bash
 python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/packages
-python3 -B studies/refined-bmv-d3-m5/workspaces/verify.py core
 ```
 
 ## Contents
 
 - `paper/` — 17-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/Phase7D3M5AllN/` — the 5,100-module all-$n$ development and its `verify.py` runner.
-- `workspaces/` — the sibling `lean*` workspaces and design directories; `evidence/` — exploratory searches, reports and the historical `paper_archive/`.
+- `evidence/` — exploratory searches and reports; superseded `lean*` workspaces, design directories, and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

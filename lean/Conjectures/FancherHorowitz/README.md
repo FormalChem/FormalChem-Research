@@ -139,7 +139,7 @@ All of these are explicit finite sums over `Fintype` instances, so every stateme
 
 ## Companion Manuscript
 
-The updated arXiv-ready manuscript incorporating both the base suite and `FixedWDAndSI1/` is [`studies/fancher-horowitz-tur/paper/main.pdf`](../../../studies/fancher-horowitz-tur/paper/main.pdf) (19 pages; source [`studies/fancher-horowitz-tur/paper/main.tex`](../../../studies/fancher-horowitz-tur/paper/main.tex)). The earlier 23-page base-suite snapshot remains archived in [`paper/main.tex`](../../../studies/fancher-horowitz-tur/evidence/paper_archive/main.tex) and [`paper/references.bib`](../../../studies/fancher-horowitz-tur/evidence/paper_archive/references.bib). The Lean namespaces `FancherHorowitz` and `FancherHorowitz.FixedWDAndSI1` correspond directly to `lean/Conjectures/FancherHorowitz/` and `lean/Conjectures/FancherHorowitz/FixedWDAndSI1/`.
+The updated arXiv-ready manuscript incorporating both the base suite and `FixedWDAndSI1/` is [`studies/fancher-horowitz-tur/paper/main.pdf`](../../../studies/fancher-horowitz-tur/paper/main.pdf) (19 pages; source [`studies/fancher-horowitz-tur/paper/main.tex`](../../../studies/fancher-horowitz-tur/paper/main.tex)). The earlier 23-page base-suite snapshot remains archived in [`paper/main.tex`](../../../studies/fancher-horowitz-tur/paper/main.tex) and [`paper/references.bib`](../../../studies/fancher-horowitz-tur/paper/references.bib). The Lean namespaces `FancherHorowitz` and `FancherHorowitz.FixedWDAndSI1` correspond directly to `lean/Conjectures/FancherHorowitz/` and `lean/Conjectures/FancherHorowitz/FixedWDAndSI1/`.
 
 ---
 

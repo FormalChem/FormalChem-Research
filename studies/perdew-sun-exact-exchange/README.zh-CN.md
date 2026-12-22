@@ -4,7 +4,7 @@
 >
 > - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact One-Body Density Matrices*（25 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
 > - **Stage 8 通用证明（当前主结果）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/) 给出 $D=512$ 轮廓证书（3,585 个 Lean 4.36.0 模块的闭包：3,555 个 $D=512$ 模块与 30 个共享前置模块；248,610 条内核审计声明）及 $D=128$ 中间证书（204 个 Stage 8 模块、21,498 条审计声明），两者均仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`；[`studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/) 给出双电子尖锐界（`sharp_constants : C2 = C1 ∧ 1091817185 / 10^9 < C1`，19 个模块、476 条审计声明）。
-> - **Stage 7C 框架（早期里程碑）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，5,237 个模块、122,460 条审计声明）给出 $C < 1.09235112$、$C/2^{1/3} < 0.86699966 < 0.867$ 与 $F_x < 1.17390748 < 1.174$，建立了复 Hermitian Schur–Bochner 对偶与全秩/紧算子延拓框架；其数值上界已被 Stage 8 严格改进。
+> - **Stage 7C 框架（早期里程碑）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，5,237 个模块、122,460 条审计声明；完整闭包与验证脚本归档于标签 `v2.0-pre-cleanup-archive`，当前目录仅保留 [`TraceClass.lean`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/TraceClass.lean)）给出 $C < 1.09235112$、$C/2^{1/3} < 0.86699966 < 0.867$ 与 $F_x < 1.17390748 < 1.174$，建立了复 Hermitian Schur–Bochner 对偶与全秩/紧算子延拓框架；其数值上界已被 Stage 8 严格改进。
 
 ---
 
@@ -139,7 +139,7 @@ flowchart TD
 - **Stage 8 `Stage8Universal` $D=512$**：3,585 个模块的闭包（3,555 个 $D=512$ 模块：3,429 个 Core 模块含 1,248 个 `LeavesD512`、135 个 `ProfileD512` 与 2,046 个其余 Core 模块，125 个 Analytic 模块与 1 个 Main 模块；外加 30 个共享前置模块），3,582 个 Stage 8 模块的 248,610 条审计声明（另对 76 条主定理声明重新审计）；全局零 `sorry`、零 `admit`、零自定义公理、零 `native_decide`、零 `ofReduceBool`、零 `Lean.trustCompiler`、零 `unsafe`，公理并集严格为 **`{propext, Classical.choice, Quot.sound}`**，`nonstandard=0`。
 - **Stage 8 `Stage8Universal` $D=128$**：204 个 Stage 8 模块（3 个共享前置模块，扫描 207 个 Lean 文件）、21,498 条审计声明；1,200 个盒与树、4,316 个叶（652 个简单叶）；冷编译 worker-wall 16,445.7 s，峰值 worker RSS 7.0 GiB，完整验证运行 wall time 1,120.50 s（24 workers）。
 - **Stage 8 `Stage8N2Sharp`**：19 个审计模块、476 条声明、4 个前置模块（扫描 23 个 Lean 文件）；验证 wall time 154.56 s（8 workers）。
-- **Stage 7C `Stage7CClosure`**：5,237 个模块（227,270 行，含 25 个前置解析模块）、122,460 条审计声明；32 核纯 CPU 冷编译约 2.7 小时（9,802 s），峰值单进程 RSS 10.81 GiB；增量算子延拓约 42 s。
+- **Stage 7C `Stage7CClosure`（已归档）**：5,237 个模块（227,270 行，含 25 个前置解析模块）、122,460 条审计声明；32 核纯 CPU 冷编译约 2.7 小时（9,802 s），峰值单进程 RSS 10.81 GiB；增量算子延拓约 42 s。完整闭包与验证脚本归档于标签 `v2.0-pre-cleanup-archive`，当前目录仅保留 `TraceClass.lean`。
 
 ### 2. 独立复现命令（在仓库根目录执行）
 
@@ -147,10 +147,9 @@ flowchart TD
 PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages
 PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages
 PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6
-PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/verify.py .lake/packages
 ```
 
-对应的验证记录归档于 `Stage8Universal/Verification.txt`（$D=128$）、`Stage8Universal/Verification.D512.txt`（$D=512$）与 `Stage8N2Sharp/Verification.txt`（`Stage7CClosure/` 下不存在 `Verification.txt`，其复现与审计由 `verify.py` 执行）。$D=128$ 具有完整的端到端冷编译记录（冷编译 worker-wall 16,445.7 s，完整验证运行 wall time 1,120.50 s，24 workers）。$D=512$ 并非单次端到端冷编译，而是分阶段缓存构建（worker-wall 分别为 1,217.2 s（LeavesD512 + AllBases，-j10）、67,724.4 s（ProfileD512 + AllProfiles，-j5）与 144.0 s（其余 Analytic 与 Main，-j6），整体峰值 worker RSS 为 15.98 GiB），随后执行一次缓存完整验证与公理审计（`build_worker_wall_s=0.000`，wall time 21.55 s，`nonstandard=0`）。
+对应的验证记录归档于 `Stage8Universal/Verification.txt`（$D=128$）、`Stage8Universal/Verification.D512.txt`（$D=512$）与 `Stage8N2Sharp/Verification.txt`（完整 Stage 7C 闭包及其验证脚本归档于标签 `v2.0-pre-cleanup-archive`）。$D=128$ 具有完整的端到端冷编译记录（冷编译 worker-wall 16,445.7 s，完整验证运行 wall time 1,120.50 s，24 workers）。$D=512$ 并非单次端到端冷编译，而是分阶段缓存构建（worker-wall 分别为 1,217.2 s（LeavesD512 + AllBases，-j10）、67,724.4 s（ProfileD512 + AllProfiles，-j5）与 144.0 s（其余 Analytic 与 Main，-j6），整体峰值 worker RSS 为 15.98 GiB），随后执行一次缓存完整验证与公理审计（`build_worker_wall_s=0.000`，wall time 21.55 s，`nonstandard=0`）。
 
 ### 3. 诚实的信任边界与开放问题（论文 Section 9）
 

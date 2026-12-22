@@ -22,7 +22,7 @@ lake build Conjectures.CatalysisHopfERK.Main
 ## Contents
 
 - `paper/` — 16-page manuscript source, figure and table sources, bibliography and compiled `main.pdf`.
-- `evidence/` — historical working drafts in `paper_archive/`.
+- `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also
 

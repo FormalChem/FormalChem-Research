@@ -97,13 +97,13 @@ Each of the 23 passes `scripts/verify_axioms.sh --profile standard_only`, which 
 | [`RiccatiData.lean`](RiccatiData.lean) | The four certificates as data and their kernel-checked validity proofs |
 | [`Main.lean`](Main.lean) | Assembly of the four headline theorems |
 | [`cert/`](../../../studies/be-ionization/evidence/cert/) | Machine-readable certificates: `homogeneous_leaves.json` (subdivision tree) and `riccati_certs.json` (rational knot tables) |
-| [`paper/`](../../../studies/be-ionization/evidence/paper_archive/) | Companion manuscript [`main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) ($38$ pages), bibliography [`refs.bib`](../../../studies/be-ionization/evidence/paper_archive/refs.bib), build script |
+| [`paper/`](../../../studies/be-ionization/paper/) | Companion manuscript [`main.tex`](../../../studies/be-ionization/paper/main.tex) ($38$ pages), bibliography [`refs.bib`](../../../studies/be-ionization/paper/refs.bib), build script |
 
 ---
 
 ## Companion Manuscript
 
-[`paper/main.tex`](../../../studies/be-ionization/evidence/paper_archive/main.tex) is the $38$-page manuscript prepared for ChemRxiv. It gives the analytic proofs of the two non-standard interface fields (quadratic-weight removal with constant screen and Pauli/Ky Fan occupation; Barta–Sturm Riccati supersolution), the derivation of the four rational certificates, the $11$-leaf screen certificate, the diagnosis of the obstruction at $N = 6$, and the complete statement-level crosswalk between the paper's theorem numbering and the Lean declarations in this directory.
+[`paper/main.tex`](../../../studies/be-ionization/paper/main.tex) is the $38$-page manuscript prepared for ChemRxiv. It gives the analytic proofs of the two non-standard interface fields (quadratic-weight removal with constant screen and Pauli/Ky Fan occupation; Barta–Sturm Riccati supersolution), the derivation of the four rational certificates, the $11$-leaf screen certificate, the diagnosis of the obstruction at $N = 6$, and the complete statement-level crosswalk between the paper's theorem numbering and the Lean declarations in this directory.
 
 ---
 

@@ -54,14 +54,14 @@
 | [`D4/`](D4/) | $d = 4$ 下中位的独立证书（多项式界、矩、代数整性、主定理） | 6 | `D4.Main`（4） |
 | [`General/`](General/) | 对所有 $d \ge 2$ 的 Mohar 猜想完整证明：`LargeD.lean`、`UpperAndSquare.lean`、`SmallDegreesAll.lean`、`SmallDegrees/` 下 29 份限度证书、`MoharTheorem.lean`、`MoharAllD.lean` | 41 | `General.MoharTheorem`（5）、`General.MoharAllD`（2） |
 | [`Extensions/`](Extensions/) | 猜想 6.4 的反驳（非连通与连通）、非射影平面与 $d = 4$ 的定量谱间隙、猜想 6.2 的结构界，以及至多八次多项式的矩障碍定理 | 5 | `Extensions.Conjecture64Disproof`（9）、`Extensions.Conjecture64Connected`（8）、`Extensions.Conjecture62Girth`（5）、`Extensions.Conjecture62Extensions`（21）、`Extensions.NonProjectivePlaneGaps`（10） |
-| [`paper/`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/) | 配套手稿（[`main.tex`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/main.tex)）与参考文献（[`references.bib`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/references.bib)） | — | — |
+| [`paper/`](../../../studies/mohar-median-eigenvalues/paper/) | 配套手稿（[`main.tex`](../../../studies/mohar-median-eigenvalues/paper/main.tex)）与参考文献（[`references.bib`](../../../studies/mohar-median-eigenvalues/paper/references.bib)） | — | — |
 | **合计** | | **52** | **8 个条目模块 / 64 条验证声明** |
 
 ---
 
 ## 配套手稿
 
-[`paper/main.tex`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/main.tex) 与 [`paper/references.bib`](../../../studies/mohar-median-eigenvalues/evidence/paper_archive/references.bib) 是详述证明、构造与精确有理证书的配套手稿。手稿中引用的 Lean 命名空间 `MoharD4`、`MoharGeneral` 与 `MoharExtensions` 与 FormalChem 模块路径一一对应：
+[`paper/main.tex`](../../../studies/mohar-median-eigenvalues/paper/main.tex) 与 [`paper/references.bib`](../../../studies/mohar-median-eigenvalues/paper/references.bib) 是详述证明、构造与精确有理证书的配套手稿。手稿中引用的 Lean 命名空间 `MoharD4`、`MoharGeneral` 与 `MoharExtensions` 与 FormalChem 模块路径一一对应：
 
 | 手稿前缀 / 命名空间 | FormalChem 模块路径 |
 |---|---|

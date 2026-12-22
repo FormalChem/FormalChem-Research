@@ -1,6 +1,6 @@
 # Mathematical Derivation and Formalization Guide: The Perdew–Sun Exact-Exchange Bound and Exact Two-Electron Radial Transfer Theorem
 
-> **Companion Documents:** [`paper/main.tex`](../../../studies/perdew-sun-exact-exchange/evidence/paper_archive/main.tex) (self-contained LaTeX manuscript) · [`README.md`](README.md) (suite overview and trust boundary) · [`Main.lean`](Main.lean) (top-level Lean 4 entry point) · [`formalization.yaml`](../../../registry/formalization.yaml) (registry entry `Conjecture-PerdewSun-ExactExchangeBound`)
+> **Companion Documents:** [`paper/main.tex`](../../../studies/perdew-sun-exact-exchange/paper/main.tex) (self-contained LaTeX manuscript) · [`README.md`](README.md) (suite overview and trust boundary) · [`Main.lean`](Main.lean) (top-level Lean 4 entry point) · [`formalization.yaml`](../../../registry/formalization.yaml) (registry entry `Conjecture-PerdewSun-ExactExchangeBound`)
 >
 > **Verification Footing (`Lean 4.36.0` / `Mathlib v4.36.0`):** **290 Lean 4 modules** (`1` root + `22` `Core/` + `234` `Sub120/` + `15` `N2/` + `18` `N2Bridge/`), with **61 kernel-verified theorems** registered across **19 entry modules** in [`formalization.yaml`](../../../registry/formalization.yaml), compiling with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, and **`standard_only` axioms** (`{propext, Classical.choice, Quot.sound}`).
 
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-This document provides a self-contained, GitHub-readable mathematical derivation accompanying [`paper/main.tex`](../../../studies/perdew-sun-exact-exchange/evidence/paper_archive/main.tex) and the 290-module Lean 4 suite under `Conjectures/PerdewSunFx/`. It serves two purposes: (i) to compress the 290 Lean modules into a transparent layered proof architecture so readers never get lost in the 178 chunked verification files, and (ii) to reconstruct every analytical step from first principles with one-to-one anchors to exact Lean fully qualified names (FQNs) and source files.
+This document provides a self-contained, GitHub-readable mathematical derivation accompanying [`paper/main.tex`](../../../studies/perdew-sun-exact-exchange/paper/main.tex) and the 290-module Lean 4 suite under `Conjectures/PerdewSunFx/`. It serves two purposes: (i) to compress the 290 Lean modules into a transparent layered proof architecture so readers never get lost in the 178 chunked verification files, and (ii) to reconstruct every analytical step from first principles with one-to-one anchors to exact Lean fully qualified names (FQNs) and source files.
 
 Two machine-checked theorems are established on strictly separate verification footings from non-kernel numerical records:
 
@@ -587,7 +587,7 @@ Every registered declaration passes `verify_axioms.sh --profile standard_only`, 
   PYTHONDONTWRITEBYTECODE=1 python3 -B make_figures.py
   pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
   ```
-  `make_figures.py` regenerates `figures/bounds.pdf`, `figures/envelope.pdf`, and `figures/search.pdf` solely from [`certificates/`](../../../studies/perdew-sun-exact-exchange/evidence/certificates/) and [`paper/data/`](../../../studies/perdew-sun-exact-exchange/evidence/paper_archive/data/) (requiring `matplotlib`).
+  `make_figures.py` regenerates `figures/bounds.pdf`, `figures/envelope.pdf`, and `figures/search.pdf` solely from [`certificates/`](../../../studies/perdew-sun-exact-exchange/evidence/certificates/) and the study's paper data (archived in `v2.0-pre-cleanup-archive`; requiring `matplotlib`).
 
 ---
 
