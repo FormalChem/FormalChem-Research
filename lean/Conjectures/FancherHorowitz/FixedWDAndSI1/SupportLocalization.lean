@@ -37,6 +37,7 @@ theorem supportGraph_le (σ : TreeFamily G) : ∀ u v, supportGraph σ u v → G
   have he : u ≠ i ∧ (σ i).parent u = v := of_decide_eq_true (Finset.mem_filter.mp hi).2
   exact he.2 ▸ (σ i).valid_edge u he.1
 
+/-- Every support is loopless, even if the ambient relation admits loops. -/
 theorem supportGraph_loopless (σ : TreeFamily G) (u : Fin N) : ¬ supportGraph σ u u := by
   intro h
   obtain ⟨i, hi⟩ := Finset.card_pos.mp h
@@ -128,7 +129,6 @@ def SI1 (G : Fin N → Fin N → Prop) : Prop :=
 theorem SI1.of_supergraph (h : ∀ u v, H u v → G u v) (hg : SI1 G) : SI1 H :=
   fun σ => (unique_embed_iff h σ).symm.trans ((hg _).trans (dominant_embed_iff h σ))
 
-/-- Every support is loopless, even if the ambient relation admits loops. -/
 theorem si1_complete_iff (N : ℕ) :
     SI1 (completeDigraph N) ↔ ∀ G : Fin N → Fin N → Prop,
       Nonempty (TreeFamily G) → SI1 G := by

@@ -7,7 +7,7 @@ This document lists the exact, repository-local commands to reproduce kernel bui
 ## 1. Prerequisites and Toolchain Setup
 
 - **Lean toolchain:** `leanprover/lean4:v4.36.0` (pinned in [`lean-toolchain`](../lean-toolchain), managed via `elan`).
-- **Lean dependencies:** `mathlib@v4.36.0` (`fc4f59e5`) and `chemlib@v0.19.0` (`edecf69b`), pinned in [`lake-manifest.json`](../lake-manifest.json).
+- **Lean dependencies:** `mathlib@v4.36.0` (`fc4f59e5`) and `chemlib@v0.20.0` (`ac0b7dfe`), pinned in [`lake-manifest.json`](../lake-manifest.json).
 - **Python:** Python 3.10+ (`PyYAML` required for `scripts/check_repo.py` and `scripts/verify_axioms.sh --all-registered`; Python 3.10 also requires `tomli`, while Python 3.11+ uses stdlib `tomllib`). Use `PYTHONDONTWRITEBYTECODE=1 python3 -B` to keep the checkout free of `__pycache__`.
 - **Optional PDF builds:** `tectonic` (tested with `0.15.0`).
 

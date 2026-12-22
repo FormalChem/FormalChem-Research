@@ -63,7 +63,7 @@ theorem csf_implies_dominant (hc : CyclicSwapFree G σ) : IsDominant G σ := by
   obtain ⟨_,hw⟩ := csf_integerDominates hc
   exact hw.isDominant
 
-/-- In the support-localization API, `all_N_si1 G` has type `SI1 G`. -/
+/-- Every finite directed graph satisfies SI-1: `all_N_si1 G σ` has type `IsUniquelyConstructable G σ ↔ IsDominant G σ`. -/
 theorem all_N_si1 (G : Fin N → Fin N → Prop) (σ : TreeFamily G) :
     IsUniquelyConstructable G σ ↔ IsDominant G σ :=
   ⟨fun h => csf_implies_dominant (unique_implies_csf h), IsDominant.isUniquelyConstructable⟩
