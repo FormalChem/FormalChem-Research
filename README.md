@@ -77,7 +77,7 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 |---|---|---|
 | [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | Full Lean Kernel | Tristability and five positive steady states in the full ERK network |
 | [`enzyme-crnt`](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文](studies/enzyme-crnt/README.zh-CN.md) | Full Lean Kernel | Two open conjectures in enzymatic chemical reaction network theory resolved |
-| [`lower-endotactic-persistence`](studies/lower-endotactic-persistence/) · [PDF](studies/lower-endotactic-persistence/paper/main.pdf) · [中文](studies/lower-endotactic-persistence/README.zh-CN.md) | Full Lean Kernel | Uniform persistence in arbitrary-dimension lower-endotactic reaction networks |
+| [`lower-endotactic-persistence`](studies/lower-endotactic-persistence/) · [PDF](studies/lower-endotactic-persistence/paper/main.pdf) · [中文](studies/lower-endotactic-persistence/README.zh-CN.md) | Full Lean Kernel | Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotactic reaction networks |
 
 ### MaterialsAndSolidState (2)
 
@@ -118,7 +118,7 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 ls studies/ && cat studies/lj2d-crystallization/README.md
 
 # 2. Verify one study (print the command first, then run it)
-python3 -B scripts/verify.py perdew-sun-exact-exchange --dry-run
+python3 -B scripts/verify.py lj2d-crystallization --dry-run
 python3 -B scripts/verify.py lj2d-crystallization
 
 # 3. Check repository integrity (no Lean invocation)

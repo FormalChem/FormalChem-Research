@@ -26,11 +26,6 @@
 
 ---
 
-<a id="featured-highlights"></a>
-<a id="research-studies-21"></a>
-<a id="quick-start"></a>
-<a id="citation"></a>
-
 ## 一览
 
 - **21 项自包含研究**位于 [`studies/`](studies/) —— 共 **444 页已编译论文**，每项研究均配有中文深度导读，并包含 **10,517 个自研 Lean 4 文件**：其中 **1,503** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,429），**9,014** 个位于各研究的独立工作区与验证证据目录，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,574** 个）。
@@ -44,6 +39,7 @@
 | [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE) | 连续偏微分方程对应仓库，形式化与离散证明互补的解析层面。 |
 | [`formalchem.github.io`](https://formalchem.github.io) | 公开研究门户与可浏览目录。 |
 
+<a id="featured-highlights"></a>
 ## 代表性成果
 
 - **二维 Lennard–Jones 结晶** —— 二维未截断 (12,6) 势的精确零间隙结晶定理：三角晶格 $a^\star A_2$ 处的周期全局唯一性、有限 $N$ 局域结晶，以及零外部数值预言机的纯 Lean 内核证明。[研究主页](studies/lj2d-crystallization/) · [PDF](studies/lj2d-crystallization/paper/main.pdf) · [中文解读](studies/lj2d-crystallization/README.zh-CN.md)
@@ -51,6 +47,7 @@
 - **三维 Morse $M_8(3.0)$** —— 三维八粒子 Morse 团簇在 $\rho = 3$ 处的无条件全局最优性与唯一性：模 $\mathrm{E}(3)\times S_8$ 的唯一全局极小点为 $D_{2d}$ 对称的扭棱锲形体。[研究主页](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文解读](studies/morse8-global-optimality/README.zh-CN.md)
 - **精细 Bessis–Moussa–Villani 猜想 $d = 3, m = 5$** —— 对一切阶数 $n \ge 1$ 及五次连续极限的无条件证明。[研究主页](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文解读](studies/refined-bmv-d3-m5/README.zh-CN.md)
 
+<a id="research-studies-21"></a>
 ## 研究项目（21）
 
 严格按 [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) 官方领域名称分组。验证口径：**纯 Lean 内核** = 主要结果经内核证明；**Lean 内核 + 精确有理重放** = Lean 健全性内核加无求解器精确有理证书重放；**Lean 证书 + 论文解析** = 内核检验的证书层，解析证明在论文中。
@@ -82,7 +79,7 @@
 |---|---|---|
 | [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | 纯 Lean 内核 | 完整 ERK 网络中的三稳态与五个正稳态 |
 | [`enzyme-crnt`](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文](studies/enzyme-crnt/README.zh-CN.md) | 纯 Lean 内核 | 酶促化学反应网络理论两项公开猜想的机器验证解答 |
-| [`lower-endotactic-persistence`](studies/lower-endotactic-persistence/) · [PDF](studies/lower-endotactic-persistence/paper/main.pdf) · [中文](studies/lower-endotactic-persistence/README.zh-CN.md) | 纯 Lean 内核 | 任意维下端向反应网络的一致持久性 |
+| [`lower-endotactic-persistence`](studies/lower-endotactic-persistence/) · [PDF](studies/lower-endotactic-persistence/paper/main.pdf) · [中文](studies/lower-endotactic-persistence/README.zh-CN.md) | 纯 Lean 内核 | 任意维下端向反应网络中有界轨迹的一致持久性 |
 
 ### MaterialsAndSolidState（2）
 
@@ -116,6 +113,7 @@
 |---|---|---|
 | [`zz-unimodality-log-concavity`](studies/zz-unimodality-log-concavity/) · [PDF](studies/zz-unimodality-log-concavity/paper/main.pdf) · [中文](studies/zz-unimodality-log-concavity/README.zh-CN.md) | 纯 Lean 内核 | Clar 多项式的对数凹性无界失效与顺接苯系物无条件单峰性 |
 
+<a id="quick-start"></a>
 ## 快速开始
 
 ```bash
@@ -123,7 +121,7 @@
 ls studies/ && cat studies/lj2d-crystallization/README.md
 
 # 2. 验证一项研究（先打印命令，再执行）
-python3 -B scripts/verify.py perdew-sun-exact-exchange --dry-run
+python3 -B scripts/verify.py lj2d-crystallization --dry-run
 python3 -B scripts/verify.py lj2d-crystallization
 
 # 3. 检查仓库完整性（不调用 Lean）
@@ -148,6 +146,7 @@ vendor/     openai-math-persistence（71 个模块，Apache-2.0）
 - **不可变归档标签：** `v1.0-chemlib-v0.5.0-archive` 保存 `chemlib@v0.9.0` 之前的历史快照；`v2.0-pre-cleanup-archive` 保存清理前的完整目录树，包含已取代的探索性工作区与论文归档（可用 `git checkout v2.0-pre-cleanup-archive -- <path>` 取回）。
 - **工具链：** Lean `v4.36.0`、Mathlib `v4.36.0`、[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.9.0`，锁定于 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
 
+<a id="citation"></a>
 ## 许可与引用
 
 代码与论文采用 Apache-2.0 许可（[`LICENSE`](LICENSE)）；`vendor/openai-math-persistence/` 第三方证明库保留其上游 Apache-2.0 署名。引用元数据见 [`CITATION.cff`](CITATION.cff)。

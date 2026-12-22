@@ -105,7 +105,7 @@ The full 5,237-module Stage 7C closure and its verifier are preserved in the imm
 ```bash
 git checkout v2.0-pre-cleanup-archive
 cd studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure
-python3 -B verify.py ../../../.lake/packages -j 32
+python3 -B verify.py ../../../../.lake/packages -j 32
 ```
 
 This performs a clean static scan, dependency-ordered cold kernel build of all **5,237 modules** (`-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`), and exhaustive `Lean.collectAxioms` audit across all **122,460 declarations**. Measured pure-CPU cold-rebuild envelope on 32 cores: `~2.7 hours` (`9,802 s` wall time, peak per-process RSS `10.81 GiB` for the `5,235`-module finite-rank closure; incremental compile of `TraceClass.lean` + `UnconditionalTraceClass.lean` + axiom audit takes `~42 s` on 1 core).

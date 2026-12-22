@@ -39,7 +39,7 @@ Verifies the 19 statement hashes, every path in [`registry/studies.json`](../reg
 # Structural checks only (no Lean invocation; fast)
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 
-# Full check including live Lean axiom audit of all 108 registered declarations
+# Full check including live Lean axiom audit of all 1,118 registered declarations
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py
 ```
 
@@ -115,7 +115,7 @@ scripts/verify_axioms.sh --profile standard_only \
 
 ### Audit all registered declarations from `registry/formalization.yaml`
 
-Audits all **108** `verified_declarations` across the 23 `proved` entries in [`registry/formalization.yaml`](../registry/formalization.yaml) (requires the root libraries to be built first):
+Audits all **1,118** `verified_declarations` (across 108 module groups) in the 23 `proved` entries of [`registry/formalization.yaml`](../registry/formalization.yaml) (requires the root libraries to be built first):
 
 ```bash
 scripts/verify_axioms.sh --all-registered
