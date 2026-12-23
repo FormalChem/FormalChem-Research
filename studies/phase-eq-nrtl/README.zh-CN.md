@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：针对交互参数矩阵完全非对称的通用 $n$ 组分 NRTL 模型，仅需由表列参数在 $O(n^2)$ 算术运算内计算两个列振荡标量 $(d,b)$，若满足严格不等式 $2(1+d)b<1$，则混合摩尔吉布斯自由能在开组成单纯形 $\Delta_{\circ}^{n-1}$ 上全局严格凸，从而对任意相数 $k$ 同步排除有限分相与内部公切平衡；该判据配以物理参数（$\alpha=1/5,\ \tau=5\log 2$）下的三元三液相平衡（LLLE）内核证明见证，明确界定其“充分非必要”边界，整套 105 条公开定理已通过 Lean 4.36.0 内核检验；内核直接验证的是逐元谓词 `NRTLConvexityBound` 与 $2(1+d)b<1$ 推出严格凸性，由闭式列振荡 $(d,b)$ 推出该逐元谓词为论文级端点凸性论证，未在 Lean 中一般化形式化（仅在对称参数族上于内核直接实例化）。
 
-- **英文原题**：*A Machine-Verified Sufficient Criterion for Strict Convexity of the General $n$-Component NRTL Gibbs Energy of Mixing, with a Paper-Level Closed-Form Reduction to Tabulated Parameters*（FormalChem Collaboration, Preprint, 15 pp.）
+- **英文原题**：*A Machine-Verified Sufficient Criterion for Strict Convexity of the General $n$-Component NRTL Gibbs Energy of Mixing, with a Paper-Level Closed-Form Reduction to Tabulated Parameters*（FormalChem Collaboration, Preprint, 16 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（源码入口 [`main.tex`](paper/main.tex)）
 - **Lean 4 形式化目录**：[`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)（核心模块 [`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)，伴随模型 [`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)）
 
@@ -41,7 +41,7 @@ $$
 2(1+d)\,b \;<\; 1 \qquad (\star),
 $$
 
-则 $g^{\mathrm{NRTL}}$ 在开组成单纯形 $\Delta_{\circ}^{n-1}$ 上严格凸，且不存在任何有限 $k$ 相分裂或内部公切平衡。上述结论始终附带三项限定：**开单纯形 $\Delta_{\circ}^{n-1}$**、**严格不等式**、**充分非必要**。全篇核心定理、标定常数与伴随验证结果汇总如下（与 15 页 [`main.pdf`](paper/main.pdf) 完全一致）：
+则 $g^{\mathrm{NRTL}}$ 在开组成单纯形 $\Delta_{\circ}^{n-1}$ 上严格凸，且不存在任何有限 $k$ 相分裂或内部公切平衡。上述结论始终附带三项限定：**开单纯形 $\Delta_{\circ}^{n-1}$**、**严格不等式**、**充分非必要**。全篇核心定理、标定常数与伴随验证结果汇总如下（与 16 页 [`main.pdf`](paper/main.pdf) 完全一致）：
 
 | 模块与论文编号 | 核心数学结论 | 关键常数、见证与证据层级 |
 |---|---|---|
@@ -99,14 +99,14 @@ flowchart TD
 
 在过程系统工程实践中，判据 $(\star)$ 可直接前置为全局 TPD 求解器的 $O(n^2)$ 代数预筛（第 3.3 节）：在组装 $G$ 矩阵并扫描各列振幅后，若 $2(1+d)b<1$，则无需执行任何迭代、特征值求解或非凸分支定界即可无条件确认单相稳定；若不满足，则无损回退至常规全局 TPD 优化流程。在 $\alpha=1/5$ 的对称截面上，预筛覆盖了二元凸性区间的 $68.9\%$（$t<0.78721$ 立即通过，$0.78721<t<1.14327$ 交回求解器），并在 $\alpha\to 0$ 的正规溶液极限下精确收紧至二元分相阈值 $t=1$。结合 Wilson、Tsuboka–Katayama 与三元正规溶液的伴随形式化套件，本文为多元活度系数模型的凸性域与多相平衡分析提供了可复现、可审计的数学与形式化基础设施。
 
-### 快速导读路线（对应 15 页 [`main.pdf`](paper/main.pdf)）
+### 快速导读路线（对应 16 页 [`main.pdf`](paper/main.pdf)）
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键图表 / 对应源码与证书 |
 |---|---|---|
-| 10 分钟掌握主结果、创新边界与工程定位 | 第 1 节（pp. 1–3）、第 8 节（pp. 12–13） | — |
+| 10 分钟掌握主结果、创新边界与工程定位 | 第 1 节（pp. 2–3）、第 8 节（pp. 12–14） | — |
 | 理解开单纯形、TPD 等价性、列约定与二阶导数恒等式 | 第 2 节（pp. 3–4）：定理 2.6、备注 2.9、定理 2.11–2.12 | [`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
-| 精读 $O(n^2)$ 严格凸性判据、信任边界与预筛流程 | 第 3 节（pp. 4–6）：定义 3.1–3.2、定理 3.3–3.4、推论 3.5、备注 3.6 | [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
-| 查看对称截面标定、$\alpha\to 0$ 精确紧致性与随机检验 | 第 4 节（pp. 6–8）：定理 4.1、备注 4.2、命题 4.3 | 图 1（p. 8）；[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
-| 精读三元三液相平衡（LLLE）存在证明与 $160$-bit 证书 | 第 5 节（pp. 8–9）：命题 5.1、定理 5.2–5.3、备注 5.4 | 表 1（p. 9）；[`nrtl_llle_cert.json`](../../studies/phase-eq-nrtl/evidence/certificates/nrtl_llle_cert.json) |
-| 查阅 Wilson / Tsuboka–Katayama / 三元正规溶液伴随套件 | 第 6 节（pp. 9–11） | 表 2（p. 11）；[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)、[`regular_llle_analysis.json`](../../studies/phase-eq-nrtl/evidence/certificates/regular_llle_analysis.json) |
-| 核对验证架构、三层证据与全部定理索引 | 第 7 节（p. 12）、数据与声明（p. 13）、附录 A（p. 14） | 表 3（p. 14） |
+| 精读 $O(n^2)$ 严格凸性判据、信任边界与预筛流程 | 第 3 节（pp. 5–6）：定义 3.1–3.2、定理 3.3–3.4、推论 3.5、备注 3.6 | [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
+| 查看对称截面标定、$\alpha\to 0$ 精确紧致性与随机检验 | 第 4 节（pp. 6–8）：定理 4.1、备注 4.2、命题 4.3 | 图 1（p. 8）、图 2（p. 9）；[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
+| 精读三元三液相平衡（LLLE）存在证明与 $160$-bit 证书 | 第 5 节（pp. 8–10）：命题 5.1、定理 5.2–5.3、备注 5.4 | 表 1（p. 10）；[`nrtl_llle_cert.json`](../../studies/phase-eq-nrtl/evidence/certificates/nrtl_llle_cert.json) |
+| 查阅 Wilson / Tsuboka–Katayama / 三元正规溶液伴随套件 | 第 6 节（pp. 10–12） | 表 2（p. 12）；[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)、[`regular_llle_analysis.json`](../../studies/phase-eq-nrtl/evidence/certificates/regular_llle_analysis.json) |
+| 核对验证架构、三层证据与全部定理索引 | 第 7 节（p. 12）、数据与声明（p. 13）、附录 A（p. 15） | 表 3（p. 15） |

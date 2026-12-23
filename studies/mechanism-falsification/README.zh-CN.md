@@ -4,10 +4,10 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`main.pdf`](paper/main.pdf)（28 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（7 模块，6,206 行，564 环境常量：202 条 `theorem`/`lemma`、67 个 `def`、3 个 `structure`、1 个 `abbrev`，`NONSTANDARD=0`）
 - **开源诊断工具**：[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)（9 文件，4,728 行；命令行入口 `PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify.falsify`）
-- **公开归档**：已推送至 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
+- **公开归档**：已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
 
 ---
 
@@ -37,16 +37,16 @@
 - **0 Error**
 - **0 Undefined references/citations**
 - **0 hyperref PDF string warning**（`Token not allowed in a PDF string` 为 0；标题中的 $\alpha$ 已用 `\texorpdfstring` 处理）
-- **0 Overfull `\hbox`**
+- **0 Overfull `\hbox` > 5pt**（仅 1 处 0.16pt 微超）
 - **0 Float too large**
-- 仅保留 1 条 `inputenc` 在 UTF-8 引擎下被忽略的提示与若干 Underfull `\hbox` 排版提示（不影响版面与内容）
-- `pdfinfo main.pdf`：**Pages 28**，Page size 595.28 × 841.89 pts (A4)
+- 仅保留若干 Underfull `\hbox` 排版提示（不影响版面与内容）
+- `pdfinfo main.pdf`：**Pages 27**，Page size 595.28 × 841.89 pts (A4)
 
 ---
 
 ## 3. Lean 4.36 形式化对照与计数摘要
 
-**代码位置与版本**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，公开分支 `research/integration` @ `f735187d`（`Statement.lean` barrel 由提交 `691f3001` 加入，文档注释于 `10999010` 同步并在 `f735187d` 再次同步）；`lean-toolchain` 为 `leanprover/lean4:v4.36.0`；依赖 `chemlib v0.20.0`（只读导入）。
+**代码位置与版本**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，已合入 `main`（`cf85a86c`），Lean 基线 `f735187d`（`Statement.lean` barrel 由提交 `691f3001` 加入，文档注释于 `10999010` 同步并在 `f735187d` 再次同步）；`lean-toolchain` 为 `leanprover/lean4:v4.36.0`；依赖 `chemlib v0.20.0`（只读导入）。
 
 **源码声明计数（按 `theorem`/`lemma`/`def`/`structure`/`abbrev` 关键字实数）**：
 
@@ -141,6 +141,6 @@
 
 ## 6. 归档状态与复现说明
 
-- Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，7 模块、6,206 行、564 环境常量、`NONSTANDARD=0`）与诊断工具（[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)，9 文件、4,728 行）均已推送至公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。论文正文与数据可用性声明均已锚定该公开提交。
+- Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，7 模块、6,206 行、564 环境常量、`NONSTANDARD=0`）与诊断工具（[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)，9 文件、4,728 行）均已合入公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。论文正文与数据可用性声明均已锚定该公开提交。
 - 持久化验证产物位于项目证据目录 `pract2_runs/exp_validation/` 与 `pract2_runs/`（非仓库内路径，正文已按相对目录列明）；从仓库检出复现时，诊断脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.MechanismFalsification.Statement` 可复核形式化声明。
 - 本文未运行 `lake build`，未占用任何 GPU。

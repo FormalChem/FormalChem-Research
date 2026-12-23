@@ -110,4 +110,4 @@ flowchart TD
 | 精读 Sabatier 上限、1/670 折损与截断误差 | 第 3 节（pp. 5–8）：定理 1A、1A-het、1B；附录 A（p. 17） | 图 1（p. 8）；[`SabatierLSR.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/SabatierLSR.lean) |
 | 精读 Tafel 负方差禁行定理与并联逃逸 | 第 4 节（pp. 8–11）：定理 2A–2C | 图 2（p. 11）；[`TafelNoGo.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/TafelNoGo.lean) |
 | 精读七步 $\mathrm{CO_2RR}/\mathrm{HER}$ 竞争数与弹性压缩 | 第 5 节（pp. 10–14）：定理 3A–3C | 图 3（p. 14）；[`NonlinearCO2RR.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/NonlinearCO2RR.lean) |
-| 催化剂设计准则、代理模型约束与形式化审计 | 第 6 节（pp. 14–16）、附录 B–C（pp. 17–18） | 表 1（p. 16）、表 2（p. 17）、51 条声明索引（p. 18）；[`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean) |
+| 催化剂设计准则、代理模型约束与形式化审计 | 第 6 节（pp. 14–16）、附录 B–C（pp. 17–18） | 表 1（p. 15）、表 2（p. 17）、51 条声明索引（p. 18）；[`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean) |
