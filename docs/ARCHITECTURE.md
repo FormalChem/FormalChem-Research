@@ -23,14 +23,14 @@ Toolchain and pinned dependencies (recorded in [`lean-toolchain`](../lean-toolch
 
 | Layer | Path | Role | Footprint |
 |---|---|---|---|
-| **1. Research studies** | [`studies/`](../studies/) | One directory per study: compiled paper (`paper/`), English landing page (`README.md`), Chinese guide (`README.zh-CN.md`), and — where present — `workspaces/` and `evidence/`. Indexed by [`registry/studies.json`](../registry/studies.json). | 23 studies, 23 PDFs (496 pages), 9,010 `.lean` files in bundled workspaces and 4 `.lean` files in evidence (9,014 total). |
-| **2. Root Lean sources** | [`lean/`](../lean/) | Root-namespaced Lean 4 libraries (`Papers.*`, `ComparatorChallenges.*`, `Conjectures.*`), built through [`lakefile.toml`](../lakefile.toml) (`srcDir = "lean"`). | 1,535 `.lean` files: `Papers` (66), `ComparatorChallenges` (8), `Conjectures` (1,461). |
+| **1. Research studies** | [`studies/`](../studies/) | One directory per study: compiled paper (`paper/`), English landing page (`README.md`), Chinese guide (`README.zh-CN.md`), and — where present — `workspaces/` and `evidence/`. Indexed by [`registry/studies.json`](../registry/studies.json). | 23 studies, 23 PDFs (514 pages), 9,010 `.lean` files in bundled workspaces and 4 `.lean` files in evidence (9,014 total). |
+| **2. Root Lean sources** | [`lean/`](../lean/) | Root-namespaced Lean 4 libraries (`Papers.*`, `ComparatorChallenges.*`, `Conjectures.*`), built through [`lakefile.toml`](../lakefile.toml) (`srcDir = "lean"`). | 1,536 `.lean` files: `Papers` (66), `ComparatorChallenges` (8), `Conjectures` (1,462). |
 | **3. Documentation** | [`docs/`](../docs/) | Getting-started guide, unified catalog, architecture, and reproducibility guide. | [`GETTING_STARTED.md`](GETTING_STARTED.md), [`CATALOG.md`](CATALOG.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md). |
 | **4. Registries** | [`registry/`](../registry/) | Authoritative catalogs and cryptographic statement locks consumed by the verification scripts. | 4 files: [`studies.json`](../registry/studies.json), [`workspaces.json`](../registry/workspaces.json), [`formalization.yaml`](../registry/formalization.yaml), [`statement_hashes.json`](../registry/statement_hashes.json). |
 | **5. Scripts** | [`scripts/`](../scripts/) | Study verification, repository integrity, statement-lock, axiom-audit, and build scripts. | 6 scripts: [`verify.py`](../scripts/verify.py), [`check_repo.py`](../scripts/check_repo.py), [`check_statement_hashes.py`](../scripts/check_statement_hashes.py), [`verify_axioms.sh`](../scripts/verify_axioms.sh), [`build_all.sh`](../scripts/build_all.sh), [`build_queue.sh`](../scripts/build_queue.sh). |
 | **6. Vendored code** | [`vendor/`](../vendor/) | Read-only third-party Lean 4 proof base retaining upstream Apache-2.0 licensing and attribution. | [`vendor/openai-math-persistence/`](../vendor/openai-math-persistence/) (71 `.lean` modules compiled as `GACPersistence`). |
 
-In total the repository tracks **10,549 in-house Lean 4 files** (1,535 under `lean/` and 9,014 under `studies/`), plus **71 vendored modules** (**1,606 root Lake modules**).
+In total the repository tracks **10,550 in-house Lean 4 files** (1,536 under `lean/` and 9,014 under `studies/`), plus **71 vendored modules** (**1,607 root Lake modules**).
 
 ---
 
@@ -48,11 +48,11 @@ In [`lakefile.toml`](../lakefile.toml), the three in-house libraries `Papers`, `
 
 ### 1. Root Lake Libraries vs. Standalone Workspaces
 
-- **Root Lake libraries (`lakefile.toml`, 1,606 modules):**
+- **Root Lake libraries (`lakefile.toml`, 1,607 modules):**
   - `GACPersistence` (`vendor/openai-math-persistence/lean`, 71 modules)
   - `Papers` (`lean/Papers`, 66 modules across 8 paper suites)
   - `ComparatorChallenges` (`lean/ComparatorChallenges`, 8 minimal-import challenge files)
-  - `Conjectures` (`lean/Conjectures`, 1,461 modules under the `Conjectures.*` namespaces)
+  - `Conjectures` (`lean/Conjectures`, 1,462 modules under the `Conjectures.*` namespaces)
   - `defaultTargets = []`, so a bare `lake build` is a no-op; build a specific module or run `bash scripts/build_all.sh`.
   - Project-wide `autoImplicit = false`, `relaxedAutoImplicit = false`, and `platformIndependent = true`.
 

@@ -28,7 +28,7 @@
 
 ## 一览
 
-- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **496 页已编译论文**，每项研究均配有中文深度导读，并包含 **10,549 个自研 Lean 4 文件**：其中 **1,535** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,461），**9,014** 个位于各研究的独立工作区与验证证据目录，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,606** 个）。
+- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **514 页已编译论文**，每项研究均配有中文深度导读，并包含 **10,550 个自研 Lean 4 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**9,014** 个位于各研究的独立工作区与验证证据目录，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。
 - **验证标准：** 每条经内核检验的定理均无 `sorry`、无自定义公理，且仅依赖 `{propext, Classical.choice, Quot.sound}`。每项研究均明确其信任边界 —— 哪些结论由 Lean 内核证明、哪些由精确算术重放认证、哪些在论文中解析证明。19 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)。
 
 | 仓库 | 定位 |
@@ -77,7 +77,7 @@
 
 | 研究 · 论文 · 中文 | 验证口径 | 成果 |
 |---|---|---|
-| [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | 纯 Lean 内核 | 完整 ERK 网络中的三稳态与五个正稳态 |
+| [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | 纯 Lean 内核 | 完整 ERK 网络中的三稳态与五个正稳态：猜想 5.10 的光谱/Hurwitz 证书反例与尖锐上界 |
 | [`enzyme-crnt`](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文](studies/enzyme-crnt/README.zh-CN.md) | 纯 Lean 内核 | 酶促化学反应网络理论两项公开猜想的机器验证解答 |
 | [`lower-endotactic-persistence`](studies/lower-endotactic-persistence/) · [PDF](studies/lower-endotactic-persistence/paper/main.pdf) · [中文](studies/lower-endotactic-persistence/README.zh-CN.md) | 纯 Lean 内核 | 任意维下端向反应网络中有界轨迹的一致持久性 |
 
@@ -100,14 +100,14 @@
 | 研究 · 论文 · 中文 | 验证口径 | 成果 |
 |---|---|---|
 | [`electrocatalysis-limits`](studies/electrocatalysis-limits/) · [PDF](studies/electrocatalysis-limits/paper/main.pdf) · [中文](studies/electrocatalysis-limits/README.zh-CN.md) | 纯 Lean 内核 | 非平衡多步电催化中的严格全局动力学–热力学极限 |
-| [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | 纯 Lean 内核 | 脉冲电催化的严格极限与设计法则：从纯电势 No-Go 到电容频率截止的机器验证包络理论 |
-| [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | 纯 Lean 内核 | 从宏观极化曲线无参排伪电催化机理：曲率、反演与反应级数–传递系数理论 |
+| [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | 纯 Lean 内核 | 脉冲电催化的严格极限与设计法则：连续周期轨道桥接与一般 $n_i\ge0$ 天花板 |
+| [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | 纯 Lean 内核 | 从宏观极化曲线无参排伪电催化机理：无 `hF2` 光滑边界层、端到端两步 Frumkin `deriv` 与一般 $n$ 选择性盒界 |
 
 ### Thermodynamics（1）
 
 | 研究 · 论文 · 中文 | 验证口径 | 成果 |
 |---|---|---|
-| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | 纯 Lean 内核 | 通用 $n$ 组分 NRTL 混合吉布斯自由能严格凸性的充分判据 |
+| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | 纯 Lean 内核 | 通用 $n$ 组分 NRTL 混合吉布斯自由能严格凸性的充分判据（附论文级表列参数闭式归约） |
 
 ### OrganicAndInorganic（1）
 
@@ -137,7 +137,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 
 ```text
 studies/    23 项自包含研究：paper/、README.md、README.zh-CN.md、evidence/、workspaces/
-lean/       1,535 个根 Lake 模块：Papers/（66）、ComparatorChallenges/（8）、Conjectures/（1,461）
+lean/       1,536 个根 Lake 模块：Papers/（66）、ComparatorChallenges/（8）、Conjectures/（1,462）
 docs/       GETTING_STARTED.md · CATALOG.md · ARCHITECTURE.md · REPRODUCIBILITY.md
 registry/   studies.json · workspaces.json · formalization.yaml · statement_hashes.json
 scripts/    verify.py · check_repo.py · check_statement_hashes.py · verify_axioms.sh · build_all.sh

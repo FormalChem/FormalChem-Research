@@ -4,10 +4,10 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`main.pdf`](paper/main.pdf)（26 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
-- **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（5 模块，1,901 行，280 环境常量，`nonstandard=0`）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（5 模块，2,757 行，422 环境常量：115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，`nonstandard=0`）
 - **开源设计计算器**：[`tools/dynamic_electrocatalysis/`](../../tools/dynamic_electrocatalysis/)（8 文件）
-- **公开归档**：已推送至 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `10999010`，全长 `109990101068c2d093ab484a783b7816c9f25796`），待审定后提 PR 合入 `main`。
+- **公开归档**：已推送至 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`。
 
 ---
 
@@ -17,9 +17,9 @@
 
 - **定理 U（Universal Dynamic Envelope Bound）**：任意周期占据测度 $(\mu,J)$（$\mu_i\ge0$、$\sum_i\mu_i=1$，且逐边满足 $J\le K_i^+\mu_i-K_i^-\mu_{i+1}$），对任意步数 $m$、任意波形、任意周期与频率，都有
   $$\bar J\le \operatorname{unicyclicNetFlux}(K^+,K^-).$$
-- **推论 1（纯电势脉冲 No-Go）**：固定 $G^0$、$n_i=1$、$0\le\alpha_i\le1$、$\eta(t)\le\eta_{\max}$ 时，
+- **推论 1（纯电势脉冲 No-Go）**：固定 $G^0$、任意非负步电子数 $n_i\ge0$（覆盖纯化学步 $n_i=0$ 与多电子步 $n_i\ge2$，且 $\sum_i n_i>0$）、$0\le\alpha_i\le1$、$\eta(t)\le\eta_{\max}$ 时，
   $$\bar J\le p.\mathrm{flux}\,\eta_{\max},$$
-  等 $\alpha$ 时进一步不超过 $p.\mathrm{sabatierCeiling}\,\alpha\,\eta_{\max}$，异质 $\alpha$（$m\ge2$）时不超过异质调和上界。也就是说：**纯电势脉冲不可能超过窗口最大过电势处的静态通量，更不可能超过静态火山顶**。要突破必须离开该模型（结合能调制、覆盖度依赖能垒、多活性位/双分子步、传质/局域 pH/表面重构等）。
+  等 $\alpha$ 时进一步不超过一般 $n$ 形式的 $\mathrm{sabatierCeilingGen}$ 上界，异质 $\alpha$（$m\ge2$）时不超过一般 $n$ 异质调和上界 $\mathrm{hetCeilingGen}$；两者在 $n_i=1$ 时精确退化回原单位电子天花板 $p.\mathrm{sabatierCeiling}\,\alpha\,\eta_{\max}$ 与异质调和上界。也就是说：**纯电势脉冲不可能超过窗口最大过电势处的静态通量，更不可能超过静态火山顶**。要突破必须离开该模型（结合能调制、覆盖度依赖能垒、多活性位/双分子步、传质/局域 pH/表面重构等）。连续时间版本通过条件式 `ContinuousPeriodicOrbit` 结构已形式化：仅假设轨道在周期 $T>0$ 后闭合（$\theta(T)=\theta(0)$）、停留于单纯形、满足循环律且边通量可积，波形 $\eta(t)\in[\eta_{\min},\eta_{\max}]$ 无需额外连续性/周期性假设，且不假设 ODE 周期解存在性。
 - **推论 2（Dauenhauer 结合能调制包络）**：对 $\Delta G_i(t)\in[\Delta G_i^{\min},\Delta G_i^{\max}]$ 的周期调制，
   $$\bar J\le \operatorname{unicyclicNetFlux}(K^+,K^-),$$
   其中 $K^\pm$ 在 $\Delta G_i^{\min}$ 取值。等 $\alpha$ 两步 LSR 闭式给出有效过电势 $u_{\rm eff}=u+\beta A_x$ 处的静态 Sabatier 顶：
@@ -50,7 +50,7 @@
 
 ## 2. 核心定理与 Lean 4.36 形式化（Table 1 摘要）
 
-环境：`leanprover/lean4:v4.36.0`、`chemlib v0.20.0`、`mathlib v4.36.0`；5 个模块、1,901 行；源码显式声明 80 条 `theorem`/`lemma`、18 个 `def`、3 个 `structure`、48 条 `alias`，经 Lean 精化后共 **280 个环境常量（279 个公开声明 + 1 个私有辅助 `christiansenTerm_smul`：223 个定理、48 个定义、9 个结构/构造常量；含结构投影、构造器与方程引理，并非源码关键字计数）**；**0 `sorry`、0 `native_decide`**；公理审计 `nonstandard=0`、`unsafe=0`、`axioms=0`，全部定理仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`。锁定的 `ElectrocatalysisGlobalLimits` 模块只读导入、未修改。
+环境：`leanprover/lean4:v4.36.0`、`chemlib v0.20.0`、`mathlib v4.36.0`；5 个模块、2,757 行；源码显式声明 115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，经 Lean 精化后共 **422 个环境常量（含结构投影、构造器、方程引理与私有辅助 `christiansenTerm_smul`，并非源码关键字计数）**；**0 `sorry`、0 `native_decide`**；公理审计 `nonstandard=0`、`unsafe=0`、`axioms=0`，全部定理仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`。锁定的 `ElectrocatalysisGlobalLimits` 模块只读导入、未修改。
 
 | 结论 | 精确 Lean 声明 | 模块:行号 | 信任边界 |
 |---|---|---|---|
@@ -60,6 +60,14 @@
 | 推论 1（纯电势 No-Go） | `pure_potential_pulsing_nogo` | `EnvelopeNoGo.lean:200` | $n_i=1$、$0\le\alpha_i\le1$、$\eta_{\max}>0$ |
 | 推论 1（等 $\alpha$ 顶） | `pure_potential_pulsing_nogo_equal_alpha` | `EnvelopeNoGo.lean:220` | 加 $\alpha_i\equiv\alpha\in(0,1)$；调用锁定 `thm1a_sabatier_global_ceiling` |
 | 推论 1（异质调和顶） | `pure_potential_pulsing_nogo_het` | `EnvelopeNoGo.lean:234` | $m\ge2$、$0<\alpha_i<1$；调用锁定 `thm1a_het_global_ceiling` |
+| 连续周期轨道结构 | `ContinuousPeriodicOrbit` | `Defs.lean:109` | 条件式闭合 $C^1$ 轨道：$\theta(T)=\theta(0)$、单纯形、循环律与边通量可积；不假设 ODE 周期解存在 |
+| 连续周期轨道平均通量 | `ContinuousPeriodicOrbit.avgFlux_sub_adjacent` | `EnvelopeNoGo.lean:703` | 相邻边平均通量相等（对闭合可积轨道） |
+| 连续轨道到占据测度 | `ContinuousPeriodicOrbit.toPeriodicOccupation` | `EnvelopeNoGo.lean:825` | 构造 `PeriodicOccupation` |
+| 连续包络定理 | `continuousPeriodicOrbit_envelope_bound` | `EnvelopeNoGo.lean:837` | 闭合 $C^1$ 轨道；$K^\pm>0$；$\eta$ 仅需有界 |
+| 连续纯电势 No-Go | `continuous_pure_potential_pulsing_nogo` | `EnvelopeNoGo.lean:901` | $n_i\ge0$、$\sum n_i>0$、$0\le\alpha_i\le1$、$\eta(t)\in[\eta_{\min},\eta_{\max}]$；闭合 $C^1$ 轨道 |
+| 一般 $n$ 纯电势 No-Go | `pure_potential_pulsing_nogo_general_n` | `EnvelopeNoGo.lean:886` | $n_i\ge0$、$\sum n_i>0$、$0\le\alpha_i\le1$、$\eta_{\max}>0$；占据测度 |
+| 一般 $n$ Sabatier 顶 | `sabatierCeilingGen` / `sabatier_global_ceiling_general_n` | `EnvelopeNoGo.lean:947` / `:1130` | $n_i\ge0$、等 $\alpha$；$n_i=1$ 退化见 `sabatierCeilingGen_of_n_eq_one` `:951` |
+| 一般 $n$ 异质调和顶 | `hetCeilingGen` / `sabatier_het_global_ceiling_general_n` | `EnvelopeNoGo.lean:1371` / `:1405` | $m\ge2$、$n_i\ge0$、$0<\alpha_i<1$；$n_i=1$ 退化见 `hetCeilingGen_of_n_eq_one` `:1439` |
 | 推论 2（结合能包络） | `bindingEnergy_envelope_bound` | `EnvelopeNoGo.lean:296` | $0\le\alpha_i\le1$、$n_i\ge0$、$\Delta G_i\ge\Delta G_i^{\min}$ |
 | 推论 2（轨道形式） | `dauenhauer_binding_energy_envelope_bound` | `EnvelopeNoGo.lean:317` | 对 `BindingEnergyPulse` 无条件成立 |
 | 推论 2（两步 LSR 闭式） | `dauenhauer_two_step_lsr_closed_form` | `EnvelopeNoGo.lean:431` | $m=2$、等 $\alpha,\nu,E_a$、$x\in[x_{\min},x_{\max}]$ |
@@ -78,7 +86,7 @@
 | D2 效率截止 | `electrolyzer_efficiency_freq_cutoff` | `SelectivityAndCapacitive.lean:103` | $J\le J_{\max}$、$\varepsilon_t>0$、$E_{\rm thermo}/\varepsilon_t-E_{\rm cell}>0$ |
 | D2b galvanic 截止 | `galvanic_net_power_freq_cutoff` | `SelectivityAndCapacitive.lean:154` | $E_{\rm thermo}>\bar\eta$、$P_{\rm out}\ge0$ |
 
-**持续时间 ODE 的信任边界**：Lean 主定理以占据测度 $(\mu,J)$ 或有限相位周期轨道为条件接口；一般时变 ODE 的周期解存在性/Floquet 理论未在 Lean 中形式化（论文正文引用标准 ODE 结论）；离散有限相位周期轨道（`FinitePeriodOrbit`、`BindingEnergyPulse`）为无条件定理。
+**连续时间 ODE 的信任边界**：Lean 通过条件式 `ContinuousPeriodicOrbit` 结构形式化连续时间周期积分桥接：仅要求轨道在一个周期 $T>0$ 后闭合（$\theta(T)=\theta(0)$）、停留于单纯形、满足循环律 $\dot\theta_i=J_{i-1}-J_i$、$\theta$ 与边通量可积，由此推出 `toPeriodicOccupation`、`continuousPeriodicOrbit_envelope_bound` 与 `continuous_pure_potential_pulsing_nogo`（对任意非负 $n_i\ge0$ 与任意有界波形 $\eta(t)\in[\eta_{\min},\eta_{\max}]$，波形无需连续性/周期性）。Lean 不形式化一般非自治 ODE 的周期解存在性/唯一性或 Floquet 理论（不假设 ODE 解存在）；离散有限相位周期轨道（`FinitePeriodOrbit`、`BindingEnergyPulse`）为无条件定理。显式 Sabatier 与异质调和天花板已在任意非负步电子数 $n_i\ge0$（含 $n_i=0$ 纯化学步与 $n_i\ge2$ 多电子步）下证毕，并在 $n_i=1$ 时精确退化回原单位电子结论。
 
 ---
 
@@ -114,7 +122,7 @@
 
 ## 5. 编译与引用质量
 
-- 在 `paper/` 目录使用 `tectonic --keep-logs main.tex` 编译，生成 `main.pdf`（26 页，A4）。
+- 在 `paper/` 目录使用 `tectonic --keep-logs main.tex` 编译，生成 `main.pdf`（27 页，A4）。
 - `main.log` 统计：**0 Error**、**0 Undefined references/citations**、**0 hyperref PDF string warning**、**0 严重 Overfull `\hbox`**、0 缺失字符；仅有若干轻微 Underfull `\hbox` 提示与 1 条 utf8 引擎忽略 inputenc 的提示（不影响排版）。
 - `references.bib`：共 **54 条**文献（均经 Crossref/arXiv 元数据核对），正文 `\cite` 覆盖率 **100%**（0 条未引用、0 条缺失）。
 
@@ -122,6 +130,6 @@
 
 ## 6. 归档状态与复现说明
 
-- Lean 4.36 模块（[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)，5 模块、1,901 行、280 环境常量、`nonstandard=0`）与开源工具（[`tools/dynamic_electrocatalysis/`](../../tools/dynamic_electrocatalysis/)，8 文件）均已推送至公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `10999010`，全长 `109990101068c2d093ab484a783b7816c9f25796`），待审定后提 PR 合入 `main`；论文正文与数据可用性声明均已锚定该公开提交。
+- Lean 4.36 模块（[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)，5 模块、2,757 行、422 环境常量、`nonstandard=0`）与开源工具（[`tools/dynamic_electrocatalysis/`](../../tools/dynamic_electrocatalysis/)，8 文件）均已推送至公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`；论文正文与数据可用性声明均已锚定该公开提交。
 - 从仓库检出复现时，计算器与图谱脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.DynamicElectrocatalysis.Statement` 可复核形式化声明。
 - 数据缺口与保留假设（归档说明）：D7 实验频率/电位窗口需查原文 SI；D3/D4 的频率与电位窗口、D8 的槽压/TOF 需补公开 SI；D2 的 $E_{\rm thermo}=1.15$ V 与 $J_{\max}=1$ s⁻¹ 目前为显式假设，如原文给出实测值应替换并重算；所有 $C_{\rm dl}$ 数值均按 10–40 $\mu\mathrm{F\,cm^{-2}}$ 灵敏度带报告。

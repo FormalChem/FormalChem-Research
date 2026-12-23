@@ -28,7 +28,7 @@
 
 ## At a Glance
 
-- **23 self-contained studies** under [`studies/`](studies/) — **496 compiled paper pages**, a Chinese deep-dive guide for every study, and **10,549 in-house Lean 4 files**: **1,535** in the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,461) and **9,014** in bundled study workspaces and evidence, plus **71** vendored `GACPersistence` modules (**1,606 root Lake modules** in total).
+- **23 self-contained studies** under [`studies/`](studies/) — **514 compiled paper pages**, a Chinese deep-dive guide for every study, and **10,550 in-house Lean 4 files**: **1,536** in the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462) and **9,014** in bundled study workspaces and evidence, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total).
 - **Verification standard:** every kernel-checked theorem has zero `sorry`, no custom axioms, and depends only on `{propext, Classical.choice, Quot.sound}`. Each study states its own trust boundary — what is proved in the Lean kernel, what is certified by exact-arithmetic replay, and what is proved analytically in the paper. Nineteen audited statement files are byte-locked in [`registry/statement_hashes.json`](registry/statement_hashes.json).
 
 | Repository | Role |
@@ -75,7 +75,7 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
-| [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | Full Lean Kernel | Tristability and five positive steady states in the full ERK network |
+| [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | Full Lean Kernel | Tristability and five positive steady states in the full ERK network: disproof of Conjecture 5.10 with sharp spectral/Hurwitz certificates |
 | [`enzyme-crnt`](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文](studies/enzyme-crnt/README.zh-CN.md) | Full Lean Kernel | Two open conjectures in enzymatic chemical reaction network theory resolved |
 | [`lower-endotactic-persistence`](studies/lower-endotactic-persistence/) · [PDF](studies/lower-endotactic-persistence/paper/main.pdf) · [中文](studies/lower-endotactic-persistence/README.zh-CN.md) | Full Lean Kernel | Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotactic reaction networks |
 
@@ -98,14 +98,14 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
 | [`electrocatalysis-limits`](studies/electrocatalysis-limits/) · [PDF](studies/electrocatalysis-limits/paper/main.pdf) · [中文](studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic–thermodynamic limits in multi-step electrocatalysis |
-| [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs |
-| [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves |
+| [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
+| [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves: smooth boundary-layer curvature, end-to-end two-step Frumkin deriv, and general-$n$ selectivity boxes |
 
 ### Thermodynamics (1)
 
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
-| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy |
+| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a paper-level closed-form reduction to tabulated parameters |
 
 ### OrganicAndInorganic (1)
 
@@ -134,7 +134,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 
 ```text
 studies/    23 self-contained studies: paper/, README.md, README.zh-CN.md, evidence/, workspaces/
-lean/       1,535 root Lake modules: Papers/ (66), ComparatorChallenges/ (8), Conjectures/ (1,461)
+lean/       1,536 root Lake modules: Papers/ (66), ComparatorChallenges/ (8), Conjectures/ (1,462)
 docs/       GETTING_STARTED.md · CATALOG.md · ARCHITECTURE.md · REPRODUCIBILITY.md
 registry/   studies.json · workspaces.json · formalization.yaml · statement_hashes.json
 scripts/    verify.py · check_repo.py · check_statement_hashes.py · verify_axioms.sh · build_all.sh

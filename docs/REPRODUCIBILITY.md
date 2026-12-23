@@ -67,7 +67,7 @@ python3 -B scripts/verify.py lj2d-crystallization                 # run the veri
 bash scripts/build_all.sh
 ```
 
-This builds `GACPersistence`, `Papers`, `ComparatorChallenges`, and `Conjectures` (1,606 root-buildable Lean modules in total), then prints the catalog of non-root `workspaces`, `rooted_verifiers`, and `external_archives` from [`registry/workspaces.json`](../registry/workspaces.json) that are not run by `build_all.sh`.
+This builds `GACPersistence`, `Papers`, `ComparatorChallenges`, and `Conjectures` (1,607 root-buildable Lean modules in total), then prints the catalog of non-root `workspaces`, `rooted_verifiers`, and `external_archives` from [`registry/workspaces.json`](../registry/workspaces.json) that are not run by `build_all.sh`.
 
 ### Build an individual library or module
 

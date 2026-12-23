@@ -6,7 +6,7 @@ A five-minute path from opening the repository to verifying a result.
 
 Each directory under [`studies/`](../studies/) is one self-contained research study:
 
-- `paper/main.pdf` — the compiled manuscript (496 pages across all 23 studies).
+- `paper/main.pdf` — the compiled manuscript (514 pages across all 23 studies).
 - `README.md` — a one-page English landing page with the key result and verification command.
 - `README.zh-CN.md` — a Chinese deep-dive guide.
 - `evidence/` and `workspaces/` — verification artifacts and standalone Lean developments, where present.
