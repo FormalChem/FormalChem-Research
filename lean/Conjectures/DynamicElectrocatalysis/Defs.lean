@@ -12,6 +12,7 @@ redefines a static object.
 import Conjectures.ElectrocatalysisGlobalLimits.Core
 import Conjectures.ElectrocatalysisGlobalLimits.SabatierLSR
 import Conjectures.ElectrocatalysisGlobalLimits.NonlinearCO2RR
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 namespace Conjectures.DynamicElectrocatalysis
 
@@ -90,6 +91,52 @@ theorem FinitePeriodOrbit.toPeriodicOccupation {m : ℕ} [NeZero m] {ι : Type*}
     have hw := O.weight_nonneg r
     nlinarith [mul_le_mul_of_nonneg_left h1 hw,
       mul_le_mul_of_nonneg_left h2 hw]
+
+/-! ## §2b. Continuous-time C¹ periodic orbits -/
+
+/-- Instantaneous edge flux `J_i = kp i * θ i - km i * θ (i + 1)` on the `m`-site cycle. -/
+def edgeFlux {m : ℕ} [NeZero m] (kp km θ : Fin m → ℝ) (i : Fin m) : ℝ :=
+  kp i * θ i - km i * θ (i + 1)
+
+/-- A continuous-time `C¹` periodic solution of the chemical master equation on the
+`m`-site cycle, driven by time-dependent rates `(kp t, km t)` pointwise dominated by
+the rate envelope `(Kp, Km)`.
+
+The occupation curve `θ` is periodic with period `T > 0`, stays on the probability
+simplex at every `t ∈ [0, T]`, and satisfies the one-dimensional circulation
+conservation law `θ̇_i = J_{i-1} - J_i` on `[0, T]`. Integrability of `θ` and of the
+edge fluxes is assumed explicitly so that all cycle averages are well defined. -/
+structure ContinuousPeriodicOrbit {m : ℕ} [NeZero m] (Kp Km : Fin m → ℝ) where
+  T : ℝ
+  T_pos : 0 < T
+  θ : ℝ → Fin m → ℝ
+  kp : ℝ → Fin m → ℝ
+  km : ℝ → Fin m → ℝ
+  periodic : ∀ i, θ T i = θ 0 i
+  nonneg : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i, 0 ≤ θ t i
+  sum_eq_one : ∀ t ∈ Set.Icc (0 : ℝ) T, ∑ i, θ t i = 1
+  kp_le : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i, kp t i ≤ Kp i
+  km_ge : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i, Km i ≤ km t i
+  deriv : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i,
+    HasDerivAt (fun s => θ s i)
+      (edgeFlux (kp t) (km t) (θ t) (i - 1) - edgeFlux (kp t) (km t) (θ t) i) t
+  θ_integrable : ∀ i, IntervalIntegrable (fun t => θ t i) MeasureTheory.volume 0 T
+  flux_integrable : ∀ i, IntervalIntegrable
+    (fun t => edgeFlux (kp t) (km t) (θ t) i) MeasureTheory.volume 0 T
+
+namespace ContinuousPeriodicOrbit
+
+variable {m : ℕ} [NeZero m] {Kp Km : Fin m → ℝ} (O : ContinuousPeriodicOrbit Kp Km)
+
+/-- Cycle-averaged edge flux `T⁻¹ ∫₀ᵀ J_i(t) dt` at edge `i`. -/
+def avgFlux (i : Fin m) : ℝ :=
+  O.T⁻¹ * ∫ t in (0 : ℝ)..O.T, edgeFlux (O.kp t) (O.km t) (O.θ t) i
+
+/-- Cycle-averaged occupation measure `μ i = T⁻¹ ∫₀ᵀ θ_i(t) dt`. -/
+def meanOcc (i : Fin m) : ℝ :=
+  O.T⁻¹ * ∫ t in (0 : ℝ)..O.T, O.θ t i
+
+end ContinuousPeriodicOrbit
 
 /-! ## §3. Linear free-energy (BEP/LSR) binding-energy-modulated rates -/
 

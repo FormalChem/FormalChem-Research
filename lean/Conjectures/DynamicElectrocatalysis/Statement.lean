@@ -24,7 +24,9 @@ export Conjectures.DynamicElectrocatalysis (PeriodicOccupation FinitePeriodOrbit
   BindingEnergyPulse sabatierG sabatierPrefactor electrolyzerEfficiency
   galvanicNetPower fastAplus fastAminus fastLimitFlux fastUEff fastPhi
   herFlux totalElectronFlux co2FaradaicEfficiency squareWaveAverage bepFwd bepRev
-  twoStepKp twoStepKm)
+  twoStepKp twoStepKm edgeFlux ContinuousPeriodicOrbit sabatierMeanExpGen
+  sabatierDenomGen sabatierCeilingGen diagonalExponentGen maxElectronNumber
+  minElectronNumber hetCeilingGen)
 
 /-! ## §2. Theorem U and Corollary 1 (pure-potential pulsing No-Go) -/
 
@@ -131,6 +133,38 @@ alias electrolyzerEfficiency_mem_Ioo := Conjectures.DynamicElectrocatalysis.elec
 alias electrolyzer_efficiency_freq_cutoff := Conjectures.DynamicElectrocatalysis.electrolyzer_efficiency_freq_cutoff
 
 alias galvanic_net_power_freq_cutoff := Conjectures.DynamicElectrocatalysis.galvanic_net_power_freq_cutoff
+
+/-! ## §7. Continuous-time C¹ periodic orbits and general step electron counts -/
+
+alias continuousPeriodicOrbit_avgFlux_sub_adjacent := Conjectures.DynamicElectrocatalysis.ContinuousPeriodicOrbit.avgFlux_sub_adjacent
+alias continuousPeriodicOrbit_avgFlux_eq_zero := Conjectures.DynamicElectrocatalysis.ContinuousPeriodicOrbit.avgFlux_eq_zero
+alias continuousPeriodicOrbit_meanOcc_nonneg := Conjectures.DynamicElectrocatalysis.ContinuousPeriodicOrbit.meanOcc_nonneg
+alias continuousPeriodicOrbit_meanOcc_sum := Conjectures.DynamicElectrocatalysis.ContinuousPeriodicOrbit.meanOcc_sum
+alias continuousPeriodicOrbit_avgFlux_le_envelope := Conjectures.DynamicElectrocatalysis.ContinuousPeriodicOrbit.avgFlux_le_envelope
+alias continuousPeriodicOrbit_toPeriodicOccupation := Conjectures.DynamicElectrocatalysis.ContinuousPeriodicOrbit.toPeriodicOccupation
+alias continuousPeriodicOrbit_envelope_bound := Conjectures.DynamicElectrocatalysis.continuousPeriodicOrbit_envelope_bound
+alias continuousPeriodicOrbit_envelope_bound_apply := Conjectures.DynamicElectrocatalysis.continuousPeriodicOrbit_envelope_bound_apply
+alias continuous_pure_potential_pulsing_nogo := Conjectures.DynamicElectrocatalysis.continuous_pure_potential_pulsing_nogo
+
+alias kFwd_mono_eta_of_nonneg := Conjectures.DynamicElectrocatalysis.kFwd_mono_eta_of_nonneg
+alias kRev_anti_eta_of_nonneg := Conjectures.DynamicElectrocatalysis.kRev_anti_eta_of_nonneg
+alias pure_potential_pulsing_nogo_general_n := Conjectures.DynamicElectrocatalysis.pure_potential_pulsing_nogo_general_n
+alias pure_potential_pulsing_nogo_general_n_equal_alpha := Conjectures.DynamicElectrocatalysis.pure_potential_pulsing_nogo_general_n_equal_alpha
+alias pure_potential_pulsing_nogo_general_n_het := Conjectures.DynamicElectrocatalysis.pure_potential_pulsing_nogo_general_n_het
+alias sabatierCeilingGen_of_n_eq_one := Conjectures.DynamicElectrocatalysis.sabatierCeilingGen_of_n_eq_one
+alias sum_cumElec_sub := Conjectures.DynamicElectrocatalysis.sum_cumElec_sub
+alias diagonalExponentGen_mean := Conjectures.DynamicElectrocatalysis.diagonalExponentGen_mean
+alias denom_eq_diagonals_gen := Conjectures.DynamicElectrocatalysis.denom_eq_diagonals_gen
+alias sabatierDenomGen_pos := Conjectures.DynamicElectrocatalysis.sabatierDenomGen_pos
+alias sabatierDenomGen_le_denom := Conjectures.DynamicElectrocatalysis.sabatierDenomGen_le_denom
+alias sabatierCeilingGen_eq_ratio := Conjectures.DynamicElectrocatalysis.sabatierCeilingGen_eq_ratio
+alias sabatier_global_ceiling_general_n := Conjectures.DynamicElectrocatalysis.sabatier_global_ceiling_general_n
+alias cumElec_succ_eq := Conjectures.DynamicElectrocatalysis.cumElec_succ_eq
+alias le_maxElectronNumber := Conjectures.DynamicElectrocatalysis.le_maxElectronNumber
+alias minElectronNumber_le := Conjectures.DynamicElectrocatalysis.minElectronNumber_le
+alias sabatier_het_denom_lower_gen := Conjectures.DynamicElectrocatalysis.sabatier_het_denom_lower_gen
+alias sabatier_het_global_ceiling_general_n := Conjectures.DynamicElectrocatalysis.sabatier_het_global_ceiling_general_n
+alias hetCeilingGen_of_n_eq_one := Conjectures.DynamicElectrocatalysis.hetCeilingGen_of_n_eq_one
 
 end
 
