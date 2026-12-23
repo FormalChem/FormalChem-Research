@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖有限秩、可数秩、迹类以及一般紧正自旋收缩算子（经由显式谱表示与谱密度形式化；对紧正收缩算子，结论针对谱表示给出的扩展实值交换与密度泛函，未在所述可积性假设之外断言有限迹或有限 Bochner 泛函）——我们在 **Lean 4.36.0 内核中零外部数值预言机地证毕** Stage 8 通用上界：$C < 1091839549855/10^{12} = 1.091839549855 < 1.091840$，$C/2^{1/3} < 866593625011/10^{12} = 0.866593625011 < 0.867$，并由此直接蕴含全局增强因子基准 $F_x = C/C_{\mathrm{Dirac}} < 1173357712963/10^{12} = 1.173357712963 < 1.174$。该数值与同期 Ye Li 预印本（`arXiv:2612.19596v2`，六位小数舍入标题为 $C \le 1.091840$；其式 S41 给出更精确的 $1.091839180624$，比本文的 $1.091839549855$ 紧 $0.000000369231$；计算证书基于 C++17 辅助的整数与有理算术，尚待同行评审与独立核验）的六位小数舍入标题一致，同时在信任基础（纯 Lean 4.36.0 内核，无 C++17/`Arb`）与算子类（全部紧正收缩算子 $0 \le S \le 1$，不限于有限秩 Slater 行列式）两方面严格更强；独立的 `Stage8N2Sharp` 开发还在纯 Lean 4.36.0 中无条件证毕双电子尖锐常数 $C_2 = C_1 > 1.091817185$。
 >
-> - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact Spectral Densities of Positive Contractions*（25 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
+> - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact Spectral Densities of Positive Contractions*（26 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
 > - **Stage 8 通用证明（当前主结果）**：`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`（3,768 文件、92 MB，已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Stage8Universal.ARCHIVE.md`](workspaces/Stage8Universal.ARCHIVE.md)）给出 $D=512$ 轮廓证书（3,585 个 Lean 4.36.0 模块的闭包：3,555 个 $D=512$ 模块与 30 个共享前置模块；248,610 条内核审计声明）及 $D=128$ 中间证书（204 个 Stage 8 模块、21,498 条审计声明），两者均仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`；[`studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/) 给出双电子尖锐界（`sharp_constants : C2 = C1 ∧ 1091817185 / 10^9 < C1`，19 个模块、476 条审计声明）。
 > - **Stage 7C 框架（早期里程碑）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，5,237 个模块、122,460 条审计声明；完整闭包与验证脚本归档于标签 `v2.0-pre-cleanup-archive`，当前目录仅保留 [`TraceClass.lean`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/TraceClass.lean)）给出 $C < 1.09235112$、$C/2^{1/3} < 0.86699966 < 0.867$ 与 $F_x < 1.17390748 < 1.174$，建立了复 Hermitian Schur–Bochner 对偶与全秩/紧算子延拓框架；其数值上界已被 Stage 8 严格改进。
 
@@ -51,7 +51,7 @@ Stage 7C 在 Lean 4.36.0 内核中构造并严格验证了具有 55 位分子与
 
 $$C < 1.09235112, \qquad \frac{C}{2^{1/3}} < 0.86699966 < 0.867 \;\Longrightarrow\; F_x = \frac{C}{C_{\mathrm{Dirac}}} < 1.17390748 < 1.174.$$
 
-Stage 7C 的规模为 5,237 个模块（227,270 行）与 122,460 条审计声明，建立了复 Hermitian Schur–Bochner 对偶、80 位有符号定点与变阶 Lobatto 内核引擎，以及向可数秩、迹类与紧算子的 Fatou 延拓；其数值上界已被 Stage 8 严格改进。下表与 `main.pdf` Table 1（p. 6）逐行对应，汇总了精确交换常数的演进脉络与各自验证基础：
+Stage 7C 的规模为 5,237 个模块（227,270 行）与 122,460 条审计声明，建立了复 Hermitian Schur–Bochner 对偶、80 位有符号定点与变阶 Lobatto 内核引擎，以及向可数秩、迹类与紧算子的 Fatou 延拓；其数值上界已被 Stage 8 严格改进。下表与 `main.pdf` Table 1（p. 7）逐行对应，汇总了精确交换常数的演进脉络与各自验证基础：
 
 | 上界来源 / 基准 | 单自旋 $C_{\mathrm{pol}}$ | 非极化 $C_{\mathrm{unpol}}$ | 增强因子 $F_x$ | 验证基础 |
 | :--- | ---: | ---: | ---: | :--- |
@@ -175,17 +175,17 @@ Lean 内核保证了从形式化定义到 Stage 8 Theorems 2.9–2.10 与 Stage 
 
 在数学物理、密度泛函理论与形式化验证的交叉层面，本研究的核心价值集中在三个互补方向：其一，Stage 8 在 **零外部数值预言机的纯 Lean 4.36.0 内核**中证毕 $C < 1.091839549855 < 1.091840$、$C/2^{1/3} < 0.866593625011 < 0.867$ 与 $F_x < 1.173357712963 < 1.174$，其数值与 Ye Li 预印本的六位小数舍入标题（$\le 1.091840$）一致（其式 S41 的未舍入值 $1.091839180624$ 略紧），同时以纯内核认证覆盖全部紧正收缩算子 $0 \le S \le 1$；其二，`Stage8N2Sharp` 在纯 Lean 4.36.0 中无条件证毕双电子尖锐常数 $C_2 = C_1 > 1.091817185$；其三，Stage 7C 建立了复 Hermitian Schur–Bochner 对偶、80 位 Lobatto 引擎与显式连续算子形式化框架，并经单调收敛 / Fatou 传递与内核证毕的 $L^2(\mathbb{R}^3,\mathbb{C})$ 谱定理覆盖四类嵌套 1-RDM。
 
-以下导读表按读者需求精准对应最终 25 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
+以下导读表按读者需求精准对应最终 26 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
 
 | 读者关注点 | 推荐阅读章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 3–4）与 Table 1（p. 6）、Sec. 2.2–2.4（pp. 8–9） | `Stage8Universal/D512/Main.lean`、`Stage8N2Sharp/Main.lean`、`Objective.lean` |
+| **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 3–4）与 Table 1（p. 7）、Sec. 2.2–2.4（pp. 8–9） | `Stage8Universal/D512/Main.lean`、`Stage8N2Sharp/Main.lean`、`Objective.lean` |
 | **精读四类 1-RDM 定义与 Stage 7C/Stage 8 主定理** | Sec. 2（pp. 5–9，Defs. 2.1–2.4，Thms. 2.5–2.10） | `SchurPSDDuality.lean`、`TraceClass.lean`、`UnconditionalTraceClass.lean`、`Stage8Universal/Main.lean` |
-| **理解 Stage 8 双电子尖锐界 $C_2 = C_1$** | Sec. 7.1（p. 16） | `Stage8N2Sharp/VariationalC1.lean`、`ScalarS54.lean`、`Fillmore3D.lean`、`Balance.lean` |
+| **理解 Stage 8 双电子尖锐界 $C_2 = C_1$** | Sec. 7.1（p. 17） | `Stage8N2Sharp/VariationalC1.lean`、`ScalarS54.lean`、`Fillmore3D.lean`、`Balance.lean` |
 | **理解 Stage 8 $D=128$ / $D=512$ 通用证书与五次 Bernstein 见证** | Sec. 7.2（pp. 17–18）、Table 3（p. 18） | `Stage8Universal/D512/Main.lean`、`Analytic/QuinticForm.lean`、`Analytic/ProfileReduction.lean`、`D512/Core/Partition.lean` |
 | **查看 Stage 8 与 Ye Li 预印本的对照** | Sec. 7.3（p. 18） | `evidence/Stage8Universal/Verification.D512.txt`（工作区源码 `Stage8Universal/` 归档于 `v3.0-pre-overhaul-archive`） |
 | **理解 Stage 7C 复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 10–12，Table 2 在 p. 12） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
 | **查看 Stage 7C 二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 12–13） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
-| **深入了解 Stage 7C 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 13–14） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
-| **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 14–15） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
-| **核查模块清单、公理审计与开放边界** | Sec. 8–9（pp. 18–22，Table 4 在 p. 19）、Appendix A（p. 23，Table 5 在 p. 24） | `verify.py`、`verify_d512.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
+| **深入了解 Stage 7C 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 13–15） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
+| **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 15–16） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
+| **核查模块清单、公理审计与开放边界** | Sec. 8–9（pp. 19–23，Table 4 在 p. 20）、Appendix A（p. 24，Table 5 在 p. 25） | `verify.py`、`verify_d512.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |

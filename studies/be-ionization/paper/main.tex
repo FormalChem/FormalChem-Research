@@ -1565,6 +1565,7 @@ proved on paper here.
 \begin{figure}[htbp]
 \centering
 \resizebox{\textwidth}{!}{%
+\hyphenpenalty=10000\exhyphenpenalty=10000
 \begin{tikzpicture}[
   font=\scriptsize,
   box/.style={draw=fcNavy, line width=0.4pt, rounded corners=1.5pt, fill=white,
@@ -1574,9 +1575,9 @@ proved on paper here.
   acc/.style={box, draw=fcTeal, line width=0.6pt, fill=white},
   arr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, draw=fcSlate, line width=0.5pt},
   darr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, draw=fcSlate, line width=0.5pt, dashed},
-  lbl/.style={font=\scriptsize\sffamily, text=fcSlate, inner sep=1pt}
+  lbl/.style={font=\scriptsize\sffamily, text=fcSlate, inner sep=1.5pt, fill=white}
 ]
-\node[acc, text width=4.7cm] (kern) at (2.7,7.0)
+\node[acc, text width=4.6cm] (kern) at (2.5,7.0)
   {\textbf{Kernel-checked layer (unconditional)}\\
    19 declarations in Lean~4.36.0\\
    \code{Bernstein}: 1D/2D Bernstein criteria (6)\\
@@ -1584,13 +1585,13 @@ proved on paper here.
    \code{HomogeneousBe7}: 11-leaf screen, $N\ge7$ (4)\\
    \code{RadialRiccati}+\code{RiccatiData}:\\
    four certificates, 160 intervals (5)};
-\node[tbox, text width=4.7cm] (p4) at (2.7,3.8)
+\node[tbox, text width=4.6cm] (p4) at (2.5,3.8)
   {\textbf{P4 occupation count (paper)}\\
    Pauli/Ky Fan margin\\
    $2\tau_0+2\tau_1+(N-4)\tau_2$\\
    $+Ng-U_0/2=-191/200+(6/35)N$\\
    $\ge49/200$ at $N=7$};
-\node[acc, text width=4.4cm] (criterion) at (7.5,5.9)
+\node[acc, text width=5.4cm] (criterion) at (8.6,5.6)
   {\textbf{Composite criterion (Field 3)}\\
    Theorem~\ref{thm:criterion}: zero-box,\\
    $\beta=1/2$, no moments, screen $g=4/7$\\
@@ -1599,7 +1600,7 @@ proved on paper here.
    Part C: Pauli/Ky Fan occupation\\
    $\Rightarrow E(N,4)=E(N-1,4)$ and no\\
    $L^2$ eigenfunction at or below threshold};
-\node[tbox, text width=4.1cm] (iface) at (12.1,8.1)
+\node[tbox, text width=4.8cm] (iface) at (15.7,8.0)
   {\textbf{\code{AtomicSpectralModel}}\\
    five fields: \code{hvz\_mono},\\
    \code{rayleigh\_ritz\_1s2\_2s2},\\
@@ -1609,23 +1610,23 @@ proved on paper here.
    \code{riccati\_supersolution}\\
    (Field 5, paper Lemmas~6.1--6.2);\\
    \emph{no Nonempty witness in Lean}};
-\node[acc, text width=4.1cm] (main) at (12.1,4.4)
+\node[acc, text width=4.8cm] (main) at (15.7,4.2)
   {\textbf{\code{Main.lean} (conditional)}\\
    \code{be\_nonbinding\_ge\_seven}\\
    \code{be\_ionization\_bound\_le\_six}\\
    Theorem~\ref{thm:main}: $N_c(4)\le6$;\\
    $E(N,4)=E(N-1,4)$ for all $N\ge7$;\\
    $H_{N,4}$ has no threshold eigenfunction};
-\node[ext, text width=13.3cm] (paper) at (7.4,1.2)
+\node[ext, text width=17.0cm] (paper) at (9.1,1.2)
   {\textbf{Paper-level analytic boundary and provenance}\\
    Fields 1, 2, 4: established literature (HVZ, Rayleigh--Ritz/min--max, angular-momentum monotonicity). Field 3: Theorem~\ref{thm:criterion} proved in this paper. Field 5: Barta--Sturm multi-cut criterion proved in this paper.\\
    Lean kernel + standard axioms $\{\code{propext},\code{Classical.choice},\code{Quot.sound}\}$; zero \code{sorry}/\code{admit}/\code{axiom}/\code{native\_decide}/\code{ofReduceBool}; no phase-space box tree.};
 \draw[arr] (kern.east) -- (criterion.west);
 \draw[arr] (p4.east) -- (criterion.south west);
 \draw[darr] (criterion.north east) -- node[lbl,above] {Field 3} (iface.south west);
-\draw[darr] (iface.south) -- node[lbl,right] {quantified over $M$} (main.north);
+\draw[darr] (iface.south) -- node[lbl,left] {quantified over $M$} (main.north);
 \draw[arr] (criterion.south east) -- node[lbl,below] {assembly} (main.west);
-\draw[darr] (paper.north) .. controls (7.4,2.4) and (9.5,2.4) .. (main.south);
+\draw[darr] (paper.north) .. controls (9.1,2.2) and (12.8,2.2) .. (main.south);
 \end{tikzpicture}}
 \caption{Zero-box proof flow and trust boundary for $N_c(4)\le6$. The
 finite-dimensional certificates are unconditional Lean~4.36.0 kernel theorems.

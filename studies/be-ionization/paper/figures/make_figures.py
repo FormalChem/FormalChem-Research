@@ -2,12 +2,12 @@
 
 The Riccati knot/cut data are read from evidence/cert/riccati_certs.json;
 the energy and occupation parameters are printed verbatim in the manuscript
-(Section 1.2, Proposition 4.1, Theorem 5.3, Theorem 6.5, and Eq. (1.3)).
+(Section 1.2, Proposition 4.1, Lemma 5.3, Lemma 6.5, Theorems 5.6 and 6.6,
+and Eq. (1.3)).
 """
 from pathlib import Path
 import json
 import sys
-from fractions import Fraction
 
 import matplotlib
 matplotlib.use("Agg")
@@ -19,8 +19,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "templates"))
 from formalchem_figstyle import (  # noqa: E402
-    apply_formalchem_style, savefig_clean,
-    NAVY, TEAL, AMBER, CORAL, SLATE, TINT, RULE,
+    apply_formalchem_style,
+    NAVY, TEAL, CORAL, SLATE, TINT, RULE,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -34,7 +34,7 @@ def frac(pair):
 def main():
     apply_formalchem_style()
     certs = json.loads(CERT_JSON.read_text())
-    fig = plt.figure(figsize=(6.5, 3.15), layout="constrained")
+    fig = plt.figure(figsize=(6.5, 3.25), layout="constrained")
     gs = GridSpec(2, 2, figure=fig, width_ratios=[1.62, 1.0], height_ratios=[1.0, 1.0],
                   hspace=0.10, wspace=0.10)
 
@@ -47,10 +47,8 @@ def main():
         rpos = [r for r in rknots if r > 0]
         r_end = rknots[-1]
         cuts = [frac(c) for c in cert["cuts"]]
-        alpha = frac(cert["tailAlpha"])
         nseg = cert["summary"]["segments"]
         ell = cert["ell"]
-        tau = frac(cert["tau"])
         ax.hlines(y, min(rpos), r_end, color=RULE, lw=4.0, alpha=0.85, zorder=1)
         ax.vlines(rpos, y - 0.16, y + 0.16, color=SLATE, lw=0.55, alpha=0.75, zorder=2)
         for c in cuts:
@@ -94,7 +92,7 @@ def main():
                  xy=(7, 0.245), xytext=(10, 0.25), fontsize=8.5, color=TEAL,
                  arrowprops=dict(arrowstyle="-", color=TEAL, lw=0.6))
     axb.set_xlim(7, 25)
-    axb.set_ylim(0, 3.0)
+    axb.set_ylim(0, 9.0)
     axb.set_xlabel(r"electron number $N$")
     axb.set_ylabel("margin (Ha)")
     axb.set_title("(b) Pauli/Ky Fan occupation margin", loc="left", fontsize=10)
@@ -113,10 +111,10 @@ def main():
     axc.plot(NN, delta, color=NAVY, lw=1.2)
     axc.plot([6], [(791.0 * 6 - 5427.0) / 1000.0], marker="X", ms=6.5, color=CORAL, zorder=5)
     axc.plot([7], [(791.0 * 7 - 5427.0) / 1000.0], marker="o", ms=5.0, color=TEAL, zorder=5)
-    axc.annotate(r"$\delta_6=-681/1000<0$", xy=(6, -0.681), xytext=(5.08, 2.85),
+    axc.annotate(r"$\delta_6=-681/1000<0$", xy=(6, -0.681), xytext=(5.08, 3.20),
                  fontsize=8.5, color=CORAL,
                  arrowprops=dict(arrowstyle="-", color=CORAL, lw=0.6))
-    axc.annotate(r"$\delta_7=11/100>0$", xy=(7, 0.11), xytext=(5.08, 1.95),
+    axc.annotate(r"$\delta_7=11/100>0$", xy=(7, 0.11), xytext=(5.08, 1.35),
                  fontsize=8.5, color=TEAL,
                  arrowprops=dict(arrowstyle="-", color=TEAL, lw=0.6))
     axc.set_xlim(5, 12)

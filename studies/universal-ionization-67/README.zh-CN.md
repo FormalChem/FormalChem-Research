@@ -3,7 +3,7 @@
 **一句话核心结论：** 对非相对论、自旋 $\frac{1}{2}$、无穷重原子核的库仑原子体系，本文证明了对任意正整数核电荷 $Z \ge 1$ 一律成立无条件显式界 $N_c(Z) \le Z + 160\,Z^{6/7}$（等价地，凡 $N > Z + 160\,Z^{6/7}$ 均有 $E(N,Z)=E(N-1,Z)$ 且阈值及以下无非零 $L^2$ 本征函数）；完整证明已在 Lean 4.36.0 内核中核验，主定理签名仅含 `Z : ℕ` 与 `1 ≤ Z`，不携带任何解析前提，仅依赖三条标准内核公理。
 
 - **英文原题：** *Unconditional Asymptotic Neutrality with an Explicit Excess: $N_c(Z)\le Z+160\,Z^{6/7}$ for Every Nuclear Charge, Machine-Checked in Lean 4*
-- **论文 PDF：** [main.pdf](paper/main.pdf)（14 页；源文件 [main.tex](paper/main.tex)）
+- **论文 PDF：** [main.pdf](paper/main.pdf)（15 页；源文件 [main.tex](paper/main.tex)）
 - **Lean 4 形式化目录：** [`lean/Conjectures/UniversalIonization/Stage9Unconditional67/`](../../lean/Conjectures/UniversalIonization/Stage9Unconditional67/)
 
 ---
@@ -109,17 +109,17 @@ $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 
 在方法论上，本文不仅将全 $Z \ge 1$ 无条件机器验证的渐近中性界从 $Z + 180\,Z^{8/9}$ 严格收紧到 $Z + 160\,Z^{6/7}$，而且通过精确刻画均匀壳层涂抹的 $8/9$ 刚性下限与新半径处涂抹退化至 $25/28$ 的现象，揭示了“仅对超额电荷做移除与占据加权填充”这一结构性机制；同时，两分支常数 $159.92$ 与 $156.5$ 均贴近最终常数 $160$（差距在 $2.3\%$ 以内），明确表明仅靠常数优化已不足以继续压低指数。
 
-以下导读表严格对应改后 14 页版 [`main.pdf`](paper/main.pdf) 的最终章节与页码：
+以下导读表严格对应改后 15 页版 [`main.pdf`](paper/main.pdf) 的最终章节与页码：
 
-| 内容 | 位置（14 页版） | 核心要点 |
+| 内容 | 位置（15 页版） | 核心要点 |
 |---|---|---|
 | 标题与摘要 | p.1 | 一页总览主定理、三步机制、公理足迹与范围边界 |
 | 第 1 节：引言、主定理与范围定位 | 第 1 节（p.2–4） | 1.1 历史与 Table 1 界对比；1.2 Theorem 1.1 与四条范围边界；1.3 三步机制总览 |
-| 第 2 节：哈密顿量设定与外部恒等式 | 第 2 节（p.4–5） | 2.1 `HasEigenLeThreshold`、`criticalNumber`、`State` 与层饼公式；2.2 外部估计 Lemma 2.3 |
-| 第 3 节：单一标度与绕过 $8/9$ 下限 | 第 3 节（p.5–6） | 3.1 标度词典（Table 2）与场平衡 $K\cdot R = 16Z^{12/7}$；3.2 `uniform_floor` 与 $25/28$ 退化对比（Table 3） |
-| 第 4 节：近核分支（只移除超额） | 第 4 节（p.6–8） | 4.1 掏空环与 Lemma 4.1；4.2 层损失与近区估计（Lemmas 4.2–4.4）；4.3 二次方程与根 $159.92$（Proposition 4.5） |
+| 第 2 节：哈密顿量设定与外部恒等式 | 第 2 节（p.5） | 2.1 `HasEigenLeThreshold`、`criticalNumber`、`State` 与层饼公式；2.2 外部估计 Lemma 2.3 |
+| 第 3 节：单一标度与绕过 $8/9$ 下限 | 第 3 节（p.6–7） | 3.1 标度词典（Table 2）与场平衡 $K\cdot R = 16Z^{12/7}$；3.2 `uniform_floor` 与 $25/28$ 退化对比（Table 3） |
+| 第 4 节：近核分支（只移除超额） | 第 4 节（p.7–8） | 4.1 掏空环与 Lemma 4.1；4.2 层损失与近区估计（Lemmas 4.2–4.4）；4.3 二次方程与根 $159.92$（Proposition 4.5） |
 | 第 5 节：远区分支（占据加权填充） | 第 5 节（p.8–9） | 5.1 填充估计与矩形模式（Lemmas 5.1–5.2）；5.2 远区代价、$19/20$ 几何塔与 $50x^{36}$ 尾界（Lemmas 5.3–5.4, Proposition 5.5） |
-| 第 6 节：全局装配与常数账本 | 第 6 节（p.9–11） | 6.1 小电荷 Lemma 6.1 与状态界 Theorem 6.2；6.2 本征值界、上确界过渡（Theorem 6.3）、`strict_gain` 与常数账本（Table 4） |
-| 第 7 节：Lean 4 形式化与信任边界 | 第 7 节（p.11–13） | 7.1 15 模块清单（Table 5）与 7 个主声明（Table 6）；7.2 公理审计；7.3 条件型 Thomas–Fermi 路线与 9 项输入 |
-| 第 8 节：开放问题与结构障碍 | 第 8 节（pp.13–14） | 8.1 电离猜想、有限 $Z$ 与 $\mathrm{Be}^{2-}$；8.2 通往显式 $Z + C Z^{5/7}$ 的两道障碍 |
-| 第 9 节：AI 辅助研究披露与参考文献 | 第 9 节、Ref.（p.14） | Claude/Gemini/GPT 协作分工、人工学术责任与 10 篇参考文献 |
+| 第 6 节：全局装配与常数账本 | 第 6 节（p.10–11） | 6.1 小电荷 Lemma 6.1 与状态界 Theorem 6.2；6.2 本征值界、上确界过渡（Theorem 6.3）、`strict_gain` 与常数账本（Table 4） |
+| 第 7 节：Lean 4 形式化与信任边界 | 第 7 节（p.11–14） | 7.1 15 模块清单（Table 5）与 7 个主声明（Table 6）；7.2 公理审计；7.3 条件型 Thomas–Fermi 路线与 9 项输入 |
+| 第 8 节：开放问题与结构障碍 | 第 8 节（p.14） | 8.1 电离猜想、有限 $Z$ 与 $\mathrm{Be}^{2-}$；8.2 通往显式 $Z + C Z^{5/7}$ 的两道障碍 |
+| 第 9 节：AI 辅助研究披露与参考文献 | 第 9 节（pp.14–15）、Ref.（p.15） | Claude/Gemini/GPT 协作分工、人工学术责任与 10 篇参考文献 |

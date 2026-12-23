@@ -43,7 +43,7 @@ unconditional from-scratch in-tree rerun.
 
 ## Contents
 
-- `paper/` — 25-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 26-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/` — `Stage8N2Sharp/`, `SchurPSD/lean/` (`audit_prebuilt`, requires prebuilt `.olean` artifacts), and `Stage7CClosure/TraceClass.lean`; `Stage8Universal/` (including `D512/`, 3,768 files, 92 MB) is archived in the tag `v3.0-pre-overhaul-archive` with sibling pointer `workspaces/Stage8Universal.ARCHIVE.md`; the superseded bulk Stage 7C closure and `Stage7BridgeRepair/` analytic bridge are preserved in the tag `v2.0-pre-cleanup-archive`.
 - `evidence/` — Schur PSD certificates, replay records, audit artifacts, and the preserved Stage 8 verification records `Stage8Universal/Verification.txt` (D=128) and `Stage8Universal/Verification.D512.txt` (D=512); superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 

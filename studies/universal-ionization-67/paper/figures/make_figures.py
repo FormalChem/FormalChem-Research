@@ -1,8 +1,9 @@
 """Quantitative comparison of universal ionization bounds.
 
 All formulas and constants are taken verbatim from the manuscript
-(Theorem 1.1, Table 1, Eq. (6.3) and Section 6.1).  The Fefferman-Seco
-bound Z + C Z^(5/7) is not plotted because its constant C is not explicit.
+(Theorem 1.1, Table 1, Eqs. (25) and (28), and Section 6.1).  The
+Fefferman-Seco bound Z + C Z^(5/7) is not plotted because its constant C
+is not explicit.
 """
 from pathlib import Path
 import sys
@@ -16,7 +17,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "templates"))
 from formalchem_figstyle import (  # noqa: E402
-    apply_formalchem_style, savefig_clean,
+    apply_formalchem_style,
     NAVY, TEAL, AMBER, CORAL, SLATE, TINT, RULE,
 )
 
@@ -36,7 +37,7 @@ def curves(Z):
 
 def main():
     apply_formalchem_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.5, 3.05), layout="constrained")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.5, 3.35), layout="constrained")
 
     style = {
         "ours": dict(color=NAVY, lw=1.7, zorder=5),
@@ -70,9 +71,6 @@ def main():
     # exact proof split and numerical crossover (computed from the displayed formulas)
     z_split = 50.0 ** 14
     ax1.axvline(z_split, color=AMBER, lw=0.8, ls="--", alpha=0.8)
-    ax1.legend(handles=[Line2D([], [], **style[k], label=labels[k])
-                        for k in ["ours", "uniform", "interface", "kinetic", "nam", "lieb"]],
-               loc="upper left", fontsize=8.5, handlelength=1.6, labelspacing=0.25)
 
     # (b) linear-scale small-Z comparison
     Zs = np.linspace(1, 12, 400)
@@ -92,6 +90,14 @@ def main():
              "numerically tighter at small $Z$.",
              transform=ax2.transAxes, ha="left", va="top", fontsize=8.5, color=SLATE,
              bbox=dict(boxstyle="round,pad=0.28", fc=TINT, ec=RULE, lw=0.5))
+
+    # Shared legend below both panels, clear of every curve.
+    fig.legend(
+        handles=[Line2D([], [], **style[k], label=labels[k])
+                 for k in ["ours", "uniform", "interface", "kinetic", "nam", "lieb"]],
+        loc="outside lower center", ncol=3, fontsize=8.0,
+        handlelength=1.6, labelspacing=0.25, columnspacing=1.2,
+    )
 
     fig.savefig(OUT / "fig1_ionization_bounds.pdf")
     plt.close(fig)
