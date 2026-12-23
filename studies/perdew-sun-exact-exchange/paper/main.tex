@@ -4,35 +4,25 @@
 % ---------------------------------------------------------------------------
 \documentclass[11pt]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
 \usepackage{enumitem}
 \usepackage{placeins}
-\usepackage{titlesec}
-\usepackage{microtype}
+\usepackage{graphicx}
 \usepackage[numbers,sort&compress]{natbib}
-\setlength{\emergencystretch}{4em}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
-            pdfauthor={FormalChem Collaboration},
-            pdftitle={Unconditional Machine-Checked Proof of the Global Perdew-Sun
-                      Exact-Exchange Bounds (Fx < 1.174 and C / 2\string^(1/3) < 0.867)
-                      for All Finite-Rank, Trace-Class, and Compact Spectral
-                      Densities of Positive Contractions},
-            pdfkeywords={Lieb-Oxford inequality, Perdew-Sun conjecture,
-                         exact exchange, density functional theory,
-                         Schur-Bochner duality, compact operators,
-                         Bernstein certificate, computer-assisted proof,
-                         Lean 4}]{hyperref}
+\usepackage{formalchem-paper}
+
+\fcPaperMeta{
+  slug=perdew-sun-exact-exchange,
+  domain=Exact-exchange DFT,
+  level=Kernel-verified (Lean 4.36.0),
+  shorttitle=Perdew--Sun exact-exchange bounds,
+  pdftitle={Unconditional Machine-Checked Proof of the Global Perdew-Sun Exact-Exchange Bounds (Fx < 1.174 and C / 2\string^(1/3) < 0.867) for All Finite-Rank, Trace-Class, and Compact Spectral Densities of Positive Contractions},
+  subject={Lieb-Oxford inequality; Perdew-Sun conjecture; exact exchange; density functional theory; Lean 4},
+  keywords={Lieb-Oxford inequality; Perdew-Sun conjecture; exact exchange; density functional theory; Schur-Bochner duality; compact operators; Bernstein certificate; computer-assisted proof; Lean 4}
+}
 
 % --- Spacing & list hygiene -------------------------------------------------
 \setlist{itemsep=2pt, topsep=3pt, parsep=0pt}
-\titlespacing*{\section}{0pt}{1.6ex plus 0.3ex minus 0.2ex}{0.7ex plus 0.1ex}
-\titlespacing*{\subsection}{0pt}{1.1ex plus 0.2ex minus 0.1ex}{0.45ex plus 0.1ex}
-\titlespacing*{\paragraph}{0pt}{0.6ex plus 0.1ex}{0.6em}
 \setcounter{tocdepth}{1}
 
 % --- Author metadata --------------------------------------------------------
@@ -96,7 +86,9 @@ manuscript drafting, and independent cross-model technical auditing by
 responsibility for all claims and proofs.  The self-contained formal
 developments are publicly archived at \RepoURL{} under
 \texttt{studies/perdew-sun-exact-exchange/workspaces/}:
-\texttt{Stage8Universal/} ($D=128$ and $D=512$ universal certificates),
+\texttt{Stage8Universal/} ($D=128$ and $D=512$ universal certificates;
+archived in the tag \texttt{v3.0-pre-overhaul-archive}, with sibling pointer
+\texttt{workspaces/Stage8Universal.ARCHIVE.md}),
 \texttt{Stage8N2Sharp/} (exact two-electron constant), and
 \texttt{Stage7CClosure/} (all-rank and compact-operator framework).}\\[2pt]
 \small \ManuscriptAffiliation \quad$\cdot$\quad \ManuscriptEmail}
@@ -188,6 +180,29 @@ the remaining $2.24\times 10^{-5}$ gap between $1.091839549855$ and $C_1$),
 the pointwise local SCAN inequality $\Fx(\mathbf{r}) \le 1.174$, and the
 many-body Lieb--Oxford constant $C_{\mathrm{LO}}$.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+The Stage~8 bounds are unconditional kernel theorems in Lean~4.36.0:
+\code{Stage8Universal} ($D=128,512$) proves the universal all-rank and
+compact-operator bounds, and \code{Stage8N2Sharp} proves
+$C_2=C_1>1.091817185$. Both use only the standard axioms
+$\{\code{propext},\code{Classical.choice},\code{Quot.sound}\}$ with zero
+\code{sorry}, \code{admit}, custom axioms, \code{native\_decide},
+\code{ofReduceBool}, or \code{trustCompiler}. The \code{Stage8Universal/}
+source tree is archived in the tag \code{v3.0-pre-overhaul-archive} with
+sibling pointer \code{workspaces/Stage8Universal.ARCHIVE.md}; the verification
+records remain in \code{evidence/Stage8Universal/Verification.txt} ($D=128$)
+and \code{evidence/Stage8Universal/Verification.D512.txt} ($D=512$). The
+earlier Stage~7C framework remains the all-rank and compact-operator
+formalization of the Schur--Bochner duality and is superseded numerically by
+Stage~8; the non-Lean C++17/\code{Arb} record and Ye~Li's preprint are
+comparison only and are not in the trusted computing base. The human semantic
+matching of the formal definitions to the Kohn--Sham exchange functional is
+not machine-checked; sharp attainment at $C_1$ for $N\ge3$ and all compact
+$0\le T\le1$, the remaining $2.24\times10^{-5}$ gap, the pointwise local SCAN
+inequality, and the many-body Lieb--Oxford constant $C_{\mathrm{LO}}$ are not
+claimed.
+\end{fcVerificationBox}
 
 {\small\tableofcontents}
 
@@ -425,8 +440,8 @@ Conjectured optimum $C_1$ \cite{PerdewSun2022} & $1.0918172$ & $0.8665759$ & $1.
 \caption{Progression of universal exact-exchange upper bounds in all three
 normalizations ($\Cpol$, $\Cunpol = \Cpol/2^{1/3}$, $\Fx = \Cpol/\Cdirac$).
 The \LeanV{} kernel theorem of Stage~8 \code{Stage8Universal/\allowbreak }
-($D=512$, under
-\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak })
+($D=512$; sources archived in tag \code{v3.0-pre-overhaul-archive} with
+sibling pointer \code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md})
 matches Ye~Li's six-decimal rounded headline ($\le 1.091840$) while covering all compact
 $0 \le T \le 1$; Stage~7C \code{Stage7CClosure/\allowbreak } is the earlier
 kernel milestone superseded numerically by Stage~8.  Both are kept strictly
@@ -440,6 +455,24 @@ and rational arithmetic verification);
 and \code{SchurPSD/\allowbreak lean/\allowbreak } under \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }.}
 \label{tab:comparison}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_certified_bounds.pdf}
+\caption{Certified single-spin exact-exchange bounds and the tight window near
+$C_1$. (a) Published and formalized upper bounds on $C_{\mathrm{pol}}$, with
+horizontal bars measured from $C_1=1.091817185786\ldots$; the many-body
+Lieb--Oxford constant $C_{\mathrm{LO}}$ (Lieb--Oxford 1981) is a distinct
+functional and is not plotted on this $C_{\mathrm{pol}}$ axis. (b) Zoom near
+$C_1$, showing Stage~8 $D=512$ ($C<1.091839549855$), Ye~Li's eq.~S41 value
+($1.091839180624$), the $D=128$ and Stage~7C certificates, and the target
+thresholds $C_{0.867}=0.867\cdot 2^{1/3}$ and
+$C_{\mathrm{PS}}=1.174\,\Cdirac$. (c) Normalized position of the Stage~8
+$D=512$ bound in the three normalizations, with exact certified values
+$C<1.091839549855$, $C/2^{1/3}<0.866593625011<0.867$, and
+$\Fx<1.173357712963<1.174$, and with $C_2=C_1>1.091817185$.}
+\label{fig:perdew-bounds}
+\end{figure}
 
 % ===========================================================================
 \section{Operator Classes, Conventions, and Main Theorems}
@@ -518,8 +551,8 @@ kernel, exchange hole, extended functionals, and Bochner exchange magnitude are
 with Bochner integral
 $\mathcal{E}_{\mathrm{cnt}}[\gamma] := \int_{\R^3}\!\int_{\R^3}
 \frac{\abs{\gamma(x,y)}^2}{2\abs{x-y}}\dd y\dd x$.
-A \code{TraceClassRDM} $\delta$ extends \code{CountableRankRDM} by the finite-trace
-condition \code{summable\_occ : Summable occ} ($\sum_{n=0}^\infty \nu_n < \infty$).
+A \codepath{TraceClassRDM} $\delta$ extends \codepath{CountableRankRDM} by the finite-trace
+condition \code{summable\_occ} (i.e.\ $\mathrm{Summable}\ \mathrm{occ}$, $\sum_{n=0}^\infty \nu_n < \infty$).
 \end{definition}
 
 \begin{remark}[Lean's \code{ENNReal.\allowbreak toReal} $\top = 0$ convention]
@@ -687,18 +720,18 @@ operator with $0 \le T \le 1$ in the Loewner order.
     2\,\mathcal{E}^\infty_{\mathrm{cnt}}[\gamma] \le \mathrm{ofReal}\!\left(\frac{C}{2^{1/3}}\right)
     \int^-_{\R^3}\bigl(2\rho^\infty(x)\bigr)^{4/3}\dd x.
   \]
-\item (\code{traceClass\_operator\_exchange\_unconditional}) If moreover $T$ is
+\item (\codepath{traceClass_operator_exchange_unconditional}) If moreover $T$ is
   trace-class ($\sum_{n=0}^\infty \RePart\langle b_n, T b_n\rangle < \infty$
   for every Hilbert basis $b$), there exist a \code{TraceClassRDM} $\delta$ and
-  a Hilbert basis $b$ with
-  \code{SpectralRepresentation} $T\,(\delta.\code{toCountable\allowbreak RankRDM})\,b$
-  satisfying the extended-real bounds above and, whenever
+  a Hilbert basis $b$ with \code{SpectralRepresentation} for $T$,
+  $\delta.\code{toCountable\allowbreak RankRDM}$, and $b$, satisfying the
+  extended-real bounds above and, whenever
   $\rho_{\R}^{4/3} \in L^1(\R^3)$, both Bochner bounds with constants $C$ and
   $C/2^{1/3}$.
 \end{enumerate}
 \end{theorem}
 
-\subsection{Stage 8 main theorems: exact two-electron constant and universal $D=512$ bounds}
+\subsection{\texorpdfstring{Stage 8 main theorems: exact two-electron constant and universal $D=512$ bounds}{Stage 8 main theorems: exact two-electron constant and universal D=512 bounds}}
 \label{sec:stage8-statements}
 
 Stage~8 exports two families of unconditional kernel theorems that supersede
@@ -865,7 +898,7 @@ $\varepsilon \to 0^+$ limit already taken in \code{S6YukawaUniform.\allowbreak l
   \label{eq:trunc-contact}
 \end{equation}
 
-\subsection{Reduction to the two-variable $(t,u)$ slice inequality}
+\subsection{\texorpdfstring{Reduction to the two-variable $(t,u)$ slice inequality}{Reduction to the two-variable (t,u) slice inequality}}
 
 For scale ratio $t \in (0,1]$ ($b/a \le 1$) and dimensionless radius $u > 0$
 ($ar$), define the reduced kernel residual (\code{kernelResidual}):
@@ -998,7 +1031,7 @@ allows any sound local proof method---interval evaluation, factored Taylor
 bounds, Abel-summed projections, or variable-order Chebyshev--Lobatto
 collocation---to compose directly into \code{s7\_reduced\_slice}.
 
-\subsection{Small-scale strip ($t \le 2^{-25}$, $0 < u \le 768$): 58 panels}
+\subsection{\texorpdfstring{Small-scale strip ($t \le 2^{-25}$, $0 < u \le 768$): 58 panels}{Small-scale strip (t <= 2^-25, 0 < u <= 768): 58 panels}}
 
 On $(0, t_0] \times (0, 768]$ ($t_0 = 2^{-25}$), the $t^3$ factor renders the
 kernel residual tiny once Laguerre and Yukawa sums are dominated against
@@ -1010,7 +1043,7 @@ u_{k-1}, u_k)\bigr) \le f_k$.  In \code{Stage7CClosure/\allowbreak Small.\allowb
 discharged in the kernel by \code{Stage7C.\allowbreak small} (\code{decide +kernel} plus
 rational algebra).
 
-\subsection{Large-radius tail slabs ($134/134$): isolated negative slowest Yukawa ray}
+\subsection{\texorpdfstring{Large-radius tail slabs ($134/134$): isolated negative slowest Yukawa ray}{Large-radius tail slabs (134/134): isolated negative slowest Yukawa ray}}
 
 For $u \ge U_{\mathrm{slab}}(b)$, $h(u)$ may vanish, requiring
 $\frac{1}{2u} + F_{\mathrm{off}}(1,t,u) \le \frac{\alpha}{2}(1+t)$ directly.
@@ -1062,7 +1095,7 @@ kernel---without \code{native\_decide} or external floating-point oracles---spli
 across the $133$ bands into two complementary regimes: bands $0\dots 70$
 ($71$ bands) and bands $71\dots 132$ ($62$ bands).
 
-\subsection{Multi-stage closure of bands $0\dots 70$ (\code{SignPrefix.\allowbreak lean})}
+\subsection{\texorpdfstring{Multi-stage closure of bands $0\dots 70$ (\code{SignPrefix.\allowbreak lean})}{Multi-stage closure of bands 0..70 (SignPrefix.lean)}}
 
 On bands $0\dots 70$ ($t$ small to moderate), a six-stage cascade of reflected
 arithmetic engines proves \code{LeafNonpos} on progressively harder cells:
@@ -1088,7 +1121,7 @@ arithmetic engines proves \code{LeafNonpos} on progressively harder cells:
 order to prove \code{Sign.\allowbreak initial\_complete}, closing all $71$ bands
 $0\dots 70$ unconditionally.
 
-\subsection{Closing bands $71\dots 132$ via 80-bit signed radial and Lobatto collocation (\code{Sign80})}
+\subsection{\texorpdfstring{Closing bands $71\dots 132$ via 80-bit signed radial and Lobatto collocation (\code{Sign80})}{Closing bands 71..132 via 80-bit signed radial and Lobatto collocation (Sign80)}}
 
 On the hardest $62$ bands ($71\dots 132$, where $t \to 1$ and oscillatory terms
 cancel tightly near the active contact ridge), low-order intervals suffer from
@@ -1273,7 +1306,7 @@ identically (\code{countableDensity\_eq}, \code{countableGamma\_eq},
 with geometric occupations $\nu_n = 2^{-n} > 0$ for all $n\in\N$, witnessing
 genuine infinite rank.
 
-\subsection{Spectral theorem for compact positive self-adjoint $0 \le T \le 1$ on $L^2(\R^3,\C)$}
+\subsection{\texorpdfstring{Spectral theorem for compact positive self-adjoint $0 \le T \le 1$ on $L^2(\R^3,\C)$}{Spectral theorem for compact positive self-adjoint 0 <= T <= 1 on L^2(R^3,C)}}
 
 Finally, \code{TraceClass.\allowbreak lean} bridges orbital series to operator theory on
 $L^2(\R^3,\C)$ in three steps:
@@ -1313,14 +1346,15 @@ kernel discipline.  It consists of two developments under
 \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }:
 \code{Stage8N2Sharp/\allowbreak } for the exact two-electron constant, and
 \code{Stage8Universal/\allowbreak } for the universal $D=128$ and $D=512$
-certificates.  Both build against \textbf{\LeanV{}} and
+certificates (\code{Stage8Universal/\allowbreak } is archived in the tag
+\code{v3.0-pre-overhaul-archive}, cf.\ \code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md}).  Both build against \textbf{\LeanV{}} and
 \textbf{Mathlib~v4.36.0} under the same strict flags
 (\code{-j1}, \code{-DautoImplicit=false}, \code{-DrelaxedAutoImplicit=false},
 \code{-DwarningAsError=true}) and are audited by dedicated \code{verify.\allowbreak py}
 drivers that scan sources, perform a clean isolated build, and run
 \code{Lean.\allowbreak collectAxioms} over every declaration.
 
-\subsection{Exact two-electron sharp constant $C_2 = C_1$ (\code{Stage8N2Sharp})}
+\subsection{\texorpdfstring{Exact two-electron sharp constant $C_2 = C_1$ (\code{Stage8N2Sharp})}{Exact two-electron sharp constant C2 = C1 (Stage8N2Sharp)}}
 
 The two-electron sharp result is established in $19$ audited modules ($476$
 declarations, $4$ prerequisites; $23$ Lean files scanned including
@@ -1375,7 +1409,7 @@ doubly occupied states and the spin-unpolarized normalization.  All
 declarations depend only on
 $\{\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.\allowbreak sound}\}$.
 
-\subsection{Universal $D=128$ and $D=512$ Fourier--Laguerre--Bochner certificates (\code{Stage8Universal})}
+\subsection{\texorpdfstring{Universal $D=128$ and $D=512$ Fourier--Laguerre--Bochner certificates (\code{Stage8Universal})}{Universal D=128 and D=512 Fourier-Laguerre-Bochner certificates (Stage8Universal)}}
 
 The Stage~8 universal certificates replace the Stage~7C piecewise-linear
 profile and $80$-bit Chebyshev--Lobatto engine with a compact
@@ -1519,7 +1553,12 @@ under \RepoURL{}.  The Stage~7C framework lives in
 \code{Stage7BridgeRepair/\allowbreak }), while Stage~8 adds
 \code{Stage8N2Sharp/\allowbreak } and \code{Stage8Universal/\allowbreak }
 (including the $D=512$ closure under
-\code{Stage8Universal/\allowbreak D512/\allowbreak }).  All developments build
+\code{Stage8Universal/\allowbreak D512/\allowbreak }).  The \code{Stage8Universal/\allowbreak }
+source tree (including \code{D512/\allowbreak }, 3{,}768 files, 92\,MB) is archived in
+the tag \code{v3.0-pre-overhaul-archive}, with sibling pointer
+\code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md}; its verification records
+remain at \code{evidence/\allowbreak Stage8Universal/\allowbreak Verification.txt}
+($D=128$) and \code{Verification.D512.txt} ($D=512$).  All developments build
 against \textbf{\LeanV{}} and \textbf{Mathlib~v4.36.0}
 (\code{leanprover/\allowbreak lean4:v4.36.0}) under strict flags enforced by
 the workspace \code{verify.\allowbreak py} drivers (\code{-j1},
@@ -1557,6 +1596,95 @@ in the transitive dependency closure audited by
 \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak verify.\allowbreak py}.}
 \label{tab:modules}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=fcNavy, line width=0.4pt, rounded corners=1.5pt, fill=white,
+              text=fcNavy, align=center, inner sep=3pt},
+  tbox/.style={box, draw=fcRule, fill=fcTint},
+  ext/.style={box, draw=fcSlate, dashed, text=fcSlate, fill=white},
+  acc/.style={box, draw=fcTeal, line width=0.6pt, fill=white},
+  arr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, draw=fcSlate, line width=0.5pt},
+  darr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, draw=fcSlate, line width=0.5pt, dashed},
+  lbl/.style={font=\scriptsize\sffamily, text=fcSlate, inner sep=1pt}
+]
+\draw[draw=fcNavy, dashed, line width=0.5pt, rounded corners=3pt]
+  (0.1,3.2) rectangle (15.7,11.9);
+\node[anchor=north west, font=\scriptsize\sffamily\bfseries, text=fcNavy]
+  at (0.25,11.75) {Lean 4.36.0 kernel + Mathlib v4.36.0 (trusted computing base)};
+
+\node[box, text width=3.6cm] (inputs) at (2.0,10.2)
+  {\textbf{Operator classes}\\
+   \codepath{FiniteRankRDM}, \codepath{CountableRankRDM},\\
+   \codepath{TraceClassRDM},\\
+   compact $0\le T\le1$ on $L^2(\R^3,\C)$};
+\node[tbox, text width=3.6cm] (root) at (2.0,7.2)
+  {\textbf{Root library} \codepath{PerdewSunFx/}\\
+   \codepath{Sub120}: $\Cpol\le1.1158556$\\
+   \codepath{N2Bridge}; \codepath{ChemlibBridge}\\
+   \emph{earlier Lean lines}};
+\node[acc, text width=4.6cm] (schur) at (7.1,10.1)
+  {\textbf{\codepath{SchurPSD} / Stage 7C}\\
+   duality, M1/Mellin, S6 Laguerre--Yukawa\\
+   all-rank Schur--Bochner framework\\
+   $C<1.09235112$ (superseded numerically)};
+\node[acc, text width=4.6cm] (n2) at (7.1,7.2)
+  {\textbf{\codepath{Stage8N2Sharp}}\\
+   19 modules; 476 declarations\\
+   $C_2=C_1>1.091817185$\\
+   variational pillars + trial ratio};
+\node[box, text width=4.6cm] (univ) at (7.1,4.3)
+  {\textbf{\codepath{Stage8Universal} ($D=128,512$)}\\
+   3,585-module closure; 248,610 declarations\\
+   18,624 boxes; 39,315 leaves\\
+   $C<1.091839549855$\\
+   $C/2^{1/3}<0.866593625011$; $\Fx<1.173357712963$};
+\node[acc, text width=4.5cm] (headline) at (12.6,10.1)
+  {\textbf{Headline theorems (all ranks)}\\
+   finite-rank, countable, trace-class,\\
+   compact operator bounds; unpolarized;\\
+   enhancement factor; zero certificate hypotheses};
+\node[tbox, text width=4.5cm] (trust) at (12.6,6.7)
+  {\textbf{Trust boundary}\\
+   axioms: \texttt{propext}, \texttt{Classical.choice},\\
+   \texttt{Quot.sound}; no sorry/admit/axiom;\\
+   zero external numeric oracle;\\
+   human semantic check of definitions};
+\node[ext, text width=7.0cm] (archive) at (3.9,1.5)
+  {\textbf{Archived source and records}\\
+   \code{Stage8Universal/} in tag \code{v3.0-pre-overhaul-archive}\\
+   pointer \code{Stage8Universal.ARCHIVE.md}; records in\\
+   \code{evidence/Stage8Universal/}$\,$\code{Verification*.txt}};
+\node[ext, text width=7.0cm] (external) at (12.2,1.5)
+  {\textbf{External comparison only (not in TCB)}\\
+   C++17/\codepath{Arb}: $C\le1.0922910773$\\
+   Ye~Li preprint: $C\le1.091840$ (eq.~S41 $1.091839180624$)};
+
+\draw[arr] (inputs.east) -- (schur.west);
+\draw[darr] (root.north east) -- (schur.south west);
+\draw[arr] (schur.east) -- (headline.west);
+\draw[darr] (schur.south west) .. controls (4.35,8.8) and (4.35,5.6) .. (univ.west);
+\draw[arr] (univ.east) .. controls (9.9,4.3) and (9.9,9.9) .. (headline.south);
+\draw[arr] (headline.south) -- node[lbl,right] {axiom audit} (trust.north);
+\draw[darr] (archive.north) -- node[lbl,above left] {restore source} (univ.south west);
+\draw[darr] (external.north) -- node[lbl,right] {comparison only} (trust.south);
+\end{tikzpicture}}
+\caption{Verification architecture and trusted computing base for the
+Perdew--Sun exact-exchange bounds. Solid navy/teal boxes are Lean~4.36.0
+kernel-checked modules; the dashed outer box marks the trusted computing base
+(Lean kernel, Mathlib v4.36.0, and the three standard axioms). The root
+\code{PerdewSunFx/} library records earlier Lean lines separately. The
+\code{Stage8Universal/} source tree is archived in tag
+\code{v3.0-pre-overhaul-archive} with sibling pointer
+\code{workspaces/Stage8Universal.ARCHIVE.md}; preserved verification records
+remain in \code{evidence/Stage8Universal/}. The C++17/\code{Arb} record and
+Ye~Li's preprint are external comparisons and are never used in the formal
+proof chain.}
+\label{fig:perdew-architecture}
+\end{figure}
 
 \subsection{Automated \code{Lean.\allowbreak collectAxioms} audit and trusted computing base}
 
@@ -1611,15 +1739,23 @@ per-process RSS \textbf{$10.81\;\mathrm{GiB}$}; incrementally compiling
 \code{TraceClass.\allowbreak lean} and \code{UnconditionalTraceClass.\allowbreak lean} and re-running
 the full axiom audit takes \textbf{$\approx 42\;\mathrm{s}$} on one core.
 
-The Stage~8 developments have their own isolated drivers, run from their
-workspace directory:
+The Stage~8 developments have their own isolated drivers.  The
+\code{Stage8Universal/\allowbreak } source tree is archived in the tag
+\code{v3.0-pre-overhaul-archive} with sibling pointer
+\code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md}; restore it from the
+repository root before running its drivers from their workspace directory:
 \begin{small}
+\noindent\codepath{git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal}
+
 \begin{verbatim}
 python3 -B Stage8N2Sharp/verify.py
 python3 -B Stage8Universal/verify.py
 python3 -B Stage8Universal/verify_d512.py -j 6
 \end{verbatim}
 \end{small}
+The preserved verification records remain at
+\code{evidence/\allowbreak Stage8Universal/\allowbreak Verification.txt} ($D=128$)
+and \code{evidence/\allowbreak Stage8Universal/\allowbreak Verification.D512.txt} ($D=512$).
 \code{Stage8N2Sharp/\allowbreak verify.\allowbreak py} audits $19$ modules ($476$
 declarations; wall time $154.56\;\mathrm{s}$ at $8$ workers).
 \code{Stage8Universal/\allowbreak verify.\allowbreak py} audits $204$ modules

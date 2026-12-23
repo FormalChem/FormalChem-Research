@@ -3,7 +3,7 @@
 **一句话结论：** 对任意 $N\ge 7$，铍核（$Z=4$）的 $N$ 电子库仑哈密顿量满足 $E(N,4)=E(N-1,4)$，且在阈值 $E(N-1,4)$ 及以下不存在非零 $L^2$ 本征函数，从而 $N_c(4)\le 6$；证明的核心是一条对所有 $N\ge7$ 同时成立的常数屏蔽估计，以及 $N=7$ 处恰好为 $+49/200\ \text{Ha}=+0.245\ \text{Ha}$ 的占据余量。
 
 - **英文原题：** *An Improved Rigorous Ionization Bound for Beryllium ($N_c(4)\le 6$) via a Zero-Box Constant-Screen Proof and Machine-Checked Certificates in Lean 4*
-- **论文 PDF：** [main.pdf](paper/main.pdf)（25 页；源文件 [main.tex](paper/main.tex)）
+- **论文 PDF：** [main.pdf](paper/main.pdf)（24 页；源文件 [main.tex](paper/main.tex)）
 - **Lean 4 形式化目录：** [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)
 - **证书数据：** [`studies/be-ionization/evidence/cert/`](../../studies/be-ionization/evidence/cert/)
 
@@ -122,19 +122,19 @@ $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\app
 
 ## 六、快速导读路线
 
-| 内容 | 位置（改后 25 页版） | 说明 |
+| 内容 | 位置（改后 24 页版） | 说明 |
 |---|---|---|
-| 摘要、历史与主定理 | 第 1 节（p.1–4） | Theorem 1.1（主定理）、Theorem 1.2（复合判据）与四支柱概览 |
+| 摘要、历史与主定理 | 第 1 节（p.1–3） | Theorem 1.1（主定理）、Theorem 1.2（复合判据）与四支柱概览 |
 | 单位约定与负谱指数 | 第 2 节（p.4–5） | Hartree/Rydberg/单位拉普拉斯归一化；$\mathbb{N}_\infty$ 值负指数 |
-| 复合移除—占据判据 | 第 3 节（p.5–10） | 3.1 加权形式与一体分解；3.2 Part A 截断二次权重恒等式；3.3 Part B Liouville 代换与径向约化；3.4 Part C Pauli/Ky Fan 占据；3.5 判据的装配证明（Theorem 3.9） |
-| 支柱 P1：中性铍试探函数 | 第 4 节（p.11） | $1s^22s^2$ 试探自旋量、精确 Slater–Condon 能量、$-289/20$ 上界 |
-| 支柱 P2：$N\ge7$ 常数屏蔽 | 第 5 节（p.12–14） | 两体约化、11 叶 Bernstein 证书、Legendre–Laplace 核、切线估计、常数屏蔽定理 |
-| 支柱 P3：四份 Riccati 证书 | 第 6 节（p.14–16） | 上解判据、多切口指数界、约化多项式、连接条件、尾项与四证书表 |
-| 主定理装配与余量结构 | 第 7 节（p.17） | Theorem 1.1 的证明；$+49/200\ \text{Ha}$ 余量与斜率 $6/35$ |
-| Lean 4 形式化与来源分级 | 第 8 节（p.17–18） | 7 模块表、4 个主定理、五字段谱接口与来源表、公理审计 |
-| $N=6$ 障碍与展望 | 第 9 节（p.18–20） | 四面体通道、第三矩、IMS 外隙、精确负见证、开放问题 |
+| 复合移除—占据判据 | 第 3 节（p.5–9） | 3.1 加权形式与一体分解；3.2 Part A 截断二次权重恒等式；3.3 Part B Liouville 代换与径向约化；3.4 Part C Pauli/Ky Fan 占据；3.5 判据的装配证明（Theorem 3.9） |
+| 支柱 P1：中性铍试探函数 | 第 4 节（p.10） | $1s^22s^2$ 试探自旋量、精确 Slater–Condon 能量、$-289/20$ 上界 |
+| 支柱 P2：$N\ge7$ 常数屏蔽 | 第 5 节（p.11–12） | 两体约化、11 叶 Bernstein 证书、Legendre–Laplace 核、切线估计、常数屏蔽定理 |
+| 支柱 P3：四份 Riccati 证书 | 第 6 节（p.13–15） | 上解判据、多切口指数界、约化多项式、连接条件、尾项与四证书表 |
+| 主定理装配与余量结构 | 第 7 节（p.15） | Theorem 1.1 的证明；$+49/200\ \text{Ha}$ 余量与斜率 $6/35$ |
+| Lean 4 形式化与来源分级 | 第 8 节（p.15–17） | 7 模块表、4 个主定理、五字段谱接口与来源表、公理审计 |
+| $N=6$ 障碍与展望 | 第 9 节（p.17–20） | 四面体通道、第三矩、IMS 外隙、精确负见证、开放问题 |
 | AI 辅助研究与验证披露 | 第 10 节（p.21–22） | 两阶段流程、验证链、人工责任与审计记录 |
 | 复现命令 | 第 11 节（p.22–23） | 精确有理重放、Lean 数据再生成、公理审计与重新编译 |
-| Bernstein 正性判据 | 附录 A（p.23） | 一维/二维 Bernstein 系数与判据 |
+| Bernstein 正性判据 | 附录 A（pp.22–23） | 一维/二维 Bernstein 系数与判据 |
 
 **关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)（`Bernstein.lean`、`NeutralBeTrial.lean`、`HomogeneousBe7.lean`、`RadialRiccati.lean`、`SpectralFramework.lean`、`RiccatiData.lean`、`Main.lean`）；精确证书数据为 [`studies/be-ionization/evidence/cert/riccati_certs.json`](../../studies/be-ionization/evidence/cert/riccati_certs.json) 与 [`studies/be-ionization/evidence/cert/homogeneous_leaves.json`](../../studies/be-ionization/evidence/cert/homogeneous_leaves.json)。
