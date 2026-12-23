@@ -1,4 +1,8 @@
-import Conjectures.LowerEndotacticPersistence.OneSidedBarrier
+import Conjectures.LowerEndotacticPersistence.Examples.BlowUp3D
+import Conjectures.LowerEndotacticPersistence.Examples.Escape2D
+import Conjectures.LowerEndotacticPersistence.Examples.Stability3D
+import Conjectures.LowerEndotacticPersistence.Examples.Bounds3D
+import Conjectures.LowerEndotacticPersistence.Examples.Explosion3D
 
 namespace LowerEndotacticPersistence
 
@@ -25,15 +29,8 @@ private theorem persistent_trajectory {d : ℕ} (hd : 0 < d) (N : RealReactionNe
     (hκ : IsAdmissibleRateHistory N kmin kmax κ)
     {x₀ : Fin d → ℝ} {x : ℝ → Fin d → ℝ} (hx : IsCaratheodorySolution N κ x₀ x)
     {M : ℝ} (hM : ∀ t : ℝ, 0 ≤ t → ∀ i : Fin d, x t i ≤ M) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 ≤ t → ∀ i : Fin d, ε ≤ x t i := by
-  classical
-  let : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
-  obtain ⟨i, _, hi⟩ := Finset.univ.exists_min_image x₀ Finset.univ_nonempty
-  have hpos : 0 < x₀ i := hx.1 ▸ hx.2.1 0 le_rfl i
-  have hu (j : Fin d) : x₀ j ≤ M := hx.1 ▸ hM 0 le_rfl j
-  obtain ⟨ε, hε, hbound⟩ := uniform_persistence_of_lowerEndotactic_caratheodory hd N hN
-    hκ.1 hκ.2.1 (hpos.trans_le (hu i)) hpos (hu i)
-  exact ⟨ε, hε, hbound κ x₀ x hκ (fun j => ⟨hi j (Finset.mem_univ j), hu j⟩) hx hM⟩
+    ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 ≤ t → ∀ i : Fin d, ε ≤ x t i :=
+  persistent_trajectory_aux hd N hN hκ hx hM
 
 /-- Every species in a bounded positive Carathéodory trajectory has positive liminf. -/
 theorem liminf_pos_of_lowerEndotactic_caratheodory
@@ -63,10 +60,7 @@ theorem bounded_persistent_of_lowerEndotactic
     (hx : GAC.Persistence.IsGlobalForwardSolution N κ x₀ x)
     (hpos : ∀ t : ℝ, 0 ≤ t → GAC.Persistence.PositiveState (x t))
     (hbdd : ∃ M : ℝ, ∀ t : ℝ, 0 ≤ t → ∀ i : Fin d, x t i ≤ M) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 ≤ t → ∀ i : Fin d, ε ≤ x t i := by
-  obtain ⟨M, hM⟩ := hbdd
-  obtain ⟨lo, hi, hbox⟩ := exists_admissibleRateHistory_const (ofNatNetwork N)
-    (fun e => κ ((ofNatReactionEquiv N).symm e)) (fun e => hκ ((ofNatReactionEquiv N).symm e))
-  exact persistent_trajectory hd _ hN hbox (IsGlobalForwardSolution.toCaratheodory hx hpos) hM
+    ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 ≤ t → ∀ i : Fin d, ε ≤ x t i :=
+  bounded_persistent_of_lowerEndotactic_aux hd N hN κ hκ x₀ x hx hpos hbdd
 
 end LowerEndotacticPersistence

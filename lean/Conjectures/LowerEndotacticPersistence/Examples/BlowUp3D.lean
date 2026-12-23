@@ -1,4 +1,4 @@
-import Conjectures.LowerEndotacticPersistence.Main
+import Conjectures.LowerEndotacticPersistence.Persistence
 
 namespace LowerEndotacticPersistence
 
@@ -215,7 +215,7 @@ theorem blowup3D_has_bounded_solution_and_persistent :
       fin_cases i <;> norm_num [p, Matrix.cons_val]
     · intro _ _ i
       fin_cases i <;> norm_num [p, Matrix.cons_val]
-  · exact bounded_persistent_of_lowerEndotactic (by decide) blowup3DNatNetwork
+  · exact bounded_persistent_of_lowerEndotactic_aux (by decide) blowup3DNatNetwork
       blowup3D_isLowerEndotactic
 
 end
