@@ -36,7 +36,7 @@ $$
 \end{aligned}
 $$
 
-本文主定理（**定理 2.3**，见 `main.pdf` 第 3–4 页）与两条自包含桥接命题（**命题 2.4–2.5**，第 4–5 页）将 $d=3, m=5$ 射线上的离散与连续结论一并无条件确立：
+本文主定理（**定理 2.3**，见 `main.pdf` 第 4 页）与两条自包含桥接命题（**命题 2.4–2.5**，第 4 页）将 $d=3, m=5$ 射线上的离散与连续结论一并无条件确立：
 
 | 结论编号与地位 | 精确数学陈述（复 $3\times 3$ 矩阵） | 对应 Lean 4 声明（`AllN.lean` 等） |
 |---|---|---|
@@ -76,7 +76,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 其中由 $2\times 2$ 主子式与 AM–GM 可知增益项 $\mathcal{B}\ge 0$。这一步无损消去了全部复相位余量 $L-1\ge 0$，将问题压回实相位切片。随后引入缩放因子 $(X,Y,Z)=(x+a,y+b,z+c)$ 与标准 $3$-单纯形坐标 $(s,\tau,u,v)\in\Delta_3$（$XYZ\cdot v\ge 0$ 精确编码 $3\times 3$ 行列式约束），将 $\Omega$ 展开为 $40$ 项齐次五次式（`simplex_identity`）：其中 $30$ 项系数为 $w^{(X,Y,Z)}$ 的正整数线性组合，$6$ 项边界面系数恰为符号线性形式 $R_{113},\dots,R_{311}$，余下 $4$ 项内部系数均为这 $6$ 条边界行的正有理线性组合（式 (3.14)）。结合特征值排序与连续性即得主归约命题（**命题 3.2**）。
 
 ### 2. 指数谱参数化、差商去分母与 42 张边界图卡（第 4 节）
-对 $0<a_0<a_1<a_2$ 归一化为 $(1,e^{5t},e^{5t+5u})$（$t,u>0$）后，所有五次方根均化为精确单项式 $x^{\alpha_1+\alpha_2}y^{\alpha_2}$（$x=e^{nt},y=e^{nu}$）。利用四步差商递推并同乘严格正公共因子 $F_n(r,s)=D^4\cdot 24\binom{n+4}{4}$（其中 $D=(b-1)(bc-1)(bc-b)$），全部谱权化为关于 $(n,b,c,x,y)$ 的有界次数多项式。为在 $t\to 0$、$u\to 0$ 与 $n\to\infty$ 处逐阶匹配抵消，将 $\mathbb{R}_{\ge 0}^3$ 的六种排序用 **7 张锥图卡**覆盖（将主锥 $X\ge Y\ge Z$ 沿边对角线拆分为 `first` 与 `second`，余下五种排序对应 `c102`、`c120`、`c201`、`c210`、`c021`，见表 2 与**引理 4.1**），与 $6$ 条边界行配对得到 **$7\times 6=42$ 张边界图卡**。
+对 $0<a_0<a_1<a_2$ 归一化为 $(1,e^{5t},e^{5t+5u})$（$t,u>0$）后，所有五次方根均化为精确单项式 $x^{\alpha_1+\alpha_2}y^{\alpha_2}$（$x=e^{nt},y=e^{nu}$）。利用四步差商递推并同乘严格正公共因子 $F_n(r,s)=D^4\cdot 24\binom{n+4}{4}$（其中 $D=(b-1)(bc-1)(bc-b)$），全部谱权化为关于 $(n,b,c,x,y)$ 的有界次数多项式。为在 $t\to 0$、$u\to 0$ 与 $n\to\infty$ 处逐阶匹配抵消，将 $\mathbb{R}_{\ge 0}^3$ 的六种排序用 **7 张锥图卡**覆盖（将主锥 $X\ge Y\ge Z$ 沿边对角线拆分为 `first` 与 `second`，余下五种排序对应 `c102`、`c120`、`c201`、`c210`、`c021`，见表 1 与**引理 4.1**），与 $6$ 条边界行配对得到 **$7\times 6=42$ 张边界图卡**。
 
 ### 3. 有限阶 $1\le n\le 50$ 的三区间基数打包认证（第 5 节）
 令 $X_0=e^t-1>0$、$Y_0=e^u-1>0$，将二元整系数多项式通过 Kronecker 代换按基数 $B=2^{w+1}$ 打包为单个整数 `raw` 并维护严格无进位质量界 $2\cdot\mathrm{mass}<B$，即可用一次位与掩码在内核中判定全部系数非负（`Form.check_sound`）。据此按 $n/5$ 的算术结构分三段完成 $1\le n\le 50$：
@@ -97,7 +97,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 
 整个证明以独立工作区归档于 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`（已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Phase7D3M5AllN.ARCHIVE.md`](workspaces/Phase7D3M5AllN.ARCHIVE.md)），基于 **Lean 4.36.0** 与 **Mathlib v4.36.0** 编译，每模块均开启严格选项 `-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` 并保持隔离 `LEAN_PATH`：
 
-- **规模统计（表 4）**：共 **5,100 个 Lean 模块**、**193,762 行源码**，分为两部分：基础定义、桥接、谱/单纯形/图卡/Newton 引擎、42 张率表与 $1\le n\le 50$ 有限阶证书共 **1,334 个模块**（47,537 行）；全阶尾部引擎（20 模块）与 42 张图卡尾部证书（3,746 模块）共 **3,766 个模块**（146,225 行）。
+- **规模统计（表 2）**：共 **5,100 个 Lean 模块**、**193,762 行源码**，分为两部分：基础定义、桥接、谱/单纯形/图卡/Newton 引擎、42 张率表与 $1\le n\le 50$ 有限阶证书共 **1,334 个模块**（47,537 行）；全阶尾部引擎（20 模块）与 42 张图卡尾部证书（3,746 模块）共 **3,766 个模块**（146,225 行）。
 - **自动化公理审计**：运行 `verify.py` 会在干净临时目录按拓扑序重编全部 5,100 个模块并生成 `Audit.lean` 导入所有模块，对全部本地模块的 `data.constNames` 逐一执行 `Lean.collectAxioms`，审计输出为：
   `Lean.collectAxioms modules=5100 declarations=36844 axioms=#[Classical.choice, propext, Quot.sound] nonstandard=0`。
 - **零捷径承诺**：全仓零 `sorry`、零 `admit`、零自定义 `axiom`、零 `native_decide`、零 `ofReduceBool`；全部基数打包计算均通过内核 `decide +kernel` 或定义归约完成，**不包含任何外部数值预言机**。
@@ -135,10 +135,10 @@ git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/P
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键结果与对应 Lean 模块 |
 |---|---|---|
-| 5 分钟掌握主结论与问题定位 | 摘要（p. 1）、第 1 节（pp. 2–3）、第 8 节（p. 15） | 定理 2.3 概览；开放问题 8.1–8.3 |
-| 核对形式化陈述与两条自证桥接 | 第 2 节（pp. 3–5）：定义 2.1–2.2、定理 2.3、表 1、命题 2.4–2.5 | `AllN.lean`、`Foundation.lean`、`ArakiLiebThirring.lean`、`ContinuumLimit.lean` |
-| 精读复相位消除与 40 项单纯形归约 | 第 3 节（pp. 6–8）：引理 3.1、式 (3.13)–(3.14)、命题 3.2 | `Walk.lean`、`Comparison.lean`、`Simplex.lean`、`MatrixReduction.lean` |
-| 了解指数谱去分母与 42 图卡构造 | 第 4 节（pp. 8–9）：表 2、引理 4.1 | `Spectrum.lean`、`Source.lean`、`Charts.lean` |
-| 精读 $1\le n\le 50$ 三区间基数打包认证 | 第 5 节（pp. 9–10） | `RadixCore.lean`、`ThroughFifty.lean`、`EnvelopeCore.lean` |
-| 精读 $n\ge 51$ 双轴 Newton 基与供体转移 | 第 6 节（pp. 10–12）：引理 6.1、表 3 | `Newton.lean`、`EqualSpacing.lean`、`Transfers.lean`、`TailRemainder.lean` |
-| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 12–14，表 4 在 p. 13）、第 9 节（p. 15）、附录 A（pp. 16–17，表 5 在 p. 16） | `verify.py`、`Audit.lean`（36,844 常量审计） |
+| 5 分钟掌握主结论与问题定位 | 摘要（p. 1）、第 1 节（pp. 2–3）、第 8 节（pp. 12–13） | 定理 2.3 概览；开放问题 8.1–8.3 |
+| 核对形式化陈述与两条自证桥接 | 第 2 节（pp. 3–5）：定义 2.1–2.2、定理 2.3、命题 2.4–2.5；附录 A 表 4（p. 15） | `AllN.lean`、`Foundation.lean`、`ArakiLiebThirring.lean`、`ContinuumLimit.lean` |
+| 精读复相位消除与 40 项单纯形归约 | 第 3 节（pp. 5–7）：引理 3.1、式 (3.13)–(3.14)、命题 3.2 | `Walk.lean`、`Comparison.lean`、`Simplex.lean`、`MatrixReduction.lean` |
+| 了解指数谱去分母与 42 图卡构造 | 第 4 节（pp. 7–8）：表 1（p. 8）、引理 4.1 | `Spectrum.lean`、`Source.lean`、`Charts.lean` |
+| 精读 $1\le n\le 50$ 三区间基数打包认证 | 第 5 节（p. 8） | `RadixCore.lean`、`ThroughFifty.lean`、`EnvelopeCore.lean` |
+| 精读 $n\ge 51$ 双轴 Newton 基与供体转移 | 第 6 节（pp. 8–10）：引理 6.1、图 2（p. 10）、表 3（p. 15） | `Newton.lean`、`EqualSpacing.lean`、`Transfers.lean`、`TailRemainder.lean` |
+| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 11–12，表 2 在 p. 11）、第 9 节（p. 13）、附录 A（pp. 13–15，表 4 在 p. 15）、附录 B（pp. 15–16，表 5 在 p. 16） | `verify.py`、`Audit.lean`（36,844 常量审计） |
