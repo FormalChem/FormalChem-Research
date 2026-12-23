@@ -28,7 +28,7 @@
 
 ## 一览
 
-- **24 项自包含研究**位于 [`studies/`](studies/) —— 共 **556 页已编译论文**，每项研究均配有中文深度导读，在树共 **1,762 个 `.lean` 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**155** 个位于 `studies/`，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。全仓共跟踪 **2,415 个文件**；`studies/` 精简至 **725 个文件 / 41.4 MB**（按 Git 跟踪 blob 字节数计，$1\text{ MB}=10^6\text{ B}$）。
+- **24 项自包含研究**位于 [`studies/`](studies/) —— 共 **557 页已编译论文**，每项研究均配有中文深度导读，在树共 **1,762 个 `.lean` 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**155** 个位于 `studies/`，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。全仓共跟踪 **2,415 个文件**；`studies/` 精简至 **725 个文件 / 41.4 MB**（按 Git 跟踪 blob 字节数计，$1\text{ MB}=10^6\text{ B}$）。
 - **验证标准：** 每条经内核检验的定理均无 `sorry`、无自定义公理，且仅依赖 `{propext, Classical.choice, Quot.sound}`。每项研究均明确其信任边界 —— 哪些结论由 Lean 内核证明、哪些由精确算术重放认证、哪些在论文中解析证明。全部 **19/19** 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)。
 
 | 仓库 | 定位 |
