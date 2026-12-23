@@ -6,7 +6,7 @@
 
 - **论文正文**：[`main.pdf`](paper/main.pdf)（28 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（7 模块，6,206 行，564 环境常量：202 条 `theorem`/`lemma`、67 个 `def`、3 个 `structure`、1 个 `abbrev`，`NONSTANDARD=0`）
-- **开源诊断工具**：[`tools/mechanism_falsify/`](../../tools/mechanism_falsify/)（9 文件，4,728 行）
+- **开源诊断工具**：[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)（9 文件，4,728 行；命令行入口 `PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify.falsify`）
 - **公开归档**：已推送至 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
 
 ---
@@ -120,7 +120,7 @@
 
 ## 4. 数值验证与文献示范摘要（均直接读取持久化结果）
 
-- **工具**：[`tools/mechanism_falsify/`](../../tools/mechanism_falsify/) 共 9 文件、4,728 行；CLI `--help`/`--version` 退出码 0，缺失输入退出码 2。
+- **工具**：[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/) 共 9 文件、4,728 行；CLI `--help`/`--version` 退出码 0，缺失输入退出码 2。
 - **Frumkin 反演高精度核对**：精确包络最大绝对误差 `4.01e-11`，三次下界最大绝对误差 `5.00e-11`；$\Gamma_{\min}(m)$ 严格递增；三次下界恒 $\le$ 精确包络（最小余量 `0.2744882982`）；9 组高精度表已收入正文 Table 2。
 - **合成 6 场景 CLI 判定**：场景 1、2、6（无噪声）A3/B1/attractive 均 `consistent`；场景 3 为 A3/B1 `falsified`、attractive `requires_interaction_at_least`（$\Gamma_{\mathrm{pt}}=2.690$，$\Gamma_{\mathrm{lo}}=2.550\le2.8$）；场景 4 为 A3/B1 `falsified`；场景 5 为 C1 `falsified`（最大上界违例 `0.770`，120 个违例格点）；场景 5 显式声明零电子步变体返回 C1 `unknown`（前提 `violated`）。
 - **Monte Carlo**：场景 1–5 各 30 次（1%/2%/3% 噪声，$B=200$）假阳性 A3/B1 均为 0，场景 3/4/5 召回率均为 1.0；场景 6（2% 噪声、200 次持久化校准）A3=4.0%（8/200，95% Wilson CI [2.04%, 7.69%]）、B1=4.0%（8/200，同 CI）、C1=4.5%（9/200，[2.39%, 8.33%]）、任一家族=7.0%（14/200，[4.22%, 11.41%]）；有限 120 点样本与数据驱动带宽下的渐近校准边界说明已写入正文。
@@ -141,6 +141,6 @@
 
 ## 6. 归档状态与复现说明
 
-- Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，7 模块、6,206 行、564 环境常量、`NONSTANDARD=0`）与诊断工具（[`tools/mechanism_falsify/`](../../tools/mechanism_falsify/)，9 文件、4,728 行）均已推送至公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。论文正文与数据可用性声明均已锚定该公开提交。
+- Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，7 模块、6,206 行、564 环境常量、`NONSTANDARD=0`）与诊断工具（[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)，9 文件、4,728 行）均已推送至公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。论文正文与数据可用性声明均已锚定该公开提交。
 - 持久化验证产物位于项目证据目录 `pract2_runs/exp_validation/` 与 `pract2_runs/`（非仓库内路径，正文已按相对目录列明）；从仓库检出复现时，诊断脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.MechanismFalsification.Statement` 可复核形式化声明。
 - 本文未运行 `lake build`，未占用任何 GPU。

@@ -3,7 +3,7 @@
 > **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖有限秩、可数秩、迹类以及一般紧正自旋收缩算子（经由显式谱表示与谱密度形式化；对紧正收缩算子，结论针对谱表示给出的扩展实值交换与密度泛函，未在所述可积性假设之外断言有限迹或有限 Bochner 泛函）——我们在 **Lean 4.36.0 内核中零外部数值预言机地证毕** Stage 8 通用上界：$C < 1091839549855/10^{12} = 1.091839549855 < 1.091840$，$C/2^{1/3} < 866593625011/10^{12} = 0.866593625011 < 0.867$，并由此直接蕴含全局增强因子基准 $F_x = C/C_{\mathrm{Dirac}} < 1173357712963/10^{12} = 1.173357712963 < 1.174$。该数值与同期 Ye Li 预印本（`arXiv:2612.19596v2`，六位小数舍入标题为 $C \le 1.091840$；其式 S41 给出更精确的 $1.091839180624$，比本文的 $1.091839549855$ 紧 $0.000000369231$；计算证书基于 C++17 辅助的整数与有理算术，尚待同行评审与独立核验）的六位小数舍入标题一致，同时在信任基础（纯 Lean 4.36.0 内核，无 C++17/`Arb`）与算子类（全部紧正收缩算子 $0 \le S \le 1$，不限于有限秩 Slater 行列式）两方面严格更强；独立的 `Stage8N2Sharp` 开发还在纯 Lean 4.36.0 中无条件证毕双电子尖锐常数 $C_2 = C_1 > 1.091817185$。
 >
 > - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact Spectral Densities of Positive Contractions*（25 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
-> - **Stage 8 通用证明（当前主结果）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/) 给出 $D=512$ 轮廓证书（3,585 个 Lean 4.36.0 模块的闭包：3,555 个 $D=512$ 模块与 30 个共享前置模块；248,610 条内核审计声明）及 $D=128$ 中间证书（204 个 Stage 8 模块、21,498 条审计声明），两者均仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`；[`studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/) 给出双电子尖锐界（`sharp_constants : C2 = C1 ∧ 1091817185 / 10^9 < C1`，19 个模块、476 条审计声明）。
+> - **Stage 8 通用证明（当前主结果）**：`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`（3,768 文件、92 MB，已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Stage8Universal.ARCHIVE.md`](workspaces/Stage8Universal.ARCHIVE.md)）给出 $D=512$ 轮廓证书（3,585 个 Lean 4.36.0 模块的闭包：3,555 个 $D=512$ 模块与 30 个共享前置模块；248,610 条内核审计声明）及 $D=128$ 中间证书（204 个 Stage 8 模块、21,498 条审计声明），两者均仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`；[`studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/) 给出双电子尖锐界（`sharp_constants : C2 = C1 ∧ 1091817185 / 10^9 < C1`，19 个模块、476 条审计声明）。
 > - **Stage 7C 框架（早期里程碑）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，5,237 个模块、122,460 条审计声明；完整闭包与验证脚本归档于标签 `v2.0-pre-cleanup-archive`，当前目录仅保留 [`TraceClass.lean`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/TraceClass.lean)）给出 $C < 1.09235112$、$C/2^{1/3} < 0.86699966 < 0.867$ 与 $F_x < 1.17390748 < 1.174$，建立了复 Hermitian Schur–Bochner 对偶与全秩/紧算子延拓框架；其数值上界已被 Stage 8 严格改进。
 
 ---
@@ -58,12 +58,12 @@ Stage 7C 的规模为 5,237 个模块（227,270 行）与 122,460 条审计声�
 | Lewin–Lieb–Seiringer (2022) | $1.2490$ | $0.99133$ | $1.3423$ | 已发表解析证明 |
 | Ye Li (PRA 2026) | $1.2097$ | $0.96014$ | $1.3000$ | 已发表解析 + 证书 |
 | 加性包络势垒 $C_{\mathrm{barrier}}$ | $1.2089940$ | $0.9595792$ | $1.2992590$ | 均匀电子气加性极限 |
-| 早期 `M1MellinCertified` (`studies/perdew-sun-exact-exchange/workspaces/SchurPSD/lean/`) | $1.1410331$ | $0.9056386$ | $1.2262241$ | Lean 4 内核（有限/迹类） |
+| 早期 `M1MellinCertified` (`studies/perdew-sun-exact-exchange/workspaces/SchurPSD/lean/`，`audit_prebuilt` 需预编译 `.olean`) | $1.1410331$ | $0.9056386$ | $1.2262241$ | Lean 4 内核（有限/迹类） |
 | 伴随工作 `lean/Conjectures/PerdewSunFx/Sub120/`（5 通道） | $1.1158556$ | $0.8856552$ | $1.1991668$ | Lean 4 内核（有限秩） |
 | 全局 SCAN 基准 $F_x = 1.174$ | $1.0924372$ | $0.8670680$ | $1.1740000$ | 对比目标线 |
 | 非极化十进制基准 $0.867$ | $1.0923516$ | $0.8670000$ | $1.1739079$ | 对比目标线（强于 $1.174$） |
-| **Stage 8 $D=512$（`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`）** | **$< 1.09183955$** | **$< 0.86659363$** | **$< 1.17335772$** | **Lean 4.36.0 内核（全秩与紧算子）** |
-| Stage 8 $D=128$（`Stage8Universal/`） | $< 1.09199681$ | $< 0.86671844$ | $< 1.17352672$ | Lean 4.36.0 内核（全秩与紧算子） |
+| **Stage 8 $D=512$（`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`，归档于 `v3.0-pre-overhaul-archive`）** | **$< 1.09183955$** | **$< 0.86659363$** | **$< 1.17335772$** | **Lean 4.36.0 内核（全秩与紧算子）** |
+| Stage 8 $D=128$（`Stage8Universal/`，归档于 `v3.0-pre-overhaul-archive`） | $< 1.09199681$ | $< 0.86671844$ | $< 1.17352672$ | Lean 4.36.0 内核（全秩与紧算子） |
 | Stage 7C（`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`） | $< 1.09235112$ | $< 0.86699966$ | $< 1.17390748$ | Lean 4.36.0 内核（全秩与紧算子） |
 | 独立 C++17/`Arb` 记录（`6a_break_0867`） | $\le 1.0922911$ | $\le 0.8669521$ | $\le 1.1738430$ | 非 Lean SSE2 + `Arb` |
 | Ye Li (2026 年 12 月预印本，`arXiv:2612.19596v2`) | $\le 1.091840$ | $\le 0.8665940$ | $\le 1.1733582$ | 公开预印本（计算证书待同行评审与独立核验） |
@@ -143,13 +143,23 @@ flowchart TD
 
 ### 2. 独立复现命令（在仓库根目录执行）
 
+现地可直接运行 `Stage8N2Sharp`：
+
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages
+```
+
+`workspaces/Stage8Universal/`（3,768 文件、92 MB）已归档于标签 `v3.0-pre-overhaul-archive`（同级指针 [`workspaces/Stage8Universal.ARCHIVE.md`](workspaces/Stage8Universal.ARCHIVE.md)），需先恢复再运行：
+
+```bash
+git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal
 PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages
 PYTHONDONTWRITEBYTECODE=1 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6
 ```
 
-对应的验证记录归档于 `Stage8Universal/Verification.txt`（$D=128$）、`Stage8Universal/Verification.D512.txt`（$D=512$）与 `Stage8N2Sharp/Verification.txt`（完整 Stage 7C 闭包及其验证脚本归档于标签 `v2.0-pre-cleanup-archive`）。$D=128$ 具有完整的端到端冷编译记录（冷编译 worker-wall 16,445.7 s，完整验证运行 wall time 1,120.50 s，24 workers）。$D=512$ 并非单次端到端冷编译，而是分阶段缓存构建（worker-wall 分别为 1,217.2 s（LeavesD512 + AllBases，-j10）、67,724.4 s（ProfileD512 + AllProfiles，-j5）与 144.0 s（其余 Analytic 与 Main，-j6），整体峰值 worker RSS 为 15.98 GiB），随后执行一次缓存完整验证与公理审计（`build_worker_wall_s=0.000`，wall time 21.55 s，`nonstandard=0`）。
+`scripts/verify.py perdew-sun-exact-exchange` 会在启动首条命令前校验完整 3,768 文件集合，缺失或部分恢复时非零退出并打印恢复命令；`--in-tree-only` 仅运行现地 `Stage8N2Sharp` 命令。`workspaces/SchurPSD/lean/` 登记为 `audit_prebuilt`，其 `verify_all.sh` 依赖预编译 `.olean`，并非无条件从零现地重跑。
+
+对应的验证记录保留于 `evidence/Stage8Universal/Verification.txt`（$D=128$）、`evidence/Stage8Universal/Verification.D512.txt`（$D=512$）与 `Stage8N2Sharp/Verification.txt`（完整 Stage 7C 闭包及其验证脚本归档于标签 `v2.0-pre-cleanup-archive`）。$D=128$ 具有完整的端到端冷编译记录（冷编译 worker-wall 16,445.7 s，完整验证运行 wall time 1,120.50 s，24 workers）。$D=512$ 并非单次端到端冷编译，而是分阶段缓存构建（worker-wall 分别为 1,217.2 s（LeavesD512 + AllBases，-j10）、67,724.4 s（ProfileD512 + AllProfiles，-j5）与 144.0 s（其余 Analytic 与 Main，-j6），整体峰值 worker RSS 为 15.98 GiB），随后执行一次缓存完整验证与公理审计（`build_worker_wall_s=0.000`，wall time 21.55 s，`nonstandard=0`）。
 
 ### 3. 诚实的信任边界与开放问题（论文 Section 9）
 
@@ -173,7 +183,7 @@ Lean 内核保证了从形式化定义到 Stage 8 Theorems 2.9–2.10 与 Stage 
 | **精读四类 1-RDM 定义与 Stage 7C/Stage 8 主定理** | Sec. 2（pp. 5–9，Defs. 2.1–2.4，Thms. 2.5–2.10） | `SchurPSDDuality.lean`、`TraceClass.lean`、`UnconditionalTraceClass.lean`、`Stage8Universal/Main.lean` |
 | **理解 Stage 8 双电子尖锐界 $C_2 = C_1$** | Sec. 7.1（p. 17） | `Stage8N2Sharp/VariationalC1.lean`、`ScalarS54.lean`、`Fillmore3D.lean`、`Balance.lean` |
 | **理解 Stage 8 $D=128$ / $D=512$ 通用证书与五次 Bernstein 见证** | Sec. 7.2（pp. 17–18）、Table 3（p. 19） | `Stage8Universal/D512/Main.lean`、`Analytic/QuinticForm.lean`、`Analytic/ProfileReduction.lean`、`D512/Core/Partition.lean` |
-| **查看 Stage 8 与 Ye Li 预印本的对照** | Sec. 7.3（pp. 18–19） | `Stage8Universal/Verification.D512.txt` |
+| **查看 Stage 8 与 Ye Li 预印本的对照** | Sec. 7.3（pp. 18–19） | `evidence/Stage8Universal/Verification.D512.txt`（工作区源码 `Stage8Universal/` 归档于 `v3.0-pre-overhaul-archive`） |
 | **理解 Stage 7C 复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 10–12，Table 2 在 p. 12） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
 | **查看 Stage 7C 二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 12–13） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
 | **深入了解 Stage 7C 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 13–15） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |

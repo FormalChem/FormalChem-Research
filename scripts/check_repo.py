@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
@@ -34,10 +35,19 @@ LINK_FILES = (
 TEX_SUFFIXES = (".aux", ".bbl", ".blg", ".log", ".fls", ".fdb_latexmk", ".out", ".toc",
                 ".synctex.gz", ".lof", ".lot", ".bcf", ".run.xml", ".nav", ".snm", ".vrb")
 PATH_PREFIXES = ("lean/", "studies/", "docs/", "scripts/")
+ARCHIVE_STATUS = "archived_in_tag"
+ARCHIVE_FIELDS = ("path", "archive_status", "archive_tag", "archive_pointer",
+                  "archive_restore_cmd", "archive_expected_file_count", "archive_sentinel_files")
+
+
+def is_archive_entry(node):
+    return isinstance(node, dict) and node.get("archive_status") == ARCHIVE_STATUS
 
 
 def registry_paths(node):
     if isinstance(node, dict):
+        if is_archive_entry(node):
+            return
         for key, value in node.items():
             if key == "path" or key.endswith("_path"):
                 yield value
@@ -51,6 +61,18 @@ def registry_paths(node):
     elif isinstance(node, list):
         for item in node:
             yield from registry_paths(item)
+
+
+def archive_entries(node):
+    if isinstance(node, dict):
+        if is_archive_entry(node):
+            yield node
+        else:
+            for value in node.values():
+                yield from archive_entries(value)
+    elif isinstance(node, list):
+        for item in node:
+            yield from archive_entries(item)
 
 
 def command_paths(command):
@@ -70,6 +92,14 @@ def collisions():
             prior = seen.setdefault(name.casefold(), name)
             if name != prior:
                 yield f"{prior} / {name}"
+
+
+def tracked_cache_files():
+    files = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")[:-1]
+    for path in files:
+        parts = Path(path).parts
+        if "__pycache__" in parts or path.endswith((".pyc", ".pyo")):
+            yield path
 
 
 def link_targets(text):
@@ -96,6 +126,86 @@ def broken_links():
                     yield f"{doc.relative_to(ROOT)} -> {target}"
 
 
+def tag_exists(tag):
+    result = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{tag}^{{commit}}"],
+                            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return result.returncode == 0
+
+
+def tag_file_set(tag, path):
+    try:
+        listing = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", tag, "--", path],
+            cwd=ROOT, text=True, stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    prefix = path.rstrip("/") + "/"
+    return {line[len(prefix):] for line in listing.splitlines() if line.startswith(prefix)}
+
+
+def archive_problems(entry):
+    """Validate one archived_in_tag entry (pointer, tag metadata, restore state)."""
+    problems = []
+    label = entry.get("path", "<missing path>")
+    for key in ARCHIVE_FIELDS:
+        if key not in entry or entry[key] in (None, "", []):
+            problems.append(f"{label}: archive entry missing field {key}")
+    if problems:
+        return problems
+    path = entry["path"]
+    tag = entry["archive_tag"]
+    pointer = entry["archive_pointer"]
+    restore_cmd = entry["archive_restore_cmd"]
+    expected_count = entry["archive_expected_file_count"]
+    sentinels = entry["archive_sentinel_files"]
+    target = ROOT / path
+    if pointer != f"{path.rstrip('/')}.ARCHIVE.md":
+        problems.append(f"{label}: archive_pointer must be the sibling {path.rstrip('/')}.ARCHIVE.md, got {pointer}")
+    pointer_path = ROOT / pointer
+    if not pointer_path.is_file():
+        problems.append(f"{label}: archive_pointer missing: {pointer}")
+    else:
+        text = pointer_path.read_text(encoding="utf-8")
+        if tag not in text:
+            problems.append(f"{label}: archive_pointer {pointer} does not mention archive_tag {tag}")
+        if restore_cmd not in text:
+            problems.append(f"{label}: archive_pointer {pointer} does not contain the restore command")
+    if not isinstance(expected_count, int) or expected_count <= 0:
+        problems.append(f"{label}: archive_expected_file_count must be a positive integer")
+    if not isinstance(sentinels, list) or not sentinels:
+        problems.append(f"{label}: archive_sentinel_files must be a non-empty list")
+    elif not all(str(s).startswith(path.rstrip("/") + "/") for s in sentinels):
+        problems.append(f"{label}: archive_sentinel_files must lie under {path}")
+    if not target.exists():
+        return problems  # legal un-restored state
+    # Target exists: it must be a complete restore of the archived file set.
+    if not target.is_dir():
+        return problems + [f"{label}: archive path exists but is not a directory"]
+    actual = {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()}
+    expected = tag_file_set(tag, path) if tag_exists(tag) else None
+    if expected is None:
+        for sentinel in sentinels:
+            if not (ROOT / sentinel).is_file():
+                problems.append(f"partial restore error: {label}: missing sentinel {sentinel}")
+        if len(actual) != expected_count:
+            problems.append(
+                f"partial restore error: {label}: found {len(actual)} files, expected {expected_count}"
+            )
+    else:
+        missing = sorted(expected - actual)
+        if missing:
+            problems.append(
+                f"partial restore error: {label}: missing {len(missing)} of {len(expected)} archived files "
+                f"(e.g. {missing[:3]})"
+            )
+        for sentinel in sentinels:
+            rel = str(sentinel)[len(path.rstrip("/")) + 1:]
+            if rel not in actual:
+                problems.append(f"partial restore error: {label}: missing sentinel {sentinel}")
+    return problems
+
+
 def study_registry_problems(studies):
     problems = []
     if len(studies) != 23:
@@ -116,11 +226,59 @@ def study_registry_problems(studies):
         for target in study.get("lean_targets", []):
             if not (ROOT / target).exists():
                 problems.append(f"{slug}: lean_target missing: {target}")
+        for key in ("archived_lean_targets", "archived_paths"):
+            for entry in study.get(key, []):
+                problems.extend(f"{slug}: {issue}" for issue in archive_problems(entry))
         commands = study.get("verify_commands") or [study.get("workspace_verify_cmd", "")]
         for command in commands:
             for arg in command_paths(command):
                 if not (ROOT / arg).exists():
                     problems.append(f"{slug}: verify command path missing: {arg}")
+        for command in study.get("full_replay_commands", []):
+            for arg in command_paths(command):
+                if not (ROOT / arg).exists():
+                    problems.append(f"{slug}: full_replay_commands path missing: {arg}")
+        # archived_verify_commands point into archived directories: their files are
+        # validated by archive_problems() when the directory is restored.
+    return problems
+
+
+def v3_paper_problems(studies):
+    problems = []
+    template = ROOT / "templates" / "formalchem-paper.sty"
+    template_bytes = template.read_bytes() if template.is_file() else None
+    if template_bytes is None:
+        problems.append("templates/formalchem-paper.sty missing")
+    pdfinfo = shutil.which("pdfinfo")
+    if pdfinfo is None:
+        problems.append("pdfinfo not found in PATH (install poppler-utils)")
+    for study in studies:
+        slug = study["slug"]
+        paper = ROOT / "studies" / slug / "paper"
+        sty = paper / "formalchem-paper.sty"
+        if not sty.is_file():
+            problems.append(f"{slug}: missing paper/formalchem-paper.sty")
+        elif template_bytes is not None and sty.read_bytes() != template_bytes:
+            problems.append(f"{slug}: paper/formalchem-paper.sty differs from templates/formalchem-paper.sty")
+        pdf = paper / "main.pdf"
+        if not pdf.is_file():
+            problems.append(f"{slug}: missing paper/main.pdf")
+            continue
+        if pdfinfo is None:
+            continue
+        proc = subprocess.run([pdfinfo, str(pdf)], capture_output=True, text=True)
+        if proc.returncode != 0:
+            problems.append(f"{slug}: pdfinfo failed on paper/main.pdf: {proc.stderr.strip()[:120]}")
+            continue
+        meta = {}
+        for line in proc.stdout.splitlines():
+            key, sep, value = line.partition(":")
+            if sep and key.strip() in ("Title", "Author"):
+                meta[key.strip()] = value.strip()
+        if not meta.get("Title"):
+            problems.append(f"{slug}: paper/main.pdf has empty PDF Title metadata")
+        if "FormalChem Collaboration" not in meta.get("Author", ""):
+            problems.append(f"{slug}: paper/main.pdf Author lacks 'FormalChem Collaboration'")
     return problems
 
 
@@ -128,6 +286,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-axioms", action="store_true")
     parser.add_argument("--skip-links", action="store_true")
+    parser.add_argument("--require-v3-papers", action="store_true",
+                        help="require the 23 v3 paper style copies and PDF metadata "
+                             "(off during Wave 1/2, default-on in Wave 3)")
     args = parser.parse_args()
     errors = []
 
@@ -149,10 +310,17 @@ def main():
     paths = registry_paths([catalog, workspaces])
     check("registry paths", (str(p) for p in paths if not isinstance(p, str) or not p
                              or not (ROOT / p).resolve().is_relative_to(ROOT) or not (ROOT / p).exists()))
+    archive_issues = []
+    for entry in archive_entries([workspaces, studies_doc]):
+        archive_issues.extend(archive_problems(entry))
+    check("archived paths", archive_issues)
     check("study registry", study_registry_problems(studies))
     check("case collisions", collisions())
+    check("tracked cache files", tracked_cache_files())
     if not args.skip_links:
         check("broken relative links", broken_links())
+    if args.require_v3_papers:
+        check("v3 papers", v3_paper_problems(studies))
 
     study_dirs = sorted(p for p in (ROOT / "studies").iterdir() if p.is_dir())
     papers = [p for p in study_dirs if (p / "paper").is_dir()]
@@ -165,7 +333,7 @@ def main():
         errors.append(f"expected 23 study directories each with paper/main.pdf, README.md and README.zh-CN.md; "
                       f"found {len(study_dirs)} directories, {len(pdfs)} PDFs, "
                       f"{len(en_readmes)} English READMEs, {len(zh_readmes)} Chinese READMEs")
-    for old in ("manuscripts", "workspaces", "evidence"):
+    for old in ("manuscripts", "workspaces", "evidence", "tools"):
         if (ROOT / old).exists():
             errors.append(f"legacy top-level directory still present: {old}/")
     check("TeX intermediates", (str(p.relative_to(ROOT)) for paper in papers for p in (paper / "paper").rglob("*")

@@ -41,12 +41,28 @@
       "zh_guide": "studies/perdew-sun-exact-exchange/README.zh-CN.md",
       "lean_targets": [
         "lean/Conjectures/PerdewSunFx",
-        "studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp",
-        "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal"
+        "studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp"
       ],
-      "workspace_verify_cmd": "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages",
+      "workspace_verify_cmd": "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages",
       "verify_commands": [
-        "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages",
+        "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages"
+      ],
+      "archived_lean_targets": [
+        {
+          "path": "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal",
+          "archive_status": "archived_in_tag",
+          "archive_tag": "v3.0-pre-overhaul-archive",
+          "archive_pointer": "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal.ARCHIVE.md",
+          "archive_restore_cmd": "git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal",
+          "archive_expected_file_count": 3768,
+          "archive_sentinel_files": [
+            "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py",
+            "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py",
+            "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/Main.lean"
+          ]
+        }
+      ],
+      "archived_verify_commands": [
         "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages",
         "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6"
       ]
@@ -157,7 +173,31 @@
         "lean/Conjectures/MorseAnd2DLJ"
       ],
       "workspace_verify_cmd": "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages",
-      "verification_note": "Core-only verification runs the hand-written core modules and separation/Gram covers and does not generate CombinedResult or check unique_unconditional. Full verification of Morse8.unique_unconditional requires the external morse3d archive directories: python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives <results_m8_rho3>/archives --clusters <morse3d> -j 8 (see studies/morse8-global-optimality/README.md)."
+      "verification_note": "Core-only verification runs the hand-written core modules and separation/Gram covers and does not generate CombinedResult or check unique_unconditional. Full verification of Morse8.unique_unconditional additionally requires the archived orbit data (studies/morse8-global-optimality/evidence/morse8_data/orbits, 385 files, archived in tag v3.0-pre-overhaul-archive; see orbits.ARCHIVE.md) and the external morse3d archive directories: python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives <results_m8_rho3>/archives --clusters <morse3d> -j 8 (see studies/morse8-global-optimality/README.md).",
+      "verify_commands": [
+        "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages"
+      ],
+      "full_replay_commands": [
+        "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives \"$MORSE8_ARCHIVES\" --clusters \"$MORSE3D_ROOT\" -j 8"
+      ],
+      "full_replay_requires_env": [
+        "MORSE8_ARCHIVES",
+        "MORSE3D_ROOT"
+      ],
+      "archived_paths": [
+        {
+          "path": "studies/morse8-global-optimality/evidence/morse8_data/orbits",
+          "archive_status": "archived_in_tag",
+          "archive_tag": "v3.0-pre-overhaul-archive",
+          "archive_pointer": "studies/morse8-global-optimality/evidence/morse8_data/orbits.ARCHIVE.md",
+          "archive_restore_cmd": "git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits",
+          "archive_expected_file_count": 385,
+          "archive_sentinel_files": [
+            "studies/morse8-global-optimality/evidence/morse8_data/orbits/8_390.json",
+            "studies/morse8-global-optimality/evidence/morse8_data/orbits/7_0.json"
+          ]
+        }
+      ]
     },
     {
       "slug": "lj2d-clusters-and-morse",
@@ -259,7 +299,7 @@
     },
     {
       "slug": "refined-bmv-d3-m5",
-      "title": "Unconditional Resolution of the Refined Bessis-Moussa-Villani Lower-Bound Conjecture at d = 3, m = 5 for All Orders n >= 1",
+      "title": "Unconditional Resolution of the Refined Bessis-Moussa-Villani Lower-Bound Conjecture at d = 3, m = 5 for All Orders n >= 1 and the Quintic Continuum Limit, Machine-Checked in Lean 4",
       "domain": "StatisticalMechanics",
       "tier": 2,
       "verification_level": "Full Lean Kernel",
@@ -267,10 +307,29 @@
       "paper_pdf": "studies/refined-bmv-d3-m5/paper/main.pdf",
       "zh_guide": "studies/refined-bmv-d3-m5/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/RefinedBMV",
-        "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN"
+        "lean/Conjectures/RefinedBMV"
       ],
-      "workspace_verify_cmd": "python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/packages"
+      "workspace_verify_cmd": "lake build Conjectures.RefinedBMV.AllMPhaseMonotonicity Conjectures.RefinedBMV.Phase7AsymptoticAndD3M5.D3M5",
+      "archived_lean_targets": [
+        {
+          "path": "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN",
+          "archive_status": "archived_in_tag",
+          "archive_tag": "v3.0-pre-overhaul-archive",
+          "archive_pointer": "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN.ARCHIVE.md",
+          "archive_restore_cmd": "git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN",
+          "archive_expected_file_count": 5101,
+          "archive_sentinel_files": [
+            "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py",
+            "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/AllN.lean"
+          ]
+        }
+      ],
+      "verify_commands": [
+        "lake build Conjectures.RefinedBMV.AllMPhaseMonotonicity Conjectures.RefinedBMV.Phase7AsymptoticAndD3M5.D3M5"
+      ],
+      "archived_verify_commands": [
+        "python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/packages"
+      ]
     },
     {
       "slug": "fancher-horowitz-tur",

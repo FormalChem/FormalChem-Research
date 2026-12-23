@@ -1,20 +1,89 @@
-"""Generate proofs of orbit splits and nested distance enclosures."""
+"""Generate proofs of orbit splits and nested distance enclosures.
+
+The per-orbit JSON data under ``evidence/morse8_data/orbits/`` is archived in
+the git tag ``v3.0-pre-overhaul-archive`` (385 files). ``groups()`` validates
+the directory and its complete file set before reading it and raises a clear
+``FileNotFoundError`` with the restore command when the data is absent or
+partially restored, rather than silently returning an empty glob.
+"""
 from fractions import Fraction
 from itertools import combinations, permutations
 import json
 from pathlib import Path
+import subprocess
 
 from cell_data import batches, header, emit_matrices
 from generate_shards import rat
 from projection_data import UNIT, code_of, initial
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[3]
+ORBITS_REL = "studies/morse8-global-optimality/evidence/morse8_data/orbits"
+ORBITS_DIR = REPO_ROOT / ORBITS_REL
+ORBITS_ARCHIVE_TAG = "v3.0-pre-overhaul-archive"
+ORBITS_EXPECTED_FILE_COUNT = 385
+ORBITS_SENTINEL = "8_390.json"
+ORBITS_RESTORE_CMD = (
+    f"git checkout {ORBITS_ARCHIVE_TAG} -- {ORBITS_REL} && "
+    f"git restore --staged {ORBITS_REL}"
+)
+
+
+def _orbits_error(reason):
+    return FileNotFoundError(
+        f"{reason}\n"
+        f"The orbit data directory {ORBITS_DIR} is archived in git tag "
+        f"{ORBITS_ARCHIVE_TAG} ({ORBITS_EXPECTED_FILE_COUNT} files). Restore it with:\n"
+        f"  {ORBITS_RESTORE_CMD}\n"
+        f"or check out {ORBITS_ARCHIVE_TAG} into a temporary worktree "
+        f"(see evidence/morse8_data/orbits.ARCHIVE.md)."
+    )
+
+
+def require_orbits():
+    """Ensure ``orbits/`` exists and matches the archived 385-file set."""
+    if not ORBITS_DIR.is_dir():
+        raise _orbits_error(f"orbit data directory missing: {ORBITS_DIR}")
+    sentinel = ORBITS_DIR / ORBITS_SENTINEL
+    if not sentinel.is_file():
+        raise _orbits_error(f"orbit data sentinel missing: {sentinel}")
+    actual = sorted(
+        p.relative_to(ORBITS_DIR).as_posix() for p in ORBITS_DIR.rglob("*") if p.is_file()
+    )
+    if len(actual) != ORBITS_EXPECTED_FILE_COUNT:
+        raise _orbits_error(
+            f"orbit data incomplete: found {len(actual)} files, "
+            f"expected {ORBITS_EXPECTED_FILE_COUNT}"
+        )
+    try:
+        listing = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", ORBITS_ARCHIVE_TAG, "--", ORBITS_REL],
+            cwd=REPO_ROOT, text=True, stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return
+    expected = sorted(
+        Path(line).relative_to(ORBITS_REL).as_posix()
+        for line in listing.splitlines() if line.strip()
+    )
+    if expected:
+        missing = sorted(set(expected) - set(actual))
+        extra = sorted(set(actual) - set(expected))
+        if missing or extra:
+            raise _orbits_error(
+                f"orbit data does not match tag {ORBITS_ARCHIVE_TAG}: "
+                f"{len(missing)} missing (e.g. {missing[:3]}), "
+                f"{len(extra)} unexpected (e.g. {extra[:3]})"
+            )
 
 
 def groups(n, *, load_rows=True):
+    require_orbits()
     path = HERE.parents[1] / "evidence/morse8_data/orbit_coefficients.json"
     base = [group for group in json.loads(path.read_text()) if group['n']==n]
-    files = sorted(path.with_name("orbits").glob(f"{n}_*.json"))
+    files = sorted(ORBITS_DIR.glob(f"{n}_*.json"))
+    if not files:
+        raise _orbits_error(f"no orbit JSON files for n={n} under {ORBITS_DIR}")
     for f in files:
         group = json.loads(f.read_text())
         if load_rows and 'parts' in group:

@@ -7,14 +7,14 @@ A machine-checked envelope theory for pulsed electrocatalysis. The paper proves 
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
 - **Lean sources:** [`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)
-- **Toolkit:** [`tools/dynamic_electrocatalysis/`](../../tools/dynamic_electrocatalysis/)
+- **Toolkit:** [`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
 
 Theorem U bounds any periodic occupation measure by the static unicyclic flux at the pointwise rate envelope, for any waveform, frequency, period, and step count. Corollary 1 gives a pure-potential pulsing no-go with Sabatier and heterogeneous harmonic ceilings; Corollary 2 gives a binding-energy-modulation envelope, an exact two-step linear-scaling closed form, and a static-realizability no-go. Averaging limits A1--A3 locate the exact convexity threshold $u_c = 2\ln[(1-\alpha)/\alpha]$; C1 bounds slow-pulse selectivity; D2 and D2b give electrolyzer efficiency and galvanic net-power frequency cutoffs.
 
-The formalization comprises five Lean 4.36 modules under `lean/Conjectures/DynamicElectrocatalysis/` (2,757 lines, 422 environment constants: 115 `theorem`/`lemma`, 31 `def`, 4 `structure`, and 76 `alias` declarations; `nonstandard=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The explicit Sabatier and heterogeneous ceilings are proved for arbitrary nonnegative step electron counts $n_i\ge0$ (specializing exactly to the unit-electron forms at $n_i=1$), and the continuous-time period-integration bridge is formalized for closed $C^1$ periodic orbits through the conditional `ContinuousPeriodicOrbit` structure (no periodic ODE existence is assumed). The Lean modules and the eight-file toolkit `tools/dynamic_electrocatalysis/` are publicly available at `github.com/FormalChem/FormalChem-Research` on branch `research/integration` at commit `f735187d` (full SHA `f735187da44c9c1e709e9b10722a459ac5ad2539`), pending review and a pull request to merge into `main`.
+The formalization comprises five Lean 4.36 modules under `lean/Conjectures/DynamicElectrocatalysis/` (2,757 lines, 422 environment constants: 115 `theorem`/`lemma`, 31 `def`, 4 `structure`, and 76 `alias` declarations; `nonstandard=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The explicit Sabatier and heterogeneous ceilings are proved for arbitrary nonnegative step electron counts $n_i\ge0$ (specializing exactly to the unit-electron forms at $n_i=1$), and the continuous-time period-integration bridge is formalized for closed $C^1$ periodic orbits through the conditional `ContinuousPeriodicOrbit` structure (no periodic ODE existence is assumed). The Lean modules and the eight-file toolkit `studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/` are publicly available at `github.com/FormalChem/FormalChem-Research` on branch `research/integration` at commit `f735187d` (full SHA `f735187da44c9c1e709e9b10722a459ac5ad2539`), pending review and a pull request to merge into `main`.
 
 ## Data gaps and retained assumptions
 
@@ -24,6 +24,12 @@ Missing public parameters are recorded explicitly rather than filled in: the D7 
 
 ```bash
 lake build Conjectures.DynamicElectrocatalysis.Statement
+```
+
+The toolkit CLI is run from the repository root with the study tools directory on `PYTHONPATH`:
+
+```bash
+PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electrocatalysis.pulsed_design_calculator --self-test
 ```
 
 ## Contents

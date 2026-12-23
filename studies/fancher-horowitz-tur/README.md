@@ -7,6 +7,7 @@ Sharp dimension and graph-minor thresholds, adjoint trilinear duality, and machi
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
 - **Lean sources:** [`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)
+- **Tools:** [`studies/fancher-horowitz-tur/tools/`](tools/README.md)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
@@ -24,6 +25,7 @@ Note: `BipartiteCutAllN.lean` is not imported by `Main.lean` and must be built a
 ## Contents
 
 - `paper/` — manuscript source, bibliography and compiled `main.pdf`.
+- `tools/` — standalone CPU search scripts (`fh_d2_conjc_gpu/`, `fh_d2_si1_search/`); see [`tools/README.md`](tools/README.md) for direct script entry points.
 
 ## See also
 

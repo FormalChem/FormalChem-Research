@@ -4,7 +4,7 @@
 
 - **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，18 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（LaTeX 源码 [`main.tex`](paper/main.tex)，参考文献 [`refs.bib`](paper/refs.bib)）
-- **Lean 4 形式化目录**：[`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/)（零假设顶层导出 [`AllN.lean`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/AllN.lean)，一键复现与公理审计脚本 [`verify.py`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py)）
+- **Lean 4 形式化目录**：`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`（5,101 文件、33 MB；已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Phase7D3M5AllN.ARCHIVE.md`](workspaces/Phase7D3M5AllN.ARCHIVE.md)；归档内含零假设顶层导出 `AllN.lean` 与一键复现与公理审计脚本 `verify.py`）
 
 ---
 
@@ -95,7 +95,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 
 ## 四、Lean 4 形式化与信任边界
 
-整个证明以独立工作区归档于 [`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`](../../studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/)，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0** 编译，每模块均开启严格选项 `-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` 并保持隔离 `LEAN_PATH`：
+整个证明以独立工作区归档于 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`（已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Phase7D3M5AllN.ARCHIVE.md`](workspaces/Phase7D3M5AllN.ARCHIVE.md)），基于 **Lean 4.36.0** 与 **Mathlib v4.36.0** 编译，每模块均开启严格选项 `-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` 并保持隔离 `LEAN_PATH`：
 
 - **规模统计（表 4）**：共 **5,100 个 Lean 模块**、**193,762 行源码**，分为两部分：基础定义、桥接、谱/单纯形/图卡/Newton 引擎、42 张率表与 $1\le n\le 50$ 有限阶证书共 **1,334 个模块**（47,537 行）；全阶尾部引擎（20 模块）与 42 张图卡尾部证书（3,746 模块）共 **3,766 个模块**（146,225 行）。
 - **自动化公理审计**：运行 `verify.py` 会在干净临时目录按拓扑序重编全部 5,100 个模块并生成 `Audit.lean` 导入所有模块，对全部本地模块的 `data.constNames` 逐一执行 `Lean.collectAxioms`，审计输出为：
@@ -119,7 +119,19 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 
 ### 独立复现与快速导读路线（对应 18 页 `main.pdf`）
 
-在已构建 Mathlib v4.36.0（位于 `.lake/packages/`）的仓库检出中，进入 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` 执行 `python3 -B verify.py ../../../../.lake/packages [workers]`（默认 10 进程），即可完整重编全部 5,100 个模块并重跑 `Audit.lean` 公理审计（`verify.py` 输出中的 `nonstandard=0` 为字面量，真正的保证是遇到非允许公理即 `throwError` 中止；成功时退出码 `0`）。
+现地可直接构建独立的根 Lake 伴随模块（不导入归档工作区）：
+
+```bash
+lake build Conjectures.RefinedBMV.AllMPhaseMonotonicity Conjectures.RefinedBMV.Phase7AsymptoticAndD3M5.D3M5
+```
+
+`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`（5,101 文件、33 MB）已归档于标签 `v3.0-pre-overhaul-archive`，完整重放前需先恢复：
+
+```bash
+git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN
+```
+
+在已构建 Mathlib v4.36.0（位于 `.lake/packages/`）的仓库检出中，进入 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` 执行 `python3 -B verify.py ../../../../.lake/packages [workers]`（默认 10 进程），即可完整重编全部 5,100 个模块并重跑 `Audit.lean` 公理审计（`verify.py` 输出中的 `nonstandard=0` 为字面量，真正的保证是遇到非允许公理即 `throwError` 中止；成功时退出码 `0`）。`scripts/verify.py refined-bmv-d3-m5` 会在启动前校验完整 5,101 文件集合，缺失或部分恢复时非零退出并打印恢复命令；`--in-tree-only` 仅运行现地 `lake build` 命令。
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键结果与对应 Lean 模块 |
 |---|---|---|

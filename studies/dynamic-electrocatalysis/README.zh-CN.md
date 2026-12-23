@@ -6,7 +6,7 @@
 
 - **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（5 模块，2,757 行，422 环境常量：115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，`nonstandard=0`）
-- **开源设计计算器**：[`tools/dynamic_electrocatalysis/`](../../tools/dynamic_electrocatalysis/)（8 文件）
+- **开源设计计算器**：[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)（8 文件；命令行入口 `PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electrocatalysis.pulsed_design_calculator`）
 - **公开归档**：已推送至 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`。
 
 ---
@@ -130,6 +130,6 @@
 
 ## 6. 归档状态与复现说明
 
-- Lean 4.36 模块（[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)，5 模块、2,757 行、422 环境常量、`nonstandard=0`）与开源工具（[`tools/dynamic_electrocatalysis/`](../../tools/dynamic_electrocatalysis/)，8 文件）均已推送至公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`；论文正文与数据可用性声明均已锚定该公开提交。
+- Lean 4.36 模块（[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)，5 模块、2,757 行、422 环境常量、`nonstandard=0`）与开源工具（[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)，8 文件）均已推送至公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 分支 `research/integration`（提交 `f735187d`，全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`），待审定后提 PR 合入 `main`；论文正文与数据可用性声明均已锚定该公开提交。
 - 从仓库检出复现时，计算器与图谱脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.DynamicElectrocatalysis.Statement` 可复核形式化声明。
 - 数据缺口与保留假设（归档说明）：D7 实验频率/电位窗口需查原文 SI；D3/D4 的频率与电位窗口、D8 的槽压/TOF 需补公开 SI；D2 的 $E_{\rm thermo}=1.15$ V 与 $J_{\max}=1$ s⁻¹ 目前为显式假设，如原文给出实测值应替换并重算；所有 $C_{\rm dl}$ 数值均按 10–40 $\mu\mathrm{F\,cm^{-2}}$ 灵敏度带报告。

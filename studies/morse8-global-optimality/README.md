@@ -7,6 +7,7 @@ Unconditional machine-checked proof of global optimality and uniqueness for the 
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
 - **Lean sources:** [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/) · [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)
+- **Archived data:** `evidence/morse8_data/orbits/` (385 files, 286 MB) is archived in the tag `v3.0-pre-overhaul-archive`; see [`evidence/morse8_data/orbits.ARCHIVE.md`](evidence/morse8_data/orbits.ARCHIVE.md) for restore commands.
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
@@ -21,7 +22,17 @@ Core-only verification (does not generate `CombinedResult` and does not check `u
 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages
 ```
 
-Full verification of `Morse8.unique_unconditional` (requires the external `morse3d` archive directories; the archived layout recorded in `evidence/logs/phase15_kernel.log` is `wave49/results_m8_rho3/archives` for `--archives` and `frozen_morse3d/results_base,results_m7_rho3` for `--clusters`):
+Full verification of `Morse8.unique_unconditional` requires the orbit data
+`evidence/morse8_data/orbits/` (385 files, 286 MB; archived in tag
+`v3.0-pre-overhaul-archive`, see [`evidence/morse8_data/orbits.ARCHIVE.md`](evidence/morse8_data/orbits.ARCHIVE.md))
+and the external `morse3d` archive directories. Restore the orbit data first:
+
+```bash
+git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits
+```
+
+The archived layout recorded in `evidence/logs/phase15_kernel.log` is `wave49/results_m8_rho3/archives`
+for `--archives` and `frozen_morse3d/results_base,results_m7_rho3` for `--clusters`:
 
 ```bash
 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages \
@@ -30,11 +41,17 @@ python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lak
   -j 8
 ```
 
+`scripts/verify.py morse8-global-optimality` runs only the in-tree core command;
+`--full-replay` checks the complete 385-file orbit set and the
+`$MORSE8_ARCHIVES` / `$MORSE3D_ROOT` environment paths before running the full
+replay. Without `orbits/`, `Morse8Lean/orbit_data.py` raises a
+`FileNotFoundError` with the restore command.
+
 ## Contents
 
 - `paper/` — 24-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/Morse8Lean/` — 83 hand-written core Lean modules and the `verify.py` shard generator.
-- `evidence/` — `m8_engine/` generators, `morse8_data/` JSON summaries, `certificates/` and `logs/`; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
+- `evidence/` — `m8_engine/` generators, `morse8_data/` JSON summaries (`cell_coefficients.json`, `orbit_coefficients.json`, `projection_coefficients.json` in tree; the 385-file `orbits/` shard set, 286 MB, is archived in tag `v3.0-pre-overhaul-archive` with sibling pointer `evidence/morse8_data/orbits.ARCHIVE.md`), `certificates/` and `logs/`; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

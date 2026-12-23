@@ -5,6 +5,7 @@
 - **英文原题**：*Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher–Horowitz Nonequilibrium Response Conjectures*
 - **论文全文（21 页 PDF）**：[`main.pdf`](paper/main.pdf)（源码 [`main.tex`](paper/main.tex)）
 - **Lean 4 形式化代码库**：[`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)
+- **配套研究脚本**：[`studies/fancher-horowitz-tur/tools/`](tools/README.md)（`fh_d2_conjc_gpu/` 与 `fh_d2_si1_search/`，直接脚本入口见 [`tools/README.md`](tools/README.md)）
 
 ---
 

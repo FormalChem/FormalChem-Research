@@ -6,7 +6,7 @@ Unconditional resolution of the refined Bessis-Moussa-Villani lower-bound conjec
 - **Verification:** Full Lean Kernel
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`workspaces/Phase7D3M5AllN/`](workspaces/Phase7D3M5AllN/) · companion [`lean/Conjectures/RefinedBMV/`](../../lean/Conjectures/RefinedBMV/)
+- **Lean sources:** `workspaces/Phase7D3M5AllN/` (archived in tag `v3.0-pre-overhaul-archive`; see [`workspaces/Phase7D3M5AllN.ARCHIVE.md`](workspaces/Phase7D3M5AllN.ARCHIVE.md)) · companion [`lean/Conjectures/RefinedBMV/`](../../lean/Conjectures/RefinedBMV/)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
@@ -15,14 +15,29 @@ Unconditional resolution of the refined Bessis-Moussa-Villani lower-bound conjec
 
 ## Verify
 
+In-tree root-Lake companion modules (independent of the archived workspace):
+
 ```bash
+lake build Conjectures.RefinedBMV.AllMPhaseMonotonicity Conjectures.RefinedBMV.Phase7AsymptoticAndD3M5.D3M5
+```
+
+`workspaces/Phase7D3M5AllN/` (5,101 files, 33 MB) is archived in the tag
+`v3.0-pre-overhaul-archive`; see [`workspaces/Phase7D3M5AllN.ARCHIVE.md`](workspaces/Phase7D3M5AllN.ARCHIVE.md).
+Restore it before running the full all-`n` verification:
+
+```bash
+git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN
 python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/packages
 ```
+
+`scripts/verify.py refined-bmv-d3-m5` validates the complete 5,101-file set
+before starting and refuses a missing or partial restore; `--in-tree-only` runs
+only the in-tree `lake build` command.
 
 ## Contents
 
 - `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
-- `workspaces/Phase7D3M5AllN/` — the 5,100-module all-$n$ development and its `verify.py` runner.
+- `workspaces/Phase7D3M5AllN/` — the 5,100-module all-$n$ development and its `verify.py` runner (5,101 files, 33 MB); archived in the tag `v3.0-pre-overhaul-archive` with sibling pointer `workspaces/Phase7D3M5AllN.ARCHIVE.md`.
 - `evidence/` — contains `phase6_design/probes/certificate_dagger4_false.json` (the `dagger4` witness); superseded drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also

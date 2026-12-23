@@ -6,7 +6,7 @@ Unconditional machine-checked proof of the global Perdew-Sun exact-exchange boun
 - **Verification:** Full Lean Kernel
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/PerdewSunFx/`](../../lean/Conjectures/PerdewSunFx/) · [`workspaces/Stage8Universal/`](workspaces/Stage8Universal/) · [`workspaces/Stage8N2Sharp/`](workspaces/Stage8N2Sharp/) · [`workspaces/Stage7CClosure/`](workspaces/Stage7CClosure/)
+- **Lean sources:** [`lean/Conjectures/PerdewSunFx/`](../../lean/Conjectures/PerdewSunFx/) · `workspaces/Stage8Universal/` (archived in tag `v3.0-pre-overhaul-archive`; see [`workspaces/Stage8Universal.ARCHIVE.md`](workspaces/Stage8Universal.ARCHIVE.md)) · [`workspaces/Stage8N2Sharp/`](workspaces/Stage8N2Sharp/) · [`workspaces/Stage7CClosure/`](workspaces/Stage7CClosure/)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
@@ -15,17 +15,37 @@ Stage 8 proves, in pure Lean 4.36.0 with standard axioms only and zero external 
 
 ## Verify
 
+In-tree (`Stage8N2Sharp`, 19 modules):
+
 ```bash
 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages
+```
+
+`workspaces/Stage8Universal/` (3,768 files, 92 MB) is archived in the tag
+`v3.0-pre-overhaul-archive`; see [`workspaces/Stage8Universal.ARCHIVE.md`](workspaces/Stage8Universal.ARCHIVE.md).
+Restore it before running the Stage 8 universal commands:
+
+```bash
+git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal
 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages
 python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6
 ```
 
+`scripts/verify.py perdew-sun-exact-exchange` validates the complete 3,768-file
+set before starting and refuses a missing or partial restore; `--in-tree-only`
+runs only the Stage8N2Sharp command. The preserved verification records are
+[`evidence/Stage8Universal/Verification.txt`](evidence/Stage8Universal/Verification.txt) (D=128)
+and [`evidence/Stage8Universal/Verification.D512.txt`](evidence/Stage8Universal/Verification.D512.txt) (D=512).
+
+`workspaces/SchurPSD/lean/` is registered as `audit_prebuilt`: its
+`verify_all.sh` audits against prebuilt `.olean` artifacts and is not an
+unconditional from-scratch in-tree rerun.
+
 ## Contents
 
 - `paper/` — 25-page manuscript source, bibliography and compiled `main.pdf`.
-- `workspaces/` — `Stage8Universal/` (including `D512/`), `Stage8N2Sharp/`, `SchurPSD/lean/`, and `Stage7CClosure/TraceClass.lean`; the superseded bulk Stage 7C closure and `Stage7BridgeRepair/` analytic bridge are preserved in the tag `v2.0-pre-cleanup-archive`.
-- `evidence/` — Schur PSD certificates, replay records, and audit artifacts; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
+- `workspaces/` — `Stage8N2Sharp/`, `SchurPSD/lean/` (`audit_prebuilt`, requires prebuilt `.olean` artifacts), and `Stage7CClosure/TraceClass.lean`; `Stage8Universal/` (including `D512/`, 3,768 files, 92 MB) is archived in the tag `v3.0-pre-overhaul-archive` with sibling pointer `workspaces/Stage8Universal.ARCHIVE.md`; the superseded bulk Stage 7C closure and `Stage7BridgeRepair/` analytic bridge are preserved in the tag `v2.0-pre-cleanup-archive`.
+- `evidence/` — Schur PSD certificates, replay records, audit artifacts, and the preserved Stage 8 verification records `Stage8Universal/Verification.txt` (D=128) and `Stage8Universal/Verification.D512.txt` (D=512); superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

@@ -7,24 +7,32 @@ uniform entry point for readers:
     python3 -B scripts/verify.py --list
     python3 -B scripts/verify.py <study-slug> --dry-run
     python3 -B scripts/verify.py <study-slug>
+    python3 -B scripts/verify.py <study-slug> --in-tree-only
+    python3 -B scripts/verify.py morse8-global-optimality --full-replay
 
 ``--list`` prints all 23 studies grouped by the official FormalChem/chemlib
-domain names together with their verification commands. ``--dry-run`` prints
-the exact command(s) without executing them. Without ``--dry-run`` the
+domain names together with their in-tree verification commands, archived
+dependencies and restore guidance. ``--dry-run`` prints the exact command(s)
+and archive requirements without executing them. Without ``--dry-run`` the
 commands are executed from the repository root and the exit status is
-propagated. Only the Python standard library is used.
+propagated. When a study depends on an archived directory (``archived_in_tag``)
+the complete archived file set is checked before the first command runs; a
+missing or partially restored directory exits non-zero with the restore
+command and never prints ``PASS``. Only the Python standard library is used.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "registry" / "studies.json"
+ARCHIVE_STATUS = "archived_in_tag"
 
 # Canonical ordering of the official chemlib domain names used in this archive.
 DOMAIN_ORDER = [
@@ -47,9 +55,83 @@ def load_studies() -> list[dict]:
     return studies
 
 
-def commands_for(study: dict) -> list[str]:
-    cmds = study.get("verify_commands") or [study["workspace_verify_cmd"]]
-    return list(cmds)
+def in_tree_commands(study: dict) -> list[str]:
+    return list(study.get("verify_commands") or [study["workspace_verify_cmd"]])
+
+
+def archived_commands(study: dict) -> list[str]:
+    return list(study.get("archived_verify_commands", []))
+
+
+def full_replay_commands(study: dict) -> list[str]:
+    return list(study.get("full_replay_commands", []))
+
+
+def archive_entries(study: dict) -> list[dict]:
+    entries = []
+    for key in ("archived_lean_targets", "archived_paths"):
+        for entry in study.get(key, []):
+            if isinstance(entry, dict) and entry.get("archive_status") == ARCHIVE_STATUS:
+                entries.append(entry)
+    return entries
+
+
+def tag_exists(tag: str) -> bool:
+    result = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{tag}^{{commit}}"],
+                            cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return result.returncode == 0
+
+
+def tag_file_set(tag: str, path: str) -> set[str] | None:
+    try:
+        listing = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only", tag, "--", path],
+            cwd=ROOT, text=True, stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    prefix = path.rstrip("/") + "/"
+    return {line[len(prefix):] for line in listing.splitlines() if line.startswith(prefix)}
+
+
+def check_archive(entry: dict) -> str | None:
+    """Return a problem string if the archive is missing/partial, else None."""
+    path = entry["path"]
+    restore = entry.get("archive_restore_cmd", f"git checkout {entry.get('archive_tag')} -- {path} && git restore --staged {path}")
+    target = ROOT / path
+    if not target.exists():
+        return f"archived directory not restored: {path}\n  restore: {restore}"
+    if not target.is_dir():
+        return f"archived path is not a directory: {path}"
+    actual = {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()}
+    tag = entry.get("archive_tag", "")
+    expected = tag_file_set(tag, path) if tag and tag_exists(tag) else None
+    if expected is None:
+        sentinels = entry.get("archive_sentinel_files", [])
+        missing = [s for s in sentinels if not (ROOT / s).is_file()]
+        if missing:
+            return (f"partial restore error: {path}: missing sentinel(s) {missing[:3]}\n"
+                    f"  restore: {restore}")
+        expected_count = entry.get("archive_expected_file_count")
+        if expected_count is not None and len(actual) != expected_count:
+            return (f"partial restore error: {path}: found {len(actual)} files, "
+                    f"expected {expected_count}\n  restore: {restore}")
+        return None
+    missing = sorted(expected - actual)
+    if missing:
+        return (f"partial restore error: {path}: missing {len(missing)} of {len(expected)} "
+                f"archived files (e.g. {missing[:3]})\n  restore: {restore}")
+    return None
+
+
+def describe_archive(entry: dict) -> list[str]:
+    lines = [f"    archive:    {entry['path']} ({entry.get('archive_expected_file_count')} files, "
+             f"tag {entry.get('archive_tag')})"]
+    if entry.get("archive_pointer"):
+        lines.append(f"    pointer:    {entry['archive_pointer']}")
+    if entry.get("archive_restore_cmd"):
+        lines.append(f"    restore:    {entry['archive_restore_cmd']}")
+    return lines
 
 
 def cmd_list(studies: list[dict]) -> int:
@@ -68,9 +150,18 @@ def cmd_list(studies: list[dict]) -> int:
             print(f"    verify:     {study['verification_level']}")
             print(f"    pdf:        {study['paper_pdf']}")
             print(f"    zh guide:   {study['zh_guide']}")
-            for cmd in commands_for(study):
+            for cmd in in_tree_commands(study):
                 print(f"    command:    {cmd}")
+            for cmd in archived_commands(study):
+                print(f"    archived:   {cmd}")
+            for cmd in full_replay_commands(study):
+                print(f"    full-replay:{cmd}")
+            for entry in archive_entries(study):
+                for line in describe_archive(entry):
+                    print(line)
     print("\nRun one study with: python3 -B scripts/verify.py <study-slug>")
+    print("Archived directories are stored in git tag v3.0-pre-overhaul-archive; "
+          "restore with the command printed above (or use --in-tree-only / --dry-run).")
     return 0
 
 
@@ -88,8 +179,14 @@ def main() -> int:
     )
     parser.add_argument("slug", nargs="?", help="study slug (see --list)")
     parser.add_argument("--list", action="store_true", help="list all studies grouped by domain")
-    parser.add_argument("--dry-run", action="store_true", help="print commands without running them")
+    parser.add_argument("--dry-run", action="store_true", help="print commands and archive requirements without running them")
+    parser.add_argument("--in-tree-only", action="store_true",
+                        help="run only in-tree verification commands (skip archived dependencies)")
+    parser.add_argument("--full-replay", action="store_true",
+                        help="run the registered full replay commands (e.g. morse8 orbits + external archives)")
     args = parser.parse_args()
+    if args.in_tree_only and args.full_replay:
+        parser.error("--in-tree-only and --full-replay are mutually exclusive")
 
     studies = load_studies()
     if args.list:
@@ -97,14 +194,69 @@ def main() -> int:
     if not args.slug:
         parser.error("expected a study slug (or --list)")
     study = find_study(studies, args.slug)
-    commands = commands_for(study)
+    entries = archive_entries(study)
+    tree_cmds = in_tree_commands(study)
+    arch_cmds = archived_commands(study)
+    replay_cmds = full_replay_commands(study)
+
+    if args.full_replay:
+        if not replay_cmds:
+            print(f"error: {study['slug']} has no registered full_replay_commands", file=sys.stderr)
+            return 2
+        commands = replay_cmds
+        required_archives = entries
+        required_env = list(study.get("full_replay_requires_env", []))
+    elif args.in_tree_only:
+        commands = tree_cmds
+        required_archives = []
+        required_env = []
+    else:
+        commands = tree_cmds + arch_cmds
+        required_archives = entries if arch_cmds else []
+        required_env = []
 
     if args.dry_run:
         print(f"# {study['slug']} — {study['title']}")
         print(f"# domain: {study['domain']} | verification: {study['verification_level']}")
+        if args.full_replay:
+            print("# mode: full replay")
+        elif args.in_tree_only:
+            print("# mode: in-tree only")
+        else:
+            print("# mode: default")
         for cmd in commands:
             print(cmd)
+        for entry in required_archives:
+            print(f"# requires archived directory: {entry['path']} "
+                  f"({entry.get('archive_expected_file_count')} files, tag {entry.get('archive_tag')})")
+            print(f"#   pointer: {entry.get('archive_pointer')}")
+            print(f"#   restore: {entry.get('archive_restore_cmd')}")
+        if required_env:
+            print(f"# requires environment variables: {', '.join(required_env)}")
         return 0
+
+    # Pre-check every required archived directory and environment variable before
+    # running the first command: never run a partial sequence or print PASS.
+    precheck_failures = []
+    for entry in required_archives:
+        problem = check_archive(entry)
+        if problem:
+            precheck_failures.append(problem)
+    for name in required_env:
+        value = os.environ.get(name, "").strip()
+        if not value:
+            precheck_failures.append(
+                f"required environment variable {name} is not set for --full-replay of {study['slug']}"
+            )
+        elif not Path(value).expanduser().exists():
+            precheck_failures.append(
+                f"environment variable {name}={value!r} does not point to an existing path"
+            )
+    if precheck_failures:
+        print(f"error: {study['slug']} cannot start verification:", file=sys.stderr)
+        for failure in precheck_failures:
+            print(f"  - {failure}", file=sys.stderr)
+        return 1
 
     for cmd in commands:
         print(f"$ {cmd}", flush=True)
