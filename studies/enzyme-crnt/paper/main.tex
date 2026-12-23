@@ -395,18 +395,27 @@ To include trajectories initialized on the boundary of a positive compatibility
 class~\cite[Sections~3 and~9]{JoshiNguyen2026}, we prove the following four steps.
 
 \begin{proof}[Proof of necessity in Theorem~\ref{thm:jn91}]
-\textup{(1) \emph{Compactness and bounded speed.}} Every closed compatibility class is compact,
-and every positive global forward solution remains in it with uniformly bounded velocity.
+\textup{(1) \emph{Compactness, continuity of the field, and bounded speed.}} A closed
+compatibility class is the intersection of the nonnegative orthant with the affine equations
+$S(u)=S(x_0)$ and $T_a(u)=T_a(x_0)$; the conserved totals bound every coordinate, so the class
+is closed and bounded, hence compact. The autonomous mass-action field $f_k$ is continuous
+(indeed polynomial) on this compact set, so $\norm{f_k}$ is bounded there and $f_k$ takes its
+values at cluster points by continuity. A positive global forward solution remains in the class
+for all $t\ge0$ (by uniqueness with the positive solution); the integral form together with the
+bound on $\norm{f_k}$ makes $t\mapsto x(t)$ Lipschitz on $[0,\infty)$ (bounded speed).
 
 \textup{(2) \emph{Boundary-to-interior positivity (Lemma~5.11 of~\cite{JoshiNguyen2026}).}}
 Any global forward solution $x$ in a closed compatibility class is strictly positive for all
-$t > 0$: a zero coordinate at $t > 0$ would be a local minimum with vanishing derivative, and
-cyclic propagation of zeros would force $S(x(t))=0$ or some $T_a(x(t))=0$, contradicting
-$S(x^*), T_a(x^*) > 0$.
+$t > 0$. Indeed, if $x_s(t)=0$ at some $t>0$, then $s$ attains its minimum on the closed class,
+so $t$ is a local minimum of $u\mapsto x_s(u)$ and $f_k(x(t))_s=0$. Zero coordinates propagate
+around the binding and catalytic cycle, and this propagation forces $S(x(t))=0$ or some
+$T_a(x(t))=0$, contradicting $S(x^*), T_a(x^*) > 0$.
 
-\textup{(3) \emph{Persistence.}} Derivative vanishing at $\limsup$ and $\liminf$ cluster points
-of bounded-speed curves forces every $\omega$-limit cluster point of a positive trajectory to
-be strictly positive.
+\textup{(3) \emph{Persistence.}} Let $p$ be an $\omega$-limit (cluster) point of a trajectory
+$x$ in the class. By compactness $p$ lies in the class. If $p_s=0$, then along a sequence
+tending to $p$ the coordinate $x_s$ reaches its running infimum; bounded speed and the
+liminf-cluster-point lemma give $f_k(p)_s=0$. Propagating zero coordinates as in step (2)
+contradicts the positive conserved totals, so every cluster point $p$ is strictly positive.
 
 \textup{(4) \emph{Exhaustive global-convergence cases.}} Both cases below hold when $m=1$ and
 the step is enzymatic.
@@ -423,9 +432,20 @@ the step is enzymatic.
     ($\forall a,\; \abs{\sigma^{-1}(\mathrm{some}\,a)} \le 1$): no two modules share an
     enzyme, so the maximum flux
     $M(u) = \max_{i \in \mathrm{Fin}\,m} \max(\phi_i(u), J_i(u))$
-    is nonincreasing along positive trajectories. At any $\omega$-limit cluster point $p$,
-    vanishing derivatives of maximizing channels propagate
-    $\phi_i(p) = J_i(p) = M(p)$ around the cycle, forcing $p = x^*$.
+    is nonincreasing along positive trajectories. Along a trajectory, the binding flux has
+    derivative $k_i^+ e_{\sigma(i)}(\phi_{i-1}-\phi_i)+
+    \bigl(k_i^- + \mathbf 1_{\sigma(i)\ne\mathrm{none}}k_i^+ x_i\bigr)(J_i-\phi_i)$ and the
+    catalytic flux $J_i=k_i c_i$ has
+    derivative $k_i(\phi_i-J_i)$; at a
+    point where a flux attains $M$, all neighbouring fluxes are at most $M$, so each
+    derivative is $\le0$. At an $\omega$-limit cluster point $p$, since $M(x(\cdot))$ is
+    nonincreasing and continuous and $p$ is a cluster point, the derivative of every
+    maximizing channel at $p$ vanishes (limsup-cluster-point lemma). Setting the derivative
+    of a maximizing binding flux to $0$ forces the two adjacent catalytic fluxes to equal $M$;
+    setting the derivative of a maximizing catalytic flux to $0$ forces the binding flux to
+    equal $M$. Iterating around the cyclic indices gives $\phi_i(p)=J_i(p)=M(p)$ for every
+    $i$; the complex fluxes then vanish and $p$ is the positive equilibrium, which by
+    uniqueness of the positive equilibrium in the class forces $p=x^*$.
 \end{itemize}
 Time-shifting any closed-class trajectory by $1$ using the positivity step gives global
 convergence on closed classes as well, proving necessity.
@@ -530,8 +550,10 @@ taking $M$ large transfers $P$ to $\sigma$.
 \textbf{Step 4: Baire backward-flow non-convergence.}
 We prove a network-independent theorem: if $F \in C^1(\RR^n, \RR^n)$
 admits global forward solutions inside a bounded open set $\Omega \ni u^*$ with
-$F(u^*) = 0$, $\mathrm{D}F(u^*) = J$, and a Lyapunov witness $(J,P)$, then some
-$u_0 \in \Omega$ has a non-convergent forward trajectory. Briefly:
+$F(u^*) = 0$, $\mathrm{D}F(u^*) = J$, and a Lyapunov witness $(J,P)$, then there is
+$u_0 \in \Omega$ whose forward trajectory does not tend to the specified equilibrium $u^*$ as
+$t\to\infty$ (the conclusion is $\neg\,\mathrm{Tendsto}(t\mapsto u(t),\,\mathrm{atTop},\,
+\mathcal N(u^*))$, stronger than mere non-convergence to some point). Briefly:
 \begin{enumerate}
   \item Choose a smooth bump $\beta \equiv 1$ on a closed ball containing
     $\overline{\Omega}$ and set $G(y) = \beta(y) F(y)$, which is compactly
@@ -558,8 +580,9 @@ $u_0 \in \Omega$ has a non-convergent forward trajectory. Briefly:
     $h(t) = \inner{z(t)}{P z(t)}$ starts positive and grows at uniform rate
     $\ge c_0 > 0$, contradicting boundedness of $h$ on $\overline{B_\delta(u^*)}$.
 \end{enumerate}
-Lifting this trajectory via $\iota_{S,T}$ gives the witnessing non-convergent trajectory of
-Theorem~\ref{thm:jn91}; combining the two directions proves the theorem.
+Lifting this trajectory via $\iota_{S,T}$ gives a witnessing trajectory that does not tend to
+$x^*$, the non-convergence assertion of Theorem~\ref{thm:jn91}; combining the two directions
+proves the theorem.
 \end{proof}
 
 \section{Part II: Unconditional 16-Dimensional Proof of Vassena Conjecture 3.1}
@@ -669,8 +692,8 @@ $1 + b_4 r_1 + b_{10} r_2 + (b_{10} y_{12}) q_1 + (b_4 v_6) q_2$ with
 $q_1 = (t_1/h_1)/d_2$ and $q_2 = (t_2/h_2)/d_1$. If
 $\ImPart(q_1), \ImPart(q_2) \le 0$, the imaginary part is strictly negative;
 otherwise, taking the cross product against the upper-half-plane $q_j$ of
-larger argument (using $\mathrm{cross\_of\_opposite\_im}$ when $q_1, q_2$ straddle
-the real axis) makes the $1, r_1, r_2$ contributions strictly positive, the
+larger argument (using the elementary cross-product sign inequality when $q_1, q_2$
+straddle the real axis) makes the $1, r_1, r_2$ contributions strictly positive, the
 chosen $q_j$ term zero, and the other $q$-term nonnegative
 (vanishing only when both branches coincide). Conjugate symmetry and positivity
 on $[0,\infty)$ finish (2); setting $v_6=0$ and applying the symmetric involution
@@ -717,27 +740,36 @@ $R(u) = (u - r_1)(u - r_2)(r_3 - u)$ on $(r_2, r_3)$ gives
 Hence $N_6 \le R(u_+)$ (including equality) precludes roots on
 $i\RR \setminus \{0\}$ (the strict form $N_6 < R(u_+)$ is immediate).
 
-Deforming $\mathbf{p}$ along $\mathbf{p}(t)$ with $v_6 \mapsto t v_6$, $t \in [0,1]$,
-$\cfrak{6}(\mathbf{p}(t))$ is affine in $t$ with positive endpoints
-$\cfrak{6}(\mathbf{p}(0)) > 0$ (Proposition~\ref{prop:gplus-stable}) and
-$\cfrak{6}(\mathbf{p}(1)) = \det\Gred(\mathbf{p}) > 0$, blocking real crossings
-at $s=0$. Since $\Gred(\mathbf{p}(0))$ is Hurwitz stable, compactness and connectedness
-of the parameter set yield the following reduction.
+The auxiliary upper-root inequality $N_6 \le R(u_+)$ is available under the weaker
+condition $\cfrak{6} \ge 0$, but the Hurwitz homotopy below requires the strict condition
+$\cfrak{6}>0$: it fixes $\mathbf{q}$ with $\det\Gred(\mathbf{q})=\cfrak{6}(\mathbf{q})>0$ and
+deforms along $\mathbf{q}(t)$ with $v_6 \mapsto t v_6$, $t \in [0,1]$. Along this path
+$\cfrak{6}(\mathbf{q}(t))$ is affine in $t$ with positive endpoints
+$\cfrak{6}(\mathbf{q}(0)) > 0$ (Proposition~\ref{prop:gplus-stable}) and
+$\cfrak{6}(\mathbf{q}(1)) = \det\Gred(\mathbf{q}) > 0$, hence
+$\cfrak{6}(\mathbf{q}(t))>0$ for all $t\in[0,1]$, so no eigenvalue crosses $0$
+(a zero eigenvalue would force $\det\Gred=0$). Since
+$\Gred(\mathbf{q}(0))$ is Hurwitz stable, compactness and connectedness of the parameter set
+yield the following reduction.
 
 \begin{proposition}[Homotopy reduction to $N_6 \le R(u_+)$]
 \label{prop:homotopy}
 If $N_6(\mathbf{q}) \le R(\mathbf{q}, u_+(\mathbf{q}))$ for every
 $\mathbf{q} \in \RR_{>0}^{16}$ with $\cfrak{6}(\mathbf{q}) \ge 0$, then
-Theorem~\ref{thm:v31} holds.
+Theorem~\ref{thm:v31} holds. The auxiliary inequality is used under $\cfrak{6}\ge0$; the
+homotopy step applies at the strict condition $\cfrak{6}(\mathbf{q})>0$, which holds
+automatically when $\det\Gred(\mathbf{q})>0$.
 \end{proposition}
 
 \begin{proof}
-For fixed $\mathbf{q}$ with $\cfrak{6}(\mathbf{q})\ge0$, the deformation in
-$t\in[0,1]$ joins $\mathbf{q}$ to the boundary point with $v_6=0$. The determinant
-along the path is affine with positive endpoints, so no eigenvalue crosses $0$;
-the roots on $i\RR\setminus\{0\}$ are excluded by $N_6\le R(u_+)$ and
-\eqref{eq:freq-loc}; hence the Hurwitz property of the boundary point propagates
-to $t=1$.
+Fix $\mathbf{q}$ with $\det\Gred(\mathbf{q})>0$, so in particular
+$\cfrak{6}(\mathbf{q})>0$. The deformation in $t\in[0,1]$ joins $\mathbf{q}$ to the boundary
+point with $v_6=0$. Along the path $\cfrak{6}(\mathbf{q}(t))$ is affine with strictly positive
+endpoints $\cfrak{6}(\mathbf{q}(0))>0$ and
+$\cfrak{6}(\mathbf{q}(1))=\det\Gred(\mathbf{q})>0$, hence it stays strictly positive and no
+eigenvalue crosses $0$. The roots on $i\RR\setminus\{0\}$ are excluded by the auxiliary
+inequality $N_6\le R(u_+)$ at every path point and by \eqref{eq:freq-loc}; hence the Hurwitz
+property of the boundary point propagates to $t=1$.
 \end{proof}
 
 Dividing $R(u) - P_6$ by $Q(u)$ yields the degree-$10$ polynomial
@@ -801,13 +833,22 @@ We partition the goal $N_6 \le R(u_+)$ (under $N_6 \le P_6$) at $P_6 = 6N_6$:
   \item \textbf{Band regime ($6 N_6 \le P_6$).}
     On any face parametrization $\varphi(x,y)$ ($(x,y) \in \RR_{\ge 0}^2$) where
     $\cfrak{1},\dots,\cfrak{4}, P_5, P_6, N_6$ are affine in $(x,y)$ and both
-    slopes of $\cfrak{1}$ are positive, fix $u = u_+(\varphi(x,y))$ and pick
-    a nonzero direction $(\dd x, \dd y)$ keeping $Q(\cdot, u) = 0$ with
-    $\dd(R(\cdot, u) - N_6) \le 0$. If any of
-    $\dd x, \dd y, \dd(P_6 - 6 N_6)$ is negative, stepping to the first boundary
-    hit on $x=0$, $y=0$, or $P_6 = 6 N_6$ transfers $N_6 \le R(\cdot, u)$
-    back to $(x,y)$. Otherwise $(\dd x, \dd y)$ gives an unbounded nonnegative
-    recession ray with $\dd\cfrak{1} > 0$, where nonnegativity of the leading
+    slopes of $\cfrak{1}$ are positive, fix $u = u_+(\varphi(x,y))$ and write
+    $\beta(\dd x,\dd y):=\dd(R(\cdot, u) - N_6)$. Pick a nonzero direction $(\dd x, \dd y)$
+    with $\mathrm{qSlope}\,u=0$ and $\beta\le0$. When the target slope vanishes,
+    $\beta=0$, a nonnegative direction is reversed: $(-\dd x,-\dd y)$ still has
+    $\mathrm{qSlope}\,u=0$ and $\beta=0$ and has at least one negative coordinate, so it
+    reaches a boundary. Thus in every case either $\beta<0$ or one of
+    $\dd x, \dd y, \dd(P_6 - 6 N_6)$ is negative. If one of these three is negative,
+    stepping to the first boundary hit on $x=0$, $y=0$, or $P_6 = 6 N_6$ transfers
+    $N_6 \le R(\cdot, u)$ back to $(x,y)$. Along the segment the fixed root stays the upper
+    root: $Q(\varphi,u)$ is affine with zero directional slope, and
+    $R(\varphi,u)$ remains positive (otherwise an intermediate point would give a closed
+    right-half-plane zero $i\sqrt{u}$ of $g^+$, contradicting
+    Proposition~\ref{prop:gplus-stable}); hence $Q(\varphi,u)=0$ and $R(\varphi,u)>0$
+    force $u=u_+(\varphi)$ because the lower root has $R(u_-)<0$. Otherwise
+    $(\dd x, \dd y)$ and $\dd(P_6-6N_6)$ are nonnegative with $\beta<0$, giving an unbounded
+    nonnegative recession ray with $\dd\cfrak{1} > 0$, where nonnegativity of the leading
     coefficient $d_0^{\mathrm{lead}}$ (or $h^{\mathrm{lead}}$ under
     $6\,\dd N_6 \le \dd P_6$) contradicts $\dd(R(\cdot, u) - N_6) < 0$.
     Thus the affine-pair reduction reduces $N_6 \le R(u_+)$ on $6 N_6 \le P_6$
@@ -848,15 +889,10 @@ Write the four bilinear products
     + (P_6 - 6 N_6) W_0,
   \qquad \ell_5 := \cfrak{1}\cfrak{4} - P_5.
 \end{equation}
-Expanded in the $16$ parameters, \eqref{eq:four-products} has $1{,}710{,}855$
-monomials with strictly nonnegative integer coefficients ($0$ negative terms);
-these aggregate counts are produced by exact generation and are not themselves
-asserted by the kernel, whereas the kernel checks per-key coefficient
-nonnegativity on Cauchy slices. The $14{,}590$ outer keys are split across
-$64$ balanced shards; the complete coefficient check and the module accounting
-are recorded in Section~\ref{sec:audit}. Combining the band certificate
-\eqref{eq:band-poly} with the half-tree reduction and Proposition~\ref{prop:homotopy}
-establishes Theorem~\ref{thm:v31} and its eigenvalue form.
+Combining the band certificate \eqref{eq:band-poly} with the half-tree reduction and
+Proposition~\ref{prop:homotopy} establishes Theorem~\ref{thm:v31} and its eigenvalue form;
+the explicit polynomial certificate, including its shard decomposition and kernel per-key
+verification, is isolated in Appendix~\ref{sec:band-cert}.
 
 \section{Discussion and Outlook}
 \label{sec:discussion}
@@ -1180,6 +1216,7 @@ are relative to \texttt{lean/Conjectures/EnzymeCRNT/}.
 
 {\footnotesize\raggedright
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{10.2cm}@{}}
+\caption{Statement-to-declaration correspondence for the enzyme CRNT development.}\label{tab:corr}\\
 \toprule
 Statement & Kernel declarations \\
 \midrule
@@ -1192,16 +1229,15 @@ Statement & Kernel declarations (continued) \\
 \endfoot
 Part~I model, \eqref{eq:cycle-ode}--\eqref{eq:cycle-ss}
  & \lean{CycleNetwork.lean}, \lean{Chemlib.Kinetics.ReactionNetwork},
-   \lean{Chemlib.Kinetics.ReactionNetwork.massActionVF}, \lean{CycleSpecies m r},
-   \lean{sub i}, \lean{enz a}, \lean{cmp i}, \lean{CycleRxn m}, \lean{bind i},
-   \lean{unbind i}, \lean{cat i}, \lean{nextIdx}, \lean{prevIdx},
-   \lean{cycleNetwork m r hm $\sigma$}, \lean{enzymeFactor},
+   \lean{Chemlib.Kinetics.ReactionNetwork.massActionVF}, \lean{CycleSpecies},
+   \lean{CycleRxn}, \lean{nextIdx}, \lean{prevIdx},
+   \lean{cycleNetwork}, \lean{enzymeFactor},
    \lean{massActionVF\_sub}, \lean{massActionVF\_cmp}, \lean{massActionVF\_enz},
    \lean{netBinding}, \lean{bindingFlux}, \lean{catalytic}, \lean{complexFlux},
-   \lean{massActionVF}, \lean{none}, \lean{substrateTotal}, \lean{enzymeTotal},
-   \lean{cycleStoichBasis}, \lean{PosCompatClass xStar y},
+   \lean{massActionVF}, \lean{substrateTotal}, \lean{enzymeTotal},
+   \lean{cycleStoichBasis}, \lean{PosCompatClass},
    \lean{posCompatClass\_iff}, \lean{ClosedCompatClass},
-   \lean{ClosedCompatClass xStar}, \lean{exists\_global\_pos\_solution},
+   \lean{exists\_global\_pos\_solution},
    \lean{cycleNetwork\_existsUnique\_posEquilibrium} \\
 Necessity in Theorem~\ref{thm:jn91} (Section~\ref{sec:jn91-nec})
  & \lean{CycleConvergence.lean}, \lean{closedCompatClass\_compact},
@@ -1217,11 +1253,10 @@ Necessity in Theorem~\ref{thm:jn91} (Section~\ref{sec:jn91-nec})
    \lean{antitoneOn\_maxFlux}, \lean{fluxVal\_eq\_max\_of\_zero},
    \lean{global\_convergence\_of\_at\_most\_one\_per\_enzyme} \\
 Sufficiency in Theorem~\ref{thm:jn91} (Section~\ref{sec:jn91-suf})
- & \lean{ReducedState m}, \lean{reducedDomain}, \lean{reducedVF},
-   \lean{reducedJacobian}, \lean{hm}, \lean{IsLyapunovWitness},
-   \lean{IsLyapunovWitness J P}, \lean{isLyapunovWitness\_conj},
+ & \lean{ReducedState}, \lean{reducedDomain}, \lean{reducedVF},
+   \lean{reducedJacobian}, \lean{IsLyapunovWitness}, \lean{isLyapunovWitness\_conj},
    \lean{isLyapunovWitness\_affine\_perturbation}, \lean{fromEquilibriumRates},
-   \lean{decide +kernel}, \lean{base\_m3\_isLyapunovWitness},
+   \lean{base\_m3\_isLyapunovWitness},
    \lean{hasCycleLyapunovWitness\_base}, \lean{hasCycleLyapunovWitness\_rotate},
    \lean{fastBlockPF}, \lean{fastBlock\_lyapunov\_eq},
    \lean{isLyapunovWitness\_block\_shear},
@@ -1259,7 +1294,7 @@ Section~\ref{sec:v31-tree} (faces, rays, leaves)
    \lean{R\_uPlus\_ge\_N6\_of\_H\_nonneg\_corePositive},
    \lean{R\_uPlus\_ge\_N6\_of\_conditionalH\_nonneg\_corePositive},
    \lean{W0Formula}, \lean{VassenaPolyEngine.lean},
-   \lean{AffinePairCoefficients}, \lean{c1\_x\_pos}, \lean{c1\_y\_pos},
+   \lean{AffinePairCoefficients},
    \lean{qSlope}, \lean{line\_first\_boundary}, \lean{d0Leading},
    \lean{hLeading}, \lean{ray\_gap\_slope},
    \lean{affine\_pair\_reduction\_D0Ray},
@@ -1276,7 +1311,7 @@ Section~\ref{sec:v31-tree} (faces, rays, leaves)
 Section~\ref{sec:v31-band} and Section~\ref{sec:band-cert}
  & \lean{VassenaBandFastSemantics.lean}, \lean{eval\_band\_expression},
    \lean{evalPoly8\_nonneg\_of\_coefficientCheck8},
-   \lean{VassenaBandFastCore.lean}, \lean{Nat}, \lean{evalPack8\_add},
+   \lean{VassenaBandFastCore.lean}, \lean{evalPack8\_add},
    \lean{BlockMap}, \lean{BlockMap.bstOrdered}, \lean{BlockMap.lookup},
    \lean{d2c3Map}, \lean{negD2c2Map}, \lean{negL5Map}, \lean{W0Map},
    \lean{VassenaBandFastData.lean}, \lean{coefficientCheck8}, \lean{Poly8},

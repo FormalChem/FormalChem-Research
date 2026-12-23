@@ -22,7 +22,7 @@ bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh
 
 ## Contents
 
-- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — the `Stage10Closure` verifier `scripts/verify_all.sh` and benchmark data; the superseded Stage 1–9 `CC*.lean` modules, `workspaces/stage10_design/`, and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also

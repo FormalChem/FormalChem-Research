@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：在任意特征零的代数闭域上，对任意 $3 \le d \le v$，CCSD 截断耦合簇代数簇的仿射约化零点集 $Z_{\mathrm{CCSD}}(d,v)$ 满足期望余维完全交谓词 $\operatorname{krullDim} Z+\mathcal E=\mathcal V$（不声称原方程生成 vanishing ideal、处处局部完全交或排除非约化结构），当且仅当 $(d,v)\in\{(3,3),(3,4),(3,5),(4,4)\}$；四个正例由 $\mathrm{GL}(d)\times\mathrm{GL}(v)$ 单激发秩分层给出精确的层维数与核维数，其余情形由计数机制 $(\mathrm D)$ 或单激发关闭切片上的维数超额机制 $(\mathrm S)$ 排除；五电子纤维矩阵另有两枚 $60\times 60$ 整数秩证书（余秩 $4$ 与余秩 $6$）。全部内核锚定陈述在 Lean 4.36.0 中经内核验证，明确标注的 paper-only 推导使用经典论证。
 
-- **英文原题**：*Complete Intersection Classification of the CCSD Truncated Cluster Variety: Kernel-Verified Geometry of the Affine Zero Locus of the Singles-and-Doubles Exponential, and Two Integral Fibre-Matrix Rank Certificates at Five Electrons*（FormalChem Collaboration, Preprint, 19 pp.）
+- **英文原题**：*Complete Intersection Classification of the CCSD Truncated Cluster Variety: Kernel-Verified Geometry of the Affine Zero Locus of the Singles-and-Doubles Exponential, and Two Integral Fibre-Matrix Rank Certificates at Five Electrons*（FormalChem Collaboration, Preprint, 20 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（源码入口 [`main.tex`](paper/main.tex)，参考文献 [`refs.bib`](paper/refs.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/CoupledCluster/Stage11CCSD/`](../../lean/Conjectures/CoupledCluster/Stage11CCSD/)
 
@@ -95,7 +95,7 @@ flowchart TD
 
 1. **加权齐次分层与 $d=3$ 的关联簇约化**（第 5.1、6.2 节）。单激发关闭切片 $\{S=0\}$ 上，$Z_{\mathrm{CCSD}}\cap\{S=0\}=Z_{\mathrm{CCD}}$ 恰由 $D\wedge D=0$ 切出（命题 5.1）。当 $d=3$ 时，$D\mapsto S^2/6-D$ 是多项式环的对合自同构，把三次方程化为双线性方程 $S\wedge D=0$，于是 $Z_{\mathrm{CCSD}}(3,v)$ 同构于关联簇 $\{(S,D):\mathrm{ins}(S)D=0\}$；插入映射秩（$\operatorname{rank}\mathrm{inc}(S)$）与核维数满足精确恒等式，层维数 $\beta_3(v,r)$ 由此封闭给出（定理 6.2）。
 
-2. **$d=v=4$ 的二次纤维与 Hessian 秩**（第 6.3 节）。此时十六个三次方程等价于 $y\in\ker\mathrm{ins}(S)$，唯一的四次方程化为线性空间内的一条仿射二次方程 $9\langle y,y\rangle=2\langle a,a\rangle$。借助核上辛配对的非退化性，任何可出现的二次型都不会在核上恒为零，因此二次方程恒切掉恰好一维；三空穴湮灭子估计给出上界，显式整数纤维证书（规模 $36,27,23,20,20$）给出下界，两侧夹逼出精确核维数与 Hessian 秩下界 $12$（定理 6.4、6.5）。
+2. **$d=v=4$ 的二次纤维与 Hessian 秩**（第 6.3 节）。此时十六个三次方程等价于 $y\in\ker\mathrm{ins}(S)$，唯一的四次方程化为线性空间内的一条仿射二次方程 $9\langle y,y\rangle=2\langle a,a\rangle$。核上限制 Hessian 的秩至少为 $12$（特别地该限制二次型不恒为零），因此二次方程恒切掉恰好一维；三空穴湮灭子估计给出上界，显式整数纤维证书（规模 $36,27,23,20,20$）给出下界，两侧夹逼出精确核维数与 Hessian 秩下界 $12$（定理 6.4、6.5）。
 
 3. **正例的双边维数夹逼**（第 7 节）。原点 Krull 下界 $\mathcal{V}\le\operatorname{krullDim}Z_{\mathrm{CCSD}}+\mathcal{E}$（定理 7.1）对一切 $(d,v)$ 成立；上界由形式化的一般点超越次数估计给出，按 $r=\operatorname{rank}S$ 分层取最大值。$(3,3)$ 的唯一定义方程不可约从而理想为素理想（定理 7.2）；$(3,4)$、$(3,5)$ 的纤维线性、估计精确（定理 7.3）；$(4,4)$ 因二次型恒切一维而最大值仍为 $35$（定理 7.4），两个顶层由光滑点见证（定理 7.6），但仅证明至少两个分支而不断言分支数（注 7.7）。
 
@@ -120,7 +120,7 @@ flowchart TD
 
 该结果把 Faulstich–Oster（2024）与 Faulstich–Galgano–Neuhaus–Portakal（2026）开启的耦合簇代数簇代数几何研究推进到单激发与双激发完整模型：与伴随论文对 CCD 截断的六对完全交 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$ 相比，CCSD 的完全交窗口更小且起点更低（$(3,3)$ 起），两者互不包含；CCD 的关键情形 $(4,7)$ 在 CCSD 中因 $\mathcal{E}=175>\mathcal{V}=154$ 被计数直接排除；CCSD 的失败机制完全是初等的计数与切片超额，而不依赖三向量支持–秩三分法。方法上，加权的 $\mathrm{GL}(d)\times\mathrm{GL}(v)$ 秩分层与显式整数证书给出了一个可复用的“分层维数 + 双边夹逼”范式，对加权簇的完全交判定尤为直接。
 
-| 阅读目标 | 推荐章节与页码（19 页 `main.pdf`） | 关键图表 / 对应 Lean 模块 |
+| 阅读目标 | 推荐章节与页码（20 页 `main.pdf`） | 关键图表 / 对应 Lean 模块 |
 |---|---|---|
 | 15 分钟把握主定理与分类总表 | 摘要（p. 1）、第 3 节（pp. 5–6）：定理 3.1–3.4、表 1 | 表 1（p. 5）；`Classification.lean` |
 | 理解加权齐次与特征零约定 | 第 2 节（pp. 3–5）：定义 2.1、定理 2.2 | `Equations.lean`、`Components.lean` |
@@ -128,4 +128,4 @@ flowchart TD
 | 精读秩分层与 $d=3$、$(4,4)$ 的精确层维数 | 第 6 节（pp. 8–10）：定理 6.2–6.5 | `Strata.lean`、`StratumLower.lean`、`FibreRanks.lean`、`Quadric.lean` |
 | 精读正例维数夹逼、双分支与光滑见证 | 第 7–8 节（pp. 10–13）：定理 7.1–7.4、推论 7.5、定理 7.6 | `SmallThree.lean`、`Cubic.lean`、`Smooth.lean` |
 | 五电子 $60\times 60$ 纤维矩阵的两枚整数秩证书 | 第 9 节（pp. 13–14）：定理 9.1–9.2、问题 9.3 | `Fiber.lean`、`Minor.lean`、`Z511X0.lean`、`Z511X6.lean` |
-| 形式化审计、模块布局与开放问题 | 第 10–11 节（pp. 14–19）：表 2（p. 15）、表 3（p. 16）、表 4（p. 17）、表 5（p. 19）、图 2（p. 18） | `Audit.lean` |
+| 形式化审计、模块布局与开放问题 | 第 10–11 节（pp. 14–19）：表 2（p. 15）、表 3（p. 16）、表 4（p. 16）、表 5（p. 19）、图 2（p. 18） | `Audit.lean` |

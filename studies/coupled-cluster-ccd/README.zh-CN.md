@@ -3,7 +3,7 @@
 > **一句话核心结论**：对耦合簇双激发（CCD）振幅方程二次截断所定义的仿射簇 $Z(d,v)$，在全部 $4 \le d \le v$ 上，约化零点集满足期望维数条件 $\operatorname{krullDim} Z(d,v)=N-M$（即本文的完全交谓词，不声称原二次式生成 vanishing ideal 或构成正则序列）当且仅当 $(d,v)$ 属于六个离散对 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$；临界情形 $Z(4,11)=Z(4,7)$ 被无条件证明维数为 $91=126-35$，其形式 Fulton–Segre delta 和为精确整数 $93\cdot 2^{35}-1=3\,195\,455\,668\,223$（Stage 10 内核认证幂级数算术与整数；与一般哈密顿量耦合簇根数 $\mathrm{CCdeg}$ 的相等是依赖图次数理论与 Sverrisdóttir 定理的经典识别，Stage 13 接口为显式假设）；此外给出四阶关联 CCSD 的精确分岔边界，并证明五电子情形 $Z(5,11)$ 可约、非等维且不存在正则有序性，从而给出该方法的边界。
 
 - **英文原题**：*Complete Intersection Classification of the CCD Truncated Cluster Variety*
-- **论文全文**：[main.pdf](paper/main.pdf)（19 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（20 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）
 
 ---
@@ -31,7 +31,7 @@ $Z(d,v)$ 是这 $M$ 个反对称化二分和二次式 $Q_{H,V}$ 的公共零点�
 | 形式 Fulton–Segre delta 和 | $\Delta_{\mathrm{FS}}(Z(4,11))=\sum_{k=0}^{126}\Delta(\sigma_{35})(k)=93\cdot 2^{35}-1=3\,195\,455\,668\,223$ | Theorem 3.9, Remark 3.11 |
 | 无分类支撑–秩三分 | 任意域上非零三向量 $\operatorname{supp}\in\{3,5,\ge 6\}$，无支撑 4；$\operatorname{rank}\psi_\omega\in\{6,10,\ge 12\}$；边距 $61<62$ | Theorem 5.3, 5.5 |
 | 四阶 CCSD 分岔边界 | $\varphi(r)$ 严格凸，唯一临界点 $r^\ast$ 与 $\beta_0$ 无关；$\exists r\ge 0,\ \varphi(r)<0 \iff \beta_0<\beta_{\mathrm{crit}}$；四次判别式猜测被显式反例否定 | Theorem 7.2, 7.4, 7.7 |
-| 五电子方法边界 | 任意特征零域上 $Z(5,11)$ 可约；在 $\mathbb{C}$ 上非等维（分量维数 $80,80,79$）且无正则序列排序 | Theorem 8.1–8.3 |
+| 五电子方法边界 | 任意特征零域上 $Z(5,11)$ 可约；在 $\mathbb{C}$ 上存在维数 $80$ 与维数 $79$ 两类分量（非等维）且无正则序列排序 | Theorem 8.1–8.3 |
 
 **主公式 1（完全交判据与分类）**：
 
@@ -56,7 +56,7 @@ $$\beta_{\mathrm{crit}}=r^\ast-\frac{M_2}{2}(r^\ast)^2-\frac{M_3}{6}(r^\ast)^3-\
 1. **跨维锚定与投影界（§3.1–§3.3）**：不直接分类七维三向量，而是先无条件证明 $Z(4,12)$ 的维数为 $98$（Theorem 3.1，依赖 $70$ 维表示零锥的 $94$ 个轨道分类与 Chevalley 切片，并经 Lemma 3.2 的线性坐标等价迁移到 CCD 坐标）；随后添加第七个虚轨道指标，把 $168$ 个变量拆成 $126+42$，将 $70$ 个二次式拆成 $35+35$。避开新指标的 $35$ 个方程在连接点上恒消失（Lemma 3.3），其余 $35$ 个对新变量为仿射线性，其 $35\times 42$ 矩阵纤维维数**至少** $42-35=7$（Lean 只证此下界，不声称恰为 $7$ 维），于是 $\operatorname{krullDim}_{126}(Z(4,7))+7\le 98$（Theorem 3.4），上下界夹出 $91$（Theorem 3.5）。下界 $7$ 与维数缺口 $98-91=7$ 恰好相等，故夹逼无余量。
 2. **洞星阻碍与精确算术判据（§4.2）**：对任意 $(d,v)$，支撑在“与某个固定洞指标相交的洞对”上的线性子空间维数为 $(d-1)\binom{v}{2}$ 且整个落入 $Z(d,v)$（Lemma 4.2）；将其与 $N-M$ 比较，等价化为乘积不等式 $d(d-3)(v-2)(v-3)>144$（Lemma 4.3），恰在六个完全交对及例外对 $(5,6)$ 之外成立，从而给出对所有 $(d,v)$ 的负方向排除（Theorem 4.4）。$(5,6)$ 由五电子可约性与 $\operatorname{krullDim}_{150}\ge 80$ 排除。
 3. **无分类的支撑–秩三分与严格边距（§5）**：在任意域上，通过各向同性剪切把一般三向量约化，证明非零三向量的支撑维数只能是 $3,5,\ge 6$（不存在支撑 $4$），楔积映射 $\psi_\omega$ 的秩相应为 $6,10,\ge 12$（Theorem 5.3）；由此得到统一严格边距 $\beta(\operatorname{supp}\omega)+3(21-\operatorname{rank}\psi_\omega)\le 61<62$（Theorem 5.5），且不依赖零锥分类与特征零假设。
-4. **形式 Segre 微积分、超余下降与五电子证书（§3.4, §6, §8）**：完全交情形的 delta 和由 Lemma 3.8 给出闭式：$\Delta(\sigma_r)(k)=2^{\min(k,r)}$ 且 $\sum_{k=0}^{m}\Delta(\sigma_r)(k)=(m-r+2)2^r-1$，其中 $\sigma_r$ 是 $\frac{2^r X^{r+1}}{(1+X)(1+2X)^r}$ 的系数序列。在超余玩具模型（Definition 6.1）中，带重数 $T$ 的超余分量使 delta 和相对完全交值恰下降 $(m-b+1)T$（Theorem 6.2），从而解释了为何完全交公式在五电子边界处会高估。五电子情形则通过 Syzygy 行列式与 Jacobian 行列式的显式有理点、模 $10007$ 的逆矩阵证书及 Rabinowitsch 型极小素理想，证明可约性（Theorem 8.1，核心恒等式为 $\operatorname{rank}\mathrm{Syz}+\operatorname{rank}J\le 75$）、$80,80,79$ 维三个分量（Theorem 8.2）与完全交前提的失效（Theorem 8.3）。四阶 CCSD 分岔（§7）则完全由一维凸性与精确平方因式分解完成：定理 7.2 证明 $\varphi$ 严格凸且 $r^\ast$ 与 $\beta_0$ 无关，定理 7.4 给出线性于 $\beta_0$ 的精确阈值，定理 7.7 用一组四个显式有理参数 $(M_2,M_3,M_4,\beta_0)$ 构造出判别式为正但 $\varphi$ 仍取负值的反例。
+4. **形式 Segre 微积分、超余下降与五电子证书（§3.4, §6, §8）**：完全交情形的 delta 和由 Lemma 3.8 给出闭式：$\Delta(\sigma_r)(k)=2^{\min(k,r)}$ 且 $\sum_{k=0}^{m}\Delta(\sigma_r)(k)=(m-r+2)2^r-1$，其中 $\sigma_r$ 是 $\frac{2^r X^{r+1}}{(1+X)(1+2X)^r}$ 的系数序列。在超余玩具模型（Definition 6.1）中，带重数 $T$ 的超余分量使 delta 和相对完全交值恰下降 $(m-b+1)T$（Theorem 6.2），从而解释了为何完全交公式在五电子边界处会高估。五电子情形则通过 Syzygy 行列式与 Jacobian 行列式的显式有理点、模 $10007$ 的逆矩阵证书及 Rabinowitsch 型极小素理想，证明可约性（Theorem 8.1，核心恒等式为 $\operatorname{rank}\mathrm{Syz}+\operatorname{rank}J\le 75$）、维数 $80$ 与维数 $79$ 两类分量（Theorem 8.2）与完全交前提的失效（Theorem 8.3）。四阶 CCSD 分岔（§7）则完全由一维凸性与精确平方因式分解完成：定理 7.2 证明 $\varphi$ 严格凸且 $r^\ast$ 与 $\beta_0$ 无关，定理 7.4 给出线性于 $\beta_0$ 的精确阈值，定理 7.7 用一组四个显式有理参数 $(M_2,M_3,M_4,\beta_0)$ 构造出判别式为正但 $\varphi$ 仍取负值的反例。
 
 需要强调，上述四条主线共享同一个形式化底座：所有二次式由组合枚举生成（`ccdQuad`、`quadFactors`、`quadSumOn`），双激发坐标的字典序编号 `excIndex` 被证明为与 $\mathrm{Fin}(N)$ 的等价，维数一律通过显式商环的 `ringKrullDim` 定义；因此每条几何结论都对应关于显式多项式的精确命题，而不是关于数值切线空间的近似。论文同时用两个最小完全交算例说明仿射切片次数与 $\mathrm{CCdeg}$ 的区别（完全交情形下 $\Delta_{\mathrm{FS}}=\mathrm{CCdeg}$），并以形式化证明确保没有任何一步依赖未声明的正则性假设或数值采样。
 
@@ -96,12 +96,12 @@ flowchart TD
 
 | 阅读目标 | 论文对应章节 | 关键声明 / 模块 |
 | :--- | :--- | :--- |
-| 问题背景、主结果与开放问题 | §1（pp. 2–5，Table 1，Problems 1.2–1.3） | Definition 1.1；Problem 1.2, 1.3 |
+| 问题背景、主结果与开放问题 | §1（pp. 2–5，Table 1 在 p. 4，Problems 1.2–1.3 在 p. 5） | Definition 1.1；Problem 1.2, 1.3 |
 | 组合指标、二次式与 Krull 维数定义 | §2（pp. 5–6） | Definition 2.1–2.2，Lemma 2.3，Remark 2.4 |
 | 临界情形 $Z(4,11)$ 与 delta 和 | §3（pp. 6–9，Theorems 3.1, 3.4, 3.5, 3.9，Remark 3.11） | `CCZ412NullconeClassification.lean`, `CCDProjection.lean`, `CCGeneralClassificationComplete.lean` |
 | 完全交分类与洞星排除 | §4（pp. 9–11，Theorems 4.1, 4.4, 4.5） | `CCGeneralCCDBreakdown.lean` |
-| 任意域支撑–秩三分与严格边距 | §5（pp. 11–12，Theorems 5.3, 5.5） | `WedgeCoordinates.lean`–`Z411SupportClosure.lean` |
-| 超余交集模型与严格下降 | §6（pp. 12–13，Theorem 6.2） | `CCGlobalCIAndExcess.lean` |
-| 四阶 CCSD 分岔边界与反例 | §7（pp. 13–14，Theorems 7.2, 7.4, 7.7） | `QuarticCCSDBifurcation.lean` |
-| 五电子边界 $Z(5,11)$ | §8（pp. 14–15，Theorems 8.1–8.3） | `CCZ511NonEquidimAndPfaffian.lean`, `CCZ511SmoothAndToys.lean` |
-| 讨论、形式化核验与模块索引 | §9–§10（pp. 15–18；图 2 p. 16） | `Stage10Closure/` 全部 33 个模块 |
+| 任意域支撑–秩三分与严格边距 | §5（pp. 11–13，Theorems 5.3, 5.5） | `WedgeCoordinates.lean`–`Z411SupportClosure.lean` |
+| 超余交集模型与严格下降 | §6（p. 13，Theorem 6.2） | `CCGlobalCIAndExcess.lean` |
+| 四阶 CCSD 分岔边界与反例 | §7（pp. 13–15，Theorems 7.2, 7.4, 7.7） | `QuarticCCSDBifurcation.lean` |
+| 五电子边界 $Z(5,11)$ | §8（pp. 15–16，Theorems 8.1–8.3） | `CCZ511NonEquidimAndPfaffian.lean`, `CCZ511SmoothAndToys.lean` |
+| 讨论、形式化核验与模块索引 | §9–§10（pp. 16–18；图 2 p. 17，表 2 p. 18） | `Stage10Closure/` 全部 33 个模块 |

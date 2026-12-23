@@ -3,7 +3,7 @@
 > **一句话核心结论**：本文在 Lean 4.36.0（Mathlib v4.36.0）内核中无条件完整解答了酶促化学反应网络理论（CRNT）中的两项公开猜想——对任意循环长度 $m \ge 1$、酶数 $r \ge 0$ 与任意酶分配 $\sigma$ 的 Henri–Michaelis–Menten（HMM）底物转化循环，证明存在不收敛于唯一正平衡态的全局轨迹当且仅当存在某个酶催化至少 $2$ 步且少于 $m$ 步（Joshi–Nguyen 猜想 9.1，Theorem 1）；对一般单调动力学下的序列分布型双重无效循环，在移除两条质量作用约束 (MA1)–(MA2) 的整个 16 维正象限 $\mathbb{R}_{>0}^{16}$ 上，证明 $\det G_{\mathrm{red}}(\mathbf{p}) > 0$ 蕴含约化雅可比矩阵 $G_{\mathrm{red}}(\mathbf{p})$ 严格 Hurwitz 稳定（Vassena 猜想 3.1，Theorem 2；其中从反应网络到 16 参数矩阵 $G_{\mathrm{red}}(\mathbf{p})$ 的约化及参数独立性为论文解析步骤，未在 Lean 中形式化，Lean 中 $G_{\mathrm{red}}$ 为字面矩阵）。
 
 - **英文原题**：*Machine-Checked Resolutions of Two Open Conjectures in Enzymatic Chemical Reaction Network Theory: Arbitrary-Length Transformation Cycles and the Unconstrained 16-Parameter Dual Futile Cycle*
-- **论文全文**：[main.pdf](paper/main.pdf)（14 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（15 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
 - **Lean 4 形式化源码**：[`lean/Conjectures/EnzymeCRNT/`](../../lean/Conjectures/EnzymeCRNT/)（85 个导入证明模块，267,980 行代码，零自定义公理）
 
 ---
@@ -27,7 +27,7 @@ $$\exists\, a \in \mathrm{Fin}\,r, \qquad 2 \le \bigl|\{i \in \mathrm{Fin}\,m \m
 
 进一步，当上述条件成立时，所构造的不收敛见证轨迹对一切 $t \ge 0$ 严格位于正相容类内部（`joshi_nguyen_conjecture_9_1_sufficiency`）。
 
-**（2）双重无效循环 16 维全正象限无条件 Hurwitz 稳定性与带多项式判据（Theorem 2，§1 p. 2，§3 pp. 6–9）**：对任意 $\mathbf{p} \in \mathbb{R}_{>0}^{16}$，设特征多项式 $g_{\mathrm{red}}(\mathbf{p}; s) = \det(s I_6 - G_{\mathrm{red}}(\mathbf{p})) = s^6 + \mathfrak{c}_1 s^5 + \dots + \mathfrak{c}_6$（$\mathfrak{c}_6 = \det G_{\mathrm{red}}(\mathbf{p}) = P_6 - N_6$），则
+**（2）双重无效循环 16 维全正象限无条件 Hurwitz 稳定性与带多项式判据（Theorem 2，§1 p. 2，§3 pp. 6–10）**：对任意 $\mathbf{p} \in \mathbb{R}_{>0}^{16}$，设特征多项式 $g_{\mathrm{red}}(\mathbf{p}; s) = \det(s I_6 - G_{\mathrm{red}}(\mathbf{p})) = s^6 + \mathfrak{c}_1 s^5 + \dots + \mathfrak{c}_6$（$\mathfrak{c}_6 = \det G_{\mathrm{red}}(\mathbf{p}) = P_6 - N_6$），则
 
 $$\det G_{\mathrm{red}}(\mathbf{p}) > 0 \;\Longrightarrow\; \forall\, s \in \mathbb{C},\; \bigl(g_{\mathrm{red}}(\mathbf{p}; s) = 0 \implies \operatorname{Re}(s) < 0\bigr).$$
 
@@ -75,7 +75,7 @@ flowchart TD
 为避开高维复谱微扰与不变流形，论文定义纯实矩阵证书 `IsLyapunovWitness J P`（Definition 4）：$P^\top = P$、$J^\top P + P J \succeq \alpha I$（$\alpha > 0$）且存在 $\langle v, P v \rangle > 0$。充分性分四步完成：首先在 $m=3, \sigma=(1,1,0)$ 处以 `decide +kernel` 核验 $5\times 5$ 整数 Lyapunov 恒等式；其次对二元分配引入 $\varepsilon^{-1}$ 快步，以块剪切变换 $T = \begin{pmatrix} I & -B_{-1}F(\lambda)^{-1} \\ 0 & I \end{pmatrix}$ 消去 $O(\varepsilon^{-1})$ 耦合，配合显式 $2\times 2$ 逆 $P_F(\lambda)$（式 (5)）与 Young 不等式将见证归纳提升至任意 $m \ge 4$；第三步对非主共享酶令 $e_a^* = M$、$k_i^+ = \tilde{k}_i^+/M$，在保持平衡态不变的同时实现精确仿射法则 $J_\sigma(M) = J_{\tilde{\sigma}} + M^{-1}K$，取大 $M$ 迁移至一般 $\sigma$；最后在 `LyapunovInstability.lean` 中证明网络无关的单鼓包 Baire 逆向流定理：用单个光滑鼓包 $\beta$ 将向量场截断为全局 $L$-Lipschitz 场 $G = \beta F$，若局部邻域全收敛则 Baire 纲定理给出某闭集 $K_N$ 含开球 $B_r(x_0)$，沿逆向方程 $\dot{y} = -G(y)$ 结合 Grönwall 估计在 $B_\eta(w_0)$（$\eta = \frac{1}{2} r e^{-LN}$）沿正方向 $v$ 构造双轨，其二次型 $h(t) = \langle z(t), P z(t) \rangle$ 以一致正速率增长，与有界性矛盾。
 
 ### 3. 双支路正部稳定、$v_6$ 同伦约化与对称 34 面锥递归树（§3.1–§3.4）
-对 Vassena 矩阵 $G_{\mathrm{red}}(\mathbf{p})$，特征多项式负项仅经 $v_6 y_{12}$ 进入 $\mathfrak{c}_5 = P_5 - N_5$ 与 $\mathfrak{c}_6 = P_6 - N_6$。分离正部 $g^+(s) = g_{\mathrm{red}}(s) + N_5 s + N_6$ 后，双支路五项恒等式（式 (10)）与复平面点积/叉积分离论证一次性证明 $g^+(s)$ 在 16 维正象限以及 $v_6 = 0$、$y_{12} = 0$ 两条 15 维超平面上严格 Hurwitz 稳定（Proposition 5）。在虚轴 $s = i\omega$（$u = \omega^2$）上，由 $g^+$ 的 Hermite–Biehler 根交错结合两条全局 16 维不等式（斜率不等式 $P_5 N_6 > P_6 N_5$ 与系数间隙 $\mathfrak{c}_3 \Delta_2 > \mathfrak{c}_1^2 \mathfrak{c}_4$）以及 $R(u)$ 的对数凹性，任何纯虚根必满足 $u_+ < \omega^2 < \mathfrak{c}_3/\mathfrak{c}_1$ 且 $R(u_+) < N_6$；沿 $v_6 \mapsto t v_6$ 同伦（$\mathfrak{c}_6(\mathbf{p}(t))$ 仿射且端点皆正），整个 Theorem 2 严格约化为 $\mathfrak{c}_6 \ge 0$ 时的单条上根不等式 $N_6 \le R(u_+)$（Proposition 6）。将域扩至 1,024 个面的 `CorePositive` 锥并沿超曲面 $P_6 = 6 N_6$ 切分后：带域 $6 N_6 \le P_6$ 利用 `swapParams` 对称性将 34 面 / 17 射线树折半，在保持 $Q(\cdot, u) = 0$ 的仿射对方向上回退至坐标面、交界 $P_6 = 6 N_6$ 或非负退化射线，归结为 9 条半树射线证书（含特例面 `face47741` 的解析基底加稀疏差分解）、4 个稀疏多项式叶证书（`leaf47917`、`leaf47661`、`leaf43885`、`leaf43629`）以及 2 类解析叶（立方积叶 $4 N_6 \le R(u_+)$ 与零 $N_6$ 叶）；而非带域 $N_6 \le P_6 \le 6 N_6$ 与交界面 $P_6 = 6 N_6$ 则由单条带多项式不等式 $B(\mathbf{p}) = D_0^+ + W_0(P_6 - 6 N_6) \ge 0$ 同步关闭。
+对 Vassena 矩阵 $G_{\mathrm{red}}(\mathbf{p})$，特征多项式负项仅经 $v_6 y_{12}$ 进入 $\mathfrak{c}_5 = P_5 - N_5$ 与 $\mathfrak{c}_6 = P_6 - N_6$。分离正部 $g^+(s) = g_{\mathrm{red}}(s) + N_5 s + N_6$ 后，双支路五项恒等式（式 (10)）与复平面点积/叉积分离论证一次性证明 $g^+(s)$ 在 16 维正象限以及 $v_6 = 0$、$y_{12} = 0$ 两条 15 维超平面上严格 Hurwitz 稳定（Proposition 5）。在虚轴 $s = i\omega$（$u = \omega^2$）上，由 $g^+$ 的 Hermite–Biehler 根交错结合两条全局 16 维不等式（斜率不等式 $P_5 N_6 > P_6 N_5$ 与系数间隙 $\mathfrak{c}_3 \Delta_2 > \mathfrak{c}_1^2 \mathfrak{c}_4$）以及 $R(u)$ 的对数凹性，任何纯虚根必满足 $u_+ < \omega^2 < \mathfrak{c}_3/\mathfrak{c}_1$ 且 $R(u_+) < N_6$；沿 $v_6 \mapsto t v_6$ 同伦（$\mathfrak{c}_6(\mathbf{p}(t))$ 仿射且端点严格正），辅助上根不等式 $N_6 \le R(u_+)$ 在 $\mathfrak{c}_6 \ge 0$ 下成立，而同伦步骤要求固定 $\mathfrak{c}_6 > 0$（Theorem 2 的 $\det G_{\mathrm{red}}>0$ 即给出此条件），整个 Theorem 2 严格约化到该不等式（Proposition 6）。将域扩至 1,024 个面的 `CorePositive` 锥并沿超曲面 $P_6 = 6 N_6$ 切分后：带域 $6 N_6 \le P_6$ 利用 `swapParams` 对称性将 34 面 / 17 射线树折半，在保持 $Q(\cdot, u) = 0$ 的仿射对方向上回退至坐标面、交界 $P_6 = 6 N_6$ 或非负退化射线，归结为 9 条半树射线证书（含特例面 `face47741` 的解析基底加稀疏差分解）、4 个稀疏多项式叶证书（`leaf47917`、`leaf47661`、`leaf43885`、`leaf43629`）以及 2 类解析叶（立方积叶 $4 N_6 \le R(u_+)$ 与零 $N_6$ 叶）；而非带域 $N_6 \le P_6 \le 6 N_6$ 与交界面 $P_6 = 6 N_6$ 则由单条带多项式不等式 $B(\mathbf{p}) = D_0^+ + W_0(P_6 - 6 N_6) \ge 0$ 同步关闭。
 
 ### 4. 64 分片纯内核带多项式计算证书（§3.5）
 将 $B(\mathbf{p})$ 改写为四项双线性乘积之和（式 (20)，$\ell_5 := \mathfrak{c}_1 \mathfrak{c}_4 - P_5$），在原始 16 参数下共含 1,710,855 个非负整系数单项式（0 负项；该总数与 14,590 个外键数由生成脚本统计，非 Lean 断言，内核逐键核验 Cauchy 切片系数非负）。`VassenaBandFastCore.lean`（零 Mathlib 导入，纯 `Init`）采用四项优化实现内核直接验证：将 16 个变量拆为 8 维外键与 8 维内速率和键 $(U, u_3, V, v_6, X, x_9, Y, y_{12})$ 并各打包为 8 个 4 位半字节（次数 $\le 4 < 16$，单项式乘法退化为无进位 `Nat` 加法）；用子树提升的严格有序平衡二叉搜索树 `BlockMap` 实现 $O(\log N)$ Cauchy 切片查询；仅对内速率和基中出现负系数的切片按需二项式回展至原非负参数（`coefficientCheck8`）；最后将全部 14,590 个递增外键均分为 64 个分片（`VassenaBandShard00`–`63`，每片 227–228 键、1,746–5,812 行），全套编译耗时 4.98 CPU 小时，单分片峰值常驻内存 $\le 2.03\ \mathrm{GiB}$。
@@ -84,11 +84,11 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全部源码位于 [`lean/Conjectures/EnzymeCRNT/`](../../lean/Conjectures/EnzymeCRNT/)，构建于 `Chemlib` 之上且未改动任何共享库或构建清单，在 `leanprover/lean4:v4.36.0` 与 Mathlib v4.36.0 下仅需 CPU 即可完整复现（§4 p. 9，Appendix B pp. 10–14）：
+全部源码位于 [`lean/Conjectures/EnzymeCRNT/`](../../lean/Conjectures/EnzymeCRNT/)，构建于 `Chemlib` 之上且未改动任何共享库或构建清单，在 `leanprover/lean4:v4.36.0` 与 Mathlib v4.36.0 下仅需 CPU 即可完整复现（§4 p. 10，Appendix B pp. 11–14）：
 
-- **模块与代码规模（Table 1，p. 11）**：受信任证明闭包共 **85 个导入模块、267,980 行**（全部编译生成新鲜 `.olean` 产物），包括 Part I 的 7 个模块（4,340 行）、Part II 的 14 个核心模块（33,038 行）与 64 个带多项式分片模块（230,602 行）。目录内另含 1 个未导入历史文件（总计 86 文件、268,187 行）。
+- **模块与代码规模（Table 1，p. 12）**：受信任证明闭包共 **85 个导入模块、267,980 行**（全部编译生成新鲜 `.olean` 产物），包括 Part I 的 7 个模块（4,340 行）、Part II 的 14 个核心模块（33,038 行）与 64 个带多项式分片模块（230,602 行）。目录内另含 1 个未导入历史文件（总计 86 文件、268,187 行）。
 - **核心导出声明与公理审计（Tables 2–3，p. 12）**：经论文记录的自动化传递公理审计命令 `./scripts/verify_axioms.sh --profile standard_only`（本仓库随附 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)），全部 4 条顶层定理——`joshi_nguyen_conjecture_9_1_iff`、`vassena_conjecture_3_1`、`vassena_conjecture_3_1_eigenvalue`、`vassena_conjecture_3_1_R_uPlus_ge_N6`——均严格仅依赖 Lean 标准三条公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`，零自定义模型公理。
-- **编译器选项与明确信任边界（§4 p. 11，Appendix A p. 13）**：
+- **编译器选项与明确信任边界（§4 p. 10，Appendix A p. 10）**：
   1. 在 85 个导入证明模块中，84 个在文件内显式声明 `set_option autoImplicit false`，唯一未在文件内声明的 `VassenaBandFastSemantics.lean` 已确认在 `-DautoImplicit=false -DrelaxedAutoImplicit=false` 命令行标志下编译一致；21 个非分片导入模块中有 19 个在文件内显式声明 `set_option relaxedAutoImplicit false`（两处例外为 `VassenaBandFastSemantics.lean` 与 `VassenaBandFastFactorChecks.lean`）。
   2. 离线表格格式化脚本 `VassenaBandFastGen.lean`（207 行）仅作为历史参考保留，**未被任何证明模块导入**，其内部的 4 个 `partial def` 辅助函数严格位于受信任证明闭包之外；表数据与符号公式的一致性由证明闭包内的 `VassenaBandFastFactorChecks.lean` 在内核中独立认证。
   3. 论文 §4 的 Trust boundary 小节同时列出五类元编程与展开设置：`VassenaReduction16D.lean` 中 5 个 `private partial def` MetaM 函数（`gapSummands` :1003、`gapGrade` :1013、`reifyGapRing` :1079、`reifyGapAddition` :1151、`proveIndexPermutation` :1159）、自定义策略语法 `positive_gap_blocks`（:1198）、`set_option Elab.async false / maxHeartbeats 30000000 / maxRecDepth 24000`（:1290–1292）、64 个分片与 `VassenaBandFastFactorChecks.lean` 中的 `maxHeartbeats 0`（各文件第 7 行 / 第 5 行），以及 `VassenaGPlus16D.lean:56–67` 的跨模块私有别名；这些仅为元编程与展开便利，不增加公理，但会放宽展开时间上限。
@@ -97,20 +97,20 @@ flowchart TD
 
 ## 五、学术意义与快速导读路线
 
-### 学术意义与开放延伸（§5，p. 12）
+### 学术意义与开放延伸（§4，p. 10）
 
 1. **网络无关的失稳提升基础设施**：`MatrixLifting.lean`（实 Lyapunov 见证的块剪切奇异摄动提升）与 `LyapunovInstability.lean`（单鼓包 Baire 逆向流非收敛定理）均不依赖转化循环结构，可直接迁移至一般底物超图与多位点修饰网络。需要说明的是，Theorem 1 严格按原猜想证明了不收敛前向轨迹的存在性，而在任意 $m \ge 4$ 部分共享循环中进一步证明**稳定极限环**的存在性仍是值得探索的开放问题。
 2. **多项式正性证书的代数压缩**：64 分片带证书占据全部 267,980 行中的 230,602 行与 4.98 CPU 小时；鉴于 $B(\mathbf{p})$ 在单项式基下全非负，在支路变量 $(L_1, L_2, U, V, X, Y)$ 中探索结构化因式分解或非负电路和（SONC）表示，有望在不削弱内核信任边界的前提下将证书规模与编译时间压缩多个数量级。
 3. **正部频域同伦范式**：将反应雅可比特征多项式拆分为无条件稳定的正部 $g^+(s)$ 与局域负反馈扰动，结合边界同伦与根交错，把高次 Routh–Hurwitz 行列式（16 参数下齐次次数分别为 $\deg \Delta_4 = 10$、$\deg \Delta_5 = 15$、$\deg \Delta_6 = 21$）降维为上根 $u_+$ 处的单条标量不等式，有望推广至更高位点的分布磷酸化级联。
 
-### 快速导读路线（严格对应 14 页 [main.pdf](paper/main.pdf)）
+### 快速导读路线（严格对应 15 页 [main.pdf](paper/main.pdf)）
 
 | 阅读目标 | 论文对应章节与页码（`main.pdf`） | 对应 Lean 4 模块（`lean/Conjectures/EnzymeCRNT/`） |
 | :--- | :--- | :--- |
-| 10 分钟把握两项猜想动机、定理陈述与证明总览 | Abstract（p. 1）、§1（pp. 1–3，Theorem 1 在 p. 2，Theorem 2 在 p. 2，Remark 3 在 p. 4） | `JoshiNguyenConj91Full.lean`、`VassenaConj31.lean` |
+| 10 分钟把握两项猜想动机、定理陈述与证明总览 | Abstract（p. 1）、§1（pp. 2–3，Theorem 1 在 p. 2，Theorem 2 在 p. 2，Remark 3 在 p. 4） | `JoshiNguyenConj91Full.lean`、`VassenaConj31.lean` |
 | 精读 Part I 模型构造、平衡态唯一性与必要性证明 | §2.1–§2.2（pp. 3–4） | `CycleNetwork.lean`、`CycleConvergence.lean` |
 | 精读 Part I 实 Lyapunov 提升与单鼓包 Baire 逆向流 | §2.3（pp. 5–6） | `MatrixLifting.lean`、`LyapunovLifting.lean`、`LyapunovInstability.lean`、`JoshiNguyenConj91.lean` |
 | 精读 Part II 16 维雅可比、双支路稳定与 $v_6$ 同伦约化 | §3.1–§3.3（pp. 6–8，Proposition 5 在 p. 7，Proposition 6 在 p. 8） | `VassenaBoundary15D.lean`、`VassenaGPlus16D.lean`、`VassenaReduction16D.lean` |
-| 精读 Part II 34 面 / 17 射线树与带多项式归约 | §3.4–§3.5（pp. 8–9）；64 分片纯内核带证书细节见 Appendix B.1（pp. 10–11） | `VassenaFaceCore16D.lean`、`VassenaPolyEngine.lean`、`VassenaRayCerts16D.lean`、`VassenaLeafCerts16D.lean`、`VassenaHalfTree16D.lean`、`VassenaBandFast*`、`VassenaBandShard00..63.lean`、`VassenaBandCert16D.lean` |
-| 核对模块清单、声明索引、公理审计与信任边界 | Appendix B（pp. 10–14，Table 1 在 p. 10，Tables 2–3 在 p. 12，Figure 2 在 p. 11） | [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh) |
-| 方法学讨论、AI 协助披露、复现命令与参考文献 | §4（p. 9）、AI-assistance statement & Appendix A（p. 10）、Appendix B（pp. 10–14）、References（p. 14） | — |
+| 精读 Part II 34 面 / 17 射线树与带多项式归约 | §3.4–§3.5（pp. 8–9）；64 分片纯内核带证书细节见 Appendix B.1（pp. 11–13） | `VassenaFaceCore16D.lean`、`VassenaPolyEngine.lean`、`VassenaRayCerts16D.lean`、`VassenaLeafCerts16D.lean`、`VassenaHalfTree16D.lean`、`VassenaBandFast*`、`VassenaBandShard00..63.lean`、`VassenaBandCert16D.lean` |
+| 核对模块清单、声明索引、公理审计与信任边界 | Appendix B（pp. 11–14，Table 1 在 p. 12，Tables 2–3 在 p. 12，Figure 2 在 p. 11） | [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh) |
+| 方法学讨论、AI 协助披露、复现命令与参考文献 | §4（p. 10）、AI-assistance statement & Appendix A（p. 10）、Appendix B（pp. 11–14）、References（pp. 14–15） | — |

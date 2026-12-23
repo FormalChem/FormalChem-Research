@@ -110,7 +110,7 @@ critical point $r^\ast$ independent of $\beta_0$, and
 with the weak inequality for $\le0$; an explicit counterexample refutes the conjecture that this
 threshold is the classical quartic discriminant of $\varphi$. Finally, at five electrons we delimit
 the method: over every field of characteristic zero $Z(5,11)$ is reducible, and over $\C$ it is
-non-equidimensional with irreducible components of dimensions $80$, $80$ and $79$ and its quadrics
+non-equidimensional with components of dimensions $80$ and $79$ and its quadrics
 admit no regular ordering, so the five-electron extension of the complete-intersection premise
 fails.
 
@@ -150,7 +150,7 @@ Remark~\ref{rem:ccdeg-distinction});
 a sharp closed-form bifurcation boundary for the quartic-linked CCSD majorant together with an
 explicit refutation of the quartic-discriminant heuristic (Theorems~\ref{thm:bifurcation},
 \ref{thm:disc}); and the method boundary at five electrons, where $Z(5,11)$ is reducible,
-non-equidimensional with component dimensions $80,80,79$, and has no regular ordering of its
+non-equidimensional with components of dimensions $80$ and $79$, and has no regular ordering of its
 quadrics (Theorems~\ref{thm:z511-red}--\ref{thm:fgnp}). Every kernel-anchored algebraic
 statement is formalised and checked inside the Lean~4 kernel; classical inputs are marked
 explicitly.
@@ -273,7 +273,7 @@ quartic-linked CCSD majorant is an explicit closed form linear in $\beta_0$, not
 demonstrably wrong on an explicit sample (Theorem~\ref{thm:disc}).
 
 \item \emph{The five-electron boundary.} Over every field of characteristic zero, $Z(5,11)$ is
-Zariski-reducible, non-equidimensional with components of dimensions $80,80,79$, and admits no
+Zariski-reducible, non-equidimensional with components of dimensions $80$ and $79$, and admits no
 regular ordering of its quadrics, so the complete-intersection premise fails at five electrons
 (Theorems~\ref{thm:z511-red}, \ref{thm:z511-noneq} and \ref{thm:fgnp}).
 \end{enumerate}
@@ -312,8 +312,9 @@ the corresponding kernel declarations are listed in the final verification secti
 Theorem~\ref{thm:classification} with $N=\binom{d}{2}\binom{v}{2}$ amplitudes,
 $M=\binom{d}{4}\binom{v}{4}$ quadrics, expected dimension $N-M$, and the hole-star lower bound
 $(d-1)\binom{v}{2}$ of Lemma~\ref{lem:holestar}; all other pairs satisfy
-$d(d-3)(v-2)(v-3)>144$ (Lemma~\ref{lem:star-criterion}) or, at $(5,6)$, the reducibility
-result of Theorem~\ref{thm:z511-red} with $\kd_{150}\ge80>75$.
+$d(d-3)(v-2)(v-3)>144$ (Lemma~\ref{lem:star-criterion}) or, at $(5,6)$, the $80$-dimensional
+branch through $p_{\mathrm{full}}$ obtained by Rabinowitsch localization of the nonzero $5\times5$
+syzygy minor (Theorem~\ref{thm:z511-noneq}), with $\kd_{150}\ge80>75$.
 (b)~The support--rank trichotomy of
 Theorem~\ref{thm:trichotomy} over an arbitrary field: support dimension $3$, $5$ or $\ge6$ with
 wedge rank $6$, $10$ or $\ge12$ and incidence margins $57$, $52$, $61$, all at most $61<62$
@@ -359,7 +360,7 @@ $\CCdeg(Z(5,11))$.
 \end{problem}
 
 The stratum exists: $Z(5,11)$ is reducible and non-equidimensional with components of dimensions
-$80$, $80$, $79$ (Theorem~\ref{thm:z511-noneq}), so $75=N-M$ is exceeded. What is missing is its
+$80$ and $79$ (Theorem~\ref{thm:z511-noneq}), so $75=N-M$ is exceeded. What is missing is its
 dimension, which neither the Chow-restriction method of the prior work nor our certificates reach;
 sampling cannot settle it and is not presented as evidence.
 
@@ -471,16 +472,27 @@ and consequently
 \end{theorem}
 
 \begin{proof}
-The proof rests on two premises. The first is the \emph{Chevalley slice} condition: the image
-of the slice is contained in the zero locus. The second is the \emph{nullcone
-classification}: every nullcone point of the $70$-dimensional representation is either zero
-or lies in one of $94$ enumerated orbits. This classification reduces to a matrix-nilpotency
-statement together with a finite enumeration of the $94$ orbits under the natural
-$\mathrm{SL}_8$ action. On the slice, the rank-locus dimension bound
-$\dim(\text{rank-$k$ locus})\le 3k$ for $k<29$ and the incidence-dimension bound $\le83$
-follow from the orbit dimensions; together with the zero locus, they yield the display,
-$\kd_{168}(Z(4,8))=98$, and the stated Segre power-series sum. The two premises are
-discharged without remaining hypotheses.
+The proof rests on two premises. The first is the \emph{Chevalley slice} condition: for each
+$k<29$, the image of the rank-$k$ locus under the Casimir invariant map is contained in the
+image of the Cartan slice under that map; equivalently, every Casimir value attained on the
+rank-$k$ locus is attained on a Cartan-slice point of rank at most $k$. The second is the
+\emph{nullcone classification}: every nullcone point of the $70$-dimensional representation is
+either zero or lies in one of $94$ enumerated orbits. This classification reduces to a
+matrix-nilpotency statement together with a finite enumeration of the $94$ orbits under the
+natural $\mathrm{SL}_8$ action, and it supplies the orbit-dimension table
+$17,17,17,17,26,26,33,33,42,42,42,42,48,48,54,54,56,57$ for ranks $6,\dots,23$. On the Cartan
+slice, the rank-locus bound $\dim(\text{rank-$k$ locus})\le 3k$ for $k<29$ follows by the
+inequality chain: for $k\le5$ the rank-$k$ locus is $\{0\}$; for $k\ge24$ the ambient bound
+gives $\dim\le70\le3k$; for $k=14$ the bounded-minor argument on the unique rank-$14$ orbit of
+affine dimension $42$ gives $\dim\le42\le3\cdot14$; for the remaining ranks $6\le k\le23$ with
+$k\ne14$, the Cartan-slice dimension bound plus the nullcone maximum dimension is at most $3k$
+(the finite table of $18$ ranks). The incidence dimension is then at most
+$\sup_k\bigl(d_k-1+3(28-k)\bigr)\le\sup_k\bigl(3k-1+3(28-k)\bigr)=83$, where $d_k$ is the
+rank-locus dimension. The projection bound gives
+$\dim Z(4,12)\le\max\{98,\,15+\text{incidence dimension}\}\le98$, while the Krull lower bound
+$168-70=98$ closes the equality. Together with the zero locus this yields
+$\kd_{168}(Z(4,8))=98$ and the stated Segre power-series sum. The two premises are discharged
+without remaining hypotheses.
 \end{proof}
 
 \begin{lemma}[Dimension transport]\label{lem:transport}
@@ -594,13 +606,24 @@ For all $r,k,m$:
 
 \begin{proof}
 Write $\sigma_r(X)=\sum_j\sigma_r(j)X^j=\frac{2^rX^{r+1}}{(1+X)(1+2X)^r}$.
-For (i), the defining relation $(1+X)(1+2X)^r\sigma_r(X)=2^rX^{r+1}$ and the binomial
-expansion $(1+2X)^r=\sum_j\binom rj2^jX^j$ give, for $k<r$,
-$\sigma_r(0)=\cdots=\sigma_r(k-1)=0$ and
-$\sum_{j=0}^{k}\binom{k}{j}2^{k-j}\sigma_r(j)=0$, hence $\Delta(\sigma_r)(k)=2^k$;
-for $k\ge r$, the same coefficient identity at degree $k$ shifts the constant term to
-$2^r$ and yields $\Delta(\sigma_r)(k)=2^r$. Formula (ii) is the binomial expansion of
-$(1+2X)^k$ applied to the definition of $\Delta$. Summing (i) gives
+For (i), recall that $\Delta(s)(k)=2^k-[X^k]\bigl(\mathrm{mk}(s)(X)(1+2X)^k\bigr)$, where
+$\mathrm{mk}(s)(X)=\sum_j s_jX^j$. For every $k$,
+\[
+\sigma_r(X)(1+2X)^k=\frac{2^rX^{r+1}(1+2X)^k}{(1+X)(1+2X)^r}
+=\frac{2^rX^{r+1}(1+2X)^{k-r}}{1+X}.
+\]
+If $k\le r$, the right-hand side is divisible by $X^{r+1}$ as a formal power series, so its
+$X^k$-coefficient vanishes and $\Delta(\sigma_r)(k)=2^k$. If $k\ge r+1$, put $m:=k-r\ge1$;
+then
+\[
+[X^k]\bigl(\sigma_r(X)(1+2X)^k\bigr)
+=2^r[X^{m-1}]\frac{(1+2X)^m}{1+X}
+=2^r\sum_{i=0}^{m-1}(-1)^{m-1-i}\binom{m}{i}2^i .
+\]
+Since $\sum_{i=0}^{m}\binom{m}{i}2^i(-1)^{m-i}=(2-1)^m=1$, the last sum equals $2^m-1$, so
+the coefficient is $2^r(2^m-1)=2^k-2^r$ and $\Delta(\sigma_r)(k)=2^r$. In both cases
+$\Delta(\sigma_r)(k)=2^{\min(k,r)}$. Formula (ii) is the binomial expansion of $(1+2X)^k$
+applied to the definition of $\Delta$. Summing (i) gives
 $\sum_{k=0}^{m}\Delta(\sigma_r)(k)=\sum_{k=0}^{r-1}2^k+(m-r+1)2^r=2^r-1+(m-r+1)2^r
 =(m-r+2)2^r-1$.
 \end{proof}
@@ -696,10 +719,12 @@ weighted initial form is a regular sequence of five monomials, giving
 $\kd\leq 60-5=55$.
 \item At $(4,6)$ a coordinate split of $\Aff^{90}$ into two copies of $\Aff^{45}$, indexed by a
 three-element set and a boolean, reduces the system to a mixed linear--quadratic system; the
-dimension bound is obtained term by term from the linear and quadratic blocks.
+dimension bound is obtained term by term from the linear and quadratic blocks and is certified
+by an explicit block matrix with a certified rank minor in the kernel.
 \item At $(5,5)$ a split $\Aff^{100}=\Aff^{60}\times\Aff^{40}$ separates hole pairs meeting the
 last hole from those not meeting it. The mixed terms vanish on the split, and the bound closes
-by the ranks of the certified block matrices, giving $\kd\le75$.
+by the ranks of the certified block matrices, giving $\kd\le75$; these block ranks are
+certified by explicit rank minors in the kernel.
 \end{enumerate}
 The reverse inequality is Krull's bound in each case. These four statements and
 Theorem~\ref{thm:critical} are the inputs of Theorem~\ref{thm:classification}.
@@ -756,15 +781,21 @@ d\,(d-3)\,(v-2)\,(v-3)>144
 Multiplying the inequality $(d-1)\binom{v}{2}>N-M$ by $144$ and using the identities
 $12\binom{d}{4}=\binom{d-1}{2}\,d(d-3)$ and
 $12\binom{v}{4}=\binom{v}{2}(v-2)(v-3)$ gives the first equivalence. For the second, if
-$d\ge6$ then $(v-2)(v-3)\ge2$ for $v\ge d$ and $d(d-3)\ge18$, so the product exceeds $144$;
+$d\ge6$ then $v\ge d\ge6$, so $(v-2)(v-3)\ge4\cdot3=12$ and $d(d-3)\ge6\cdot3=18$, hence the
+product is at least $18\cdot12=216>144$;
 the finitely many pairs with $d\in\{4,5\}$ and $v\le8$ are checked individually and give
 exactly the six complete-intersection pairs together with $(5,6)$. Together these are the
 stated exact criterion.
 \end{proof}
 
-The exceptional list contains one pair beyond the six, $(5,6)$. There the star subspace has
-dimension $4\cdot15=60<75=N-M$, so the case is excluded by reducibility at five electrons
-(Theorem~\ref{thm:z511-red}) with $\kd_{150}(Z(5,6))\ge80$.
+The exceptional list contains one pair beyond the six, $(5,6)$. There the hole-star subspace has
+dimension $4\cdot15=60<75=N-M$, so the star bound is insufficient. Instead, at the explicit
+witness $p_{\mathrm{full}}$ the $5\times75$ syzygy matrix has a nonzero $5\times5$ minor; a
+Rabinowitsch localization along this minor produces a minimal prime $P$ through
+$p_{\mathrm{full}}$ with $\dim V(P)=80$, the lower bound coming from localization and the upper
+bound from the tangent-space dimension at $p_{\mathrm{full}}$. Since $V(P)\subseteq Z(5,6)$ and
+Krull dimension is monotone under inclusion, $\kd_{150}(Z(5,6))\ge80$, which excludes the
+complete-intersection equality $75=N-M$.
 
 \begin{theorem}[Exclusion outside the six]\label{thm:exclusion}
 For $4\le d\le v$ with $(d,v)\notin\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$,
@@ -827,29 +858,43 @@ either the tail vanishes or a pivot condition holds.
 \end{lemma}
 
 \begin{proof}
-Choose a nonzero vector $v$ with $\omega(v,\cdot,\cdot)\neq0$ and complete it to a basis; after
-scaling, the first contraction gives a nonzero decomposable bivector, and a symplectic basis
-change brings $\omega$ to the displayed form. If the tail $\delta$ is nonzero, a shear along an
-isotropic vector in the support of $\delta$ replaces $\delta$ by a tail whose lexicographically
-first nonzero entry has strictly smaller weight, while preserving the support dimension and the
-rank of $\psi_\omega$. Since the weight is a nonnegative integer, iteration terminates at a
-reduced datum. The two small-support normal forms are the decomposable trivector
-$\mathrm{Coords.simple}=e_{012}$ and the five-support normal form
-$\mathrm{Coords.five}=e_{012}+e_{034}$ (up to basis change).
+For $\omega\ne0$ choose $x,y,z\in V$ with $\omega(x,y,z)=1$ (scale one argument of a nonzero
+evaluation to $1$). The map $u\mapsto(\omega(y,z,u),\omega(z,x,u),\omega(x,y,u))$ is surjective
+on $V$, so its kernel is a four-dimensional subspace $W$. On $W$ these three pair contractions
+vanish, and there are three exhaustive contraction branches:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
+\item there are $a,b\in W$ with $\omega(z,a,b)\ne0$; choose a basis $(w_0,w_1,w_2,w_3)$ of
+$W$ with $\omega(z,w_0,w_1)=1$ and $\omega(z,w_0,w_2)=\omega(z,w_0,w_3)
+=\omega(z,w_1,w_2)=\omega(z,w_1,w_3)=0$, and shear $x\mapsto x-\omega(x,w_0,w_1)z$,
+$y\mapsto y-\omega(y,w_0,w_1)z$; this preserves $\omega(x,y,z)=1$ and annihilates the
+coordinates in the directions of $w_0,w_1$, leaving a nonzero pivot in the remaining pair of
+coordinates;
+\item otherwise the same construction applies with $(x,y,z)$ cyclically permuted, using
+$\omega(x,a,b)\ne0$ or $\omega(y,a,b)\ne0$;
+\item if all three pair contractions vanish on $W$, the coordinates in $W$ vanish identically
+and, after the basis change induced by $V=Kx\oplus Ky\oplus Kz\oplus W$, the trivector has the
+simple normal form $e_{012}$.
+\end{enumerate}
+The first two cases produce a reduced datum with a nonzero pivot; the argument does not scale
+a contraction to a decomposable bivector (indeed a contraction of $e_{012}+e_{034}$ can be the
+indecomposable bivector $e_{12}+e_{34}$). The two small-support normal forms are the simple
+normal form $e_{012}$ and the five-support normal form $e_{012}+e_{034}$ (up to basis change).
 \end{proof}
 
 \begin{lemma}[Normal forms]\label{lem:normalforms}
-$\supp(\mathrm{Coords.simple})=3$ with $\rank\psi=6$, and
-$\supp(\mathrm{Coords.five})=5$ with $\rank\psi=10$.
+For the simple normal form $e_{012}$, $\supp(\omega)=3$ with $\rank\psi_\omega=6$; for the
+five-support normal form $e_{012}+e_{034}$, $\supp(\omega)=5$ with $\rank\psi_\omega=10$.
 \end{lemma}
 
 \begin{proof}
 For a decomposable trivector $e_{012}$, the contraction $\omega\lrcorner$ has rank $3$, and
-$\psi_\omega\colon\Lambda^2V\to\Lambda^5V$ maps the pair basis onto the $6$ pairs in the
-support of $e_{012}$; hence $\rank\psi=6$. For $e_{012}+e_{034}$, contraction has rank $5$; in
-the pair basis, $\psi_\omega$ has nonzero entries exactly on the $10$ pairs meeting
-$\{0,1,2\}$ or $\{0,3,4\}$ in the prescribed way, and the matrix has rank $10$. These are
-direct finite matrix computations.
+$\psi_\omega\colon\Lambda^2V\to\Lambda^5V$ vanishes on pairs meeting $\{0,1,2\}$ while it is
+nonzero on the six pairs that are two-element subsets of the complement $\{3,4,5,6\}$; these
+six directions are independent in the image, so $\rank\psi_\omega=6$. For $e_{012}+e_{034}$,
+contraction has rank $5$; in the pair basis $\psi_\omega$ has six nonzero columns from the
+complement of $\{0,1,2\}$ and six from the complement of $\{0,3,4\}$ (overlapping in the pair
+$\{5,6\}$), and a direct finite matrix computation gives rank $10$. These are direct finite
+matrix computations.
 \end{proof}
 
 \subsection{The trichotomy}
@@ -858,10 +903,10 @@ direct finite matrix computations.
 Let $K$ be any field, $V$ a seven-dimensional $K$-vector space, and $0\neq\omega\in\Lambda^{3}V$.
 Then exactly one of the following holds:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
-\item $\supp(\omega)=3$, $\rank\psi_\omega=6$, and $\omega$ is represented by the
-decomposable normal form $\mathrm{Coords.simple}$;
+\item $\supp(\omega)=3$, $\rank\psi_\omega=6$, and $\omega$ is represented by the simple
+normal form $e_{012}$;
 \item $\supp(\omega)=5$, $\rank\psi_\omega=10$, and $\omega$ is represented by the
-five-support normal form $\mathrm{Coords.five}$;
+five-support normal form $e_{012}+e_{034}$;
 \item $\supp(\omega)\ge6$ and $\rank\psi_\omega\ge12$.
 \end{enumerate}
 In particular $\supp(\omega)\neq4$ for every nonzero trivector.
@@ -946,10 +991,16 @@ Since $T\ge1$ and $m-b+1\ge1$, the last term is strictly positive, so the sum is
 smaller than the complete-intersection value.
 \end{proof}
 
-This is the shape of the excess at $(5,6)$, where components of dimensions $80$, $80$, $79$
-replace the naive $75$ and $\FSdeg$ drops strictly below $(150-75+2)2^{75}-1=77\cdot2^{75}-1$
-(compare $(5,5)$, where $\FSdeg(Z(5,10))=77\cdot2^{25}-1=2\,583\,691\,263$). Small instances and the degree computations $5\,092\,002\,496\,512$ and $2\,467\,584\,000$
-entering Section~\ref{sec:five} are recorded in the final verification section.
+Theorem~\ref{thm:drop} is a toy-model statement: it shows the shape of the strict drop when a
+positive-excess component of multiplicity $T$ replaces the naive complete intersection. At
+$(5,6)$ the components have dimensions $80$ and $79$ against the naive $75$, so the excess
+drops below the complete-intersection value in the toy model; the actual multiplicities and
+codimensions of the five-electron components, and hence the actual five-electron
+Fulton--Segre class, are not computed here, and we do not assert its strict drop below
+$(150-75+2)2^{75}-1=77\cdot2^{75}-1$ (compare $(5,5)$, where
+$\FSdeg(Z(5,10))=77\cdot2^{25}-1=2\,583\,691\,263$). Small instances and the degree
+computations $5\,092\,002\,496\,512$ and $2\,467\,584\,000$ entering Section~\ref{sec:five}
+are recorded in the final verification section.
 
 \begin{remark}[What the drop does and does not give]\label{rem:drop}
 Theorem~\ref{thm:drop} explains \emph{why} the complete-intersection Segre-series formula
@@ -1088,16 +1139,19 @@ Here $Z(5,11)=Z(5,6)$ has $N=150$ amplitudes, $M=75$ quadrics, naive dimension $
 
 \begin{theorem}[Reducibility over characteristic zero]\label{thm:z511-red}
 Let $K$ be a field of characteristic zero. Then
-$Z(5,11)(K)\subseteq V\bigl(\det\mathrm{Syz}\bigr)\cup V\bigl(\det J\bigr)$, where neither section
-contains the whole zero locus: there are rational points $p_{\mathrm{full}}$ and $p_{H4}$ of
-$Z(5,11)$ with $\det\mathrm{Syz}(p_{\mathrm{full}})\neq0$ and $\det J(p_{H4})\neq0$.
+$Z(5,11)(K)\subseteq V\bigl(\det\mathrm{Syz}\bigr)\cup V\bigl(\det J\bigr)$, where
+$\det\mathrm{Syz}$ denotes the determinant of a $5\times5$ syzygy minor and $\det J$ that of a
+$71\times71$ Jacobian minor, and neither section contains the whole zero locus: there are
+rational points $p_{\mathrm{full}}$ and $p_{H4}$ of $Z(5,11)$ with
+$\det\mathrm{Syz}(p_{\mathrm{full}})\neq0$ and $\det J(p_{H4})\neq0$.
 \end{theorem}
 
 \begin{proof}
-On the zero locus, every row of the syzygy matrix annihilates the Jacobian, so
-$\mathrm{Syz}\cdot J=0$. For a product of matrices of rank at most $75$ and at most $75$ in
-$75$ columns, the rank inequality $\rank\mathrm{Syz}+\rank J\le75$ holds; hence
-$\det\mathrm{Syz}$ and $\det J$ cannot both be nonzero, because $70+70=140>75$. Conversely the
+On the zero locus, every row of the $5\times75$ syzygy matrix annihilates the $75\times150$
+Jacobian, so $\mathrm{Syz}\cdot J=0$. For such a product the rank inequality gives
+$\rank\mathrm{Syz}+\rank J\le75$. A nonzero $5\times5$ syzygy minor gives $\rank\mathrm{Syz}\ge5$
+and a nonzero $71\times71$ Jacobian minor gives $\rank J\ge71$, so the two minors cannot both be
+nonvanishing on the zero locus: their ranks would satisfy $5+71=76>75$. Conversely the
 two points $p_{\mathrm{full}}$ and $p_{H4}$ are explicit rational (indeed integer) vectors: each
 satisfies every quadric of $Z(5,11)$, and their determinants are nonzero, as certified by an
 explicit right inverse modulo $10007$ (exactness of the determinant over $\Z$ then lifts the
@@ -1105,23 +1159,25 @@ nonvanishing from the residue field). Thus neither section contains the whole ze
 $Z(5,11)$ is reducible over every characteristic-zero field.
 \end{proof}
 
-\begin{theorem}[Non-equidimensionality: components of dimension $80$, $80$, $79$]\label{thm:z511-noneq}
-There exist three minimal primes $P_1,P_2,P_3$ of the vanishing ideal of $Z(5,11)$ over $\C$ with
+\begin{theorem}[Non-equidimensionality: components of dimensions $80$ and $79$]\label{thm:z511-noneq}
+There exist minimal primes $P_1,P_2$ of the vanishing ideal of $Z(5,11)$ over $\C$ with
 \[
-\dim V(P_1)=80,\qquad \dim V(P_2)=80,\qquad \dim V(P_3)=79,
+\dim V(P_1)=80,\qquad \dim V(P_2)=79,
 \]
-with $P_1\ni p_{\mathrm{full}}$, $P_2\ni p_{V5}$, $P_3\ni p_{H4}$; in particular $Z(5,11)$ is not
-equidimensional.
+with $p_{\mathrm{full}}\in V(P_1)$ and $p_{H4}\in V(P_2)$; moreover the explicit witness
+$p_{V5}$ also has tangent-space dimension $80$. In particular $Z(5,11)$ has component dimension
+types $80$ and $79$ and is not equidimensional.
 \end{theorem}
 
 \begin{proof}
-Three explicit rational points lie on smooth charts, two of dimension $80$ and one of dimension
-$79$. Smoothness at each witness is certified by an explicit Jacobian minor with modular inverse,
-and the tangent-space dimensions are computed exactly; in particular the pivot determinant at the
-$V5$ witness equals $-18$. Minimal primes through the witnesses are obtained from a certified
-syzygy minor by a Rabinowitsch-type argument, giving $\dim V(P)\ge80$ and $\ge79$; the reverse
-bounds follow from the Jacobian ranks. Hence the three components have dimensions $80$, $80$, and
-$79$.
+Three explicit rational points $p_{\mathrm{full}},p_{V5},p_{H4}$ lie on smooth charts, two of
+dimension $80$ and one of dimension $79$. Smoothness at each witness is certified by an explicit
+Jacobian minor with modular inverse, and the tangent-space dimensions are computed exactly; in
+particular the pivot determinant at the $V5$ witness equals $-18$. Minimal primes through the
+witnesses are obtained from a certified syzygy minor by a Rabinowitsch-type argument, giving
+$\dim V(P)\ge80$ through $p_{\mathrm{full}}$ and $p_{V5}$ and $\ge79$ through $p_{H4}$; the
+reverse bounds follow from the Jacobian ranks. Hence $Z(5,11)$ has minimal primes of dimensions
+$80$ and $79$; we assert the two dimension types, not two distinct components of dimension $80$.
 \end{proof}
 
 \begin{theorem}[The complete-intersection premise fails at five electrons]\label{thm:fgnp}
@@ -1138,8 +1194,10 @@ $i\mapsto Q_{e(i)}$ is not a regular sequence in $\C[\,\text{amplitudes}\,]$;
 (i) is the regularity obstruction: if some ordering of the $75$ quadrics were a regular sequence
 in $\C[a_1,\dots,a_{150}]$, the quotient by the first $i$ would have dimension decreasing by
 exactly one at each step, so the final quotient would have dimension $150-75=75$, contradicting
-(ii). (ii) combines Theorem~\ref{thm:exclusion} at $(5,6)$ with the bound $\kd_{150}\ge80$ from
-Theorem~\ref{thm:z511-red}. (iii) is Theorem~\ref{thm:z511-noneq}.
+(ii). (ii) combines Theorem~\ref{thm:exclusion} at $(5,6)$ with the $80$-dimensional branch
+through $p_{\mathrm{full}}$ obtained by Rabinowitsch localization of the nonzero $5\times5$
+syzygy minor; inclusion $V(P)\subseteq Z(5,6)$ and monotonicity of Krull dimension then give
+$\kd_{150}(Z(5,6))\ge80$. (iii) is Theorem~\ref{thm:z511-noneq}.
 \end{proof}
 
 \begin{remark}[What Theorem~\ref{thm:fgnp} refutes, and what it does not]\label{rem:fgnp}
@@ -1287,7 +1345,10 @@ witnesses.\par}
 
 Table~\ref{tab:decl-correspondence} maps every numbered mathematical statement of the body to
 its kernel declarations. All module names are relative to
-\texttt{lean/Conjectures/CoupledCluster/Stage10Closure/}; the top-level modules are
+\texttt{lean/Conjectures/CoupledCluster/Stage10Closure/}, except that the interface module
+\texttt{Stage13CCdegProof.lean} sits in the parent directory
+\texttt{lean/Conjectures/CoupledCluster/} (not in the \texttt{Stage10Closure/} subdirectory);
+the top-level modules are
 \texttt{CCDProjection.lean}, \texttt{CCGeneralClassificationComplete.lean},
 \texttt{QuarticCCSDBifurcation.lean}, \texttt{SupportContraction.lean},
 \texttt{TrivectorFrame.lean}, \texttt{TrivectorReduction.lean},
@@ -1303,12 +1364,14 @@ its kernel declarations. All module names are relative to
 \texttt{CCZ412NilpotentOrbitsB.lean}, \texttt{CCZ412NullconeCerts.lean},
 \texttt{CCZ412NullconeClassification.lean}, \texttt{CCZ412NullconeCore.lean},
 \texttt{CCZ412OrbitDimension.lean}, \texttt{CCZ412TwoPremiseReduction.lean},
-\texttt{CCZ511NonEquidimAndPfaffian.lean} and \texttt{CCZ511SmoothAndToys.lean}, together
-with the interface module \texttt{Stage13CCdegProof.lean} quoted in the trust boundary.
+\texttt{CCZ511NonEquidimAndPfaffian.lean} and \texttt{CCZ511SmoothAndToys.lean}. The
+interface module \texttt{Stage13CCdegProof.lean} quoted in the trust boundary is located in the
+parent directory \texttt{lean/Conjectures/CoupledCluster/}, not under \texttt{Stage10Closure/}.
 \end{sloppypar}
 
 {\footnotesize\raggedright
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
+\caption{Statement-to-declaration correspondence for the CCD development.}\label{tab:decl-correspondence}\\
 \toprule
 Statement & Kernel declarations \\
 \midrule

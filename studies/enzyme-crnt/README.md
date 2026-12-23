@@ -21,7 +21,7 @@ lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.V
 
 ## Contents
 
-- `paper/` — 14-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 15-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — derivation notes (`DESIGN_VASSENA_REDUCTION.md`, `ENZYME_CRNT_REPORT.md`), `docs/` and source records (`sources/`); superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
