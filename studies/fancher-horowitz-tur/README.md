@@ -36,7 +36,7 @@ Note: `BipartiteCutAllN.lean` is not imported by `Main.lean` and must be built a
 | Section 4 (fixed-$(W,d)$ Conjecture C and kernel Gibbs theory); Figure 4; Table 2 | 10–17 |
 | Section 5 ($Q_3$ erratum); Figure 5 | 17–18 |
 | Section 6 (formalization and traceability); Tables 3–6 | 18–22 |
-| Section 7 (open problems); References | 19, 23 |
+| Section 7 (open problems); References | 19, 22–23 |
 - `tools/` — standalone CPU search scripts (`fh_d2_conjc_gpu/`, `fh_d2_si1_search/`); see [`tools/README.md`](tools/README.md) for direct script entry points.
 
 ## See also

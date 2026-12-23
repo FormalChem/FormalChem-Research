@@ -30,13 +30,13 @@ The replay script is distributed at [`../morse8-global-optimality/evidence/m8_en
 | Content | Page |
 |---|---|
 | Section 1 (introduction and priority statement) | 2–3 |
-| Section 2 (problem formulation, Theorem 1, Proposition 2, Lemma 3, Theorem 4, Lemma 5, Proposition 6); Figure 1; Tables 1–2 | 3–6 |
+| Section 2 (problem formulation, Theorem 1, Proposition 2); Figure 1; Tables 1–2 | 3–6 |
 | Section 3 (proof architecture and mathematical lemmas); Figure 2 | 5–12 |
-| Section 3.1–3.2 (witness, $E_7^*$ symmetry; separation and attainment) | 5–9 |
+| Section 3.1–3.2 (witness, $E_7^*$ symmetry, Lemma 3, Theorem 4; separation and attainment, Lemma 5, Proposition 6) | 5–9 |
 | Section 3.3–3.5 (weak-graph census, spectral Gram relaxations, localization); Table 3 | 9–12 |
-| Section 4 (formal verification framework and trust boundary); Tables 4–5 | 13–18 |
+| Section 4 (formal verification framework and trust boundary); Tables 4–5 | 13–14, 17–18 |
 | Section 5 (data and reproducibility); Table 6 | 14, 18 |
-| Section 6 (discussion), AI declaration, and References | 14–18 |
+| Section 6 (discussion), AI declaration, and References | 14–16 |
 
 ## See also
 
