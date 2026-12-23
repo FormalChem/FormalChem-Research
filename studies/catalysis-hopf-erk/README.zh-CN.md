@@ -1,6 +1,6 @@
 # 完整 ERK 双位点磷酸化网络中的三稳态与五个正稳态：论文深度导读
 
-> **一句话核心结论**：针对完整 18 反应质量作用 ERK 双位点磷酸化网络，本文给出显式有理速率与守恒总量 $(c_1,c_2,c_3)=(107/25,37/10,1)$，证明其在同一相容类中存在恰 5 个正稳态且其中恰 3 个 Hurwitz 稳定（呈“稳定—鞍点—稳定—鞍点—稳定”交错分布；三个鞍点的谱指标 `IndexOne`（恰 1 个正实部、0 个虚轴、8 个负实部特征值，均按代数重数计）已由 Lean 4.36.0 内核无条件证明，见论文 §6.3），并证明普遍上界为 $(5,3)$，从而全面推翻 Obatake–Shiu–Tang–Torres（2019）猜想 5.10 的前半部分；同时给出 $k_{\mathrm{on}}=0$ 的 17 反应子网络显式 $(3,2)$ 见证与匹配上界，证实该猜想后半部分。全部计数上界、显式见证与指定稳态的 Hurwitz 稳定性均在 Lean 4.36.0 与 Mathlib 中完成机器核验。
+> **一句话核心结论**：针对完整 18 反应质量作用 ERK 双位点磷酸化网络，本文给出显式有理速率与守恒总量 $(c_1,c_2,c_3)=(107/25,37/10,1)$，证明其在同一相容类中存在恰 5 个正稳态且其中恰 3 个 Hurwitz 稳定（呈“稳定—鞍点—稳定—鞍点—稳定”交错分布；三个鞍点的谱指标 `IndexOne`（在对应原稳态根区间及 `poly u = 0` 前提下，恰 1 个正实部、0 个虚轴、8 个负实部特征值，均按代数重数计）已由 Lean 4.36.0 内核证明，见论文 §6.3），并证明普遍上界为 $(5,3)$，从而全面推翻 Obatake–Shiu–Tang–Torres（2019）猜想 5.10 的前半部分；同时给出 $k_{\mathrm{on}}=0$ 的 17 反应子网络显式 $(3,2)$ 见证与匹配上界，证实该猜想后半部分。全部计数上界、显式见证与指定稳态的 Hurwitz 稳定性均在 Lean 4.36.0 与 Mathlib 中完成机器核验。
 
 - **英文原题**：*Tristability and five positive steady states in the full ERK dual-site phosphorylation network: disproof of Conjecture 5.10 and a complete Lean 4 formalization*
 - **论文全文**：[main.pdf](paper/main.pdf)（15 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
@@ -95,7 +95,7 @@ flowchart TD
 ### 严格信任边界（§6.3）
 
 论文清晰界定了 Lean 内核已核验与外部辅助计算的边界：
-1. **鞍点谱指标已在内核内完成**：三个鞍点（完整网络 $u_2,u_4$ 与 $k_{\mathrm{on}}=0$ 网络 $u_2$）的 `IndexOne` 已由 Lean 4.36.0 内核无条件证明，即恰 1 个正实部、0 个虚轴、8 个负实部特征值，均按代数重数计。
+1. **鞍点谱指标已在内核内完成**：三个鞍点（完整网络 $u_2,u_4$；$k_{\mathrm{on}}=0$ 子网络 $u_2$）的对应 Lean 定理均在原稳态根区间及 `poly u = 0` 前提下证明 `IndexOne`，即恰 1 个正实部、0 个虚轴、8 个负实部特征值，均按代数重数计。Hurwitz 到非线性局部渐近稳定（LAS）的推论、吸引盆、滞回及其他全局动力学仍未在 Lean 中形式化。
 2. **数值展示与搜索脚本非证明前提**：用于探索见证、生成论文十位展示表、绘图及 100 位 `mpmath` 残差复核（ODE 残差 $\le 6.43\times 10^{-101}$，守恒偏差 $\le 1.19\times 10^{-91}$）的辅助 Python 脚本（`scripts/erk_steady_states/search.py`、`certify.py`、`make_tables.py`、`make_figures.py`）未随 `lean/Conjectures/CatalysisHopfERK/` 打包分发，且不构成任何形式证明的前提；所有有理速率、隔离区间与整数相似矩阵证书均直接编码于可独立复现的 Lean 源码中。
 
 ---
@@ -119,5 +119,5 @@ Theorem 15 与 Corollary 16 表明，单个随机顺序双位点磷酸化循环�
 | 行列式–斜率恒等式与稳定态交错上界 | §3.3（p. 8，Lemmas 10–12，Theorem 13，Remark 14） | `PhysicalBranch`, `CurveDifferentiation`, `Jacobian`, `JacobianEntries`, `Frames`, `KineticMinor`, `Tangents`, `StabilitySign`, `Slope`, `StableCount` |
 | 完整网络 $(5,3)$ 见证、45 特征值与分支曲线 | §4（pp. 9–12，Tables 4–7，Figure 2，Theorem 15，Corollary 16） | `WitnessFull`, `FullPolynomialMatrix`, `FullStability`, `RootIntervals` |
 | $k_{\mathrm{on}}=0$ 子网络 $(3,2)$ 见证与 27 特征值 | §5（pp. 10–13，Tables 8–9，Theorem 17） | `WitnessKonZero`, `KonZeroPolynomialMatrix`, `KonZeroStability` |
-| 32 模块架构、整数区间 Gershgorin 证书与信任边界 | §6（pp. 12–14，Tables 10–11） | `Gershgorin`, `IntervalMatrix`, `StableWitnesses`, `Sharpness`, `Statement` |
+| 37 模块架构、整数区间 Gershgorin 证书与信任边界 | §6（pp. 12–14，Tables 10–11） | `Gershgorin`, `IntervalMatrix`, `StableWitnesses`, `Sharpness`, `Statement` |
 | 生物学解读、混合体积对比与四个开放问题 | §7（pp. 14–15） | — |
