@@ -2415,10 +2415,11 @@ theorem unicyclic_coupled_curvature_identity_of_smooth
     (u := p.u η (logBoundary σb jL (j η))) hu hjL hjdom hb hD hcouple hbdef hH
     rfl rfl hF2''
 
-/-- All-electrochemical corollary: for the explicit unicyclic kernel the
-reaction-order derivative `∂σ_k log flux` is automatically nonnegative whenever
-`u > 0` (its Gibbs formula has only nonnegative terms), so the coupled curvature
-nonpositivity theorem does not need `hb_nonneg` as an input. -/
+/-- All-electrochemical corollary (retaining explicit `hF2`): for the explicit
+unicyclic kernel the reaction-order derivative `∂σ_k log flux` is automatically
+nonnegative whenever `u > 0` (its Gibbs formula has only nonnegative terms), so
+`hb_nonneg` is discharged automatically.  For the fully `hF2`-free smooth version
+see `unicyclic_coupled_curvature_nonpos_of_smooth`. -/
 theorem unicyclic_coupled_curvature_nonpos_all_echem
     {m q : ℕ} [NeZero m] (p : ReactantCycleParams m q)
     {η : ℝ} {σb jL : Fin q → ℝ} {j : ℝ → ℝ} {g g' : ℝ}
@@ -2692,10 +2693,15 @@ private theorem boundarySlopeSigned_bounds {q : ℕ} {jL ε : Fin q → ℝ} {x 
     rw [hv]
     exact div_neg_of_neg_of_pos (by linarith) hden
 
-/-- Product-accumulation curvature nonpositivity: if coordinates with
-`ε_k = -1` are consumed reactants (`b_k ≥ 0`) and coordinates with `ε_k = 1`
-are accumulated products (`b_k ≤ 0`), then `b_k v_k ≤ 0` for every species and
-the coupled logarithmic curvature remains nonpositive. -/
+/-- Abstract signed boundary-layer curvature nonpositivity (including product
+accumulation): for any abstract `LogFluxKernel` satisfying joint concavity `hH`
+and the explicit chain-rule hypothesis `hF2`, if coordinates with `ε_k = -1` are
+consumed reactants (`b_k ≥ 0`) and coordinates with `ε_k = 1` are accumulated
+products (`b_k ≤ 0`), then `b_k v_k ≤ 0` for every species and the coupled
+logarithmic curvature remains nonpositive.  Note: concrete `ReactantCycleParams`
+has nonnegative forward stoichiometry (`b_k ≥ 0` on all coordinates), so
+non-trivial `b_k < 0` product instantiation requires a product-inhibited
+`LogFluxKernel` outside `ReactantCycleParams`. -/
 theorem product_accumulation_curvature_nonpos
     {q : ℕ} {G : LogFluxKernel q} {u η : ℝ} {σb jL ε : Fin q → ℝ}
     {j : ℝ → ℝ} {b : Fin q → ℝ} {g g' : ℝ}

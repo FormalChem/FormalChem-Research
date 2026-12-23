@@ -202,8 +202,10 @@ theorem slopeX_le {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
   linarith
 
 /-- Apparent transfer coefficient envelope for arbitrary nonnegative electron
-counts.  When all `n i = 1`, `nMin = 1` and `nTotal = m`, so this reduces
-exactly to `alphaApp_envelope_unit_n`. -/
+counts (`n_i ≥ 0`, with `∑ n_i > 0` guaranteed by `p.n_total_pos`).  When all
+`n i = 1`, `nMin = 1` and `nTotal = m`, so the resulting numerical bounds match
+`alphaApp_envelope_unit_n` (under the additional hypothesis `0 ≤ αMin` and
+`αMax ≤ 1`). -/
 theorem alphaApp_envelope_general {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
     {αMin αMax η : ℝ} (hn : ∀ i, 0 ≤ p.n i) (hαMin : 0 ≤ αMin) (hαMax : αMax ≤ 1)
     (hη : 0 < η) (hα : ∀ i, αMin ≤ p.α i ∧ p.α i ≤ αMax) :
@@ -266,10 +268,10 @@ theorem selectivity_slope_box_bound
     linarith
 
 /-- **C2, generalized selectivity slope box bound.** For two parallel unicyclic
-branches with arbitrary nonnegative electron counts (`0 ≤ n i`, `∑ n i > 0`),
-including pure chemical steps `n i = 0` and multi-electron steps `n i ≥ 2`, the
-selectivity slope is confined to the box determined by the generalized
-envelopes of `alphaApp_envelope_general`. -/
+branches with arbitrary nonnegative electron counts (`0 ≤ n i`; positivity of
+`∑ n i` is guaranteed by the structure field `n_total_pos`), including pure
+chemical steps `n i = 0` and multi-electron steps `n i ≥ 2`, the selectivity
+slope is confined to the box determined by `alphaApp_envelope_general`. -/
 theorem selectivity_slope_box_bound_general
     {m₁ m₂ : ℕ} [NeZero m₁] [NeZero m₂]
     (pA : UnicyclicECatParams m₁) (pB : UnicyclicECatParams m₂)
@@ -325,7 +327,8 @@ theorem nMin_eq_one_of_unit {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
   · exact Finset.le_inf' Finset.univ_nonempty p.n (fun i _ => by rw [hn i])
 
 /-- Unit-electron specialization of `selectivity_slope_box_bound_general`,
-recovering the exact bounds of `selectivity_slope_box_bound`. -/
+recovering the exact conclusion bounds of `selectivity_slope_box_bound` (under
+the explicit `0 ≤ αMin` and `αMax ≤ 1` hypotheses of the general theorem). -/
 theorem selectivity_slope_box_bound_general_unit
     {m₁ m₂ : ℕ} [NeZero m₁] [NeZero m₂]
     (pA : UnicyclicECatParams m₁) (pB : UnicyclicECatParams m₂)

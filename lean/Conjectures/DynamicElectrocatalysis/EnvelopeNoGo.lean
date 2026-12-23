@@ -895,8 +895,9 @@ theorem pure_potential_pulsing_nogo_general_n {m : ℕ} [NeZero m]
   simpa only [UnicyclicECatParams.flux] using h
 
 /-- Continuous-time pure-potential pulsing No-Go for arbitrary nonnegative step
-electron counts and arbitrary continuous periodic overpotential waveform
-`η : ℝ → ℝ` with values in `[ηmin, ηmax]`. -/
+electron counts and an arbitrary overpotential waveform `η : ℝ → ℝ` bounded on
+`[0, T]` by `[ηmin, ηmax]` (no regularity or periodicity of `η` is needed beyond
+integrability of the resulting edge fluxes). -/
 theorem continuous_pure_potential_pulsing_nogo {m : ℕ} [NeZero m]
     (p : UnicyclicECatParams m) {ηmin ηmax : ℝ} (hη : 0 < ηmax)
     (hn : ∀ i, 0 ≤ p.n i) (hα : ∀ i, 0 ≤ p.α i ∧ p.α i ≤ 1)

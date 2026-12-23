@@ -102,7 +102,7 @@ def edgeFlux {m : ℕ} [NeZero m] (kp km θ : Fin m → ℝ) (i : Fin m) : ℝ :
 `m`-site cycle, driven by time-dependent rates `(kp t, km t)` pointwise dominated by
 the rate envelope `(Kp, Km)`.
 
-The occupation curve `θ` is periodic with period `T > 0`, stays on the probability
+The occupation curve `θ` closes up after one period `T > 0` (`θ T = θ 0`), stays on the probability
 simplex at every `t ∈ [0, T]`, and satisfies the one-dimensional circulation
 conservation law `θ̇_i = J_{i-1} - J_i` on `[0, T]`. Integrability of `θ` and of the
 edge fluxes is assumed explicitly so that all cycle averages are well defined. -/
