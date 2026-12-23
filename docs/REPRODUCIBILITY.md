@@ -34,7 +34,7 @@ Exits `0` only when all `19/19` digests match byte-for-byte. Pass `--manifest <p
 
 ### Repository structural integrity check
 
-Verifies the 19 statement hashes, every path in [`registry/studies.json`](../registry/studies.json), [`registry/formalization.yaml`](../registry/formalization.yaml) and [`registry/workspaces.json`](../registry/workspaces.json), the 23 study directories (`paper/main.pdf`, `README.md`, `README.zh-CN.md`), the **default-on v3 paper checks** (23/23 `paper/formalchem-paper.sty` copies byte-identical to [`templates/formalchem-paper.sty`](../templates/formalchem-paper.sty), and 23/23 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` from `pdfinfo`; `paper_pages` in `registry/studies.json` is cross-checked against `pdfinfo` page counts), zero case-insensitive path collisions across `git ls-files`, zero broken relative links in live documentation, zero TeX intermediates, valid `srcDir` entries in [`lakefile.toml`](../lakefile.toml), and (unless `--skip-axioms` is passed) the live `--all-registered` Lean axiom audit:
+Verifies the 19 statement hashes, every path in [`registry/studies.json`](../registry/studies.json), [`registry/formalization.yaml`](../registry/formalization.yaml) and [`registry/workspaces.json`](../registry/workspaces.json), the 24 study directories (`paper/main.pdf`, `README.md`, `README.zh-CN.md`), the **default-on v3 paper checks** (24/24 `paper/formalchem-paper.sty` copies byte-identical to [`templates/formalchem-paper.sty`](../templates/formalchem-paper.sty), and 24/24 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` from `pdfinfo`; `paper_pages` in `registry/studies.json` is cross-checked against `pdfinfo` page counts), zero case-insensitive path collisions across `git ls-files`, zero broken relative links in live documentation, zero TeX intermediates, valid `srcDir` entries in [`lakefile.toml`](../lakefile.toml), and (unless `--skip-axioms` is passed) the live `--all-registered` Lean axiom audit:
 
 ```bash
 # Structural checks only (no Lean invocation; fast; includes v3 paper checks)
@@ -51,7 +51,7 @@ The v3 paper checks require `pdfinfo` (from `poppler-utils`) in `PATH`. `--requi
 [`scripts/verify.py`](../scripts/verify.py) reads [`registry/studies.json`](../registry/studies.json) and exposes every study's verification command(s) uniformly:
 
 ```bash
-python3 -B scripts/verify.py --list                               # all 23 studies grouped by chemlib domain
+python3 -B scripts/verify.py --list                               # all 24 studies grouped by chemlib domain
 python3 -B scripts/verify.py lj2d-crystallization --dry-run       # print the exact command(s)
 python3 -B scripts/verify.py lj2d-crystallization                 # run the verification
 ```
@@ -250,7 +250,7 @@ bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild-stage
 
 ## 7. Rebuilding Manuscript PDFs
 
-Every study's `paper/` directory under [`studies/<slug>/paper/`](../studies/) is a self-contained LaTeX package independent of the Lean toolchain. All 23 papers follow the v3.0 publication standard documented in [`templates/README.md`](../templates/README.md): each carries a byte-identical copy of [`templates/formalchem-paper.sty`](../templates/formalchem-paper.sty), uses `\fcPaperMeta` for PDF `Title`/`Author` metadata, and draws figures with the shared [`templates/formalchem_figstyle.py`](../templates/formalchem_figstyle.py) palette and TikZ styles.
+Every study's `paper/` directory under [`studies/<slug>/paper/`](../studies/) is a self-contained LaTeX package independent of the Lean toolchain. All 24 papers follow the v3.0 publication standard documented in [`templates/README.md`](../templates/README.md): each carries a byte-identical copy of [`templates/formalchem-paper.sty`](../templates/formalchem-paper.sty), uses `\fcPaperMeta` for PDF `Title`/`Author` metadata, and draws figures with the shared [`templates/formalchem_figstyle.py`](../templates/formalchem_figstyle.py) palette and TikZ styles.
 
 ```bash
 cd studies/<slug>/paper
@@ -265,7 +265,7 @@ cmp studies/<slug>/paper/formalchem-paper.sty templates/formalchem-paper.sty
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-The last command verifies by default that all 23 `formalchem-paper.sty` copies are byte-identical to the template and that all 23 PDFs have non-empty `Title` and a `FormalChem Collaboration` `Author`. A new or migrated study copies the template into its own `paper/` directory (`cp templates/formalchem-paper.sty studies/<slug>/paper/formalchem-paper.sty`); never edit `templates/` for a single paper. For the full list of all 23 studies and their Lean mappings, see [`studies/README.md`](../studies/README.md) and [`docs/CATALOG.md`](CATALOG.md).
+The last command verifies by default that all 24 `formalchem-paper.sty` copies are byte-identical to the template and that all 24 PDFs have non-empty `Title` and a `FormalChem Collaboration` `Author`. A new or migrated study copies the template into its own `paper/` directory (`cp templates/formalchem-paper.sty studies/<slug>/paper/formalchem-paper.sty`); never edit `templates/` for a single paper. For the full list of all 24 studies and their Lean mappings, see [`studies/README.md`](../studies/README.md) and [`docs/CATALOG.md`](CATALOG.md).
 
 ---
 

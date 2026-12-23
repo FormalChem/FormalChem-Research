@@ -2,7 +2,7 @@
 
 # FormalChem-Research
 
-**Machine-checked chemistry in Lean 4 — 23 self-contained studies, each pairing a compiled paper with kernel-verified proofs, verification evidence, and a Chinese deep-dive guide.**
+**Machine-checked chemistry in Lean 4 — 24 self-contained studies, each pairing a compiled paper with kernel-verified proofs, verification evidence, and a Chinese deep-dive guide.**
 
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
@@ -14,7 +14,7 @@
 <p>
   <a href="https://formalchem.github.io">Portal</a> ·
   <a href="#featured-highlights">Highlights</a> ·
-  <a href="#research-studies-23">Studies (23)</a> ·
+  <a href="#research-studies-24">Studies (24)</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="docs/CATALOG.md">Catalog</a> ·
   <a href="#citation">Citation</a>
@@ -28,7 +28,7 @@
 
 ## At a Glance
 
-- **23 self-contained studies** under [`studies/`](studies/) — **520 compiled paper pages**, a Chinese deep-dive guide for every study, and **1,762 `.lean` files in the tree**: **1,536** under the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462), **155** under `studies/`, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total). The repository tracks **2,415 files** in total; `studies/` holds **725 files / 41.4 MB** (Git tracked blob size, $1\text{ MB}=10^6\text{ bytes}$).
+- **24 self-contained studies** under [`studies/`](studies/) — **554 compiled paper pages**, a Chinese deep-dive guide for every study, and **1,762 `.lean` files in the tree**: **1,536** under the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462), **155** under `studies/`, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total). The repository tracks **2,415 files** in total; `studies/` holds **725 files / 41.4 MB** (Git tracked blob size, $1\text{ MB}=10^6\text{ bytes}$).
 - **Verification standard:** every kernel-checked theorem has zero `sorry`, no custom axioms, and depends only on `{propext, Classical.choice, Quot.sound}`. Each study states its own trust boundary — what is proved in the Lean kernel, what is certified by exact-arithmetic replay, and what is proved analytically in the paper. All **19/19** audited statement files remain byte-locked in [`registry/statement_hashes.json`](registry/statement_hashes.json).
 
 | Repository | Role |
@@ -50,7 +50,7 @@
 
 ## v3.0 Publication Standard & Repository Slim-Down
 
-- **Unified publication template:** all 23 `studies/<slug>/paper/` directories carry a byte-identical copy of [`templates/formalchem-paper.sty`](templates/formalchem-paper.sty) (typed `\fcPaperMeta` metadata, trust-boundary boxes, shared section/header styling). Figures and TikZ architecture diagrams follow the shared [`templates/formalchem_figstyle.py`](templates/formalchem_figstyle.py) palette and styles; conventions are documented in [`templates/README.md`](templates/README.md).
+- **Unified publication template:** all 24 `studies/<slug>/paper/` directories carry a byte-identical copy of [`templates/formalchem-paper.sty`](templates/formalchem-paper.sty) (typed `\fcPaperMeta` metadata, trust-boundary boxes, shared section/header styling). Figures and TikZ architecture diagrams follow the shared [`templates/formalchem_figstyle.py`](templates/formalchem_figstyle.py) palette and styles; conventions are documented in [`templates/README.md`](templates/README.md).
 - **Proofs in mathematical prose:** all 17 papers whose main text previously mixed Lean into proofs now present layer-B mathematical proofs in the body, with declaration-to-theorem mapping tables moved to the back matter.
 - **Study-scoped tools:** supporting Python tools live under `studies/<slug>/tools/` (`dynamic-electrocatalysis`, `mechanism-falsification`, `fancher-horowitz-tur`). There is no top-level `tools/` directory; the previously unused search-tooling directory has been removed from the public repository.
 - **Slimmed tree, lossless archive:** relative to the immutable tag `v3.0-pre-overhaul-archive` (`cf85a86c`), tracked files fell from **11,628 to 2,415** (`-79.2%`) and `studies/` from **9,900 files / 442.7 MB to 725 files / 41.4 MB** Git tracked blob size (`-92.7%` files, `-90.6%` volume). The 19/19 statement locks are unchanged and verified. Three heavy non-root directories are archived in that tag, each with a sibling `.ARCHIVE.md` pointer:
@@ -58,7 +58,7 @@
   - `studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/` — 3,768 files / 92 MB ([`Stage8Universal.ARCHIVE.md`](studies/perdew-sun-exact-exchange/workspaces/Stage8Universal.ARCHIVE.md)): `git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal`
   - `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` — 5,101 files / 33 MB ([`Phase7D3M5AllN.ARCHIVE.md`](studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN.ARCHIVE.md)): `git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN`
 
-## Research Studies (23)
+## Research Studies (24)
 
 Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain names. Verification scope: **Full Lean Kernel** = headline results kernel-verified; **Lean Kernel + Exact-Rational Replay** = Lean soundness kernel plus solver-free exact-rational certificates; **Lean Cert + Analytic Paper** = kernel-checked certificate layer with analytic proofs in the paper.
 
@@ -105,12 +105,13 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 | [`fancher-horowitz-tur`](studies/fancher-horowitz-tur/) · [PDF](studies/fancher-horowitz-tur/paper/main.pdf) · [中文](studies/fancher-horowitz-tur/README.zh-CN.md) | Full Lean Kernel | Sharp thresholds and machine-checked verification of the Fancher–Horowitz response conjectures |
 | [`refined-bmv-d3-m5`](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文](studies/refined-bmv-d3-m5/README.zh-CN.md) | Full Lean Kernel | Refined BMV lower-bound conjecture at $d = 3, m = 5$ for all $n \ge 1$ and the continuum limit |
 
-### Electrochemistry (3)
+### Electrochemistry (4)
 
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
 | [`electrocatalysis-limits`](studies/electrocatalysis-limits/) · [PDF](studies/electrocatalysis-limits/paper/main.pdf) · [中文](studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic–thermodynamic limits in multi-step electrocatalysis |
 | [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
+| [`mlip-mechanism-faithfulness`](studies/mlip-mechanism-faithfulness/) · [PDF](studies/mlip-mechanism-faithfulness/paper/main.pdf) · [中文](studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Lean Cert + Analytic Paper | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
 | [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves: smooth boundary-layer curvature, end-to-end two-step Frumkin deriv, and general-$n$ selectivity boxes |
 
 ### Thermodynamics (1)
@@ -140,12 +141,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_statement_hashes.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-`check_repo.py --skip-axioms` runs the v3 paper checks by default (23/23 style copies byte-identical to `templates/formalchem-paper.sty` and 23/23 PDF `Title`/`Author` metadata); `--require-v3-papers` is a compatibility no-op and `--skip-v3-papers` skips them for debugging. `python3 -B scripts/verify.py --list` prints all 23 studies grouped by `chemlib` domain with their verification commands. See [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) for the five-minute walkthrough.
+`check_repo.py --skip-axioms` runs the v3 paper checks by default (24/24 style copies byte-identical to `templates/formalchem-paper.sty` and 24/24 PDF `Title`/`Author` metadata); `--require-v3-papers` is a compatibility no-op and `--skip-v3-papers` skips them for debugging. `python3 -B scripts/verify.py --list` prints all 24 studies grouped by `chemlib` domain with their verification commands. See [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) for the five-minute walkthrough.
 
 ## Repository Layout & Documentation
 
 ```text
-studies/    23 self-contained studies: paper/, README.md, README.zh-CN.md, evidence/, workspaces/, tools/ (where applicable)
+studies/    24 self-contained studies: paper/, README.md, README.zh-CN.md, evidence/, workspaces/, tools/ (where applicable)
 lean/       1,536 root Lake modules: Papers/ (66), ComparatorChallenges/ (8), Conjectures/ (1,462)
 templates/  formalchem-paper.sty · formalchem_figstyle.py · README.md (v3.0 publication standard)
 docs/       GETTING_STARTED.md · CATALOG.md · ARCHITECTURE.md · REPRODUCIBILITY.md

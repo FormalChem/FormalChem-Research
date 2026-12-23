@@ -6,7 +6,7 @@ A five-minute path from opening the repository to verifying a result.
 
 Each directory under [`studies/`](../studies/) is one self-contained research study:
 
-- `paper/main.pdf` — the compiled manuscript (520 pages across all 23 studies; each paper uses the unified `templates/formalchem-paper.sty` template).
+- `paper/main.pdf` — the compiled manuscript (554 pages across all 24 studies; each paper uses the unified `templates/formalchem-paper.sty` template).
 - `README.md` — a one-page English landing page with the key result and verification command.
 - `README.zh-CN.md` — a Chinese deep-dive guide.
 - `evidence/`, `workspaces/`, and `tools/` — verification artifacts, standalone Lean developments, and study-scoped Python tools, where present.
@@ -21,7 +21,7 @@ The uniform entry point is [`scripts/verify.py`](../scripts/verify.py), driven b
 [`registry/studies.json`](../registry/studies.json):
 
 ```bash
-python3 -B scripts/verify.py --list                      # all 23 studies grouped by chemlib domain
+python3 -B scripts/verify.py --list                      # all 24 studies grouped by chemlib domain
 python3 -B scripts/verify.py lj2d-crystallization --dry-run
 python3 -B scripts/verify.py perdew-sun-exact-exchange --dry-run
 ```
@@ -51,9 +51,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms # layou
 ```
 
 `check_repo.py --skip-axioms` validates the 19 statement-lock digests, every path in the
-registries, the 23 study directories (PDFs, English and Chinese READMEs), the v3 paper checks
-that are **on by default** (23/23 `paper/formalchem-paper.sty` copies byte-identical to
-`templates/formalchem-paper.sty`, and 23/23 `paper/main.pdf` files with non-empty `Title` and a
+registries, the 24 study directories (PDFs, English and Chinese READMEs), the v3 paper checks
+that are **on by default** (24/24 `paper/formalchem-paper.sty` copies byte-identical to
+`templates/formalchem-paper.sty`, and 24/24 `paper/main.pdf` files with non-empty `Title` and a
 `FormalChem Collaboration` `Author` from `pdfinfo`, which requires `poppler-utils`), zero broken
 relative links, zero case collisions, and zero TeX intermediates. `--require-v3-papers` is accepted
 as a compatibility no-op; `--skip-v3-papers` skips the paper checks for debugging. Drop
@@ -79,7 +79,7 @@ exact command for each is in `registry/studies.json` and printed by `scripts/ver
 ## 5. Where things live
 
 ```text
-studies/    23 self-contained studies (paper/, README.md, README.zh-CN.md, evidence/, workspaces/, tools/)
+studies/    24 self-contained studies (paper/, README.md, README.zh-CN.md, evidence/, workspaces/, tools/)
 lean/       Lean 4 sources: Papers/ (8), ComparatorChallenges/ (8), Conjectures/ (root library)
 templates/  formalchem-paper.sty, formalchem_figstyle.py, README.md (v3.0 publication standard)
 docs/       This guide, CATALOG.md, ARCHITECTURE.md, REPRODUCIBILITY.md

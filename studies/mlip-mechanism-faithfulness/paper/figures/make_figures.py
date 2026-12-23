@@ -323,7 +323,7 @@ def fig_counterexamples():
     ax_b.axhline(0, color=RULE, lw=0.6)
     ax_b.axvline(0, color=RULE, lw=0.6)
     ax_b.plot([0], [0], "o", color=TEAL, ms=3.8)
-    ax_b.annotate("strict local min\n$\\tilde V_t''(0)=+1$", xy=(0, 0), xytext=(0.18, -0.38),
+    ax_b.annotate("strict local min\n$\\tilde V_t''(0)=+1$", xy=(0, 0), xytext=(-0.82, -0.38),
                   fontsize=6.8, color=TEAL,
                   arrowprops=dict(arrowstyle="->", lw=0.6, color=TEAL))
     ax_b.annotate("max\n$V''(0)=-1$", xy=(0, 0), xytext=(-0.95, 0.12),
@@ -334,7 +334,7 @@ def fig_counterexamples():
     ax_b.set_xlabel(r"$x$", fontsize=8.5)
     ax_b.set_ylabel(r"potential", fontsize=8.5)
     ax_b.set_title(r"(b) A4.1 index flip at $(t^2,t)=(0.0625,0.25)$", fontsize=8.8, pad=4)
-    ax_b.legend(loc="lower left", fontsize=6.4, handlelength=1.5)
+    ax_b.legend(loc="upper right", fontsize=6.4, handlelength=1.5)
     ax_b.tick_params(labelsize=7.3)
 
     # (c) B3 isolated peak window: F=-x^2/2, kappa=1, eps=1

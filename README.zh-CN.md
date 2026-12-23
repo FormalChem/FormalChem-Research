@@ -2,7 +2,7 @@
 
 # FormalChem-Research
 
-**Lean 4 形式化化学研究档案 —— 23 项自包含研究，每项均包含已编译论文、机器验证的证明、验证证据与中文深度导读。**
+**Lean 4 形式化化学研究档案 —— 24 项自包含研究，每项均包含已编译论文、机器验证的证明、验证证据与中文深度导读。**
 
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
@@ -14,7 +14,7 @@
 <p>
   <a href="https://formalchem.github.io">门户</a> ·
   <a href="#featured-highlights">代表性成果</a> ·
-  <a href="#research-studies-23">研究项目（23）</a> ·
+  <a href="#research-studies-24">研究项目（24）</a> ·
   <a href="#quick-start">快速开始</a> ·
   <a href="docs/CATALOG.md">完整目录</a> ·
   <a href="#citation">引用</a>
@@ -28,7 +28,7 @@
 
 ## 一览
 
-- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **520 页已编译论文**，每项研究均配有中文深度导读，在树共 **1,762 个 `.lean` 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**155** 个位于 `studies/`，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。全仓共跟踪 **2,415 个文件**；`studies/` 精简至 **725 个文件 / 41.4 MB**（按 Git 跟踪 blob 字节数计，$1\text{ MB}=10^6\text{ B}$）。
+- **24 项自包含研究**位于 [`studies/`](studies/) —— 共 **554 页已编译论文**，每项研究均配有中文深度导读，在树共 **1,762 个 `.lean` 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**155** 个位于 `studies/`，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。全仓共跟踪 **2,415 个文件**；`studies/` 精简至 **725 个文件 / 41.4 MB**（按 Git 跟踪 blob 字节数计，$1\text{ MB}=10^6\text{ B}$）。
 - **验证标准：** 每条经内核检验的定理均无 `sorry`、无自定义公理，且仅依赖 `{propext, Classical.choice, Quot.sound}`。每项研究均明确其信任边界 —— 哪些结论由 Lean 内核证明、哪些由精确算术重放认证、哪些在论文中解析证明。全部 **19/19** 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)。
 
 | 仓库 | 定位 |
@@ -51,7 +51,7 @@
 
 ## v3.0 出版规范与仓库瘦身
 
-- **统一出版模板：** 全部 23 个 `studies/<slug>/paper/` 目录均附带与 [`templates/formalchem-paper.sty`](templates/formalchem-paper.sty) 逐字节一致的副本（`\fcPaperMeta` 结构化元数据、信任边界框、统一章节与页眉页脚样式）。插图与 TikZ 架构图遵循共享 [`templates/formalchem_figstyle.py`](templates/formalchem_figstyle.py) 色板与样式；操作约定见 [`templates/README.md`](templates/README.md)。
+- **统一出版模板：** 全部 24 个 `studies/<slug>/paper/` 目录均附带与 [`templates/formalchem-paper.sty`](templates/formalchem-paper.sty) 逐字节一致的副本（`\fcPaperMeta` 结构化元数据、信任边界框、统一章节与页眉页脚样式）。插图与 TikZ 架构图遵循共享 [`templates/formalchem_figstyle.py`](templates/formalchem_figstyle.py) 色板与样式；操作约定见 [`templates/README.md`](templates/README.md)。
 - **正文证明数学化：** 17 篇此前在正文证明中夹杂 Lean 的论文均已在正文给出层级 B 数学证明，声明–定理对照表统一移至文末。
 - **工具按研究归置：** 配套 Python 工具位于 `studies/<slug>/tools/`（`dynamic-electrocatalysis`、`mechanism-falsification`、`fancher-horowitz-tur`）。公开仓不再有顶层 `tools/` 目录，此前未启用的搜索工具目录已移出。
 - **精简目录树、无损归档：** 相对不可变标签 `v3.0-pre-overhaul-archive`（`cf85a86c`），全仓跟踪文件由 **11,628 降至 2,415**（`-79.2%`），`studies/` 按 Git 跟踪 blob 计由 **9,900 个文件 / 442.7 MB 降至 725 个文件 / 41.4 MB**（文件数 `-92.7%`，体积 `-90.6%`）。19/19 条语句锁未改动且校验通过。三个超重型非根目录无损归档于该标签，均在原位置同级保留 `.ARCHIVE.md` 指针：
@@ -59,8 +59,8 @@
   - `studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/` —— 3,768 个文件 / 92 MB（[`Stage8Universal.ARCHIVE.md`](studies/perdew-sun-exact-exchange/workspaces/Stage8Universal.ARCHIVE.md)）：`git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal`
   - `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` —— 5,101 个文件 / 33 MB（[`Phase7D3M5AllN.ARCHIVE.md`](studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN.ARCHIVE.md)）：`git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN`
 
-<a id="research-studies-23"></a>
-## 研究项目（23）
+<a id="research-studies-24"></a>
+## 研究项目（24）
 
 严格按 [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) 官方领域名称分组。验证口径：**纯 Lean 内核** = 主要结果经内核证明；**Lean 内核 + 精确有理重放** = Lean 健全性内核加无求解器精确有理证书重放；**Lean 证书 + 论文解析** = 内核检验的证书层，解析证明在论文中。
 
@@ -107,12 +107,13 @@
 | [`fancher-horowitz-tur`](studies/fancher-horowitz-tur/) · [PDF](studies/fancher-horowitz-tur/paper/main.pdf) · [中文](studies/fancher-horowitz-tur/README.zh-CN.md) | 纯 Lean 内核 | Fancher–Horowitz 非平衡响应猜想的尖锐阈值与机器验证 |
 | [`refined-bmv-d3-m5`](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文](studies/refined-bmv-d3-m5/README.zh-CN.md) | 纯 Lean 内核 | 精细 BMV 下界猜想 $d = 3, m = 5$ 全阶数 $n \ge 1$ 与连续极限 |
 
-### Electrochemistry（3）
+### Electrochemistry（4）
 
 | 研究 · 论文 · 中文 | 验证口径 | 成果 |
 |---|---|---|
 | [`electrocatalysis-limits`](studies/electrocatalysis-limits/) · [PDF](studies/electrocatalysis-limits/paper/main.pdf) · [中文](studies/electrocatalysis-limits/README.zh-CN.md) | 纯 Lean 内核 | 非平衡多步电催化中的严格全局动力学–热力学极限 |
 | [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | 纯 Lean 内核 | 脉冲电催化的严格极限与设计法则：连续周期轨道桥接与一般 $n_i\ge0$ 天花板 |
+| [`mlip-mechanism-faithfulness`](studies/mlip-mechanism-faithfulness/) · [PDF](studies/mlip-mechanism-faithfulness/paper/main.pdf) · [中文](studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Lean Cert + Analytic Paper | MLIP 势能面误差向鞍点保持、OER/HER 排序与物理速率控制度的机器验证迁移界 |
 | [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | 纯 Lean 内核 | 从宏观极化曲线无参排伪电催化机理：无 `hF2` 光滑边界层、端到端两步 Frumkin `deriv` 与一般 $n$ 选择性盒界 |
 
 ### Thermodynamics（1）
@@ -143,12 +144,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_statement_hashes.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-`check_repo.py --skip-axioms` 默认执行 v3 论文校验（23/23 份样式副本与 `templates/formalchem-paper.sty` 逐字节一致，23/23 份 PDF 的 `Title`/`Author` 元数据齐备）；`--require-v3-papers` 为兼容 no-op，`--skip-v3-papers` 仅供调试跳过。`python3 -B scripts/verify.py --list` 按 `chemlib` 领域列出全部 23 项研究及其验证命令。五分钟上手指南见 [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)。
+`check_repo.py --skip-axioms` 默认执行 v3 论文校验（24/24 份样式副本与 `templates/formalchem-paper.sty` 逐字节一致，24/24 份 PDF 的 `Title`/`Author` 元数据齐备）；`--require-v3-papers` 为兼容 no-op，`--skip-v3-papers` 仅供调试跳过。`python3 -B scripts/verify.py --list` 按 `chemlib` 领域列出全部 24 项研究及其验证命令。五分钟上手指南见 [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)。
 
 ## 仓库布局与文档
 
 ```text
-studies/    23 项自包含研究：paper/、README.md、README.zh-CN.md、evidence/、workspaces/、tools/（如适用）
+studies/    24 项自包含研究：paper/、README.md、README.zh-CN.md、evidence/、workspaces/、tools/（如适用）
 lean/       1,536 个根 Lake 模块：Papers/（66）、ComparatorChallenges/（8）、Conjectures/（1,462）
 templates/  formalchem-paper.sty · formalchem_figstyle.py · README.md（v3.0 出版规范）
 docs/       GETTING_STARTED.md · CATALOG.md · ARCHITECTURE.md · REPRODUCIBILITY.md

@@ -9,7 +9,7 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 | `MaterialsAndSolidState` | 2 | 0 | 0 | 0 |
 | `Structure` | 4 | 0 | 1 | 0 |
 | `Kinetics` | 3 | 3 | 2 | 0 |
-| `Electrochemistry` | 3 | 2 | 1 | 0 |
+| `Electrochemistry` | 4 | 2 | 1 | 0 |
 | `StatisticalMechanics` | 2 | 0 | 1 | 0 |
 | `Thermodynamics` | 1 | 0 | 1 | 0 |
 | `OrganicAndInorganic` | 1 | 0 | 0 | 0 |
@@ -18,12 +18,12 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 
 ---
 
-## 1. Frontier research studies (`studies/`, 23)
+## 1. Frontier research studies (`studies/`, 24)
 
 Each study bundles a compiled paper (`paper/`, on the unified `templates/formalchem-paper.sty`
 template), an English landing page (`README.md`), a Chinese deep-dive guide (`README.zh-CN.md`),
-and its `workspaces/`, `evidence/`, and study-scoped `tools/` where present. The 23 papers total
-**520 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
+and its `workspaces/`, `evidence/`, and study-scoped `tools/` where present. The 24 papers total
+**554 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
 Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 ### `QuantumChemistry` (7)
@@ -62,13 +62,13 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 | [`enzyme-crnt/`](../studies/enzyme-crnt/) | [PDF](../studies/enzyme-crnt/paper/main.pdf) | [中文](../studies/enzyme-crnt/README.zh-CN.md) | Full Lean Kernel | Two open conjectures in enzymatic chemical reaction network theory resolved |
 | [`lower-endotactic-persistence/`](../studies/lower-endotactic-persistence/) | [PDF](../studies/lower-endotactic-persistence/paper/main.pdf) | [中文](../studies/lower-endotactic-persistence/README.zh-CN.md) | Full Lean Kernel | Uniform persistence in arbitrary-dimension lower-endotactic reaction networks |
 
-### `Electrochemistry` (3)
+### `Electrochemistry` (4)
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
 | [`electrocatalysis-limits/`](../studies/electrocatalysis-limits/) | [PDF](../studies/electrocatalysis-limits/paper/main.pdf) | [中文](../studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic-thermodynamic limits in multi-step electrocatalysis |
 | [`dynamic-electrocatalysis/`](../studies/dynamic-electrocatalysis/) | [PDF](../studies/dynamic-electrocatalysis/paper/main.pdf) | [中文](../studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
-| [`mechanism-falsification/`](../studies/mechanism-falsification/) | [PDF](../studies/mechanism-falsification/paper/main.pdf) | [中文](../studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves: smooth boundary-layer curvature, end-to-end two-step Frumkin deriv, and general-$n$ selectivity boxes |
+| [`mlip-mechanism-faithfulness/`](../studies/mlip-mechanism-faithfulness/) | [PDF](../studies/mlip-mechanism-faithfulness/paper/main.pdf) | [中文](../studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Lean Cert + Analytic Paper | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
 
 ### `StatisticalMechanics` (2)
 
@@ -140,6 +140,6 @@ Minimal-import statement targets; see [`lean/ComparatorChallenges/README.md`](..
 - Formalization catalog (31 entries): [`registry/formalization.yaml`](../registry/formalization.yaml).
 - Workspace and verifier inventory: [`registry/workspaces.json`](../registry/workspaces.json).
 - Statement-lock digests (19 files): [`registry/statement_hashes.json`](../registry/statement_hashes.json).
-- Repository checks: `python3 -B scripts/check_statement_hashes.py` and `python3 -B scripts/check_repo.py --skip-axioms`. The latter runs the v3 paper checks by default (23/23 `paper/formalchem-paper.sty` copies byte-identical to `templates/formalchem-paper.sty`, and 23/23 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` in `pdfinfo` metadata); `--require-v3-papers` is a compatibility no-op and `--skip-v3-papers` skips the check for debugging.
+- Repository checks: `python3 -B scripts/check_statement_hashes.py` and `python3 -B scripts/check_repo.py --skip-axioms`. The latter runs the v3 paper checks by default (24/24 `paper/formalchem-paper.sty` copies byte-identical to `templates/formalchem-paper.sty`, and 24/24 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` in `pdfinfo` metadata); `--require-v3-papers` is a compatibility no-op and `--skip-v3-papers` skips the check for debugging.
 - Publication standard: [`templates/README.md`](../templates/README.md) documents `templates/formalchem-paper.sty` and `templates/formalchem_figstyle.py`. Supporting Python tools live under `studies/<slug>/tools/` (`dynamic-electrocatalysis`, `mechanism-falsification`, `fancher-horowitz-tur`); there is no top-level `tools/` directory.
 - Immutable archive tags: `v1.0-chemlib-v0.5.0-archive` (historical pre-`chemlib@v0.9.0` snapshot); `v2.0-pre-cleanup-archive` (complete pre-cleanup tree, including superseded exploratory workspaces and `paper_archive/` drafts; recover any path with `git checkout v2.0-pre-cleanup-archive -- <path>`); and `v3.0-pre-overhaul-archive` (`cf85a86c`, pre-slim-down v3.0 tree preserving three archived heavy directories with sibling `.ARCHIVE.md` pointers: `studies/morse8-global-optimality/evidence/morse8_data/orbits/`, `studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`, and `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`; restore with `git checkout v3.0-pre-overhaul-archive -- <path> && git restore --staged <path>`).
