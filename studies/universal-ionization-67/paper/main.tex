@@ -81,8 +81,8 @@ rational certificates referred to below, is available at
 \noindent
 Let $H_{N,Z}$ be the nonrelativistic, spin-$\tfrac12$, infinitely heavy nucleus
 Coulomb Hamiltonian of $Z$ protons and $N$ electrons, let
-$E(N,Z)=\inf\sigma(H_{N,Z})$, and let $N_c(Z)$ be the largest $N$ with strict
-binding $E(N,Z)<E(N-1,Z)$.  We prove, for every integer $Z\ge 1$,
+$E(Z,N)=\inf\sigma(H_{N,Z})$, and let $N_c(Z)$ be the largest $N$ with strict
+binding $E(Z,N)<E(Z,N-1)$.  We prove, for every integer $Z\ge 1$,
 \[
   N_c(Z)\;\le\; Z+160\,Z^{6/7},
 \]
@@ -98,7 +98,7 @@ $K\cdot R=8Z^{11/6}\cdot 2Z^{-5/42}=16\,Z^{12/7}$ gives $14\sqrt{RK}=56x^{36}$;
 annulus of width $w=a/(12x^{6})$, turning the Hartree term $2Z\Delta w/a^{2}$
 into the linear contribution $\tfrac53 x^{36}\Delta$ and reducing
 $y=\Delta/x^{36}$ to $y^{2}-(253+\tfrac23)y+14{,}992\le 0$ (root
-$159.92\ldots$); and (iii)~in the far branch, filling $Z$ disjoint rectangular
+$159.9195\ldots$); and (iii)~in the far branch, filling $Z$ disjoint rectangular
 shell modes with occupation $\alpha=\Delta_r/Z$, replacing the earlier
 $\alpha=1$ kinetic cost $4480\,Z^{5/3}/r^{2}$ by $154\,Z^{2/3}\Delta_r/r^{2}$
 so an inward geometric tower yields $Z-m_F(R)\le 50x^{36}$ and total excess
@@ -154,12 +154,12 @@ electrons in Hartree atomic units, the nonrelativistic Coulomb Hamiltonian
   \label{eq:H}
 \end{equation}
 acts on the antisymmetric subspace of $L^2(\R^{3N};\C^{2^N})$ with spectral
-bottom $E(N,Z)=\inf\sigma(H_{N,Z})$ and $E(0,Z)=0$.  Because $E(N,Z)$ is
-nonincreasing in $N$, satisfies $E(1,Z)=-\tfrac12Z^2<0$, and stabilizes for
+bottom $E(Z,N)=\inf\sigma(H_{N,Z})$ and $E(Z,0)=0$.  Because $E(Z,N)$ is
+nonincreasing in $N$, satisfies $E(Z,1)=-\tfrac12Z^2<0$, and stabilizes for
 large $N$, the maximal number of strictly bound electrons is the finite
 threshold
 \begin{equation}
-  N_c(Z)\;=\;\sup\bigl\{N\ge1 \;:\; E(N,Z)<E(N-1,Z)\bigr\}.
+  N_c(Z)\;=\;\sup\bigl\{N\ge1 \;:\; E(Z,N)<E(Z,N-1)\bigr\}.
   \label{eq:Nc}
 \end{equation}
 Lieb \cite{lieb1984} proved $N_c(Z)<2Z+1$, establishing the right linear
@@ -236,8 +236,8 @@ For every integer $Z\ge1$,
   \label{eq:main}
 \end{equation}
 Equivalently, for every $Z\ge1$ and every $N$ with $Z+160\,Z^{6/7}<N$, one has
-$E(N,Z)=E(N-1,Z)$ and $H_{N,Z}$ has no nonzero $L^2$ eigenfunction with
-eigenvalue $\le E(N-1,Z)$.
+$E(Z,N)=E(Z,N-1)$ and $H_{N,Z}$ has no nonzero $L^2$ eigenfunction with
+eigenvalue $\le E(Z,N-1)$.
 \end{theorem}
 
 Theorem~\ref{thm:main} is formalized in \LeanV{} (Section~\ref{sec:formal})
@@ -289,7 +289,7 @@ $N\le x^{42}+160x^{36}$ and rests on three coupled steps:
   $w=a/(12x^{6})$ removes mass $\Delta=N-Z$ (Lemma~\ref{lem:removed}) rather
   than $N$, making the Hartree transition term $2Z\Delta w/a^{2}=\tfrac53 x^{36}\Delta$
   linear in $\Delta$.  Balancing it with the kinetic cost $\pi^{2}N/(8w^{2})$
-  yields $\Delta\le 159.92\ldots x^{36}<160Z^{6/7}$
+  yields $\Delta\le 159.9195\ldots x^{36}<160Z^{6/7}$
   (Proposition~\ref{prop:nearcost}).
 \item \emph{Far branch: fill only the missing charge} (Section~\ref{sec:far}).
   Beyond $R$, occupying $Z$ disjoint rectangular shell modes at fraction
@@ -328,7 +328,7 @@ $H_{N,Z}u=eu$.  The ionization number is
 \[
   N_c(Z)=\sup\bigl\{N\in\Nb : N=0\ \text{or}\ E(Z,N)<E(Z,N-1)\bigr\};
 \]
-since $E(1,Z)<0=E(0,Z)$, adjoining $0$ keeps the definition total without
+since $E(Z,1)<0=E(Z,0)$, adjoining $0$ keeps the definition total without
 changing the value in \eqref{eq:Nc}.
 \end{definition}
 
@@ -349,13 +349,24 @@ fermionic form vector $F$ satisfying:
 \end{enumerate}
 \end{definition}
 
-For a state $F$, let
+For a state $F$, define its three-dimensional one-body density
+\[
+  \rho_F(y)\;=\;\sum_{i=1}^{N}\int_{\R^{3(N-1)}}
+  \abs{F(x_1,\dots,x_{i-1},y,x_{i+1},\dots,x_N)}^2
+  \dd x_1\cdots\widehat{\dd x_i}\cdots\dd x_N ,\qquad y\in\R^3,
+\]
+and the finite Borel measure $\mu_F$ on $\R^3$ by $\dd\mu_F(y)=\rho_F(y)\dd y$.
+The radial cumulative mass in the ball of radius $u$ is the distribution function
+of $\abs{y}$ under $\mu_F$:
 \[
   m_F(u)\;=\;\int_{\R^{3N}}\sum_{i=1}^{N}\mathbf 1_{\{\abs{x_i}\le u\}}\,\abs{F(x)}^2\dd x
+  \;=\;\int_{\abs{y}\le u}\rho_F(y)\dd y
+  \;=\;\mu_F(B_u),\qquad B_u:=\{y\in\R^3:\abs y\le u\}.
 \]
-be the radial cumulative mass in the ball of radius $u$.  It is continuous and
-nondecreasing with $m_F(0)=0$, $m_F(\infty)=N$, and $m_F(u)\le 4t^{24}u$ for
-$u>0$.  The discrepancy budget and smearing radius are
+Thus $m_F$ is a cumulative mass, not a three-dimensional density; the density is
+$\rho_F$.  The function $m_F$ is continuous and nondecreasing with $m_F(0)=0$,
+$m_F(\infty)=N$, and $m_F(u)\le 4t^{24}u$ for $u>0$.  The discrepancy budget and
+smearing radius are
 \begin{equation}
   K=K(t)=8t^{33}=8\,Z^{11/6},
   \qquad
@@ -374,9 +385,15 @@ comparison is
 where
 \[
   L_Z(\mu,\nu;u):=
-    \frac{\bigl(Z-\mu([0,u])\bigr)^{2}-\bigl(Z-\nu([0,u])\bigr)^{2}}{u^{2}} .
+    \frac{\bigl(Z-\mu(B_u)\bigr)^{2}-\bigl(Z-\nu(B_u)\bigr)^{2}}{u^{2}} .
 \]
-which is the sole entry point of the Coulomb potential in our estimates.
+The identity holds for finite Borel measures $\mu,\nu$ on $\R^3$ that are
+absolutely continuous with respect to Lebesgue measure and satisfy
+$\int_{\R^3}\abs{y}^{-1}\dd\mu(y)<\infty$ and
+$\int_{\R^3}\abs{y}^{-1}\dd\nu(y)<\infty$; under these hypotheses
+$u\mapsto L_Z(\mu,\nu;u)$ is integrable on $(0,\infty)$ and
+\eqref{eq:layercake} is valid (the boundary terms at $u=0$ and $u=\infty$
+vanish).  It is the sole entry point of the Coulomb potential in our estimates.
 
 \subsection{The exterior identity}
 
@@ -516,30 +533,35 @@ the field term alone, yielding $\tfrac12(\tfrac{11}{6}-\tfrac{5}{42})=6/7$.
 
 \subsection{The hollowed annulus and removed mass}
 
-For a state $F$ at $(Z,N,t)$ and width $0<w<1$, let $\chi_{b,w}(y)$ be the
-standard IMS radial cutoff equal to $1$ on $\abs{y}\le b$ and vanishing on
-$\abs{y}\ge b+w$, and define the \emph{retained density}
+For a state $F$ at $(Z,N,t)$, $b\in\R$, and width $0<w<1$, let $\chi_{b,w}(y)$
+be the standard IMS radial cutoff equal to $1$ on $\abs{y}\le b$ and vanishing
+on $\abs{y}\ge b+w$, and define the \emph{retained density} on $\R^3$
 \begin{equation}
-  \rho_{b,w}(y)=\chi_{b,w}(y)^{2}\,m_F^{\prime}(y),
+  \rho_{b,w}(y)=\chi_{b,w}(y)^{2}\,\rho_F(y),
   \label{eq:retained}
 \end{equation}
-where $m_F'$ is the radial marginal density.  It is a valid trial density
-dominated by $m_F'$.  Because $b\mapsto\int\rho_{b,w}$ is continuous, monotone,
-and spans $[0,N]$ with $N>Z$, some $b$ satisfies $\int\rho_{b,w}=Z$.
+with associated measure $\mu_{b,w}(\dd y)=\rho_{b,w}(y)\dd y$ and cumulative mass
+\begin{equation}
+  M_{b,w}(u):=\mu_{b,w}(B_u)=\int_{\abs{y}\le u}\rho_{b,w}(y)\dd y .
+  \label{eq:Mbw}
+\end{equation}
+It is a nonnegative, integrable trial density dominated pointwise by $\rho_F$.
+Because $b\mapsto\int_{\R^3}\rho_{b,w}$ is continuous, monotone, and spans
+$[0,N]$ with $N>Z$, some $b$ satisfies $\int_{\R^3}\rho_{b,w}=Z$.
 
 \begin{lemma}[Removed mass]\label{lem:removed}
-Let $F$ be a state at $(Z,N,t)$, $w>0$, $\int\rho_{b,w}=t^{18}=Z$, and
-$u\in\R$.  Then
+Let $F$ be a state at $(Z,N,t)$, $b\in\R$, $w>0$, and suppose
+$\int_{\R^3}\rho_{b,w}(y)\dd y=t^{18}=Z$.  Then for every $u\in\R$,
 \begin{equation}
-  0\;\le\;m_F(u)-\int_{\norm{y}\le u}\rho_{b,w}(y)\dd y\;\le\;N-Z.
+  0\;\le\;m_F(u)-M_{b,w}(u)\;\le\;N-Z.
   \label{eq:removed}
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Since $0\le\rho_{b,w}\le m_F'$ pointwise and the total masses are $Z$ and $N$,
-$\nu=m_F'-\rho_{b,w}$ is a nonnegative radial measure of total mass $N-Z$; its
-mass on $\{\norm{y}\le u\}$ therefore lies in $[0,N-Z]$.
+Since $0\le\rho_{b,w}\le\rho_F$ pointwise and the total masses are $Z$ and $N$,
+the measure $\nu=\mu_F-\mu_{b,w}$ is nonnegative with total mass $N-Z$; its
+mass on $B_u$ therefore lies in $[0,N-Z]$, and $\nu(B_u)=m_F(u)-M_{b,w}(u)$.
 \end{proof}
 
 Earlier near estimates bounded the cumulative loss by $N$, incurring a
@@ -550,22 +572,31 @@ term linear in $\Delta$.
 \subsection{Layer loss, transition cost, and the near estimate}
 
 \begin{lemma}[Layer loss]\label{lem:layerloss}
-Under the hypotheses of Lemma~\ref{lem:removed}, for every $u>0$,
+Let $F$ be a state at $(Z,N,t)$, $a>0$, $w>0$, $w\le a/2$, and
+$b\in[a-w,a]$.  Assume $m_F(a)=t^{18}=Z$ and
+$\int_{\R^3}\rho_{b,w}(y)\dd y=t^{18}=Z$.  Then, with
+$\Delta=N-Z$, for every $u>0$,
 \begin{align}
   &\bigl(m_F(5a)-Z\bigr)^{2}\,T_{5a}(u)
    \;-\;2Z\Delta\Bigl(T_b(u)-T_{b+w}(u)\Bigr)
   \notag\\
   &\qquad\qquad\le\;
-  L_Z\bigl(m_F',\rho_{b,w};u\bigr).
+  L_Z\bigl(\mu_F,\mu_{b,w};u\bigr).
   \label{eq:layerloss}
 \end{align}
 \end{lemma}
 
 \begin{proof}
-For $u<b$ both layer tails vanish; on $[b,b+w)$ the squared-charge difference
-is controlled by \eqref{eq:removed}; for $u\ge b+w$ the cumulative masses of
-$\rho_{b,w}$ and $m_F'$ agree up to the neutral crossing $m_F(a)=Z$, and
-monotonicity of $u\mapsto (Z-m_F(u))^{2}$ above $a$ closes the bound.
+If $u<b$, the retained density agrees with $\rho_F$ on $B_u$ by \eqref{eq:retained},
+and $T_{5a}(u)=T_b(u)=T_{b+w}(u)=0$ since $a>0$ and $b\le a<5a$, so both sides
+vanish.  If $b\le u<b+w$, then $u<5a$ and $T_b(u)-T_{b+w}(u)=u^{-2}$, while
+Lemma~\ref{lem:removed} bounds $m_F(u)-M_{b,w}(u)$; with $m_F(u),M_{b,w}(u)\ge0$
+this gives
+$\bigl(Z-m_F(u)\bigr)^{2}-\bigl(Z-M_{b,w}(u)\bigr)^{2}
+\ge -2Z\Delta$.  If $u\ge b+w$, then $u\ge a$ and $M_{b,w}(u)=Z$; hence
+$m_F(u)\ge m_F(a)=Z$ and $T_b(u)=T_{b+w}(u)=u^{-2}$.  The left side vanishes
+for $u\le5a$ and equals $(m_F(u)-Z)^2u^{-2}\ge(m_F(5a)-Z)^2u^{-2}$ for
+$u\ge5a$, while $L_Z(\mu_F,\mu_{b,w};u)=(Z-m_F(u))^2u^{-2}$.
 \end{proof}
 
 \begin{lemma}[Transition cost]\label{lem:transition}
@@ -595,7 +626,7 @@ $0<w\le a/2$.  Then
 Choose $b\in[a-w,a]$ with $\int\rho_{b,w}=t^{18}=Z$ and integrate
 \eqref{eq:layerloss} over $(0,\infty)$ via \eqref{eq:layercake} and
 $\int_0^\infty T_c=1/c$.  Inserting the trial comparison
-$\mathrm{radV}(Z,m_F')\le\mathrm{radV}(Z,\rho_{b,w})+T-\mathrm{kin}(F)+K$,
+$\mathrm{radV}(Z,\mu_F)\le\mathrm{radV}(Z,\mu_{b,w})+T-\mathrm{kin}(F)+K$,
 the particle-in-a-box hollowing cost $\pi^{2}N/(8w^{2})$, and
 \eqref{eq:transition} gives \eqref{eq:nearest}.
 \end{proof}
@@ -616,7 +647,7 @@ $w=a/(12x^{6})$ gives
    &&\text{exact and independent of }a.
   \label{eq:near3}
 \end{align}
-In \eqref{eq:near2}, the bounds give $14{,}400x^{68}\le 14{,}700x^{68}=84x^{72}$
+In \eqref{eq:near2}, the bounds give $14{,}400x^{68}\le 14{,}700x^{68}\le84x^{72}$
 (with $x^{4}\ge 175$ from $x^{3}\ge 50$ and $x\ge 7/2$).
 
 \begin{lemma}[Auxiliary near-branch bounds]\label{lem:nearaux}
@@ -661,7 +692,7 @@ $s\ge y-126>0$, so squaring gives
 \]
 This quadratic has discriminant
 $(253+\tfrac23)^{2}-4\cdot 14{,}992=4{,}378.78\ldots$ and larger root
-$159.92\ldots<160$; indeed it equals $+16/3$ at $y=160$ while its vertex lies
+$159.9195\ldots<160$; indeed it equals $+16/3$ at $y=160$ while its vertex lies
 at $126.83\ldots<160$.
 \end{proof}
 
@@ -694,16 +725,17 @@ unique one restoring exact neutrality $\int\rho=Z$; it satisfies
 $\alpha\le\Delta_r/Z$.
 
 \begin{lemma}[Occupation-weighted filling]\label{lem:fillestimate}
-Let $F$ be a state at $(Z,N,t)$, $0<r\le R$, and $m_F(2r)\le t^{18}$.
+Let $F$ be a state at $(Z,N,t)$ with $0<r\le R$, $m_F(2r)\le t^{18}$,
+and $50\le x^{3}$.
 \begin{enumerate}
-\item For $50\le x^{3}$, $Z=x^{42}$ there exist orthonormal
+\item There exist orthonormal
   $v_1,\dots,v_Z$ regular in the form domain with square-integrable weak
   gradient, supported in $r+\tfrac{r}{100}<\norm{y}<\tfrac65 r$, and
   satisfying $\mathrm{kin}(v_j)/2\le 154\,x^{28}/r^{2}$ for every $j$.
 \item There exist a trial density $\rho$ and a number $T$ such that
 \begin{align}
   &E(Z,N)\le T+\mathrm{radV}(Z,\rho),\quad
-   \rho=m_F' \text{ on }\norm{y}\le r,\quad
+   \rho=\rho_F \text{ on }\norm{y}\le r,\quad
    \rho=0 \text{ on }\norm{y}>\tfrac65 r,\quad
    \int\rho=t^{18}, \notag\\
   &T-\mathrm{kin}(F)\;\le\;\frac{25000\,x^{42}+154\,x^{28}\Delta_r}{r^{2}}.
@@ -713,14 +745,31 @@ Let $F$ be a state at $(Z,N,t)$, $0<r\le R$, and $m_F(2r)\le t^{18}$.
 \end{lemma}
 
 \begin{proof}
-Form tensor products of 1D box modes on $(101r/100,111r/100)$ radially and a
-$6\times 6$ array on $(-3r/10,3r/10)$ in each transverse coordinate (side
-length $6r/10$ per axis).  Setting $m=\lceil\tfrac{31}{100}x^{14}\rceil$ gives
-$36m^{3}\ge 36(31/100)^{3}x^{42}\ge Z$ modes, orthonormal by Fubini and
-supported inside the annulus; this proves the family in (1).  Each coordinate
-frequency obeys $\mathrm{freq}^{2}\le\pi^{2}(8x^{14}/25)^{2}/\mathrm{side}_i^{2}$,
-so summing over all three coordinates with $\pi^{2}\le 10$ and dividing by $2$
-gives $\mathrm{kin}(v_j)/2\le\tfrac32\cdot\tfrac{512}{5}x^{28}/r^{2}
+Form tensor products of one-dimensional box modes on the radial interval
+$(101r/100,\allowbreak111r/100)$ and on each transverse interval $(-3r/10,3r/10)$ (side
+length $6r/10$).  Use $m$ radial modes and $6m$ modes in each transverse
+coordinate, where $m=\lceil\tfrac{31}{100}x^{14}\rceil$; the frequency indices
+satisfy $k_i+1\le \mathrm{mult}_i\,m$ with
+$(\mathrm{mult}_0,\mathrm{mult}_1,\mathrm{mult}_2)=(1,6,6)$, so the total number
+of tensor-product modes is
+\[
+  (1m)(6m)(6m)=36m^{3}\ge 36(31/100)^{3}x^{42}\ge Z,
+\]
+and they are orthonormal by Fubini and supported inside the annulus; this proves
+the family in (1).  Since $100\le x^{14}$ (from $x^{3}\ge50$), the ceiling
+satisfies $m\le\tfrac{8}{25}x^{14}$.  For each coordinate $i$ the mode
+frequency obeys
+\[
+  \mathrm{freq}_{i}^{2}
+  \;\le\;\frac{\pi^{2}(k_i+1)^{2}}{\mathrm{side}_i^{2}}
+  \;\le\;\pi^{2}\ \frac{(\mathrm{mult}_i\,m)^{2}}{(\mathrm{mult}_i\,r/10)^{2}}
+  \;=\;\pi^{2}\Bigl(\frac{10m}{r}\Bigr)^{2}
+  \;\le\;\frac{512}{5}\frac{x^{28}}{r^{2}},
+\]
+where the factor $6$ in each transverse frequency index cancels against the
+transverse side length $6r/10$; summing over the three coordinates with
+$\pi^{2}\le10$ and dividing by $2$ gives
+$\mathrm{kin}(v_j)/2\le\tfrac32\cdot\tfrac{512}{5}x^{28}/r^{2}
 =153.6\,x^{28}/r^{2}\le154\,x^{28}/r^{2}$.
 
 For (2), because $r+\tfrac{r}{100}<\tfrac65 r$, the retained density and the
@@ -744,8 +793,9 @@ via $(dr-31\beta)^{2}\ge 0$.
 
 A \emph{layer test} at radius $r$ with value $v$ is an integrable function $g$
 on $(0,\infty)$ vanishing on $(0,r)$, bounded by $(Z-m_F(u))^{2}/u^{2}$ for
-$u\ge r$, and satisfying $\int_0^\infty g=v$.  Prepending a disjoint annulus
-$(s,r)$ preserves this property and adds $(Z-m_F(r))^{2}(1/s-1/r)$ to $v$.
+$u\ge r$, and satisfying $\int_0^\infty g=v$.  If $0<s\le r$ and
+$m_F(r)\le Z$, then prepending the disjoint annulus $(s,r)$ preserves this
+property and adds $(Z-m_F(r))^{2}(1/s-1/r)$ to $v$.
 
 \begin{lemma}[Far cost]\label{lem:far-cost}
 Let $50\le x^{3}$, $0<r\le R$, and $d\ge 0$.  Then
@@ -808,7 +858,7 @@ For \eqref{eq:fare}, take $D(u)=(Z-m_F(u))^{+}$ and let $P$ be the
 layer-test property at level $Z$.  Monotonicity with $m_F(5R)<Z$ supplies
 the cap.  Given a layer test $g$ at radius $u\le R$ with value $v$, apply
 Lemma~\ref{lem:fillestimate} at $r=u$ and integrate the layer comparison
-between $m_F'$ and the trial density $\rho$: since $\rho=m_F'$ on
+between $\mu_F$ and the trial density $\rho$: since $\rho=\rho_F$ on
 $\norm{y}\le u$ and $\rho=0$ beyond $6u/5$,
 \[
   \frac{v}{2}\;\le\;K+\bigl(T-\mathrm{kin}(F)\bigr)
@@ -894,9 +944,25 @@ threshold eigenfunction forces $E(Z,n)=E(Z,n-1)$, then $N_c(Z)\le L$.
 \end{theorem}
 
 \begin{proof}
+A threshold eigenfunction at $(Z,N)$ means $e\le E(Z,N-1)$ and a nonzero $u$
+in the domain of $H_{N,Z}$ with $H_{N,Z}u=eu$.  If $E(Z,N)<E(Z,N-1)$, a
+minimizing ground state exists at energy $E(Z,N)$ (this is the strict-binding
+case).  If $E(Z,N)=E(Z,N-1)$ (the equality case), then every eigenvalue $e$
+satisfies $e\ge E(Z,N)$ and also $e\le E(Z,N-1)=E(Z,N)$, so $e=E(Z,N)$ and
+the threshold state is itself a ground state of $H_{N,Z}$.  In either case a
+threshold eigenfunction yields a normalized ground state $F$ at $(Z,N)$ with
+$E(Z,N)\le E(Z,N-1)$ (Lean: \code{normalized\_threshold\_ground\_state} and
+\code{ground}).
+
 For the first statement: if $Z^{1/14}\le 50$, apply Lemma~\ref{lem:small}; if
-$N\le Z$, the inequality is trivial; otherwise $Z^{1/9}>180$ and $N>Z$, so the
-ground state at energy $E(Z,N)$ below threshold provides a state $F$ at
+$N\le Z$, the inequality is trivial; otherwise $Z^{1/9}>180$ and $N>Z$.  The
+existence of a threshold eigenfunction at $(Z,N)$ implies $N\le 2Z$ by Lieb's
+bound $N<2Z+1$ (Lieb \cite{lieb1984}; Lean: \code{particleCap}), and the
+ground state $F$ satisfies the nuclear-attraction bound
+$\mathrm{nuc}(F)\le 4Z^{4/3}$; this bound is not an extra hypothesis: it follows
+from the virial identity $2T=A-D$ and the kinetic upper bound of the Stage~7
+library (Lean: \code{ground}), and is built into
+the state definition (the field \code{State.nuclear}).  Thus $F$ is a state at
 $(Z,N,t)$ and Theorem~\ref{thm:state} applies.  For the supremum passage,
 every $n$ in $s=\{n:n=0\ \text{or}\ E(Z,n)<E(Z,n-1)\}$ either satisfies
 $n\le Z\le L$ or has $n>Z$ and hence admits a threshold eigenfunction by
@@ -1107,7 +1173,7 @@ Sections~\ref{sec:intro}--\ref{sec:assembly}.}
 \node[box, text width=3.4cm] (input) at (2.2,10.8)
   {\textbf{Input}\\
    $Z:\mathbb{N}$, $1\le Z$;\\
-   $H_{N,Z}$, $E(N,Z)$;\\
+   $H_{N,Z}$, $E(Z,N)$;\\
    $N_c(Z)=\code{criticalNumber}\ E\ Z$};
 \node[tbox, text width=3.4cm] (stage7) at (2.2,6.8)
   {\textbf{Stage 7 library}\\
@@ -1126,7 +1192,7 @@ Sections~\ref{sec:intro}--\ref{sec:assembly}.}
    hollow annulus, remove only $\Delta=N-Z$;\\
    transition $(5/3)x^{36}\Delta$; quadratic\\
    $y^2-(253+\frac23)y+14992\le0$;\\
-   $y\le159.92\ldots<160$};
+   $y\le159.9195\ldots<160$};
 \node[acc, text width=4.7cm] (far) at (6.9,5.6)
   {\textbf{\code{Far} (132) + \code{Box} (164)}\\
    occupation $\alpha=\Delta_r/Z$; $Z$ orthogonal modes;\\
@@ -1149,7 +1215,7 @@ Sections~\ref{sec:intro}--\ref{sec:assembly}.}
    \code{universal\_ionization\_67\_refined}:\\
    $N_c(Z)\le Z+160Z^{6/7}$ for all $Z\ge1$;\\
    \code{real\_asymptotic\_neutrality\_67\_from\_stage7}:\\
-   $N>Z+160Z^{6/7}\Rightarrow E(N,Z)=E(N-1,Z)$};
+   $N>Z+160Z^{6/7}\Rightarrow E(Z,N)=E(Z,N-1)$};
 \node[ext, text width=4.1cm] (tf) at (12.0,2.9)
   {\textbf{Conditional Thomas--Fermi route}\\
    \emph{not in the Theorem~\ref{thm:main} chain}\\

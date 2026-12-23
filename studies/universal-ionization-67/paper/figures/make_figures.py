@@ -1,7 +1,7 @@
 """Quantitative comparison of universal ionization bounds.
 
 All formulas and constants are taken verbatim from the manuscript
-(Theorem 1.1, Table 1, Eqs. (3.11), (3.12), (5.23), and Section 6.1).  The
+(Theorem 1.1 / Eq. (3), Table 1, Eqs. (27) and (30), and Section 6.1).  The
 Fefferman-Seco bound Z + C Z^(5/7) is not plotted because its constant C
 is not explicit.
 """
