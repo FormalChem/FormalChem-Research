@@ -4,9 +4,9 @@ open LJ2DSeparationAndWitness Set
 namespace MorseAnd2DLJ.Curvature
 noncomputable section
 
-private def g (x : ℝ) := 6 / x^4 - 6 / x^7
+def g (x : ℝ) := 6 / x^4 - 6 / x^7
 
-private theorem first {x : ℝ} (hx : 0 < x) : HasDerivAt ljPair (g x) x := by
+theorem first {x : ℝ} (hx : 0 < x) : HasDerivAt ljPair (g x) x := by
   have hi := (hasDerivAt_id' x).inv hx.ne'
   convert (hi.pow 6).sub ((hi.pow 3).const_mul 2) using 1
   · rfl
@@ -15,7 +15,7 @@ private theorem first {x : ℝ} (hx : 0 < x) : HasDerivAt ljPair (g x) x := by
   field_simp
   ring
 
-private theorem second {x : ℝ} (hx : 0 < x) :
+theorem second {x : ℝ} (hx : 0 < x) :
     HasDerivAt g (42 / x^8 - 24 / x^5) x := by
   have hi := hasDerivAt_id' x
   convert (((hi.pow 4).inv (by simp only [Pi.pow_apply]; positivity)).const_mul 6).sub

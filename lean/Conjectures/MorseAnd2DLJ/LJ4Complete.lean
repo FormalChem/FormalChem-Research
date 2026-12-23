@@ -1,3 +1,5 @@
+import Conjectures.MorseAnd2DLJ.LJ4Complete.Hessian
+import Conjectures.MorseAnd2DLJ.LJ4Complete.Localization
 import Conjectures.MorseAnd2DLJ.LJ4ReplayPilot
 import Conjectures.MorseAnd2DLJ.LJ4Complete.Alignment
 
@@ -242,11 +244,13 @@ private theorem longEdge {q : ℝ} (h : (2237/2500:ℝ)^2 ≤ q) (w : -(1/10) �
     linarith [show ljPair (26/10) < -(1/10) by norm_num [ljPair]]
 
 set_option maxHeartbeats 1000000 in
-theorem lj4_global_minimizer_shape (X : Config 2 4) (h : GlobalMinimizer (ljEnergy 2 4) X) :
-    ∃ a b : ℝ, 26/10 ≤ a ∧ b ∈ band ∧ (a+b)/4 ∈ band ∧
-      ljEnergy 2 4 X = value a b ∧ congruent X (diamond a b) := by
-  obtain ⟨σ,hm,mask⟩ := lj4_candidate X h
-  let Y := X ∘ σ
+private theorem labeled (Y : Config 2 4) (hm : GlobalMinimizer (ljEnergy 2 4) Y)
+    (mask : weakPairs (fun r => ljPair (r^2)) Y (1/10) = {(0,1)}) :
+    let a := sqDist Y 0 1
+    let b := sqDist Y 2 3
+    26/10 ≤ a ∧ b ∈ band ∧ (a+b)/4 ∈ band ∧ ljEnergy 2 4 Y = value a b ∧
+      sqDist Y 0 2 = (a+b)/4 ∧ sqDist Y 0 3 = (a+b)/4 ∧
+      sqDist Y 1 2 = (a+b)/4 ∧ sqDist Y 1 3 = (a+b)/4 := by
   have he : ljEnergy 2 4 Y ≤ U := (hm.2 witness upper.1).trans upper.2
   have hw := ((weak_iff hm.1 0 1).mp (by rw [mask]; decide)).2
   have r := lj4_sublevel_bounds Y hm.1 he 0 1 (by decide)
@@ -265,11 +269,24 @@ theorem lj4_global_minimizer_shape (X : Config 2 4) (h : GlobalMinimizer (ljEner
     (by linarith [f.1]) (hm.1 2 3 (by decide))
   norm_num [ljEnergy,Pilot.pairs4] at e
   obtain ⟨ex,ey,ez,et⟩ := equal_sides ha hx hy hz ht f (by linarith only [e])
-  refine ⟨sqDist Y 0 1,sqDist Y 2 3,ha,hb,ex ▸ hx,?_,?_⟩
-  · rw [← show ljEnergy 2 4 Y = ljEnergy 2 4 X from
-      Pilot.invariant X σ ljPair (by norm_num [ljPair])]
-    norm_num [ljEnergy,Pilot.pairs4,value,ex,ey,ez,et]
-    ring
+  refine ⟨ha,hb,ex ▸ hx,?_,ex,ey,ez,et⟩
+  norm_num [ljEnergy,Pilot.pairs4,value,ex,ey,ez,et]
+  ring
+
+theorem lj4_candidate_localization (X : Config 2 4) (h : GlobalMinimizer (ljEnergy 2 4) X)
+    (mask : weakPairs (fun r => ljPair (r^2)) X (1/10) = {(0,1)}) :
+    Reduced.path26 X ∧ distanceError X Reduced.reference ≤ 3/10^17 := by
+  obtain ⟨ha,hb,hs,he,x,y,z,w⟩ := labeled X h mask
+  exact Reduced.localize X h _ _ ha hb hs he rfl rfl x y z w
+
+theorem lj4_global_minimizer_shape (X : Config 2 4) (h : GlobalMinimizer (ljEnergy 2 4) X) :
+    ∃ a b : ℝ, 26/10 ≤ a ∧ b ∈ band ∧ (a+b)/4 ∈ band ∧
+      ljEnergy 2 4 X = value a b ∧ congruent X (diamond a b) := by
+  obtain ⟨σ,hm,mask⟩ := lj4_candidate X h
+  let Y := X ∘ σ
+  obtain ⟨ha,hb,hs,he,ex,ey,ez,et⟩ := labeled Y hm mask
+  refine ⟨sqDist Y 0 1,sqDist Y 2 3,ha,hb,hs,?_,?_⟩
+  · exact (Pilot.invariant X σ ljPair (by norm_num [ljPair])).symm.trans he
   · apply align X σ ha hb.1
     obtain ⟨d01,d23,d02,d03,d12,d13⟩ := distances (show 0 < sqDist Y 0 1 by linarith)
       (show 0 < sqDist Y 2 3 by linarith [hb.1])
@@ -286,5 +303,69 @@ theorem lj4_global_minimizer_unique (X Y : Config 2 4)
   obtain ⟨rfl,rfl⟩ := parameters ha hc hb hd hu hv (by
     linarith only [ex,ey,Rhombus.compare X hx hp hq,Rhombus.compare Y hy hp hq])
   exact common cx cy
+
+/-- The canonical diamond is an actual minimizer. Its two squared-distance parameters
+solve the reduced system and its radial second variation is positive on the rigid slice. -/
+theorem lj4_rigid_reference_exists :
+    ∃ a b : ℝ, Slice.box a b ∧ GlobalMinimizer (ljEnergy 2 4) (diamond a b) ∧
+      Reduced.sideStep ((a+b)/4) b = (a+b)/4 ∧ Reduced.baseStep ((a+b)/4) b = b ∧
+      (∀ D : Points 2 4, rigidSlice (diamond a b) D → 0 < frobSq D → frobSq D ≤ 1/10^8 →
+        ljEnergy 2 4 (diamond a b) < ljEnergy 2 4 (Slice.along (diamond a b) D 1)) := by
+  obtain ⟨X,h,_⟩ := lj4_global_minimizer_exists
+  obtain ⟨a,b,ha,hb,hs,he,c⟩ := lj4_global_minimizer_shape X h
+  have pa : 0 < a := by linarith
+  have pb : 0 < b := by linarith [hb.1]
+  obtain ⟨u,v⟩ := Reduced.critical h pa pb he
+  obtain ⟨ds,db⟩ := Reduced.locate hs hb u v
+  have box : Slice.box a b := by
+    rw [abs_le] at ds db
+    unfold Reduced.side at ds
+    unfold Reduced.base at db
+    unfold Slice.box
+    exact ⟨⟨by linarith,by linarith⟩,⟨by linarith,by linarith⟩,⟨by linarith,by linarith⟩⟩
+  refine ⟨a,b,box,⟨(congruent_collisionFree c).mp h.1,?_⟩,u,v,?_⟩
+  · intro Z hz
+    refine le_trans (le_of_eq ?_) (h.2 Z hz)
+    obtain ⟨d01,d23,d02,d03,d12,d13⟩ := distances pa pb
+    rw [he]
+    norm_num [ljEnergy,Pilot.pairs4,value,d01,d23,d02,d03,d12,d13]
+    ring
+  · unfold Reduced.sideStep at u
+    unfold Reduced.baseStep at v
+    rw [show 4*((a+b)/4)-b = a by ring] at u v
+    exact Slice.strict box (by linarith) (by linarith)
+
+open scoped Matrix.Norms.Frobenius in
+theorem lj4_slice_stationary_unique {a b : ℝ} (box : Slice.box a b)
+    (hm : GlobalMinimizer (ljEnergy 2 4) (diamond a b))
+    (D : Points 2 4) (hs : rigidSlice (diamond a b) D) (hr : frobSq D ≤ 1/10^8)
+    (h : Stationary (ljEnergy 2 4) (Slice.along (diamond a b) D 1)) : D = 0 := by
+  let Y : Points 2 4 := diamond a b
+  have der (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) := Slice.radial_hessian box D hs hr t ht
+  have van (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1)
+      (st : Stationary (ljEnergy 2 4) (Slice.along Y D t)) : Slice.total Slice.slope Y D t = 0 := by
+    have line := ((hasDerivAt_id' t).smul_const D).const_add Y
+    have hd := st.1.hasFDerivAt
+    rw [st.2] at hd
+    exact (der t ht).1.unique (hd.comp_hasDerivAt_of_eq t line rfl)
+  have z : Slice.total Slice.slope Y D 0 = 0 := by
+    apply van 0 (by norm_num)
+    rw [show Slice.along Y D 0 = diamond a b by funext i j; simp [Slice.along,Y]]
+    exact lj4_global_minimizer_stationary _ hm
+  obtain ⟨x,hx,e⟩ := exists_hasDerivAt_eq_slope (Slice.total Slice.slope Y D)
+    (Slice.total Slice.hess Y D) zero_lt_one
+    (fun t ht => (der t ht).2.1.continuousAt.continuousWithinAt)
+    (fun t ht => (der t (Set.Ioo_subset_Icc_self ht)).2.1)
+  rw [z,van 1 (by norm_num) h,sub_self,zero_div] at e
+  have bound : 2*frobSq D ≤ 0 := (der x (Set.Ioo_subset_Icc_self hx)).2.2.trans_eq e
+  apply Matrix.ext
+  intro i j
+  have le : (D i j)^2 ≤ frobSq D := by
+    refine (Finset.single_le_sum (f := fun k => (D i k)^2)
+      (fun _ _ => sq_nonneg _) (Finset.mem_univ j)).trans ?_
+    exact Finset.single_le_sum (f := fun k => ∑ l, (D k l)^2)
+      (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ i)
+  change D i j = 0
+  nlinarith
 end
 end MorseAnd2DLJ
