@@ -123,7 +123,7 @@ flowchart TD
 
 - **10 分钟掌握全局**：阅读 **Section 1**（p.2–4，含 **Figure 1**（p.3）逻辑层级与 **Table 1**（p.4）全部主定理索引）。
 - **纯速率阈值与 $G_{5,8}$ 反例**：阅读 **Section 2**（p.3–7，2.1–2.4，配 **Figure 2**（p.5）），对应 Lean 模块 `GeneralTheorems.lean`、`N4Complete.lean`、`RefutationAB_N5.lean`、`StrictSeparationN5.lean`。
-- **树宽 $\le 2$ 通用定理与无限正类**：阅读 **Section 3**（p.7–10，核心为 **Section 3.5** 与 **Figure 3**（p.9）），对应 `TreewidthTwoComplete.lean`、`GeneralizedTheta.lean`、`SingleBranching.lean`、`MultigraphLifting.lean`。
+- **树宽 $\le 2$ 通用定理与无限正类**：阅读 **Section 3**（p.6–10，核心为 **Section 3.5** 与 **Figure 3**（p.9）），对应 `TreewidthTwoComplete.lean`、`GeneralizedTheta.lean`、`SingleBranching.lean`、`MultigraphLifting.lean`。
 - **固定 $(W,d)$ 猜想 C 与 `FixedWDAndSI1/` 内核理论**：阅读 **Section 4**（p.10–16，4.1–4.3 伴随对偶与二分划配 **Figure 4**（p.11）；4.4 排除路径；4.5 Gibbs 类结构与 **Table 2**（p.16）的 $642/642$ 证书），对应 `BinaryCutConjectureC.lean`、`AdjointDualityC.lean`、`BipartiteCutC.lean` 及 `FixedWDAndSI1/*.lean`。
 - **$Q_3$ 最小敏感度勘误**：阅读 **Section 5**（p.16–17，配 **Figure 5**（p.17）），对应 `Q3Erratum.lean`、`Q3ErratumLimit.lean`。
 - **形式化清单、外部普查与开放问题**：查阅 **Section 6**（p.17–20，**Table 3**（p.18）定理—声明对照、**Table 4**（p.18）SI-1 证书映射、**Table 5**（p.19）完整 $58$ 文件审计表、**Table 6**（p.21）$N=4\text{--}12$ 普查）及 **Section 7**（p.20）；参考文献在 p.21–22。

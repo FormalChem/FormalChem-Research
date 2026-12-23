@@ -351,9 +351,11 @@ $\ZZ(\text{benzene};1)=3$.
 For catacondensed systems, $\ZZ(H;X)$ reduces cleanly to a shifted independence polynomial.
 
 Call a catacondensed system $H$ of \emph{alternating sides} if there is a parity assignment
-$p\colon H\to\Z/2\Z$ such that every side shared by two cells $a,b\in H$ has index $i\in\Z/6\Z$
-with $i\equiv p(a)\pmod 2$ (and hence also $i\equiv p(b)\pmod 2$, since the opposite side of a
-cell has index $i+3$).
+$p\colon H\to\Z/2\Z$ such that every side shared by a cell $a\in H$ with an adjacent cell
+$b=a+\mathrm{dir}(i)\in H$ has index $i\in\Z/6\Z$ satisfying $i\equiv p(a)\pmod 2$. Since the
+same shared edge has opposite index $i+3\equiv i+1\pmod 2$ on $b$, any two adjacent cells
+necessarily have \emph{opposite} parities ($p(b)\equiv p(a)+1\pmod 2$), and every shared side
+belongs simultaneously to the $p(a)$-triple of $a$ and the $p(b)$-triple of $b$.
 
 \begin{theorem}[Clar covers as marked independent sets]\label{thm:bijection}
 Let $H$ be catacondensed with alternating sides. There is a bijection between Clar covers of $H$ and
@@ -365,41 +367,51 @@ $S$ the sextets and $J\setminus S$ the flipped faces), yielding
 \end{theorem}
 
 \begin{proof}
-Fix the parity assignment $p$ and let $K\subset E(H)$ be the union, over all cells $c\in H$, of
-the three sides of $c$ whose indices have parity $p(c)$. The alternating-sides condition makes
-$K$ well defined on shared sides (the opposite side has index $i+3$, of the same parity). At each
-corner of a cell exactly one of the two incident sides belongs to $K$, so $K$ covers every vertex
-of $H$ exactly once and is a matching; it is the residual matching of every cell with no dimer or
-sextet.
+Fix the parity assignment $p$, let $M(a,p(a))$ be the alternating triple of sides of $a$ whose
+indices have parity $p(a)$, and set $K:=\bigcup_{a\in H}M(a,p(a))\subset E(H)$. Every shared edge
+belongs to $M(a,p(a))$ for both incident cells $a,b\in H$, and at every corner of $a$ exactly one
+incident side lies in $M(a,p(a))$; hence $K$ is a perfect matching of $H$ containing every shared
+side, and every edge in $E(a)\setminus K$ is a \emph{private} boundary edge belonging to $a$
+alone.
 
-Given a Clar cover $(S,M)$, a cell $c\in H$ is called \emph{active} if either $c\in S$, or some
-edge $e\in M\setminus K$ lies on the boundary of $c$. Set $J$ to be the set of active cells. Then
-$S\subseteq J$; moreover $J$ is independent in $\mathrm{dualGraph}(H)$: two distinct active cells
-cannot share a vertex (if, say, $c\in S$ and $c'\in J$ share a vertex, the matching $M$ would
-either cover a vertex of the sextet or use an edge of $c'$ touching it, contradicting the
-definition of a Clar cover), and two flipped cells sharing a vertex would force $M$ to contain
-two distinct edges at that vertex. This gives a map $(S,M)\mapsto(J,S)$ with $S\subseteq J$.
+Given a Clar cover $(S,M)$, say that a cell $a\in H$ \emph{owns} a vertex $v\in V(a)$ if either
+$a\in S$, or $v$ is an endpoint of a private dimer $e\in (M\setminus K)\cap E(a)$. Because sextets
+and dimers are pairwise vertex-disjoint and every edge outside $K$ belongs to a unique cell, each
+vertex of $H$ is owned by at most one cell; any vertex not owned by any cell is covered by an edge
+of $M\cap K$. Call a cell $a\in H$ \emph{mixed} if it owns some of its corners and fails to own
+others. Since $V(a)$ is partitioned by the three edges of $M(a,p(a))\subseteq K$, a mixed cell $a$
+has some edge $e=\mathrm{side}(a,i)\in K$ with one owned endpoint $v$ and one unowned endpoint $w$.
+Then $e\notin M$ (since $v$ is already owned by $a$), so $w$ cannot be covered by an edge of
+$M\cap K$ (the unique $K$-edge at $w$ is $e$) and must therefore be owned by a distinct cell
+$b=a+\mathrm{dir}(i)\in H$ sharing $e$. Because $b$ owns $w$ and cannot own $v$ (already owned by
+$a$), $b$ is also mixed, and its split $K$-edge $e$ is distinct from any other split $K$-edge
+leaving $b$ (otherwise $b$ would backtrack to $a$). Repeating this step from any mixed cell
+produces a non-backtracking walk in $\mathrm{dualGraph}(H)$, which is impossible because
+$\mathrm{dualGraph}(H)$ is a finite tree.
 
-Conversely, given an independent set $J$ and a subset $S\subseteq J$, define the set of dimers
+Thus no cell is mixed: every cell $a\in H$ owns either none of its corners or all six of them. Let
+$J\subseteq H$ be the set of cells owning all six of their corners. Then $S\subseteq J$, and
+every $c\in J\setminus S$ owns all six of its corners via private edges in $M\setminus K$, which
+forces all three sides of the opposite alternating triple $E(c)\setminus K$ to belong to $M$.
+Moreover, since ownership is unique per vertex, distinct cells in $J$ are vertex-disjoint, so $J$
+is an independent set in $\mathrm{dualGraph}(H)$. This defines $(S,M)\mapsto(J,S)$.
+
+Conversely, given an independent set $J$ in $\mathrm{dualGraph}(H)$ and $S\subseteq J$, define
 \[
 \begin{aligned}
 M(J,S):={}&\bigl\{e\in K:\ e\text{ has both endpoints outside }\textstyle\bigcup_{c\in J}V(c)\bigr\}\\
-&\cup\; \bigl\{e\in E(c)\setminus K:\ c\in J\setminus S,\ e\subseteq V(c)\bigr\}.
+&\cup\; \bigl\{e\in E(c)\setminus K:\ c\in J\setminus S\bigr\}.
 \end{aligned}
 \]
-The first family matches all vertices outside the active faces. For each $c\in J\setminus S$,
-the alternating-sides condition makes $E(c)\setminus K$ the other alternating triple of sides; it
-is a perfect matching of the four corners of $c$ not lying on a side abutting a cell of $J$
-(independence of $J$ ensures that a cell of $J$ meets its neighbours only along entire sides and
-that the exposed vertices of $c$ are matched by $E(c)\setminus K$). For $c\in S$ the sextet $c$
-covers all its corners. Hence $(S,M(J,S))$ is a Clar cover.
-
-The construction is inverse to the first map: the two steps agree on the active cells ($J$ is
-recovered as the set of cells containing an edge of $M\setminus K$ or lying in $S$), the baseline
-edges $K$ outside the active cells are forced, and on each flipped cell $c\in J\setminus S$ the
-non-$K$ sides are uniquely determined by $p$. Therefore Clar covers biject with pairs $(J,S)$
-with $J$ independent and $S\subseteq J$, and the sextet count is $|S|$. Summing over $S\subseteq J$
-gives $\sum_{(J,S)}X^{|S|}=\sum_J(1+X)^{|J|}=I(\mathrm{dualGraph}(H);X+1)$.
+Because $J$ is independent, distinct cells of $J$ share no vertices, and every edge of $K$ has
+either both endpoints inside a single cell of $J$ (namely the three $K$-sides of that cell) or
+both endpoints outside $\bigcup_{c\in J}V(c)$ (since any shared edge of $H$ belongs to $K$ and
+cannot connect two cells of $J$). Thus the first family in $M(J,S)$ is a perfect matching of
+$V(H)\setminus\bigcup_{c\in J}V(c)$. For each $c\in J\setminus S$, $E(c)\setminus K$ is the
+opposite alternating triple of three private sides of $c$, which is a perfect matching of all six
+corners of $c$, while each $c\in S$ is covered by its sextet. Hence $(S,M(J,S))$ is a Clar cover,
+and the two maps are mutually inverse with sextet count $|S|$. Summing over $S\subseteq J$ gives
+$\sum_{(J,S)}X^{|S|}=\sum_J(1+X)^{|J|}=I(\mathrm{dualGraph}(H);X+1)$.
 \end{proof}
 
 Summing $X^{|S|}$ over $S\subseteq J$ yields $(1+X)^{|J|}$: each face in $J$ contributes either a
@@ -520,20 +532,19 @@ note that $p_i$ is the Bernoulli parameter, whereas $m_i/(1+m_i)=p_i/(1-p_i)$ is
 Consequently $v_j\big/\prod_i(1+2m_i)$ is the probability that a sum of independent
 $\operatorname{Bernoulli}(p_i)$ variables equals $j$, with mean $\mu=\sum_i p_i$.
 
-For the Poisson--binomial law Darroch's mode theorem \cite{Darroch1964} locates every mode at
-distance $<1$ from $\mu$ (the two modes $\lfloor\mu\rfloor$ and $\lceil\mu\rceil$, with
-$\lfloor\mu\rfloor-1$ also possible only when $\mu$ is an integer); in particular the least mode
-$h$ satisfies $h-1<\mu$. Equivalently, in coefficient form, a strict ascent $v_k<v_{k+1}$ can
-occur only for $k<\mu$: indeed
+For the Poisson--binomial law Darroch's mode theorem \cite{Darroch1964} locates every mode
+strictly within distance $1$ of $\mu$ (in $\{\lfloor\mu\rfloor,\lceil\mu\rceil\}$, and equal to
+$\mu$ when $\mu$ is an integer); in particular the least mode $h$ satisfies $h-1<\mu$. If $h=0$,
+then $h-1=-1<0\le\mu$ holds trivially. For $h\ge 1$, in coefficient form, a strict ascent
+$v_k<v_{k+1}$ can occur only for $k<\mu$: indeed
 \[
   (k+1)v_{k+1}=\sum_{i=1}^r m_i\,[X^k]\prod_{j\neq i}\bigl(1+m_j(1+X)\bigr),
 \]
-and log-concavity of each deleted product bounds the adjacent ratio; the kernel proof uses
-exactly this identity and the marked-count relation. Applying this at $k=h-1$ (where
-$v_{h-1}<v_h$ by definition of the first mode) gives $h-1<\mu=\sum_i m_i/(1+2m_i)$.
+and log-concavity of each deleted product bounds the adjacent ratio; applying this at $k=h-1\ge0$
+(where $v_{h-1}<v_h$ by definition of the least mode) gives $h-1<\mu=\sum_i m_i/(1+2m_i)$.
 In particular, for the single factor $m=1$ the polynomial is $2+X$, whose coefficients $(2,1)$
 have first mode $h=0$, while $\lfloor\mu+1\rfloor=\lfloor 1/3+1\rfloor=1$; the bound used here is
-the one-sided inequality $h-1= -1<1/3$, not an equality with $\lfloor\mu+1\rfloor$.
+the one-sided inequality $h-1=-1<1/3$, not an equality with $\lfloor\mu+1\rfloor$.
 \end{proof}
 
 \subsection{Unconditional catacondensed unimodality}\label{sec:unconditional}
@@ -615,12 +626,13 @@ minorant. Writing $k=i+1$, $v=1/s$, $\mu=k(1+v)$ and
 \]
 the box certificate gives $A,x,l,u$ and $G>0$ such that for every $j\ge 0$,
 \[
-  0< G\Bigl(kA(1+u)-(j-\mu)^2\Bigr) < g(i,s,j)\,\mathrm{gap}(k,v,j).
+  G\Bigl(kA(1+u)-(j-\mu)^2\Bigr) < g(i,s,j)\,\mathrm{gap}(k,v,j).
 \]
-Here $m_j:=P_j(1+s)^j$ (the Boltzmann weight $\mathrm{mass}(P,1+s,j)$) satisfy
+(Note that the left-hand side need not be pointwise positive for large $j$; nonnegativity holds
+after summing against the Boltzmann weights.) Here $m_j:=P_j(1+s)^j$ satisfy
 $\sum_j m_j=P(1+s)=Z(1+s,P)$ (normalisation), and the box upper bound on the variance
 implies $\sum_j m_j(j-\mu)^2\le Z(1+s,P)\,kA(1+u)$; since $m_j\ge0$, $G>0$ and
-$\sum_j m_j=Z(1+s,P)$, it follows that
+$\sum_j m_j=Z(1+s,P)>0$, summing the strict pointwise minorant yields
 \[
   0\le \sum_j m_j G\Bigl(kA(1+u)-(j-\mu)^2\Bigr)
   < \sum_j m_j g(i,s,j)\,\mathrm{gap}(k,v,j).
@@ -896,16 +908,17 @@ Its ZZ polynomial equals the cube polynomial of an associated pinned poset.
 \end{theorem}
 
 \begin{proof}
-The system $\mathrm{pinned}_n$ is built from two overlapping caps of two hexagons each (meeting
-at a common internal vertex, which makes it pericondensed) and a straight column of $n$ hexagons
-attached along one edge. The value of $\ZZ(\mathrm{pinned}_n;X)$ is evaluated in the kernel by an
-explicit finite tile-profile computation on the list of $2n+6$ cells, not by expanding $\ZZ$ for
-symbolic $n$: the cap profile contributes $3+2X$, the column profile contributes $2+X$, and the
-overlap identities multiply these to give $(3+2X)^2(2+X)^n$ (the theorems
-\texttt{pinnedSystem\_zzPoly} and \texttt{pinnedSystem\_first\_principles} in the verification section). The
-associated pinned poset is the disjoint union of two two-element chains and one $n$-element
-antichain, whose antichain polynomial is $(1+2X)^2(1+X)^n$, the reverse shift of the displayed
-factorization. Hence the ZZ polynomial coincides with the cube polynomial of the pinned poset.
+The system $\mathrm{pinned}_n$ is built from two three-hexagon caps---the left cap
+$\{(-2,0),(-1,-1),(-1,0)\}$ and a right three-hexagon cap at column $n$ (each containing an
+internal vertex shared by three cells, making the system pericondensed)---joined by $n$ vertical
+two-hexagon columns, for a total of $3+2n+3=2n+6$ hexagons. Across the two-vertex seams separating
+the caps and columns, transfer-profile composition gives factor $3+2X$ for each three-hexagon cap
+and factor $2+X$ for each two-hexagon column, yielding $\ZZ(\mathrm{pinned}_n;X)=(3+2X)^2(2+X)^n$
+(the formal seam induction and first-principles check are catalogued in
+Section~\ref{sec:formal}). The associated pinned poset is the disjoint union of two two-element
+chains and one $n$-element antichain, whose antichain polynomial is $(1+2X)^2(1+X)^n$, the
+reverse shift of the displayed factorization. Hence the ZZ polynomial coincides with the cube
+polynomial of the pinned poset.
 \end{proof}
 
 \begin{theorem}[Roots, variance-to-mean ratio, and unimodality]\label{thm:ratio}
@@ -965,9 +978,9 @@ bijection gives
 Extracting coefficients gives $[X^k]C_P=\sum_A\binom{|A|}{k}$. For strict antitonicity, let
 $w=\mathrm{width}\,P$ and $k<w\le 2k+1$. For every antichain $A$ with $m=|A|\le w$,
 $\binom{m}{k+1}\le\binom{m}{k}$ since $(m-k)/(k+1)\le(w-k)/(k+1)\le1$; equality requires
-$m=2k+1=w$. Since an antichain of size $w$ exists and all its subsets are antichains of $P$, at
-least one summand with $m\le w-1\le2k$ is present and strictly smaller (including $m\le k$ where
-$\binom{m}{k+1}=0<\binom{m}{k}$). Summing yields $[X^{k+1}]C_P<[X^k]C_P$.
+$m=2k+1=w$. Since an antichain of size $w>k$ exists, any $k$-element subset of it is an antichain of $P$ of
+size $m=k$, for which $\binom{k}{k+1}=0<1=\binom{k}{k}$ is strictly smaller (while for $m<k$ both
+binomial coefficients vanish). Summing yields $[X^{k+1}]C_P<[X^k]C_P$.
 \end{proof}
 
 \begin{theorem}[Explicit non-unimodal cube polynomials]\label{thm:nonuni}

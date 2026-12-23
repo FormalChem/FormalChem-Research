@@ -110,6 +110,6 @@ flowchart TD
 **快速导读路线（最终版 `main.pdf`，共 19 页）**：
 - **第 1 节（Introduction，p.2–3）**：先读第 1.2 节与 Table 1（p.3），掌握两条主结论、全部关键常数与开放边界 Problem 1.1。
 - **第 2–3 节（晶格模型与块图归约，p.3–6）**：关注 Definition 2.3（三合取项苯系烃定义）、Theorem 3.2（块图恒等式）、Example 3.4（6-六边形森林障碍）与 Theorem 3.5（右半段单调非增性）。
-- **第 4 节（无条件链状弱单峰性，p.6–8）**：Theorem 4.4 为核心正定理；Proposition 4.5 展示双接口结构；Theorems 4.6–4.7 分别说明 18 面板 / 9,727 单元证书与 LVZ 无谷定理的内核证明机制；Proposition 4.9 与 Remark 4.10 给出基础有限数据集与零 `native_decide` 原则。
+- **第 4 节（无条件链状弱单峰性，p.6–9）**：Theorem 4.4 为核心正定理；Proposition 4.5 展示双接口结构；Theorems 4.6–4.7 分别说明 18 面板 / 9,727 单元证书与 LVZ 无谷定理的内核证明机制；Proposition 4.9 与 Remark 4.10（p.9）给出基础有限数据集与零 `native_decide` 原则。
 - **第 5 节（梳状族与对数凹性无界失效，p.9–12）**：从 Definition 5.1 切入，经 Lemma 5.4 与 Theorem 5.5 读出最高三项系数，再看 Theorems 5.6、5.8、5.9 与 Corollary 5.10 的尖锐分离；Figure 1 在 p.11。
 - **第 6–7 节与附录 A（p.12–19）**：第 6 节了解周稠合族 $\mathrm{pinned}_n$（$V_1/\mu_1 \nearrow 1/2$）与偏序集反例边界；第 7 节核对 179 模块统计、公理审计与 `lake build` 复现命令，Figure 2 在 p.15、Table 2（定理—声明对照）在 p.16；附录 A（Table 3，p.17–19）按主题索引全部 Lean 声明与对应模块文件；参考文献在 p.18–19。

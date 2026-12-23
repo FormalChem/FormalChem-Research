@@ -498,47 +498,42 @@ $D_4 = 443/256$, $D_5 = 589/256$, $D_6 = 1373/512$, and $D_7 = 1225/512$.
 \end{lemma}
 
 \begin{proof}
-The proof has an analytic reduction and a finite certification part. For the analytic part, let
-$X\in\mathcal S_N$ be stationary and let $(i,j)$ be a closest pair. Project
-$\nabla_{x_i}E_N(X)=0$ onto the unit axis $u_{ij}=(x_j-x_i)/\|x_j-x_i\|$. With
-$q_{ij}=\|x_i-x_j\|^2$ and $\gamma(q):=2(q^{-7}-q^{-4})$, collecting the pair forces gives the
-exact axial-force identity
+The proof has an analytic reduction and a finite interval-certification part. For the analytic
+part, let $X\in\mathcal S_N$ be stationary and let $(i,j)$ be a closest pair with separation
+$r=\|x_j-x_i\|=\sqrt{q_{ij}}$. Projecting $\nabla_{x_i}E_N(X)=0$ onto the unit axis
+$u_{ij}=(x_j-x_i)/r$ and writing $\gamma(q):=2(q^{-7}-q^{-4})$ yields the exact axial-force
+identity
 \[
   \gamma(q_{ij}) + \sum_{k \notin \{i, j\}} \gamma(q_{ik}) \frac{\langle x_j - x_i, x_k - x_i \rangle}{q_{ij}} = 0
 \]
-(the Lean lemma \texttt{lj2d\_stationary\_axial\_force\_balance}). For a third particle $k$, let
-$a=\|x_k-x_i\|$, $b=\|x_k-x_j\|$ and write the normalized triangle coordinates
-$x=a/r\in(0,\infty)$ and $t=(b-a)/r\in[0,1]$; the identity controls the sign of the force
-contribution of $k$ through the triangle side data and separates the remaining $N-2$ particles,
-whose energy is at least the inductive bound $L_{N-2}$. The closest-pair assumption
-$q_{ij}\le q_{ik},q_{jk}$ restricts $(x,t)$ to the compact region $x\ge1$, $x+t\ge1$ (up to
-interchanging the endpoints of the pair).On this region, the two-body field
-$v_{\LJ}(a)+v_{\LJ}(b)$ is bounded below as a function of $a+b$ by a $1024$-cell directed
-rational grid (an exact interval evaluation of $v_{\LJ}(a)+v_{\LJ}(a+b-a)$ on each cell), and the
-background energy by $L_{N-2}$. For any $r<r_{\mathrm{short}}(1/10)=\sup\{r:v_{\LJ}(r)\ge-1/10\}$
-close to $r_{\mathrm{short}}$, the normalized domain is bisected in the triangle coordinates
-$x,t$ and in the radial coordinate $r$; a cell is discarded when the certified interval lower
-bound for the sum of the pair field and the background energy exceeds $U_N$, or when the axial
-force slack has the wrong sign for a stationary point. The resulting interval branch-and-bound
-tree over the normalized triangle coordinates has $1,1,9,23$ terminal cells for $N=4,5,6,7$ and
-leaves no cell with $r\le2237/2500$, which certifies
-$r_{\min}\ge2237/2500>r_{\mathrm{short}}(1/10)$. Since $v_{\LJ}$ is strictly decreasing on
-$(0,1]$ and strictly increasing on $[1,\infty)$, every pair with $v_{\LJ}(\|x_i-x_j\|)\ge-\tau$
-then lies on the attractive branch, i.e.\ $\|x_i-x_j\|\ge r_{\mathrm{weak}}(1/10)$.
+(catalogued in Section~\ref{sec:trust}). For each third particle $k\notin\{i,j\}$, set
+$a=\|x_k-x_i\|$, $b=\|x_k-x_j\|$ and pass to normalized triangle coordinates $x=a/r\ge 1$ and
+$t=(b-a)/r\in[0,1]$ (after ordering $i,j$ so $b\ge a$, using the closest-pair condition
+$a,b\ge r$). Separating the pair $(i,j)$ from the remaining $N-2$ particles bounds the background
+energy by a convex combination of the inductive floors $L_{N-2}$ and $L_{N-1}$, reducing the
+target energy per third particle to $(U_N-\mathrm{background})/(N-2)$. Because the domain
+$\{x\ge 1,\ t\in[0,1]\}$ is unbounded in $x$, the finite interval verifier handles each radial
+interval $[r_{\mathrm{lo}},r_{\mathrm{hi}}]$ in two steps: first it certifies an analytic tail
+lower bound on the unbounded region $x\ge x_{\mathrm{tail}}:=\max(2,\lceil 1/r_{\mathrm{lo}}\rceil)$,
+and then it runs exact rational branch-and-bound bisection over the compact box
+$[r_{\mathrm{lo}},r_{\mathrm{hi}}]\times[1,x_{\mathrm{tail}}]\times[0,1]$, discarding each cell
+whose certified lower bound exceeds the target or violates the axial-force balance. Across
+$N=4,5,6,7$ the resulting trees close with $1,1,9,23$ terminal cells and rule out all
+$r\le 2237/2500$, certifying $r_{\min}\ge 2237/2500 > r_{\mathrm{short}}(1/10)$, where
+$r_{\mathrm{short}}(\tau)$ denotes the unique root in the repulsive branch $(0,1]$ of
+$v_{\LJ}(r)=-\tau$. Since $v_{\LJ}$ is strictly decreasing on $(0,1]$ and strictly increasing on
+$[1,\infty)$, every pair with $v_{\LJ}(\|x_i-x_j\|)\ge-\tau$ then lies on the attractive branch,
+i.e.\ $\|x_i-x_j\|\ge r_{\mathrm{weak}}(1/10)$.
 
-For the diameter bound, apply the same separation of the pair $(i,j)$ and the remaining $N-2$
-particles to any pair (not necessarily closest) with squared distance $q_{ij}>D_N^2$. The
-remaining $N-2$ particles contribute at least $L_{N-2}$ (or $L_{N-1}$ with a factor half for the
-deletion bound when the pair splits off one particle), the pair itself contributes
-$v_{\LJ}(q_{ij})$, and the $N-2$ two-body interactions with the endpoints are bounded below by
-the same $1024$-cell field bound; the resulting lower bound is strictly larger than $U_N$, so
-every $X\in\mathcal S_N$ has diameter at most $D_N$, with the stated rational values
-$D_4,D_5,D_6,D_7$. The analytic part of the argument is the axial identity and this reduction to
-triangle coordinates; the $1024$-cell field bound, the branch-and-bound cell counts, and the
-resulting rational bounds $r_{\min}$ and $D_N$ are finite interval certificates replayed by the
-solver-free exact-rational verifier (Section~\ref{sec:pillar6}); the axial-force identity and
-the star-budget bound are Lean theorems, while the finite separation certificates are not
-separate Lean theorems.
+For the diameter bound, consider any pair $(i,j)$ at distance $d_{ij}=\sqrt{q_{ij}}>D_N$. Each
+remaining particle $k\notin\{i,j\}$ satisfies $a+b\ge d_{ij}>D_N$ by the triangle inequality, so
+its two-body contribution $v_{\LJ}(a)+v_{\LJ}(b)$ is bounded below by the $1024$-cell directed
+rational grid on $a+b\ge D_N$. Combining the pair energy $v_{\LJ}(d_{ij})\ge v_{\LJ}(D_N)$ with
+$(N-2)$ times this field lower bound and the inductive background bounds ($L_{N-2}$, or $L_{N-1}$
+with factor~$1/2$ on the field sum) strictly exceeds $U_N$, proving $\operatorname{diam}(X)\le D_N$
+for the stated rational values $D_4,D_5,D_6,D_7$. The analytic part is the axial identity and
+triangle reduction; the tail check, compact-box bisection, and $1024$-cell directed field bound
+are finite interval certificates replayed by the solver-free verifier (Section~\ref{sec:trust}).
 \end{proof}
 
 \begin{proposition}[Attainment and stationarity]\label{prop:attainment}
@@ -666,10 +661,10 @@ $\Tr(G_K)=\frac1k\sum_{e\in E'}s_e$ and
   \quad\Longleftrightarrow\quad
   \sum_{e,f\in E'}\frac{k\,\ov(e,f)-1}{k^2}\,W_{ef}-\sum_{e\in E'}W_{ee}\le0,
 \]
-which is the second inequality of \eqref{eq:moments_2d}. More explicitly, put
-$s_e:=W_{ee}$ and $a_i:=\sum_{j\ne i}s_{ij}$ (so $a_i$ is the sum of squared distances from
-$i$ in the $k$-cluster and $\sum_i a_i=2\sum_{e\in E'}s_e$). Expanding the square of $a_i$
-shows that $\sum_{e,f\in E'}\ov(e,f)W_{ef}=\sum_i a_i^2$, and hence the left side of the second
+which is the second inequality of \eqref{eq:moments_2d}. More explicitly, with squared edge
+distances $s_e=q_e$ (so $W_{ef}=s_es_f$ and $W_{ee}=s_e^2$) and $a_i:=\sum_{j\ne i}s_{ij}$ (so
+$a_i$ is the sum of squared distances from $i$ in the $k$-cluster and
+$\sum_i a_i=2\sum_{e\in E'}s_e$), expanding the square of $a_i$ shows that $\sum_{e,f\in E'}\ov(e,f)W_{ef}=\sum_i a_i^2$, and hence the left side of the second
 inequality equals $\frac1k\sum_i a_i^2-\frac1{k^2}(\sum_e s_e)^2-\sum_e s_e^2$. By
 Cauchy--Schwarz,
 \[
@@ -740,15 +735,14 @@ Consequently, across $N=4,5,6,7$ the four localization trees contain $14, 68, 92
 \end{lemma}
 
 \begin{proof}
-Throughout we use ``interval Newton (Krawczyk) operator'' for the preconditioned interval Newton
-operator $N(X):=x_0-Y^{-1}F(x_0)+(I-Y^{-1}J(X))(X-x_0)$ of $F=\nabla E_N$ on a box $X$ with
-$J(X)$ an interval enclosure of the Jacobian and $Y$ a point matrix; Krawczyk's contraction
-theorem and the interval Newton theorem are the same statement in this normalization
-\cite{Krawczyk1969}. Part (a) is the Krawczyk contraction theorem: if $N(X)\subset
-\operatorname{int}(X)$, then $F$ has a unique zero in $X$ (by Brouwer's fixed-point theorem and
-invertibility of $J(X)$), so the critical box contains a unique stationary point.
+Part~(a) applies the Krawczyk operator
+$K(X):=x_0-Y^{-1}F(x_0)+(I-Y^{-1}J(X))(X-x_0)$ (a preconditioned interval-Newton map for
+$F=\nabla E_N$ on a box $X$ with interval Jacobian enclosure $J(X)$ and nonsingular point matrix
+$Y$ \cite{Krawczyk1969}). By Krawczyk's contraction theorem, $K(X)\subset\operatorname{int}(X)$
+implies both invertibility of every matrix in $J(X)$ and the existence and uniqueness of a zero of
+$F$ inside $X$, so the critical box contains a unique stationary point $Y^*$.
 
-Part (b) uses the Taylor integral formula with remainder on each of the $32$ radial slices
+Part~(b) uses the Taylor integral formula with remainder on each of the $32$ radial slices
 $t\in[j/32,(j+1)/32]$; Gershgorin positivity certifies that the projected Hessian on the
 $(2N-3)$-dimensional rigid-motion slice is positive definite throughout the ball of radius
 $R_{\max}=1/32$ around the reference point $Y^*$. Consequently, along every displacement $D$ in
@@ -761,17 +755,16 @@ along segments is the positive-definite projected Hessian); hence $Y^*$ is the u
 stationary point in the ball.
 
 For the global closure, the localization branch-and-bound partitions the entire ordered gauge
-sublevel set into finitely many leaves. A leaf is discarded only when its certified energy
-lower bound exceeds $U_N$; every surviving leaf is mapped by orthogonal Procrustes alignment to
-the unique ordered reference orbit of $Y^*$ and lies, after alignment, in the Frobenius ball of
-radius $R_{\max}$ around $Y^*$. Thus every stationary point of $E_N$ in $\mathcal S_N$ is
-congruent to a point of that ball. The Krawczyk leaf supplies existence of a stationary point in
-the critical box near $Y^*$, and the injectivity/uniqueness on the ball shows that every leaf's
-stationary point is congruent to this same $Y^*$. Therefore there is exactly one stationary
-point of $E_N$ in $\mathcal S_N$ modulo $\mathrm{E}(2)\times S_N$ (that is, strict quadratic
-growth around the Krawczyk point plus the exhaustive leaf cover gives global uniqueness of the
-stationary point in the sublevel set), and all $322$ leaves are accounted for with zero open
-leaves.
+sublevel set into finitely many leaves. Every non-localized leaf is excluded by one of the
+certified pruning tests above---an exact dual energy lower bound exceeding $U_N$, a strict Farkas
+infeasibility certificate, or analytic planar/order infeasibility---while every surviving leaf is
+mapped by orthogonal Procrustes alignment to the unique ordered reference orbit of $Y^*$ and lies,
+after alignment, in the Frobenius ball of radius $R_{\max}$ around $Y^*$. Thus every stationary
+point of $E_N$ in $\mathcal S_N$ is congruent to a point of that ball. The Krawczyk leaf supplies
+existence of a stationary point in the critical box near $Y^*$, and the injectivity/uniqueness on
+the ball shows that every leaf's stationary point is congruent to this same $Y^*$. Therefore there
+is exactly one stationary point of $E_N$ in $\mathcal S_N$ modulo $\mathrm{E}(2)\times S_N$, and
+all $322$ leaves are accounted for with zero open leaves.
 \end{proof}
 
 Rounding each certified stationary energy lower endpoint downward to nine decimal places yields

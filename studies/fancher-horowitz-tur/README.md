@@ -32,7 +32,7 @@ Note: `BipartiteCutAllN.lean` is not imported by `Main.lean` and must be built a
 |---|---|
 | Section 1 (introduction and main results); Figure 1; Table 1 | 2–4 |
 | Section 2 (dimension threshold and strict separation); Figure 2 | 3–7 |
-| Section 3 (positive families and graph-minor threshold); Figure 3 | 7–10 |
+| Section 3 (positive families and graph-minor threshold); Figure 3 | 6–10 |
 | Section 4 (fixed-$(W,d)$ Conjecture C and kernel Gibbs theory); Figure 4 | 10–16 |
 | Section 5 ($Q_3$ erratum); Figure 5; Table 2 | 16–17 |
 | Section 6 (formalization and traceability); Tables 3–6 | 17–21 |
