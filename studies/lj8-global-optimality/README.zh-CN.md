@@ -1,9 +1,9 @@
 # 八粒子三维 Lennard–Jones 团簇的精确全局最优性与唯一性：论文导读
 
-> **一句话核心结论**：我们证明三维空间中 8 粒子 Lennard–Jones 势能存在无碰撞全局极小构型，且在全欧氏群 $\mathrm{E}(3)$（含反射）与粒子置换 $S_8$ 作用下，全局极小构型**唯一**为 $C_s$ 对称的加帽五角双锥 $Y_{C_s}$，其基态能量被精确围在宽度小于 $9.31 \times 10^{-46}$ 的区间内（$-19.8214891921547606\ldots$）。
+> **一句话核心结论**：我们证明三维空间中 8 粒子 Lennard–Jones 势能存在无碰撞全局极小构型，且在全欧氏群 $\mathrm{E}(3)$（含反射）与粒子置换 $S_8$ 作用下，全局极小构型**唯一**为 $C_s$ 对称的加帽五角双锥 $Y_{C_s}$，其基态能量被精确围在宽度小于 $9.31 \times 10^{-46}$ 的区间内（$-19.8214891921547606\ldots$）。（验证层级：Lean 内核核验条件式装配 + 外部精确有理重放核验数值假设；证书归档尚未公开。）
 
 - **英文原题**：*Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard–Jones Cluster*
-- **论文全文**：[`main.pdf`](paper/main.pdf)（18 页修订版）｜TeX 源码：[`main.tex`](paper/main.tex)
+- **论文全文**：[`main.pdf`](paper/main.pdf)（19 页修订版）｜TeX 源码：[`main.tex`](paper/main.tex)
 - **Lean 4 形式化与证书代码目录**：[`lean/Conjectures/LJ8GlobalMin/`](../../lean/Conjectures/LJ8GlobalMin/)（验证脚本与清单位于 [`studies/lj8-global-optimality/evidence/`](../../studies/lj8-global-optimality/evidence/)）
 
 ---
@@ -86,7 +86,8 @@ flowchart TD
     L2 --> ASM
     L3 --> ASM
     L4 --> ASM
-    ASM["Lean 4 机器核验装配定理: lj8_global_uniqueness_assembly (85 条审计条目)"] --> THM["主定理 (Theorem 1.1 & Corollary 1.2): 唯一全局极小轨道 E(3) · Y_Cs · S8"]
+    EXT -.-> ASM
+    ASM["Lean 4 机器核验装配定理: lj8_global_uniqueness_assembly（11 条假设由外部重放/论文论证提供，85 条审计条目）"] --> THM["主定理 (Theorem 1.1 & Corollary 1.2): 唯一全局极小轨道 E(3) · Y_Cs · S8"]
 ```
 
 ---
@@ -95,7 +96,7 @@ flowchart TD
 
 本工作的一个核心原则是**明确区分“机器证明了什么”与“外部回放验证了什么”**，不将两部分混为一谈。正文 Section 8 与 Table 6 将整套论证的信任边界清晰划分为三层：
 
-1. **Trust Layer A（Lean 4.34.1 内核与 Mathlib，条件式逻辑装配）**：
+1. **Trust Layer A（Lean 4.36.0 内核与 Mathlib，条件式逻辑装配）**：
    形式化包含四个模块（`LJ8SoundnessKernel`、`LJ8UpperAndSeparation`、`LJ8SparseGraphExclusion`、`LJ8RigidityUniqueness`），共 **78 条显式公共定理**加 **7 条 `SlicedHessianCertificate` 结构生成引理**（`LJ8*.verify-axioms.log` 合计 85 条审计条目），无 `sorry`、无 `native_decide`，所有定理仅依赖标准经典公理 `[propext, Classical.choice, Quot.sound]`。主装配定理 `lj8_global_uniqueness_assembly`（Theorem 2.5）以**抽象全称假设**（`hsep`、`hincident`、`hexclude`、`hleaves` 等）为前提，经 Lean 内核严格推导出 $E_8(X) = E_8(Y)$ 与 $X \cong Y$。需要指出的是，Lean 并不在内核内部执行 Python 证书回放，也不读取 JSON 收据；Lean 核验的是“假设成立则唯一性成立”这一逻辑蕴含。
 2. **Trust Layer B（无求解器精确有理数回放层）**：
    独立的 Python 验证脚本 [`studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py`](../../studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py) 使用 Python `Fraction` 精确有理数算术重放全部组合普查、36 类力剖面区间盒、525 条子团簇表项、10 阶段非 $C_s$ 对偶/Farkas 证书以及 $C_s$ 局域化树与 32 切片刚性球证书。验证过程**不调用任何外部半定规划求解器**（代码显式断言 `clarabel_imported == false`），彻底消除了浮点求解器容差误差；同时附带分离恒等式压力测试与 9 模型行族健全性检查（零违例）。单次完整回放耗时 $3\,927.85\,\text{s}$，峰值内存约 $2.495\,\text{GiB}$，校验 459 个 SHA-256 清单文件全部通过。
@@ -112,12 +113,12 @@ flowchart TD
 
 ### 按兴趣快速导读 `main.pdf` 与仓库文件
 
-- **10 分钟把握全局**：阅读 `main.pdf` **Section 1**（第 2–4 页，含 Theorem 1.1、Remark 1.3 与 Figure 1 总体架构图）及 **Section 8.2**（第 14–15 页，Table 6 信任边界总表）。
+- **10 分钟把握全局**：阅读 `main.pdf` **Section 1**（第 2–4 页，含 Theorem 1.1、Remark 1.3 与 Figure 1 总体架构图）及 **Section 8.2**（第 15–16 页，Table 6 信任边界总表）。
 - **关注存在性、维里恒等式与 Lean 装配接口**：阅读 **Section 2**（第 4–6 页，Propositions 2.2–2.3 与 Theorem 2.5），对照 [`lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean) 与 [`LJ8RigidityUniqueness.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8RigidityUniqueness.lean)。
 - **深入计算证明各层细节**：
   - 见证构型与 Krawczyk 驻点：**Section 3**（第 6–8 页，Table 1）
   - 驻点分离与轴向力剖面：**Section 4**（第 8–9 页，Theorem 4.1）
   - Burnside 普查与删点界：**Section 5**（第 9–10 页，Proposition 5.1）
-  - $1\,055$ 张非 $C_s$ 图分阶段排除：**Section 6**（第 10–11 页，Table 2）
-  - 32 切片刚性球、Procrustes 对齐与 5 版局域化树：**Section 7**（第 11–13 页，Tables 3–4 与 Figure 2）
-- **复现验证与查阅精确有理常数**：查阅 **Section 9.1**（第 15–16 页，两条独立复现命令与归档清单）、**Appendix A**（第 17 页，全部精确有理常数汇总）与 **Appendix B**（第 17 页，核心 Lean 声明索引），以及项目说明 [`lean/Conjectures/LJ8GlobalMin/README.md`](../../lean/Conjectures/LJ8GlobalMin/README.md)。
+  - $1\,055$ 张非 $C_s$ 图分阶段排除：**Section 6**（第 10–12 页，Table 2）
+  - 32 切片刚性球、Procrustes 对齐与 5 版局域化树：**Section 7**（第 12–14 页，Tables 3–4 与 Figure 2）
+- **复现验证与查阅精确有理常数**：查阅 **Section 9.1**（第 16–17 页，两条独立复现命令与归档清单）、**Appendix A**（第 18 页，全部精确有理常数汇总）与 **Appendix B**（第 18 页，核心 Lean 声明索引），以及项目说明 [`lean/Conjectures/LJ8GlobalMin/README.md`](../../lean/Conjectures/LJ8GlobalMin/README.md)。

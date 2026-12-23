@@ -11,18 +11,19 @@ Sharp dimension and graph-minor thresholds, adjoint trilinear duality, and machi
 
 ## Key result
 
-The root-buildable `FixedWDAndSI1/` extension contains 94 public theorems (standard axioms only), including 642/642 kernel-checked per-root SI-1 certificates across five graphs. General fixed-$(W,d)$ Conjecture C for $N \ge 5$ remains open.
+The repository contains 58 Lean files (24,407 lines, 457 public theorems, standard axioms only): the 24-file base suite (20,052 lines, 224 theorems), the 33-file `FixedWDAndSI1/` extension (3,427 lines, 224 theorems) including 642/642 kernel-checked per-root SI-1 certificates across five graphs and the unconditional all-$N$ SI Theorem 1 (`all_N_si1`, `all_N_multiSI1`) with the support bound $|\mathrm{supp}(\sigma)|\le 2N-2$ (`all_N_support_card_le`), and the standalone `BipartiteCutAllN.lean` (928 lines, 9 theorems, not imported by `Main.lean`). The all-$N$ extension was built and audited on branch `research/integration` at commit `10999010` via `FixedWDAndSI1/Audit.lean` (`nonstandard=0` is a literal printed only after `throwError` rejects any axiom outside the standard three). General fixed-$(W,d)$ Conjecture C for $N \ge 5$ remains the only open frontier.
 
 ## Verify
 
 ```bash
-lake build Conjectures.FancherHorowitz.Main Conjectures.FancherHorowitz.FixedWDAndSI1
+lake build Conjectures.FancherHorowitz.Main Conjectures.FancherHorowitz.FixedWDAndSI1 Conjectures.FancherHorowitz.BipartiteCutAllN
 ```
+
+Note: `BipartiteCutAllN.lean` is not imported by `Main.lean` and must be built as an independent target; `registry/formalization.yaml` registers 63 base-suite declarations (20 modules) only, and the `FixedWDAndSI1/` extension declarations are not registered.
 
 ## Contents
 
-- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
+- `paper/` — manuscript source, bibliography and compiled `main.pdf`.
 
 ## See also
 

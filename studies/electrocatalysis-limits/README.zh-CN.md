@@ -1,6 +1,6 @@
 # 非平衡多步电催化中的严格全局动力学–热力学极限
 
-> **一句话核心结论**：任意理想 $m$ 步单环电催化机理的 Christiansen 分母本质上是关于过电位的 Gibbs 指数族；由此可对整个机理族一次性证明三套全局精确极限——任意步数与线性标度律下的绝对活性上限、单环路 Tafel 斜率单调递增的负方差禁行定理，以及七步双分子 $\mathrm{CO_2RR}(\mathrm{C_1}/\mathrm{C_2})/\mathrm{HER}$ 网络的紧致竞争数选择性上限与非线性弹性压缩律，全部 51 条顶层定理声明均在 Lean 4.36.0 中通过内核验证。
+> **一句话核心结论**：任意理想 $m$ 步单环电催化机理的 Christiansen 分母本质上是关于过电位的 Gibbs 指数族；由此可证明三套全局极限——单位电子步（$n_i=1$）下任意步数与线性标度律下的绝对活性上限（非均质调和界另需 $m\ge2$、$\alpha_i\in(0,1)$）、任意实电子数下单环路 Tafel 斜率单调递增的负方差禁行定理，以及七步双分子 $\mathrm{CO_2RR}(\mathrm{C_1}/\mathrm{C_2})/\mathrm{HER}$ 网络的紧致竞争数选择性上限与非线性弹性压缩律，全部 51 条顶层定理声明均在 Lean 4.36.0 中通过内核验证。
 
 - **英文原题**：*Strict Global Kinetic–Thermodynamic Limits in Nonequilibrium Multi-Step Electrocatalysis*（FormalChem Collaboration, Preprint, 19 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（源码入口 [`main.tex`](paper/main.tex)）
@@ -35,7 +35,7 @@ $$
 | 模块与定理 | 核心数学结论 | 物理化学含义与关键定量常数 |
 |---|---|---|
 | **基础框架**<br>引理 C0、定理 C1–C3 | 稳态存在唯一性；$\mathcal{Z}(\eta)$ 的指数族表示；$m=4$ 时与 16 项 OER 基准严格恒等 | 分子 $1-e^{-n_e f\eta}$ 仅含 Nernst 驱动力，全部机理信息封装于 $m^2$ 项配分函数 $\mathcal{Z}$ |
-| **定理族 1：Sabatier 与线性标度极限**<br>定理 1A、1A-het、1B | 均质 $\alpha$ 下全局上限 $J\le\frac{\bar\nu_G}{m}e^{-\beta\bar E_a}e^{\alpha u}(1-e^{-u})$（$m\ge2$ 等号当且仅当所有 $G_i^0$ 及 $\nu_ie^{-\beta E_{a,i}}$ 简并）；非均质 $\alpha_i\in(0,1)$ 退化为双对角调和上限；四步 OER 标度约束下双区上限在 $u_\times=\frac{D}{2}-\frac{\ln(2c(\alpha))}{\alpha}$ 相交 | $\eta_\times=\eta_{\rm TD}\iff\alpha=\tfrac12$；在 $\delta=0.74\ \mathrm{eV}$、$298.15\ \mathrm{K}$ 时，$\alpha=\tfrac12$ 统一上限在所有过电位下均低于无约束上限，高过电位比值饱和于 $2e^{-\beta\delta/4}\approx 1/670.07$；中心标度族中单项截断在所有 $\eta>0$ 下高估电流 $>2$ 倍（$\ell=2u$ 处峰值 $3.99993$） |
+| **定理族 1：Sabatier 与线性标度极限**<br>定理 1A、1A-het、1B（单位电子步 $n_i=1$；非均质界需 $m\ge2,\ \alpha_i\in(0,1)$） | 均质 $\alpha$ 下全局上限 $J\le\frac{\bar\nu_G}{m}e^{-\beta\bar E_a}e^{\alpha u}(1-e^{-u})$（$m\ge2$ 等号当且仅当所有 $G_i^0$ 及 $\nu_ie^{-\beta E_{a,i}}$ 简并）；非均质 $\alpha_i\in(0,1)$ 退化为双对角调和上限；四步 OER 标度约束下双区上限在 $u_\times=\frac{D}{2}-\frac{\ln(2c(\alpha))}{\alpha}$ 相交 | $\eta_\times=\eta_{\rm TD}\iff\alpha=\tfrac12$；在 $\delta=0.74\ \mathrm{eV}$、$298.15\ \mathrm{K}$ 时，$\alpha=\tfrac12$ 统一上限在所有过电位下均低于无约束上限，高过电位比值饱和于 $2e^{-\beta\delta/4}\approx 1/670.07$；中心标度族中单项截断在所有 $\eta>0$ 下高估电流 $>2$ 倍（$\ell=2u$ 处峰值 $3.99993$） |
 | **定理族 2：Tafel 曲率禁行与并联逃逸**<br>定理 2A、2B、2C | 全局包络 $\alpha_{\min}\le\widetilde\alpha_{\rm app}\le m-1+\alpha_{\max}$（$n_i\equiv 1$ 时）；精确负方差恒等式 $\frac1f\widetilde\alpha_{\rm app}'=-V$ 与无分支二分法 $V=0\iff m=1$；严格对数凹性 $\frac{1}{f^2}(\ln J)''=-V-\frac{n_e^2 e^{n_e f\eta}}{(e^{n_e f\eta}-1)^2}<0$；双通道并联恒等式 $\frac{1}{f^2}(\ln(J_1+J_2))''=p_1c_1+p_2c_2+p_1p_2(a_1-a_2)^2$ | 只要 $\alpha_{\rm app}>0$（当 $n_i,\alpha_i\ge0$ 时对整个 $(0,\infty)$ 全局成立），任意理想单环 Langmuir 机理的 Tafel 斜率必严格递增，绝不可能向下弯曲；双热中性环路解析见证在 $\eta_0=\ln 64$ 处达到正曲率 $+\frac{1}{16}-\frac{64}{63^2}\approx +0.046375$ |
 | **定理族 3：双分子 $\mathrm{CO_2RR}$ 选择性**<br>定理 3A、3B、3C | 七步 $\mathrm{CO_2RR}(\mathrm{C_1}/\mathrm{C_2})/\mathrm{HER}$ 网络正稳态唯一；竞争数 $\chi=\frac{k_2 k_A^+}{k_1^2(1+r_H)}$ 控制紧致上限 $R=\frac{J_{\mathrm{C_2}}}{J_{\mathrm{C_1}}}<\frac{2\chi}{1+\sqrt{1+8\chi}}$ 且在正速率下 $\varepsilon$-可达；弹性压缩恒等式 $\frac1f(\ln c^\star)'=-\frac{(1-\gamma_{\rm nl})q_1'+\gamma_{\rm nl}q_2'}{1+\gamma_{\rm nl}}$ | 碳选择性满足 $S_{\mathrm{C_2}}<1-\frac{2}{1+\sqrt{1+8\chi}}$（且严格大于同条件下的 $\mathrm{FE}_{\mathrm{C_2}}$）；高 $\chi$ 区上限呈 $\sqrt{\chi/2}$ 亚线性增长；二聚权重 $\gamma_{\rm nl}=Q_2(c^\star)^2\in(0,1)$ 将共同电位敏感度压缩为 $(1+\gamma_{\rm nl})^{-1}\in(\tfrac12,1)$ |
 
@@ -64,7 +64,7 @@ flowchart TD
 ```
 
 ### 1. 路径长度分组与“零自由度”消元（Suite 1）
-在均质传递系数 $\alpha$ 下，将 $m^2$ 项分母按循环步距 $d=d(j,i)$ 分成 $m$ 条对角线。由于循环闭合条件 $\sum_i\Delta G_i^0=0$，每条对角线上所有中间体自由能 $G_i^0$ 在求算术平均时**精确抵消**；再对每条对角线施加带严格等号条件的指数加权 Jensen 不等式（引理 C0），立刻得到不依赖任何中间体能量的全局 Sabatier 上限——并明确给出了“破除标度律”的物理边界：改变吸附能只能把催化剂推向简并最优点，无法抬高由 $(\bar\nu_G,\bar E_a,\alpha)$ 决定的天花板。当 $\alpha_i$ 异质时，改用倒数权重 $p_i^{(0)}\propto 1/\alpha_i$ 构造位移指数，同样在 $d=0$ 与 $d=m-1$ 两条不相交对角线上消去所有 $G_i^0$，自然导出调和平均 $\bar\alpha_H$——就像串联电阻由电导的调和平均决定一样。
+本节均在单位电子步 $n_i=1$ 下进行（Suite 2 的 Tafel 代数结论保留任意实 $n_i$；非均质调和界另需 $m\ge2$、$\alpha_i\in(0,1)$）。在均质传递系数 $\alpha$ 下，将 $m^2$ 项分母按循环步距 $d=d(j,i)$ 分成 $m$ 条对角线。由于循环闭合条件 $\sum_i\Delta G_i^0=0$，每条对角线上所有中间体自由能 $G_i^0$ 在求算术平均时**精确抵消**；再对每条对角线施加带严格等号条件的指数加权 Jensen 不等式（引理 C0），立刻得到不依赖任何中间体能量的全局 Sabatier 上限——并明确给出了“破除标度律”的物理边界：改变吸附能只能把催化剂推向简并最优点，无法抬高由 $(\bar\nu_G,\bar E_a,\alpha)$ 决定的天花板。当 $\alpha_i$ 异质时，改用倒数权重 $p_i^{(0)}\propto 1/\alpha_i$ 构造位移指数，同样在 $d=0$ 与 $d=m-1$ 两条不相交对角线上消去所有 $G_i^0$，自然导出调和平均 $\bar\alpha_H$——就像串联电阻由电导的调和平均决定一样。
 
 在四步 OER 施加 $G_3^0-G_1^0=\delta$ 后，仅剩一个自由描述符 $x=\beta(G_2^0-G_1^0)$。选取分母中的三项 $\{\mathcal{T}_{1,1},\mathcal{T}_{2,1},\mathcal{T}_{2,2}\}$ 做加权几何平均，就能将 $x$ 精确消去，分别得到高、低过电位两段上限及其在 $\alpha=\tfrac12$ 处的统一闭式上限；而在中心标度族中，精确恒等式 $\mathcal{T}_{1,1}+\mathcal{T}_{2,1}=\mathcal{T}_{2,2}=B$ 使得仅靠这三项便贡献了 $2B$，从而在 $\ell\le 2u$ 与 $\ell>2u$ 两个区间内严格压制单项截断，保证 $\mathcal{Z}/M>2$ 恒成立。
 
@@ -90,7 +90,7 @@ flowchart TD
 ### 清晰的信任边界（什么已被内核证明，什么在内核之外）
 
 1. **双环路并联逃逸的解析见证边界**：在定理 2C(ii) 中，两个热中性四步环路 $P_1(\alpha_1=\tfrac14,\nu_1=1)$ 与 $P_2(\alpha_2=\tfrac34,\nu_2=\tfrac18)$ 在单点 $\eta_0=\ln 64$ 处各自严格对数凹（曲率 $-64/63^2$），而并联总电流达到精确正曲率 $\frac{1}{16}-\frac{64}{63^2}>0$。该单点恒等式与正号在 `Statement.lean` 中确已作为第 42 号声明（`thm2c_parallel_two_cycle_positive_curvature_witness`）经 Lean 内核检验；但从科学边界看，它是一个针对**两个互不竞争位点的独立通道的存在性解析见证**，不代表特定真实催化剂必然实现该结构，也不适用于共享位点的多路径网络；同时，图 2(b) 中曲线的数值最大值 $+0.053$（$\eta\simeq 5.05$）为双精度数值结果，并非内核证明值。
-2. **数值曲线与随机采样位于内核之外**：图 1–3 中的数值曲线、$2700$ 组（图 2a）与 $2200$ 组（图 3a）随机参数扫描、以及图 3(b) 的铜类示例火山参数均在 Lean 内核之外由认证闭式解用双精度计算得到（并通过线性求解、有限差分及 5 维 Newton–Raphson 独立交叉校验，残差 $\sim 10^{-16}$）。
+2. **数值曲线与随机采样位于内核之外**：图 1–3 中的数值曲线、$2700$ 组（图 2a）与 $2200$ 组（图 3a）随机参数扫描、以及图 3(b) 的铜类示例火山参数均在 Lean 内核之外由认证闭式解用双精度计算得到（并通过线性求解、有限差分及 5 维 Newton–Raphson 独立交叉校验，残差 $\sim 10^{-16}$）。同样，将认证闭式解代入物理常数得到的十进制数值（如 $1/670.07$、$0.37\ \mathrm{V}$、$\beta=38.9217\ \mathrm{eV}^{-1}$、$D=28.802$、截断峰值 $3.99993$）属于核外数值评估；Lean 声明只包含精确表达式及其极限。
 3. **物理模型假设边界**：三套定理均基于理想 Langmuir 热力学（单一活性位点、恒定 Butler–Volmer 传递系数、无侧向相互作用、不含双电层/局部 pH 与传质耗尽）；Tafel 禁行定理是**单向排除**（观测到斜率变小可否定所有理想单环模型，但无法单独证实 LOM，仍须结合 $^{18}\mathrm{O}$ 同位素标记）；$u_\times$ 是两条**理论上限**的交点而非实验 Tafel 拐点预测；定理 3B 约束的是碳选择性 $S_{\mathrm{C_2}}$，而非含 $\mathrm{HER}$ 分流与电子数加权（乙烯 $6e^-$/C 对甲烷 $8e^-$/C）的法拉第效率 $\mathrm{FE}_{\mathrm{C_2}}$。
 
 ---

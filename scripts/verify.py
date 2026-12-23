@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List and verify the 21 self-contained research studies under studies/<slug>/.
+"""List and verify the 23 self-contained research studies under studies/<slug>/.
 
 Every study is described in ``registry/studies.json``. This helper gives a
 uniform entry point for readers:
@@ -8,7 +8,7 @@ uniform entry point for readers:
     python3 -B scripts/verify.py <study-slug> --dry-run
     python3 -B scripts/verify.py <study-slug>
 
-``--list`` prints all 21 studies grouped by the official FormalChem/chemlib
+``--list`` prints all 23 studies grouped by the official FormalChem/chemlib
 domain names together with their verification commands. ``--dry-run`` prints
 the exact command(s) without executing them. Without ``--dry-run`` the
 commands are executed from the repository root and the exit status is
@@ -42,8 +42,8 @@ DOMAIN_ORDER = [
 def load_studies() -> list[dict]:
     data = json.loads(REGISTRY.read_text(encoding="utf-8"))
     studies = data["studies"]
-    if len(studies) != 21:
-        raise SystemExit(f"error: expected 21 studies in {REGISTRY}, found {len(studies)}")
+    if len(studies) != 23:
+        raise SystemExit(f"error: expected 23 studies in {REGISTRY}, found {len(studies)}")
     return studies
 
 

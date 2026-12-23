@@ -70,9 +70,13 @@ All Lean~4 modules and verification scripts are archived publicly at
 Let $Z(d,v)\subset\Aff^{N}$ be the affine variety cut out by the antisymmetrised quadratic part of
 the coupled-cluster doubles (CCD) amplitude equations for $d$ hole and $v$ virtual spin orbitals,
 with $N=\binom{d}{2}\binom{v}{2}$ amplitudes and $M=\binom{d}{4}\binom{v}{4}$ quadrics. We classify,
-for \emph{every} pair $4\le d\le v$, whether $Z(d,v)$ is a complete intersection, and determine the
-critical case $Z(4,11)$ unconditionally. The classification is exact: $Z(d,v)$ is a complete
-intersection if and only if $(d,v)$ belongs to
+for \emph{every} pair $4\le d\le v$, whether the reduced zero locus $Z(d,v)$ has the expected
+dimension $N-M$, and determine the critical case $Z(4,11)$ unconditionally. Throughout, the
+complete-intersection predicate is this Krull-dimension equality $\kd_{N}(Z(d,v))=N-M$ for the
+reduced zero locus; it is not a claim that the $M$ quadrics generate the vanishing ideal of
+$Z(d,v)$, that the coordinate ring is reduced as a scheme, or that the quadrics form a regular
+sequence. The classification is exact: the reduced zero locus $Z(d,v)$ satisfies the
+complete-intersection condition if and only if $(d,v)$ belongs to
 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$, and every other pair carries an excess component of
 strictly positive dimension. For the critical pair $(4,7)$, i.e.\ four electrons in eleven spin
 orbitals, we prove $\kd_{126}(Z(4,7))=91=126-35$, so $Z(4,11)$ is a complete intersection, and we
@@ -81,8 +85,10 @@ compute its formal Fulton--Segre delta sum
 \FSdeg\bigl(Z(4,11)\bigr)=\sum_{k=0}^{126}\Delta(\sigma_{35})(k)=93\cdot 2^{35}-1
 =3\,195\,455\,668\,223 ,
 \]
-a formal invariant of the complete-intersection Segre series distinct from the generic-Hamiltonian
-coupled-cluster root count $\CCdeg$. Independently of any orbit classification, and over an
+which is a kernel-checked finite power-series sum; its identification with the
+generic-Hamiltonian coupled-cluster root count $\CCdeg$
+(Remark~\ref{rem:ccdeg-distinction}) is a classical graph-degree result rather
+than a Stage~10 kernel theorem. Independently of any orbit classification, and over an
 arbitrary field, we establish a support--rank trichotomy for $\Lambda^{3}V$ with $\dim V=7$: every
 nonzero trivector has support dimension $3$, $5$ or at least $6$, with no support $4$, and the wedge
 map $\psi_{\omega}\colon\Lambda^{2}V\to\Lambda^{5}V$ accordingly has rank $6$, $10$ or at least
@@ -104,11 +110,17 @@ non-equidimensional with irreducible components of dimensions $80$, $80$ and $79
 admit no regular ordering, so the five-electron extension of the complete-intersection premise
 fails.
 
-All results are formalised and kernel-checked in \textbf{Lean~4.36.0} with \textbf{Mathlib
-v4.36.0}, across $33$ production modules containing $620$ non-private theorem declarations, with
-zero \leanm{sorry}, zero \leanm{native\_decide}, and dependence only on the three standard
-foundational axioms \leanm{propext}, \leanm{Classical.choice} and \leanm{Quot.sound}. Every
-statement below is anchored to the exact kernel declaration that proves it.
+All kernel-anchored algebraic results are formalised and kernel-checked in
+\textbf{Lean~4.36.0} with \textbf{Mathlib v4.36.0}, across $33$ production
+modules containing $620$ non-private theorem declarations, with zero
+\leanm{sorry}, zero \leanm{native\_decide}, and dependence only on the three
+standard foundational axioms \leanm{propext}, \leanm{Classical.choice} and
+\leanm{Quot.sound}. Every kernel-anchored statement below is anchored to the
+exact kernel declaration that proves it. The identification $\FSdeg=\CCdeg$ is
+not unconditional in Lean: Stage~10 checks the formal Fulton--Segre
+power-series arithmetic and exact integers, while the geometric identification
+uses graph-degree theory, Sverrisd\'ottir's theorem, and the explicit interface
+hypotheses of \leanfile{Stage13CCdegProof.lean}.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -118,14 +130,16 @@ coupled-cluster doubles (CCD) amplitude equations, for every pair $(d,v)$ of hol
 orbitals with $4\le d\le v$. The headline results are: the complete-intersection dichotomy exactly
 for the six pairs $(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)$ (Theorem~\ref{thm:classification}); an
 unconditional proof for the critical case $Z(4,11)$, with Krull dimension $91$ and formal
-Fulton--Segre delta sum $93\cdot2^{35}-1$ explicitly distinguished from the generic-Hamiltonian root
-count $\CCdeg$ (Theorems~\ref{thm:critical},~\ref{thm:segre411}; Remark~\ref{rem:ccdeg-distinction});
+Fulton--Segre delta sum $93\cdot2^{35}-1$, identified with the generic-Hamiltonian root
+count $\CCdeg$ by a classical argument (Theorems~\ref{thm:critical},~\ref{thm:segre411};
+Remark~\ref{rem:ccdeg-distinction});
 a sharp closed-form bifurcation boundary for the quartic-linked CCSD majorant together with an
 explicit refutation of the quartic-discriminant heuristic (Theorems~\ref{thm:bifurcation},
 \ref{thm:disc}); and the method boundary at five electrons, where $Z(5,11)$ is reducible,
 non-equidimensional with component dimensions $80,80,79$, and has no regular ordering of its
-quadrics (Theorems~\ref{thm:z511-red}--\ref{thm:fgnp}). Every statement is formalised and checked
-inside the Lean~4 kernel.
+quadrics (Theorems~\ref{thm:z511-red}--\ref{thm:fgnp}). Every kernel-anchored algebraic
+statement is formalised and checked inside the Lean~4 kernel; classical inputs are marked
+explicitly.
 
 \subsection{The CCD truncated cluster variety}
 
@@ -151,10 +165,16 @@ Z(n_e,n_o)=Z\bigl(d,v\bigr)\quad\text{with}\quad d=n_e,\qquad v=n_o-n_e .
 Thus $Z(4,11)=Z(4,7)$ has $N=126$ amplitudes and $M=35$ quadrics, and $Z(5,11)=Z(5,6)$ has $N=150$
 and $M=75$.
 
-The geometric question is whether the $M$ quadrics meet in the \emph{expected} dimension $N-M$.
-When they do, $Z(d,v)$ is a \emph{complete intersection}, its ideal is generated by the $M$
-quadrics, and its formal Fulton--Segre class and delta sum $\FSdeg$ are computable in closed form
-\cite{Fulton1984}. Otherwise an \emph{excess} component appears and the complete-intersection
+The geometric question is whether the reduced zero locus $Z(d,v)$ has the
+\emph{expected} dimension $N-M$. We call this the expected-dimension
+complete-intersection condition for the reduced zero locus: it concerns only
+$\kd_N(Z(d,v))$, equivalently the Krull dimension of
+$\C[x_0,\dots,x_{N-1}]/I(Z(d,v))$, and does not assert that the original $M$
+quadrics generate the vanishing ideal $I(Z(d,v))$, that the coordinate ring is
+reduced as a scheme, or that the quadrics form a regular sequence. When the
+condition holds, the formal Fulton--Segre class calculus attaches a delta sum
+$\FSdeg$ to the base Segre series, computable in closed form \cite{Fulton1984}.
+Otherwise an \emph{excess} component appears and the complete-intersection
 Segre-series formula overcounts.
 
 \begin{definition}[CCD truncated cluster variety]\label{def:variety}
@@ -189,18 +209,24 @@ $Z(d,v)$ since every $Q_{H,V}$ is homogeneous of degree two
 theorem gives $\dim Z(d,v)\ge N-M$ unconditionally
 (\leanm{ccdZeroLocus\_krullDim\_ge\_expected}). Hence
 \begin{equation}\label{eq:ci-criterion}
-Z(d,v)\ \text{is a complete intersection}
+\begin{aligned}
+&Z(d,v)\ \text{is an expected-dimension}\\
+&\quad\text{complete intersection}
 \iff
 \kd_{N(d,v)}\bigl(Z(d,v)\bigr)=N(d,v)-M(d,v).
+\end{aligned}
 \end{equation}
+This predicate is a statement about the reduced zero locus only.
 
 \subsection{Main results}
 
-All of the following hold inside the Lean~4 kernel.
+All kernel-anchored algebraic statements below hold inside the Lean~4 kernel; classical
+identifications are marked explicitly.
 
 \begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=2.1em,itemsep=3pt,topsep=3pt]
-\item \emph{The critical case.} $Z(4,11)=Z(4,7)$ is a complete intersection of Krull dimension
-$91=126-35$, unconditionally, with no external premise
+\item \emph{The critical case.} The reduced zero locus $Z(4,11)=Z(4,7)$ satisfies the
+expected-dimension complete-intersection condition with Krull dimension $91=126-35$,
+unconditionally, with no external premise
 (\leanm{z411\_complete\_intersection\_fully\_unconditional}).
 
 \item \emph{Its formal Fulton--Segre delta sum.} The formal Fulton--Segre delta sum attached to the
@@ -209,14 +235,17 @@ complete-intersection Segre series of $Z(4,11)$ is the exact integer
 \FSdeg\bigl(Z(4,11)\bigr)=\sum_{k=0}^{126}\Delta(\sigma_{35})(k)=93\cdot2^{35}-1=3\,195\,455\,668\,223 ,
 \]
 identified with a finite sum of Segre-class deltas and with a closed-form product
-(\leanm{z411\_dimension\_and\_segre\_sum}, \leanm{z411\_exact\_ccdeg}); as explained in
-Remark~\ref{rem:ccdeg-distinction}, this formal Segre-series invariant is distinct from the
-generic-Hamiltonian coupled-cluster root count $\CCdeg$.
+(\leanm{z411\_dimension\_and\_segre\_sum}, \leanm{z411\_exact\_ccdeg}). The equality of this
+Segre-series invariant with the generic-Hamiltonian coupled-cluster root count $\CCdeg$ is a
+classical graph-degree identification (Remark~\ref{rem:ccdeg-distinction}), not a Stage~10
+kernel theorem.
 
 \item \emph{The full classification.} For all $4\le d\le v$,
 \[
-Z(d,v)\ \text{is a complete intersection}
-\iff (d,v)\in\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}
+\begin{aligned}
+&\kd_{N(d,v)}\bigl(Z(d,v)\bigr)=N(d,v)-M(d,v)\\
+&\qquad\iff (d,v)\in\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}.
+\end{aligned}
 \]
 (\leanm{ccd\_complete\_intersection\_iff\_in\_six}). The forward implication rests on an
 arithmetic exclusion for every pair outside the six; the backward implication assembles the six
@@ -257,9 +286,10 @@ $Z(4,12)$ & $(4,8)$ & $168$ & $70$ & $98$ & $118\,059\,162\,071\,741\,130\,342\,
 $Z(5,10)$ & $(5,5)$ & $100$ & $25$ & $75$ & $2\,583\,691\,263$ & \leanm{z510\_complete\_intersection\_krullDim} \\
 \bottomrule
 \end{tabular}
-\caption{The six complete-intersection pairs. The column $\FSdeg$ lists
-$\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$ (\leanm{naiveFultonCICCdeg}), distinct from
-$\CCdeg$ (Remark~\ref{rem:ccdeg-distinction}); the values at $(4,6)$, $(4,7)$, $(5,5)$ are
+\caption{The six complete-intersection pairs. The column $\FSdeg$ lists the kernel-checked formal sum
+$\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$ (\leanm{naiveFultonCICCdeg}), which for
+these complete intersections is identified with the generic-Hamiltonian coupled-cluster root
+count $\CCdeg$ by the classical argument of Remark~\ref{rem:ccdeg-distinction}; the values at $(4,6)$, $(4,7)$, $(5,5)$ are
 \leanm{z410\_exact\_ccdeg}, \leanm{z411\_exact\_ccdeg}, \leanm{z510\_exact\_ccdeg}, and that at
 $(4,8)$ is \leanm{z412\_ccdeg\_unconditional}.}
 \label{tab:main}
@@ -267,17 +297,21 @@ $(4,8)$ is \leanm{z412\_ccdeg\_unconditional}.}
 
 \subsection{Relation to prior work and what is new}
 
-Faulstich and Oster initiated the algebraic-geometric study of coupled-cluster truncations;
-Faulstich, Galgano, Neuhaus and Portakal developed the programme for the CCD truncation
-(arXiv:2602.16580, 2026), establishing low-electron complete intersections and motivating the
-conjecture that $Z(n_e,n_o)$ is a complete intersection for four electrons at every $n_o$. We
+Faulstich and Oster initiated the algebraic-geometric study of coupled-cluster
+truncations \cite{FaulstichOster2024}; Faulstich, Galgano, Neuhaus and
+Portakal \cite{FGN2026} developed the programme for the CCD truncation,
+establishing low-electron complete intersections and motivating the
+conjecture that $Z(n_e,n_o)$ is a complete intersection for four electrons at
+every $n_o$. The coupled-cluster degree and graph-degree framework is developed
+in \cite{BorovikSturmfelsSverrisdottir2025,Sverrisdottir2025}. We
 claim no originality for the framing or notation; the contribution is a \emph{complete} answer for
 every $(d,v)$, a self-contained proof at the critical pair, and kernel-checked steps:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.9em,itemsep=2pt,topsep=2pt]
 \item The classification is exhaustive in $(d,v)$ and is an equivalence, not a list of examples:
 Theorem~\ref{thm:classification} decides the property for all pairs $4\le d\le v$ simultaneously.
 \item The critical pair $(4,7)$ is settled unconditionally without enumerating trivector normal
-forms: the proof projects $Z(4,8)$ onto $Z(4,7)$ with an explicit seven-dimensional fibre and
+forms: the proof projects $Z(4,8)$ onto $Z(4,7)$ with an affine-linear fibre of dimension at least
+seven and
 anchors $\dim Z(4,8)=98$ through a zero-premise nilpotent-cone classification of a $70$-dimensional
 representation. Theorem~\ref{thm:trichotomy} certifies the margin separately over any field.
 \item The excess theory is quantitative: for a positive-excess skew toy model of codimension $b$
@@ -312,7 +346,7 @@ This paper concerns the $T_2$-only truncation. Adding $T_1$ changes the index se
 structure: the linear part no longer vanishes at the reference, the quadrics acquire mixed $T_1T_2$
 and $T_1^2$ components, and \eqref{eq:N-M} no longer governs the count.
 
-\section{The variety $Z(d,v)$ and its formal definition}\label{sec:setup}
+\section{\texorpdfstring{The variety $Z(d,v)$ and its formal definition}{The variety Z(d,v) and its formal definition}}\label{sec:setup}
 
 \subsection{Combinatorial indexing}
 
@@ -389,9 +423,9 @@ Since $Z(d,v)\neq\varnothing$ (Lemma~\ref{lem:basic}(ii)) and $\C[x]/I$ is a fin
 $\C$-algebra, the Krull dimension is finite, and \eqref{eq:krulldim} loses nothing.
 \end{remark}
 
-\section{The critical case $Z(4,11)$}\label{sec:critical}
+\section{\texorpdfstring{The critical case $Z(4,11)$}{The critical case Z(4,11)}}\label{sec:critical}
 
-\subsection{The anchor at $Z(4,12)$}
+\subsection{\texorpdfstring{The anchor at $Z(4,12)$}{The anchor at Z(4,12)}}
 
 The proof of Theorem~\ref{thm:critical} does not classify trivectors; it transports from one
 dimension up. $Z(4,12)$ is proved to have dimension $98$, and $Z(4,11)$ is exhibited as a
@@ -485,10 +519,14 @@ same module proves $(4,8)$ by transporting Theorem~\ref{thm:z412} through
 Lemma~\ref{lem:transport} (\leanm{z412\_complete\_intersection\_krullDim}).
 \end{proof}
 
-\begin{remark}[The fibre is genuinely of dimension seven]\label{rem:fibre}
-The fibre dimension is $42-35$, the number of new variables minus the number of quadrics that see
-them; $42-35=7$ makes the projection loss equal to the deficit between $98$ and $91$, so the
-argument closes with no slack to spare.
+\begin{remark}[The fibre has dimension at least seven]\label{rem:fibre}
+The fibre over each point is cut out by $35$ equations in $42$ variables, so its
+dimension is at least $42-35=7$; the Lean statement
+(\leanm{linear\_fiber\_krullDim\_ge}) proves only this lower bound. The bound
+$7$ matches the dimensional deficit between $98$ and $91$, so the projection
+argument closes with no slack to spare; an exact fibre dimension of $7$ would
+require proving that each relevant fibre matrix has rank $35$ and is not claimed
+here.
 \end{remark}
 
 \subsection{The exact formal Fulton--Segre delta sum}
@@ -519,7 +557,9 @@ For all $r,k,m$:
 
 Part (iii) defines $\FSdeg\bigl(Z(d,v)\bigr):=\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$
 (recorded as \leanm{naiveFultonCICCdeg} in \leanfile{CCGeneralCCDBreakdown.lean}), which produces
-Table~\ref{tab:main}. At $(d,v)=(4,7)$, $m=N=126$, $r=M=35$,
+Table~\ref{tab:main}. For the complete-intersection pairs this equals the total degree of the
+truncation graph and hence the CC degree (Remark~\ref{rem:ccdeg-distinction}). At $(d,v)=(4,7)$,
+$m=N=126$, $r=M=35$,
 \[
 \FSdeg\bigl(Z(4,11)\bigr)=93\cdot2^{35}-1=3\,195\,455\,668\,223 .
 \]
@@ -545,20 +585,36 @@ The identity $93\cdot2^{35}-1=3\,195\,455\,668\,223$ is checked by the kernel's 
 step involves floating point and the base Segre class is a formal power series over $\Z$.
 \end{remark}
 
-\begin{remark}[Distinction from the generic-Hamiltonian coupled-cluster root count $\CCdeg$]\label{rem:ccdeg-distinction}
-The formal Fulton--Segre delta sum $\FSdeg(Z(d,v))=(N-M+2)2^{M}-1$ (appearing in Lean under the
-legacy names \leanm{naiveFultonCICCdeg}, \leanm{z410\_exact\_ccdeg}, \leanm{z411\_exact\_ccdeg},
-\leanm{z510\_exact\_ccdeg}, \leanm{z412\_ccdeg\_unconditional}) is an invariant of the
-complete-intersection Segre series $\sigma_M$ and is \emph{distinct from} the
-physical/generic-Hamiltonian coupled-cluster root count $\CCdeg$ in the sense of
-Borovik--Sturmfels--Sverrisd\'ottir and Faulstich--Oster (the total degree of the truncation graph,
-counting complex solutions for a generic Hamiltonian). The separation is visible in the two
-smallest four-electron CCD complete intersections: at $Z(4,8)$ ($N=36$, $M=1$) the generic system
-$At+b\,q(t)=c$ eliminates $t=A^{-1}(c-b\,s)$ to a scalar quadratic, giving $\CCdeg=2$ whereas
-$\FSdeg(Z(4,8))=37\cdot 2^{1}-1=73$; at $Z(4,9)$ ($N=60$, $M=5$), $\CCdeg=32=2^{5}$ whereas
-$\FSdeg(Z(4,9))=57\cdot 2^{5}-1=1\,823$. Throughout, $\FSdeg$ denotes the formal Fulton--Segre
-delta sum of Definition~\ref{def:segre} and Lemma~\ref{lem:segre}, while $\CCdeg$ is reserved for
-the generic-Hamiltonian root count.
+\begin{remark}[The formal Fulton--Segre delta sum and the CC degree]\label{rem:ccdeg-distinction}
+The formal Fulton--Segre delta sum
+$\FSdeg(Z(d,v))=\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$
+(appearing in Lean under the legacy names \leanm{naiveFultonCICCdeg},
+\leanm{z410\_exact\_ccdeg}, \leanm{z411\_exact\_ccdeg}, \leanm{z510\_exact\_ccdeg},
+\leanm{z412\_ccdeg\_unconditional}) is, for every expected-dimension
+complete-intersection pair, equal to the generic-Hamiltonian coupled-cluster root
+count $\CCdeg$ in the sense of
+Borovik--Sturmfels--Sverrisd\'ottir \cite{BorovikSturmfelsSverrisdottir2025} and
+Faulstich--Oster \cite{FaulstichOster2024,FGN2026}, i.e.\ the total degree
+$\sum_{i=0}^{N}\delta_i$ of the truncation graph. This equality is a classical
+identification: Stage~10 of the Lean development proves only the finite
+power-series arithmetic $\sum_{k}\Delta(\sigma_M)(k)=(N-M+2)2^M-1$ and the exact
+integer values. The geometric identification uses graph-degree theory, the
+$\CCdeg$-equals-graph-degree theorem of Sverrisd\'ottir
+\cite[Theorem~28]{Sverrisdottir2025}, and the explicit interface hypotheses
+(\leanm{RegularityBridge}, \leanm{FultonBridge}, \leanm{CCGeometry.cc\_eq\_graph})
+of \leanfile{Stage13CCdegProof.lean}; those hypotheses are not discharged inside
+the kernel. Indeed, the graph-degree calculation gives
+$\delta_i=2^{\min(i,M)}$ and hence
+\[
+\sum_{i=0}^{N}\delta_i=(N-M+2)2^{M}-1=\FSdeg(Z(d,v)).
+\]
+The quantity that differs from $\CCdeg$ is the \emph{affine slice degree}, i.e.\ the top
+multidegree $\delta_N=2^{\min(N,M)}=2^{M}$ (the number of solutions of a generic affine slice
+system $At+b\,q(t)=c$). At $Z(4,8)$ ($N=36$, $M=1$) this affine slice degree is $2$, while
+$\CCdeg=\FSdeg(Z(4,8))=37\cdot 2^{1}-1=73$; at $Z(4,9)$ ($N=60$, $M=5$) the affine slice degree
+is $32=2^{5}$, while $\CCdeg=\FSdeg(Z(4,9))=57\cdot 2^{5}-1=1\,823$. Throughout, $\CCdeg$
+denotes the generic-Hamiltonian root count / graph total degree, and the affine slice degree is
+not denoted $\CCdeg$.
 \end{remark}
 
 \section{The complete classification}\label{sec:classification}
@@ -828,7 +884,8 @@ $5\,092\,002\,496\,512$ and $2\,467\,584\,000$ entering Section~\ref{sec:five}.
 Theorem~\ref{thm:drop} explains \emph{why} the complete-intersection Segre-series formula
 overcounts once an excess component is present. It does not compute the excess-corrected
 Fulton--Segre sum or $\CCdeg(Z(5,11))$, which require the codimension and multiplicity of the
-actual excess components (Problem~\ref{prob:b10}).
+actual excess components (Problem~\ref{prob:b10}). For a non-complete-intersection pair the naive
+formula $(N-M+2)2^{M}-1$ is not the CC degree.
 \end{remark}
 
 \section{The quartic CCSD bifurcation boundary}\label{sec:bifurcation}
@@ -963,7 +1020,7 @@ $M_3=M_4=0$ (Theorem~\ref{thm:degenerations}(i)). The correct threshold is the c
 $\beta_{\mathrm{crit}}$, linear in $\beta_0$.
 \end{remark}
 
-\section{The five-electron boundary $Z(5,11)$}\label{sec:five}
+\section{\texorpdfstring{The five-electron boundary $Z(5,11)$}{The five-electron boundary Z(5,11)}}\label{sec:five}
 
 Here $Z(5,11)=Z(5,6)$ has $N=150$ amplitudes, $M=75$ quadrics, naive dimension $75$.
 
@@ -1041,9 +1098,9 @@ certify the margin: Section~\ref{sec:critical} uses the ninety-four-orbit nullco
 at $(4,8)$ to prove the dimension equality, while Section~\ref{sec:trichotomy} uses only linear
 algebra over an arbitrary field to prove the strict incidence margin and the absence of support
 four; they live in separate modules (\leanfile{CCDProjection.lean} and
-\leanfile{Z411SupportClosure.lean}). The positive results also fix $\FSdeg$; for $Z(4,11)$ it is
-$3\,195\,455\,668\,223$, whereas $\CCdeg$ (Remark~\ref{rem:ccdeg-distinction}) must be computed
-from the truncation graph. For the bifurcation, $\varphi\le0$ is attained exactly when the residual
+\leanfile{Z411SupportClosure.lean}). The formal Fulton--Segre delta sum at $Z(4,11)$ is
+$3\,195\,455\,668\,223$, which equals $\CCdeg$ by the classical
+identification of Remark~\ref{rem:ccdeg-distinction}. For the bifurcation, $\varphi\le0$ is attained exactly when the residual
 norm falls below an explicit threshold linear in $\beta_0$; Theorem~\ref{thm:disc} shows the
 discriminant is not merely more complicated but wrong. Problem~\ref{prob:b10} and
 Problem~\ref{prob:singles} remain open, as does which features of $Z(d,v)$ survive the addition of
@@ -1053,7 +1110,14 @@ linear and higher-order terms in the full CCSD equations.
 
 \subsection{What is verified}
 
-Every theorem in this paper is a Lean~4 \cite{Lean4} declaration built on Mathlib \cite{Mathlib2020}.
+Every kernel-anchored algebraic statement in this paper is a Lean~4
+\cite{Lean4} declaration built on Mathlib \cite{Mathlib2020}; the Krull-dimension
+classifications, the formal Segre power-series identities and the exact integers
+are kernel-checked. The identification $\FSdeg=\CCdeg$ is not an unconditional
+Lean theorem: Stage~10 formalises only the power-series arithmetic and integer
+values, and the geometric identification relies on graph-degree theory,
+Sverrisd\'ottir's theorem \cite{Sverrisdottir2025}, and the explicit interface
+hypotheses of \leanfile{Stage13CCdegProof.lean}.
 The development comprises $33$ production modules with $620$ non-private theorem declarations
 ($1\,438$ theorem and lemma declarations including private auxiliary lemmas) and $400$ public
 definitions, structures and abbreviations. All modules compile against \textbf{Lean~4.36.0} and

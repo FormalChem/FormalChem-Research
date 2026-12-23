@@ -11,7 +11,7 @@ An improved rigorous ionization bound for beryllium, $N_c(4) \le 6$, via a zero-
 
 ## Key result
 
-The four headline Lean theorems are verified relative to an explicit five-field spectral interface whose analytic content is proved in the paper. Exact-rational certificate data are archived under `evidence/cert/`.
+The four headline Lean theorems are verified relative to an explicit five-field spectral interface whose analytic content is proved in the paper; satisfiability of the interface (a `Nonempty AtomicSpectralModel` witness) is not proved in Lean, and the Lean toolchain is `leanprover/lean4:v4.36.0`. Exact-rational certificate data are archived under `evidence/cert/`.
 
 ## Verify
 
@@ -21,7 +21,7 @@ lake build Conjectures.BeIonization.Main
 
 ## Contents
 
-- `paper/` — 24-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 25-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — rational certificates (`cert/`) and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also

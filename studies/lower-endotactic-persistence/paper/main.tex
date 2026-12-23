@@ -107,7 +107,7 @@ linkage-class scaling, positive diagonal rescaling, and arbitrary real kinetic s
 (Regime~2A), permitting negative inhibitory kinetic orders. All core persistence theorems, the
 structural and non-existence properties of the three-dimensional network, and the Regime~2A
 results (Table~\ref{tab:correspondence}) are formalized in Lean~4 with Mathlib (seven modules,
-$1{,}444$ lines, no \texttt{sorry}, zero warnings under \texttt{-DwarningAsError=true}), with
+$1{,}444$ lines, no \texttt{sorry}; checked with \path{-DwarningAsError=true} during development, though the repository build configuration does not enforce this flag), with
 the four classical analytical complements explicitly delineated in Section~\ref{sec:lean}.
 \end{abstract}
 
@@ -209,6 +209,11 @@ Lower endotactic, any $d$ \textbf{(this paper)}
 transverse networks.}
 \end{table}
 
+\emph{Bibliographic note.} Several 2026 items are recent preprints or registry
+entries; their identifiers are reproduced as listed by the cited repositories
+(the Craciun entry is the 2026 v3 revision of arXiv:1501.02860, first posted in
+2015).
+
 \subsection{Main results and the one-sided barrier mechanism}\label{sec:overview}
 
 This paper closes the arbitrary-dimension lower-endotactic persistence gap with four linked
@@ -240,8 +245,8 @@ rescaling, and arbitrary real shifts, allowing negative inhibitory kinetic order
 \item \emph{Lean~4 verification and trust boundary} (Section~\ref{sec:lean}). All core
 persistence theorems, the structural classification and non-existence of global solutions from
 $(1,1,4)$ for $N_{3\mathrm{D}}$, and the Regime~2A theorems are verified in Lean~4 with Mathlib
-($7$ modules, $1{,}444$ lines, zero \texttt{sorry}, zero warnings under
-\texttt{-DwarningAsError=true}), while four classical analytical complements are explicitly
+($7$ modules, $1{,}444$ lines, zero \texttt{sorry}; checked with
+\path{-DwarningAsError=true} during development, though the repository build configuration does not enforce this flag), while four classical analytical complements are explicitly
 separated from the formal kernel.
 \end{enumerate}
 
@@ -381,7 +386,12 @@ x_i(t) = x_{0,i} + \int_0^t f_{\kappa(\tau)}(x(\tau))_i \dd\tau,
 No continuity or bounded-variation assumption is placed on $\kappa$: measurability and the box
 bounds \eqref{eq:ratebox} suffice for local integrability, absolute continuity of each $x_i$ on
 $[0,T]$, and $x_i'(t)=f_{\kappa(t)}(x(t))_i$ almost everywhere. Every classical $C^1$ global
-positive solution is a Carath\'eodory solution.
+positive solution is a Carath\'eodory solution. In Lean, \texttt{IsCaratheodorySolution}
+requires only \texttt{continuousOn} together with the integral identity; the a.e.
+differentiability of the classical definition is not derived there. Positivity of the
+trajectory is an explicit hypothesis of the main theorem: forward invariance of the positive
+orthant is not proved here and fails for general real-complex networks with negative kinetic
+orders.
 
 \subsection{Lower endotacticity and witness equivalences}
 
@@ -595,10 +605,17 @@ u_i(t)> h \qquad\text{for all } t\ge0 \text{ and all } i=1,\dots,d.
 \end{equation}
 \end{proposition}
 
+The formalization proves the non-strict form with $\delta>0$; the strict bound $u_i(t)>h$
+with $\delta\le\tfrac12$ is the paper statement.
+
 \subsection{One-sided affine certificates on the cube}\label{sec:certificate}
 
-The sole external ingredient in the proof of Theorem~\ref{thm:main} is the affine
-approximation theorem of \cite{openai2026} (Result~149), instantiated at $[a,b]=[0,1]$.
+The external ingredients in the proof of Theorem~\ref{thm:main} are the affine
+approximation theorem of \cite{openai2026} (Result~149), instantiated at $[a,b]=[0,1]$
+(Proposition~\ref{prop:certificate}), the helper estimates of
+Lemmas~\ref{lem:margin}--\ref{lem:gap}, the vendor-library declarations underlying
+Lemmas~\ref{lem:zeroslope}--\ref{lem:boundary}, and the vendor helper lemmas
+listed in Table~\ref{tab:correspondence}.
 
 \begin{definition}[One-sided certificate]\label{def:certificate}
 Let $d\ge1$, $a<b$, and $\rho\colon\R^d\to(0,\infty)$. An \emph{$(a,b;\rho)$-certificate} is a
@@ -1410,16 +1427,26 @@ change-of-variables class preserving lower endotacticity remains open.
 \subsection{Architecture and verification procedure}
 
 All core persistence theorems, the structural and non-existence results for $N_{3\mathrm{D}}$,
-and the Regime~2A theorems---precisely the declarations listed in
-Table~\ref{tab:correspondence}---are verified in Lean~4.36.0 with Mathlib~4.36.0 inside
+and the Regime~2A theorems---the declarations marked ``yes'' in
+Table~\ref{tab:correspondence}, together with the inline estimates of Lemmas~11--13, 15 and
+16 (Lemma~16 only in one direction)---are verified in Lean~4.36.0 with Mathlib~4.36.0 inside
 \path{lean/Conjectures/LowerEndotacticPersistence} of the FormalChem repository, atop a read-only
 vendor library of $71$ modules under the Apache License~2.0 (the formalization of
-\cite{openai2026} at commit \texttt{1581d4c}, adapted by \cite{lv2026} with renamed paths and
-intact mathematics, supplying Proposition~\ref{prop:certificate} and the helper estimates of
-Lemmas~\ref{lem:margin}--\ref{lem:gap}). Our development spans $7$ modules and $1{,}444$ lines
-(Table~\ref{tab:modules}), contains no \texttt{sorry}, and compiles cleanly under
-\texttt{-DautoImplicit=false}, \texttt{-DrelaxedAutoImplicit=false}, and
-\texttt{-DwarningAsError=true}.
+\cite{openai2026} at commit \texttt{1581d4c}, adapted by
+BitMiracle-AI/detailed-balance-gac at commit \texttt{c0598eb}, Apache-2.0; see
+\path{vendor/openai-math-persistence/ATTRIBUTION.md}, with renamed paths and intact
+mathematics, supplying Proposition~\ref{prop:certificate}, the helper estimates of
+Lemmas~\ref{lem:margin}--\ref{lem:gap}, and the vendor declarations behind
+Lemmas~\ref{lem:zeroslope}--\ref{lem:boundary}; Table~\ref{tab:correspondence}). Our
+development spans $7$ modules and $1{,}444$ lines (Table~\ref{tab:modules}), contains no
+\texttt{sorry}, and compiles under \path{-DautoImplicit=false} and
+\path{-DrelaxedAutoImplicit=false}; it was checked with \path{-DwarningAsError=true}
+during development, although the repository build configuration does not enforce that flag.
+From the repository root, the three targets \texttt{Main},
+\texttt{GMASRegime2A}, and \texttt{Examples/BlowUp3D} under
+\path{Conjectures.LowerEndotacticPersistence} are built explicitly;
+building only \texttt{Main} does not cover \texttt{GMASRegime2A} or \texttt{Examples/BlowUp3D}
+(together $8$ of the $14$ registered declarations).
 
 The script \path{scripts/verify_axioms.sh} audits the \texttt{standard\_only} axiom profile on
 the $14$ exported declarations marked ``yes'' in Table~\ref{tab:correspondence}, confirming
@@ -1482,7 +1509,11 @@ existence.
 \caption{Correspondence between numbered statements and verified Lean~4 declarations.
 Declarations marked $^{\dagger}$ are \texttt{private}. Line numbers refer to the module in the
 same row; ``Audited'' marks the $14$ declarations verified against the
-\texttt{standard\_only} axiom profile.}
+\texttt{standard\_only} axiom profile. Vendor rows cite the file under
+\texttt{vendor/openai-math-persistence/lean/GAC/Persistence/}. The Lean declaration for
+Corollary~\ref{cor:affinemin} provides \texttt{MonotoneOn}; the a.e.\ derivative identity of
+Corollary~\ref{cor:affinemin} is not exported. Lemma~\ref{lem:singleclass} is formalized in
+one direction only (lower-endotactic $\Rightarrow$ classwise lower-endotactic).}
 \label{tab:correspondence}\\
 \toprule
 Statement & Module & Declaration & Line & Audited \\
@@ -1505,6 +1536,22 @@ Lemma~\ref{lem:scaling} (normalization)
   & \texttt{OneSidedBarrier} & \texttt{scaled\_\allowbreak{}solution}$^{\dagger}$ & 49 & -- \\
 Cor.~\ref{cor:classical} (embedding)
   & \texttt{Defs} & \texttt{IsGlobalForwardSolution.toCaratheodory} & 153 & -- \\
+Prop.~\ref{prop:certificate}
+  & vendor (\texttt{Approximation/\allowbreak{}Gluing/\allowbreak{}FullExistence}) & \texttt{exists\_\allowbreak{}full\_\allowbreak{}certificate} & 15 & vendor \\
+Lemma~\ref{lem:margin}
+  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{exists\_\allowbreak{}sign\_\allowbreak{}margin\_\allowbreak{}function} & 102 & vendor \\
+Lemma~\ref{lem:gap}
+  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{exists\_\allowbreak{}uniform\_\allowbreak{}sign\_\allowbreak{}gap} & 87 & vendor \\
+Helper (drift)
+  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{finite\_\allowbreak{}positive\_\allowbreak{}lower\_\allowbreak{}bound} & 71 & vendor \\
+Helper (limit)
+  & vendor (\texttt{Asymptotics/\allowbreak{}ParameterChoice}) & \texttt{tendsto\_\allowbreak{}positive\_\allowbreak{}rpow\_\allowbreak{}nhdsGT\_\allowbreak{}zero} & 82 & vendor \\
+Helper (active branch)
+  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{exists\_\allowbreak{}affineActive} & 19 & vendor \\
+Lemma~\ref{lem:zeroslope}
+  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{affineActive\_\allowbreak{}slope\_\allowbreak{}eq\_\allowbreak{}zero} & 28 & vendor \\
+Lemma~\ref{lem:boundary}
+  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{constant\_\allowbreak{}branch\_\allowbreak{}not\_\allowbreak{}active\_\allowbreak{}on\_\allowbreak{}boundary} & 55 & vendor \\
 Def.~\ref{def:direndo}
   & \texttt{LowerEndotactic} & \texttt{IsDirEndotactic, IsLowerEndotactic, IsOrdinaryEndotactic} & 10, 15, 18 & -- \\
 Lemma~\ref{lem:witness}, fixed $r$
@@ -1523,6 +1570,12 @@ Lemma~\ref{lem:ratebox}
   & \texttt{OneSidedBarrier} & \texttt{scaled\_\allowbreak{}rate\_\allowbreak{}box}$^{\dagger}$ & 25 & -- \\
 Lemma~\ref{lem:budget}
   & \texttt{OneSidedBarrier} & \texttt{exists\_\allowbreak{}drift\_\allowbreak{}ratio}$^{\dagger}$ & 100 & -- \\
+Lemma~\ref{lem:subcritical} (inline)
+  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
+Lemma~\ref{lem:zeroslope} (inline)
+  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
+Lemma~\ref{lem:boundary} (inline)
+  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
 Prop.~\ref{prop:normalized} (normalized)
   & \texttt{OneSidedBarrier} & \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
 Prop.~\ref{prop:normalized} (unscaled $M$)
@@ -1543,6 +1596,8 @@ Prop.~\ref{prop:3dnot}\textup{(ii)}
   & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}weaklyReversible} & 130 & yes \\
 Theorem~\ref{thm:3dblowup}
   & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & yes \\
+Lemma~\ref{lem:blowupest} (inline)
+  & \texttt{BlowUp3D} & inline in \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & -- \\
 Prop.~\ref{prop:3deq} (eq.), Cor.~\ref{cor:3dpersist}
   & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}has\_\allowbreak{}bounded\_\allowbreak{}solution\_\allowbreak{}and\_\allowbreak{}persistent} & 195 & yes \\
 Lemma~\ref{lem:fiber}
@@ -1563,6 +1618,8 @@ Ex.~\ref{ex:inhibitory}, classwise
   & \texttt{GMASRegime2A} & \texttt{Inhibitory3D.classwiseLowerEndotactic} & 359 & -- \\
 Ex.~\ref{ex:inhibitory}, persistence
   & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}3D\_\allowbreak{}example} & 391 & yes \\
+Lemma~\ref{lem:singleclass} (one direction only)
+  & \texttt{GMASRegime2A} & \texttt{isClasswiseLowerEndotactic\_\allowbreak{}of\_\allowbreak{}single\_\allowbreak{}class} & 51 & -- \\
 \end{longtable}
 }
 

@@ -6,7 +6,7 @@ A five-minute path from opening the repository to verifying a result.
 
 Each directory under [`studies/`](../studies/) is one self-contained research study:
 
-- `paper/main.pdf` — the compiled manuscript (444 pages across all 21 studies).
+- `paper/main.pdf` — the compiled manuscript (514 pages across all 23 studies).
 - `README.md` — a one-page English landing page with the key result and verification command.
 - `README.zh-CN.md` — a Chinese deep-dive guide.
 - `evidence/` and `workspaces/` — verification artifacts and standalone Lean developments, where present.
@@ -21,7 +21,7 @@ The uniform entry point is [`scripts/verify.py`](../scripts/verify.py), driven b
 [`registry/studies.json`](../registry/studies.json):
 
 ```bash
-python3 -B scripts/verify.py --list                      # all 21 studies grouped by chemlib domain
+python3 -B scripts/verify.py --list                      # all 23 studies grouped by chemlib domain
 python3 -B scripts/verify.py lj2d-crystallization --dry-run
 python3 -B scripts/verify.py perdew-sun-exact-exchange --dry-run
 ```
@@ -51,7 +51,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms # layou
 ```
 
 `check_repo.py --skip-axioms` validates the 19 statement-lock digests, every path in the
-registries, the 21 study directories (PDFs, English and Chinese READMEs), zero broken relative
+registries, the 23 study directories (PDFs, English and Chinese READMEs), zero broken relative
 links, zero case collisions, and zero TeX intermediates. Drop `--skip-axioms` to also run the live
 Lean axiom audit of all 1,118 registered `verified_declarations` across 108 module groups (with 18 `audited_declarations` across 8 module groups cataloged separately for the `statement_audited` entries).
 
@@ -73,7 +73,7 @@ exact command for each is in `registry/studies.json` and printed by `scripts/ver
 ## 5. Where things live
 
 ```text
-studies/    21 self-contained studies (paper/, README.md, README.zh-CN.md, evidence/, workspaces/)
+studies/    23 self-contained studies (paper/, README.md, README.zh-CN.md, evidence/, workspaces/)
 lean/       Lean 4 sources: Papers/ (8), ComparatorChallenges/ (8), Conjectures/ (root library)
 docs/       This guide, CATALOG.md, ARCHITECTURE.md, REPRODUCIBILITY.md
 registry/   studies.json, workspaces.json, formalization.yaml, statement_hashes.json

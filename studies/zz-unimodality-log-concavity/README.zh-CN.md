@@ -5,7 +5,7 @@
 **英文原题**：*Unbounded Failure of Log-Concavity for Clar Cover Polynomials of Benzenoid Systems, with an Unconditional Kernel-Verified Proof of Catacondensed Unimodality*
 
 **论文与形式化代码**：
-- 完整论文：[main.pdf](paper/main.pdf)（15 页，含全部定理陈述、精确常数、信任边界与声明索引）
+- 完整论文：[main.pdf](paper/main.pdf)（16 页，含全部定理陈述、精确常数、信任边界与声明索引）
 - Lean 4 形式化目录：[`lean/Conjectures/ZZUnimodality/`](../../lean/Conjectures/ZZUnimodality/)（主入口 `lean/Conjectures/ZZUnimodality/Main.lean`，无条件证明子库 `lean/Conjectures/ZZUnimodality/UnconditionalCatacondensed/`）
 
 ---
@@ -20,7 +20,7 @@ $$
 
 其常数项 $\mathrm{ZZ}(H; 0)$ 等于 Kekulé 结构（完美匹配）数，$\mathrm{ZZ}(H; 1)$ 等于全部 Clar 覆盖总数。数学化学中的 **ZZ 单峰性猜想**断言：对任意苯系烃系统 $H$，系数序列 $(c_0, c_1, \dots, c_d)$ 均为弱单峰（先非降后非增，无内部极小谷）。
 
-这一问题的核心难点在于“方法论断层”：在组合多项式研究中，对数凹性（$c_{m-1}c_{m+1} \le c_m^2$ 且无内部零）是推导单峰性的经典充分条件，也是长期被寄予厚望的证明路径。然而对于苯系烃 ZZ 多项式，一方面对数凹性是否普遍成立并不清楚，另一方面即便限制在不含“三六边形共顶点”的链状苯系烃（对偶图为树）上，其 ZZ 多项式也不一定能表示为正整数点权森林的独立多项式（第 3.1 节 Example 3.4 给出的六六边形系统 $\mathrm{ZZ} = X^4 + 9X^3 + 30X^2 + 43X + 22$ 即为反例）。因此，既需要判定对数凹性路线能否走通，又需要绕开对数凹性与简单森林假设，建立真正覆盖任意规模链状苯系烃的无条件单峰性证明。
+这一问题的核心难点在于“方法论断层”：在组合多项式研究中，对数凹性（$c_{m-1}c_{m+1} \le c_m^2$ 且无内部零）是推导单峰性的经典充分条件，也是长期被寄予厚望的证明路径。然而对于苯系烃 ZZ 多项式，一方面对数凹性是否普遍成立并不清楚，另一方面即便限制在不含“三六边形共顶点”的链状苯系烃（对偶图为树）上，其 ZZ 多项式也不一定能表示为正整数点权森林的独立多项式（第 3.1 节 Example 3.4 给出的六六边形系统满足 $\mathrm{ZZ}(\mathrm{hex6};X-1) = 1+6X+9X^2+5X^3+X^4$，不存在正整数点权森林实现该多项式）。因此，既需要判定对数凹性路线能否走通，又需要绕开对数凹性与简单森林假设，建立真正覆盖任意规模链状苯系烃的无条件单峰性证明。
 
 ---
 
@@ -31,8 +31,8 @@ $$
 | 梳状族对数凹性无界失效 | $\mathrm{comb}_k$ 含 $18k+4$ 个六边形、次数 $9k+3$；$c_{9k+1}c_{9k+3}/c_{9k+2}^2 \ge 2^k/2025$，对任意 $M$ 存在 $H, m>0$ 使 $c_{m-1}c_{m+1} > M c_m^2$ | 第 5 节（Thms. 5.5, 5.6, 5.8, Cor. 5.7）；`zz_log_concavity_unbounded_failure` |
 | 任意链状苯系烃无条件弱单峰 | 对一切链状苯系烃 $H$（无规模上限、零外部假设），$\mathrm{ZZ}(H;X)$ 弱单峰；在内核完整证明 18 面板 / 9,727 单元块包络证书与零偏移 LVZ 定理 5.6 | 第 4.2 节（Thms. 4.4, 4.6, 4.7）；`catacondensed_zzPoly_unimodal_unconditional` |
 | 链状块图恒等式与右半段单调非增 | 任意链状 $H$ 满足 $\mathrm{ZZ}(H;X)=I(B;X+1)$（$|V(B)|=|H|$）；对一切 $\deg \mathrm{ZZ}(H;\cdot) \le 2k+1$ 有 $c_{k+1} \le c_k$ | 第 3 节（Thm. 3.2, Thm. 3.5, Cor. 3.6）；`catacondensed_zzPoly_eq_blockGraph_indepPoly_shift` |
-| 小阶图、并苯族与 Darroch 众数界 | 任意 $|V(G)|\le 24$ 的简单图 $I(G;X+1)$ 弱单峰（含一切 $\le 24$ 六边形链状系统）；全部线性并苯 $\mathrm{ZZ}(\mathrm{acene}_n;X)=(n+1)+nX$ 单峰；Darroch 众数界内核成立 | 第 4.1 节（Thms. 4.1–4.3）；`small_graph_unimodal`、`acene_zzPoly_unimodal`、`darrochModeBound_holds` |
-| 周稠合钉扎族与偏序集边界 | 周稠合族 $\mathrm{pinned}_n$（$2n+6$ 个六边形）满足 $\mathrm{ZZ}=(3+2X)^2(2+X)^n$ 且 $V_1/\mu_1 \nearrow 1/2$；两个显式有限偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）的立方体多项式非单峰 | 第 6 节（Thms. 6.1–6.2, 6.4–6.5）；`pinnedSystem_zzPoly`、`not_weaklyUnimodal_cubePoly_C2305A9` |
+| 小阶图、并苯族与 Darroch 众数界 | 任意 $|V(G)|\le 24$ 的简单图 $I(G;X+1)$ 弱单峰（含一切 $\le 24$ 六边形链状系统）；全部线性并苯 $\mathrm{ZZ}(\mathrm{acene}_n;X)=(n+1)+nX$ 单峰；单侧 Darroch 众数界（团因子 $1+m_i(1+X)$ 之积）内核成立 | 第 4.1 节（Thms. 4.1–4.3）；`small_graph_unimodal`、`acene_zzPoly_unimodal`、`darrochModeBound_holds` |
+| 周稠合钉扎族与偏序集边界 | 周稠合族 $\mathrm{pinned}_n$（$2n+6$ 个六边形）满足 $\mathrm{ZZ}=(3+2X)^2(2+X)^n$ 且 $V_1/\mu_1 \nearrow 1/2$；两个显式有限偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）的立方体多项式非单峰 | 第 6 节（Thms. 6.1–6.4, Remark 6.5）；`pinnedSystem_zzPoly`、`not_weaklyUnimodal_cubePoly_C2305A9` |
 
 主反例的精确解析表达为（第 5.2 节 Theorem 5.5）：
 
@@ -99,7 +99,7 @@ flowchart TD
 **清晰的信任与结论边界**：
 1. **无条件完全解决的范围**：全部链状苯系烃的 ZZ 弱单峰性（`catacondensed_zzPoly_unimodal_unconditional`）、梳状族对数凹性无界失效、任意 $\le 24$ 顶点图平移独立多项式弱单峰性、全部线性并苯与无限周稠合族 $\mathrm{pinned}_n$ 的精确计算。
 2. **存档伴随路径**：基础套件仍保留需要显式 `LVZBridgeHypotheses` 与 `BoxCertificateHolds` 且限交替边的森林路径（`forest_shift_unimodal`、`catacondensed_unimodal`，Remark 4.8），在链状类上已被零假设的 Theorem 4.4 完全取代。
-3. **明确未解决的开放边界**：**一般周稠合（pericondensed）苯系烃的 ZZ 单峰性猜想（Problem 1.1）仍然开放**。本文既未证明一般周稠合单峰性，也未推翻它（$\mathrm{comb}_k$ 反驳的是对数凹性，其自身完全弱单峰）；第 6.2 节的两个非单峰偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）不宣称源自苯系烃，仅说明若从偏序集立方体多项式进攻 Problem 1.1，必须实质利用诸如 $\mathbb{N}^3$ 主滤子（Remark 6.6）之类的几何结构条件。
+3. **明确未解决的开放边界**：**一般周稠合（pericondensed）苯系烃的 ZZ 单峰性猜想（Problem 1.1）仍然开放**。本文既未证明一般周稠合单峰性，也未推翻它（$\mathrm{comb}_k$ 反驳的是对数凹性，其自身完全弱单峰）；第 6.2 节的两个非单峰偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）不宣称源自苯系烃，仅说明若从偏序集立方体多项式进攻 Problem 1.1，必须实质利用诸如 $\mathbb{N}^3$ 主滤子（Remark 6.5）之类的几何结构条件。
 
 ---
 

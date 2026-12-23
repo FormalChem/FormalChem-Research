@@ -11,7 +11,7 @@ Machine-checked resolutions of two open conjectures in enzymatic chemical reacti
 
 ## Key result
 
-Joshi-Nguyen Conjecture 9.1 is proved for every cycle length and enzyme assignment; Vassena Conjecture 3.1 is proved across the full 16-parameter positive orthant with mass-action constraints removed. All top-level theorems depend on the standard three axioms only.
+Joshi-Nguyen Conjecture 9.1 is proved for every cycle length and enzyme assignment; Vassena Conjecture 3.1 is proved across the full 16-parameter positive orthant with mass-action constraints removed. All top-level theorems depend on the standard three axioms only. The passage from the reaction network to the 16-parameter reduced Jacobian `G_red(p)`, including the independence of the sixteen parameters, is a paper-level step not formalized in Lean (`G_red` is a literal matrix in the Lean development); the aggregate certificate counts (14,590 keys; 1,710,855 monomials) are reported by the generation script, while the kernel checks per-key coefficient nonnegativity.
 
 ## Verify
 
@@ -21,8 +21,8 @@ lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.V
 
 ## Contents
 
-- `paper/` — 13-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — derivation notes, source records and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
+- `paper/` — 14-page manuscript source, bibliography and compiled `main.pdf`.
+- `evidence/` — derivation notes (`DESIGN_VASSENA_REDUCTION.md`, `ENZYME_CRNT_REPORT.md`), `docs/` and source records (`sources/`); superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

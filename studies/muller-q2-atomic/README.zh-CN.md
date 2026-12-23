@@ -1,11 +1,11 @@
 # 当「下界」失效：物理自旋 $q=2$ 下 Müller 泛函的显式反例
 
-**一句话核心结论**：在物理自旋 $q=2$、单核点电荷的连续谱氖（Neon）闭壳原子上，对一切整数 $Z\ge 933\,035\,176\,847$，Müller 泛函的能量严格高于真实基态能量，至少高出 $0.00648425391896808\ldots$ Hartree——这意味着为该泛函提供单向误差下界的长期猜想在物理情形下不成立；同时，修正 Hartree–Fock（CHF）泛函被证明既非上界也非下界，而幂泛函族的临界指数被精确钉定在 $\alpha_c=1/2$。
+**一句话核心结论**：在物理自旋 $q=2$、单核点电荷的连续谱氖（Neon）闭壳原子上，对一切整数 $Z\ge 933\,035\,176\,847$，Müller 泛函的能量严格高于真实基态能量，至少高出 $0.00648425391896808\ldots$ Hartree——这意味着为该泛函提供单向误差下界的长期猜想在物理情形下不成立；同时，修正 Hartree–Fock（CHF）泛函被证明既非上界也非下界，而幂泛函族的临界指数被精确钉定在 $\alpha_c=1/2$（Lean 4 定理条件于显式连续谱接口假设；见论文第 7 节与 Lean 目录 README）。
 
 **英文原题**：*The Müller lower-bound conjecture fails for physical spin $q=2$: a certified single-nucleus atomic counterexample, a two-sided continuum disproof of CHF, and the sharp exponent $\alpha_c = 1/2$*
 
 **论文与代码**：
-- 完整论文：[main.pdf](paper/main.pdf)（22 页，含全部定理、常数与信任边界说明）
+- 完整论文：[main.pdf](paper/main.pdf)（23 页，含全部定理、常数与信任边界说明）
 - Lean 4 形式化目录：[`lean/Conjectures/MullerQ2Atomic/`](../../lean/Conjectures/MullerQ2Atomic/)
 
 ---

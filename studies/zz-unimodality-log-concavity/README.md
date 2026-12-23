@@ -21,7 +21,7 @@ lake build Conjectures.ZZUnimodality.Main Conjectures.ZZUnimodality.Unconditiona
 
 ## Contents
 
-- `paper/` — 15-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 16-page manuscript source, bibliography and compiled `main.pdf`.
 
 ## See also
 

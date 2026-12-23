@@ -2,7 +2,7 @@
 
 # FormalChem-Research
 
-**Machine-checked chemistry in Lean 4 — 21 self-contained studies, each pairing a compiled paper with kernel-verified proofs, verification evidence, and a Chinese deep-dive guide.**
+**Machine-checked chemistry in Lean 4 — 23 self-contained studies, each pairing a compiled paper with kernel-verified proofs, verification evidence, and a Chinese deep-dive guide.**
 
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
@@ -14,7 +14,7 @@
 <p>
   <a href="https://formalchem.github.io">Portal</a> ·
   <a href="#featured-highlights">Highlights</a> ·
-  <a href="#research-studies-21">Studies (21)</a> ·
+  <a href="#research-studies-23">Studies (23)</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="docs/CATALOG.md">Catalog</a> ·
   <a href="#citation">Citation</a>
@@ -28,7 +28,7 @@
 
 ## At a Glance
 
-- **21 self-contained studies** under [`studies/`](studies/) — **444 compiled paper pages**, a Chinese deep-dive guide for every study, and **10,517 in-house Lean 4 files**: **1,503** in the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,429) and **9,014** in bundled study workspaces and evidence, plus **71** vendored `GACPersistence` modules (**1,574 root Lake modules** in total).
+- **23 self-contained studies** under [`studies/`](studies/) — **514 compiled paper pages**, a Chinese deep-dive guide for every study, and **10,550 in-house Lean 4 files**: **1,536** in the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462) and **9,014** in bundled study workspaces and evidence, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total).
 - **Verification standard:** every kernel-checked theorem has zero `sorry`, no custom axioms, and depends only on `{propext, Classical.choice, Quot.sound}`. Each study states its own trust boundary — what is proved in the Lean kernel, what is certified by exact-arithmetic replay, and what is proved analytically in the paper. Nineteen audited statement files are byte-locked in [`registry/statement_hashes.json`](registry/statement_hashes.json).
 
 | Repository | Role |
@@ -46,7 +46,7 @@
 - **Three-Dimensional Morse $M_8(3.0)$** — unconditional global optimality and uniqueness of the eight-particle Morse cluster at $\rho = 3$: the unique global minimizer modulo $\mathrm{E}(3)\times S_8$ is the $D_{2d}$ snub disphenoid. [Study](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文解读](studies/morse8-global-optimality/README.zh-CN.md)
 - **Refined Bessis–Moussa–Villani Conjecture at $d = 3, m = 5$** — unconditional resolution of the refined lower-bound conjecture for every order $n \ge 1$, together with the quintic continuum limit. [Study](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文解读](studies/refined-bmv-d3-m5/README.zh-CN.md)
 
-## Research Studies (21)
+## Research Studies (23)
 
 Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain names. Verification scope: **Full Lean Kernel** = headline results kernel-verified; **Lean Kernel + Exact-Rational Replay** = Lean soundness kernel plus solver-free exact-rational certificates; **Lean Cert + Analytic Paper** = kernel-checked certificate layer with analytic proofs in the paper.
 
@@ -75,7 +75,7 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
-| [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | Full Lean Kernel | Tristability and five positive steady states in the full ERK network |
+| [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | Full Lean Kernel | Tristability and five positive steady states in the full ERK network: disproof of Conjecture 5.10 with sharp spectral/Hurwitz certificates |
 | [`enzyme-crnt`](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文](studies/enzyme-crnt/README.zh-CN.md) | Full Lean Kernel | Two open conjectures in enzymatic chemical reaction network theory resolved |
 | [`lower-endotactic-persistence`](studies/lower-endotactic-persistence/) · [PDF](studies/lower-endotactic-persistence/paper/main.pdf) · [中文](studies/lower-endotactic-persistence/README.zh-CN.md) | Full Lean Kernel | Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotactic reaction networks |
 
@@ -93,17 +93,19 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 | [`fancher-horowitz-tur`](studies/fancher-horowitz-tur/) · [PDF](studies/fancher-horowitz-tur/paper/main.pdf) · [中文](studies/fancher-horowitz-tur/README.zh-CN.md) | Full Lean Kernel | Sharp thresholds and machine-checked verification of the Fancher–Horowitz response conjectures |
 | [`refined-bmv-d3-m5`](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文](studies/refined-bmv-d3-m5/README.zh-CN.md) | Full Lean Kernel | Refined BMV lower-bound conjecture at $d = 3, m = 5$ for all $n \ge 1$ and the continuum limit |
 
-### Electrochemistry (1)
+### Electrochemistry (3)
 
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
 | [`electrocatalysis-limits`](studies/electrocatalysis-limits/) · [PDF](studies/electrocatalysis-limits/paper/main.pdf) · [中文](studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic–thermodynamic limits in multi-step electrocatalysis |
+| [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
+| [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves: smooth boundary-layer curvature, end-to-end two-step Frumkin deriv, and general-$n$ selectivity boxes |
 
 ### Thermodynamics (1)
 
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
-| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy |
+| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a paper-level closed-form reduction to tabulated parameters |
 
 ### OrganicAndInorganic (1)
 
@@ -126,13 +128,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_statement_hashes.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-`python3 -B scripts/verify.py --list` prints all 21 studies grouped by `chemlib` domain with their verification commands. See [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) for the five-minute walkthrough.
+`python3 -B scripts/verify.py --list` prints all 23 studies grouped by `chemlib` domain with their verification commands. See [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) for the five-minute walkthrough.
 
 ## Repository Layout & Documentation
 
 ```text
-studies/    21 self-contained studies: paper/, README.md, README.zh-CN.md, evidence/, workspaces/
-lean/       1,503 root Lake modules: Papers/ (66), ComparatorChallenges/ (8), Conjectures/ (1,429)
+studies/    23 self-contained studies: paper/, README.md, README.zh-CN.md, evidence/, workspaces/
+lean/       1,536 root Lake modules: Papers/ (66), ComparatorChallenges/ (8), Conjectures/ (1,462)
 docs/       GETTING_STARTED.md · CATALOG.md · ARCHITECTURE.md · REPRODUCIBILITY.md
 registry/   studies.json · workspaces.json · formalization.yaml · statement_hashes.json
 scripts/    verify.py · check_repo.py · check_statement_hashes.py · verify_axioms.sh · build_all.sh

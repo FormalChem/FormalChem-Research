@@ -3,7 +3,7 @@
 > **一句话核心结论**：在任意维度 $d \ge 1$ 的有限**下端向（lower-endotactic）**实复合物反应网络中，只要一条正 Carathéodory 轨迹具有先验上界且可测时变速率落在正紧盒内，所有物种浓度便拥有一个对初值、可测速率历史与时间均**一致**的正下界（Theorem 1）；同时，一个显式 7 反应三维网络 $N_{3\mathrm{D}}$（Theorem 2 / Proposition 7）与一个二维全局无界反例 $N_{\mathrm{c}}$（Proposition 1）共同表明，先验上界假设在结构上不可移除。
 
 - **英文原题**：*Uniform Persistence of Bounded Trajectories in Arbitrary-Dimension Lower-Endotactic Reaction Networks*
-- **论文全文**：[main.pdf](paper/main.pdf)（21 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（22 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)（7 个模块，1,444 行代码，零 `sorry`）
 
 ---
@@ -83,9 +83,11 @@ flowchart TD
 
 ## 四、Lean 4 形式化与严格信任边界
 
+> **构建目标说明**：仅运行 `lake build Conjectures.LowerEndotacticPersistence.Main` 不会编译 `GMASRegime2A` 与 `Examples/BlowUp3D`（14 条注册声明中有 8 条位于这两个模块）；请显式构建 `Conjectures.LowerEndotacticPersistence.GMASRegime2A` 与 `Conjectures.LowerEndotacticPersistence.Examples.BlowUp3D`，或构建整库 `lake build Conjectures.LowerEndotacticPersistence`。
+
 本文核心证明已全部在 Lean 4.36.0 与 Mathlib 4.36.0 中完成机器核验（§6，Tables 3–4），体现出两个显著特征：
 
-- **可复现的核验规模与公理审计**：主开发位于 [`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)，共 7 个模块、**1,444 行** Lean 代码，零 `sorry`，在 `-DautoImplicit=false`、`-DrelaxedAutoImplicit=false` 与 `-DwarningAsError=true` 下零警告编译。通过仓库脚本 `scripts/verify_axioms.sh` 对 14 个核心导出定理执行 `standard_only` 公理检查，确认全部仅依赖 Mathlib 标准基础公理 `{propext, Classical.choice, Quot.sound}`。其中单边仿射证书（Proposition 3）与基础间隙引理（Lemmas 5–6）复用自只读的 71 模块 Apache 2.0 第三方库（源自 OpenAI Result 149 commit `1581d4c`，经 Lv 等人仅调整路径与命名空间而保持数学不变）。
+- **可复现的核验规模与公理审计**：主开发位于 [`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)，共 7 个模块、**1,444 行** Lean 代码，零 `sorry`，在 `-DautoImplicit=false`、`-DrelaxedAutoImplicit=false` 下编译，开发期另以 `-DwarningAsError=true` 检查零警告（仓库构建配置未强制该标志）。通过仓库脚本 `scripts/verify_axioms.sh` 对 14 个核心导出定理执行 `standard_only` 公理检查，确认全部仅依赖 Mathlib 标准基础公理 `{propext, Classical.choice, Quot.sound}`。其中单边仿射证书（Proposition 3）与基础间隙引理（Lemmas 5–6）复用自只读的 71 模块 Apache 2.0 第三方库（源自 OpenAI Result 149 commit `1581d4c`，经 BitMiracle-AI/detailed-balance-gac（commit `c0598eb`，Apache-2.0，见 `vendor/openai-math-persistence/ATTRIBUTION.md`）调整模块路径、命名空间与声明名并针对 Lean 4.36.0 做少量兼容性修改，数学内容保持不变）。
 - **语句忠实性**：Lean 中的主定理声明 `uniform_persistence_of_lowerEndotactic_caratheodory` 显式携带维数条件 $d \ge 1$ 与先验上界 $x_i(t) \le M$，杜绝任何隐式假设；`BlowUp3D.lean` 中的向量场与源得分直接由反应集求和展开推导，而非直接公理化；无全局正解定理（Theorem 2）直接由 Mathlib 的导数符号单调性推出，不依赖常微分方程最大解存在定理。
 
 **忠实的信任边界（4 项经典分析补充未纳入 Lean 4 内核）**：论文在 §6.2 中明确标出了 4 处以经典数学手算证明、刻意未纳入形式化内核的补充结论：
@@ -106,7 +108,7 @@ Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界�
 3. **广义质量作用的最大保持类**：超越 Regime 2A 的非对角动力学可诱发 Hopf 分岔与不稳定正平衡点，哪些更一般的坐标变换能保持下端向性尚未解决；
 4. **上边界的结构刻画**：哪些严格弱于普通端向的下端向网络能够自动阻止上界逃逸，从而重新恢复无需先验上界的双边永久性（permanence）。
 
-### 快速导读路线（对应 21 页 `main.pdf` 与 Lean 模块）
+### 快速导读路线（对应 22 页 `main.pdf` 与 Lean 模块）
 
 | 阅读目标 | 论文对应章节与页码（[main.pdf](paper/main.pdf)） | 对应 Lean 4 模块 |
 | :--- | :--- | :--- |
@@ -116,4 +118,4 @@ Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界�
 | 7 反应三维爆破网络 $N_{3\mathrm{D}}$ 与吸引域共存 | §4（pp. 12–15，Table 2、Fig. 2、Thm. 2、Props. 4–7、Cor. 5） | `Examples/BlowUp3D.lean` |
 | Regime 2A 广义质量作用与负抑制阶三维示例 | §5（pp. 15–18，Thm. 3、Cor. 6、Example 1） | `GMASRegime2A.lean` |
 | 机器核验架构、34 项定理映射与 4 项信任边界 | §6（pp. 18–19，Tables 3–4） | `scripts/verify_axioms.sh` |
-| 开放问题、AI 贡献披露与单边仿射证书构造梗概 | §7–§8 & Appendix A（pp. 19–21） | 只读 vendor 证书库（71 模块） |
+| 开放问题、AI 贡献披露、单边仿射证书构造梗概与参考文献 | §7–§8、Appendix A & References（pp. 20–22） | 只读 vendor 证书库（71 模块） |

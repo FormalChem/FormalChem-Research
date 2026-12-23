@@ -11,7 +11,7 @@ Complete intersection classification of the CCSD truncated cluster variety: kern
 
 ## Key result
 
-For every $3 \le d \le v$ over every algebraically closed field of characteristic zero, $Z_{\mathrm{CCSD}}(d,v)$ is a complete intersection exactly for $(d,v) \in \{(3,3),(3,4),(3,5),(4,4)\}$. The equations are weighted-homogeneous, so the object is the affine zero locus; characteristic zero is required by the denominators $2,3,4,6$.
+For every $3 \le d \le v$ over every algebraically closed field of characteristic zero, the affine reduced zero locus $Z_{\mathrm{CCSD}}(d,v)$ is an expected-codimension complete intersection (the predicate $\operatorname{krullDim} Z+\mathcal E=\mathcal V$; it does not assert that the original equations generate the vanishing ideal, that the variety is locally a complete intersection everywhere, or that non-reduced components are excluded) exactly for $(d,v) \in \{(3,3),(3,4),(3,5),(4,4)\}$. The equations are weighted-homogeneous, so the object is the affine zero locus; characteristic zero is required by the denominators $2,3,4,6$. Mechanism (D) is a field-free count; mechanism (S) needs $2\ne0$ for the singles-off slice identity and algebraic closure for branch existence, so the complete negative direction is currently formalised under `[CharZero K]`. The paper also marks its classical paper-only derivations (two-component argument, Jacobian-criterion smoothness, fibre-dimension equality, external CCdeg $=55$).
 
 ## Verify
 
@@ -21,7 +21,7 @@ lake build Conjectures.CoupledCluster.Stage11CCSD.Complete
 
 ## Contents
 
-- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
 
 ## See also
 

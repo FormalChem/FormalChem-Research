@@ -2,7 +2,7 @@
 
 # FormalChem-Research
 
-**Lean 4 形式化化学研究档案 —— 21 项自包含研究，每项均包含已编译论文、机器验证的证明、验证证据与中文深度导读。**
+**Lean 4 形式化化学研究档案 —— 23 项自包含研究，每项均包含已编译论文、机器验证的证明、验证证据与中文深度导读。**
 
 <p>
   <img alt="Lean 4.36.0" src="https://img.shields.io/badge/Lean-4.36.0-2f4f4f?style=flat-square">
@@ -14,7 +14,7 @@
 <p>
   <a href="https://formalchem.github.io">门户</a> ·
   <a href="#featured-highlights">代表性成果</a> ·
-  <a href="#research-studies-21">研究项目（21）</a> ·
+  <a href="#research-studies-23">研究项目（23）</a> ·
   <a href="#quick-start">快速开始</a> ·
   <a href="docs/CATALOG.md">完整目录</a> ·
   <a href="#citation">引用</a>
@@ -28,7 +28,7 @@
 
 ## 一览
 
-- **21 项自包含研究**位于 [`studies/`](studies/) —— 共 **444 页已编译论文**，每项研究均配有中文深度导读，并包含 **10,517 个自研 Lean 4 文件**：其中 **1,503** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,429），**9,014** 个位于各研究的独立工作区与验证证据目录，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,574** 个）。
+- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **514 页已编译论文**，每项研究均配有中文深度导读，并包含 **10,550 个自研 Lean 4 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**9,014** 个位于各研究的独立工作区与验证证据目录，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。
 - **验证标准：** 每条经内核检验的定理均无 `sorry`、无自定义公理，且仅依赖 `{propext, Classical.choice, Quot.sound}`。每项研究均明确其信任边界 —— 哪些结论由 Lean 内核证明、哪些由精确算术重放认证、哪些在论文中解析证明。19 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)。
 
 | 仓库 | 定位 |
@@ -47,8 +47,8 @@
 - **三维 Morse $M_8(3.0)$** —— 三维八粒子 Morse 团簇在 $\rho = 3$ 处的无条件全局最优性与唯一性：模 $\mathrm{E}(3)\times S_8$ 的唯一全局极小点为 $D_{2d}$ 对称的扭棱锲形体。[研究主页](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文解读](studies/morse8-global-optimality/README.zh-CN.md)
 - **精细 Bessis–Moussa–Villani 猜想 $d = 3, m = 5$** —— 对一切阶数 $n \ge 1$ 及五次连续极限的无条件证明。[研究主页](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文解读](studies/refined-bmv-d3-m5/README.zh-CN.md)
 
-<a id="research-studies-21"></a>
-## 研究项目（21）
+<a id="research-studies-23"></a>
+## 研究项目（23）
 
 严格按 [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) 官方领域名称分组。验证口径：**纯 Lean 内核** = 主要结果经内核证明；**Lean 内核 + 精确有理重放** = Lean 健全性内核加无求解器精确有理证书重放；**Lean 证书 + 论文解析** = 内核检验的证书层，解析证明在论文中。
 
@@ -77,7 +77,7 @@
 
 | 研究 · 论文 · 中文 | 验证口径 | 成果 |
 |---|---|---|
-| [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | 纯 Lean 内核 | 完整 ERK 网络中的三稳态与五个正稳态 |
+| [`catalysis-hopf-erk`](studies/catalysis-hopf-erk/) · [PDF](studies/catalysis-hopf-erk/paper/main.pdf) · [中文](studies/catalysis-hopf-erk/README.zh-CN.md) | 纯 Lean 内核 | 完整 ERK 网络中的三稳态与五个正稳态：猜想 5.10 的光谱/Hurwitz 证书反例与尖锐上界 |
 | [`enzyme-crnt`](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文](studies/enzyme-crnt/README.zh-CN.md) | 纯 Lean 内核 | 酶促化学反应网络理论两项公开猜想的机器验证解答 |
 | [`lower-endotactic-persistence`](studies/lower-endotactic-persistence/) · [PDF](studies/lower-endotactic-persistence/paper/main.pdf) · [中文](studies/lower-endotactic-persistence/README.zh-CN.md) | 纯 Lean 内核 | 任意维下端向反应网络中有界轨迹的一致持久性 |
 
@@ -95,17 +95,19 @@
 | [`fancher-horowitz-tur`](studies/fancher-horowitz-tur/) · [PDF](studies/fancher-horowitz-tur/paper/main.pdf) · [中文](studies/fancher-horowitz-tur/README.zh-CN.md) | 纯 Lean 内核 | Fancher–Horowitz 非平衡响应猜想的尖锐阈值与机器验证 |
 | [`refined-bmv-d3-m5`](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文](studies/refined-bmv-d3-m5/README.zh-CN.md) | 纯 Lean 内核 | 精细 BMV 下界猜想 $d = 3, m = 5$ 全阶数 $n \ge 1$ 与连续极限 |
 
-### Electrochemistry（1）
+### Electrochemistry（3）
 
 | 研究 · 论文 · 中文 | 验证口径 | 成果 |
 |---|---|---|
 | [`electrocatalysis-limits`](studies/electrocatalysis-limits/) · [PDF](studies/electrocatalysis-limits/paper/main.pdf) · [中文](studies/electrocatalysis-limits/README.zh-CN.md) | 纯 Lean 内核 | 非平衡多步电催化中的严格全局动力学–热力学极限 |
+| [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | 纯 Lean 内核 | 脉冲电催化的严格极限与设计法则：连续周期轨道桥接与一般 $n_i\ge0$ 天花板 |
+| [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | 纯 Lean 内核 | 从宏观极化曲线无参排伪电催化机理：无 `hF2` 光滑边界层、端到端两步 Frumkin `deriv` 与一般 $n$ 选择性盒界 |
 
 ### Thermodynamics（1）
 
 | 研究 · 论文 · 中文 | 验证口径 | 成果 |
 |---|---|---|
-| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | 纯 Lean 内核 | 通用 $n$ 组分 NRTL 混合吉布斯自由能严格凸性的充分判据 |
+| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | 纯 Lean 内核 | 通用 $n$ 组分 NRTL 混合吉布斯自由能严格凸性的充分判据（附论文级表列参数闭式归约） |
 
 ### OrganicAndInorganic（1）
 
@@ -129,13 +131,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_statement_hashes.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-`python3 -B scripts/verify.py --list` 按 `chemlib` 领域列出全部 21 项研究及其验证命令。五分钟上手指南见 [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)。
+`python3 -B scripts/verify.py --list` 按 `chemlib` 领域列出全部 23 项研究及其验证命令。五分钟上手指南见 [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)。
 
 ## 仓库布局与文档
 
 ```text
-studies/    21 项自包含研究：paper/、README.md、README.zh-CN.md、evidence/、workspaces/
-lean/       1,503 个根 Lake 模块：Papers/（66）、ComparatorChallenges/（8）、Conjectures/（1,429）
+studies/    23 项自包含研究：paper/、README.md、README.zh-CN.md、evidence/、workspaces/
+lean/       1,536 个根 Lake 模块：Papers/（66）、ComparatorChallenges/（8）、Conjectures/（1,462）
 docs/       GETTING_STARTED.md · CATALOG.md · ARCHITECTURE.md · REPRODUCIBILITY.md
 registry/   studies.json · workspaces.json · formalization.yaml · statement_hashes.json
 scripts/    verify.py · check_repo.py · check_statement_hashes.py · verify_axioms.sh · build_all.sh

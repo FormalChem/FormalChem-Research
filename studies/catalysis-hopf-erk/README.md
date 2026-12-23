@@ -11,7 +11,7 @@ Tristability and five positive steady states in the full ERK dual-site phosphory
 
 ## Key result
 
-Proven upper bounds show the exact maximum is $(5,3)$; the $k_{\mathrm{on}} = 0$ sub-network meets its predicted $(3,2)$. The ERK development comprises 32 modules with 8 exported main theorems.
+Proven upper bounds show the exact maximum is $(5,3)$; the $k_{\mathrm{on}} = 0$ sub-network meets its predicted $(3,2)$. The ERK development comprises 32 modules with 8 exported main theorems. The interlacing of the five positive steady states and the exact one-right-half-plane-eigenvalue count at each saddle rest on outward-rounded rational interval Routh certificates (`certificates.json`) that are not distributed with this repository; the Lean kernel proves the steady-state counts, the stability upper bounds, and the Hurwitz stability of the designated stable states (paper Section 6.3).
 
 ## Verify
 
@@ -21,8 +21,8 @@ lake build Conjectures.CatalysisHopfERK.Main
 
 ## Contents
 
-- `paper/` — 16-page manuscript source, figure and table sources, bibliography and compiled `main.pdf`.
-- `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
+- `paper/` — 17-page manuscript source, figure and table sources, bibliography and compiled `main.pdf`.
+- No `evidence/` directory is distributed; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 

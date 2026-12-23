@@ -19,9 +19,9 @@
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
             pdfauthor={FormalChem Collaboration},
             pdftitle={Unconditional Machine-Checked Proof of the Global Perdew-Sun
-                      Exact-Exchange Bounds (Fx < 1.174 and C / 2^(1/3) < 0.867)
-                      for All Finite-Rank, Trace-Class, and Compact One-Body
-                      Density Matrices},
+                      Exact-Exchange Bounds (Fx < 1.174 and C / 2\string^(1/3) < 0.867)
+                      for All Finite-Rank, Trace-Class, and Compact Spectral
+                      Densities of Positive Contractions},
             pdfkeywords={Lieb-Oxford inequality, Perdew-Sun conjecture,
                          exact exchange, density functional theory,
                          Schur-Bochner duality, compact operators,
@@ -86,7 +86,7 @@ Perdew--Sun Exact-Exchange Bounds
 (\texorpdfstring{$F_x < 1.174$}{Fx < 1.174} and
 \texorpdfstring{$C / 2^{1/3} < 0.867$}{C / 2\^{}(1/3) < 0.867})\\
 for All Finite-Rank, Trace-Class, and Compact\\
-One-Body Density Matrices}
+Spectral Densities of Positive Contractions}
 
 \author{\ManuscriptAuthor\thanks{Project supervision, research direction, and
 verification review: Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
@@ -135,9 +135,12 @@ class:
 \begin{enumerate}
 \item \textbf{Universal all-rank and compact-operator bound
   (\code{Stage8Universal}, $D=512$; Theorem~\ref{thm:stage8-universal}).}
-  For every finite-rank Pauli 1-RDM, countable-rank Pauli 1-RDM, trace-class
-  1-RDM, and compact positive contraction $0 \le S \le 1$ on $L^2(\R^3,\C)$
-  (with zero certificate hypotheses),
+  For compact positive contractions, the statement concerns the extended-real
+  exchange and density functionals of a spectral representation; no
+  finite-trace or finite Bochner functional is asserted without the stated
+  integrability hypotheses.  For every finite-rank Pauli 1-RDM, countable-rank
+  Pauli 1-RDM, trace-class 1-RDM, and compact positive contraction
+  $0 \le S \le 1$ on $L^2(\R^3,\C)$ (with zero certificate hypotheses),
   \[
     \begin{aligned}
     C &< \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840,\\
@@ -160,7 +163,9 @@ class:
   covering arbitrary complex orthonormal orbital pairs satisfying the
   hypotheses of Theorem~\ref{thm:stage8-n2}, non-radial same-spin
   determinants, and doubly occupied states ($19$ audited modules, $476$
-  declarations).
+  declarations).  The Lean development proves equality of the two variational
+  suprema and the stated rational lower bound; it does not prove attainment
+  or a closed-form numerical identification of $C_1$.
 \end{enumerate}
 
 Our earlier \code{Stage7CClosure/\allowbreak } development---$5{,}237$ \LeanV{}
@@ -952,7 +957,7 @@ verified in \code{Stage7C.\allowbreak budget} (\code{Objective.\allowbreak lean}
 \end{table}
 
 % ===========================================================================
-\section{Analytic Partition of the Reduced $(t, u)$ Domain}
+\section{Analytic Partition of the Reduced \texorpdfstring{$(t, u)$}{(t, u)} Domain}
 \label{sec:partition}
 % ===========================================================================
 
@@ -1299,7 +1304,7 @@ Composing with Theorem~\ref{thm:countable-trace} proves
 Theorem~\ref{thm:compact-operator}.
 
 % ===========================================================================
-\section{Stage 8: Exact Two-Electron Constant and the Universal $D=512$ Kernel Certificate}
+\section{Stage 8: Exact Two-Electron Constant and the Universal \texorpdfstring{$D=512$}{D=512} Kernel Certificate}
 \label{sec:stage8}
 % ===========================================================================
 
@@ -1330,8 +1335,13 @@ fully occupied rank-$2$ 1-RDMs (\code{twoSet}); \code{C2\_as\_pairs} rewrites
 $C_2$ as a supremum over complex orthonormal orbital pairs
 $\psi : \mathrm{Fin}\,2 \to \R^3 \to \C$ and
 $\mathrm{negExchange}(\psi)/\mathrm{densityMoment}(\mathrm{pairDensity}\,\psi)$.
-The Lane--Emden bound \code{laneEmden\_C1} yields the upper comparison
-$C_2 \le C_1$ (\code{C2\_le\_C1}) through \code{rank2\_sharp} and
+Here $C_1$ is defined formally as the supremum over \code{UnitDensity}; its
+identification with the classical Lane--Emden/HLS numerical constant is the
+literature identification from Section~\ref{sec:intro}, not a theorem
+re-derived in this development.  The variational upper bound
+\code{laneEmden\_C1}, derived from the definition of $C_1$ as a supremum,
+yields the upper comparison $C_2 \le C_1$ (\code{C2\_le\_C1}) through
+\code{rank2\_sharp} and
 \code{rank2\_exchange\_le}; the lower comparison $C_1 \le C_2$
 (\code{C1\_le\_C2}) proceeds via the cutoff limit of \code{ratio\_le\_C2}
 (integrating over balls and normalizing).  The four kernel-checked algebraic

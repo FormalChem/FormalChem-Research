@@ -1,9 +1,9 @@
 # 非平衡热力学响应猜想的双重尖锐阈值、伴随三线性对偶与 Lean 4 形式化验证
 
-> **一句话核心结论**：围绕 Fancher 与 Horowitz（2026）提出的非平衡稳态响应凸性猜想，本文确立了纯速率凸性成立的两条精确边界（状态数 $N \le 4$ 与 $N \ge 5$、树宽 $\mathrm{tw} \le 2$ 即无 $K_4$ 子式与 $\mathrm{tw} \ge 3$），构造出推翻纯速率凸性却满足固定 $(W,d)$ 猜想的最小 $5$ 态 $8$ 弧图 $G_{5,8}$，证明了伴随三线性坍缩、$\mathrm{C} \iff \text{Eq.\,(8)}$ 等价性与全 $N$ 二分划定理体系，完成了三维超立方体 $Q_3$ 最小敏感度（$1/4$ 而非 $3/4$）的形式化勘误，并在 Lean 4 内核中以零 `sorry` 与标准三公理验证了全部 $39$ 个源文件（$21{,}315$ 行、$318$ 个公开定理，含 `FixedWDAndSI1/` 扩展的 $94$ 个公开定理与 $642/642$ 份逐根整数 SI-1 证书）。
+> **一句话核心结论**：围绕 Fancher 与 Horowitz（2026）提出的非平衡稳态响应凸性猜想，本文确立了纯速率凸性成立的两条精确边界（状态数 $N \le 4$ 与 $N \ge 5$、树宽 $\mathrm{tw} \le 2$ 即无 $K_4$ 子式与 $\mathrm{tw} \ge 3$），构造出推翻纯速率凸性却满足固定 $(W,d)$ 猜想的最小 $5$ 态 $8$ 弧图 $G_{5,8}$，证明了伴随三线性坍缩、$\mathrm{C} \iff \text{Eq.\,(8)}$ 等价性与全 $N$ 二分划定理体系，完成了三维超立方体 $Q_3$ 最小敏感度（$1/4$ 而非 $3/4$）的形式化勘误，并在 Lean 4 内核中以零 `sorry` 与标准三公理验证了全部 $58$ 个源文件（$24{,}407$ 行、$457$ 个公开定理，含基础套件 $24$ 文件 / $224$ 定理、`FixedWDAndSI1/` 扩展 $33$ 文件 / $224$ 定理与 $642/642$ 份逐根整数 SI-1 证书，以及独立模块 `BipartiteCutAllN.lean`；扩展中的全 $N$ SI Theorem 1 `all_N_si1` / `all_N_multiSI1` 与支撑界 $|\mathrm{supp}(\sigma)|\le 2N-2$ 已于 `research/integration` @ `10999010` 构建并通过公理审计）。
 
 - **英文原题**：*Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher–Horowitz Nonequilibrium Response Conjectures*
-- **论文全文（19 页 PDF）**：[`main.pdf`](paper/main.pdf)（源码 [`main.tex`](paper/main.tex)）
+- **论文全文（21 页 PDF）**：[`main.pdf`](paper/main.pdf)（源码 [`main.tex`](paper/main.tex)）
 - **Lean 4 形式化代码库**：[`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)
 
 ---
@@ -22,7 +22,7 @@ $$
 
 1. **凸响应表示（主文 Eq.\,(6)）**：稳态对数响应落在 $\mathcal{U}(G)$ 诱导响应的凸包内；
 2. **可观测量敏感度界（主文 Eq.\,(8)）**：任意状态可观测量 $Q$ 的稳态敏感度受限于 $\max_{\alpha\in\mathcal{U}(G)} \operatorname{Cov}_\pi(Q, G^\alpha(d))$；
-3. **补充材料定理 1（SI Theorem 1）**：每个唯一可构造树族都是严格主导树族，即 $\mathcal{U}(G) = \mathcal{D}(G)$。
+3. **补充材料定理 1（SI Theorem 1）**：Fancher 与 Horowitz 在补充材料（Section "Every physical-realizable tree family is uniquely constructable", Theorem 1）中已证明每个唯一可构造树族都是严格主导树族，即 $\mathcal{U}(G) = \mathcal{D}(G)$；本工作给出该已知定理的独立纯组合 Edmonds 收缩证明（不依赖 LP 对偶）、新的支撑稀疏界 $|\mathrm{supp}(\sigma)|\le 2N-2$，以及覆盖任意 $N$ 的首个无条件 Lean 4 内核形式化（`all_N_si1` / `all_N_multiSI1`）。
 
 然而，在原始论文给出 $N=3$ 的显式证明之后，通往一般网络的道路被三道“高墙”阻挡：第一，文献中混杂了不依赖扰动方向 $d$ 的矩阵级凸性（本文区分为未中心化猜想 A 与中心化猜想 B）与固定 $(W,d)$ 下的向量级凸性（猜想 $\mathrm{C}'$ 与 C），二者的逻辑层级与失效维度不明；第二，随着状态数 $N$ 增大，矩阵树多项式次数按 $N(N-1)$ 增长，直接推广 $N=3$ 的均值不等式在 $N=4$ 的 $9$ 弧图上即遭遇精确 Farkas 不可行障碍；第三，对于一般固定 $(W,d)$ 猜想 C 与 SI Theorem 1，多根生成树耦合对应于 $N$ 个拟阵交集多面体的整性问题，远超传统二拟阵工具的适用范围。
 
@@ -100,23 +100,23 @@ flowchart TD
 
 全部机械化验证代码位于 [`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)，基于 **Lean 4 `v4.36.0`** 与 **Mathlib `v4.36.0`**，通过仓库根目录 `lakefile.toml` 中的 `Conjectures.FancherHorowitz.+` 统一编译：
 
-- **总体规模**：共 **$39$ 个 `.lean` 源文件、$21{,}315$ 行代码、$318$ 个公开 `theorem` 声明**（详见 `main.pdf` Table 3）：
+- **总体规模**：共 **$58$ 个 `.lean` 源文件、$24{,}407$ 行代码、$457$ 个公开 `theorem` 声明**（详见 `main.pdf` Table 3）：
   - **基础库（24 个文件，20,052 行，224 个公开定理）**：包含入口 `Main.lean` 与 $23$ 个库模块（其中 $63$ 项主定理登记于 [`registry/formalization.yaml`](../../registry/formalization.yaml)，另有 $775$ 条私有辅助引理），覆盖 $\mathrm{A}\iff\mathrm{B}$、$N\le 4$ 与 $K_4$-minor-free 双重阈值、$G_{5,8}$ 反例与严格分离、无限正类与多重图提升、伴随三线性对偶与二分划层次、以及 $Q_3$ 勘误的有限速率逼近证明。
-  - **`FixedWDAndSI1/` 扩展（15 个文件，1,263 行，94 个公开定理）**：包含汇总模块 `FixedWDAndSI1.lean`、$13$ 个理论与证书模块（$17$ 个私有定理、$59$ 个公开定义/缩写），以及实时公理审计脚本 `FixedWDAndSI1/Audit.lean`。对 $G_{5,8}$ ($12$)、$H_{5,8}$ ($12$)、$K_4$ ($346$)、$C_6+3$ 弦 ($8$) 与 $K_{2,3}$ ($264$) 五个基准图总计 $319{,}464$ 个树族中的全部 **$642/642$** 个唯一族，以 `decide +kernel` 完成逐根整数主导与双根父交换完备性验证（`perRootSI1_642`，见 Table 2）。
-- **内核审计与标准公理**：全部 $39$ 个文件满足 **`0 sorry`、`0 admit`、`0 native_decide`、`0` 自定义公理、`0 unsafe/implemented_by/extern`、`0 _private.`**，开启 `autoImplicit=false` 与 `relaxedAutoImplicit=false`，经 `Lean.collectAxioms` 实时扫描确认所有核心定理与 `FixedWDAndSI1/` 传递导入的常量均仅依赖 Lean 4 标准经典三公理 `propext`、`Classical.choice` 与 `Quot.sound`。
+  - **`FixedWDAndSI1/` 扩展（33 个文件，3,427 行，224 个公开定理）**：包含汇总模块 `FixedWDAndSI1.lean`（导出 `all_N_multiSI1`）、Gibbs–暴露理论与证书模块、实时公理审计脚本 `FixedWDAndSI1/Audit.lean`，以及全 $N$ 闭包 `AllNSI1.lean` + `AllNSI1/*`（1,222 行、92 个公开定理：`all_N_si1`、`all_N_unique_iff_csf`、`all_N_dominant_iff_csf`、`all_N_support_card_le`、`csf_induction`、`finite_si1`）、`SupportLocalization.lean`（438 行、13 个公开定理：`si1_complete_iff`、`multiSI1_of_underlying`、`multiSI1_iff_underlying`）与 `K5OrbitalSI1.lean` + `K5Orbital/*`（491 行、24 个公开定理：$193$ 个轨道、`allMargins`、`coverage`、`si1`）。对 $G_{5,8}$ ($12$)、$H_{5,8}$ ($12$)、$K_4$ ($346$)、$C_6+3$ 弦 ($8$) 与 $K_{2,3}$ ($264$) 五个基准图总计 $319{,}464$ 个树族中的全部 **$642/642$** 个唯一族，以 `decide +kernel` 完成逐根整数主导与双根父交换完备性验证（`perRootSI1_642`，见 Table 2）。另有独立模块 `BipartiteCutAllN.lean`（928 行、9 个公开定理），未被 `Main.lean` 导入，需作为独立目标构建；`registry/formalization.yaml` 仅登记基础套件的 $63$ 条声明（$20$ 个模块），扩展声明未登记。
+- **内核审计与标准公理**：全部 $58$ 个文件满足 **`0 sorry`、`0 admit`、`0 native_decide`、`0` 自定义公理、`0 unsafe/implemented_by/extern`、`0 _private.` 前缀引用**，开启 `autoImplicit=false` 与 `relaxedAutoImplicit=false`，经 `Lean.collectAxioms` 实时扫描确认所有核心定理与 `FixedWDAndSI1/` 传递导入的常量均仅依赖 Lean 4 标准经典三公理 `propext`、`Classical.choice` 与 `Quot.sound`。
 
 本工作明确区分以下**信任边界与开放前沿**：
 
-1. **内核验证 vs. 外部精确算术的边界**：Theorem 6.1（借助完全双有向 $K_5$ 的 $125^5 = 30{,}517{,}578{,}125$ 个树族、$33{,}588{,}555$ 个多重集和 $21{,}589/21{,}589$ 个唯一族的整数法向量普查，证明所有 $N\le 5$ 强连通多重图满足 SI Theorem 1）、Table 4 中的 $N=4\text{--}12$ 大规模精确有理数 / Fourier–Motzkin / Z3 普查，以及 Section 5 中 $Q_3$ 的 $384^2$ 端点对枚举，均属于外部精确算术计算；相关外部脚本（`tensor_census.py`、`verify_fraction.py` 等）未随 FormalChem 仓库分发，因此 Theorem 6.1 整体未经 Lean 4 内核重放，无法仅凭本仓库单独复现。与之形成对照，Theorem 4.9(3) 的 $642/642$ 份逐根证书与 Theorem 5.1 的 $Q_3$ 有限速率勘误证明完全自包含并在 Lean 4 内核中可独立重放。
-2. **两项严格留存的开放前沿（Section 7）**：
+1. **内核验证 vs. 外部精确算术的边界**：Theorem 6.1 的外部 $K_5$ 普查（$125^5 = 30{,}517{,}578{,}125$ 个树族、$33{,}588{,}555$ 个多重集、$21{,}589/21{,}589$ 个唯一族）、Table 4 中的 $N=4\text{--}12$ 大规模精确有理数 / Fourier–Motzkin / Z3 普查，以及 Section 5 中 $Q_3$ 的 $384^2$ 端点对枚举，均属于外部精确算术计算，相关脚本（`tensor_census.py`、`verify_fraction.py` 等）未随 FormalChem 仓库分发；但 SI Theorem 1 的证明已不再依赖这些外部脚本：$N\le 5$ 由 `K5OrbitalSI1.si1` + `SupportLocalization.si1_complete_iff` + `multiSI1_of_underlying` 内核覆盖，任意 $N$ 由 `all_N_si1` / `all_N_multiSI1` 内核覆盖（Theorem 4.10），外部普查仅作为独立交叉验证；Theorem 4.9(3) 的 $642/642$ 份逐根证书与 Theorem 5.1 的 $Q_3$ 有限速率勘误证明同样完全自包含。
+2. **唯一严格留存的开放前沿（Section 7）**：
    - **一般 $N\ge 5$ 强连通有向图的固定 $(W,d)$ 猜想 C**：反例必位于 $\mathcal{U}(G)\neq\mathcal{F}(G)$、必然在 $d$ 处违反类级表示、且不可能来自单类极限射线。对二分划情形，经同色强连通分量缩并后精确收缩为 $\min(|L|,|R|)\ge 3$ 纯二分图（单侧 $\phi_R\equiv 0$、移位 Voronoi 等路径已被精确证伪，目前 $R$-优先字典序 $\phi_L$ 与等尺度双侧入势 $(\phi_L,\phi_R)$ 在 $1{,}416/1{,}416$ 算例上全部通过）；对一般多水平势 $v\in\mathbb{R}^V$，如 `g#28` 的 $4$-水平障碍所示，证明必须构造至少 $3$ 族以上的真正凸组合以克服跨割干涉。
-   - **一般 $N\ge 6$ 的 SI Theorem 1（$\mathcal{U}(G)=\mathcal{D}(G)$）**：经 Theorem 4.9(1)–(2) 归约后，等价于多生成树交集多面体 $Q(m(\sigma))=\{(x_1,\dots,x_N)\in\prod_k P_k : \sum_k x_k = m(\sigma)\}$ 的整性问题（包含分数点时是否必含第二个整数点），在 $N\ge 6$ 的一般图上仍待解析证明。
+   - **SI Theorem 1（$\mathcal{U}(G)=\mathcal{D}(G)$）——已在任意 $N$ 上解决**：`AllNSI1.all_N_si1` 与 `FixedWDAndSI1.all_N_multiSI1` 在 Lean 4 内核中对任意有限有向（多重）图证明该等价，并给出 $|\mathrm{supp}(\sigma)|\le 2N-2$；早先经 Theorem 4.9(1)–(2) 归约到多生成树交集多面体整性问题的路径已被 Edmonds 模块收缩与整数权重提升构造性解决。
 
 ---
 
 ## 5. 学术意义与快速导读路线
 
-在物理与数学交叉意义上，本文首次厘清了 Fancher–Horowitz 响应界理论的精确有效域：纯速率凸性（不依赖扰动方向 $d$）并非对任意网络普适，其失效纯粹是非平衡细致平衡破缺与高树宽（$\mathrm{tw}\ge 3$、$N\ge 5$）共同作用的结果；但在真实生化与反应动力学中广泛出现的单环、仙人掌、广义 $\Theta$、$K_{2,k}$ 及一切树宽 $\le 2$ 串并联网络（含任意平行反应通道）上，最强的 $\mathrm{A}_{\mathrm{dom}}$ 均无条件成立。同时，伴随三线性坍缩与双根交换非顶点性为剩余两项开放猜想提供了不含行列式的线性规划与凸几何抓手，而 $Q_3$ 勘误则修正了三结合位点受体模型中最小响应敏感度的定量下界。
+在物理与数学交叉意义上，本文首次厘清了 Fancher–Horowitz 响应界理论的精确有效域：纯速率凸性（不依赖扰动方向 $d$）并非对任意网络普适，其失效纯粹是非平衡细致平衡破缺与高树宽（$\mathrm{tw}\ge 3$、$N\ge 5$）共同作用的结果；但在真实生化与反应动力学中广泛出现的单环、仙人掌、广义 $\Theta$、$K_{2,k}$ 及一切树宽 $\le 2$ 串并联网络（含任意平行反应通道）上，最强的 $\mathrm{A}_{\mathrm{dom}}$ 均无条件成立。同时，伴随三线性坍缩与双根交换非顶点性为剩余的固定 $(W,d)$ 猜想 C 提供了不含行列式的线性规划与凸几何抓手，而 $Q_3$ 勘误则修正了三结合位点受体模型中最小响应敏感度的定量下界。
 
 **快速导读路线（对照 [`main.pdf`](paper/main.pdf) 与源码目录）**：
 
@@ -125,4 +125,4 @@ flowchart TD
 - **树宽 $\le 2$ 通用定理与无限正类**：阅读 **Section 3**（核心为 **Section 3.5** 与 **Figure 3**），对应 `TreewidthTwoComplete.lean`、`GeneralizedTheta.lean`、`SingleBranching.lean`、`MultigraphLifting.lean`。
 - **固定 $(W,d)$ 猜想 C 与 `FixedWDAndSI1/` 内核理论**：阅读 **Section 4**（4.1–4.3 伴随对偶与二分划配 **Figure 4**；4.4 排除路径；4.5 Gibbs 类结构与 **Table 2** 的 $642/642$ 证书），对应 `BinaryCutConjectureC.lean`、`AdjointDualityC.lean`、`BipartiteCutC.lean` 及 `FixedWDAndSI1/*.lean`。
 - **$Q_3$ 最小敏感度勘误**：阅读 **Section 5**（配 **Figure 5**），对应 `Q3Erratum.lean`、`Q3ErratumLimit.lean`。
-- **形式化清单、外部普查与开放问题**：查阅 **Section 6**（**Table 3** 完整 $39$ 文件审计表、**Table 4** $N=4\text{--}12$ 普查与 Theorem 6.1 信任边界）及 **Section 7**。
+- **形式化清单、外部普查与开放问题**：查阅 **Section 6**（**Table 3** 完整 $58$ 文件审计表、**Table 4** $N=4\text{--}12$ 普查与 Theorem 6.1 信任边界）及 **Section 7**。

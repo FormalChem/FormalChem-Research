@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "The 21 self-contained research studies under studies/<slug>/, tagged with official FormalChem/chemlib domain names.",
+  "description": "The 23 self-contained research studies under studies/<slug>/, tagged with official FormalChem/chemlib domain names.",
   "studies": [
     {
       "slug": "lj2d-crystallization",
@@ -36,7 +36,7 @@
       "domain": "QuantumChemistry",
       "tier": 1,
       "verification_level": "Full Lean Kernel",
-      "summary": "Unconditional kernel proof of the global Perdew-Sun exact-exchange bounds for all finite-rank, trace-class, and compact one-body density matrices: Stage 8 universal D=512 bound C < 1.091839549855 < 1.091840 (F_x < 1.173357712963 < 1.174, 3,585-module closure, 248,610 audited declarations), D=128 bound C < 1.091996806736 and exact two-electron constant C_2 = C_1 > 1.091817185 (Stage8N2Sharp).",
+      "summary": "Unconditional kernel proof of the global Perdew-Sun exact-exchange bounds for all finite-rank, trace-class, and compact positive contractions (the compact case is via a Lean-proved spectral representation and is stated in extended-real ENNReal form; no finite-trace or finite Bochner functional is asserted without the stated integrability hypotheses): Stage 8 universal D=512 bound C < 1.091839549855 < 1.091840 (F_x < 1.173357712963 < 1.174, 3,585-module closure, 248,610 audited declarations), D=128 bound C < 1.091996806736 and exact two-electron constant C_2 = C_1 > 1.091817185 (Stage8N2Sharp).",
       "paper_pdf": "studies/perdew-sun-exact-exchange/paper/main.pdf",
       "zh_guide": "studies/perdew-sun-exact-exchange/README.zh-CN.md",
       "lean_targets": [
@@ -156,7 +156,8 @@
         "studies/morse8-global-optimality/workspaces/Morse8Lean",
         "lean/Conjectures/MorseAnd2DLJ"
       ],
-      "workspace_verify_cmd": "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages"
+      "workspace_verify_cmd": "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages",
+      "verification_note": "Core-only verification runs the hand-written core modules and separation/Gram covers and does not generate CombinedResult or check unique_unconditional. Full verification of Morse8.unique_unconditional requires the external morse3d archive directories: python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives <results_m8_rho3>/archives --clusters <morse3d> -j 8 (see studies/morse8-global-optimality/README.md)."
     },
     {
       "slug": "lj2d-clusters-and-morse",
@@ -212,7 +213,7 @@
       "lean_targets": [
         "lean/Conjectures/LowerEndotacticPersistence"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.LowerEndotacticPersistence.Main"
+      "workspace_verify_cmd": "lake build Conjectures.LowerEndotacticPersistence.Main Conjectures.LowerEndotacticPersistence.GMASRegime2A Conjectures.LowerEndotacticPersistence.Examples.BlowUp3D"
     },
     {
       "slug": "enzyme-crnt",
@@ -230,11 +231,11 @@
     },
     {
       "slug": "catalysis-hopf-erk",
-      "title": "Tristability and Five Positive Steady States in the Full ERK Dual-Site Phosphorylation Network: Disproof of Conjecture 5.10",
+      "title": "Tristability and Five Positive Steady States in the Full ERK Dual-Site Phosphorylation Network: Disproof of Conjecture 5.10 and a Complete Lean 4 Formalization",
       "domain": "Kinetics",
       "tier": 3,
       "verification_level": "Full Lean Kernel",
-      "summary": "An explicit rate vector gives five positive steady states, three stable, refuting Conjecture 5.10; proven upper bounds show the maximum is (5,3).",
+      "summary": "Explicit rational rates give five positive steady states in one compatibility class of the full 18-reaction ERK network, three with negative spectral abscissa (Hurwitz stable, certified by exact integer interval Gershgorin certificates), refuting Conjecture 5.10; matching upper bounds prove the exact maximum is (5,3), and the k_on=0 subnetwork attains (3,2). Saddle spectral index counts rest on outward-rounded rational interval Routh certificates not distributed with the repository; the companion Feliu-Kaihnsa suite gives spectral counterexamples to the catalytic reverse-step deletion conjecture.",
       "paper_pdf": "studies/catalysis-hopf-erk/paper/main.pdf",
       "zh_guide": "studies/catalysis-hopf-erk/README.zh-CN.md",
       "lean_targets": [
@@ -262,7 +263,7 @@
       "domain": "StatisticalMechanics",
       "tier": 2,
       "verification_level": "Full Lean Kernel",
-      "summary": "Unconditional proof of ConjectureE 3 n 5, ConjectureL 3 n 5, and ConjectureL 3 5 n for every n >= 1, plus the quintic continuum limit.",
+      "summary": "Unconditional proof of ConjectureE 3 n 5, ConjectureL 3 n 5, and ConjectureL 3 5 n for every n >= 1, plus the quintic continuum limit (5,100 Lean 4.36.0 modules, 36,844 kernel environment constants, 42/42 boundary charts); root-Lake companion modules are independent and mostly conditional/asymptotic.",
       "paper_pdf": "studies/refined-bmv-d3-m5/paper/main.pdf",
       "zh_guide": "studies/refined-bmv-d3-m5/README.zh-CN.md",
       "lean_targets": [
@@ -277,7 +278,7 @@
       "domain": "StatisticalMechanics",
       "tier": 3,
       "verification_level": "Full Lean Kernel",
-      "summary": "Rate-only conjectures proved below sharp state-count (N <= 4) and K4-minor thresholds and refuted at N >= 5, plus the FixedWDAndSI1 extension.",
+      "summary": "Rate-only Fancher-Horowitz conjectures proved below sharp state-count (N <= 4) and K4-minor thresholds and refuted at N >= 5, with minimal positive-rate counterexamples, adjoint trilinear duality for the fixed-(W,d) sensitivity bound, and a Q3 minimal-sensitivity erratum; the registered 63 declarations cover the 20-module base suite, while the 33-file FixedWDAndSI1 extension (642/642 per-root SI-1 certificates, unconditional all-N SI Theorem 1 with support bound |supp(sigma)| <= 2N-2) and standalone BipartiteCutAllN are kernel-verified but not registered.",
       "paper_pdf": "studies/fancher-horowitz-tur/paper/main.pdf",
       "zh_guide": "studies/fancher-horowitz-tur/README.zh-CN.md",
       "lean_targets": [
@@ -287,11 +288,11 @@
     },
     {
       "slug": "phase-eq-nrtl",
-      "title": "A Machine-Verified Sufficient Criterion for Strict Convexity of the General n-Component NRTL Gibbs Energy of Mixing",
+      "title": "A Machine-Verified Sufficient Criterion for Strict Convexity of the General n-Component NRTL Gibbs Energy of Mixing, with a Paper-Level Closed-Form Reduction to Tabulated Parameters",
       "domain": "Thermodynamics",
       "tier": 4,
       "verification_level": "Full Lean Kernel",
-      "summary": "A closed-form O(n^2) criterion, explicit in tabulated parameters, that rules out phase splits for any n.",
+      "summary": "Closed-form O(n^2) criterion 2(1+d)b < 1 in tabulated parameters (d, b) that rules out phase splits for any n, with a kernel-checked ternary three-liquid witness; the Lean kernel proves NRTLConvexityBound and 2(1+d)b < 1 implies strict convexity, while the paper-level endpoint-convexity argument bridging the closed-form column oscillations (d, b) to that predicate is instantiated in the kernel only for the symmetric family.",
       "paper_pdf": "studies/phase-eq-nrtl/paper/main.pdf",
       "zh_guide": "studies/phase-eq-nrtl/README.zh-CN.md",
       "lean_targets": [
@@ -312,6 +313,34 @@
         "lean/Conjectures/ZZUnimodality"
       ],
       "workspace_verify_cmd": "lake build Conjectures.ZZUnimodality.Main Conjectures.ZZUnimodality.UnconditionalCatacondensed.Main"
+    },
+    {
+      "slug": "dynamic-electrocatalysis",
+      "title": "Strict Limits and Design Rules for Pulsed Electrocatalysis: A Machine-Checked Envelope Theory from Pure-Potential No-Go to Capacitive Frequency Cutoffs",
+      "domain": "Electrochemistry",
+      "tier": 1,
+      "verification_level": "Full Lean Kernel",
+      "summary": "Universal dynamic envelope bound for any periodic occupation measure, pure-potential pulsing No-Go, binding-energy-modulation envelope with two-step LSR closed form, convexity threshold u_c = 2 ln[(1-alpha)/alpha], slow-pulse selectivity bound, and electrolyzer capacitive frequency cutoff; the continuous periodic-orbit integral bridge is formalized for closed C^1 orbits with bounded waveform and no periodic ODE existence assumption, and the explicit Sabatier/heterogeneous ceilings are proved for arbitrary nonnegative step electron counts n_i >= 0 with exact unit-electron degeneration at n_i = 1 (5 modules, 2,757 lines, 422 environment constants: 115 theorem/lemma, 31 def, 4 structure, 76 alias, nonstandard=0).",
+      "paper_pdf": "studies/dynamic-electrocatalysis/paper/main.pdf",
+      "zh_guide": "studies/dynamic-electrocatalysis/README.zh-CN.md",
+      "lean_targets": [
+        "lean/Conjectures/DynamicElectrocatalysis"
+      ],
+      "workspace_verify_cmd": "lake build Conjectures.DynamicElectrocatalysis.Statement"
+    },
+    {
+      "slug": "mechanism-falsification",
+      "title": "Parameter-Free Falsification of Electrocatalytic Mechanisms from Macroscopic Polarization Curves: A Machine-Checked Curvature, Inversion, and Order-Transfer-Coefficient Theory",
+      "domain": "Electrochemistry",
+      "tier": 1,
+      "verification_level": "Full Lean Kernel",
+      "summary": "Tafel curvature no-go for ideal reversible single cycles with first-order transport and series resistance (smooth hF2-free coupled boundary-layer theorem; abstract signed product-accumulation theorem with explicit boundary), exact Frumkin curvature threshold with end-to-end implicit-function deriv proofs for the two-step full-kinetic model and inversion lower bound, RDS-free reaction-order-transfer-coefficient cone, general nonnegative-step-electron selectivity box, and spanning-tree response boxes for arbitrary linear networks (7 modules, 6,206 lines, 564 environment constants: 202 theorem/lemma, 67 def, 3 structure, NONSTANDARD=0).",
+      "paper_pdf": "studies/mechanism-falsification/paper/main.pdf",
+      "zh_guide": "studies/mechanism-falsification/README.zh-CN.md",
+      "lean_targets": [
+        "lean/Conjectures/MechanismFalsification"
+      ],
+      "workspace_verify_cmd": "lake build Conjectures.MechanismFalsification.Statement"
     }
   ]
 }

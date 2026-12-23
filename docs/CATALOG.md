@@ -9,7 +9,7 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 | `MaterialsAndSolidState` | 2 | 0 | 0 | 0 |
 | `Structure` | 4 | 0 | 1 | 0 |
 | `Kinetics` | 3 | 3 | 2 | 0 |
-| `Electrochemistry` | 1 | 2 | 1 | 0 |
+| `Electrochemistry` | 3 | 2 | 1 | 0 |
 | `StatisticalMechanics` | 2 | 0 | 1 | 0 |
 | `Thermodynamics` | 1 | 0 | 1 | 0 |
 | `OrganicAndInorganic` | 1 | 0 | 0 | 0 |
@@ -18,7 +18,7 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 
 ---
 
-## 1. Frontier research studies (`studies/`, 21)
+## 1. Frontier research studies (`studies/`, 23)
 
 Each study bundles a compiled paper (`paper/`), an English landing page (`README.md`), a Chinese
 deep-dive guide (`README.zh-CN.md`), and its `workspaces/` and `evidence/` where present.
@@ -33,7 +33,7 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 | [`coulomb-hk-vrep/`](../studies/coulomb-hk-vrep/) | [PDF](../studies/coulomb-hk-vrep/paper/main.pdf) | [中文](../studies/coulomb-hk-vrep/README.zh-CN.md) | Lean Cert + Analytic Paper | Quantitative Hohenberg-Kohn inversion for 3D Coulomb systems |
 | [`coupled-cluster-ccd/`](../studies/coupled-cluster-ccd/) | [PDF](../studies/coupled-cluster-ccd/paper/main.pdf) | [中文](../studies/coupled-cluster-ccd/README.zh-CN.md) | Full Lean Kernel | Complete intersection classification of the CCD truncated cluster variety |
 | [`muller-q2-atomic/`](../studies/muller-q2-atomic/) | [PDF](../studies/muller-q2-atomic/paper/main.pdf) | [中文](../studies/muller-q2-atomic/README.zh-CN.md) | Lean Cert + Analytic Paper | Müller lower-bound conjecture fails for physical spin $q=2$ |
-| [`perdew-sun-exact-exchange/`](../studies/perdew-sun-exact-exchange/) | [PDF](../studies/perdew-sun-exact-exchange/paper/main.pdf) | [中文](../studies/perdew-sun-exact-exchange/README.zh-CN.md) | Full Lean Kernel | Global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ (Stage 8 $D=512$: $C < 1.091839549855 < 1.091840$; $C_2 = C_1$) |
+| [`perdew-sun-exact-exchange/`](../studies/perdew-sun-exact-exchange/) | [PDF](../studies/perdew-sun-exact-exchange/paper/main.pdf) | [中文](../studies/perdew-sun-exact-exchange/README.zh-CN.md) | Full Lean Kernel | Global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ (Stage 8 $D=512$: $C < 1.091839549855 < 1.091840$; $C_2 = C_1$; compact case via spectral representation in extended-real form) |
 | [`universal-ionization-67/`](../studies/universal-ionization-67/) | [PDF](../studies/universal-ionization-67/paper/main.pdf) | [中文](../studies/universal-ionization-67/README.zh-CN.md) | Full Lean Kernel | $N_c(Z) \le Z + 160\,Z^{6/7}$ for every nuclear charge $Z \ge 1$ |
 
 ### `MaterialsAndSolidState` (2)
@@ -56,15 +56,17 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
-| [`catalysis-hopf-erk/`](../studies/catalysis-hopf-erk/) | [PDF](../studies/catalysis-hopf-erk/paper/main.pdf) | [中文](../studies/catalysis-hopf-erk/README.zh-CN.md) | Full Lean Kernel | Tristability and five positive steady states in the full ERK network |
+| [`catalysis-hopf-erk/`](../studies/catalysis-hopf-erk/) | [PDF](../studies/catalysis-hopf-erk/paper/main.pdf) | [中文](../studies/catalysis-hopf-erk/README.zh-CN.md) | Full Lean Kernel | Tristability and five positive steady states in the full ERK network: disproof of Conjecture 5.10 with sharp spectral/Hurwitz certificates |
 | [`enzyme-crnt/`](../studies/enzyme-crnt/) | [PDF](../studies/enzyme-crnt/paper/main.pdf) | [中文](../studies/enzyme-crnt/README.zh-CN.md) | Full Lean Kernel | Two open conjectures in enzymatic chemical reaction network theory resolved |
 | [`lower-endotactic-persistence/`](../studies/lower-endotactic-persistence/) | [PDF](../studies/lower-endotactic-persistence/paper/main.pdf) | [中文](../studies/lower-endotactic-persistence/README.zh-CN.md) | Full Lean Kernel | Uniform persistence in arbitrary-dimension lower-endotactic reaction networks |
 
-### `Electrochemistry` (1)
+### `Electrochemistry` (3)
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
 | [`electrocatalysis-limits/`](../studies/electrocatalysis-limits/) | [PDF](../studies/electrocatalysis-limits/paper/main.pdf) | [中文](../studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic-thermodynamic limits in multi-step electrocatalysis |
+| [`dynamic-electrocatalysis/`](../studies/dynamic-electrocatalysis/) | [PDF](../studies/dynamic-electrocatalysis/paper/main.pdf) | [中文](../studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
+| [`mechanism-falsification/`](../studies/mechanism-falsification/) | [PDF](../studies/mechanism-falsification/paper/main.pdf) | [中文](../studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves: smooth boundary-layer curvature, end-to-end two-step Frumkin deriv, and general-$n$ selectivity boxes |
 
 ### `StatisticalMechanics` (2)
 
@@ -77,7 +79,7 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
-| [`phase-eq-nrtl/`](../studies/phase-eq-nrtl/) | [PDF](../studies/phase-eq-nrtl/paper/main.pdf) | [中文](../studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy |
+| [`phase-eq-nrtl/`](../studies/phase-eq-nrtl/) | [PDF](../studies/phase-eq-nrtl/paper/main.pdf) | [中文](../studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a paper-level closed-form reduction to tabulated parameters |
 
 ### `OrganicAndInorganic` (1)
 

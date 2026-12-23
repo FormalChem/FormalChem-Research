@@ -42,7 +42,7 @@ The formalization is organised as four modules. Each count below is the number o
 |---|---|---:|
 | [`LJ8SoundnessKernel.lean`](LJ8SoundnessKernel.lean) | Pair-potential algebra and the exact pair lower bounds ($-1$, and $-1/4$ for weak pairs); dilation formula, virial identity and energy shift; collision-freeness as pair positivity; traceless-tensor Gram PSD and the lifted tensor cut; centred Gram PSD, trace and moment identities; the rank-three distance moment inequality (also at $N = 7, 8$); abstract soundness of LP duality and of vertex deletion; the zero-long-pair stationary exclusion | 28 |
 | [`LJ8UpperAndSeparation.lean`](LJ8UpperAndSeparation.lean) | The explicit rational $C_s$ and $D_{2d}$ witnesses and their upper bounds; the strong/weak dichotomy for squared distances; short-pair elimination given $r_{\min} > 9013/10000$; the energy-only sublevel bounds $r_{\min} > 0.83647$, $0.8364$ and $5/6$; single-particle translation derivative and the axial force balance at a stationary point | 14 |
-| [`LJ8SparseGraphExclusion.lean`](LJ8SparseGraphExclusion.lean) | Soundness of the traceless-tensor, centred-Gram and RLT cut families and of rational dual and Farkas lower-bound certificates; exact exclusion of the zero-weak-edge and one-weak-edge configurations by rational trapezoid/slab certificates | 8 |
+| [`LJ8SparseGraphExclusion.lean`](LJ8SparseGraphExclusion.lean) | Soundness of the traceless-tensor, centred-Gram and RLT cut families and of rational dual and Farkas lower-bound certificates; exact exclusion of the zero-weak-edge and one-weak-edge configurations by rational trapezoid/slab certificates (masks $0$ and $134217728$; these three analytic exclusion theorems are not consumed by the assembly path, since the same masks are closed by the replay's `root_lp`) | 8 |
 | [`LJ8RigidityUniqueness.lean`](LJ8RigidityUniqueness.lean) | Weak-edge energy counting and the at-most-ten-weak-edges bound; Frobenius and Procrustes estimates (projector contraction, cross-Gram and midpoint bounds, displacement and rigid-motion orthogonality); Taylor's theorem with integral remainder and its coercivity form; Gershgorin positivity; the sliced-Hessian strict-minimum theorem; the certificate constant checks; distance-error reduction and the existence of an orthogonal Procrustes alignment; the global assembly theorem | 28 |
 | **Total** | | **78** |
 
@@ -116,7 +116,7 @@ export LJ8_ARCHIVE_ROOT=/path/to/unpacked/archive
 
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
-nice -n 10 python3 -B Conjectures/LJ8GlobalMin/scripts/verify_all_non_cs.py \
+nice -n 10 python3 -B studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py \
   --workers 8 --include-cs "$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5"
 ```
 

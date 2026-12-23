@@ -113,7 +113,7 @@ Farkas certificates (tightest bound $-19.821475441$, margin
 $1.375\times10^{-5}$ above $\Ueight$). Fifth, the remaining $\Cs$ graph is
 closed by a $160$-bit, $32$-slice Taylor-integrated Procrustes--Hessian
 rigidity ball and a localisation tree of $5\,927$ nodes with $0$ open leaves.
-The logical assembly is formalised in Lean~4.34.1 across four modules ($78$
+The logical assembly is formalised in Lean~4.36.0 across four modules ($78$
 explicit public theorems plus $7$ structure-generated lemmas, $85$ audited
 entries; no \texttt{sorry}, no \texttt{native\_decide}; axioms
 \texttt{[propext, Classical.choice, Quot.sound]}). Lean certifies that the
@@ -300,7 +300,7 @@ layers and one machine-checked logical assembly layer, treated in
         $\lambda_0=4262231/5000000$) closes all $2\,964$ leaves ($2\,685$
         excluded, $279$ glued) of the $\Cs$ localisation tree with $0$ open
         leaves.
-  \item \emph{Logical assembly} (\cref{sec:lean}): a single Lean~4.34.1 theorem
+  \item \emph{Logical assembly} (\cref{sec:lean}): a single Lean~4.36.0 theorem
         combines the computational hypotheses into $\En(X)=\En(\YCS)$ and
         $X\cong\YCS$.
 \end{enumerate}
@@ -455,30 +455,52 @@ to its replay check.
 Let $X,Y\in(\R^3)^8$ and let $\mathrm{ref}$ assign a reference squared distance
 to every pair. Assume:
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
-  \item $X$ is a global minimiser in the sense of \cref{def:minimiser};
-  \item $Y$ is collision-free, centred, and $\En(Y)\le\Ueight$;
+  \item $X$ is a global minimiser in the sense of \cref{def:minimiser} (Lean: \code{hmin});
+  \item $Y$ is collision-free, centred, and $\En(Y)\le\Ueight$ (Lean: \code{hYfree}, \code{hY}, \code{hYupper});
   \item $\langle v,Y^{\!\top}Yv\rangle\ge\lambda_0\langle v,v\rangle$ for all
-        $v\in\R^3$, with $\lambda_0=4262231/5000000$;
+        $v\in\R^3$, with $\lambda_0=4262231/5000000$ (Lean: \code{hgram});
   \item $\sum_{e}(\mathrm{dist}_e(Y)-\mathrm{ref}_e)^2\le\code{referenceErrorSq}$,
         i.e.\ at most
-        \code{7/365375409332725729550921208179070754913983135744};
+        \code{7/365375409332725729550921208179070754913983135744}
+        (Lean: \code{hRef});
   \item every global minimiser is separated: $q_{ij}>(9013/10000)^2$ for all
-        $i\neq j$;
+        $i\neq j$ (Lean: \code{hsep});
   \item every global minimiser with $\En\le\Ueight$ passes the incident-edge
-        filters (\cref{eq:incident});
+        filters (\cref{eq:incident}) (Lean: \code{hincident});
   \item every separated global minimiser with at most ten weak edges passing
         the incident filters and not relabelling-equivalent to $G_{\Cs}$
-        satisfies $\En>\Ueight$;
+        satisfies $\En>\Ueight$ (Lean: \code{hexclude});
   \item every global minimiser whose weak graph equals $G_{\Cs}$ either
         satisfies $\En>\Ueight$, or admits a relabelling $\tau$ satisfying
         $\mathrm{weakEdges}(\mathrm{relabel}\,\tau\,X)=\code{csWeakEdges}$ with
         either $\mathrm{referenceError}(\tau X)\le\code{distanceMax}$ or
-        $\mathrm{gramReferenceError}(\tau X)\le\code{gramMax}$;
+        $\mathrm{gramReferenceError}(\tau X)\le\code{gramMax}$ (Lean: \code{hleaves});
   \item a $32$-slice Hessian certificate for $\En$ at $Y$ holds with radius
-        $R_{\max}=403/10000$.
+        $R_{\max}=403/10000$ (Lean: \code{cert}).
 \end{enumerate}
 Then $\En(X)=\En(Y)$ and $X\cong Y$.
 \end{theorem}
+
+\Cref{thm:assembly} corresponds to the $11$ named hypotheses of
+\code{lj8\_global\_uniqueness\_assembly} (\code{hmin}, \code{hYfree}, \code{hYupper},
+\code{hY}, \code{hgram}, \code{hRef}, \code{hsep}, \code{hincident}, \code{hexclude},
+\code{hleaves}, \code{cert}), with \code{hYfree}, \code{hY}, \code{hYupper} grouped
+as (ii).
+
+\begin{remark}[Hypotheses not encoded in the Lean assembly]
+\label{rem:assembly-gaps}
+Two ingredients are used on the replay side but are not hypotheses of
+\cref{thm:assembly}. First, the diameter bound $D_8<24827/10000$ (Layer~C) is needed
+to place every minimiser's squared distances in the box \cref{eq:box} before the
+replay can apply the paragraphs discharging (vi)--(viii); in particular
+\code{lj8\_one\_weak\_a\_minus\_excluded} assumes $\mathrm{sqDist}(X,i_0,j_0)\le
+\code{diameterSq}$ explicitly. The assembly theorem itself carries no diameter
+hypothesis. Second, \cref{thm:assembly} assumes a reference point $Y$ satisfying
+(ii)--(v) and (ix); no Lean theorem in this repository asserts the existence of such
+a $Y$. The existence of $Y$ is supplied by the external Krawczyk certificate, while
+the Lean witness \code{lj8\_Cs\_witness\_upper\_bound} certifies only the distinct
+configuration \code{csConfig} (see \cref{tab:trust}).
+\end{remark}
 
 The exact rational thresholds in hypothesis~(viii) are
 \begin{equation}
@@ -831,7 +853,11 @@ lies in the exact box
   \end{cases}
   \label{eq:box}
 \end{equation}
-with the outward-rounded dyadic endpoints \cref{eq:dyadic}. The energy is linear
+with the outward-rounded dyadic endpoints \cref{eq:dyadic}. (The Lean-side sparse
+exclusion uses the strictly wider strong-edge box
+$[8123/10000,\ 195431/100000]$, which contains the interval in \cref{eq:box}; the
+direction is conservative, but the interval actually checked in the kernel is the
+wider one, see \code{LJ8SparseGraphExclusion.lean}.) The energy is linear
 in the lifted variables $(q_e^{-6},q_e^{-3})$, subject to three constraint
 families:
 \begin{itemize}[leftmargin=1.4em]
@@ -846,12 +872,23 @@ families:
         \citep{eckartyoung1936,lasserre2001}.
 \end{itemize}
 Virial-shifted rows ($3q^{-6}-4q^{-3}$) require stationarity (\cref{eq:virial}),
-and order-RLT rows require their canonical ordering region; every cut is
-formally proved sound in Lean (\code{lp\_dual\_certificate\_sound},
+and order-RLT rows require their canonical ordering region. The soundness of the
+certificate \emph{forms} is proved in Lean (\code{lp\_dual\_certificate\_sound},
 \code{DualLowerCertificate.sound}, \code{FarkasCertificate.sound},
-\code{RLTCut.sound}, \code{GramCut.sound}, \code{TracelessCut.sound}). Each
-graph is excluded by either a rational \emph{dual certificate} (yielding a
-lower bound $>\Ueight$) or a rational \emph{Farkas certificate}
+\code{RLTCut.sound}, \code{GramCut.sound}, \code{TracelessCut.sound}), and on the
+$m=0$ and $m\le1$ boards the row-validity hypotheses are discharged row by row
+inside the kernel by \code{checkedRows0} and \code{checkedRows1} (18 rows each;
+\cref{sec:lean}). The concrete row families used by the replay are broader: the
+reported \code{rows\_by\_family} includes \code{secant\_W}, \code{tangent\_W},
+\code{RLT}, \code{Heron}, \code{distance\_moment},
+\code{centered\_distance\_moment}, \code{triangle}, \code{potential},
+\code{subcluster}, \code{graph\_subcluster}, and \code{rank\_three}. Of these,
+\code{Heron}/\code{triangle}, the \code{secant}/\code{tangent} potential envelopes,
+\code{potential}, and \code{subcluster} have no Lean theorem; their box validity is
+carried by the replay's exact-residual checks and random stress tests
+(\cref{sec:layer-d} and \cref{sec:trust}), which are pressure tests rather than
+proofs. Each graph is excluded by either a rational \emph{dual certificate}
+(yielding a lower bound $>\Ueight$) or a rational \emph{Farkas certificate}
 \citep{farkas1902} (exhibiting infeasibility). Both are replayed by
 \code{studies/lj8-global-optimality/evidence/scripts/verify\_all\_non\_cs.py} with exact rational arithmetic and no SDP solver
 (\code{clarabel\_imported} $=$ false).
@@ -908,6 +945,9 @@ binary-partition SDP relaxation. The tightest bound across all $1\,055$ graphs
 occurs in Stage~10 at $-19821475441/10^9=-19.821475441$, exceeding $\Ueight$ by
 only $275023/20000000000=1.375115\times10^{-5}$ (relative margin
 $7\times10^{-7}$), underscoring why exact rational arithmetic is indispensable.
+This narrow margin also means any floating-point replay fails; third-party
+replication must use the same exact-rational path, and the replay's explicit
+assertion that \code{clarabel} is not imported is a necessary condition.
 
 Stage~10 opens with $15$ non-$\Cs$ graphs and excludes $12$---including the
 $D_{2d}$ local minimum (mask $126126144$, energy $-19.765297850906462628\ldots$)
@@ -1093,7 +1133,7 @@ leaves sit comfortably below $\code{gramMax}\approx2.603\times10^{-3}$.
 
 \subsection{The four Lean~4 modules and assembly proof}
 
-The formalisation uses Lean~4.34.1 and Mathlib \citep{demoura2021,mathlib2020}
+The formalisation uses Lean~4.36.0 and Mathlib \citep{demoura2021,mathlib2020}
 across four modules (\cref{tab:lean}), with zero custom axioms, zero
 \code{sorry}, and zero \code{native\_decide}. Every audited declaration depends
 solely on \texttt{[propext, Classical.choice, Quot.sound]}. Beyond the
@@ -1101,14 +1141,15 @@ $28+14+8+28=78$ explicit public theorems, \code{LJ8RigidityUniqueness} carries
 $7$ structure-generated projection/constructor lemmas for
 \code{SlicedHessianCertificate} ($35$ audited entries there, $85$ across the
 four \code{LJ8*.verify-axioms.log} files; $67$ total public source declarations
-in \code{LJ8RigidityUniqueness.lean} at SHA-256 \code{1aa8ad87\ldots}, verified
-axiom-clean and byte-identical on recompilation in an independent round-two
-blind review).
+in \code{LJ8RigidityUniqueness.lean} at SHA-256
+\code{f3aa700bf7d1104a5b4be660f24912b8d2d24983ecf3af3c5765496499e272bd}).
+The axiom audit is recorded in the \code{LJ8*.verify-axioms.log} outputs; it is
+not re-executed by this paper's text.
 
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{The four Lean~4.34.1 modules. ``Thms'' counts explicit public
+\caption{The four Lean~4.36.0 modules. ``Thms'' counts explicit public
 theorems; \texttt{LJ8RigidityUniqueness} also carries $7$ structure-generated
 lemmas ($85$ audited entries total across the \texttt{LJ8*.verify-axioms.log}
 files, depending only on \texttt{[propext, Classical.choice, Quot.sound]}).}
@@ -1144,7 +1185,11 @@ analytic exclusions for the $m=0,1$ weak-edge stars
 \code{lj8\_one\_weak\_a\_minus\_excluded}, masks $0$ and $134217728$, which
 Stage~2 also closes by \code{root\_lp}), whereas Stage~2's
 \code{max\_weak\_edge\_cover} closes two distinct $m=2$ graphs (masks
-$50331648$ and $201326592$).
+$50331648$ and $201326592$). These three analytic exclusion theorems
+(\code{lj8\_zero\_weak\_a\_minus\_excluded}, \code{lj8\_one\_weak\_a\_minus\_excluded},
+and \code{lj8\_zero\_long\_stationary\_excluded}) are not consumed by the assembly
+path; their logical contribution to \cref{thm:main} inside Lean is nil, because the
+same masks are closed by the replay's \code{root\_lp} certificates.
 
 Inside \code{LJ8RigidityUniqueness}, \code{lj8\_global\_uniqueness\_assembly}
 (\cref{thm:assembly}) chains the pieces cleanly without inspecting numerical
@@ -1243,7 +1288,23 @@ Layer~C & $L_5,L_6,L_7$, $D_8<24827/10000$
         hypotheses~(ii)--(ix) from finite certificates using exact
         \code{Fraction} arithmetic, explicitly asserting that \code{clarabel} is
         not imported (\code{clarabel\_imported} $=$ false). No floating-point
-        tolerance enters any exclusion bound or comparison with $\Ueight$.
+        tolerance enters any exclusion bound or comparison with $\Ueight$
+        (display-only receipt fields such as \code{tail\_bound},
+        \code{energy\_lower}, and \code{max\_force\_identity\_error} are
+        illustrative; all decisions use exact fractions). The implementation of
+        the row-validity checks (\code{check\_support}, \code{exact\_psd}) lives
+        in archived modules (\code{lj8\_stage6}, \code{lj8\_stage2},
+        \code{problem}, \code{spectral}) that are not distributed in this
+        repository; whether those checks establish row validity on the whole box
+        or only at sample points cannot be determined from this checkout. In
+        the receipt \code{master\_cs\_localization\_receipt.json},
+        \code{open\_leaves} and \code{graph\_localization\_proved} are derived
+        in \code{verify\_cs\_v5.py} from the unresolved frontier list
+        (\code{open\_count = len(rows)}, \code{open\_leaves = open\_count},
+        \code{graph\_localization\_proved = not rows}) and cross-checked against
+        the tree partition counts:
+        \code{original\_subtrees} $=\{186\text{ closed},0\text{ open}\}$,
+        \code{frontier} $=[]$, and the leaf accounting $2\,685+279=2\,964$.
   \item \emph{External smaller-cluster constants.} The four constants
         $L_5,L_6,L_7$ and $D_8<24827/10000$ are imported from
         \citet{xinzeli2026}. Our replay verifies \code{exact\_agreement} of the
@@ -1347,7 +1408,8 @@ across proof orchestration, semidefinite and interval certificate generation,
 exact-rational verifier engineering, Lean~4 formalisation, independent
 cross-model blind review, and manuscript preparation. Every mathematical claim
 is backed either by machine-checked Lean~4 proofs or by independent,
-solver-free exact-rational certificate replay, and all Lean modules and
+solver-free exact-rational certificate replay (Lean: soundness and conditional
+assembly; replay: numerical hypotheses), and all Lean modules and
 computational pipelines underwent cross-family blind verification. Project
 supervision and full scholarly responsibility for the accuracy, integrity, and
 claims of this paper rest with Keqin Hu. All Lean~4 sources, verification
@@ -1382,7 +1444,12 @@ All rational constants below are copied verbatim from the replay receipts:
 Here $1954305/1000000$ is only Lean's weaker lower bound; the relaxation uses
 the dyadic endpoints \code{strongHi} and \code{weakLo}
 ($2200352685077939/1125899906842624$), overlapping by $2^{-51}$ across $q^\ast$
-(\cref{sec:layer-b}). The witness energy \cref{eq:witness-energy} has
+(\cref{sec:layer-b}). Lean defines \code{strongHi} and \code{weakLo} as constants
+(\code{LJ8SparseGraphExclusion.lean}) but contains no lemma asserting the overlap
+relation $\code{strongHi}-\code{weakLo}=2^{-51}$; that exact rational
+arithmetic identity ($1/2251799813685248 = 2^{-51}$) is not explicitly
+asserted in the distributed replay scripts (if checked programmatically, any
+such assertion resides in the undistributed archived modules). The witness energy \cref{eq:witness-energy} has
 $8561$/$8560$-digit numerator/denominator
 (\code{cs\_upper\_bound\_witness.exact\_energy}), and the margin
 \cref{eq:margin} has $8559$/$8570$ digits (\code{margin\_below\_U\_exact}). The

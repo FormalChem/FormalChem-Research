@@ -189,7 +189,9 @@ As formalized in Section~\ref{sec:formulation}, the Araki--Lieb--Thirring (ALT)
 inequality \cite{lieb1976,araki1990,audenaert2008} and the Lie--Trotter product
 formula give $(E_{n,m})\implies(L_{n,m})$, word-reversal symmetry gives
 $(L_{n,m})\iff(L_{m,n})$, and setting $A=e^{H/n}$ with $n\to\infty$ passes from
-$(E_{n,m})$ to $(\mathcal{C}_m)$.
+$(E_{n,m})$ to $(\mathcal{C}_m)$.  (The formal proof does not import the ALT
+inequality itself: \code{ArakiLiebThirring.lean} derives the needed dyadic
+trace inequality from Schur triangularization and scalar Jensen.)
 
 \subsection{Structural obstructions at \texorpdfstring{$d=3$, $m=5$}{d = 3, m = 5} and roadmap}
 
@@ -201,7 +203,14 @@ for $\min(n,m)\le 2$ (where all eigenbasis walk weights are manifestly
 nonnegative \cite{hagele2026}); $d=3, m=3$ at $n\in\{3,4\}$ ($S_{6,3},S_{7,3}$)
 via H\"agele's reciprocal-ratio AM--GM elimination and blown-up Bernstein
 certificates \cite{hagele2026}; and earlier fixed-order or restricted-spectrum
-certificates archived in \cite{formalchemRefinedBMV}.
+certificates archived in \cite{formalchemRefinedBMV}.  The repository's own
+root-Lake companion development also contains two kernel-checked unconditional
+results outside the $(3,5)$ theorem: \code{refinedBMV\_E1m\_psd} in
+\code{lean/Conjectures/RefinedBMV/\allowbreak Phase6QmALT/\allowbreak RefinedBMVE1m.lean} proves
+\code{ConjectureE d 1 m} for every $d$ and every $m\ge 1$, and \code{rankOne\_E}
+in \code{lean/Conjectures/RefinedBMV/\allowbreak Phase6R1N1/\allowbreak RankOneAllDAllNAllM.lean}
+proves the rank-one case $B=\sigma vv^\ast$ for all $d$ and $n$ with $m\ge 2$
+and \code{Even m} or $0 \le \sigma$.
 
 At $d=3$ and $m=5$, two obstructions arise simultaneously.  First, $3^5=243$
 closed $5$-walks enter the eigenbasis expansion, and $90$ of them carry the
@@ -307,6 +316,16 @@ In \code{SpecDefeq.lean}, pure kernel reflexivity (\code{rfl}) confirms that
 all nine core symbols in the narrow-import mirror
 \code{RefinedBMV.Phase5R3.Mirror} are definitionally equal to the frozen
 definitions in \code{Foundation.lean} and \code{ArakiLiebThirring.lean}.
+The \code{SpecDefeq} gate covers only the workspace \code{RefinedBMV} /
+\code{RefinedBMV.Phase5R3.Mirror} pair; the separate root-Lake copies in
+\code{lean/Conjectures/RefinedBMV/Phase6QmALT/} and
+\code{.../Phase7AsymptoticAndD3M5/} are independent definitions and are not used
+by Theorem~\ref{thm:main}.
+
+Degenerate spectra ($a_i=a_j$) and singular $A$ are covered by continuity:
+\code{MatrixReduction.\allowbreak pathSum\_sorted} approximates any spectrum by a strictly
+increasing one and passes to the limit, and \code{conjectureE\_of\_diagonal}
+requires only $\forall i,\ 0 \le a\,i$.
 
 \subsection{Main Theorem and self-contained bridges}
 
@@ -373,6 +392,8 @@ For all $d,n\in\N$ and $m\ge 1$:
 \end{proposition}
 
 \begin{proof}[Proof outline]
+The formal proof does not import the ALT inequality itself; it derives the
+needed dyadic trace inequality from Schur triangularization and scalar Jensen.
 For~(1), \code{ArakiLiebThirring.lean} constructs a Schur upper-triangularizing
 orthonormal basis (\code{schur\_basis}) and applies scalar Jensen on the
 diagonal (\code{psd\_diag\_pow}) to prove
@@ -608,8 +629,9 @@ in \code{Simplex.lean}):
   \end{align}}
 \item the $4$ remaining interior coefficients (on $s\tau uv^2$, $s\tau u^2v$,
   $s\tau^2uv$, $s^2\tau uv$) are exact positive rational combinations of
-  \eqref{eq:six-rows} (\code{e1112}, \code{e1121}, \code{e1211}, \code{e2111}
-  in \code{Simplex.lean}):
+  \eqref{eq:six-rows} (the local hypotheses \code{e1112}, \code{e1121},
+  \code{e1211}, \code{e2111} inside \code{simplex\_identity} in
+  \code{Simplex.lean}):
   \begin{equation}
     \begin{aligned}
       c_{1112} &= \tfrac{1}{2}R_{113} + \tfrac{1}{3}R_{122} + \tfrac{1}{2}R_{131}
@@ -1051,11 +1073,13 @@ all $5{,}100$ modules.  Its metaprogram inspects \code{env.header.moduleNames}
 and \code{env.header.moduleData}, confirms that every local module is present,
 and calls \code{Lean.collectAxioms} on every kernel environment constant in
 \code{data.constNames}, aborting on any dependency outside
-$\{\code{propext},\,\code{Classical.choice},\,\code{Quot.sound}\}$.  On the
-audited build, \code{Audit.lean} reports:
-\begin{quote}\footnotesize\raggedright
-\code{Lean.collectAxioms modules=5100 declarations=36844 axioms=\#[Classical.choice, propext, Quot.sound] nonstandard=0}
-\end{quote}
+$\{\code{propext},\,\code{Classical.choice},\,\code{Quot.sound}\}$.  On the audited build, \code{Audit.lean} reports $5{,}100$ local modules,
+$36{,}844$ declarations, and that the collected axiom set (sorted by
+\code{Name.lt} in \code{verify.py}) is
+$\{\code{Classical.choice},\,\code{Quot.sound},\,\code{propext}\}$, printing
+\code{nonstandard=0}.  The \code{nonstandard=0} field is a literal in
+\code{verify.py}; the actual guarantee is the \code{throwError} abort on any
+dependency outside the allowed set.
 Here \code{declarations=36844} counts all kernel environment constants
 (\code{data.constNames}) across the $5{,}100$ local modules (definitions,
 theorems, private helpers, and compiler-generated equation lemmas and
@@ -1065,13 +1089,39 @@ recursors).  Static inspection across all $5{,}100$ files confirms:
   \textbf{zero custom \code{axiom}} declarations;
 \item \textbf{Zero \code{native\_decide}} and \textbf{zero \code{ofReduceBool}}
   (every computational check executes inside the kernel via
-  \code{decide +kernel} or definitional reduction);
+  \code{decide}, \code{decide +kernel}, or definitional reduction; static
+  scanning counts $15{,}009$ occurrences of \code{decide +kernel} and $15{,}440$
+  of \code{by decide} across $4{,}484$ files, with zero \code{native\_decide},
+  \code{ofReduceBool}, or \code{trustCompiler});
 \item \textbf{Zero external numeric oracle}: the trusted computing base
   consists solely of the \LeanV{} kernel, Mathlib~v4.36.0, and human semantic
   review confirming that \code{ConjectureE}, \code{ConjectureL}, and
   \code{continuousDefect} faithfully encode Definitions~\ref{def:discrete} and
   \ref{def:continuum}.
 \end{itemize}
+
+\paragraph{Root-Lake companion modules.}
+The directory \code{lean/Conjectures/RefinedBMV/} is an independent companion
+development that is \emph{not} imported by
+\code{workspaces/Phase7D3M5AllN/}; it contains none of the four statements of
+Theorem~\ref{thm:main}.  Aside from the two unconditional subcases noted in
+Section~\ref{sec:intro} (\code{refinedBMV\_E1m\_psd} for $m=1$ and
+\code{rankOne\_E} for rank-one~$B$), its remaining results are conditional or
+asymptotic.  In
+\code{Phase7AsymptoticAndD3M5/D3M5.lean}, the theorem named
+\code{d3\_m5\_unconditional\_of\_sigma\_ge\_prod} carries the nontrivial
+half-space hypothesis \code{diagProd (inBasis hA B)  $\le$  sigma (inBasis hA B)}
+and is conditional on it.  In \code{Phase7AsymptoticAndD3M5/Asymptotic.lean},
+\code{defect\_asymptotic\_limit} and
+\code{conjectureE\_eventually\_of\_leading\_pos} are eventual statements (for
+$n\ge N$), requiring $0<M$ with $M$ the largest eigenvalue of $A$, $m\ge 2$,
+and $0<\code{leading hA M B m}$; \code{Spectral.lean}'s
+\code{leading\_pos\_of\_coupling} additionally requires
+\code{B.PosSemidef  or  (B.IsHermitian  $\wedge$  Even m)} and a nondegenerate
+coupling.  In \code{Phase6R1N1/RankOneAllDAllNAllM.lean}, the module name
+\code{RankOneAllDAllNAllM} should be read as rank-one $B=\sigma vv^\ast$, all
+$d$, all $n$, and all $m\ge 2$ with \code{Even m} or $0 \le \sigma$ (the
+binder \code{\_hn} is unused).
 
 \paragraph{Independent reproduction.}
 From a checkout of \RepoURL{} with Mathlib~v4.36.0 built in
@@ -1119,6 +1169,25 @@ a dimension-free analytic or measure-theoretic proof (e.g.\ via tracial joint
 spectral measures \cite{heinavaara2025}) avoiding dimension-specific walk
 expansions.
 \end{problem}
+
+A kernel-checked negative result in this repository is relevant here.
+In \code{lean/Conjectures/\allowbreak RefinedBMV/\allowbreak Phase6R1N1/\allowbreak Dagger4Refutation.lean},
+\code{not\_continuous\_minimum} proves that for $d=5$, $m=4$, a Hermitian
+(not necessarily positive semidefinite) $B$, and $H=\mathrm{diag}(-\log 20^4,0,0,0,\log 20^4)$,
+the equal-weight point $c=(1/4,\dots,1/4)$ is \emph{not} the minimum over the
+simplex: for $c=(1/2,1/2,0,0)$ one has
+\[
+  \RePart\Tr\bigl((e^{\frac14 H}B)^4\bigr)
+  \;>\;
+  \RePart\Tr\bigl(e^{\frac12 H}B\,e^{\frac12 H}B\,B\,B\bigr),
+\]
+with the integer witness computed in \code{GaussianWitness.lean} by
+\code{decide +kernel} (\code{corner} and \code{center}).  The companion
+\code{not\_discrete\_minimum} gives the analogous refutation for integer
+compositions of $4$.  Hence the Hermitian-$B$ strengthening of
+$(\mathcal{C}_m)$ cannot be proved via the principle that equal weight is
+extremal; this does not refute any claim of Theorem~\ref{thm:main}, which
+concerns $B\succeq 0$ at $d=3, m=5$.
 
 % ===========================================================================
 \section{AI-Assisted Research Disclosure and Acknowledgements}
