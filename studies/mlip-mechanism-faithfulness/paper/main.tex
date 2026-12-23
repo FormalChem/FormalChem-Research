@@ -1,0 +1,2704 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{formalchem-paper}
+\def\UrlBreaks{\do\.\do\_\do\-\do\/\do\?}
+\DeclareRobustCommand{\fcCodepath}[1]{{\footnotesize\path{#1}}}
+\fcPaperMeta{
+  slug=mlip-mechanism-faithfulness,
+  domain=MLIP error transfer,
+  level=Kernel-verified,
+  shorttitle=MLIP error transfer to catalytic faithfulness,
+  pdftitle={From Local Potential-Surface Error to Catalytic Observables: Machine-Checked Transfer Bounds for Saddle Persistence, Correlated Error Certification, OER/HER Ranking, and Degree-of-Rate-Control},
+  subject={Machine-learned interatomic potentials; electrocatalysis; Lean 4; formal verification},
+  keywords={MLIP error bounds; saddle persistence; OER; HER; degree of rate control; Lean 4}
+}
+\tolerance=2000
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Ebox}{\mathcal{E}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\adv}{\operatorname{adv}}
+\newcommand{\lin}{\operatorname{lin}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\el}{\mathrm{el}}
+\newcommand{\corr}{\mathrm{corr}}
+\newcommand{\dG}{\Delta G}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ie}{\textit{i.e.}}
+\newcommand{\eg}{\textit{e.g.}}
+
+\title{\textbf{From Local Potential-Surface Error to Catalytic Observables:\\[2pt]
+Machine-Checked Transfer Bounds for Saddle Persistence,\\[2pt]
+Correlated Error Certification, OER/HER Ranking,\\[2pt]
+and Degree-of-Rate-Control}}
+
+\author{FormalChem Collaboration\thanks{Project initiation and scholarly supervision: Keqin Hu (Oasis Era), \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}. The Lean~4.36.0 formalization, CPU benchmark certifiers, vector figures, and reproducible evidence described in this work were produced within the FormalChem research programme (\url{https://github.com/FormalChem/FormalChem-Research}).}}
+\date{December 23, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Machine-learned interatomic potentials (MLIPs) enter catalytic discovery as surrogates for the potential energy surface, yet a small reported energy or force error does not by itself guarantee that a predicted transition state, a thermodynamic overpotential, or a ranked catalyst series is faithful to the reference surface. We develop a strict transfer theory from local potential-surface budgets $(\varepsilon_E,\varepsilon_F,\varepsilon_H)$ to electrochemical observables. The first block establishes local saddle persistence under a spectral gap $\gamma$, a Hessian Lipschitz constant $L$, and an explicit inverse-Hessian bound: a unique continued critical point exists with displacement at most $2\varepsilon_F/\gamma$, its Morse inertia is preserved, and the value and forward-barrier errors are bounded by $2D+2GF^2(\gamma^{-2}+\gamma'^{-2})$. The constants are sharp: analytic counterexamples show that arbitrarily small global energy and force errors can flip a Morse index, that the exact force threshold for annihilation of a critical point of a cubic is $\varepsilon_F=\gamma^2/(2L)$, and that the relative barrier error can remain $1$ while absolute errors vanish. The second block certifies categorical and ranking statements under correlated finite-dimensional error boxes. For affine scores we give a necessary-and-sufficient robust-winner criterion whose radius functional is strictly smaller than the naive sum of individual radii whenever two score gradients overlap. This yields exact correlated certifiers for the four-step OER thermodynamic overpotential, for the physical derivatives of the unicyclic degree of rate control under shared state and transition-state errors, and for the two-path Volmer--Heyrovsky--Tafel hydrogen-evolution kinetics, where an exact closed form for the symmetric branch and a global derivative bound $|\dd(\log J/\beta)/\dd g|\le 1$ reduce ranking to interval separation. The transfer theorems propagate local potential-surface bounds through free-energy decompositions to predicted OER overpotentials, HER activities, and degree-of-rate-control orderings. The kinetic counterexamples show that post-hoc mean-absolute-error thresholds fail structurally: errors of equal mean absolute magnitude can preserve or reverse an OER ranking, and a smaller mean absolute error can reverse a ranking that a larger one preserves. All core statements---114 public theorems in eleven modules (2{,}171 lines, 470 environment declarations)---are machine-checked in Lean~4.36.0 with zero \texttt{sorry}, zero \texttt{native\_decide}, only the standard axioms, and \texttt{nonstandard=0}. On literature DFT adsorption free energies for 17 OER oxides and 10 HER metals with synthetic uniform error boxes and 131{,}072 trials per group per error radius, the exact correlated certifiers raise coverage at $\varepsilon=0.10$~eV from $0\%$ to $64.7\%$ (OER dominant-step term), $17.7\%$ to $64.7\%$ (OER physical DRC), $0\%$ to $27.1\%$ (OER shared-offset ranking), and $26.7\%$ to $82.2\%$ (asymmetric HER shared ranking) relative to uniform Lipschitz bounds, while maintaining $0.00\%$ accepted-set error; a post-hoc MAE heuristic accepts sets with silent reversal rates up to $16.70\%$. The benchmark uses literature DFT values with synthetic error boxes and assumed kinetic parameters; it is not an MLIP inference experiment or a wet-lab kinetic measurement, and molecular-dynamics collapse is left to a separate study.
+\end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All 114 public theorems in the eleven modules of the local potential-surface and
+electrocatalytic transfer development (2{,}171 lines, 201 public source
+declarations and 470 environment declarations) are checked by the Lean~4.36.0
+kernel with zero \texttt{sorry}, zero \texttt{native\_decide}, only the standard
+axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}
+(\texttt{nonstandard=0}). The kernel verifies exact inequalities and identities
+on finite-dimensional slices, finite error boxes, and algebraic kinetic models.
+The numerical benchmark is a separate computational layer: its adsorption free
+energies are literature DFT values, its errors are synthetic uniform boxes
+$[-\varepsilon,+\varepsilon]$ per free coordinate, and its kinetic parameters
+are assumed rather than fitted. It does not run MLIP inference and does not
+claim experimental rates. The analysis does not cover molecular-dynamics
+stability or collision-free long-time simulation; that problem is outside the
+scope of this paper and is listed as an independent follow-up.
+\end{fcVerificationBox}
+
+\tableofcontents
+\bigskip
+
+\section{Introduction}
+\label{sec:intro}
+
+Machine-learned interatomic potentials (MLIPs) are now routinely used to relax
+adsorbates, estimate transition-state energies, and screen catalysts
+\cite{tran2022oc22,wander2024cattsunami,fu2025esen,li2026dpa4}. The practical
+question for a catalytic conclusion is not only whether a fitted potential has
+a small mean energy or force error on a test set. It is whether the qualitative
+and quantitative conclusions drawn from that potential---which transition state
+survives, which intermediate controls the overpotential, which metal ranks
+first, and which elementary step has the largest degree of rate control---are
+forced by the reference surface under an explicit error budget, or whether they
+depend on how the error is distributed across coordinates and species.
+
+This question has an established numerical and analytical lineage. Liu, Chen,
+and Ortner proved stability of minimum energy paths under perturbations of the
+energy landscape \cite{liu2022stability}, and Ortner and Wang developed a
+generalisation framework for machine-learned potentials \cite{ortner2022framework}.
+Krishnamurthy, Sumaria, and Viswanathan propagated DFT uncertainty through
+thermodynamic activity models to obtain distributions of predicted activity
+\cite{krishnamurthy2018}. On the data side, OC22 provides oxide-electrocatalyst
+DFT relaxations and energies \cite{tran2022oc22}, CatTSunami maps
+transition-state energies with pretrained graph networks and introduced the
+OC20NEB benchmark \cite{wander2024cattsunami}, and recent smooth or
+high-throughput architectures such as eSEN and DPA4 report improvements in
+energy conservation or accuracy--cost trade-offs \cite{fu2025esen,li2026dpa4}.
+Microkinetic and degree-of-rate-control analyses are standard tools for
+connecting intermediate and barrier energies to catalytic activity. What has
+been missing is a single, machine-checked chain of explicit inequalities from
+local potential-surface budgets to the nonlinear kinetic observables actually
+used in OER, HER, and degree-of-rate-control arguments, together with sharp
+counterexamples showing which shortcuts fail.
+
+This paper supplies that chain in two blocks. The first block (Pillar~A)
+concerns local potential-surface geometry. On a closed ball of a
+finite-dimensional real inner-product slice, we assume a C$^2$ reference
+potential $V$ with an index-one critical point, a spectral gap $\gamma$, a
+Hessian Lipschitz constant $L$, and uniform energy, force, and Hessian budgets
+$(\varepsilon_E,\varepsilon_F,\varepsilon_H)$ for a predicted potential $W$.
+We prove existence and uniqueness of a continued critical point, preservation
+of Morse inertia, and explicit value and barrier error bounds. We then prove
+four sharp boundary results: an analytic index-flipping perturbation with
+arbitrarily small global energy and force errors; the exact Hessian threshold
+$\gamma$ separating nondegenerate from flat quadratic models; the exact
+critical-point existence threshold $\varepsilon_F=\gamma^2/(2L)$ for a cubic
+model with bounded Hessian Lipschitz constant; and a family whose absolute
+energy and force errors vanish uniformly while the relative barrier error stays
+equal to one.
+
+The second block (Pillar~B) concerns finite-dimensional error boxes and
+catalytic observables. Its starting point is a sharp linear comparison
+theorem: for affine scores $S_i(x+\delta)=a_i\cdot(x+\delta)+b_i$ and a box
+$|\delta_r|\le \varepsilon_r$, the strict winner is robust over the whole box
+if and only if the weighted radius $\rad(a_i-a_j,\varepsilon)$ is smaller than
+the nominal score gap for every competitor $j$. If two score gradients overlap
+in at least one coordinate, the radius of the difference is strictly smaller
+than the sum of the individual radii, which is the precise source of the gain
+of correlated certification over a uniform Lipschitz bound. We give exact
+certifiers for three electrochemical models: (i) the four-electron OER
+thermodynamic overpotential, where the four step energies are affine in the
+three intermediate formation energies and the centered difference has sharp
+constants $(1,2,2,1)$; (ii) the physical degree of rate control of a unicyclic
+microkinetic model, derived as the derivative of $\log J$ with respect to the
+barrier coordinate, with an exact necessary-and-sufficient criterion under
+independent row and state boxes and a provable sufficient criterion under
+shared descriptors; and (iii) the two-path Volmer--Heyrovsky--Tafel HER model,
+for which we derive the steady-state odds equation, a global derivative bound
+$|\dd(\log J/\beta)/\dd g|\le 1$ across all positive Volmer ratios, the exact
+closed form $2\sinh w/\cosh(\beta g/2)$ in the symmetric case, and explicit
+independent and shared-interval ranking criteria.
+
+The local and finite-box blocks are joined by a transfer block. A free-energy
+decomposition combines the local continuation point, its electronic energy,
+and vibrational, solvation, and reference corrections into an effective
+uncertainty $\varepsilon_\eff=\varepsilon_\el+\varepsilon_\corr$. The transfer
+theorems then turn local potential-surface assumptions into: (a) OER
+potential-determining-step preservation, overpotential error bounds, and exact
+independent, joint, and gap-based ranking certificates; (b) HER log-activity
+Lipschitz bounds and ranking certificates for catalysts with different positive
+prefactors; and (c) degree-of-rate-control ranking certificates, including a
+shared-descriptor variant that retains correlations between state and
+transition-state errors.
+
+\paragraph{Why post-hoc error heuristics fail.}
+A common practice is to accept a predicted ranking when the mean absolute error
+on sampled coordinates is below a threshold. We prove that no such threshold
+can be sound without coordinate-wise and correlation information. On a pair of
+OER step-energy vectors, two perturbations with the same mean absolute error
+produce opposite rankings; more strongly, a perturbation with mean absolute
+error $0.01$~eV can reverse a ranking that a $0.02$~eV perturbation preserves.
+The reason is geometric: the same total error mass can be placed on the
+controlling step or on inactive steps. Our exact certifiers avoid this failure
+because they compute the support function of the box along the decision
+direction rather than an isotropic average.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Local saddle and barrier transfer (Pillar~A).} A Banach
+fixed-point persistence theorem with an explicit contraction factor, a
+corollary giving the displacement bound $2\varepsilon_F/\gamma$, Morse inertia
+preservation via Rayleigh quotients and signed subspace dimensions, and value
+and two-point barrier bounds. Four sharp counterexamples delimit the hypotheses.
+\item \textbf{Exact correlated certification (Pillar~B).} Necessary-and-sufficient
+linear robust-winner criteria, strict radius slack under gradient overlap,
+product and joint range separation, and an isolated-peak localization theorem
+with sharp radius $2\sqrt{\varepsilon/\kappa}$ and diameter
+$4\sqrt{\varepsilon/\kappa}$. Exact OER, physical DRC, and HER certificates
+follow, together with the MAE counterexamples.
+\item \textbf{End-to-end transfer.} Free-energy decomposition errors are
+combined with local continuation bounds and propagated into OER PDS and ranking
+theorems, HER activity ranking theorems, and physical DRC ranking theorems,
+including shared-error variants.
+\item \textbf{Machine-checked Lean~4.36.0 formalization.} Eleven modules
+(2{,}171 lines) contain 114 public theorems, 201 public source declarations,
+and 470 environment declarations; the audit records zero \texttt{sorry}, zero
+\texttt{native\_decide}, only the standard axioms, and \texttt{nonstandard=0}.
+\item \textbf{Reproducible CPU benchmark.} On 17 literature OER oxides and 10
+literature HER metals with synthetic error boxes and 131{,}072 trials per group
+per radius, exact correlated certification substantially enlarges certified
+coverage with $0.00\%$ accepted-set error, while a post-hoc MAE heuristic
+accepts silent reversals up to $16.70\%$.
+\end{itemize}
+
+Figure~\ref{fig:architecture} summarizes the logical architecture and the scope
+boundary. Section~\ref{sec:prelim} fixes notation and proves the finite-box and
+range-separation lemmas. Section~\ref{sec:pillarA} develops Pillar~A and its
+counterexamples. Section~\ref{sec:pillarB} develops Pillar~B for OER, DRC, HER,
+and the MAE counterexamples. Section~\ref{sec:transfer} proves the end-to-end
+transfer theorems. Section~\ref{sec:benchmark} reports the benchmark evidence.
+Sections~\ref{sec:discussion} and~\ref{sec:conclusion} discuss scope and
+limitations. Section~\ref{sec:formal} gives the complete declaration-by-declaration
+correspondence and audit.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+\caption{End-to-end error-transfer architecture. Local potential-surface
+budgets $(\varepsilon_E,\varepsilon_F,\varepsilon_H)$ on a finite-dimensional
+slice enter the local persistence theorems A1--A3. Their continuation points
+and radius bounds, together with vibrational, solvation, and reference
+corrections, produce per-site free-energy error budgets
+$\varepsilon_\eff=\varepsilon_\el+\varepsilon_\corr$ for state free energies
+$G_i$ and absolute transition-state free energies
+$Z_i=\Delta G^\ddagger_{\mathrm{fwd},i}+G_i$. The finite box of admissible
+free-energy errors enters the correlated certification results B1--B4 for OER,
+physical DRC, and HER. The lower strip records the sharp counterexample
+boundaries (Pillar~A: A4; Pillar~B: B5) and the molecular-dynamics collapse
+problem, which is outside the scope of this paper.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Error boxes, robust rankings, and local potential data}
+\label{sec:prelim}
+
+\subsection{Finite error boxes and exact affine comparison}
+
+Throughout, $m\in\N$ is a finite index cardinal and all vectors are real
+columns. For $\varepsilon\in\R^m$ define the coordinate box
+\begin{equation}
+\Ebox(\varepsilon)=\{\delta\in\R^m:\ |\delta_r|\le\varepsilon_r\text{ for all }r\}.
+\end{equation}
+For $a,x\in\R^m$ and $b\in\R$ define the linear and affine scores
+\begin{equation}
+\lin_a(x)=\sum_{r=1}^m a_rz_r,\qquad
+S_{a,b}(x)=\lin_a(x)+b,
+\end{equation}
+and the weighted radius
+\begin{equation}
+\rad(a,\varepsilon)=\sum_{r=1}^m |a_r|\,\varepsilon_r.
+\label{eq:radius}
+\end{equation}
+The adverse corner of a vector $a$ in the box $\varepsilon$ is
+\begin{equation}
+\adv(a,\varepsilon)_r=
+\begin{cases}
+\varepsilon_r,& a_r<0,\\
+0,& a_r=0,\\
+-\varepsilon_r,& a_r>0.
+\end{cases}
+\label{eq:adverse}
+\end{equation}
+
+\begin{lemma}[Adverse corner and linear bound]
+\label{lem:adverse}
+Let $a,\varepsilon\in\R^m$ with $\varepsilon_r\ge0$ for all $r$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $\adv(a,\varepsilon)\in\Ebox(\varepsilon)$;
+\item $\lin_a(\adv(a,\varepsilon))=-\rad(a,\varepsilon)$;
+\item for every $\delta\in\Ebox(\varepsilon)$,
+$|\lin_a(\delta)|\le\rad(a,\varepsilon)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Each coordinate of $\adv(a,\varepsilon)$ has absolute value either $0$ or
+$\varepsilon_r$. (ii) If $a_r<0$ then
+$a_r\adv_r=a_r\varepsilon_r=-|a_r|\varepsilon_r$; if $a_r>0$ then
+$a_r(-\varepsilon_r)=-|a_r|\varepsilon_r$; if $a_r=0$ the term is zero. Summing
+gives $-\rad(a,\varepsilon)$. (iii) By the triangle inequality,
+$|\sum a_r\delta_r|\le\sum |a_r||\delta_r|\le\sum |a_r|\varepsilon_r$.
+\end{proof}
+
+\begin{lemma}[Score gap identity]
+\label{lem:score-gap}
+For all $a,c,x,\delta\in\R^m$ and $b,d\in\R$,
+\begin{equation}
+S_{a,b}(x+\delta)-S_{c,d}(x+\delta)
+=S_{a,b}(x)-S_{c,d}(x)+\lin_{a-c}(\delta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand $\lin_a(x+\delta)-\lin_c(x+\delta)
+=\lin_a(x)-\lin_c(x)+\lin_a(\delta)-\lin_c(\delta)$ and use
+$\lin_a(\delta)-\lin_c(\delta)=\lin_{a-c}(\delta)$.
+\end{proof}
+
+\begin{theorem}[Exact robust pairwise comparison]
+\label{thm:robust-pair}
+Let $a,c,x\in\R^m$, $b,d\in\R$, and $\varepsilon\in\R^m$ with
+$\varepsilon_r\ge0$. Then
+\begin{equation}
+\forall\delta\in\Ebox(\varepsilon):\ S_{c,d}(x+\delta)<S_{a,b}(x+\delta)
+\iff
+\rad(a-c,\varepsilon)<S_{a,b}(x)-S_{c,d}(x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:score-gap}, the strict inequality for a given $\delta$ is
+equivalent to
+$S_{a,b}(x)-S_{c,d}(x)+\lin_{a-c}(\delta)>0$.
+If it holds for all $\delta\in\Ebox(\varepsilon)$, choose
+$\delta=\adv(a-c,\varepsilon)$ and apply Lemma~\ref{lem:adverse}(i)--(ii):
+the inequality becomes $S_{a,b}(x)-S_{c,d}(x)-\rad(a-c,\varepsilon)>0$.
+Conversely, if $\rad(a-c,\varepsilon)<S_{a,b}(x)-S_{c,d}(x)$, then
+Lemma~\ref{lem:adverse}(iii) gives
+$S_{a,b}(x)-S_{c,d}(x)+\lin_{a-c}(\delta)
+\ge S_{a,b}(x)-S_{c,d}(x)-\rad(a-c,\varepsilon)>0$
+for every $\delta\in\Ebox(\varepsilon)$.
+\end{proof}
+
+\begin{theorem}[Exact robust winner]
+\label{thm:robust-winner}
+Let $\iota$ be a finite index set, $a_j\in\R^m$, $b_j\in\R$ for $j\in\iota$,
+$x\in\R^m$, $i\in\iota$, and $\varepsilon\in\R^m$ with $\varepsilon_r\ge0$.
+Then $i$ is the strict winner for every $\delta\in\Ebox(\varepsilon)$ if and
+only if
+\begin{equation}
+\forall j\ne i:\quad
+\rad(a_i-a_j,\varepsilon)<S_{a_i,b_i}(x)-S_{a_j,b_j}(x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:robust-pair} for each $j\ne i$ and exchange the finite
+universal quantifiers over $\delta$ and $j$.
+\end{proof}
+
+\begin{proposition}[Openness of the robust region]
+\label{prop:open}
+Under the hypotheses of Theorem~\ref{thm:robust-winner},
+\begin{equation}
+\{x\in\R^m:\ \forall\delta\in\Ebox(\varepsilon),\ \forall j\ne i,\
+S_{a_j,b_j}(x+\delta)<S_{a_i,b_i}(x+\delta)\}
+\end{equation}
+is open in $\R^m$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:robust-winner}, the set equals
+$\bigcap_{j\ne i}\{x:\rad(a_i-a_j,\varepsilon)<S_{a_i,b_i}(x)-S_{a_j,b_j}(x)\}$.
+Each affine difference $S_{a_i,b_i}-S_{a_j,b_j}$ is continuous, so each
+strict inequality defines an open set; a finite intersection of open sets is
+open.
+\end{proof}
+
+\begin{proposition}[Radius algebra and strict overlap slack]
+\label{prop:radius}
+Let $a,c,\varepsilon\in\R^m$ with $\varepsilon_r\ge0$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $\rad(a-c,\varepsilon)\le\rad(a,\varepsilon)+\rad(c,\varepsilon)$.
+\item If there is an index $i$ with $\varepsilon_i>0$ and $a_ic_i>0$, then
+$\rad(a-c,\varepsilon)<\rad(a,\varepsilon)+\rad(c,\varepsilon)$.
+\item There exist $a,\varepsilon\in\R^1$ with $\varepsilon\ge0$ such that
+$\rad(a-a,\varepsilon)<1/2<\rad(a,\varepsilon)+\rad(a,\varepsilon)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Coordinatewise, $|a_r-c_r|\le|a_r|+|c_r|$; multiply by $\varepsilon_r\ge0$
+and sum.
+(ii) At the index $i$, $a_i$ and $c_i$ have the same strict sign, so
+$|a_i-c_i|<|a_i|+|c_i|$; multiplying by $\varepsilon_i>0$ makes the inequality
+strict at $i$, while all other coordinates satisfy the non-strict bound.
+(iii) Take $m=1$, $a=c=1$, $\varepsilon=1$; then
+$\rad(a-a,\varepsilon)=0<1/2$ and
+$\rad(a,\varepsilon)+\rad(a,\varepsilon)=2>1/2$.
+\end{proof}
+
+\begin{proposition}[Product, joint, and uniform-error rankings]
+\label{prop:range}
+Let $A,B$ be nonempty sets and $f:A\to\R$, $g:B\to\R$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item If $\inf f(A)$ is attained and $\sup g(B)$ is attained, then
+\begin{equation}
+(\forall a\in A,\ \forall b\in B:\ g(b)<f(a))
+\iff \sup g(B)<\inf f(A).
+\end{equation}
+\item Let $S$ be a nonempty subset of $A\times B$, and suppose the infimum of
+$(a,b)\mapsto f(a)-g(b)$ on $S$ is attained. Then
+\begin{equation}
+(\forall (a,b)\in S:\ g(b)<f(a))
+\iff 0<\inf_{(a,b)\in S}\bigl(f(a)-g(b)\bigr).
+\end{equation}
+\item If $a,b,a',b',L\in\R$ satisfy $|a'-a|\le L$, $|b'-b|\le L$, and
+$2L<a-b$, then $b'<a'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $g(b)<f(a)$ for all $a,b$, then every value of $g$ is a strict lower
+bound for every value of $f$; hence $\sup g(B)\le\inf f(A)$. Attainment of
+both extrema gives $a_*\in A$, $b_*\in B$ with $g(b_*)=\sup g(B)$ and
+$f(a_*)=\inf f(A)$, and the assumed inequality at $(a_*,b_*)$ gives the strict
+form. The converse follows from
+$g(b)\le\sup g(B)<\inf f(A)\le f(a)$.
+(ii) This is the same argument applied to the single scalar family
+$f(a)-g(b)$ on $S$ and the attained infimum.
+(iii) From the two absolute-value bounds, $a'\ge a-L$ and $b'\le b+L$;
+hence $b'\le b+L<a-L\le a'$.
+\end{proof}
+
+\subsection{Isolated level-set localization}
+
+The linear criteria above require an affine score. For nonlinear estimators or
+response functions one often knows only a local curvature bound at an isolated
+maximizer. The next definition captures that situation.
+
+\begin{definition}[Isolated peak]
+\label{def:peak}
+Let $F:\R\to\R$ and $x,\kappa,\rho,\Delta\in\R$. We say $F$ has an isolated
+peak at $x$ with parameters $(\kappa,\rho,\Delta)$ if
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $\kappa>0$;
+\item for all $g\in\R$ with $|g-x|\le\rho$,
+$F(g)\le F(x)-\frac{\kappa}{2}(g-x)^2$;
+\item for all $g\in\R$ with $\rho\le|g-x|$,
+$F(g)\le F(x)-\Delta$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Peak localization, diameter, and sharpness]
+\label{prop:peak}
+Let $F$ have an isolated peak at $x$ with parameters
+$(\kappa,\rho,\Delta)$ and let $\varepsilon\ge0$ with $2\varepsilon<\Delta$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item If $F(g)\ge F(x)-2\varepsilon$, then
+$|g-x|\le2\sqrt{\varepsilon/\kappa}$.
+\item If $e:\R\to\R$ satisfies $|e(g)|\le\varepsilon$ for all $g$ and
+$F(x)+e(x)\le F(g)+e(g)$, then
+$|g-x|\le2\sqrt{\varepsilon/\kappa}$.
+\item $\operatorname{diam}\{g:F(g)\ge F(x)-2\varepsilon\}
+\le4\sqrt{\varepsilon/\kappa}$.
+\item Constant $2$ is sharp: for every $C<2$ there exist $F,e:\R\to\R$ such
+that $F$ has an isolated peak at $0$ with parameters $(1,3,4)$, $2\cdot1<4$,
+$|e(g)|\le1$, $F(g)+e(g)\le F(2)+e(2)$ for every $g$, and
+$C\sqrt{1/1}<|2-0|$. Moreover, there exists $F$ with an isolated peak at $0$
+with parameters $(1,3,4)$ and
+$\operatorname{diam}\{g:F(0)-2\le F(g)\}=4\sqrt{1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $|g-x|>\rho$ then condition (iii) gives
+$F(g)\le F(x)-\Delta<F(x)-2\varepsilon$, a contradiction. Hence
+$|g-x|\le\rho$, and condition (ii) yields
+$\frac{\kappa}{2}(g-x)^2\le F(x)-F(g)\le2\varepsilon$, so
+$|g-x|\le2\sqrt{\varepsilon/\kappa}$.
+(ii) Since $|e(x)|\le\varepsilon$ and $|e(g)|\le\varepsilon$,
+$F(g)\ge F(x)+e(x)-e(g)\ge F(x)-2\varepsilon$; apply (i).
+(iii) Any two points in the level set satisfy
+$|g_1-g_2|\le|g_1-x|+|g_2-x|\le4\sqrt{\varepsilon/\kappa}$.
+(iv) Take $F(g)=-g^2/2$ and
+$e(g)=\min\{1,\,g^2/2-1\}$. Then $F$ has an isolated peak at $0$ with
+$(1,3,4)$: for $|g|\le3$ the inequality is equality, and for $|g|\ge3$,
+$-g^2/2\le-9/2<-4$. Also $|e(g)|\le1$, and
+$F(g)+e(g)=-g^2/2+\min\{1,g^2/2-1\}\le-1=F(2)+e(2)$ for every $g$. The
+localization radius is exactly $2$, so no constant $C<2$ holds. For the
+diameter statement the same $F$ has level set
+$\{g:-g^2/2\ge-2\}=[-2,2]$, whose diameter is $4=4\sqrt{1}$.
+\end{proof}
+
+\subsection{Local potential-surface data}
+\label{sec:localdata}
+
+Let $E$ be a finite-dimensional real inner-product space with norm
+$\norm{\cdot}$ induced by $\ip{\cdot}{\cdot}$. For a twice differentiable
+function $V:E\to\R$, write $\nabla V$ and $\nabla^2V$ for its gradient and
+Hessian; the operator norm on linear maps is also denoted $\norm{\cdot}$.
+
+\begin{definition}[Local bounds]
+\label{def:localbounds}
+Let $V,W:E\to\R$, $x\in E$, $R,\gamma,L,F,H\in\R$. The tuple satisfies the
+local bounds $(V,W,x,R,\gamma,L,F,H)$ if:
+\begin{enumerate}[label=(LB\arabic*),leftmargin=3.2em,itemsep=1pt]
+\item $\gamma>0$ and $L\ge0$;
+\item $\nabla V(x)=0$;
+\item there exists a bounded linear map $K:E\to E$ such that
+$K(\nabla^2V(x)v)=v$ for all $v\in E$, $K$ is injective, and
+$\norm{K}\le1/\gamma$;
+\item on the closed ball $\bar B(x,R)$, the functions $V$, $W$, $\nabla V$,
+and $\nabla W$ are differentiable;
+\item on $\bar B(x,R)$, the Hessians $\nabla^2V(z)$ and $\nabla^2W(z)$ are
+symmetric as bilinear forms;
+\item for all $z\in\bar B(x,R)$,
+$\norm{\nabla^2V(z)-\nabla^2V(x)}\le L\norm{z-x}$;
+\item $\norm{\nabla W(x)-\nabla V(x)}\le F$;
+\item for all $z\in\bar B(x,R)$,
+$\norm{\nabla^2W(z)-\nabla^2V(z)}\le H$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Combined Hessian error]
+\label{lem:hesserror}
+Under Definition~\ref{def:localbounds}, for every $z\in\bar B(x,R)$,
+\begin{equation}
+\norm{\nabla^2W(z)-\nabla^2V(x)}\le H+L\norm{z-x}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Insert $\nabla^2V(z)$:
+$\norm{\nabla^2W(z)-\nabla^2V(x)}
+\le\norm{\nabla^2W(z)-\nabla^2V(z)}
++\norm{\nabla^2V(z)-\nabla^2V(x)}$ and apply (LB8) and (LB6).
+\end{proof}
+
+\begin{definition}[Continuation]
+\label{def:continuation}
+For $W:E\to\R$ and $x\in E$, $r\ge0$, a point $y\in E$ is a continuation of
+the critical point $x$ at radius $r$ if
+\begin{equation}
+y\in\bar B(x,r),\qquad \nabla W(y)=0,\qquad
+\forall z\in\bar B(x,r):\ \nabla W(z)=0\implies z=y.
+\end{equation}
+\end{definition}
+
+\begin{definition}[Spectral split and inertia]
+\label{def:inertia}
+For a bounded self-adjoint operator $A:E\to E$ and subspaces $N,P\subseteq E$,
+a spectral split of gap $\gamma$ is the condition
+\begin{enumerate}[label=(SG\arabic*),leftmargin=3.2em,itemsep=1pt]
+\item $\dim N+\dim P=\dim E$;
+\item $\ip{v}{Av}\le-\gamma\norm{v}^2$ for all $v\in N$;
+\item $\gamma\norm{v}^2\le\ip{v}{Av}$ for all $v\in P$.
+\end{enumerate}
+A symmetric operator $A$ has inertia $(k,p)$ if $A$ is injective and the
+maximal dimension of a subspace on which $A$ is strictly negative is $k$, and
+the maximal dimension of a subspace on which $A$ is strictly positive is $p$.
+\end{definition}
+
+\begin{definition}[Radial energy profile]
+\label{def:energybounds}
+For $V,W:E\to\R$, $x\in E$, and $R,G,D\in\R$, the radial energy bounds hold if
+for every $z\in\bar B(x,R)$,
+\begin{equation}
+|W(z)-V(z)|\le D,\qquad \norm{\nabla V(z)}\le G\norm{z-x}.
+\end{equation}
+\end{definition}
+
+\section{Pillar A: local persistence, inertia, and barrier transfer}
+\label{sec:pillarA}
+
+\subsection{Existence and uniqueness of the continued critical point}
+
+\begin{theorem}[Local persistence]
+\label{thm:persistence}
+Assume the local bounds of Definition~\ref{def:localbounds} for
+$(V,W,x,R,\gamma,L,F,H)$. Let $r\ge0$ satisfy $r\le R$,
+\begin{equation}
+H+Lr<\gamma,\qquad F\le(\gamma-H-Lr)r.
+\label{eq:persist-cond}
+\end{equation}
+Then there exists $y\in E$ such that $y$ is a continuation of $x$ for $W$ at
+radius $r$ (Definition~\ref{def:continuation}), and
+\begin{equation}
+\norm{y-x}\le\frac{F}{\gamma-H-Lr}.
+\label{eq:persist-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $H_0=\nabla^2V(x)$ and $q=(H+Lr)/\gamma<1$. By (LB3), $K H_0$ is the
+identity on $E$, $K$ is injective, and $\norm{K}\le1/\gamma$. Consider
+$T(z)=z-K\nabla W(z)$ on the closed ball $\bar B(x,r)$, which is complete.
+
+\emph{Contraction.} For $u,v\in\bar B(x,r)$,
+\begin{equation}
+T(v)-T(u)=K\Bigl(H_0(v-u)-\bigl(\nabla W(v)-\nabla W(u)\bigr)\Bigr).
+\end{equation}
+By the mean-value inequality applied to $\nabla W$ and Lemma~\ref{lem:hesserror},
+\begin{equation}
+\norm{\nabla W(v)-\nabla W(u)-H_0(v-u)}
+\le\sup_{z\in[u,v]}\norm{\nabla^2W(z)-H_0}\,\norm{v-u}
+\le(H+Lr)\norm{v-u}.
+\end{equation}
+The segment $[u,v]$ lies in $\bar B(x,r)\subseteq\bar B(x,R)$ by convexity.
+Therefore
+\begin{equation}
+\norm{T(v)-T(u)}\le\frac{H+Lr}{\gamma}\norm{v-u}=q\norm{v-u}.
+\end{equation}
+
+\emph{Invariance.} At $x$, using (LB2) and (LB7),
+\begin{equation}
+\norm{T(x)-x}=\norm{K\nabla W(x)}
+\le\frac1\gamma\norm{\nabla W(x)-\nabla V(x)}\le\frac{F}{\gamma}.
+\end{equation}
+For $z\in\bar B(x,r)$,
+\begin{equation}
+\norm{T(z)-x}\le\norm{T(z)-T(x)}+\norm{T(x)-x}
+\le q\norm{z-x}+\frac{F}{\gamma}
+\le qr+(1-q)r=r,
+\end{equation}
+where the last step uses $\gamma(1-q)=\gamma-H-Lr$ and the second inequality
+in \eqref{eq:persist-cond}.
+
+\emph{Fixed point and uniqueness.} Since $T$ is a $q$-contraction of the
+complete closed ball into itself, the Banach fixed-point theorem gives a
+unique fixed point $y\in\bar B(x,r)$. The fixed-point equation
+$y=y-K\nabla W(y)$ gives $K\nabla W(y)=0$, hence $\nabla W(y)=0$ because $K$ is
+injective. If $z\in\bar B(x,r)$ is any critical point of $W$, then
+$K\nabla W(z)=0$ and hence $T(z)=z$; uniqueness of the fixed point gives
+$z=y$. This proves the continuation property.
+
+\emph{Distance.} Applying the invariant-ball estimate at $z=y$ and using
+$T(y)=y$,
+\begin{equation}
+\norm{y-x}\le q\norm{y-x}+\frac{F}{\gamma},
+\end{equation}
+so $(1-q)\norm{y-x}\le F/\gamma$ and \eqref{eq:persist-bound} follows.
+\end{proof}
+
+\begin{corollary}[Half-gap radius]
+\label{cor:half}
+Under the local bounds, if $r\le R$, $H+Lr\le\gamma/2$, and
+$2F/\gamma\le r$, then there exists a continuation $y$ at radius $r$ satisfying
+\begin{equation}
+\norm{y-x}\le\frac{F}{\gamma-H-Lr}\le\frac{2F}{\gamma}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The condition $H+Lr\le\gamma/2<\gamma$ gives the first hypothesis of
+Theorem~\ref{thm:persistence}. Moreover,
+$\gamma-H-Lr\ge\gamma/2$, so
+$F\le\gamma r/2\le(\gamma-H-Lr)r$. The sharper bound follows from
+$\gamma-H-Lr\ge\gamma/2$.
+\end{proof}
+
+\begin{corollary}[Force-budget radius]
+\label{cor:force}
+Under the local bounds, if $2F/\gamma\le R$ and
+\begin{equation}
+4LF+2\gamma H\le\gamma^2,
+\label{eq:force-cond}
+\end{equation}
+then there exists a continuation at radius $r=2F/\gamma$ with
+$\norm{y-x}\le2F/\gamma$.
+\end{corollary}
+
+\begin{proof}
+Set $r=2F/\gamma$. Then $r\le R$, and
+$H+Lr=H+2LF/\gamma\le\gamma/2$ is exactly \eqref{eq:force-cond} after
+multiplication by $2\gamma$. Also $2F/\gamma=r$ holds with equality, so
+Corollary~\ref{cor:half} applies.
+\end{proof}
+
+\subsection{Morse inertia and index-one persistence}
+
+\begin{lemma}[Inertia from a spectral split]
+\label{lem:inertia}
+Let $A:E\to E$ be bounded and symmetric, and let $N,P\subseteq E$ be a
+spectral split of gap $\gamma>0$. Then $A$ has inertia
+$(\dim N,\dim P)$.
+\end{lemma}
+
+\begin{proof}
+If $v\in N\cap P$ and $v\ne0$, then
+$\ip{v}{Av}\le-\gamma\norm{v}^2<0$ and $\gamma\norm{v}^2\le\ip{v}{Av}>0$, a
+contradiction; hence $N\cap P=\{0\}$. From
+$\dim N+\dim P=\dim E$ we get $E=N\oplus P$.
+
+\emph{Injectivity.} Suppose $Av=0$. Write $v=u+w$ with $u\in N$, $w\in P$.
+Taking inner products with $u$ and $w$ and using symmetry,
+\begin{equation}
+0=\ip{u}{Av}=\ip{u}{Au}+\ip{u}{Aw},\qquad
+0=\ip{w}{Av}=\ip{w}{Au}+\ip{w}{Aw}.
+\end{equation}
+Since $\ip{u}{Aw}=\ip{Au}{w}=\ip{w}{Au}$, subtracting gives
+$\ip{u}{Au}=\ip{w}{Aw}$. The left side is nonpositive and the right side is
+nonnegative, so both vanish; the spectral split then forces $u=w=0$, hence
+$v=0$.
+
+\emph{Dimensions and maximality.} The subspaces $N$ and $P$ are strictly
+negative and strictly positive of dimensions $\dim N$ and $\dim P$. If $S$ is
+strictly negative, then $S\cap P=\{0\}$; hence
+$\dim S+\dim P\le\dim E=\dim N+\dim P$ and $\dim S\le\dim N$. Symmetrically,
+every strictly positive subspace has dimension at most $\dim P$.
+\end{proof}
+
+\begin{lemma}[Rayleigh comparison]
+\label{lem:rayleigh}
+For bounded linear $A,B:E\to E$ and $v\in E$,
+\begin{equation}
+|\ip{v}{Bv}-\ip{v}{Av}|\le\norm{B-A}\norm{v}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\ip{v}{Bv}-\ip{v}{Av}=\ip{v}{(B-A)v}$; apply
+$|\ip{v}{w}|\le\norm{v}\norm{w}$ with $w=(B-A)v$.
+\end{proof}
+
+\begin{theorem}[Morse index preservation]
+\label{thm:morse}
+Let $A,B:E\to E$ be bounded and symmetric, and let $N,P$ be a spectral split of
+$A$ with gap $\gamma$. If $\norm{B-A}<\gamma$, then
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $A$ has inertia $(\dim N,\dim P)$;
+\item $B$ has inertia $(\dim N,\dim P)$;
+\item $N,P$ is a spectral split of $B$ with gap $\gamma-\norm{B-A}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $v\in N$, Lemma~\ref{lem:rayleigh} yields
+$\ip{v}{Bv}\le\ip{v}{Av}+\norm{B-A}\norm{v}^2
+\le-(\gamma-\norm{B-A})\norm{v}^2$; for $v\in P$,
+$\ip{v}{Bv}\ge(\gamma-\norm{B-A})\norm{v}^2$. Thus (iii) holds and the new gap
+is positive because $\norm{B-A}<\gamma$. Applying Lemma~\ref{lem:inertia} to
+$A$ (whose gap $\gamma$ is positive) and to $B$ gives (i) and (ii).
+\end{proof}
+
+\begin{theorem}[Index-one saddle persistence]
+\label{thm:first-order}
+Assume the local bounds, let $r\le R$ satisfy
+\begin{equation}
+H+Lr\le\gamma/2,\qquad 2F/\gamma\le r,
+\end{equation}
+and suppose $\nabla^2V(x)$ has a spectral split $N,P$ of gap $\gamma$ with
+$\dim N=1$. Then there exists a continuation $y$ at radius $r$ such that
+\begin{equation}
+\norm{y-x}\le2F/\gamma,\qquad
+\norm{\nabla^2W(y)-\nabla^2V(x)}\le H+L\norm{y-x},
+\end{equation}
+and $\nabla^2W(y)$ has inertia $(1,\dim E-1)$. In particular, $y$ is a
+nondegenerate index-one critical point.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{cor:half} provides $y$ with the stated distance bound. Since
+$y\in\bar B(x,r)\subseteq\bar B(x,R)$, Lemma~\ref{lem:hesserror} gives the
+Hessian estimate. Hence
+\begin{equation}
+\norm{\nabla^2W(y)-\nabla^2V(x)}\le H+Lr\le\gamma/2<\gamma.
+\end{equation}
+Theorem~\ref{thm:morse} applied to $A=\nabla^2V(x)$ and
+$B=\nabla^2W(y)$ shows that $B$ has inertia
+$(\dim N,\dim P)=(1,\dim E-\dim N)=(1,\dim E-1)$.
+\end{proof}
+
+\subsection{Value and barrier errors}
+
+\begin{lemma}[Stationary value error]
+\label{lem:value}
+Assume the local bounds and the radial energy bounds of
+Definition~\ref{def:energybounds} for $x,R,G,D$. Let $y\in\bar B(x,R)$. Then
+\begin{equation}
+|W(y)-V(x)|\le D+\frac{G}{2}\norm{y-x}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $p(t)=x+t(y-x)$ for $t\in[0,1]$ and $v=y-x$. For $t\in[0,1]$,
+$x+t v\in\bar B(x,R)$, so
+$\norm{\nabla V(p(t))}\le Gt\norm{v}$. By the fundamental theorem of calculus
+along the segment,
+\begin{equation}
+|V(y)-V(x)|
+=\Bigl|\int_0^1\ip{\nabla V(p(t))}{v}\,\dd t\Bigr|
+\le\int_0^1 Gt\norm{v}^2\,\dd t
+=\frac{G}{2}\norm{v}^2.
+\end{equation}
+Combining with $|W(y)-V(y)|\le D$ from Definition~\ref{def:energybounds} and
+the triangle inequality yields the claim.
+\end{proof}
+
+\begin{theorem}[Two-point barrier error]
+\label{thm:barrier}
+Assume the local bounds at $(x,R,\gamma,L,F,H)$ and at
+$(u,R',\gamma',L',F,H')$, and the radial energy bounds with the same $(G,D)$
+at both centers. Let $y\in\bar B(x,R)$ and $w\in\bar B(u,R')$. Then
+\begin{equation}
+|(W(y)-W(w))-(V(x)-V(u))|
+\le 2D+\frac{G}{2}\bigl(\norm{y-x}^2+\norm{w-u}^2\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $(W(y)-W(w))-(V(x)-V(u))=(W(y)-V(x))-(W(w)-V(u))$ and apply
+Lemma~\ref{lem:value} at $x$ and at $u$, followed by the triangle inequality.
+\end{proof}
+
+\begin{corollary}[Barrier error of the unique continuations]
+\label{cor:barrier-closed}
+Assume the local bounds at both centers with the same $(F,H)$, the radial
+energy bounds with $G\ge0$, and radius parameters $r\le R$, $r'\le R'$
+satisfying
+\begin{equation}
+H+Lr\le\gamma/2,\quad 2F/\gamma\le r,\qquad
+H'+L'r'\le\gamma'/2,\quad 2F/\gamma'\le r'.
+\end{equation}
+Then there exist continuations $y$ of $x$ and $w$ of $u$ such that
+\begin{equation}
+|(W(y)-W(w))-(V(x)-V(u))|
+\le2D+2GF^2\bigl(\gamma^{-2}+\gamma'^{-2}\bigr).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:half} at both centers to obtain $y,w$ with
+$\norm{y-x}\le2F/\gamma$ and $\norm{w-u}\le2F/\gamma'$. Since $r\le R$ and
+$r'\le R'$, the continuity points lie in the respective closed balls.
+Theorem~\ref{thm:barrier} gives
+\begin{equation}
+|(W(y)-W(w))-(V(x)-V(u))|
+\le2D+\frac{G}{2}\Bigl(\frac{4F^2}{\gamma^2}+\frac{4F^2}{\gamma'^2}\Bigr)
+=2D+2GF^2\bigl(\gamma^{-2}+\gamma'^{-2}\bigr).\qedhere
+\end{equation}
+\end{proof}
+
+\subsection{Sharp boundaries and counterexamples}
+\label{sec:counterA}
+
+\begin{definition}[Quadratic, flipped, cubic, and scaled models]
+For real parameters,
+\begin{align}
+q_a(x)&=\frac{a}{2}x^2,\\
+F_t(x)&=q_{-1}(x)+\frac{t^2x^2}{t^2+x^2}\quad(t>0),\\
+C_{\gamma,L,b}(x)&=-\frac{\gamma}{2}x^2+\frac{L}{6}x^3+bx,\\
+g_a(x)&=C_{a,2a,0}(x)=-\frac{a}{2}x^2+\frac{a}{3}x^3.
+\label{eq:scaled}
+\end{align}
+\end{definition}
+
+\begin{proposition}[Arbitrarily small index flip]
+\label{prop:index-flip}
+For every $D>0$ and $F>0$ there exists $t>0$ such that $F_t$ is real analytic
+and $C^\infty$ on $\R$, and:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $|F_t(x)-q_{-1}(x)|\le D$ and
+$|F_t'(x)-q_{-1}'(x)|\le F$ for all $x\in\R$;
+\item $q_{-1}'(0)=F_t'(0)=0$, $q_{-1}''(0)=-1$, and $F_t''(0)=+1$;
+\item $q_{-1}(x)<q_{-1}(0)$ for all $x\ne0$, whereas $F_t(0)<F_t(x)$ for all
+$0<|x|<t$.
+\end{enumerate}
+In particular the critical point $0$ changes from a strict nondegenerate local
+maximum (index one) to a strict nondegenerate local minimum (index zero) under
+uniformly arbitrarily small energy and force errors.
+\end{proposition}
+
+\begin{proof}
+Take $t=\min\{F,\sqrt D\}>0$. Since $t^2+x^2>0$ on $\R$, $F_t$ is a rational
+function with no real poles and is real analytic and $C^\infty$. The
+perturbation satisfies
+\begin{equation}
+0\le\frac{t^2x^2}{t^2+x^2}\le t^2\le D,
+\end{equation}
+which gives the energy bound. Its derivative is
+$\frac{2t^4x}{(t^2+x^2)^2}$; using $2t|x|\le t^2+x^2$,
+\begin{equation}
+\Bigl|\frac{2t^4x}{(t^2+x^2)^2}\Bigr|
+\le\frac{t\,t^2(2t|x|)}{(t^2+x^2)^2}
+\le\frac{t\,(t^2+x^2)^2}{(t^2+x^2)^2}=t\le F.
+\end{equation}
+The value and first derivative at $0$ vanish for both functions, and
+$q_{-1}''(0)=-1$ while $F_t''(0)=-1+2=1$ since the perturbation has second
+derivative $2$ at $0$. Finally,
+$q_{-1}(x)=0$ and $q_{-1}(x)<0$ for $x\ne0$, while for $0<|x|<t$,
+\begin{equation}
+F_t(x)=\frac{x^2(t^2-x^2)}{2(t^2+x^2)}>0=F_t(0).\qedhere
+\end{equation}
+\end{proof}
+
+\begin{proposition}[Hessian threshold]
+\label{prop:hessian-threshold}
+For every $\gamma>0$,
+\begin{equation}
+q_{-\gamma}'(0)=0,\qquad q_{-\gamma}''(0)=-\gamma<0,
+\end{equation}
+and for every $x\in\R$,
+\begin{equation}
+|q_0''(x)-q_{-\gamma}''(x)|=\gamma,\qquad q_0'(x)=0,\qquad q_0''(x)=0.
+\end{equation}
+Thus a Hessian perturbation of size $\gamma$ can flatten the quadratic
+critical point entirely; the threshold for loss of nondegeneracy can be as
+small as $\gamma$, not $\gamma/2$, so the sufficient condition
+$H+Lr\le\gamma/2$ is not a necessary bound.
+\end{proposition}
+
+\begin{proof}
+The derivatives of $q_a$ are $q_a'(x)=ax$ and $q_a''(x)=a$; substitute
+$a=-\gamma$ and $a=0$.
+\end{proof}
+
+\begin{theorem}[Exact cubic critical-point threshold]
+\label{thm:cubic-iff}
+Let $\gamma,b,L\in\R$ with $L>0$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item There exists $x\in\R$ with $C_{\gamma,L,b}'(x)=0$ if and only if
+\begin{equation}
+b\le\frac{\gamma^2}{2L}.
+\label{eq:cubic-threshold}
+\end{equation}
+\item If $b=\gamma^2/(2L)$, then $C_{\gamma,L,b}'(x)=0$ holds if and only if
+$x=\gamma/L$, and $C_{\gamma,L,b}''(\gamma/L)=0$. Thus the two simple roots
+merge into a unique double root at the threshold.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct differentiation gives
+\begin{equation}
+C_{\gamma,L,b}'(x)=-\gamma x+\frac{L}{2}x^2+b,\qquad
+C_{\gamma,L,b}''(x)=-\gamma+Lx,
+\label{eq:cubic-deriv}
+\end{equation}
+and the square identity
+\begin{equation}
+2L\,C_{\gamma,L,b}'(x)=(Lx-\gamma)^2-(\gamma^2-2Lb).
+\label{eq:cubic-square}
+\end{equation}
+(i) If $C'(x)=0$, then \eqref{eq:cubic-square} gives
+$(Lx-\gamma)^2=\gamma^2-2Lb\ge0$, hence $b\le\gamma^2/(2L)$. Conversely, if
+$b\le\gamma^2/(2L)$, set $x=(\gamma+\sqrt{\gamma^2-2Lb})/L$; then
+$Lx-\gamma=\sqrt{\gamma^2-2Lb}$ and \eqref{eq:cubic-square} gives
+$2LC'(x)=0$.
+(ii) At $b=\gamma^2/(2L)$, \eqref{eq:cubic-square} becomes
+$2LC'(x)=(Lx-\gamma)^2$. Thus $C'(x)=0$ iff $Lx=\gamma$ iff $x=\gamma/L$;
+\eqref{eq:cubic-deriv} gives $C''(\gamma/L)=0$.
+\end{proof}
+
+\begin{proposition}[Force threshold and annihilation]
+\label{prop:force-threshold}
+Let $\gamma>0$, $L>0$, and $F>\gamma^2/(2L)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $C_{\gamma,L,0}'(0)=0$ and $C_{\gamma,L,0}''(0)=-\gamma$;
+\item $|C_{\gamma,L,0}''(x)-C_{\gamma,L,0}''(y)|=L|x-y|$ for all $x,y\in\R$;
+\item for every $x\in\R$,
+\begin{equation}
+|C_{\gamma,L,F}'(x)-C_{\gamma,L,0}'(x)|=F,\qquad
+C_{\gamma,L,F}''(x)=C_{\gamma,L,0}''(x),\qquad
+C_{\gamma,L,F}'(x)>0;
+\end{equation}
+\item there exists $x\in\R$ with $C_{\gamma,L,-F}'(x)=0$.
+\end{enumerate}
+Thus a force perturbation of magnitude strictly above $\gamma^2/(2L)$ can
+eliminate every critical point while leaving the Hessian unchanged, whereas
+the opposite sign of the same magnitude leaves a critical point.
+\end{proposition}
+
+\begin{proof}
+(i)--(ii) follow from \eqref{eq:cubic-deriv}. For (iii), the first identity is
+$C_{\gamma,L,F}'(x)-C_{\gamma,L,0}'(x)=F$ from \eqref{eq:cubic-deriv}; the
+second derivative identity is immediate. For the sign, by
+\eqref{eq:cubic-square} and $2LF>\gamma^2$,
+$2LC_{\gamma,L,F}'(x)=(Lx-\gamma)^2-\gamma^2+2LF>0$.
+For (iv), apply Theorem~\ref{thm:cubic-iff} to $b=-F$: since
+$-F<0<\gamma^2/(2L)$, a critical point exists.
+\end{proof}
+
+\begin{theorem}[Vanishing absolute errors with unit relative barrier error]
+\label{thm:relative-barrier}
+For $a>0$ let $g_a$ be the scaled cubic of \eqref{eq:scaled} and define its
+barrier $\Delta g_a=g_a(0)-g_a(1)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item as $a\to0^+$, $g_{2a}-g_a\to0$ and $g_{2a}'-g_a'\to0$ uniformly on
+$[0,1]$;
+\item for every $a>0$, $g_{2a}(x)=2g_a(x)$ for all $x$, both $0$ and $1$ are
+nondegenerate critical points of $g_a$ and of $g_{2a}$ with types
+$(-),(+)$ respectively;
+\item for every $a>0$, $\Delta g_a=a/6$ and
+\begin{equation}
+\frac{|\Delta g_{2a}-\Delta g_a|}{|\Delta g_a|}=1.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The scaled cubic is $g_a(x)=-\frac{a}{2}x^2+\frac{a}{3}x^3$. Hence
+$g_{2a}(x)=2g_a(x)$ and
+$g_a'(x)=ax(x-1)$, $g_a''(x)=a(2x-1)$. Thus $g_a'(0)=g_a'(1)=0$,
+$g_a''(0)=-a<0$, and $g_a''(1)=a>0$. Also
+$\Delta g_a=g_a(0)-g_a(1)=0-(-a/2+a/3)=a/6$, so
+$\Delta g_{2a}=a/3=2\Delta g_a$ and the relative error is
+$|2-1|=1$. For (i),
+\begin{equation}
+g_{2a}(x)-g_a(x)=g_a(x)=-\frac{a}{2}x^2+\frac{a}{3}x^3
+=-a x^2\Bigl(\frac12-\frac{x}{3}\Bigr),
+\end{equation}
+whose absolute value is at most $a$ on $[0,1]$; its derivative satisfies
+$g_{2a}'(x)-g_a'(x)=g_a'(x)=ax(x-1)$, whose absolute value is at most $a$ on
+$[0,1]$. Since $a\to0^+$, both differences converge uniformly to zero.
+\end{proof}
+
+\section{Pillar B: correlated error certification for catalysis}
+\label{sec:pillarB}
+
+\subsection{OER: four-step overpotential certification}
+
+We consider the four-electron OER cycle at equilibrium potential $U$ with
+adsorbed intermediates $*\mathrm{OH},*\mathrm{O},*\mathrm{OOH}$ and formation
+energies $G=(G_0,G_1,G_2)=(\Delta G_{*\mathrm{OH}},\Delta G_{*\mathrm{O}},
+\Delta G_{*\mathrm{OOH}})$. Define the four step free energies
+\begin{equation}
+s(U,G)=\bigl(G_0,\ G_1-G_0,\ G_2-G_1,\ 4U-G_2\bigr).
+\label{eq:oersteps}
+\end{equation}
+The thermodynamic overpotential is
+\begin{equation}
+\eta(U,G)=\max_{i\in\{1,2,3,4\}} s_i(U,G)-U,
+\label{eq:oereta}
+\end{equation}
+and the potential-determining step is a maximizer of $s$. The following
+vectors encode the affine dependence:
+\begin{equation}
+c_1=(1,0,0),\quad c_2=(-1,1,0),\quad c_3=(0,-1,1),\quad c_4=(0,0,-1),
+\qquad d(U)=(0,0,0,4U),
+\label{eq:oercoeff}
+\end{equation}
+and the radius factors are $(1,2,2,1)$.
+
+\begin{lemma}[Affine steps, limiting-step criterion, and sharp step errors]
+\label{lem:oer-affine}
+For all $U\in\R$, $G,\delta\in\R^3$, $i\in\{1,2,3,4\}$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $s_i(U,G)=\ip{c_i}{G}+d_i(U)$;
+\item $\eta(U,G)=s_i(U,G)-U$ if and only if $s_j(U,G)\le s_i(U,G)$ for all
+$j\in\{1,2,3,4\}$;
+\item for $e\in\R$, $\rad(c_i,e\mathbf{1})=\mathrm{fac}_i\,e$ with
+$\mathrm{fac}=(1,2,2,1)$;
+\item if $\delta\in\Ebox(e\mathbf{1})$, then
+\begin{equation}
+|s_i(U,G+\delta)-s_i(U,G)|\le\mathrm{fac}_i\,e;
+\label{eq:oer-step-bound}
+\end{equation}
+\item if $e\ge0$, there exists $\delta\in\Ebox(e\mathbf{1})$ with
+$s_i(U,G+\delta)-s_i(U,G)=\mathrm{fac}_i\,e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) and (iii) are direct expansion and summation of \eqref{eq:oersteps}.
+(ii) $\eta(U,G)=\max_j s_j(U,G)-U$, and a maximum equals $s_i$ iff $s_i$
+dominates all $s_j$. (iv) By (i) and
+Lemma~\ref{lem:adverse}(iii),
+$|s_i(U,G+\delta)-s_i(U,G)|=|\lin_{c_i}(\delta)|
+\le\rad(c_i,e\mathbf{1})$, and apply (iii). (v)
+Take $\delta=-\adv(c_i,e\mathbf{1})\in\Ebox(e\mathbf{1})$; then
+$\ip{c_i}{\delta}=-\lin_{c_i}(\adv)=+\rad(c_i,e\mathbf{1})$.
+\end{proof}
+
+\begin{theorem}[Overpotential error bound and sharpness]
+\label{thm:oer-eta}
+Let $U\in\R$, $G,\delta\in\R^3$, and $e\ge0$ with
+$\delta\in\Ebox(e\mathbf{1})$. Then
+\begin{equation}
+|\eta(U,G+\delta)-\eta(U,G)|\le2e.
+\label{eq:eta-bound}
+\end{equation}
+If, in addition, $i\in\{1,2,3,4\}$ is a step with $\mathrm{fac}_i=2$
+(\ie $i\in\{2,3\}$) and $\eta(U,G)=s_i(U,G)-U$, then there exists
+$\delta\in\Ebox(e\mathbf{1})$ with
+$\eta(U,G+\delta)-\eta(U,G)=2e$. In particular, for every $U\in\R$ and
+$e\ge0$ there exist $G,\delta\in\R^3$ with
+$\delta\in\Ebox(e\mathbf{1})$ and
+$\eta(U,G+\delta)-\eta(U,G)=2e$.
+\end{theorem}
+
+\begin{proof}
+Every step function $G\mapsto s_i(U,G)$ has Lipschitz constant at most
+$\mathrm{fac}_i\,e\le2e$ by Lemma~\ref{lem:oer-affine}(iv). Since $\eta$ is the
+maximum of four functions with Lipschitz constant at most $2e$, it is
+$2e$-Lipschitz, proving \eqref{eq:eta-bound}: more explicitly, at a maximizer
+$i$ of the perturbed problem and a maximizer $j$ of the unperturbed problem,
+\begin{equation}
+s_i(U,G+\delta)-U\le s_i(U,G)+\mathrm{fac}_i e-U\le\eta(U,G)+2e,
+\end{equation}
+and symmetrically the unperturbed maximum is at most the perturbed maximum
+plus $2e$. For the sharp case, choose by Lemma~\ref{lem:oer-affine}(v) a
+$\delta$ with $s_i(U,G+\delta)-s_i(U,G)=\mathrm{fac}_i e=2e$. Then
+$s_i(U,G+\delta)=s_i(U,G)+2e$ is a maximizer of the perturbed steps (since all
+other steps increase by at most $2e$, and their difference from $s_i$ at $G$ is
+nonpositive), so
+$\eta(U,G+\delta)=s_i(U,G+\delta)-U=\eta(U,G)+2e$. For the final existence
+statement take $G=(U,2U,3U)$, for which all four steps equal $U$ and
+$\eta=0$, and choose $i=2$.
+\end{proof}
+
+\begin{lemma}[Positive step distances]
+\label{lem:oer-distance}
+For $i,j\in\{1,2,3,4\}$ let
+$d_{ij}=\sum_{r=1}^3|c_{ir}-c_{jr}|$. Then $d_{ij}>0$ whenever $j\ne i$.
+\end{lemma}
+
+\begin{proof}
+The four vectors $c_i$ in \eqref{eq:oercoeff} are pairwise distinct, so the
+sum of absolute coordinate differences is strictly positive.
+\end{proof}
+
+\begin{theorem}[Exact robust potential-determining step]
+\label{thm:oer-unique}
+Let $U\in\R$, $G\in\R^3$, $i\in\{1,2,3,4\}$, and $e\ge0$. Define the margin
+\begin{equation}
+\Gamma_i(U,G)=\min_{j\ne i}\frac{s_i(U,G)-s_j(U,G)}{d_{ij}}.
+\label{eq:oer-margin}
+\end{equation}
+Then $i$ is the strict winner for every perturbation in the uniform box
+$\Ebox(e\mathbf{1})$:
+\begin{equation}
+\forall\delta\in\Ebox(e\mathbf{1}),\ \forall j\ne i:\quad
+s_j(U,G+\delta)<s_i(U,G+\delta)
+\iff e<\Gamma_i(U,G).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:oer-affine}(i), $s_i-s_j$ is affine with linear part
+$c_i-c_j$. Theorem~\ref{thm:robust-winner} says the robust strict winner
+condition is
+$\rad(c_i-c_j,e\mathbf{1})<s_i(U,G)-s_j(U,G)$ for all $j\ne i$. By
+Lemma~\ref{lem:oer-affine}(iii), $\rad(c_i-c_j,e\mathbf{1})=d_{ij}e$, and by
+Lemma~\ref{lem:oer-distance}, $d_{ij}>0$. Dividing by $d_{ij}$ gives
+$e<(s_i-s_j)/d_{ij}$ for all $j\ne i$, which is equivalent to
+$e<\Gamma_i(U,G)$.
+\end{proof}
+
+\begin{proposition}[Flat optimal segment and absence of a linear window]
+\label{prop:oer-flat}
+Let $c,U,a\in\R$. Set step vector
+\begin{equation}
+s(a,b)=(a,\ b-a,\ a+c-b,\ 4U-a-c)
+\end{equation}
+and define $\Phi(a)=\eta$ evaluated at
+$b=a+c/2$, i.e. $\Phi(a)=\max_j s(a,a+c/2)_j-U$.
+If $4U-3c/2<c/2$, then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $\Phi(a)=c/2-U$ for every
+$a\in[4U-3c/2,\,c/2]$, so the whole segment of plausible scaling
+coordinates is optimal and in particular $\Phi$ is not strictly
+unimodal;
+\item for every $\rho>0$ and every $L\in\R$ there exists $b$ with
+$|b-a_0|<\rho$, $a_0=4U-3c/2$, such that
+\begin{equation}
+\Phi(b)=\Phi(a_0),
+\qquad
+L\,|\Phi(b)-\Phi(a_0)|<|b-a_0|.
+\end{equation}
+\end{enumerate}
+Thus no uniform linear isolation estimate around the left endpoint can hold.
+\end{proposition}
+
+\begin{proof}
+(i) On $s(a,a+c/2)$ the four entries are
+$(a,\ c/2,\ c/2,\ 4U-a-c)$. If $4U-3c/2\le a\le c/2$, then
+$a\le c/2$ and $4U-a-c\le c/2$; hence the maximum is $c/2$ and
+$\Phi(a)=c/2-U$.
+(ii) Let $d=\min\{\rho/2,\ c/2-a_0\}>0$. Then $a_0+d\in[a_0,c/2]$ and
+$a_0\in[a_0,c/2]$, so by (i) both have the same value $c/2-U$. Taking
+$b=a_0+d$ gives $|b-a_0|=d<\rho$ and the left side of the claimed strict
+inequality is zero while the right side is $d>0$.
+\end{proof}
+
+\subsection{Physical degree of rate control under correlated errors}
+
+We use the unicyclic microkinetic parameter tuple
+$p=(G^0,E_a,\alpha,\nu,n,\beta,f)$ with $\nu_i>0$, $\beta>0$, $f>0$, and
+$\sum_i n_i>0$, on a ring of $m$ intermediates. Let
+$d(j,i)$ be the cyclic distance from $j$ to $i$ and define
+\begin{gather}
+X_{ij}=\sum_{r<d(j,i)}n_{j+r}+\alpha_i n_i,\\
+L^0_{ij}=-\log\nu_i+\beta\Bigl(E_{a,i}+(1-\alpha_i)G^0_i+\alpha_iG^0_{i+1}-G^0_j\Bigr),
+\label{eq:drc-logterm}\\
+t_{ij}(\eta)=\exp\bigl(L^0_{ij}-X_{ij}f\eta\bigr),\qquad
+D_p(\eta)=\sum_{i,j}t_{ij}(\eta),\notag\\
+J_p(\eta)=\frac{1-\exp(-n_{\mathrm{tot}}f\eta)}{D_p(\eta)},\qquad
+n_{\mathrm{tot}}=\sum_i n_i,\qquad
+\sigma_i(\eta)=\frac{\sum_j t_{ij}(\eta)}{D_p(\eta)}.
+\label{eq:drc-share}
+\end{gather}
+The quantity $\sigma_i$ is the stationary probability share of state $i$ in
+the Christiansen decomposition. The physical degree-of-rate-control coordinate
+for barrier $i$ is defined by replacing $E_{a,i}$ with a new dimensionless
+barrier coordinate $w$, setting $E_{a,i}=-w/\beta$, and differentiating
+$\log J_p(\eta)$ at $w=-\beta E_{a,i}$.
+
+\begin{definition}[Physical DRC control]
+For $p$, $\eta\in\R$, and $i$, let $p^{(i,w)}$ be obtained from $p$ by
+replacing $E_{a,i}$ with $-w/\beta$, and define
+\begin{equation}
+C_i(p,\eta)=\left.\frac{\partial}{\partial w}\log J_{p^{(i,w)}}(\eta)
+\right|_{w=-\beta E_{a,i}}.
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Row scaling and barrier derivative]
+\label{lem:drc-row}
+Let $\eta>0$. For $i$ and $s\in\R$, let $p^{(i,s)}$ be obtained from $p$ by
+replacing $E_{a,i}$ with $E_{a,i}+s/\beta$, and let
+$R_i=\sum_j t_{ij}(\eta)$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $D_{p^{(i,s)}}(\eta)
+=D_p(\eta)+(e^s-1)R_i$.
+\item $\dfrac{\dd}{\dd s}\log J_{p^{(i,s)}}(\eta)\Big|_{s=0}=-\sigma_i(\eta)$.
+\item $\dfrac{\dd}{\dd w}\log J_{p^{(i,w)}}(\eta)\Big|_{w=-\beta E_{a,i}}
+=\sigma_i(\eta)$, and therefore $C_i(p,\eta)=\sigma_i(\eta)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Replacing $E_{a,i}$ by $E_{a,i}+s/\beta$ adds $s$ to $L^0_{ij}$ for
+row $i$ only, so every term in row $i$ is multiplied by $e^s$; all other rows
+are unchanged. Summing gives $D_{p^{(i,s)}}=(D_p-R_i)+e^sR_i$.
+(ii) Since $p^{(i,s)}$ does not change $n_{\mathrm{tot}}$ or $f$, the
+numerator of $J$ is independent of $s$ and
+\begin{equation}
+\log J_{p^{(i,s)}}(\eta)=\mathrm{const}-\log\bigl(D_p+(e^s-1)R_i\bigr).
+\end{equation}
+Differentiating at $s=0$ gives $-R_i/D_p=-\sigma_i$.
+(iii) Let $w_0=-\beta E_{a,i}$. Then replacing $E_{a,i}$ by $-w/\beta$ is
+identical to replacing it by $E_{a,i}+(w_0-w)/\beta$, so
+$p^{(i,w)}=p^{(i,w_0-w)}$ and the chain rule gives
+$-\bigl(-\sigma_i\bigr)=\sigma_i$.
+\end{proof}
+
+For positive tables $t$ define the perturbed table
+\begin{equation}
+t^{Z,G}_{ij}=e^{-\beta G_j}\bigl(t_{ij}e^{\beta Z_i}\bigr).
+\end{equation}
+For $\beta>0$, $v\ge0$, and $d\in\R$, define
+\begin{equation}
+\mathcal{E}_\beta(v,d)=\min\bigl(e^{-\beta v}d,\ e^{\beta v}d\bigr),\qquad
+w_\beta(v,d)=
+\begin{cases}
+v,& e^{-\beta v}d\le e^{\beta v}d,\\
+-v,& e^{-\beta v}d>e^{\beta v}d.
+\end{cases}
+\label{eq:endpoint}
+\end{equation}
+
+\begin{lemma}[Comparison and endpoint extremum]
+\label{lem:drc-compare}
+Let $t_{ij}>0$ for all $i,j$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item For all $Z,G\in\R^m$,
+\begin{equation}
+\sigma_k(t^{Z,G})<\sigma_i(t^{Z,G})
+\iff
+0<\sum_j e^{-\beta G_j}\bigl(t_{ij}e^{\beta Z_i}-t_{kj}e^{\beta Z_k}\bigr).
+\label{eq:drc-compare}
+\end{equation}
+\item For $\beta>0$, $|g|\le v$, and every $d\in\R$,
+$\mathcal{E}_\beta(v,d)\le e^{-\beta g}d$, and the bound is attained at
+$g=w_\beta(v,d)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The denominator $D=\sum_{l,j}t^{Z,G}_{lj}$ is positive. The inequality
+$\sigma_k<\sigma_i$ is equivalent to
+$\sum_j t^{Z,G}_{kj}<\sum_j t^{Z,G}_{ij}$; multiplying by $D$ and using the
+definition of $t^{Z,G}$ gives \eqref{eq:drc-compare}.
+(ii) If $d\ge0$, then $e^{-\beta v}d\le e^{\beta g}d$ for $|g|\le v$ because
+$-v\le g$; thus the minimum is $e^{-\beta v}d$, and it is attained at $g=v$.
+If $d<0$, the inequality reverses because multiplication by $d<0$ flips the
+order, so the minimum is $e^{\beta v}d$, attained at $g=-v$. This is exactly
+$w_\beta(v,d)$.
+\end{proof}
+
+\begin{theorem}[Exact independent DRC certification]
+\label{thm:drc-independent}
+Let $t_{ij}>0$, $\beta>0$, $i\ne k$, $u,v\in\R^m$ with $u_r,v_r\ge0$. Then
+\begin{equation}
+\begin{aligned}
+&\forall Z\in\Ebox(u),\ \forall G\in\Ebox(v):\quad
+\sigma_k(t^{Z,G})<\sigma_i(t^{Z,G})\\
+&\iff
+0<\sum_j\mathcal{E}_\beta\Bigl(v_j,\ t_{ij}e^{-\beta u_i}-t_{kj}e^{\beta u_k}\Bigr).
+\end{aligned}
+\label{eq:drc-independent}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:drc-compare}(i), it suffices to prove the equivalence of the
+robust positivity of
+$\sum_j e^{-\beta G_j}(t_{ij}e^{\beta Z_i}-t_{kj}e^{\beta Z_k})$ over the box
+with the endpoint sum.
+
+\emph{Necessity.} Let $Z_l=-u_l$ if $l=i$ and $Z_l=u_l$ otherwise. Since
+$i\ne k$, $Z_k=u_k$. Let
+$G_j=w_\beta(v_j,d_j)$ with
+$d_j=t_{ij}e^{-\beta u_i}-t_{kj}e^{\beta u_k}$. Both vectors lie in their
+boxes since $u,v\ge0$. The sum becomes
+$\sum_j\mathcal{E}_\beta(v_j,d_j)$ by
+Lemma~\ref{lem:drc-compare}(ii), and strict positivity gives the right side.
+
+\emph{Sufficiency.} For arbitrary $Z\in\Ebox(u)$, $G\in\Ebox(v)$ we have
+$e^{\beta Z_i}\ge e^{-\beta u_i}$ and $e^{\beta Z_k}\le e^{\beta u_k}$.
+Therefore
+\begin{equation}
+e^{-\beta G_j}\bigl(t_{ij}e^{\beta Z_i}-t_{kj}e^{\beta Z_k}\bigr)
+\ge e^{-\beta G_j}\Bigl(t_{ij}e^{-\beta u_i}-t_{kj}e^{\beta u_k}\Bigr)
+\ge\mathcal{E}_\beta(v_j,d_j)
+\end{equation}
+by Lemma~\ref{lem:drc-compare}(ii). Summing and using the right side of
+\eqref{eq:drc-independent} proves strict positivity.
+\end{proof}
+
+Now allow the transition-state energies and the intermediate energies to vary
+independently while compensating the state contributions in the symmetric
+barriers:
+\begin{equation}
+\mathcal{I}(p,Z,G)_i:\quad
+G^0\mapsto G^0+G,\quad
+E_{a,i}\mapsto E_{a,i}+Z_i-(1-\alpha_i)G_i-\alpha_iG_{i+1},
+\label{eq:independent-shift}
+\end{equation}
+with all other parameters unchanged.
+
+\begin{theorem}[Physical control under independent boxes]
+\label{thm:drc-independent-physical}
+Let $\eta>0$, $i\ne k$, and $u_r,v_r\ge0$. Then for every $Z\in\Ebox(u)$ and
+$G\in\Ebox(v)$,
+\begin{equation}
+C_k\bigl(\mathcal{I}(p,Z,G),\eta\bigr)
+<C_i\bigl(\mathcal{I}(p,Z,G),\eta\bigr)
+\end{equation}
+holds if and only if
+\begin{equation}
+0<\sum_j\mathcal{E}_{p.\beta}\Bigl(v_j,\
+t_{ij}(\eta)e^{-p.\beta u_i}-t_{kj}(\eta)e^{p.\beta u_k}\Bigr).
+\label{eq:drc-ind-control}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A direct algebra check on the exponent \eqref{eq:drc-logterm} shows that the
+terms of $\mathcal{I}(p,Z,G)$ equal $t^{Z,G}$ with
+$t=t(\eta)$: the state shifts add
+$\beta((1-\alpha_i)G_i+\alpha_iG_{i+1}-G_j)$ and the barrier shifts add
+$\beta(Z_i-(1-\alpha_i)G_i-\alpha_iG_{i+1})$, which cancel the state terms
+and leave $\beta(Z_i-G_j)$. By Lemma~\ref{lem:drc-row}(iii),
+$C_i=\sigma_i$ for the shifted parameter tuple. Applying
+Theorem~\ref{thm:drc-independent} with $t_{ij}=t_{ij}(\eta)$ and
+$\beta=p.\beta$ gives the equivalence.
+\end{proof}
+
+Next, let $z:\{1,\dots,m\}\to\R^n$ be coefficient vectors and let a shared
+descriptor error $\delta\in\Ebox(\varepsilon)$ act as
+$Z_i=\lin_{z_i}(\delta)$ and $G_j=\lin_{c_j}(\delta)$.
+
+\begin{theorem}[Shared-error DRC certification]
+\label{thm:drc-shared}
+Let $\eta>0$, $i\ne k$, $n\ge1$, $z_i\in\R^n$, $\varepsilon\in\R^n$ with
+$\varepsilon_r\ge0$, and let $\delta\in\Ebox(\varepsilon)$. Suppose
+\begin{equation}
+0<\sum_j\mathcal{E}_{p.\beta}\Bigl(v_j,\
+t_{ij}(\eta)e^{-p.\beta\rad(z_i-z_k,\varepsilon)}-t_{kj}(\eta)\Bigr),
+\qquad v_j\ge0,
+\label{eq:drc-shared-condition}
+\end{equation}
+with $Z_i=\lin_{z_i}(\delta)$ and $G_j$ satisfying $|G_j|\le v_j$. Then
+$\sigma_k(t^{Z,G})<\sigma_i(t^{Z,G})$. In the physical specialization where
+$z_i=(1-\alpha_i)c_i+\alpha_ic_{i+1}$ and the state shift is
+$G^0\mapsto G^0+\lin_{c_j}(\delta)$, the same conclusion holds with
+$v_j=\rad(c_j,\varepsilon)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:adverse}(iii) applied to $z_i-z_k$,
+\begin{equation}
+|\lin_{z_i-z_k}(\delta)|\le\rad(z_i-z_k,\varepsilon),
+\end{equation}
+so
+$e^{-p.\beta\rad(z_i-z_k,\varepsilon)}
+\le e^{p.\beta(\lin_{z_i}(\delta)-\lin_{z_k}(\delta))}$.
+Multiplying the resulting termwise inequalities by the positive factor
+$e^{\beta\lin_{z_k}(\delta)}$ and combining with
+Lemma~\ref{lem:drc-compare}(ii) for $G_j$ yields
+\begin{equation}
+\sum_j e^{-\beta G_j}\bigl(t_{ij}e^{\beta Z_i}-t_{kj}e^{\beta Z_k}\bigr)
+\ge
+\sum_j\mathcal{E}_\beta(v_j,t_{ij}e^{-\beta\rad(z_i-z_k,\varepsilon)}-t_{kj})
+>0.
+\end{equation}
+Apply Lemma~\ref{lem:drc-compare}(i). For the physical specialization, changing
+$G^0_j$ by $\lin_{c_j}(\delta)$ changes $L^0_{ij}$ by
+$\beta((1-\alpha_i)G_i+\alpha_iG_{i+1}-G_j)$ with
+$G_j=\lin_{c_j}(\delta)$; the coefficient of $G_i$ and $G_{i+1}$ is exactly
+$z_i=(1-\alpha_i)c_i+\alpha_ic_{i+1}$, so the shifted terms are $t^{Z,G}$.
+\end{proof}
+
+\subsection{HER: two-path Volmer--Heyrovsky--Tafel sensitivity}
+
+Consider the Volmer--Heyrovsky--Tafel (VHT) model with vacancy and adsorbed H
+coverages $(1-\theta,\theta)$. The forward and reverse rates are
+\begin{gather}
+\text{Volmer: } k_V(1-\theta),\ k_{mV}\theta;\qquad
+\text{Heyrovsky: } k_H\theta,\ k_{mH}(1-\theta);\notag\\
+\text{Tafel: } k_T\theta^2,\ k_{mT}(1-\theta)^2,
+\label{eq:vht-rates}
+\end{gather}
+where we abbreviate the six rate constants by
+$r=(k_V,k_{mV},k_H,k_{mH},k_T,k_{mT})$. The coverage ODE is
+\begin{equation}
+\frac{\dd\theta}{\dd t}
+=(k_V+k_{mH})(1-\theta)-(k_{mV}+k_H)\theta
++2k_{mT}(1-\theta)^2-2k_T\theta^2,
+\label{eq:vht-ode}
+\end{equation}
+with unique interior steady state $\theta_{\mathrm{ss}}\in(0,1)$ when all
+constants are positive. For a model $M=(a,\tau,w)$ with $a,\tau,w>0$, introduce
+$u=e^w$, $v=e^{-w}$, and
+\begin{equation}
+p=au+v,\quad q=av+u,\quad r_0=au-v,\quad s=u-av,
+\label{eq:pqrs}
+\end{equation}
+and define the $t$-parametrized Butler--Volmer rates
+\begin{gather}
+k_V(t)=aue^{-t},\quad k_{mV}(t)=ave^{t},\quad
+k_H(t)=ue^{t},\quad k_{mH}(t)=ve^{-t},\notag\\
+k_T(t)=\tau e^{2t},\quad k_{mT}(t)=\tau e^{-2t},
+\label{eq:her-rates}
+\end{gather}
+at dimensionless cathodic drive $2w$. Let $\theta(t)$ be the steady coverage
+of these rates and define
+\begin{equation}
+y(t)=\frac{e^{2t}\theta(t)}{1-\theta(t)},\qquad
+J(t)=J_{\mathrm{steady}}(M,t),\qquad
+\mathrm{act}(\beta,g)=J\!\left(\frac{\beta g}{2}\right).
+\label{eq:her-y}
+\end{equation}
+The six rates satisfy the Butler--Volmer thermodynamic consistency
+relations: the zero-drive ratios of the parameters are $e^{-2t}$, $e^{2t}$,
+and $e^{4t}$ for Volmer, Heyrovsky, and Tafel, respectively, and their
+products satisfy $KV\cdot KT=KH$ and $KV\cdot KH=1$.
+
+\begin{lemma}[Steady-state reduction]
+\label{lem:her-steady}
+Let $M=(a,\tau,w)$ with $a,\tau,w>0$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item For every $t\in\R$, the model is thermodynamically consistent, its
+rates \eqref{eq:her-rates} are positive, and $\theta(t)\in(0,1)$ is the unique
+root of \eqref{eq:vht-ode}.
+\item $y(t)>0$, and
+\begin{equation}
+\theta(t)=\frac{y(t)}{e^{2t}+y(t)},\qquad
+1-\theta(t)=\frac{e^{2t}}{e^{2t}+y(t)}.
+\label{eq:her-odds}
+\end{equation}
+\item The odds variable satisfies the balance equation
+\begin{equation}
+\bigl(p-q\,y(t)\bigr)\bigl(e^{2t}+y(t)\bigr)
+=2\tau e^t\bigl(y(t)^2-1\bigr).
+\label{eq:her-balance}
+\end{equation}
+\item The steady current is
+\begin{equation}
+J(t)=\frac{e^t\bigl(r_0+s\,y(t)\bigr)}{e^{2t}+y(t)}.
+\label{eq:her-current}
+\end{equation}
+\item $q>0$ and $v<u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Positivity of all rates is immediate from $a,\tau,u,v,e^{\pm t}>0$. The
+thermodynamic ratios are
+$KV=e^{-2t}$, $KH=e^{2t}$, $KT=e^{4t}$; hence $KV\cdot KH=1$ and
+$KV\cdot KT=e^{2t}=KH$. The unique interior root follows from the standard
+quadratic reduction of the linear-in-$y$ balance below.
+(ii) $\theta(t)\in(0,1)$ and $e^{2t}>0$ give $y>0$ and
+\eqref{eq:her-odds} by solving the definition of $y$.
+(iii) Insert \eqref{eq:her-odds} into \eqref{eq:vht-ode}=0; multiplying by
+$(e^{2t}+y)^2$ and collecting the coefficients yields
+\eqref{eq:her-balance}. Directly, the Volmer and Heyrovsky contributions give
+$(p-qy)(e^{2t}+y)$ and the Tafel terms give $2\tau e^t(y^2-1)$.
+(iv) The net reduction current is the sum of Volmer and Heyrovsky fluxes at
+steady state:
+$J=J_V+J_H$. Using \eqref{eq:her-odds} and the rates
+\eqref{eq:her-rates}, a direct substitution gives
+\eqref{eq:her-current}.
+(v) $q=av+u>0$ because $a,u,v>0$; $v=e^{-w}<e^w=u$ because $w>0$.
+\end{proof}
+
+\begin{lemma}[Asymmetric range and derivative bounds]
+\label{lem:her-asym}
+Let $M=(a,\tau,w)$ with $a,\tau,w>0$. Then $t\mapsto y(t)$ is differentiable.
+If $a>1$, then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $1<y(t)<p/q$ for all $t\in\R$;
+\item $J(t)>0$ for all $t\in\R$;
+\item $|\frac{\dd}{\dd t}\log y(t)|<1$ for all $t\in\R$;
+\item there exists $d\in\R$ with
+$\frac{\dd}{\dd t}\log J(t)=d$ and $|d|\le2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Differentiability of $y$ follows from the explicit positive-root formula for
+$\theta$ and the nonvanishing denominator $1-\theta>0$.
+(i) If $a>1$, then $p-q=(a-1)(u-v)>0$, so $p>q>0$.
+Suppose $y\le1$. Then $p-qy\ge p-q>0$ and $(e^{2t}+y)>0$, while
+$y^2-1\le0$ and $2\tau e^t>0$, contradicting
+\eqref{eq:her-balance}. Hence $y>1$. If $y\ge p/q$, the left side of
+\eqref{eq:her-balance} is nonpositive while the right side is strictly
+positive because $y>1$; hence $y<p/q$.
+(ii) From (i), $p-qy>0$ and $y>1>v/u$, so
+$r_0+sy-(p-qy)=2(uy-v)>2(u-v)>0$; hence $r_0+sy>0$, and
+\eqref{eq:her-current} gives $J>0$.
+(iii) Differentiating \eqref{eq:her-balance} yields
+\begin{equation}
+y'(t)\Bigl(q(e^{2t}+y)+4\tau e^t y-(p-qy)\Bigr)
+=(p-qy)(e^{2t}-y).
+\label{eq:her-balancederiv}
+\end{equation}
+The bracket is positive. Since $0<p-qy$ and $1<y<p/q$, one checks
+$|(p-qy)(e^{2t}-y)|<(p-qy)(e^{2t}+y)$ and
+the positive bracket exceeds $q(e^{2t}+y)+(p-qy)$; combining these two
+estimates gives $|y'|<y$, hence
+$|\frac{\dd}{\dd t}\log y|=|y'|/y<1$.
+(iv) Write \eqref{eq:her-current} as
+$\log J=t+\log(r_0+sy)-\log(e^{2t}+y)$ and differentiate:
+\begin{equation}
+\frac{\dd}{\dd t}\log J
+=1+\frac{sy'}{r_0+sy}-\frac{2e^{2t}+y'}{e^{2t}+y}.
+\label{eq:her-logderiv}
+\end{equation}
+From $|s|\le q$, $|y'|<y$, and $r_0+sy>p-qy>0$ one obtains
+$|sy'/(r_0+sy)|+|y'/(e^{2t}+y)|<1$, while
+$(e^{2t}-y)/(e^{2t}+y)$ lies in $(-1,1)$; rearranging
+\eqref{eq:her-logderiv} gives $|d|\le2$.
+\end{proof}
+
+\begin{theorem}[Global log-activity derivative bound]
+\label{thm:her-logderiv}
+Let $M=(a,\tau,w)$ with $a,\tau,w>0$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item For every $t\in\R$, there exists $d$ with
+$\frac{\dd}{\dd t}\log J(t)=d$ and $|d|\le2$, and
+$|\frac{\dd}{\dd t}\log y(t)|<1$ (the latter for all $a\ne1$; for $a=1$ it
+vanishes).
+\item For every $\beta>0$ and $g\in\R$, the function
+$f(g)=\log(\mathrm{act}(\beta,g))/\beta$ is differentiable and
+\begin{equation}
+|f'(g)|\le1.
+\label{eq:her-global}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $a>1$, Lemma~\ref{lem:her-asym} gives the two derivative bounds. For
+$a=1$, the balance equation \eqref{eq:her-balance} becomes
+$(p-qy)(e^{2t}+y)=2\tau e^t(y^2-1)$ with $p=q$; since $y>0$ and
+$e^{2t}+y>0$, the bracket $q(e^{2t}+y)+2\tau e^t(y+1)$ is positive, so
+$y=1$ for all $t$. Then the log-current derivative is
+$\frac{\dd}{\dd t}\log J=-\tanh t$, whose absolute value is at most $1\le2$.
+
+For $a<1$, use the duality map $M^\ast=(1/a,\tau/a,w)$, which has
+$a^\ast>1$. One verifies from the six rates that
+$\theta^\ast(-t)=1-\theta(t)$, hence $y^\ast(-t)=1/y(t)$ and
+$J(t)=aJ^\ast(-t)$. Therefore
+$\frac{\dd}{\dd t}\log y(t)=-\frac{\dd}{\dd t}\log y^\ast(-t)$ (which has
+absolute value $<1$ by the $a^\ast>1$ estimate) and
+$\frac{\dd}{\dd t}\log J(t)=\frac{\dd}{\dd t}\log J^\ast(-t)$, which still
+has absolute value at most $2$.
+
+For (ii), $\mathrm{act}(\beta,g)=J(\beta g/2)$, so by the chain rule
+$f'(g)=\frac12\frac{\dd}{\dd t}\log J(\beta g/2)$; the bound $|d|\le2$ gives
+$|f'(g)|\le1$.
+\end{proof}
+
+\begin{theorem}[Symmetric branch and exact interval criteria]
+\label{thm:her-symmetric}
+Let $M=(a,\tau,w)$ with $a,\tau,w>0$ and $\beta>0$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item If $a=1$, then $y(t)=1$ and
+\begin{equation}
+\mathrm{act}(\beta,g)=\frac{2\sinh w}{\cosh(\beta g/2)}.
+\label{eq:her-symmetric}
+\end{equation}
+Moreover $\mathrm{act}(\beta,B)<\mathrm{act}(\beta,A)
+\iff |A|<|B|$.
+\item If $a=1$, $e,f\ge0$, then
+\begin{equation}
+\begin{aligned}
+&\forall a'\in[-e,e],\ \forall b'\in[-f,f]:\
+\mathrm{act}(\beta,B+b')<\mathrm{act}(\beta,A+a')\\
+&\iff |A|+e<|B|-f.
+\end{aligned}
+\label{eq:her-symmetric-product}
+\end{equation}
+\item If $a=1$, $e\ge0$, then
+\begin{equation}
+\forall d\in[-e,e]:\
+\mathrm{act}(\beta,B+d)<\mathrm{act}(\beta,A+d)
+\iff 2|B-A|\,e<B^2-A^2.
+\label{eq:her-symmetric-shared}
+\end{equation}
+\item If $M$ is the Arrhenius model with $a=e^{-\beta E_V}$,
+$\tau=e^{-\beta E_T}$, $w=\beta\eta/2$ for $\beta,\eta>0$, and $E_V=0$,
+then \eqref{eq:her-symmetric} holds with $w=\beta\eta/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $a=1$, $p=q$ and $y=1$ as in the proof of
+Theorem~\ref{thm:her-logderiv}. Substituting $\theta=1/(1+e^{2t})$ and
+$r_0+s=2(u-v)$ into \eqref{eq:her-current} gives
+$J(t)=2\sinh w/\cosh t$ with $t=\beta g/2$, which is even and strictly
+decreasing in $|t|$ because $\cosh$ is even and strictly increasing on
+$[0,\infty)$.
+(ii) Using (i), the condition for all $a'\in[-e,e]$, $b'\in[-f,f]$ is
+$|B+b'|<|A+a'|$ for all choices, equivalently
+$\max_{|b'|\le f}|B+b'|<\min_{|a'|\le e}|A+a'|$; the maximum is $|B|+f$ and
+the minimum is $\max\{|A|-e,0\}$. Checking the direction gives
+$|A|+e<|B|-f$.
+(iii) Squaring gives, for each $d\in[-e,e]$,
+$(B+d)^2<(A+d)^2$, i.e. $B^2-A^2+2(B-A)d<0$. The maximum of
+$2(B-A)d$ over $|d|\le e$ is $2|B-A|e$, so the condition is
+$B^2-A^2+2|B-A|e<0$.
+(iv) With $E_V=0$, $a=e^0=1$; apply (i) with $w=\beta\eta/2$.
+\end{proof}
+
+\begin{theorem}[Reflection duality across the Volmer--Heyrovsky exchange]
+\label{thm:her-flip}
+Let $M=(a,\tau,w)$ and define $M^\ast=(1/a,\tau/a,w)$.
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $M^\ast$ has positive parameters, $\theta^\ast(-t)=1-\theta(t)$, and
+$y^\ast(-t)=1/y(t)$.
+\item $J(t)=aJ^\ast(-t)$ for all $t$.
+\item If $a<1$, then $p/q<y(t)<1$ for all $t$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The positive parameters of $M^\ast$ are immediate. Substituting
+$\theta^\ast=1-\theta$ into \eqref{eq:vht-ode} for the reflected rates shows
+that the right-hand side changes sign divided by $a$; uniqueness of the
+interior steady state gives $\theta^\ast(-t)=1-\theta(t)$. Then
+\begin{equation}
+y^\ast(-t)=\frac{e^{-2t}(1-\theta(t))}{\theta(t)}
+=\frac{1}{y(t)}
+\end{equation}
+by \eqref{eq:her-y}. The current identity follows by substituting
+\eqref{eq:her-odds} into the flux expression with reflected rates. For
+(iii), $a<1$ implies $a^\ast=1/a>1$; applying Lemma~\ref{lem:her-asym}(i) to
+$M^\ast$ at $-t$ gives $1<y^\ast(-t)<p^\ast/q^\ast$, and inverting gives the
+result.
+\end{proof}
+
+\subsection{Post-hoc mean-absolute-error counterexamples}
+\label{sec:mae-counter}
+
+For two OER sites with $\Delta G$ vectors $A,B\in\R^3$ and errors
+$(d_A,d_B)\in\R^3\times\R^3$, define
+\begin{equation}
+\mathrm{MAE}(d_A,d_B)=\frac{1}{6}\Bigl(\sum_{i=0}^2|d_{A,i}|+\sum_{i=0}^2|d_{B,i}|\Bigr),
+\end{equation}
+and set $U_0=1.23$,
+\begin{equation}
+A=(0.86,2.46,4.06),\qquad B=(0.86,2.49,4.06).
+\label{eq:b5-vectors}
+\end{equation}
+Let
+\begin{align}
+d_{\mathrm{common}}&=((-0.02,-0.02,-0.02),(-0.02,-0.02,-0.02)),\notag\\
+d_{\mathrm{mixed}}&=((-0.02,-0.02,-0.02),(0.02,-0.02,-0.02)),\notag\\
+d_{\mathrm{small}}&=((-0.01,0.01,-0.01),(0.01,-0.01,0.01)).
+\label{eq:b5-errors}
+\end{align}
+
+\begin{proposition}[Equal and smaller MAE ranking reversals]
+\label{prop:mae-counter}
+With the definitions above:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $A_2-A_0=3.2$, $B_2-B_0=3.2$, $B_1-A_1=0.03$,
+$\eta(U_0,A)=0.37$, $\eta(U_0,B)=0.40$, and
+$\eta(U_0,A)<\eta(U_0,B)$.
+\item $\mathrm{MAE}(d_{\mathrm{common}})=0.02$ and the common perturbation
+preserves the ranking:
+$\eta(U_0,A+d_{\mathrm{common},A})=0.37<\eta(U_0,B+d_{\mathrm{common},B})=0.40$.
+\item $\mathrm{MAE}(d_{\mathrm{mixed}})=\mathrm{MAE}(d_{\mathrm{common}})=0.02$,
+yet $d_{\mathrm{mixed}}$ reverses the ranking:
+$\eta(U_0,A+d_{\mathrm{mixed},A})=0.37>\eta(U_0,B+d_{\mathrm{mixed},B})=0.36$.
+\item $\mathrm{MAE}(d_{\mathrm{small}})=0.01<\mathrm{MAE}(d_{\mathrm{common}})=0.02$,
+yet $d_{\mathrm{small}}$ reverses the ranking:
+$\eta(U_0,A+d_{\mathrm{small},A})=0.39>\eta(U_0,B+d_{\mathrm{small},B})=0.38$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The step energies are given by \eqref{eq:oersteps} and the overpotential by
+\eqref{eq:oereta}; all listed values follow by direct addition, and
+three-step maxima are attained at step 2 for each unperturbed vector (or at
+step 2 for the perturbed vectors as indicated). For (i),
+$A$ has steps $(0.86,1.60,1.60,0.86)$ and $B$ has
+$(0.86,1.63,1.57,0.86)$, so the maxima are $1.60$ and $1.63$ and
+$\eta=0.37,0.40$. For (ii), subtracting $0.02$ from every coordinate changes
+the four steps to $(0.84,1.60,1.60,0.88)$ and $(0.84,1.63,1.57,0.88)$; the
+maxima remain $1.60$ and $1.63$. For (iii), $A+d_{\mathrm{mixed},A}$ has steps
+$(0.84,1.60,1.60,0.88)$; $B+d_{\mathrm{mixed},B}$ has
+$(0.88,1.59,1.57,0.88)$, whose maximum is $1.59$, so the overpotentials are
+$0.37$ and $0.36$. For (iv), $A+d_{\mathrm{small},A}$ has
+$(0.85,1.61,1.59,0.87)$ with maximum $1.61$ and $\eta=0.39$;
+$B+d_{\mathrm{small},B}$ has $(0.87,1.61,1.57,0.87)$ with maximum $1.61$ and
+$\eta=0.38$. The MAE values are immediate sums: $0.02$ for common and mixed,
+$0.01$ for small.
+\end{proof}
+
+\section{End-to-end transfer from local potential surfaces to catalysts}
+\label{sec:transfer}
+
+\subsection{Free-energy decomposition and effective error}
+
+\begin{definition}[Surface, correction, and free-energy decomposition]
+A surface is a tuple $s=(E,V,W,F,G,D)$ consisting of a finite-dimensional real
+inner-product space $E$, two functions $V,W:E\to\R$, and numbers $F,G,D$ with
+$G\ge0$. A correction is a tuple $(r^{\mathrm{ref}},r^{\mathrm{pred}},\varepsilon)$
+with $|r^{\mathrm{pred}}-r^{\mathrm{ref}}|\le\varepsilon$. A free-energy
+decomposition of a surface $s$ consists of a reference point $x\in s.E$,
+constants $R,\gamma,L,H,r\in\R$, local bounds for
+$(s.V,s.W,x,R,\gamma,L,s.F,H)$, radial energy bounds for
+$(s.V,s.W,x,R,s.G,s.D)$, and three corrections (vibrational, solvation, and
+reference) satisfying
+\begin{equation}
+r\le R,\qquad H+Lr\le\gamma/2,\qquad 2s.F/\gamma\le r.
+\end{equation}
+For such a decomposition define
+\begin{gather}
+\varepsilon_\el=s.D+2s.G\,s.F^2\,\gamma^{-2},\qquad
+\varepsilon_\corr=\varepsilon_{\mathrm{vib}}+\varepsilon_{\mathrm{solv}}+\varepsilon_{\mathrm{ref}},
+\qquad \varepsilon_\eff=\varepsilon_\el+\varepsilon_\corr,\notag\\
+c_{\mathrm{tot}}=r_{\mathrm{vib}}^{\mathrm{ref}}+r_{\mathrm{solv}}^{\mathrm{ref}}+r_{\mathrm{ref}}^{\mathrm{ref}},
+\qquad
+c_{\mathrm{ml}}=r_{\mathrm{vib}}^{\mathrm{pred}}+r_{\mathrm{solv}}^{\mathrm{pred}}+r_{\mathrm{ref}}^{\mathrm{pred}},\notag\\
+G=s.V(x)+c_{\mathrm{tot}},\qquad
+\widetilde G=s.W(\hat x)+c_{\mathrm{ml}},
+\label{eq:free-energy-composition}
+\end{gather}
+where $\hat x$ is the continued critical point selected below.
+\end{definition}
+
+\begin{lemma}[Continued point and free-energy error]
+\label{lem:free-energy-error}
+Let $a$ be a free-energy decomposition of a surface $s$. There exists a
+unique point $\hat x$ in the continuation ball of radius $r$ which is a
+continuation of $x$ for $s.W$ and satisfies
+$\norm{\hat x-x}\le2s.F/\gamma$. With
+$\widetilde G$ defined by \eqref{eq:free-energy-composition},
+\begin{equation}
+|s.W(\hat x)-s.V(x)|\le\varepsilon_\el,\qquad
+|c_{\mathrm{ml}}-c_{\mathrm{tot}}|\le\varepsilon_\corr,\qquad
+|\widetilde G-G|\le\varepsilon_\eff,\qquad
+\varepsilon_\eff\ge0.
+\label{eq:free-energy-error}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The continuation and distance bounds are Corollary~\ref{cor:half} applied to
+the local bounds and radius $r$. Since $\hat x\in\bar B(x,r)\subseteq\bar B(x,R)$,
+Lemma~\ref{lem:value} and $s.G\ge0$ give
+\begin{equation}
+|s.W(\hat x)-s.V(x)|
+\le s.D+\frac{s.G}{2}\norm{\hat x-x}^2
+\le s.D+\frac{s.G}{2}\Bigl(\frac{2s.F}{\gamma}\Bigr)^2
+=\varepsilon_\el.
+\end{equation}
+The correction bound is the triangle inequality over the three correction
+terms. Combining the two bounds gives
+$|\widetilde G-G|\le\varepsilon_\el+\varepsilon_\corr=\varepsilon_\eff$,
+and nonnegativity follows from $\varepsilon_\eff\ge|\widetilde G-G|\ge0$.
+\end{proof}
+
+\begin{lemma}[Forward-barrier error]
+\label{lem:forward-barrier}
+Let $a,b$ be two free-energy decompositions of the same surface $s$, with
+continuation points $\hat x_a,\hat x_b$. Then
+\begin{equation}
+|(\widetilde G_a-\widetilde G_b)-(G_a-G_b)|
+\le\varepsilon_{\eff,a}+\varepsilon_{\eff,b}.
+\label{eq:forward-barrier-error}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Corollary~\ref{cor:barrier-closed} applied to the local bounds and radii of
+$a$ and $b$ yields continuations $y,w$ at the same radii with
+\begin{equation}
+|(s.W(y)-s.W(w))-(s.V(x_a)-s.V(x_b))|
+\le2D+2GF^2\bigl(\gamma_a^{-2}+\gamma_b^{-2}\bigr).
+\end{equation}
+By uniqueness in Definition~\ref{def:continuation}, $y=\hat x_a$ and
+$w=\hat x_b$. Adding and subtracting the correction terms and applying the
+three-correction triangle inequality gives
+\begin{equation}
+|(c_{\mathrm{ml},a}-c_{\mathrm{tot},a})-(c_{\mathrm{ml},b}-c_{\mathrm{tot},b})|
+\le\varepsilon_{\corr,a}+\varepsilon_{\corr,b}.
+\end{equation}
+Summing with the electronic bound yields
+$\varepsilon_{\el,a}+2\varepsilon_{\corr,a}+\dots$; regrouping exactly as
+in Lemma~\ref{lem:free-energy-error} gives the right side of
+\eqref{eq:forward-barrier-error}.
+\end{proof}
+
+For the unicyclic cycle composition, define the symmetric activation energy
+\begin{equation}
+\mathrm{EA}(\alpha,B,g,g')=B-\alpha(g'-g),
+\label{eq:symmetricEa}
+\end{equation}
+where $B$ is the forward barrier and $g,g'$ are the initial and final state
+free energies.
+
+\begin{lemma}[Symmetric activation energy identities]
+\label{lem:symmetric-ea}
+For all real parameters,
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $\mathrm{EA}(\alpha,B',h,h')-\mathrm{EA}(\alpha,B,g,g')
+=(B'-B)-\alpha\bigl((h'-g')-(h-g)\bigr)$;
+\item if $|B'-B|\le\varepsilon$, then
+\begin{equation}
+|\mathrm{EA}(\alpha,B',h,h')-\mathrm{EA}(\alpha,B,g,g')|
+\le\varepsilon+|\alpha|\bigl(|h'-g'|+|h-g|\bigr);
+\end{equation}
+\item $\mathrm{EA}(\alpha,B,g,g')+(1-\alpha)g+\alpha g'=B+g$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) and (iii) are immediate expansions. (ii) Apply (i), the triangle
+inequality, and
+$|(h'-g')-(h-g)|\le|h'-g'|+|h-g|$.
+\end{proof}
+
+\begin{definition}[Site families and error boxes]
+Let $s=\{s_i\}_{i=1}^m$ be a family of surfaces and
+$x=\{x_i\}_{i=1}^m$ a family of free-energy decompositions (sites). Define
+\begin{equation}
+G_i(x)=G(x_i),\quad \widetilde G_i(x)=\widetilde G(x_i),\quad
+e_i(x)=\widetilde G_i(x)-G_i(x),\quad
+\varepsilon_i(x)=\varepsilon_{\eff}(x_i).
+\label{eq:site-errors}
+\end{equation}
+The error vector satisfies $e(x)\in\Ebox(\varepsilon(x))$, and
+$G(x)+e(x)=\widetilde G(x)$.
+\end{definition}
+
+\subsection{OER transfer}
+
+Let $a=\{s_i\}_{i=1}^3$ be three surfaces representing
+$*\mathrm{OH},*\mathrm{O},*\mathrm{OOH}$ in that order, and let $x$ and $y$
+be sites on $a$ and $b$ respectively.
+
+\begin{theorem}[OER potential-determining-step preservation]
+\label{thm:oer-pds-transfer}
+Let $x$ be a site on $a$, $U\in\R$, $i\in\{1,2,3,4\}$, and
+$\varepsilon\ge0$. Assume $\varepsilon_j(x)\le\varepsilon$ for all $j$ and
+\begin{equation}
+\varepsilon<\Gamma_i\bigl(U,G(x)\bigr),
+\end{equation}
+where $\Gamma_i$ is the margin \eqref{eq:oer-margin}. Then
+\begin{equation}
+\forall j\ne i:\quad
+s_j\bigl(U,\widetilde G(x)\bigr)<s_i\bigl(U,\widetilde G(x)\bigr),
+\qquad
+\bigl|\eta\bigl(U,\widetilde G(x)\bigr)-\eta\bigl(U,G(x)\bigr)\bigr|\le2\varepsilon.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:site-errors}, $e(x)\in\Ebox(\varepsilon\mathbf{1})$. Apply
+Theorem~\ref{thm:oer-unique} to the uniform box radius $\varepsilon$ and
+Theorem~\ref{thm:oer-eta} to obtain the two conclusions with
+$G+\delta=G(x)+e(x)=\widetilde G(x)$.
+\end{proof}
+
+For a site $x$ on $a$, define the response map
+\begin{equation}
+R_x(\delta)=\eta\bigl(U,G(x)+\delta\bigr),\qquad \delta\in\R^3.
+\label{eq:oer-response}
+\end{equation}
+This map is continuous on $\R^3$ because each step is affine in $\delta$ and
+the maximum of finitely many continuous functions is continuous; the box
+$\Ebox(\varepsilon)$ is compact.
+
+\begin{theorem}[OER ranking under independent boxes]
+\label{thm:oer-rank-transfer}
+Let $x$ be a site on $a$, $y$ a site on $b$, and $U\in\R$. If
+\begin{equation}
+\sup_{\delta\in\Ebox(\varepsilon(x))}R_x(\delta)
+<
+\inf_{\delta\in\Ebox(\varepsilon(y))}R_y(\delta),
+\label{eq:oer-rank-condition}
+\end{equation}
+then
+\begin{equation}
+\eta\bigl(U,\widetilde G(x)\bigr)<\eta\bigl(U,\widetilde G(y)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The continuous images of the compact boxes under $R_x$ and $R_y$ are compact,
+so their maximum and minimum are attained. Let
+$A=\Ebox(\varepsilon(x))$, $B=\Ebox(\varepsilon(y))$,
+$f=R_y$, $g=R_x$. Proposition~\ref{prop:range}(i) applied to $f$ on $B$ and
+$g$ on $A$ shows that \eqref{eq:oer-rank-condition} implies
+$g(\delta_x)<f(\delta_y)$ for all $\delta_x\in A$, $\delta_y\in B$. Setting
+$\delta_x=e(x)$ and $\delta_y=e(y)$ and using that $\widetilde G=G+e$ gives
+$\eta(U,\widetilde G(x))<\eta(U,\widetilde G(y))$.
+\end{proof}
+
+\begin{theorem}[Joint OER ranking with correlated errors]
+\label{thm:oer-joint-transfer}
+Let $C\subseteq\R^3\times\R^3$ be closed, contain the pair
+$(e(y),e(x))$, and assume
+\begin{equation}
+0<\inf_{(\delta_y,\delta_x)\in
+(\Ebox(\varepsilon(y))\times\Ebox(\varepsilon(x)))\cap C}
+\bigl(R_y(\delta_y)-R_x(\delta_x)\bigr).
+\label{eq:oer-joint-condition}
+\end{equation}
+Then $\eta(U,\widetilde G(x))<\eta(U,\widetilde G(y))$.
+\end{theorem}
+
+\begin{proof}
+Set $S=(\Ebox(\varepsilon(y))\times\Ebox(\varepsilon(x)))\cap C$. It is
+compact (product of compact boxes intersected with a closed set) and
+nonempty because $(e(y),e(x))\in S$. The function
+$(\delta_y,\delta_x)\mapsto R_y(\delta_y)-R_x(\delta_x)$ is continuous and
+attains its infimum on $S$. Proposition~\ref{prop:range}(ii) with
+$f=R_y$, $g=R_x$ gives $R_x(\delta_x)<R_y(\delta_y)$ for all
+$(\delta_y,\delta_x)\in S$. Evaluating at $(e(y),e(x))$ and using
+$\widetilde G=G+e$ gives the claim.
+\end{proof}
+
+\begin{corollary}[Gap criterion without range optimization]
+\label{cor:oer-gap-transfer}
+Let $x$ be a site on $a$, $y$ a site on $b$, $U\in\R$, and $e,f\ge0$. If
+$\varepsilon_j(x)\le e$ and $\varepsilon_j(y)\le f$ for all $j$, and
+\begin{equation}
+2e+2f<\eta\bigl(U,G(y)\bigr)-\eta\bigl(U,G(x)\bigr),
+\end{equation}
+then $\eta(U,\widetilde G(x))<\eta(U,\widetilde G(y))$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:oer-eta}, $|\eta(U,\widetilde G(x))-\eta(U,G(x))|\le2e$
+and $|\eta(U,\widetilde G(y))-\eta(U,G(y))|\le2f$. Combining these with the
+assumed gap and $2e+2f<\eta(U,G(y))-\eta(U,G(x))$ yields
+$\eta(U,\widetilde G(x))\le\eta(U,G(x))+2e<\eta(U,G(y))-2f
+\le\eta(U,\widetilde G(y))$.
+\end{proof}
+
+\subsection{HER transfer}
+
+\begin{lemma}[Positivity of HER activity]
+\label{lem:her-activity-positive}
+For every VHT model $M=(a,\tau,w)$ and $\beta,g\in\R$, the activity
+$\mathrm{act}(\beta,g)$ is strictly positive.
+\end{lemma}
+
+\begin{proof}
+For $a>1$ the statement is Lemma~\ref{lem:her-asym}(ii) composed with
+$t=\beta g/2$. For $a=1$, \eqref{eq:her-symmetric} is a quotient of positive
+factors because $\sinh w>0$ and $\cosh>0$. For $a<1$, use the reflection
+identity $J(t)=aJ^\ast(-t)$ of Theorem~\ref{thm:her-flip} and apply the
+$a^\ast>1$ case.
+\end{proof}
+
+\begin{lemma}[Log-activity error]
+\label{lem:her-log-activity}
+Let $M=(a,\tau,w)$ and $\beta>0$. For all $g,h\in\R$,
+\begin{equation}
+\left|\frac{\log(\mathrm{act}(\beta,h))}{\beta}
+-\frac{\log(\mathrm{act}(\beta,g))}{\beta}\right|
+\le|h-g|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $f(z)=\log(\mathrm{act}(\beta,z))/\beta$. By
+Theorem~\ref{thm:her-logderiv}, $f$ is differentiable on $\R$ with
+$|f'|\le1$. The mean value inequality on the segment between $g$ and $h$
+gives $|f(h)-f(g)|\le|h-g|$.
+\end{proof}
+
+\begin{theorem}[HER VHT ranking transfer]
+\label{thm:her-rank-transfer}
+Let $x,y$ be free-energy decompositions of surfaces $a,b$, let
+$A=(a_A,\tau_A,w_A)$ and $B=(a_B,\tau_B,w_B)$ be VHT models, and let
+$\beta>0$. If
+\begin{equation}
+\varepsilon_\eff(x)+\varepsilon_\eff(y)
+<
+\frac{\log(\mathrm{act}_A(\beta,G(x)))}{\beta}
+-
+\frac{\log(\mathrm{act}_B(\beta,G(y)))}{\beta},
+\label{eq:her-rank-condition}
+\end{equation}
+then
+\begin{equation}
+\mathrm{act}_B\bigl(\beta,\widetilde G(y)\bigr)
+<
+\mathrm{act}_A\bigl(\beta,\widetilde G(x)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:her-log-activity} and Lemma~\ref{lem:free-energy-error},
+\begin{align}
+\frac{\log(\mathrm{act}_B(\beta,\widetilde G(y)))}{\beta}
+&\le \frac{\log(\mathrm{act}_B(\beta,G(y)))}{\beta}
++\varepsilon_\eff(y)\\
+&<\frac{\log(\mathrm{act}_A(\beta,G(x)))}{\beta}
+-\varepsilon_\eff(x)
+\le\frac{\log(\mathrm{act}_A(\beta,\widetilde G(x)))}{\beta}.
+\end{align}
+Positivity of both activities (Lemma~\ref{lem:her-activity-positive}),
+$\beta>0$, and strict monotonicity of $\log$ and $\exp$ give the claimed
+strict inequality.
+\end{proof}
+
+\subsection{Degree-of-rate-control transfer}
+
+For a ring parameter tuple $p$ and state and absolute transition-state energy
+vectors $G,Z\in\R^m$, define the composed cycle
+\begin{equation}
+\mathcal{C}(p,G,Z):\quad G^0=G,\quad
+E_{a,i}=\mathrm{EA}\bigl(p.\alpha_i,\ Z_i-G_i,\ G_i,\ G_{i+1}\bigr),
+\label{eq:cycle}
+\end{equation}
+with the kinetic parameters of $p$ unchanged.
+
+\begin{lemma}[Cycle energetics and shifts]
+\label{lem:cycle-props}
+For every $p,G,Z$ and $i$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
+\item $\mathcal{C}(p,G,Z).E_{a,i}+p.\alpha_i\,\dd G^0_i=Z_i-G_i$ and
+\begin{equation}
+\mathcal{C}(p,G,Z).E_{a,i}
++(1-p.\alpha_i)G_i+p.\alpha_iG_{i+1}=Z_i;
+\end{equation}
+\item if $x,z$ are sites on the same surface family,
+\begin{equation}
+\bigl|(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)))_{E_{a,i}}
+-(\mathcal{C}(p,G(x),G(z)))_{E_{a,i}}\bigr|
+\le(\varepsilon_i(z)+\varepsilon_i(x))
++|p.\alpha_i|\bigl(|e_{i+1}(x)|+|e_i(x)|\bigr);
+\label{eq:cycle-activation-error}
+\end{equation}
+\item
+$\mathcal{C}(p,\widetilde G(x),\widetilde G(z))
+=\mathcal{I}\bigl(\mathcal{C}(p,G(x),G(z)),\ e(z),\ e(x)\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Both identities follow from \eqref{eq:symmetricEa} and
+\eqref{eq:cycle}: with $B=Z_i-G_i$, $g=G_i$, $g'=G_{i+1}$, the first is
+$B-\alpha(g'-g)+\alpha(g'-g)=B$, and the second is
+$B-\alpha(g'-g)+(1-\alpha)g+\alpha g'=B+g=Z_i$.
+(ii) Apply Lemma~\ref{lem:symmetric-ea}(ii) with
+$B'=\widetilde G_i(z)-G(x)$, $B=G_i(z)-G(x)$ and use
+$|\widetilde G-G|\le\varepsilon_\eff$; the state differences are
+$e_{i+1}(x)$ and $e_i(x)$.
+(iii) Comparing the definitions \eqref{eq:cycle} and
+\eqref{eq:independent-shift}, both shift $G^0$ by $e(x)$ and $E_{a,i}$ by
+$e_i(z)-(1-\alpha_i)e_i(x)-\alpha_i e_{i+1}(x)$; the symmetric-barrier
+algebra is exactly the difference identity of Lemma~\ref{lem:symmetric-ea}(i).
+\end{proof}
+
+\begin{theorem}[Physical DRC ranking transfer under independent boxes]
+\label{thm:drc-transfer}
+Let $p$ be a ring tuple, $x,z$ sites on a surface family, $\eta>0$, and
+$i\ne k$ in the ring. Assume
+\begin{equation}
+0<\sum_j\mathcal{E}_{p.\beta}\Bigl(\varepsilon_j(x),\
+t_{ij}\bigl(\mathcal{C}(p,G(x),G(z)),\eta\bigr)
+e^{-p.\beta\varepsilon_i(z)}
+-
+t_{kj}\bigl(\mathcal{C}(p,G(x),G(z)),\eta\bigr)
+e^{p.\beta\varepsilon_k(z)}
+\Bigr),
+\label{eq:drc-transfer-condition}
+\end{equation}
+where $t_{ij}$ are the terms \eqref{eq:drc-logterm}. Then
+\begin{equation}
+C_k\bigl(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)),\eta\bigr)
+<
+C_i\bigl(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)),\eta\bigr),
+\end{equation}
+and for every $j$ the activation energy error bound
+\eqref{eq:cycle-activation-error} holds.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:cycle-props}(iii),
+$\mathcal{C}(p,\widetilde G(x),\widetilde G(z))$ equals
+$\mathcal{I}(q,e(z),e(x))$ with
+$q=\mathcal{C}(p,G(x),G(z))$. Since
+$e(z)\in\Ebox(\varepsilon(z))$ and $e(x)\in\Ebox(\varepsilon(x))$ by
+\eqref{eq:site-errors}, Theorem~\ref{thm:drc-independent-physical} with
+$u=\varepsilon(z)$ and $v=\varepsilon(x)$ gives the control inequality from
+\eqref{eq:drc-transfer-condition}. The activation error bound is
+Lemma~\ref{lem:cycle-props}(ii).
+\end{proof}
+
+\begin{theorem}[Physical DRC ranking with shared descriptors]
+\label{thm:drc-shared-transfer}
+Let $d$ be a site family on a coefficient family $a$ with descriptor map
+$c_i\in\R^n$, let $\eta>0$, $i\ne k$, and suppose
+\begin{equation}
+e_j(x)=\lin_{c_j}\bigl(e(d)\bigr)\quad\text{for all }j,
+\qquad
+\mathcal{C}(p,\widetilde G(x),\widetilde G(z))_{E_a}
+=\mathcal{C}(p,G(x),G(z))_{E_a}.
+\end{equation}
+If
+\begin{equation}
+0<\sum_j\mathcal{E}_{p.\beta}\Bigl(\rad(c_j,\varepsilon(d)),\
+t_{ij}\bigl(q,\eta\bigr)
+e^{-p.\beta\rad(z_i-z_k,\varepsilon(d))}
+-
+t_{kj}\bigl(q,\eta\bigr)\Bigr),
+\qquad q=\mathcal{C}(p,G(x),G(z)),
+\end{equation}
+where $z_i=(1-p.\alpha_i)c_i+p.\alpha_i c_{i+1}$, then
+\begin{equation}
+C_k\bigl(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)),\eta\bigr)
+<
+C_i\bigl(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)),\eta\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If the activation energies are unchanged, then
+$\mathcal{C}(p,\widetilde G(x),\widetilde G(z))$ is obtained from $q$ by
+the state-only shift $G^0_j\mapsto G^0_j+\lin_{c_j}(e(d))$; applying
+Theorem~\ref{thm:drc-shared} with $z_i$ and $c_j$ gives the conclusion from
+the assumed endpoint sum.\end{proof}
+
+\section{CPU benchmark: exact correlated certification and safety}
+\label{sec:benchmark}
+
+\subsection{Provenance, protocol, and scope}
+
+The benchmark evidence is stored in the JSON file
+\texttt{evidence/benchmark\_results.json} with top-level provenance label
+\texttt{literature\_dft\_with\_synthetic\_error\_box}. The adsorption
+formation free energies are literature DFT values: 17 OER oxide surfaces from
+Table~2 of Gunasooriya and N{\o}rskov \cite{gunasooriya2020} (recomputing the
+four step energies from the three reported $(\Delta G_{*\mathrm{OH}},
+\Delta G_{*\mathrm{O}},\Delta G_{*\mathrm{OOH}})$ columns), and 10
+fcc(111) metals from Table~1 footnote~b of Ekspong, Gracia-Espino, and
+W{\aa}gberg \cite{ekspong2020} with
+$\Delta G_H=(-0.22,-0.69,0.67,0.38,0.02,-0.61,-0.06,-0.37,-0.25,0.66)$~eV in
+the order Pt, Ni, Au, Ag, Cu, Co, Ir, Pd, Rh, Al. Each free coordinate of a
+prediction receives a synthetic independent uniform error in
+$[-\varepsilon,+\varepsilon]$ with $\varepsilon\in\{0.02,0.05,0.10,0.15\}$~eV.
+For product boxes, independent draws are used per material and reused across
+pairs; for shared boxes, one offset vector per trial is applied to all
+materials. Each group receives $131{,}072$ trials per $\varepsilon$ (seed
+20261223, PCG64). The kinetic parameters are assumed: $T=298.15$~K,
+$\beta=f=38.9217$~V$^{-1}$, $U=1.23$~V, drive $0.10$~V, $E_a=1.0$~eV,
+$\alpha=0.5$, $\nu=n=1$, $\tau=1$, and for HER $a\in\{1,2\}$; the two-metal
+asymmetric $a=2$ Tafel branch accounts for a flux fraction ranging from
+$7.81\times10^{-8}$ to $2.97\%$.
+
+The benchmark compares three procedures:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+\item a \emph{uniform Lipschitz} certifier that bounds every nonlinear gap by
+a crude $4\varepsilon$ (or $2\varepsilon$ in the HER symmetric cases);
+\item the \emph{exact correlated certifiers} of
+Theorems~\ref{thm:oer-unique}, \ref{thm:drc-independent}, and~\ref{thm:her-logderiv}
+(using the closed-form B1 criteria or, for the asymmetric $a=2$ HER case, a
+golden-section/grid search combined with the global derivative bound
+\eqref{eq:her-global}, with remainder $4.88\times10^{-5}$~eV and zero
+unresolved pairs);
+\item a \emph{post-hoc MAE} heuristic requiring the mean absolute sampled
+error to be at most $0.05$~eV, which uses the true perturbation and therefore
+cannot be implemented without a reference.
+\end{enumerate}
+An acceptance set for a task/group is the set of trials where the procedure
+certifies the nominal ranking. Its \emph{accepted-set error rate} is the
+fraction of accepted trials whose perturbation reverses or ties the true
+strict ranking, and the \emph{reversal detection rate} is the fraction of
+strictly reversing trials that the procedure rejects. The quantities are
+computed on group-trial outcomes, with a tie tolerance $10^{-12}$~eV and LP
+primal feasibility tolerance $10^{-9}$ (HiGHS).
+
+This is a numerical verification of the theorem-level certifiers on
+literature DFT inputs with synthetic error boxes. It does not run an MLIP
+model, and the kinetic layer is an assumed parameter setting rather than an
+experimental measurement.
+
+\subsection{Coverage and accepted-set error}
+
+Table~\ref{tab:coverage} reports certified coverage for the principal tasks
+and all four radii. Table~\ref{tab:mae} compares the exact certifiers with the
+post-hoc MAE heuristic at $\varepsilon=0.10$~eV. Figure~\ref{fig:certification}
+displays the four highlighted tasks and the two summary comparisons at
+$\varepsilon=0.10$~eV.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Certified coverage (uniform Lipschitz $\to$ exact correlated, in
+percent) on literature DFT inputs with synthetic uniform error boxes. Each
+entry is computed from \texttt{benchmark\_results.json}; rows with ``shared
+sufficient'' use the conservative shared-$G$ DRC bound of the supplement. All
+nonempty exact and Lipschitz acceptance sets have accepted-set error rate
+$0.00\%$ and reversal detection rate $100\%$.}
+\label{tab:coverage}
+\begin{tabularx}{\textwidth}{L{3.4cm}CCCCY}
+\toprule
+Task & $\varepsilon=0.02$ & $\varepsilon=0.05$ & $\varepsilon=0.10$ & $\varepsilon=0.15$ & $n$ \\
+\midrule
+OER potential-determining step B4 & 82.35$\to$82.35 & 64.71$\to$76.47 & 23.53$\to$29.41 & 5.88$\to$5.88 & 17 \\
+OER dominant-step term B1term & 76.47$\to$100.00 & 41.18$\to$94.12 & \textbf{0.00$\to$64.71} & 0.00$\to$52.94 & 17 \\
+OER physical DRC B1drc & 88.24$\to$94.12 & 64.71$\to$88.24 & \textbf{17.65$\to$64.71} & 0.00$\to$35.29 & 17 \\
+OER physical DRC shared $G$ & 88.24$\to$100.00 & 64.71$\to$100.00 & 17.65$\to$88.24 & 0.00$\to$88.24 & 17 \\
+OER independent ranking Oprod & 58.91$\to$65.12 & 17.83$\to$21.71 & 0.00$\to$3.10 & 0.00$\to$0.00 & 129 \\
+OER shared ranking Osh & 58.91$\to$78.29 & 17.83$\to$48.06 & \textbf{0.00$\to$27.13} & 0.00$\to$19.38 & 129 \\
+HER $a=1$ independent Hprod & 86.67$\to$86.67 & 80.00$\to$80.00 & 64.44$\to$64.44 & 48.89$\to$48.89 & 45 \\
+HER $a=1$ shared Hsh & 86.67$\to$91.11 & 80.00$\to$86.67 & 64.44$\to$80.00 & 48.89$\to$68.89 & 45 \\
+HER $a=2$ independent Hprod & 82.22$\to$88.89 & 66.67$\to$77.78 & 26.67$\to$66.67 & 8.89$\to$46.67 & 45 \\
+HER $a=2$ shared Hsh & 82.22$\to$93.33 & 66.67$\to$84.44 & \textbf{26.67$\to$82.22} & 8.89$\to$68.89 & 45 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Post-hoc MAE heuristic versus exact correlated certifiers at
+$\varepsilon=0.10$~eV. The MAE rule accepts a trial when the mean absolute
+sampled free-coordinate error is at most $0.05$~eV. ``MAE accepted error''
+and ``MAE detection'' are the accepted-set reversal/tie rate and the rejection
+rate of strict reversals; the exact certifier columns are $0.00\%$ accepted
+error and $100\%$ detection on every nonempty accepted set. Values are taken
+from \texttt{benchmark\_results.json}.}
+\label{tab:mae}
+\begin{tabularx}{\textwidth}{L{3.8cm}CCCCC}
+\toprule
+Task & MAE accepted error (\%) & MAE detection (\%) & Exact error (\%) & Exact coverage (\%) & $n$ \\
+\midrule
+OER potential-determining step B4 & 8.59 & 59.43 & 0.00 & 29.41 & 17 \\
+OER dominant-step term B1term & 1.96 & 75.97 & 0.00 & 64.71 & 17 \\
+OER physical DRC B1drc & 3.00 & 58.41 & 0.00 & 64.71 & 17 \\
+OER physical DRC shared $G$ & 0.38 & 80.87 & 0.00 & 88.24 & 17 \\
+OER independent ranking Oprod & \textbf{16.70} & 55.96 & 0.00 & 3.10 & 129 \\
+OER shared ranking Osh & 12.39 & 58.48 & 0.00 & 27.13 & 129 \\
+HER $a=1$ independent Hprod & 6.40 & 57.27 & 0.00 & 64.44 & 45 \\
+HER $a=1$ shared Hsh & 4.32 & 64.53 & 0.00 & 80.00 & 45 \\
+HER $a=2$ independent Hprod & 6.02 & 59.80 & 0.00 & 66.67 & 45 \\
+HER $a=2$ shared Hsh & 3.90 & 68.72 & 0.00 & 82.22 & 45 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_certification.pdf}
+\caption{Certified coverage and accepted-set safety at
+$\varepsilon\in\{0.02,0.05,0.10,0.15\}$~eV. (a)--(d) Coverage curves for the
+four highlighted tasks: exact correlated certification (solid) versus the
+uniform Lipschitz bound (dashed). At $\varepsilon=0.10$~eV the visible jumps
+are $0.0\%\to64.7\%$ (OER dominant-step term), $17.7\%\to64.7\%$ (OER
+physical DRC), $0.0\%\to27.1\%$ (OER shared ranking), and
+$26.7\%\to82.2\%$ (HER $a=2$ shared ranking). (e) Coverage at
+$\varepsilon=0.10$~eV across tasks. (f) Accepted-set silent reversal/tie rate
+of the post-hoc MAE heuristic (bars; up to $16.70\%$) versus the exact
+certifiers (teal dots, $0.00\%$). All numbers are computed directly from
+\texttt{benchmark\_results.json}.}
+\label{fig:certification}
+\end{figure}
+
+The deterministic numerical checks of the DRC layer are within machine
+precision: across the four radii, the maximum normalized vertex error of the
+closed-form B1 criterion is $4.03\times10^{-16}$, the maximum error against a
+central difference with step $10^{-5}$ is $1.60\times10^{-12}$, and the
+maximum absolute steady-state VHT residual is $4.00\times10^{-15}$. The search
+for the asymmetric $a=2$ shared certifier reports zero unresolved pairs; all
+remaining pairs admit explicit reversal witnesses in the JSON.
+
+Figure~\ref{fig:counterexamples} collects the geometric counterexample and
+sharpness panels. Panel (a) shows the cubic derivative parabolas before, at,
+and after the threshold $b_\ast=\gamma^2/(2L)$; panel (b) shows the analytic
+index flip; panel (c) shows the tight isolated-peak window; panel (d) shows
+the OER flat optimal segment $a\in[0.12,1.60]$ for $U=1.23$~V and
+$c=3.20$~eV; panel (e) shows the B5 ranking reversals at equal and smaller
+MAE.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_counterexamples.pdf}
+\caption{Counterexamples and sharpness geometry. (a) Cubic critical-point
+existence threshold $b_\ast=\gamma^2/(2L)$ for $\gamma=L=1$: two roots below,
+one double root at $b_\ast$, none above. (b) Analytic index flip in which
+$F_t$ has a strict local minimum at $0$ while $q_{-1}$ has a strict local
+maximum, with $(t^2,t)=(0.0625,0.25)$ below arbitrary small budgets. (c) Tight
+isolated-peak localization bound $|g|\le2\sqrt{\varepsilon/\kappa}=2$ for
+$F(g)=-g^2/2$, $\kappa=1$, $\varepsilon=1$, together with the perturbation
+$e(g)=\min\{1,g^2/2-1\}$ attaining the endpoint at $g=2$. (d) OER flat
+optimal segment of the scaling family for $U=1.23$~V and $c=3.20$~eV. (e) B5
+OER ranking reversals from \texttt{benchmark\_results.json}: the nominal,
+common $0.02$~eV, mixed $0.02$~eV, and smaller $0.01$~eV cases, with exact
+overpotentials in eV.}
+\label{fig:counterexamples}
+\end{figure}
+
+\section{Discussion: what is and is not certified}
+\label{sec:discussion}
+
+The transfer theorems answer a precise question: given explicit local
+potential-surface budgets on a finite-dimensional slice, which saddle points,
+inertias, barriers, and electrochemical rankings are forced to hold, and which
+error distributions make them fail? The answer is structured in two layers.
+Pillar~A turns energy, force, and Hessian budgets into a continued critical
+point, its Morse index, and its value and barrier errors, with constants that
+are sharp at the relevant thresholds. Pillar~B turns exact finite boxes into
+categorical and ranking conclusions; the linear radius functional preserves
+the correlation structure of the error vector, which is why the exact
+certifiers can certify far more groups than a uniform Lipschitz estimate
+without ever producing a false accepted ranking in the benchmark. The
+counterexamples explain why neither layer can be replaced by informal
+heuristics: small energy and force errors do not control Hessians
+(Proposition~\ref{prop:index-flip}), the Hessian threshold is $\gamma$
+rather than an arbitrary fraction (Proposition~\ref{prop:hessian-threshold}),
+the cubic force threshold is exactly $\gamma^2/(2L)$
+(Proposition~\ref{prop:force-threshold}), absolute barrier errors can vanish
+while relative errors remain order one (Theorem~\ref{thm:relative-barrier}),
+and equal or smaller post-hoc MAE can silently reverse an OER ranking
+(Proposition~\ref{prop:mae-counter}).
+
+\paragraph{Relation to existing work.}
+The stability of minimum energy paths under energy perturbations was analyzed
+by Liu, Chen, and Ortner \cite{liu2022stability}, with complementary analysis
+of equivariant and smooth interatomic potentials in
+\cite{fu2025esen,li2026dpa4}. Our local persistence theorem is deliberately
+coordinated with those perspectives but differs in its certificates: it is a
+finite-dimensional slice result with a Banach contraction and an explicit
+morse-index statement linked to value and barrier bounds, and every inequality
+is kernel-checked. The generalisation framework of Ortner and Wang
+\cite{ortner2022framework} addresses how training-set structure controls
+prediction error; our theorem takes the resulting error budgets as inputs and
+propagates them to catalytic observables. The uncertainty-propagation
+viewpoint of Krishnamurthy et al. \cite{krishnamurthy2018} treats DFT
+uncertainty statistically; our finite-box certifiers are deterministic and
+worst-case, and the MAE counterexample shows why an average-error heuristic
+cannot substitute for the box geometry. The OER oxide and HER metal
+adsorption data come from \cite{gunasooriya2020,ekspong2020}; transition-state
+datasets and pretrained graph models \cite{tran2022oc22,wander2024cattsunami}
+motivate the need to control barrier errors in addition to adsorption
+energies, which is exactly the role of the Z variables in
+\eqref{eq:cycle}.
+
+\paragraph{Limitations.}
+First, the local theory assumes a C$^2$ reference and predicted potential on a
+closed ball of a finite-dimensional inner-product slice in which rigid-body
+zero modes have been removed or a fixed-slab slice has been chosen. If a
+fixed slab, solvent, or field breaks rigid-body invariance, the slice must
+retain exactly the surviving modes; the statements are conditional on the
+slice satisfying Definition~\ref{def:localbounds}. Second, the bounds are
+sufficient conditions with explicit constants, not necessary conditions;
+Propositions~\ref{prop:index-flip}--\ref{prop:force-threshold} show where
+they are sharp, but they do not exhaust all possible error structures.
+Third, the benchmark uses literature DFT adsorption free energies with
+synthetic uniform boxes and assumed kinetic parameters; it is not an MLIP
+inference experiment, and the reported percentages describe the behavior of
+the certifiers on these boxes, not the accuracy of a particular trained
+model. Fourth, the analysis concerns local critical points and their
+continuations on a slice; it does not address global path connectivity or
+minimum-energy-path branching in this paper. Finally, molecular-dynamics
+stability and collision-free long-time simulation are outside the scope of the
+present results; they require separate potential-level assumptions, time-step
+analysis, and a distinct formal development, and are explicitly left as an
+independent follow-up rather than claimed here.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have given a machine-checked transfer theory from local
+potential-surface budgets to catalytic observables. On the local side, a
+spectral gap and a Lipschitz Hessian produce a unique continued critical
+point, preserve Morse inertia, and bound value and barrier errors with sharp
+constants; analytic counterexamples show the exact failure thresholds. On the
+finite-dimensional side, exact correlated box criteria certify OER
+potential-determining steps and overpotentials, physical degree-of-rate-control
+orderings under independent and shared state/transition-state errors, and
+HER activities across symmetric and asymmetric VHT branches. The end-to-end
+theorems compose these results through free-energy decompositions. The
+reproducible benchmark on literature DFT adsorption data with synthetic error
+boxes and 131{,}072 trials per group per radius illustrates the practical
+gain: at $\varepsilon=0.10$~eV the exact certifiers raise coverage from
+$0\%$ to $64.7\%$ (OER dominant-step term), $17.7\%$ to $64.7\%$ (OER physical
+DRC), $0\%$ to $27.1\%$ (OER shared ranking), and $26.7\%$ to $82.2\%$
+(asymmetric HER shared ranking), with $0.00\%$ accepted-set error, while a
+post-hoc MAE heuristic accepts silent reversals at rates up to $16.70\%$.
+The formal audit records 114 public theorems in eleven modules, 470
+environment declarations, only the standard axioms, and
+\texttt{nonstandard=0}.
+
+\section{Formal Verification and Declaration Correspondence}
+\label{sec:formal}
+
+The Lean~4.36.0 development lives in
+\codepath{lean/Conjectures/MLIPFaithfulness/}. Table~\ref{tab:modules}
+summarizes the eleven modules. The counts are exact source-keyword counts of
+public \texttt{theorem} declarations; the audit in
+\codepath{Audit.lean} additionally counts 74 public \texttt{def}, 8
+\texttt{structure}, and 5 \texttt{abbrev} declarations (201 public source
+declarations in total) and 470 environment declarations, with
+\texttt{nonstandard=0} and only the three standard axioms.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Lean~4.36.0 module architecture of
+\codepath{lean/Conjectures/MLIPFaithfulness/}. Line counts and public theorem
+counts are exact; the audit report is \texttt{public\_theorems=114},
+\texttt{declarations=470}, \texttt{nonstandard=0}.}
+\label{tab:modules}
+\begin{tabularx}{\textwidth}{L{4.6cm}rrY}
+\toprule
+Module & Lines & Theorems & Content \\
+\midrule
+\codepath{Defs.lean} & 51 & 3 & error boxes, linear scores, radius, adverse corner \\
+\codepath{SaddlePersistence.lean} & 331 & 11 & local persistence, inertia, value and barrier bounds \\
+\codepath{SaddleCounterexamples.lean} & 251 & 6 & analytic index flip, Hessian threshold, cubic bifurcation, relative barrier \\
+\codepath{LinearRanking.lean} & 178 & 15 & exact robust ranking, range separation, isolated peak \\
+\codepath{OERFaithfulness.lean} & 150 & 12 & affine steps, overpotential bound, PDS margin, flat segment \\
+\codepath{PhysicalDRC.lean} & 250 & 12 & row derivatives, exact independent DRC, shared certification \\
+\codepath{HERFaithfulness.lean} & 470 & 27 & VHT steady state, log-derivative bound, symmetric closed form, flip duality \\
+\codepath{KineticsCounterexamples.lean} & 77 & 4 & equal-MAE and smaller-MAE OER reversals \\
+\codepath{Transfer.lean} & 351 & 24 & free-energy bounds, OER/HER/DRC end-to-end transfer \\
+\codepath{Main.lean} & 20 & 0 & barrel re-export of local persistence declarations \\
+\codepath{Audit.lean} & 42 & 0 & axiom and declaration audit \\
+\midrule
+Total & 2{,}171 & 114 & 201 public source declarations; 470 environment declarations \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Axiom audit and trust boundary.}
+The audit checks every declaration with \texttt{Lean.collectAxioms} and rejects
+any dependency outside \texttt{\{propext, Classical.choice, Quot.sound\}}. It
+counts public theorems while excluding generated projections and private
+implementation auxiliaries. The audit result is
+\texttt{Lean.collectAxioms imported\_modules=11},
+\texttt{declarations=470}, \texttt{public\_theorems=114},
+\texttt{union=[propext, Classical.choice, Quot.sound]}, \texttt{nonstandard=0}.
+The phrase ``public theorem'' follows the module's predicate: a
+\texttt{theorem} declaration that is neither a projection nor an autogenerated
+or private-internal auxiliary.
+
+The formal statements are exact contracts for the analytic statements in the
+paper: differentiability, symmetry, and local ball membership are explicit
+hypotheses where the calculus library requires them. The paper-level
+derivations add no hidden assumptions. The benchmark calculations in
+Section~\ref{sec:benchmark} are a separate Python/numpy/scipy layer; only the
+closed-form identity for the physical DRC derivative and the VHT steady-state
+reduction are kernel-checked, while the Monte Carlo acceptance fractions are
+finite-sample numerical estimates and are reported as such.
+
+\paragraph{Complete declaration correspondence.}
+Tables~\ref{tab:corr1}--\ref{tab:corr4} map every theorem-like result of the
+main text to its exact Lean declaration and source location. The four
+namespaces are
+\codepath{MLIPFaithfulness} (local persistence and counterexamples),
+\codepath{Conjectures.MLIPFaithfulness} (finite boxes and transfer),
+\codepath{Conjectures.MLIPFaithfulness.OER} (OER and kinetics
+counterexamples), and \codepath{Conjectures.MLIPFaithfulness.DRC},
+\codepath{Conjectures.MLIPFaithfulness.HER.Model} (kinetic modules). The full
+qualified names are listed so that each row can be checked directly with a
+source search. The correspondence was verified against
+\codepath{lean/Conjectures/MLIPFaithfulness/*.lean}.
+
+{\scriptsize
+\begin{longtable}{L{2.4cm}L{8.8cm}L{4.1cm}}
+\caption{Correspondence part 1: error boxes, robust rankings, isolated peaks, and local persistence.}\label{tab:corr1}\\
+\toprule
+Paper result & Lean declaration (qualified) & Location \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\scriptsize (continued)} \\
+\toprule
+Paper result & Lean declaration (qualified) & Location \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:adverse} & \codepath{Conjectures.MLIPFaithfulness.adverse_mem} & \codepath{Defs.lean:26} \\
+ & \codepath{Conjectures.MLIPFaithfulness.adverse_eq} & \codepath{Defs.lean:32} \\
+ & \codepath{Conjectures.MLIPFaithfulness.linear_bound} & \codepath{Defs.lean:42} \\
+Lemma~\ref{lem:score-gap} & \codepath{Conjectures.MLIPFaithfulness.score_gap} & \codepath{LinearRanking.lean:8} \\
+Theorem~\ref{thm:robust-pair} & \codepath{Conjectures.MLIPFaithfulness.robust_pair_iff} & \codepath{LinearRanking.lean:15} \\
+Theorem~\ref{thm:robust-winner} & \codepath{Conjectures.MLIPFaithfulness.robust_winner_iff} & \codepath{LinearRanking.lean:29} \\
+Proposition~\ref{prop:open} & \codepath{Conjectures.MLIPFaithfulness.robust_region_open} & \codepath{LinearRanking.lean:36} \\
+Proposition~\ref{prop:radius} & \codepath{Conjectures.MLIPFaithfulness.radius_le_naive} & \codepath{LinearRanking.lean:68} \\
+ & \codepath{Conjectures.MLIPFaithfulness.radius_lt_of_overlap} & \codepath{LinearRanking.lean:49} \\
+ & \codepath{Conjectures.MLIPFaithfulness.radius_strict_example} & \codepath{LinearRanking.lean:77} \\
+Proposition~\ref{prop:range} & \codepath{Conjectures.MLIPFaithfulness.product_ranking_iff} & \codepath{LinearRanking.lean:83} \\
+ & \codepath{Conjectures.MLIPFaithfulness.joint_ranking_iff} & \codepath{LinearRanking.lean:94} \\
+ & \codepath{Conjectures.MLIPFaithfulness.ranking_of_uniform_error} & \codepath{LinearRanking.lean:102} \\
+Proposition~\ref{prop:peak} & \codepath{Conjectures.MLIPFaithfulness.IsolatedPeak.level_bound} & \codepath{LinearRanking.lean:113} \\
+ & \codepath{Conjectures.MLIPFaithfulness.IsolatedPeak.window} & \codepath{LinearRanking.lean:123} \\
+ & \codepath{Conjectures.MLIPFaithfulness.IsolatedPeak.diameter} & \codepath{LinearRanking.lean:128} \\
+ & \codepath{Conjectures.MLIPFaithfulness.window_sharp} & \codepath{LinearRanking.lean:136} \\
+ & \codepath{Conjectures.MLIPFaithfulness.diameter_sharp} & \codepath{LinearRanking.lean:154} \\
+Lemma~\ref{lem:hesserror} & \codepath{MLIPFaithfulness.LocalBounds.hessian_error} & \codepath{SaddlePersistence.lean:35} \\
+Theorem~\ref{thm:persistence} & \codepath{MLIPFaithfulness.saddle_persistence} & \codepath{SaddlePersistence.lean:48} \\
+Corollary~\ref{cor:half} & \codepath{MLIPFaithfulness.saddle_persistence_half} & \codepath{SaddlePersistence.lean:121} \\
+Corollary~\ref{cor:force} & \codepath{MLIPFaithfulness.persistence_of_force_budget} & \codepath{SaddlePersistence.lean:137} \\
+Lemma~\ref{lem:inertia} & \codepath{MLIPFaithfulness.SplitGap.inertia} & \codepath{SaddlePersistence.lean:178} \\
+Lemma~\ref{lem:rayleigh} & \codepath{MLIPFaithfulness.rayleigh_error} & \codepath{SaddlePersistence.lean:218} \\
+Theorem~\ref{thm:morse} & \codepath{MLIPFaithfulness.morse_index_preserved} & \codepath{SaddlePersistence.lean:227} \\
+Theorem~\ref{thm:first-order} & \codepath{MLIPFaithfulness.first_order_saddle} & \codepath{SaddlePersistence.lean:240} \\
+Lemma~\ref{lem:value} & \codepath{MLIPFaithfulness.stationary_value_error} & \codepath{SaddlePersistence.lean:268} \\
+Theorem~\ref{thm:barrier} & \codepath{MLIPFaithfulness.barrier_error} & \codepath{SaddlePersistence.lean:305} \\
+Corollary~\ref{cor:barrier-closed} & \codepath{MLIPFaithfulness.barrier_error_closed} & \codepath{SaddlePersistence.lean:316} \\
+Proposition~\ref{prop:index-flip} & \codepath{MLIPFaithfulness.Counterexamples.arbitrarily_small_index_flip} & \codepath{SaddleCounterexamples.lean:52} \\
+Proposition~\ref{prop:hessian-threshold} & \codepath{MLIPFaithfulness.Counterexamples.hessian_threshold} & \codepath{SaddleCounterexamples.lean:101} \\
+Theorem~\ref{thm:cubic-iff} & \codepath{MLIPFaithfulness.Counterexamples.cubic_critical_iff} & \codepath{SaddleCounterexamples.lean:136} \\
+ & \codepath{MLIPFaithfulness.Counterexamples.cubic_at_threshold} & \codepath{SaddleCounterexamples.lean:153} \\
+Proposition~\ref{prop:force-threshold} & \codepath{MLIPFaithfulness.Counterexamples.force_threshold} & \codepath{SaddleCounterexamples.lean:164} \\
+Theorem~\ref{thm:relative-barrier} & \codepath{MLIPFaithfulness.Counterexamples.relative_barrier_error} & \codepath{SaddleCounterexamples.lean:200} \\
+\end{longtable}
+}
+\bigskip
+
+{\scriptsize
+\begin{longtable}{L{2.4cm}L{8.8cm}L{4.1cm}}
+\caption{Correspondence part 2: OER four-step certification, physical DRC, and MAE counterexamples.}\label{tab:corr2}\\
+\toprule
+Paper result & Lean declaration (qualified) & Location \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\scriptsize (continued)} \\
+\toprule
+Paper result & Lean declaration (qualified) & Location \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:oer-affine} & \codepath{Conjectures.MLIPFaithfulness.OER.step_affine} & \codepath{OERFaithfulness.lean:15} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.limiting_iff} & \codepath{OERFaithfulness.lean:20} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.radius_step} & \codepath{OERFaithfulness.lean:35} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.step_bound} & \codepath{OERFaithfulness.lean:39} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.step_sharp} & \codepath{OERFaithfulness.lean:47} \\
+Theorem~\ref{thm:oer-eta} & \codepath{Conjectures.MLIPFaithfulness.OER.eta_bound} & \codepath{OERFaithfulness.lean:56} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.eta_sharp_at_middle} & \codepath{OERFaithfulness.lean:73} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.eta_sharp} & \codepath{OERFaithfulness.lean:141} \\
+Lemma~\ref{lem:oer-distance} & \codepath{Conjectures.MLIPFaithfulness.OER.distance_pos} & \codepath{OERFaithfulness.lean:86} \\
+Theorem~\ref{thm:oer-unique} & \codepath{Conjectures.MLIPFaithfulness.OER.unique_iff} & \codepath{OERFaithfulness.lean:96} \\
+Proposition~\ref{prop:oer-flat} & \codepath{Conjectures.MLIPFaithfulness.OER.flat_segment} & \codepath{OERFaithfulness.lean:112} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.no_linear_window} & \codepath{OERFaithfulness.lean:123} \\
+Lemma~\ref{lem:drc-row} & \codepath{Conjectures.MLIPFaithfulness.DRC.row_denom} & \codepath{PhysicalDRC.lean:18} \\
+ & \codepath{Conjectures.MLIPFaithfulness.DRC.row_derivative} & \codepath{PhysicalDRC.lean:47} \\
+ & \codepath{Conjectures.MLIPFaithfulness.DRC.physical_derivative} & \codepath{PhysicalDRC.lean:70} \\
+ & \codepath{Conjectures.MLIPFaithfulness.DRC.control_eq} & \codepath{PhysicalDRC.lean:210} \\
+Lemma~\ref{lem:drc-compare} & \codepath{Conjectures.MLIPFaithfulness.DRC.compare_iff} & \codepath{PhysicalDRC.lean:96} \\
+ & \codepath{Conjectures.MLIPFaithfulness.DRC.independent_iff} & \codepath{PhysicalDRC.lean:120} \\
+Theorems~\ref{thm:drc-independent} and \ref{thm:drc-independent-physical} & \codepath{Conjectures.MLIPFaithfulness.DRC.independent_terms} & \codepath{PhysicalDRC.lean:219} \\
+ & \codepath{Conjectures.MLIPFaithfulness.DRC.independent_control_iff} & \codepath{PhysicalDRC.lean:229} \\
+Theorem~\ref{thm:drc-shared} & \codepath{Conjectures.MLIPFaithfulness.DRC.shared_sufficient} & \codepath{PhysicalDRC.lean:151} \\
+ & \codepath{Conjectures.MLIPFaithfulness.DRC.state_terms} & \codepath{PhysicalDRC.lean:183} \\
+ & \codepath{Conjectures.MLIPFaithfulness.DRC.shared_physical} & \codepath{PhysicalDRC.lean:196} \\
+ & \codepath{Conjectures.MLIPFaithfulness.DRC.shared_control} & \codepath{PhysicalDRC.lean:238} \\
+Proposition~\ref{prop:mae-counter} & \codepath{Conjectures.MLIPFaithfulness.OER.nominal} & \codepath{KineticsCounterexamples.lean:25} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.common_preserves} & \codepath{KineticsCounterexamples.lean:40} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.equal_mae_reversal} & \codepath{KineticsCounterexamples.lean:51} \\
+ & \codepath{Conjectures.MLIPFaithfulness.OER.lower_mae_reversal} & \codepath{KineticsCounterexamples.lean:63} \\
+\end{longtable}
+}
+\bigskip
+
+{\scriptsize
+\begin{longtable}{L{2.4cm}L{8.8cm}L{4.1cm}}
+\caption{Correspondence part 3: HER two-path VHT sensitivity and reflection duality.}\label{tab:corr3}\\
+\toprule
+Paper result & Lean declaration (qualified) & Location \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\scriptsize (continued)} \\
+\toprule
+Paper result & Lean declaration (qualified) & Location \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:her-steady} & \codepath{Conjectures.MLIPFaithfulness.HER.Model.consistent} & \codepath{HERFaithfulness.lean:52} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.rates_eq} & \codepath{HERFaithfulness.lean:66} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.rates_pos} & \codepath{HERFaithfulness.lean:72} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.steady} & \codepath{HERFaithfulness.lean:79} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.y_pos} & \codepath{HERFaithfulness.lean:84} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.balance} & \codepath{HERFaithfulness.lean:94} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.current} & \codepath{HERFaithfulness.lean:107} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.q_pos} & \codepath{HERFaithfulness.lean:118} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.vu} & \codepath{HERFaithfulness.lean:119} \\
+Lemma~\ref{lem:her-asym} & \codepath{Conjectures.MLIPFaithfulness.HER.Model.y_diff} & \codepath{HERFaithfulness.lean:140} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.asymmetric_range} & \codepath{HERFaithfulness.lean:121} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.log_odds_derivative} & \codepath{HERFaithfulness.lean:207} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.current_pos} & \codepath{HERFaithfulness.lean:222} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.log_current_t} & \codepath{HERFaithfulness.lean:250} \\
+Theorem~\ref{thm:her-logderiv} & \codepath{Conjectures.MLIPFaithfulness.HER.Model.log_odds_all} & \codepath{HERFaithfulness.lean:407} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.log_current_all} & \codepath{HERFaithfulness.lean:421} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.log_current_global} & \codepath{HERFaithfulness.lean:442} \\
+Theorem~\ref{thm:her-symmetric} & \codepath{Conjectures.MLIPFaithfulness.HER.Model.symmetric_odds} & \codepath{HERFaithfulness.lean:276} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.symmetric_closed} & \codepath{HERFaithfulness.lean:287} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.activity_iff} & \codepath{HERFaithfulness.lean:296} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.symmetric_product} & \codepath{HERFaithfulness.lean:304} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.symmetric_shared} & \codepath{HERFaithfulness.lean:336} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.symmetric_arrhenius} & \codepath{HERFaithfulness.lean:464} \\
+Theorem~\ref{thm:her-flip} & \codepath{Conjectures.MLIPFaithfulness.HER.Model.flip_cover} & \codepath{HERFaithfulness.lean:361} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.flip_odds} & \codepath{HERFaithfulness.lean:376} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.flip_current} & \codepath{HERFaithfulness.lean:381} \\
+ & \codepath{Conjectures.MLIPFaithfulness.HER.Model.reverse_range} & \codepath{HERFaithfulness.lean:391} \\
+\end{longtable}
+}
+\bigskip
+
+{\scriptsize
+\begin{longtable}{L{2.4cm}L{8.8cm}L{4.1cm}}
+\caption{Correspondence part 4: free-energy decomposition and end-to-end transfer.}\label{tab:corr4}\\
+\toprule
+Paper result & Lean declaration (qualified) & Location \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\scriptsize (continued)} \\
+\toprule
+Paper result & Lean declaration (qualified) & Location \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:free-energy-error} & \codepath{Conjectures.MLIPFaithfulness.FreeEnergyDecomposition.continued} & \codepath{Transfer.lean:60} \\
+ & \codepath{Conjectures.MLIPFaithfulness.FreeEnergyDecomposition.electronic_error} & \codepath{Transfer.lean:73} \\
+ & \codepath{Conjectures.MLIPFaithfulness.FreeEnergyDecomposition.correction_error} & \codepath{Transfer.lean:82} \\
+ & \codepath{Conjectures.MLIPFaithfulness.FreeEnergyDecomposition.free_energy_error} & \codepath{Transfer.lean:88} \\
+ & \texttt{Conjectures.\allowbreak MLIPFaithfulness.\allowbreak FreeEnergyDecomposition.\allowbreak \ensuremath{\varepsilon}eff\_nonneg} & \codepath{Transfer.lean:93} \\
+Lemma~\ref{lem:forward-barrier} & \codepath{Conjectures.MLIPFaithfulness.FreeEnergyDecomposition.forward_barrier_error} & \codepath{Transfer.lean:97} \\
+Lemma~\ref{lem:symmetric-ea} & \codepath{Conjectures.MLIPFaithfulness.symmetricEa_delta} & \codepath{Transfer.lean:115} \\
+ & \codepath{Conjectures.MLIPFaithfulness.symmetricEa_error} & \codepath{Transfer.lean:121} \\
+ & \codepath{Conjectures.MLIPFaithfulness.transition_energy_eq} & \codepath{Transfer.lean:129} \\
+Theorem~\ref{thm:oer-pds-transfer} & \codepath{Conjectures.MLIPFaithfulness.mlip_oer_pds_preserved_of_local_bounds} & \codepath{Transfer.lean:154} \\
+Theorem~\ref{thm:oer-rank-transfer} & \codepath{Conjectures.MLIPFaithfulness.mlip_oer_ranking_preserved_of_local_bounds} & \codepath{Transfer.lean:184} \\
+Theorem~\ref{thm:oer-joint-transfer} & \codepath{Conjectures.MLIPFaithfulness.mlip_oer_joint_ranking_of_local_bounds} & \codepath{Transfer.lean:196} \\
+Corollary~\ref{cor:oer-gap-transfer} & \codepath{Conjectures.MLIPFaithfulness.mlip_oer_ranking_of_gap} & \codepath{Transfer.lean:214} \\
+Lemma~\ref{lem:her-activity-positive} & \codepath{Conjectures.MLIPFaithfulness.HER.Model.activity_pos} & \codepath{Transfer.lean:229} \\
+Lemma~\ref{lem:her-log-activity} & \codepath{Conjectures.MLIPFaithfulness.HER.Model.log_activity_error} & \codepath{Transfer.lean:238} \\
+Theorem~\ref{thm:her-rank-transfer} & \codepath{Conjectures.MLIPFaithfulness.mlip_her_vht_ranking_preserved_of_local_bounds} & \codepath{Transfer.lean:250} \\
+Lemma~\ref{lem:cycle-props} & \codepath{Conjectures.MLIPFaithfulness.cycle_forward} & \codepath{Transfer.lean:278} \\
+ & \codepath{Conjectures.MLIPFaithfulness.cycle_transition} & \codepath{Transfer.lean:282} \\
+ & \codepath{Conjectures.MLIPFaithfulness.cycle_activation_error} & \codepath{Transfer.lean:288} \\
+ & \codepath{Conjectures.MLIPFaithfulness.cycle_shift} & \codepath{Transfer.lean:295} \\
+Theorem~\ref{thm:drc-transfer} & \codepath{Conjectures.MLIPFaithfulness.errors_mem} & \codepath{Transfer.lean:143} \\
+ & \codepath{Conjectures.MLIPFaithfulness.predicted_eq} & \codepath{Transfer.lean:146} \\
+ & \codepath{Conjectures.MLIPFaithfulness.mlip_unicyclic_drc_preserved_of_local_bounds} & \codepath{Transfer.lean:312} \\
+Theorem~\ref{thm:drc-shared-transfer} & \codepath{Conjectures.MLIPFaithfulness.mlip_unicyclic_shared_drc_of_local_bounds} & \codepath{Transfer.lean:329} \\
+\end{longtable}
+}
+\bigskip
+\section{Code and data availability}
+
+The Lean~4.36.0 development is in
+\codepath{lean/Conjectures/MLIPFaithfulness/} (eleven modules, 2{,}171 lines,
+114 public theorems, 470 environment declarations, \texttt{nonstandard=0}).
+The reproducible CPU benchmark certifiers are in
+\codepath{studies/mlip-mechanism-faithfulness/tools/mlip_faithfulness/}, and
+the persisted numerical evidence is
+\codepath{studies/mlip-mechanism-faithfulness/evidence/benchmark_results.json}
+(provenance \texttt{literature\_dft\_with\_synthetic\_error\_box};
+131{,}072 trials per group per radius; seed 20261223). The vector figures and
+their generating script are in
+\codepath{studies/mlip-mechanism-faithfulness/paper/figures/}
+(\texttt{make\_figures.py}); the script reads the JSON evidence directly and
+uses the shared FormalChem palette. No GPU was used and no network access was
+required to generate the figures or the benchmark results.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
