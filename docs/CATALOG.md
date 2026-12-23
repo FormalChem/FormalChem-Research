@@ -68,7 +68,7 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 |---|---|---|---|---|
 | [`electrocatalysis-limits/`](../studies/electrocatalysis-limits/) | [PDF](../studies/electrocatalysis-limits/paper/main.pdf) | [中文](../studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic-thermodynamic limits in multi-step electrocatalysis |
 | [`dynamic-electrocatalysis/`](../studies/dynamic-electrocatalysis/) | [PDF](../studies/dynamic-electrocatalysis/paper/main.pdf) | [中文](../studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
-| [`mlip-mechanism-faithfulness/`](../studies/mlip-mechanism-faithfulness/) | [PDF](../studies/mlip-mechanism-faithfulness/paper/main.pdf) | [中文](../studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Lean Cert + Analytic Paper | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
+| [`mlip-mechanism-faithfulness/`](../studies/mlip-mechanism-faithfulness/) | [PDF](../studies/mlip-mechanism-faithfulness/paper/main.pdf) | [中文](../studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Full Lean Kernel | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
 
 ### `StatisticalMechanics` (2)
 

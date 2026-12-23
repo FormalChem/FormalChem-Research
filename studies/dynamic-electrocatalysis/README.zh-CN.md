@@ -5,7 +5,7 @@
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
 - **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
-- **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（5 模块，2,757 行，422 环境常量：115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，`nonstandard=0`）
+- **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（6 模块；既有 5 模块审计为 2,757 行、422 环境常量：115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，`nonstandard=0`）
 - **开源设计计算器**：[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)（8 文件；命令行入口 `PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electrocatalysis.pulsed_design_calculator`）
 - **公开归档**：已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）。
 
@@ -89,6 +89,8 @@
 **连续时间 ODE 的信任边界**：Lean 通过条件式 `ContinuousPeriodicOrbit` 结构形式化连续时间周期积分桥接：仅要求轨道在一个周期 $T>0$ 后闭合（$\theta(T)=\theta(0)$）、停留于单纯形、满足循环律 $\dot\theta_i=J_{i-1}-J_i$、$\theta$ 与边通量可积，由此推出 `toPeriodicOccupation`、`continuousPeriodicOrbit_envelope_bound` 与 `continuous_pure_potential_pulsing_nogo`（对任意非负 $n_i\ge0$ 与任意有界波形 $\eta(t)\in[\eta_{\min},\eta_{\max}]$，波形无需连续性/周期性）。Lean 不形式化一般非自治 ODE 的周期解存在性/唯一性或 Floquet 理论（不假设 ODE 解存在）；离散有限相位周期轨道（`FinitePeriodOrbit`、`BindingEnergyPulse`）为无条件定理。显式 Sabatier 与异质调和天花板已在任意非负步电子数 $n_i\ge0$（含 $n_i=0$ 纯化学步与 $n_i\ge2$ 多电子步）下证毕，并在 $n_i=1$ 时精确退化回原单位电子结论。
 
 ---
+
+**慢调制连续极限（Lean 4.36.0）**：`SlowModulation.lean` 在 `BindingEnergyWaveform`、闭合的 `ContinuousPeriodicOrbit` 族及准静态占据几乎处处收敛假设下，调用 Mathlib 控制收敛定理严格证明 $\lim\bar J_{i,T}=\int_0^1 J_{\rm ss}(\Delta G(s))\,ds\le\max J_{\rm ss}$。该结论仍为条件式，不假设周期 ODE 解的存在唯一性。
 
 ## 3. 实验与计算图谱结论
 

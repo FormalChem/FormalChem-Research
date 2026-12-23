@@ -30,6 +30,8 @@
 
 ---
 
+**B3 精确包络反演**已在 Lean 4.36.0 中形式化：`Conjectures.MechanismFalsification.FrumkinCurvature.frumkinMmax_existsUnique` 证明对每个 $m>0$，存在唯一 $\Gamma\in(1,4)$ 满足 $M_{\max}(\Gamma)=m$；左端点值 $M_{\max}(1)=0$ 与右极限 $+\infty$ 也已证明。
+
 ## 2. 编译核验结果
 
 在 `paper/` 目录使用 `tectonic --keep-logs main.tex` 编译，最终日志逐项核对：

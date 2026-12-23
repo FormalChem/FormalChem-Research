@@ -25,6 +25,8 @@ The paper is framed as a tight-boundary falsification screen rather than a fit: 
 
 The formalization comprises seven Lean 4.36 modules under `lean/Conjectures/MechanismFalsification/` (6,206 lines, 564 environment constants: 202 `theorem`/`lemma`, 67 `def`, 3 `structure`, 1 `abbrev`; `NONSTANDARD=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The nine-file diagnostic `studies/mechanism-falsification/tools/mechanism_falsify/` (4,728 lines) implements premise-gated verdicts with local-cubic regression and simultaneous sup-$t$ 95% confidence bands; the validation suite was executed at pre-merge tool commit `fd882184` and merged into `dac0e55d`. Both the Lean modules and the diagnostic are publicly available at `github.com/FormalChem/FormalChem-Research` on `main` (merged at commit `cf85a86c`), with the Lean 4.36 formalization anchored at commit `f735187d` (full SHA `f735187da44c9c1e709e9b10722a459ac5ad2539`).
 
+The exact B3 inversion existence and uniqueness is also formalized in Lean 4.36: `Conjectures.MechanismFalsification.FrumkinCurvature.frumkinMmax_existsUnique` proves that for every $m>0$ there is a unique $\Gamma\in(1,4)$ with $M_{\max}(\Gamma)=m$; the endpoint value $M_{\max}(1)=0$ and right limit $+\infty$ are proved.
+
 ## Verify
 
 ```bash
