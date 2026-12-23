@@ -72,8 +72,8 @@ flowchart TD
 
 | 内容 | 位置（13 页版） | 说明 |
 |---|---|---|
-| 摘要、引言与严格优先权声明 | 摘要与第 1 节（p.1–2） | 研究背景、$N=5,6,7$ 优先权边界与 $N=4$ 自包含说明 |
-| 问题表述与主结果 | 第 2 节（p.2–3） | Theorem 1、Proposition 2；图 1 在 p.4、图 2 在 p.6，表 1 与表 2 在 p.5 |
+| 摘要、引言与严格优先权声明 | 摘要与第 1 节（p.1–3） | 研究背景、$N=5,6,7$ 优先权边界与 $N=4$ 自包含说明 |
+| 问题表述与主结果 | 第 2 节（p.3–4） | Theorem 1、Proposition 2；图 1 在 p.4、图 2 在 p.6，表 1 与表 2 在 p.5 |
 | 六支柱证明架构总览 | 第 3 节（p.4） | 图 2 归纳链与单层流水线（p.6） |
 | 160-bit 见证与 $E_7^*$ 推导 | 3.1 节（p.4–5） | 轮图自同构包含、$C_{6v}$ 对称性、$E_7^*$ 精确有理式 |
 | Tier-3 驻点分离与有限直径 | 3.2 节（p.6） | 短弱分支消除、轴向力恒等式、$r_{\min}$ 与 $D_N$ |
@@ -81,9 +81,9 @@ flowchart TD
 | 二维秩-2 谱 Gram 松弛与精确对偶 | 3.4 节（p.7–8） | $K^{(2)}(W)$、二维距离矩、压缩谱割、44-bit 整数对偶 |
 | 单遍定位、Krawczyk 与 Procrustes 刚性 | 3.5 节（p.8–9） | $322$ 叶、$12$ 定位、$0$ 开叶、$R_{\max}=1/32$ |
 | 无求解器精确重放与有限审计 | 3.6 节（p.9–10） | $198$ 份证书、$8718016$ 次端点/角点有限审计；表 4（p.10）行族有效性矩阵 |
-| 形式化框架与三层信任边界 | 第 4 节（p.10–11） | 表 5（p.13）、Lean 模块、`CollisionFree` 细节 |
+| 形式化框架与三层信任边界 | 第 4 节（p.10） | 表 5（p.13）、Lean 模块、`CollisionFree` 细节 |
 | 数据、代码与复现可用性 | 第 5 节（p.10–11） | 表 6（p.13）清单、重放脚本路径、Lean 编译与公理审计命令、待归档证书说明 |
-| 讨论与展望 | 第 6 节（p.11–12） | 成核路径、算法要点与 $N\ge8$ 展望 |
-| AI 工具声明与参考文献 | p.12–13 | 透明披露与完整引文 |
+| 讨论与展望 | 第 6 节（p.11） | 成核路径、算法要点与 $N\ge8$ 展望 |
+| AI 工具声明与参考文献 | p.11–13 | AI 声明起于 p.11，参考文献起于 p.12，表 5/6 在 p.13 |
 
 **关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)；认证元数据为 [`studies/morse8-global-optimality/evidence/certificates/manifest.json`](../../studies/morse8-global-optimality/evidence/certificates/manifest.json) 与 [`studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json`](../../studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json)。

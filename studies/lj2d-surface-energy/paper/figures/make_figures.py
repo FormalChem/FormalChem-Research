@@ -9,7 +9,7 @@ Strictly tied to the paper's definitions:
   * hexagonal patch H_k = {|m|<=k, |n|<=k, |m+n|<=k}, |H_2| = 19,
     bnd(H_2) = 30, bnd^2 = 900 = 48*19 - 12;
   * certified lower bounds and hexagonal excess calibration from
-    Tables 1 and 2 of the paper.
+    Tables 2 and 3 of the paper.
 """
 from __future__ import annotations
 
@@ -68,35 +68,35 @@ def panel_potential(ax):
     r = np.linspace(0.82, 2.25, 800)
     ax.plot(r, v_lj(r), color=NAVY, lw=1.3, label=r"$V_{\mathrm{LJ}}(r)$")
     ax.axhline(-1.0, color=RULE, lw=0.7, ls="--", zorder=0)
-    ax.plot([1.0], [-1.0], "o", ms=4.0, color=TEAL, zorder=5)
+    ax.plot([1.0], [-1.0], "o", ms=5.4, color="white", markeredgecolor=TEAL, markeredgewidth=1.2, zorder=5)
     ax.annotate(
         r"$V_{\mathrm{LJ}}(1)=-1$",
         xy=(1.0, -1.0),
-        xytext=(1.28, -1.12),
-        fontsize=7.0,
+        xytext=(1.22, -1.20),
+        fontsize=6.8,
         color=TEAL,
         arrowprops=dict(arrowstyle="-", color=TEAL, lw=0.6),
     )
-    ax.plot([A_STAR], [V_A_STAR], "s", ms=4.0, color=AMBER, zorder=5)
+    ax.plot([A_STAR], [V_A_STAR], "s", ms=3.2, color=AMBER, zorder=6)
     ax.annotate(
         r"$a^{*}=0.9902$",
         xy=(A_STAR, V_A_STAR),
-        xytext=(1.30, -0.55),
-        fontsize=7.0,
+        xytext=(1.38, -0.42),
+        fontsize=6.8,
         color=AMBER,
         arrowprops=dict(arrowstyle="-", color=AMBER, lw=0.6),
     )
-    for q, lab, yy in [(1, "1", 1.40), (3, "3", 1.40), (4, "4", 1.14)]:
+    for q, lab, yy in [(1, "1", 1.38), (3, "3", 1.38), (4, "4", 1.15)]:
         rs = A_STAR * math.sqrt(q)
         ax.axvline(rs, color=SLATE, lw=0.6, ls=":", alpha=0.75)
-        ax.text(rs, yy, rf"$q={lab}$", fontsize=6.6, color=SLATE, ha="center")
-    ax.text(1.66, 0.92, r"shells $a^{*}\sqrt{q}$", fontsize=6.6, color=SLATE, ha="center")
+        ax.text(rs, yy, rf"$q={lab}$", fontsize=6.5, color=SLATE, ha="center")
+    ax.text(1.36, 0.72, r"shells $a^{*}\sqrt{q}$", fontsize=6.5, color=SLATE, ha="center")
     ax.set_xlim(0.82, 2.25)
-    ax.set_ylim(-1.30, 1.55)
+    ax.set_ylim(-1.35, 1.58)
     ax.set_xlabel(r"pair distance $r$")
     ax.set_ylabel(r"$V_{\mathrm{LJ}}(r)$")
-    ax.set_title(r"(a) $(12,6)$ potential and shells", fontsize=8.8)
-    ax.legend(loc="upper right", fontsize=6.8, handlelength=1.2)
+    ax.set_title(r"(a) $(12,6)$ potential", fontsize=8.8)
+    ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.42), fontsize=6.8, handlelength=1.2)
 
 
 def panel_patch(ax):
@@ -142,12 +142,12 @@ def panel_patch(ax):
     assert len(T) == 19 and boundary == 30
     ax.set_aspect("equal")
     ax.set_xlim(-2.75, 2.75)
-    ax.set_ylim(-2.85, 2.55)
+    ax.set_ylim(-3.30, 2.60)
     ax.axis("off")
-    ax.set_title(r"(b) hexagonal patch $H_2\subset a^{*}A_2$", fontsize=8.8)
+    ax.set_title(r"(b) patch $H_2\subset a^{*}A_2$", fontsize=8.8)
     ax.text(
         0.0,
-        -2.48,
+        -2.96,
         r"$N=19$, $\mathrm{bnd}(H_2)=30$ exits" "\n"
         r"$\mathrm{bnd}^{2}=900=48N-12$",
         ha="center",
@@ -174,6 +174,7 @@ def panel_bounds(ax):
     Ns = np.array([r[1] for r in rows], dtype=float)
     vals = np.array([r[2] for r in rows], dtype=float)
     N = np.linspace(1.0, 1300.0, 500)
+    N_ge2 = np.linspace(2.0, 1300.0, 480)
     ax.plot(
         N,
         3.9053398016173 - 0.52322 / np.sqrt(N),
@@ -182,8 +183,8 @@ def panel_bounds(ax):
         label="all shells",
     )
     ax.plot(
-        N,
-        3.834967554736 * np.ones_like(N),
+        N_ge2,
+        3.834967554736 * np.ones_like(N_ge2),
         color=TEAL,
         lw=1.0,
         ls="--",
@@ -205,14 +206,14 @@ def panel_bounds(ax):
         color=AMBER,
         markeredgecolor="white",
         markeredgewidth=0.4,
-        label=r"hexagons $H_k$ (Table 2)",
+        label=r"hexagons $H_k$ (Table 3)",
     )
     ax.set_xscale("log")
     ax.set_xlim(1, 1300)
-    ax.set_ylim(3.28, 4.98)
+    ax.set_ylim(2.85, 5.10)
     ax.set_xlabel(r"patch size $N$ (log scale)")
     ax.set_ylabel(r"excess $/\sqrt{N}$")
-    ax.set_title(r"(c) certified bounds and calibration", fontsize=8.8)
+    ax.set_title(r"(c) bounds and calibration", fontsize=8.8)
     ax.legend(loc="upper left", fontsize=6.4, handlelength=1.5, borderaxespad=0.2)
 
 
@@ -222,7 +223,7 @@ def main():
     panel_potential(axes[0])
     panel_patch(axes[1])
     panel_bounds(axes[2])
-    fig.subplots_adjust(wspace=0.34)
+    fig.subplots_adjust(wspace=0.40)
     out = Path(__file__).resolve().parent / "fig1_potential_and_patch.pdf"
     savefig_clean(fig, out)
     plt.close(fig)

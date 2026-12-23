@@ -112,7 +112,7 @@ flowchart TD
 
 页码对应重编译后的 33 页 `main.pdf`：
 
-- **§1 Introduction（pp. 2–8）**：问题定义、主定理（Thm 1.2–1.6、1.8、1.10、1.11，pp. 5–7）、与 Colbrook 及既有工作的逐定理差异（讨论见 pp. 3–4，Table 1 在 p. 5）。
+- **§1 Introduction（pp. 2–8）**：问题定义、主定理（Thm 1.2–1.6、1.8、1.10，pp. 5–7；Remark 1.11 在 p. 8）、与 Colbrook 及既有工作的逐定理差异（讨论见 pp. 3–4，Table 1 在 p. 5）。
 - **§2 Two mechanisms that fail（pp. 8–10）**：局部 Delaunay 方法的平坦三角形反例（Table 2，p. 9）、三维诊断、直接高斯叠加失败。
 - **§3 The Laplace-split modulo-36 atomic certificate（pp. 10–18；Figure 1 在 p. 18，Figure 2 浮至 p. 19）**：§3.1 归一化、Laplace 分裂与对偶轮廓；§3.2 插值问题；§3.3 有限原子系统及其解；§3.4 压缩与原子证书（含 Theorem 3.7）；§3.5 $(0,\infty)$ 上的符号认证；§3.6 精确零间隙与普适下界证明。
 - **§4 Unconditional strict periodic uniqueness and finite-cluster attainment（pp. 18–22）**：周期零余量、局部能量、刚性、严格性、有限簇可达性、能量景观表。

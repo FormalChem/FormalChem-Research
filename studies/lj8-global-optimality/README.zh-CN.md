@@ -113,12 +113,12 @@ flowchart TD
 
 ### 按兴趣快速导读 `main.pdf` 与仓库文件
 
-- **10 分钟把握全局**：阅读 `main.pdf` **Section 1**（第 2–4 页，含 Theorem 1.1、Remark 1.3 与 Figure 1 总体架构图）及 **Section 8.2**（第 13–14 页，Table 6 信任边界总表）。
-- **关注存在性、维里恒等式与 Lean 装配接口**：阅读 **Section 2**（第 4–6 页，Propositions 2.2–2.3 与 Theorem 2.5），对照 [`lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean) 与 [`LJ8RigidityUniqueness.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8RigidityUniqueness.lean)。
+- **10 分钟把握全局**：阅读 `main.pdf` **Section 1**（第 2–4 页，含 Theorem 1.1、Remark 1.3 与 Figure 1 总体架构图）及 **Section 8.2**（第 13–15 页，Table 6 在第 14 页，信任边界总表）。
+- **关注存在性、维里恒等式与 Lean 装配接口**：阅读 **Section 2**（第 4–5 页，Propositions 2.2–2.3 与 Theorem 2.5），对照 [`lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean) 与 [`LJ8RigidityUniqueness.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8RigidityUniqueness.lean)。
 - **深入计算证明各层细节**：
   - 见证构型与 Krawczyk 驻点：**Section 3**（第 6–8 页，Table 1）
   - 驻点分离与轴向力剖面：**Section 4**（第 8–9 页，Theorem 4.1）
-  - Burnside 普查与删点界：**Section 5**（第 9–10 页，Proposition 5.1）
-  - $1\,055$ 张非 $C_s$ 图分阶段排除：**Section 6**（第 9–11 页，Table 2）
+  - Burnside 普查与删点界：**Section 5**（第 9 页，Proposition 5.1）
+  - $1\,055$ 张非 $C_s$ 图分阶段排除：**Section 6**（第 9–10 页，Table 2 在第 10 页）
   - 32 切片刚性球、Procrustes 对齐与 5 版局域化树：**Section 7**（第 11–12 页，Tables 3–4 与 Figure 2）
 - **复现验证与查阅精确有理常数**：查阅 **Section 9.1**（第 15–16 页，两条独立复现命令与归档清单）、**Appendix A**（第 17 页，全部精确有理常数汇总）与 **Appendix B**（第 17 页，核心 Lean 声明索引），以及项目说明 [`lean/Conjectures/LJ8GlobalMin/README.md`](../../lean/Conjectures/LJ8GlobalMin/README.md)。
