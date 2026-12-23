@@ -1,18 +1,11 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{multirow}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
-\usepackage{caption}
+\usepackage{formalchem-paper}
+\usetikzlibrary{fit}
 \usepackage{enumitem}
-\usepackage{microtype}
-\usepackage[hidelinks,colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdfauthor={FormalChem Collaboration}]{hyperref}
 
 % -------------------------------------------------------------------------
 % Author & Archive Metadata
@@ -23,15 +16,15 @@
 \newcommand{\RepoURL}{\url{https://github.com/FormalChem/FormalChem-Research}}
 \newcommand{\AICollaborationNote}{Project supervision and scholarly responsibility: Keqin Hu (\Affiliation, \href{mailto:\ContactEmail}{\texttt{\ContactEmail}}). This manuscript was developed in close collaboration with the artificial-intelligence models \textbf{Gemini}, \textbf{Claude}, and \textbf{GPT}, whose contributions span the mathematical architecture, the software and verifier engineering, the Lean~4 formalization, the drafting and editing of the manuscript, and independent cross-model verification review. Keqin Hu bears full scholarly responsibility for the scientific content, reasoning, and accuracy of this manuscript.}
 
-% Palette (muted, print- and colorblind-safe)
-\definecolor{navy}{RGB}{24,54,96}
-\definecolor{slate}{RGB}{65,98,138}
-\definecolor{tealaccent}{RGB}{22,115,112}
-\definecolor{amberaccent}{RGB}{176,104,24}
-\definecolor{softbg}{RGB}{245,248,252}
-\definecolor{softteal}{RGB}{236,247,246}
-\definecolor{softamber}{RGB}{253,246,236}
-\definecolor{bondgray}{RGB}{72,84,96}
+% Palette: unified FormalChem Research Series colours (see formalchem-paper.sty)
+\colorlet{navy}{fcNavy}
+\colorlet{slate}{fcSlate}
+\colorlet{tealaccent}{fcTeal}
+\colorlet{amberaccent}{fcAmber}
+\colorlet{softbg}{fcTint}
+\colorlet{softteal}{tealaccent!7!white}
+\colorlet{softamber}{amberaccent!7!white}
+\colorlet{bondgray}{fcSlate}
 
 % Theorem environments
 \newtheorem{theorem}{Theorem}
@@ -53,11 +46,9 @@
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\ov}{\operatorname{ov}}
 
-\captionsetup{font=small,labelfont=bf,skip=4pt}
 \renewcommand{\bibfont}{\small}
 \setlength{\parskip}{0.12em}
 \setlength{\parindent}{1.5em}
-\setlength{\emergencystretch}{3em}
 \setlength{\abovedisplayskip}{3pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{3pt plus 2pt minus 2pt}
 \setlength{\abovedisplayshortskip}{1pt plus 2pt}
@@ -70,6 +61,16 @@
 \small Correspondence: \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}}
 
 \date{\today}
+
+\fcPaperMeta{
+  slug=lj2d-clusters-and-morse,
+  domain=Materials and solid state,
+  level=Lean kernel + exact-rational replay,
+  shorttitle=Rigorous global optimality of 2D Lennard-Jones clusters,
+  pdftitle={Rigorous Global Optimality and Uniqueness of Two-Dimensional Untruncated Lennard-Jones Clusters for N = 5, 6, 7 via Exact Spectral Gram Relaxations},
+  subject={Lennard-Jones clusters; global optimization; semidefinite relaxation; Lean 4},
+  keywords={Lennard-Jones clusters; global optimization; semidefinite programming; Lean 4}
+}
 
 \begin{document}
 \maketitle
@@ -87,6 +88,19 @@ Our original priority claim is strictly restricted to $N \in \{5, 6, 7\}$; the f
 The proof combines six pillars: (i)~160-bit outward-rounded dyadic witness certification and wheel-graph automorphism containment for $E_7^*$; (ii)~Tier-3 stationary axial-force separation ($r_{\min} = 2237/2500 = 0.8948$) eliminating short weak edges at threshold $\tau = 1/10$ together with finite cluster diameters $D_N$; (iii)~bitmask-safe Burnside weak-graph enumeration and $k$-vertex deletion filtering ($438 \to 194$ graphs, $190$ non-candidates); (iv)~two-dimensional rank-2 spectral Gram semidefinite relaxations ($K^{(2)}(W) \succeq 0$ with denominator $M_2 = 4$, centered Gram, Shor lift, rank-2 distance moments, three-dimensional compression spectral cuts, planar distance projection, and 44-bit integer PSD dual factorizations); (v)~single-pass candidate localization with 160-bit Krawczyk contraction and 32-slice Taylor-integral Procrustes Hessian rigidity balls ($R_{\max} = 1/32$, zero open leaves); and (vi)~a recorded author-run, solver-independent exact rational replay (\texttt{python3 -B -S}, Clarabel explicitly blocked) across all $198$ SHA-256-locked certificates in $443.15\,\mathrm{s}$ ($150{,}580\,\mathrm{KiB}$ peak RSS, $8{,}718{,}016$ deterministic box/corner audits). The audits are finite sampling and endpoint checks that catch implementation errors; they are not a proof of the validity of the $\sim 13$ row families, whose box-validity is carried by the written derivations and by Lean theorems only for the families listed in Table~\ref{tab:rowfamily}.
 The underlying algebraic, geometric, and assembly principles are additionally formalized in Lean~4.36.0 across $83$ public theorems verified under standard axioms only, with zero \texttt{sorry} and zero \texttt{native\_decide}.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+The exact-rational replay of all $198$ SHA-256-locked certificates is
+author-run and solver-independent; it is finite endpoint checking that catches
+implementation errors, not a proof of the box validity of every row family,
+which rests on the written derivations and on Lean theorems for the families
+listed in Table~\ref{tab:rowfamily}. The Lean~4.36.0 framework covers $83$
+public theorems under the standard axioms only, with zero \texttt{sorry} and
+zero \texttt{native\_decide}; the certificate bodies are not yet publicly
+deposited. The priority claim is restricted to $N=5,6,7$; for $N=5,6$ the
+$C_s$ label describes the numerical reference geometry, whereas $C_{6v}$ is
+rigorously certified for $N=7$.
+\end{fcVerificationBox}
 
 \noindent{\small\textbf{Keywords:} Lennard--Jones clusters; two-dimensional crystallization; global optimization; semidefinite programming; spectral Gram relaxation; computer-assisted proof; Lean~4.}
 
@@ -167,18 +181,18 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
   scale=1.0,
-  bond/.style={draw=bondgray, line width=1.15pt},
-  symaxis/.style={draw=tealaccent!70, dashed, line width=0.7pt},
-  atom/.style={circle, draw=navy, line width=0.8pt, fill=slate!25, inner sep=0pt, minimum size=10pt},
-  centeratom/.style={circle, draw=navy, line width=0.9pt, fill=amberaccent!35, inner sep=0pt, minimum size=11pt},
-  paneltitle/.style={font=\small\bfseries, text=navy},
-  panelmeta/.style={font=\scriptsize, text=black!80, align=center}
+  bond/.style={draw=fcSlate, line width=1.05pt, opacity=0.9},
+  symaxis/.style={draw=fcTeal!75, dashed, line width=0.7pt},
+  atom/.style={circle, draw=fcNavy, line width=0.8pt, fill=fcTint, inner sep=0pt, minimum size=10pt},
+  centeratom/.style={circle, draw=fcNavy, line width=0.9pt, fill=fcAmber!30, inner sep=0pt, minimum size=11pt},
+  paneltitle/.style={font=\small\bfseries\sffamily, text=fcNavy},
+  panelmeta/.style={font=\scriptsize\sffamily, text=fcSlate, align=center}
 ]
 
 % ---------------- Panel (a): LJ5 (Cs two-row trapezoid) ----------------
 \begin{scope}[shift={(-5.8,0)}]
   \draw[symaxis] (0,-1.05) -- (0,1.05);
-  \node[font=\tiny, text=tealaccent!90!black, right] at (0.02,0.95) {$\sigma_v$};
+  \node[font=\tiny, text=fcTeal, right] at (0.02,0.95) {$\sigma_v$};
   \coordinate (a0) at ( 0.00000,-0.34794);
   \coordinate (a1) at ( 0.99678,-0.34524);
   \coordinate (a2) at (-0.49805, 0.51922);
@@ -197,7 +211,7 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
 % ---------------- Panel (b): LJ6 (Cs hexagonal patch, 1 vacancy) ----------------
 \begin{scope}[shift={(0.0,0)}]
   \draw[symaxis] (0,-1.10) -- (0,1.10);
-  \node[font=\tiny, text=tealaccent!90!black, right] at (0.02,1.00) {$\sigma_v$};
+  \node[font=\tiny, text=fcTeal, right] at (0.02,1.00) {$\sigma_v$};
   \coordinate (b0) at ( 0.00000, 0.16349);
   \coordinate (b1) at ( 0.85557, 0.66730);
   \coordinate (b2) at (-0.86421,-0.33284);
@@ -205,8 +219,8 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
   \coordinate (b4) at (-0.85557, 0.66730);
   \coordinate (b5) at ( 0.86421,-0.33284);
   \coordinate (vac) at (0.00000, 1.15);
-  \draw[draw=gray!55, densely dotted, line width=0.7pt] (b1)--(vac)--(b4) (b0)--(vac);
-  \node[circle, draw=gray!60, densely dotted, fill=white, inner sep=0pt, minimum size=7pt] at (vac) {};
+  \draw[draw=fcSlate!65, densely dotted, line width=0.7pt] (b1)--(vac)--(b4) (b0)--(vac);
+  \node[circle, draw=fcSlate!65, densely dotted, fill=white, inner sep=0pt, minimum size=7pt] at (vac) {};
   \draw[bond] (b0)--(b1) (b0)--(b2) (b0)--(b3) (b0)--(b4) (b0)--(b5)
               (b1)--(b5) (b2)--(b3) (b2)--(b4) (b3)--(b5);
   \node[centeratom] at (b0) {};
@@ -232,7 +246,7 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
   \coordinate (c6) at (-0.49822, 0.86294);
   \draw[bond] (c0)--(c1) (c0)--(c2) (c0)--(c3) (c0)--(c4) (c0)--(c5) (c0)--(c6)
               (c1)--(c3) (c1)--(c4) (c2)--(c5) (c2)--(c6) (c3)--(c5) (c4)--(c6);
-  \node[font=\tiny, text=navy, above] at (0.50, 0.02) {$R^*$};
+  \node[font=\tiny, text=fcNavy, above] at (0.50, 0.02) {$R^*$};
   \node[centeratom] at (c0) {};
   \foreach \k in {1,2,3,4,5,6} \node[atom] at (c\k) {};
   \node[paneltitle] at (0, 1.38) {(c) $\LJ_7$ (centered hexagon, magic)};
@@ -324,11 +338,11 @@ At each level $N$, the verified lower bounds $\{L_k\}_{2 \le k < N}$ feed into s
 \begin{tikzpicture}[
   font=\scriptsize,
   node distance=3.2mm and 3mm,
-  stage/.style={rectangle, rounded corners=3pt, draw=navy!85, fill=softbg, line width=0.75pt, align=center, inner sep=2.5pt, minimum height=9.5mm},
-  ladder/.style={rectangle, rounded corners=3pt, draw=tealaccent!90, fill=softteal, line width=0.8pt, align=center, inner sep=2.5pt, minimum width=25.5mm, minimum height=8.5mm},
-  verify/.style={rectangle, rounded corners=3pt, draw=amberaccent!90, fill=softamber, line width=0.8pt, align=center, inner sep=3pt},
-  arr/.style={-{Stealth[length=2.1mm,width=1.5mm]}, draw=navy!80, line width=0.75pt},
-  darr/.style={-{Stealth[length=2.1mm,width=1.5mm]}, draw=tealaccent!90, line width=0.85pt}
+  stage/.style={fcNode, font=\scriptsize\sffamily, draw=fcNavy, fill=fcTint, line width=0.65pt, rounded corners=2pt, inner sep=2.5pt, minimum height=9.5mm},
+  ladder/.style={fcNode, font=\scriptsize\sffamily, draw=fcTeal, fill=softteal, line width=0.7pt, rounded corners=2pt, inner sep=2.5pt, minimum width=25.5mm, minimum height=8.5mm},
+  verify/.style={fcBox, font=\scriptsize\sffamily, draw=fcAmber, fill=softamber, line width=0.7pt, inner sep=3pt},
+  arr/.style={fcArrow, draw=fcSlate},
+  darr/.style={fcArrow, draw=fcTeal, line width=0.75pt}
 ]
 
 % Top row: Inductive ladder
@@ -354,16 +368,16 @@ At each level $N$, the verified lower bounds $\{L_k\}_{2 \le k < N}$ feed into s
 \draw[arr] (P4) -- (P5);
 
 % Connecting top to middle
-\draw[arr, dashed, draw=gray!70] (L5.south) -- ++(0,-2.8mm) -| (P1.north);
-\draw[arr, dashed, draw=gray!70] (P5.north) -- ++(0,2.8mm) -| (L7.south);
+\draw[arr, dashed, draw=fcSlate!65] (L5.south) -- ++(0,-2.8mm) -| (P1.north);
+\draw[arr, dashed, draw=fcSlate!65] (P5.north) -- ++(0,2.8mm) -| (L7.south);
 
 % Bottom row: Independent verification & Lean 4
 \node[verify, below=5.2mm of P1.south west, anchor=north west, text width=82mm] (V1) {\textbf{Pillar 6: Solver-Free Exact \texttt{Fraction} Replay (\texttt{NoClarabel})}\\$198$ SHA-256 certificates ($40.92\,\mathrm{MB}$): $4$ \texttt{level.json} + $4$ \texttt{localization.\allowbreak json.gz} + $190$ \texttt{exclusion}\\44-bit integer PSD factors $\cdot$ $443.15\,\mathrm{s}$ (4 workers) $\cdot$ $150{,}580\,\mathrm{KiB}$ RSS $\cdot$ $8{,}718{,}016$ box audits $\cdot$ $0$ fail};
-\node[verify, right=3.5mm of V1, text width=61.5mm] (V2) {\textbf{Lean 4.36.0 Formalization Framework}\\$83$ public theorems across 3 modules ($31+33+19$)\\Standard axioms only $\cdot$ $0$ \texttt{sorry} $\cdot$ $0$ \texttt{native\_decide}\\\texttt{CollisionFree} \texttt{GlobalMinimizer} \& \texttt{hexclude}};
+\node[verify, right=3.5mm of V1, text width=64mm] (V2) {\textbf{Lean 4.36.0 Formalization Framework}\\$83$ public theorems across 3 modules ($31+33+19$)\\Standard axioms only $\cdot$ $0$ \texttt{sorry} $\cdot$ $0$ \texttt{native\_decide}\\\texttt{CollisionFree}\\\texttt{GlobalMinimizer} \& \texttt{hexclude}};
 
 \draw[arr] (P4.south) -- ++(0,-2.5mm) -| ($(V1.north)+(18mm,0)$);
 \draw[arr] (P5.south) -- ++(0,-2.5mm) -| (V2.north);
-\draw[arr, <->, draw=amberaccent!85] (V1) -- (V2);
+\draw[arr, <->, draw=fcAmber] (V1) -- (V2);
 
 \end{tikzpicture}%
 }

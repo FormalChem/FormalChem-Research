@@ -3,7 +3,7 @@
 > **一句话核心结论**：我们证明三维空间中 8 粒子 Lennard–Jones 势能存在无碰撞全局极小构型，且在全欧氏群 $\mathrm{E}(3)$（含反射）与粒子置换 $S_8$ 作用下，全局极小构型**唯一**为 $C_s$ 对称的加帽五角双锥 $Y_{C_s}$，其基态能量被精确围在宽度小于 $9.31 \times 10^{-46}$ 的区间内（$-19.8214891921547606\ldots$）。（验证层级：Lean 内核核验条件式装配 + 外部精确有理重放核验数值假设；证书归档尚未公开。）
 
 - **英文原题**：*Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard–Jones Cluster*
-- **论文全文**：[`main.pdf`](paper/main.pdf)（19 页修订版）｜TeX 源码：[`main.tex`](paper/main.tex)
+- **论文全文**：[`main.pdf`](paper/main.pdf)（18 页修订版）｜TeX 源码：[`main.tex`](paper/main.tex)
 - **Lean 4 形式化与证书代码目录**：[`lean/Conjectures/LJ8GlobalMin/`](../../lean/Conjectures/LJ8GlobalMin/)（验证脚本与清单位于 [`studies/lj8-global-optimality/evidence/`](../../studies/lj8-global-optimality/evidence/)）
 
 ---
@@ -113,12 +113,12 @@ flowchart TD
 
 ### 按兴趣快速导读 `main.pdf` 与仓库文件
 
-- **10 分钟把握全局**：阅读 `main.pdf` **Section 1**（第 2–4 页，含 Theorem 1.1、Remark 1.3 与 Figure 1 总体架构图）及 **Section 8.2**（第 15–16 页，Table 6 信任边界总表）。
+- **10 分钟把握全局**：阅读 `main.pdf` **Section 1**（第 2–4 页，含 Theorem 1.1、Remark 1.3 与 Figure 1 总体架构图）及 **Section 8.2**（第 13–14 页，Table 6 信任边界总表）。
 - **关注存在性、维里恒等式与 Lean 装配接口**：阅读 **Section 2**（第 4–6 页，Propositions 2.2–2.3 与 Theorem 2.5），对照 [`lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8SoundnessKernel.lean) 与 [`LJ8RigidityUniqueness.lean`](../../lean/Conjectures/LJ8GlobalMin/LJ8RigidityUniqueness.lean)。
 - **深入计算证明各层细节**：
   - 见证构型与 Krawczyk 驻点：**Section 3**（第 6–8 页，Table 1）
   - 驻点分离与轴向力剖面：**Section 4**（第 8–9 页，Theorem 4.1）
   - Burnside 普查与删点界：**Section 5**（第 9–10 页，Proposition 5.1）
-  - $1\,055$ 张非 $C_s$ 图分阶段排除：**Section 6**（第 10–12 页，Table 2）
-  - 32 切片刚性球、Procrustes 对齐与 5 版局域化树：**Section 7**（第 12–14 页，Tables 3–4 与 Figure 2）
-- **复现验证与查阅精确有理常数**：查阅 **Section 9.1**（第 16–17 页，两条独立复现命令与归档清单）、**Appendix A**（第 18 页，全部精确有理常数汇总）与 **Appendix B**（第 18 页，核心 Lean 声明索引），以及项目说明 [`lean/Conjectures/LJ8GlobalMin/README.md`](../../lean/Conjectures/LJ8GlobalMin/README.md)。
+  - $1\,055$ 张非 $C_s$ 图分阶段排除：**Section 6**（第 9–11 页，Table 2）
+  - 32 切片刚性球、Procrustes 对齐与 5 版局域化树：**Section 7**（第 11–12 页，Tables 3–4 与 Figure 2）
+- **复现验证与查阅精确有理常数**：查阅 **Section 9.1**（第 15–16 页，两条独立复现命令与归档清单）、**Appendix A**（第 17 页，全部精确有理常数汇总）与 **Appendix B**（第 17 页，核心 Lean 声明索引），以及项目说明 [`lean/Conjectures/LJ8GlobalMin/README.md`](../../lean/Conjectures/LJ8GlobalMin/README.md)。

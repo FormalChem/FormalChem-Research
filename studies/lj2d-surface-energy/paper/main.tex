@@ -1,20 +1,10 @@
 \documentclass[11pt]{article}
 
-\usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{microtype}
-\usepackage[font=small,labelfont=bf]{caption}
 \usepackage[section]{placeins}
 \usepackage{enumitem}
-\usepackage{titlesec}
-\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.7ex}
-\titlespacing*{\subsection}{0pt}{1.1ex plus .3ex minus .2ex}{0.4ex}
-\usepackage{xcolor}
-\usepackage{xurl}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+\usepackage{formalchem-paper}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -26,7 +16,6 @@
 \newtheorem{convention}[theorem]{Convention}
 
 \numberwithin{equation}{section}
-\setlength{\emergencystretch}{3em}
 \setlength{\abovedisplayskip}{3pt plus 2pt minus 1pt}
 \setlength{\belowdisplayskip}{3pt plus 2pt minus 1pt}
 \setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
@@ -65,6 +54,16 @@ All Lean~4 modules cited here are archived publicly at
 
 \date{}
 
+\fcPaperMeta{
+  slug=lj2d-surface-energy,
+  domain=Materials and solid state,
+  level=Kernel-verified,
+  shorttitle=Shell-resolved O(sqrt N) surface-energy lower bounds,
+  pdftitle={Shell-Resolved O(sqrt N) Surface-Energy Lower Bounds for Finite Triangular-Lattice Patches of the Untruncated Two-Dimensional Lennard-Jones (12,6) Potential},
+  subject={Two-dimensional Lennard-Jones potential; surface energy; discrete isoperimetry; Lean 4},
+  keywords={Lennard-Jones; surface energy; triangular lattice; isoperimetry; Lean 4}
+}
+
 \begin{document}
 
 \maketitle
@@ -82,6 +81,19 @@ sharp at $N=1$ to within $3.68\times10^{-6}$, together with the pure-square-root
 
 All theorems concern finite subsets of the \emph{fixed} lattice $\astarr\Tri$; the scope record of the audited modules carries \texttt{"off\_lattice": false}, and \emph{no} statement is made for arbitrary $N$-point configurations in $\R^{2}$. The constant $3.9053$ is an unconditional lower bound, not the sharp asymptotic Wulff surface tension; it is about $87.4\%$ of the value $\approx 4.47$ attained by hexagonal clusters in the limit, a numerical observation only. The off-lattice finite-$N$ problem, defect-free finite-$N$ monocrystalline rigidity, and sharp Wulff-shape convergence remain open. Every cited declaration was re-checked verbatim against the six Lean modules, and the development passed an independent cross-model blind review with no blocking findings and $40/40$ isolated module rebuilds.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+Every theorem is checked by the Lean~4.36.0 kernel across six modules
+(\texttt{Isoperimetry}, \texttt{RotatedProjections}, \texttt{LatticeCut},
+\texttt{ExactShells}, \texttt{SurfaceEnergy}, \texttt{Unconditional}) with
+\texttt{autoImplicit} disabled and only the axioms \leanm{propext},
+\leanm{Classical.choice}, \leanm{Quot.sound}; no \texttt{sorry} or native
+oracle occurs. All statements concern finite subsets of the fixed lattice
+$\astarr\Tri$ at the fixed scale $\astarr$; the off-lattice problem, defect-free
+finite-$N$ monocrystalline rigidity and sharp Wulff convergence remain open,
+and the constant $3.9053$ is an unconditional lower bound rather than the
+surface tension.
+\end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
 
@@ -109,6 +121,12 @@ Numerically $Z_{\Tri}(6)=6.3758815527\ldots$, $Z_{\Tri}(12)=6.0098139279\ldots$,
 \begin{equation}\label{eq:etri-value}
 \etri=-3.382123478611066\ldots,\qquad |\VLj(\astarr)|=0.996289772065\ldots .
 \end{equation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_potential_and_patch.pdf}
+\caption{Geometry and certified bounds. (a) The untruncated $(12,6)$ potential $\VLj(r)=r^{-12}-2r^{-6}$ with its minimum $\VLj(1)=-1$ and the optimal lattice scale $\astarr=0.9901936363\ldots$, where $\VLj(\astarr)=-0.9962897721\ldots$; dotted lines mark the lattice shells $r=\astarr\sqrt{q}$ for $q=1,3,4$. (b) The hexagonal patch $H_2\subset\astarr\Tri$ ($N=19$) with nearest-neighbour bonds; red arrows are the directed nearest-neighbour exits $\partial_{d}H_2$ ($d\in\bD$), giving $\bnd(H_2)=30$ and saturating $\bnd^{2}=48N-12=900$. (c) The three certified lower bounds of Table~\ref{tab:constants} against the exact hexagonal excess divided by $\sqrt{N}$ from Table~\ref{tab:hex} (calibration data, not a theorem).}\label{fig:geometry}
+\end{figure}
 
 The \emph{bulk} question---ground-state energy per particle and its minimisers for \eqref{eq:lj}---was settled in \cite{HuCompanion}, with pair energy per particle $-3.382123\ldots$ attained exactly by $\astarr\Tri$ in the thermodynamic limit. We address the complementary \emph{finite-$N$} question: how far above $N\etri$ must an $N$-particle patch lie, and is the excess bounded below by a constant times $\sqrt{N}$?
 
@@ -246,7 +264,7 @@ The following boundary is part of the results.
 
 \item \textbf{Not the Wulff constant.} Theorem~\ref{thm:A} is an unconditional lower bound, not the sharp asymptotic surface tension and not claimed asymptotically optimal. Hexagonal clusters have excess divided by $\sqrt{N}$ increasing to $\approx 4.47$ (Table~\ref{tab:hex}), so $3.9053$ captures about $87.4\%$ of that benchmark; the figure $4.47$ is a finite-size extrapolation for orientation only, not a theorem, and no assertion is made that hexagonal clusters are asymptotically optimal.
 
-\item \textbf{Scale.} The scale $\astarr$ is fixed. For any $a>0$ with every shell of $a\Tri$ attractive (e.g.\ $a\ge1$), the same argument gives $E_{\Lj}(aT)-Ne(a)\ge \tfrac13(-e(a))\sqrt{12N-3}$, and $-e(a)$ is maximised at $a=\astarr$; only $a=\astarr$ is formalized.
+\item \textbf{Scale.} Figure~\ref{fig:geometry} summarises the potential, the lattice scale and the certified bounds. The scale $\astarr$ is fixed. For any $a>0$ with every shell of $a\Tri$ attractive (e.g.\ $a\ge1$), the same argument gives $E_{\Lj}(aT)-Ne(a)\ge \tfrac13(-e(a))\sqrt{12N-3}$, and $-e(a)$ is maximised at $a=\astarr$; only $a=\astarr$ is formalized.
 
 \item \textbf{What remains open.} (i) An $O(\sqrt{N})$ surface-energy lower bound for arbitrary off-lattice $X\subset\R^{2}$. (ii) Defect-free finite-$N$ monocrystalline rigidity, i.e.\ that an individual finite-$N$ ground state is a rigid patch rather than a polycrystal with $o(N)$ defects. (iii) Sharp Wulff-shape convergence and the true surface tension. (iv) The three-dimensional problem, where even the bulk constant is unknown.
 \end{enumerate}
@@ -744,7 +762,56 @@ Proposition~\ref{prop:S} is not used in Theorems~\ref{thm:A}--\ref{thm:F}, which
 
 \section{Formal verification}\label{sec:formal}
 
-The development is checked by the Lean~4 kernel at \texttt{leanprover/lean4:v4.36.0} with flags \texttt{-DwarningAsError=true}, \texttt{-DautoImplicit=false}, \texttt{-DrelaxedAutoImplicit=false}, the last two also set inside each file. The six modules are:
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={fcNode, text width=34mm, minimum height=13mm, align=center},
+  wide/.style={fcNode, text width=43mm, minimum height=13mm, align=center},
+  res/.style={fcAccent, text width=39mm, minimum height=13mm, align=center},
+  mod/.style={fcBox, text width=33mm, minimum height=10mm, align=center},
+  arr/.style={fcArrow},
+  lbl/.style={fcLabel}
+]
+% ---------------- (a) analytic implication chain ----------------
+\node[box] (iso) at (0,5.2) {\textbf{Isoperimetry}\\ $\bnd(T)^{2}\ge 48N-12$\\ minima $6,10,12,18$};
+\node[box] (rot) at (4.4,5.2) {\textbf{RotatedProjections}\\ $\Theta_{d}^{2}\ge 12N-3$\\ $81N\le 7\Theta_{d}^{2}$ (all $d$)};
+\node[wide] (se) at (9.4,5.2) {\textbf{SurfaceEnergy}\\ $\sum_{d}\Theta_{d}\,\mathrm{bond}(d)=6\,\mathrm{cut}$\\ $E_{\Lj}-N\etri\ge-\tfrac{\etri}{3}\sqrt{12N-3}$};
+\node[res] (thmA) at (14.5,5.2) {\textbf{Theorem~\ref{thm:A}}\\ $E_{\Lj}(T)-N\etri$\\ $\ge 3.90534\sqrt{N}-0.52322$};
+\node[box] (cut) at (0,2.5) {\textbf{LatticeCut}\\ $E_{\Lj}(T)-N\etri=\mathrm{cut}(T)$\\ $\sum_{d}\mathrm{crossing}=2\,\mathrm{cut}$};
+
+\draw[arr] (iso) -- (rot);
+\draw[arr] (iso) -- (cut);
+\draw[arr] (rot) -- (se);
+\draw[arr] (cut) to[out=10,in=195] (se.south west);
+\draw[arr] (se) -- (thmA);
+
+% ---------------- (b) Lean module dependency graph ----------------
+\node[lbl, anchor=west] at (-6.9,0.75) {\textbf{Lean~4.36.0 module dependencies}};
+\node[mod] (mis) at (0,0) {\texttt{Isoperimetry}};
+\node[mod] (mrot) at (-3.9,-1.65) {\texttt{RotatedProjections}};
+\node[mod] (mcut) at (3.9,-1.65) {\texttt{LatticeCut}};
+\node[mod] (mse) at (-3.9,-3.30) {\texttt{SurfaceEnergy}\\ Theorems~\ref{thm:A}--\ref{thm:F}};
+\node[mod] (mex) at (3.9,-3.30) {\texttt{ExactShells}\\ Proposition~\ref{prop:S}};
+\node[mod] (mun) at (0,-4.95) {\texttt{Unconditional}\\ assembles Proposition~\ref{prop:S}};
+
+\draw[arr] (mis) -- (mrot);
+\draw[arr] (mis) -- (mcut);
+\draw[arr] (mrot) -- (mse);
+\draw[arr] (mrot) -- (mex);
+\draw[arr] (mcut) -- (mse);
+\draw[arr] (mcut) -- (mex);
+\draw[arr] (mse) -- (mun);
+\draw[arr] (mex) -- (mun);
+
+\node[lbl, anchor=west, text width=62mm] at (6.3,-2.5) {six modules, $43$ public theorems,\\ $134$ audited declarations,\\ axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound};\\ Proposition~\ref{prop:S} is independent of Theorems~\ref{thm:A}--\ref{thm:F} (Remark~\ref{rem:role-S})};
+\end{tikzpicture}%
+}
+\caption{Proof architecture. (a) Analytic implication chain: the discrete isoperimetric inequality and the rotated-frame three-exit bound feed the lattice cut identity into the all-shell summation, which yields Theorem~\ref{thm:A}. (b) Dependency graph of the six Lean~4.36.0 modules (arrows point from importing module to imported module): \texttt{SurfaceEnergy} imports \texttt{LatticeCut} and \texttt{RotatedProjections}; \texttt{ExactShells} imports the same two; \texttt{Unconditional} imports \texttt{ExactShells} and \texttt{SurfaceEnergy}. Proposition~\ref{prop:S} is carried by \texttt{ExactShells} and \texttt{Unconditional} and is not used in Theorems~\ref{thm:A}--\ref{thm:F}.}\label{fig:architecture}
+\end{figure}
+
+The development is checked by the Lean~4 kernel at \texttt{leanprover/lean4:v4.36.0} with flags \texttt{-DwarningAsError=true}, \texttt{-DautoImplicit=false}, \texttt{-DrelaxedAutoImplicit=false}, the last two also set inside each file. Figure~\ref{fig:architecture} displays the analytic implication chain and the module dependency graph. The six modules are:
 \begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt]
 \item \texttt{Isoperimetry.lean}: sites, diagonal form, chain bound, three-projection theorem, exits, boundary count, projection-exit lemma, isoperimetric inequality, small-$N$ minima.
 \item \texttt{RotatedProjections.lean}: order-three rotation, invariance of $q$, directional frame, three-exit count and its inequalities.

@@ -21,7 +21,7 @@ lake build Conjectures.LJCrystallization.Stage5SurfaceEnergy.Unconditional
 
 ## Contents
 
-- `paper/` — 19-page manuscript source and compiled `main.pdf`.
+- `paper/` — 18-page manuscript source and compiled `main.pdf`.
 - `evidence/` — the audit summary `AUDIT_SUMMARY.json` recording toolchain, flags, axiom set and census.
 
 ## See also
