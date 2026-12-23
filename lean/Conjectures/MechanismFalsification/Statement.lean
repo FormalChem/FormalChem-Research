@@ -5,11 +5,12 @@ import Conjectures.MechanismFalsification.FrumkinEnvelope
 import Conjectures.MechanismFalsification.ReactantOrders
 import Conjectures.MechanismFalsification.Selectivity
 import Conjectures.MechanismFalsification.TreeResponse
+import Conjectures.MechanismFalsification.CTMCTreeBridge
 
 /-!
 # Mechanism Falsification from Macroscopic Electrocatalytic Curves — Unified Entry
 
-This barrel module re-exports all seven Lean 4.36 formalization modules for the
+This barrel module re-exports all eight Lean 4.36 formalization modules for the
 parameter-free experimental mechanism falsification framework:
 
 * `Conjectures.MechanismFalsification.Defs` — Reversible multi-reactant unicyclic
@@ -46,6 +47,10 @@ parameter-free experimental mechanism falsification framework:
   spanning-tree flux box (`F_vec_mem_tree_box`), ray derivative variance identity and
   Popoviciu bound (`F_vec_ray_hasDerivAt_var`, `F_vec_ray_deriv_le_popoviciu`), and
   all-`N` dominant-family limit bridge (`dominant_family_limit_bridge`).
+* `Conjectures.MechanismFalsification.CTMCTreeBridge` — Theorem C3 for the
+  stationary master equation (`markovChainTree`, `stationary_response`,
+  `singleEdge_source_antitone`, `rayScore_bounds`, `rayScore_dominant_limit`).
+  This entry excludes models with an out-of-box response (`c3_excludes_response`).
 -/
 
 namespace Conjectures.MechanismFalsification.FrumkinCurvature
@@ -68,3 +73,23 @@ theorem frumkinMmax_existsUnique {m : ℝ} (hm : 0 < m) :
   exact ⟨Γ, ⟨hg, he⟩, fun _ h => frumkinMmax_strictMonoOn.injOn h.1 hg (h.2.trans he.symm)⟩
 
 end Conjectures.MechanismFalsification.FrumkinCurvature
+
+namespace Conjectures.MechanismFalsification.CTMCTreeBridge
+
+open scoped Topology
+
+/-- No positive rate family on the given graph can reproduce a law and a
+logarithmic slope outside its C3 box at the prescribed edge sensitivities. -/
+theorem c3_excludes_response {N : ℕ} [NeZero N] {G : Fin N → Fin N → Prop}
+    [DecidableRel G] (hc : ∀ i j, Relation.ReflTransGen G i j)
+    {q : Fin N → ℝ} {d : Fin N × Fin N → ℝ} {r : Fin N} {slope : ℝ}
+    (hout : slope ∉ responseBox hc q d r) :
+    ¬ ∃ (K : ℝ → Fin N → Fin N → ℝ) (p : ℝ → Fin N → ℝ) (x : ℝ),
+      (∀ i j, G i j → 0 < K x i j) ∧
+      (∀ i j, G i j → HasDerivAt (fun t => K t i j) (K x i j * d (i,j)) x) ∧
+      (∀ᶠ t in 𝓝 x, IsStationary G (K t) (p t)) ∧
+      p x = q ∧ HasDerivAt (fun t => Real.log (p t r)) slope x := by
+  rintro ⟨K, p, x, hw, hd, hp, rfl, hs⟩
+  exact hout (hs.deriv ▸ (stationary_response hc hw hd hp r).2)
+
+end Conjectures.MechanismFalsification.CTMCTreeBridge
