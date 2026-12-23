@@ -1,14 +1,11 @@
 \documentclass[10pt]{article}
-\usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{newtxtext,newtxmath}
-\usepackage{graphicx,booktabs,longtable,array}
+\usepackage[nofont]{formalchem-paper}
+\usepackage{graphicx,longtable,array}
 \usepackage{multicol}
-\usepackage[margin=0.9in]{geometry}\usepackage[font=footnotesize,skip=2pt]{caption}
-\usepackage[hidelinks,pdfauthor={FormalChem Collaboration}]{hyperref}
 \allowdisplaybreaks[3]
-\setlength{\emergencystretch}{3em}
 \setlength{\smallskipamount}{1pt plus 1pt minus 0.5pt}
 \setlength{\abovedisplayskip}{3pt plus 2pt minus 1pt}
 \setlength{\belowdisplayskip}{3pt plus 2pt minus 1pt}
@@ -27,12 +24,36 @@
 \author{FormalChem Collaboration\thanks{Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \texttt{hkq@lvzhou.tech}). Large language models contributed to the collaborative mathematical analysis, the formalization in Lean, and the verification reported here; Keqin Hu supervised the research programme and assumes full scholarly responsibility for the work.}}
 \date{}
 
-\begin{document}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.95}\setlength{\aboverulesep}{0.2ex}\setlength{\belowrulesep}{0.2ex}\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.7}\setlength{\abovecaptionskip}{2pt}\setlength{\belowcaptionskip}{0pt}\makeatletter\renewcommand\section{\@startsection{section}{1}{\z@}{-2.3ex \@plus -1ex \@minus -.2ex}{1.0ex \@plus.2ex}{\normalfont\Large\bfseries}}\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.6ex\@plus -1ex \@minus -.2ex}{0.6ex \@plus .2ex}{\normalfont\large\bfseries}}\makeatother
+\fcPaperMeta{
+  slug=coulomb-hk-vrep,
+  domain=Quantum chemistry,
+  level=Analytic proofs + kernel certificates,
+  shorttitle={Quantitative Hohenberg-Kohn inversion},
+  pdftitle={Quantitative Hohenberg-Kohn inversion for three-dimensional Coulomb systems: an essential-spectrum theory of pure-state v-representability},
+  subject={Density functional theory; Hohenberg-Kohn inversion; pure-state v-representability; Lean 4},
+  keywords={density functional theory; Hohenberg-Kohn theorem; v-representability; essential spectrum; Lean 4}
+}
+
+\begin{document}\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.95}\setlength{\aboverulesep}{0.2ex}\setlength{\belowrulesep}{0.2ex}\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.7}
 \maketitle
 
 \begin{abstract}
 We develop a quantitative inversion theory for the map from a one-body potential to its interacting ground-state density in density norms retaining two spatial derivatives. On $\mathbb{T}^3$, at every simple ground state with strictly positive density, the kinetic-energy-scaled linear response equals multiplication by $2\rho$ plus a compact operator, and its symmetrization is strictly positive with essential spectrum exactly $[2\min\rho,\,2\max\rho]$. The analytic inverse function theorem yields a Sobolev-open set of uniquely pure-state $v$-representable densities for noninteracting Kohn--Sham and interacting $N$-electron Coulomb systems, with sharp local Lipschitz constant and real-analytic exchange--correlation potential at simultaneous non-degenerate references. Globally on $\mathbb{T}^3$ for $p\in(2,3)$, a harmonic-map Bochner--Hardy bound ($\lambda=0$) and a fiber-operator square identity with logarithmic thermal cutoff (all $\lambda\ge0$, including singular Coulomb $w=G_{\mathbb{T}^3}$) bound $\|v\|_{L^p_0}$ and the ensemble mean-square $H^2(\mathbb{T}^{3N})$ norm, uniformly for canonical Gibbs states $\beta\ge\beta_0$, by $\|\rho\|_{W^{2,p}}$ and $(\min\rho)^{-1}$. Hence $D_\beta:L^p_0(\mathbb{T}^3)\to\mathcal{W}_+$ is a global real-analytic diffeomorphism, $v_\beta\to v_*$ strongly in $L^p_0$, and $\mathcal{V}_{\mathrm{ens}}^+(\lambda)=\mathcal{W}_+$ for all $N\ge1$, $q\in\{1,2\}$, $\lambda\ge0$, with global pure-state diffeomorphism for interacting two-electron singlets and $L^p_0$ convergence for $L^2$ Moreau--Yosida potentials. For $\lambda=0$, $N\ge3$, a sixfold shell gives $\operatorname{int}\mathcal{D}_{\mathrm{deg}}\neq\emptyset$ and a spin-parity classification; for $q=2$ even $N\ge2$, coherent paired determinants give pure-state representability. For singular $\lambda>0$ the classification is completed for all $(N,q,\lambda)$ via the rank dichotomy $\operatorname{rank}C_\Psi\le2(2S+1)$, relative closedness of $\mathcal{V}_{\mathrm{pure}}^+(\lambda)$, a periodic heat-kernel translation criterion, and a six-well octahedral $T_{2g}$ singlet with $d_0=3>2$. On open $\mathbb{R}^3$ the unweighted response is not bounded below, identifying $\inf\rho=0$ as the mechanism of instability; a Bakry--\'Emery weighted symmetrization restores $\sigma_{\mathrm{ess}}=\{2\}$ under (H1)--(H3). We prove (H1) unconditionally for every bound-state Coulomb atom and molecule with $I_1>0$, $\rho_0>0$, construct a reflection-symmetric nodal-plane counterexample to (H2), eliminate (H2) via a closable Friedrichs lower form bound and $H^{-1}$ slicing, and verify (H3) for all single-determinant multi-center KS molecules, all interacting two-electron singlets, and spherical $N\ge3$ atoms at large $Z/\lambda$. Full-space quantitative HK stability holds without (H2), (H3), or $\alpha_{\mathrm{low}}$: global $X_{12}$ Hilbert-quotient Lipschitz stability (degeneracies allowed), a linear-response isomorphism on $X_\Psi$, fixed-reference $\omega$-weighted $H^{-1}$ stability, weighted nonlinear Lipschitz stability, surjectivity barriers, and degeneracy-tolerant Bregman, Wasserstein-$W_2$, and Moreau--Yosida bounds. On open $\mathbb{R}^3$ with $w(x)=|x|^{-1}$: exact Lieb attainment without mass escape and a Zhislin-penalized Moreau--Yosida strict-binding theorem prove density of isolated bound-state ensemble densities in $L^1\cap L^3$ and energy, contrasting with vacuum collapse, fixed-$\eta$ divergence, and confining-trap counterexamples; a universal ensemble Levy--Perdew--Sahni inequality yields tail/curvature barriers and a $3N$-dimensional sub-quadratic Carleman hierarchy $b_p=\frac{8p-12}{7p-12}<2$ excluding every fixed Gaussian for $v\in L^p+L^\infty$, $2<p\le3$; and a complete bound-state pure-versus-ensemble classification with $C_c^\infty(\mathbb{R}^3)$ witnesses, strict Levy--Lieb gap $g\delta_0^2/(4N^2)$, $\sqrt{\rho}$-$H^1$ persistence, and codimension-$k$ analytic Banach submanifolds. Unconditional results close the remaining points: a power-law sublevel-set measure bound $\le C_{\mathrm{Carl}}\varepsilon^{\alpha_*}$ via cutoff Kelvin 3D-slice Hardy estimates, multi-body excision Almgren monotonicity, and Remez packing; arbitrary-$N$ directional unit-ball and spherical-shell bounds via a polar Carleman identity; and an exact non-Moreau--Yosida open-$\mathbb{R}^3$ theory with $\mathcal{V}_{\mathrm{bd},p}^{\mathbb{R}^3}(N)=\mathcal{W}_{\mathrm{bd},p}^{\mathbb{R}^3}(N)$, Coulomb-tail-matched exponential corridors, strict HVZ binding, local real-analytic diffeomorphism of the finite-rank augmented regional Laplacian, ensemble regional uniqueness, proper ensemble graph projection, boundary inclusion, and an exact positive-branch Dirichlet-to-Neumann characterization with $-\frac12<\inf\sigma(H_{\mathrm{ext}}^D)\le-\frac{177}{992}<-\frac18$ and full-branch Hydrogen $2s$ exclusion. Finite-dimensional spectral computations and kernel-checked Lean~4 formal certificates accompany, without substituting for, the continuum proofs.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+The continuum PDE arguments are analytic proofs. The accompanying Lean~4.36.0 development
+(nine core modules, 114 public declarations, standard axioms only, zero \texttt{sorry})
+kernel-checks the abstract operator-theoretic engines and finite algebraic certificates,
+including the Fredholm/analytic-inverse machinery, the Hilbert-space Weyl and compact-perturbation
+bounds, the Bregman/Carleman estimates, and the finite complex and matrix certificates.
+Continuous PDE inputs---unique continuation, compactness of the response remainder, elliptic
+regularity, the Gibbs diffeomorphism, the Carleman and Froese--Herbst estimates, and the
+higher-level theorems---are proved in the text and enter the formal layer only as explicit
+hypotheses. Long identifiers such as
+\codepath{Conjectures.CoulombHKVRep.W4_5_Stage7UnconditionalCarlemanAndOpenVRep}
+break cleanly.
+\end{fcVerificationBox}
 
 \tableofcontents
 
@@ -1459,6 +1480,45 @@ Unconditional 3D Coulomb Carleman and non-Moreau--Yosida open-$\mathbb{R}^3$ wit
 }
 
 
+
+\begin{figure}[htbp]
+\centering\noindent
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize\sffamily},
+  ana/.style={draw=fcSlate, line width=0.5pt, rounded corners=2pt, fill=fcTint,
+    align=center, inner sep=4pt, text width=4.6cm},
+  lean/.style={draw=fcNavy, line width=0.5pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=4pt, text width=4.6cm},
+  cert/.style={draw=fcTeal, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=4pt, text width=4.6cm},
+  arr/.style={-{Stealth[length=2.2mm,width=1.5mm]}, draw=fcSlate, line width=0.6pt}
+]
+\node[ana] (a1) at (2.4,9.0) {\textbf{Analytic continuum layer}\\Sections~\ref{sec:setting}--\ref{sec:unconditional_open_vrep}: mixed-norm Sobolev embeddings, compactness, essential spectrum, weighted $H^{-1}$ and Carleman estimates};
+\node[ana] (a2) at (2.4,6.4) {\textbf{Continuum inputs used as hypotheses}\\unique continuation (Garrigue), compactness of $K$, elliptic regularity, Gibbs diffeomorphism, Carleman/Froese--Herbst, heat-kernel translation};
+\node[ana] (a3) at (2.4,3.8) {\textbf{Analytic conclusions}\\Theorems~1--3, 4A--4F, 5A--5D, 6A--6D, 7A--7C, 8A--8D, 9A--9C, 10A--10B, 11A--11B};
+\node[lean] (b1) at (7.6,9.0) {\textbf{Abstract Lean engines} (9 modules)\\Fredholm/analytic-inverse, Banach bi-Lipschitz immersion, Weyl sequences, compact-perturbation bounds, Bregman--Carleman--OT};
+\node[lean] (b2) at (7.6,6.4) {\textbf{Exact finite certificates}\\$7$-mode star ($2/125$, $2/5$), six-mode response, $A_{\mathrm{oct}}$, $L_{K_6}$ kernel, $(U-V_2)^2/(54t)$, rank-constrained Frobenius gaps};
+\node[lean] (b3) at (7.6,3.8) {\textbf{Lean audit}\\114 public declarations, standard axioms only,\\zero \texttt{sorry}, no compiled evaluation};
+\node[cert] (c1) at (12.8,7.8) {\textbf{Kernel-checked outputs}\\abstract operator-theoretic engines and finite algebraic certificates};
+\node[cert] (c2) at (12.8,5.0) {\textbf{Not kernel-checked}\\continuous PDE content and higher-level theorems, proved analytically in the text};
+\draw[arr] (a1.south) -- (a2.north);
+\draw[arr] (a2.south) -- (a3.north);
+\draw[arr] (a2.east) -- (b1.west) node[midway, above, font=\tiny\sffamily, text=fcSlate] {hypotheses};
+\draw[arr] (a3.east) -- (b2.west);
+\draw[arr] (b1.south) -- (b2.north);
+\draw[arr] (b2.south) -- (b3.north);
+\draw[arr] (b1.east) -- (c1.west);
+\draw[arr] (b3.east) -- (c2.west);
+\draw[dashed, draw=fcCoral, line width=0.7pt] (5.1,1.4) -- (5.1,10.6);
+\node[font=\tiny\sffamily, text=fcCoral, rotate=90] at (4.85,6.0) {trust boundary};
+\end{tikzpicture}}
+\caption{Proof and trust-boundary overview. The analytic continuum development (left) supplies
+the PDE inputs to the abstract Lean engines (middle); the kernel checks the abstract functional
+analysis and the finite algebraic certificates, while the continuous PDE content enters only
+as explicit hypotheses and remains proved in the text.}
+\label{fig:trust-boundary}
+\end{figure}
 
 \section*{AI Collaboration and Formal Verification Statement}
 This work was carried out with substantial assistance from large language models. The models contributed to the collaborative mathematical analysis---proposing and refining arguments, checking exponent bookkeeping and compactness estimates, drafting and revising proofs---and to the construction and independent checking of the Lean~4 formalization and the numerical experiments. All formal certificates were verified independently by the Lean kernel, and all reported numbers were produced by the accompanying computations rather than by any language model. Project supervision and scholarly responsibility rest with Keqin Hu (Oasis Era, \texttt{hkq@lvzhou.tech}), who made the final mathematical and editorial decisions and assumes full scholarly responsibility for the correctness and presentation of the results.

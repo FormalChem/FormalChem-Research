@@ -21,7 +21,7 @@ lake build Conjectures.CoupledCluster.Stage11CCSD.Complete
 
 ## Contents
 
-- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
 
 ## See also
 

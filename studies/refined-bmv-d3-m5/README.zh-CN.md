@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：尽管 Cha 与 Lee（2026）已在 $3\times 3$ 矩阵与 $(n,m)=(5,5)$ 处否证了精致 Bessis–Moussa–Villani（BMV）猜想的配套上界，本文无条件证明了在 $d=3, m=5$ 整条射线上，均匀分布词不等式 $(E_{n,5})$、指数下界 $(L_{n,5})$ 与对称指数下界 $(L_{5,n})$ 对所有整数 $n\ge 1$ 成立，并由控制收敛定理推出完整的五次连续极限不等式 $0\le \Delta_{\mathrm{cont},5}(H,B)$；全部证明在 Lean 4.36.0 中跨越 5,100 个模块、36,844 个内核环境常量完成形式化验证，仅依赖三条标准公理。
 
-- **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，18 pp.）
+- **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，17 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（LaTeX 源码 [`main.tex`](paper/main.tex)，参考文献 [`refs.bib`](paper/refs.bib)）
 - **Lean 4 形式化目录**：`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`（5,101 文件、33 MB；已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Phase7D3M5AllN.ARCHIVE.md`](workspaces/Phase7D3M5AllN.ARCHIVE.md)；归档内含零假设顶层导出 `AllN.lean` 与一键复现与公理审计脚本 `verify.py`）
 
@@ -36,7 +36,7 @@ $$
 \end{aligned}
 $$
 
-本文主定理（**定理 2.3**，见 `main.pdf` 第 4 页）与两条自包含桥接命题（**命题 2.4–2.5**，第 5 页）将 $d=3, m=5$ 射线上的离散与连续结论一并无条件确立：
+本文主定理（**定理 2.3**，见 `main.pdf` 第 3–4 页）与两条自包含桥接命题（**命题 2.4–2.5**，第 4–5 页）将 $d=3, m=5$ 射线上的离散与连续结论一并无条件确立：
 
 | 结论编号与地位 | 精确数学陈述（复 $3\times 3$ 矩阵） | 对应 Lean 4 声明（`AllN.lean` 等） |
 |---|---|---|
@@ -117,7 +117,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 ### 学术意义
 在精致 BMV 猜想的上界于 $(3,5,5)$ 被否证之后，本文证明了其下界不仅在 $(3,5,5)$ 处成立，而且沿整条 $d=3, m=5$ 射线对所有 $n\ge 1$ 及 $n\to\infty$ 的五次连续极限无条件成立，清晰刻画了该猜想上下界的不对称结构。在方法论层面，本文展示了一套面向参数无穷族非负性问题的可机检范式：以精确代数分解保留半正定锥边界、以双轴 Newton 指数基和定期距供体转移克服非逐点正枢轴、再通过无进位基数打包与度劈分 Bernstein 单纯形分块在定理证明器内核中关闭全参数族。
 
-### 独立复现与快速导读路线（对应 18 页 `main.pdf`）
+### 独立复现与快速导读路线（对应 17 页 `main.pdf`）
 
 现地可直接构建独立的根 Lake 伴随模块（不导入归档工作区）：
 
@@ -135,10 +135,10 @@ git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/P
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键结果与对应 Lean 模块 |
 |---|---|---|
-| 5 分钟掌握主结论与问题定位 | 摘要（p. 1）、第 1 节（pp. 2–3）、第 8 节（p. 14） | 定理 2.3 概览；开放问题 8.1–8.3 |
+| 5 分钟掌握主结论与问题定位 | 摘要（p. 1）、第 1 节（pp. 2–3）、第 8 节（p. 15） | 定理 2.3 概览；开放问题 8.1–8.3 |
 | 核对形式化陈述与两条自证桥接 | 第 2 节（pp. 3–5）：定义 2.1–2.2、定理 2.3、表 1、命题 2.4–2.5 | `AllN.lean`、`Foundation.lean`、`ArakiLiebThirring.lean`、`ContinuumLimit.lean` |
-| 精读复相位消除与 40 项单纯形归约 | 第 3 节（pp. 5–8）：引理 3.1、式 (3.13)–(3.14)、命题 3.2 | `Walk.lean`、`Comparison.lean`、`Simplex.lean`、`MatrixReduction.lean` |
+| 精读复相位消除与 40 项单纯形归约 | 第 3 节（pp. 6–8）：引理 3.1、式 (3.13)–(3.14)、命题 3.2 | `Walk.lean`、`Comparison.lean`、`Simplex.lean`、`MatrixReduction.lean` |
 | 了解指数谱去分母与 42 图卡构造 | 第 4 节（pp. 8–9）：表 2、引理 4.1 | `Spectrum.lean`、`Source.lean`、`Charts.lean` |
 | 精读 $1\le n\le 50$ 三区间基数打包认证 | 第 5 节（pp. 9–10） | `RadixCore.lean`、`ThroughFifty.lean`、`EnvelopeCore.lean` |
 | 精读 $n\ge 51$ 双轴 Newton 基与供体转移 | 第 6 节（pp. 10–12）：引理 6.1、表 3 | `Newton.lean`、`EqualSpacing.lean`、`Transfers.lean`、`TailRemainder.lean` |
-| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 12–14，表 4）、第 9 节（pp. 14–15）、附录 A（pp. 15–16，表 5 在 p. 16） | `verify.py`、`Audit.lean`（36,844 常量审计） |
+| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 12–14，表 4 在 p. 13）、第 9 节（p. 15）、附录 A（pp. 16–17，表 5 在 p. 16） | `verify.py`、`Audit.lean`（36,844 常量审计） |

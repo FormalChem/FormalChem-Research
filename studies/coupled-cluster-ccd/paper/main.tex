@@ -1,15 +1,9 @@
 \documentclass[11pt]{article}
 
-\usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{microtype}
-\usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
-\usepackage{xcolor}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+\usepackage{formalchem-paper}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -23,7 +17,6 @@
 \theoremstyle{plain}
 
 \numberwithin{equation}{section}
-\setlength{\emergencystretch}{4em}
 \tolerance=3000
 
 \newcommand{\C}{\mathbb{C}}
@@ -60,6 +53,16 @@ All Lean~4 modules and verification scripts are archived publicly at
 \normalsize\texttt{hkq@lvzhou.tech}}
 
 \date{}
+
+\fcPaperMeta{
+  slug=coupled-cluster-ccd,
+  domain=Quantum chemistry,
+  level=Full Lean Kernel,
+  shorttitle={CCD truncated cluster variety},
+  pdftitle={Complete Intersection Classification of the CCD Truncated Cluster Variety: Kernel-Verified Geometry of Z(d,v), the Critical Case Z(4,11), and the Quartic CCSD Bifurcation Boundary},
+  subject={Coupled-cluster theory; algebraic geometry; Krull dimension; Lean 4},
+  keywords={coupled-cluster doubles; complete intersection; Krull dimension; Fulton-Segre class; Lean 4}
+}
 
 \begin{document}
 
@@ -122,6 +125,18 @@ power-series arithmetic and exact integers, while the geometric identification
 uses graph-degree theory, Sverrisd\'ottir's theorem, and the explicit interface
 hypotheses of \leanfile{Stage13CCdegProof.lean}.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All kernel-anchored algebraic statements are formalised in Lean~4.36.0 with Mathlib~v4.36.0
+across 33 production modules of \codepath{Stage10Closure}, with zero \texttt{sorry} and zero
+\texttt{native\_decide}, depending only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The kernel checks the Krull-dimension classification, the formal
+Fulton--Segre power-series arithmetic and the exact integers. The identification
+$\FSdeg=\CCdeg$ is classical (graph-degree theory and Sverrisd\'ottir's theorem, with the
+explicit interface hypotheses of \codepath{Stage13CCdegProof.lean}), not a Stage~10 kernel
+theorem; the four positive cases are anchored on the cited kernel declarations, and classical
+identifications are marked in the text.
+\end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
 
@@ -294,6 +309,21 @@ count $\CCdeg$ by the classical argument of Remark~\ref{rem:ccdeg-distinction}; 
 $(4,8)$ is \leanm{z412\_ccdeg\_unconditional}.}
 \label{tab:main}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ccd_classification_and_trichotomy.pdf}
+\caption{The CCD classification landscape. (a)~The six complete-intersection pairs $(d,v)$ of
+Theorem~\ref{thm:classification} with $N=\binom{d}{2}\binom{v}{2}$ amplitudes,
+$M=\binom{d}{4}\binom{v}{4}$ quadrics, expected dimension $N-M$, and the hole-star lower bound
+$(d-1)\binom{v}{2}$ of Lemma~\ref{lem:holestar}; all other pairs satisfy
+$d(d-3)(v-2)(v-3)>144$ (Lemma~\ref{lem:star-criterion}) or, at $(5,6)$, the reducibility bound
+$\kd_{150}\ge80>75$ (Theorem~\ref{thm:z511-red}). (b)~The support--rank trichotomy of
+Theorem~\ref{thm:trichotomy} over an arbitrary field: support dimension $3$, $5$ or $\ge6$ with
+wedge rank $6$, $10$ or $\ge12$ and incidence margins $57$, $52$, $61$, all at most $61<62$
+(Theorem~\ref{thm:margin}).}
+\label{fig:ccd-classification}
+\end{figure}
 
 \subsection{Relation to prior work and what is new}
 
@@ -1145,6 +1175,55 @@ The suite builds in \url{https://github.com/FormalChem/FormalChem-Research} with
 \leanm{leanprover/lean4:v4.36.0}; inline declarations across the Appendix~\ref{app:table} modules
 are audited under \leanm{standard\_only}, rejecting \leanm{sorry}, \leanm{native\_decide}, and
 nonstandard axioms.
+
+\begin{figure}[htbp]
+\centering\noindent
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize\sffamily},
+  grp/.style={draw=fcNavy, line width=0.5pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=3pt, text width=#1},
+  pre/.style={draw=fcRule, line width=0.5pt, rounded corners=2pt, fill=fcTint,
+    align=center, inner sep=3pt, text width=#1},
+  out/.style={draw=fcTeal, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=3pt, text width=#1},
+  arr/.style={-{Stealth[length=2mm,width=1.4mm]}, draw=fcSlate, line width=0.55pt}
+]
+% Prerequisites (23 modules)
+\node[pre=4.5cm] (p1) at (2.3,8.2) {\textbf{CCD core} (5)\\CCGeneralCCDBreakdown, CCGlobalCIAndExcess,\\CCInfiniteFamiliesAndPfaffian,\\CCIntervalNorm, CCResolventDegree};
+\node[pre=8.4cm] (p2) at (9.3,8.2) {\textbf{$Z(4,12)$ anchor} (16)\\CCZ412AGReduction, CCZ412CasimirInvariants,\\CCZ412ChevalleySlice, CCZ412CompleteIntersection,\\CCZ412CoordBridge, CCZ412E7Lie, CCZ412GradedJM,\\CCZ412KrullTools, CCZ412NilpotentOrbits,\\CCZ412NilpotentOrbitsA/B, CCZ412NullconeCerts,\\CCZ412NullconeClassification, CCZ412NullconeCore,\\CCZ412OrbitDimension, CCZ412TwoPremiseReduction};
+\node[pre=4.5cm] (p3) at (15.7,8.2) {\textbf{$Z(5,11)$ witnesses} (2)\\CCZ511NonEquidimAndPfaffian,\\CCZ511SmoothAndToys};
+% Top-level (10 modules)
+\node[grp=3.2cm] (t1) at (1.7,5.4) {\textbf{CCDProjection.lean}\\projection $Z(4,12)\!\to\!Z(4,11)$};
+\node[grp=6.0cm] (t2) at (6.5,5.4) {\textbf{Trivector chain} (7)\\SupportContraction, TrivectorFrame,\\TrivectorReduction, WedgeCoordinates,\\WedgeLowRank, WedgeMinors,\\Z411SupportClosure};
+\node[grp=4.4cm] (t3) at (11.8,5.4) {\textbf{QuarticCCSDBifurcation}\\threshold $\beta_{\mathrm{crit}}$};
+\node[grp=3.8cm] (t4) at (16.1,5.4) {\textbf{CCGeneralClassification}\\\textbf{Complete.lean}\\assembly};
+% Outputs
+\node[out=4.0cm] (o1) at (1.8,2.4) {$Z(4,11)$: $\dim=91=126-35$\\$\FSdeg=93\cdot2^{35}-1$};
+\node[out=4.0cm] (o2) at (6.0,2.4) {Classification:\\CI iff six pairs};
+\node[out=4.0cm] (o3) at (10.2,2.4) {Trichotomy $3/5/\ge6$,\\margin $61<62$};
+\node[out=4.0cm] (o4) at (14.4,2.4) {Bifurcation boundary;\\$Z(5,11)$ reducible};
+% Edges
+\draw[arr] (p1.south) -- (t2.north west);
+\draw[arr] (p1.south east) -- (t1.north);
+\draw[arr] (p2.south west) -- (t2.north);
+\draw[arr] (p2.south east) -- (t3.north);
+\draw[arr] (p2.south) -- (t4.north);
+\draw[arr] (p3.south) -- (o4.north east);
+\draw[arr] (t1.south) -- (o1.north);
+\draw[arr] (t2.south) -- (o3.north);
+\draw[arr] (t2.south west) -- (o2.north);
+\draw[arr] (t4.south west) -- (o2.north east);
+\draw[arr] (t3.south) -- (o4.north);
+\end{tikzpicture}}
+\caption{Architecture of the $33$-module \texttt{Stage10Closure} verification pipeline: the
+$23$ prerequisite modules (top) feed the $10$ top-level modules (middle), which export the
+kernel-anchored outputs (bottom). Every module compiles against Lean~4.36.0 and
+Mathlib~v4.36.0 with no \texttt{sorry} and no \texttt{native\_decide}; the dashed trust boundary
+is that the identification $\FSdeg=\CCdeg$ uses the classical graph-degree argument and the
+explicit interface hypotheses of \texttt{Stage13CCdegProof.lean}.}
+\label{fig:stage10-pipeline}
+\end{figure}
 
 \appendix
 
