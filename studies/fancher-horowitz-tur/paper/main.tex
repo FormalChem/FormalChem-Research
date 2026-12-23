@@ -141,7 +141,7 @@
 \maketitle
 
 \begin{abstract}
-Fancher and Horowitz~\cite{FancherHorowitz2026} formulated the nonequilibrium steady-state logarithmic response bound of any finite Markov jump network in terms of \emph{uniquely constructable} spanning-tree families (Eqs.\,(6) and~(8)) and stated SI Theorem~1, $\calU(G)=\calD(G)$, with an analytic argument in their Supplementary Information. We resolve this hierarchy via analytical proofs, exact rational certificates, and a Lean~4 formalization~\cite{deMouraUllrich2021,Mathlib2020} of $58$ files ($24{,}407$ lines, $457$ public theorems: $24$-file base suite of $20{,}052$ lines / $224$ theorems, a $33$-file \codepath{FixedWDAndSI1/} extension of $3{,}427$ lines / $224$ theorems including the all-$N$ proof of SI Theorem~1, and the standalone \modname{BipartiteCutAllN.lean} of $928$ lines / $9$ theorems) over [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}].
+Fancher and Horowitz~\cite{FancherHorowitz2026} formulated the nonequilibrium steady-state logarithmic response bound of any finite Markov jump network in terms of \emph{uniquely constructable} spanning-tree families (Eqs.\,(6) and~(8)) and proved SI Theorem~1, $\calU(G)=\calD(G)$, in their Supplementary Information (Section ``Every physical-realizable tree family is uniquely constructable'', Theorem~1). We resolve the rate-only and fixed-$(W,d)$ hierarchy and give an independent, purely combinatorial proof and unconditional Lean~4 formalization of all-$N$ SI Theorem~1 via analytical proofs, exact rational certificates, and a Lean~4 formalization~\cite{deMouraUllrich2021,Mathlib2020} of $58$ files ($24{,}407$ lines, $457$ public theorems: $24$-file base suite of $20{,}052$ lines / $224$ theorems, a $33$-file \codepath{FixedWDAndSI1/} extension of $3{,}427$ lines / $224$ theorems including the all-$N$ proof of SI Theorem~1, and the standalone \modname{BipartiteCutAllN.lean} of $928$ lines / $9$ theorems) over [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}].
 
 First, uncentered rate-only convexity (Conjecture~A) and centered $d$-independent Eq.\,(6) (Conjecture~B) coincide on all finite loopless directed (multi)graphs, with \textbf{two sharp thresholds}: (i)~\emph{state count} ($N \le 4$ vs.\ $N \ge 5$, \lean{sharp_dimension_threshold_AB}), proving A--C for all $N\le 4$ multigraphs via balanced fluxes ($K_4$: $93$ monomials into $78$ dominant families) while refuting A and B on all $K_N$ ($N\ge 5$) from an explicit $5$-state, $8$-arc witness $G_{5,8}$ (rates in $\{1,2\}^8$, gap $13/7125$) that still satisfies fixed-$(W,d)$ $\mathrm{C}'$ and~C ($\mathrm{A}\iff\mathrm{B}\subsetneq\mathrm{C}'\implies\mathrm{C}$); and (ii)~\emph{graph minor / treewidth} ($K_4$-minor-free $\tw\le 2$ vs.\ $\tw\ge 3$, \lean{sharp_minor_threshold_AB}), proving $\mathrm{A}_{\mathrm{dom}}$--C for all series-parallel multigraphs via the classical degree-two lemma (Hadwiger~1943; Dirac~\cite{Dirac1952}; Duffin~\cite{Duffin1965}) and double induction, alongside single-branching/bicyclic ($\beta_1\le 2$) and detailed-balance networks. The formalization states this threshold as $K_4$-minor-freeness (\lean{NoK4Minor}); the equivalence with treewidth $\le 2$ for simple graphs is classical and is not formalized.
 
@@ -717,7 +717,7 @@ At $M=256$ ($\gamma=8$) and $\varepsilon=10^{-5}$, exact integer rates $W'_e \in
 
 The Lean~4 suite under \codepath{lean/Conjectures/FancherHorowitz/} (\url{https://github.com/FormalChem/FormalChem-Research}) targets Lean~4 \texttt{v4.36.0} / Mathlib \texttt{v4.36.0}~\cite{deMouraUllrich2021,Mathlib2020} under the \lean{Conjectures.FancherHorowitz.+} glob in \texttt{lakefile.toml}, totaling \textbf{$58$ \texttt{.lean} files}, \textbf{$24{,}407$ lines}, and \textbf{$457$ public \texttt{theorem} declarations} (\cref{tab:lean_inventory}): (1)~the $24$-file base suite (\modname{Main.lean} + $23$ modules, $20{,}052$ lines, $224$ public theorems, $775$ private lemmas; the $63$ declarations registered in \codepath{registry/formalization.yaml} belong to this base suite, $20$ modules, and the extension declarations are not registered); (2)~the $33$-file \codepath{FixedWDAndSI1/} extension (\modname{FixedWDAndSI1.lean} + $32$ modules including \modname{FixedWDAndSI1/Audit.lean}, $3{,}427$ lines, $224$ public theorems, $31$ private theorems), containing the Gibbs--exposure theory, the $642/642$ per-root certificates, and the all-$N$ closure \lean{all_N_si1}, \lean{all_N_multiSI1}, \lean{si1_complete_iff}, and \lean{all_N_support_card_le}; and (3)~the standalone \modname{BipartiteCutAllN.lean} ($928$ lines, $9$ public theorems), which is not imported by \modname{Main.lean} and must be built as an independent target. 
 
-{\sloppy Static and kernel audits confirm $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, $0$ custom \texttt{axiom}, $0$ \texttt{unsafe}/\texttt{implemented\_by}/\texttt{extern}, and $0$ \texttt{\_private.}-prefixed references in the Lean sources; finite checks use \texttt{decide +kernel}; all modules build under \lean{autoImplicit=false} and \lean{relaxedAutoImplicit=false}; the all-$N$ extension was built and audited on branch \texttt{research/integration} at commit \texttt{10999010} via \texttt{lake build} \texttt{Conjectures.FancherHorowitz.}\allowbreak\texttt{FixedWDAndSI1} and \texttt{Lean.collectAxioms} in \modname{FixedWDAndSI1/Audit.lean} (\texttt{nonstandard=0}), using only [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}]; and every module passed independent cross-model review. The paper cites ten private helper declarations by name (nine names: \lean{P_mat_scale} is declared privately in two modules, together with \lean{exists\_small\_\allowbreak degree\_outside\_clique}, \lean{balanced\_\allowbreak treeSum\_eq}, \lean{dominantMass\_\allowbreak noK4Minor}, \lean{treeWeight\_\allowbreak subtractPair}, \lean{subtractPair_count_lt}, \lean{contractedDigraph}, \lean{balancedFlux\_\allowbreak exists\_suppressible}, and \lean{dominantMass\_\allowbreak suppression}); they are not exported. The formalization treats $d_e = \partial_\lambda \ln W_e$ as a free real parameter: \lean{logResponse} is defined algebraically, and the analytic fact that this algebraic expression equals the derivative of $\ln\pi$ is not formalized. Entropy production is not treated in this work.\par}
+{\sloppy Static and kernel audits confirm $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, $0$ custom \texttt{axiom}, $0$ \texttt{unsafe}/\texttt{implemented\_by}/\texttt{extern}, and $0$ \texttt{\_private.}-prefixed references in the Lean sources; finite checks use \texttt{decide +kernel}; all modules build under \lean{autoImplicit=false} and \lean{relaxedAutoImplicit=false}; the all-$N$ extension was built and audited on branch \texttt{research/integration} at commit \texttt{10999010} via \texttt{lake build} \texttt{Conjectures.FancherHorowitz.}\allowbreak\texttt{FixedWDAndSI1} and \texttt{Lean.collectAxioms} in \modname{FixedWDAndSI1/Audit.lean} (where the printed \texttt{nonstandard=0} is a literal reached only after the \texttt{throwError} check aborts on any axiom outside [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}]); and every module passed independent cross-model review. The paper cites ten private helper declarations by name (nine names: \lean{P_mat_scale} is declared privately in two modules, together with \lean{exists\_small\_\allowbreak degree\_outside\_clique}, \lean{balanced\_\allowbreak treeSum\_eq}, \lean{dominantMass\_\allowbreak noK4Minor}, \lean{treeWeight\_\allowbreak subtractPair}, \lean{subtractPair_count_lt}, \lean{contractedDigraph}, \lean{balancedFlux\_\allowbreak exists\_suppressible}, and \lean{dominantMass\_\allowbreak suppression}); they are not exported. The formalization treats $d_e = \partial_\lambda \ln W_e$ as a free real parameter: \lean{logResponse} is defined algebraically, and the analytic fact that this algebraic expression equals the derivative of $\ln\pi$ is not formalized. Entropy production is not treated in this work.\par}
 
 \begin{table}[tbp]
 \centering
@@ -762,7 +762,7 @@ Root Entry & \leantbl{Main} & 23 & 0 & Barrel importing all 23 base library modu
 \midrule
 \textbf{Standalone} & \leantbl{BipartiteCutAllN} & 928 & 9 & Conditional all-$N$ binary-cut potentials; \emph{not imported by} \leantbl{Main} \\
 \midrule
-\textbf{Suite Total} & \textbf{58 files (24 base + 33 extension + 1 standalone)} & \textbf{24,407} & \textbf{457} & \textbf{822 private theorems in total} \\
+\textbf{Suite Total} & \textbf{58 files (24 base + 33 extension + 1 standalone)} & \textbf{24,407} & \textbf{457} & \textbf{822 private theorems (775 base + 31 ext.\ + 16 standalone)} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -786,53 +786,53 @@ On bidirected $K_5$ ($125$ in-trees/root), external exact multiset convolution (
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
 \renewcommand{\arraystretch}{1.01}
-\caption{External exact rational (\texttt{Fraction}), Fourier--Motzkin (FM), and Z3 \texttt{QF\_LRA} verification census across $N = 4\text{--}12$.}
+\caption{External exact rational (\texttt{Fraction}), Fourier--Motzkin (FM), and Z3 \texttt{QF\_LRA} verification census across $N = 4\text{--}12$. Parenthetical script names in typewriter font denote external offline Python/LP campaign scripts (not Lean declarations and not distributed in the repository).}
 \label{tab:census}
 \begin{tabularx}{\textwidth}{@{}L{2.70cm} L{3.35cm} L{3.45cm} Y@{}}
 \toprule
 \textbf{Campaign} & \textbf{Scope ($N$, Graph Class)} & \textbf{Effort} & \textbf{Principal Exact Outcome} \\
 \midrule
-$N=4$ Census (\leantbl{search_n4}, \leantbl{prove_n4_chambers}) &
+$N=4$ Census (\codepath{search_n4}, \codepath{prove_n4_chambers}) &
 All $83$ SC $4$-state digraphs ($123{,}556$ families) &
 $2{,}057$ unique LP-certified; $K_4$, \texttt{diamond}, \texttt{directed\_chord} certs. &
 $2{,}057/2{,}057$ strict vertices; $3{,}494$ exterior classes; $0$ A/B/C fails (now proved in Lean) \\
-$N\le 5$ SI-1 \& $N=5\text{--}8$ (\leantbl{si1_and_sp_frontier}) &
+$N\le 5$ SI-1 \& $N=5\text{--}8$ (\codepath{si1_and_sp_frontier}) &
 $K_5$ ($125^5$) $+$ $341$ labeled ($267$ non-iso.) $N=5\text{--}8$ graphs &
-$31{,}421{,}995{,}001$ families, $39{,}196{,}974$ multisets, \textbf{76,443} unique (\leantbl{verify_fraction.py}) &
+$31{,}421{,}995{,}001$ families, $39{,}196{,}974$ multisets, \textbf{76,443} unique (\codepath{verify_fraction.py}) &
 \textbf{$K_5$: 21,589/21,589} strict vertices (all $N\le 5$ multigraphs); overall \textbf{76,443/76,443} ($0$ fails) \\
-$\tw \le 2$ Suite (\leantbl{si1_and_sp_frontier}) &
+$\tw \le 2$ Suite (\codepath{si1_and_sp_frontier}) &
 $218$ $K_4$-minor-free graphs ($N=5\text{--}8$: $4$ canon., $210$ asym., $4$ max.\ $2$-trees) &
-$11$ rational induction replays (\leantbl{verify_induction.py}); $526$ chambers, $182{,}435$ mon. &
+$11$ rational induction replays (\codepath{verify_induction.py}); $526$ chambers, $182{,}435$ mon. &
 \textbf{180,250 unit-integer decompositions} ($218/218$ graphs; now proved all $N$ in \leantbl{TreewidthTwoComplete}) \\
-$N=5,6$ Scan (\leantbl{search_n5}) &
+$N=5,6$ Scan (\codepath{search_n5}) &
 $118$ SC digraphs ($65$ at $N=5$, $53$ at $N=6$; $19.67\text{M}$ families) &
 $9{,}700$ unique; $26{,}040$ A/B LPs; $628{,}385$ C LPs &
 $9{,}700/9{,}700$ strict vertices; $8$ A/B CE graphs (int.\ certs.); $0$ finite-rate C violations \\
-Asym.\ Classwise (\leantbl{search_c_classwise}) &
+Asym.\ Classwise (\codepath{search_c_classwise}) &
 $1{,}894$ asymmetric SC digraphs ($N=5\text{--}8$, $53.01\text{M}$ fam., $52{,}408$ uniq.) &
 $32{,}000$ L-BFGS-B $+$ $1{,}543$ attacks (top $40$); $7{,}086$ $N=7,8$ vertices &
 $118$ graphs refute Classwise~C (max gap $1/3$); $0$ finite-rate C fails ($33<0, 7=0$); $7{,}086/7{,}086$ vertices \\
-$N=5$ Slice \& B-CE (\leantbl{conjecture_c_n5}) &
+$N=5$ Slice \& B-CE (\codepath{conjecture_c_n5}) &
 $11$ $K_5$ dirs $+$ $6$ $5$-tournaments $+$ $35$ sparse ($\le 10$-arc) B-CEs &
 $10{,}719$ quartic monomials $+$ $162$ \texttt{Fraction} replays &
 All $11$ $K_5$ dirs resolved; $14/35$ sparse B-CEs proved C-valid coeff.-wise; $0$ C fails \\
-Global-$W$ LP (\leantbl{search_c_envelope}) &
+Global-$W$ LP (\codepath{search_c_envelope}) &
 $45$ non-planar graphs ($N=6\text{--}12$: $K_6, K_{3,3}$, Petersen, M\"obius-$9$, $\mathrm{GP}(6,2)$) &
 $4{,}080$ starts, \textbf{92,634} global-$W$ LPs, $264$ certs., $111$ $K_6$ pricings &
 $0$ C fails; $0$ unresolved; $118{,}200$ binary-cut int.\ tests ($3{,}798$ disconn.), $0$ single-$\alpha$ fails \\
-Binary-Cut Census (\leantbl{binary_cut_general}) &
+Binary-Cut Census (\codepath{binary_cut_general}) &
 $42$ graphs (incl.\ $K_{2,2}, K_{2,3}, K_{3,3}, K_{3,4}$; $386{,}208$ dom.\ fam.) &
 $4{,}166$ non-2-SC cuts, $227{,}110$ int.\ tests, FM covers, $129$ replays &
 $36{,}819$ all-dom.\ GCS refutations; $0$ single-$\alpha$ cycle-sep.\ fails; $1{,}012$ cuts certified $\forall d\in\R^E$ \\
-Bipartite Attack (\leantbl{bipartite_cut_attack}) &
+Bipartite Attack (\codepath{bipartite_cut_attack}) &
 \textbf{304} hard pure bipartite digraphs ($K_{3,3}, Q_3$, \texttt{g\#28}/\texttt{G58} subdiv.) &
 $15{,}137$ adversarial LPs, $258$ MILPs, FM $+$ Z3 \texttt{QF\_LRA} &
 $0$ single-$\alpha$ fails; \textbf{300/304} certified $\forall d\in\R^E$ ($230$ FM $+$ $70$ Z3); min.\ covers $12$ ($K_{2,2}$), $48$ ($K_{2,3}$) \\
-Incoming Potential (\leantbl{incoming_potential_c}) &
+Incoming Potential (\codepath{incoming_potential_c}) &
 $77$ graph-cut instances ($49$ pure bipartite, $28$ non-bipartite; $3{,}428$ trials) &
 Exact LP $+$ Z3 $+$ $3{,}380$ exposure \& $49$ CE \texttt{Fraction} replays &
 Pure bipartite: \textbf{2,196/2,196} pass $+$ $17/17$ full-$\R^E$ covers; non-bipartite: refuted ($4$-vtx, $7$-arc) \\
-Bipartite $\min\ge 3$ (\leantbl{bipartite_min3_proof}) &
+Bipartite $\min\ge 3$ (\codepath{bipartite_min3_proof}) &
 $33$ $\min(|L|,|R|)\ge 3$ graphs ($1{,}320$ draws) $+$ $96$ dense $K_{3,3}, K_{3,4}$ &
 \textbf{1,416} exact instances; $7$ witnesses $+$ \textbf{4,270} exposure replays &
 Refutes $\phi_R\equiv 0$ ($13$ certs., rescued by $(\phi_L,\phi_R)$), shifted Voronoi SC ($-3$), sink-SCC; $R$-first \& $(\phi_L,\phi_R)$ pass \textbf{1,416/1,416} \\
@@ -854,8 +854,8 @@ One open frontier remains after settling both rate-only thresholds ($N\le 4$ vs.
     \item \emph{Pure bipartite binary cuts ($\min(|L|,|R|) \ge 3$):} With $\phi_R\equiv 0$, shifted-Voronoi original-$d$ separation, tropical sink-SCC condensation, proportional $\phi=c\psi$, and ridge minimization $F_\beta$ refuted by exact certificates, the surviving constructive candidates are \textbf{$R$-first lexicographic exposure ($\phi_L$)} and \textbf{equal-scale full incoming potential $(\phi_L,\phi_R)$} ($1{,}416/1{,}416$ passed), requiring a higher-dimensional tropical equilibrium generalization of $\lambda^*$ in \cref{thm:binary_cuts}(3).
     \item \emph{General multi-level potentials $v \in \R^V$:} Decide whether $\calP(v,d)\cap\calK(d)\neq\emptyset$ holds for all strongly connected digraphs at $N\ge 5$ (and whether $\mathrm{C}'$ ever separates from C). By the $4$-level \texttt{g\#28} obstruction, any proof must build multi-family mixtures $\theta(v,d)\in\Delta(\calD(G))$ overcoming cross-cut interference.
   \end{enumerate}
-  \item \textbf{SI Theorem~1 ($\calU(G)=\calD(G)$) --- resolved for all $N$:}
-  \Cref{thm:all_n_si1} proves \lean{all_N_si1} and \lean{all_N_multiSI1} in Lean~4 for arbitrary finite directed (multi)graphs with no bound on $N$, together with the support bound $|\operatorname{supp}(\sigma)|\le 2N-2$ (\lean{all_N_support_card_le}); the $N\le 5$ instance is additionally covered by \lean{K5OrbitalSI1.si1} and \lean{si1_complete_iff}. The earlier reduction via \cref{thm:exposure_si1_642}(1)--(2) to the multi-arborescence polytope~\cite{Edmonds1967} integrality question is therefore settled constructively by Edmonds-module contraction and integer weight lifting.
+  \item \textbf{SI Theorem~1 ($\calU(G)=\calD(G)$) --- independent all-$N$ combinatorial proof and Lean~4 formalization:}
+  Fancher and Horowitz~\cite{FancherHorowitz2026} already proved $\calU(G)=\calD(G)$ in their Supplementary Information (Section ``Every physical-realizable tree family is uniquely constructable'', Theorem~1); our \cref{thm:all_n_si1} supplies an independent, purely combinatorial proof (via Edmonds-module contraction and closed-form integer weight lifting, bypassing LP duality and multi-arborescence polytope~\cite{Edmonds1967} integrality), the new quantitative support bound $|\operatorname{supp}(\sigma)|\le 2N-2$ (\lean{all_N_support_card_le}), and the first unconditional Lean~4 kernel formalization (\lean{all_N_si1} and \lean{all_N_multiSI1} for arbitrary finite directed (multi)graphs with no bound on $N$, with the $N\le 5$ instance also independently checked by \lean{K5OrbitalSI1.si1} and \lean{si1_complete_iff}).
 \end{enumerate}
 
 \paragraph{Acknowledgments, AI-Assistance Statement, and Code Availability.}

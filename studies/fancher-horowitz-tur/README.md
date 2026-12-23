@@ -11,7 +11,7 @@ Sharp dimension and graph-minor thresholds, adjoint trilinear duality, and machi
 
 ## Key result
 
-The repository contains 58 Lean files (24,407 lines, 457 public theorems, standard axioms only): the 24-file base suite (20,052 lines, 224 theorems), the 33-file `FixedWDAndSI1/` extension (3,427 lines, 224 theorems) including 642/642 kernel-checked per-root SI-1 certificates across five graphs and the unconditional all-$N$ SI Theorem 1 (`all_N_si1`, `all_N_multiSI1`) with the support bound $|\mathrm{supp}(\sigma)|\le 2N-2$ (`all_N_support_card_le`), and the standalone `BipartiteCutAllN.lean` (928 lines, 9 theorems, not imported by `Main.lean`). The all-$N$ extension was built and audited on branch `research/integration` at commit `10999010` (`nonstandard=0`). General fixed-$(W,d)$ Conjecture C for $N \ge 5$ remains the only open frontier.
+The repository contains 58 Lean files (24,407 lines, 457 public theorems, standard axioms only): the 24-file base suite (20,052 lines, 224 theorems), the 33-file `FixedWDAndSI1/` extension (3,427 lines, 224 theorems) including 642/642 kernel-checked per-root SI-1 certificates across five graphs and the unconditional all-$N$ SI Theorem 1 (`all_N_si1`, `all_N_multiSI1`) with the support bound $|\mathrm{supp}(\sigma)|\le 2N-2$ (`all_N_support_card_le`), and the standalone `BipartiteCutAllN.lean` (928 lines, 9 theorems, not imported by `Main.lean`). The all-$N$ extension was built and audited on branch `research/integration` at commit `10999010` via `FixedWDAndSI1/Audit.lean` (`nonstandard=0` is a literal printed only after `throwError` rejects any axiom outside the standard three). General fixed-$(W,d)$ Conjecture C for $N \ge 5$ remains the only open frontier.
 
 ## Verify
 

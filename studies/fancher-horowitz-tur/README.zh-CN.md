@@ -3,7 +3,7 @@
 > **一句话核心结论**：围绕 Fancher 与 Horowitz（2026）提出的非平衡稳态响应凸性猜想，本文确立了纯速率凸性成立的两条精确边界（状态数 $N \le 4$ 与 $N \ge 5$、树宽 $\mathrm{tw} \le 2$ 即无 $K_4$ 子式与 $\mathrm{tw} \ge 3$），构造出推翻纯速率凸性却满足固定 $(W,d)$ 猜想的最小 $5$ 态 $8$ 弧图 $G_{5,8}$，证明了伴随三线性坍缩、$\mathrm{C} \iff \text{Eq.\,(8)}$ 等价性与全 $N$ 二分划定理体系，完成了三维超立方体 $Q_3$ 最小敏感度（$1/4$ 而非 $3/4$）的形式化勘误，并在 Lean 4 内核中以零 `sorry` 与标准三公理验证了全部 $58$ 个源文件（$24{,}407$ 行、$457$ 个公开定理，含基础套件 $24$ 文件 / $224$ 定理、`FixedWDAndSI1/` 扩展 $33$ 文件 / $224$ 定理与 $642/642$ 份逐根整数 SI-1 证书，以及独立模块 `BipartiteCutAllN.lean`；扩展中的全 $N$ SI Theorem 1 `all_N_si1` / `all_N_multiSI1` 与支撑界 $|\mathrm{supp}(\sigma)|\le 2N-2$ 已于 `research/integration` @ `10999010` 构建并通过公理审计）。
 
 - **英文原题**：*Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher–Horowitz Nonequilibrium Response Conjectures*
-- **论文全文（20 页 PDF）**：[`main.pdf`](paper/main.pdf)（源码 [`main.tex`](paper/main.tex)）
+- **论文全文（21 页 PDF）**：[`main.pdf`](paper/main.pdf)（源码 [`main.tex`](paper/main.tex)）
 - **Lean 4 形式化代码库**：[`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)
 
 ---
@@ -22,7 +22,7 @@ $$
 
 1. **凸响应表示（主文 Eq.\,(6)）**：稳态对数响应落在 $\mathcal{U}(G)$ 诱导响应的凸包内；
 2. **可观测量敏感度界（主文 Eq.\,(8)）**：任意状态可观测量 $Q$ 的稳态敏感度受限于 $\max_{\alpha\in\mathcal{U}(G)} \operatorname{Cov}_\pi(Q, G^\alpha(d))$；
-3. **补充材料定理 1（SI Theorem 1）**：Fancher 与 Horowitz 在补充材料中陈述并给出分析论证：每个唯一可构造树族都是严格主导树族，即 $\mathcal{U}(G) = \mathcal{D}(G)$；本工作在 Lean 4 内核中给出了独立的纯组合 Edmonds 收缩证明（覆盖任意 $N$，`all_N_si1` / `all_N_multiSI1`）与稀疏界 $|\mathrm{supp}(\sigma)|\le 2N-2$。
+3. **补充材料定理 1（SI Theorem 1）**：Fancher 与 Horowitz 在补充材料（Section "Every physical-realizable tree family is uniquely constructable", Theorem 1）中已证明每个唯一可构造树族都是严格主导树族，即 $\mathcal{U}(G) = \mathcal{D}(G)$；本工作给出该已知定理的独立纯组合 Edmonds 收缩证明（不依赖 LP 对偶）、新的支撑稀疏界 $|\mathrm{supp}(\sigma)|\le 2N-2$，以及覆盖任意 $N$ 的首个无条件 Lean 4 内核形式化（`all_N_si1` / `all_N_multiSI1`）。
 
 然而，在原始论文给出 $N=3$ 的显式证明之后，通往一般网络的道路被三道“高墙”阻挡：第一，文献中混杂了不依赖扰动方向 $d$ 的矩阵级凸性（本文区分为未中心化猜想 A 与中心化猜想 B）与固定 $(W,d)$ 下的向量级凸性（猜想 $\mathrm{C}'$ 与 C），二者的逻辑层级与失效维度不明；第二，随着状态数 $N$ 增大，矩阵树多项式次数按 $N(N-1)$ 增长，直接推广 $N=3$ 的均值不等式在 $N=4$ 的 $9$ 弧图上即遭遇精确 Farkas 不可行障碍；第三，对于一般固定 $(W,d)$ 猜想 C 与 SI Theorem 1，多根生成树耦合对应于 $N$ 个拟阵交集多面体的整性问题，远超传统二拟阵工具的适用范围。
 

@@ -1073,15 +1073,13 @@ all $5{,}100$ modules.  Its metaprogram inspects \code{env.header.moduleNames}
 and \code{env.header.moduleData}, confirms that every local module is present,
 and calls \code{Lean.collectAxioms} on every kernel environment constant in
 \code{data.constNames}, aborting on any dependency outside
-$\{\code{propext},\,\code{Classical.choice},\,\code{Quot.sound}\}$.  On the
-audited build, \code{Audit.lean} reports:
-\begin{quote}\footnotesize\raggedright
-\code{Lean.collectAxioms modules=5100 declarations=36844 axioms=\#[Classical.choice, propext, Quot.sound] nonstandard=0}
-\end{quote}
-The \code{nonstandard=0} field is a literal in \code{verify.py}; the actual
-guarantee is the \code{throwError} abort on any dependency outside the allowed
-set.  The axiom list is sorted by \code{Name.lt}; the exact printed order is
-recorded here as printed.
+$\{\code{propext},\,\code{Classical.choice},\,\code{Quot.sound}\}$.  On the audited build, \code{Audit.lean} reports $5{,}100$ local modules,
+$36{,}844$ declarations, and that the collected axiom set (sorted by
+\code{Name.lt} in \code{verify.py}) is
+$\{\code{Classical.choice},\,\code{Quot.sound},\,\code{propext}\}$, printing
+\code{nonstandard=0}.  The \code{nonstandard=0} field is a literal in
+\code{verify.py}; the actual guarantee is the \code{throwError} abort on any
+dependency outside the allowed set.
 Here \code{declarations=36844} counts all kernel environment constants
 (\code{data.constNames}) across the $5{,}100$ local modules (definitions,
 theorems, private helpers, and compiler-generated equation lemmas and
@@ -1105,8 +1103,11 @@ recursors).  Static inspection across all $5{,}100$ files confirms:
 \paragraph{Root-Lake companion modules.}
 The directory \code{lean/Conjectures/RefinedBMV/} is an independent companion
 development that is \emph{not} imported by
-\code{workspaces/Phase7D3M5AllN/}; it contains only conditional or asymptotic
-results and none of the four statements of Theorem~\ref{thm:main}.  In
+\code{workspaces/Phase7D3M5AllN/}; it contains none of the four statements of
+Theorem~\ref{thm:main}.  Aside from the two unconditional subcases noted in
+Section~\ref{sec:intro} (\code{refinedBMV\_E1m\_psd} for $m=1$ and
+\code{rankOne\_E} for rank-one~$B$), its remaining results are conditional or
+asymptotic.  In
 \code{Phase7AsymptoticAndD3M5/D3M5.lean}, the theorem named
 \code{d3\_m5\_unconditional\_of\_sigma\_ge\_prod} carries the nontrivial
 half-space hypothesis \code{diagProd (inBasis hA B)  $\le$  sigma (inBasis hA B)}
