@@ -150,5 +150,29 @@ theorem window_sharp (C : ℝ) (hc : C < 2) :
     linarith [min_le_right (1:ℝ) (g^2/2-1)]
   · norm_num; exact hc
 
+/-- Both endpoints of the same quadratic level set attain the diameter bound. -/
+theorem diameter_sharp :
+    ∃ F : ℝ → ℝ, IsolatedPeak F 0 1 3 4 ∧ 2*(1:ℝ) < 4 ∧
+      Metric.diam {g | F 0 - 2*1 ≤ F g} = 4*Real.sqrt (1/1) := by
+  let F := fun g : ℝ => -g^2/2
+  have h : IsolatedPeak F 0 1 3 4 := by
+    refine ⟨by norm_num, ?_, ?_⟩
+    · unfold F; intros; linarith
+    · intro g hg
+      rw [sub_zero] at hg
+      unfold F
+      nlinarith [sq_abs g]
+  have he : 2*(1:ℝ) < 4 := by norm_num
+  refine ⟨F, h, he, le_antisymm (h.diameter he) ?_⟩
+  have hb : Bornology.IsBounded {g | F 0 - 2*1 ≤ F g} := by
+    refine (Metric.isBounded_iff_subset_closedBall (0 : ℝ)).mpr ⟨2*Real.sqrt (1/1), ?_⟩
+    intro g hg
+    rw [Metric.mem_closedBall, Real.dist_eq]
+    exact h.level_bound he g hg
+  have hd := Metric.dist_le_diam_of_mem hb (x := (-2 : ℝ)) (y := 2)
+    (by norm_num [F]) (by norm_num [F])
+  norm_num [Real.dist_eq] at hd ⊢
+  exact hd
+
 end
 end Conjectures.MLIPFaithfulness

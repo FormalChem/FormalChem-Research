@@ -47,9 +47,8 @@ private theorem flipped_second {t : ℝ} (ht : 0 < t) :
   field_simp
   ring
 
-/-- A4.1. Global uniform error bounds imply the same bounds on every
-finite sample. The critical point changes from a strict maximum to a strict
-minimum, even for a real analytic potential. -/
+/-- A4.1. Arbitrarily small global uniform energy and force errors still allow
+a Morse index flip from one to zero, even for a real analytic potential. -/
 theorem arbitrarily_small_index_flip {D F : ℝ} (hD : 0 < D) (hF : 0 < F) :
     ∃ t > 0, (∀ x, AnalyticAt ℝ (flipped t) x) ∧ ContDiff ℝ ∞ (flipped t) ∧
       (∀ x, |flipped t x - quadratic (-1) x| ≤ D ∧
