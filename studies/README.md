@@ -1,6 +1,6 @@
 # Research Studies (23)
 
-`studies/` hosts the 23 self-contained research studies of FormalChem-Research — **725 tracked files / 42 MB**, **517 compiled paper pages** in total. Each `studies/<slug>/` directory bundles a compiled paper (`paper/main.pdf`, on the unified `templates/formalchem-paper.sty` template), an English landing page (`README.md`), a Chinese deep-dive guide (`README.zh-CN.md`), and — where present — verification `evidence/`, standalone Lean `workspaces/`, and study-scoped Python `tools/` (`dynamic-electrocatalysis`, `mechanism-falsification`, `fancher-horowitz-tur`).
+`studies/` hosts the 23 self-contained research studies of FormalChem-Research — **725 tracked files / 41.4 MB** (Git tracked blob size), **520 compiled paper pages** in total. Each `studies/<slug>/` directory bundles a compiled paper (`paper/main.pdf`, on the unified `templates/formalchem-paper.sty` template), an English landing page (`README.md`), a Chinese deep-dive guide (`README.zh-CN.md`), and — where present — verification `evidence/`, standalone Lean `workspaces/`, and study-scoped Python `tools/` (`dynamic-electrocatalysis`, `mechanism-falsification`, `fancher-horowitz-tur`).
 
 - **Browse all 23 studies by `chemlib` domain:** see the tables on the repository
   [home page](../README.md#research-studies-23) and the

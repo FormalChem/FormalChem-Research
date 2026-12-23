@@ -6,7 +6,7 @@ A five-minute path from opening the repository to verifying a result.
 
 Each directory under [`studies/`](../studies/) is one self-contained research study:
 
-- `paper/main.pdf` — the compiled manuscript (517 pages across all 23 studies; each paper uses the unified `templates/formalchem-paper.sty` template).
+- `paper/main.pdf` — the compiled manuscript (520 pages across all 23 studies; each paper uses the unified `templates/formalchem-paper.sty` template).
 - `README.md` — a one-page English landing page with the key result and verification command.
 - `README.zh-CN.md` — a Chinese deep-dive guide.
 - `evidence/`, `workspaces/`, and `tools/` — verification artifacts, standalone Lean developments, and study-scoped Python tools, where present.
@@ -92,7 +92,7 @@ Every formalized result is checked with zero `sorry` and the standard axiom set
 `{propext, Classical.choice, Quot.sound}`; each paper states its own trust boundary (what is
 kernel-checked, what is certified by exact-arithmetic replay, and what is proved analytically).
 
-The repository tracks 2,415 files in total; `studies/` holds 725 files / 42 MB, and the tree
+The repository tracks 2,415 files in total; `studies/` holds 725 files / 41.4 MB (Git tracked blob size), and the tree
 contains 1,762 `.lean` files (1,536 under `lean/`, 155 under `studies/`, 71 under `vendor/`).
 Three heavy non-root directories are archived losslessly in the immutable tag
 `v3.0-pre-overhaul-archive` (`cf85a86c`) with sibling `.ARCHIVE.md` pointers:

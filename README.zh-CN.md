@@ -28,7 +28,7 @@
 
 ## 一览
 
-- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **517 页已编译论文**，每项研究均配有中文深度导读，在树共 **1,762 个 `.lean` 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**155** 个位于 `studies/`，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。全仓共跟踪 **2,415 个文件**；`studies/` 精简至 **725 个文件 / 42 MB**。
+- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **520 页已编译论文**，每项研究均配有中文深度导读，在树共 **1,762 个 `.lean` 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**155** 个位于 `studies/`，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。全仓共跟踪 **2,415 个文件**；`studies/` 精简至 **725 个文件 / 41.4 MB**（按 Git 跟踪 blob 字节数计，$1\text{ MB}=10^6\text{ B}$）。
 - **验证标准：** 每条经内核检验的定理均无 `sorry`、无自定义公理，且仅依赖 `{propext, Classical.choice, Quot.sound}`。每项研究均明确其信任边界 —— 哪些结论由 Lean 内核证明、哪些由精确算术重放认证、哪些在论文中解析证明。全部 **19/19** 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)。
 
 | 仓库 | 定位 |
@@ -54,7 +54,7 @@
 - **统一出版模板：** 全部 23 个 `studies/<slug>/paper/` 目录均附带与 [`templates/formalchem-paper.sty`](templates/formalchem-paper.sty) 逐字节一致的副本（`\fcPaperMeta` 结构化元数据、信任边界框、统一章节与页眉页脚样式）。插图与 TikZ 架构图遵循共享 [`templates/formalchem_figstyle.py`](templates/formalchem_figstyle.py) 色板与样式；操作约定见 [`templates/README.md`](templates/README.md)。
 - **正文证明数学化：** 17 篇此前在正文证明中夹杂 Lean 的论文均已在正文给出层级 B 数学证明，声明–定理对照表统一移至文末。
 - **工具按研究归置：** 配套 Python 工具位于 `studies/<slug>/tools/`（`dynamic-electrocatalysis`、`mechanism-falsification`、`fancher-horowitz-tur`）。公开仓不再有顶层 `tools/` 目录，此前未启用的搜索工具目录已移出。
-- **精简目录树、无损归档：** 相对不可变标签 `v3.0-pre-overhaul-archive`（`cf85a86c`），全仓跟踪文件由 **11,628 降至 2,415**（`-79.2%`），`studies/` 由 **9,900 个文件 / 449 MB 降至 725 个文件 / 42 MB**（文件数 `-92.7%`，体积 `-90.6%`）。19/19 条语句锁未改动且校验通过。三个超重型非根目录无损归档于该标签，均在原位置同级保留 `.ARCHIVE.md` 指针：
+- **精简目录树、无损归档：** 相对不可变标签 `v3.0-pre-overhaul-archive`（`cf85a86c`），全仓跟踪文件由 **11,628 降至 2,415**（`-79.2%`），`studies/` 按 Git 跟踪 blob 计由 **9,900 个文件 / 442.7 MB 降至 725 个文件 / 41.4 MB**（文件数 `-92.7%`，体积 `-90.6%`）。19/19 条语句锁未改动且校验通过。三个超重型非根目录无损归档于该标签，均在原位置同级保留 `.ARCHIVE.md` 指针：
   - `studies/morse8-global-optimality/evidence/morse8_data/orbits/` —— 385 个文件 / 286 MB（[`orbits.ARCHIVE.md`](studies/morse8-global-optimality/evidence/morse8_data/orbits.ARCHIVE.md)）：`git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits`
   - `studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/` —— 3,768 个文件 / 92 MB（[`Stage8Universal.ARCHIVE.md`](studies/perdew-sun-exact-exchange/workspaces/Stage8Universal.ARCHIVE.md)）：`git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal`
   - `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` —— 5,101 个文件 / 33 MB（[`Phase7D3M5AllN.ARCHIVE.md`](studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN.ARCHIVE.md)）：`git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN`
