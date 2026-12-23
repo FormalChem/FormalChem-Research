@@ -79,7 +79,7 @@ Third, strict upper-median gaps below $\sqrt{d-1}$ hold at non-projective-plane 
 
 Fourth, toward Conjecture~6.2 of Acharya--Jiang--Zhang ($|\lambda_h|, |\lambda_\ell| \le \sqrt{2}$ for connected non-bipartite graphs with $\Delta(G) \le 4$), we prove bounds $5/4$ at girth~$\ge 7$, $7/5$ for triangle-free graphs with sparse short cycles, and $7/5$ for cubic line graphs with $\tr(A_H^4) \le \frac{63}{4}|V(H)|$ (covering all $C_4$-free cubic roots), develop induced-subgraph and balanced-partition criteria, exhibit a $22$-vertex girth-$5$ obstruction to universal $\{K_1, K_2, P_3\}$ majorities, and formalize a degree-$\le 8$ moment no-go theorem at girth~$6$ via a $78$-vertex graph.
 
-The $64$ Lean-exported declarations---split by directory into $7$ in \pathcode{General/}, $53$ in \pathcode{Extensions/}, $4$ in \pathcode{D4/} (by namespace: $17$ in \code{MoharGeneral}, including $10$ exported by \pathcode{Extensions/NonProjectivePlaneGaps.lean}; $43$ in \code{MoharExtensions}; $4$ in \code{MoharD4}) and covering Theorems~1.1, 1.2(a--b), 1.3(a), 1.4, and 4.1---are machine-checked in Lean~4 (\code{v4.36.0}) with zero \code{sorry}, zero \code{native\_decide}, and axioms restricted to \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}; the remaining results (Theorems~1.2(c--e), 1.3(b--c), and 4.3) are verified by explicit proofs and exact rational certificates.
+The $64$ exported declarations covering Theorems~1.1, 1.2(a--b), 1.3(a), 1.4, and 4.1 are machine-checked in Lean~4.36.0 with zero \emph{sorry}, zero \emph{native\_decide}, and axioms restricted to $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$ (module and declaration mapping in Section~\ref{sec:lean}); the remaining results (Theorems~1.2(c--e), 1.3(b--c), and 4.3) are verified by explicit proofs and exact rational certificates.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
@@ -100,7 +100,7 @@ stored tuple. General connected non-bipartite graphs with $\Delta(G) \le 4$ rema
 \label{sec:intro}
 % ============================================================================
 
-Let $G = (V, E)$ be a nonempty finite simple graph on $n = |V| \ge 1$ vertices with adjacency matrix $A_G$ and eigenvalues $\lambda_1(G) \ge \cdots \ge \lambda_n(G)$ counted with multiplicity. Following~\cite{FowlerPisanski2010a,FowlerPisanski2010b,Mohar2015,AcharyaJiangZhang2026}, the \emph{upper} and \emph{lower median eigenvalues} are $\lambda_h(G)$ and $\lambda_\ell(G)$ with $1$-based indices $h := \lfloor (n+1)/2 \rfloor$ and $\ell := \lceil (n+1)/2 \rceil$; thus $(h, \ell) = (m, m+1)$ for $n = 2m$, and $h = \ell = m+1$ for $n = 2m+1$. In $0$-based indexing (matching Mathlib's \code{Matrix.IsHermitian.eigenvalues}$_0$), these are $\lfloor (n-1)/2 \rfloor$ and $\lfloor n/2 \rfloor$ for all $n \ge 1$. Write $d_v$ for the degree of $v$, $\Delta(G) := \max_v d_v$, $\bar{d}(G) := \frac{1}{n}\sum_v d_v = \frac{2|E|}{n}$, $M_r(G) := \frac{1}{n}\tr(A_G^r) = \frac{1}{n}\sum_i \lambda_i(G)^r$ ($r \ge 0$), and $R(d) := \sup\big\{\max(|\lambda_h(G)|, |\lambda_\ell(G)|) : G \text{ nonempty finite simple graph with } \Delta(G) \le d\big\}$.
+Let $G = (V, E)$ be a nonempty finite simple graph on $n = |V| \ge 1$ vertices with adjacency matrix $A_G$ and eigenvalues $\lambda_1(G) \ge \cdots \ge \lambda_n(G)$ counted with multiplicity. Following~\cite{FowlerPisanski2010a,FowlerPisanski2010b,Mohar2015,AcharyaJiangZhang2026}, the \emph{upper} and \emph{lower median eigenvalues} are $\lambda_h(G)$ and $\lambda_\ell(G)$ with $1$-based indices $h := \lfloor (n+1)/2 \rfloor$ and $\ell := \lceil (n+1)/2 \rceil$; thus $(h, \ell) = (m, m+1)$ for $n = 2m$, and $h = \ell = m+1$ for $n = 2m+1$. In $0$-based indexing, these are $\lfloor (n-1)/2 \rfloor$ and $\lfloor n/2 \rfloor$ for all $n \ge 1$. Write $d_v$ for the degree of $v$, $\Delta(G) := \max_v d_v$, $\bar{d}(G) := \frac{1}{n}\sum_v d_v = \frac{2|E|}{n}$, $M_r(G) := \frac{1}{n}\tr(A_G^r) = \frac{1}{n}\sum_i \lambda_i(G)^r$ ($r \ge 0$), and $R(d) := \sup\big\{\max(|\lambda_h(G)|, |\lambda_\ell(G)|) : G \text{ nonempty finite simple graph with } \Delta(G) \le d\big\}$.
 
 Motivated by the HOMO--LUMO gap in H\"uckel molecular orbital theory~\cite{FowlerPisanski2010a,FowlerPisanski2010b,LiLiShiGutman2013}, Mohar~\cite{Mohar2015} proved $R(d) \le \sqrt{d}$ for $d \ge 3$ and $R(3) = \sqrt{2}$, and conjectured $R(d) \le \sqrt{d-1}$ for every integer $d \ge 3$. For bipartite graphs, Mohar and Tayfeh-Rezaie~\cite{MoharTayfehRezaie2015} proved $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-2}$ for every connected bipartite graph of maximum degree $d \ge 3$ unless $G$ is the incidence graph of a finite projective plane of order $q = d-1$, whose spectrum $\{d^{(1)}, (\sqrt{q})^{(q^2+q)}, (-\sqrt{q})^{(q^2+q)}, (-d)^{(1)}\}$ gives $|\lambda_h(G)| = |\lambda_\ell(G)| = \sqrt{d-1}$. Analogous characterizations were obtained by Guo and Zhang~\cite{GuoZhang2025}; the sharp subcubic bound $[-1,1]$ outside the Heawood graph was settled by Mohar~\cite{Mohar2016} (bipartite, optimal by~\cite{GuoMohar2014}) and Acharya, Jeter, and Jiang~\cite{AcharyaJeterJiang2025} (general connected subcubic).
 
@@ -122,13 +122,13 @@ For every integer $d \ge 2$ and every nonempty finite simple graph $G$ with maxi
 and equivalently $|\lambda_h(G)| \le \sqrt{d-1}$ and $|\lambda_\ell(G)| \le \sqrt{d-1}$.
 \end{theorem}
 
-Theorem~\ref{thm:mohar-all-d} is machine-verified unconditionally in Lean~4 (\code{MoharGeneral.mohar\_median\_abs\_bounds\_ge\_two}) by combining a uniform analytic lower bound for $d \ge 40$ (improving $d \ge 75$ of~\cite{AcharyaJiangZhang2026}, eliminating $33$ finite degrees), the perfect-square bound $d = k^2 + 1$, the odd-degree wedge inequality for $d = 7, 3$, pure-kernel reflective certificates for the $32$ finite non-square degrees below $40$, and a quartic proof for $d = 2$.
+Theorem~\ref{thm:mohar-all-d} is machine-verified unconditionally in Lean~4 by combining a uniform analytic lower bound for $d \ge 40$ (improving $d \ge 75$ of~\cite{AcharyaJiangZhang2026}, eliminating $33$ finite degrees), the perfect-square bound $d = k^2 + 1$, the odd-degree wedge inequality for $d = 7, 3$, pure-kernel reflective certificates for the $32$ finite non-square degrees below $40$, and a quartic proof for $d = 2$.
 
 \begin{theorem}[Disproof and Positive Regimes for AJZ Conjecture~6.4]
 \label{thm:conj64}
 Let $d \ge 2$ be a real parameter.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
-  \item \emph{(Disconnected disproof, Lean~4 verified)} The $26$-vertex, $63$-edge graph $G_0 = \mathrm{Petersen} \sqcup (K_4 \square K_4)$ has $\bar{d}(G_0) = 63/13$ and $\lambda_\ell(G_0) \le -2$ (Lean-proved via \code{petersenRook\_lower\_median\_le\_neg\_two}, which already refutes Conjecture~6.4 for every $d \in [63/13, 5)$; exact equality $\lambda_\ell(G_0) = -2$ follows from the disjoint-union spectrum in Section~\ref{subsec:conj64-disproofs}).
+  \item \emph{(Disconnected disproof, Lean~4 verified)} The $26$-vertex, $63$-edge graph $G_0 = \mathrm{Petersen} \sqcup (K_4 \square K_4)$ has $\bar{d}(G_0) = 63/13$ and $\lambda_\ell(G_0) \le -2$, refracting Conjecture~6.4 for every $d \in [63/13, 5)$; exact equality $\lambda_\ell(G_0) = -2$ follows from the disjoint-union spectrum in Section~\ref{subsec:conj64-disproofs}.
   \item \emph{(Connected disproof, Lean~4 verified)} There exists an explicit $16$-vertex, $39$-edge connected $E_8$-root graph $G_{\mathrm{conn}}$ with $\bar{d}(G_{\mathrm{conn}}) = 39/8$ and $\lambda_\ell(G_{\mathrm{conn}}) = -2$, disproving the connected version of Conjecture~6.4 for every $d \in [39/8, 5)$.
   \item \emph{(Minimum absolute eigenvalue and bipartite graphs)} Every nonempty finite simple graph $G$ satisfies
   \[
@@ -178,17 +178,17 @@ Let $G$ be a nonempty finite simple graph with $\Delta(G) \le 4$.
   \item \emph{(High girth and sparse short cycles, Lean~4 verified)} If $G$ has girth at least~$7$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 5/4 < \sqrt{2}$. If $G$ is triangle-free and satisfies $\frac{\tr(A_G^5)}{10} + \frac{\max(0, \Delta_6(G))}{12} \le \frac{4}{3}n$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 7/5 < \sqrt{2}$.
   \item \emph{(Cubic line graphs, Lean~4 verified)} If $G = L(H)$ is the line graph of a $3$-regular graph $H$ satisfying $\tr(A_H^4) \le \frac{63}{4}|V(H)|$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 7/5 < \sqrt{2}$. In particular, this holds unconditionally for every $C_4$-free cubic root graph $H$ (where $\tr(A_H^4) = 15|V(H)|$).
   \item \emph{(Majority-subgraph and balanced-partition criteria, Lean~4 verified)} If $G$ admits a vertex subset $S$ with $|V| < 2|S|$ whose induced subgraph $G[S]$ is a disjoint union of copies of $K_1, K_2, P_3$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$; if $G[S]$ is a disjoint union of cliques, then $\lambda_\ell(G) \ge -1$. If $V = U \sqcup W$ with $U$ independent, $|W| \le |U| + 1$, and there exist nonadjacent $u,v \in W$ whose neighborhoods in $U$ have symmetric difference at most~$4$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$. However, there exists an explicit $22$-vertex girth-$5$ $4$-regular graph whose maximum $\{K_1, K_2, P_3\}$-induced subgraph has order $\alpha_{P_3} = 11 = n/2$.
-  \item \emph{(Formalized degree-$\le 8$ moment no-go theorem at girth~$6$, Lean~4 verified on stored moment tuple)} On the stored normalized trace tuple $M_0, \dots, M_8$ computed externally for an explicit $78$-vertex girth-$6$ $4$-regular non-bipartite graph, the Lean~4 kernel theorem (\code{decide +kernel}) verifies positive $10$-point rational measures supported in $(-4,4]$ with single mass $1/78$ at~$4$ whose strict upper and lower $\pm\sqrt{2}$ tail masses each exceed $1/2$ ($50\%$); exact rational evaluation of the stored rational witness weights yields sharper tail masses of $\approx 50.96\%$ and $\approx 51.01\%$ (exceeding $50.96\%$ and $51.00\%$), respectively. Consequently, no real polynomial majorant of degree at most~$8$ can prove Conjecture~6.2 at girth~$6$ from those spectral moments alone.
+  \item \emph{(Formalized degree-$\le 8$ moment no-go theorem at girth~$6$, Lean~4 verified on stored moment tuple)} On the stored normalized trace tuple $M_0, \dots, M_8$ computed externally for an explicit $78$-vertex girth-$6$ $4$-regular non-bipartite graph, a kernel-checked finite verification certifies positive $10$-point rational measures supported in $(-4,4]$ with single mass $1/78$ at~$4$ whose strict upper and lower $\pm\sqrt{2}$ tail masses each exceed $1/2$ ($50\%$); exact rational evaluation of the stored rational witness weights yields sharper tail masses of $\approx 50.96\%$ and $\approx 51.01\%$ (exceeding $50.96\%$ and $51.00\%$), respectively. Consequently, no real polynomial majorant of degree at most~$8$ can prove Conjecture~6.2 at girth~$6$ from those spectral moments alone.
 \end{enumerate}
 \end{theorem}
 
 \subsection{Status Overview and Epistemic Boundaries}
 \label{subsec:status}
 
-We distinguish four verification levels: (i)~\emph{Lean~4 verified} (machine-checked in Lean~4 \code{v4.36.0} with zero \code{sorry}, zero \code{native\_decide}, and only the three standard axioms); (ii)~\emph{mathematically / pure-rationally verified} (complete proofs and/or exact \code{fractions.Fraction} interval-arithmetic verification); (iii)~\emph{empirical censuses}; and (iv)~\emph{open problems}. Section~\ref{subsec:status} summarizes each problem.
+We distinguish four verification levels: (i)~\emph{Lean~4 verified} (machine-checked in Lean~4.36.0 with zero \emph{sorry}, zero \emph{native\_decide}, and only the three standard axioms); (ii)~\emph{mathematically / pure-rationally verified} (complete proofs and/or exact rational interval-arithmetic verification); (iii)~\emph{empirical censuses}; and (iv)~\emph{open problems}.
 
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Mohar ($\forall d \ge 2$)}: $|\lambda_h|,|\lambda_\ell| \le \sqrt{d-1}$ (Theorem~\ref{thm:mohar-all-d}); Lean~4 ($47$ modules, $7$ exports; $+4$ in \code{MoharD4}); none open.
+  \item \textbf{Mohar ($\forall d \ge 2$)}: $|\lambda_h|,|\lambda_\ell| \le \sqrt{d-1}$ (Theorem~\ref{thm:mohar-all-d}); Lean~4 ($47$ modules, $7$ exports; $+4$ in the $d=4$ module); none open.
   \item \textbf{AJZ 6.4}: disproved for disconnected ($[63/13,5)$) and connected ($[39/8,5)$); holds for bipartite graphs, integer $d$ with $\alpha \ge n/2$, and square $d-1=k^2$; obstructions. Disproofs Lean~4 ($17$ exports); positives/obstructions math / exact $\Q$; open: integer $d$ ($\alpha < n/2$, non-square $d-1$), upper side.
   \item \textbf{Non-PP gaps, $d=4$}: gaps at $d=7$ (uncond.), $d=11$ (cond.\ $\neg\mathrm{PP}(10)$), $d=4$ connected non-bipartite; $Q(x)$ duals; $6$ LP obstructions. $P_d^2$/Bruck--Ryser Lean~4 ($10$ exports); $Q(x)$, duals, LP math / exact $\Q$, $1.22 \times 10^8$ search; open: mid-$M_3$ gaps, exact $R(7),R(11)$.
   \item \textbf{AJZ 6.2}: girth $\ge 7$ ($5/4$), sparse cycles ($7/5$), cubic line graphs ($7/5$), criteria, girth-$6$ degree-$\le 8$ no-go Lean~4 ($26$ exports); $22$-vertex obstacle exact $\Q$; $7.59\times 10^6$ census; open: girth $\le 6$.
@@ -199,7 +199,7 @@ We distinguish four verification levels: (i)~\emph{Lean~4 verified} (machine-che
 \label{sec:mohar-all-d}
 % ============================================================================
 
-The proof of Theorem~\ref{thm:mohar-all-d} uses a four-pillar architecture for $d \ge 3$ plus a quartic proof for $d = 2$, formalized in \pathcode{lean/Conjectures/Mohar/General/} (and \pathcode{lean/Conjectures/Mohar/D4/} for $d = 4$).
+The proof of Theorem~\ref{thm:mohar-all-d} uses a four-pillar architecture for $d \ge 3$ plus a quartic proof for $d = 2$; the formal development mirrors this split, with a dedicated module for $d = 4$ (Section~\ref{sec:lean}).
 
 \subsection{Spectral Moments, Odd-Degree Wedge Inequality, and Integrality}
 \label{subsec:moments-integrality}
@@ -336,7 +336,7 @@ with $a = A - Bs + Ks^2 + 3es^4$, $b_1 = B - 2Ks - 8es^3$, and $c = K + e(2s^2 -
 For every $s \ge 6$ and $x \in [-d, d]$ ($d = s^2 + 1$), $\log|x^2 - s^2| \le \varphi_s(x)$ (with $\log 0 := 0$).
 \end{proposition}
 
-\begin{proof}[Proof sketch (fully formalized in \code{LargeD.lean})]
+\begin{proof}
 At $x = \pm s$, $\varphi_s(-s) \ge \varphi_s(s) = A(s) \ge \delta > 0 = \log 0$. On $(-s, d] \setminus \{s\}$, let $z = x - s$ and $y = |z|/w(s) > 0$. Applying $\log u \le u - 1$ to both factors in $|x^2 - s^2| = (2r\sqrt{s})\cdot y \cdot (1 + \frac{z}{2s})$, with $Kz^2 = \frac{1}{2}y^2$, $r^2 = sw^2$, gives
 \[
   q_s(z) - \log|x^2 - s^2| \ge \delta + \frac{(y-1)^2}{2} + 4er^2 z - ez^3(4s + z).
@@ -364,7 +364,7 @@ $F(s) = s^4 + s^3 + s^2$, and $H(s) = s^4 - 3s^2 + 1$.
 $E\!\left(\frac{156}{25}\right) < -\frac{1}{2000}$ and $E'(s) \le -\frac{1}{20s} < 0$ for all $s \ge 6$. Hence $E(s) < 0$ for $s \ge \frac{156}{25}$, proving $\lambda_\ell(G) \ge -\sqrt{d-1}$ for all $d \ge 40$.
 \end{proposition}
 
-\begin{proof}[Proof sketch (fully formalized in \code{LargeD.lean})]
+\begin{proof}
 At $s_0 = 156/25$, one application of $\log t_0 \le t_0 - 1$ reduces $E(s_0)$ to an exact rational number $\approx -0.000557845 < -1/2000$. For $s \ge 6$, $E'(s) = \frac{3}{4s} - \frac{g'(s)}{2g(s)} + R'(s)$. With $Q(s) := e(s)s^3$, direct differentiation gives $Q'(s) \ge 0$, hence $g'(s) \ge 8ks$ while $g(s) \le 4k(s^2 + 4)$, so $\frac{g'(s)}{g(s)} \ge \frac{9}{5s}$ and $-\frac{g'(s)}{2g(s)} \le -\frac{9}{10s}$. For the second term of $R(s)$, $H > 0$, $sH' \le 5H$, and $s(D^3 Y)' \ge 6(D^3 Y)$ make its derivative $\le 0$. For the first term, $\left(\frac{2kF}{V}\right)' \le \frac{1}{10s}$ is equivalent to nonnegativity of $P_8(s) := 121 V(s)^2 - 1000s(F'(s)V(s) - F(s)V'(s))$, which in $t = s - 6 \ge 0$ has strictly positive coefficients:
 \begin{align*}
   P_8(6+t) &= 223{,}590{,}025 + 274{,}608{,}700\,t + 148{,}262{,}010\,t^2 + 46{,}364{,}800\,t^3 \\
@@ -376,37 +376,37 @@ Thus $E'(s) \le \frac{3}{4s} - \frac{9}{10s} + \frac{1}{10s} = -\frac{1}{20s} < 
 \subsection{Pillar D: The \texorpdfstring{$32$}{32} Finite Non-Square Degrees Below \texorpdfstring{$40$}{40}}
 \label{subsec:small-d}
 
-Removing the $5$ perfect-square degrees $\{5, 10, 17, 26, 37\}$ (Pillar~C) from $\{3, \dots, 39\}$ leaves $32$ finite non-square degrees, each certified via Lemma~\ref{lem:integrality} without floating-point arithmetic or \code{native\_decide}. The headline cases are:
+Removing the $5$ perfect-square degrees $\{5, 10, 17, 26, 37\}$ (Pillar~C) from $\{3, \dots, 39\}$ leaves $32$ finite non-square degrees, each certified via Lemma~\ref{lem:integrality} without floating-point arithmetic or \emph{native\_decide}. The headline cases are:
 \begin{itemize}[leftmargin=1.8em]
-  \item \textbf{$d = 4$ (\pathcode{lean/Conjectures/Mohar/D4/Main.lean})}: five irreducible monic polynomials $x^2 - 3$, $x + 2$, $x^3 + x^2 - 2x - 1$, $x^2 - x - 5$, $x^4 - 6x^2 - x + 7$ achieve $E = -1863/2{,}000{,}000 = -0.0009315 < 0$ across $85$ rational leaves covering $[-4, 4]$ by direct \code{norm\_num} proofs in Lean~4 ($6$ modules, $2{,}600$ lines).
-  \item \textbf{$d = 6$ (\code{Pilot6.lean})}: the hardest even degree needs $9$ irreducible polynomials, including four quintics: $x^2 - 5$, $x^2 + x - 3$, $x^4 + x^3 - 9x^2 - 9x + 11$, $x^4 - x^3 - 12x^2 + 6x + 37$, $x^4 - x^3 - 14x^2 + 7x + 50$, $x^5 - 4x^4 - 10x^3 + 43x^2 + 26x - 113$, $x^5 - 3x^4 - 11x^3 + 31x^2 + 31x - 78$, $x^5 - 2x^4 - 12x^3 + 19x^2 + 37x - 41$, $x^5 - 11x^3 - x^2 + 27x - 2$, achieving $E = -14943/100{,}000{,}000$ across $181$ Lean leaves ($81$ left, $100$ right).
-  \item \textbf{$d = 7$ (\code{Pilot7.lean}) and $d = 3$ (\code{SmallDegrees/D3.lean})}: with Lemma~\ref{lem:odd-wedge}, multiplier $j = 1463119/100{,}000{,}000$ closes $d = 7$ via $5$ polynomials ($x^2 - 6$, $x^2 + x - 4$, $x^4 + x^3 - 10x^2 - 8x + 19$, $x^4 - 12x^2 - 2x + 31$, $x^4 - 14x^2 - 3x + 41$; $95$ leaves; $E = -35169/50{,}000{,}000$), and $j = 3911817/50{,}000{,}000$ closes $d = 3$ with $8$ polynomials ($128$ leaves; $E = -28187/100{,}000{,}000$).
-  \item \textbf{Remaining $28$ degrees ($d \in [8, 39] \setminus \{10, 17, 26, 37\}$, \code{SmallDegrees/D8.lean}--\code{D39.lean})}: $2$ to $6$ polynomials and $38$ to $119$ rational leaves each, with $j = 0$.
+  \item \textbf{$d = 4$}: five irreducible monic polynomials $x^2 - 3$, $x + 2$, $x^3 + x^2 - 2x - 1$, $x^2 - x - 5$, $x^4 - 6x^2 - x + 7$ achieve $E = -1863/2{,}000{,}000 = -0.0009315 < 0$ across $85$ rational leaves covering $[-4, 4]$ by direct rational evaluation ($6$ modules, $2{,}600$ lines).
+  \item \textbf{$d = 6$}: the hardest even degree needs $9$ irreducible polynomials, including four quintics: $x^2 - 5$, $x^2 + x - 3$, $x^4 + x^3 - 9x^2 - 9x + 11$, $x^4 - x^3 - 12x^2 + 6x + 37$, $x^4 - x^3 - 14x^2 + 7x + 50$, $x^5 - 4x^4 - 10x^3 + 43x^2 + 26x - 113$, $x^5 - 3x^4 - 11x^3 + 31x^2 + 31x - 78$, $x^5 - 2x^4 - 12x^3 + 19x^2 + 37x - 41$, $x^5 - 11x^3 - x^2 + 27x - 2$, achieving $E = -14943/100{,}000{,}000$ across $181$ rational leaves ($81$ left, $100$ right).
+  \item \textbf{$d = 7$ and $d = 3$}: with Lemma~\ref{lem:odd-wedge}, multiplier $j = 1463119/100{,}000{,}000$ closes $d = 7$ via $5$ polynomials ($x^2 - 6$, $x^2 + x - 4$, $x^4 + x^3 - 10x^2 - 8x + 19$, $x^4 - 12x^2 - 2x + 31$, $x^4 - 14x^2 - 3x + 41$; $95$ leaves; $E = -35169/50{,}000{,}000$), and $j = 3911817/50{,}000{,}000$ closes $d = 3$ with $8$ polynomials ($128$ leaves; $E = -28187/100{,}000{,}000$).
+  \item \textbf{Remaining $28$ degrees ($d \in [8, 39] \setminus \{10, 17, 26, 37\}$)}: $2$ to $6$ polynomials and $38$ to $119$ rational leaves each, with $j = 0$.
 \end{itemize}
 
-All $31$ reflective-checker certificates ($d \in \{3, 6, 7, 8, 9, 11, \dots, 39\} \setminus \{10, 17, 26, 37\}$) total $89$ irreducible packets and $1{,}919$ rational leaf intervals ($848$ left, $1{,}071$ right), verified in the Lean~4 kernel by \code{decide +kernel} via \code{ReflectiveChecker.lean}. The pure-rational suite (\code{verify\_general.py}, exact \code{Fraction} Sturm isolation and rational $\operatorname{atanh}$ series with geometric remainder bounds) cross-verifies all $63/63$ non-square degrees in $[6, 74]$ ($114$ packets, $3{,}506$ leaves) in $7.30\,\mathrm{s}$; \code{verify\_analytic.py} verifies $d \ge 40$ and all $999{,}961$ integer degrees $d \in [40, 10^6]$. Table~\ref{tab:small-degrees} gives representative and extremal certificates.
+All $31$ reflective-checker certificates ($d \in \{3, 6, 7, 8, 9, 11, \dots, 39\} \setminus \{10, 17, 26, 37\}$) total $89$ irreducible packets and $1{,}919$ rational leaf intervals ($848$ left, $1{,}071$ right), verified in the Lean~4 kernel by kernel evaluation. An independent pure-rational suite (exact rational Sturm isolation and rational $\operatorname{atanh}$ series with geometric remainder bounds) cross-verifies all $63/63$ non-square degrees in $[6, 74]$ ($114$ packets, $3{,}506$ leaves) in $7.30\,\mathrm{s}$, and the analytic verifier covers $d \ge 40$ and all $999{,}961$ integer degrees $d \in [40, 10^6]$. Table~\ref{tab:small-degrees} gives representative and extremal certificates.
 
 \begin{table}[ht]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}clrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-$d$ & Lean module & Polys & Left & Right & Odd $j$ & Exact dual bound $E$ \\
+$d$ & Polys & Left & Right & Odd $j$ & Exact dual bound $E$ \\
 \midrule
-$3$  & \pathcode{SmallDegrees/D3.lean}  & $8$ & $83$ & $45$  & $3911817/50000000$  & $-28187/100000000$ \\
-$4$  & \pathcode{lean/Conjectures/Mohar/D4/Main.lean}  & $5$ & \multicolumn{2}{c}{$85$ total} & $0$ & $-1863/2000000$ \\
-$6$  & \pathcode{Pilot6.lean}             & $9$ & $81$ & $100$ & $0$ & $-14943/100000000$ \\
-$7$  & \pathcode{Pilot7.lean}             & $5$ & $43$ & $52$  & $1463119/100000000$ & $-35169/50000000$ \\
-$8$  & \pathcode{SmallDegrees/D8.lean}  & $2$ & $19$ & $22$  & $0$ & $-1056229/50000000$ \\
-$14$ & \pathcode{SmallDegrees/D14.lean} & $6$ & $45$ & $74$  & $0$ & $-8563/25000000$ \\
-$30$ & \pathcode{SmallDegrees/D30.lean} & $3$ & $31$ & $36$  & $0$ & $-859503/200000000$ \\
-$39$ & \pathcode{SmallDegrees/D39.lean} & $2$ & $21$ & $25$  & $0$ & $-3190869843/100000000000$ \\
+$3$  & $8$ & $83$ & $45$  & $3911817/50000000$  & $-28187/100000000$ \\
+$4$  & $5$ & \multicolumn{2}{c}{$85$ total} & $0$ & $-1863/2000000$ \\
+$6$  & $9$ & $81$ & $100$ & $0$ & $-14943/100000000$ \\
+$7$  & $5$ & $43$ & $52$  & $1463119/100000000$ & $-35169/50000000$ \\
+$8$  & $2$ & $19$ & $22$  & $0$ & $-1056229/50000000$ \\
+$14$ & $6$ & $45$ & $74$  & $0$ & $-8563/25000000$ \\
+$30$ & $3$ & $31$ & $36$  & $0$ & $-859503/200000000$ \\
+$39$ & $2$ & $21$ & $25$  & $0$ & $-3190869843/100000000000$ \\
 \midrule
-\multicolumn{2}{@{}l}{All $31$ reflective files ($d \neq 4$)} & $89$ & $848$ & $1071$ & $j>0$ ($d \in \{3,7\}$) & all strictly negative \\
+All $31$ reflective certificates ($d \neq 4$) & $89$ & $848$ & $1071$ & $j>0$ ($d \in \{3,7\}$) & all strictly negative \\
 \bottomrule
 \end{tabular}
-\caption{Selected and aggregate statistics for the finite non-square degree certificates ($3 \le d \le 39$). Paths except $d=4$ are relative to \pathcode{lean/Conjectures/Mohar/General/}.}
+\caption{Selected and aggregate statistics for the finite non-square degree certificates ($3 \le d \le 39$). Module and declaration mapping is given in Section~\ref{sec:lean}.}
 \label{tab:small-degrees}
 \end{table}
 
@@ -420,10 +420,10 @@ Acharya, Jiang, and Zhang~\cite[Conjecture~6.4]{AcharyaJiangZhang2026} asked whe
 \subsection{Disconnected and Connected Counterexamples}
 \label{subsec:conj64-disproofs}
 
-\paragraph{Disconnected counterexample (\code{Conjecture64Disproof.lean}).}
+\paragraph{Disconnected counterexample.}
 Let $G_0 := \mathrm{Petersen} \sqcup (K_4 \square K_4)$ be the disjoint union of the Petersen graph $\srg(10,3,0,1)$ (spectrum $\{3^{(1)}, 1^{(5)}, (-2)^{(4)}\}$) and the $4 \times 4$ rook graph $\srg(16,6,2,2)$ (spectrum $\{6^{(1)}, 2^{(6)}, (-2)^{(9)}\}$). Then $G_0$ has $n = 26$, $m = 63$, degree sum $126$, $\bar{d}(G_0) = 63/13 \approx 4.846154$, and spectrum $\{6^{(1)}, 3^{(1)}, 2^{(6)}, 1^{(5)}, (-2)^{(13)}\}$, with lower median $\lambda_{14}(G_0) = -2$. For $d \in [63/13, 5)$, $\bar{d}(G_0) \le d$ while $|\lambda_\ell(G_0)| = 2 > \sqrt{d-1}$ (at $d = 63/13$, $2 - \sqrt{50/13} \approx 0.038839 > 0$). An exact rational $LDL^\top$ congruence $A_{G_0} + \frac{99}{50} I = P^\top D P$ confirms inertia $(13, 0, 13)$.
 
-\paragraph{Connected $E_8$-root counterexample (\code{Conjecture64Connected.lean}).}
+\paragraph{Connected $E_8$-root counterexample.}
 Simple star-bridging of Petersen and $\srg(16,6,2,2)$ copies cannot violate the bound (Proposition~\ref{prop:star-exclusion}), so we build a connected root graph inside the $E_8$ root system. Let $R_{\Z} \in \Z^{16 \times 8}$ have as rows the $16$ scaled $E_8$ roots in Table~\ref{tab:e8-roots}; each row satisfies $\|r_i\|_2^2 = 8$, and distinct pairs satisfy $r_i \cdot r_j \in \{0, 4\}$. Define $G_{\mathrm{conn}}$ on $\{0, \dots, 15\}$ by $i \sim j$ iff $r_i \cdot r_j = 4$; its $m = 39$ edges are
 \begin{align*}
   E(G_{\mathrm{conn}}) = \big\{
@@ -458,7 +458,7 @@ $7$ & $6$ & $(1, 1, 1, -1, -1, 1, -1, -1)$     & $15$ & $5$ & $(1, 1, -1, 1, -1,
 \begin{proof}[Proof of Theorem~\ref{thm:conj64}(b)]
 Vertex~$0$ has neighbors $\{2, 4, 7, 8, 11, 12\}$, and every other vertex is adjacent to one of them: $1 \sim 12$, $3 \sim 12$, $5 \sim 2$, $6 \sim 7$, $9 \sim 2$, $10 \sim 8$, $13 \sim 8$, $14 \sim 4$, $15 \sim 4$. Thus $G_{\mathrm{conn}}$ is connected (depth-$2$ spanning tree rooted at~$0$). Its degree sequence $(6,5,6,5,4,4,4,6,4,4,5,6,4,5,5,5)$ gives $\sum_v d_v = 78$ and $\bar{d}(G_{\mathrm{conn}}) = 78/16 = 39/8 = 4.875$.
 
-By direct matrix multiplication (verified by \code{decide} in \code{Conjecture64Connected.lean}),
+By direct matrix multiplication (verified by exact integer evaluation),
 \[
   R_{\Z} R_{\Z}^\top = 4 A_{G_{\mathrm{conn}}} + 8 I_{16}
   \iff
@@ -556,14 +556,14 @@ When $q = d - 1$ admits no finite projective plane---notably $d = 7$ ($q = 6$, e
 \subsection{Self-Contained Rational Bruck--Ryser Proof for Order~\texorpdfstring{$6$}{6}}
 \label{subsec:bruck-ryser}
 
-A finite projective plane of order $q$ has incidence matrix $N \in \{0,1\}^{(q^2+q+1)\times(q^2+q+1)}$ with $N N^\top = q I + J$ (formalized as \code{HasProjectivePlane q}).
+A finite projective plane of order $q$ has incidence matrix $N \in \{0,1\}^{(q^2+q+1)\times(q^2+q+1)}$ with $N N^\top = q I + J$.
 
-\begin{theorem}[Formalized Bruck--Ryser Theorem for Order~$6$, \code{NonProjectivePlaneGaps.lean}]
+\begin{theorem}[Formalized Bruck--Ryser Theorem for Order~$6$]
 \label{thm:br6}
 There is no rational matrix $N \in \Q^{43 \times 43}$ satisfying $N N^\top = 6 I_{43} + J_{43}$. In particular, no projective plane of order~$6$ exists.
 \end{theorem}
 
-\begin{proof}[Proof sketch (complete kernel-checked proof in \code{bruck\_ryser\_order\_six})]
+\begin{proof}
 Suppose $N \in \Q^{43 \times 43}$ satisfies $N N^\top = 6 I_{43} + J_{43}$. Define the invertible rational map $\Phi_4 : \Q^4 \to \Q^4$ (Euler four-square matrix for $(2,1,1,0)$) by
 \[
   \Phi_4(x_0, x_1, x_2, x_3) = (2x_0 + x_1 + x_2,\; -x_0 + 2x_1 + x_3,\; -x_0 + 2x_2 - x_3,\; -x_1 + x_2 + 2x_3),
@@ -590,7 +590,7 @@ Let $G$ be a nonempty finite simple graph with $\Delta(G) \le d$ ($d \ge 3$).
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[Proof idea (formalized in \code{NonProjectivePlaneGaps.lean})]
+\begin{proof}
 For~(a), if $G$ is connected, $d$-regular, and $P_d(A_G) = 0$, every non-Perron eigenvalue is $\pm\sqrt{d-1}$ or $-d$; if bipartite, its biadjacency matrix satisfies $NN^\top = (d-1)I + J$; if non-bipartite, $A_G^2 - (d-1)I$ has rank~$1$ with eigenvector $\mathbf{1}$, forcing $A_G^2 = (d-1)I + J$ of order $m = d^2 - d + 1$. For~(b), on every connected component that is not $d$-regular or has $P_d(A) \neq 0$, every vertex lies within distance~$3$ of either a vertex of degree $< d$ or a nonzero entry of $P_d(A)$ (contributing $\ge 1$ to $\tr(P_d(A)^2)$ by integrality), so each defect pays for at most $B(d)$ vertices. For~(c), if $G$ has a vertex of degree $< 4$, every vertex lies within distance~$3$ of a degree-deficient vertex (paying $\ge 1/53$ via $4 - M_2(G)$) or at distance~$4$ from some vertex (giving a nonzero entry of $P_4(A_G)$); if $G$ is $4$-regular and $P_4(A_G) = 0$, then~(a) forces $n = 13$ and $A_G^2 = 3I + J$. Modulo~$3$, $A_G^2 \equiv J$, hence $A_G^3 \equiv A_G J = 4J \equiv J$ and $\tr(A_G^3) \equiv 13 \equiv 1 \pmod 3$, whereas every simple graph has $\tr(A_G^3) = 6\cdot(\#\,\text{triangles}) \equiv 0 \pmod 3$, a contradiction.
 \end{proof}
 
@@ -659,16 +659,16 @@ $11$ & $\frac{1}{9{,}144{,}316{,}017{,}408}$ / $1.35{\times}10^{-9}$ & $(22220, 
 \subsection{High-Triangle Duals, Mid-Triangle LP Obstructions, and Extremal Censuses}
 \label{subsec:non-pp-high-lp}
 
-Combining Theorem~\ref{thm:sixth-defect} with $\tr(A^5) = 10 C_5 + 10\sum_{T=\{u,v,w\}} (d_u + d_v + d_w - 3)$ and moment inequalities up to $M_8$ (verified on $2{,}072$ graphs), pure-rational \code{Fraction} $\operatorname{atanh}$ dual certificates (\code{non\_pp\_neg\_triangle/verify.py}) close the high-triangle regime:
+Combining Theorem~\ref{thm:sixth-defect} with $\tr(A^5) = 10 C_5 + 10\sum_{T=\{u,v,w\}} (d_u + d_v + d_w - 3)$ and moment inequalities up to $M_8$ (verified on $2{,}072$ graphs), pure-rational $\operatorname{atanh}$ dual certificates close the high-triangle regime:
 \begin{itemize}[leftmargin=1.8em]
   \item $d = 7$, $M_3 \ge 10.1$: $\lambda_\ell(G) > -\sqrt{6} + 1/1000$ ($7$ polynomials, $78$ continuous leaves, $E \approx -0.002235$, min leaf margin $\ge 2.53 \times 10^{-5}$);
   \item $d = 11$, $M_3 \ge 15.75$: $\lambda_\ell(G) > -\sqrt{10} + 1/1000$ ($2$ polynomials, $38$ leaves, $E \approx -0.001315$, min leaf margin $\ge 9.90 \times 10^{-5}$).
 \end{itemize}
-Conversely, even with all enhanced $M_0$--$M_8$ constraints and wide degree-$\le 5$, height-$\le 20$ polynomial pools ($115$ polynomials for $d=7$, $102$ for $d=11$), six exact rational primal measures (\code{certificates.jsonl}) locate the phase-transition windows: at $d = 7$, $M_3 = 0.031$ ($96.39\%$ mass on $x^2-6$) and $M_3 = 10.075$ ($67.43\%$ on $x^2-6$); at $d = 11$, $M_3 = 0.016$ ($98.48\%$ on $x^2-10$) and $M_3 = 15.725$ ($74.77\%$ on $x^2-10$).
+Conversely, even with all enhanced $M_0$--$M_8$ constraints and wide degree-$\le 5$, height-$\le 20$ polynomial pools ($115$ polynomials for $d=7$, $102$ for $d=11$), six exact rational primal measures locate the phase-transition windows: at $d = 7$, $M_3 = 0.031$ ($96.39\%$ mass on $x^2-6$) and $M_3 = 10.075$ ($67.43\%$ on $x^2-6$); at $d = 11$, $M_3 = 0.016$ ($98.48\%$ on $x^2-10$) and $M_3 = 15.725$ ($74.77\%$ on $x^2-10$).
 
-Pure-rational dual certificates (\code{non\_pp\_rd/verify\_bounds.py}) prove near-boundary spectral-mass bounds: any graph with $\Delta(G) \le 7$ and $\lambda_\ell(G) \le -2.449$ has at least $0.6609\%$ of its eigenvalues at $\pm\sqrt{6}$, and any graph with $\Delta(G) \le 11$ and $\lambda_\ell(G) \le -3.162$ has at least $2.5214\%$ at $\pm\sqrt{10}$. Conditional macro-gaps are certified pure-rationally as well (e.g., $M_3 \ge 0.06 \implies \lambda_h < \sqrt{q} - 1/100$ for $d = 7, 11$; triangle-free with $M_5 \ge 0.1 \implies \lambda_\ell > -\sqrt{q} + 1/1000$).
+Pure-rational dual certificates prove near-boundary spectral-mass bounds: any graph with $\Delta(G) \le 7$ and $\lambda_\ell(G) \le -2.449$ has at least $0.6609\%$ of its eigenvalues at $\pm\sqrt{6}$, and any graph with $\Delta(G) \le 11$ and $\lambda_\ell(G) \le -3.162$ has at least $2.5214\%$ at $\pm\sqrt{10}$. Conditional macro-gaps are certified pure-rationally as well (e.g., $M_3 \ge 0.06 \implies \lambda_h < \sqrt{q} - 1/100$ for $d = 7, 11$; triangle-free with $M_5 \ge 0.1 \implies \lambda_\ell > -\sqrt{q} + 1/1000$).
 
-Across $2{,}520{,}426$ evaluations for $d = 7$ and $119{,}665{,}952$ for $d = 11$ (exact characteristic-polynomial certification in \code{certified\_extrema.json}), the best known lower bounds remain the bipartite incidence graphs $PG(2,5)$ ($n=62$, $6$-regular, $\pm\sqrt{5}$) and $PG(2,9)$ ($n=182$, $10$-regular, $\pm 3$), giving $R(7) \ge \sqrt{5}$ and $R(11) \ge 3$. Best non-bipartite examples are the Hoffman--Singleton graph ($\lambda_h = \lambda_\ell = 2$) and $K_3 \square K_4$ ($\lambda_\ell = -2$) at $d = 7$, and a single-edge addition to $PG(2,9)$ ($\lambda_h \approx 2.5414$) and a $32$-vertex $11$-regular vertex-transitive graph ($\lambda_\ell = -\sqrt{7} \approx -2.6458$) at $d = 11$.
+Across $2{,}520{,}426$ evaluations for $d = 7$ and $119{,}665{,}952$ for $d = 11$ (with exact characteristic-polynomial oracle certification), the best known lower bounds remain the bipartite incidence graphs $PG(2,5)$ ($n=62$, $6$-regular, $\pm\sqrt{5}$) and $PG(2,9)$ ($n=182$, $10$-regular, $\pm 3$), giving $R(7) \ge \sqrt{5}$ and $R(11) \ge 3$. Best non-bipartite examples are the Hoffman--Singleton graph ($\lambda_h = \lambda_\ell = 2$) and $K_3 \square K_4$ ($\lambda_\ell = -2$) at $d = 7$, and a single-edge addition to $PG(2,9)$ ($\lambda_h \approx 2.5414$) and a $32$-vertex $11$-regular vertex-transitive graph ($\lambda_\ell = -\sqrt{7} \approx -2.6458$) at $d = 11$.
 
 % ============================================================================
 \section{Structural Theorems and Obstructions for AJZ Conjecture~6.2}
@@ -680,7 +680,7 @@ Conjecture~6.2 of~\cite{AcharyaJiangZhang2026} asserts that every graph $G$ with
 \subsection{Degree-\texorpdfstring{$6$}{6} Polynomial Bounds at Girth \texorpdfstring{$\ge 7$}{>= 7} and Sparse Short Cycles}
 \label{subsec:conj62-girth}
 
-In \code{Conjecture62Girth.lean}, consider globally nonnegative sextics
+Consider globally nonnegative sextics
 \[
   p(x) = \sum_{k=0}^6 a_k x^k = (x+3)^2 (x+1)^2 \left(u(x-3)^2 - \frac{5}{3456}(x-3) + \frac{1}{576}\right),
 \]
@@ -701,7 +701,7 @@ with $8(a_4 + 18a_6) = -9949/374544 < 0$ and
 \[
   p(x) - 1 = \left(x - \frac{5}{4}\right)(x-3)^2 \left(\frac{5689}{83232} + \frac{14255}{249696}x + \frac{14003}{749088}x^2 + \frac{1631}{749088}x^3\right) \ge 0 \qquad (x \ge 5/4).
 \]
-For $g(G) \ge 7$, $\tr(A_G^3) = \tr(A_G^5) = \Delta_4(G) = \Delta_6(G) = 0$ (\code{girth7\_adjacency\_moments}), and checking $d_v \in \{0,1,2,3,4\}$ gives $\frac{1}{n}\tr(p(\pm A_G)) \le \frac{1473553}{2996352} \approx 0.491782 < \frac{1}{2}$, so fewer than $n/2$ eigenvalues lie strictly above $5/4$ or below $-5/4$.
+For $g(G) \ge 7$, $\tr(A_G^3) = \tr(A_G^5) = \Delta_4(G) = \Delta_6(G) = 0$, and checking $d_v \in \{0,1,2,3,4\}$ gives $\frac{1}{n}\tr(p(\pm A_G)) \le \frac{1473553}{2996352} \approx 0.491782 < \frac{1}{2}$, so fewer than $n/2$ eigenvalues lie strictly above $5/4$ or below $-5/4$.
 
 For triangle-free sparse short-cycle graphs, $u = 6425/3345408$ gives
 \[
@@ -730,12 +730,12 @@ For the lower tail, $p_-(y) := (3y+1)^2(y-2)^2 \ge 0$. For $y < -12/5$, $(3y+1)^
 \subsection{Majority-Subgraph Criteria, Balanced Partitions, and the \texorpdfstring{$22$}{22}-Vertex Obstruction}
 \label{subsec:conj62-criteria}
 
-In \code{Conjecture62Extensions.lean}, Courant--Fischer codimension bounds give sufficient conditions:
+Courant--Fischer codimension bounds give sufficient conditions:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
-  \item \emph{Strict-majority $\{K_1, K_2, P_3\}$ induced subgraph}: If $|V| < 2|S|$ and $G[S]$ has maximum degree $\le 2$ with no adjacent degree-$2$ vertices, assigning weight $\sqrt{2}$ to degree-$2$ vertices of $G[S]$ and $1$ to others certifies $|x^\top A_{SS} x| \le \sqrt{2}\|x\|_2^2$, so $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$ (\code{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}).
-  \item \emph{Strict-majority disjoint cliques}: If $|V| < 2|S|$ and $G[S]$ is a disjoint union of cliques, $A_{SS} + I_S \succeq 0$ gives $\lambda_\ell(G) \ge -1$ (\code{lower\_median\_ge\_neg\_one\_of\_induced\_cliques}).
-  \item \emph{Balanced-partition single-vector criterion}: If $V = U \sqcup W$ with $U$ independent, $|W| \le |U| + 1$, and some $0 \neq z \in \R^W$ satisfies $\|Bz\|_2^2 + t|z^\top C z| \le t^2 \|z\|_2^2$ ($B = A_{UW}$, $C = A_{WW}$), restricting $A$ to $\R^U \oplus \R z$ gives $|\lambda_h(G)|, |\lambda_\ell(G)| \le t$. Taking $z = e_u - e_v$ for nonadjacent $u, v \in W$ with $|N_U(u) \triangle N_U(v)| \le 4$ certifies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$ (\code{median\_abs\_le\_sqrt\_two\_of\_cross\_neighbor\_difference}).
-  \item \emph{Local indefiniteness of $P_4(A)$}: For $C_4$-free $4$-regular $G$, the diagonal of $P_4(A_G) = A_G^4 - 19A_G^2 + 48I$ vanishes identically; thus $P_4(A_G) \neq 0$ admits both positive and negative quadratic directions (\code{projectivePlanePolynomial\_indefinite}).
+  \item \emph{Strict-majority $\{K_1, K_2, P_3\}$ induced subgraph}: If $|V| < 2|S|$ and $G[S]$ has maximum degree $\le 2$ with no adjacent degree-$2$ vertices, assigning weight $\sqrt{2}$ to degree-$2$ vertices of $G[S]$ and $1$ to others certifies $|x^\top A_{SS} x| \le \sqrt{2}\|x\|_2^2$, so $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$.
+  \item \emph{Strict-majority disjoint cliques}: If $|V| < 2|S|$ and $G[S]$ is a disjoint union of cliques, $A_{SS} + I_S \succeq 0$ gives $\lambda_\ell(G) \ge -1$.
+  \item \emph{Balanced-partition single-vector criterion}: If $V = U \sqcup W$ with $U$ independent, $|W| \le |U| + 1$, and some $0 \neq z \in \R^W$ satisfies $\|Bz\|_2^2 + t|z^\top C z| \le t^2 \|z\|_2^2$ ($B = A_{UW}$, $C = A_{WW}$), restricting $A$ to $\R^U \oplus \R z$ gives $|\lambda_h(G)|, |\lambda_\ell(G)| \le t$. Taking $z = e_u - e_v$ for nonadjacent $u, v \in W$ with $|N_U(u) \triangle N_U(v)| \le 4$ certifies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$.
+  \item \emph{Local indefiniteness of $P_4(A)$}: For $C_4$-free $4$-regular $G$, the diagonal of $P_4(A_G) = A_G^4 - 19A_G^2 + 48I$ vanishes identically; thus $P_4(A_G) \neq 0$ admits both positive and negative quadratic directions.
 \end{enumerate}
 
 However, the $\{K_1, K_2, P_3\}$ criterion is not universal at girth~$5$: among all $131$ connected $22$-vertex $4$-regular graphs of girth $\ge 5$, a unique graph has $n = 22$, $m = 44$, girth~$5$, graph6 encoding
@@ -745,16 +745,16 @@ and maximum $\{K_1, K_2, P_3\}$-induced subgraph order $\alpha_{P_3} = 11 = n/2$
 \subsection{Formalized Degree-\texorpdfstring{$\le 8$}{<= 8} Moment No-Go Theorem at Girth~\texorpdfstring{$6$}{6}}
 \label{subsec:conj62-nogo}
 
-We prove in Lean~4 that degree-$8$ moment methods cannot close Conjecture~6.2 at girth~$6$ for the stored moment tuple. For the $78$-vertex girth-$6$ $4$-regular non-bipartite graph \code{square\_free\_quartic\_low} (with $7$-cycles), the exact traces $\tr(A^0), \dots, \tr(A^8)$ (recorded as \code{degreeEightMoment} in \code{Conjecture62Extensions.lean}) are
+We prove in Lean~4 that degree-$8$ moment methods cannot close Conjecture~6.2 at girth~$6$ for the stored moment tuple. For the $78$-vertex girth-$6$ $4$-regular non-bipartite graph (a square-free quartic graph with $7$-cycles), the exact traces $\tr(A^0), \dots, \tr(A^8)$ are
 \[
   (78,\; 0,\; 312,\; 0,\; 2184,\; 0,\; 24624,\; 56,\; 343880).
 \]
-In \code{Conjecture62Extensions.lean} (\code{degreeEight\_moment\_matching\_tail\_obstruction}), two explicit $10$-point strictly positive rational probability measures $\{(x_i, w_i)\}_{i=0}^9$ supported in $(-4, 4]$ with $x_9 = 4$, $w_9 = 1/78$, $\sum_{i=0}^9 w_i x_i^k = \tr(A^k)/78$ for $k \in \{0, \dots, 8\}$ have strict tail mass exceeding $1/2$, verified by \code{decide +kernel}. Exact rational evaluation of the witness weights gives strict tail masses in $(\sqrt{2}, 4]$ and $(-4, -\sqrt{2})$:
+Inside the kernel, two explicit $10$-point strictly positive rational probability measures $\{(x_i, w_i)\}_{i=0}^9$ supported in $(-4, 4]$ with $x_9 = 4$, $w_9 = 1/78$, $\sum_{i=0}^9 w_i x_i^k = \tr(A^k)/78$ for $k \in \{0, \dots, 8\}$ have strict tail mass exceeding $1/2$. Exact rational evaluation of the witness weights gives strict tail masses in $(\sqrt{2}, 4]$ and $(-4, -\sqrt{2})$:
 \begin{align*}
   W_+ &= \frac{37664452330440481883347310565721719970148765559570055842721}{73904411536016250849436597525529802706034469160345609777152} \approx 0.50963740 > \frac{1}{2}, \\
   W_- &= \frac{77692203112658375659003855632373328366385728804846956059391}{152312519948464466035408843460744135016930554315622504884355} \approx 0.51008416 > \frac{1}{2}.
 \end{align*}
-By LP duality (\code{no\_degreeEight\_tail\_majorant}), any degree-$\le 8$ polynomial $p(x) = \sum_{k=0}^8 a_k x^k$ nonnegative on $(-4, 4]$ and $\ge 1$ on the chosen strict $\pm\sqrt{2}$ tail satisfies $\sum_{k=0}^8 a_k M_k > \frac{1}{2}$. In wider numerical LP diagnostics ($3{,}200$ grid points, $144$ irreducible integer polynomials, moments through $M_9$), primal measures place $50.8\%$--$59.3\%$ of mass on $\{\pm\sqrt{3}\}$ whenever $4$- or $6$-cycles are permitted (even at odd girth~$9$), dropping below $0.5$ (to $0.4255/0.4233$) only at girth~$\ge 7$.
+By LP duality, any degree-$\le 8$ polynomial $p(x) = \sum_{k=0}^8 a_k x^k$ nonnegative on $(-4, 4]$ and $\ge 1$ on the chosen strict $\pm\sqrt{2}$ tail satisfies $\sum_{k=0}^8 a_k M_k > \frac{1}{2}$. In wider numerical LP diagnostics ($3{,}200$ grid points, $144$ irreducible integer polynomials, moments through $M_9$), primal measures place $50.8\%$--$59.3\%$ of mass on $\{\pm\sqrt{3}\}$ whenever $4$- or $6$-cycles are permitted (even at odd girth~$9$), dropping below $0.5$ (to $0.4255/0.4233$) only at girth~$\ge 7$.
 
 \subsection{Exhaustive \texorpdfstring{$n \le 12$}{n <= 12} Census and High-Order Search}
 \label{subsec:conj62-census}
@@ -777,7 +777,7 @@ All machine-verified theorems are checked in Lean~4 (\code{v4.36.0}) with Mathli
 \begin{figure}[tbp]
   \centering
   \resizebox{0.96\textwidth}{!}{\input{figures/fig_mohar_architecture}}%
-  \caption{Proof architecture and Lean~4 verification dependencies for Theorems~\ref{thm:mohar-all-d}--\ref{thm:conj62}. Theorem~\ref{thm:mohar-all-d} combines Pillar~A (general upper bound, $d\ge3$), Pillar~C (perfect squares $d=k^2+1$ and $d=2$), Pillar~B (five-interval analytic lower bound, $d\ge40$) and Pillar~D ($32$ finite non-square degrees via the odd-degree wedge and resultant integrality; $31$ reflective files plus the \code{D4} module). The lower band summarizes the kernel-verified extension theorems and the analytic/exact-rational trust boundary ($64$ exported declarations, $52$ modules, $12{,}559$ LOC).}
+  \caption{Proof architecture and Lean~4 verification dependencies for Theorems~\ref{thm:mohar-all-d}--\ref{thm:conj62}. Theorem~\ref{thm:mohar-all-d} combines Pillar~A (general upper bound, $d\ge3$), Pillar~C (perfect squares $d=k^2+1$ and $d=2$), Pillar~B (five-interval analytic lower bound, $d\ge40$) and Pillar~D ($32$ finite non-square degrees via the odd-degree wedge and resultant integrality; $31$ reflective certificates plus the dedicated $d=4$ module). The lower band summarizes the kernel-verified extension theorems and the analytic/exact-rational trust boundary ($64$ exported declarations, $52$ modules, $12{,}559$ LOC).}
   \label{fig:mohar_architecture}
 \end{figure}
 
@@ -823,6 +823,28 @@ Thm.~\ref{thm:non-pp-gaps}(a), Thm.~\ref{thm:br6}; \pathcode{lean/Conjectures/Mo
 \label{tab:traceability}
 \end{table}
 
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Additional declaration-to-statement correspondence (continuing Table~\ref{tab:traceability}).}
+\label{tab:decl-map}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Statement & Principal declaration(s) & Module \\
+\midrule
+Theorem~\ref{thm:conj62}(d) (majority criteria) & \pathcode{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}, \pathcode{lower\_median\_ge\_neg\_one\_of\_induced\_cliques}, \pathcode{median\_abs\_le\_sqrt\_two\_of\_cross\_neighbor\_difference}, \pathcode{projectivePlanePolynomial\_indefinite} & \pathcode{Extensions/Conjecture62Extensions.lean} \\
+Theorem~\ref{thm:conj62}(a) (girth moments) & \pathcode{girth7\_adjacency\_moments} & \pathcode{Extensions/Conjecture62Girth.lean} \\
+Theorem~\ref{thm:conj64}(a) & \pathcode{petersenRook\_lower\_median\_le\_neg\_two} & \pathcode{Extensions/Conjecture64Disproof.lean} \\
+Theorem~\ref{thm:br6} & \pathcode{bruck\_ryser\_order\_six}, \pathcode{not\_hasProjectivePlane\_six} & \pathcode{Extensions/NonProjectivePlaneGaps.lean} \\
+Finite non-square degrees-D3 & \pathcode{SmallDegrees/D3.lean}, \pathcode{Pilot6.lean}, \pathcode{Pilot7.lean}, \pathcode{SmallDegrees/D8.lean}--\pathcode{D39.lean} & \pathcode{General/} \\
+Finite non-square degree-D4 & \pathcode{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three} & \pathcode{D4/Main.lean} \\
+Reflective checker & \pathcode{checkLog}, \pathcode{checkIsolation}, \pathcode{checkIrreducible}, \pathcode{checkCertificate\_sound} & \pathcode{General/ReflectiveChecker.lean} \\
+Analytic large-$d$ certificates & \pathcode{LargeD.lean} (five-interval bounds) & \pathcode{General/} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 Static scans confirm zero occurrences of \code{sorry}, \code{sorryAx}, \code{admit}, \code{native\_decide}, \code{axiom}, \code{unsafe}, \code{implemented\_by}, \code{extern}, or \code{csimp}. Axiom audits via \code{scripts/check\_repo.py} and \code{scripts/verify\_axioms.sh -{}-profile standard\_only} show all $64$ declarations have axioms within $\{\text{\code{propext}},\; \text{\code{Classical.choice}},\; \text{\code{Quot.sound}}\}$. All $52$ modules build via \code{bash scripts/build\_all.sh} (\code{lake build Conjectures}); non-Lean rational certificates live in the companion research archive.
 
 % ============================================================================
@@ -849,14 +871,14 @@ For $d = 7$ ($M_3 \in [0.029658, 10.1)$) and $d = 11$ ($M_3 \in [0.015661, 15.75
 \end{problem}
 
 \begin{problem}[Complete Lean~4 Formalization of Analytic and Sixth-Moment Results]
-Formalize in Lean~4 the remaining mathematically and pure-rationally verified results---Theorem~\ref{thm:conj64}(c--e), Theorem~\ref{thm:sixth-defect}, the high-triangle dual certificates of Theorem~\ref{thm:non-pp-gaps}(c)---and the $10$-order projective plane nonexistence theorem (currently a hypothesis in \code{NonProjectivePlaneGaps.lean}).
+Formalize in Lean~4 the remaining mathematically and pure-rationally verified results---Theorem~\ref{thm:conj64}(c--e), Theorem~\ref{thm:sixth-defect}, the high-triangle dual certificates of Theorem~\ref{thm:non-pp-gaps}(c)---and the $10$-order projective plane nonexistence theorem (currently carried as an explicit hypothesis in the formalization).
 \end{problem}
 
 % ============================================================================
 \section*{AI-Assisted Research Disclosure and Acknowledgements}
 % ============================================================================
 
-This is a human--AI research collaboration: \textbf{Gemini, Claude, and GPT} contributed to architecture exploration, proof-strategy design, Lean~4 formalization, exact rational certificate verification, cross-model auditing, and manuscript preparation. Every formal theorem is machine-checked by the Lean~4 kernel over the three standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), and every exact-rational certificate is replayed in exact arithmetic. Project lead \textbf{Keqin Hu} (Oasis Era; \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}) supervised the research and assumes full scholarly responsibility for all statements, proofs, and text.
+This is a human--AI research collaboration: \textbf{Gemini, Claude, and GPT} contributed to architecture exploration, proof-strategy design, Lean~4 formalization, exact rational certificate verification, cross-model auditing, and manuscript preparation. Every formal theorem is machine-checked by the Lean~4 kernel over the three standard axioms (propext, Classical.choice, Quot.sound), and every exact-rational certificate is replayed in exact arithmetic. Project lead \textbf{Keqin Hu} (Oasis Era; \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}) supervised the research and assumes full scholarly responsibility for all statements, proofs, and text.
 
 {\footnotesize
 \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}

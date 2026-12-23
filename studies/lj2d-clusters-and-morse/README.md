@@ -1,6 +1,6 @@
 # Rigorous Global Optimality and Uniqueness of Two-Dimensional Untruncated Lennard-Jones Clusters for N = 5, 6, 7 via Exact Spectral Gram Relaxations
 
-Rigorous global optimality and uniqueness of two-dimensional untruncated Lennard-Jones clusters for $N = 5, 6, 7$ via exact spectral Gram relaxations. The Lean layer certifies the abstract soundness and assembly (without per-graph instantiation, and with row-family validity in Lean only for the families listed in the paper's Table 4); an author-run, solver-independent exact-rational replay certifies the 198 SHA-256 locked certificates, whose bodies await public deposit. The 198 certificate bodies are not in this repository, so end-to-end replay requires the pending archive.
+Rigorous global optimality and uniqueness of two-dimensional untruncated Lennard-Jones clusters for $N = 5, 6, 7$ via exact spectral Gram relaxations. The Lean layer certifies the abstract soundness and assembly (without per-graph instantiation, and with row-family validity in Lean only for the families listed in the paper's Table 5); an author-run, solver-independent exact-rational replay certifies the 198 SHA-256 locked certificates, whose bodies await public deposit. The 198 certificate bodies are not in this repository, so end-to-end replay requires the pending archive.
 
 - **Domain (chemlib):** `Structure`
 - **Verification:** Lean Kernel + Exact-Rational Replay
@@ -23,7 +23,20 @@ The replay script is distributed at [`../morse8-global-optimality/evidence/m8_en
 
 ## Contents
 
-- `paper/` — 13-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 15-page manuscript source, bibliography and compiled `main.pdf`.
+
+## Page guide (15-page PDF)
+
+| Content | Page |
+|---|---|
+| Section 1 (introduction and priority statement) | 2–3 |
+| Section 2 (problem formulation, Theorems 1–2, Proposition 1); Figure 1; Tables 1–2 | 3–5 |
+| Section 3 (proof architecture and mathematical lemmas) | 5–10 |
+| Section 3.1–3.2 (witness, $E_7^*$ symmetry; separation and attainment) | 5–7 |
+| Section 3.3–3.5 (weak-graph census, spectral Gram relaxations, localization); Figure 2; Table 3 | 7–10 |
+| Section 4 (formal verification framework and trust boundary); Tables 4–5 | 10–15 |
+| Section 5 (data and reproducibility); Table 6 | 11, 15 |
+| Section 6 (discussion), AI declaration, and References | 12–15 |
 
 ## See also
 
