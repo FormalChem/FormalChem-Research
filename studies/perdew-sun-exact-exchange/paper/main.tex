@@ -1228,11 +1228,12 @@ $f:\R^3\to\R_{\ge0}$ write
     \frac{f(x)f(y)}{\abs{x-y}}\dd x\dd y
 \]
 for its density moment and Hartree energy, and let $C_1$ be the supremum of
-$J[f]/I[f]$ over unit densities $f$ ($\int_{\R^3} f=1$).  Let $C_2$ be the
-corresponding supremum over fully occupied rank-$2$ 1-RDMs.  The latter is
+$J[f]/I[f]$ over admissible unit densities $f:\R^3\to\R_{\ge0}$ satisfying
+$\int_{\R^3} f=1$ and $I[f]<\infty$.  Let $C_2$ be the corresponding supremum
+over fully occupied rank-$2$ 1-RDMs with finite density moment.  The latter is
 rewritten as a supremum over complex orthonormal orbital pairs
-$\psi=(\psi_0,\psi_1):\{0,1\}\to\R^3\to\C$ of the ratio
-$\mathcal{E}[\gamma_\psi]/I[\rho_\psi]$, where
+$\psi=(\psi_0,\psi_1):\{0,1\}\to\R^3\to\C$ satisfying $I[\rho_\psi]<\infty$
+of the ratio $\mathcal{E}[\gamma_\psi]/I[\rho_\psi]$, where
 \[
   \gamma_\psi(x,y) \;:=\; \sum_{i=0}^{1}\psi_i(x)\overline{\psi_i(y)},
   \qquad
@@ -1334,10 +1335,11 @@ between $D=128$ and $D=512$:
     P_p(x,y) = a y^5 + 5 b x y^4 + 10 c x^2 y^3 + 10 d x^3 y^2 + 5 e x^4 y + f x^5,
     \qquad x = n - l d,\quad y = r d - n,
   \]
-  with integer denominator $d$.  For each piece $p$ put
-  $\underline{c}_p:=\min_{0\le i\le5}c_{p,i}$ and
+  with integer denominator $d$ and fixed scale $V:=10^{36}$.  For each piece
+  $p$ put $\underline{c}_p:=\min_{0\le i\le5}c_{p,i}$ and define the normalized
+  quintic Bernstein polynomial
   \[
-    Q_p(x) \;:=\; \sum_{i=0}^{5}\binom{5}{i}c_{p,i}\,x^i(1-x)^{5-i}.
+    Q_p(x) \;:=\; \frac{1}{V}\sum_{i=0}^{5}\binom{5}{i}c_{p,i}\,x^i(1-x)^{5-i}.
   \]
   The quintic-floor inequality proves
   $\underline{c}_p/V \le Q_p(x)$ on $[0,1]$, and exact segment integrals
@@ -1618,6 +1620,7 @@ git checkout v3.0-pre-overhaul-archive -- \
 git restore --staged \
   studies/perdew-sun-exact-exchange/workspaces/Stage8Universal
 
+cd studies/perdew-sun-exact-exchange/workspaces
 python3 -B Stage8N2Sharp/verify.py
 python3 -B Stage8Universal/verify.py
 python3 -B Stage8Universal/verify_d512.py -j 6
@@ -1897,10 +1900,9 @@ $\overline{S}_D$ (\code{matrixUpper D Ctab}).  Each root carries radial and angu
 integer entries bounded by $2^{60}+1$ (intermediate products $2^{61}$), and
 each leaf is discharged by a \code{CheckedTree}; \code{all\_certified\_boxes}
 and \code{exchange} assemble the root evidence into \code{ExchangeBound C}.
-Each root carries radial and angular tables with integer entries bounded by
-$2^{60}+1$ (intermediate products by $2^{61}$).  For the piecewise-quintic
-Bernstein profile witness, \code{quintic\_floor}
-proves $\underline{c}_p/V \le Q_p(x)$ on $[0,1]$, and
+For the piecewise-quintic Bernstein profile witness (normalized by $V=10^{36}$,
+defined in \code{Stage8Universal/\allowbreak Core/\allowbreak IntegerDefs.lean}),
+\code{quintic\_floor} proves $\underline{c}_p/V \le Q_p(x)$ on $[0,1]$, and
 \code{segment\_integral}, \code{H\_integral}, and \code{g\_integral} prove the
 exact profile integrals.
 

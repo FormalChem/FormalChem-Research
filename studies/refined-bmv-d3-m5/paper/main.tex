@@ -730,13 +730,14 @@ arithmetic.  The three regimes are:
   binomial polynomials with common denominator $11{,}250{,}000$.  This
   factorization is essential: a single degree-$6$ polynomial cannot bound
   $(1+t)^{m/5}$ directly, since for $m=31$ one has $m/5=6.2>6$.  Sign-respecting
-  substitution gives a strict polynomial lower bound for each boundary row; on
-  rows with negative coefficients, the product of two one-dimensional brackets
-  $[a_{\mathrm{lo}},a_{\mathrm{hi}}]$ and $[b_{\mathrm{lo}},b_{\mathrm{hi}}]$
-  is estimated with the mixed-width correction
+  substitution gives a strict polynomial lower bound for each boundary row:
+  for two nonnegative one-dimensional brackets $[a_{\mathrm{lo}},a_{\mathrm{hi}}]$
+  and $[b_{\mathrm{lo}},b_{\mathrm{hi}}]$ entering a mixed-sign product
+  comparison (detailed in Appendix~\ref{app:encoding}), positive-coefficient
+  rows use $a_{\mathrm{hi}}b_{\mathrm{hi}}$ whereas negative-coefficient rows
+  use the tightened upper-error majorant
   $a_{\mathrm{hi}}b_{\mathrm{hi}}-(a_{\mathrm{hi}}-a_{\mathrm{lo}})
-  (b_{\mathrm{hi}}-b_{\mathrm{lo}})$, while positive rows use
-  $a_{\mathrm{hi}}b_{\mathrm{hi}}$.  All $42$ charts are certified by $132$
+  (b_{\mathrm{hi}}-b_{\mathrm{lo}})$.  All $42$ charts are certified by $132$
   polynomial certificates.
 \end{enumerate}
 Together these establish fixed-order closure for every $1\le n\le 50$, so
@@ -837,7 +838,7 @@ Suppose $xs$ begins with an arithmetic progression $x_i=a+id$
     Z^2=M^{d_L+d_R}Z_0^2\le 2\,(M^{d_L}L_0)(M^{d_R}R_0)=2LR.
   \]
   For integers $a,b,c>0$ with $c^2\le 2ab$, applying AM--GM to
-  $\sqrt{a\,L\,m_L}$ and $\sqrt{b\,R\,m_R}$ gives
+  $a\,L\,m_L$ and $b\,R\,m_R$ gives
   \[
     a\,L\,m_L+b\,R\,m_R
     \;\ge\; 2\sqrt{ab\,LR\,m_Lm_R}
@@ -1238,14 +1239,17 @@ $n/5$:
 \item \textbf{Non-multiples of $5$ in $26\le n\le 49$}
   (\code{EnvelopeCore.lean}, \code{EnvelopeCharts.lean},
   \code{ThroughFifty.lean}): for $m=5q+r$ ($1\le r\le4$, $q\ge5$),
-  \code{bounds} extracts the exact polynomial factor $(t+1)^{m/5-5}$ and
-  multiplies it by \code{bracket} at $r=m\bmod 5$, which brackets only the
+  \code{bounds} extracts the exact polynomial factor
+  $(t+1)^{\lfloor m/5\rfloor-5}=(t+1)^{q-5}$ and multiplies it by
+  \code{bracket} at $r=m\bmod 5$, which brackets only the
   residual power $(1+t)^{5+r/5}$ (exponent in $(5,5.8]$) by exact degree-$5$
   lower and degree-$6$ upper generalized binomial polynomials cleared by
   $\code{den}=11{,}250{,}000$.  The sign correction encoded in \code{majorant}
-  uses $a_{\mathrm{hi}}b_{\mathrm{hi}}$ for positive rows and
-  $a_{\mathrm{hi}}b_{\mathrm{hi}}-(a_{\mathrm{hi}}-a_{\mathrm{lo}})
-  (b_{\mathrm{hi}}-b_{\mathrm{lo}})$ for negative rows.  Sign-respecting
+  (proved in \code{EnvelopeComparison.lean}, archived in
+  \code{v3.0-pre-overhaul-archive}) uses $a_{\mathrm{hi}}b_{\mathrm{hi}}$ for
+  positive rows and $a_{\mathrm{hi}}b_{\mathrm{hi}}-(a_{\mathrm{hi}}-a_{\mathrm{lo}})
+  (b_{\mathrm{hi}}-b_{\mathrm{lo}})$ for negative rows in the mixed-error
+  comparison.  Sign-respecting
   substitution gives a strict polynomial lower bound for each $R_k$, certified
   across all $42$ charts by $132$ \code{Bound*} modules
   (\code{Envelope.strictRows\_finite}).
