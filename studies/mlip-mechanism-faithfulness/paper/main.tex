@@ -71,7 +71,7 @@ and Degree-of-Rate-Control}}
 \maketitle
 
 \begin{abstract}
-Machine-learned interatomic potentials (MLIPs) enter catalytic discovery as surrogates for the potential energy surface, yet a small reported energy or force error does not by itself guarantee that a predicted transition state, a thermodynamic overpotential, or a ranked catalyst series is faithful to the reference surface. We develop a strict transfer theory from local potential-surface budgets $(\varepsilon_E,\varepsilon_F,\varepsilon_H)$ to electrochemical observables. The first block establishes local saddle persistence under a spectral gap $\gamma$, a Hessian Lipschitz constant $L$, and an explicit inverse-Hessian bound: a unique continued critical point exists with displacement at most $2\varepsilon_F/\gamma$, its Morse inertia is preserved, and the value and forward-barrier errors are bounded by $2D+2GF^2(\gamma^{-2}+\gamma'^{-2})$. The constants are sharp: analytic counterexamples show that arbitrarily small global energy and force errors can flip a Morse index, that the exact force threshold for annihilation of a critical point of a cubic is $\varepsilon_F=\gamma^2/(2L)$, and that the relative barrier error can remain $1$ while absolute errors vanish. The second block certifies categorical and ranking statements under correlated finite-dimensional error boxes. For affine scores we give a necessary-and-sufficient robust-winner criterion whose radius functional is strictly smaller than the naive sum of individual radii whenever two score gradients overlap. This yields exact correlated certifiers for the four-step OER thermodynamic overpotential, for the physical derivatives of the unicyclic degree of rate control under shared state and transition-state errors, and for the two-path Volmer--Heyrovsky--Tafel hydrogen-evolution kinetics, where an exact closed form for the symmetric branch and a global derivative bound $|\dd(\log J/\beta)/\dd g|\le 1$ reduce ranking to interval separation. The transfer theorems propagate local potential-surface bounds through free-energy decompositions to predicted OER overpotentials, HER activities, and degree-of-rate-control orderings. The kinetic counterexamples show that post-hoc mean-absolute-error thresholds fail structurally: errors of equal mean absolute magnitude can preserve or reverse an OER ranking, and a smaller mean absolute error can reverse a ranking that a larger one preserves. All core statements---114 public theorems in eleven modules (2{,}171 lines, 470 environment declarations)---are machine-checked in Lean~4.36.0 with zero \texttt{sorry}, zero \texttt{native\_decide}, only the standard axioms, and \texttt{nonstandard=0}. On literature DFT adsorption free energies for 17 OER oxides and 10 HER metals with synthetic uniform error boxes and 131{,}072 trials per group per error radius, the exact correlated certifiers raise coverage at $\varepsilon=0.10$~eV from $0\%$ to $64.7\%$ (OER dominant-step term), $17.7\%$ to $64.7\%$ (OER physical DRC), $0\%$ to $27.1\%$ (OER shared-offset ranking), and $26.7\%$ to $82.2\%$ (asymmetric HER shared ranking) relative to uniform Lipschitz bounds, while maintaining $0.00\%$ accepted-set error; a post-hoc MAE heuristic accepts sets with silent reversal rates up to $16.70\%$. The benchmark uses literature DFT values with synthetic error boxes and assumed kinetic parameters; it is not an MLIP inference experiment or a wet-lab kinetic measurement, and molecular-dynamics collapse is left to a separate study.
+Machine-learned interatomic potentials (MLIPs) enter catalytic discovery as surrogates for the potential energy surface, yet a small reported energy or force error does not by itself guarantee that a predicted transition state, a thermodynamic overpotential, or a ranked catalyst series is faithful to the reference surface. We develop a strict transfer theory from local potential-surface budgets $(\varepsilon_E,\varepsilon_F,\varepsilon_H)$ to electrochemical observables. The first block establishes local saddle persistence under a spectral gap $\gamma$, a Hessian Lipschitz constant $L$, and an explicit inverse-Hessian bound: a unique continued critical point exists with displacement at most $2\varepsilon_F/\gamma$, its Morse inertia is preserved, and the value and forward-barrier errors are bounded by $2D+2GF^2(\gamma^{-2}+\gamma'^{-2})$. Analytic counterexamples show that arbitrarily small global energy and force errors can flip a Morse index, that the exact force threshold for annihilation of a critical point of a cubic is $\varepsilon_F=\gamma^2/(2L)$, and that the relative barrier error can remain $1$ while absolute errors vanish. The second block certifies categorical and ranking statements under correlated finite-dimensional error boxes. For affine scores we give a necessary-and-sufficient robust-winner criterion whose radius functional is strictly smaller than the naive sum of individual radii if some coordinate satisfies $\varepsilon_i>0$ and $a_i c_i>0$. The resulting certificates distinguish exact OER and independent-box physical degree-of-rate-control criteria, a sufficient shared-error DRC bound, exact symmetric HER criteria, and asymmetric HER numerical certification via the global bound $|\dd(\log J/\beta)/\dd g|\le 1$. The transfer theorems propagate local potential-surface bounds through free-energy decompositions to predicted OER overpotentials, HER activities, and degree-of-rate-control orderings. The kinetic counterexamples show that post-hoc mean-absolute-error thresholds fail structurally: errors of equal mean absolute magnitude can preserve or reverse an OER ranking, and a smaller mean absolute error can reverse a ranking that a larger one preserves. All core statements---114 public theorems in eleven modules (2{,}171 lines, 470 environment declarations)---are machine-checked in Lean~4.36.0 with zero \texttt{sorry}, zero \texttt{native\_decide}, only the standard axioms, and \texttt{nonstandard=0}. On literature DFT adsorption free energies for 17 OER oxides and 10 HER metals with synthetic uniform error boxes and 131{,}072 trials per group per error radius, the task-specific certifiers raise coverage at $\varepsilon=0.10$~eV from $0\%$ to $64.7\%$ (OER dominant-step term), $17.6\%$ to $64.7\%$ (OER physical DRC), $0\%$ to $27.1\%$ (OER shared-offset ranking), and $26.7\%$ to $82.2\%$ (asymmetric HER shared ranking) relative to uniform Lipschitz bounds, with $0.00\%$ observed accepted-set error; a post-hoc MAE heuristic accepts sets with silent reversal rates up to $16.70\%$. The benchmark uses literature DFT values with synthetic error boxes and assumed kinetic parameters; it is not an MLIP inference experiment or a wet-lab kinetic measurement, and molecular-dynamics collapse is left to a separate study.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
@@ -148,11 +148,11 @@ catalytic observables. Its starting point is a sharp linear comparison
 theorem: for affine scores $S_i(x+\delta)=a_i\cdot(x+\delta)+b_i$ and a box
 $|\delta_r|\le \varepsilon_r$, the strict winner is robust over the whole box
 if and only if the weighted radius $\rad(a_i-a_j,\varepsilon)$ is smaller than
-the nominal score gap for every competitor $j$. If two score gradients overlap
-in at least one coordinate, the radius of the difference is strictly smaller
+the nominal score gap for every competitor $j$. If two score gradients $a,c$ satisfy $\varepsilon_r>0$ and $a_rc_r>0$
+for some $r$, the radius of the difference is strictly smaller
 than the sum of the individual radii, which is the precise source of the gain
-of correlated certification over a uniform Lipschitz bound. We give exact
-certifiers for three electrochemical models: (i) the four-electron OER
+of correlated certification over a uniform Lipschitz bound. We give
+certification criteria for three electrochemical models: (i) the four-electron OER
 thermodynamic overpotential, where the four step energies are affine in the
 three intermediate formation energies and the centered difference has sharp
 constants $(1,2,2,1)$; (ii) the physical degree of rate control of a unicyclic
@@ -185,7 +185,7 @@ OER step-energy vectors, two perturbations with the same mean absolute error
 produce opposite rankings; more strongly, a perturbation with mean absolute
 error $0.01$~eV can reverse a ranking that a $0.02$~eV perturbation preserves.
 The reason is geometric: the same total error mass can be placed on the
-controlling step or on inactive steps. Our exact certifiers avoid this failure
+controlling step or on inactive steps. The box-based certifiers avoid this failure
 because they compute the support function of the box along the decision
 direction rather than an isotropic average.
 
@@ -197,10 +197,10 @@ corollary giving the displacement bound $2\varepsilon_F/\gamma$, Morse inertia
 preservation via Rayleigh quotients and signed subspace dimensions, and value
 and two-point barrier bounds. Four sharp counterexamples delimit the hypotheses.
 \item \textbf{Exact correlated certification (Pillar~B).} Necessary-and-sufficient
-linear robust-winner criteria, strict radius slack under gradient overlap,
+linear robust-winner criteria, strict radius slack under same-sign overlap on a positive-radius coordinate,
 product and joint range separation, and an isolated-peak localization theorem
 with sharp radius $2\sqrt{\varepsilon/\kappa}$ and diameter
-$4\sqrt{\varepsilon/\kappa}$. Exact OER, physical DRC, and HER certificates
+$4\sqrt{\varepsilon/\kappa}$. OER, physical DRC, and HER certificates
 follow, together with the MAE counterexamples.
 \item \textbf{End-to-end transfer.} Free-energy decomposition errors are
 combined with local continuation bounds and propagated into OER PDS and ranking
@@ -212,7 +212,7 @@ and 470 environment declarations; the audit records zero \texttt{sorry}, zero
 \texttt{native\_decide}, only the standard axioms, and \texttt{nonstandard=0}.
 \item \textbf{Reproducible CPU benchmark.} On 17 literature OER oxides and 10
 literature HER metals with synthetic error boxes and 131{,}072 trials per group
-per radius, exact correlated certification substantially enlarges certified
+per radius, task-specific certification substantially enlarges certified
 coverage with $0.00\%$ accepted-set error, while a post-hoc MAE heuristic
 accepts silent reversals up to $16.70\%$.
 \end{itemize}
@@ -257,7 +257,7 @@ columns. For $\varepsilon\in\R^m$ define the coordinate box
 \end{equation}
 For $a,x\in\R^m$ and $b\in\R$ define the linear and affine scores
 \begin{equation}
-\lin_a(x)=\sum_{r=1}^m a_rz_r,\qquad
+\lin_a(x)=\sum_{r=1}^m a_rx_r,\qquad
 S_{a,b}(x)=\lin_a(x)+b,
 \end{equation}
 and the weighted radius
@@ -810,7 +810,7 @@ Lemma~\ref{lem:value} at $x$ and at $u$, followed by the triangle inequality.
 
 \begin{corollary}[Barrier error of the unique continuations]
 \label{cor:barrier-closed}
-Assume the local bounds at both centers with the same $(F,H)$, the radial
+Assume the local bounds at both centers with the same $F$ and possibly different $H,H'$, the radial
 energy bounds with $G\ge0$, and radius parameters $r\le R$, $r'\le R'$
 satisfying
 \begin{equation}
@@ -883,7 +883,7 @@ $\frac{2t^4x}{(t^2+x^2)^2}$; using $2t|x|\le t^2+x^2$,
 The value and first derivative at $0$ vanish for both functions, and
 $q_{-1}''(0)=-1$ while $F_t''(0)=-1+2=1$ since the perturbation has second
 derivative $2$ at $0$. Finally,
-$q_{-1}(x)=0$ and $q_{-1}(x)<0$ for $x\ne0$, while for $0<|x|<t$,
+$q_{-1}(0)=0$ and $q_{-1}(x)<0$ for $x\ne0$, while for $0<|x|<t$,
 \begin{equation}
 F_t(x)=\frac{x^2(t^2-x^2)}{2(t^2+x^2)}>0=F_t(0).\qedhere
 \end{equation}
@@ -1085,10 +1085,10 @@ $\eta(U,G+\delta)-\eta(U,G)=2e$.
 \end{theorem}
 
 \begin{proof}
-Every step function $G\mapsto s_i(U,G)$ has Lipschitz constant at most
-$\mathrm{fac}_i\,e\le2e$ by Lemma~\ref{lem:oer-affine}(iv). Since $\eta$ is the
-maximum of four functions with Lipschitz constant at most $2e$, it is
-$2e$-Lipschitz, proving \eqref{eq:eta-bound}: more explicitly, at a maximizer
+Each step is $\mathrm{fac}_i$-Lipschitz in the maximum norm, so its
+perturbation is bounded by $\mathrm{fac}_i e\le 2e$. The maximum is
+$2$-Lipschitz in that norm, proving \eqref{eq:eta-bound};
+more explicitly, at a maximizer
 $i$ of the perturbed problem and a maximizer $j$ of the unperturbed problem,
 \begin{equation}
 s_i(U,G+\delta)-U\le s_i(U,G)+\mathrm{fac}_i e-U\le\eta(U,G)+2e,
@@ -1195,8 +1195,9 @@ n_{\mathrm{tot}}=\sum_i n_i,\qquad
 \sigma_i(\eta)=\frac{\sum_j t_{ij}(\eta)}{D_p(\eta)}.
 \label{eq:drc-share}
 \end{gather}
-The quantity $\sigma_i$ is the stationary probability share of state $i$ in
-the Christiansen decomposition. The physical degree-of-rate-control coordinate
+The quantity $\sigma_i$ is the normalized contribution of row $i$ to
+the Christiansen denominator, not an intermediate occupancy. For the
+degree-of-rate-control interpretation, see Campbell~\cite{campbell2017}. The physical degree-of-rate-control coordinate
 for barrier $i$ is defined by replacing $E_{a,i}$ with a new dimensionless
 barrier coordinate $w$, setting $E_{a,i}=-w/\beta$, and differentiating
 $\log J_p(\eta)$ at $w=-\beta E_{a,i}$.
@@ -1277,8 +1278,8 @@ $g=w_\beta(v,d)$.
 $\sigma_k<\sigma_i$ is equivalent to
 $\sum_j t^{Z,G}_{kj}<\sum_j t^{Z,G}_{ij}$; multiplying by $D$ and using the
 definition of $t^{Z,G}$ gives \eqref{eq:drc-compare}.
-(ii) If $d\ge0$, then $e^{-\beta v}d\le e^{\beta g}d$ for $|g|\le v$ because
-$-v\le g$; thus the minimum is $e^{-\beta v}d$, and it is attained at $g=v$.
+(ii) If $d\ge0$, then $e^{-\beta v}d\le e^{-\beta g}d$ for $|g|\le v$ because
+$g\le v$; thus the minimum is $e^{-\beta v}d$, and it is attained at $g=v$.
 If $d<0$, the inequality reverses because multiplication by $d<0$ flips the
 order, so the minimum is $e^{\beta v}d$, attained at $g=-v$. This is exactly
 $w_\beta(v,d)$.
@@ -1337,9 +1338,9 @@ with all other parameters unchanged.
 
 \begin{theorem}[Physical control under independent boxes]
 \label{thm:drc-independent-physical}
-Let $\eta>0$, $i\ne k$, and $u_r,v_r\ge0$. Then for every $Z\in\Ebox(u)$ and
-$G\in\Ebox(v)$,
+Let $\eta>0$, $i\ne k$, and $u_r,v_r\ge0$. Then the following condition, quantified over the entire product box,
 \begin{equation}
+\forall Z\in\Ebox(u),\ \forall G\in\Ebox(v):\quad
 C_k\bigl(\mathcal{I}(p,Z,G),\eta\bigr)
 <C_i\bigl(\mathcal{I}(p,Z,G),\eta\bigr)
 \end{equation}
@@ -1397,7 +1398,7 @@ $e^{\beta\lin_{z_k}(\delta)}$ and combining with
 Lemma~\ref{lem:drc-compare}(ii) for $G_j$ yields
 \begin{equation}
 \sum_j e^{-\beta G_j}\bigl(t_{ij}e^{\beta Z_i}-t_{kj}e^{\beta Z_k}\bigr)
-\ge
+\ge e^{\beta Z_k}
 \sum_j\mathcal{E}_\beta(v_j,t_{ij}e^{-\beta\rad(z_i-z_k,\varepsilon)}-t_{kj})
 >0.
 \end{equation}
@@ -1485,8 +1486,8 @@ J(t)=\frac{e^t\bigl(r_0+s\,y(t)\bigr)}{e^{2t}+y(t)}.
 (i) Positivity of all rates is immediate from $a,\tau,u,v,e^{\pm t}>0$. The
 thermodynamic ratios are
 $KV=e^{-2t}$, $KH=e^{2t}$, $KT=e^{4t}$; hence $KV\cdot KH=1$ and
-$KV\cdot KT=e^{2t}=KH$. The unique interior root follows from the standard
-quadratic reduction of the linear-in-$y$ balance below.
+$KV\cdot KT=e^{2t}=KH$. The right-hand side of \eqref{eq:vht-ode} is positive at $0$, negative at $1$, and strictly decreasing on $[0,1]$ since its derivative there is
+$-(k_V+k_{mH}+k_{mV}+k_H)-4k_{mT}(1-\theta)-4k_T\theta<0$. Hence there is a unique interior root.
 (ii) $\theta(t)\in(0,1)$ and $e^{2t}>0$ give $y>0$ and
 \eqref{eq:her-odds} by solving the definition of $y$.
 (iii) Insert \eqref{eq:her-odds} into \eqref{eq:vht-ode}=0; multiplying by
@@ -1515,8 +1516,9 @@ $\frac{\dd}{\dd t}\log J(t)=d$ and $|d|\le2$.
 \end{lemma}
 
 \begin{proof}
-Differentiability of $y$ follows from the explicit positive-root formula for
-$\theta$ and the nonvanishing denominator $1-\theta>0$.
+The steady-state equation has smooth coefficients in $t$ and a nonzero
+coverage derivative by Lemma~\ref{lem:her-steady}(i). The implicit function
+theorem and uniqueness give differentiability of $\theta$ and hence of $y$.
 (i) If $a>1$, then $p-q=(a-1)(u-v)>0$, so $p>q>0$.
 Suppose $y\le1$. Then $p-qy\ge p-q>0$ and $(e^{2t}+y)>0$, while
 $y^2-1\le0$ and $2\tau e^t>0$, contradicting
@@ -1532,11 +1534,15 @@ y'(t)\Bigl(q(e^{2t}+y)+4\tau e^t y-(p-qy)\Bigr)
 =(p-qy)(e^{2t}-y).
 \label{eq:her-balancederiv}
 \end{equation}
-The bracket is positive. Since $0<p-qy$ and $1<y<p/q$, one checks
-$|(p-qy)(e^{2t}-y)|<(p-qy)(e^{2t}+y)$ and
-the positive bracket exceeds $q(e^{2t}+y)+(p-qy)$; combining these two
-estimates gives $|y'|<y$, hence
-$|\frac{\dd}{\dd t}\log y|=|y'|/y<1$.
+Put $X=e^{2t}$, $Y=y(t)$, $C=p-qY$, and $T=2\tau e^t$, all positive.
+The balance gives $C(X+Y)=T(Y^2-1)<TY(X+Y)$, hence $C<TY$.
+The bracket $K=q(X+Y)+2TY-C$ therefore exceeds $q(X+Y)+C>0$.
+Since $|X-Y|<X+Y$, \eqref{eq:her-balancederiv} implies
+\[
+|y'|\bigl(q(X+Y)+C\bigr)\le |y'|K=C|X-Y|<C(X+Y).
+\]
+Also $YK-C(X+Y)=Y[q(X+Y)+TY-C]+T>0$, using the balance.
+Thus $|y'|K<YK$, so $|y'|<Y$ and $|(\log y)'|<1$.
 (iv) Write \eqref{eq:her-current} as
 $\log J=t+\log(r_0+sy)-\log(e^{2t}+y)$ and differentiate:
 \begin{equation}
@@ -1544,10 +1550,13 @@ $\log J=t+\log(r_0+sy)-\log(e^{2t}+y)$ and differentiate:
 =1+\frac{sy'}{r_0+sy}-\frac{2e^{2t}+y'}{e^{2t}+y}.
 \label{eq:her-logderiv}
 \end{equation}
-From $|s|\le q$, $|y'|<y$, and $r_0+sy>p-qy>0$ one obtains
-$|sy'/(r_0+sy)|+|y'/(e^{2t}+y)|<1$, while
-$(e^{2t}-y)/(e^{2t}+y)$ lies in $(-1,1)$; rearranging
-\eqref{eq:her-logderiv} gives $|d|\le2$.
+By (ii), $r_0+sY>C>0$; also $|s|\le q$. The weighted bound from (iii) gives
+\[
+\left|\frac{sy'}{r_0+sY}\right|+\left|\frac{y'}{X+Y}\right|
+\le \frac{|y'|[q(X+Y)+C]}{C(X+Y)}<1.
+\]
+The remaining term in \eqref{eq:her-logderiv} is $(Y-X)/(X+Y)$, whose
+absolute value is strictly less than $1$. Thus $|d|\le 2$.
 \end{proof}
 
 \begin{theorem}[Global log-activity derivative bound]
@@ -1579,9 +1588,9 @@ For $a<1$, use the duality map $M^\ast=(1/a,\tau/a,w)$, which has
 $a^\ast>1$. One verifies from the six rates that
 $\theta^\ast(-t)=1-\theta(t)$, hence $y^\ast(-t)=1/y(t)$ and
 $J(t)=aJ^\ast(-t)$. Therefore
-$\frac{\dd}{\dd t}\log y(t)=-\frac{\dd}{\dd t}\log y^\ast(-t)$ (which has
+$(\log y)\prime(t)=(\log y^\ast)\prime(-t)$ (which has
 absolute value $<1$ by the $a^\ast>1$ estimate) and
-$\frac{\dd}{\dd t}\log J(t)=\frac{\dd}{\dd t}\log J^\ast(-t)$, which still
+$(\log J)\prime(t)=-(\log J^\ast)\prime(-t)$, which still
 has absolute value at most $2$.
 
 For (ii), $\mathrm{act}(\beta,g)=J(\beta g/2)$, so by the chain rule
@@ -1629,15 +1638,13 @@ $r_0+s=2(u-v)$ into \eqref{eq:her-current} gives
 $J(t)=2\sinh w/\cosh t$ with $t=\beta g/2$, which is even and strictly
 decreasing in $|t|$ because $\cosh$ is even and strictly increasing on
 $[0,\infty)$.
-(ii) Using (i), the condition for all $a'\in[-e,e]$, $b'\in[-f,f]$ is
-$|B+b'|<|A+a'|$ for all choices, equivalently
-$\max_{|b'|\le f}|B+b'|<\min_{|a'|\le e}|A+a'|$; the maximum is $|B|+f$ and
-the minimum is $\max\{|A|-e,0\}$. Checking the direction gives
-$|A|+e<|B|-f$.
-(iii) Squaring gives, for each $d\in[-e,e]$,
-$(B+d)^2<(A+d)^2$, i.e. $B^2-A^2+2(B-A)d<0$. The maximum of
-$2(B-A)d$ over $|d|\le e$ is $2|B-A|e$, so the condition is
-$B^2-A^2+2|B-A|e<0$.
+(ii) By (i) the robust condition is $|A+a'|<|B+b'|$ for all offsets.
+Both extrema are attained independently: the left maximum is $|A|+e$ and
+ the right minimum is $\max\{|B|-f,0\}$. Because the left maximum is
+nonnegative, strict separation is equivalent to $|A|+e<|B|-f$.
+(iii) The common-offset test is $(B+d)^2-(A+d)^2>0$ for every $|d|\le e$.
+This difference is $B^2-A^2+2(B-A)d$, with attained minimum
+$B^2-A^2-2|B-A|e$. The test holds exactly when that minimum is positive.
 (iv) With $E_V=0$, $a=e^0=1$; apply (i) with $w=\beta\eta/2$.
 \end{proof}
 
@@ -1711,8 +1718,7 @@ $\eta(U_0,A+d_{\mathrm{small},A})=0.39>\eta(U_0,B+d_{\mathrm{small},B})=0.38$.
 \begin{proof}
 The step energies are given by \eqref{eq:oersteps} and the overpotential by
 \eqref{eq:oereta}; all listed values follow by direct addition, and
-three-step maxima are attained at step 2 for each unperturbed vector (or at
-step 2 for the perturbed vectors as indicated). For (i),
+the maxima are attained at step 2 in all these cases (not necessarily uniquely). For (i),
 $A$ has steps $(0.86,1.60,1.60,0.86)$ and $B$ has
 $(0.86,1.63,1.57,0.86)$, so the maxima are $1.60$ and $1.63$ and
 $\eta=0.37,0.40$. For (ii), subtracting $0.02$ from every coordinate changes
@@ -1721,8 +1727,8 @@ maxima remain $1.60$ and $1.63$. For (iii), $A+d_{\mathrm{mixed},A}$ has steps
 $(0.84,1.60,1.60,0.88)$; $B+d_{\mathrm{mixed},B}$ has
 $(0.88,1.59,1.57,0.88)$, whose maximum is $1.59$, so the overpotentials are
 $0.37$ and $0.36$. For (iv), $A+d_{\mathrm{small},A}$ has
-$(0.85,1.61,1.59,0.87)$ with maximum $1.61$ and $\eta=0.39$;
-$B+d_{\mathrm{small},B}$ has $(0.87,1.61,1.57,0.87)$ with maximum $1.61$ and
+$(0.85,1.62,1.58,0.87)$ with maximum $1.62$ and $\eta=0.39$;
+$B+d_{\mathrm{small},B}$ has $(0.87,1.61,1.59,0.85)$ with maximum $1.61$ and
 $\eta=0.38$. The MAE values are immediate sums: $0.02$ for common and mixed,
 $0.01$ for small.
 \end{proof}
@@ -1817,10 +1823,9 @@ three-correction triangle inequality gives
 |(c_{\mathrm{ml},a}-c_{\mathrm{tot},a})-(c_{\mathrm{ml},b}-c_{\mathrm{tot},b})|
 \le\varepsilon_{\corr,a}+\varepsilon_{\corr,b}.
 \end{equation}
-Summing with the electronic bound yields
-$\varepsilon_{\el,a}+2\varepsilon_{\corr,a}+\dots$; regrouping exactly as
-in Lemma~\ref{lem:free-energy-error} gives the right side of
-\eqref{eq:forward-barrier-error}.
+The combined bound is $\varepsilon_{\el,a}+\varepsilon_{\el,b}
++\varepsilon_{\corr,a}+\varepsilon_{\corr,b}
+=\varepsilon_{\eff,a}+\varepsilon_{\eff,b}$.
 \end{proof}
 
 For the unicyclic cycle composition, define the symmetric activation energy
@@ -2080,8 +2085,8 @@ $\mathcal{C}(p,\widetilde G(x),\widetilde G(z))
 $B-\alpha(g'-g)+\alpha(g'-g)=B$, and the second is
 $B-\alpha(g'-g)+(1-\alpha)g+\alpha g'=B+g=Z_i$.
 (ii) Apply Lemma~\ref{lem:symmetric-ea}(ii) with
-$B'=\widetilde G_i(z)-G(x)$, $B=G_i(z)-G(x)$ and use
-$|\widetilde G-G|\le\varepsilon_\eff$; the state differences are
+$B'=\widetilde G_i(z)-\widetilde G_i(x)$, $B=G_i(z)-G_i(x)$ and use
+Lemma~\ref{lem:forward-barrier} to bound $|B\prime-B|$ by $\varepsilon_i(z)+\varepsilon_i(x)$; the state differences are
 $e_{i+1}(x)$ and $e_i(x)$.
 (iii) Comparing the definitions \eqref{eq:cycle} and
 \eqref{eq:independent-shift}, both shift $G^0$ by $e(x)$ and $E_{a,i}$ by
@@ -2159,7 +2164,7 @@ the state-only shift $G^0_j\mapsto G^0_j+\lin_{c_j}(e(d))$; applying
 Theorem~\ref{thm:drc-shared} with $z_i$ and $c_j$ gives the conclusion from
 the assumed endpoint sum.\end{proof}
 
-\section{CPU benchmark: exact correlated certification and safety}
+\section{CPU benchmark: certification coverage and safety}
 \label{sec:benchmark}
 
 \subsection{Provenance, protocol, and scope}
@@ -2182,20 +2187,24 @@ pairs; for shared boxes, one offset vector per trial is applied to all
 materials. Each group receives $131{,}072$ trials per $\varepsilon$ (seed
 20261223, PCG64). The kinetic parameters are assumed: $T=298.15$~K,
 $\beta=f=38.9217$~V$^{-1}$, $U=1.23$~V, drive $0.10$~V, $E_a=1.0$~eV,
-$\alpha=0.5$, $\nu=n=1$, $\tau=1$, and for HER $a\in\{1,2\}$; the two-metal
-asymmetric $a=2$ Tafel branch accounts for a flux fraction ranging from
+$\alpha=0.5$, $\nu=n=1$, $\tau=1$, and for HER $a\in\{1,2\}$; the asymmetric $a=2$ Tafel branch accounts for a flux fraction ranging from
 $7.81\times10^{-8}$ to $2.97\%$.
 
 The benchmark compares three procedures:
 \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
-\item a \emph{uniform Lipschitz} certifier that bounds every nonlinear gap by
-a crude $4\varepsilon$ (or $2\varepsilon$ in the HER symmetric cases);
-\item the \emph{exact correlated certifiers} of
-Theorems~\ref{thm:oer-unique}, \ref{thm:drc-independent}, and~\ref{thm:her-logderiv}
-(using the closed-form B1 criteria or, for the asymmetric $a=2$ HER case, a
-golden-section/grid search combined with the global derivative bound
-\eqref{eq:her-global}, with remainder $4.88\times10^{-5}$~eV and zero
-unresolved pairs);
+\item a \emph{uniform Lipschitz} test with gap threshold $4\varepsilon$ for
+OER and DRC, and $2\varepsilon$ for both HER branches (on $|g|$ for $a=1$
+and on $\log J/\beta$ for $a=2$);
+\item \emph{task-specific certification}: exact OER and independent-box
+DRC criteria, a sufficient shared-$G$ DRC criterion, and exact symmetric
+HER criteria. For asymmetric HER, the numerical test uses a fixed grid
+of 4{,}096 equal intervals and the global derivative bound
+\eqref{eq:her-global}. Each descriptor incurs at most half a mesh width
+when replaced by its nearest grid point, giving a gap remainder of one
+mesh width for both product and shared errors. The four remainders, in eV,
+are $9.765625\times10^{-6}$, $2.44140625\times10^{-5}$,
+$4.8828125\times10^{-5}$, and $7.32421875\times10^{-5}$, respectively.
+The numerical test also checks a floating-point margin;
 \item a \emph{post-hoc MAE} heuristic requiring the mean absolute sampled
 error to be at most $0.05$~eV, which uses the true perturbation and therefore
 cannot be implemented without a reference.
@@ -2216,7 +2225,7 @@ experimental measurement.
 \subsection{Coverage and accepted-set error}
 
 Table~\ref{tab:coverage} reports certified coverage for the principal tasks
-and all four radii. Table~\ref{tab:mae} compares the exact certifiers with the
+and all four radii. Table~\ref{tab:mae} compares the task-specific certifiers with the
 post-hoc MAE heuristic at $\varepsilon=0.10$~eV. Figure~\ref{fig:certification}
 displays the four highlighted tasks and the two summary comparisons at
 $\varepsilon=0.10$~eV.
@@ -2224,12 +2233,12 @@ $\varepsilon=0.10$~eV.
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Certified coverage (uniform Lipschitz $\to$ exact correlated, in
-percent) on literature DFT inputs with synthetic uniform error boxes. Each
-entry is computed from \texttt{benchmark\_results.json}; rows with ``shared
-sufficient'' use the conservative shared-$G$ DRC bound of the supplement. All
-nonempty exact and Lipschitz acceptance sets have accepted-set error rate
-$0.00\%$ and reversal detection rate $100\%$.}
+\caption{Certified coverage (uniform Lipschitz $\to$ task-specific certification,
+in percent) on literature DFT inputs with synthetic boxes. Shared-$G$ DRC
+uses a sufficient criterion; HER $a=2$ uses numerical certification. No
+accepted errors were observed in nonempty acceptance sets. Strict-reversal
+detection was $100\%$ wherever strict reversals occurred; it is N/A for
+B1term at $0.02$~eV and shared-$G$ DRC at $0.02$ and $0.05$~eV.}
 \label{tab:coverage}
 \begin{tabularx}{\textwidth}{L{3.4cm}CCCCY}
 \toprule
@@ -2237,8 +2246,8 @@ Task & $\varepsilon=0.02$ & $\varepsilon=0.05$ & $\varepsilon=0.10$ & $\varepsil
 \midrule
 OER potential-determining step B4 & 82.35$\to$82.35 & 64.71$\to$76.47 & 23.53$\to$29.41 & 5.88$\to$5.88 & 17 \\
 OER dominant-step term B1term & 76.47$\to$100.00 & 41.18$\to$94.12 & \textbf{0.00$\to$64.71} & 0.00$\to$52.94 & 17 \\
-OER physical DRC B1drc & 88.24$\to$94.12 & 64.71$\to$88.24 & \textbf{17.65$\to$64.71} & 0.00$\to$35.29 & 17 \\
-OER physical DRC shared $G$ & 88.24$\to$100.00 & 64.71$\to$100.00 & 17.65$\to$88.24 & 0.00$\to$88.24 & 17 \\
+OER independent DRC B1drc & 88.24$\to$94.12 & 64.71$\to$88.24 & \textbf{17.65$\to$64.71} & 0.00$\to$35.29 & 17 \\
+OER shared-$G$ DRC (sufficient) & 88.24$\to$100.00 & 64.71$\to$100.00 & 17.65$\to$88.24 & 0.00$\to$88.24 & 17 \\
 OER independent ranking Oprod & 58.91$\to$65.12 & 17.83$\to$21.71 & 0.00$\to$3.10 & 0.00$\to$0.00 & 129 \\
 OER shared ranking Osh & 58.91$\to$78.29 & 17.83$\to$48.06 & \textbf{0.00$\to$27.13} & 0.00$\to$19.38 & 129 \\
 HER $a=1$ independent Hprod & 86.67$\to$86.67 & 80.00$\to$80.00 & 64.44$\to$64.44 & 48.89$\to$48.89 & 45 \\
@@ -2252,22 +2261,20 @@ HER $a=2$ shared Hsh & 82.22$\to$93.33 & 66.67$\to$84.44 & \textbf{26.67$\to$82.
 \begin{table}[t]
 \centering
 \scriptsize
-\caption{Post-hoc MAE heuristic versus exact correlated certifiers at
-$\varepsilon=0.10$~eV. The MAE rule accepts a trial when the mean absolute
-sampled free-coordinate error is at most $0.05$~eV. ``MAE accepted error''
-and ``MAE detection'' are the accepted-set reversal/tie rate and the rejection
-rate of strict reversals; the exact certifier columns are $0.00\%$ accepted
-error and $100\%$ detection on every nonempty accepted set. Values are taken
-from \texttt{benchmark\_results.json}.}
+\caption{Post-hoc MAE versus task-specific certification at
+$\varepsilon=0.10$~eV. The MAE rule accepts when the sampled mean absolute
+error is at most $0.05$~eV. Accepted error counts reversals and ties among
+accepted trials; detection is rejection among strictly reversing trials.
+Task-specific tests detected all observed strict reversals at this radius.}
 \label{tab:mae}
 \begin{tabularx}{\textwidth}{L{3.8cm}CCCCC}
 \toprule
-Task & MAE accepted error (\%) & MAE detection (\%) & Exact error (\%) & Exact coverage (\%) & $n$ \\
+Task & MAE accepted error (\%) & MAE detection (\%) & Certified-set error (\%) & Certified coverage (\%) & $n$ \\
 \midrule
 OER potential-determining step B4 & 8.59 & 59.43 & 0.00 & 29.41 & 17 \\
 OER dominant-step term B1term & 1.96 & 75.97 & 0.00 & 64.71 & 17 \\
-OER physical DRC B1drc & 3.00 & 58.41 & 0.00 & 64.71 & 17 \\
-OER physical DRC shared $G$ & 0.38 & 80.87 & 0.00 & 88.24 & 17 \\
+OER independent DRC B1drc & 3.00 & 58.41 & 0.00 & 64.71 & 17 \\
+OER shared-$G$ DRC (sufficient) & 0.38 & 80.87 & 0.00 & 88.24 & 17 \\
 OER independent ranking Oprod & \textbf{16.70} & 55.96 & 0.00 & 3.10 & 129 \\
 OER shared ranking Osh & 12.39 & 58.48 & 0.00 & 27.13 & 129 \\
 HER $a=1$ independent Hprod & 6.40 & 57.27 & 0.00 & 64.44 & 45 \\
@@ -2283,13 +2290,13 @@ HER $a=2$ shared Hsh & 3.90 & 68.72 & 0.00 & 82.22 & 45 \\
 \includegraphics[width=\textwidth]{figures/fig2_certification.pdf}
 \caption{Certified coverage and accepted-set safety at
 $\varepsilon\in\{0.02,0.05,0.10,0.15\}$~eV. (a)--(d) Coverage curves for the
-four highlighted tasks: exact correlated certification (solid) versus the
+four highlighted tasks: task-specific certification (solid) versus the
 uniform Lipschitz bound (dashed). At $\varepsilon=0.10$~eV the visible jumps
-are $0.0\%\to64.7\%$ (OER dominant-step term), $17.7\%\to64.7\%$ (OER
+are $0.0\%\to64.7\%$ (OER dominant-step term), $17.6\%\to64.7\%$ (OER
 physical DRC), $0.0\%\to27.1\%$ (OER shared ranking), and
 $26.7\%\to82.2\%$ (HER $a=2$ shared ranking). (e) Coverage at
 $\varepsilon=0.10$~eV across tasks. (f) Accepted-set silent reversal/tie rate
-of the post-hoc MAE heuristic (bars; up to $16.70\%$) versus the exact
+of the post-hoc MAE heuristic (bars; up to $16.70\%$) versus the task-specific
 certifiers (teal dots, $0.00\%$). All numbers are computed directly from
 \texttt{benchmark\_results.json}.}
 \label{fig:certification}
@@ -2298,7 +2305,7 @@ certifiers (teal dots, $0.00\%$). All numbers are computed directly from
 The deterministic numerical checks of the DRC layer are within machine
 precision: across the four radii, the maximum normalized vertex error of the
 closed-form B1 criterion is $4.03\times10^{-16}$, the maximum error against a
-central difference with step $10^{-5}$ is $1.60\times10^{-12}$, and the
+central difference with step $10^{-5}$ is at most $1.61\times10^{-12}$, and the
 maximum absolute steady-state VHT residual is $4.00\times10^{-15}$. The search
 for the asymmetric $a=2$ shared certifier reports zero unresolved pairs; all
 remaining pairs admit explicit reversal witnesses in the JSON.
@@ -2318,7 +2325,7 @@ MAE.
 existence threshold $b_\ast=\gamma^2/(2L)$ for $\gamma=L=1$: two roots below,
 one double root at $b_\ast$, none above. (b) Analytic index flip in which
 $F_t$ has a strict local minimum at $0$ while $q_{-1}$ has a strict local
-maximum, with $(t^2,t)=(0.0625,0.25)$ below arbitrary small budgets. (c) Tight
+maximum, shown at the fixed illustrative value $t=0.25$. (c) Tight
 isolated-peak localization bound $|g|\le2\sqrt{\varepsilon/\kappa}=2$ for
 $F(g)=-g^2/2$, $\kappa=1$, $\varepsilon=1$, together with the perturbation
 $e(g)=\min\{1,g^2/2-1\}$ attaining the endpoint at $g=2$. (d) OER flat
@@ -2340,7 +2347,7 @@ Pillar~A turns energy, force, and Hessian budgets into a continued critical
 point, its Morse index, and its value and barrier errors, with constants that
 are sharp at the relevant thresholds. Pillar~B turns exact finite boxes into
 categorical and ranking conclusions; the linear radius functional preserves
-the correlation structure of the error vector, which is why the exact
+the correlation structure of the error vector, which is why the task-specific
 certifiers can certify far more groups than a uniform Lipschitz estimate
 without ever producing a false accepted ranking in the benchmark. The
 counterexamples explain why neither layer can be replaced by informal
@@ -2403,17 +2410,16 @@ independent follow-up rather than claimed here.
 We have given a machine-checked transfer theory from local
 potential-surface budgets to catalytic observables. On the local side, a
 spectral gap and a Lipschitz Hessian produce a unique continued critical
-point, preserve Morse inertia, and bound value and barrier errors with sharp
-constants; analytic counterexamples show the exact failure thresholds. On the
-finite-dimensional side, exact correlated box criteria certify OER
-potential-determining steps and overpotentials, physical degree-of-rate-control
-orderings under independent and shared state/transition-state errors, and
-HER activities across symmetric and asymmetric VHT branches. The end-to-end
+point, preserve Morse inertia, and bound value and barrier errors with explicit
+constants; analytic counterexamples delimit the guarantees. On the
+finite-dimensional side, exact OER and independent-box DRC criteria,
+a sufficient shared-$G$ DRC criterion, and exact symmetric HER interval
+criteria complement numerical certification for asymmetric HER. The end-to-end
 theorems compose these results through free-energy decompositions. The
 reproducible benchmark on literature DFT adsorption data with synthetic error
 boxes and 131{,}072 trials per group per radius illustrates the practical
-gain: at $\varepsilon=0.10$~eV the exact certifiers raise coverage from
-$0\%$ to $64.7\%$ (OER dominant-step term), $17.7\%$ to $64.7\%$ (OER physical
+gain: at $\varepsilon=0.10$~eV the task-specific certifiers raise coverage from
+$0\%$ to $64.7\%$ (OER dominant-step term), $17.6\%$ to $64.7\%$ (OER physical
 DRC), $0\%$ to $27.1\%$ (OER shared ranking), and $26.7\%$ to $82.2\%$
 (asymmetric HER shared ranking), with $0.00\%$ accepted-set error, while a
 post-hoc MAE heuristic accepts silent reversals at rates up to $16.70\%$.
@@ -2427,10 +2433,9 @@ environment declarations, only the standard axioms, and
 The Lean~4.36.0 development lives in
 \codepath{lean/Conjectures/MLIPFaithfulness/}. Table~\ref{tab:modules}
 summarizes the eleven modules. The counts are exact source-keyword counts of
-public \texttt{theorem} declarations; the audit in
-\codepath{Audit.lean} additionally counts 74 public \texttt{def}, 8
+public \texttt{theorem} declarations; a source tally additionally counts 74 public \texttt{def}, 8
 \texttt{structure}, and 5 \texttt{abbrev} declarations (201 public source
-declarations in total) and 470 environment declarations, with
+declarations in total). The audit in \codepath{Audit.lean} reports 470 environment declarations, with
 \texttt{nonstandard=0} and only the three standard axioms.
 
 \begin{table}[h]
@@ -2467,7 +2472,7 @@ The audit checks every declaration with \texttt{Lean.collectAxioms} and rejects
 any dependency outside \texttt{\{propext, Classical.choice, Quot.sound\}}. It
 counts public theorems while excluding generated projections and private
 implementation auxiliaries. The audit result is
-\texttt{Lean.collectAxioms imported\_modules=11},
+\texttt{imported\_modules=10}, \texttt{modules\_with\_audit=11},
 \texttt{declarations=470}, \texttt{public\_theorems=114},
 \texttt{union=[propext, Classical.choice, Quot.sound]}, \texttt{nonstandard=0}.
 The phrase ``public theorem'' follows the module's predicate: a
@@ -2485,8 +2490,8 @@ finite-sample numerical estimates and are reported as such.
 
 \paragraph{Complete declaration correspondence.}
 Tables~\ref{tab:corr1}--\ref{tab:corr4} map every theorem-like result of the
-main text to its exact Lean declaration and source location. The four
-namespaces are
+main text to its exact Lean declaration and source location. The main
+namespaces include
 \codepath{MLIPFaithfulness} (local persistence and counterexamples),
 \codepath{Conjectures.MLIPFaithfulness} (finite boxes and transfer),
 \codepath{Conjectures.MLIPFaithfulness.OER} (OER and kinetics
@@ -2580,8 +2585,8 @@ Lemma~\ref{lem:drc-row} & \codepath{Conjectures.MLIPFaithfulness.DRC.row_denom} 
  & \codepath{Conjectures.MLIPFaithfulness.DRC.physical_derivative} & \codepath{PhysicalDRC.lean:70} \\
  & \codepath{Conjectures.MLIPFaithfulness.DRC.control_eq} & \codepath{PhysicalDRC.lean:210} \\
 Lemma~\ref{lem:drc-compare} & \codepath{Conjectures.MLIPFaithfulness.DRC.compare_iff} & \codepath{PhysicalDRC.lean:96} \\
- & \codepath{Conjectures.MLIPFaithfulness.DRC.independent_iff} & \codepath{PhysicalDRC.lean:120} \\
-Theorems~\ref{thm:drc-independent} and \ref{thm:drc-independent-physical} & \codepath{Conjectures.MLIPFaithfulness.DRC.independent_terms} & \codepath{PhysicalDRC.lean:219} \\
+Theorem~\ref{thm:drc-independent} & \codepath{Conjectures.MLIPFaithfulness.DRC.independent_iff} & \codepath{PhysicalDRC.lean:120} \\
+Theorem~\ref{thm:drc-independent-physical} & \codepath{Conjectures.MLIPFaithfulness.DRC.independent_terms} & \codepath{PhysicalDRC.lean:219} \\
  & \codepath{Conjectures.MLIPFaithfulness.DRC.independent_control_iff} & \codepath{PhysicalDRC.lean:229} \\
 Theorem~\ref{thm:drc-shared} & \codepath{Conjectures.MLIPFaithfulness.DRC.shared_sufficient} & \codepath{PhysicalDRC.lean:151} \\
  & \codepath{Conjectures.MLIPFaithfulness.DRC.state_terms} & \codepath{PhysicalDRC.lean:183} \\

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the three vector figures for the M1 faithfulness paper.
 
-All numerical series in Figures 2 and 3(c) are read directly from
+All numerical series in Figures 2 and 3(e) are read directly from
 ``studies/mlip-mechanism-faithfulness/evidence/benchmark_results.json``.
 The schematic architecture (Figure 1) and the analytic counterexample panels
 in Figure 3 use only the closed-form expressions proved in the paper.
@@ -104,11 +104,11 @@ def fig_architecture():
         fc="white", ec=TEAL, lw=0.9, fs=6.7)
     box(26.5, 43.3, 23.5, 7.0,
         "A2  Morse inertia kept\n"
-        "$(1,\\,d-1)$ stays definite",
+        "$(1,\\,d-1)$ is indefinite if $d>1$",
         fc="white", ec=TEAL, lw=0.9, fs=6.7)
     box(26.5, 32.8, 23.5, 8.6,
         "A3  value and barrier error\n"
-        "$|\\Delta\\tilde G-\\Delta G|$\n"
+        "$|\\Delta W-\\Delta V|$\n"
         "$\\leq 2D+2GF^2(\\gamma^{-2}+\\gamma'^{-2})$",
         fc="white", ec=TEAL, lw=0.9, fs=6.4)
 
@@ -126,8 +126,8 @@ def fig_architecture():
         fc="white", ec=AMBER, lw=0.9, fs=6.6)
 
     # Pillar B boxes
-    box(79.5, 52.0, 19.5, 7.6, "B1--B2  exact robust\nrankings (OER, DRC, HER)", fc="white", ec=TEAL, lw=0.9, fs=6.4)
-    box(79.5, 43.2, 19.5, 7.4, "B3  isolated-peak window\n$2\\sqrt{\\varepsilon/\\kappa}$", fc="white", ec=TEAL, lw=0.9, fs=6.4)
+    box(79.5, 52.0, 19.5, 7.6, "B1--B2\nRobust rankings\n(OER, DRC, HER)", fc="white", ec=TEAL, lw=0.9, fs=6.4)
+    box(79.5, 43.2, 19.5, 7.4, "B3  Peak window\n$2\\sqrt{\\varepsilon/\\kappa}$", fc="white", ec=TEAL, lw=0.9, fs=6.4)
     box(79.5, 32.8, 19.5, 9.0, "B4  shared-error DRC\nand kinetic transfer", fc="white", ec=TEAL, lw=0.9, fs=6.4)
 
     # Arrows
@@ -145,7 +145,7 @@ def fig_architecture():
     box(1.0, 16.5, 98.0, 11.5,
         "Sharp boundaries and counterexamples.  "
         "A4: arbitrarily small $(\\varepsilon_E,\\varepsilon_F)$ flip the Morse index;\n"
-        "cubic critical points vanish at $\\varepsilon_F=\\gamma^2/(2L)$;  "
+        "cubic branches merge at $\\varepsilon_F=\\gamma^2/(2L)$;  "
         "$\\Delta\\tilde V$ keeps the relative barrier error at $1$.\n"
         "B5: equal or smaller post-hoc MAE reverses the OER ranking.",
         fc="white", ec=CORAL, lw=0.9, fs=6.7)
@@ -193,7 +193,7 @@ def fig_benchmark():
         ax.plot(eps_list, lip, marker="o", ms=3.2, ls="--", color=SLATE,
                 label="uniform Lipschitz")
         ax.plot(eps_list, ex, marker="s", ms=3.2, ls="-", color=color,
-                label="exact correlated")
+                label="task-specific")
         ax.set_xlim(0.015, 0.155)
         ax.set_ylim(-5, 108)
         ax.set_xticks([0.02, 0.05, 0.10, 0.15])
@@ -203,7 +203,7 @@ def fig_benchmark():
         ax.set_ylabel("certified coverage (%)", fontsize=8.3)
         ax.tick_params(labelsize=7.4)
         if idx == 0:
-            ax.legend(loc="lower left", fontsize=6.8, handlelength=1.4)
+            ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.26), fontsize=6.8, handlelength=1.4)
         # annotate epsilon = 0.10
         i10 = 2
         ax.annotate(f"{ex[i10]:.1f}%", (0.10, ex[i10]),
@@ -230,7 +230,7 @@ def fig_benchmark():
     ex = [100 * _task(0.10, t)["exact"]["coverage"] for t, _ in bar_tasks]
     h = 0.36
     ax.barh(y + h / 2, lip, height=h, color=SLATE, alpha=0.65, label="Lipschitz")
-    ax.barh(y - h / 2, ex, height=h, color=TEAL, alpha=0.95, label="exact")
+    ax.barh(y - h / 2, ex, height=h, color=TEAL, alpha=0.95, label="task-specific")
     ax.set_yticks(y)
     ax.set_yticklabels([lab for _, lab in bar_tasks], fontsize=7.2)
     ax.invert_yaxis()
@@ -238,7 +238,7 @@ def fig_benchmark():
     ax.set_xlabel("coverage at $\\varepsilon=0.10$ eV (%)", fontsize=8.1)
     ax.set_title("(e) Coverage at $\\varepsilon=0.10$ eV", fontsize=8.6, pad=4)
     ax.tick_params(axis="x", labelsize=7.4)
-    ax.legend(loc="upper right", fontsize=6.8, handlelength=1.2)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.11), ncol=2, fontsize=6.8, handlelength=1.2)
     for yi, v in zip(y, ex):
         ax.text(min(v + 2, 106), yi - h / 2, f"{v:.1f}", va="center",
                 fontsize=6.5, color=TEAL)
@@ -261,19 +261,21 @@ def fig_benchmark():
     y2 = np.arange(len(mae_tasks))
     colors = [CORAL if v == max(mae) else AMBER for v in mae]
     ax.barh(y2, mae, height=0.52, color=colors, alpha=0.9)
-    ax.plot(exact_err, y2, "o", color=TEAL, ms=4.2, label="exact certifier (0.00%)")
+    ax.plot(exact_err, y2, "o", color=TEAL, ms=4.2, label="certified set (0.00%)")
     ax.set_yticks(y2)
     ax.set_yticklabels([lab for _, lab in mae_tasks], fontsize=7.2)
     ax.invert_yaxis()
-    ax.set_xlim(0, 26.0)
+    ax.set_xlim(-1.5, 26.0)
+    ax.set_xticks([0, 5, 10, 15, 20, 25])
+    ax.set_ylim(len(y2)-0.15, -0.7)
     ax.set_xlabel("accepted-set error rate (%)", fontsize=8.1)
-    ax.set_title("(f) Silent reversals at $\\varepsilon=0.10$ eV", fontsize=8.6, pad=4)
+    ax.set_title("(f) Reversals or ties at $\\varepsilon=0.10$ eV", fontsize=8.6, pad=4)
     ax.tick_params(axis="x", labelsize=7.4)
     ax.legend(loc="upper right", fontsize=6.8, handlelength=1.2)
     for yi, v in zip(y2, mae):
         ax.text(v + 0.35, yi, f"{v:.2f}", va="center", fontsize=6.5, color=NAVY)
 
-    fig.suptitle("Exact correlated certification versus uniform Lipschitz bounds and post-hoc MAE",
+    fig.suptitle("Task-specific certification versus uniform Lipschitz bounds and post-hoc MAE",
                  fontsize=9.6, color=NAVY, y=0.988)
     savefig_clean(fig, HERE / "fig2_certification.pdf")
     plt.close(fig)
@@ -341,7 +343,7 @@ def fig_counterexamples():
     e = np.minimum(1.0, 0.5 * xg ** 2 - 1.0)
     ax_c.plot(xg, F, color=NAVY, lw=1.1, label=r"$F(g)=-g^2/2$")
     ax_c.plot(xg, F + e, color=AMBER, lw=1.1, ls="--", label=r"$F(g)+e(g)$")
-    ax_c.axhline(-1.0, color=CORAL, lw=0.8, ls=":", label=r"level $F(0)-2\varepsilon$")
+    ax_c.axhline(-2.0, color=CORAL, lw=0.8, ls=":", label=r"level $F(0)-2\varepsilon$")
     ax_c.axvspan(-2, 2, color=TEAL, alpha=0.08)
     ax_c.axvline(-2, color=TEAL, lw=0.7, ls="--")
     ax_c.axvline(2, color=TEAL, lw=0.7, ls="--")
@@ -400,8 +402,7 @@ def fig_counterexamples():
     ax_e.set_xlim(0.350, 0.432)
     ax_e.set_xlabel(r"theoretical overpotential $\eta$ (eV)", fontsize=8.2)
     ax_e.set_title("(e) B5 ranking reversal at equal or smaller MAE", fontsize=8.8, pad=4)
-    ax_e.text(b5["cases"]["nominal"]["eta_eV"][0], -0.28, "A", ha="center", va="bottom", fontsize=6.8, color=NAVY)
-    ax_e.text(b5["cases"]["nominal"]["eta_eV"][1], -0.28, "B", ha="center", va="bottom", fontsize=6.8, color=AMBER)
+    ax_e.legend(loc="center", bbox_to_anchor=(1.35, 0.55), title="Catalyst")
     ax_e.tick_params(labelsize=7.2)
 
     fig.tight_layout(rect=[0, 0, 1, 0.985])

@@ -11,8 +11,8 @@ No GPU and no network access are required.
 |---|---|
 | `saddle_certifier.py` | Scalar checks for local persistence and barrier bounds (A1–A3). |
 | `oer_certifier.py` | Four-step OER step energies, overpotential, exact PDS margin, product/shared ranking, MAE counterexample verification. |
-| `drc_certifier.py` | Exact independent and shared-$G$ physical DRC criteria, using rational arithmetic for strict signs and LP/vertex checks where needed. |
-| `her_vht_certifier.py` | VHT steady state, current, symmetric closed form, product/shared ranking, grid plus global derivative bound for asymmetric $a=2$ ranking. |
+| `drc_certifier.py` | Exact independent-box DRC criterion and a sufficient shared-$G$ DRC bound. Rational arithmetic is used for strict affine-score comparisons. |
+| `her_vht_certifier.py` | VHT steady state, current, exact symmetric product/shared criteria, and numerical certification of asymmetric rankings on a fixed grid with a proven derivative remainder. |
 | `benchmarks.py` | Literature DFT adsorption free energies plus synthetic uniform error boxes; 131,072-trial benchmark driver. |
 | `cli.py` | Command-line entry point `python3 -m mlip_faithfulness.cli benchmark`. |
 
@@ -35,7 +35,7 @@ The persisted evidence has provenance label
   fitted experimental rates.
 
 This layer runs no MLIP model inference and is not a wet-lab validation; it
-tests the exact finite-box certifiers on literature DFT inputs with synthetic
+tests the finite-box certifiers on literature DFT inputs with synthetic
 error boxes.
 
 ## Commands

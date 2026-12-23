@@ -13,7 +13,7 @@ Machine-checked transfer bounds from local MLIP potential-surface budgets to sad
 
 ## Key result
 
-The paper builds an explicit two-block transfer theory. Pillar A turns local potential-surface budgets $(\varepsilon_E,\varepsilon_F,\varepsilon_H)$ on a finite-dimensional slice into a unique continued critical point, preserved Morse inertia, and explicit value and barrier error bounds; analytic counterexamples mark the sharp failure thresholds $\varepsilon_F=\gamma^2/(2L)$, index flips at arbitrarily small energy/force errors, and relative barrier error $1$ under vanishing absolute errors. Pillar B gives necessary-and-sufficient finite-box ranking criteria for affine OER step energies, physical degree-of-rate-control derivatives of a unicyclic kinetic model, and two-path Volmer--Heyrovsky--Tafel HER kinetics, including shared-error variants. Transfer theorems compose these blocks through free-energy decompositions.
+The paper builds an explicit two-block transfer theory. Pillar A turns local potential-surface budgets $(\varepsilon_E,\varepsilon_F,\varepsilon_H)$ on a finite-dimensional slice into a unique continued critical point, preserved Morse inertia, and explicit value and barrier error bounds; analytic counterexamples mark the sharp failure thresholds $\varepsilon_F=\gamma^2/(2L)$, index flips at arbitrarily small energy/force errors, and relative barrier error $1$ under vanishing absolute errors. Pillar B distinguishes exact OER criteria, a necessary-and-sufficient physical DRC criterion for independent row and state boxes, a sufficient shared-error DRC criterion, and exact symmetric Volmer–Heyrovsky–Tafel (HER) ranking criteria. The asymmetric HER benchmark uses numerical certification on a fixed grid with a proven Lipschitz remainder. Transfer theorems compose these blocks through free-energy decompositions.
 
 ## Trust boundaries
 
@@ -28,10 +28,10 @@ The paper builds an explicit two-block transfer theory. Pillar A turns local pot
 lake build Conjectures.MLIPFaithfulness.Main
 
 # Reproduce the paper PDF (tectonic)
-cd studies/mlip-mechanism-faithfulness/paper && tectonic main.tex
+(cd studies/mlip-mechanism-faithfulness/paper && "${TECTONIC:-tectonic}" main.tex)
 
 # Regenerate the three vector figures from the persisted JSON evidence
-python3 studies/mlip-mechanism-faithfulness/paper/figures/make_figures.py
+python3 -B studies/mlip-mechanism-faithfulness/paper/figures/make_figures.py
 
 # Reproduce the CPU benchmark
 PYTHONPATH=studies/mlip-mechanism-faithfulness/tools \
@@ -46,7 +46,7 @@ Compile verification on 2026-12-23: tectonic exit 0, 0 Error, 0 Undefined refere
 
 - `paper/main.tex` — manuscript source (34 pages including complete declaration correspondence).
 - `paper/main.pdf` — compiled manuscript.
-- `paper/references.bib` — bibliography (9 external references).
+- `paper/references.bib` — bibliography (10 external references).
 - `paper/figures/fig1_architecture.pdf` — end-to-end error-transfer architecture.
 - `paper/figures/fig2_certification.pdf` — 131,072-trial coverage and safety benchmark.
 - `paper/figures/fig3_counterexamples.pdf` — counterexample and sharpness geometry.
@@ -57,10 +57,10 @@ Compile verification on 2026-12-23: tectonic exit 0, 0 Error, 0 Undefined refere
 
 ## Page guide (`main.pdf`, 34 pages)
 
-- p. 1 Title and abstract; p. 2 Contents; pp. 3–4 Introduction; pp. 4–8 Preliminaries.
+- p. 1 Title and abstract; p. 2 Trust boundary and contents; pp. 3–4 Introduction; pp. 4–8 Preliminaries.
 - p. 5 Figure 1; p. 8 Pillar A start; p. 13 Pillar B start; p. 21 Transfer start.
-- p. 25 CPU benchmark start; p. 26 Tables 1–2; p. 27 Figure 2 and Discussion; p. 28 Figure 3.
-- p. 29 Conclusion and Formal Verification; p. 30 Table 3 and Table 4 start; p. 31 Tables 4 (cont.)–5; p. 32 Tables 6–7; p. 33 Table 7 (cont.), Code and data availability, References; p. 34 References (cont.).
+- p. 25 CPU benchmark start; p. 26 Table 1 and Discussion; p. 27 Table 2 and Conclusion; p. 28 Figure 2; p. 29 Figure 3.
+- p. 28 Formal Verification; p. 30 Table 3 and Table 4 start; p. 31 Tables 4 (cont.)–5; p. 32 Tables 6–7; p. 33 Table 7 (cont.), Code and data availability, References; p. 34 References (cont.).
 
 ## See also
 
