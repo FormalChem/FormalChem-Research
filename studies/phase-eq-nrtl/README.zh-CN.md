@@ -103,7 +103,7 @@ flowchart TD
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键图表 / 对应源码与证书 |
 |---|---|---|
-| 10 分钟掌握主结果、创新边界与工程定位 | 第 1 节（pp. 2–3）、第 8 节（pp. 12–14） | — |
+| 10 分钟掌握主结果、创新边界与工程定位 | 第 1 节（pp. 2–3）、第 8 节（pp. 12–13） | — |
 | 理解开单纯形、TPD 等价性、列约定与二阶导数恒等式 | 第 2 节（pp. 3–4）：定理 2.6、备注 2.9、定理 2.11–2.12 | [`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
 | 精读 $O(n^2)$ 严格凸性判据、信任边界与预筛流程 | 第 3 节（pp. 5–6）：定义 3.1–3.2、定理 3.3–3.4、推论 3.5、备注 3.6 | [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
 | 查看对称截面标定、$\alpha\to 0$ 精确紧致性与随机检验 | 第 4 节（pp. 6–8）：定理 4.1、备注 4.2、命题 4.3 | 图 1（p. 8）、图 2（p. 9）；[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |

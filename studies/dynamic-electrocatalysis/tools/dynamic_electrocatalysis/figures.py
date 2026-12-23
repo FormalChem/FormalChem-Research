@@ -47,8 +47,19 @@ from .co2rr_periodic import (
     scan_frequency_duty,
     slow_limit_fe,
 )
+import sys
+from pathlib import Path
+
 from .exp_atlas import build_atlas, p_cap_band
 
+_TEMPLATES_DIR = Path(__file__).resolve().parents[4] / "templates"
+if str(_TEMPLATES_DIR) not in sys.path:
+    sys.path.insert(0, str(_TEMPLATES_DIR))
+from formalchem_figstyle import (  # noqa: E402
+    AMBER, CORAL, NAVY, PALETTE, SLATE, TEAL, apply_formalchem_style,
+)
+
+apply_formalchem_style()
 plt.rcParams.update({
     "font.size": 9.5,
     "axes.labelsize": 10,
@@ -61,14 +72,14 @@ plt.rcParams.update({
 })
 
 COL = {
-    "blue": "#1f5fa8",
-    "red": "#c0392b",
-    "green": "#1b8a5a",
-    "orange": "#d97706",
-    "purple": "#6b3fa0",
-    "brown": "#7c4a1e",
-    "gray": "#555555",
-    "teal": "#0e7c86",
+    "blue": NAVY,
+    "red": CORAL,
+    "green": PALETTE[6],
+    "orange": AMBER,
+    "purple": PALETTE[5],
+    "brown": PALETTE[7],
+    "gray": SLATE,
+    "teal": TEAL,
 }
 
 

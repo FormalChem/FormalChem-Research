@@ -110,7 +110,8 @@ ax.set_xlabel(r"family parameter $k$")
 ax.set_ylabel(r"defect ratio $\rho_k$ (log scale)")
 ax.set_title(r"(b) Exact log-concavity defect ratio $\rho_k$", loc="left",
              fontsize=9.4)
-ax.legend(loc="lower right", fontsize=7.2)
+ax.legend(loc="upper left", fontsize=7.0, frameon=True, facecolor="white",
+          framealpha=0.92, edgecolor="none")
 
 fig.subplots_adjust(wspace=0.32)
 out = Path(__file__).resolve().parent / "fig_comb_exact.pdf"

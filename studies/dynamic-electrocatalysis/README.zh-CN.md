@@ -122,8 +122,8 @@
 
 ## 5. 编译与引用质量
 
-- 在 `paper/` 目录使用 `formalchem-paper.sty` 样式包编译，生成 `main.pdf`（27 页，A4）。
-- 编译统计：**0 Error**、**0 Undefined references/citations**、**0 hyperref PDF string warning**、**0 Overfull `\hbox`**、0 缺失字符；仅有若干轻微 Underfull `\hbox` 提示（不影响排版）。
+- 在 `paper/` 目录使用 `tectonic main.tex`（基于 `formalchem-paper.sty` 样式包）编译，生成 `main.pdf`（27 页，A4）。
+- 编译统计：**0 Error**、**0 Undefined references/citations**、**0 hyperref PDF string warning**、**0 严重 Overfull `\hbox`**（无 $>5\mathrm{pt}$ 溢出）、0 缺失字符；仅有若干轻微 Underfull `\hbox` 提示（不影响排版）。
 - `references.bib`：共 **54 条**文献（均经 Crossref/arXiv 元数据核对），正文 `\cite` 覆盖率 **100%**（0 条未引用、0 条缺失）。
 
 ---

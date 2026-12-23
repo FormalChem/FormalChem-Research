@@ -71,9 +71,11 @@ def draw_panel(ax, spec, dbar, Delta, title, median_text, exact_text):
     ax.vlines(xs, 0, ms, color=COLORS["navy"], linewidth=1.4, zorder=2)
     ax.scatter(xs, ms, color=COLORS["navy"], s=22, zorder=3)
     for v, m in spec.items():
+        dx = 5 if v == 2 else 0
+        ha = "left" if v == 2 else "center"
         ax.annotate(
-            f"{m}", (v, m), textcoords="offset points", xytext=(0, 5),
-            ha="center", va="bottom", fontsize=8.0, color=COLORS["navy"],
+            f"{m}", (v, m), textcoords="offset points", xytext=(dx, 5),
+            ha=ha, va="bottom", fontsize=8.0, color=COLORS["navy"],
         )
     s_avg = float(sp.sqrt(dbar - 1))
     s_delta = float(sp.sqrt(Delta - 1))
@@ -83,14 +85,14 @@ def draw_panel(ax, spec, dbar, Delta, title, median_text, exact_text):
     ax.axvline(s_delta, color=COLORS["teal"], linestyle=":", linewidth=1.1)
     ax.axvline(0.0, color=COLORS["slate"], linewidth=0.5, alpha=0.6)
     ax.set_xlim(min(xs) - 1.25, max(xs) + 1.45)
-    ax.set_ylim(0, max(ms) * 1.42)
+    ax.set_ylim(0, max(ms) * 1.48)
     ax.set_xlabel(r"eigenvalue $\lambda$")
     ax.set_ylabel("multiplicity")
     ax.set_title(title, loc="left")
-    bbox = dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="none", alpha=0.88)
-    ax.text(0.02, 0.975, exact_text, transform=ax.transAxes, ha="left", va="top",
+    bbox = dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="none", alpha=0.90)
+    ax.text(0.98, 0.96, exact_text, transform=ax.transAxes, ha="right", va="top",
             fontsize=8.0, color=COLORS["slate"], bbox=bbox)
-    ax.text(0.02, 0.865, median_text, transform=ax.transAxes, ha="left", va="top",
+    ax.text(0.98, 0.84, median_text, transform=ax.transAxes, ha="right", va="top",
             fontsize=8.0, color=COLORS["coral"], bbox=bbox)
 
 
