@@ -28,8 +28,8 @@
 
 ## At a Glance
 
-- **23 self-contained studies** under [`studies/`](studies/) — **514 compiled paper pages**, a Chinese deep-dive guide for every study, and **10,550 in-house Lean 4 files**: **1,536** in the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462) and **9,014** in bundled study workspaces and evidence, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total).
-- **Verification standard:** every kernel-checked theorem has zero `sorry`, no custom axioms, and depends only on `{propext, Classical.choice, Quot.sound}`. Each study states its own trust boundary — what is proved in the Lean kernel, what is certified by exact-arithmetic replay, and what is proved analytically in the paper. Nineteen audited statement files are byte-locked in [`registry/statement_hashes.json`](registry/statement_hashes.json).
+- **23 self-contained studies** under [`studies/`](studies/) — **517 compiled paper pages**, a Chinese deep-dive guide for every study, and **1,762 `.lean` files in the tree**: **1,536** under the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462), **155** under `studies/`, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total). The repository tracks **2,415 files** in total; `studies/` holds **725 files / 42 MB**.
+- **Verification standard:** every kernel-checked theorem has zero `sorry`, no custom axioms, and depends only on `{propext, Classical.choice, Quot.sound}`. Each study states its own trust boundary — what is proved in the Lean kernel, what is certified by exact-arithmetic replay, and what is proved analytically in the paper. All **19/19** audited statement files remain byte-locked in [`registry/statement_hashes.json`](registry/statement_hashes.json).
 
 | Repository | Role |
 |---|---|
@@ -41,10 +41,22 @@
 
 ## Featured Highlights
 
-- **Two-Dimensional Lennard–Jones Crystallization** — exact zero-gap crystallization for the two-dimensional untruncated (12,6) potential: periodic global uniqueness at the triangular lattice $a^\star A_2$, finite-$N$ local crystallization, and a zero-oracle proof checked entirely in the Lean kernel. [Study](studies/lj2d-crystallization/) · [PDF](studies/lj2d-crystallization/paper/main.pdf) · [中文解读](studies/lj2d-crystallization/README.zh-CN.md)
+- **Pulsed Electrocatalysis: Strict Limits and Design Rules** — a machine-checked envelope theory for periodic operation: a universal dynamic envelope bound for any periodic occupation measure, a pure-potential pulsing no-go theorem, a binding-energy-modulation envelope with a two-step linear-scaling closed form and convexity threshold $u_c = 2\ln[(1-\alpha)/\alpha]$, a slow-pulse selectivity bound, and an electrolyzer capacitive frequency cutoff. [Study](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文解读](studies/dynamic-electrocatalysis/README.zh-CN.md)
+- **Parameter-Free Falsification of Electrocatalytic Mechanisms** — curvature, inversion, and order-transfer-coefficient theory that falsifies mechanisms directly from macroscopic polarization curves: a Tafel curvature no-go theorem with a smooth coupled boundary layer, the exact Frumkin curvature threshold with end-to-end two-step inversion, an RDS-free reaction-order/transfer-coefficient cone, and spanning-tree response boxes for arbitrary linear networks. [Study](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文解读](studies/mechanism-falsification/README.zh-CN.md)
 - **Perdew–Sun Exact Exchange** — unconditional kernel proof of the global Perdew–Sun exact-exchange bounds for all finite-rank, trace-class, and compact one-body density matrices: $C < 1.09183955 < 1.091840$, $C/2^{1/3} < 0.867$, and $F_x < 1.17335772 < 1.174$, together with the exact two-electron constant $C_2 = C_1 > 1.091817185$. [Study](studies/perdew-sun-exact-exchange/) · [PDF](studies/perdew-sun-exact-exchange/paper/main.pdf) · [中文解读](studies/perdew-sun-exact-exchange/README.zh-CN.md)
-- **Three-Dimensional Morse $M_8(3.0)$** — unconditional global optimality and uniqueness of the eight-particle Morse cluster at $\rho = 3$: the unique global minimizer modulo $\mathrm{E}(3)\times S_8$ is the $D_{2d}$ snub disphenoid. [Study](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文解读](studies/morse8-global-optimality/README.zh-CN.md)
 - **Refined Bessis–Moussa–Villani Conjecture at $d = 3, m = 5$** — unconditional resolution of the refined lower-bound conjecture for every order $n \ge 1$, together with the quintic continuum limit. [Study](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文解读](studies/refined-bmv-d3-m5/README.zh-CN.md)
+- **Enzymatic Chemical Reaction Network Theory** — machine-checked resolutions of two open conjectures: Joshi–Nguyen Conjecture 9.1 for every cycle length and Vassena Conjecture 3.1 over the full 16-parameter positive orthant. [Study](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文解读](studies/enzyme-crnt/README.zh-CN.md)
+- **Mohar's Median Eigenvalue Conjecture** — $|\lambda_h|, |\lambda_l| \le \sqrt{d-1}$ for every graph of maximum degree at most $d$ and every integer $d \ge 2$, together with counterexamples to the average-degree relaxation and quantitative spectral gaps. [Study](studies/mohar-median-eigenvalues/) · [PDF](studies/mohar-median-eigenvalues/paper/main.pdf) · [中文解读](studies/mohar-median-eigenvalues/README.zh-CN.md)
+
+## v3.0 Publication Standard & Repository Slim-Down
+
+- **Unified publication template:** all 23 `studies/<slug>/paper/` directories carry a byte-identical copy of [`templates/formalchem-paper.sty`](templates/formalchem-paper.sty) (typed `\fcPaperMeta` metadata, trust-boundary boxes, shared section/header styling). Figures and TikZ architecture diagrams follow the shared [`templates/formalchem_figstyle.py`](templates/formalchem_figstyle.py) palette and styles; conventions are documented in [`templates/README.md`](templates/README.md).
+- **Proofs in mathematical prose:** all 17 papers whose main text previously mixed Lean into proofs now present layer-B mathematical proofs in the body, with declaration-to-theorem mapping tables moved to the back matter.
+- **Study-scoped tools:** supporting Python tools live under `studies/<slug>/tools/` (`dynamic-electrocatalysis`, `mechanism-falsification`, `fancher-horowitz-tur`). There is no top-level `tools/` directory; the previously unused search-tooling directory has been removed from the public repository.
+- **Slimmed tree, lossless archive:** relative to the immutable tag `v3.0-pre-overhaul-archive` (`cf85a86c`), tracked files fell from **11,628 to 2,415** (`-79.2%`) and `studies/` from **9,900 files / 449 MB to 725 files / 42 MB** (`-92.7%` files, `-90.6%` volume). The 19/19 statement locks are unchanged and verified. Three heavy non-root directories are archived in that tag, each with a sibling `.ARCHIVE.md` pointer:
+  - `studies/morse8-global-optimality/evidence/morse8_data/orbits/` — 385 files / 286 MB ([`orbits.ARCHIVE.md`](studies/morse8-global-optimality/evidence/morse8_data/orbits.ARCHIVE.md)): `git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits`
+  - `studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/` — 3,768 files / 92 MB ([`Stage8Universal.ARCHIVE.md`](studies/perdew-sun-exact-exchange/workspaces/Stage8Universal.ARCHIVE.md)): `git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal`
+  - `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` — 5,101 files / 33 MB ([`Phase7D3M5AllN.ARCHIVE.md`](studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN.ARCHIVE.md)): `git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN`
 
 ## Research Studies (23)
 
@@ -128,21 +140,22 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_statement_hashes.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-`python3 -B scripts/verify.py --list` prints all 23 studies grouped by `chemlib` domain with their verification commands. See [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) for the five-minute walkthrough.
+`check_repo.py --skip-axioms` runs the v3 paper checks by default (23/23 style copies byte-identical to `templates/formalchem-paper.sty` and 23/23 PDF `Title`/`Author` metadata); `--require-v3-papers` is a compatibility no-op and `--skip-v3-papers` skips them for debugging. `python3 -B scripts/verify.py --list` prints all 23 studies grouped by `chemlib` domain with their verification commands. See [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) for the five-minute walkthrough.
 
 ## Repository Layout & Documentation
 
 ```text
-studies/    23 self-contained studies: paper/, README.md, README.zh-CN.md, evidence/, workspaces/
+studies/    23 self-contained studies: paper/, README.md, README.zh-CN.md, evidence/, workspaces/, tools/ (where applicable)
 lean/       1,536 root Lake modules: Papers/ (66), ComparatorChallenges/ (8), Conjectures/ (1,462)
+templates/  formalchem-paper.sty · formalchem_figstyle.py · README.md (v3.0 publication standard)
 docs/       GETTING_STARTED.md · CATALOG.md · ARCHITECTURE.md · REPRODUCIBILITY.md
 registry/   studies.json · workspaces.json · formalization.yaml · statement_hashes.json
-scripts/    verify.py · check_repo.py · check_statement_hashes.py · verify_axioms.sh · build_all.sh
+scripts/    verify.py · check_repo.py · check_statement_hashes.py · verify_axioms.sh · build_all.sh · build_queue.sh
 vendor/     openai-math-persistence (71 modules, Apache-2.0)
 ```
 
 - **Documentation:** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) · [`docs/CATALOG.md`](docs/CATALOG.md) — the complete catalog also covers the foundational `lean/Papers/` suites and the `lean/ComparatorChallenges/` statement targets.
-- **Immutable archive tags:** `v1.0-chemlib-v0.5.0-archive` preserves the historical pre-`chemlib@v0.9.0` snapshot; `v2.0-pre-cleanup-archive` preserves the complete pre-cleanup tree, including superseded exploratory workspaces and paper archives (`git checkout v2.0-pre-cleanup-archive -- <path>`).
+- **Immutable archive tags:** `v3.0-pre-overhaul-archive` (`cf85a86c`) preserves the pre-slim-down v3.0 tree, including the three archived directories listed above and their full verification assets; `v2.0-pre-cleanup-archive` preserves the complete pre-cleanup tree, including superseded exploratory workspaces and paper archives; `v1.0-chemlib-v0.5.0-archive` preserves the historical pre-`chemlib@v0.9.0` snapshot. Recover any path from a tag with `git checkout <tag> -- <path>` (the sibling `.ARCHIVE.md` pointers also give an isolated temporary-worktree recipe).
 - **Toolchain:** Lean `v4.36.0`, Mathlib `v4.36.0`, [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.20.0`, pinned in [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json).
 
 <a id="citation"></a>

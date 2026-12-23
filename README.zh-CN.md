@@ -28,8 +28,8 @@
 
 ## 一览
 
-- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **514 页已编译论文**，每项研究均配有中文深度导读，并包含 **10,550 个自研 Lean 4 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**9,014** 个位于各研究的独立工作区与验证证据目录，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。
-- **验证标准：** 每条经内核检验的定理均无 `sorry`、无自定义公理，且仅依赖 `{propext, Classical.choice, Quot.sound}`。每项研究均明确其信任边界 —— 哪些结论由 Lean 内核证明、哪些由精确算术重放认证、哪些在论文中解析证明。19 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)。
+- **23 项自包含研究**位于 [`studies/`](studies/) —— 共 **517 页已编译论文**，每项研究均配有中文深度导读，在树共 **1,762 个 `.lean` 文件**：其中 **1,536** 个位于根 [`lean/`](lean/) Lake 库（`Papers` 66、`ComparatorChallenges` 8、`Conjectures` 1,462），**155** 个位于 `studies/`，另有 **71** 个随仓库引入的 `GACPersistence` 模块（根 Lake 模块合计 **1,607** 个）。全仓共跟踪 **2,415 个文件**；`studies/` 精简至 **725 个文件 / 42 MB**。
+- **验证标准：** 每条经内核检验的定理均无 `sorry`、无自定义公理，且仅依赖 `{propext, Classical.choice, Quot.sound}`。每项研究均明确其信任边界 —— 哪些结论由 Lean 内核证明、哪些由精确算术重放认证、哪些在论文中解析证明。全部 **19/19** 份经审计的声明文件按字节锁定于 [`registry/statement_hashes.json`](registry/statement_hashes.json)。
 
 | 仓库 | 定位 |
 |---|---|
@@ -42,10 +42,22 @@
 <a id="featured-highlights"></a>
 ## 代表性成果
 
-- **二维 Lennard–Jones 结晶** —— 二维未截断 (12,6) 势的精确零间隙结晶定理：三角晶格 $a^\star A_2$ 处的周期全局唯一性、有限 $N$ 局域结晶，以及零外部数值预言机的纯 Lean 内核证明。[研究主页](studies/lj2d-crystallization/) · [PDF](studies/lj2d-crystallization/paper/main.pdf) · [中文解读](studies/lj2d-crystallization/README.zh-CN.md)
+- **脉冲电催化：严格极限与设计法则** —— 面向周期操作的机器验证包络理论：任意周期占据测度的通用动态包络界、纯电势脉冲的 No-Go 定理、含两步线性标度闭式与凸性阈值 $u_c = 2\ln[(1-\alpha)/\alpha]$ 的结合能调控包络、慢脉冲选择性界，以及电解槽电容频率截止。[研究主页](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文解读](studies/dynamic-electrocatalysis/README.zh-CN.md)
+- **电催化机理的无参排伪** —— 直接由宏观极化曲线排伪机理的曲率、反演与阶数–传递系数理论：光滑耦合边界层的 Tafel 曲率 No-Go 定理、端到端两步 Frumkin 反演的精确曲率阈值、无 RDS 假设的反应阶数–传递系数锥，以及任意线性网络的生成树响应盒界。[研究主页](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文解读](studies/mechanism-falsification/README.zh-CN.md)
 - **Perdew–Sun 精确交换上界** —— 对全部有限秩、迹类与紧单粒子约化密度矩阵无条件证毕全局 Perdew–Sun 精确交换上界：$C < 1.09183955 < 1.091840$、$C/2^{1/3} < 0.867$ 与 $F_x < 1.17335772 < 1.174$，并证毕精确双电子常数 $C_2 = C_1 > 1.091817185$。[研究主页](studies/perdew-sun-exact-exchange/) · [PDF](studies/perdew-sun-exact-exchange/paper/main.pdf) · [中文解读](studies/perdew-sun-exact-exchange/README.zh-CN.md)
-- **三维 Morse $M_8(3.0)$** —— 三维八粒子 Morse 团簇在 $\rho = 3$ 处的无条件全局最优性与唯一性：模 $\mathrm{E}(3)\times S_8$ 的唯一全局极小点为 $D_{2d}$ 对称的扭棱锲形体。[研究主页](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文解读](studies/morse8-global-optimality/README.zh-CN.md)
 - **精细 Bessis–Moussa–Villani 猜想 $d = 3, m = 5$** —— 对一切阶数 $n \ge 1$ 及五次连续极限的无条件证明。[研究主页](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文解读](studies/refined-bmv-d3-m5/README.zh-CN.md)
+- **酶促化学反应网络理论** —— 两项公开猜想的机器验证解答：任意环长的 Joshi–Nguyen 猜想 9.1，以及全 16 参数正象限上的 Vassena 猜想 3.1。[研究主页](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文解读](studies/enzyme-crnt/README.zh-CN.md)
+- **Mohar 中位数特征值猜想** —— 对最大度不超过 $d$ 的任意图及任意整数 $d \ge 2$，证明 $|\lambda_h|, |\lambda_l| \le \sqrt{d-1}$，并给出平均度松弛的反例与定量谱隙。[研究主页](studies/mohar-median-eigenvalues/) · [PDF](studies/mohar-median-eigenvalues/paper/main.pdf) · [中文解读](studies/mohar-median-eigenvalues/README.zh-CN.md)
+
+## v3.0 出版规范与仓库瘦身
+
+- **统一出版模板：** 全部 23 个 `studies/<slug>/paper/` 目录均附带与 [`templates/formalchem-paper.sty`](templates/formalchem-paper.sty) 逐字节一致的副本（`\fcPaperMeta` 结构化元数据、信任边界框、统一章节与页眉页脚样式）。插图与 TikZ 架构图遵循共享 [`templates/formalchem_figstyle.py`](templates/formalchem_figstyle.py) 色板与样式；操作约定见 [`templates/README.md`](templates/README.md)。
+- **正文证明数学化：** 17 篇此前在正文证明中夹杂 Lean 的论文均已在正文给出层级 B 数学证明，声明–定理对照表统一移至文末。
+- **工具按研究归置：** 配套 Python 工具位于 `studies/<slug>/tools/`（`dynamic-electrocatalysis`、`mechanism-falsification`、`fancher-horowitz-tur`）。公开仓不再有顶层 `tools/` 目录，此前未启用的搜索工具目录已移出。
+- **精简目录树、无损归档：** 相对不可变标签 `v3.0-pre-overhaul-archive`（`cf85a86c`），全仓跟踪文件由 **11,628 降至 2,415**（`-79.2%`），`studies/` 由 **9,900 个文件 / 449 MB 降至 725 个文件 / 42 MB**（文件数 `-92.7%`，体积 `-90.6%`）。19/19 条语句锁未改动且校验通过。三个超重型非根目录无损归档于该标签，均在原位置同级保留 `.ARCHIVE.md` 指针：
+  - `studies/morse8-global-optimality/evidence/morse8_data/orbits/` —— 385 个文件 / 286 MB（[`orbits.ARCHIVE.md`](studies/morse8-global-optimality/evidence/morse8_data/orbits.ARCHIVE.md)）：`git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits`
+  - `studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/` —— 3,768 个文件 / 92 MB（[`Stage8Universal.ARCHIVE.md`](studies/perdew-sun-exact-exchange/workspaces/Stage8Universal.ARCHIVE.md)）：`git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal`
+  - `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` —— 5,101 个文件 / 33 MB（[`Phase7D3M5AllN.ARCHIVE.md`](studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN.ARCHIVE.md)）：`git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN`
 
 <a id="research-studies-23"></a>
 ## 研究项目（23）
@@ -131,21 +143,22 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_statement_hashes.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-`python3 -B scripts/verify.py --list` 按 `chemlib` 领域列出全部 23 项研究及其验证命令。五分钟上手指南见 [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)。
+`check_repo.py --skip-axioms` 默认执行 v3 论文校验（23/23 份样式副本与 `templates/formalchem-paper.sty` 逐字节一致，23/23 份 PDF 的 `Title`/`Author` 元数据齐备）；`--require-v3-papers` 为兼容 no-op，`--skip-v3-papers` 仅供调试跳过。`python3 -B scripts/verify.py --list` 按 `chemlib` 领域列出全部 23 项研究及其验证命令。五分钟上手指南见 [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)。
 
 ## 仓库布局与文档
 
 ```text
-studies/    23 项自包含研究：paper/、README.md、README.zh-CN.md、evidence/、workspaces/
+studies/    23 项自包含研究：paper/、README.md、README.zh-CN.md、evidence/、workspaces/、tools/（如适用）
 lean/       1,536 个根 Lake 模块：Papers/（66）、ComparatorChallenges/（8）、Conjectures/（1,462）
+templates/  formalchem-paper.sty · formalchem_figstyle.py · README.md（v3.0 出版规范）
 docs/       GETTING_STARTED.md · CATALOG.md · ARCHITECTURE.md · REPRODUCIBILITY.md
 registry/   studies.json · workspaces.json · formalization.yaml · statement_hashes.json
-scripts/    verify.py · check_repo.py · check_statement_hashes.py · verify_axioms.sh · build_all.sh
+scripts/    verify.py · check_repo.py · check_statement_hashes.py · verify_axioms.sh · build_all.sh · build_queue.sh
 vendor/     openai-math-persistence（71 个模块，Apache-2.0）
 ```
 
 - **文档：** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) · [`docs/CATALOG.md`](docs/CATALOG.md) —— 完整目录同时收录基础 `lean/Papers/` 论文形式化与 `lean/ComparatorChallenges/` 经典对照挑战。
-- **不可变归档标签：** `v1.0-chemlib-v0.5.0-archive` 保存 `chemlib@v0.9.0` 之前的历史快照；`v2.0-pre-cleanup-archive` 保存清理前的完整目录树，包含已取代的探索性工作区与论文归档（可用 `git checkout v2.0-pre-cleanup-archive -- <path>` 取回）。
+- **不可变归档标签：** `v3.0-pre-overhaul-archive`（`cf85a86c`）保存瘦身前的 v3.0 完整目录树，包含上列三个归档目录及全部验证资产；`v2.0-pre-cleanup-archive` 保存清理前的完整目录树，包含已取代的探索性工作区与论文归档；`v1.0-chemlib-v0.5.0-archive` 保存 `chemlib@v0.9.0` 之前的历史快照。任一标签均可通过 `git checkout <tag> -- <path>` 取回（同级 `.ARCHIVE.md` 指针同时给出隔离临时 worktree 的取回方式）。
 - **工具链：** Lean `v4.36.0`、Mathlib `v4.36.0`、[`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) `v0.20.0`，锁定于 [`lean-toolchain`](lean-toolchain) 与 [`lake-manifest.json`](lake-manifest.json)。
 
 <a id="citation"></a>

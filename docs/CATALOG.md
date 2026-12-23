@@ -20,8 +20,10 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 
 ## 1. Frontier research studies (`studies/`, 23)
 
-Each study bundles a compiled paper (`paper/`), an English landing page (`README.md`), a Chinese
-deep-dive guide (`README.zh-CN.md`), and its `workspaces/` and `evidence/` where present.
+Each study bundles a compiled paper (`paper/`, on the unified `templates/formalchem-paper.sty`
+template), an English landing page (`README.md`), a Chinese deep-dive guide (`README.zh-CN.md`),
+and its `workspaces/`, `evidence/`, and study-scoped `tools/` where present. The 23 papers total
+**517 compiled pages**; the `studies/` tree holds 725 tracked files / 42 MB.
 Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 ### `QuantumChemistry` (7)
@@ -138,5 +140,6 @@ Minimal-import statement targets; see [`lean/ComparatorChallenges/README.md`](..
 - Formalization catalog (31 entries): [`registry/formalization.yaml`](../registry/formalization.yaml).
 - Workspace and verifier inventory: [`registry/workspaces.json`](../registry/workspaces.json).
 - Statement-lock digests (19 files): [`registry/statement_hashes.json`](../registry/statement_hashes.json).
-- Repository checks: `python3 -B scripts/check_statement_hashes.py` and `python3 -B scripts/check_repo.py --skip-axioms`.
-- Immutable archive tags: `v1.0-chemlib-v0.5.0-archive` (historical pre-`chemlib@v0.9.0` snapshot) and `v2.0-pre-cleanup-archive` (complete pre-cleanup tree, including superseded exploratory workspaces and `paper_archive/` drafts; recover any path with `git checkout v2.0-pre-cleanup-archive -- <path>`).
+- Repository checks: `python3 -B scripts/check_statement_hashes.py` and `python3 -B scripts/check_repo.py --skip-axioms`. The latter runs the v3 paper checks by default (23/23 `paper/formalchem-paper.sty` copies byte-identical to `templates/formalchem-paper.sty`, and 23/23 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` in `pdfinfo` metadata); `--require-v3-papers` is a compatibility no-op and `--skip-v3-papers` skips the check for debugging.
+- Publication standard: [`templates/README.md`](../templates/README.md) documents `templates/formalchem-paper.sty` and `templates/formalchem_figstyle.py`. Supporting Python tools live under `studies/<slug>/tools/` (`dynamic-electrocatalysis`, `mechanism-falsification`, `fancher-horowitz-tur`); there is no top-level `tools/` directory.
+- Immutable archive tags: `v1.0-chemlib-v0.5.0-archive` (historical pre-`chemlib@v0.9.0` snapshot); `v2.0-pre-cleanup-archive` (complete pre-cleanup tree, including superseded exploratory workspaces and `paper_archive/` drafts; recover any path with `git checkout v2.0-pre-cleanup-archive -- <path>`); and `v3.0-pre-overhaul-archive` (`cf85a86c`, pre-slim-down v3.0 tree preserving three archived heavy directories with sibling `.ARCHIVE.md` pointers: `studies/morse8-global-optimality/evidence/morse8_data/orbits/`, `studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`, and `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`; restore with `git checkout v3.0-pre-overhaul-archive -- <path> && git restore --staged <path>`).

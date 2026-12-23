@@ -254,6 +254,13 @@ def study_registry_problems(studies):
             value = study.get(key)
             if isinstance(value, str) and not (ROOT / value).is_file():
                 problems.append(f"{slug}: {key} path missing: {value}")
+        if "paper_pages" in study:
+            pages = study.get("paper_pages")
+            if not isinstance(pages, int) or isinstance(pages, bool) or pages <= 0:
+                problems.append(f"{slug}: paper_pages must be a positive integer, got {pages!r}")
+        for value in study.get("tools_paths", []):
+            if not isinstance(value, str) or not (ROOT / value).is_dir():
+                problems.append(f"{slug}: tools_path missing: {value}")
         for target in study.get("lean_targets", []):
             if not (ROOT / target).exists():
                 problems.append(f"{slug}: lean_target missing: {target}")
@@ -325,6 +332,13 @@ def v3_paper_problems(studies):
             problems.append(f"{slug}: paper/main.pdf has empty PDF Title metadata")
         if "FormalChem Collaboration" not in meta.get("Author", ""):
             problems.append(f"{slug}: paper/main.pdf Author lacks 'FormalChem Collaboration'")
+        if "paper_pages" in study:
+            page_line = next((ln for ln in proc.stdout.splitlines() if ln.startswith("Pages:")), "")
+            actual_pages = page_line.partition(":")[2].strip()
+            if actual_pages != str(study["paper_pages"]):
+                problems.append(
+                    f"{slug}: paper_pages={study['paper_pages']} disagrees with pdfinfo ({actual_pages or 'unknown'})"
+                )
     return problems
 
 
@@ -333,8 +347,11 @@ def main():
     parser.add_argument("--skip-axioms", action="store_true")
     parser.add_argument("--skip-links", action="store_true")
     parser.add_argument("--require-v3-papers", action="store_true",
-                        help="require the 23 v3 paper style copies and PDF metadata "
-                             "(off during Wave 1/2, default-on in Wave 3)")
+                        help="deprecated compatibility no-op; the 23 v3 paper style copies "
+                             "and PDF metadata are checked by default")
+    parser.add_argument("--skip-v3-papers", action="store_true",
+                        help="skip the 23 v3 paper style copies and PDF metadata checks "
+                             "(debugging only)")
     args = parser.parse_args()
     errors = []
 
@@ -365,7 +382,7 @@ def main():
     check("tracked cache files", tracked_cache_files())
     if not args.skip_links:
         check("broken relative links", broken_links())
-    if args.require_v3_papers:
+    if not args.skip_v3_papers:
         check("v3 papers", v3_paper_problems(studies))
 
     study_dirs = sorted(p for p in (ROOT / "studies").iterdir() if p.is_dir())
