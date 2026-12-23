@@ -105,7 +105,7 @@ flowchart TD
 |---|---|---|
 | 10 分钟掌握主结果、创新边界与工程定位 | 第 1 节（pp. 2–3）、第 8 节（p. 13） | — |
 | 理解开单纯形、TPD 等价性、列约定与二阶导数恒等式 | 第 2 节（pp. 3–4）：定理 2.6、备注 2.9、定理 2.11–2.12 | [`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
-| 精读 $O(n^2)$ 严格凸性判据、信任边界与预筛流程 | 第 3 节（pp. 5–7）：定义 3.1–3.2、定理 3.3–3.4、推论 3.5、备注 3.6 | [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
+| 精读 $O(n^2)$ 严格凸性判据、信任边界与预筛流程 | 第 3 节（pp. 5–7）：定义 3.1–3.2（p. 5）、定理 3.3（p. 5）、定理 3.4（p. 6）、推论 3.5、备注 3.6（pp. 6–7） | [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
 | 查看对称截面标定、$\alpha\to 0$ 精确紧致性与随机检验 | 第 4 节（pp. 7–8）：定理 4.1、备注 4.2、命题 4.3 | 图 1（p. 8）、图 2（p. 9）；[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean) |
 | 精读三元三液相平衡（LLLE）存在证明与 $160$-bit 证书 | 第 5 节（pp. 9–10）：命题 5.1、定理 5.2–5.3、备注 5.4 | 表 1（p. 10）；[`nrtl_llle_cert.json`](../../studies/phase-eq-nrtl/evidence/certificates/nrtl_llle_cert.json) |
 | 查阅 Wilson / Tsuboka–Katayama / 三元正规溶液伴随套件 | 第 6 节（pp. 11–12） | 表 2（p. 12）；[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)、[`regular_llle_analysis.json`](../../studies/phase-eq-nrtl/evidence/certificates/regular_llle_analysis.json) |

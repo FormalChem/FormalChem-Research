@@ -201,17 +201,17 @@ The two-step full-kinetic model has two irreversible steps with transfer coeffic
 
 For a finite strongly connected directed graph $G$ with edge weights $W_e>0$ and edge log-sensitivities $d_e=\partial\ln W_e/\partial\lambda$, the matrix-tree (Fancher--Horowitz) response at root $r$ is the weighted average over rooted spanning trees $\Tree_r(G)$ of the path score
 \begin{equation}
-\mathrm{treeD}(d,T)=\sum_{e\in T}d_e=\sum_{v\ne r}d(v,T(v)),
+D_{\mathrm{tree}}(d,T)=\sum_{e\in T}d_e=\sum_{v\ne r}d(v,T(v)),
 \qquad
-F_{\mathrm{vec}}(W,d,r)=\frac{\sum_{T\in\Tree_r(G)}\mathrm{treeWeight}(W,T)\,\mathrm{treeD}(d,T)}{\mathrm{treeSum}(G,W,r)}.
+F_{\mathrm{vec}}(W,d,r)=\frac{\sum_{T\in\Tree_r(G)}w(T)\,D_{\mathrm{tree}}(d,T)}{Z_r(W)},
 \label{eq:tree}
 \end{equation}
-The centered logarithmic response is $\mathrm{logResponse}(G,W,d,r)=F_{\mathrm{vec}}(W,d,r)-\sum_k\pi_k F_{\mathrm{vec}}(W,d,k)$, with $\pi$ the stationary distribution. All tree weights are strictly positive for positive $W$ and strongly connected $G$, so $F_{\mathrm{vec}}$ is a genuine probability average of $\mathrm{treeD}$.
+where $w(T)>0$ is the tree weight, $Z_r(W)=\sum_{T\in\Tree_r(G)}w(T)>0$ is the tree sum, and all tree weights are strictly positive for positive $W$ and strongly connected $G$. The centered logarithmic response is $L(G,W,d,r)=F_{\mathrm{vec}}(W,d,r)-\sum_k\pi_k F_{\mathrm{vec}}(W,d,k)$, with $\pi$ the stationary distribution, so $F_{\mathrm{vec}}$ is a genuine probability average of $D_{\mathrm{tree}}$.
 
 \subsection{Notation summary}
 \label{sec:notation}
 
-Throughout, $E$ denotes the measured potential, $\eta$ the kinetic overpotential, $j$ the current density, $f=F/(RT)$, $\alpha_{\app}=(1/f)\dd\ln j/\dd E$, $p_k=\partial\ln j/\partial\ln c_k$, $M=\max_E \dd\alpha_{\app}/\dd E$, and $m=M/f$ is the dimensionless maximum curvature. A verdict of \emph{falsified} is claimed only when all premises of the corresponding theorem are satisfied and a one-sided 95\% lower confidence bound crosses the theorem threshold.
+Throughout, $E$ denotes the measured potential and $\eta$ the kinetic overpotential; these coincide ($E=\eta$) when uncompensated series resistance is absent or already corrected. With $R_u>0$ the M7 identity below shows that at every point of positive measured curvature $0<\dd^2\ln j/\dd E^2\le\dd^2\ln j/\dd\eta^2$, so a measured positive peak curvature is bounded above by the kinetic peak curvature and the Theorem~B3 inversion remains conservative. We write $j$ for the current density, $f=F/(RT)$, $\alpha_{\app}=(1/f)\dd\ln j/\dd E$, $p_k=\partial\ln j/\partial\ln c_k$, $M=\max_E \dd\alpha_{\app}/\dd E$, and $m=M/f$ for the dimensionless maximum curvature. A verdict of \emph{falsified} is claimed only when all premises of the corresponding theorem are satisfied and a one-sided 95\% lower confidence bound crosses the theorem threshold.
 
 \section{Theorem A: curvature no-go for ideal single cycles with transport and ohmic drop}
 \label{sec:A}
@@ -270,7 +270,7 @@ g=G_\eta+\sum_k b_k\frac{\dd\sigma_k}{\dd\eta}
 =G_\eta-\sum_k b_k\frac{j/j_{L,k}}{1-j/j_{L,k}}\,g
 =G_\eta-g\sum_k b_k r_k ,
 \]
-hence $g=G_\eta/D$ with $D=1+\sum_k b_k r_k$. Differentiating once more along the path $z(\eta)=(\eta,\sigma_b+\ln(1-j/j_L))$ gives the identity \eqref{eq:coupled-identity} with $v=\dot z(\eta)=(1,-gr_1,\dots,-gr_q)$. Since $b_k\ge0$ and $r_k>0$, every term $-g^2b_k r_k(1+r_k)\le0$; with $\operatorname{hessianQuad}G\le0$ the right-hand side is nonpositive. In the unicyclic instance the Hessian bound is supplied by Theorem~A3, with $b_k\ge0$ as an explicit hypothesis; the smooth version derives both the second-order chain-rule term and $b_k\ge0$ internally from $C^2$ regularity of $j$ and the local coupling identity.
+hence $g=G_\eta/D$ with $D=1+\sum_k b_k r_k$. Differentiating once more along the path $z(\eta)=(\eta,\sigma_b+\ln(1-j/j_L))$ gives the identity \eqref{eq:coupled-identity} with $v=\dot z(\eta)=(1,-gr_1,\dots,-gr_q)$. Since $b_k\ge0$ and $r_k>0$, every term $-g^2b_k r_k(1+r_k)\le0$; with $\nabla^2 G[v,v]\le0$ the right-hand side is nonpositive. In the unicyclic instance the Hessian bound is supplied by Theorem~A3, with $b_k\ge0$ as an explicit hypothesis; the smooth version derives both the second-order chain-rule term and $b_k\ge0$ internally from $C^2$ regularity of $j$ and the local coupling identity.
 \end{proof}
 
 For the unicyclic cycle the derivative $\partial_\sigma G$ is the apparent reaction order $p_k$, which is nonnegative under $\nu_{i,k}\ge0$ and $n_i\ge0$; the Lean signature keeps $b_k\ge0$ explicit so the curvature identity is reusable for any kernel with nonnegative concentration sensitivity.
@@ -353,11 +353,11 @@ Let $g=-\Gamma<0$, $\gamma\in[0,1]$, $1<\Gamma<4$. There exist $c>0$ and $\eta$ 
 \Gamma>\Gamma_c(\gamma):=\frac{1}{\max(\gamma,1-\gamma)}\in[1,2].
 \label{eq:qe-threshold}
 \end{equation}
-Equivalently, at fixed $\theta$, $\dd\alpha_{\app}/\dd\eta>0$ iff $\Gamma\,u(\theta,\gamma)>1$.
+For a fixed $\theta\in(0,1)$ the curvature has the sign of $\Gamma\,u(\theta,\gamma)-1$; equivalently, a point with $\dd\alpha_{\app}/\dd\eta>0$ exists if and only if $\Gamma\sup_{\theta\in(0,1)}u(\theta,\gamma)>1$, where $\sup_{\theta\in(0,1)}u(\theta,\gamma)=\max(\gamma,1-\gamma)$.
 \end{theorem}
 
 \begin{proof}
-By \eqref{eq:frumkin-curv}, the sign is the sign of $\Gamma u(\theta,\gamma)-1$. Over $\theta\in(0,1)$, $\max_\theta u(\theta,\gamma)=\max(\gamma,1-\gamma)$, attained at $\theta=0$ or $\theta=1$ (for $\gamma=1/2$ at $\theta=0,1$; for $\gamma>1/2$ at $\theta=1$; for $\gamma<1/2$ at $\theta=0$). Existence of $\theta$ with $\Gamma u>1$ is therefore equivalent to $\Gamma\max(\gamma,1-\gamma)>1$. The range $1<\Gamma<4$ is the stable single-valued branch of the Frumkin isotherm; the multistability threshold is $\Gamma=4$, so positive curvature occurs well inside the monostable regime.
+By \eqref{eq:frumkin-curv}, the sign of $\dd\alpha_{\app}/\dd\eta$ is the sign of $\Gamma u(\theta,\gamma)-1$. The function $u$ is continuous on the closed interval $[0,1]$, with $u(0,\gamma)=1-\gamma$ and $u(1,\gamma)=\gamma$, so $\max_{\theta\in[0,1]}u(\theta,\gamma)=\max(\gamma,1-\gamma)$; the supremum over the open interval $\theta\in(0,1)$ takes the same value. If $\Gamma\max(\gamma,1-\gamma)>1$, then at an endpoint where $u$ attains its maximum we have $\Gamma u-1>0$, and by continuity the strict inequality persists at interior points $\theta\in(0,1)$ close to that endpoint, so positive curvature is attained in the interior. Conversely, if some interior $\theta$ gives $\Gamma u(\theta,\gamma)>1$, then $\Gamma\sup_{\theta\in(0,1)}u(\theta,\gamma)\ge\Gamma u(\theta,\gamma)>1$. Thus interior positive curvature exists if and only if $\Gamma\max(\gamma,1-\gamma)>1$. The range $1<\Gamma<4$ is the stable single-valued branch of the Frumkin isotherm; the multistability threshold is $\Gamma=4$, so positive curvature occurs well inside the monostable regime.
 \end{proof}
 
 \subsection{Two-step full kinetics and the degenerate case}
@@ -373,7 +373,7 @@ For the two-step Frumkin model with interaction shares $\gamma_1,\gamma_2\ge0$, 
 If $\alpha_1=\alpha_2$, the curvature scalar vanishes identically and no positive curvature exists for any $\Gamma,\gamma_1,\gamma_2,\theta$.
 \end{theorem}
 
-The QE formula \eqref{eq:qe-threshold} and the two-step formula \eqref{eq:twostep-threshold} coincide only in the complementary case $\gamma_1+\gamma_2=1$ with $\gamma_1=\gamma$ (or symmetric relabeling); otherwise they are genuinely different thresholds. The degeneracy $\alpha_1=\alpha_2$ is important experimentally: an observation of positive curvature in a system described by two irreversible steps with equal transfer coefficients cannot be explained by attractive Frumkin interaction alone; it points to parallel pathways or non-Frumkin physics.
+The QE formula \eqref{eq:qe-threshold} and the two-step formula \eqref{eq:twostep-threshold} coincide exactly when $\max(\gamma,1-\gamma)=\max(\gamma_1,\gamma_2)$; in particular, when $\gamma_1+\gamma_2=1$ this reduces to $\gamma_1=\gamma$ (or symmetric relabeling), but equality can also occur off that locus, for example $\gamma=0.8$, $\gamma_1=0.8$, $\gamma_2=0.1$. Otherwise the two thresholds are genuinely different. The degeneracy $\alpha_1=\alpha_2$ is important experimentally: an observation of positive curvature in a system described by two irreversible steps with equal transfer coefficients cannot be explained by attractive Frumkin interaction alone; it points to parallel pathways or non-Frumkin physics.
 
 \paragraph{Quasi-equilibrium end-to-end versus two-step implicit branch.}
 The quasi-equilibrium Frumkin models (B1, B2, B3) are formalized end-to-end: the formal development uses the implicit branch of the coverage equation and proves the curvature statements by differentiating the real functions, restricted to the stable single-valued branch $-4<g$ (that is, $\Gamma<4$) with no phase-transition hysteresis. The two-step irreversible full-kinetic model is also formalized end-to-end at the level of the genuine implicit steady state: the stable branch satisfies the steady-state equality of the two rates, the implicit-function derivatives give the first derivative of the coverage and of $\ln j$, and the actual second derivative of $\ln j(\eta)$ is proved equal to the scalar curvature formula. The threshold and the $\alpha_1=\alpha_2$ degeneracy are therefore stated directly in terms of this second derivative; the earlier closed-form-scalar versions remain available. Declaration-level details are in Section~\ref{sec:lean}.
@@ -381,12 +381,12 @@ The quasi-equilibrium Frumkin models (B1, B2, B3) are formalized end-to-end: the
 \subsection{Peak-curvature inversion and the cubic lower bound}
 
 \begin{theorem}[B3, peak-curvature inversion]
-For the QE single-cycle model with $g=-\Gamma$, $1<\Gamma<4$, and $c>0$, the curvature satisfies
+For the QE single-cycle model with $g=-\Gamma$, $1<\Gamma<4$, and $c>0$, the curvature (with $E=\eta$; if uncompensated resistance is present, the measured positive peak is first related to the kinetic peak by rule M7 as noted below) satisfies
 \begin{equation}
 \frac{\dd\alpha_{\app}}{\dd\eta}\le f\,\frac{\Gamma-1}{4(1-\Gamma/4)^3},
 \label{eq:B3-upper}
 \end{equation}
-and, for any measured positive peak curvature $M=\max_E \dd\alpha_{\app}/\dd E>0$ with $m=M/f$ and $1<\Gamma<4$,
+and, for any positive peak curvature $M=\max_E \dd\alpha_{\app}/\dd E>0$ with $m=M/f$ and $1<\Gamma<4$,
 \begin{equation}
 4m\left(1-\frac{\Gamma}{4}\right)^3+4\left(1-\frac{\Gamma}{4}\right)-3\le0 .
 \label{eq:cubic-ineq}
@@ -408,7 +408,14 @@ Write $b=\theta(1-\theta)\in(0,1/4]$ and $u(\theta,\gamma)=(1-\gamma)(1-\theta)^
 \[
 \frac{\dd\alpha_{\app}}{\dd\eta}\le f\,\frac{\Gamma-1}{4(1-\Gamma/4)^3},
 \]
-which is \eqref{eq:B3-upper}. Consequently $m=M/f\le(\Gamma-1)/(4(1-\Gamma/4)^3)$. Setting $y=1-\Gamma/4\in(0,3/4)$ (so $\Gamma=4(1-y)$) turns this into $4my^3+4y-3\le0$. The cubic $h(y)=4my^3+4y-3$ is strictly increasing ($h'(y)=12my^2+4>0$) with $h(0)=-3<0$ and $h(3/4)=27m/16>0$, so it has a unique root $y_*\in(0,3/4)$ and $h(y)\le0$ if and only if $y\le y_*$. Therefore $\Gamma\ge\Gamma_{\mathrm{lo}}(m)=4(1-y_*)\in(1,4)$, which is \eqref{eq:cubic-bound}. The exact envelope $\Gamma_{\min}(m)$ is the unique solution in $(1,4)$ of $M_{\max}(\Gamma)=m$, since $M_{\max}$ is strictly increasing on $(1,4)$; the cubic bound is valid for this exact envelope by the same inequalities.
+which is \eqref{eq:B3-upper}. Consequently $m=M/f\le(\Gamma-1)/(4(1-\Gamma/4)^3)$. Setting $y=1-\Gamma/4\in(0,3/4)$ (so $\Gamma=4(1-y)$) turns this into $4my^3+4y-3\le0$. The cubic $h(y)=4my^3+4y-3$ is strictly increasing ($h'(y)=12my^2+4>0$) with $h(0)=-3<0$ and $h(3/4)=27m/16>0$, so it has a unique root $y_*\in(0,3/4)$ and $h(y)\le0$ if and only if $y\le y_*$. Therefore $\Gamma\ge\Gamma_{\mathrm{lo}}(m)=4(1-y_*)\in(1,4)$, which is \eqref{eq:cubic-bound}.
+
+For the exact envelope, consider $F(\theta;\Gamma)=(\Gamma\theta^2-1)\theta(1-\theta)/(1-\Gamma\theta(1-\theta))^3$ on $\theta\in[1/2,1]$ with $1<\Gamma<4$. Its denominator is bounded below by $1-\Gamma/4>0$, so $F$ is continuous on compact subrectangles $[1/2,1]\times[\delta,4-\delta]$; hence $M_{\max}(\Gamma)=\max_{\theta\in[1/2,1]}F(\theta;\Gamma)$ is continuous on $(1,4)$ and agrees with \eqref{eq:Mmax}. At the endpoints, $F(1;\Gamma)=0$ and $F(1/2;\Gamma)=-1/[4(1-\Gamma/4)^2]<0$, while $F(\theta;\Gamma)>0$ for any $\theta\in(1/\sqrt{\Gamma},1)$; therefore the maximum is positive and is attained at an interior point $\theta^*(\Gamma)\in(1/2,1)$. On the positive region $\Gamma\theta^2>1$,
+\[
+\partial_\Gamma F(\theta;\Gamma)
+=\frac{\theta(1-\theta)\big[\theta^2-3\theta(1-\theta)+2\Gamma\theta^2\theta(1-\theta)\big]}{\big(1-\Gamma\theta(1-\theta)\big)^4}>0,
+\]
+because the bracket exceeds $\theta^2-\theta(1-\theta)=\theta(2\theta-1)>0$ when $\Gamma\theta^2>1$ and $\theta>1/2$. If $\Gamma_1<\Gamma_2$ and $\theta_1$ maximizes $F(\cdot;\Gamma_1)$, then $F(\theta_1;\Gamma_1)=M_{\max}(\Gamma_1)>0$ and $F(\theta_1;\Gamma_2)>F(\theta_1;\Gamma_1)$, so $M_{\max}(\Gamma_2)\ge F(\theta_1;\Gamma_2)>M_{\max}(\Gamma_1)$: $M_{\max}$ is strictly increasing. As $\Gamma\downarrow1$, $F(\theta;\Gamma)\le(\Gamma-1)\theta(1-\theta)/(1-\Gamma/4)^3\le(\Gamma-1)/[4(1-\Gamma/4)^3]\to0$ and $M_{\max}\ge0$, so $M_{\max}(\Gamma)\to0$. As $\Gamma\uparrow4$, put $\delta=4-\Gamma\downarrow0$ and $\theta=1/2+\sqrt{\delta}\in(1/2,1)$ for small $\delta$; then $1-\Gamma\theta(1-\theta)=(17/4)\delta-\delta^2\le5\delta$ and $\Gamma\theta^2-1=4\sqrt{\delta}+O(\delta)$, so $F(\theta;\Gamma)\ge c\,\delta^{-5/2}\to+\infty$ for a constant $c>0$, hence $M_{\max}(\Gamma)\to+\infty$. By continuity, strict monotonicity, and the Intermediate Value Theorem, for every $m>0$ the equation $M_{\max}(\Gamma)=m$ has a unique solution $\Gamma_{\min}(m)\in(1,4)$. The cubic bound is valid for this exact envelope by the same inequalities, and if only the measured potential is available, rule M7 gives $0<\dd^2\ln j/\dd E_{\mathrm{meas}}^2\le\dd^2\ln j/\dd\eta^2$ at any point of positive measured curvature, so the measured positive peak is at most the kinetic peak and the lower bound on $\Gamma$ remains conservative.
 \end{proof}
 
 \begin{table}[t]
@@ -462,9 +469,9 @@ where $\alpha_{\app}=(1/f)\partial_\eta\ln j$ and $p_k=\partial\ln j/\partial\ln
 With Gibbs weights $w_{ij}=e^{\mathrm{exponent}_{ij}}/Z$ summing to one, the explicit Gibbs formulas are
 \[
 \alpha_{\app}=\frac{n_{\mathrm{tot}}}{e^u-1}+\sum_{i,j}w_{ij}X_{ij},\qquad
-p_k=\frac{N_k}{e^u-1}+\sum_{i,j}w_{ij}Y^{(k)}_{ij}
+p_k=\frac{N_k}{e^u-1}+\sum_{i,j}w_{ij}Y^{(k)}_{ij}.
 \]
-. The path comparison uses the cyclic structure of $X$ and $Y$: for every $(i,j)$,
+The path comparison uses the cyclic structure of $X$ and $Y$: for every $(i,j)$,
 \[
 r_-^{(k)}X_{ij}\le Y^{(k)}_{ij}\le r_+^{(k)}X_{ij}.
 \]
@@ -472,26 +479,54 @@ Indeed, in the terminal step $Y^{(k)}_{ij}\ge\nu_{i,k}\ge r_-^{(k)}n_i\ge r_-^{(
 \end{proof}
 
 \paragraph{Boundary counterexamples.}
-The hypotheses $0<\alpha_i\le1$ and $n_i>0$ cannot be omitted. For $\alpha_i>1$, the example $m=2,q=1,n=(1,1),\nu=(1,1),\alpha=(2,1)$, all log rate constants zero, $f=1$, $\eta=0.2$ gives $u=0.4$, $\alpha_{\app}=5.9668215688$, $p_k=5.5166555661$, $r_-=1$, so the lower bound $r_-\alpha_{\app}=5.9668>p_k$ fails. For a zero-electron chemical step, $m=2,q=1,n=(1,0),\nu=(0,1),\alpha=(0.5,0.5)$ gives $\alpha_{\app}\to0$ and $p_k\to1$ at large $\eta$ (numerically $\alpha_{\app}=1.39\times10^{-11}$, $p_k=1.0$ at $\eta=50$), which breaks any all-electrochemical cone; The theorem therefore explicitly requires $n_i>0$, and the diagnostic returns \texttt{unknown} when a zero-electron step is declared. A 20{,}000-sample randomized check with reverse reactions found zero bound violations (maximum relative violation $4.43\times10^{-16}$), whereas the naive upper bound using $r_+=\max_i\nu_{i,k}/n_i$ failed 12{,}439 times, confirming that the $\alpha_i$ factor in the denominator is essential.
+The hypotheses $0<\alpha_i\le1$ and $n_i>0$ cannot be omitted. For $\alpha_i>1$, the example $m=2,q=1,n=(1,1),\nu=(1,1),\alpha=(2,1)$, all log rate constants zero, $f=1$, $\eta=0.2$ gives $u=0.4$, $\alpha_{\app}=5.9668215688$, $p_k=5.5166555661$, $r_-=1$, so the lower bound $r_-\alpha_{\app}=5.9668>p_k$ fails. For a zero-electron chemical step, $m=2,q=1,n=(1,0),\nu=(0,1),\alpha=(0.5,0.5)$ gives $\alpha_{\app}\to0$ and $p_k\to1$ at large $\eta$ (numerically $\alpha_{\app}=1.39\times10^{-11}$, $p_k=1.0$ at $\eta=50$), which breaks any all-electrochemical cone; the theorem therefore explicitly requires $n_i>0$, and the diagnostic returns \texttt{unknown} when a zero-electron step is declared. A 20{,}000-sample randomized check with reverse reactions found zero bound violations (maximum relative violation $4.43\times10^{-16}$), whereas the naive upper bound using $r_+=\max_i\nu_{i,k}/n_i$ failed 12{,}439 times, confirming that the $\alpha_i$ factor in the denominator is essential.
 
 \subsection{Parallel branches, selectivity slope, and curvature escape}
 
 \begin{theorem}[C2, parallel branches and selectivity slope]
-For two parallel branches $J_A,J_B$ with $a_A=\dd\ln J_A/\dd\eta$, $a_B=\dd\ln J_B/\dd\eta$,
+For two parallel branches $J_A,J_B$ with logarithmic slopes $a_A=\dd\ln J_A/\dd\eta$, $a_B=\dd\ln J_B/\dd\eta$ and logarithmic curvatures $c_A=\dd^2\ln J_A/\dd\eta^2$, $c_B=\dd^2\ln J_B/\dd\eta^2$,
 \begin{equation}
 \frac{\dd}{\dd\eta}\ln\frac{J_A}{J_B}=a_A-a_B,
 \qquad
 \frac{\dd^2}{\dd\eta^2}\ln(J_A+J_B)
-=f^2\Big[p_Ac_A+p_Bc_B+p_Ap_B(a_A-a_B)^2\Big],
+=p_Ac_A+p_Bc_B+p_Ap_B(a_A-a_B)^2,
 \label{eq:C2-curv}
 \end{equation}
-where $p_i=J_i/(J_A+J_B)$ and $c_i\le0$ are the branch curvatures. Hence positive curvature can arise solely from the variance term $p_Ap_B(a_A-a_B)^2$. There is an explicit witness with $g=0$: every unicyclic single-cycle flux has negative curvature at the witness overpotential, while the parallel two-path total has curvature $1/16-64/63^2>0$ (numerically $0.0463750315$). When both branches are unicyclic with arbitrary nonnegative step electron counts $n_i\ge0$ (including pure chemical steps $n_i=0$ and multi-electron steps $n_i\ge2$; $\sum_i n_i>0$ is guaranteed by the structure), the selectivity slope lies in the box induced by the branch $\alpha$-envelopes,
+where $p_i=J_i/(J_A+J_B)$. Hence positive curvature can arise solely from the variance term $p_Ap_B(a_A-a_B)^2$ when $c_A,c_B\le0$. As a normalization check, $J_A=e^\eta$, $J_B=1$ at $\eta=0$ (with $f=2$) gives $a_A=1$, $a_B=0$, $c_A=c_B=0$, $p_A=p_B=1/2$, so \eqref{eq:C2-curv} gives $1/4$, matching the direct value $\dd^2\ln(e^\eta+1)/\dd\eta^2|_{\eta=0}=1/4$. There is an explicit witness with $g=0$: every unicyclic single-cycle flux has negative curvature at the witness overpotential, while the parallel two-path total has curvature $1/16-64/63^2>0$ (numerically $0.0463750315$).
+
+When both branches are unicyclic with unit electron counts ($n_i=1$, branch lengths $m_A,m_B$) and transfer coefficients in $[\alpha_{\min,i},\alpha_{\max,i}]$, the branch apparent transfer coefficients obey
 \[
-\frac{\dd}{\dd\eta}\ln\frac{J_A}{J_B}=f(\alpha_A-\alpha_B)
-\in f\Big[\alpha_{\min,A}-\alpha_{\max,B},\ \alpha_{\max,A}-\alpha_{\min,B}\Big].
+L_i:=\alpha_{\min,i}+\nu_i\le\alpha_{\mathrm{app},i}\le m_i-1+\alpha_{\max,i}+\nu_i=:U_i,
+\qquad
+\nu_i=\frac{m_i}{e^{m_i f\eta}-1},
 \]
-Here the displayed formula is the unit-electron specialization; for general $n_i\ge0$ the box endpoints are expressed through $n_{\mathrm{total}}$ and $n_{\min}=\min_i n_i$.
+so with branch constants $f_A,f_B$ the selectivity slope lies in the box
+\[
+\frac{\dd}{\dd\eta}\ln\frac{J_A}{J_B}=f_A\alpha_{\mathrm{app},A}-f_B\alpha_{\mathrm{app},B}
+\in\Big[f_A L_A-f_B U_B,\ f_A U_A-f_B L_B\Big];
+\]
+for a common $f_A=f_B=f$ this is $f[L_A-U_B,\,U_A-L_B]$. For general nonnegative step electron counts $n_i\ge0$ (including pure chemical steps $n_i=0$ and multi-electron steps $n_i\ge2$; $\sum_i n_i>0$ is guaranteed by the parameter structure), the branch bounds are
+\[
+\alpha_{\min,i}n_{\min,i}+\nu_i\le\alpha_{\mathrm{app},i}\le n_{\mathrm{tot},i}-(1-\alpha_{\max,i})n_{\min,i}+\nu_i,
+\qquad
+\nu_i=\frac{n_{\mathrm{tot},i}}{e^{n_{\mathrm{tot},i}f\eta}-1},
+\]
+with $n_{\min,i}=\min_j n_{i,j}$ and the same box formula with $L_i=\alpha_{\min,i}n_{\min,i}+\nu_i$, $U_i=n_{\mathrm{tot},i}-(1-\alpha_{\max,i})n_{\min,i}+\nu_i$.
 \end{theorem}
+
+\begin{proof}[Derivation]
+Since $J_i'=J_i a_i$ and $J_i''=J_i(a_i^2+c_i)$, differentiating $\ln(J_A+J_B)$ gives
+\[
+\frac{\dd}{\dd\eta}\ln(J_A+J_B)=\sum_i p_i a_i,
+\qquad
+\begin{aligned}
+\frac{\dd^2}{\dd\eta^2}\ln(J_A+J_B)
+&=\sum_i p_i(a_i^2+c_i)-\Big(\sum_i p_i a_i\Big)^2\\
+&=\sum_i p_i c_i+p_Ap_B(a_A-a_B)^2,
+\end{aligned}
+\]
+and $\dd_\eta\ln(J_A/J_B)=a_A-a_B$. The branch envelope is the unit-electron form of the apparent-transfer-coefficient bound $\alpha_{\min}+\nu\le\alpha_{\mathrm{app}}\le(m-1)+\alpha_{\max}+\nu$ obtained by adding the Nernst term $\nu=m/(e^{mf\eta}-1)$ to the path-length bound $\alpha_{\min}\le\tilde\alpha\le(m-1)+\alpha_{\max}$; for general $n_i\ge0$ the same argument with $n_{\min}=\min_j n_j$ and $n_{\mathrm{tot}}=\sum_j n_j$ gives $\alpha_{\min}n_{\min}+\nu\le\alpha_{\mathrm{app}}\le n_{\mathrm{tot}}-(1-\alpha_{\max})n_{\min}+\nu$. In the dimensionless Lean normalization $(\ln J_i)'=fa_i$, $(\ln J_i)''=f^2c_i$, substituting $a_i\mapsto a_i/f$ and $c_i\mapsto c_i/f^2$ in \eqref{eq:C2-curv} recovers the formal identity of \texttt{parallel\_log\_sum\_second\_deriv\_identity}.
+\end{proof}
 
 Parallel selectivity is therefore covered for arbitrary nonnegative step electron counts $n_i\ge0$: the generalized box bound uses the general-$n$ envelope, requires $n_i\ge0$ (with $\sum_i n_i>0$ from the structure), $\eta>0$, and $0\le\alpha_{\min}\le\alpha_{\max}\le1$, and covers pure chemical steps ($n_i=0$) and concerted multi-electron steps ($n_i\ge2$). At $n_i=1$ and $0\le\alpha_{\min}\le\alpha_{\max}\le1$ it degenerates exactly to the bounds of the unit-electron theorem, whose envelope is the specialization of the general-$n$ envelope. Parallel pathways are a concrete escape from the Theorem~A no-go, and the diagnostic reports them as the leading alternative whenever positive curvature is found with $g=0$.
 
@@ -503,27 +538,27 @@ Let $G$ be a finite strongly connected directed graph with positive edge weights
 \item \textbf{Tree box.} There exist rooted spanning trees $T_{\min},T_{\max}\in\Tree_r(G)$ such that for every $T\in\Tree_r(G)$,
 \[
 \begin{gathered}
-\mathrm{treeD}(d,T_{\min})\le\mathrm{treeD}(d,T)\le\mathrm{treeD}(d,T_{\max}),\\
-\mathrm{treeD}(d,T_{\min})\le F_{\mathrm{vec}}(W,d,r)\le\mathrm{treeD}(d,T_{\max}).
+D_{\mathrm{tree}}(d,T_{\min})\le D_{\mathrm{tree}}(d,T)\le D_{\mathrm{tree}}(d,T_{\max}),\\
+D_{\mathrm{tree}}(d,T_{\min})\le F_{\mathrm{vec}}(W,d,r)\le D_{\mathrm{tree}}(d,T_{\max}).
 \end{gathered}
 \]
 The centered logarithmic response lies in the induced difference box
 \[
-\min_T\mathrm{treeD}_r-\sum_k\pi_k\max_T\mathrm{treeD}_k
-\le\mathrm{logResponse}(G,W,d,r)\le
-\max_T\mathrm{treeD}_r-\sum_k\pi_k\min_T\mathrm{treeD}_k .
+\min_T D_{\mathrm{tree},r}-\sum_k\pi_k\max_T D_{\mathrm{tree},k}
+\le L(G,W,d,r)\le
+\max_T D_{\mathrm{tree},r}-\sum_k\pi_k\min_T D_{\mathrm{tree},k} .
 \]
 \item \textbf{Ray variance identity.} Along $W_t(e)=W(e)e^{td_e}$,
 \[
 \left.\frac{\dd}{\dd t}F_{\mathrm{vec}}(W_t,d,r)\right|_{t=0}
-=\Var_{T\sim P(W,r)}\big(\mathrm{treeD}(d,T)\big)\ge0,
+=\Var_{T\sim P(W,r)}\big(D_{\mathrm{tree}}(d,T)\big)\ge0,
 \]
 and by Popoviciu's inequality
 \[
 \left.\frac{\dd}{\dd t}F_{\mathrm{vec}}(W_t,d,r)\right|_{t=0}
-\le\frac{\big(\max_T\mathrm{treeD}(d,T)-\min_T\mathrm{treeD}(d,T)\big)^2}{4}.
+\le\frac{\big(\max_T D_{\mathrm{tree}}(d,T)-\min_T D_{\mathrm{tree}}(d,T)\big)^2}{4}.
 \]
-\item \textbf{Dominant-family limit bridge.} If a face family $\sigma$ is the unique maximizer of $\ell\cdot T$ over $\Tree(G)$, i.e.\ $\mathrm{faceFamilies}(G,\ell)=\{\sigma\}$, then $\sigma$ is uniquely constructable and dominant, and
+\item \textbf{Dominant-family limit bridge.} If a face family $\sigma$ is the unique maximizer of $\ell\cdot T$ over $\Tree(G)$, i.e.\ $\mathcal{F}(G,\ell)=\{\sigma\}$, then $\sigma$ is uniquely constructable and dominant, and
 \[
 \lim_{t\to+\infty}F_{\mathrm{vec}}\big(G,\,e^{t\ell},\,d\big)=G_{\mathrm{factor}}(d,\sigma),
 \]
@@ -532,11 +567,11 @@ reusing the repository's all-$N$ SI-1 theorem.
 \end{theorem}
 
 \begin{remark}[Endpoint caveat]
-The dominant-family limit is \emph{not} asserted to attain a box endpoint for arbitrary $d$. A $K_3$ counterexample in the blueprint ($\sigma=((0,0,0),(1,1,0),(1,2,2))$ strictly dominant; $d(2,1)=1$ and all other $d=0$) gives $G_{\mathrm{factor}}(d,\sigma,0)=0$ while another tree $(0,0,1)$ has $\mathrm{treeD}=1$. The theorem therefore stops at the limit bridge; the earlier claim that the dominant family attains a box endpoint was removed.
+The dominant-family limit is \emph{not} asserted to attain a box endpoint for arbitrary $d$. A $K_3$ counterexample in the blueprint ($\sigma=((0,0,0),(1,1,0),(1,2,2))$ strictly dominant; $d(2,1)=1$ and all other $d=0$) gives $G_{\mathrm{factor}}(d,\sigma,0)=0$ while another tree $(0,0,1)$ has $D_{\mathrm{tree}}=1$. The theorem therefore stops at the limit bridge; the earlier claim that the dominant family attains a box endpoint was removed.
 \end{remark}
 
 \begin{proof}[Derivation of the ray identity]
-By definition, $F_{\mathrm{vec}}$ is a weighted average of $\mathrm{treeD}$ with weights proportional to $\mathrm{treeWeight}(W,T)>0$. Along the ray, $\mathrm{treeWeight}(W_t,T)=\mathrm{treeWeight}(W,T)e^{t\,\mathrm{treeD}(d,T)}$. Differentiating $\ln\sum_T w_T e^{t\,\mathrm{treeD}_T}$ at $t=0$ gives the mean of $\mathrm{treeD}$; differentiating once again gives its variance. Popoviciu's bound $\Var(X)\le(\max X-\min X)^2/4$ for $X\in[a,b]$ gives the stated upper bound.
+By definition, $F_{\mathrm{vec}}$ is a weighted average of $D_{\mathrm{tree}}$ with weights proportional to $w(T)>0$. Along the ray, $w_t(T)=w(T)e^{t\,D_{\mathrm{tree}}(d,T)}$. Differentiating $\ln\sum_T w(T)e^{t\,D_{\mathrm{tree}}(d,T)}$ at $t=0$ gives the mean of $D_{\mathrm{tree}}$; differentiating once again gives its variance. Popoviciu's bound $\Var(X)\le(\max X-\min X)^2/4$ for $X\in[a,b]$ gives the stated upper bound.
 \end{proof}
 
 Numerical checks on 12 random strongly connected graphs ($N=3,4$, 42 roots) verified all box bounds, the ray variance identity (maximum error $2.69\times10^{-10}$ against finite differences), and the Popoviciu bound (maximum spread $8.605$). The bridge is deliberately algebraic: the repository defines steady states and responses as finite tree sums; the correspondence with continuous-time master-equation steady states is a modelling step, and nonlinear (bimolecular) networks are outside the linear tree expansion.
@@ -627,7 +662,7 @@ $M_{\mathrm{low}}$ range (V$^{-1}$) & \multicolumn{3}{c}{$[0.000, 0.304]$} \\
 \end{tabular}
 \end{table}
 
-\subsection{Figure 1: synthetic landmark curves}
+\subsection{Figure 2: synthetic landmark curves}
 
 \begin{figure}[t]
 \centering
@@ -708,7 +743,7 @@ The framework is deliberately explicit about its limits. The following list is t
 
 \begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
 \item \textbf{Theorem A domain.} The no-go is proved for ideal reversible single cycles with fixed/buffered product activities, nonnegative step electron numbers and stoichiometries, first-order Nernst boundary layers with constant $j_{L,k}$, $j<j_{L,k}$, positive net driving $u>0$, and intrinsic sensitivity $b_k=\partial_\sigma G\ge0$ (this excludes poisoning-type negative reaction orders). Joint concavity is proved unconditionally from the definition. The smooth coupled boundary-layer theorems remove the explicit second-order chain-rule and sensitivity hypotheses: they assume only the local coupling identity and $C^2$ regularity of $j$, and the chain-rule expansion and $\partial_\sigma G\ge0$ are derived internally. The earlier versions and the abstract coupled curvature identity retain explicit derivative data as the general interface. Product accumulation is covered only at the abstract log-flux-kernel level, with an explicit second-order chain-rule hypothesis and separated reactant/product signs ($\varepsilon_k=-1$ with $b_k\ge0$; $\varepsilon_k=+1$ with $b_k\le0$): the concrete unicyclic structure has nonnegative forward stoichiometry, so states with negative stoichiometric sensitivity require a product-inhibited kernel outside that structure. Pure-CPU numerical checks on reactant/product-separated parameters found zero positive-curvature counterexamples across 10{,}956 parameter sets (4{,}602 finite-difference and 6{,}354 analytic checks), while mixing positive and negative stoichiometry for one species produced positive-curvature counterexamples; the sign separation is tight in this numerical sense. The theorems do not cover non-first-order or potential-dependent transport, non-ideal kinetics, or nonlinear (bimolecular) networks. An observed positive curvature falsifies the family only if these premises are satisfied and the data are on a positive-current anodic branch.
-\item \textbf{Theorem B thresholds.} The exact quasi-equilibrium threshold $\Gamma>1/\max(\gamma,1-\gamma)$ is strictly limited to the quasi-equilibrium Frumkin single-cycle model with $1<\Gamma<4$ and the stable branch $1-\Gamma\theta(1-\theta)>0$; B1--B3 are proved end-to-end using the implicit branch of the coverage equation and differentiation, with no phase-transition hysteresis. The two-step full-kinetic threshold $\Gamma>1/\max(\gamma_1,\gamma_2)$ is a separate result; the two formulas coincide only in the complementary case $\gamma_1+\gamma_2=1$. The two-step model is formalized end-to-end for the genuine implicit steady-state branch: implicit-function differentiation gives the first derivatives of the coverage and of $\ln j$, the actual second derivative of $\ln j(\eta)$ is identified with the scalar curvature, and the threshold and the $\alpha_1=\alpha_2$ degeneracy are proved directly for that derivative. At $\alpha_1=\alpha_2$ the two-step curvature vanishes identically, so attractive interaction alone cannot explain positive curvature there. Multi-cycle or parallel networks with $g=0$ can already produce positive curvature (Theorem~C2), so ``repulsive Frumkin is always negative'' is a single-cycle statement. The inversion envelope assumes the quasi-equilibrium single-cycle model and $\Gamma<4$; the lower bound $\Gamma_{\mathrm{lo}}(m)$ is conditional on a single-cycle quasi-equilibrium Frumkin explanation being attempted, and if the inferred $\Gamma$ approaches or exceeds the upper limit $4$ the data indicate a mechanism beyond that model, not a larger $\Gamma$.
+\item \textbf{Theorem B thresholds.} The exact quasi-equilibrium threshold $\Gamma>1/\max(\gamma,1-\gamma)$ is strictly limited to the quasi-equilibrium Frumkin single-cycle model with $1<\Gamma<4$ and the stable branch $1-\Gamma\theta(1-\theta)>0$; B1--B3 are proved end-to-end using the implicit branch of the coverage equation and differentiation, with no phase-transition hysteresis. The two-step full-kinetic threshold $\Gamma>1/\max(\gamma_1,\gamma_2)$ is a separate result; the two formulas coincide when $\max(\gamma,1-\gamma)=\max(\gamma_1,\gamma_2)$ (in particular in the complementary case $\gamma_1+\gamma_2=1$ with $\gamma_1=\gamma$ up to relabeling). The two-step model is formalized end-to-end for the genuine implicit steady-state branch: implicit-function differentiation gives the first derivatives of the coverage and of $\ln j$, the actual second derivative of $\ln j(\eta)$ is identified with the scalar curvature, and the threshold and the $\alpha_1=\alpha_2$ degeneracy are proved directly for that derivative. At $\alpha_1=\alpha_2$ the two-step curvature vanishes identically, so attractive interaction alone cannot explain positive curvature there. Multi-cycle or parallel networks with $g=0$ can already produce positive curvature (Theorem~C2), so ``repulsive Frumkin is always negative'' is a single-cycle statement. The inversion envelope assumes the quasi-equilibrium single-cycle model and $\Gamma<4$; the lower bound $\Gamma_{\mathrm{lo}}(m)$ is conditional on a single-cycle quasi-equilibrium Frumkin explanation being attempted, and if the inferred $\Gamma$ approaches or exceeds the upper limit $4$ the data indicate a mechanism beyond that model, not a larger $\Gamma$.
 \item \textbf{Theorem C scope.} The C1 cone requires $n_i>0$ for every step, $0<\alpha_i\le1$, $\nu_{i,k}\ge0$, and $u>0$; zero-electron chemical steps and $\alpha_i>1$ are explicit exclusions with counterexamples. The C2 selectivity box covers arbitrary nonnegative step electron counts $n_i\ge0$ (including pure chemical steps $n_i=0$ and concerted multi-electron steps $n_i\ge2$) through the general-$n$ envelope and box bound, with $0\le\alpha_{\min}\le\alpha_{\max}\le1$, $\eta>0$, and $\sum_i n_i>0$ from the structure; at $n_i=1$ it reduces exactly to the unit-electron box. The C3 tree box and ray-variance results concern arbitrary strongly connected \emph{linear} networks; the dominant-family limit is a bridge to the repository's all-$N$ SI-1 theorem, and it is \emph{not} claimed that a single dominant family attains a box endpoint for arbitrary $d$ (the $K_3$ counterexample in Remark~4.3). The tree-sum representation of a continuous-time master-equation response is a modelling step.
 \item \textbf{Mathematical versus statistical layer.} The Lean~4.36 kernel certifies exact differential inequalities on noise-free deterministic polarization curves. Local-cubic regression on noisy experimental data, data-driven bandwidth selection, and the simultaneous sup-$t$ 95\% confidence bands belong to the Python statistical diagnostic layer and are not Lean-formalized proof objects; their calibration is empirical (Section~\ref{sec:validation}).
 \item \textbf{Ohmic drop is one-sided only.} For $R_u\ge0$, positive measured curvature implies positive kinetic curvature (conservative falsification), but negative measured curvature does not exclude a hidden positive curvature masked by $R_u$. The diagnostic therefore emits the M7 warning whenever $R_u$ is not supplied, and applies $iR$ correction only when explicitly requested or flagged because subtracting $R_u j$ from a noisy potential injects errors-in-variables noise.
@@ -755,7 +790,7 @@ Total & 6{,}206 & 199 & 3 & 67 & 3 & 1 & 202 theorem/lemma source declarations; 
 \end{tabularx}
 \end{table}
 
-Where the human derivations above merge mechanical steps that are separate lemmas in the formal development---explicit Gibbs-weight expectations, the smooth chain-rule expansion, the cubic change of variable $y=1-\Gamma/4$, and the finite-sum Jensen steps---the merged steps are elementary algebraic identities; the tables below record the corresponding formal statements.
+Where the human derivations above merge mechanical steps that are separate lemmas in the formal development---explicit Gibbs-weight expectations, the smooth chain-rule expansion, the cubic change of variable $y=1-\Gamma/4$, and the parallel log-sum second-derivative expansion---the merged steps are elementary algebraic identities; the tables below record the corresponding formal statements.
 
 \subsection{Core theorem inventory}
 
@@ -831,7 +866,8 @@ C3 ray variance & \path{F_vec_ray_hasDerivAt_var} & \path{TreeResponse.lean:315}
 C3 variance equality & \path{F_vec_ray_deriv_eq_variance} & \path{TreeResponse.lean:387} & same \\
 C3 Popoviciu & \path{treeVariance_le_popoviciu} & \path{TreeResponse.lean:480} & same \\
 C3 derivative bound & \path{F_vec_ray_deriv_le_popoviciu} & \path{TreeResponse.lean:503} & same \\
-C3 limit bridge & \path{dominant_family_limit_bridge} & \path{TreeResponse.lean:519} & $\mathrm{faceFamilies}(G,\ell)=\{\sigma\}$ \\
+C3 limit bridge & \path{dominant_family_limit_bridge} & \path{TreeResponse.lean:519} & $\mathcal{F}(G,\ell)=\{\sigma\}$ \\
+C3 response definitions & \path{treeD}, \path{treeWeight}, \path{logResponse}, \path{faceFamilies} & \path{TreeResponse.lean:44}; \path{Defs.lean:65, :93}; \path{BoundaryLimits.lean:14} & tree path score, tree weight, centered log-response, exposed-face family set (last three imported read-only) \\
 All-$N$ SI-1 & \path{AllNSI1.all_N_si1} & \path{AllNSI1.lean:67} & imported read-only; $N$ arbitrary \\
 \bottomrule
 \end{tabularx}
@@ -841,7 +877,7 @@ All-$N$ SI-1 & \path{AllNSI1.all_N_si1} & \path{AllNSI1.lean:67} & imported read
 
 The axiom audit checks every declaration with \texttt{Lean.collectAxioms} and rejects anything outside \texttt{\{propext, Classical.choice, Quot.sound\}}; the result recorded for the integrated module is \texttt{NONSTANDARD=0}. The barrel \path{Statement.lean} imports all six content modules and re-exports them for the repository's axiom-profile check. No existing development was modified: \texttt{ElectrocatalysisGlobalLimits}, \texttt{FrumkinMultistationarity}, \texttt{FancherHorowitz}, and \texttt{chemlib} are imported read-only.
 
-Two formalization boundaries deserve emphasis. First, several Lean theorems take differentiability or local derivative hypotheses explicitly rather than deriving them from analyticity; the paper's derivations show that the hypotheses hold for the smooth functions at hand, and the formal statements are the exact contracts under which the inequalities are proved. In particular, \path{unicyclic_logFlux_jointlyConcave} is proved unconditionally from the definition; the smooth coupled boundary-layer theorems \path{unicyclic_coupled_curvature_nonpos_of_smooth} (\path{Transport.lean:2285}) and \path{unicyclic_coupled_curvature_identity_of_smooth} (\path{Transport.lean:2347}) remove the explicit \path{hF2} and \path{hb_nonneg} hypotheses and require only $\texttt{ContDiffAt}\,\mathbb{R}\,2\,j\,\eta$ and the local coupling identity $\forall^{\mathrm f}\,t\in\mathcal N(\eta)$, with the chain-rule expansion and the nonnegative sensitivity proved internally (\path{hasDerivAt_deriv_logFluxKernel_boundary}, \path{partialSigma_logFluxKernel_nonneg}); the abstract \path{coupled_curvature_identity}/\path{coupled_curvature_nonpos} interface still takes explicit derivative data. The product-accumulation theorem \path{product_accumulation_curvature_nonpos} (\path{Transport.lean:2705}) is deliberately stated at the abstract \path{LogFluxKernel} level with explicit \path{hF2} and the sign separation $\varepsilon_k k\in\{-1,+1\}$, $b_k v_k\le0$ (concrete \path{ReactantCycleParams} has nonnegative forward stoichiometry only). The quasi-equilibrium Frumkin results (B1--B3) are formalized end-to-end through \texttt{chemlib}'s \texttt{frumkinTheta}/\texttt{frumkinResponse} and \texttt{deriv}, and the two-step full-kinetic results (B2$'$) are now also proved end-to-end for the genuine implicit steady-state branch \texttt{twoStepTheta}: \path{hasDerivAt_twoStepTheta}, \path{hasDerivAt_log_twoStepFlux}, \path{deriv2_log_twoStepFlux_eq_twoStepCurvature}, \path{frumkin_twostep_threshold_iff_deriv}, and \path{frumkin_twostep_no_positive_curvature_of_eq_deriv} connect the second derivative of $\ln j(\eta)$ directly to the threshold. Second, Theorem~C3 is formalized for the finite tree-sum algebra used in the repository; identifying this algebra with a continuous-time master-equation response is a modelling step outside the formal proof. Neither boundary weakens the parameter-free inequalities, but both are part of the trust ledger in Section~\ref{sec:bounds}.
+Two formalization boundaries deserve emphasis. First, several Lean theorems take differentiability or local derivative hypotheses explicitly rather than deriving them from analyticity; the paper's derivations show that the hypotheses hold for the smooth functions at hand, and the formal statements are the exact contracts under which the inequalities are proved. In particular, \path{unicyclic_logFlux_jointlyConcave} is proved unconditionally from the definition; the smooth coupled boundary-layer theorems \path{unicyclic_coupled_curvature_nonpos_of_smooth} (\path{Transport.lean:2285}) and \path{unicyclic_coupled_curvature_identity_of_smooth} (\path{Transport.lean:2347}) remove the explicit \path{hF2} and \path{hb_nonneg} hypotheses and require only $\texttt{ContDiffAt}\,\mathbb{R}\,2\,j\,\eta$ and the local coupling identity $\forall^{\mathrm f}\,t\in\mathcal N(\eta)$, with the chain-rule expansion and the nonnegative sensitivity proved internally (\path{hasDerivAt_deriv_logFluxKernel_boundary}, \path{partialSigma_logFluxKernel_nonneg}); the abstract \path{coupled_curvature_identity}/\path{coupled_curvature_nonpos} interface still takes explicit derivative data. The product-accumulation theorem \path{product_accumulation_curvature_nonpos} (\path{Transport.lean:2705}) is deliberately stated at the abstract \path{LogFluxKernel} level with explicit \path{hF2} and the sign separation $\varepsilon_k k\in\{-1,+1\}$, $b_k v_k\le0$ (concrete \path{ReactantCycleParams} has nonnegative forward stoichiometry only). The quasi-equilibrium Frumkin results (B1--B3) are formalized end-to-end through \texttt{chemlib}'s \texttt{frumkinTheta}/\texttt{frumkinResponse} and \texttt{deriv}, and the two-step full-kinetic results (B2$'$) are now also proved end-to-end for the genuine implicit steady-state branch \texttt{twoStepTheta}: \path{hasDerivAt_twoStepTheta}, \path{hasDerivAt_log_twoStepFlux}, \path{deriv2_log_twoStepFlux_eq_twoStepCurvature}, \path{frumkin_twostep_threshold_iff_deriv}, and \path{frumkin_twostep_no_positive_curvature_of_eq_deriv} connect the second derivative of $\ln j(\eta)$ directly to the threshold. For Theorem~B3, the Lean statements cover the curvature upper bound (\path{frumkin_curvature_upper_bound}), the cubic inequality and lower bound (\path{frumkin_interaction_lower_bound_of_curvature}, \path{frumkin_gamma_lower_bound_of_peak}), and the strict monotonicity of the cubic inverse (\path{frumkinGammaLo_strictMono}); the existence and uniqueness of the exact envelope solution $M_{\max}(\Gamma)=m$ in Theorem~B3 is established by the paper-level analytic argument above. Second, Theorem~C3 is formalized for the finite tree-sum algebra used in the repository; identifying this algebra with a continuous-time master-equation response is a modelling step outside the formal proof. Neither boundary weakens the parameter-free inequalities, but both are part of the trust ledger in Section~\ref{sec:bounds}.
 
 \paragraph{Mathematical layer versus statistical layer.}
 The Lean~4.36 kernel certifies exact differential inequalities on noise-free, deterministic polarization curves: $\dd^2\ln j/\dd\eta^2\le0$, the Frumkin thresholds, the inversion bound, and the order--$\alpha$ cone are statements about the exact function $E\mapsto\ln j(E)$. Everything that touches noisy experimental data---the local-cubic regression of $\ln j$ versus $E$, the data-driven bandwidth selection, the bootstrap uncertainty, and the simultaneous sup-$t$ 95\% confidence bands---belongs to the Python statistical diagnostic layer and is \emph{not} a Lean-formalized proof object. The statistical layer is calibrated empirically on synthetic ground truth (Section~\ref{sec:validation}); the formal theorems provide the exact thresholds that the confidence bounds are tested against.

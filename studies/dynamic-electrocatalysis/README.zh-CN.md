@@ -4,7 +4,7 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`main.pdf`](paper/main.pdf)（26 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（5 模块，2,757 行，422 环境常量：115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，`nonstandard=0`）
 - **开源设计计算器**：[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)（8 文件；命令行入口 `PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electrocatalysis.pulsed_design_calculator`）
 - **公开归档**：已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）。
@@ -120,19 +120,19 @@
 
 ---
 
-## 5. 页码导读（26 页 `main.pdf`）
+## 5. 页码导读（27 页 `main.pdf`）
 
 | 内容 | 页码 |
 |---|---|
 | 摘要 / 引言 / 模型与记号 | p. 1 / p. 3 / p. 5 |
-| 定理 U 与推论 1（纯电势 No-Go）/ 推论 2（结合能调制） | p. 7 / p. 9 |
-| 平均极限 A1–A3 / 选择性 C1 与 D2 电容截止 | p. 10 / p. 13 |
-| 表 1（D2 示例）/ 图 1 / 图 2 与表 2 / 图 3 | p. 14 / p. 15 / p. 16 / p. 17 |
-| 讨论 / 结论 / 形式化验证与声明对照（表 3–4） | p. 18 / p. 19 / pp. 19–22 |
+| 定理 U / 推论 1（纯电势 No-Go）/ 推论 2（结合能调制） | p. 7 / p. 8 / p. 9 |
+| 平均极限 A1–A3 / 选择性 C1 / 定理 D2 与表 1 | p. 10 / p. 13 / p. 14 |
+| 图 1 / 图 2 / 表 2 / 图 3 | p. 15 / p. 16 / p. 17 / p. 17 |
+| 讨论 / 结论 / 形式化验证与声明对照（表 3–4） | p. 18 / p. 19 / p. 19（表 3–4 为 pp. 21–22） |
 
 ## 6. 编译与引用质量
 
-- 在 `paper/` 目录使用 `tectonic main.tex`（基于 `formalchem-paper.sty` 样式包）编译，生成 `main.pdf`（26 页，A4）。
+- 在 `paper/` 目录使用 `tectonic main.tex`（基于 `formalchem-paper.sty` 样式包）编译，生成 `main.pdf`（27 页，A4）。
 - 编译统计：**0 Error**、**0 Undefined references/citations**、**0 hyperref PDF string warning**、**0 严重 Overfull `\hbox`**（无 $>5\mathrm{pt}$ 溢出）、0 缺失字符；仅有若干轻微 Underfull `\hbox` 提示（不影响排版）。
 - `references.bib`：共 **54 条**文献（均经 Crossref/arXiv 元数据核对），正文 `\cite` 覆盖率 **100%**（0 条未引用、0 条缺失）。
 
