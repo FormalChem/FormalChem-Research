@@ -22,3 +22,4 @@ import Conjectures.FancherHorowitz.OneSidedBinaryCutC
 import Conjectures.FancherHorowitz.AdjointDualityC
 import Conjectures.FancherHorowitz.BipartiteCutC
 import Conjectures.FancherHorowitz.TreewidthTwoComplete
+import Conjectures.FancherHorowitz.TreewidthEquivalence
