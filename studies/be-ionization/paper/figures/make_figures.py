@@ -88,11 +88,12 @@ def main():
     axb.axhline(0.0, color=SLATE, lw=0.6)
     axb.plot([7], [-191.0 / 200.0 + (6.0 / 35.0) * 7], marker="o", ms=5.0,
              color=TEAL, zorder=4)
-    axb.annotate(r"$N=7$: $+49/200=0.245$ Ha",
-                 xy=(7, 0.245), xytext=(10, 0.25), fontsize=8.5, color=TEAL,
+    axb.annotate(r"$N=7$:" + "\n" + r"$+49/200=0.245$ Ha",
+                 xy=(7, 0.245), xytext=(24.6, -0.05), fontsize=6.9, color=TEAL,
+                 va="bottom", ha="right",
                  arrowprops=dict(arrowstyle="-", color=TEAL, lw=0.6))
     axb.set_xlim(7, 25)
-    axb.set_ylim(0, 9.0)
+    axb.set_ylim(-0.3, 6.8)
     axb.set_xlabel(r"electron number $N$")
     axb.set_ylabel("margin (Ha)")
     axb.set_title("(b) Pauli/Ky Fan occupation margin", loc="left", fontsize=10)
@@ -100,8 +101,8 @@ def main():
              r"$E_{\rm trial}=-14.4577397981$ Ha" + "\n"
              r"$U_0=-289/20=-14.45$ Ha" + "\n"
              r"trial margin $\approx 0.00774$ Ha",
-             transform=axb.transAxes, ha="left", va="top", fontsize=8.5,
-             color=SLATE, bbox=dict(boxstyle="round,pad=0.28", fc=TINT, ec=RULE, lw=0.5))
+             transform=axb.transAxes, ha="left", va="top", fontsize=7.3,
+             color=SLATE, bbox=dict(boxstyle="round,pad=0.24", fc=TINT, ec=RULE, lw=0.5))
 
     # (c) Screen constant delta_N
     axc = fig.add_subplot(gs[1, 1])

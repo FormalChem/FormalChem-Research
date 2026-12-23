@@ -90,8 +90,8 @@ def main():
     ax1.vlines(Z0, -0.012, gap_cert, color=CORAL, lw=1.0, ls="--")
     ax1.axvspan(Z0, 1e13, color=TINT, zorder=0)
     ax1.plot([Z0], [gap - (c_M + c_exact) / Z0], marker="o", ms=5.0, color=CORAL, zorder=5)
-    ax1.annotate(r"$Z_0=933{,}035{,}176{,}847$", xy=(Z0, gap_cert),
-                 xytext=(0.56, 0.20), textcoords="axes fraction", fontsize=8.5,
+    ax1.annotate(r"$Z_0=$" + "\n" + r"$933{,}035{,}176{,}847$", xy=(Z0, gap_cert),
+                 xytext=(0.69, 0.16), textcoords="axes fraction", fontsize=8.0,
                  color=CORAL, ha="left", va="bottom",
                  arrowprops=dict(arrowstyle="-", color=CORAL, lw=0.6))
     ax1.annotate(r"zero at" + "\n" + r"$Z=(c_{\rm M}+c_{\rm exact})/\Delta_0$",

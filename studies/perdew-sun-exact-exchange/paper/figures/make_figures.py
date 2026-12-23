@@ -111,12 +111,8 @@ def main():
     # All printed values sit in a dedicated column to the right of C_PS.
     x_col = 1.092460
     for y, (name, value, color, label) in enumerate(NEAR):
-        if name.startswith(r"$C_1"):
-            x_text, ha, dx = C1, "left", 4
-        else:
-            x_text, ha, dx = x_col, "left", 0
-        ax_b.annotate(label, xy=(x_text, y), xytext=(dx, 0), textcoords="offset points",
-                      va="center", ha=ha, fontsize=7.6, color=SLATE)
+        ax_b.annotate(label, xy=(x_col, y), xytext=(0, 0), textcoords="offset points",
+                      va="center", ha="left", fontsize=7.6, color=SLATE)
     # Threshold labels in the blank band below the rows, pointing away from each line.
     ax_b.text(C_0867 - 6e-6, 5.78, r"$C_{0.867}$", ha="right", va="center",
               fontsize=8.0, color=AMBER)

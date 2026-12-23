@@ -78,18 +78,18 @@ def main():
     for key in ["lieb", "nam", "kinetic", "uniform", "interface", "ours"]:
         ax2.plot(Zs, Zs + exs[key], **style[key])
     ax2.set_xlim(1, 12)
-    ax2.set_ylim(0, 1750)
+    ax2.set_ylim(0, 1950)
     ax2.set_xlabel(r"nuclear charge $Z$")
     ax2.set_ylabel(r"upper bound on $N_c(Z)$")
     ax2.set_title("(b) Linear-scale small-$Z$ window", loc="left", fontsize=10)
     ax2.set_xticks(range(1, 13))
     ax2.grid(visible=True)
-    ax2.text(0.04, 0.96,
+    ax2.text(0.03, 0.96,
              "Valid for every integer $Z\\geq 1$;\n"
              "the kinetic and Lieb bounds are\n"
              "numerically tighter at small $Z$.",
-             transform=ax2.transAxes, ha="left", va="top", fontsize=8.5, color=SLATE,
-             bbox=dict(boxstyle="round,pad=0.28", fc=TINT, ec=RULE, lw=0.5))
+             transform=ax2.transAxes, ha="left", va="top", fontsize=7.8, color=SLATE,
+             bbox=dict(boxstyle="round,pad=0.22", fc=TINT, ec=RULE, lw=0.5))
 
     # Shared legend below both panels, clear of every curve.
     fig.legend(

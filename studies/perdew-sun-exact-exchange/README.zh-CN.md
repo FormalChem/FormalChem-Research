@@ -175,17 +175,17 @@ Lean 内核保证了从形式化定义到 Stage 8 Theorems 2.9–2.10 与 Stage 
 
 在数学物理、密度泛函理论与形式化验证的交叉层面，本研究的核心价值集中在三个互补方向：其一，Stage 8 在 **零外部数值预言机的纯 Lean 4.36.0 内核**中证毕 $C < 1.091839549855 < 1.091840$、$C/2^{1/3} < 0.866593625011 < 0.867$ 与 $F_x < 1.173357712963 < 1.174$，其数值与 Ye Li 预印本的六位小数舍入标题（$\le 1.091840$）一致（其式 S41 的未舍入值 $1.091839180624$ 略紧），同时以纯内核认证覆盖全部紧正收缩算子 $0 \le S \le 1$；其二，`Stage8N2Sharp` 在纯 Lean 4.36.0 中无条件证毕双电子尖锐常数 $C_2 = C_1 > 1.091817185$；其三，Stage 7C 建立了复 Hermitian Schur–Bochner 对偶、80 位 Lobatto 引擎与显式连续算子形式化框架，并经单调收敛 / Fatou 传递与内核证毕的 $L^2(\mathbb{R}^3,\mathbb{C})$ 谱定理覆盖四类嵌套 1-RDM。
 
-以下导读表按读者需求精准对应最终 26 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
+以下导读表按读者需求精准对应最终 25 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
 
 | 读者关注点 | 推荐阅读章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 3–4）与 Table 1（p. 7）、Sec. 2.2–2.4（pp. 8–9） | `Stage8Universal/D512/Main.lean`、`Stage8N2Sharp/Main.lean`、`Objective.lean` |
+| **快速掌握物理背景、常数对比与结论** | Sec. 1（pp. 2–4）与 Table 1（p. 6）、Sec. 2.2–2.4（pp. 8–9） | `Stage8Universal/D512/Main.lean`、`Stage8N2Sharp/Main.lean`、`Objective.lean` |
 | **精读四类 1-RDM 定义与 Stage 7C/Stage 8 主定理** | Sec. 2（pp. 5–9，Defs. 2.1–2.4，Thms. 2.5–2.10） | `SchurPSDDuality.lean`、`TraceClass.lean`、`UnconditionalTraceClass.lean`、`Stage8Universal/Main.lean` |
-| **理解 Stage 8 双电子尖锐界 $C_2 = C_1$** | Sec. 7.1（p. 17） | `Stage8N2Sharp/VariationalC1.lean`、`ScalarS54.lean`、`Fillmore3D.lean`、`Balance.lean` |
+| **理解 Stage 8 双电子尖锐界 $C_2 = C_1$** | Sec. 7.1（pp. 16–17） | `Stage8N2Sharp/VariationalC1.lean`、`ScalarS54.lean`、`Fillmore3D.lean`、`Balance.lean` |
 | **理解 Stage 8 $D=128$ / $D=512$ 通用证书与五次 Bernstein 见证** | Sec. 7.2（pp. 17–18）、Table 3（p. 18） | `Stage8Universal/D512/Main.lean`、`Analytic/QuinticForm.lean`、`Analytic/ProfileReduction.lean`、`D512/Core/Partition.lean` |
 | **查看 Stage 8 与 Ye Li 预印本的对照** | Sec. 7.3（p. 18） | `evidence/Stage8Universal/Verification.D512.txt`（工作区源码 `Stage8Universal/` 归档于 `v3.0-pre-overhaul-archive`） |
 | **理解 Stage 7C 复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 10–12，Table 2 在 p. 12） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
 | **查看 Stage 7C 二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 12–13） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
-| **深入了解 Stage 7C 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 13–15） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
-| **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 15–16） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
-| **核查模块清单、公理审计与开放边界** | Sec. 8–9（pp. 19–23，Table 4 在 p. 20）、Appendix A（p. 24，Table 5 在 p. 25） | `verify.py`、`verify_d512.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
+| **深入了解 Stage 7C 80 位打包引擎与变阶 Lobatto** | Sec. 5（pp. 13–14） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
+| **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 14–16） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
+| **核查模块清单、公理审计与开放边界** | Sec. 8–9（pp. 18–22，Table 4 在 p. 19，Figure 2 在 p. 20）、Appendix A（p. 23，Table 5 在 p. 24） | `verify.py`、`verify_d512.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
