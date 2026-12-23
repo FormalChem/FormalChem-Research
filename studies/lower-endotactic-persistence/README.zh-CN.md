@@ -3,7 +3,7 @@
 > **一句话核心结论**：在任意维度 $d \ge 1$ 的有限**下端向（lower-endotactic）**实复合物反应网络中，只要一条正 Carathéodory 轨迹具有先验上界且可测时变速率落在正紧盒内，所有物种浓度便拥有一个对初值、可测速率历史与时间均**一致**的正下界（Theorem 1）；同时，一个显式 7 反应三维网络 $N_{3\mathrm{D}}$（Theorem 2 / Proposition 7）与一个二维全局无界反例 $N_{\mathrm{c}}$（Proposition 1）共同表明，先验上界假设在结构上不可移除。
 
 - **英文原题**：*Uniform Persistence of Bounded Trajectories in Arbitrary-Dimension Lower-Endotactic Reaction Networks*
-- **论文全文**：[main.pdf](paper/main.pdf)（22 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（20 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)（7 个模块，1,444 行代码，零 `sorry`）
 
 ---
@@ -108,7 +108,7 @@ Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界�
 3. **广义质量作用的最大保持类**：超越 Regime 2A 的非对角动力学可诱发 Hopf 分岔与不稳定正平衡点，哪些更一般的坐标变换能保持下端向性尚未解决；
 4. **上边界的结构刻画**：哪些严格弱于普通端向的下端向网络能够自动阻止上界逃逸，从而重新恢复无需先验上界的双边永久性（permanence）。
 
-### 快速导读路线（对应 22 页 `main.pdf` 与 Lean 模块）
+### 快速导读路线（对应 20 页 `main.pdf` 与 Lean 模块）
 
 | 阅读目标 | 论文对应章节与页码（[main.pdf](paper/main.pdf)） | 对应 Lean 4 模块 |
 | :--- | :--- | :--- |

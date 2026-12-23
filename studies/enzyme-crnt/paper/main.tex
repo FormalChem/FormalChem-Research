@@ -4,19 +4,21 @@
 % Standard pdflatex + bibtex source. No fontspec / XeTeX-only packages, no raw
 % Unicode math. Compiles cleanly with Tectonic and with arXiv's TeX Live.
 % ---------------------------------------------------------------------------
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
-\usepackage{booktabs}
-\usepackage{array}
 \usepackage{enumitem}
 \usepackage{etoolbox}
-\usepackage{microtype}
-\usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,
-            urlcolor=blue!55!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+\usepackage{formalchem-paper}
+
+\fcPaperMeta{
+  slug=enzyme-crnt,
+  domain=Enzyme CRNT,
+  level=Kernel-verified,
+  shorttitle={Machine-checked resolutions in enzymatic CRNT},
+  pdftitle={Machine-Checked Resolutions of Two Open Conjectures in Enzymatic Chemical Reaction Network Theory: Arbitrary-Length Transformation Cycles and the Unconstrained 16-Parameter Dual Futile Cycle},
+  subject={Chemical reaction network theory; Lean 4; formal verification},
+  keywords={chemical reaction networks; Joshi-Nguyen conjecture; Vassena conjecture; Lean 4}
+}
 
 % ------------------------------ author metadata -----------------------------
 \newcommand{\PaperAuthors}{FormalChem Collaboration}
@@ -70,14 +72,13 @@ three AI systems (see the AI-assistance statement).}
 \setlength{\intextsep}{7pt plus 2pt minus 2pt}
 \setlength{\floatsep}{7pt plus 2pt minus 2pt}
 \setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
-\setlength{\emergencystretch}{3em}
 \apptocmd{\thebibliography}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}{}{}
 \allowdisplaybreaks
 
 \begin{document}
 
 \title{\bfseries Machine-Checked Resolutions of Two Open Conjectures in
-Enzymatic Chemical Reaction Network Theory:\\
+Enzymatic Chemical Reaction Network Theory:
 Arbitrary-Length Transformation Cycles and the Unconstrained
 16-Parameter Dual Futile Cycle}
 \author{\PaperAuthors\thanks{\PaperThanks}\\ \PaperAffiliation\\ \PaperEmail}
@@ -123,6 +124,23 @@ certificate is a per-key coefficient check, and the aggregate counts
 ($14{,}590$ keys; $1{,}710{,}855$ monomials, $0$ negative) are reported by the
 generation script, not asserted in Lean.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+Both headline theorems (\lean{joshi\_nguyen\_conjecture\_9\_1\_iff} and
+\lean{vassena\_conjecture\_3\_1}, together with
+\lean{vassena\_conjecture\_3\_1\_eigenvalue} and
+\lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6}) are kernel-checked in
+Lean~4.36.0 with Mathlib~v4.36.0 across $85$ imported proof modules
+($267{,}980$ lines) with zero \texttt{sorry}, zero custom axioms, and axiom
+closure exactly \texttt{[propext, Classical.choice, Quot.sound]}. The passage
+from the sequential distributive dual futile cycle to the literal $6\times 6$
+matrix $\Gred(\mathbf{p})$, including the independence of the sixteen
+parameters, is a paper-level reduction not formalized in Lean. The aggregate
+certificate counts ($14{,}590$ keys; $1{,}710{,}855$ monomials) are reported by
+the generation script, whereas the kernel checks per-key coefficient
+nonnegativity across the $64$ shards; the unimported historical generator
+\lean{VassenaBandFastGen.lean} lies outside the proof closure.
+\end{fcVerificationBox}
 
 % ===========================================================================
 \section{Introduction}
@@ -229,6 +247,80 @@ generator (\lean{VassenaBandFastGen.lean}, $207$ lines) outside the proof
 closure.
 
 % ===========================================================================
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  % ---------------- (a) HMM transformation cycle ----------------
+  \node[fcBox, text width=6.1cm, minimum height=7.4cm, anchor=north west] (panelA) at (0,0.3) {};
+  \node[fcLabel, anchor=north west] at (panelA.north west)
+    {\textbf{(a) Arbitrary-length HMM transformation cycle $\mathcal{N}_{m,r,\sigma}$}};
+  \node[fcNode] (X1) at (0.9,-1.15) {$X_1$};
+  \node[fcNode] (X2) at (2.9,-1.15) {$X_2$};
+  \node[fcNode] (Xm) at (5.1,-1.15) {$X_m$};
+  \draw[fcArrow] (X1) -- node[fcLabel,below]{$k_i^+,k_i^-,k_i$} (X2);
+  \draw[fcArrow] (X2) -- node[fcLabel,above]{$\cdots$} (Xm);
+  \draw[fcArrow,dashed] (Xm.south) -- ++(0,-0.75) -- ++(-4.2,0) -- (X1.south)
+    node[fcLabel,pos=0.5,below]{$X_m\to X_1$};
+  \node[fcLabel, align=center, text width=5.7cm] at (3.0,-4.60)
+    {$X_i+E_{\sigma(i)}\rightleftharpoons C_i\to X_{i+1}+E_{\sigma(i)}$ (HMM),\\
+     or $X_i\rightleftharpoons C_i\to X_{i+1}$ ($\sigma(i)=\mathrm{none}$);\\[3pt]
+     $S(u)=\sum_i(x_i+c_i)$,\quad
+      $T_a(u)=e_a+\sum_{\sigma(i)=\mathrm{some}\,a}c_i$;\\[3pt]
+     non-convergence $\iff\exists a:\ 2\le|\{i:\sigma(i)=\mathrm{some}\,a\}|<m$.};
+
+  % ---------------- (b) dual futile cycle ----------------
+  \node[fcBox, text width=7.3cm, minimum height=7.4cm, anchor=north west] (panelB) at (7.5,0.3) {};
+  \node[fcLabel, anchor=north west] at (panelB.north west)
+    {\textbf{(b) Sequential distributive dual futile cycle (Vassena Conjecture 3.1)}};
+  \node[fcNode] (A)  at (8.5,-0.95)  {$A$};
+  \node[fcNode] (Bt) at (11.1,-0.95) {$B$};
+  \node[fcNode] (C)  at (13.7,-0.95) {$C$};
+  \node[fcAccent] (U) at (9.8,-2.00) {$U$};
+  \node[fcAccent] (V) at (12.4,-2.00) {$V$};
+  \node[fcNode] (Bb) at (11.1,-3.15) {$B$};
+  \node[fcAccent] (X) at (12.4,-4.30) {$X$};
+  \node[fcAccent] (Y) at (9.8,-4.30) {$Y$};
+  \draw[fcArrow] (A) to[bend left=12] (U);
+  \draw[fcArrow] (U) to[bend left=12] (A);
+  \draw[fcArrow] (U) -- (Bt);
+  \draw[fcArrow] (Bt) to[bend left=12] (V);
+  \draw[fcArrow] (V) to[bend left=12] (Bt);
+  \draw[fcArrow] (V) -- (C);
+  \draw[fcArrow] (C) to[bend left=12] (X);
+  \draw[fcArrow] (X) to[bend left=12] (C);
+  \draw[fcArrow] (X) -- (Bb);
+  \draw[fcArrow] (Bb) to[bend left=12] (Y);
+  \draw[fcArrow] (Y) to[bend left=12] (Bb);
+  \draw[fcArrow] (Y) -- (A);
+  \node[fcLabel] at (9.35,-2.00) {$E$};
+  \node[fcLabel] at (12.85,-2.00) {$E$};
+  \node[fcLabel] at (12.85,-4.30) {$F$};
+  \node[fcLabel] at (9.35,-4.30) {$F$};
+  \node[fcLabel, align=center, text width=7.0cm] at (11.1,-6.15)
+    {$A+E\rightleftharpoons U\to B+E\rightleftharpoons V\to C+E$;\\
+     $C+F\rightleftharpoons X\to B+F\rightleftharpoons Y\to A+F$;\\
+     $[E]+[U]+[V]$, $[F]+[X]+[Y]$, and total mass conserved;\\
+     coordinates $(Q_1,Q_2,U,V,Y,X)$, $Q_1=[A]+[U]$, $Q_2=[C]+[X]$;\\
+     $\det\Gred(\mathbf{p})>0\Rightarrow$ Hurwitz stable on $\RR_{>0}^{16}$.};
+\end{tikzpicture}%
+}
+\caption{Reaction-network topology and stoichiometric structure behind the two
+resolved conjectures. (a)~The $m$-step Henri--Michaelis--Menten transformation
+cycle $\mathcal{N}_{m,r,\sigma}$ with enzyme assignment
+$\sigma:\mathrm{Fin}\,m\to\mathrm{Option}(\mathrm{Fin}\,r)$ (Theorem~\ref{thm:jn91});
+each step is either an HMM module with enzyme $E_{\sigma(i)}$ or an
+enzyme-free module, and non-convergence in a closed compatibility class occurs
+iff some enzyme catalyzes at least two but fewer than $m$ steps. (b)~The
+sequential, distributive dual futile cycle on phosphoforms $(A,B,C)$, kinase
+$E$, phosphatase $F$, and complexes $(U,V,X,Y)$; elimination of the three
+conservation laws yields the literal $6\times 6$ reduced Jacobian
+$\Gred(\mathbf{p})$ in coordinates $(Q_1,Q_2,U,V,Y,X)$, for which
+$\det\Gred(\mathbf{p})>0$ implies Hurwitz stability on
+$\RR_{>0}^{16}$ (Theorem~\ref{thm:v31}).}
+\label{fig:networks}
+\end{figure}
+
 \section{Part I: Complete Resolution of Joshi--Nguyen Conjecture 9.1}
 \label{sec:jn91}
 % ===========================================================================
@@ -884,6 +976,68 @@ in-file (and \lean{VassenaBandFastSemantics.lean} compiles identically under
 non-shard imported modules additionally declare
 \lean{set\_option relaxedAutoImplicit false} (the two exceptions being
 \lean{VassenaBandFastSemantics.lean} and \lean{VassenaBandFastFactorChecks.lean}).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  % Part I branch
+  \node[fcBox, text width=4.7cm] (partI) at (2.6,2.45)
+    {\textbf{Part I: Joshi--Nguyen}\\[1pt]\scriptsize
+     \texttt{CycleNetwork}: mass-action model\\
+     \texttt{CycleConvergence}: persistence\\
+     \texttt{MatrixLifting}, \texttt{LyapunovLifting}\\
+     \texttt{LyapunovInstability}: Baire flow};
+  \node[fcAccent, text width=4.2cm] (thmI) at (8.8,2.45)
+    {\textbf{Part I export}\\[1pt]\scriptsize
+     \texttt{JoshiNguyenConj91Full}\\
+     \lean{joshi\_nguyen\_conjecture\_9\_1\_iff}\\
+     $7$ modules, $4{,}340$ lines};
+  \draw[fcArrow] (partI) -- (thmI);
+
+  % Part II branch
+  \node[fcBox, text width=4.7cm] (partII) at (2.6,-1.85)
+    {\textbf{Part II: Vassena}\\[1pt]\scriptsize
+     \texttt{VassenaBoundary15D}, \texttt{VassenaGPlus16D}\\
+     \texttt{VassenaReduction16D}: $v_6$-homotopy\\
+     \texttt{VassenaFaceCore16D}, \texttt{RayCerts16D}\\
+     \texttt{VassenaLeafCerts16D}: $34$-face / $17$-ray tree};
+  \node[fcNode, text width=3.5cm] (band) at (7.5,-1.85)
+    {\textbf{Band certificate}\\[1pt]\scriptsize
+     \texttt{VassenaBandFastCore}\\
+     \texttt{VassenaBandShard00--63}\\
+     $64$ shards, $230{,}602$ lines\\
+     \texttt{band\_poly\_nonneg}};
+  \node[fcAccent, text width=4.2cm] (thmII) at (12.5,-1.85)
+    {\textbf{Part II export}\\[1pt]\scriptsize
+     \texttt{VassenaConj31}\\
+     \lean{vassena\_conjecture\_3\_1}\\
+     \lean{\_eigenvalue}, \lean{\_R\_uPlus\_ge\_N6}\\
+     $78$ modules, $263{,}640$ lines};
+  \draw[fcArrow] (partII) -- (band);
+  \draw[fcArrow] (band) -- (thmII);
+
+  % audit / trust box
+  \node[fcBox, text width=14.3cm] (audit) at (7.4,-5.35)
+    {\textbf{Lean 4.36.0 / Mathlib v4.36.0 audit (both branches).}\ \scriptsize
+     $85$ imported proof modules, $267{,}980$ lines; zero \texttt{sorry}, zero custom axioms;
+     axiom closure \texttt{[propext, Classical.choice, Quot.sound]} for all four top-level theorems;
+     unimported historical generator \texttt{VassenaBandFastGen.lean} ($207$ lines) lies outside the
+     proof closure; aggregate counts $14{,}590$ keys / $1{,}710{,}855$ monomials are script-reported,
+     while the kernel checks per-key coefficient nonnegativity.};
+\end{tikzpicture}%
+}
+\caption{Lean~4 verification pipeline of the \texttt{EnzymeCRNT} development.
+Part~I proceeds from the first-principles mass-action model
+(\texttt{CycleNetwork}) through the $5\times 5$ Lyapunov witness, block-shear
+lifting, and single-bump Baire backward-flow argument to the full equivalence
+\lean{joshi\_nguyen\_conjecture\_9\_1\_iff}. Part~II proceeds through
+two-branch stability of $g^+(s)$, the $v_6$-homotopy reduction, the symmetric
+$34$-face / $17$-ray tree, and the $64$-shard kernel certificate
+(\texttt{band\_poly\_nonneg}) to \lean{vassena\_conjecture\_3\_1}. Both
+branches are audited against the standard three axioms only.}
+\label{fig:pipeline}
+\end{figure}
 
 \begin{table}[htbp]
   \centering

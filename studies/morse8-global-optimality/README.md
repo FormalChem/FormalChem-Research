@@ -49,7 +49,7 @@ replay. Without `orbits/`, `Morse8Lean/orbit_data.py` raises a
 
 ## Contents
 
-- `paper/` — 24-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 23-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/Morse8Lean/` — 83 hand-written core Lean modules and the `verify.py` shard generator.
 - `evidence/` — `m8_engine/` generators, `morse8_data/` JSON summaries (`cell_coefficients.json`, `orbit_coefficients.json`, `projection_coefficients.json` in tree; the 385-file `orbits/` shard set, 286 MB, is archived in tag `v3.0-pre-overhaul-archive` with sibling pointer `evidence/morse8_data/orbits.ARCHIVE.md`), `certificates/` and `logs/`; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 

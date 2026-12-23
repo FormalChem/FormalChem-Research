@@ -21,7 +21,7 @@ lake build Conjectures.CatalysisHopfERK.Main
 
 ## Contents
 
-- `paper/` — 17-page manuscript source, figure and table sources, bibliography and compiled `main.pdf`.
+- `paper/` — 15-page manuscript source, figure and table sources, bibliography and compiled `main.pdf`.
 - No `evidence/` directory is distributed; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also

@@ -1,19 +1,19 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{xcolor}
-\usepackage{microtype}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{tikz}
+\usepackage{formalchem-paper}
 \usetikzlibrary{arrows.meta}
-\setlength{\emergencystretch}{2em}
-\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
-            urlcolor=blue!45!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+
+\fcPaperMeta{
+  slug=catalysis-hopf-erk,
+  domain=Chemical reaction networks,
+  level=Kernel-verified,
+  shorttitle={Tristability and five steady states in the ERK network},
+  pdftitle={Tristability and five positive steady states in the full ERK dual-site phosphorylation network: disproof of Conjecture 5.10 and a complete Lean 4 formalization},
+  subject={ERK dual-site phosphorylation; multistationarity; Lean 4},
+  keywords={ERK; dual-site phosphorylation; multistationarity; tristability; mass-action kinetics; chemical reaction networks; Lean 4}
+}
 
 % ------------------------------------------------------------------ metadata
 \newcommand{\AuthorList}{FormalChem Collaboration}
@@ -58,7 +58,6 @@ Lean~4 formalization}
 \begin{document}
 
 \maketitle
-\vspace{-1.4em}
 
 \begin{abstract}
 \noindent
@@ -108,7 +107,7 @@ $\kon=0$, $17$ reactions & $(3,2)$ & $(3,2)$ & both assertions confirmed \\
 \begin{figure}[t]
 \centering
 \input{fig_network.tex}
-\caption{The full ERK network at the complex level. Substrate forms carry zero ($S_{00}$), one ($S_{01}$, $S_{10}$), or two ($S_{11}$) phosphates; $E$ is the kinase (MEK) and $F$ the phosphatase (MKP3). Top row: kinase linkage class; bottom row: phosphatase linkage class. Each arrow corresponds to one channel of Table~\ref{tab:reactions}. The dashed orange arrow is the rebinding channel $\kon$ (channel $4$), deleted in the $\kon=0$ subnetwork.}
+\caption{The full ERK network at the complex level. Substrate forms carry zero ($S_{00}$), one ($S_{01}$, $S_{10}$), or two ($S_{11}$) phosphates; $E$ is the kinase (MEK) and $F$ the phosphatase (MKP3). Top row: kinase linkage class; bottom row: phosphatase linkage class. Each arrow corresponds to one channel of Table~\ref{tab:reactions}. The dashed amber arrow is the rebinding channel $\kon$ (channel $4$), deleted in the $\kon=0$ subnetwork.}
 \label{fig:network}
 \end{figure}
 
@@ -589,6 +588,18 @@ Identical to Theorem~\ref{thm:main}, using $m=3$ from Theorems~\ref{thm:upper} a
 \end{proof}
 
 \section{Formal verification and trust boundary}\label{sec:formal}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All steady-state count bounds, both witnesses, the stability upper bounds, and
+the Hurwitz stability of the three full-network and two $\kon=0$ stable states
+are kernel-checked in Lean~4.36.0 with Mathlib ($32$ modules, $8$ exported
+theorems, zero \texttt{sorry}) via exact integer interval Gershgorin
+certificates on rational brackets of width $10^{-12}$, with axioms restricted
+to \texttt{[propext, Classical.choice, Quot.sound]}. The exact
+one-right-half-plane-eigenvalue count at each saddle rests on outward-rounded
+rational interval Routh tables (\texttt{certificates.json}) not distributed
+with this repository and lies outside the Lean kernel.
+\end{fcVerificationBox}
 
 \subsection{Architecture and exact stability certificates}
 
