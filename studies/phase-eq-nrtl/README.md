@@ -21,7 +21,7 @@ lake build Conjectures.PhaseEqThermo.Main
 
 ## Contents
 
-- `paper/` — 15-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 16-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — two certificate JSON files under `evidence/certificates/` (`regular_llle_analysis.json`, `nrtl_llle_cert.json`); superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also

@@ -1,32 +1,24 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[margin=2.3cm]{geometry}
-
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{booktabs}
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{enumitem}
 \usepackage{graphicx}
-\usepackage{xurl}
-\setlength{\emergencystretch}{3em}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{formalchem-paper}
+\fcPaperMeta{
+  slug=mechanism-falsification,
+  domain=Electrocatalytic mechanisms,
+  level=Kernel-verified,
+  shorttitle=Parameter-free falsification of mechanisms,
+  pdftitle={Parameter-Free Falsification of Electrocatalytic Mechanisms from Macroscopic Polarization Curves: A Machine-Checked Curvature, Inversion, and Order-Transfer-Coefficient Theory},
+  subject={Electrocatalysis; mechanism falsification; Lean 4; formal verification},
+  keywords={Tafel curvature; mechanism falsification; Lean 4}
+}
 \tolerance=2000
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[
-  colorlinks=true,
-  linkcolor=NavyBlue,
-  citecolor=NavyBlue,
-  urlcolor=NavyBlue,
-  pdfauthor={FormalChem Collaboration},
-  pdftitle={Parameter-Free Falsification of Electrocatalytic Mechanisms from Macroscopic Polarization Curves: A Machine-Checked Curvature, Inversion, and Order-Transfer-Coefficient Theory}
-]{hyperref}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -69,6 +61,21 @@ Order--Transfer-Coefficient Theory}}
 Experimental electrocatalysis routinely assigns reaction mechanisms from a single Tafel slope---classically $120$, $60$, $40$, or $30$~mV~dec$^{-1}$---or from a single apparent reaction order. This inference is structurally non-identifiable: different rate-determining steps, coverage regimes, lateral interactions, mass transport, and parallel pathways can produce the same local slope, and no hypothesis-free rule currently tells an experimentalist which mechanism families a measured curve actually \emph{excludes}. We develop a parameter-free falsification framework built on three invariant objects of the macroscopic curve: the \emph{sign of the Tafel curvature} $M=\max_E \dd\alpha_{\app}/\dd E$, the \emph{inversion lower bound} on an attractive Frumkin interaction, and the \emph{reaction-order--transfer-coefficient cone}. The results require neither a rate-determining step nor fitted microscopic rate constants. The physical premises of the theorems---ideal single cycle, buffered product activities, nonnegative apparent reaction orders, no attractive Frumkin interaction, all-electrochemical steps---are not arbitrary narrow restrictions but mathematically tight falsification-family boundaries: dropping any one admits a real physical counterexample (attractive Frumkin breaks A3, parallel two-path kinetics breaks A3, zero-electron chemical steps break the C1 cone, and reactant poisoning yields negative reaction order). Because real electrocatalytic systems often deviate from the ideal single cycle, observing positive curvature or an out-of-cone offset therefore zero-parameter vetoes the whole class of conventional explanations and compresses the mechanism search space to a few testable escape channels. The falsification logic is one-way: negative curvature cannot confirm the ideal single cycle, and positive curvature falsifies ``ideal single cycle + first-order transport + repulsive Frumkin'' without by itself distinguishing attractive Frumkin from parallel pathways or surface reconstruction; the Theorem~B inversion lower bound $\Gamma_{\mathrm{lo}}(m)$ is accordingly a \emph{conditional} lower bound---if the positive curvature is still to be explained by a single-cycle quasi-equilibrium Frumkin model, the required attractive coupling is at least $\Gamma_{\mathrm{lo}}(m)$, and if the inverted value approaches or exceeds the stable-branch upper limit $4$, even a stable single-valued Frumkin single cycle is excluded. Theorem~A proves that every ideal reversible single cycle of arbitrary length and stoichiometry, coupled to arbitrary first-order multi-species Nernst boundary layers and uncompensated series resistance $R_u\ge0$, satisfies $\dd^2\ln j/\dd\eta^2\le0$; an observed positive curvature therefore falsifies the entire family, while uncompensated $R_u$ is one-sided conservative (positive measured curvature remains valid evidence, negative measured curvature cannot exclude a hidden positive curvature). Theorem~B sharpens the Frumkin boundary: repulsive interactions ($g\ge0$) preserve negative curvature in the quasi-equilibrium single-cycle model; attractive interactions ($g=-\Gamma<0$) produce positive curvature if and only if $\Gamma>1/\max(\gamma,1-\gamma)\in[1,2]$ in the quasi-equilibrium model and $\Gamma>1/\max(\gamma_1,\gamma_2)$ in the two-step full-kinetic model, with an explicit degeneracy at $\alpha_1=\alpha_2$; peak curvature inverts to the exact envelope $\Gamma_{\min}(m)$ and a closed-form cubic lower bound $\Gamma_{\mathrm{lo}}(m)=4(1-y_*)$. Theorem~C proves an RDS-free order--transfer-coefficient inequality $r_-\alpha_{\app}\le p_k\le r_+\alpha_{\app}$ for all-electrochemical single cycles, an explicit parallel-path curvature escape and selectivity slope box, and spanning-tree response boxes with a ray-derivative variance identity and Popoviciu bound for arbitrary linear kinetic networks, bridged to the all-$N$ dominant-family limit. All results are formalized without gaps in Lean~4.36 across seven modules (6{,}206 lines; 202 \texttt{theorem}/\texttt{lemma}, 67 \texttt{def}, 3 \texttt{structure}, and 1 \texttt{abbrev} declarations elaborating to 564 environment constants; zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only, \texttt{NONSTANDARD=0}). An open-source Python diagnostic implements premise-gated verdicts (\texttt{falsified}/\texttt{consistent}/\texttt{unknown}/\texttt{requires\_interaction\_at\_least}) with local-cubic regression and simultaneous sup-$t$ 95\% confidence bands. On six deterministic synthetic ground-truth scenarios the diagnostic recovers all planted verdicts (recall $100\%$; zero false positives on ideal and repulsive models; scenario~6 null model at 2\% noise: 4.0\%, 4.0\%, 4.5\% per-family and 7.0\% any-family false-positive rates over 200 trials, with 95\% Wilson confidence intervals). Three literature feature-level demonstrations (OER, HER, CO$_2$RR) illustrate the decision flow without fabricating digitized curves.
 \end{abstract}
 
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All core curvature, Frumkin-threshold, order--transfer-coefficient, and
+linear-network theorems are machine-checked in Lean~4.36 with zero
+\texttt{sorry}, zero \path{native_decide}, and only the standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]}. The kernel certifies exact
+differential inequalities on noise-free deterministic polarization curves;
+local-cubic regression, data-driven bandwidth selection, sup-$t$ confidence
+bands, and all synthetic Monte Carlo calibrations belong to the Python
+statistical layer and lie outside the kernel. The validation curves are
+deterministic synthetic ground truth, and the three literature entries are
+feature-level demonstrations without digitized curves. Every theorem is stated
+under explicit premises; the diagnostic's premise gates mirror them one-to-one
+and never report \texttt{falsified} when a premise is missing.
+\end{fcVerificationBox}
+
 \tableofcontents
 
 \bigskip
@@ -106,11 +113,11 @@ r_-^{(k)}=\min_i\frac{\nu_{i,k}}{n_i},\quad r_+^{(k)}=\max_i\frac{\nu_{i,k}}{\al
 \]
 with exact equality when $\alpha_i\equiv1$ and $\nu_{i,k}/n_i$ is constant. Zero-electron chemical steps or $\alpha_i>1$ break the cone and define explicit premise boundaries. Parallel branches break the single-cycle curvature no-go via a variance term and give a selectivity slope identity and box bound for arbitrary nonnegative step electron counts $n_i\ge0$ (including pure chemical steps $n_i=0$ and multi-electron steps $n_i\ge2$), with an exact degeneration to the unit-electron bounds at $n_i=1$; they are witnessed explicitly. For arbitrary strongly connected linear kinetic networks, the logarithmic response lies in a spanning-tree box, its ray derivative equals a tree-distribution variance bounded by Popoviciu's inequality, and the all-$N$ dominant-family limit is bridged to the tree-family face.
 \item \textbf{Machine-checked Lean~4.36 formalization.} Seven modules (6{,}206 lines) formalize all core statements without gaps: 202 \texttt{theorem}/\texttt{lemma}, 67 \texttt{def}, 3 \texttt{structure}, and 1 \texttt{abbrev} source declarations elaborating to 564 environment constants; zero \texttt{sorry}, zero \texttt{native\_decide}, only \texttt{[propext, Classical.choice, Quot.sound]}, \texttt{NONSTANDARD=0}.
-\item \textbf{Open-source diagnostic and honest validation.} \texttt{tools/mechanism\_falsify/} (9 files, 4{,}728 lines) turns each theorem into an executable premise-gated workflow. We validate on six deterministic synthetic ground-truth scenarios (explicitly \emph{not} experimental data), report 200-trial Monte Carlo false-positive rates with 95\% Wilson confidence intervals, and provide three literature feature-level demonstrations (OER, HER, CO$_2$RR) that use verified reported features and DOIs without inventing digitized curves or confidence intervals.
+\item \textbf{Open-source diagnostic and honest validation.} \path{studies/mechanism-falsification/tools/mechanism_falsify/} (9 files, 4{,}728 lines) turns each theorem into an executable premise-gated workflow. We validate on six deterministic synthetic ground-truth scenarios (explicitly \emph{not} experimental data), report 200-trial Monte Carlo false-positive rates with 95\% Wilson confidence intervals, and provide three literature feature-level demonstrations (OER, HER, CO$_2$RR) that use verified reported features and DOIs without inventing digitized curves or confidence intervals.
 \end{itemize}
 
 \paragraph{Honest archival statement.}
-The Lean~4.36 formalization and the diagnostic \texttt{tools/mechanism\_falsify/} are publicly available in the repository \url{https://github.com/FormalChem/FormalChem-Research} on branch \texttt{research/integration} at commit \texttt{f735187d} (full SHA \texttt{f735187da44c9c1e709e9b10722a459ac5ad2539}), pending review and a pull request to merge into \texttt{main}. At that commit \path{lean/Conjectures/MechanismFalsification/} contains seven modules (6{,}206 lines; 564 environment constants, \texttt{NONSTANDARD=0}) and \path{tools/mechanism_falsify/} contains nine files (4{,}728 lines); the validation suite was executed at the pre-merge tool commit \texttt{fd882184}, merged without conflict into \texttt{dac0e55d}, followed by a doc-comment sync in \path{Statement.lean} at \texttt{f735187d} and an updated statement sync at \texttt{f735187d}. All numerical results in this paper come from persisted validation artifacts generated on 2026-12-22 (paths in Section~\ref{sec:availability}); synthetic curves are labelled \texttt{synthetic\_ground\_truth}, and literature entries are labelled \texttt{literature\_feature\_demo} with \texttt{raw\_curve\_digitized=false}.
+The Lean~4.36 formalization and the diagnostic \path{studies/mechanism-falsification/tools/mechanism_falsify/} are publicly available in the repository \url{https://github.com/FormalChem/FormalChem-Research} on \texttt{main} (merged at commit \texttt{cf85a86c}), with the Lean~4.36 baseline anchored at commit \texttt{f735187d} (full SHA \texttt{f735187da44c9c1e709e9b10722a459ac5ad2539}). At that commit \path{lean/Conjectures/MechanismFalsification/} contains seven modules (6{,}206 lines; 564 environment constants, \texttt{NONSTANDARD=0}) and \path{studies/mechanism-falsification/tools/mechanism_falsify/} contains nine files (4{,}728 lines); the validation suite was executed at the pre-merge tool commit \texttt{fd882184}, merged without conflict into \texttt{dac0e55d}, followed by a doc-comment sync in \path{Statement.lean} at \texttt{f735187d} and an updated statement sync at \texttt{f735187d}. All numerical results in this paper come from persisted validation artifacts generated on 2026-12-22 (paths in Section~\ref{sec:availability}); synthetic curves are labelled \texttt{synthetic\_ground\_truth}, and literature entries are labelled \texttt{literature\_feature\_demo} with \texttt{raw\_curve\_digitized=false}.
 
 \section{Models, notation, and theorem inventory}
 \label{sec:models}
@@ -538,7 +545,7 @@ The formalization lives in \texttt{lean/Conjectures/MechanismFalsification/} and
 \begin{table}[t]
 \centering
 \small
-\caption{Lean~4.36 module architecture (branch \texttt{research/integration}, commit \texttt{f735187d}). Declaration counts are exact source-keyword counts; the elaboration of all modules yields 564 environment constants with \texttt{NONSTANDARD=0}.}
+\caption{Lean~4.36 module architecture (merged into \texttt{main} at \texttt{cf85a86c}, Lean commit \texttt{f735187d}). Declaration counts are exact source-keyword counts; the elaboration of all modules yields 564 environment constants with \texttt{NONSTANDARD=0}.}
 \label{tab:modules}
 \begin{tabularx}{\textwidth}{L{3.1cm}rrrrrrY}
 \toprule
@@ -651,7 +658,7 @@ The Lean~4.36 kernel certifies exact differential inequalities on noise-free, de
 
 \subsection{Premise-gated architecture}
 
-The package \texttt{tools/mechanism\_falsify/} (9 files, 4{,}728 lines; pure Python with numpy/scipy/matplotlib, no GPU, no network) turns each theorem into an executable diagnostic. Its modules are \texttt{theorems.py} (structured theorem registry and premise gates), \texttt{estimator.py} (local-cubic regression or Savitzky--Golay smoothing of $\ln j$ vs $E$, bootstrap uncertainty, simultaneous sup-$t$ band), \texttt{frumkin\_inversion.py} (exact envelope and cubic lower bound), \texttt{falsify.py} (core \texttt{analyze()} and CLI), \texttt{models.py} (synthetic ground-truth generators), \texttt{literature\_cases.py} (feature-level literature demonstrations), and \texttt{validate.py} (end-to-end validation, figures, reports).
+The package \path{studies/mechanism-falsification/tools/mechanism_falsify/} (9 files, 4{,}728 lines; pure Python with numpy/scipy/matplotlib, no GPU, no network) turns each theorem into an executable diagnostic. Its modules are \texttt{theorems.py} (structured theorem registry and premise gates), \texttt{estimator.py} (local-cubic regression or Savitzky--Golay smoothing of $\ln j$ vs $E$, bootstrap uncertainty, simultaneous sup-$t$ band), \texttt{frumkin\_inversion.py} (exact envelope and cubic lower bound), \texttt{falsify.py} (core \texttt{analyze()} and CLI), \texttt{models.py} (synthetic ground-truth generators), \texttt{literature\_cases.py} (feature-level literature demonstrations), and \texttt{validate.py} (end-to-end validation, figures, reports).
 
 Each verdict is gated by a three-state premise check (\texttt{satisfied}/\texttt{unknown}/\texttt{violated}). A family is reported \texttt{falsified} only if every premise of its theorem is \texttt{satisfied} and the one-sided 95\% lower confidence bound crosses the theorem threshold; otherwise the verdict is \texttt{consistent} or \texttt{unknown}. The attractive-Frumkin family returns \texttt{requires\_interaction\_at\_least} with both a point estimate and a conservative lower bound when positive curvature is established. Table~\ref{tab:gates} lists the principal gates.
 
@@ -799,7 +806,8 @@ Step & Action & Criterion and output \\
 
 The validation suite is reproduced by
 \begin{verbatim}
-PYTHONDONTWRITEBYTECODE=1 python3 -B -m tools.mechanism_falsify.validate \
+PYTHONPATH=studies/mechanism-falsification/tools \
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m mechanism_falsify.validate \
   --outdir <outdir> --bootstrap 500 --mc-bootstrap 200 \
   --mc-trials 30 --zero-curv-trials 200
 \end{verbatim}
@@ -818,7 +826,7 @@ The framework is deliberately explicit about its limits. The following list is t
 \item \textbf{Ohmic drop is one-sided only.} For $R_u\ge0$, positive measured curvature implies positive kinetic curvature (conservative falsification), but negative measured curvature does not exclude a hidden positive curvature masked by $R_u$. The diagnostic therefore emits the M7 warning whenever $R_u$ is not supplied, and applies $iR$ correction only when explicitly requested or flagged because subtracting $R_u j$ from a noisy potential injects errors-in-variables noise.
 \item \textbf{Statistical calibration.} The diagnostic uses a simultaneous sup-$t$ 95\% one-sided lower band with a $10^{-4}$~V$^{-1}$ zero tolerance. At 120 points per concentration level with data-driven bandwidth selection, the persisted 200-trial Monte Carlo on the null model gives empirical false-positive rates of 4.0\% (A3, 95\% Wilson CI [2.04\%, 7.69\%]), 4.0\% (B1, [2.04\%, 7.69\%]), 4.5\% (C1, [2.39\%, 8.33\%]), and 7.0\% any-family ([4.22\%, 11.41\%]). Because bandwidth selection is data-driven in finite samples, these are empirical calibration bounds rather than exact finite-sample 5\% guarantees; users should treat borderline single-family rejections near the threshold with caution and should not interpret the uncorrected any-family rate as cross-family calibrated.
 \item \textbf{Synthetic versus literature data.} All validation curves are deterministic synthetic ground truth (\texttt{synthetic\_ground\_truth}), not experimental measurements. The three literature entries are feature-level demonstrations (\texttt{literature\_feature\_demo}, \texttt{raw\_curve\_digitized=false}); no discrete $(E,j)$ points, uncertainty intervals, $M$, or $\Gamma_{\mathrm{lo}}$ are fabricated for them. Quantitative application to real datasets (such as digitized public SI) remains future work.
-\item \textbf{Formalization boundary.} The Lean statements include explicit differentiability and local derivative hypotheses; the tree-sum algebra is formalized as defined in the repository. The audit covers the integrated modules publicly pushed to branch \texttt{research/integration} at commit \texttt{f735187d}, pending review and a pull request to merge into \texttt{main}.
+\item \textbf{Formalization boundary.} The Lean statements include explicit differentiability and local derivative hypotheses; the tree-sum algebra is formalized as defined in the repository. The audit covers the integrated modules merged into \texttt{main} at commit \texttt{cf85a86c} (Lean commit \texttt{f735187d}).
 \end{enumerate}
 
 \section{Discussion and conclusion}
@@ -833,7 +841,7 @@ The Lean formalization and the open-source diagnostic are intended as a reusable
 \section{Code and data availability}
 \label{sec:availability}
 
-The Lean~4.36 formalization is in \path{lean/Conjectures/MechanismFalsification/} (seven files, 6{,}206 lines: \path{Defs.lean}, \path{Transport.lean}, \path{FrumkinCurvature.lean}, \path{ReactantOrders.lean}, \path{Selectivity.lean}, \path{TreeResponse.lean}, \path{Statement.lean}) on the public branch \path{research/integration} at commit \path{f735187d} (full SHA \texttt{f735187da44c9c1e709e9b10722a459ac5ad2539}) of \url{https://github.com/FormalChem/FormalChem-Research}, pending review and a pull request to merge into \path{main}; the barrel module was added in commit \path{691f3001} and its doc comments were synced in \path{10999010} and re-synced at \path{f735187d}. The diagnostic is in \path{tools/mechanism_falsify/} (nine files, 4{,}728 lines). The validation suite was executed at the pre-merge tool commit \path{fd882184} and merged without conflict into \path{dac0e55d} (ancestor of \path{f735187d}). Persisted validation artifacts are in the project evidence directory \path{pract2_runs/exp_validation/} (\path{validation_report.md}, \path{validation_results.json}, \path{literature_feature_cases.json}, \path{figures/}, \path{data/}, \path{reports/}) and the blueprint numerical checks in \path{pract2_runs/} (\path{results_a3_transport.json}, \path{results_b_frumkin.json}, \path{results_c1_orders.json}, \path{results_c3_tree.json}). The three vector figures in this paper are copied from \path{pract2_runs/exp_validation/figures/}; reproduction from a repository checkout writes outputs to a user-chosen directory \texttt{<outdir>}. No GPU was used and no network access was required for the validation.
+The Lean~4.36 formalization is in \path{lean/Conjectures/MechanismFalsification/} (seven files, 6{,}206 lines: \path{Defs.lean}, \path{Transport.lean}, \path{FrumkinCurvature.lean}, \path{ReactantOrders.lean}, \path{Selectivity.lean}, \path{TreeResponse.lean}, \path{Statement.lean}) on the public branch \path{main} (merged at \path{cf85a86c}, Lean commit \path{f735187d}; full SHA \texttt{f735187da44c9c1e709e9b10722a459ac5ad2539}) of \url{https://github.com/FormalChem/FormalChem-Research}; the barrel module was added in commit \path{691f3001} and its doc comments were synced in \path{10999010} and re-synced at \path{f735187d}. The diagnostic is in \path{studies/mechanism-falsification/tools/mechanism_falsify/} (nine files, 4{,}728 lines). The validation suite was executed at the pre-merge tool commit \path{fd882184} and merged without conflict into \path{dac0e55d} (ancestor of \path{f735187d}). Persisted validation artifacts are in the project evidence directory \path{pract2_runs/exp_validation/} (\path{validation_report.md}, \path{validation_results.json}, \path{literature_feature_cases.json}, \path{figures/}, \path{data/}, \path{reports/}) and the blueprint numerical checks in \path{pract2_runs/} (\path{results_a3_transport.json}, \path{results_b_frumkin.json}, \path{results_c1_orders.json}, \path{results_c3_tree.json}). The three vector figures in this paper are copied from \path{pract2_runs/exp_validation/figures/}; reproduction from a repository checkout writes outputs to a user-chosen directory \texttt{<outdir>}. No GPU was used and no network access was required for the validation.
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

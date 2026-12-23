@@ -23,7 +23,7 @@ The paper is framed as a tight-boundary falsification screen rather than a fit: 
 - **Theorem C2:** the selectivity box bound is proved for arbitrary nonnegative step electron counts `n_i ≥ 0` (including pure chemical steps `n_i = 0` and multi-electron steps `n_i ≥ 2`) through `alphaApp_envelope_general`, `selectivity_slope_box_bound_general`, and `selectivity_slope_box_bound_general_unit`; at `n_i = 1` with `0 ≤ α_min ≤ α_max ≤ 1` it degenerates exactly to the unit-electron bounds of `selectivity_slope_box_bound`.
 - **Mathematical vs statistical layer:** Lean 4.36 certifies exact differential inequalities on noise-free deterministic polarization curves; local-cubic regression on noisy data, data-driven bandwidth selection, and simultaneous sup-$t$ 95% confidence bands belong to the Python statistical diagnostic layer and are not Lean-formalized proof objects.
 
-The formalization comprises seven Lean 4.36 modules under `lean/Conjectures/MechanismFalsification/` (6,206 lines, 564 environment constants: 202 `theorem`/`lemma`, 67 `def`, 3 `structure`, 1 `abbrev`; `NONSTANDARD=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The nine-file diagnostic `studies/mechanism-falsification/tools/mechanism_falsify/` (4,728 lines) implements premise-gated verdicts with local-cubic regression and simultaneous sup-$t$ 95% confidence bands; the validation suite was executed at pre-merge tool commit `fd882184` and merged into `dac0e55d`. Both the Lean modules and the diagnostic are publicly available at `github.com/FormalChem/FormalChem-Research` on branch `research/integration` at commit `f735187d` (full SHA `f735187da44c9c1e709e9b10722a459ac5ad2539`), pending review and a pull request to merge into `main`.
+The formalization comprises seven Lean 4.36 modules under `lean/Conjectures/MechanismFalsification/` (6,206 lines, 564 environment constants: 202 `theorem`/`lemma`, 67 `def`, 3 `structure`, 1 `abbrev`; `NONSTANDARD=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The nine-file diagnostic `studies/mechanism-falsification/tools/mechanism_falsify/` (4,728 lines) implements premise-gated verdicts with local-cubic regression and simultaneous sup-$t$ 95% confidence bands; the validation suite was executed at pre-merge tool commit `fd882184` and merged into `dac0e55d`. Both the Lean modules and the diagnostic are publicly available at `github.com/FormalChem/FormalChem-Research` on `main` (merged at commit `cf85a86c`), with the Lean 4.36 formalization anchored at commit `f735187d` (full SHA `f735187da44c9c1e709e9b10722a459ac5ad2539`).
 
 ## Verify
 
@@ -40,7 +40,7 @@ PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify
 
 ## Contents
 
-- `paper/` — 28-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
+- `paper/` — 27-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
 
 ## See also
 
