@@ -6,10 +6,11 @@ Top-level theorem statement index for Dynamic / Pulsed Electrocatalysis.
 
 This module re-exports the complete suite of dynamic-electrocatalysis main
 theorems under `Conjectures.DynamicElectrocatalysis.Statement`, enabling
-single-command native axiom verification and downstream registration. The
+single-command dependency verification and downstream registration. The
 locked `Conjectures.ElectrocatalysisGlobalLimits` modules are untouched.
 -/
 import Conjectures.DynamicElectrocatalysis.SelectivityAndCapacitive
+import Conjectures.DynamicElectrocatalysis.SlowModulation
 
 namespace Conjectures.DynamicElectrocatalysis.Statement
 
@@ -21,7 +22,7 @@ noncomputable section
 /-! ## §1. Definitions and structures -/
 
 export Conjectures.DynamicElectrocatalysis (PeriodicOccupation FinitePeriodOrbit
-  BindingEnergyPulse sabatierG sabatierPrefactor electrolyzerEfficiency
+  BindingEnergyWaveform BindingEnergyPulse sabatierG sabatierPrefactor electrolyzerEfficiency
   galvanicNetPower fastAplus fastAminus fastLimitFlux fastUEff fastPhi
   herFlux totalElectronFlux co2FaradaicEfficiency squareWaveAverage bepFwd bepRev
   twoStepKp twoStepKm edgeFlux ContinuousPeriodicOrbit sabatierMeanExpGen
@@ -49,6 +50,9 @@ alias pure_potential_pulsing_nogo_equal_alpha := Conjectures.DynamicElectrocatal
 alias pure_potential_pulsing_nogo_het := Conjectures.DynamicElectrocatalysis.pure_potential_pulsing_nogo_het
 
 /-! ## §3. Corollary 2 (Dauenhauer binding-energy modulation) -/
+
+alias continuous_slow_modulation_limit :=
+  Conjectures.DynamicElectrocatalysis.BindingEnergyWaveform.Family.continuous_slow_modulation_limit
 
 alias bindingEnergy_envelope_bound := Conjectures.DynamicElectrocatalysis.bindingEnergy_envelope_bound
 
