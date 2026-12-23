@@ -4,7 +4,7 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`main.pdf`](paper/main.pdf)（26 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（7 模块，6,206 行，564 环境常量：202 条 `theorem`/`lemma`、67 个 `def`、3 个 `structure`、1 个 `abbrev`，`NONSTANDARD=0`）
 - **开源诊断工具**：[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)（9 文件，4,728 行；命令行入口 `PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify.falsify`）
 - **公开归档**：已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
@@ -40,7 +40,7 @@
 - **0 Overfull `\hbox` > 5pt**（无溢出）
 - **0 Float too large**
 - 仅保留若干 Underfull `\hbox` 排版提示（不影响版面与内容）
-- `pdfinfo main.pdf`：**Pages 26**，Page size 595.28 × 841.89 pts (A4)
+- `pdfinfo main.pdf`：**Pages 27**，Page size 595.28 × 841.89 pts (A4)
 
 ---
 
@@ -131,16 +131,16 @@
 
 ---
 
-## 5. 章节与图表页码导读（26 页 `main.pdf`）
+## 5. 章节与图表页码导读（27 页 `main.pdf`）
 
 | 内容 | 页码 |
 |---|---|
 | 摘要 / 引言 / 模型、记号与定理清单 | p. 1 / p. 3 / p. 6 |
 | 定理 A（曲率 No-Go）/ 定理 B（Frumkin 阈值与反演） | p. 7 / p. 10 |
-| 表 1（反演高精度核对）/ 图 1（PDF；`fig2_frumkin_inversion_curve.pdf`） | p. 11 / p. 12 |
-| 定理 C（反应级数–$\alpha$ 锥与线性网络）/ 开源诊断与验证 | p. 12 / p. 14 |
-| 图 2（PDF；`fig1_tafel_curvature_falsification.pdf`）/ 图 3（PDF；`fig3_order_alpha_cone.pdf`） | p. 17 / p. 19 |
-| 信任边界 / 讨论与结论 / 形式化验证与声明对照（表 7–9） | p. 17 / p. 20 / pp. 21–26 |
+| 表 1（反演高精度核对）/ 图 1（PDF；`fig2_frumkin_inversion_curve.pdf`） | p. 12 / p. 13 |
+| 定理 C（反应级数–$\alpha$ 锥与线性网络）/ 开源诊断与验证 | p. 13 / p. 16 |
+| 图 2（PDF；`fig1_tafel_curvature_falsification.pdf`）/ 图 3（PDF；`fig3_order_alpha_cone.pdf`） | p. 18 / p. 20 |
+| 信任边界 / 讨论与结论 / 形式化验证与声明对照（表 7–9） | p. 19 / p. 21 / p. 22（表 7–9 为 p. 23、26–27） |
 
 ## 6. 三张矢量图
 

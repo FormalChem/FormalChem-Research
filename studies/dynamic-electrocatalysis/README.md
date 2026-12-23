@@ -34,15 +34,15 @@ PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electroc
 
 ## Contents
 
-- `paper/` — 26-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
+- `paper/` — 27-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
 
-## Page guide (`main.pdf`, 26 pages)
+## Page guide (`main.pdf`, 27 pages)
 
 - p. 1 Abstract; p. 3 Introduction; p. 5 Models and notation.
-- p. 7 Theorem U and Corollary 1 (pure-potential No-Go); p. 9 Corollary 2.
-- p. 10 Averaging limits A1–A3; p. 13 C1 and Theorem D2 (capacitive cutoff).
-- p. 14 Table 1; p. 15 Figure 1; p. 16 Figure 2 and Table 2; p. 17 Figure 3.
-- p. 18 Discussion; p. 19 Conclusion; pp. 19–22 Formal verification and declaration correspondence (Tables 3–4).
+- p. 7 Theorem U; p. 8 Corollary 1 (pure-potential No-Go); p. 9 Corollary 2.
+- p. 10 Averaging limits A1–A3; p. 13 C1; p. 14 Theorem D2 (capacitive cutoff) and Table 1.
+- p. 15 Figure 1; p. 16 Figure 2; p. 17 Table 2 and Figure 3.
+- p. 18 Discussion; p. 19 Conclusion and formal verification (Section 9; Tables 3–4 on pp. 21–22).
 
 ## See also
 

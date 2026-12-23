@@ -121,7 +121,7 @@ def main() -> None:
     ax2.set_ylim(0.0, 2.35)
     ax2.set_xlabel(r"nonrandomness parameter $\alpha$")
     ax2.set_ylabel(r"interaction parameter $t$")
-    ax2.set_title(r"(b) Criterion vs.\ exact spinodals", loc="left", fontsize=9.2)
+    ax2.set_title(r"(b) Criterion vs. exact spinodals", loc="left", fontsize=9.2)
     ax2.legend(loc="upper left", fontsize=6.9, frameon=True, facecolor="white",
                framealpha=0.9, edgecolor="none")
 
