@@ -11,7 +11,7 @@ Unconditional machine-checked proof of the global Perdew-Sun exact-exchange boun
 
 ## Key result
 
-Stage 8 proves, in pure Lean 4.36.0 with standard axioms only and zero external numerical oracles, strict rational upper bounds (`limit`) on the real Stage 8 constant $C_D = \mathrm{cost}\,\alpha_D\,I_D = \alpha_D + 2\pi I_D / \alpha_D^2$: the universal all-rank and compact-operator bound $C_{512} < 1091839549855 / 10^{12} = 1.091839549855 < 1.091840$ ($D=512$, $F_x < 1.173357712963 < 1.17335772$), matching Ye Li's six-decimal rounded headline ($\le 1.091840$; eq. S41 gives $1.091839180624$) while covering all compact positive contractions $0 \le S \le 1$ via their spectral representations, in extended-real form (no finite-trace or finite Bochner functional is asserted without the stated integrability hypotheses). `Stage8N2Sharp` proves the exact two-electron sharp constant $C_2 = C_1 > 1.091817185$ for orthonormal complex orbital pairs via the equal-diagonal reduction `fillmore3D` (orthogonally reducing a trace-2 real symmetric $3 \times 3$ matrix to have all three diagonal entries equal to $2/3$). Sharp attainment at $C_1$ for $N \ge 3$ and all compact $0 \le T \le 1$, the remaining gap $1.091839549855 - C_1 \approx 2.24 \times 10^{-5}$, and the many-body Lieb-Oxford constant remain open.
+Stage 8 formalizes [Ye Li’s universal construction and two-electron equality](https://arxiv.org/abs/2612.19596v2) in Lean 4.36.0. For $D=512$, the certificate proves $C_{512}<1.091839549855<1.091840$ ($F_x<1.173357712963$); Li’s Eq. S41 gives the slightly tighter $1.091839180624$. Stage 8 re-encodes Li’s rational Gram factors and checks a new piecewise-quintic Bernstein profile and its error budget. The universal result extends from Slater determinants to finite-rank, countable-rank and trace-class Pauli 1-RDMs and all compact positive contractions $0\le S\le1$ via spectral representations. Extended-real bounds are unconditional; finite Bochner bounds require the stated density hypotheses. `Stage8N2Sharp` formalizes Li’s $C_2=C_1$ proof and separately certifies $C_1>1.091817185$ with a Bernstein trial density. The earlier Stage 7C bound $C<1.09235112$ uses a separate certificate. Sharp attainment at $C_1$ for $N\ge3$ and all compact positive contractions remains open, as does the many-body Lieb–Oxford constant.
 
 ## Verify
 
@@ -43,7 +43,7 @@ unconditional from-scratch in-tree rerun.
 
 ## Contents
 
-- `paper/` — 26-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 27-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/` — `Stage8N2Sharp/`, `SchurPSD/lean/` (`audit_prebuilt`, requires prebuilt `.olean` artifacts), and `Stage7CClosure/TraceClass.lean`; `Stage8Universal/` (including `D512/`, 3,768 files, 92 MB) is archived in the tag `v3.0-pre-overhaul-archive` with sibling pointer `workspaces/Stage8Universal.ARCHIVE.md`; the superseded bulk Stage 7C closure and `Stage7BridgeRepair/` analytic bridge are preserved in the tag `v2.0-pre-cleanup-archive`.
 - `evidence/` — Schur PSD certificates, replay records, audit artifacts, and the preserved Stage 8 verification records `Stage8Universal/Verification.txt` (D=128) and `Stage8Universal/Verification.D512.txt` (D=512); superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
