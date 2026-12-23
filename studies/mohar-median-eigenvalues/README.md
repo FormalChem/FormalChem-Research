@@ -21,7 +21,19 @@ lake build Conjectures.Mohar.General.MoharAllD Conjectures.Mohar.General.MoharTh
 
 ## Contents
 
-- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 21-page manuscript source, bibliography and compiled `main.pdf`.
+
+## Page guide (21-page PDF)
+
+| Content | Page |
+|---|---|
+| Section 1 (introduction and main theorems) | 2–5 |
+| Section 2 (proof of Mohar's conjecture, Pillars A–D); Table 1 | 5–9 |
+| Section 3 (average-degree Conjecture 6.4); Tables 2, Figure 1 | 9–12 |
+| Section 4 (quantitative gaps, Bruck–Ryser, sixth-moment defect); Table 3 | 12–15 |
+| Section 5 (Conjecture 6.2 structural bounds) | 15–17 |
+| Section 6 (Lean 4 formalization and traceability); Figure 2, Tables 4–5 | 17–20 |
+| Section 7 (open problems); References | 20–21 |
 - `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also

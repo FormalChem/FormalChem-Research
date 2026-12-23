@@ -24,7 +24,19 @@ Note: `BipartiteCutAllN.lean` is not imported by `Main.lean` and must be built a
 
 ## Contents
 
-- `paper/` — manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
+
+## Page guide (20-page PDF)
+
+| Content | Page |
+|---|---|
+| Section 1 (introduction and main results); Figure 1; Table 1 | 2–4 |
+| Section 2 (dimension threshold and strict separation); Figures 2 | 3–6 |
+| Section 3 (positive families and graph-minor threshold); Figure 3 | 6–9 |
+| Section 4 (fixed-$(W,d)$ Conjecture C and kernel Gibbs theory); Figure 4 | 9–13 |
+| Section 5 ($Q_3$ erratum); Table 2; Figure 5 | 13–15 |
+| Section 6 (formalization and traceability); Tables 3–6 | 15–18 |
+| Section 7 (open problems); References | 18–20 |
 - `tools/` — standalone CPU search scripts (`fh_d2_conjc_gpu/`, `fh_d2_si1_search/`); see [`tools/README.md`](tools/README.md) for direct script entry points.
 
 ## See also

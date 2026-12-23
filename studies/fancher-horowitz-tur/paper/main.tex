@@ -7,7 +7,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 
 % --- FormalChem Research Series style (owns geometry, fonts, colours,
-%     captions, tables, hyperref, TikZ, page headers and metadata) ---
+% captions, tables, hyperref, TikZ, page headers and metadata) ---
 \usepackage{formalchem-paper}
 
 % --- Packages that must load after the series style ---
@@ -34,24 +34,24 @@
 % Allow clean line breaks inside Lean 4 declaration identifiers and file paths
 \ExplSyntaxOn
 \cs_new_protected:Nn \fh_format_code:nn
-  {
-    {
-      \normalfont\ttfamily #1
-      \str_set:Nn \l_tmpa_str { #2 }
-      \str_map_inline:Nn \l_tmpa_str
-        {
-          \str_case:nnF { ##1 }
-            {
-              { _ } { \textunderscore\allowbreak }
-              { . } { .\allowbreak }
-              { / } { /\allowbreak }
-              { - } { -\allowbreak }
-              { = } { =\allowbreak }
-            }
-            { ##1 }
-        }
-    }
-  }
+ {
+ {
+ \normalfont\ttfamily #1
+ \str_set:Nn \l_tmpa_str { #2 }
+ \str_map_inline:Nn \l_tmpa_str
+ {
+ \str_case:nnF { ##1 }
+ {
+ { _ } { \textunderscore\allowbreak }
+ { . } { .\allowbreak }
+ { / } { /\allowbreak }
+ { - } { -\allowbreak }
+ { = } { =\allowbreak }
+ }
+ { ##1 }
+ }
+ }
+ }
 \NewDocumentCommand{\lean}{m}{ \fh_format_code:nn { \small } { #1 } }
 \NewDocumentCommand{\leantbl}{m}{ \fh_format_code:nn { \scriptsize } { #1 } }
 \NewDocumentCommand{\modname}{m}{ \fh_format_code:nn { \small } { #1 } }
@@ -106,13 +106,13 @@
 
 % --- Title Block ---
 \fcPaperMeta{
-  slug=fancher-horowitz-tur,
-  domain=Nonequilibrium response,
-  level=Kernel-verified,
-  shorttitle=Fancher--Horowitz response conjectures,
-  pdftitle={Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher-Horowitz Nonequilibrium Response Conjectures},
-  subject={Nonequilibrium statistical mechanics; Markov jump networks; lean 4 formal verification},
-  keywords={Markov jump networks; Matrix-Tree Theorem; convex response bounds; treewidth; Lean 4}
+ slug=fancher-horowitz-tur,
+ domain=Nonequilibrium response,
+ level=Kernel-verified,
+ shorttitle=Fancher--Horowitz response conjectures,
+ pdftitle={Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher-Horowitz Nonequilibrium Response Conjectures},
+ subject={Nonequilibrium statistical mechanics; Markov jump networks; lean 4 formal verification},
+ keywords={Markov jump networks; Matrix-Tree Theorem; convex response bounds; treewidth; Lean 4}
 }
 
 \title{Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher--Horowitz Nonequilibrium Response Conjectures}
@@ -126,28 +126,28 @@
 \maketitle
 
 \begin{abstract}
-Fancher and Horowitz~\cite{FancherHorowitz2026} formulated the nonequilibrium steady-state logarithmic response bound of any finite Markov jump network in terms of \emph{uniquely constructable} spanning-tree families (Eqs.\,(6) and~(8)) and proved SI Theorem~1, $\calU(G)=\calD(G)$, in their Supplementary Information (Section ``Every physical-realizable tree family is uniquely constructable'', Theorem~1). We resolve the rate-only and fixed-$(W,d)$ hierarchy and give an independent, purely combinatorial proof and unconditional Lean~4 formalization of all-$N$ SI Theorem~1 via analytical proofs, exact rational certificates, and a Lean~4 formalization~\cite{deMouraUllrich2021,Mathlib2020} of $58$ files ($24{,}407$ lines, $457$ public theorems: $24$-file base suite of $20{,}052$ lines / $224$ theorems, a $33$-file \codepath{FixedWDAndSI1/} extension of $3{,}427$ lines / $224$ theorems including the all-$N$ proof of SI Theorem~1, and the standalone \modname{BipartiteCutAllN.lean} of $928$ lines / $9$ theorems) over [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}].
+Fancher and Horowitz~\cite{FancherHorowitz2026} formulated the nonequilibrium steady-state logarithmic response bound of any finite Markov jump network in terms of \emph{uniquely constructable} spanning-tree families (Eqs.\,(6) and~(8)) and proved SI Theorem~1, $\calU(G)=\calD(G)$, in their Supplementary Information (Section ``Every physical-realizable tree family is uniquely constructable'', Theorem~1). We resolve the rate-only and fixed-$(W,d)$ hierarchy and give an independent, purely combinatorial proof and unconditional Lean~4 formalization of all-$N$ SI Theorem~1 via analytical proofs, exact rational certificates, and a Lean~4 formalization~\cite{deMouraUllrich2021,Mathlib2020} of $58$ files ($24{,}407$ lines, $457$ public theorems: $24$-file base suite of $20{,}052$ lines / $224$ theorems, a $33$-file extension library of $3{,}427$ lines / $224$ theorems including the all-$N$ proof of SI Theorem~1, and a standalone module of $928$ lines / $9$ theorems) over the three standard axioms.
 
-First, uncentered rate-only convexity (Conjecture~A) and centered $d$-independent Eq.\,(6) (Conjecture~B) coincide on all finite loopless directed (multi)graphs, with \textbf{two sharp thresholds}: (i)~\emph{state count} ($N \le 4$ vs.\ $N \ge 5$, \lean{sharp_dimension_threshold_AB}), proving A--C for all $N\le 4$ multigraphs via balanced fluxes ($K_4$: $93$ monomials into $78$ dominant families) while refuting A and B on all $K_N$ ($N\ge 5$) from an explicit $5$-state, $8$-arc witness $G_{5,8}$ (rates in $\{1,2\}^8$, gap $13/7125$) that still satisfies fixed-$(W,d)$ $\mathrm{C}'$ and~C ($\mathrm{A}\iff\mathrm{B}\subsetneq\mathrm{C}'\implies\mathrm{C}$); and (ii)~\emph{graph minor / treewidth} ($K_4$-minor-free $\tw\le 2$ vs.\ $\tw\ge 3$, \lean{sharp_minor_threshold_AB}), proving $\mathrm{A}_{\mathrm{dom}}$--C for all series-parallel multigraphs via the classical degree-two lemma (Hadwiger~1943; Dirac~\cite{Dirac1952}; Duffin~\cite{Duffin1965}) and double induction, alongside single-branching/bicyclic ($\beta_1\le 2$) and detailed-balance networks. The formalization states this threshold as $K_4$-minor-freeness (\lean{NoK4Minor}); the equivalence with treewidth $\le 2$ for simple graphs is classical and is not formalized.
+First, uncentered rate-only convexity (Conjecture~A) and centered $d$-independent Eq.\,(6) (Conjecture~B) coincide on all finite loopless directed (multi)graphs, with \textbf{two sharp thresholds}: (i)~\emph{state count} ($N \le 4$ vs.\ $N \ge 5$), proving A--C for all $N\le 4$ multigraphs via balanced fluxes ($K_4$: $93$ monomials into $78$ dominant families) while refuting A and B on all $K_N$ ($N\ge 5$) from an explicit $5$-state, $8$-arc witness $G_{5,8}$ (rates in $\{1,2\}^8$, gap $13/7125$) that still satisfies fixed-$(W,d)$ $\mathrm{C}'$ and~C ($\mathrm{A}\iff\mathrm{B}\subsetneq\mathrm{C}'\implies\mathrm{C}$); and (ii)~\emph{graph minor / treewidth} ($K_4$-minor-free $\tw\le 2$ vs.\ $\tw\ge 3$), proving $\mathrm{A}_{\mathrm{dom}}$--C for all series-parallel multigraphs via the classical degree-two lemma (Hadwiger~1943; Dirac~\cite{Dirac1952}; Duffin~\cite{Duffin1965}) and double induction, alongside single-branching/bicyclic ($\beta_1\le 2$) and detailed-balance networks. The formalization states this threshold as $K_4$-minor-freeness; the equivalence with treewidth $\le 2$ for simple graphs is classical and is not formalized.
 
-Second, for fixed-$(W,d)$ Conjecture~C at all $N$, a determinant-free \emph{Adjoint Trilinear Collapse} $(u^\top P(W))_{a\to b}=q_{a\to b}(v_b-v_a)$ and Hahn--Banach duality prove $\mathrm{C}\iff\text{Eq.\,(8)}$ and an all-$N$ binary-cut hierarchy leaving only pure bipartite $\min(|L|,|R|)\ge 3$ open, while \codepath{FixedWDAndSI1/} proves in Lean~4 the Gibbs class decomposition, non-vertexhood of $|C|\ge 2$ classes in $\Newt(\calZ)$, log-linear ray face-average limits, the classwise gate, and unconditional $\calU(G)=\calF(G)\implies\mathrm{C}$. Third, we prove in Lean~4 that per-root dominance $\calD(G)$ equals multiset exposure with the same normal, kernel-verify $642/642$ SI-1 certificates across five graphs (\lean{perRootSI1_642}, \texttt{decide +kernel}), prove SI Theorem~1 for every finite directed (multi)graph with no bound on $N$ (\lean{all_N_si1}, \lean{all_N_multiSI1}) together with the support bound $|\operatorname{supp}(\sigma)|\le 2N-2$ (\lean{all_N_support_card_le}), cross-check the $N\le 5$ case externally via $K_5$ ($21{,}589/21{,}589$), and prove a $Q_3$ minimum-sensitivity erratum ($1/4$ vs.\ $3/4$, via a Gray-code $8$-cycle and finite positive rates). One open frontier remains: general fixed-$(W,d)$ Conjecture~C ($N\ge 5$).
+Second, for fixed-$(W,d)$ Conjecture~C at all $N$, a determinant-free \emph{Adjoint Trilinear Collapse} $(u^\top P(W))_{a\to b}=q_{a\to b}(v_b-v_a)$ and Hahn--Banach duality prove $\mathrm{C}\iff\text{Eq.\,(8)}$ and an all-$N$ binary-cut hierarchy leaving only pure bipartite $\min(|L|,|R|)\ge 3$ open, while the extension proves in Lean~4 the Gibbs class decomposition, non-vertexhood of $|C|\ge 2$ classes in $\Newt(\calZ)$, log-linear ray face-average limits, the classwise gate, and unconditional $\calU(G)=\calF(G)\implies\mathrm{C}$. Third, we prove in Lean~4 that per-root dominance $\calD(G)$ equals multiset exposure with the same normal, kernel-verify $642/642$ SI-1 certificates across five graphs by kernel evaluation, prove SI Theorem~1 for every finite directed (multi)graph with no bound on $N$ together with the support bound $|\operatorname{supp}(\sigma)|\le 2N-2$, cross-check the $N\le 5$ case externally via $K_5$ ($21{,}589/21{,}589$), and prove a $Q_3$ minimum-sensitivity erratum ($1/4$ vs.\ $3/4$, via a Gray-code $8$-cycle and finite positive rates). One open frontier remains: general fixed-$(W,d)$ Conjecture~C ($N\ge 5$).
 \end{abstract}
 
 \noindent\textbf{Keywords:} nonequilibrium steady state, Matrix-Tree Theorem, Markov jump networks, convex response bounds, $K_4$-minor-free graphs, treewidth, Lean~4 formalization.
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-All headline Lean results were checked in Lean~4.36.0 with Mathlib~4.36.0 across $58$ files
+All headline results were checked in Lean~4.36.0 with Mathlib~4.36.0 across $58$ files
 ($24{,}407$ lines, $457$ public theorems: the $24$-file base suite, the $33$-file
-\codepath{FixedWDAndSI1/} extension under \codepath{lean/Conjectures/FancherHorowitz/}, and the
-standalone \codepath{BipartiteCutAllN.lean}), with zero \texttt{sorry}, zero
-\texttt{native\_decide}, zero custom axioms, and only the standard axioms
-\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. External exact-rational
+\emph{FixedWDAndSI1} extension library, and a standalone module), with zero \emph{sorry}, zero
+\emph{native\_decide}, zero custom axioms, and only the standard axioms
+$\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$. External exact-rational
 censuses (the $K_5$ enumeration and the $N=4\text{--}12$ LP/Fourier--Motzkin campaigns) are
 independent cross-validations and are not part of the kernel proof: SI Theorem~1 for all $N$ is
-kernel-checked via \texttt{all\_N\_si1} and \texttt{all\_N\_multiSI1}. The formalization treats
-$d_e$ as a free real parameter; the analytic identity identifying it with the derivative of
-$\ln\pi$ and any entropy-production statement are not formalized. One frontier remains open:
-general fixed-$(W,d)$ Conjecture~C for strongly connected digraphs with $N \ge 5$.
+kernel-checked unconditionally. The formalization treats $d_e$ as a free real parameter; the
+analytic identity identifying it with the derivative of $\ln\pi$ and any entropy-production
+statement are not formalized. One frontier remains open: general fixed-$(W,d)$ Conjecture~C for
+strongly connected digraphs with $N \ge 5$. The declaration-to-theorem mapping is collected in
+Table~\ref{tab:theorem_lean_map}.
 \end{fcVerificationBox}
 
 %==============================================================================
@@ -157,18 +157,18 @@ general fixed-$(W,d)$ Conjecture~C for strongly connected digraphs with $N \ge 5
 
 Consider an irreducible continuous-time Markov jump process on a finite state space $V = \{1, \dots, N\}$ ($N \ge 2$), modeled by a finite, loopless, strongly connected directed graph (or parallel-channel directed multigraph) $G = (V, E)$ with strictly positive rates $W = (W_e)_{e \in E} \in \R_{>0}^E$ and logarithmic sensitivities $d_e = \partial_\lambda \ln W_e \in \R^E$ with respect to a control parameter $\lambda$~\cite{Hill1966,Schnakenberg1976,Owen2020,FancherHorowitz2026}. For each root $r \in V$, let $\calT_r(G)$ denote the finite nonempty set of spanning in-arborescences (spanning in-trees directed toward $r$), weighted by $\omega_W(T) := \prod_{e \in T} W_e$. By the directed Matrix-Tree Theorem~\cite{Kirchhoff1847,Tutte1948,Chaiken1982}, the root tree sum $A_r(W) := \sum_{T \in \calT_r(G)} \omega_W(T) > 0$ yields the unique stationary distribution $\pi_r(W) = A_r(W) / \sum_{k \in V} A_k(W)$, whose logarithmic response obeys
 \begin{equation}
-  \partial_\lambda \ln \pi_r(W) = F_r(W, d) - \sum_{k \in V} \pi_k(W) F_k(W, d),
-  \qquad
-  F_r(W, d) := \partial_\lambda \ln A_r(W) = \sum_{e \in E} P_{r, e}(W)\, d_e,
-  \label{eq:log_response}
+ \partial_\lambda \ln \pi_r(W) = F_r(W, d) - \sum_{k \in V} \pi_k(W) F_k(W, d),
+ \qquad
+ F_r(W, d) := \partial_\lambda \ln A_r(W) = \sum_{e \in E} P_{r, e}(W)\, d_e,
+ \label{eq:log_response}
 \end{equation}
 with $N \times |E|$ edge-marginal matrix $P_{r, e}(W) := A_r(W)^{-1} \sum_{T \in \calT_r(G) : e \in T} \omega_W(T)$.
 
 \begin{definition}[Tree families, uniqueness, and strict dominance]
 A \emph{tree family} is an $N$-tuple $\sigma = (T_1^\sigma, \dots, T_N^\sigma) \in \calF(G) := \prod_{r \in V} \calT_r(G)$ with directed edge multiset $m_e(\sigma) := \sum_{r \in V} \1_{e \in T_r^\sigma}$, weight $\omega_W(\sigma) := \prod_{r \in V} \omega_W(T_r^\sigma) = \prod_{e \in E} W_e^{m_e(\sigma)}$, incidence matrix $M^\sigma_{r,e} := \1_{e \in T_r^\sigma}$, and linear factor vector $G^\sigma(d) := M^\sigma d \in \R^V$. The partition function is $\calZ(W) := \prod_{r \in V} A_r(W) = \sum_{\sigma \in \calF(G)} \omega_W(\sigma)$. The \emph{uniquely constructable} ($\calU(G)$) and \emph{strictly dominant} ($\calD(G)$) families~\cite{FancherHorowitz2026} are
 \begin{align*}
-  \calU(G) &:= \big\{\alpha \in \calF(G) : \forall \sigma \in \calF(G),\; m(\sigma) = m(\alpha) \implies \sigma = \alpha\big\},\\
-  \calD(G) &:= \big\{\alpha \in \calF(G) : \exists W' \in \R_{>0}^E,\; \forall r \in V,\; \forall T \in \calT_r(G)\setminus\{T_r^\alpha\},\; \omega_{W'}(T) < \omega_{W'}(T_r^\alpha)\big\}.
+ \calU(G) &:= \big\{\alpha \in \calF(G) : \forall \sigma \in \calF(G),\; m(\sigma) = m(\alpha) \implies \sigma = \alpha\big\},\\
+ \calD(G) &:= \big\{\alpha \in \calF(G) : \exists W' \in \R_{>0}^E,\; \forall r \in V,\; \forall T \in \calT_r(G)\setminus\{T_r^\alpha\},\; \omega_{W'}(T) < \omega_{W'}(T_r^\alpha)\big\}.
 \end{align*}
 \end{definition}
 
@@ -176,94 +176,82 @@ Clearly $\calD(G) \subseteq \calU(G)$, because a simultaneous strict maximizer a
 
 Main Text Eqs.\,(6) and~(8) and Supplementary Information (SI) Eq.\,(S.20) of~\cite{FancherHorowitz2026} form a nested hierarchy of convexity statements on $G$ (\cref{fig:hierarchy}):
 \begin{itemize}[nosep,leftmargin=1.5em]
-  \item \textbf{Dominant-Family Conjecture~A ($\mathrm{A}_{\mathrm{dom}}$):} $\forall W > 0$, $P(W) \in \conv\{M^\alpha : \alpha \in \calD(G)\}$.
-  \item \textbf{Conjecture~A (uncentered, $d$-independent; SI Eq.\,(S.20)):} $\forall W > 0$, $P(W) \in \conv\{M^\alpha : \alpha \in \calU(G)\}$.
-  \item \textbf{Conjecture~B (centered, $d$-independent Eq.\,(6)):} $\forall W > 0$, $\Delta P(W) \in \conv\{\Delta M^\alpha : \alpha \in \calU(G)\}$ (equivalently, $\exists\theta(W)\in\Delta(\calU(G))$ independent of $d$ satisfying Eq.\,(6) for all $d\in\R^E$).
-  \item \textbf{Classwise Conjecture~C:} For every multiset class $C \subseteq \calF(G)$ and $d \in \R^E$, $\Delta \bar M^C d \in \conv\{\Delta M^\alpha d : \alpha \in \calU(G)\}$.
-  \item \textbf{Conjecture~$\mathrm{C}'$ (uncentered, fixed $(W,d)$):} $\forall W > 0$ and $\forall d \in \R^E$, $P(W) d \in \conv\{M^\alpha d : \alpha \in \calU(G)\}$.
-  \item \textbf{Conjecture~C (centered, fixed $(W,d)$ Eq.\,(6)):} $\forall W > 0$ and $\forall d \in \R^E$, $\Delta P(W) d \in \conv\{\Delta M^\alpha d : \alpha \in \calU(G)\}$, equivalently $\Pi_\pi F(W,d) \in \conv\{\Pi_\pi G^\alpha(d) : \alpha \in \calU(G)\}$.
-  \item \textbf{Observable Sensitivity Bound (Eq.\,(8)):} For every state observable $Q \in \R^V$, $\partial_\lambda \langle Q \rangle = \sum_{j \in V} \pi_j Q_j \partial_\lambda \ln \pi_j$ satisfies $\partial_\lambda\langle Q\rangle \le \max_{\alpha \in \calU(G)} \Cov_\pi(Q, G^\alpha(d))$ (and the lower bound via $-Q$).
+ \item \textbf{Dominant-Family Conjecture~A ($\mathrm{A}_{\mathrm{dom}}$):} $\forall W > 0$, $P(W) \in \conv\{M^\alpha : \alpha \in \calD(G)\}$.
+ \item \textbf{Conjecture~A (uncentered, $d$-independent; SI Eq.\,(S.20)):} $\forall W > 0$, $P(W) \in \conv\{M^\alpha : \alpha \in \calU(G)\}$.
+ \item \textbf{Conjecture~B (centered, $d$-independent Eq.\,(6)):} $\forall W > 0$, $\Delta P(W) \in \conv\{\Delta M^\alpha : \alpha \in \calU(G)\}$ (equivalently, $\exists\theta(W)\in\Delta(\calU(G))$ independent of $d$ satisfying Eq.\,(6) for all $d\in\R^E$).
+ \item \textbf{Classwise Conjecture~C:} For every multiset class $C \subseteq \calF(G)$ and $d \in \R^E$, $\Delta \bar M^C d \in \conv\{\Delta M^\alpha d : \alpha \in \calU(G)\}$.
+ \item \textbf{Conjecture~$\mathrm{C}'$ (uncentered, fixed $(W,d)$):} $\forall W > 0$ and $\forall d \in \R^E$, $P(W) d \in \conv\{M^\alpha d : \alpha \in \calU(G)\}$.
+ \item \textbf{Conjecture~C (centered, fixed $(W,d)$ Eq.\,(6)):} $\forall W > 0$ and $\forall d \in \R^E$, $\Delta P(W) d \in \conv\{\Delta M^\alpha d : \alpha \in \calU(G)\}$, equivalently $\Pi_\pi F(W,d) \in \conv\{\Pi_\pi G^\alpha(d) : \alpha \in \calU(G)\}$.
+ \item \textbf{Observable Sensitivity Bound (Eq.\,(8)):} For every state observable $Q \in \R^V$, $\partial_\lambda \langle Q \rangle = \sum_{j \in V} \pi_j Q_j \partial_\lambda \ln \pi_j$ satisfies $\partial_\lambda\langle Q\rangle \le \max_{\alpha \in \calU(G)} \Cov_\pi(Q, G^\alpha(d))$ (and the lower bound via $-Q$).
 \end{itemize}
-Since $\ker(\Pi_\pi) = \ker(\Delta) = \operatorname{span}(\1)$ for every normalized $\pi$, the feasible weight polytope of centered Eq.\,(6) is independent of $\pi$ (\lean{conjectureC_iff_diff}).
+Since $\ker(\Pi_\pi) = \ker(\Delta) = \operatorname{span}(\1)$ for every normalized $\pi$, the feasible weight polytope of centered Eq.\,(6) is independent of $\pi$.
 
 \begin{figure}[tbp]
-  \centering
-  \resizebox{0.94\textwidth}{!}{\input{figures/fig_hierarchy}}
-  \caption{Exact logical hierarchy and dual sharp thresholds for the Fancher--Horowitz conjectures. (a)~Implications and strict separation $\mathrm{A} \iff \mathrm{B} \subsetneq \mathrm{C}' \implies \mathrm{C} \iff \text{Eq.\,(8)}$, contrasted with refuted Classwise~C. (b)~Sharp state-count threshold for rate-only Conjectures~A and~B at $N \le 4$ vs.\ $N \ge 5$ (\lean{sharp_dimension_threshold_AB}). (c)~Sharp graph-minor / treewidth threshold at $K_4$-minor-free ($\tw \le 2$) vs.\ $K_4$-minor ($\tw \ge 3$, \lean{sharp_minor_threshold_AB}).}
-  \label{fig:hierarchy}
+ \centering
+ \resizebox{0.94\textwidth}{!}{\input{figures/fig_hierarchy}}
+ \caption{Exact logical hierarchy and dual sharp thresholds for the Fancher--Horowitz conjectures. (a)~Implications and strict separation $\mathrm{A} \iff \mathrm{B} \subsetneq \mathrm{C}' \implies \mathrm{C} \iff \text{Eq.\,(8)}$, contrasted with refuted Classwise~C. (b)~Sharp state-count threshold for rate-only Conjectures~A and~B at $N \le 4$ vs.\ $N \ge 5$. (c)~Sharp graph-minor / treewidth threshold at $K_4$-minor-free ($\tw \le 2$) vs.\ $K_4$-minor ($\tw \ge 3$,).}
+ \label{fig:hierarchy}
 \end{figure}
 
-\noindent\Cref{tab:main_theorems} maps every headline mathematical result proved in this work to its section and machine-checked Lean~4 declaration(s) in \codepath{lean/Conjectures/FancherHorowitz/}.
+\noindent\Cref{tab:main_theorems} summarizes every headline mathematical result proved in this work with its section reference; the corresponding Lean~4 declarations are mapped in \cref{tab:theorem_lean_map}.
 
 \begin{table}[tbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
 \renewcommand{\arraystretch}{1.05}
-\caption{Master summary of headline mathematical results and primary Lean~4 declarations ($58$ files, $24{,}407$ lines, $457$ public theorems, $0$ \texttt{sorry}, standard axiom base only; full inventory in \cref{tab:lean_inventory}).}
+\caption{Master summary of headline mathematical results and primary Lean~4 declarations ($58$ files, $24{,}407$ lines, $457$ public theorems, $0$ \emph{sorry}, standard axiom base only; full inventory and declaration mapping in \cref{tab:theorem_lean_map,tab:lean_inventory}).}
 \label{tab:main_theorems}
-\begin{tabularx}{\textwidth}{@{}L{2.65cm} Y L{4.65cm} c@{}}
+\begin{tabularx}{\textwidth}{@{}L{2.65cm} Y c@{}}
 \toprule
-\textbf{Result} & \textbf{Sharp Statement \& Key Constants} & \textbf{Headline Lean~4 Declaration(s)} & \textbf{Sec.} \\
+\textbf{Result} & \textbf{Sharp Statement \& Key Constants} & \textbf{Sec.} \\
 \midrule
 $\mathrm{A} \iff \mathrm{B}$ (all multigraphs) &
 Uncentered and centered $d$-independent Eq.\,(6) have identical feasible weight polytopes &
-\leantbl{conjectureA_iff_conjectureB}, \leantbl{multiConjectureA_iff_multiConjectureB} &
 \ref{sec:A_iff_B} \\
 \addlinespace[1pt]
 Dimension threshold ($4\mid 5$) &
 All SC multigraphs obey A \& B iff $N \le 4$ ($K_4$: $93$ mon.\ $\to 78\,\calD$); all $K_N$ ($N\ge 5$) fail &
-\leantbl{conjectureADom_K4}, \leantbl{sharp_dimension_threshold_AB}, \leantbl{multiConjectures_at_most_four_states} &
 \ref{sec:N4_complete}--\ref{sec:gn5_refutation} \\
 \addlinespace[1pt]
 Minimal CE $G_{5,8}$ \& $K_N$ &
-$5$-state, $8$-arc \leantbl{G_n5} refutes A \& B (gap $13/7125$); lifted to all $K_N$ ($N\ge 5$) &
-\leantbl{L_n5_separation_gap}, \leantbl{not_conjectureB_G_n5}, \leantbl{not_conjectureB_completeGraph_all_ge_five} &
+$5$-state, $8$-arc graph $G_{5,8}$ refutes A \& B (gap $13/7125$); lifted to all $K_N$ ($N\ge 5$) &
 \ref{sec:gn5_refutation} \\
 \addlinespace[1pt]
 Strict separation on $G_{5,8}$ &
 A \& B fail on $G_{5,8}$ while $\mathrm{C}'$ and C hold $\forall W>0, d\in\R^8$; Classwise~C refuted ($H_{5,8}$, gap $2/13$) &
-\leantbl{conjectureC_prime_G_n5}, \leantbl{conjectureC_G_n5}, \leantbl{strict_separation_AB_vs_C} &
 \ref{sec:strict_sep} \\
 \addlinespace[1pt]
 Graph-minor threshold ($2\mid 3$) &
 Dirac (1952) + double induction: all $K_4$-minor-free ($\tw\le 2$) multigraphs obey $\mathrm{A}_{\mathrm{dom}}$--C; $G_{5,8}$ ($\tw=3$) fails A \& B &
-\leantbl{noK4Minor_exists_deg_le_two}, \leantbl{conjectureADom_noK4Minor}, \leantbl{multiConjectures_noK4Minor}, \leantbl{sharp_minor_threshold_AB} &
 \ref{sec:tw2_complete} \\
 \addlinespace[1pt]
 $C_N$, cacti, detailed balance &
 $\calU(C_N)=\calD(C_N)$ ($2^{N+1}-N-2$); wedge gluing, spanning subgraphs, arbitrary-$N$ detailed balance &
-\leantbl{conjectureADom_bidirCycle}, \leantbl{conjectureADom_wedge}, \leantbl{conjectures_cactus_spanning_subgraph}, \leantbl{conjectureADom_detailedBalance} &
 \ref{sec:cycles}--\ref{sec:cactus_db} \\
 \addlinespace[1pt]
 Single-branching \& $\Theta, K_{2,k}$ &
 Plackett--Luce for $\le 1$ branching vertex \& $\beta_1\le 2$ ($|C|\le N+1$); $F$-slice proof for all $\Theta(a_1,\dots,a_k)$ &
-\leantbl{conjectureADom_singleBranching}, \leantbl{multiConjectures_bicyclic}, \leantbl{conjectureADom_generalizedTheta}, \leantbl{conjectures_K2k} &
 \ref{sec:single_branching}--\ref{sec:theta} \\
 \addlinespace[1pt]
 Trilinear collapse \& Eq.\,(8) &
 $(u^\top P)_{a\to b}=q_{a\to b}(v_b-v_a)$; strict accretivity, surjectivity onto $\1^\perp$, $\mathrm{C}\iff\text{Eq.\,(8)}$, Bellman--Ford &
-\leantbl{kirchhoff_stationary_all_N}, \leantbl{adjoint_trilinear_identity_all_N}, \leantbl{adjObs_surjective_zeroSum}, \leantbl{conjectureC_iff_forall_eq8} &
 \ref{sec:adjoint_collapse}--\ref{sec:adjoint_duality} \\
 \addlinespace[1pt]
 All-$N$ binary-cut hierarchy &
 1-/2-sided SC, singletons, pure bipartite $\min(|L|,|R|)=2$, Voronoi SC, bidirected 2-comp.\ / $N\le 5$; $K_{2,2}$ GCS refuted &
-\leantbl{oneSidedBinaryCut_conjectureC_all_N}, \leantbl{bipartite_minSideTwo_conjectureC_all_N}, \leantbl{bidirected_allCuts_N_le_five}, \leantbl{not_gcs_K22_all_families} &
 \ref{sec:binary_cuts} \\
 \addlinespace[1pt]
 Gibbs classes, rays \& gate &
 $F=\sum_m \nu_m \bar s_m$; $|C|\ge 2$ never a $\Newt(\calZ)$ vertex; ray limit to face average; classwise gate \& $\calU=\calF\implies\mathrm{C}$ &
-\leantbl{F_vec_eq_sum_classMass}, \leantbl{not_isVertex_of_class_card_ge_two}, \leantbl{tendsto_F_vec_faceAverage}, \leantbl{conjectureC_of_all_unique} &
 \ref{sec:gibbs_exposure_si1} \\
 \addlinespace[1pt]
 Exposure equiv.\ \& $642/642$ SI-1 &
 Per-root dominance $\iff$ multiset exposure (same normal); $642/642$ kernel SI-1 certs.\ across $5$ graphs &
-\leantbl{strict_family_iff_per_root}, \leantbl{isDominant_iff_exposed}, \leantbl{perRootSI1_642} &
 \ref{sec:gibbs_exposure_si1} \\
 \addlinespace[1pt]
 $Q_3$ sensitivity erratum &
 Gray-code $8$-cycle dominant family gives $G_{000}=3, G_{111}=4$, cov.\ $1/4 < 3/4$; finite rates $\partial_\lambda\langle Q\rangle \to 1/4$ &
-\leantbl{q3_erratum_refutation}, \leantbl{q3_finite_rate_sensitivity_approx_quarter}, \leantbl{q3_finite_rate_refutes_three_quarters} &
 \ref{sec:q3_erratum} \\
 \bottomrule
 \end{tabularx}
@@ -279,15 +267,15 @@ Gray-code $8$-cycle dominant family gives $G_{000}=3, G_{111}=4$, cov.\ $1/4 < 3
 
 \begin{theorem}[Equivalence of Conjectures~A and~B]
 \label{thm:A_iff_B}
-For every finite loopless directed graph or parallel-channel directed multigraph $G = (V, E)$ and every $W \in \R_{>0}^E$, Conjecture~A holds at $W$ if and only if Conjecture~B holds at $W$, with identical feasible convex weights $\theta \in \Delta(\calU(G))$. The simple-graph form \lean{conjectureA_iff_conjectureB} carries the hypothesis \lean{\_hW} ($\forall r,\ 0 < \mathrm{treeSum}\,G\,W\,r$) (positive root tree sums, automatic for $W\in\R_{>0}^E$ by \lean{treeSum_pos_of_connected}), whereas the multigraph form \lean{multiConjectureA_iff_multiConjectureB} has no such hypothesis.
+For every finite loopless directed graph or parallel-channel directed multigraph $G = (V, E)$ and every $W \in \R_{>0}^E$, Conjecture~A holds at $W$ if and only if Conjecture~B holds at $W$, with identical feasible convex weights $\theta \in \Delta(\calU(G))$. The simple-graph form carries the hypothesis ($\forall r,\ 0 < \mathrm{treeSum}\,G\,W\,r$) (positive root tree sums, automatic for $W\in\R_{>0}^E$ by), whereas the multigraph form has no such hypothesis.
 \end{theorem}
 
 \begin{proof}
 Applying $\Delta$ to $P(W) = \sum_\alpha \theta^\alpha M^\alpha$ yields $\mathrm{A} \implies \mathrm{B}$. Conversely, if $\Delta P(W) = \sum_\alpha \theta^\alpha \Delta M^\alpha$ with $\theta \in \Delta(\calU(G))$, then for any arc (or channel) $e = (a \to b) \in E$ and root $r \in V$, subtracting the row indexed by $a = \tail(e)$ gives
 \[
-  P_{r,e}(W) - P_{a,e}(W) = \sum_{\alpha \in \calU(G)} \theta^\alpha \big(M^\alpha_{r,e} - M^\alpha_{a,e}\big).
+ P_{r,e}(W) - P_{a,e}(W) = \sum_{\alpha \in \calU(G)} \theta^\alpha \big(M^\alpha_{r,e} - M^\alpha_{a,e}\big).
 \]
-Because every spanning in-tree rooted at $a$ has out-degree $0$ at its root (\lean{RootedTree.usesEdge_root}, \lean{multiUsesChan_root}), $P_{a,e}(W) = M^\alpha_{a,e} = 0$, so $P_{r,e}(W) = \sum_\alpha \theta^\alpha M^\alpha_{r,e}$ identically.
+Because every spanning in-tree rooted at $a$ has out-degree $0$ at its root, $P_{a,e}(W) = M^\alpha_{a,e} = 0$, so $P_{r,e}(W) = \sum_\alpha \theta^\alpha M^\alpha_{r,e}$ identically.
 \end{proof}
 
 By hyperplane separation, Conjecture~A/B asserts $\Tr(Y^\top P(W)) \le \max_{\alpha \in \calU(G)} \Tr(Y^\top M^\alpha)$ for \emph{arbitrary-rank} matrices $Y \in \R^{V \times E}$, whereas Conjecture~C (resp.\ $\mathrm{C}'$) restricts to \emph{rank-$1$} matrices $Y = u d^\top$ with $u \in \1^\perp$ (resp.\ $u \in \R^V$).
@@ -295,55 +283,55 @@ By hyperplane separation, Conjecture~A/B asserts $\Tr(Y^\top P(W)) \le \max_{\al
 \subsection{The Balanced-Flux Gauge and Complete Proof for All \texorpdfstring{$N \le 4$}{N <= 4} Directed Multigraphs}
 \label{sec:N4_complete}
 
-Direct extensions of the $3$-state AM--GM proof (\modname{N3Complete.lean}, formalizing SI Eqs.\,(S.14)--(S.24) of~\cite{FancherHorowitz2026}) to $N=4$ in raw rates $W$ (degree $N(N-1)=12$) fail: a normalized two-supply AM--GM ansatz is certified globally infeasible on the $9$-arc subgraph \texttt{directed\_chord} ($C_4 + (0\to 2)$) by an exact Farkas dual certificate. A canonical gauge change removes this obstruction.
+Direct extensions of the $3$-state AM--GM proof (formalizing SI Eqs.\,(S.14)--(S.24) of~\cite{FancherHorowitz2026}) to $N=4$ in raw rates $W$ (degree $N(N-1)=12$) fail: a normalized two-supply AM--GM ansatz is certified globally infeasible on the $9$-arc directed-chord subgraph ($C_4 + (0\to 2)$) by an exact Farkas dual certificate. A canonical gauge change removes this obstruction.
 
 \begin{theorem}[Universal Balanced-Flux Gauge Equivalence]
 \label{thm:bal_flux_gauge}
 For any finite loopless strongly connected directed multigraph $G=(V,E)$ on $N$ vertices and any $W \in \R_{>0}^E$, define the balanced flux $q_e(W) := A_{\tail(e)}(W)\, W_e > 0$. Then:
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \emph{(Site-exit invariance)} $P(q(W)) = P(W)$, since scaling outgoing edges of each $v$ by $\tau_v = A_v(W)$ multiplies every $T \in \calT_r(G)$ by $\prod_{v \neq r} A_v(W)$ (\lean{P_mat_scale}, \lean{P_mat_balFlux}).
-  \item \emph{(Kirchhoff circulation)} $\sum_{e \in \delta^+(u)} q_e = \sum_{e \in \delta^-(u)} q_e$ at every $u \in V$ (\lean{kirchhoff_stationary_all_N}), so $q(W) \in \Circ_{>0}(G)$.
-  \item \emph{(Common degree-$(N-1)$ denominator)} All $N$ root tree sums equalize to $D(q) := A_r(q) = \prod_{v \in V} A_v(W) = \calZ(W)$ (\lean{treeSum_K4_balanced_flux}), lowering the degree of $(\calZ, \calZ P)$ from $N(N-1)$ in $W$ to $N-1$ in $q$.
-  \item \emph{(Diffeomorphism)} Passing to quotients, $[W] \mapsto [q(W)]$ is a smooth bijection $\R_{>0}^E / \R_{>0}^V \xrightarrow{\sim} \mathbb{P}(\Circ_{>0}(G))$ with inverse $[q] \mapsto [q]$.
+ \item \emph{(Site-exit invariance)} $P(q(W)) = P(W)$, since scaling outgoing edges of each $v$ by $\tau_v = A_v(W)$ multiplies every $T \in \calT_r(G)$ by $\prod_{v \neq r} A_v(W)$.
+ \item \emph{(Kirchhoff circulation)} $\sum_{e \in \delta^+(u)} q_e = \sum_{e \in \delta^-(u)} q_e$ at every $u \in V$, so $q(W) \in \Circ_{>0}(G)$.
+ \item \emph{(Common degree-$(N-1)$ denominator)} All $N$ root tree sums equalize to $D(q) := A_r(q) = \prod_{v \in V} A_v(W) = \calZ(W)$, lowering the degree of $(\calZ, \calZ P)$ from $N(N-1)$ in $W$ to $N-1$ in $q$.
+ \item \emph{(Diffeomorphism)} Passing to quotients, $[W] \mapsto [q(W)]$ is a smooth bijection $\R_{>0}^E / \R_{>0}^V \xrightarrow{\sim} \mathbb{P}(\Circ_{>0}(G))$ with inverse $[q] \mapsto [q]$.
 \end{enumerate}
 \end{theorem}
 
-Subtracting symmetric pairs $s_{uv} := \min(q_{uv}, q_{vu}) \ge 0$ leaves an antiparallel-free circulation $q^{\mathrm{asym}}$ on a strongly connected sub-tournament, exposing the $N = 4 \to 5$ phase transition. At $N = 4$, the unique strongly connected $4$-tournament has out-degrees $(1,1,2,2)$ ($\beta_1 = 3$, at most $2$ asymmetric branching vertices). On $K_4$, all $24$ maximal balanced cycle chambers form a single $S_4$-orbit (\lean{balanced_flux_normal_form_K4}) generated by $6$ symmetric edge pairs and $3$ directed cycles $[0,1,2]$, $[0,1,3]$, $[0,1,2,3]$. Expanding $(D(q), D(q) P(q))$ in these $9$ nonnegative chamber variables produces $93$ cubic monomials ($92$ with multiplicity $K(\mu) \in \{1,2\}$ and $1$ rainbow monomial with $K(\mu)=3$), every one decomposing with pure unit-integer weight $1$ into $78$ strictly dominant families of $K_4$. In \modname{N4Complete.lean}, strict dominance of all $78$ families is kernel-verified via $78 \times 4 \times 15 = 4{,}680$ strict integer log-score inequalities alongside all $93$ monomial identities (\lean{conjectureADom_K4}). Combining \lean{conjectureA_K4} with spanning-subgraph closure (\lean{conjectureA_of_spanning_supergraph}) settles all $83$ isomorphism classes of strongly connected $4$-state digraphs (\lean{conjectures_four_state_of_strongly_connected}); adding $N\le 3$ (\modname{N3Complete.lean}) and multigraph lifting (\modname{MultigraphLifting.lean}) establishes Conjectures~A, B, and~C for every loopless strongly connected directed multigraph with $N \le 4$ (\lean{multiConjectures_at_most_four_states}).
+Subtracting symmetric pairs $s_{uv} := \min(q_{uv}, q_{vu}) \ge 0$ leaves an antiparallel-free circulation $q^{\mathrm{asym}}$ on a strongly connected sub-tournament, exposing the $N = 4 \to 5$ phase transition. At $N = 4$, the unique strongly connected $4$-tournament has out-degrees $(1,1,2,2)$ ($\beta_1 = 3$, at most $2$ asymmetric branching vertices). On $K_4$, all $24$ maximal balanced cycle chambers form a single $S_4$-orbit generated by $6$ symmetric edge pairs and $3$ directed cycles $[0,1,2]$, $[0,1,3]$, $[0,1,2,3]$. Expanding $(D(q), D(q) P(q))$ in these $9$ nonnegative chamber variables produces $93$ cubic monomials ($92$ with multiplicity $K(\mu) \in \{1,2\}$ and $1$ rainbow monomial with $K(\mu)=3$), every one decomposing with pure unit-integer weight $1$ into $78$ strictly dominant families of $K_4$. In , strict dominance of all $78$ families is kernel-verified via $78 \times 4 \times 15 = 4{,}680$ strict integer log-score inequalities alongside all $93$ monomial identities. Combining with spanning-subgraph closure settles all $83$ isomorphism classes of strongly connected $4$-state digraphs; adding $N\le 3$ and multigraph lifting establishes Conjectures~A, B, and~C for every loopless strongly connected directed multigraph with $N \le 4$.
 
 \subsection{Minimal \texorpdfstring{$5$}{5}-State Counterexample \texorpdfstring{$G_{5,8}$}{G\_5,8} and Refutation on All \texorpdfstring{$K_N$ ($N \ge 5$)}{K\_N (N >= 5)}}
 \label{sec:gn5_refutation}
 
-At $N = 5$, oriented subgraphs first attain $3$ coupled asymmetric branching vertices on the $4$-wheel $W_4 = K_5 \setminus \{04, 23\}$ ($\tw=3$, $\beta_1 = 4$). The minimal counterexample to Conjectures~A and~B is the $5$-state, $8$-arc strongly connected digraph $G_{5,8}$ (\lean{G_n5}, isomorphic to \texttt{minimal-5-29863}; \cref{fig:gn5}) on $V = \{0,1,2,3,4\}$ with
+At $N = 5$, oriented subgraphs first attain $3$ coupled asymmetric branching vertices on the $4$-wheel $W_4 = K_5 \setminus \{04, 23\}$ ($\tw=3$, $\beta_1 = 4$). The minimal counterexample to Conjectures~A and~B is the $5$-state, $8$-arc strongly connected digraph $G_{5,8}$ ($G_{5,8}$, isomorphic to the minimal $5$-state graph; \cref{fig:gn5}) on $V = \{0,1,2,3,4\}$ with
 \begin{equation}
-  E(G_{\mathrm{n5}}) = \{(0,1),\, (0,2),\, (1,2),\, (1,3),\, (2,4),\, (3,0),\, (3,4),\, (4,1)\}.
-  \label{eq:gn5_edges}
+ E(G_{\mathrm{n5}}) = \{(0,1),\, (0,2),\, (1,2),\, (1,3),\, (2,4),\, (3,0),\, (3,4),\, (4,1)\}.
+ \label{eq:gn5_edges}
 \end{equation}
-Its root tree counts are $(1, 4, 5, 2, 7)$, yielding $280$ families across $50$ multiset classes with $|\calU(G_{\mathrm{n5}})| = 12$ (\lean{treeFamilies_G_n5_card}, \lean{uniqueFamilies_G_n5_card}). With chord ratios $a = W_{02}/W_{01}$, $b = W_{13}/W_{12}$, $c = W_{34}/W_{30}$, the $8$-term functional
+Its root tree counts are $(1, 4, 5, 2, 7)$, yielding $280$ families across $50$ multiset classes with $|\calU(G_{\mathrm{n5}})| = 12$. With chord ratios $a = W_{02}/W_{01}$, $b = W_{13}/W_{12}$, $c = W_{34}/W_{30}$, the $8$-term functional
 \begin{equation}
-  L_{\mathrm{n5}}(X) := -X_{1,(0,2)} + \big(X_{1,(3,4)} - X_{0,(3,4)}\big) + \big(X_{2,(1,2)} - X_{0,(1,2)}\big) + \big(X_{2,(3,0)} - X_{0,(3,0)}\big) + X_{4,(0,2)}
-  \label{eq:L_n5}
+ L_{\mathrm{n5}}(X) := -X_{1,(0,2)} + \big(X_{1,(3,4)} - X_{0,(3,4)}\big) + \big(X_{2,(1,2)} - X_{0,(1,2)}\big) + \big(X_{2,(3,0)} - X_{0,(3,0)}\big) + X_{4,(0,2)}
+ \label{eq:L_n5}
 \end{equation}
-obeys $L_{\mathrm{n5}}(M^\alpha) \le 1$ for all $12$ families $\alpha \in \calU(G_{\mathrm{n5}})$ (\lean{L_n5_M_mat_le_one}), whereas for all $(a,b,c) \in \R_{>0}^3$,
+obeys $L_{\mathrm{n5}}(M^\alpha) \le 1$ for all $12$ families $\alpha \in \calU(G_{\mathrm{n5}})$, whereas for all $(a,b,c) \in \R_{>0}^3$,
 \begin{equation}
-  \frac{L_{\mathrm{n5}}(P(W)) - 1}{5} = \frac{a b\big((c - a)(a + 1)(c + 1) - b(a^2(c + 1) + c(a + 1))\big)}{5(a + 1)(c + 1)(ab + ac + a + c + 1)(abc + ab + ac + a + bc + c + 1)},
-  \label{eq:gn5_gap}
+ \frac{L_{\mathrm{n5}}(P(W)) - 1}{5} = \frac{a b\big((c - a)(a + 1)(c + 1) - b(a^2(c + 1) + c(a + 1))\big)}{5(a + 1)(c + 1)(ab + ac + a + c + 1)(abc + ab + ac + a + bc + c + 1)},
+ \label{eq:gn5_gap}
 \end{equation}
-which is positive on the open region $c > a > 0$, $0 < b < \frac{(a+1)(c+1)(c-a)}{a^2(c+1)+c(a+1)}$. At the binary witness \lean{W_n5} $\in \{1,2\}^8$ taking value $2$ on $(0,1),(1,2),(3,4)$ and $1$ elsewhere ($(a,b,c)=(\frac{1}{2},\frac{1}{2},2)$), Lean~4 proves $L_{\mathrm{n5}}(P(W_{\mathrm{n5}})) = \frac{1438}{1425} > 1$ (\lean{L_n5_P_mat_G_n5}) with normalized gap $\frac{13}{7125}$ (\lean{L_n5_separation_gap}), refuting A and B (\lean{not_conjectureA_G_n5}, \lean{not_conjectureB_G_n5}). In $4$-cycle balanced-flux coordinates, $20/21$ quartic monomials admit unit-integer decompositions into $\calD(G_{5,8})$ and only the rainbow monomial $c_0 c_1 c_2 c_3$ ($K=4$) exits the A-cone with score $5/4$; at $(a,b,c)=(\frac{1}{2},1,2)$ (circulation $c=(2,9,6,1)$), the violation is $1/120$ (normalized gap $1/600$). An independent $6$-state, $11$-arc counterexample \lean{G_ce} (gap $1/312$) is formalized in \modname{RefutationAB.lean}.
+which is positive on the open region $c > a > 0$, $0 < b < \frac{(a+1)(c+1)(c-a)}{a^2(c+1)+c(a+1)}$. At the binary witness $W_{\mathrm{n5}}$ $\in \{1,2\}^8$ taking value $2$ on $(0,1),(1,2),(3,4)$ and $1$ elsewhere ($(a,b,c)=(\frac{1}{2},\frac{1}{2},2)$), Lean~4 proves $L_{\mathrm{n5}}(P(W_{\mathrm{n5}})) = \frac{1438}{1425} > 1$ with normalized gap $\frac{13}{7125}$, refuting A and B. In $4$-cycle balanced-flux coordinates, $20/21$ quartic monomials admit unit-integer decompositions into $\calD(G_{5,8})$ and only the rainbow monomial $c_0 c_1 c_2 c_3$ ($K=4$) exits the A-cone with score $5/4$; at $(a,b,c)=(\frac{1}{2},1,2)$ (circulation $c=(2,9,6,1)$), the violation is $1/120$ (normalized gap $1/600$). An independent $6$-state, $11$-arc counterexample (gap $1/312$) is formalized in .
 
 \begin{figure}[tbp]
-  \centering
-  \resizebox{0.94\textwidth}{!}{\input{figures/fig_gn5_counterexample}}
-  \caption{The minimal $5$-state, $8$-arc counterexample $G_{5,8}$ (\lean{G_n5}) refuting Conjectures~A and~B. (a)~Planar embedding of the underlying $4$-wheel $W_4$ (hub~$1$, rim $0\text{--}2\text{--}4\text{--}3\text{--}0$) with exact rates $W_{\mathrm{n5}} \in \{1,2\}^8$ (\modname{RefutationAB_N5.lean}) and the four connected $K_4$-minor branch sets $B_0=\{0\}, B_1=\{1\}, B_2=\{2,4\}, B_3=\{3\}$ (\lean{G_n5_hasK4Minor}). (b)~Contracted $K_4$ minor and machine-checked separation certificate ($L_{\mathrm{n5}}(P(W_{\mathrm{n5}})) = 1438/1425$, normalized gap $13/7125$).}
-  \label{fig:gn5}
+ \centering
+ \resizebox{0.94\textwidth}{!}{\input{figures/fig_gn5_counterexample}}
+ \caption{The minimal $5$-state, $8$-arc counterexample $G_{5,8}$ refuting Conjectures~A and~B. (a)~Planar embedding of the underlying $4$-wheel $W_4$ (hub~$1$, rim $0\text{--}2\text{--}4\text{--}3\text{--}0$) with exact rates $W_{\mathrm{n5}} \in \{1,2\}^8$ and the four connected $K_4$-minor branch sets $B_0=\{0\}, B_1=\{1\}, B_2=\{2,4\}, B_3=\{3\}$. (b)~Contracted $K_4$ minor and machine-checked separation certificate ($L_{\mathrm{n5}}(P(W_{\mathrm{n5}})) = 1438/1425$, normalized gap $13/7125$).}
+ \label{fig:gn5}
 \end{figure}
 
 \begin{theorem}[Sharp Dimension Threshold]
 \label{thm:sharp_dim}
-Formalized in \lean{sharp_dimension_threshold_AB} and \lean{not_conjectureB_completeGraph_all_ge_five}: (1)~every loopless strongly connected $N$-state directed (multi)graph satisfies Conjectures~A and~B at all positive rates if and only if $N \le 4$; (2)~for every $N \ge 5$, the complete bidirected graph $K_N$ admits a strictly positive rate vector $W \in \R_{>0}^{N(N-1)}$ violating both Conjectures~A and~B.
+Formalized in the dimension threshold theorem and the complete-graph refutation: (1)~every loopless strongly connected $N$-state directed (multi)graph satisfies Conjectures~A and~B at all positive rates if and only if $N \le 4$; (2)~for every $N \ge 5$, the complete bidirected graph $K_N$ admits a strictly positive rate vector $W \in \R_{>0}^{N(N-1)}$ violating both Conjectures~A and~B.
 \end{theorem}
 
 \begin{proof}[Proof sketch of (2)]
-Iterative vertex attachment from \lean{G_n5} (\lean{subgraph_witness_lift_succ}) appends vertex $n$ via unit-rate bidirected arcs $0 \leftrightarrow n$, preserving the marginal submatrix and separator bound to produce an $N$-state counterexample $H_N \subseteq K_N$. The spanning-subgraph suppression limit (\lean{not_conjectureA_of_subgraph_witness}) sets rates on $E(K_N)\setminus E(H_N)$ to small $\varepsilon > 0$ and penalizes extra arcs in the separating functional so $P_{K_N}(W(\varepsilon)) \to P_{H_N}(W)$ while every unique family using extra arcs remains below threshold.
+Iterative vertex attachment from $G_{5,8}$ appends vertex $n$ via unit-rate bidirected arcs $0 \leftrightarrow n$, preserving the marginal submatrix and separator bound to produce an $N$-state counterexample $H_N \subseteq K_N$. The spanning-subgraph suppression limit sets rates on $E(K_N)\setminus E(H_N)$ to small $\varepsilon > 0$ and penalizes extra arcs in the separating functional so $P_{K_N}(W(\varepsilon)) \to P_{H_N}(W)$ while every unique family using extra arcs remains below threshold.
 \end{proof}
 
 \subsection{Strict Separation \texorpdfstring{$\mathrm{A} \iff \mathrm{B} \subsetneq \mathrm{C}' \implies \mathrm{C}$}{A <=> B < C' => C} on \texorpdfstring{$G_{5,8}$}{G\_5,8}}
@@ -351,15 +339,15 @@ Iterative vertex attachment from \lean{G_n5} (\lean{subgraph_witness_lift_succ})
 
 \begin{theorem}[Strict Separation on $G_{5,8}$]
 \label{thm:strict_sep}
-On $G_{5,8}$ (\lean{G_n5}), Conjectures~A and~B fail at strictly positive rates, whereas both uncentered Conjecture~$\mathrm{C}'$ and centered Conjecture~C hold identically for all $W \in \R_{>0}^8$ and all $d \in \R^8$ (\lean{conjectureC_prime_G_n5}, \lean{conjectureC_G_n5}, \lean{strict_separation_AB_vs_C}).
+On $G_{5,8}$, Conjectures~A and~B fail at strictly positive rates, whereas both uncentered Conjecture~$\mathrm{C}'$ and centered Conjecture~C hold identically for all $W \in \R_{>0}^8$ and all $d \in \R^8$.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-Expand $P(W) = \sum_C \frac{|C|\,w_C}{\calZ(W)} \bar M^C$ over all $50$ multiset classes of \lean{G_n5}. Because vertices $2,4$ have out-degree~$1$ and $0,1,3$ have out-degree~$2$, $(X - M^\alpha)d$ depends only on three chord-difference coordinates $\delta = (\delta_a, \delta_b, \delta_c) \in \R^3$. Exactly $45$ classes ($12$ singletons and $33$ multi-family classes) already satisfy $\bar M^C \in \conv\{M^\alpha : \alpha \in \calU\}$. The remaining $5$ exterior classes (sizes $10,8,18,18,14$, excesses $\varepsilon_C \in \{\frac{1}{10},\frac{1}{8},\frac{1}{9},\frac{1}{18},\frac{1}{14}\}$) share $8$ universal shift matrices $S_1,\dots,S_8$ with $U_k := \bar M^C + \varepsilon_C S_k \in \conv\{M^\alpha\}$ ($40$ exact rational decompositions). A four-case sign analysis proves $0 \in \conv\{S_1\delta,\dots,S_8\delta\}$ for all $\delta \in \R^3$, giving $\bar M^C d \in \conv\{U_k d\} \subseteq \conv\{M^\alpha d\}$.
+Expand $P(W) = \sum_C \frac{|C|\,w_C}{\calZ(W)} \bar M^C$ over all $50$ multiset classes of $G_{5,8}$. Because vertices $2,4$ have out-degree~$1$ and $0,1,3$ have out-degree~$2$, $(X - M^\alpha)d$ depends only on three chord-difference coordinates $\delta = (\delta_a, \delta_b, \delta_c) \in \R^3$. Exactly $45$ classes ($12$ singletons and $33$ multi-family classes) already satisfy $\bar M^C \in \conv\{M^\alpha : \alpha \in \calU\}$. The remaining $5$ exterior classes (sizes $10,8,18,18,14$, excesses $\varepsilon_C \in \{\frac{1}{10},\frac{1}{8},\frac{1}{9},\frac{1}{18},\frac{1}{14}\}$) share $8$ universal shift matrices $S_1,\dots,S_8$ with $U_k := \bar M^C + \varepsilon_C S_k \in \conv\{M^\alpha\}$ ($40$ exact rational decompositions). A four-case sign analysis proves $0 \in \conv\{S_1\delta,\dots,S_8\delta\}$ for all $\delta \in \R^3$, giving $\bar M^C d \in \conv\{U_k d\} \subseteq \conv\{M^\alpha d\}$.
 \end{proof}
 
 \begin{remark}[Refutation of Classwise Conjecture~C]
-By contrast, \textbf{Classwise Conjecture~C is false}: over all $91$ shift orbits of ($C_5 + 3$ chords), the unique failing orbit is $H_{5,8} = C_5 \cup \{(0,2),(1,4),(3,0)\}$ (exact classwise gap $2/13$, amplified to $1/3$ on \texttt{n5-G58-plus-2-022}, with $118$ failing asymmetric graphs across $N=5\text{--}8$). Yet $H_{5,8}$ satisfies \textbf{Conjecture~A globally} for all $W>0$: in its $5$-cycle balanced-flux cone, $53/54$ quartic monomials lie in the A-cone and the sole exterior facet of $c_0 c_1 c_2 c_3$ is absorbed globally by the AM--GM square $-\frac{1}{2} c_0 c_1 (c_2 - c_3)^2$. Thus Classwise~C is neither necessary for C nor for A, though it \emph{is} sufficient for C (\cref{thm:classwise_gate}) while non-unique classes $|C|\ge 2$ can never concentrate under Gibbs weights (\cref{prop:non_unique_not_vertex}).
+By contrast, \textbf{Classwise Conjecture~C is false}: over all $91$ shift orbits of ($C_5 + 3$ chords), the unique failing orbit is $H_{5,8} = C_5 \cup \{(0,2),(1,4),(3,0)\}$ (exact classwise gap $2/13$, amplified to $1/3$ on the $5$-vertex augmentation $G_{5,8}^{+2}$, with $118$ failing asymmetric graphs across $N=5\text{--}8$). Yet $H_{5,8}$ satisfies \textbf{Conjecture~A globally} for all $W>0$: in its $5$-cycle balanced-flux cone, $53/54$ quartic monomials lie in the A-cone and the sole exterior facet of $c_0 c_1 c_2 c_3$ is absorbed globally by the AM--GM square $-\frac{1}{2} c_0 c_1 (c_2 - c_3)^2$. Thus Classwise~C is neither necessary for C nor for A, though it \emph{is} sufficient for C (\cref{thm:classwise_gate}) while non-unique classes $|C|\ge 2$ can never concentrate under Gibbs weights (\cref{prop:non_unique_not_vertex}).
 \end{remark}
 
 %==============================================================================
@@ -372,20 +360,20 @@ Let $\calC_{\mathrm{dom}}$ denote the class of finite loopless strongly connecte
 \subsection{Bidirected Cycles \texorpdfstring{$C_N$ ($N \ge 3$)}{C\_N (N >= 3)}}
 \label{sec:cycles}
 
-On the $N$-state bidirected cycle $C_N$, each tree $T_{r,k} \in \calT_r(C_N)$ is uniquely indexed by its omitted undirected gap edge $k \in \Z/N\Z$ (\lean{cycleTree_bijective}). \modname{BidirectedCycles.lean} and \modname{CactusClosure.lean} prove
+On the $N$-state bidirected cycle $C_N$, each tree $T_{r,k} \in \calT_r(C_N)$ is uniquely indexed by its omitted undirected gap edge $k \in \Z/N\Z$. and prove
 \begin{equation}
-  \calU(C_N) = \calD(C_N) = \big\{\alpha^+_S, \alpha^-_S : \emptyset \neq S \subseteq \Z/N\Z\big\},
-  \qquad
-  |\calU(C_N)| = 2^{N+1} - N - 2,
+ \calU(C_N) = \calD(C_N) = \big\{\alpha^+_S, \alpha^-_S : \emptyset \neq S \subseteq \Z/N\Z\big\},
+ \qquad
+ |\calU(C_N)| = 2^{N+1} - N - 2,
 \end{equation}
-where $\alpha^+_S$ (resp.\ $\alpha^-_S$) maps root $r$ to the first gap in $S$ clockwise (resp.\ counterclockwise) from $r$ (\lean{isUniquelyConstructable_bidirCycle_iff}). Setting cycle affinity $\Lambda := \prod_{i=0}^{N-1}(W^+_i / W^-_i)$ and normalized gap weights $U_k \propto (W^-_k)^{-1}\prod_{j=0}^k (W^-_j/W^+_j)$ ($\sum_k U_k = 1$), tree probabilities factorize as $p_{r,k}(W) = U_k \Lambda^{\1_{k \ge r}} / (\sum_{j<r} U_j + \Lambda\sum_{j\ge r} U_j)$ (\lean{cycleTree_probability_factorization}). For $\Lambda > 1$, with $P_k := 1 - (1-\Lambda^{-1})\sum_{j=0}^{k-1} U_j$ and $\rho_k := 1 - P_{k+1}/P_k \in (0,1)$, the conditioned-Bernoulli weights $\theta^{\alpha^+_S}(W) := (1 - \Lambda^{-1})^{-1} (\prod_{k \in S} \rho_k)(\prod_{k \notin S} (1 - \rho_k)) > 0$ reproduce every $p_{r,k}(W)$ identically (\lean{cycle_gap_mixture}, \lean{conjectureA_bidirCycle}, \lean{conjectureADom_bidirCycle}, \lean{multiConjectures_bidirCycle_all_multigraphs}); $\Lambda=1$ collapses to constant-gap families and $\Lambda<1$ follows by reversal.
+where $\alpha^+_S$ (resp.\ $\alpha^-_S$) maps root $r$ to the first gap in $S$ clockwise (resp.\ counterclockwise) from $r$. Setting cycle affinity $\Lambda := \prod_{i=0}^{N-1}(W^+_i / W^-_i)$ and normalized gap weights $U_k \propto (W^-_k)^{-1}\prod_{j=0}^k (W^-_j/W^+_j)$ ($\sum_k U_k = 1$), tree probabilities factorize as $p_{r,k}(W) = U_k \Lambda^{\1_{k \ge r}} / (\sum_{j<r} U_j + \Lambda\sum_{j\ge r} U_j)$. For $\Lambda > 1$, with $P_k := 1 - (1-\Lambda^{-1})\sum_{j=0}^{k-1} U_j$ and $\rho_k := 1 - P_{k+1}/P_k \in (0,1)$, the conditioned-Bernoulli weights $\theta^{\alpha^+_S}(W) := (1 - \Lambda^{-1})^{-1} (\prod_{k \in S} \rho_k)(\prod_{k \notin S} (1 - \rho_k)) > 0$ reproduce every $p_{r,k}(W)$ identically; $\Lambda=1$ collapses to constant-gap families and $\Lambda<1$ follows by reversal.
 
 \subsection{Cut-Vertex Gluing, Cactus Graphs, and Arbitrary-Size Detailed Balance}
 \label{sec:cactus_db}
 
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \textbf{Block-cut wedge gluing and spanning-subgraph closure:} When $G = G_1 \cup_v G_2$ shares a single cut vertex $v$, spanning in-trees factor across blocks, preserving strict dominance and convex weights (\lean{conjectureADom_wedge}). Compactness of the finite simplex as rates on $E(G)\setminus E(H)$ tend to $0^+$ preserves Conjecture~A on any strongly connected spanning subgraph $H \subseteq G$ (\lean{conjectureA_of_spanning_supergraph}). Combining with $C_N$ and $2$-state edges yields $\mathrm{A}_{\mathrm{dom}}$, A, B, and C for all arbitrary-size strongly connected cactus graphs and their spanning subgraphs (\lean{conjectureADom_of_cactus_blocks}, \lean{conjectures_cactus_spanning_subgraph}).
-  \item \textbf{Arbitrary-size detailed balance (\modname{DetailedBalance.lean}):} On any symmetric loopless digraph $G$ at rates $W>0$ satisfying $\pi_u W_{uv} = \pi_v W_{vu}$ ($\pi>0$), orienting each undirected spanning tree $T$ toward every root $r$ defines a strictly dominant family \lean{symFamily T} (\lean{symFamily_isDominant}, exposed by rate $2$ on $T$ and $1$ off $T$). Since $\omega_W(T_r)/\pi_r$ is independent of $r$, $P(W) = \sum_T (\omega_W(T_{r_0})/A_{r_0}(W)) M^{\mathrm{symFamily}(T)}$ (\lean{conjectureADom_detailedBalance}). Contrasted with \cref{thm:sharp_dim}, failure of Conjecture~A/B on $K_N$ ($N\ge 5$) is a purely \emph{nonequilibrium (detailed-balance-breaking)} phenomenon.
+ \item \textbf{Block-cut wedge gluing and spanning-subgraph closure:} When $G = G_1 \cup_v G_2$ shares a single cut vertex $v$, spanning in-trees factor across blocks, preserving strict dominance and convex weights. Compactness of the finite simplex as rates on $E(G)\setminus E(H)$ tend to $0^+$ preserves Conjecture~A on any strongly connected spanning subgraph $H \subseteq G$. Combining with $C_N$ and $2$-state edges yields $\mathrm{A}_{\mathrm{dom}}$, A, B, and C for all arbitrary-size strongly connected cactus graphs and their spanning subgraphs.
+ \item \textbf{Arbitrary-size detailed balance:} On any symmetric loopless digraph $G$ at rates $W>0$ satisfying $\pi_u W_{uv} = \pi_v W_{vu}$ ($\pi>0$), orienting each undirected spanning tree $T$ toward every root $r$ defines a strictly dominant family (exposed by rate $2$ on $T$ and $1$ off $T$). Since $\omega_W(T_r)/\pi_r$ is independent of $r$, $P(W) = \sum_T (\omega_W(T_{r_0})/A_{r_0}(W)) M^{\mathrm{symFamily}(T)}$. Contrasted with \cref{thm:sharp_dim}, failure of Conjecture~A/B on $K_N$ ($N\ge 5$) is a purely \emph{nonequilibrium (detailed-balance-breaking)} phenomenon.
 \end{enumerate}
 
 \subsection{Single-Branching-Vertex and Bicyclic (\texorpdfstring{$\beta_1 \le 2$}{beta\_1 <= 2}) Multigraphs}
@@ -393,11 +381,11 @@ where $\alpha^+_S$ (resp.\ $\alpha^-_S$) maps root $r$ to the first gap in $S$ c
 
 \begin{theorem}[Single-Branching and Bicyclic Multigraphs]
 \label{thm:single_branching}
-Every finite loopless strongly connected directed (multi)graph of arbitrary size $N \ge 2$ whose underlying simple digraph has at most one vertex $s$ of out-degree $> 1$ satisfies $\mathrm{A}_{\mathrm{dom}}$, A, B, and~C (\lean{conjectureADom_singleBranching}, \lean{multiConjectures_singleBranching_all_multigraphs}). In particular, every strongly connected directed multigraph $M = (V, C)$ with $|C| \le N + 1$ ($\beta_1 = |C| - N + 1 \le 2$) satisfies $\mathrm{A}_{\mathrm{dom}}$, A, B, and~C (\lean{multiConjectures_bicyclic}).
+Every finite loopless strongly connected directed (multi)graph of arbitrary size $N \ge 2$ whose underlying simple digraph has at most one vertex $s$ of out-degree $> 1$ satisfies $\mathrm{A}_{\mathrm{dom}}$, A, B, and~C. In particular, every strongly connected directed multigraph $M = (V, C)$ with $|C| \le N + 1$ ($\beta_1 = |C| - N + 1 \le 2$) satisfies $\mathrm{A}_{\mathrm{dom}}$, A, B, and~C.
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-Write $\delta^+(s) = \{e_1, \dots, e_k\}$. Since every $v \neq s$ has out-degree~$1$, each root $r \neq s$ has a nonempty feasible subset $S_r \subseteq \{1,\dots,k\}$ with $P_{r,e_i}(W) = \1_{i \in S_r}\, W_{e_i} / \sum_{j \in S_r} W_{e_j}$. Each permutation $\sigma \in S_k$ defines a strictly dominant family $\alpha_\sigma$ (exposed by $W'_{e_i} = 2^{k-1-\sigma^{-1}(i)}$ on $\delta^+(s)$) assigning root $r$ the first edge in $\sigma$ hitting $S_r$. The rational Plackett--Luce distribution~\cite{Luce1959,Plackett1975} $\theta^\sigma(W) := \prod_{t=1}^k \big(W_{e_{\sigma(t)}} / \sum_{j=t}^k W_{e_{\sigma(j)}}\big) > 0$ sums to $1$ (\lean{sum_plWeight_eq_one}) and reproduces every first-hit marginal by induction on $k$ (\lean{pl_first_hit_prob}). For $|C| \le N+1$, strong connectivity gives $\sum_v (d^+_{\mathrm{multi}}(v) - 1) \le 1$, forcing at most one branching vertex (\lean{multiConjectures_bicyclic}); parallel-channel lifting gives the general multigraph result.
+Write $\delta^+(s) = \{e_1, \dots, e_k\}$. Since every $v \neq s$ has out-degree~$1$, each root $r \neq s$ has a nonempty feasible subset $S_r \subseteq \{1,\dots,k\}$ with $P_{r,e_i}(W) = \1_{i \in S_r}\, W_{e_i} / \sum_{j \in S_r} W_{e_j}$. Each permutation $\sigma \in S_k$ defines a strictly dominant family $\alpha_\sigma$ (exposed by $W'_{e_i} = 2^{k-1-\sigma^{-1}(i)}$ on $\delta^+(s)$) assigning root $r$ the first edge in $\sigma$ hitting $S_r$. The rational Plackett--Luce distribution~\cite{Luce1959,Plackett1975} $\theta^\sigma(W) := \prod_{t=1}^k \big(W_{e_{\sigma(t)}} / \sum_{j=t}^k W_{e_{\sigma(j)}}\big) > 0$ sums to $1$ and reproduces every first-hit marginal by induction on $k$. For $|C| \le N+1$, strong connectivity gives $\sum_v (d^+_{\mathrm{multi}}(v) - 1) \le 1$, forcing at most one branching vertex; parallel-channel lifting gives the general multigraph result.
 \end{proof}
 
 \subsection{Generalized Bidirected Theta Graphs \texorpdfstring{$\Theta(a_1,\dots,a_k)$}{Theta(a\_1,...,a\_k)} and All \texorpdfstring{$K_{2,k}$}{K\_2,k}}
@@ -407,50 +395,50 @@ For $k \ge 2$ and $a_1, \dots, a_k \ge 1$, let $\Theta(a_1, \dots, a_k)$ be the 
 
 \begin{theorem}[Generalized Theta Graphs and $K_{2,k}$]
 \label{thm:theta}
-For every $k \ge 2$ and $(a_1, \dots, a_k) \in \Z_{\ge 1}^k$ satisfying the non-degeneracy hypothesis \lean{hshort} ($\forall i\,j,\ a\,i = 1 \to a\,j = 1 \to i = j$; at most one path has length $1$), $\Theta(a_1, \dots, a_k)$ and every strongly connected spanning subgraph or parallel-channel multigraph over it obey $\mathrm{A}_{\mathrm{dom}}$, A, B, C, and Eq.\,(8) (\lean{conjectureADom_generalizedTheta}, \lean{conjectures_generalizedTheta}). The $K_{2,k}$ specialization $a_i\equiv 2$ (\lean{conjectures_K2k}, \lean{multiConjectures_K2k_all_multigraphs}) carries no such hypothesis.
+For every $k \ge 2$ and $(a_1, \dots, a_k) \in \Z_{\ge 1}^k$ satisfying the non-degeneracy hypothesis the non-degeneracy hypothesis ($\forall i\,j,\ a\,i = 1 \to a\,j = 1 \to i = j$; at most one path has length $1$), $\Theta(a_1, \dots, a_k)$ and every strongly connected spanning subgraph or parallel-channel multigraph over it obey $\mathrm{A}_{\mathrm{dom}}$, A, B, C, and Eq.\,(8). The $K_{2,k}$ specialization $a_i\equiv 2$ carries no such hypothesis.
 \end{theorem}
 
 \begin{proof}[Proof sketch (enumeration-free $F$-slice expansion)]
-In balanced flux $q_e = A_{\tail(e)}(W) W_e$, Kirchhoff balance (\lean{balFlux_stationary}) makes the net flux $f_i := q_{e^+} - q_{e^-}$ constant along $P_i$ with $\sum_i f_i = 0$. Partition $\{1,\dots,k\} = I_+ \sqcup I_- \sqcup I_0$ by $\operatorname{sgn}(f_i)$, set $a'_i := f_i > 0$ ($I_+$), $b'_j := -f_j > 0$ ($I_-$), $\Phi := \sum_{I_+} a'_i = \sum_{I_-} b'_j$, baseline $s_e := \min(q_{e^+}, q_{e^-})$, and preferred arcs $\vec e = e^+$ on $I_+$ and $e^-$ on $I_-$. ($\Phi = 0$ is detailed balance.) Expanding $(D(q), D(q) P(q))$ over the missing-$s_e$ subset $F = \bigsqcup_i F_i \subseteq E_{\mathrm{undir}}$ ($k_i := |F_i|$) yields two regimes:
+In balanced flux $q_e = A_{\tail(e)}(W) W_e$, Kirchhoff balance makes the net flux $f_i := q_{e^+} - q_{e^-}$ constant along $P_i$ with $\sum_i f_i = 0$. Partition $\{1,\dots,k\} = I_+ \sqcup I_- \sqcup I_0$ by $\operatorname{sgn}(f_i)$, set $a'_i := f_i > 0$ ($I_+$), $b'_j := -f_j > 0$ ($I_-$), $\Phi := \sum_{I_+} a'_i = \sum_{I_-} b'_j$, baseline $s_e := \min(q_{e^+}, q_{e^-})$, and preferred arcs $\vec e = e^+$ on $I_+$ and $e^-$ on $I_-$. ($\Phi = 0$ is detailed balance.) Expanding $(D(q), D(q) P(q))$ over the missing-$s_e$ subset $F = \bigsqcup_i F_i \subseteq E_{\mathrm{undir}}$ ($k_i := |F_i|$) yields two regimes:
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \emph{One empty path ($F_{j_0} = \emptyset$, $k_i \ge 1$ for $i \neq j_0$, $k_l = 1$ on $I_0 \setminus \{j_0\}$):} every root has a unique $F$-preferred spanning in-tree keeping $P_{j_0}$ intact, forming one strictly dominant family $\alpha^{(F)}$ with weight $(\prod_{e \notin F} s_e)\prod_{I_+\setminus\{j_0\}} (a'_i)^{k_i - 1} \prod_{I_-\setminus\{j_0\}} (b'_j)^{k_j - 1}$.
-  \item \emph{All $k$ paths nonempty ($k_i \ge 1$, $k_l = 1$ on $I_0$, $\Phi > 0$):} vertices partition into $V_+(F) \sqcup V_-(F)$ (bridge $s \to t$ vs.\ $t \to s$), with $|I_+|$ trees $\{T_r(F,i^*)\}$ (weights $a'_{i^*} B_F$) for $r \in V_+(F)$ and $|I_-|$ trees $\{T_r(F,j^*)\}$ (weights $b'_{j^*} B_F$) for $r \in V_-(F)$, where $B_F := \prod_{I_+}(a'_i)^{k_i-1}\prod_{I_-}(b'_j)^{k_j-1}$. Each paired family $\alpha^{(F,i^*,j^*)}_r := T_r(F,i^*)$ ($r\in V_+$) or $T_r(F,j^*)$ ($r\in V_-$) is strictly dominant---exposed by $V(a)=2^{\mathrm{exp}(a)}$ with $\mathrm{exp}=(m+2)^2$ on $E_{\mathrm{undir}}\setminus F$, $m+2$ on $\vec F_{i^*} \cup \vec F_{j^*}$, $m+1$ on remaining preferred arcs in $F$, and $0$ otherwise---and weights $(\prod_{e\notin F} s_e)\frac{a'_{i^*} b'_{j^*}}{\Phi} B_F > 0$ match $(D(q), D(q)P(q))$ identically.
+ \item \emph{One empty path ($F_{j_0} = \emptyset$, $k_i \ge 1$ for $i \neq j_0$, $k_l = 1$ on $I_0 \setminus \{j_0\}$):} every root has a unique $F$-preferred spanning in-tree keeping $P_{j_0}$ intact, forming one strictly dominant family $\alpha^{(F)}$ with weight $(\prod_{e \notin F} s_e)\prod_{I_+\setminus\{j_0\}} (a'_i)^{k_i - 1} \prod_{I_-\setminus\{j_0\}} (b'_j)^{k_j - 1}$.
+ \item \emph{All $k$ paths nonempty ($k_i \ge 1$, $k_l = 1$ on $I_0$, $\Phi > 0$):} vertices partition into $V_+(F) \sqcup V_-(F)$ (bridge $s \to t$ vs.\ $t \to s$), with $|I_+|$ trees $\{T_r(F,i^*)\}$ (weights $a'_{i^*} B_F$) for $r \in V_+(F)$ and $|I_-|$ trees $\{T_r(F,j^*)\}$ (weights $b'_{j^*} B_F$) for $r \in V_-(F)$, where $B_F := \prod_{I_+}(a'_i)^{k_i-1}\prod_{I_-}(b'_j)^{k_j-1}$. Each paired family $\alpha^{(F,i^*,j^*)}_r := T_r(F,i^*)$ ($r\in V_+$) or $T_r(F,j^*)$ ($r\in V_-$) is strictly dominant---exposed by $V(a)=2^{\mathrm{exp}(a)}$ with $\mathrm{exp}=(m+2)^2$ on $E_{\mathrm{undir}}\setminus F$, $m+2$ on $\vec F_{i^*} \cup \vec F_{j^*}$, $m+1$ on remaining preferred arcs in $F$, and $0$ otherwise---and weights $(\prod_{e\notin F} s_e)\frac{a'_{i^*} b'_{j^*}}{\Phi} B_F > 0$ match $(D(q), D(q)P(q))$ identically.
 \end{enumerate}
 \end{proof}
 
-Alongside \modname{GeneralizedTheta.lean} ($2{,}197$ lines), \modname{ThetaK23Complete.lean} ($1{,}414$ lines) independently kernel-certifies $K_{2,3}=\Theta(2,2,2)$ ($1$ orbit, $96$ quartic monomials, $81$ dominant families, \lean{conjectureADom_K23}) and $\Theta(1,2,3) = C_5 + \text{bidirected chord}$ ($3$ orbits, $269$ monomials, $181$ dominant families, \lean{conjectureADom_Theta123}).
+Alongside ($2{,}197$ lines), ($1{,}414$ lines) independently kernel-certifies $K_{2,3}=\Theta(2,2,2)$ ($1$ orbit, $96$ quartic monomials, $81$ dominant families,) and $\Theta(1,2,3) = C_5 + \text{bidirected chord}$ ($3$ orbits, $269$ monomials, $181$ dominant families,).
 
 \subsection{All \texorpdfstring{$K_4$}{K\_4}-Minor-Free (Treewidth \texorpdfstring{$\le 2$}{<= 2}) Multigraphs and Sharp Graph-Minor Threshold}
 \label{sec:tw2_complete}
 
-A finite simple undirected graph is \emph{series-parallel}~\cite{Duffin1965} (treewidth $\le 2$ / partial $2$-tree) iff it excludes $K_4$ as a minor. \modname{TreewidthTwoComplete.lean} ($2{,}416$ lines) formalizes \lean{underlyingUndir G}, \lean{HasK4Minor}, \lean{NoK4Minor}, and the classical low-degree lemma (Hadwiger~1943; Dirac~\cite{Dirac1952}; Duffin~\cite{Duffin1965}):
+A finite simple undirected graph is \emph{series-parallel}~\cite{Duffin1965} (treewidth $\le 2$ / partial $2$-tree) iff it excludes $K_4$ as a minor. ($2{,}416$ lines) formalizes $G$, , $K_4$-minor-free, and the classical low-degree lemma (Hadwiger~1943; Dirac~\cite{Dirac1952}; Duffin~\cite{Duffin1965}):
 
 \begin{theorem}[Low-Degree Lemma (Hadwiger 1943; Dirac 1952; Duffin 1965) and Minor Closure]
 \label{thm:dirac}
-The class \lean{NoK4Minor} is closed under subgraphs (\lean{noK4Minor_of_subgraph}) and connected-fiber contractions (\lean{noK4Minor_of_contract}). Every nonempty finite simple $K_4$-minor-free graph has a vertex of degree at most~$2$ (\lean{noK4Minor_exists_deg_le_two}), proved by strengthened induction outside a distinguished clique of size $\le 2$ (\lean{exists\_small\_\allowbreak degree\_outside\_clique}).
+The class $K_4$-minor-free is closed under subgraphs and connected-fiber contractions. Every nonempty finite simple $K_4$-minor-free graph has a vertex of degree at most~$2$, proved by strengthened induction outside a distinguished clique of size $\le 2$.
 \end{theorem}
 
 \begin{theorem}[Universal $K_4$-Minor-Free Theorem and Sharp Graph-Minor Threshold]
 \label{thm:tw2_sharp}
-The module \modname{TreewidthTwoComplete.lean} proves both statements below (via \lean{balancedFlux_conjectureADom_noK4Minor}, \lean{conjectureADom_noK4Minor}, \lean{multiConjectures_noK4Minor}, \lean{G_n5_hasK4Minor}, and \lean{sharp_minor_threshold_AB}):
+The module proves both statements below (via , , , , and):
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item Every finite loopless strongly connected directed (multi)graph of arbitrary size $N \ge 1$ whose underlying undirected simple graph is $K_4$-minor-free ($\tw \le 2$) satisfies $\mathrm{A}_{\mathrm{dom}}$, A, B, C, and Eq.\,(8) unconditionally.
-  \item This threshold is exact: Conjectures~A and~B fail immediately at $\tw=3$ on $G_{5,8}$ (\lean{G_n5}), whose underlying $4$-wheel $W_4$ contains a $K_4$ minor with branch sets $\{0\}, \{1\}, \{2,4\}, \{3\}$.
+ \item Every finite loopless strongly connected directed (multi)graph of arbitrary size $N \ge 1$ whose underlying undirected simple graph is $K_4$-minor-free ($\tw \le 2$) satisfies $\mathrm{A}_{\mathrm{dom}}$, A, B, C, and Eq.\,(8) unconditionally.
+ \item This threshold is exact: Conjectures~A and~B fail immediately at $\tw=3$ on $G_{5,8}$, whose underlying $4$-wheel $W_4$ contains a $K_4$ minor with branch sets $\{0\}, \{1\}, \{2,4\}, \{3\}$.
 \end{enumerate}
 \end{theorem}
 
 \begin{figure}[tbp]
-  \centering
-  \resizebox{0.94\textwidth}{!}{\input{figures/fig_tw2_induction}}
-  \caption{Double strong induction proving $\mathrm{A}_{\mathrm{dom}}$ for all $K_4$-minor-free ($\tw \le 2$) multigraphs (\modname{TreewidthTwoComplete.lean}). (a)~Case~1 ($S \neq \emptyset$): subtracting $k=\min(q_{ab},q_{ba})$ splits tree weights into a sparser balanced flux $q_0$ (inner IH) plus $k$ times the contracted $K_4$-minor-free multigraph $H/\{a,b\}$ (outer IH + multigraph lifting). (b)~Case~2 ($S = \emptyset$): Dirac's theorem~\cite{Dirac1952} and flow balance force a degree-$2$ vertex $v$ with $u\to v\to w$ and $q_{uv}=q_{vw}$; suppressing $v$ preserves $K_4$-minor-freeness and gives exact root bijections for both $r\neq v$ and $r=v$ with the uniform factor $q_{vw}$.}
-  \label{fig:tw2_induction}
+ \centering
+ \resizebox{0.94\textwidth}{!}{\input{figures/fig_tw2_induction}}
+ \caption{Double strong induction proving $\mathrm{A}_{\mathrm{dom}}$ for all $K_4$-minor-free ($\tw \le 2$) multigraphs. (a)~Case~1 ($S \neq \emptyset$): subtracting $k=\min(q_{ab},q_{ba})$ splits tree weights into a sparser balanced flux $q_0$ (inner IH) plus $k$ times the contracted $K_4$-minor-free multigraph $H/\{a,b\}$ (outer IH + multigraph lifting). (b)~Case~2 ($S = \emptyset$): Dirac's theorem~\cite{Dirac1952} and flow balance force a degree-$2$ vertex $v$ with $u\to v\to w$ and $q_{uv}=q_{vw}$; suppressing $v$ preserves $K_4$-minor-freeness and gives exact root bijections for both $r\neq v$ and $r=v$ with the uniform factor $q_{vw}$.}
+ \label{fig:tw2_induction}
 \end{figure}
 
 \begin{proof}[Proof sketch of (1)]
-By parallel-channel lifting (\cref{sec:multigraph_lifting}), take a strongly connected loopless simple digraph $G$ with \lean{NoK4Minor (underlyingUndir G)}. Pass to the balanced flux $q_{uv} := A_u(W) W_{uv}$ (\lean{P_mat_balFlux}, \lean{balFlux_stationary}, \lean{balanced\_\allowbreak treeSum\_eq}), restrict to $H := \{(u,v) : q_{uv} > 0\} \subseteq G$ (preserving $K_4$-minor-freeness via \lean{noK4Minor_of_subgraph}), and induct strongly on $(N, m_+(q))$, where $m_+(q)$ is the positive-arc count (\lean{dominantMass\_\allowbreak noK4Minor}; \cref{fig:tw2_induction}):
+By parallel-channel lifting (\cref{sec:multigraph_lifting}), take a strongly connected loopless simple digraph $G$ with $K_4$-minor-freeness. Pass to the balanced flux $q_{uv} := A_u(W) W_{uv}$, restrict to $H := \{(u,v) : q_{uv} > 0\} \subseteq G$ (preserving $K_4$-minor-freeness via), and induct strongly on $(N, m_+(q))$, where $m_+(q)$ is the positive-arc count (; \cref{fig:tw2_induction}):
 \begin{itemize}[nosep,leftmargin=1.5em]
-  \item \emph{Case 1 (symmetric pair $q_{ab}, q_{ba} > 0$):} With $k := \min(q_{ab}, q_{ba}) > 0$, each tree weight splits identically (\lean{treeWeight\_\allowbreak subtractPair}) into residual balanced flux $q_0 := q - k\,\1_{a\leftrightarrow b}$ (fewer positive arcs, \lean{subtractPair_count_lt}, inner IH) plus $k$ times the contracted multigraph \lean{contractedDigraph} merging $\{a,b\}$ ($N-1$ vertices, $K_4$-minor-free by \lean{noK4Minor_of_contract}, outer IH + lifting).
-  \item \emph{Case 2 (oriented $H$):} \Cref{thm:dirac} on \lean{underlyingUndir H} plus flow conservation yields a suppressible degree-$2$ vertex $v$ with unique path $u \to v \to w$ ($u \neq w$) and $q_{uv} = q_{vw} > 0$ (\lean{balancedFlux\_\allowbreak exists\_suppressible}). Contracting $(u,v)$ yields a balanced $K_4$-minor-free multigraph on $N-1$ vertices (\lean{dominantMass\_\allowbreak suppression}) with identical weight factor $q_{uv} = q_{vw}$ for both $r \neq v$ and $r = v$ (outer IH + lifting).
+ \item \emph{Case 1 (symmetric pair $q_{ab}, q_{ba} > 0$):} With $k := \min(q_{ab}, q_{ba}) > 0$, each tree weight splits identically into residual balanced flux $q_0 := q - k\,\1_{a\leftrightarrow b}$ (fewer positive arcs, , inner IH) plus $k$ times the contracted multigraph merging $\{a,b\}$ ($N-1$ vertices, $K_4$-minor-free by , outer IH + lifting).
+ \item \emph{Case 2 (oriented $H$):} \Cref{thm:dirac} on $H$ plus flow conservation yields a suppressible degree-$2$ vertex $v$ with unique path $u \to v \to w$ ($u \neq w$) and $q_{uv} = q_{vw} > 0$. Contracting $(u,v)$ yields a balanced $K_4$-minor-free multigraph on $N-1$ vertices with identical weight factor $q_{uv} = q_{vw}$ for both $r \neq v$ and $r = v$ (outer IH + lifting).
 \end{itemize}
 \end{proof}
 
@@ -459,11 +447,10 @@ By parallel-channel lifting (\cref{sec:multigraph_lifting}), take a strongly con
 \subsection{Parallel-Channel Multigraph Lifting}
 \label{sec:multigraph_lifting}
 
-\modname{MultigraphLifting.lean} formalizes loopless directed multigraphs \lean{MultiDigraph N C} with aggregated arc rates $\mathrm{aggRate}_W(u,v) := \sum_{c:u\to v} W_c$, establishes the exact factorization
+ formalizes loopless directed multigraphs with aggregated arc rates $\mathrm{aggRate}_W(u,v) := \sum_{c:u\to v} W_c$, establishes the exact factorization
 \[
-  P^{\mathrm{multi}}_{r,c}(W) = \frac{W_c}{\mathrm{aggRate}_W(u,v)}\, P^{\mathrm{simple}}_{r,(u,v)}(\mathrm{aggRate}_W)
-\]
-(\lean{multiTreeSum_eq_agg}, \lean{multiP_mat_eq_agg}), proves that fixing one channel per arc preserves both $\calU$ and $\calD$ (\lean{liftFamily_isUniquelyConstructable}, \lean{liftFamily_isDominant}), and lifts all simple-graph positive theorems by independent product-channel averaging; see \lean{multiConjectureA\_\allowbreak of\_underlying} and \lean{multiConjectureADom\_\allowbreak of\_underlying}. The factorization is proved internally in \modname{MultigraphLifting.lean}.
+ P^{\mathrm{multi}}_{r,c}(W) = \frac{W_c}{\mathrm{aggRate}_W(u,v)}\, P^{\mathrm{simple}}_{r,(u,v)}(\mathrm{aggRate}_W)
+\], proves that fixing one channel per arc preserves both $\calU$ and $\calD$, and lifts all simple-graph positive theorems by independent product-channel averaging; see and . The factorization is proved internally in .
 
 %==============================================================================
 \section{Fixed-\texorpdfstring{$(W, d)$}{(W, d)} Conjecture~C: Adjoint Duality, Binary Cuts, and Kernel Gibbs Theory}
@@ -473,21 +460,21 @@ By parallel-channel lifting (\cref{sec:multigraph_lifting}), take a strongly con
 \subsection{Determinant-Free Kirchhoff Balance and Adjoint Trilinear Collapse}
 \label{sec:adjoint_collapse}
 
-\modname{BinaryCutConjectureC.lean} constructs an explicit finite bijection (\lean{bijection_tree_arc_unicyclic}; \cref{fig:binary_cut_k22}a) between pairs $(T \in \calT_r(G),\, r \to u)$ and unicyclic functional digraphs whose unique cycle contains the marked vertex $r$. Re-anchoring the cycle at the predecessor of $r$ yields a combinatorial, all-$N$ proof of Kirchhoff balance $\sum_j q_{j\to i} = \sum_j q_{i\to j}$ for $q_{a\to b} := A_a(W) W_{a\to b}$ (\lean{balFlux_stationary}, \lean{kirchhoff_stationary_all_N}, \lean{steadyState_stationary_all_N}). Define the balanced out-Laplacian $(L(q)v)_r := \sum_b q_{r\to b}(v_r - v_b)$ (\lean{adjObs G W v}), which obeys $\1^\top L(q) = 0$ and $L(q)\1 = 0$.
+ constructs an explicit finite bijection (; \cref{fig:binary_cut_k22}a) between pairs $(T \in \calT_r(G),\, r \to u)$ and unicyclic functional digraphs whose unique cycle contains the marked vertex $r$. Re-anchoring the cycle at the predecessor of $r$ yields a combinatorial, all-$N$ proof of Kirchhoff balance $\sum_j q_{j\to i} = \sum_j q_{i\to j}$ for $q_{a\to b} := A_a(W) W_{a\to b}$. Define the balanced out-Laplacian $(L(q)v)_r := \sum_b q_{r\to b}(v_r - v_b)$, which obeys $\1^\top L(q) = 0$ and $L(q)\1 = 0$.
 
 \begin{theorem}[Adjoint Trilinear Collapse]
 \label{thm:trilinear}
-For every finite loopless directed (multi)graph $G=(V,E)$, strictly positive rate vector $W$ (the formal statement uses $\forall c,\ 0 < W\,c$), vertex potential $v \in \R^V$ with adjoint observable $u := L(q(W))v \in \1^\perp$, $d \in \R^E$, and $\alpha \in \calF(G)$ (\lean{adjoint_edge_identity_all_N}, \lean{adjoint_trilinear_identity_all_N}, \lean{multi_adjoint_trilinear_gap_all_N}),
+For every finite loopless directed (multi)graph $G=(V,E)$, strictly positive rate vector $W$ (the formal statement uses $\forall c,\ 0 < W\,c$), vertex potential $v \in \R^V$ with adjoint observable $u := L(q(W))v \in \1^\perp$, $d \in \R^E$, and $\alpha \in \calF(G)$,
 \begin{equation}
-  \big(u^\top P(W)\big)_{a \to b} = q_{a \to b}(v_b - v_a),
-  \qquad
-  u^\top \big(G^\alpha(d) - F(W, d)\big) = \sum_{e=(a \to b) \in E} q_e (v_a - v_b)\big(G^\alpha_a(d) + d_e\big).
-  \label{eq:trilinear}
+ \big(u^\top P(W)\big)_{a \to b} = q_{a \to b}(v_b - v_a),
+ \qquad
+ u^\top \big(G^\alpha(d) - F(W, d)\big) = \sum_{e=(a \to b) \in E} q_e (v_a - v_b)\big(G^\alpha_a(d) + d_e\big).
+ \label{eq:trilinear}
 \end{equation}
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-Expanding $u_r P_{r,(a\to b)}(W)$ over unicyclic functional digraphs containing $(a\to b)$, every cycle avoiding $(a\to b)$ cancels by telescoping $\sum(v_x - v_y) = 0$ (\lean{cycle_telescopes}). When $(a\to b)$ lies on the cycle, summing $v_r - v_{\mathrm{next}(r)}$ over cycle vertices $r \neq a$ leaves $v_b - v_a$, weighted by $A_a(W)W_{a\to b} = q_{a\to b}$. Contracting with $d_e$ and subtracting from $u^\top G^\alpha(d) = \sum_{e=(a\to b)} q_e(v_a - v_b) G^\alpha_a(d)$ gives~\eqref{eq:trilinear}.
+Expanding $u_r P_{r,(a\to b)}(W)$ over unicyclic functional digraphs containing $(a\to b)$, every cycle avoiding $(a\to b)$ cancels by telescoping $\sum(v_x - v_y) = 0$. When $(a\to b)$ lies on the cycle, summing $v_r - v_{\mathrm{next}(r)}$ over cycle vertices $r \neq a$ leaves $v_b - v_a$, weighted by $A_a(W)W_{a\to b} = q_{a\to b}$. Contracting with $d_e$ and subtracting from $u^\top G^\alpha(d) = \sum_{e=(a\to b)} q_e(v_a - v_b) G^\alpha_a(d)$ gives~\eqref{eq:trilinear}.
 \end{proof}
 
 \Cref{thm:trilinear} collapses the degree-$(N-1)$ balanced-flux inequality of Conjecture~C into the \emph{trilinear} form $\calE_\alpha(q,v,d) := \sum_{e=(a\to b)} q_e(v_a-v_b)(G^\alpha_a(d)+d_e)$, free of determinants and matrix inverses.
@@ -497,20 +484,20 @@ Expanding $u_r P_{r,(a\to b)}(W)$ over unicyclic functional digraphs containing 
 
 \begin{theorem}[Complete Duality and Eq.\,(8) Equivalence]
 \label{thm:duality}
-Let $G=(V,E)$ be a finite loopless strongly connected digraph ($N \ge 1$) with $W \in \R_{>0}^E$ and $d \in \R^E$ (\modname{AdjointDualityC.lean}).
+Let $G=(V,E)$ be a finite loopless strongly connected digraph ($N \ge 1$) with $W \in \R_{>0}^E$ and $d \in \R^E$.
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \emph{(Strict accretivity \& surjectivity)} $\sum_r v_r (L(q)v)_r = \frac{1}{2}\sum_{a,b} q_{ab}(v_a-v_b)^2 \ge 0$, vanishing iff $v$ is constant (\lean{balLaplacian\_quadratic\_eq}, \lean{balLaplacian\_\allowbreak strictly\_accretive}). By rank-nullity, $v \mapsto L(q)v$ maps $\R^V$ surjectively onto $\1^\perp$ (\lean{adjObs_surjective_zeroSum}).
-  \item \emph{(Four-way equivalence)} Applying finite-dimensional Hahn--Banach separation (via Mathlib's \texttt{geometric\_hahn\_\allowbreak banach\_point\_closed}, imported from \texttt{Mathlib.Analysis.\allowbreak LocallyConvex.\allowbreak Separation}, not a declaration of this repository), the following statements are equivalent:
-  (i)~\lean{ConjectureC G W d};
-  (ii)~$\forall u \in \1^\perp$, $\exists \alpha \in \calU(G)$, $u^\top F(W,d) \le u^\top G^\alpha(d)$ (\lean{conjectureC\_iff\_forall\_\allowbreak zeroSum\_bound});
-  (iii)~$\forall v \in \R^V$, $\exists \alpha \in \calU(G)$, $(L(q)v)^\top F(W,d) \le (L(q)v)^\top G^\alpha(d)$ (\lean{conjectureC\_iff\_forall\_\allowbreak adjObs\_bound});
-  (iv)~$\forall Q \in \R^V$, $\exists \alpha \in \calU(G)$, $\sum_j \pi_j Q_j \partial_\lambda \ln \pi_j \le \Cov_\pi(Q, G^\alpha(d))$ (\lean{conjectureC\_iff\_forall\_\allowbreak eq8}, giving two-sided Eq.\,(8) via $\pm Q$).
-  \item \emph{(Global-$W$ Bellman--Ford sufficiency \& minimax dual)} If there exist $\theta \in \Delta(\calU(G))$ and $\phi \in \R^V$ such that
-  \begin{equation}
-    \phi_a - \phi_b \;\le\; (v_a - v_b)\!\left(\sum_{\alpha \in \calU(G)} \theta^\alpha G^\alpha_a(d) + d_{a \to b}\right) \qquad \forall (a \to b) \in E,
-    \label{eq:bellman_ford}
-  \end{equation}
-  then $(L(q(W))v)^\top F(W,d) \le \max_{\alpha \in \calU(G)} (L(q(W))v)^\top G^\alpha(d)$ holds for \emph{all} $W \ge 0$ (\lean{globalW_potential_implies_adjObs_bound}). By Von Neumann minimax duality over $\Delta_{\Circ}(G) \times \Delta(\calU(G))$, such $(\theta, \phi)$ exist iff Conjecture~C holds globally in $W$ at fixed $(v,d)$, reducing global-$W$ verification to a single exact LP.
+ \item \emph{(Strict accretivity \& surjectivity)} $\sum_r v_r (L(q)v)_r = \frac{1}{2}\sum_{a,b} q_{ab}(v_a-v_b)^2 \ge 0$, vanishing iff $v$ is constant. By rank-nullity, $v \mapsto L(q)v$ maps $\R^V$ surjectively onto $\1^\perp$.
+ \item \emph{(Four-way equivalence)} Applying finite-dimensional Hahn--Banach separation (in the locally convex separation form provided by Mathlib), the following statements are equivalent:
+ (i)~Conjecture~C;
+ (ii)~$\forall u \in \1^\perp$, $\exists \alpha \in \calU(G)$, $u^\top F(W,d) \le u^\top G^\alpha(d)$;
+ (iii)~$\forall v \in \R^V$, $\exists \alpha \in \calU(G)$, $(L(q)v)^\top F(W,d) \le (L(q)v)^\top G^\alpha(d)$;
+ (iv)~$\forall Q \in \R^V$, $\exists \alpha \in \calU(G)$, $\sum_j \pi_j Q_j \partial_\lambda \ln \pi_j \le \Cov_\pi(Q, G^\alpha(d))$ (giving two-sided Eq.\,(8) via $\pm Q$).
+ \item \emph{(Global-$W$ Bellman--Ford sufficiency \& minimax dual)} If there exist $\theta \in \Delta(\calU(G))$ and $\phi \in \R^V$ such that
+ \begin{equation}
+ \phi_a - \phi_b \;\le\; (v_a - v_b)\!\left(\sum_{\alpha \in \calU(G)} \theta^\alpha G^\alpha_a(d) + d_{a \to b}\right) \qquad \forall (a \to b) \in E,
+ \label{eq:bellman_ford}
+ \end{equation}
+ then $(L(q(W))v)^\top F(W,d) \le \max_{\alpha \in \calU(G)} (L(q(W))v)^\top G^\alpha(d)$ holds for \emph{all} $W \ge 0$. By Von Neumann minimax duality over $\Delta_{\Circ}(G) \times \Delta(\calU(G))$, such $(\theta, \phi)$ exist iff Conjecture~C holds globally in $W$ at fixed $(v,d)$, reducing global-$W$ verification to a single exact LP.
 \end{enumerate}
 \end{theorem}
 
@@ -518,130 +505,134 @@ Let $G=(V,E)$ be a finite loopless strongly connected digraph ($N \ge 1$) with $
 \label{sec:binary_cuts}
 
 \begin{figure}[tbp]
-  \centering
-  \resizebox{0.94\textwidth}{!}{\input{figures/fig_binary_cut_k22}}
-  \caption{Adjoint trilinear collapse and binary-cut separation. (a)~The bijection \lean{bijection_tree_arc_unicyclic} mapping $(T \in \calT_r(G), r\to b)$ to a marked unicyclic digraph $H$, yielding $(u^\top P(W))_{a\to b} = q_{a\to b}(v_b-v_a)$. (b)~Bidirected $K_{2,2}$ with $L=S=\{0,1\}$, $R=S^c=\{2,3\}$, $d=(0,-3,0,-3,0,-3,0,1)$ (\modname{OneSidedBinaryCutC.lean}): all $256$ families fail Global Cut Separation (margin $\le -2$), while the $R$-first lexicographic dominant family $\alpha^* \in \calD(K_{2,2})$ satisfies cycle separation via Bellman--Ford potential $\psi=(0,0,2,5)$.}
-  \label{fig:binary_cut_k22}
+ \centering
+ \resizebox{0.94\textwidth}{!}{\input{figures/fig_binary_cut_k22}}
+ \caption{Adjoint trilinear collapse and binary-cut separation. (a)~The bijection mapping $(T \in \calT_r(G), r\to b)$ to a marked unicyclic digraph $H$, yielding $(u^\top P(W))_{a\to b} = q_{a\to b}(v_b-v_a)$. (b)~Bidirected $K_{2,2}$ with $L=S=\{0,1\}$, $R=S^c=\{2,3\}$, $d=(0,-3,0,-3,0,-3,0,1)$: all $256$ families fail Global Cut Separation (margin $\le -2$), while the $R$-first lexicographic dominant family $\alpha^* \in \calD(K_{2,2})$ satisfies cycle separation via Bellman--Ford potential $\psi=(0,0,2,5)$.}
+ \label{fig:binary_cut_k22}
 \end{figure}
 
 \begin{theorem}[All-$N$ Binary-Cut Hierarchy]
 \label{thm:binary_cuts}
-Let $G=(V,E)$ be a finite loopless strongly connected directed (multi)graph ($N\ge 2$), $\emptyset \neq S \subsetneq V$, and $d \in \R^E$ (\modname{BinaryCutConjectureC.lean}, \modname{OneSidedBinaryCutC.lean}, \modname{AdjointDualityC.lean}, \modname{BipartiteCutC.lean}). A $W$-independent strictly dominant family $\alpha^*(S,d) \in \calD(G)$ certifies the binary-cut adjoint bound and Eq.\,(8) for all $W>0$ in each regime:
+Let $G=(V,E)$ be a finite loopless strongly connected directed (multi)graph ($N\ge 2$), $\emptyset \neq S \subsetneq V$, and $d \in \R^E$. A $W$-independent strictly dominant family $\alpha^*(S,d) \in \calD(G)$ certifies the binary-cut adjoint bound and Eq.\,(8) for all $W>0$ in each regime:
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \textbf{Two-sided strongly connected cuts (\lean{binaryCut_conjectureC_all_N}):} If both $G[S]$ and $G[S^c]$ are strongly connected (all $2^N-2$ cuts on $K_N$), exposing $\alpha^*$ via $x_{a\to b} = (1-2\1_{a\in S})d_{a\to b} - M\1_{\{a\in S\}\neq\{b\in S\}} + \epsilon_e$ with $M\gg\|d\|_\infty$ yields uniform \emph{Global Cut Separation (GCS)}:
-  \[
-    \min_{e=(a\to b)\in\delta^+(S)}\big(G^{\alpha^*}_a(d)+d_e\big)
-    \;\ge\;
-    \max_{f=(c\to r)\in\delta^-(S)}\big(G^{\alpha^*}_c(d)+d_f\big).
-  \]
-  \item \textbf{One-sided strongly connected \& universal singleton cuts:} Elementary cycle decomposition (\lean{circulation_sum_nonneg_of_cycles}) and contracting the strongly connected side establish the bound whenever \emph{either} $G[S]$ or $G[S^c]$ is strongly connected (simple and multigraph), covering every singleton cut $\{a\}$ on every strongly connected multigraph and all $2^N-2$ cuts on multigraph $K_N$ (\lean{oneSidedBinaryCut_conjectureC_all_N}, \lean{multi_oneSidedBinaryCut_conjectureC_all_N}, \lean{oneSidedBinaryCut_eq8_all_N}, \lean{singletonCut_conjectureC_all_N}).
-  \item \textbf{Pure bipartite $\min(|L|,|R|)=2$ cuts:} On any strongly connected pure bipartite multigraph $G=(L\sqcup R, E)$ with $L=\{a_0,a_1\}$, reduce parallel channels via $d(x,a_i):=d^{\max}_{x\to a_i}$ (or $0$ if absent) on $R\to L$ and $d^{\min}_{a_i\to c}$ on $L\to R$. Set $K := 1 + \sum_{x\in R}|d(x,a_0)-d(x,a_1)| > 0$ and, for each $b\in R$, $\delta_b := d(b,a_0)-d(b,a_1)$ if both $b\to a_0, b\to a_1$ exist, $+K$ if only $b\to a_0$ exists, and $-K$ if only $b\to a_1$ exists. The thresholds $\lambda_{\min} := \min_{b\in N^+(a_0)} \delta_b \in [-K, K)$ and $\lambda_{\max} := \max_{b\in N^+(a_1)} \delta_b \in (-K, K]$ define $(\lambda^*,\sigma)$ in four exhaustive cases: $(0,0)$ if $\lambda_{\min}\le 0\le \lambda_{\max}$; $(\lambda_{\min},+1)$ if $0<\lambda_{\min}\le\lambda_{\max}$; $(\lambda_{\max},-1)$ if $\lambda_{\min}\le\lambda_{\max}<0$; and $(\frac{1}{2}(\lambda_{\max}+\lambda_{\min}),0)$ if $\lambda_{\max}<\lambda_{\min}$, always satisfying $-K < \lambda^* < K$. The $3$-level lexicographic weight
-  \[
-    (A, B, D) = \Big((d_e - \lambda^* \1_{\head=a_0})\1_{\tail \in R},\; -d_e \1_{\tail \in L},\; \sigma \1_{\tail \in R,\, \head=a_0}\Big)
-  \]
-  exposes $\alpha^* \in \calD(G)$ certified edge-by-edge by the Bellman--Ford potential $\psi_{a_0}=0$, $\psi_{a_1}=-\lambda^*$, and $\psi_c := -\min\!\big(\{G^{\alpha^*}_{a_0}+d^{\min}_{a_0\to c} : (a_0,c)\in E\} \cup \{G^{\alpha^*}_{a_1}+d^{\min}_{a_1\to c}+\lambda^* : (a_1,c)\in E\}\big)$ for $c\in R$ (\lean{bipartite_minSideTwo_conjectureC_all_N}, \lean{multi_bipartite_minSideTwo_conjectureC_all_N}, \lean{bipartite_minSideTwo_eq8_all_N}).
-  \item \textbf{Voronoi-SC bipartite cuts:} For arbitrary $|L|,|R|\ge 2$, choose a $d$-maximizing arc $b\to i(b)$ for each $b\in R$ to form the Voronoi digraph $H$ on $L$ (with arc $u\to v$ whenever $\exists b\in R$ with $u\to b$ and $i(b)=v$). If $H$ is strongly connected, $R$-first lexicographic exposure yields $\alpha^*\in\calD(G)$ certified by $\psi|_L=0$ and $\psi_c=-\min_{a\in N^-(c)}(G^{\alpha^*}_a+d^{\min}_{a\to c})$ (\lean{bipartite_voronoiSC_conjectureC_all_N}).
-  \item \textbf{Monochromatic SCC contraction \& bidirected cuts:} Contracting monochromatic SCCs preserves cycle separation. On any connected bidirected simple graph (arbitrary asymmetric $W, d$), single-$\alpha$ binary-cut Conjecture~C holds whenever $\min(c(G[S]),c(G[S^c]))\le 2$, covering all $|S|\le 2$ or $|S^c|\le 2$ cuts at all $N$ and all $2^N-2$ cuts for $N\le 5$ (\lean{bidirected_twoComponent_binaryCut_all_N}, \lean{bidirected_cardTwo_binaryCut_all_N}, \lean{bidirected_allCuts_N_le_five}).
+ \item \textbf{Two-sided strongly connected cuts:} If both $G[S]$ and $G[S^c]$ are strongly connected (all $2^N-2$ cuts on $K_N$), exposing $\alpha^*$ via $x_{a\to b} = (1-2\1_{a\in S})d_{a\to b} - M\1_{\{a\in S\}\neq\{b\in S\}} + \epsilon_e$ with $M\gg\|d\|_\infty$ yields uniform \emph{Global Cut Separation (GCS)}:
+ \[
+ \min_{e=(a\to b)\in\delta^+(S)}\big(G^{\alpha^*}_a(d)+d_e\big)
+ \;\ge\;
+ \max_{f=(c\to r)\in\delta^-(S)}\big(G^{\alpha^*}_c(d)+d_f\big).
+ \]
+ \item \textbf{One-sided strongly connected \& universal singleton cuts:} Elementary cycle decomposition and contracting the strongly connected side establish the bound whenever \emph{either} $G[S]$ or $G[S^c]$ is strongly connected (simple and multigraph), covering every singleton cut $\{a\}$ on every strongly connected multigraph and all $2^N-2$ cuts on multigraph $K_N$.
+ \item \textbf{Pure bipartite $\min(|L|,|R|)=2$ cuts:} On any strongly connected pure bipartite multigraph $G=(L\sqcup R, E)$ with $L=\{a_0,a_1\}$, reduce parallel channels via $d(x,a_i):=d^{\max}_{x\to a_i}$ (or $0$ if absent) on $R\to L$ and $d^{\min}_{a_i\to c}$ on $L\to R$. Set $K := 1 + \sum_{x\in R}|d(x,a_0)-d(x,a_1)| > 0$ and, for each $b\in R$, $\delta_b := d(b,a_0)-d(b,a_1)$ if both $b\to a_0, b\to a_1$ exist, $+K$ if only $b\to a_0$ exists, and $-K$ if only $b\to a_1$ exists. The thresholds $\lambda_{\min} := \min_{b\in N^+(a_0)} \delta_b \in [-K, K)$ and $\lambda_{\max} := \max_{b\in N^+(a_1)} \delta_b \in (-K, K]$ define $(\lambda^*,\sigma)$ in four exhaustive cases: $(0,0)$ if $\lambda_{\min}\le 0\le \lambda_{\max}$; $(\lambda_{\min},+1)$ if $0<\lambda_{\min}\le\lambda_{\max}$; $(\lambda_{\max},-1)$ if $\lambda_{\min}\le\lambda_{\max}<0$; and $(\frac{1}{2}(\lambda_{\max}+\lambda_{\min}),0)$ if $\lambda_{\max}<\lambda_{\min}$, always satisfying $-K < \lambda^* < K$. The $3$-level lexicographic weight
+ \[
+ (A, B, D) = \Big((d_e - \lambda^* \1_{\head=a_0})\1_{\tail \in R},\; -d_e \1_{\tail \in L},\; \sigma \1_{\tail \in R,\, \head=a_0}\Big)
+ \]
+ exposes $\alpha^* \in \calD(G)$ certified edge-by-edge by the Bellman--Ford potential $\psi_{a_0}=0$, $\psi_{a_1}=-\lambda^*$, and $\psi_c := -\min\!\big(\{G^{\alpha^*}_{a_0}+d^{\min}_{a_0\to c} : (a_0,c)\in E\} \cup \{G^{\alpha^*}_{a_1}+d^{\min}_{a_1\to c}+\lambda^* : (a_1,c)\in E\}\big)$ for $c\in R$.
+ \item \textbf{Voronoi-SC bipartite cuts:} For arbitrary $|L|,|R|\ge 2$, choose a $d$-maximizing arc $b\to i(b)$ for each $b\in R$ to form the Voronoi digraph $H$ on $L$ (with arc $u\to v$ whenever $\exists b\in R$ with $u\to b$ and $i(b)=v$). If $H$ is strongly connected, $R$-first lexicographic exposure yields $\alpha^*\in\calD(G)$ certified by $\psi|_L=0$ and $\psi_c=-\min_{a\in N^-(c)}(G^{\alpha^*}_a+d^{\min}_{a\to c})$.
+ \item \textbf{Monochromatic SCC contraction \& bidirected cuts:} Contracting monochromatic SCCs preserves cycle separation. On any connected bidirected simple graph (arbitrary asymmetric $W, d$), single-$\alpha$ binary-cut Conjecture~C holds whenever $\min(c(G[S]),c(G[S^c]))\le 2$, covering all $|S|\le 2$ or $|S^c|\le 2$ cuts at all $N$ and all $2^N-2$ cuts for $N\le 5$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proposition}[Exact Refutation of Pointwise GCS]
-On bidirected $K_{2,2}$ with $S=\{0,1\}$ and $d=(0,-3,0,-3,0,-3,0,1)$ along $(0,2),(0,3),(1,2),(1,3),(2,0),(2,1),(3,0),(3,1)$ (\cref{fig:binary_cut_k22}b), all $256$ families fail Global Cut Separation with margin $\le -2$: $G^\alpha_1+d_{1\to 3}\le -5 < -3 \le G^\alpha_2+d_{2\to 0}$ (\lean{not_gcs_K22_all_families}). Thus disconnected cuts genuinely require non-constant cycle potentials.
+On bidirected $K_{2,2}$ with $S=\{0,1\}$ and $d=(0,-3,0,-3,0,-3,0,1)$ along $(0,2),(0,3),(1,2),(1,3),(2,0),(2,1),(3,0),(3,1)$ (\cref{fig:binary_cut_k22}b), all $256$ families fail Global Cut Separation with margin $\le -2$: $G^\alpha_1+d_{1\to 3}\le -5 < -3 \le G^\alpha_2+d_{2\to 0}$. Thus disconnected cuts genuinely require non-constant cycle potentials.
 \end{proposition}
 
-Modulo monochromatic SCC contraction and bipartite subdivision of acyclic monochromatic arcs, the exact open binary-cut frontier reduces to pure bipartite digraphs with $\min(|L|,|R|)\ge 3$. The standalone module \modname{BipartiteCutAllN.lean} (not imported by \modname{Main.lean}; independent target) compresses the remaining obligation to the existence of a dominant family with a binary-cut Bellman--Ford potential (\lean{bipartite_allN_conjectureC_of_exists_dominant_potential}), conditional on that existence; it does not close the $\min(|L|,|R|)\ge 3$ frontier.
+Modulo monochromatic SCC contraction and bipartite subdivision of acyclic monochromatic arcs, the exact open binary-cut frontier reduces to pure bipartite digraphs with $\min(|L|,|R|)\ge 3$. The standalone module (not imported by ; independent target) compresses the remaining obligation to the existence of a dominant family with a binary-cut Bellman--Ford potential, conditional on that existence; it does not close the $\min(|L|,|R|)\ge 3$ frontier.
 
 \subsection{Ruled-Out Proof Paths and Structural Obstructions}
 \label{sec:obstructions}
 
 Four natural proof strategies for general Conjecture~C are explicitly refuted by exact witnesses:
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \textbf{Abstract balanced-flux polynomials are insufficient:} Equalizing polynomials $A_1(q)\equiv\dots\equiv A_N(q)\equiv D(q)$ on a positive cone (even with $\{0,1\}$-multilinearity and minimal-element exchange) does not imply Conjecture~C. Tensor-balancing two twin-root polynomials $B_0, B_1$ on disjoint $6$-variable copies ($q_{e_i}=q_{f_i}=c_i$) yields a degree-$6$ balanced tuple that at $c=(10,1,1,1,1,10)$, $u=(-2,1,1)$ gives $D(c)=2464$, $u^\top P(q)d = \frac{1255}{616} > 2 = \max_{\calU} u^\top M^\alpha d$, and exact residual $Q_{u,d}(c)=-92 < 0$. Valid proofs must therefore exploit true spanning-tree Kirchhoff structure.
-  \item \textbf{Lorentzian / M-convex / Strongly Rayleigh / log-concavity mechanisms fail:} On $K_3$, raw $A_r(W)$ already fails M-convexity and pairwise Rayleigh (Rayleigh determinant $-W_{12}W_{20}<0$ on $\R_{>0}^6$). Balanced $D(c)$ likewise violates log-concavity ($400/400$ trials) and pairwise Rayleigh ($335/400$) on $K_4$'s chamber chart, as well as on \texttt{n5-G58-plus-2-022} ($250/250$) and $T_5$ ($250/250$ log-concavity, $14/250$ Rayleigh).
-  \item \textbf{Nested binary-cut mixing fails; multi-level potentials require $\ge 3$ families:} Decomposing $v = v_N\1 + \sum_{k=1}^{N-1} w_k \1_{S_k}$ creates negative cross-cut terms $\sum_{j\neq k} w_k\lambda_j \calE_{\alpha_j}(q,\1_{S_k},d)$ refuting single-winner-per-cut mixing ($55/600$ fails on \texttt{g\#28}, $77/400$ on $G_{5,8}$, $77/400$ on $H_{5,8}$). On \texttt{g\#28} ($N=6, m=9, |\calD|=9$, cycles $C_0,\dots,C_3$), the $4$-level witness $v=(14,-15,-13,8,8,-15)$, $d=(-6,6,4,5,-1,2,-3,-6,-10)$ certifies in exact rational arithmetic that all $9$ single dominant families (best min-cycle margin $-8$) and all $\binom{9}{2}=36$ pairs fail via cyclic dominance across $(C_0,C_1,C_3)$ on $(\alpha_0,\alpha_7,\alpha_8)$ with cycle rows $E_0=(0,+12,+63,-34)$, $E_7=(-12,0,+105,+8)$, $E_8=(+96,-8,+105,0)$, whereas $\theta = \frac{1}{7}\delta_{\alpha_0} + \frac{5}{7}\delta_{\alpha_7} + \frac{1}{7}\delta_{\alpha_8}$ gives strictly positive margins $(\frac{36}{7},\frac{4}{7},99,\frac{6}{7})$.
-  \item \textbf{Exposure-family boundaries on $\min(|L|,|R|)\ge 3$ and non-bipartite cuts:} Exact rational counterexamples refute lexicographic vertex peeling (all $L,R$ permutations), $M\to\infty$ Voronoi dual ascent on multi-vertex sink SCCs, side-ratio sweeps $x(t)=-d|_L+t\,d|_R$, synchronous Bellman--Ford iteration, alternating best response, and vertex multipliers $x_{u\to v}=\lambda_u d_{u\to v}$. For incoming potentials $x^\phi_{u\to v}=(1-2\1_{u\in S})d_{u\to v}-\phi_v$, the general \emph{non-bipartite} form fails on a $4$-vertex, $7$-arc witness ($E=\{(0,1),(0,3),(1,2),(2,0),(2,1),(2,3),(3,0)\}$, $S=\{0,1\}$, $d=(-1,0,0,1,0,-2,0)$, forcing $\phi_0-\phi_1\le 1$ at root~$1$ and $\ge 2$ at root~$3$); proportional $\phi=c\psi$ fails by Farkas certificates in $8/294$ bipartite tests; smooth ridge minimization $F_\beta(\phi)$ fails for all $\beta>0$ on $K_{2,2}$ at $d=(0,5,0,3,0,-3,0,-5)$ (margin $-2$). On $\min(|L|,|R|)\ge 3$ ($33$ graphs $\times 40$ draws $+ 96$ dense $K_{3,3}, K_{3,4}$ attacks $= 1{,}416$ instances), exact certificates further refute: (a)~equal-scale $L$-only potentials ($\phi_R\equiv 0$, $13$ impossibility certificates on $K_{3,3}, K_{3,4}$, all rescued by $(\phi_L,\phi_R)$ and $R$-first lex.); (b)~shifted Voronoi SC separation of original $d$ ($K_{3,3}$ witness at $\phi=(0,2,4,0,0,0)$ with original-$d$ cycle $[6,11]$ margin $-3$); and (c)~tropical sink-SCC condensation (singleton SCCs for every $\phi$; the exact difference-constraint criterion holds on $240/240$ draws across the six $2$-cycle-free $|L|=3$ orientations of $K_{3,3}$). By contrast, both \textbf{$R$-first lexicographic ($\phi_L$)} and \textbf{equal-scale full incoming potential $(\phi_L,\phi_R)$} pass \textbf{$1{,}416/1{,}416$} instances ($M_{\mathrm{single}}\ge 0$ on all $96$ dense attacks; $7$ witnesses and $4{,}270$ positive certificates replayed in exact rational arithmetic).
+ \item \textbf{Abstract balanced-flux polynomials are insufficient:} Equalizing polynomials $A_1(q)\equiv\dots\equiv A_N(q)\equiv D(q)$ on a positive cone (even with $\{0,1\}$-multilinearity and minimal-element exchange) does not imply Conjecture~C. Tensor-balancing two twin-root polynomials $B_0, B_1$ on disjoint $6$-variable copies ($q_{e_i}=q_{f_i}=c_i$) yields a degree-$6$ balanced tuple that at $c=(10,1,1,1,1,10)$, $u=(-2,1,1)$ gives $D(c)=2464$, $u^\top P(q)d = \frac{1255}{616} > 2 = \max_{\calU} u^\top M^\alpha d$, and exact residual $Q_{u,d}(c)=-92 < 0$. Valid proofs must therefore exploit true spanning-tree Kirchhoff structure.
+ \item \textbf{Lorentzian / M-convex / Strongly Rayleigh / log-concavity mechanisms fail:} On $K_3$, raw $A_r(W)$ already fails M-convexity and pairwise Rayleigh (Rayleigh determinant $-W_{12}W_{20}<0$ on $\R_{>0}^6$). Balanced $D(c)$ likewise violates log-concavity ($400/400$ trials) and pairwise Rayleigh ($335/400$) on $K_4$'s chamber chart, as well as on $G_{5,8}^{+2}$ ($250/250$) and $T_5$ ($250/250$ log-concavity, $14/250$ Rayleigh).
+ \item \textbf{Nested binary-cut mixing fails; multi-level potentials require $\ge 3$ families:} Decomposing $v = v_N\1 + \sum_{k=1}^{N-1} w_k \1_{S_k}$ creates negative cross-cut terms $\sum_{j\neq k} w_k\lambda_j \calE_{\alpha_j}(q,\1_{S_k},d)$ refuting single-winner-per-cut mixing ($55/600$ fails on the $6$-state graph $g_{28}$, $77/400$ on $G_{5,8}$, $77/400$ on $H_{5,8}$). On $g_{28}$ ($N=6, m=9, |\calD|=9$, cycles $C_0,\dots,C_3$), the $4$-level witness $v=(14,-15,-13,8,8,-15)$, $d=(-6,6,4,5,-1,2,-3,-6,-10)$ certifies in exact rational arithmetic that all $9$ single dominant families (best min-cycle margin $-8$) and all $\binom{9}{2}=36$ pairs fail via cyclic dominance across $(C_0,C_1,C_3)$ on $(\alpha_0,\alpha_7,\alpha_8)$ with cycle rows $E_0=(0,+12,+63,-34)$, $E_7=(-12,0,+105,+8)$, $E_8=(+96,-8,+105,0)$, whereas $\theta = \frac{1}{7}\delta_{\alpha_0} + \frac{5}{7}\delta_{\alpha_7} + \frac{1}{7}\delta_{\alpha_8}$ gives strictly positive margins $(\frac{36}{7},\frac{4}{7},99,\frac{6}{7})$.
+ \item \textbf{Exposure-family boundaries on $\min(|L|,|R|)\ge 3$ and non-bipartite cuts:} Exact rational counterexamples refute lexicographic vertex peeling (all $L,R$ permutations), $M\to\infty$ Voronoi dual ascent on multi-vertex sink SCCs, side-ratio sweeps $x(t)=-d|_L+t\,d|_R$, synchronous Bellman--Ford iteration, alternating best response, and vertex multipliers $x_{u\to v}=\lambda_u d_{u\to v}$. For incoming potentials $x^\phi_{u\to v}=(1-2\1_{u\in S})d_{u\to v}-\phi_v$, the general \emph{non-bipartite} form fails on a $4$-vertex, $7$-arc witness ($E=\{(0,1),(0,3),(1,2),(2,0),(2,1),(2,3),(3,0)\}$, $S=\{0,1\}$, $d=(-1,0,0,1,0,-2,0)$, forcing $\phi_0-\phi_1\le 1$ at root~$1$ and $\ge 2$ at root~$3$); proportional $\phi=c\psi$ fails by Farkas certificates in $8/294$ bipartite tests; smooth ridge minimization $F_\beta(\phi)$ fails for all $\beta>0$ on $K_{2,2}$ at $d=(0,5,0,3,0,-3,0,-5)$ (margin $-2$). On $\min(|L|,|R|)\ge 3$ ($33$ graphs $\times 40$ draws $+ 96$ dense $K_{3,3}, K_{3,4}$ attacks $= 1{,}416$ instances), exact certificates further refute: (a)~equal-scale $L$-only potentials ($\phi_R\equiv 0$, $13$ impossibility certificates on $K_{3,3}, K_{3,4}$, all rescued by $(\phi_L,\phi_R)$ and $R$-first lex.); (b)~shifted Voronoi SC separation of original $d$ ($K_{3,3}$ witness at $\phi=(0,2,4,0,0,0)$ with original-$d$ cycle $[6,11]$ margin $-3$); and (c)~tropical sink-SCC condensation (singleton SCCs for every $\phi$; the exact difference-constraint criterion holds on $240/240$ draws across the six $2$-cycle-free $|L|=3$ orientations of $K_{3,3}$). By contrast, both \textbf{$R$-first lexicographic ($\phi_L$)} and \textbf{equal-scale full incoming potential $(\phi_L,\phi_R)$} pass \textbf{$1{,}416/1{,}416$} instances ($M_{\mathrm{single}}\ge 0$ on all $96$ dense attacks; $7$ witnesses and $4{,}270$ positive certificates replayed in exact rational arithmetic).
 \end{enumerate}
 
 \subsection{Gibbs Class Structure, Non-Vertexhood, Ray Limits, and Kernel SI-1 Exposure}
 \label{sec:gibbs_exposure_si1}
 
-The root-buildable Lean~4 extension \codepath{lean/Conjectures/FancherHorowitz/FixedWDAndSI1/} ($33$ files including the barrel \modname{FixedWDAndSI1.lean}, $3{,}427$ lines, namespace \lean{FancherHorowitz.FixedWDAndSI1}) proves four general structural theorems on fixed-$(W,d)$ Conjecture~C together with the exact per-root dominance--exposure equivalence, $642/642$ kernel-checked SI-1 certificates, and the unconditional all-$N$ SI Theorem~1 (\cref{thm:all_n_si1}).
+The root-buildable Lean~4 extension ($33$ files including the barrel , $3{,}427$ lines, namespace) proves four general structural theorems on fixed-$(W,d)$ Conjecture~C together with the exact per-root dominance--exposure equivalence, $642/642$ kernel-checked SI-1 certificates, and the unconditional all-$N$ SI Theorem~1 (\cref{thm:all_n_si1}).
 
-\begin{proposition}[Gibbs Multiset-Class Decomposition; \modname{GibbsClassDecomposition.lean}]
+\begin{proposition}[Gibbs Multiset-Class Decomposition; ]
 \label{prop:gibbs_class}
-Let $G=(V,E)$ have $\calF(G)\neq\emptyset$ and $A_r(W)>0$ for all $r\in V$ (automatic for $W_e>0$, \lean{treeSum_pos}). Set $\omega_W(\sigma) := \prod_e W_e^{m_e(\sigma)} = \prod_r \omega_W(\sigma_r)$ (\lean{familyWeight_eq_prod_treeSum}), $P_W(\sigma) := \omega_W(\sigma)/\prod_r A_r(W)$ (\lean{familyProb}), $\operatorname{classes}(G):=\{m(\sigma):\sigma\in\calF(G)\}$, $C_m:=\{\sigma:m(\sigma)=m\}$, $\nu_m(W):=\sum_{\sigma\in C_m} P_W(\sigma)$ (\lean{classMass}), and $\bar s_m(d):=|C_m|^{-1}\sum_{\sigma\in C_m} G^\sigma(d)$ (\lean{classAvg}). Then $P_W$ depends only on $m(\sigma)$ (\lean{familyProb_eq_of_edgeMultiset_eq}), $\nu_m(W)=|C_m|P_W(\sigma)$ (\lean{classMass_eq}) is a probability distribution on $\operatorname{classes}(G)$ (\lean{classMass_nonneg}, \lean{sum_classMass}), and (\lean{F_vec_eq_sum_familyProb}, \lean{F_vec_eq_sum_classMass})
+Let $G=(V,E)$ have $\calF(G)\neq\emptyset$ and $A_r(W)>0$ for all $r\in V$ (automatic for $W_e>0$,). Set $\omega_W(\sigma) := \prod_e W_e^{m_e(\sigma)} = \prod_r \omega_W(\sigma_r)$, $P_W(\sigma) := \omega_W(\sigma)/\prod_r A_r(W)$, $\operatorname{classes}(G):=\{m(\sigma):\sigma\in\calF(G)\}$, $C_m:=\{\sigma:m(\sigma)=m\}$, $\nu_m(W):=\sum_{\sigma\in C_m} P_W(\sigma)$, and $\bar s_m(d):=|C_m|^{-1}\sum_{\sigma\in C_m} G^\sigma(d)$. Then $P_W$ depends only on $m(\sigma)$, $\nu_m(W)=|C_m|P_W(\sigma)$ is a probability distribution on $\operatorname{classes}(G)$, and
 \begin{equation}
-  F(W, d) \;=\; \sum_{\sigma \in \calF(G)} P_W(\sigma)\, G^\sigma(d) \;=\; \sum_{m \in \operatorname{classes}(G)} \nu_m(W)\, \bar s_m(d).
-  \label{eq:gibbs_class}
+ F(W, d) \;=\; \sum_{\sigma \in \calF(G)} P_W(\sigma)\, G^\sigma(d) \;=\; \sum_{m \in \operatorname{classes}(G)} \nu_m(W)\, \bar s_m(d).
+ \label{eq:gibbs_class}
 \end{equation}
 \end{proposition}
 
-\begin{proposition}[Non-Unique Classes Are Never Vertices; \modname{NonUniqueNotVertex.lean}]
+\begin{proposition}[Non-Unique Classes Are Never Vertices; ]
 \label{prop:non_unique_not_vertex}
-If $|C_m| \ge 2$, then: (1)~there exist $\alpha, \beta \in \calF(G)$ with $m(\alpha)\neq m$, $m(\beta)\neq m$, and $m(\alpha)+m(\beta)=2m$ (\lean{exists_swap_midpoint}); (2)~$m$ is not an extreme point of $\Newt(\calZ)=\conv\{m(\sigma):\sigma\in\calF(G)\}$ (\lean{not_mem_extremePoints_of_class_card_ge_two}); (3)~no $\ell \in \R^{V\times V}$ strictly exposes $m$ over distinct multisets (\lean{not_isVertex_of_class_card_ge_two}), so every strictly exposed multiset class is a singleton $\sigma \in \calU(G)$ (\lean{unique_of_exposed_class}).
+If $|C_m| \ge 2$, then: (1)~there exist $\alpha, \beta \in \calF(G)$ with $m(\alpha)\neq m$, $m(\beta)\neq m$, and $m(\alpha)+m(\beta)=2m$; (2)~$m$ is not an extreme point of $\Newt(\calZ)=\conv\{m(\sigma):\sigma\in\calF(G)\}$; (3)~no $\ell \in \R^{V\times V}$ strictly exposes $m$ over distinct multisets, so every strictly exposed multiset class is a singleton $\sigma \in \calU(G)$.
 \end{proposition}
 
 \begin{proof}
-Pick distinct $\sigma,\tau \in C_m$ and a root $s$ with $\sigma_s \neq \tau_s$. Replacing only root $s$ gives $\alpha := \operatorname{swapFamily}(\sigma,\tau,s)$ and $\beta := \operatorname{swapFamily}(\tau,\sigma,s)$, which strictly change the multiset (\lean{edgeMultiset_swapFamily_ne}, as equality forces identical incidence at root $s$ and hence $\sigma_s=\tau_s$) while satisfying $m(\alpha)+m(\beta)=m(\sigma)+m(\tau)=2m$ (\lean{edgeMultiset_update}). Thus $m=\frac{1}{2}(m(\alpha)+m(\beta))$ lies in the open segment between two distinct points of $\Newt(\calZ)$.
+Pick distinct $\sigma,\tau \in C_m$ and a root $s$ with $\sigma_s \neq \tau_s$. Replacing only root $s$ gives $\alpha := \operatorname{swapFamily}(\sigma,\tau,s)$ and $\beta := \operatorname{swapFamily}(\tau,\sigma,s)$, which strictly change the multiset (as equality forces identical incidence at root $s$ and hence $\sigma_s=\tau_s$) while satisfying $m(\alpha)+m(\beta)=m(\sigma)+m(\tau)=2m$. Thus $m=\frac{1}{2}(m(\alpha)+m(\beta))$ lies in the open segment between two distinct points of $\Newt(\calZ)$.
 \end{proof}
 
-\begin{proposition}[Boundary Limits Along Log-Linear Rays; \modname{BoundaryLimits.lean}]
+\begin{proposition}[Boundary Limits Along Log-Linear Rays; ]
 \label{prop:boundary_limits}
-For $\calF(G)\neq\emptyset$ and any $\ell, d \in \R^{V\times V}$, define the exposed face $\calF_{\max}(\ell) := \arg\max_{\sigma \in \calF(G)} \langle \ell, m(\sigma) \rangle$ (\lean{faceFamilies}). Along $W_t(a,b) := e^{t\,\ell(a,b)}$ as $t \to +\infty$, we have: (1)~$F(W_t,d)$ converges to the uniform face average (\lean{tendsto_F_vec_faceAverage}),
+For $\calF(G)\neq\emptyset$ and any $\ell, d \in \R^{V\times V}$, define the exposed face $\calF_{\max}(\ell) := \arg\max_{\sigma \in \calF(G)} \langle \ell, m(\sigma) \rangle$. Along $W_t(a,b) := e^{t\,\ell(a,b)}$ as $t \to +\infty$, we have: (1)~$F(W_t,d)$ converges to the uniform face average,
 \begin{equation}
-  \lim_{t \to +\infty} F(W_t, d) \;=\; \frac{1}{|\calF_{\max}(\ell)|} \sum_{\sigma \in \calF_{\max}(\ell)} G^\sigma(d);
-  \label{eq:ray_limit}
+ \lim_{t \to +\infty} F(W_t, d) \;=\; \frac{1}{|\calF_{\max}(\ell)|} \sum_{\sigma \in \calF_{\max}(\ell)} G^\sigma(d);
+ \label{eq:ray_limit}
 \end{equation}
-(2)~if the exposed face meets a single multiset class, then $\calF_{\max}(\ell)=\{\sigma\}$ for a unique $\sigma\in\calU(G)$ (\lean{face_singleton_of_one_class}), $F(W_t,d)\to G^\sigma(d)$ (\lean{tendsto_F_vec_singleton}), and the limit lies in $\conv\{G^\tau(d):\tau\in\calU(G)\}$ (\lean{faceAverage_mem_convexHull_of_one_class}).
+(2)~if the exposed face meets a single multiset class, then $\calF_{\max}(\ell)=\{\sigma\}$ for a unique $\sigma\in\calU(G)$, $F(W_t,d)\to G^\sigma(d)$, and the limit lies in $\conv\{G^\tau(d):\tau\in\calU(G)\}$.
 \end{proposition}
 
 \begin{proof}
-Since $\omega_{W_t}(\sigma) = \exp(t\langle \ell, m(\sigma)\rangle)$ (\lean{familyWeight_exp}), dividing~\eqref{eq:gibbs_class} by $\exp(t\max_\tau\langle\ell,m(\tau)\rangle)$ sends non-maximizers to $0$ and leaves uniform weight $1$ on $\calF_{\max}(\ell)$; part~(2) follows from \cref{prop:non_unique_not_vertex}(3).
+Since $\omega_{W_t}(\sigma) = \exp(t\langle \ell, m(\sigma)\rangle)$, dividing~\eqref{eq:gibbs_class} by $\exp(t\max_\tau\langle\ell,m(\tau)\rangle)$ sends non-maximizers to $0$ and leaves uniform weight $1$ on $\calF_{\max}(\ell)$; part~(2) follows from \cref{prop:non_unique_not_vertex}(3).
 \end{proof}
 
 \Cref{prop:non_unique_not_vertex,prop:boundary_limits} show why classwise failures (such as $H_{5,8}$) never concentrate under Gibbs weights or along single-class extreme-timescale-separation rays.
 
-\begin{theorem}[Classwise Sufficiency Gate and Unconditional $\calU = \calF$ Closure; \modname{ClasswiseGate.lean}]
+\begin{theorem}[Classwise Sufficiency Gate and Unconditional $\calU = \calF$ Closure; ]
 \label{thm:classwise_gate}
 Let $N\ge 1$, $\calF(G)\neq\emptyset$, and $d \in \R^{V\times V}$.
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \emph{(Classwise gate)} If every occupied class $m$ admits $\theta^{(m)} \in \Delta(\calU(G))$ and $c_m \in \R$ with $\bar s_m(d) = \sum_\sigma \theta^{(m)}_\sigma G^\sigma(d) + c_m\1$, then \lean{ConjectureC G W d} holds for every edge-positive $W$ (\lean{conjectureC_of_classwise_mod_const}; $c_m=0$ gives \lean{conjectureC_of_classwise}). Contrapositively, classwise failure at $d$ is necessary for any counterexample at $d$.
-  \item \emph{(All-unique closure)} Whenever $\calU(G) = \calF(G)$, \lean{ConjectureC G W d} holds unconditionally for all edge-positive $W$ and all $d$, witnessed directly by $P_W$ (\lean{conjectureC_of_all_unique}).
+ \item \emph{(Classwise gate)} If every occupied class $m$ admits $\theta^{(m)} \in \Delta(\calU(G))$ and $c_m \in \R$ with $\bar s_m(d) = \sum_\sigma \theta^{(m)}_\sigma G^\sigma(d) + c_m\1$, then Conjecture~C holds for every edge-positive $W$ (; $c_m=0$ gives). Contrapositively, classwise failure at $d$ is necessary for any counterexample at $d$.
+ \item \emph{(All-unique closure)} Whenever $\calU(G) = \calF(G)$, Conjecture~C holds unconditionally for all edge-positive $W$ and all $d$, witnessed directly by $P_W$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~(1), mixing $w(\sigma) := \sum_m \nu_m(W)\theta^{(m)}_\sigma \in \Delta(\calU(G))$ gives $F(W,d) = \sum_\sigma w(\sigma)G^\sigma(d) + (\sum_m \nu_m(W)c_m)\1$ by~\eqref{eq:gibbs_class}, and \lean{conjectureC_iff_diff} cancels the constant shift. For~(2), $P_W$ itself satisfies \lean{UniqueWeights G (familyProb G W)}.
+For~(1), mixing $w(\sigma) := \sum_m \nu_m(W)\theta^{(m)}_\sigma \in \Delta(\calU(G))$ gives $F(W,d) = \sum_\sigma w(\sigma)G^\sigma(d) + (\sum_m \nu_m(W)c_m)\1$ by~\eqref{eq:gibbs_class}, and the independence of $\pi$ cancels the constant shift. For~(2), $P_W$ itself satisfies .
 \end{proof}
 
 \begin{theorem}[Per-Root Dominance vs.\ Multiset Exposure Equivalence and $642/642$ Kernel SI-1 Certificates]
 \label{thm:exposure_si1_642}
-The modules \modname{Exposure.lean}, \modname{IntegerDominance.lean}, \modname{PairCoverage.lean}, and the certificate suite \modname{PerRootSI1Certificates.lean} establish:
+The modules , , , and the certificate suite establish:
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \emph{(Same-normal per-root equivalence, \lean{strict_family_iff_per_root})} For any $\ell \in \R^{V\times V}$ and $\sigma \in \calF(G)$, strict family maximization $\forall\tau\neq\sigma,\, \langle\ell,m(\tau)\rangle < \langle\ell,m(\sigma)\rangle$ holds iff $\ell$ strictly maximizes $\sum_{v\neq r}\ell(v,T(v))$ simultaneously in every root class $\calT_r(G)$.
-  \item \emph{(Exact dominance--exposure equivalence, \lean{isDominant_iff_exposed})} Combining~(1) with \cref{prop:non_unique_not_vertex}(3),
-  \begin{equation}
-    \sigma \in \calD(G)
-    \;\iff\;
-    \exists \ell \in \R^{V \times V},\; \forall \tau \in \calF(G),\; m(\tau) \neq m(\sigma) \implies \langle \ell, m(\tau) \rangle < \langle \ell, m(\sigma) \rangle.
-    \label{eq:dom_iff_exposed}
-  \end{equation}
-  Thus strict vertexhood in $\Newt(\calZ)$ is strictly equivalent to per-root strict dominance via $W'_{uv} = e^{\ell_{uv}}$.
-  \item \emph{(Kernel-checked $642/642$ SI-1 certificates, \lean{perRootSI1_642})} Using kernel-verified tree enumeration (\lean{Rows.search}, \lean{Rows.tree_surjective}), two-root parent-swap exclusions (\lean{unique_pair}, \lean{Rows.cover}), and integer normals $L \in \Z^{V\times V}$ with unit margin (\lean{IntegerDominates.isDominant}), Lean~4 verifies \lean{CertifiedSI1} ($\calU(G)=\calD(G)$ plus explicit injective enumeration) for all $642/642$ unique families across five benchmark graphs ($319{,}464$ total families, \cref{tab:si1_kernel_642}) via \texttt{decide +kernel} (zero \texttt{native\_decide}).
+ \item \emph{(Same-normal per-root equivalence,)} For any $\ell \in \R^{V\times V}$ and $\sigma \in \calF(G)$, strict family maximization $\forall\tau\neq\sigma,\, \langle\ell,m(\tau)\rangle < \langle\ell,m(\sigma)\rangle$ holds iff $\ell$ strictly maximizes $\sum_{v\neq r}\ell(v,T(v))$ simultaneously in every root class $\calT_r(G)$.
+ \item \emph{(Exact dominance--exposure equivalence,)} Combining~(1) with \cref{prop:non_unique_not_vertex}(3),
+ \begin{equation}
+ \sigma \in \calD(G)
+ \;\iff\;
+ \exists \ell \in \R^{V \times V},\; \forall \tau \in \calF(G),\; m(\tau) \neq m(\sigma) \implies \langle \ell, m(\tau) \rangle < \langle \ell, m(\sigma) \rangle.
+ \label{eq:dom_iff_exposed}
+ \end{equation}
+ Thus strict vertexhood in $\Newt(\calZ)$ is strictly equivalent to per-root strict dominance via $W'_{uv} = e^{\ell_{uv}}$.
+ \item \emph{(Kernel-checked $642/642$ SI-1 certificates, the $642/642$ certificate)} Using kernel-verified tree enumeration, two-root parent-swap exclusions, and integer normals $L \in \Z^{V\times V}$ with unit margin, Lean~4 verifies ($\calU(G)=\calD(G)$ plus explicit injective enumeration) for all $642/642$ unique families across five benchmark graphs ($319{,}464$ total families, \cref{tab:si1_kernel_642}) via kernel evaluation (zero native evaluation).
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[All-$N$ SI Theorem~1 and Support Sparsity; \modname{FixedWDAndSI1/AllNSI1.lean} and \modname{FixedWDAndSI1.lean}]
+\begin{theorem}[All-$N$ SI Theorem~1 and Support Sparsity; and ]
 \label{thm:all_n_si1}
-For every $N$, every $G : \mathrm{Fin}\,N \to \mathrm{Fin}\,N \to \mathrm{Prop}$, and every tree family $\sigma$ (\lean{all_N_si1}, \lean{all_N_unique_iff_csf}, \lean{all_N_dominant_iff_csf}),
+For every $N$, every $G : \mathrm{Fin}\,N \to \mathrm{Fin}\,N \to \mathrm{Prop}$, and every tree family $\sigma$,
 \[
-  \sigma \in \calU(G) \;\iff\; \sigma \in \calD(G) \;\iff\; \sigma \text{ is cyclic-swap-free},
+ \sigma \in \calU(G) \;\iff\; \sigma \in \calD(G) \;\iff\; \sigma \text{ is cyclic-swap-free},
 \]
-with no looplessness, strong-connectivity, or $N\ge 1$ hypothesis. Moreover every uniquely constructable $\sigma$ satisfies the support bound $|\operatorname{supp}(\sigma)| \le 2N-2$ (\lean{all_N_support_card_le}). By support localization and multigraph lifting (\lean{si1_complete_iff}, \lean{multiSI1_of_underlying}), the same equivalence holds for every finite strongly connected directed multigraph (\lean{all_N_multiSI1}).
+with no looplessness, strong-connectivity, or $N\ge 1$ hypothesis. Moreover every uniquely constructable $\sigma$ satisfies the support bound $|\operatorname{supp}(\sigma)| \le 2N-2$. By support localization and multigraph lifting, the same equivalence holds for every finite strongly connected directed multigraph.
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-\lean{unique_implies_csf} gives $\calU\subseteq\mathrm{CSF}$, \lean{csf_induction} produces an integer strictly dominant weight on the support, and \lean{csf_implies_dominant} yields $\mathrm{CSF}\subseteq\calD$; the converse $\calD\subseteq\calU$ is \lean{IsDominant.isUniquelyConstructable}. The support bound is the second component of \lean{csf_induction}, transported by \lean{supportArcs_eq}. Combining \lean{all_N_si1} with \lean{multiSI1_of_underlying} proves \lean{all_N_multiSI1}.
+\begin{proof}
+Uniqueness immediately gives $\calU\subseteq\mathrm{CSF}$. Conversely, a cyclic-swap-free family
+admits, by induction on its support, an integer strictly dominant weight, yielding
+$\mathrm{CSF}\subseteq\calD$; and dominance implies uniqueness, so $\calD\subseteq\calU$. The
+support bound $|\operatorname{supp}(\sigma)|\le 2N-2$ is the second component of the same
+induction. Combining the all-$N$ result with multigraph lifting proves the multigraph statement.
 \end{proof}
 
 \begin{table}[tbp]
@@ -649,19 +640,19 @@ with no looplessness, strong-connectivity, or $N\ge 1$ hypothesis. Moreover ever
 \scriptsize
 \setlength{\tabcolsep}{3.6pt}
 \renewcommand{\arraystretch}{1.08}
-\caption{Five benchmark graphs certified for per-root SI Theorem~1 ($\calU(G)=\calD(G)$) inside the Lean~4 kernel (\leantbl{perRootSI1_642}, \texttt{decide +kernel}, zero \texttt{native\_decide}, exhaustive two-root swap exclusions in \leantbl{PairCoverage.lean}).}
+\caption{Five benchmark graphs certified for per-root SI Theorem~1 ($\calU(G)=\calD(G)$) inside the Lean~4 kernel. Module and declaration mapping is given in Table~\ref{tab:si1_lean_map}.}
 \label{tab:si1_kernel_642}
-\begin{tabularx}{\textwidth}{@{}L{2.75cm} r r L{2.25cm} r r L{1.95cm} Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm} r r L{2.6cm} r r@{}}
 \toprule
-\textbf{Graph} & $N$ & $|E|$ & \textbf{Root Tree Counts} & $|\calF(G)|$ & $|\calU(G)|$ & \textbf{Theorem} & \textbf{Module} \\
+\textbf{Graph} & $N$ & $|E|$ & \textbf{Root Tree Counts} & $|\calF(G)|$ & $|\calU(G)|$ \\
 \midrule
-$G_{5,8}$ (\leantbl{G_n5}) & 5 & 8 & $(1,4,5,2,7)$ & 280 & 12 & \leantbl{G5.si1} & \leantbl{G5Certificates.lean} \\
-$H_{5,8} = C_5 + 3$ chords & 5 & 8 & $(4,2,6,3,5)$ & 720 & 12 & \leantbl{H58.si1} & \leantbl{H58Certificates.lean} \\
-Bidirected $K_4$ & 4 & 12 & $(16,16,16,16)$ & 65,536 & 346 & \leantbl{K4.si1} & \leantbl{K4Certificates.lean} \\
-$C_6 \cup \{(0,2),(2,4),(4,0)\}$ & 6 & 9 & $(4,4,4,4,4,4)$ & 4,096 & 8 & \leantbl{Cycle6.si1} & \leantbl{Cycle6Certificates.lean} \\
-Bidirected $K_{2,3}$ & 5 & 12 & $(12,12,12,12,12)$ & 248,832 & 264 & \leantbl{K23.si1} & \leantbl{K23Certificates.lean} \\
+$G_{5,8}$ & 5 & 8 & $(1,4,5,2,7)$ & 280 & 12 \\
+$H_{5,8} = C_5 + 3$ chords & 5 & 8 & $(4,2,6,3,5)$ & 720 & 12 \\
+Bidirected $K_4$ & 4 & 12 & $(16,16,16,16)$ & 65,536 & 346 \\
+$C_6 \cup \{(0,2),(2,4),(4,0)\}$ & 6 & 9 & $(4,4,4,4,4,4)$ & 4,096 & 8 \\
+Bidirected $K_{2,3}$ & 5 & 12 & $(12,12,12,12,12)$ & 248,832 & 264 \\
 \midrule
-\textbf{Total} & \textbf{4--6} & \textbf{8--12} & & \textbf{319,464} & \textbf{642/642} & \leantbl{perRootSI1_642} & \leantbl{PerRootSI1Certificates.lean} \\
+\textbf{Total} & \textbf{4--6} & \textbf{8--12} & & \textbf{319,464} & \textbf{642/642} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -676,36 +667,36 @@ In \emph{General three site model} (pp.~6--7) of~\cite{FancherHorowitz2026}, Fan
 \paragraph{Complete $384^2$ endpoint enumeration and edge-disjointness diagnosis.}
 Each $Q_3$ vertex has $384$ spanning in-trees. Exhaustive external exact enumeration of all $384^2 = 147{,}456$ endpoint pairs yields $58{,}761$ distinct multisets (identical to directed edge-set classes for fixed endpoints) and $15{,}636$ uniquely constructable pairs, with $\Delta G = G_{111}-G_{000}$ distribution
 \[
-  \{\, 1 : 576,\quad 2 : 3{,}000,\quad 3 : 5{,}904,\quad 4 : 4{,}368,\quad 5 : 1{,}560,\quad 6 : 216,\quad 7 : 12 \,\}
+ \{\, 1 : 576,\quad 2 : 3{,}000,\quad 3 : 5{,}904,\quad 4 : 4{,}368,\quad 5 : 1{,}560,\quad 6 : 216,\quad 7 : 12 \,\}
 \]
 (and $0$ pairs with $\Delta G \le 0$; the upper-bound count of $12$ pairs at $(0,7)$ in~\cite{FancherHorowitz2026} is confirmed). The $576$ pairs with $\Delta G=1$ split as $(G_{000},G_{111})\in\{(2,3):96,\,(3,4):384,\,(4,5):96\}$ (all $384$ at $(3,4)$ strictly dominant), and every one shares $2$ to $6$ directed edges between $T_{000}$ and $T_{111}$. Imposing the extra filter $T_{000}\cap T_{111}=\emptyset$ leaves $726$ unique pairs, all with $G_{000}\le 2$, $G_{111}\ge 5$, and $\min\Delta G=3$ ($216$ pairs at $(2,5)$ giving $3/4$), reproducing the boundary in~\cite{FancherHorowitz2026} (without access to the original script, the exact filter used there remains unverified).
 
 \begin{figure}[tbp]
-  \centering
-  \resizebox{0.94\textwidth}{!}{\input{figures/fig_q3_erratum}}
-  \caption{Refutation of the claimed $3/4$ minimum sensitivity on $Q_3$ (\modname{Q3Erratum.lean}, \modname{Q3ErratumLimit.lean}). (a)~Gray-code Hamiltonian $8$-cycle $C$ with $4$ binding ($d=1$, coral) and $4$ unbinding ($d=0$, teal) arcs; deleting $\out_C(r)$ gives a strictly dominant family with $G_{000}=3, G_{111}=4$. (b)~Complete $384^2$ census comparing all unique pairs against the edge-disjoint subset ($726$ pairs, $\min\Delta G=3$) and showing $\partial_\lambda\langle Q\rangle \to 1/4 < 3/4$.}
-  \label{fig:q3_erratum}
+ \centering
+ \resizebox{0.94\textwidth}{!}{\input{figures/fig_q3_erratum}}
+ \caption{Refutation of the claimed $3/4$ minimum sensitivity on $Q_3$. (a)~Gray-code Hamiltonian $8$-cycle $C$ with $4$ binding ($d=1$, coral) and $4$ unbinding ($d=0$, teal) arcs; deleting $\out_C(r)$ gives a strictly dominant family with $G_{000}=3, G_{111}=4$. (b)~Complete $384^2$ census comparing all unique pairs against the edge-disjoint subset ($726$ pairs, $\min\Delta G=3$) and showing $\partial_\lambda\langle Q\rangle \to 1/4 < 3/4$.}
+ \label{fig:q3_erratum}
 \end{figure}
 
 \begin{theorem}[$Q_3$ Minimum-Sensitivity Erratum]
 \label{thm:q3_erratum}
 Consider the $3$-bit Gray-code directed Hamiltonian $8$-cycle on $Q_3$ (\cref{fig:q3_erratum}):
 \begin{equation}
-  C:\; 000 \xrightarrow{d=1} 001 \xrightarrow{d=1} 101 \xrightarrow{d=1} 111 \xrightarrow{d=0} 011 \xrightarrow{d=0} 010 \xrightarrow{d=1} 110 \xrightarrow{d=0} 100 \xrightarrow{d=0} 000.
-  \label{eq:gray_cycle}
+ C:\; 000 \xrightarrow{d=1} 001 \xrightarrow{d=1} 101 \xrightarrow{d=1} 111 \xrightarrow{d=0} 011 \xrightarrow{d=0} 010 \xrightarrow{d=1} 110 \xrightarrow{d=0} 100 \xrightarrow{d=0} 000.
+ \label{eq:gray_cycle}
 \end{equation}
-The Lean~4 theorems \lean{q3_erratum_refutation}, \lean{q3_finite_rate_sensitivity_approx_quarter}, and \lean{q3_finite_rate_refutes_three_quarters} establish:
+The Lean~4 theorems , , and establish:
 \begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
-  \item \emph{(Extreme-family refutation)} Setting $W_e=2$ on $C$ and $1$ off $C$ exposes the strictly dominant family $\alpha^*_r := C\setminus\{\out_C(r)\}$ ($\omega(\alpha^*_r)=2^7=128$ vs.\ $\le 64$). Removing $\out_C(000)$ ($d=1$) and $\out_C(111)$ ($d=0$) gives $G_{000}(\alpha^*)=3>2$, $G_{111}(\alpha^*)=4<5$, and $\Cov_{\pi_{\mathrm{two}}}(Q, G^{\alpha^*})=\frac{1}{4}(4-3)=\frac{1}{4}<\frac{3}{4}$. (This Gray-code construction extends to all hypercubes $Q_n$, $n\ge 2$.)
-  \item \emph{(Determinant-free finite-rate limit)} For all $\delta, \varepsilon_0 > 0$, there exists $W \in \R_{>0}^{24}$ on $Q_3$ with $\|\pi(W)-\pi_{\mathrm{two}}\|_\infty < \varepsilon_0$ and $|\partial_\lambda\langle Q\rangle - 1/4| < \delta$.
+ \item \emph{(Extreme-family refutation)} Setting $W_e=2$ on $C$ and $1$ off $C$ exposes the strictly dominant family $\alpha^*_r := C\setminus\{\out_C(r)\}$ ($\omega(\alpha^*_r)=2^7=128$ vs.\ $\le 64$). Removing $\out_C(000)$ ($d=1$) and $\out_C(111)$ ($d=0$) gives $G_{000}(\alpha^*)=3>2$, $G_{111}(\alpha^*)=4<5$, and $\Cov_{\pi_{\mathrm{two}}}(Q, G^{\alpha^*})=\frac{1}{4}(4-3)=\frac{1}{4}<\frac{3}{4}$. (This Gray-code construction extends to all hypercubes $Q_n$, $n\ge 2$.)
+ \item \emph{(Determinant-free finite-rate limit)} For all $\delta, \varepsilon_0 > 0$, there exists $W \in \R_{>0}^{24}$ on $Q_3$ with $\|\pi(W)-\pi_{\mathrm{two}}\|_\infty < \varepsilon_0$ and $|\partial_\lambda\langle Q\rangle - 1/4| < \delta$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}[Proof sketch of (2)]
-In \modname{Q3ErratumLimit.lean}, set $W_{\mathrm{base}}(M)$ ($M\ge 1$ on $C$, $1$ off $C$) and apply site-exit rescaling $\tau(u)=\pi_\varepsilon(u)/A_u(W_{\mathrm{base}}(M))$, hitting $\pi_\varepsilon$ ($\frac{1}{2}-\varepsilon$ on $\{000,111\}$, $\frac{\varepsilon}{3}$ elsewhere) identically (\lean{steadyState_W_rescaled_eq}) while preserving $P(W)$. Bounding the $8^7$ non-cycle trees by $M^6$ gives $|F_r(W_{\mathrm{rescaled}})-G_r(\alpha_{\mathrm{Gray}})| \le 7\cdot 8^7/M$ (\lean{F_vec_W_rescaled_close}) without determinants.
+In , set $W_{\mathrm{base}}(M)$ ($M\ge 1$ on $C$, $1$ off $C$) and apply site-exit rescaling $\tau(u)=\pi_\varepsilon(u)/A_u(W_{\mathrm{base}}(M))$, hitting $\pi_\varepsilon$ ($\frac{1}{2}-\varepsilon$ on $\{000,111\}$, $\frac{\varepsilon}{3}$ elsewhere) identically while preserving $P(W)$. Bounding the $8^7$ non-cycle trees by $M^6$ gives $|F_r(W_{\mathrm{rescaled}})-G_r(\alpha_{\mathrm{Gray}})| \le 7\cdot 8^7/M$ without determinants.
 \end{proof}
 
-At $M=256$ ($\gamma=8$) and $\varepsilon=10^{-5}$, exact integer rates $W'_e \in \{1, 256, 149997, 38399232\}$ (verified independently by Matrix-Tree and exact Gaussian elimination over $\Q$) yield $\pi_{000}=\pi_{111}=\frac{49999}{100000}$ and $\partial_\lambda\langle Q\rangle = \frac{680666243815142399}{2670279075916950000} \approx 0.2549045341 < \frac{3}{4}$. (This corrects the $Q_3$ extreme-family sensitivity count and is not a counterexample to Conjecture~C.) The minimality of $1/4$ (as opposed to $3/4$) is established on paper via the $384^2$ census; the Lean theorem \lean{q3_erratum_refutation} provides the refutation witness only and does not formalize minimality.
+At $M=256$ ($\gamma=8$) and $\varepsilon=10^{-5}$, exact integer rates $W'_e \in \{1, 256, 149997, 38399232\}$ (verified independently by Matrix-Tree and exact Gaussian elimination over $\Q$) yield $\pi_{000}=\pi_{111}=\frac{49999}{100000}$ and $\partial_\lambda\langle Q\rangle = \frac{680666243815142399}{2670279075916950000} \approx 0.2549045341 < \frac{3}{4}$. (This corrects the $Q_3$ extreme-family sensitivity count and is not a counterexample to Conjecture~C.) The minimality of $1/4$ (as opposed to $3/4$) is established on paper via the $384^2$ census; the Lean theorem provides the refutation witness only and does not formalize minimality.
 
 %==============================================================================
 \section{Machine-Checked Formalization in Lean~4 and Exact Rational Verification}
@@ -718,6 +709,55 @@ At $M=256$ ($\gamma=8$) and $\varepsilon=10^{-5}$, exact integer rates $W'_e \in
 The Lean~4 suite under \codepath{lean/Conjectures/FancherHorowitz/} (\url{https://github.com/FormalChem/FormalChem-Research}) targets Lean~4 \texttt{v4.36.0} / Mathlib \texttt{v4.36.0}~\cite{deMouraUllrich2021,Mathlib2020} under the \lean{Conjectures.FancherHorowitz.+} glob in \texttt{lakefile.toml}, totaling \textbf{$58$ \texttt{.lean} files}, \textbf{$24{,}407$ lines}, and \textbf{$457$ public \texttt{theorem} declarations} (\cref{tab:lean_inventory}): (1)~the $24$-file base suite (\modname{Main.lean} + $23$ modules, $20{,}052$ lines, $224$ public theorems, $775$ private lemmas; the $63$ declarations registered in \codepath{registry/formalization.yaml} belong to this base suite, $20$ modules, and the extension declarations are not registered); (2)~the $33$-file \codepath{FixedWDAndSI1/} extension (\modname{FixedWDAndSI1.lean} + $32$ modules including \modname{FixedWDAndSI1/Audit.lean}, $3{,}427$ lines, $224$ public theorems, $31$ private theorems), containing the Gibbs--exposure theory, the $642/642$ per-root certificates, and the all-$N$ closure \lean{all_N_si1}, \lean{all_N_multiSI1}, \lean{si1_complete_iff}, and \lean{all_N_support_card_le}; and (3)~the standalone \modname{BipartiteCutAllN.lean} ($928$ lines, $9$ public theorems), which is not imported by \modname{Main.lean} and must be built as an independent target. 
 
 {\sloppy Static and kernel audits confirm $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ \texttt{native\_decide}, $0$ custom \texttt{axiom}, $0$ \texttt{unsafe}/\texttt{implemented\_by}/\texttt{extern}, and $0$ \texttt{\_private.}-prefixed references in the Lean sources; finite checks use \texttt{decide +kernel}; all modules build under \lean{autoImplicit=false} and \lean{relaxedAutoImplicit=false}; the all-$N$ extension was built and audited on branch \texttt{research/integration} at commit \texttt{10999010} via \texttt{lake build} \texttt{Conjectures.FancherHorowitz.}\allowbreak\texttt{FixedWDAndSI1} and \texttt{Lean.collectAxioms} in \modname{FixedWDAndSI1/Audit.lean} (where the printed \texttt{nonstandard=0} is a literal reached only after the \texttt{throwError} check aborts on any axiom outside [\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}]); and every module passed independent cross-model review. The paper cites ten private helper declarations by name (nine names: \lean{P_mat_scale} is declared privately in two modules, together with \lean{exists\_small\_\allowbreak degree\_outside\_clique}, \lean{balanced\_\allowbreak treeSum\_eq}, \lean{dominantMass\_\allowbreak noK4Minor}, \lean{treeWeight\_\allowbreak subtractPair}, \lean{subtractPair_count_lt}, \lean{contractedDigraph}, \lean{balancedFlux\_\allowbreak exists\_suppressible}, and \lean{dominantMass\_\allowbreak suppression}); they are not exported. The formalization treats $d_e = \partial_\lambda \ln W_e$ as a free real parameter: \lean{logResponse} is defined algebraically, and the analytic fact that this algebraic expression equals the derivative of $\ln\pi$ is not formalized. Entropy production is not treated in this work.\par}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.04}
+\caption{Theorem-to-declaration correspondence for the headline results. Module paths are relative to \leantbl{lean/Conjectures/FancherHorowitz/} unless noted.}
+\label{tab:theorem_lean_map}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm} Y L{4.8cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Principal Lean~4 declaration(s)} & \textbf{Module(s)} \\
+\midrule
+$\mathrm{A}\iff\mathrm{B}$ & \leantbl{conjectureA\_iff\_conjectureB}, \leantbl{multiConjectureA\_iff\_multiConjectureB} & \leantbl{GeneralTheorems.lean} \\
+Dimension threshold & \leantbl{conjectureADom\_K4}, \leantbl{sharp\_dimension\_threshold\_AB}, \leantbl{multiConjectures\_at\_most\_four\_states} & \leantbl{N4Complete.lean}, \leantbl{RefutationCompleteGraphs.lean} \\
+Minimal CE $G_{5,8}$ & \leantbl{L\_n5\_separation\_gap}, \leantbl{not\_conjectureB\_G\_n5}, \leantbl{not\_conjectureB\_completeGraph\_all\_ge\_five} & \leantbl{RefutationAB\_N5.lean}, \leantbl{RefutationCompleteGraphs.lean} \\
+Strict separation & \leantbl{conjectureC\_prime\_G\_n5}, \leantbl{conjectureC\_G\_n5}, \leantbl{strict\_separation\_AB\_vs\_C} & \leantbl{StrictSeparationN5.lean} \\
+Graph-minor threshold & \leantbl{noK4Minor\_exists\_deg\_le\_two}, \leantbl{conjectureADom\_noK4Minor}, \leantbl{multiConjectures\_noK4Minor}, \leantbl{sharp\_minor\_threshold\_AB} & \leantbl{TreewidthTwoComplete.lean} \\
+$C_N$, cacti, detailed balance & \leantbl{conjectureADom\_bidirCycle}, \leantbl{conjectureADom\_wedge}, \leantbl{conjectures\_cactus\_spanning\_subgraph}, \leantbl{conjectureADom\_detailedBalance} & \leantbl{BidirectedCycles.lean}, \leantbl{CactusClosure.lean}, \leantbl{DetailedBalance.lean} \\
+Single-branching \& $\Theta$ & \leantbl{conjectureADom\_singleBranching}, \leantbl{multiConjectures\_bicyclic}, \leantbl{conjectureADom\_generalizedTheta}, \leantbl{conjectures\_K2k} & \leantbl{SingleBranching.lean}, \leantbl{GeneralizedTheta.lean} \\
+Trilinear collapse \& Eq.\,(8) & \leantbl{kirchhoff\_stationary\_all\_N}, \leantbl{adjoint\_trilinear\_identity\_all\_N}, \leantbl{adjObs\_surjective\_zeroSum}, \leantbl{conjectureC\_iff\_forall\_eq8} & \leantbl{BinaryCutConjectureC.lean}, \leantbl{AdjointDualityC.lean} \\
+Binary-cut hierarchy & \leantbl{oneSidedBinaryCut\_conjectureC\_all\_N}, \leantbl{bipartite\_minSideTwo\_conjectureC\_all\_N}, \leantbl{bidirected\_allCuts\_N\_le\_five}, \leantbl{not\_gcs\_K22\_all\_families} & \leantbl{OneSidedBinaryCutC.lean}, \leantbl{BipartiteCutC.lean} \\
+Gibbs classes \& gate & \leantbl{F\_vec\_eq\_sum\_classMass}, \leantbl{not\_isVertex\_of\_class\_card\_ge\_two}, \leantbl{tendsto\_F\_vec\_faceAverage}, \leantbl{conjectureC\_of\_all\_unique} & \leantbl{FixedWDAndSI1/GibbsClassDecomposition.lean}, \leantbl{NonUniqueNotVertex.lean}, \leantbl{BoundaryLimits.lean}, \leantbl{ClasswiseGate.lean} \\
+Exposure \& $642/642$ & \leantbl{strict\_family\_iff\_per\_root}, \leantbl{isDominant\_iff\_exposed}, \leantbl{perRootSI1\_642} & \leantbl{FixedWDAndSI1/Exposure.lean}, \leantbl{PerRootSI1Certificates.lean} \\
+All-$N$ SI Theorem~1 & \leantbl{all\_N\_si1}, \leantbl{all\_N\_multiSI1}, \leantbl{all\_N\_support\_card\_le} & \leantbl{FixedWDAndSI1/AllNSI1.lean}, \leantbl{FixedWDAndSI1.lean} \\
+$Q_3$ erratum & \leantbl{q3\_erratum\_refutation}, \leantbl{q3\_finite\_rate\_sensitivity\_approx\_quarter}, \leantbl{q3\_finite\_rate\_refutes\_three\_quarters} & \leantbl{Q3Erratum.lean}, \leantbl{Q3ErratumLimit.lean} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.04}
+\caption{Kernel SI-1 certificate mapping for the five benchmark graphs of Table~\ref{tab:si1_kernel_642}.}
+\label{tab:si1_lean_map}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm} L{2.4cm} Y@{}}
+\toprule
+\textbf{Graph} & \textbf{Theorem} & \textbf{Module} \\
+\midrule
+$G_{5,8}$ & \leantbl{G5.si1} & \leantbl{FixedWDAndSI1/G5Certificates.lean} \\
+$H_{5,8}$ & \leantbl{H58.si1} & \leantbl{FixedWDAndSI1/H58Certificates.lean} \\
+Bidirected $K_4$ & \leantbl{K4.si1} & \leantbl{FixedWDAndSI1/K4Certificates.lean} \\
+$C_6 \cup \{(0,2),(2,4),(4,0)\}$ & \leantbl{Cycle6.si1} & \leantbl{FixedWDAndSI1/Cycle6Certificates.lean} \\
+Bidirected $K_{2,3}$ & \leantbl{K23.si1} & \leantbl{FixedWDAndSI1/K23Certificates.lean} \\
+All five & \leantbl{perRootSI1\_642} & \leantbl{FixedWDAndSI1/PerRootSI1Certificates.lean} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{table}[tbp]
 \centering

@@ -83,10 +83,10 @@ In particular, the magic-number cluster $\LJ_7$ attains its unique global energy
   E_7^* = -\frac{149{,}827{,}467}{11{,}952{,}857} \approx -12.53486651768694296267,
 \]
 and the unique global minimum energies of $\LJ_5$ (reference $C_s$ two-row trapezoid) and $\LJ_6$ (reference $C_s$ six-site hexagonal patch; formal point-group certification is established for $\LJ_7$ $C_{6v}$) are enclosed within 160-bit exact rational Krawczyk intervals of widths $5.70\times 10^{-24}$ and $3.65\times 10^{-21}$, respectively (endpoints produced by the external exact-rational replay; the certificate bodies are not yet publicly deposited).
-Our original priority claim is strictly restricted to $N \in \{5, 6, 7\}$; the four-particle planar problem $\LJ_4$ was previously resolved rigorously by Senping Luo (\texttt{arXiv:2611.16990}), and we re-prove $N = 4$ from the elementary base $L_3 = -3$ solely to maintain a completely self-contained inductive lower-bound chain $L_3 \to L_4 \to L_5 \to L_6 \to L_7$ with zero unverified external constants.
+Our original priority claim is strictly restricted to $N \in \{5, 6, 7\}$; the four-particle planar problem $\LJ_4$ was previously resolved rigorously by Senping Luo (arXiv:2611.16990), and we re-prove $N = 4$ from the elementary base $L_3 = -3$ solely to maintain a completely self-contained inductive lower-bound chain $L_3 \to L_4 \to L_5 \to L_6 \to L_7$ with zero unverified external constants.
 
-The proof combines six pillars: (i)~160-bit outward-rounded dyadic witness certification and wheel-graph automorphism containment for $E_7^*$; (ii)~Tier-3 stationary axial-force separation ($r_{\min} = 2237/2500 = 0.8948$) eliminating short weak edges at threshold $\tau = 1/10$ together with finite cluster diameters $D_N$; (iii)~bitmask-safe Burnside weak-graph enumeration and $k$-vertex deletion filtering ($438 \to 194$ graphs, $190$ non-candidates); (iv)~two-dimensional rank-2 spectral Gram semidefinite relaxations ($K^{(2)}(W) \succeq 0$ with denominator $M_2 = 4$, centered Gram, Shor lift, rank-2 distance moments, three-dimensional compression spectral cuts, planar distance projection, and 44-bit integer PSD dual factorizations); (v)~single-pass candidate localization with 160-bit Krawczyk contraction and 32-slice Taylor-integral Procrustes Hessian rigidity balls ($R_{\max} = 1/32$, zero open leaves); and (vi)~a recorded author-run, solver-independent exact rational replay (\texttt{python3 -B -S}, Clarabel explicitly blocked) across all $198$ SHA-256-locked certificates in $443.15\,\mathrm{s}$ ($150{,}580\,\mathrm{KiB}$ peak RSS, $8{,}718{,}016$ deterministic box/corner audits). The audits are finite sampling and endpoint checks that catch implementation errors; they are not a proof of the validity of the $\sim 13$ row families, whose box-validity is carried by the written derivations and by Lean theorems only for the families listed in Table~\ref{tab:rowfamily}.
-The underlying algebraic, geometric, and assembly principles are additionally formalized in Lean~4.36.0 across $83$ public theorems verified under standard axioms only, with zero \texttt{sorry} and zero \texttt{native\_decide}.
+The proof combines six pillars: (i)~160-bit outward-rounded dyadic witness certification and wheel-graph automorphism containment for $E_7^*$; (ii)~Tier-3 stationary axial-force separation ($r_{\min} = 2237/2500 = 0.8948$) eliminating short weak edges at threshold $\tau = 1/10$ together with finite cluster diameters $D_N$; (iii)~bitmask-safe Burnside weak-graph enumeration and $k$-vertex deletion filtering ($438 \to 194$ graphs, $190$ non-candidates); (iv)~two-dimensional rank-2 spectral Gram semidefinite relaxations ($K^{(2)}(W) \succeq 0$ with denominator $M_2 = 4$, centered Gram, Shor lift, rank-2 distance moments, three-dimensional compression spectral cuts, planar distance projection, and 44-bit integer PSD dual factorizations); (v)~single-pass candidate localization with 160-bit Krawczyk contraction and 32-slice Taylor-integral Procrustes Hessian rigidity balls ($R_{\max} = 1/32$, zero open leaves); and (vi)~a recorded author-run, solver-independent exact rational replay (with third-party numerical solvers excluded) across all $198$ SHA-256-locked certificates in $443.15\,\mathrm{s}$ ($150{,}580\,\mathrm{KiB}$ peak RSS, $8{,}718{,}016$ deterministic box/corner audits). The audits are finite sampling and endpoint checks that catch implementation errors; they are not a proof of the validity of the $\sim 13$ row families, whose box-validity is carried by the written derivations and by Lean theorems only for the families listed in Table~\ref{tab:rowfamily}.
+The underlying algebraic, geometric, and assembly principles are additionally formalized in Lean~4.36.0 across $83$ public theorems verified under standard axioms only, with zero \emph{sorry} and zero \emph{native\_decide}.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
@@ -95,8 +95,8 @@ author-run and solver-independent; it is finite endpoint checking that catches
 implementation errors, not a proof of the box validity of every row family,
 which rests on the written derivations and on Lean theorems for the families
 listed in Table~\ref{tab:rowfamily}. The Lean~4.36.0 framework covers $83$
-public theorems under the standard axioms only, with zero \texttt{sorry} and
-zero \texttt{native\_decide}; the certificate bodies are not yet publicly
+public theorems under the standard axioms only, with zero \emph{sorry} and
+zero \emph{native\_decide}; the certificate bodies are not yet publicly
 deposited. The priority claim is restricted to $N=5,6,7$; for $N=5,6$ the
 $C_s$ label describes the numerical reference geometry, whereas $C_{6v}$ is
 rigorously certified for $N=7$.
@@ -168,13 +168,21 @@ Specifically:
 \end{enumerate}
 \end{theorem}
 
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The proof is by induction on $N=4,5,6,7$ from the exact base $L_2=-1$, $L_3=-3$ of Proposition~\ref{prop:base}. Fix $N$ and assume the lower bounds $L_k$ for $2\le k<N$ are known. Since $E_N$ is continuous on the open collision-free set and tends to $+\infty$ at collisions and at infinity, $E_N$ attains a minimum on $\mathcal{C}_N$, and every global minimizer is a stationary point. An explicit rational witness $X^{(N)}$ with $E_N(X^{(N)})<U_N$ confines every minimizer to the nonempty sublevel set $\mathcal{S}_N=\{X\in\mathcal{C}_N:E_N(X)\le U_N\}$. By the stationary separation lemma (Lemma~\ref{lem:separation}), every stationary point in $\mathcal{S}_N$ has all pairwise distances at least $r_{\min}=2237/2500$, and $\mathcal{S}_N$ has diameter at most $D_N$; hence the weak graph $G(X)$ of any stationary point has at most $m_{\max}$ edges. The weak-graph census (Lemma~\ref{lem:census}) leaves only the candidate weak graph $G_{\mathrm{cand}}^{(N)}$ after $k$-vertex deletion and exact semidefinite exclusion. On each candidate box, the localization argument of Lemma~\ref{lem:localization} closes every branch-and-bound leaf by Krawczyk contraction or by the $32$-slice rigidity ball, so there is exactly one stationary point of $E_N$ in $\mathcal{S}_N$ modulo $\mathrm{E}(2)\times S_N$. For $N=7$, the wheel-automorphism containment of Theorem~\ref{thm:hexagon} identifies this point as the $C_{6v}$ centered regular hexagon and yields the closed form~\eqref{eq:E7_exact}; rounding the certified stationary energy intervals down gives the bounds $L_N$ and completes the induction.
+\end{proof}
+
 \begin{proposition}[Self-Contained Inductive Base and Re-Proof of $N = 4$]\label{prop:base}
 For $N = 2$ and $N = 3$, the exact global minima on $\mathcal{C}_N$ are $L_2 = -1$ (unit dimer) and $L_3 = -3$ (attained uniquely by the unit equilateral triangle, formalized in Lean~4.36.0).
 Starting solely from $L_2 = -1$ and $L_3 = -3$, the same verification pipeline independently reproduces the global optimality and uniqueness of two-dimensional $\LJ_4$ (previously proved by Luo~\cite{Luo2026}), enclosing $E_4^*$ within a 160-bit interval of width $9.87\times 10^{-26}$ around $-5.07342085846279163605$ and establishing the certified lower bound $L_4 = -5{,}073{,}420{,}859 / 1{,}000{,}000{,}000 = -5.073420859$ used as input for $N = 5, 6, 7$.
 \end{proposition}
 
+\begin{proof}
+For $N=2$, $v_{\LJ}(r)=(r^{-6}-1)^2-1\ge -1$ with equality exactly at $r=1$, so the global minimum is $L_2=-1$, attained precisely by the unit dimer. For $N=3$, the energy is the sum of three pair energies, each at least $-1$, hence $E_3\ge -3$; equality forces all three pair distances to equal $1$, i.e. an equilateral triangle of side $1$, which is unique modulo $\E(2)\times S_3$. Starting from these two values, the same finite reduction as in the proof of Theorem~\ref{thm:main} reproduces the $N=4$ enclosure and the certified lower bound $L_4$; no external constant enters the chain.
+\end{proof}
+
 Figure~\ref{fig:clusters} renders the exact planar global minimizers for $N = 5, 6, 7$ directly from their verified coordinates (rotated into canonical symmetry axes while preserving all Euclidean distances).
-Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative summary and verbatim 160-bit rational Krawczyk stationary energy enclosures directly from the author-run replay report \texttt{master\_lj2d\_4\_7\_report.json}.
+Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative summary and verbatim 160-bit rational Krawczyk stationary energy enclosures from the verification replay.
 
 \begin{figure}[t]
 \centering
@@ -258,13 +266,13 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
 
 \end{tikzpicture}%
 }
-\caption{Exact two-dimensional global minimizers for $N = 5, 6, 7$ under the untruncated $(12,6)$ Lennard--Jones potential, plotted from verified coordinates in canonical orientation. Solid lines denote nearest-neighbor (strong) pairs ($v_{\LJ}(r) < -\tau = -0.1$); amber disks mark the highest-coordination interior particle (degree $4, 5, 6$); the dotted vertex in (b) is the single vacant ring site. For $N = 7$, exact $C_{6v}$ symmetry is rigorously certified by wheel-automorphism containment inside the Krawczyk box; for $N = 5, 6$, $C_s$ denotes the symmetry of the numerical reference geometry (\texttt{point\_group = null} in the certification report).}
+\caption{Exact two-dimensional global minimizers for $N = 5, 6, 7$ under the untruncated $(12,6)$ Lennard--Jones potential, plotted from verified coordinates in canonical orientation. Solid lines denote nearest-neighbor (strong) pairs ($v_{\LJ}(r) < -\tau = -0.1$); amber disks mark the highest-coordination interior particle (degree $4, 5, 6$); the dotted vertex in (b) is the single vacant ring site. For $N = 7$, exact $C_{6v}$ symmetry is rigorously certified by wheel-automorphism containment inside the Krawczyk box; for $N = 5, 6$, $C_s$ denotes the symmetry of the numerical reference geometry (no point group is formally certified in these two cases).}
 \label{fig:clusters}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Master quantitative summary of the verified inductive chain for two-dimensional untruncated $(12,6)$ $\LJ_4$--$\LJ_7$ at weak-edge threshold $\tau = 1/10$, read verbatim from \texttt{master\_lj2d\_4\_7\_report.json}. The final row (multistart landscape survey) is physical context only and enters no proof step.}
+\caption{Master quantitative summary of the verified inductive chain for two-dimensional untruncated $(12,6)$ $\LJ_4$--$\LJ_7$ at weak-edge threshold $\tau = 1/10$. The final row (multistart landscape survey) is physical context only and enters no proof step.}
 \label{tab:master}
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
@@ -272,13 +280,13 @@ Tables~\ref{tab:master} and~\ref{tab:krawczyk} record the complete quantitative 
 \toprule
 Quantity & $N = 4$ (re-proved$^{\dagger}$) & $N = 5$ (original) & $N = 6$ (original) & $N = 7$ (original, magic) \\
 \midrule
-Certified \texttt{point\_group}$^{\ddagger}$ & \texttt{null} (ref.\ $C_{2v}$ rhombus) & \texttt{null} (ref.\ $C_s$ trapezoid) & \texttt{null} (ref.\ $C_s$ hex-patch) & \textbf{\texttt{C6v}} (centered hexagon) \\
+Certified point group$^{\ddagger}$ & none (ref.\ $C_{2v}$ rhombus) & none (ref.\ $C_s$ trapezoid) & none (ref.\ $C_s$ hex-patch) & \textbf{$C_{6v}$} (centered hexagon) \\
 \addlinespace[2pt]
 Witness ceiling $U_N$ (exact / decimal) & $-101468417169$\newline$/\,20000000000$;\newline $-5.07342085845$ & $-717802375449$\newline$/\,100000000000$;\newline $-7.17802375449$ & $-935827434899$\newline$/\,100000000000$;\newline $-9.35827434899$ & $-1253486651767$\newline$/\,100000000000$;\newline $-12.53486651767$ \\
 \addlinespace[2pt]
 Krawczyk energy (20-digit) / width & {\tiny$-5.07342085846279163605$}\newline $9.87 \times 10^{-26}$ & {\tiny$-7.17802375450776616355$}\newline $5.70 \times 10^{-24}$ & {\tiny$-9.35827434900505826316$}\newline $3.65 \times 10^{-21}$ & {\tiny$[-12.53486651768694296269,$}\newline{\tiny$-12.53486651768694296266]$}\newline $3.74 \times 10^{-20}$ \\
 \addlinespace[2pt]
-Exact $E_N^*$ & \texttt{null} & \texttt{null} & \texttt{null} & $-149{,}827{,}467$\newline$/\,11{,}952{,}857$ \\
+Exact $E_N^*$ & --- & --- & --- & $-149{,}827{,}467$\newline$/\,11{,}952{,}857$ \\
 \addlinespace[2pt]
 Proved lower bound $L_N$ & $-5073420859 / 10^9$\newline($-5.073420859$) & $-1435604751 / (2{\cdot}10^8)$\newline($-7.178023755$) & $-187165487 / (2{\cdot}10^7)$\newline($-9.358274350$) & $-6267433259 / (5{\cdot}10^8)$\newline($-12.534866518$) \\
 \addlinespace[2pt]
@@ -292,19 +300,19 @@ Survey runner-up / $\Delta E_N$ (context) & None (1 local min.) & None (1 local 
 \begin{flushleft}
 \scriptsize
 $^{\dagger}$Two-dimensional $\LJ_4$ was previously proved rigorously by Luo~\cite{Luo2026}; it is re-proved here from $L_3 = -3$ strictly to avoid external constants.\\
-$^{\ddagger}$Only $N = 7$ is assigned a formally verified point group (\texttt{C6v}) by \texttt{verify\_centered\_hexagon}; $N = 4, 5, 6$ record \texttt{point\_group = null} in \texttt{master\_lj2d\_4\_7\_report.json}.
+$^{\ddagger}$Only $N = 7$ is assigned a formally verified point group ($C_{6v}$); $N = 4, 5, 6$ carry no certified point-group label.
 \end{flushleft}
 \end{table}
 
 \begin{table}[t]
 \centering
-\caption{Verbatim 160-bit exact rational Krawczyk stationary energy endpoints (\texttt{stationary\_\allowbreak energy\_\allowbreak lower} and \texttt{stationary\_\allowbreak energy\_\allowbreak upper}) from \texttt{master\_lj2d\_4\_7\_report.json}. For $N = 7$, $E_7^* = -149{,}827{,}467 / 11{,}952{,}857$ is verified in exact rational arithmetic to lie strictly between the endpoints.}
+\caption{Verbatim 160-bit exact rational Krawczyk stationary energy endpoints (lower and upper). For $N = 7$, $E_7^* = -149{,}827{,}467 / 11{,}952{,}857$ is verified in exact rational arithmetic to lie strictly between the endpoints.}
 \label{tab:krawczyk}
 \tiny
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}c p{7.2cm} p{7.2cm}@{}}
 \toprule
-$N$ & \texttt{stationary\_energy\_lower} & \texttt{stationary\_energy\_upper} \\
+$N$ & Lower endpoint & Upper endpoint \\
 \midrule
 $4$ &
 \texttt{-3707406445756062523506384791979164012543806663367}\newline\texttt{/ 730750818665451459101842416358141509827966271488} &
@@ -381,118 +389,288 @@ At each level $N$, the verified lower bounds $\{L_k\}_{2 \le k < N}$ feed into s
 
 \end{tikzpicture}%
 }
-\caption{End-to-end inductive verification and exclusion architecture for two-dimensional untruncated $\LJ_4$--$\LJ_7$. Top: self-contained lower-bound chain from Lean-verified $L_2=-1, L_3=-3$. Middle: per-level witness, Tier-3 separation, Burnside census, rank-2 spectral Gram exclusion, and single-pass candidate localization. Bottom: author-run, solver-independent exact \texttt{Fraction} replay of all $198$ SHA-256-locked certificates coupled with the $83$-theorem Lean~4.36.0 framework.}
+\caption{End-to-end inductive verification and exclusion architecture for two-dimensional untruncated $\LJ_4$--$\LJ_7$. Top: self-contained lower-bound chain from Lean-verified $L_2=-1, L_3=-3$. Middle: per-level witness, Tier-3 separation, Burnside census, rank-2 spectral Gram exclusion, and single-pass candidate localization. Bottom: author-run, solver-independent exact rational replay of all $198$ SHA-256-locked certificates coupled with the $83$-theorem Lean~4.36.0 framework.}
 \label{fig:pipeline}
 \end{figure}
 
 % -------------------------------------------------------------------------
-\subsection{Pillar 1: Exact 160-bit Witness Certification and Derivation of \texorpdfstring{$E_7^*$}{E7*}}\label{sec:pillar1}
-% -------------------------------------------------------------------------
+\subsection{Witness upper bounds and the symmetry of \texorpdfstring{$E_7^*$}{E7*}}\label{sec:pillar1}
 
-For each $N \in \{4, 5, 6, 7\}$, an explicit rational planar witness $X^{(N)} \in (\Q^2)^N$ is stored in \texttt{N$N$/level.json} and evaluated in self-contained 160-bit outward-rounded dyadic interval arithmetic (\texttt{Interval(lo, hi, bits=160)} representing $[lo \cdot 2^{-160}, hi \cdot 2^{-160}]$).
-This certifies $E_N(X^{(N)}) < U_N$, ensuring that the collision-free sublevel set $\mathcal{S}_N := \{X \in \mathcal{C}_N : E_N(X) \le U_N\}$ is nonempty and contains every global minimizer.
-Every pairwise energy of $X^{(N)}$ is also verified strictly separated from the weak-edge threshold $-\tau = -1/10$, fixing a canonical candidate weak graph $G_{\mathrm{cand}}^{(N)}$ (bitmasks $1, 21, 685, 43{,}868$ for $N = 4, 5, 6, 7$).
+For each $N \in \{4, 5, 6, 7\}$ we fix an explicit rational planar witness
+$X^{(N)} \in (\Q^2)^N$. Its energy and all its pairwise energies are evaluated in
+self-contained 160-bit outward-rounded dyadic interval arithmetic, which for a rational
+configuration reduces to exact rational bounds.
 
-For $N = 7$, the complement of $G_{\mathrm{cand}}^{(7)}$ is verified combinatorially to be the $6$-wheel graph $W_6$: a unique degree-$6$ hub adjacent to a $6$-cycle of outer vertices, with $|\Aut(W_6)| = 12$.
-Once Pillar~5 certifies a unique stationary point $X^{(7)*}$ in the Krawczyk target box in gauge coordinates, \texttt{verify\_centered\_hexagon} transports the squared-distance enclosure of the critical box under all $12$ wheel automorphisms $\sigma \in \Aut(W_6)$ and verifies by exact 160-bit interval inclusion that every transported configuration lies back inside the unique target box.
-By uniqueness of the fixed point, all $12$ automorphisms act on $X^{(7)*}$ by plane isometries fixing the hub; the order-$6$ cycle permutation acts as a rotation by $\pi/3$, forcing $X^{(7)*}$ to be an exact $C_{6v}$ centered regular hexagon of some radius $R > 0$.
-On this one-parameter family, the $\binom{7}{2} = 21$ pairwise distances split into $12$ edges of length $R$ ($6$ spokes and $6$ perimeter edges), $6$ next-nearest chords of length $\sqrt{3}\,R$, and $3$ diameters of length $2R$.
-With $t := R^{-6} > 0$, the exact energy is a strictly convex quadratic in $t$:
+\begin{lemma}[Witness bound and canonical weak graph]\label{lem:witness}
+For each $N \in \{4, 5, 6, 7\}$ there is $X^{(N)} \in (\Q^2)^N$ with $E_N(X^{(N)}) < U_N$.
+Every pairwise energy of $X^{(N)}$ is strictly separated from the weak-edge threshold
+$-\tau = -1/10$, so $X^{(N)}$ determines a canonical candidate weak graph $G_{\mathrm{cand}}^{(N)}$
+with $1, 21, 685, 43{,}868$ edges for $N = 4, 5, 6, 7$. For $N = 7$, the complement of
+$G_{\mathrm{cand}}^{(7)}$ is the $6$-wheel graph $W_6$, the unique degree-$6$ hub joined to a
+$6$-cycle of outer vertices, with $|\Aut(W_6)| = 12$.
+\end{lemma}
+
+\begin{proof}
+The bound $E_N(X^{(N)}) < U_N$ and the separation of every pair energy from $-1/10$ follow by
+outward-rounded dyadic evaluation of the rational coordinates. The edge counts are immediate
+from the defining inequality $v_{\LJ}(\|x_i-x_j\|) \ge -\tau$. For $N=7$, the complement of
+$G_{\mathrm{cand}}^{(7)}$ consists of six hub--rim edges and six rim-cycle edges; direct
+enumeration gives one vertex of degree $6$ and a $6$-cycle on the remaining vertices, and the
+automorphism group of a wheel is the dihedral group of order $12$.
+\end{proof}
+
+\begin{theorem}[Symmetry and exact energy of $\LJ_7$]\label{thm:hexagon}
+The unique global minimizer $X^{(7)*}$ of Theorem~\ref{thm:main} is the $C_{6v}$-symmetric
+centered regular hexagon of radius
 \[
-  E_7(R) = \underbrace{\left(12 + \frac{6}{3^6} + \frac{3}{4^6}\right)}_{B = \frac{11{,}952{,}857}{995{,}328}} t^2 - 2 \underbrace{\left(12 + \frac{6}{3^3} + \frac{3}{4^3}\right)}_{A = \frac{7{,}067}{576}} t,
+  R^* = \left(\frac{11{,}952{,}857}{12{,}211{,}776}\right)^{1/6} \approx 0.9964346372553197,
 \]
-whose unique minimum occurs at $t^* = A/B = 12{,}211{,}776 / 11{,}952{,}857$, giving $E_7^* = -A^2/B = -149{,}827{,}467 / 11{,}952{,}857$ in~\eqref{eq:E7_exact}.
-The replay verifier confirms in exact \texttt{Fraction} arithmetic that $E_7^*$ lies strictly between \texttt{stationary\_energy\_lower} and \texttt{stationary\_energy\_upper}.
-For $N = 4, 5, 6$, the optimal configurations have lower symmetry and no single-scale rational reduction, so their certified energies are reported via their exact 160-bit Krawczyk intervals (Table~\ref{tab:krawczyk}).
+and
+\[
+  E_7^* = -\frac{\left(12 + \dfrac{6}{3^3} + \dfrac{3}{4^3}\right)^2}{12 + \dfrac{6}{3^6} + \dfrac{3}{4^6}}
+        = -\frac{149{,}827{,}467}{11{,}952{,}857} \approx -12.53486651768694296267.
+\]
+\end{theorem}
 
-% -------------------------------------------------------------------------
-\subsection{Pillar 2: Tier-3 Stationary Separation and Finite Cluster Diameters}\label{sec:pillar2}
-% -------------------------------------------------------------------------
+\begin{proof}
+Once Lemma~\ref{lem:localization} certifies a unique stationary point $X^{(7)*}$ in the Krawczyk
+target box in gauge coordinates, transport the squared-distance enclosure of that box under all
+$12$ wheel automorphisms and verify by exact $160$-bit interval inclusion that every transported
+configuration lies back inside the unique target box. By uniqueness of the fixed point, all $12$
+automorphisms act on $X^{(7)*}$ by plane isometries fixing the hub; the order-$6$ cycle
+permutation acts as a rotation by $\pi/3$, forcing $X^{(7)*}$ to be an exact $C_{6v}$ centered
+regular hexagon of some radius $R > 0$.
 
-At the uniform weak-edge threshold $\tau = 1/10$, the equation $v_{\LJ}(r) = -\tau$ has two positive roots bracketing the well around $r = 1$: a short-branch root with certified upper bound
+On this one-parameter family the $\binom{7}{2}=21$ pairwise distances split into $12$ edges of
+length $R$ (six spokes and six perimeter edges), $6$ next-nearest chords of length $\sqrt{3}\,R$,
+and $3$ diameters of length $2R$. With $t := R^{-6} > 0$, the exact energy is a strictly convex
+quadratic in $t$:
+\[
+  E_7(R) = \underbrace{\left(12 + \frac{6}{3^6} + \frac{3}{4^6}\right)}_{B = \frac{11{,}952{,}857}{995{,}328}} t^2
+         - 2\underbrace{\left(12 + \frac{6}{3^3} + \frac{3}{4^3}\right)}_{A = \frac{7{,}067}{576}} t.
+\]
+Its unique minimum occurs at $t^* = A/B = 12{,}211{,}776/11{,}952{,}857$, giving
+$E_7^* = -A^2/B = -149{,}827{,}467/11{,}952{,}857$. Exact rational arithmetic confirms that
+$E_7^*$ lies strictly between the certified Krawczyk endpoints of Table~\ref{tab:krawczyk}.
+\end{proof}
+
+For $N=4,5,6$, the optimal configurations have lower symmetry and no single-scale rational
+reduction, so their certified energies are reported via their exact $160$-bit Krawczyk intervals
+(Table~\ref{tab:krawczyk}).
+
+\subsection{Stationary separation and finite cluster diameters}\label{sec:pillar2}
+
+At the uniform weak-edge threshold $\tau = 1/10$, the equation $v_{\LJ}(r) = -\tau$ has two
+positive roots bracketing the well around $r = 1$: a short-branch root with certified upper bound
 \[
   r_{\mathrm{short}}(1/10) \le \frac{\scriptstyle 163{,}462{,}865{,}855{,}240{,}083{,}253{,}959{,}927{,}380{,}945{,}451{,}626{,}207{,}808{,}515}{\scriptstyle 182{,}687{,}704{,}666{,}362{,}864{,}775{,}460{,}604{,}089{,}535{,}377{,}456{,}991{,}567{,}872} \approx 0.8947666519,
 \]
-and a long-branch root $r_{\mathrm{weak}}(1/10) \approx 1.6404268805$.
-Eliminating the short branch ($r < r_{\mathrm{short}}$) is essential: once every pair satisfies $r_{ij} \ge r_{\min} > r_{\mathrm{short}}(\tau)$, every weak pair ($v_{\LJ}(r_{ij}) \ge -\tau$) lies strictly on the attractive tail $r_{ij} \ge r_{\mathrm{weak}}(\tau)$.
+and a long-branch root $r_{\mathrm{weak}}(1/10) \approx 1.6404268805$. Eliminating the short
+branch ($r < r_{\mathrm{short}}$) is essential: once every pair satisfies
+$r_{ij} \ge r_{\min} > r_{\mathrm{short}}(\tau)$, every weak pair
+($v_{\LJ}(r_{ij}) \ge -\tau$) lies strictly on the attractive tail
+$r_{ij} \ge r_{\mathrm{weak}}(\tau)$.
 
-Pure energy star-budget bounds (Tier~1: $v_{\LJ}(r_{\min}) \le (N-1) + U_N - L_{N-1} - 1$) yield $r_{\min} = 8937/10000 = 0.8937$ ($N=4$), $541/625 = 0.8656$ ($N=5$), $1697/2000 = 0.8485$ ($N=6$), and $2121/2500 = 0.8484$ ($N=7$), all just short of $r_{\mathrm{short}}(1/10)$.
-We therefore invoke Tier-3 stationary separation: at any stationary $X \in \mathcal{S}_N$, projecting $\nabla_{x_i} E_N(X) = 0$ onto the axis $x_j - x_i$ of a closest pair $(i, j)$ yields the exact axial-force identity
+Pure energy star-budget bounds (Tier~1:
+$v_{\LJ}(r_{\min}) \le (N-1) + U_N - L_{N-1} - 1$) yield
+$r_{\min} = 8937/10000 = 0.8937$ ($N=4$), $541/625 = 0.8656$ ($N=5$),
+$1697/2000 = 0.8485$ ($N=6$), and $2121/2500 = 0.8484$ ($N=7$), all just short of
+$r_{\mathrm{short}}(1/10)$. We therefore invoke Tier-3 stationary separation.
+
+\begin{lemma}[Stationary separation and finite diameter]\label{lem:separation}
+For $N \in \{4,5,6,7\}$, every stationary point $X \in \mathcal{S}_N$ satisfies
 \[
-  \gamma(q_{ij}) + \sum_{k \notin \{i, j\}} \gamma(q_{ik}) \frac{\langle x_j - x_i, x_k - x_i \rangle}{q_{ij}} = 0, \qquad \gamma(q) := 2\bigl(q^{-7} - q^{-4}\bigr),
+  r_{\min} := \min_{i<j} \|x_i - x_j\| \ge \frac{2237}{2500} = 0.8948 > r_{\mathrm{short}}(1/10),
 \]
-combined with a 1024-grid exact lower bound on the two-body field $v_{\LJ}(a) + v_{\LJ}(b)$ and the inductive background bound $L_{N-2}$ on the remaining $N-2$ particles.
-Interval branch-and-bound over normalized triangle coordinates ($1, 1, 9, 23$ cells for $N = 4, 5, 6, 7$) certifies the uniform separation bound
+and consequently every weak pair lies on the attractive tail
+$r_{ij} \ge r_{\mathrm{weak}}(1/10)$. Moreover $\operatorname{diam}(X) \le D_N$ with
+$D_4 = 443/256$, $D_5 = 589/256$, $D_6 = 1373/512$, and $D_7 = 1225/512$.
+\end{lemma}
+
+\begin{proof}
+At any stationary $X \in \mathcal{S}_N$, project $\nabla_{x_i} E_N(X) = 0$ onto the axis
+$x_j - x_i$ of a closest pair $(i,j)$. Writing $q_{ij} = \|x_i-x_j\|^2$ and
+$\gamma(q) := 2(q^{-7} - q^{-4})$, one obtains the exact axial-force identity
 \[
-  r_{\min} = \frac{2237}{2500} = 0.8948 > r_{\mathrm{short}}(1/10) \qquad (N = 4, 5, 6, 7),
+  \gamma(q_{ij}) + \sum_{k \notin \{i, j\}} \gamma(q_{ik}) \frac{\langle x_j - x_i, x_k - x_i \rangle}{q_{ij}} = 0.
 \]
-eliminating short weak edges at every level.
-Combining $L_{N-1}$ and $L_{N-2}$ with the 1024-grid triangle field bound likewise certifies finite diameters $D_4 = 443/256$, $D_5 = 589/256$, $D_6 = 1373/512$, and $D_7 = 1225/512$.
-Since $\mathcal{S}_N \cap \{x_1 = 0\}$ is nonempty, closed (by the Tier-1 energy-only lower bound $r_{\min} > 0$ of this section, which applies to all of $\mathcal{S}_N$; the sharper Tier-3 bound $2237/2500$ is only for stationary points), and bounded (by $D_N < \infty$), compactness gives existence of a global minimizer on $\mathcal{C}_N$; since $\mathcal{C}_N$ is open and $E_N$ smooth on it, every global minimizer is stationary. In Lean, the stationary-gluing assembly theorem takes this existence as the explicit hypothesis \texttt{hattains}; the compactness argument is supplied in the text.
+Combine this identity with a $1024$-grid exact lower bound on the two-body field
+$v_{\LJ}(a) + v_{\LJ}(b)$ and the inductive background bound $L_{N-2}$ on the remaining $N-2$
+particles. Interval branch-and-bound over normalized triangle coordinates ($1, 1, 9, 23$ cells
+for $N = 4, 5, 6, 7$) certifies the uniform bound $r_{\min} = 2237/2500 > r_{\mathrm{short}}(1/10)$.
+Combining $L_{N-1}$ and $L_{N-2}$ with the same $1024$-grid triangle field bound certifies the
+stated diameters $D_N$.
+\end{proof}
 
-% -------------------------------------------------------------------------
-\subsection{Pillar 3: Bitmask-Safe Burnside Census and \texorpdfstring{$k$}{k}-Vertex Deletion Filtering}\label{sec:pillar3}
-% -------------------------------------------------------------------------
+\begin{proposition}[Attainment and stationarity]\label{prop:attainment}
+For $N \in \{4,5,6,7\}$, $E_N$ attains its global minimum on $\mathcal{C}_N$, every global
+minimizer is stationary, and every global minimizer lies in $\mathcal{S}_N$.
+\end{proposition}
 
-For $X \in \mathcal{S}_N$, define its weak graph $G(X)$ on $\{1, \dots, N\}$ by including $\{i, j\}$ whenever $v_{\LJ}(\|x_i - x_j\|) \ge -\tau$.
-Since $v_{\LJ}(r) \ge -1$ globally, counting weak edges yields
+\begin{proof}
+The set $\mathcal{S}_N \cap \{x_1 = 0\}$ is nonempty by Lemma~\ref{lem:witness}, closed because
+the Tier-1 energy-only lower bound gives a positive separation $r_{\min}>0$ on all of
+$\mathcal{S}_N$, and bounded by the diameter bound $D_N < \infty$. Compactness therefore gives
+existence of a global minimizer on $\mathcal{C}_N$; since $\mathcal{C}_N$ is open and $E_N$ is
+smooth on it, every global minimizer is stationary. Finally $E_N(X) \le U_N$ for a global
+minimizer by definition of $U_N$.
+\end{proof}
+
+\subsection{Weak-graph census and \texorpdfstring{$k$}{k}-vertex deletion filtering}\label{sec:pillar3}
+
+For $X \in \mathcal{S}_N$, define its weak graph $G(X)$ on $\{1, \dots, N\}$ by including
+$\{i, j\}$ whenever $v_{\LJ}(\|x_i - x_j\|) \ge -\tau$. Since $v_{\LJ}(r) \ge -1$ globally,
+counting weak edges yields
 \[
   |E(G(X))| \le m_{\max}(N, \tau) := \left\lfloor \frac{\binom{N}{2} + U_N}{1 - \tau} \right\rfloor,
 \]
 evaluating at $\tau = 1/10$ to $m_{\max} = 1, 3, 6, 9$ for $N = 4, 5, 6, 7$.
-Using arbitrary-precision integer edge bitmasks, we enumerate all non-isomorphic unlabeled graphs $G$ on $N$ vertices with $|E(G)| \le m_{\max}$ and certify completeness via the exact Burnside orbit-stabilizer identity
+
+\begin{lemma}[Weak-graph census]\label{lem:census}
+The number of non-isomorphic unlabeled graphs on $N$ vertices with at most $m_{\max}(N,1/10)$
+edges is $2, 8, 54, 374$ for $N = 4, 5, 6, 7$ (total $438$). Exact $k$-vertex deletion
+filtering ($k \in \{1,2,3\}$) removes $0, 1, 12, 231$ graphs ($244$ total), leaving
+$2, 7, 42, 143$ retained graphs ($194$ total): $190$ non-candidate graphs and $4$ candidate
+graphs, one for each $N$.
+\end{lemma}
+
+\begin{proof}
+The edge bound follows because each of the $w$ weak edges contributes at least $-\tau$ and each
+of the $\binom{N}{2}-w$ remaining pairs at least $-1$, so
+$U_N \ge E_N(X) \ge -\binom{N}{2} + (1-\tau)w$. Enumerating unlabeled graphs and certifying
+completeness uses the Burnside orbit-stabilizer identity
 \[
   \sum_{[G] : |E(G)| = k} \frac{N!}{|\Aut(G)|} = \binom{\binom{N}{2}}{k}, \qquad 0 \le k \le m_{\max},
 \]
-producing $2 + 8 + 54 + 374 = 438$ raw isomorphism classes.
+with integer edge bitmasks. For deletion filtering, removing $k$ vertices incident to $w_S$ weak
+edges leaves an $(N-k)$-particle subcluster of energy at least $L_{N-k}$, while the deleted
+$e_S = k(N-k) + \binom{k}{2}$ pairs contribute at least $-e_S + (1-\tau)w_S$. Hence
+$L_{N-k} - e_S + (1-\tau)w_S > U_N$ excludes $G$ analytically; evaluating this criterion over
+all $438$ graphs yields the stated removal counts.
+\end{proof}
 
-Before invoking semidefinite relaxations, we apply exact $k$-vertex deletion filtering ($k \in \{1, 2, 3\}$): removing $k$ vertices incident to $w_S$ weak edges leaves an $(N-k)$-particle subcluster of energy at least $L_{N-k}$, while the $e_S = k(N-k) + \binom{k}{2}$ deleted pairs contribute at least $-e_S + (1-\tau)w_S$.
-Whenever $L_{N-k} - e_S + (1-\tau)w_S > U_N$, the graph $G$ is excluded analytically.
-Deletion filtering removes $0, 1, 12, 231$ graphs ($244$ total), leaving $2, 7, 42, 143$ retained graphs ($194$ total): $190$ non-candidate graphs requiring branch-and-bound exclusion and $4$ unique candidate graphs (Table~\ref{tab:census}).
+\subsection{Two-dimensional spectral Gram relaxations}\label{sec:pillar4}
 
-% -------------------------------------------------------------------------
-\subsection{Pillar 4: Two-Dimensional Rank-2 Spectral Gram Relaxations and Exact Duals}\label{sec:pillar4}
-% -------------------------------------------------------------------------
+To exclude each of the $190$ non-candidate weak graphs over its squared-distance root box
+$q_e \in [q_e^{\mathrm{lo}}, q_e^{\mathrm{hi}}]$ ($e \in \{1, \dots, m\}$, $m = \binom{N}{2}$),
+where weak edges have $q_e \in [r_{\mathrm{weak}}^2, D_N^2]$ and strong edges
+$q_e \in [r_{\min}^2, r_{\mathrm{weak}}^2]$, we lift squared distances $s_e = q_e$ to pairwise
+products $W_{ef} = q_e q_f$, pair energies $\varepsilon_e = V(q_e)$, and pair virials
+$\tau_e = 2(q_e^{-6} - q_e^{-3})$. Every planar stationary configuration in the box satisfies
+the following exact convex constraints, adapted to $d = 2$.
 
-To exclude each of the $190$ non-candidate weak graphs over its squared-distance root box $q_e \in [q_e^{\mathrm{lo}}, q_e^{\mathrm{hi}}]$ ($e \in \{1, \dots, m\}$, $m = \binom{N}{2}$), where weak edges have $q_e \in [r_{\mathrm{weak}}^2, D_N^2]$ and strong edges $q_e \in [r_{\min}^2, r_{\mathrm{weak}}^2]$, we lift squared distances $s_e = q_e$ to pairwise products $W_{ef} = q_e q_f$, pair energies $\varepsilon_e = V(q_e)$, and pair virials $\tau_e = 2(q_e^{-6} - q_e^{-3})$.
-Every planar stationary configuration in the box satisfies the following exact convex constraints, adapted to $d = 2$:
-
-\begin{enumerate}[label=(\arabic*),leftmargin=2em]
-  \item \textbf{Three Exact Positive Semidefinite Cones.}
-  Let $J = I_N - \frac{1}{N}\mathbf{1}\mathbf{1}^\top$ be the centering matrix and $S(s)$ the symmetric squared-distance matrix ($S_{ii}=0$, $S_{ij}=s_{\{i,j\}}$). Every $X \in (\R^2)^N$ satisfies:
-  \begin{itemize}[leftmargin=1.4em]
-    \item \emph{2D Traceless Direction-Tensor Gram} $K^{(2)}(W) \succeq 0$: assigning to each edge $e = (i,j)$ the traceless symmetric tensor $T_e = (x_i - x_j)(x_i - x_j)^\top - \frac{q_e}{2} I_2$, the Frobenius products $\langle T_e, T_f \rangle_F = \langle x_i - x_j, x_k - x_l \rangle^2 - \frac{1}{2} q_e q_f$ are exact linear functions of $W$ with common rational denominator $M_2 = \mathrm{lcm}(4, 2) = 4$ (versus $M_3 = 12$ in $\R^3$), and $K^{(2)}(W)_{ef} := \langle T_e, T_f \rangle_F$ is a Gram matrix hence positive semidefinite.
-    \item \emph{Centered Gram} $G(s) + \frac{1}{N}\mathbf{1}\mathbf{1}^\top = -\frac{1}{2}JS(s)J + \frac{1}{N}\mathbf{1}\mathbf{1}^\top \succeq 0$ (adding $\frac{1}{N}\mathbf{1}\mathbf{1}^\top$ preserves PSD while removing the fixed null vector $\mathbf{1}$).
-    \item \emph{Shor Lift} $\begin{pmatrix} 1 & s^\top \\ s & W \end{pmatrix} \succeq 0$.
-  \end{itemize}
-
-  \item \textbf{Exact 2D Rank-2 Lifted Distance Moments.}
-  The centered Gram matrix $G_K$ of any $k$-particle subcluster $E'$ ($3 \le k \le N$) in $\R^2$ has $\operatorname{rank}(G_K) \le 2$, so Cauchy--Schwarz gives $\Tr(G_K)^2 \le 2\Tr(G_K^2)$.
-  In squared distances this yields two linear inequalities in $W$ on every $k$-clique $E'$:
+\begin{lemma}[Valid two-dimensional convex constraints]\label{lem:sdp}
+Let $X \in (\R^2)^N$ have squared-distance matrix $s$ and let $W_{ef} = s_e s_f$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item \emph{(Traceless direction-tensor Gram)} with
+  $T_e = (x_i - x_j)(x_i - x_j)^\top - \frac{q_e}{2} I_2$ and
+  $\langle T_e, T_f\rangle_F = \langle x_i-x_j, x_k-x_l\rangle^2 - \frac{1}{2}q_e q_f$,
+  the matrix $K^{(2)}(W)_{ef} := \langle T_e,T_f\rangle_F$ is a Gram matrix and hence
+  $K^{(2)}(W) \succeq 0$; its entries are exact linear functions of $W$ with common rational
+  denominator $M_2 = 4$ (versus $M_3 = 12$ in $\R^3$).
+  \item \emph{(Centered Gram)} $G(s) + \frac{1}{N}\mathbf{1}\mathbf{1}^\top
+  = -\frac{1}{2} J S(s) J + \frac{1}{N}\mathbf{1}\mathbf{1}^\top \succeq 0$, where
+  $J = I_N - \frac{1}{N}\mathbf{1}\mathbf{1}^\top$ and $S(s)$ is the symmetric squared-distance
+  matrix ($S_{ii}=0$, $S_{ij}=s_{\{i,j\}}$).
+  \item \emph{(Shor lift)} $\begin{pmatrix} 1 & s^\top \\ s & W \end{pmatrix} \succeq 0$.
+  \item \emph{(Rank-2 distance moments)} for every $k$-clique $E'$ ($3 \le k \le N$),
   \begin{equation}\label{eq:moments_2d}
     \frac{3}{k^2} \sum_{e, f \in E'} W_{ef} - \sum_{e \in E'} W_{ee} \le 0,
     \qquad
     \sum_{e, f \in E'} \frac{k\,\ov(e,f) - 1}{k^2} W_{ef} - \sum_{e \in E'} W_{ee} \le 0,
   \end{equation}
-  where $\ov(e,f) := |e \cap f| \in \{0, 1, 2\}$.
-  Both are strictly tighter than their three-dimensional counterparts ($\frac{8}{3k^2}$ and $\frac{3k\,\ov(e,f)-4}{3k^2}$ in~\cite{Li2026}) and are formalized for general $(d, N)$ in Lean~4.
-
-  \item \textbf{Three-Dimensional Compression Spectral Cuts.}
-  Whenever a primal SDP solution has a third positive Gram eigenvalue $\lambda_3(G(s)) > 10^{-4}$, we extract dyadic $3 \times N$ compression matrices $T$ and emit exact linear inequalities in $(s, W)$ enforcing either the rank-2 trace bound $\Tr(T G(s) T^\top)^2 \le 2\|T G(s) T^\top\|_F^2$ (\texttt{rank\_trace}) or a Frobenius ball cut centered at a dyadic $3\times 3$ matrix $C$ (\texttt{rank\_frobenius}) whose top two eigenvalue upper bounds are certified in exact rational arithmetic by Sylvester inertia (Gaussian elimination pivots).
-
-  \item \textbf{Potential Envelopes, Virial Coupling, Symmetry, and Planar Projection.}
-  Each box model incorporates exact rational tangent/secant and quadratic envelopes for $V(q)$ and $\tau(q)$, the stationary virial equality $\sum_e \tau_e = 0$ coupled with the exact Lennard--Jones identity $2\varepsilon_e - \tau_e = -2q_e^{-3}$, McCormick RLT inequalities on $W_{ef}$, Heron and weighted triangle inequalities, subcluster lower-bound rows $\sum_{e \in E'} \varepsilon_e \ge L_{|E'|}$, and stabilizer-respecting symmetry-breaking \texttt{order} chains with orbit averaging.
-  For $N = 6$ and $N = 7$, exact interval planar distance projection (\texttt{project\_planar\_distances}) propagates the two-orientation height identity in $\R^2$ across every anchor edge $(a, b)$ and solves the resulting parity constraints via graph bipartition, either pruning inconsistent boxes analytically or tightening squared-distance bounds on a $2^{-24}$ dyadic grid before invoking the SDP.
+  where $\ov(e,f) := |e \cap f| \in \{0,1,2\}$.
 \end{enumerate}
+\end{lemma}
 
-Offline certificate construction uses Clarabel~\cite{GoulartChen2024} to compute numerical dual multipliers for each branch-and-bound leaf.
-Every dual PSD block $Z \succeq 0$ is eigendecomposed and rounded into exact \textbf{44-bit integer outer-product factors} ($Z_{\mathrm{exact}} = 2^{-88} \sum_\ell v_\ell v_\ell^\top$, $v_\ell \in \mathbb{Z}^p$), guaranteeing positive semidefiniteness algebraically without floating-point tolerances.
-Exact \texttt{Fraction} evaluation of the Lagrangian over the finite variable box yields either a strict energy lower bound exceeding $U_N$ (\texttt{dual} leaf) or a strict Farkas infeasibility proof (\texttt{farkas} leaf).
-All $190$ non-candidate weak graphs are excluded, with $2{,}786$ total tree nodes ($9, 166, 1{,}841, 770$ for $N = 4, 5, 6, 7$; Table~\ref{tab:census}).
+\begin{proof}
+(i) The Frobenius product identity is a direct expansion of
+$\operatorname{tr}(T_e T_f)$ using $\operatorname{tr}(T_e)=0$ and $T_e = v_e v_e^\top - \frac{q_e}{2}I_2$
+with $v_e = x_i - x_j$. Since $K^{(2)}(W)$ is the Gram matrix of the matrices $T_e$ in the
+Frobenius inner product, it is positive semidefinite; multiplying by the common denominator
+$M_2=4$ makes its entries linear in $W$.
+(ii) The matrix $-\frac{1}{2}JSJ$ is the Gram matrix of the centered coordinates
+$x_i - \bar x$, hence positive semidefinite; adding the rank-one matrix $\frac{1}{N}\mathbf{1}\mathbf{1}^\top$
+keeps it positive semidefinite while removing the fixed null vector $\mathbf{1}$.
+(iii) is the standard Shor relaxation of the moment matrix $\begin{pmatrix}1&s^\top\\s&W\end{pmatrix}$.
+(iv) The centered Gram matrix $G_K$ of any $k$-particle subcluster in $\R^2$ has rank at most
+$2$, so Cauchy--Schwarz gives $\Tr(G_K)^2 \le 2\Tr(G_K^2)$; expanding both sides in terms of
+squared distances $W_{ef}$ yields the two displayed linear inequalities. The same rank bound
+applies to every compression $T G(s) T^\top$ with a $3\times N$ matrix $T$: if
+$\lambda_3(G(s)) > 10^{-4}$, one extracts a dyadic compression and enforces either
+$\Tr(TG(s)T^\top)^2 \le 2\|TG(s)T^\top\|_F^2$ or a Frobenius ball cut around a dyadic
+$3\times 3$ centre whose top two eigenvalue bounds are certified by Sylvester inertia.
+\end{proof}
+
+Each box model additionally incorporates exact rational tangent/secant and quadratic envelopes
+for $V(q)$ and $\tau(q)$, the stationary virial equality $\sum_e \tau_e = 0$ coupled with the
+exact Lennard--Jones identity $2\varepsilon_e - \tau_e = -2q_e^{-3}$, McCormick RLT inequalities
+on $W_{ef}$, Heron and weighted triangle inequalities, subcluster lower-bound rows
+$\sum_{e \in E'} \varepsilon_e \ge L_{|E'|}$, and stabilizer-respecting symmetry-breaking order
+chains with orbit averaging. For $N = 6$ and $N = 7$, exact interval planar distance projection
+propagates the two-orientation height identity in $\R^2$ across every anchor edge $(a,b)$ and
+solves the resulting parity constraints via graph bipartition, either pruning inconsistent boxes
+analytically or tightening squared-distance bounds on a $2^{-24}$ dyadic grid before invoking the
+relaxation.
+
+Offline certificate construction computes numerical dual multipliers for each branch-and-bound
+leaf; every dual PSD block $Z \succeq 0$ is eigendecomposed and rounded into exact 44-bit integer
+outer-product factors ($Z_{\mathrm{exact}} = 2^{-88}\sum_\ell v_\ell v_\ell^\top$,
+$v_\ell \in \mathbb{Z}^p$), guaranteeing positive semidefiniteness algebraically without
+floating-point tolerances. Exact rational evaluation of the Lagrangian over the finite variable
+box yields either a strict energy lower bound exceeding $U_N$ (dual leaf) or a strict Farkas
+infeasibility proof (Farkas leaf). All $190$ non-candidate weak graphs are excluded, with
+$2{,}786$ total tree nodes ($9, 166, 1{,}841, 770$ for $N = 4, 5, 6, 7$; Table~\ref{tab:census}).
+
+\subsection{Candidate localization, Krawczyk contraction, and rigidity}\label{sec:pillar5}
+
+For each level's surviving candidate weak graph $G_{\mathrm{cand}}^{(N)}$, we run a single-pass
+localization branch-and-bound augmented with strong anchor orders (breaking permutation symmetry
+to one ordered reference orbit), curved force-projection rows from stationarity
+$\sum_{j \neq i} \gamma(q_{ij})(x_i - x_j) = 0$ via $\gamma_e q_e = \tau_e$, and exact Gram-ball
+distance bounds around the reference configuration. Every branch leaf is closed either by
+exclusion below $U_N$ (exact dual/Farkas or analytic planar/order infeasibility), or by
+certification that it lies in a Gram-distance neighborhood mapping via orthogonal Procrustes
+alignment into a Frobenius ball of radius $R_{\max} = 1/32$ in the $(2N - 3)$-dimensional
+rigid-motion slice orthogonal to translations and planar rotations around the reference
+stationary point.
+
+\begin{lemma}[Localization and rigidity closure]\label{lem:localization}
+Within the Frobenius ball of radius $R_{\max}=1/32$ in the $(2N-3)$-dimensional rigid-motion
+slice, two exact $160$-bit interval certificates hold:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item in the $(2N-3)$ minimal gauge coordinates, the $160$-bit interval Krawczyk operator maps
+  the critical box strictly into its interior, proving existence and uniqueness of a stationary
+  point $Y^*$ inside the box and yielding the exact rational stationary energy intervals in
+  Table~\ref{tab:krawczyk};
+  \item partitioning the radial segment $t \in [0,1]$ into $K=32$ equal subintervals and bounding
+  the projected Hessian on each slice via Gershgorin positivity certifies strict quadratic growth
+  $E_N(Y^* + D) > E_N(Y^*)$ for every nonzero displacement $D$ in the rigid-motion slice with
+  $\|D\|_F \le R_{\max}$.
+\end{enumerate}
+Consequently, across $N=4,5,6,7$ the four localization trees contain $14, 68, 92, 148$ leaves
+($322$ total), with $1, 2, 1, 8$ localized ($12$ total) and zero open leaves.
+\end{lemma}
+
+\begin{proof}
+Part (a) is the interval Krawczyk contraction theorem~\cite{Krawczyk1969}: the interval Newton
+operator maps the critical box into its interior, so by Brouwer's fixed-point theorem combined
+with invertibility of the interval Jacobian there is a unique stationary point in the box. Part
+(b) uses the Taylor integral formula with remainder on each of the $32$ slices; Gershgorin
+positivity certifies that the projected Hessian is positive definite throughout the ball, hence
+strict quadratic growth. Each localized leaf is closed by one of the Krawczyk, rigidity, or Gram
+ball closures, and all closed leaves glue to the single common reference configuration in the
+same ordered reference orbit; uniqueness follows from the single Krawczyk fixed point together
+with the rigidity ball around that reference point.
+\end{proof}
+
+Rounding each certified stationary energy lower endpoint downward to nine decimal places yields
+$L_N$ for the next inductive step. The solver-free replay and finite audits of the certificate
+layer are collected in Section~\ref{sec:trust}.
 
 \begin{table}[t]
 \centering
-\caption{Weak-graph census, non-candidate exclusion, candidate localization, and author-run solver-independent replay metrics across $N = 4, 5, 6, 7$ at $\tau = 1/10$ (from \texttt{master\_lj2d\_4\_7\_report.json}).}
+\caption{Weak-graph census, non-candidate exclusion, candidate localization, and author-run solver-independent replay metrics across $N = 4, 5, 6, 7$ at $\tau = 1/10$.}
 \label{tab:census}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -501,16 +679,16 @@ All $190$ non-candidate weak graphs are excluded, with $2{,}786$ total tree node
 Metric & $N = 4$ & $N = 5$ & $N = 6$ & $N = 7$ & Total / Global \\
 \midrule
 Max weak edges $m_{\max}(\tau = 1/10)$ & $1$ & $3$ & $6$ & $9$ & --- \\
-Burnside raw weak graphs (\texttt{graphs\_raw}) & $2$ & $8$ & $54$ & $374$ & $438$ \\
+Burnside raw weak graphs & $2$ & $8$ & $54$ & $374$ & $438$ \\
 Vertex-deletion exclusions ($k \le 3$) & $0$ & $1$ & $12$ & $231$ & $244$ \\
-Retained weak graphs (\texttt{graphs\_filtered}) & $2$ & $7$ & $42$ & $143$ & $194$ \\
+Retained weak graphs & $2$ & $7$ & $42$ & $143$ & $194$ \\
 Non-candidate exclusion trees & $1$ & $6$ & $41$ & $142$ & \textbf{$190$} \\
 Remaining unexcluded non-candidates & $0$ & $0$ & $0$ & $0$ & \textbf{$0$} \\
 Total exclusion tree nodes & $9$ & $166$ & $1{,}841$ & $770$ & \textbf{$2{,}786$} \\
 \midrule
 Localization leaves (total / localized / open) & $14 / 1 / 0$ & $68 / 2 / 0$ & $92 / 1 / 0$ & $148 / 8 / 0$ & \textbf{$322 / 12 / 0$} \\
 Ordered reference orbits & $1$ & $1$ & $1$ & $1$ & all $1$ \\
-Localization \& uniqueness flags & \texttt{true}/\texttt{true} & \texttt{true}/\texttt{true} & \texttt{true}/\texttt{true} & \texttt{true}/\texttt{true} & all verified \\
+Localization \& uniqueness checks & passed & passed & passed & passed & all verified \\
 \midrule
 Solver-free replay time (s, 4 workers) & $1.83$ & $16.60$ & $208.27$ & $207.76$ & \textbf{$443.15$}$^{\dagger}$ \\
 Solver-free peak RSS (KiB / MiB) & $31{,}004 / 30.3$ & $38{,}824 / 37.9$ & $71{,}704 / 70.0$ & $150{,}580 / 147.1$ & \textbf{$150{,}580\,\mathrm{KiB}$}$^{\ddagger}$ \\
@@ -518,68 +696,11 @@ Solver-free peak RSS (KiB / MiB) & $31{,}004 / 30.3$ & $38{,}824 / 37.9$ & $71{,
 \end{tabular}
 \begin{flushleft}
 \scriptsize
-$^{\dagger}$End-to-end wall time $443.151\,\mathrm{s}$ includes the four level replays ($434.464\,\mathrm{s}$ combined) plus the 198-file SHA-256 manifest check, \texttt{row\_family\_soundness} ($7.739\,\mathrm{s}$), and \texttt{separation\_identities} ($0.687\,\mathrm{s}$).\\
+$^{\dagger}$End-to-end wall time $443.151\,\mathrm{s}$ includes the four level replays ($434.464\,\mathrm{s}$ combined) plus the $198$-file SHA-256 manifest check, row-family soundness ($7.739\,\mathrm{s}$), and separation identities ($0.687\,\mathrm{s}$).\\
 $^{\ddagger}150{,}580\,\mathrm{KiB} = 147.05\,\mathrm{MiB} = 154.19\,\mathrm{MB}$.
 \end{flushleft}
 \end{table}
 
-% -------------------------------------------------------------------------
-\subsection{Pillar 5: Single-Pass Candidate Localization, Krawczyk Contraction, and Procrustes Rigidity}\label{sec:pillar5}
-% -------------------------------------------------------------------------
-
-For each level's surviving candidate weak graph $G_{\mathrm{cand}}^{(N)}$, we run a single-pass localization branch-and-bound augmented with \texttt{strong\_anchor\_orders} (breaking permutation symmetry to \texttt{reference\_orbits\_ordered = 1}), curved force-projection rows from stationarity $\sum_{j \neq i} \gamma(q_{ij})(x_i - x_j) = 0$ via $\gamma_e q_e = \tau_e$, and exact Gram-ball distance bounds around the reference configuration.
-Every branch leaf is closed either by exclusion below $U_N$ (exact SDP dual/Farkas or analytic planar/order infeasibility), or by certification that it lies in a Gram-distance neighborhood mapping via orthogonal Procrustes alignment into a Frobenius ball of radius $R_{\max} = 1/32$ in the $(2N - 3)$-dimensional rigid-motion slice orthogonal to translations and planar rotations around the reference stationary point.
-
-Within that ball we combine two exact 160-bit interval certificates:
-\begin{enumerate}[label=(\alph*),leftmargin=2em]
-  \item \emph{Krawczyk Contraction}~\cite{Krawczyk1969}: in the $(2N-3)$ minimal gauge coordinates, the 160-bit interval Krawczyk operator maps the critical box strictly into the interior of the target box, proving existence and uniqueness of a stationary point $Y^*$ inside the box and yielding the exact rational stationary energy intervals in Table~\ref{tab:krawczyk}.
-  \item \emph{32-Slice Taylor-Integral Hessian Rigidity}: partitioning the radial segment $t \in [0, 1]$ into $K = 32$ equal subintervals and bounding the projected Hessian on each slice via Gershgorin positivity certifies strict quadratic growth $E_N(Y^* + D) > E_N(Y^*)$ for every nonzero displacement $D$ in the rigid-motion slice with $\|D\|_F \le R_{\max} = 1/32$.
-\end{enumerate}
-Across $N = 4, 5, 6, 7$, the four localization trees contain $14, 68, 92, 148$ leaves ($322$ total), with $1, 2, 1, 8$ localized ($12$ total) and \textbf{zero open leaves} (\texttt{open\_leaves = 0}), certifying global optimality and uniqueness modulo $\E(2) \times S_N$.
-Multiple localized leaves at one level are not distinct minimizers: each localized leaf is closed by one of three closure types (\texttt{krawczyk}, \texttt{rigidity\_ball}, or \texttt{gram\_ball}), gluing all surviving leaves in that level to the single common reference configuration in the same ordered reference orbit (after relabeling and Procrustes alignment into the single reference ball); the verifier requires \texttt{reference\_orbits\_ordered = 1}, and uniqueness follows from the single Krawczyk fixed point together with the rigidity ball around that reference point.
-Rounding each certified \texttt{stationary\_energy\_lower} downward to nine decimal places yields $L_N$ for the next inductive step.
-
-% -------------------------------------------------------------------------
-\subsection{Pillar 6: Solver-Free Exact \texttt{Fraction} Replay and Finite Audit Checks}\label{sec:pillar6}
-% -------------------------------------------------------------------------
-
-To decouple proof validity from Clarabel, NumPy, and all floating-point libraries, the standalone verifier \texttt{verify\_lj2d\_4\_7.py} (distributed at \nolinkurl{studies/morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py}) executes under \texttt{python3 -B -S} (disabling bytecode caches and blocking third-party \texttt{site-packages}), installs a \texttt{NoClarabel} import interceptor at \texttt{sys.meta\_path[0]}, enforces a per-process virtual memory cap (\texttt{RLIMIT\_AS = 1.1875\,GiB}), and pins all numerical thread variables to~$1$.
-Using only standard-library exact \texttt{fractions.Fraction} and self-contained 160-bit integer dyadic arithmetic, a single offline author-run completes with \texttt{status = "verified"}, \texttt{clarabel\_imported = false}, \texttt{total\_failures = 0}, wall-clock time $443.15\,\mathrm{s}$ (4 processes), and peak RSS $150{,}580\,\mathrm{KiB}$ ($147.05\,\mathrm{MiB}$ / $154.19\,\mathrm{MB}$).
-Alongside full replay of all $198$ SHA-256-verified certificate files, the verifier runs three finite audit checks (each reported with zero violations):
-\begin{itemize}[leftmargin=1.6em]
-  \item \texttt{row\_family\_soundness} ($7.74\,\mathrm{s}$): evaluates every inequality family, PSD cone, virial identity, force-projection identity, and orbit-averaged lift across $1{,}024$ physical planar configurations ($0$ violations);
-  \item \texttt{separation\_identities} ($0.69\,\mathrm{s}$): audits axial-force ($1{,}536$ checks), axial-geometry ($3{,}072$), field-slack ($512$), profile-slack ($256$), and background-slack ($256$) identities across $128$ configurations ($0$ violations);
-  \item \texttt{archive\_box\_audit}: deterministically audits every lifted and scalar corner/endpoint constraint across all certified boxes, totaling \textbf{$8{,}718{,}016$ checks} ($4{,}052{,}912$ RLT corners, $1{,}425{,}362$ order-RLT corners, $1{,}285{,}920$ force-product corners, $1{,}542{,}448$ lifted potential/virial endpoints, $337{,}086$ scalar endpoints, and $74{,}288$ force-$\gamma q$ corners) with \textbf{$0$ violations}.
-\end{itemize}
-These are finite sampling and endpoint checks, not soundness proofs. Evaluating a row family on $1{,}024$ configurations cannot establish that the inequality family holds for all configurations, and for a nonconvex residual such as a tangent/secant envelope the two box endpoints do not control an interior minimum. Their role is to catch implementation errors in the replayed rows, not to discharge row-family validity.
-
-\paragraph{Row-family validity boundary.}
-The Lean theorem \texttt{lp\_sdp\_dual\_certificate\_sound} takes row validity as the hypotheses \texttt{hA} (each linear row holds at the physical point) and \texttt{hP} (each cone row is positive semidefinite at the physical point); it proves ``if the rows are valid, the dual bound holds'', not that the rows are valid. Table~\ref{tab:rowfamily} lists which row families have a Lean theorem and which are supported only by the written derivation and the finite audits above. The four soundness theorems are stated abstractly and are not instantiated with concrete certificate data anywhere in the Lean sources; the match between the kernel statement and the Python replay is a human correspondence.
-
-\begin{table}[t]
-\centering
-\caption{Row-family validity matrix for the $190$ non-candidate weak graphs. ``Lean theorem'' means a theorem in \texttt{GeneralSoundnessKernel.lean} or \texttt{LJ2DSeparationAndWitness.lean} whose statement covers the family; otherwise validity rests on the written derivation in \S\ref{sec:pillar4} and, at most, the finite audits of this subsection.}
-\label{tab:rowfamily}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}X}
-\toprule
-Row / cone family & Validated by \\
-\midrule
-\texttt{cone:tensor} (traceless direction-tensor Gram $K^{(d)}(W)\succeq 0$) & Lean: \texttt{traceless\_tensor\_gram\_psd} (+ \texttt{\_dim2}, \texttt{\_dim3}) \\
-\texttt{cone:centered\_gram}, \texttt{cone:shor} & Lean: \texttt{centered\_gram\_psd}, \texttt{shor\_lift\_psd} \\
-\texttt{row:distance\_moment}, \texttt{row:centered\_moment} & Lean: \texttt{rank\_d\_distance\_moment\_ineq}, \texttt{rank\_d\_centered\_distance\_moment\_ineq} \\
-\texttt{identity:virial}, \texttt{identity:force\_projection} & Lean: \texttt{lj2d\_stationary\_virial\_zero}, \texttt{lj2d\_stationary\_axial\_force\_balance} \\
-\texttt{row:energy\_lower}, \texttt{row:energy\_upper} (weak-edge budgets) & Lean: \texttt{energy\_ge\_weak\_edge\_count}, \texttt{weak\_edge\_count\_le} \\
-\midrule
-\texttt{row:Heron}, \texttt{row:triangle}, \texttt{row:RLT}, \texttt{row:order}, \texttt{row:order\_RLT}, \texttt{row:pair\_minimum} & No Lean theorem; written derivation + finite audits \\
-Tangent/secant envelopes for potential and virial (\texttt{row:potential\_energy/gamma/tau}, \texttt{row:LJ\_virial\_tangent/secant}), \texttt{corner:force\_*}, \texttt{curved\_force\_rows} & No Lean theorem; written derivation + finite audits \\
-\texttt{equality:orbit\_average}, \texttt{orbit\_averaged\_lifts}, planar projection \texttt{project\_planar\_distances} & No Lean theorem; written derivation + finite audits \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-% =========================================================================
 \section{Formal Verification Framework and Trust Boundary Analysis}\label{sec:trust}
 % =========================================================================
 
@@ -619,6 +740,47 @@ Unlike 3D $\LJ_8$ proofs that import external $L_5, L_6, L_7$ bounds, this 2D se
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\subsection{Solver-free exact rational replay and finite audit checks}\label{sec:pillar6}
+% -------------------------------------------------------------------------
+
+To decouple proof validity from Clarabel, NumPy, and all floating-point libraries, the standalone verifier \texttt{verify\_lj2d\_4\_7.py} (distributed at \nolinkurl{studies/morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py}) executes under \texttt{python3 -B -S} (disabling bytecode caches and blocking third-party \texttt{site-packages}), installs a \texttt{NoClarabel} import interceptor at \texttt{sys.meta\_path[0]}, enforces a per-process virtual memory cap (\texttt{RLIMIT\_AS = 1.1875\,GiB}), and pins all numerical thread variables to~$1$.
+Using only standard-library exact \texttt{fractions.Fraction} and self-contained 160-bit integer dyadic arithmetic, a single offline author-run completes with \texttt{status = "verified"}, \texttt{clarabel\_imported = false}, \texttt{total\_failures = 0}, wall-clock time $443.15\,\mathrm{s}$ (4 processes), and peak RSS $150{,}580\,\mathrm{KiB}$ ($147.05\,\mathrm{MiB}$ / $154.19\,\mathrm{MB}$).
+Alongside full replay of all $198$ SHA-256-verified certificate files, the verifier runs three finite audit checks (each reported with zero violations):
+\begin{itemize}[leftmargin=1.6em]
+  \item \texttt{row\_family\_soundness} ($7.74\,\mathrm{s}$): evaluates every inequality family, PSD cone, virial identity, force-projection identity, and orbit-averaged lift across $1{,}024$ physical planar configurations ($0$ violations);
+  \item \texttt{separation\_identities} ($0.69\,\mathrm{s}$): audits axial-force ($1{,}536$ checks), axial-geometry ($3{,}072$), field-slack ($512$), profile-slack ($256$), and background-slack ($256$) identities across $128$ configurations ($0$ violations);
+  \item \texttt{archive\_box\_audit}: deterministically audits every lifted and scalar corner/endpoint constraint across all certified boxes, totaling \textbf{$8{,}718{,}016$ checks} ($4{,}052{,}912$ RLT corners, $1{,}425{,}362$ order-RLT corners, $1{,}285{,}920$ force-product corners, $1{,}542{,}448$ lifted potential/virial endpoints, $337{,}086$ scalar endpoints, and $74{,}288$ force-$\gamma q$ corners) with \textbf{$0$ violations}.
+\end{itemize}
+These are finite sampling and endpoint checks, not soundness proofs. Evaluating a row family on $1{,}024$ configurations cannot establish that the inequality family holds for all configurations, and for a nonconvex residual such as a tangent/secant envelope the two box endpoints do not control an interior minimum. Their role is to catch implementation errors in the replayed rows, not to discharge row-family validity.
+
+\paragraph{Row-family validity boundary.}
+The Lean theorem \texttt{lp\_sdp\_dual\_certificate\_sound} takes row validity as the hypotheses \texttt{hA} (each linear row holds at the physical point) and \texttt{hP} (each cone row is positive semidefinite at the physical point); it proves ``if the rows are valid, the dual bound holds'', not that the rows are valid. Table~\ref{tab:rowfamily} lists which row families have a Lean theorem and which are supported only by the written derivation and the finite audits above. The four soundness theorems are stated abstractly and are not instantiated with concrete certificate data anywhere in the Lean sources; the match between the kernel statement and the Python replay is a human correspondence.
+
+\begin{table}[t]
+\centering
+\caption{Row-family validity matrix for the $190$ non-candidate weak graphs. ``Lean theorem'' means a theorem in \texttt{GeneralSoundnessKernel.lean} or \texttt{LJ2DSeparationAndWitness.lean} whose statement covers the family; otherwise validity rests on the written derivation in \S\ref{sec:pillar4} and, at most, the finite audits of this subsection.}
+\label{tab:rowfamily}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+Row / cone family & Validated by \\
+\midrule
+\texttt{cone:tensor} (traceless direction-tensor Gram $K^{(d)}(W)\succeq 0$) & Lean: \texttt{traceless\_tensor\_gram\_psd} (+ \texttt{\_dim2}, \texttt{\_dim3}) \\
+\texttt{cone:centered\_gram}, \texttt{cone:shor} & Lean: \texttt{centered\_gram\_psd}, \texttt{shor\_lift\_psd} \\
+\texttt{row:distance\_moment}, \texttt{row:centered\_moment} & Lean: \texttt{rank\_d\_distance\_moment\_ineq}, \texttt{rank\_d\_centered\_distance\_moment\_ineq} \\
+\texttt{identity:virial}, \texttt{identity:force\_projection} & Lean: \texttt{lj2d\_stationary\_virial\_zero}, \texttt{lj2d\_stationary\_axial\_force\_balance} \\
+\texttt{row:energy\_lower}, \texttt{row:energy\_upper} (weak-edge budgets) & Lean: \texttt{energy\_ge\_weak\_edge\_count}, \texttt{weak\_edge\_count\_le} \\
+\midrule
+\texttt{row:Heron}, \texttt{row:triangle}, \texttt{row:RLT}, \texttt{row:order}, \texttt{row:order\_RLT}, \texttt{row:pair\_minimum} & No Lean theorem; written derivation + finite audits \\
+Tangent/secant envelopes for potential and virial (\texttt{row:potential\_energy/gamma/tau}, \texttt{row:LJ\_virial\_tangent/secant}), \texttt{corner:force\_*}, \texttt{curved\_force\_rows} & No Lean theorem; written derivation + finite audits \\
+\texttt{equality:orbit\_average}, \texttt{orbit\_averaged\_lifts}, planar projection \texttt{project\_planar\_distances} & No Lean theorem; written derivation + finite audits \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
 
 Two formalization details in Layer~A merit mention.
 First, in Mathlib's real division convention $0^{-1} = 0$, which would assign a spurious pair energy $V(0) = 0$ to colliding particles if \texttt{GlobalMinimizer} were quantified over all $X \in (\R^2)^N$.
