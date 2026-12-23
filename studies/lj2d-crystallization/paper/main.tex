@@ -1,16 +1,10 @@
 \documentclass[11pt]{article}
 
-\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{microtype}
-\usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
-\usepackage{xcolor}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+\usepackage{formalchem-paper}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -22,7 +16,6 @@
 \newtheorem{problem}[theorem]{Problem}
 
 \numberwithin{equation}{section}
-\setlength{\emergencystretch}{2.5em}
 \setlength{\abovedisplayskip}{3pt plus 2pt minus 1pt}
 \setlength{\belowdisplayskip}{3pt plus 2pt minus 1pt}
 \setlength{\abovedisplayshortskip}{1pt plus 1pt}
@@ -31,7 +24,6 @@
 \setlength{\floatsep}{7pt plus 2pt minus 2pt}
 \setlength{\intextsep}{7pt plus 2pt minus 2pt}
 \setlength{\jot}{2pt}
-\captionsetup{skip=4pt}
 \makeatletter
 \def\thm@space@setup{\thm@preskip=3pt \thm@postskip=3pt}
 \makeatother
@@ -74,6 +66,16 @@ All Lean~4 modules and interval-verification scripts will be archived publicly a
 
 \date{}
 
+\fcPaperMeta{
+  slug=lj2d-crystallization,
+  domain=Materials and solid state,
+  level=Zero-oracle Lean kernel,
+  shorttitle=Exact zero-gap crystallization for the 2D Lennard-Jones potential,
+  pdftitle={Exact Zero-Gap Crystallization for the Two-Dimensional Untruncated Lennard-Jones (12,6) Potential: Periodic Global Uniqueness, Finite-N Local Crystallization, and Zero-Oracle Pure Lean 4 Kernel Verification},
+  subject={Two-dimensional Lennard-Jones potential; crystallization; Lean 4; formal verification},
+  keywords={Lennard-Jones; crystallization; triangular lattice; Lean 4; interval arithmetic}
+}
+
 \begin{document}
 
 \maketitle
@@ -92,6 +94,20 @@ Relative to the independent 31 October 2026 Zenodo preprint of Colbrook, which a
 
 Two companion studies are included: a numerical survey of the $(2m,m)$ family, where only $m=6$ carries an infinite-tail proof (for $m\in\{4,5,7,8,10\}$ the finite-block construction is evaluated at $40$ digits on $239$ points as an observation, not a theorem); and a quantitative obstruction study showing that over the searched triples and tested exponents $m\in\{6,7,8,9,10,11,12,14,16,20,30\}$, Theil's Delaunay functional admits a flat-triangle counterexample at $m=6$ and is nonnegative for tested $m\ge7$, while in three dimensions a finite-basis \texttt{float64} two-point Fourier linear program leaves a gap of $0.52050$ below the hexagonal close-packed energy $-8.611071$.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All bulk and crystallization theorems are kernel-checked in Lean~4.36.0 across
+$33$ modules ($1\,488$ public theorems, $224$ public data definitions), with
+zero \leanm{sorry} and only the standard axioms \leanm{propext},
+\leanm{Classical.choice}, \leanm{Quot.sound}. The trusted computing base
+contains no external numerical oracle; the $55$-digit/$186$-bit and $200$-bit
+dyadic interval verifiers are independent cross-checks outside it. The
+theorems allow macroscopic polycrystalline grains and $o(N)$ defects;
+uniqueness of arbitrary aperiodic infinite ground states, global
+monocrystalline rigidity of individual finite-$N$ ground states, sharp
+surface-energy asymptotics off the fixed lattice, positive temperature and
+three dimensions remain open.
+\end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
 

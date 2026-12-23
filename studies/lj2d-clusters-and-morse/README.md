@@ -23,7 +23,7 @@ The replay script is distributed at [`../morse8-global-optimality/evidence/m8_en
 
 ## Contents
 
-- `paper/` — 15-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 13-page manuscript source, bibliography and compiled `main.pdf`.
 
 ## See also
 

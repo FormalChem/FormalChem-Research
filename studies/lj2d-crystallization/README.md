@@ -21,7 +21,7 @@ bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild
 
 ## Contents
 
-- `paper/` — 37-page manuscript source, bibliography, figures and compiled `main.pdf`.
+- `paper/` — 33-page manuscript source, bibliography, figures and compiled `main.pdf`.
 - `evidence/` — audit logs, derivation notes, figure and verification scripts, and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also

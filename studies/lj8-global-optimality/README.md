@@ -23,7 +23,7 @@ lake build Conjectures.LJ8GlobalMin.Main
 
 ## Contents
 
-- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — certificate manifests (`manifest/master_non_cs_manifest.json`, `manifest/master_cs_localization_receipt.json`, `manifest/master_full_lj8_report.json`) and the exact-rational replay scripts `scripts/verify_all_non_cs.py` and `scripts/verify_cs_v5.py`. The certificate bodies themselves are not in this repository.
 
 ## See also

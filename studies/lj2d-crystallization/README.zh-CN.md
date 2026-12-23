@@ -3,7 +3,7 @@
 **一句话核心结论：** 对于二维未截断 Lennard–Jones (12,6) 势，本文给出自由密度下每粒子体能量的精确下界与热力学极限，并证明无条件严格周期全局唯一性（无任何先验间距或距离假设）、无条件有限 $N$ 离壳有序对控制与局部/Palm 结晶，全部主要定理在纯 Lean 4.36.0 内核中端到端验证（33 个模块、1 488 个公开定理），无可信计算基外的数值神谕。
 
 - 英文原题：*Exact Zero-Gap Crystallization for the Two-Dimensional Untruncated Lennard–Jones $(12,6)$ Potential: Periodic Global Uniqueness, Finite-$N$ Local Crystallization, and Zero-Oracle Pure Lean 4 Kernel Verification*
-- 论文： [main.pdf](paper/main.pdf)（37 页；LaTeX 源：[main.tex](paper/main.tex)，参考文献：[refs.bib](paper/refs.bib)）
+- 论文： [main.pdf](paper/main.pdf)（33 页；LaTeX 源：[main.tex](paper/main.tex)，参考文献：[refs.bib](paper/refs.bib)）
 - Lean 4 形式化目录：[`lean/Conjectures/LJCrystallization/Lean/`](../../lean/Conjectures/LJCrystallization/Lean/)
 
 ## 1. 背景与长期存在的“高墙”
@@ -110,16 +110,16 @@ flowchart TD
 
 ## 6. 快速导读路线
 
-页码对应重编译后的 37 页 `main.pdf`：
+页码对应重编译后的 33 页 `main.pdf`：
 
-- **§1 Introduction（pp. 2–9）**：问题定义、主定理（Thm 1.2–1.6、1.8、1.10、1.11，pp. 5–8）、与 Colbrook 及既有工作的逐定理差异（讨论见 pp. 4–5，Table 1 在 p. 5）。
-- **§2 Two mechanisms that fail（pp. 9–11）**：局部 Delaunay 方法的平坦三角形反例（Table 2，p. 10）、三维诊断、直接高斯叠加失败。
-- **§3 The Laplace-split modulo-36 atomic certificate（pp. 11–20；Figure 2 浮至 p. 21）**：§3.1 归一化、Laplace 分裂与对偶轮廓；§3.2 插值问题；§3.3 有限原子系统及其解；§3.4 压缩与原子证书（含 Theorem 3.7）；§3.5 $(0,\infty)$ 上的符号认证；§3.6 精确零间隙与普适下界证明。
-- **§4 Unconditional strict periodic uniqueness and finite-cluster attainment（pp. 20–25）**：周期零余量、局部能量、刚性、严格性、有限簇可达性、能量景观表。
-- **§5 Finite-$N$ statistical, local configuration, and empirical Palm crystallization（pp. 25–29）**：离壳底、几何清洗、Case A/B 二分、Markov 分割与 Palm 收敛。
-- **§6 Exact closed-form crystallization in one dimension and the $(2m,m)$ family（pp. 30–32）**：一维精确零间隙定理与 $(2m,m)$ 族观测。
-- **§7 Pure-kernel formal verification in Lean 4 and independent cross-checks（pp. 32–34）**：$33$ 个模块表（Table 8，p. 33），Lean 验证组件、外部区间交叉检查与可信计算基边界。
-- **§8 Conclusion, open problems, and acknowledgements（pp. 34–35）**：结果总结、四个开放问题、AI 辅助方法说明。
-- **Appendix A Auxiliary analytic lemmas（pp. 36–37）**：正弦因子对数凹性、原点斜率转移与符号认证并集引理。
+- **§1 Introduction（pp. 2–8）**：问题定义、主定理（Thm 1.2–1.6、1.8、1.10、1.11，pp. 5–7）、与 Colbrook 及既有工作的逐定理差异（讨论见 pp. 3–4，Table 1 在 p. 5）。
+- **§2 Two mechanisms that fail（pp. 8–10）**：局部 Delaunay 方法的平坦三角形反例（Table 2，p. 9）、三维诊断、直接高斯叠加失败。
+- **§3 The Laplace-split modulo-36 atomic certificate（pp. 10–18；Figure 1 在 p. 18，Figure 2 浮至 p. 19）**：§3.1 归一化、Laplace 分裂与对偶轮廓；§3.2 插值问题；§3.3 有限原子系统及其解；§3.4 压缩与原子证书（含 Theorem 3.7）；§3.5 $(0,\infty)$ 上的符号认证；§3.6 精确零间隙与普适下界证明。
+- **§4 Unconditional strict periodic uniqueness and finite-cluster attainment（pp. 18–22）**：周期零余量、局部能量、刚性、严格性、有限簇可达性、能量景观表。
+- **§5 Finite-$N$ statistical, local configuration, and empirical Palm crystallization（pp. 22–27）**：离壳底、几何清洗、Case A/B 二分、Markov 分割与 Palm 收敛。
+- **§6 Exact closed-form crystallization in one dimension and the $(2m,m)$ family（pp. 27–28）**：一维精确零间隙定理与 $(2m,m)$ 族观测。
+- **§7 Pure-kernel formal verification in Lean 4 and independent cross-checks（pp. 28–30）**：$33$ 个模块表（Table 8，p. 30），Lean 验证组件、外部区间交叉检查与可信计算基边界。
+- **§8 Conclusion, open problems, and acknowledgements（pp. 30–32）**：结果总结、四个开放问题、AI 辅助方法说明。
+- **Appendix A Auxiliary analytic lemmas（pp. 32–33）**：正弦因子对数凹性、原点斜率转移与符号认证并集引理。
 
 关键文件：论文源 [`main.tex`](paper/main.tex)，构建产物 [`main.pdf`](paper/main.pdf)，四张图在 [`figures/`](paper/figures/)，核内验证模块在 [`lean/Conjectures/LJCrystallization/Lean/`](../../lean/Conjectures/LJCrystallization/Lean/)，审计脚本在 [`studies/lj2d-crystallization/evidence/scripts/verify_all.sh`](../../studies/lj2d-crystallization/evidence/scripts/verify_all.sh)。
