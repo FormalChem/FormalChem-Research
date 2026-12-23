@@ -3,7 +3,7 @@
 > **一句话核心结论**：围绕 Fancher 与 Horowitz（2026）提出的非平衡稳态响应凸性猜想，本文确立了纯速率凸性成立的两条精确边界（状态数 $N \le 4$ 与 $N \ge 5$、树宽 $\mathrm{tw} \le 2$ 即无 $K_4$ 子式与 $\mathrm{tw} \ge 3$），构造出推翻纯速率凸性却满足固定 $(W,d)$ 猜想的最小 $5$ 态 $8$ 弧图 $G_{5,8}$，证明了伴随三线性坍缩、$\mathrm{C} \iff \text{Eq.\,(8)}$ 等价性与全 $N$ 二分划定理体系，完成了三维超立方体 $Q_3$ 最小敏感度（$1/4$ 而非 $3/4$）的形式化勘误，并在 Lean 4 内核中以零 `sorry` 与标准三公理验证了全部 $58$ 个源文件（$24{,}407$ 行、$457$ 个公开定理，含基础套件 $24$ 文件 / $224$ 定理、`FixedWDAndSI1/` 扩展 $33$ 文件 / $224$ 定理与 $642/642$ 份逐根整数 SI-1 证书，以及独立模块 `BipartiteCutAllN.lean`；扩展中的全 $N$ SI Theorem 1 `all_N_si1` / `all_N_multiSI1` 与支撑界 $|\mathrm{supp}(\sigma)|\le 2N-2$ 已于 `research/integration` @ `10999010` 构建并通过公理审计）。
 
 - **英文原题**：*Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher–Horowitz Nonequilibrium Response Conjectures*
-- **论文全文（20 页 PDF）**：[`main.pdf`](paper/main.pdf)（源码 [`main.tex`](paper/main.tex)）
+- **论文全文（22 页 PDF）：[`main.pdf`](paper/main.pdf)（源码 [`main.tex`](paper/main.tex)）
 - **Lean 4 形式化代码库**：[`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)
 - **配套研究脚本**：[`studies/fancher-horowitz-tur/tools/`](tools/README.md)（`fh_d2_conjc_gpu/` 与 `fh_d2_si1_search/`，直接脚本入口见 [`tools/README.md`](tools/README.md)）
 
@@ -119,11 +119,11 @@ flowchart TD
 
 在物理与数学交叉意义上，本文首次厘清了 Fancher–Horowitz 响应界理论的精确有效域：纯速率凸性（不依赖扰动方向 $d$）并非对任意网络普适，其失效纯粹是非平衡细致平衡破缺与高树宽（$\mathrm{tw}\ge 3$、$N\ge 5$）共同作用的结果；但在真实生化与反应动力学中广泛出现的单环、仙人掌、广义 $\Theta$、$K_{2,k}$ 及一切树宽 $\le 2$ 串并联网络（含任意平行反应通道）上，最强的 $\mathrm{A}_{\mathrm{dom}}$ 均无条件成立。同时，伴随三线性坍缩与双根交换非顶点性为剩余的固定 $(W,d)$ 猜想 C 提供了不含行列式的线性规划与凸几何抓手，而 $Q_3$ 勘误则修正了三结合位点受体模型中最小响应敏感度的定量下界。
 
-**快速导读路线（页码对应 20 页版 [`main.pdf`](paper/main.pdf) 与源码目录）**：
+**快速导读路线（页码对应 22 页版 [`main.pdf`](paper/main.pdf) 与源码目录）**：
 
-- **10 分钟掌握全局**：阅读 **Section 1**（p.2–3，含 **Figure 1**（p.3）逻辑层级与 **Table 1**（p.4）全部主定理索引）。
-- **纯速率阈值与 $G_{5,8}$ 反例**：阅读 **Section 2**（p.3–6，2.1–2.4，配 **Figure 2**（p.5）），对应 Lean 模块 `GeneralTheorems.lean`、`N4Complete.lean`、`RefutationAB_N5.lean`、`StrictSeparationN5.lean`。
-- **树宽 $\le 2$ 通用定理与无限正类**：阅读 **Section 3**（p.6–9，核心为 **Section 3.5** 与 **Figure 3**（p.8）），对应 `TreewidthTwoComplete.lean`、`GeneralizedTheta.lean`、`SingleBranching.lean`、`MultigraphLifting.lean`。
-- **固定 $(W,d)$ 猜想 C 与 `FixedWDAndSI1/` 内核理论**：阅读 **Section 4**（p.9–13，4.1–4.3 伴随对偶与二分划配 **Figure 4**（p.10）；4.4 排除路径；4.5 Gibbs 类结构与 **Table 2**（p.14）的 $642/642$ 证书），对应 `BinaryCutConjectureC.lean`、`AdjointDualityC.lean`、`BipartiteCutC.lean` 及 `FixedWDAndSI1/*.lean`。
-- **$Q_3$ 最小敏感度勘误**：阅读 **Section 5**（p.13–15，配 **Figure 5**（p.14）），对应 `Q3Erratum.lean`、`Q3ErratumLimit.lean`。
-- **形式化清单、外部普查与开放问题**：查阅 **Section 6**（p.15–18，**Table 3**（p.16）定理—声明对照、**Table 4**（p.16）SI-1 证书映射、**Table 5**（p.17）完整 $58$ 文件审计表、**Table 6**（p.18）$N=4\text{--}12$ 普查）及 **Section 7**（p.18）；参考文献在 p.19–20。
+- **10 分钟掌握全局**：阅读 **Section 1**（p.2–4，含 **Figure 1**（p.3）逻辑层级与 **Table 1**（p.4）全部主定理索引）。
+- **纯速率阈值与 $G_{5,8}$ 反例**：阅读 **Section 2**（p.3–7，2.1–2.4，配 **Figure 2**（p.5）），对应 Lean 模块 `GeneralTheorems.lean`、`N4Complete.lean`、`RefutationAB_N5.lean`、`StrictSeparationN5.lean`。
+- **树宽 $\le 2$ 通用定理与无限正类**：阅读 **Section 3**（p.7–10，核心为 **Section 3.5** 与 **Figure 3**（p.9）），对应 `TreewidthTwoComplete.lean`、`GeneralizedTheta.lean`、`SingleBranching.lean`、`MultigraphLifting.lean`。
+- **固定 $(W,d)$ 猜想 C 与 `FixedWDAndSI1/` 内核理论**：阅读 **Section 4**（p.10–16，4.1–4.3 伴随对偶与二分划配 **Figure 4**（p.11）；4.4 排除路径；4.5 Gibbs 类结构与 **Table 2**（p.16）的 $642/642$ 证书），对应 `BinaryCutConjectureC.lean`、`AdjointDualityC.lean`、`BipartiteCutC.lean` 及 `FixedWDAndSI1/*.lean`。
+- **$Q_3$ 最小敏感度勘误**：阅读 **Section 5**（p.16–17，配 **Figure 5**（p.17）），对应 `Q3Erratum.lean`、`Q3ErratumLimit.lean`。
+- **形式化清单、外部普查与开放问题**：查阅 **Section 6**（p.17–20，**Table 3**（p.18）定理—声明对照、**Table 4**（p.18）SI-1 证书映射、**Table 5**（p.19）完整 $58$ 文件审计表、**Table 6**（p.21）$N=4\text{--}12$ 普查）及 **Section 7**（p.20）；参考文献在 p.21–22。

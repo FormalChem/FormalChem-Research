@@ -169,7 +169,17 @@ Specifically:
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The proof is by induction on $N=4,5,6,7$ from the exact base $L_2=-1$, $L_3=-3$ of Proposition~\ref{prop:base}. Fix $N$ and assume the lower bounds $L_k$ for $2\le k<N$ are known. Since $E_N$ is continuous on the open collision-free set and tends to $+\infty$ at collisions and at infinity, $E_N$ attains a minimum on $\mathcal{C}_N$, and every global minimizer is a stationary point. An explicit rational witness $X^{(N)}$ with $E_N(X^{(N)})<U_N$ confines every minimizer to the nonempty sublevel set $\mathcal{S}_N=\{X\in\mathcal{C}_N:E_N(X)\le U_N\}$. By the stationary separation lemma (Lemma~\ref{lem:separation}), every stationary point in $\mathcal{S}_N$ has all pairwise distances at least $r_{\min}=2237/2500$, and $\mathcal{S}_N$ has diameter at most $D_N$; hence the weak graph $G(X)$ of any stationary point has at most $m_{\max}$ edges. The weak-graph census (Lemma~\ref{lem:census}) leaves only the candidate weak graph $G_{\mathrm{cand}}^{(N)}$ after $k$-vertex deletion and exact semidefinite exclusion. On each candidate box, the localization argument of Lemma~\ref{lem:localization} closes every branch-and-bound leaf by Krawczyk contraction or by the $32$-slice rigidity ball, so there is exactly one stationary point of $E_N$ in $\mathcal{S}_N$ modulo $\mathrm{E}(2)\times S_N$. For $N=7$, the wheel-automorphism containment of Theorem~\ref{thm:hexagon} identifies this point as the $C_{6v}$ centered regular hexagon and yields the closed form~\eqref{eq:E7_exact}; rounding the certified stationary energy intervals down gives the bounds $L_N$ and completes the induction.
+The proof is by induction on $N=4,5,6,7$ from the exact base $L_2=-1$, $L_3=-3$ of Proposition~\ref{prop:base}. Put $L_1:=0$ and fix $N$; assume the lower bounds $L_k\le\inf_{\mathcal C_k}E_k$ are known for $2\le k<N$. The existence of a minimizer is proved first, without using the stationary separation lemma (so that there is no circularity).
+
+By Lemma~\ref{lem:witness}, there is a rational witness $X^{(N)}\in\mathcal C_N$ with $E_N(X^{(N)})<U_N$, so $\inf_{\mathcal C_N}E_N\le E_N(X^{(N)})<U_N$. The certified bounds satisfy $U_N<L_{N-1}$ for $N=4,5,6,7$ (for instance $U_4=-5.07342085845<-3=L_3$, $U_5=-7.17802375449<-5.073420859=L_4$, $U_6=-9.35827434899<-7.178023755=L_5$, $U_7=-12.53486651767<-9.358274350=L_6$), and the finitely many partitions of $N\le7$ into at least two parts have $\sum_j L_{|I_j|}\ge L_{N-1}>U_N$ for $L_1=0$.
+
+Let $(X^{(m)})$ be a minimizing sequence in $\mathcal C_N$; discarding finitely many terms we may assume $E_N(X^{(m)})\le U_N$. Translate each configuration so that its first particle is at the origin; translation leaves $E_N$ unchanged. If the translated sequence were unbounded, then after passing to a subsequence we could partition the indices into nonempty clusters $I_1,\dots,I_s$, $s\ge2$, such that intra-cluster distances stay bounded while every inter-cluster distance tends to $+\infty$. Within each cluster the energy is bounded below by $L_{|I_j|}$, and all cross-cluster pair energies tend to $0$ because $v_{\LJ}(r)\to0$ as $r\to\infty$. Hence
+\[
+  \liminf_{m\to\infty} E_N(X^{(m)})\;\ge\;\sum_{j=1}^{s} L_{|I_j|}\;\ge\;L_{N-1}\;>\;U_N,
+\]
+contradicting $E_N(X^{(m)})\le U_N$. Thus the translated minimizing sequence is bounded; by Bolzano--Weierstrass it has a convergent subsequence with limit $X^*$. If $X^*$ were not collision-free, some pair distance would tend to $0$, and $v_{\LJ}(r)=r^{-12}-2r^{-6}\to+\infty$ while every other pair energy is at least $-1$, forcing the subsequence energy to $+\infty$ and contradicting $E_N\le U_N$. Hence $X^*\in\mathcal C_N$ and continuity gives $E_N(X^*)=\inf_{\mathcal C_N}E_N$: a global minimizer exists. Since $\mathcal C_N$ is open and $E_N$ is smooth there, every global minimizer is stationary (\texttt{global\_minimizer\_stationary} in Lean), and every global minimizer lies in the nonempty sublevel set $\mathcal S_N=\{X\in\mathcal C_N:E_N(X)\le U_N\}$ because $\inf_{\mathcal C_N}E_N\le E_N(X^{(N)})<U_N$.
+
+Now invoke the stationary separation lemma (Lemma~\ref{lem:separation}): every stationary point in $\mathcal S_N$ has all pairwise distances at least $r_{\min}=2237/2500$, and $\mathcal S_N$ has diameter at most $D_N$; hence the weak graph $G(X)$ of any stationary point has at most $m_{\max}$ edges. The weak-graph census (Lemma~\ref{lem:census}) leaves only the candidate weak graph $G_{\mathrm{cand}}^{(N)}$ after $k$-vertex deletion and exact semidefinite exclusion. On each candidate box, the localization argument of Lemma~\ref{lem:localization} closes every branch-and-bound leaf by interval Newton (Krawczyk) contraction or by the $32$-slice rigidity ball, so there is exactly one stationary point of $E_N$ in $\mathcal S_N$ modulo $\mathrm{E}(2)\times S_N$. Since the global minimizer just constructed is a stationary point in $\mathcal S_N$, it is this unique point, whence the global minimizer is unique modulo $\mathrm{E}(2)\times S_N$. For $N=7$, the wheel-automorphism containment of Theorem~\ref{thm:hexagon} identifies it as the $C_{6v}$ centered regular hexagon and yields the closed form~\eqref{eq:E7_exact}; rounding the certified stationary energy intervals down gives the bounds $L_N$ and completes the induction.
 \end{proof}
 
 \begin{proposition}[Self-Contained Inductive Base and Re-Proof of $N = 4$]\label{prop:base}
@@ -488,18 +498,47 @@ $D_4 = 443/256$, $D_5 = 589/256$, $D_6 = 1373/512$, and $D_7 = 1225/512$.
 \end{lemma}
 
 \begin{proof}
-At any stationary $X \in \mathcal{S}_N$, project $\nabla_{x_i} E_N(X) = 0$ onto the axis
-$x_j - x_i$ of a closest pair $(i,j)$. Writing $q_{ij} = \|x_i-x_j\|^2$ and
-$\gamma(q) := 2(q^{-7} - q^{-4})$, one obtains the exact axial-force identity
+The proof has an analytic reduction and a finite certification part. For the analytic part, let
+$X\in\mathcal S_N$ be stationary and let $(i,j)$ be a closest pair. Project
+$\nabla_{x_i}E_N(X)=0$ onto the unit axis $u_{ij}=(x_j-x_i)/\|x_j-x_i\|$. With
+$q_{ij}=\|x_i-x_j\|^2$ and $\gamma(q):=2(q^{-7}-q^{-4})$, collecting the pair forces gives the
+exact axial-force identity
 \[
-  \gamma(q_{ij}) + \sum_{k \notin \{i, j\}} \gamma(q_{ik}) \frac{\langle x_j - x_i, x_k - x_i \rangle}{q_{ij}} = 0.
+  \gamma(q_{ij}) + \sum_{k \notin \{i, j\}} \gamma(q_{ik}) \frac{\langle x_j - x_i, x_k - x_i \rangle}{q_{ij}} = 0
 \]
-Combine this identity with a $1024$-grid exact lower bound on the two-body field
-$v_{\LJ}(a) + v_{\LJ}(b)$ and the inductive background bound $L_{N-2}$ on the remaining $N-2$
-particles. Interval branch-and-bound over normalized triangle coordinates ($1, 1, 9, 23$ cells
-for $N = 4, 5, 6, 7$) certifies the uniform bound $r_{\min} = 2237/2500 > r_{\mathrm{short}}(1/10)$.
-Combining $L_{N-1}$ and $L_{N-2}$ with the same $1024$-grid triangle field bound certifies the
-stated diameters $D_N$.
+(the Lean lemma \texttt{lj2d\_stationary\_axial\_force\_balance}). For a third particle $k$, let
+$a=\|x_k-x_i\|$, $b=\|x_k-x_j\|$ and write the normalized triangle coordinates
+$x=a/r\in(0,\infty)$ and $t=(b-a)/r\in[0,1]$; the identity controls the sign of the force
+contribution of $k$ through the triangle side data and separates the remaining $N-2$ particles,
+whose energy is at least the inductive bound $L_{N-2}$. The closest-pair assumption
+$q_{ij}\le q_{ik},q_{jk}$ restricts $(x,t)$ to the compact region $x\ge1$, $x+t\ge1$ (up to
+interchanging the endpoints of the pair).On this region, the two-body field
+$v_{\LJ}(a)+v_{\LJ}(b)$ is bounded below as a function of $a+b$ by a $1024$-cell directed
+rational grid (an exact interval evaluation of $v_{\LJ}(a)+v_{\LJ}(a+b-a)$ on each cell), and the
+background energy by $L_{N-2}$. For any $r<r_{\mathrm{short}}(1/10)=\sup\{r:v_{\LJ}(r)\ge-1/10\}$
+close to $r_{\mathrm{short}}$, the normalized domain is bisected in the triangle coordinates
+$x,t$ and in the radial coordinate $r$; a cell is discarded when the certified interval lower
+bound for the sum of the pair field and the background energy exceeds $U_N$, or when the axial
+force slack has the wrong sign for a stationary point. The resulting interval branch-and-bound
+tree over the normalized triangle coordinates has $1,1,9,23$ terminal cells for $N=4,5,6,7$ and
+leaves no cell with $r\le2237/2500$, which certifies
+$r_{\min}\ge2237/2500>r_{\mathrm{short}}(1/10)$. Since $v_{\LJ}$ is strictly decreasing on
+$(0,1]$ and strictly increasing on $[1,\infty)$, every pair with $v_{\LJ}(\|x_i-x_j\|)\ge-\tau$
+then lies on the attractive branch, i.e.\ $\|x_i-x_j\|\ge r_{\mathrm{weak}}(1/10)$.
+
+For the diameter bound, apply the same separation of the pair $(i,j)$ and the remaining $N-2$
+particles to any pair (not necessarily closest) with squared distance $q_{ij}>D_N^2$. The
+remaining $N-2$ particles contribute at least $L_{N-2}$ (or $L_{N-1}$ with a factor half for the
+deletion bound when the pair splits off one particle), the pair itself contributes
+$v_{\LJ}(q_{ij})$, and the $N-2$ two-body interactions with the endpoints are bounded below by
+the same $1024$-cell field bound; the resulting lower bound is strictly larger than $U_N$, so
+every $X\in\mathcal S_N$ has diameter at most $D_N$, with the stated rational values
+$D_4,D_5,D_6,D_7$. The analytic part of the argument is the axial identity and this reduction to
+triangle coordinates; the $1024$-cell field bound, the branch-and-bound cell counts, and the
+resulting rational bounds $r_{\min}$ and $D_N$ are finite interval certificates replayed by the
+solver-free exact-rational verifier (Section~\ref{sec:pillar6}); the axial-force identity and
+the star-budget bound are Lean theorems, while the finite separation certificates are not
+separate Lean theorems.
 \end{proof}
 
 \begin{proposition}[Attainment and stationarity]\label{prop:attainment}
@@ -508,12 +547,36 @@ minimizer is stationary, and every global minimizer lies in $\mathcal{S}_N$.
 \end{proposition}
 
 \begin{proof}
-The set $\mathcal{S}_N \cap \{x_1 = 0\}$ is nonempty by Lemma~\ref{lem:witness}, closed because
-the Tier-1 energy-only lower bound gives a positive separation $r_{\min}>0$ on all of
-$\mathcal{S}_N$, and bounded by the diameter bound $D_N < \infty$. Compactness therefore gives
-existence of a global minimizer on $\mathcal{C}_N$; since $\mathcal{C}_N$ is open and $E_N$ is
-smooth on it, every global minimizer is stationary. Finally $E_N(X) \le U_N$ for a global
-minimizer by definition of $U_N$.
+For $N=2,3$ existence is explicit: $v_{\LJ}(r)=(r^{-6}-1)^2-1\ge-1$ gives $L_2=-1$ at the unit
+dimer, and the Lean theorem \texttt{lj2d\_3\_global\_min\_and\_unique} proves
+$E_3(X)\ge-3$ for every collision-free $X$, with equality exactly when all three squared
+distances equal $1$ (the unit equilateral triangle). For $4\le N\le7$, assume the inductive lower
+bounds $L_k$ for $2\le k<N$ and set $L_1:=0$. Let $X^{(m)}\in\mathcal C_N$ be a minimizing
+sequence; discarding finitely many terms, $E_N(X^{(m)})\le U_N$. Translate each configuration so
+that its first particle is at the origin (translation invariance of $E_N$). If this translated
+sequence is unbounded, pass to a subsequence and partition the index set into clusters
+$I_1,\dots,I_s$, $s\ge2$, with bounded intra-cluster distances and inter-cluster distances
+tending to $+\infty$. The cluster energies are at least $L_{|I_j|}$ and the cross-cluster pair
+energies tend to $0$ (since $v_{\LJ}(r)\to0$ as $r\to\infty$), so
+\[
+  \liminf_m E_N(X^{(m)})\ge\sum_{j=1}^s L_{|I_j|}.
+\]
+The exact rational bounds $L_1=0$, $L_2=-1$, $L_3=-3$, $L_4=-5.073420859$, $L_5=-7.178023755$,
+$L_6=-9.358274350$ listed in Table~\ref{tab:master} give, for every partition of $N\le7$ into at
+least two parts, $\sum_j L_{|I_j|}\ge L_{N-1}$; moreover the certified witness ceilings satisfy
+$U_N<L_{N-1}$ for $N=4,5,6,7$ (for example
+$U_4=-5.07342085845<-3$, $U_5=-7.17802375449<-5.073420859$,
+$U_6=-9.35827434899<-7.178023755$, $U_7=-12.53486651767<-9.358274350$). This contradicts
+$E_N(X^{(m)})\le U_N$. Hence the translated minimizing sequence is bounded, and
+Bolzano--Weierstrass yields a convergent subsequence with limit $X^*$. If $X^*$ were not
+collision-free, some pair distance would tend to $0$, where
+$v_{\LJ}(r)=r^{-12}-2r^{-6}\to+\infty$, while all remaining pair energies are at least $-1$;
+this again contradicts $E_N(X^{(m)})\le U_N$. Thus $X^*\in\mathcal C_N$ and continuity gives
+$E_N(X^*)=\inf_{\mathcal C_N}E_N$: a global minimizer exists. Since $\mathcal C_N$ is open and
+$E_N$ is smooth on it, every global minimizer is stationary; finally
+$E_N(X)\le E_N(X^{(N)})<U_N$ for every global minimizer, so it lies in $\mathcal S_N$. The
+argument uses only $U_N$ and the inductive bounds $L_k$, not the stationary separation lemma, so
+it is not circular.
 \end{proof}
 
 \subsection{Weak-graph census and \texorpdfstring{$k$}{k}-vertex deletion filtering}\label{sec:pillar3}
@@ -594,9 +657,33 @@ $x_i - \bar x$, hence positive semidefinite; adding the rank-one matrix $\frac{1
 keeps it positive semidefinite while removing the fixed null vector $\mathbf{1}$.
 (iii) is the standard Shor relaxation of the moment matrix $\begin{pmatrix}1&s^\top\\s&W\end{pmatrix}$.
 (iv) The centered Gram matrix $G_K$ of any $k$-particle subcluster in $\R^2$ has rank at most
-$2$, so Cauchy--Schwarz gives $\Tr(G_K)^2 \le 2\Tr(G_K^2)$; expanding both sides in terms of
-squared distances $W_{ef}$ yields the two displayed linear inequalities. The same rank bound
-applies to every compression $T G(s) T^\top$ with a $3\times N$ matrix $T$: if
+$2$, so if its nonzero eigenvalues are $\lambda_1,\lambda_2$ then
+$(\lambda_1+\lambda_2)^2\le2(\lambda_1^2+\lambda_2^2)$, i.e.\
+$\Tr(G_K)^2\le2\Tr(G_K^2)$; expanding the centered Gram entries in squared distances gives
+$\Tr(G_K)=\frac1k\sum_{e\in E'}s_e$ and
+\[
+  \Tr(G_K)^2\le2\Tr(G_K^2)
+  \quad\Longleftrightarrow\quad
+  \sum_{e,f\in E'}\frac{k\,\ov(e,f)-1}{k^2}\,W_{ef}-\sum_{e\in E'}W_{ee}\le0,
+\]
+which is the second inequality of \eqref{eq:moments_2d}. More explicitly, put
+$s_e:=W_{ee}$ and $a_i:=\sum_{j\ne i}s_{ij}$ (so $a_i$ is the sum of squared distances from
+$i$ in the $k$-cluster and $\sum_i a_i=2\sum_{e\in E'}s_e$). Expanding the square of $a_i$
+shows that $\sum_{e,f\in E'}\ov(e,f)W_{ef}=\sum_i a_i^2$, and hence the left side of the second
+inequality equals $\frac1k\sum_i a_i^2-\frac1{k^2}(\sum_e s_e)^2-\sum_e s_e^2$. By
+Cauchy--Schwarz,
+\[
+  \sum_i a_i^2\;\ge\;\frac1k\Bigl(\sum_i a_i\Bigr)^2=\frac{4}{k}\Bigl(\sum_{e\in E'}s_e\Bigr)^2,
+\]
+so the second left side is at least
+\[
+  \frac{4}{k^2}\Bigl(\sum_e s_e\Bigr)^2-\frac{1}{k^2}\Bigl(\sum_e s_e\Bigr)^2-\sum_e s_e^2
+  =\frac{3}{k^2}\sum_{e,f\in E'}W_{ef}-\sum_{e\in E'}W_{ee},
+\]
+which is exactly the first inequality (using $\sum_{e,f}W_{ef}=(\sum_e s_e)^2$); substituting
+the Cauchy--Schwarz lower bound into the second inequality therefore yields the first.
+Conversely both inequalities are consequences of rank$\,G_K\le2$ through the same expansion.
+The same rank bound applies to every compression $T G(s) T^\top$ with a $3\times N$ matrix $T$: if
 $\lambda_3(G(s)) > 10^{-4}$, one extracts a dyadic compression and enforces either
 $\Tr(TG(s)T^\top)^2 \le 2\|TG(s)T^\top\|_F^2$ or a Frobenius ball cut around a dyadic
 $3\times 3$ centre whose top two eigenvalue bounds are certified by Sylvester inertia.
@@ -653,15 +740,38 @@ Consequently, across $N=4,5,6,7$ the four localization trees contain $14, 68, 92
 \end{lemma}
 
 \begin{proof}
-Part (a) is the interval Krawczyk contraction theorem~\cite{Krawczyk1969}: the interval Newton
-operator maps the critical box into its interior, so by Brouwer's fixed-point theorem combined
-with invertibility of the interval Jacobian there is a unique stationary point in the box. Part
-(b) uses the Taylor integral formula with remainder on each of the $32$ slices; Gershgorin
-positivity certifies that the projected Hessian is positive definite throughout the ball, hence
-strict quadratic growth. Each localized leaf is closed by one of the Krawczyk, rigidity, or Gram
-ball closures, and all closed leaves glue to the single common reference configuration in the
-same ordered reference orbit; uniqueness follows from the single Krawczyk fixed point together
-with the rigidity ball around that reference point.
+Throughout we use ``interval Newton (Krawczyk) operator'' for the preconditioned interval Newton
+operator $N(X):=x_0-Y^{-1}F(x_0)+(I-Y^{-1}J(X))(X-x_0)$ of $F=\nabla E_N$ on a box $X$ with
+$J(X)$ an interval enclosure of the Jacobian and $Y$ a point matrix; Krawczyk's contraction
+theorem and the interval Newton theorem are the same statement in this normalization
+\cite{Krawczyk1969}. Part (a) is the Krawczyk contraction theorem: if $N(X)\subset
+\operatorname{int}(X)$, then $F$ has a unique zero in $X$ (by Brouwer's fixed-point theorem and
+invertibility of $J(X)$), so the critical box contains a unique stationary point.
+
+Part (b) uses the Taylor integral formula with remainder on each of the $32$ radial slices
+$t\in[j/32,(j+1)/32]$; Gershgorin positivity certifies that the projected Hessian on the
+$(2N-3)$-dimensional rigid-motion slice is positive definite throughout the ball of radius
+$R_{\max}=1/32$ around the reference point $Y^*$. Consequently, along every displacement $D$ in
+the slice with $0<\|D\|_F\le R_{\max}$,
+\[
+  E_N(Y^*+D)-E_N(Y^*) = \int_0^1(1-t)\,D^\top H(Y^*+tD)D\,dt \;\ge\;\frac{\kappa}{2}\|D\|_F^2>0,
+\]
+and the stationarity map $D\mapsto\nabla E_N(Y^*+D)$ is injective on the ball (its derivative
+along segments is the positive-definite projected Hessian); hence $Y^*$ is the unique
+stationary point in the ball.
+
+For the global closure, the localization branch-and-bound partitions the entire ordered gauge
+sublevel set into finitely many leaves. A leaf is discarded only when its certified energy
+lower bound exceeds $U_N$; every surviving leaf is mapped by orthogonal Procrustes alignment to
+the unique ordered reference orbit of $Y^*$ and lies, after alignment, in the Frobenius ball of
+radius $R_{\max}$ around $Y^*$. Thus every stationary point of $E_N$ in $\mathcal S_N$ is
+congruent to a point of that ball. The Krawczyk leaf supplies existence of a stationary point in
+the critical box near $Y^*$, and the injectivity/uniqueness on the ball shows that every leaf's
+stationary point is congruent to this same $Y^*$. Therefore there is exactly one stationary
+point of $E_N$ in $\mathcal S_N$ modulo $\mathrm{E}(2)\times S_N$ (that is, strict quadratic
+growth around the Krawczyk point plus the exhaustive leaf cover gives global uniqueness of the
+stationary point in the sublevel set), and all $322$ leaves are accounted for with zero open
+leaves.
 \end{proof}
 
 Rounding each certified stationary energy lower endpoint downward to nine decimal places yields
@@ -786,13 +896,17 @@ Two formalization details in Layer~A merit mention.
 First, in Mathlib's real division convention $0^{-1} = 0$, which would assign a spurious pair energy $V(0) = 0$ to colliding particles if \texttt{GlobalMinimizer} were quantified over all $X \in (\R^2)^N$.
 Accordingly, the configuration-level global-minimality, witness, and uniqueness assembly theorems---together with the collision-sensitive energy and separation theorems carrying \texttt{CollisionFree X} ($\forall i \neq j,\ 0 < \mathrm{sqDist}\ X\ i\ j$)---across the three Layer~A files restrict quantification to \texttt{CollisionFree} configurations (whereas abstract matrix-rigidity, sliced-Hessian coercivity, and collision-insensitive pair-budget lemmas such as \texttt{lj2d\_sublevel\_star\_budget\_rmin} apply without it).
 In particular, \texttt{GeneralRigidityUniqueness.lean} proves \texttt{isOpen\_collisionFree}, \texttt{congruent\_collisionFree}, \texttt{congruent\_globalMinimizer}, \texttt{global\_minimizer\_stationary}, and both abstract global assembly theorems \texttt{global\_optimality\_and\_uniqueness\_assembly} and \texttt{global\_optimality\_and\_uniqueness\_of\_stationary\_gluing}, with \texttt{GlobalMinimizer} and the exclusion hypothesis \texttt{hexclude} restricted to \texttt{CollisionFree} configurations.
+
+Third, the existence of global minimizers for $N=4,5,6,7$ is not a separate Lean theorem. It is proved analytically in Proposition~\ref{prop:attainment} from the inductive lower bounds $L_k$ and witness ceilings $U_N$; inside Lean, the exact $N=3$ minimum is formalized by \texttt{lj2d\_3\_global\_min\_and\_unique} (with its equilateral witness \texttt{lj2d\_3\_equilateral\_witness}), global minimizers are shown stationary by \texttt{global\_minimizer\_stationary}, and attainment enters the abstract stationary-gluing theorem \texttt{global\_optimality\_and\_uniqueness\_of\_stationary\_gluing} as the explicit hypothesis \texttt{hattains} ($\exists X,\ \mathrm{GlobalMinimizer}\ E\ X$). The separation and diameter assertions of Lemma~\ref{lem:separation} combine the Lean axial-force identity \texttt{lj2d\_stationary\_axial\_force\_balance} and star-budget lemma \texttt{lj2d\_sublevel\_star\_budget\_rmin} with the finite $1024$-cell / branch-and-bound interval certificates replayed by the solver-free layer; they are not packaged as a single Lean theorem.
 Second, all $83$ two-dimensional-relevant public theorems ($31 + 33 + 19$) in Lean~4.36.0~\cite{MouraUllrich2021} are verified with \texttt{-DautoImplicit=false} and \texttt{-DrelaxedAutoImplicit=false} and depend exclusively on \texttt{[propext, Classical.choice, Quot.sound]}.
 
 % =========================================================================
 \section{Data, Code, and Reproducibility Availability}\label{sec:data}
 % =========================================================================
 
-The FormalChem repository at \RepoURL\ distributes the Lean~4.36.0 modules under \texttt{lean/Conjectures/}\allowbreak\texttt{MorseAnd2DLJ/}, the standalone replay script \nolinkurl{studies/morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py}, and two verification metadata files: \nolinkurl{studies/morse8-global-optimality/evidence/certificates/manifest.json} (the $198$ SHA-256 digests) and \nolinkurl{studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json} (the author-run replay summary).
+{\sloppy The FormalChem repository at \RepoURL\ distributes the Lean~4.36.0 modules under \texttt{lean/Conjectures/}\allowbreak\texttt{MorseAnd2DLJ/}, the standalone replay script \nolinkurl{studies/morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py}, and two verification metadata files:
+\nolinkurl{studies/morse8-global-optimality/evidence/certificates/manifest.json} (the $198$ SHA-256 digests) and
+\nolinkurl{studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json} (the author-run replay summary).\par}
 By contrast, the $198$ certificate bodies ($194$ compressed \texttt{.json.gz} files and $4$ \texttt{level.json} files, $40{,}919{,}079\,\mathrm{B} = 39.02\,\mathrm{MiB}$) are \emph{not} distributed in this repository and await external archival deposit (scheduled for Zenodo); until then, end-to-end replay of Layer~B cannot be executed from this checkout alone, because the replay script has no certificate inputs to read.
 Table~\ref{tab:manifest} lists all $198$ certificate archives and the two metadata files ($200$ core files, $40{,}947{,}367\,\mathrm{B} = 39.05\,\mathrm{MiB}$).
 

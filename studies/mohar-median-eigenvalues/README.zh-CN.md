@@ -3,7 +3,7 @@
 > **一句话核心结论**：对任意整数 $d \ge 2$ 与任意最大度不超过 $d$ 的有限简单图 $G$，其上、下中位数特征值均满足 $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$；这完整解决了 Mohar（2015）猜想及 Acharya–Jiang–Zhang（2026）遗留的 64 个开放度数。同时，本文否定了平均度松弛猜想 6.4 的连通与不连通两种形式，证明了非射影平面度数下的定量谱隙，并对猜想 6.2 给出结构性上界与矩方法障碍。
 
 - **英文原题**：*Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps*
-- **论文全文**：[main.pdf](paper/main.pdf)（21 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（23 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)（`General/`、`Extensions/`、`D4/`，共 64 条导出声明）
 
 ---
@@ -100,12 +100,12 @@ flowchart TD
 
 这项工作在谱图论与代数图论之间搭建了可机器核验的桥梁：一方面，它用统一的解析框架解决了 Mohar 猜想在全部度数上的最后 $64$ 个开放情形，并给出非射影平面度数的显式定量谱隙；另一方面，它通过显式图构造与精确有理见证厘清了平均度松弛猜想 6.4 的失效范围——不连通反例从 $d=63/13$ 开始，连通反例从 $d=39/8$ 开始，而二分图、大独立数整数度数等正向情形仍成立。在方法层面，多多项式 Sylvester 结式证书与纯核反射检查器展示了一条将“代数整数性 $+$ 符号对数不等式”大规模形式化的工程路径，且不牺牲证书的可复核性。论文同时把每一条机器验证结论映射到具体模块、导出声明与代码行数，使读者可以独立复现从原始谱矩估计到 Lean 内核检查的完整证据链。
 
-建议按以下顺序阅读（页码对应 21 页版 `main.pdf`）：
+建议按以下顺序阅读（页码对应 23 页版 `main.pdf`）：
 
-1. **Theorem 1.1–1.4**（§1.1，p.2–5）：先掌握四条主定理与精确常数，并对照 §1.2 的验证层级与开放边界。
-2. **§2.1–§2.4**（p.5–9）：按“矩不等式与结式证书 → Pillar A/C 与 $d=2$ → Pillar B 五区间解析族 → Pillar D 有限度数反射证书”的顺序理解完整证明；Table 1 在 p.8。其中 $d=7$ 的奇度楔形不等式（§2.1）与 32 个有限非平方度数的纯核反射证书（§2.4）值得重点核对。
-3. **§3.1–§3.3**（p.9–12）：检查两个反例图（$26$ 顶点 $G_0$ 与 $16$ 顶点 $E_8$ 根图 $G_{\mathrm{conn}}$，Table 2 在 p.9、Figure 1 在 p.10）、正向定理的 Schur 补证明以及 $250$ 点四矩障碍。
-4. **§4.1–§4.4**（p.12–15）：先看 Theorem 4.1 的 $6$ 阶 Bruck–Ryser 有理证明，再看 $P_d^2$ 缺陷、$Q(x)$ 第六矩缺陷（Table 3 在 p.14）与高三角形/中三角形线性规划相变窗口。
-5. **§5–§7**（p.15–21）：按围长、三次线图、诱导子图判据、8 阶矩不可行与 $n\le12$ 普查阅读猜想 6.2 的部分结果（p.15–17）；§6（p.17–20）核对 Figure 2（p.18）、Table 4（p.19）、Table 5（p.19）的 Lean 模块与声明对应；最后阅读 §7 的五个开放问题（p.20），参考文献在 p.20–21。
+1. **Theorem 1.1–1.4**（§1.1 起于 p.3，§1.2 起于 p.4 并延至 p.5）：先掌握四条主定理与精确常数，并对照 §1.2 的验证层级与开放边界。
+2. **§2.1–§2.4**（p.5–10）：按“矩不等式与结式证书 → Pillar A/C 与 $d=2$ → Pillar B 五区间解析族 → Pillar D 有限度数反射证书”的顺序理解完整证明；Table 1 在 p.10。其中 $d=7$ 的奇度楔形不等式（§2.1）与 32 个有限非平方度数的纯核反射证书（§2.4）值得重点核对。
+3. **§3.1–§3.3**（p.10–13）：检查两个反例图（$26$ 顶点 $G_0$ 与 $16$ 顶点 $E_8$ 根图 $G_{\mathrm{conn}}$，Table 2 在 p.11、Figure 1 在 p.11）、正向定理的 Schur 补证明以及 $250$ 点四矩障碍。
+4. **§4.1–§4.4**（p.13–16）：先看 Theorem 4.1 的 $6$ 阶 Bruck–Ryser 有理证明，再看 $P_d^2$ 缺陷、$Q(x)$ 第六矩缺陷（Table 3 在 p.16）与高三角形/中三角形线性规划相变窗口。
+5. **§5–§7**（p.16–23）：按围长、三次线图、诱导子图判据、8 阶矩不可行与 $n\le12$ 普查阅读猜想 6.2 的部分结果（p.16–19）；§6（p.19–22）核对 Figure 2（p.20）、Table 4（p.21）、Table 5（p.21）的 Lean 模块与声明对应；最后阅读 §7 的五个开放问题（p.22），参考文献在 p.22–23。
 
-关键文件：`main.tex` 为论文源文件（21 页），`main.pdf` 为编译结果，[`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 用于复核仓库声明哈希；Lean 4 代码位于 [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)，解析与有理证书脚本位于论文所在的研究档案目录中。
+关键文件：`main.tex` 为论文源文件（23 页），`main.pdf` 为编译结果，[`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 用于复核仓库声明哈希；Lean 4 代码位于 [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)，解析与有理证书脚本位于论文所在的研究档案目录中。

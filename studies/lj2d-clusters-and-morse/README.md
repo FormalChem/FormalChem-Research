@@ -23,20 +23,20 @@ The replay script is distributed at [`../morse8-global-optimality/evidence/m8_en
 
 ## Contents
 
-- `paper/` — 15-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 17-page manuscript source, bibliography and compiled `main.pdf`.
 
-## Page guide (15-page PDF)
+## Page guide (17-page PDF)
 
 | Content | Page |
 |---|---|
 | Section 1 (introduction and priority statement) | 2–3 |
-| Section 2 (problem formulation, Theorems 1–2, Proposition 1); Figure 1; Tables 1–2 | 3–5 |
-| Section 3 (proof architecture and mathematical lemmas) | 5–10 |
+| Section 2 (problem formulation, Theorem 1, Proposition 2, Lemma 3, Theorem 4, Lemma 5, Proposition 6); Figure 1; Tables 1–2 | 3–5 |
+| Section 3 (proof architecture and mathematical lemmas) | 5–12 |
 | Section 3.1–3.2 (witness, $E_7^*$ symmetry; separation and attainment) | 5–7 |
-| Section 3.3–3.5 (weak-graph census, spectral Gram relaxations, localization); Figure 2; Table 3 | 7–10 |
-| Section 4 (formal verification framework and trust boundary); Tables 4–5 | 10–15 |
-| Section 5 (data and reproducibility); Table 6 | 11, 15 |
-| Section 6 (discussion), AI declaration, and References | 12–15 |
+| Section 3.3–3.5 (weak-graph census, spectral Gram relaxations, localization); Figure 2; Table 3 | 9–12 |
+| Section 4 (formal verification framework and trust boundary); Tables 4–5 | 12–17 |
+| Section 5 (data and reproducibility); Table 6 | 13, 17 |
+| Section 6 (discussion), AI declaration, and References | 14–17 |
 
 ## See also
 
