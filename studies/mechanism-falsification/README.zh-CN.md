@@ -144,9 +144,9 @@
 
 ## 6. 三张矢量图
 
-- **图 1** `fig1_tafel_curvature_falsification.pdf`：合成地标曲线四列（理想三循环+传质+$R_u$、排斥 Frumkin $g=+2.5$、吸引 Frumkin $g=-2.8$、并行双路径），上排 $\log_{10}j$ 与拟合，下排 $\mathrm{d}\alpha_{\mathrm{app}}/\mathrm{d}E$ 与同时 sup-$t$ 95% 置信带；标注 $M_{\mathrm{low}}$ 与 $\Gamma_{\mathrm{lo}}$。
-- **图 2** `fig2_frumkin_inversion_curve.pdf`：精确 QE 包络 $\Gamma_{\min}(m)$、闭式三次下界 $\Gamma_{\mathrm{lo}}(m)$、9 个高精度参考点及场景 3 的点估计/保守下界。
-- **图 3** `fig3_order_alpha_cone.pdf`：无 RDS 反应级数–$\alpha$ 锥相图（C1 联动不等式），含单步参考线、场景 5 轨迹与 95% 置信界、最大违例 `+0.770`。
+- **图 1** `fig2_frumkin_inversion_curve.pdf`（PDF p. 13）：精确 QE 包络 $\Gamma_{\min}(m)$、闭式三次下界 $\Gamma_{\mathrm{lo}}(m)$、9 个高精度参考点及场景 3 的点估计/保守下界。
+- **图 2** `fig1_tafel_curvature_falsification.pdf`（PDF p. 18）：合成地标曲线四列（理想三循环+传质+$R_u$、排斥 Frumkin $g=+2.5$、吸引 Frumkin $g=-2.8$、并行双路径），上排 $\log_{10}j$ 与拟合，下排 $\mathrm{d}\alpha_{\mathrm{app}}/\mathrm{d}E$ 与同时 sup-$t$ 95% 置信带；标注 $M_{\mathrm{low}}$ 与 $\Gamma_{\mathrm{lo}}$。
+- **图 3** `fig3_order_alpha_cone.pdf`（PDF p. 20）：无 RDS 反应级数–$\alpha$ 锥相图（C1 联动不等式），含单步参考线、场景 5 轨迹与 95% 置信界、最大违例 `+0.770`。
 
 ---
 
