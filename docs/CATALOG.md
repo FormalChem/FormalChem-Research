@@ -23,7 +23,7 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 Each study bundles a compiled paper (`paper/`, on the unified `templates/formalchem-paper.sty`
 template), an English landing page (`README.md`), a Chinese deep-dive guide (`README.zh-CN.md`),
 and its `workspaces/`, `evidence/`, and study-scoped `tools/` where present. The 24 papers total
-**554 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
+**556 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
 Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 ### `QuantumChemistry` (7)
@@ -81,7 +81,7 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
-| [`phase-eq-nrtl/`](../studies/phase-eq-nrtl/) | [PDF](../studies/phase-eq-nrtl/paper/main.pdf) | [中文](../studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a paper-level closed-form reduction to tabulated parameters |
+| [`phase-eq-nrtl/`](../studies/phase-eq-nrtl/) | [PDF](../studies/phase-eq-nrtl/paper/main.pdf) | [中文](../studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a kernel-verified closed-form criterion in tabulated parameters |
 
 ### `OrganicAndInorganic` (1)
 

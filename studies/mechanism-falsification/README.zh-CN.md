@@ -5,9 +5,9 @@
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
 - **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
-- **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（7 模块，6,206 行，564 环境常量：202 条 `theorem`/`lemma`、67 个 `def`、3 个 `structure`、1 个 `abbrev`，`NONSTANDARD=0`）
+- **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（8 模块，6,376 行；564 环境常量是历史七模块审计值，当前源码统计 **286 条**声明：213 条 `theorem`/`lemma`［207 `theorem` + 6 `lemma`］、69 个 `def`、3 个 `structure`、1 个 `abbrev`，`NONSTANDARD=0`）
 - **开源诊断工具**：[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)（9 文件，4,728 行；命令行入口 `PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify.falsify`）
-- **公开归档**：已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
+- **公开归档**：早期七模块基线已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`，Lean 基线 `f735187d`）；新增 `FrumkinEnvelope.lean` 及更新后的 `Statement.lean` 位于当前仓库树；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
 
 ---
 
@@ -30,7 +30,7 @@
 
 ---
 
-**B3 精确包络反演**已在 Lean 4.36.0 中形式化：`Conjectures.MechanismFalsification.FrumkinCurvature.frumkinMmax_existsUnique` 证明对每个 $m>0$，存在唯一 $\Gamma\in(1,4)$ 满足 $M_{\max}(\Gamma)=m$；左端点值 $M_{\max}(1)=0$ 与右极限 $+\infty$ 也已证明。
+**B3 精确包络反演**已在 Lean 4.36.0 中形式化：`Conjectures.MechanismFalsification.FrumkinCurvature.frumkinMmax_existsUnique` 证明对每个 $m>0$，存在唯一 $\Gamma\in(1,4)$ 满足 $M_{\max}(\Gamma)=m$；左端点值 $M_{\max}(1)=0$ 与左极限 $\lim_{\Gamma\uparrow4}M_{\max}(\Gamma)=+\infty$ 也已证明。
 
 ## 2. 编译核验结果
 
@@ -48,7 +48,7 @@
 
 ## 3. Lean 4.36 形式化对照与计数摘要
 
-**代码位置与版本**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，已合入 `main`（`cf85a86c`），Lean 基线 `f735187d`（`Statement.lean` barrel 由提交 `691f3001` 加入，文档注释于 `10999010` 同步并在 `f735187d` 再次同步）；`lean-toolchain` 为 `leanprover/lean4:v4.36.0`；依赖 `chemlib v0.20.0`（只读导入）。
+**代码位置与版本**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（在七模块基线 `cf85a86c` / `f735187d` 上于当前仓库树补齐 `FrumkinEnvelope.lean` 与更新后的 `Statement.lean`）；`lean-toolchain` 为 `leanprover/lean4:v4.36.0`；依赖 `chemlib v0.20.0`（只读导入）。
 
 **源码声明计数（按 `theorem`/`lemma`/`def`/`structure`/`abbrev` 关键字实数）**：
 
@@ -60,11 +60,12 @@
 | `ReactantOrders.lean` | 842 | 38 | 0 | 16 | 1 | 0 |
 | `Selectivity.lean` | 448 | 19 | 0 | 1 | 0 | 0 |
 | `TreeResponse.lean` | 530 | 20 | 3 | 6 | 0 | 0 |
-| `Statement.lean` | 45 | 0 | 0 | 0 | 0 | 0 |
-| **合计** | **6,206** | **199** | **3** | **67** | **3** | **1** |
+| `FrumkinEnvelope.lean` | 145 | 7 | 0 | 0 | 0 | 0 |
+| `Statement.lean` | 70 | 1 | 0 | 0 | 0 | 0 |
+| **合计** | **6,376** | **206** | **3** | **67** | **3** | **1** |
 
-- 源码关键字声明合计 **273** 条（202 条 `theorem`/`lemma`、67 个 `def`、3 个 `structure`、1 个 `abbrev`）。
-- Lean 精化环境常量数实测 **564 个**（含结构投影、构造器与方程引理，并非源码关键字计数）。
+- 源码关键字声明合计 **286** 条（207 条 `theorem`、6 条 `lemma`、69 个 `def`、3 个 `structure`、1 个 `abbrev`）。
+- Lean 精化环境常量数实测 **（历史七模块审计值）564 个**（含结构投影、构造器与方程引理，并非源码关键字计数）。
 - 公理审计：**`NONSTANDARD=0`**；仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`；**0 `sorry`、0 `native_decide`、0 自定义公理**。
 
 **核心定理对照（论文结果 → Lean 声明 → 文件:行号）**：
@@ -154,6 +155,6 @@
 
 ## 7. 归档状态与复现说明
 
-- Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，7 模块、6,206 行、564 环境常量、`NONSTANDARD=0`）与诊断工具（[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)，9 文件、4,728 行）均已合入公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。论文正文与数据可用性声明均已锚定该公开提交。
+- Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，8 模块、6,376 行、286 条源码声明；564 环境常量为历史七模块审计值，`NONSTANDARD=0`）与诊断工具（[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)，9 文件、4,728 行）位于公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)（早期七模块基线于 `cf85a86c` / `f735187d` 合入，新增 `FrumkinEnvelope.lean` 位于当前仓库树；验证套件运行于合入前的工具提交 `fd882184` 并并入 `dac0e55d`）。
 - 持久化验证产物位于项目证据目录 `pract2_runs/exp_validation/` 与 `pract2_runs/`（非仓库内路径，正文已按相对目录列明）；从仓库检出复现时，诊断脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.MechanismFalsification.Statement` 可复核形式化声明。
 - 本文未运行 `lake build`，未占用任何 GPU。

@@ -28,7 +28,7 @@
 
 ## At a Glance
 
-- **24 self-contained studies** under [`studies/`](studies/) — **554 compiled paper pages**, a Chinese deep-dive guide for every study, and **1,762 `.lean` files in the tree**: **1,536** under the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462), **155** under `studies/`, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total). The repository tracks **2,415 files** in total; `studies/` holds **725 files / 41.4 MB** (Git tracked blob size, $1\text{ MB}=10^6\text{ bytes}$).
+- **24 self-contained studies** under [`studies/`](studies/) — **556 compiled paper pages**, a Chinese deep-dive guide for every study, and **1,762 `.lean` files in the tree**: **1,536** under the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462), **155** under `studies/`, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total). The repository tracks **2,415 files** in total; `studies/` holds **725 files / 41.4 MB** (Git tracked blob size, $1\text{ MB}=10^6\text{ bytes}$).
 - **Verification standard:** every kernel-checked theorem has zero `sorry`, no custom axioms, and depends only on `{propext, Classical.choice, Quot.sound}`. Each study states its own trust boundary — what is proved in the Lean kernel, what is certified by exact-arithmetic replay, and what is proved analytically in the paper. All **19/19** audited statement files remain byte-locked in [`registry/statement_hashes.json`](registry/statement_hashes.json).
 
 | Repository | Role |
@@ -111,14 +111,14 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 |---|---|---|
 | [`electrocatalysis-limits`](studies/electrocatalysis-limits/) · [PDF](studies/electrocatalysis-limits/paper/main.pdf) · [中文](studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic–thermodynamic limits in multi-step electrocatalysis |
 | [`dynamic-electrocatalysis`](studies/dynamic-electrocatalysis/) · [PDF](studies/dynamic-electrocatalysis/paper/main.pdf) · [中文](studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
-| [`mlip-mechanism-faithfulness`](studies/mlip-mechanism-faithfulness/) · [PDF](studies/mlip-mechanism-faithfulness/paper/main.pdf) · [中文](studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Lean Cert + Analytic Paper | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
+| [`mlip-mechanism-faithfulness`](studies/mlip-mechanism-faithfulness/) · [PDF](studies/mlip-mechanism-faithfulness/paper/main.pdf) · [中文](studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Full Lean Kernel | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
 | [`mechanism-falsification`](studies/mechanism-falsification/) · [PDF](studies/mechanism-falsification/paper/main.pdf) · [中文](studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves: smooth boundary-layer curvature, end-to-end two-step Frumkin deriv, and general-$n$ selectivity boxes |
 
 ### Thermodynamics (1)
 
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
-| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a paper-level closed-form reduction to tabulated parameters |
+| [`phase-eq-nrtl`](studies/phase-eq-nrtl/) · [PDF](studies/phase-eq-nrtl/paper/main.pdf) · [中文](studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a kernel-verified closed-form criterion in tabulated parameters |
 
 ### OrganicAndInorganic (1)
 

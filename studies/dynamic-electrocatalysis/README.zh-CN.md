@@ -5,9 +5,9 @@
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
 - **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
-- **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（6 模块；既有 5 模块审计为 2,757 行、422 环境常量：115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，`nonstandard=0`）
+- **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（6 模块、2,934 行；`SlowModulation.lean` 173 行，`Statement.lean` 175 行、77 条 alias；422 环境常量是此前 5 模块的历史审计值）
 - **开源设计计算器**：[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)（8 文件；命令行入口 `PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electrocatalysis.pulsed_design_calculator`）
-- **公开归档**：已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）。
+- **公开归档**：早期五模块基线已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`，Lean 基线 `f735187d`）；新增连续慢调制模块 `SlowModulation.lean` 及更新后的 `Statement.lean` 位于当前仓库树中。
 
 ---
 
@@ -50,7 +50,7 @@
 
 ## 2. 核心定理与 Lean 4.36 形式化（第 9 节 Table 3–4 摘要）
 
-环境：`leanprover/lean4:v4.36.0`、`chemlib v0.20.0`、`mathlib v4.36.0`；5 个模块、2,757 行；源码显式声明 115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，经 Lean 精化后共 **422 个环境常量（含结构投影、构造器、方程引理与私有辅助 `christiansenTerm_smul`，并非源码关键字计数）**；**0 `sorry`、0 `native_decide`**；公理审计 `nonstandard=0`、`unsafe=0`、`axioms=0`，全部定理仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`。锁定的 `ElectrocatalysisGlobalLimits` 模块只读导入、未修改。
+环境：`leanprover/lean4:v4.36.0`、`chemlib v0.20.0`、`mathlib v4.36.0`；当前共 6 个模块、2,934 行（其中新增 `SlowModulation.lean` 173 行、`Statement.lean` 175 行并含 77 条 alias）；早期五模块基线（`f735187d`）曾审计记录 115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias` 与 **422 个环境常量（历史五模块审计值，含结构投影、构造器、方程引理与私有辅助 `christiansenTerm_smul`）**；**0 `sorry`、0 `native_decide`**；公理审计 `nonstandard=0`、`unsafe=0`、`axioms=0`，全部定理仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`。锁定的 `ElectrocatalysisGlobalLimits` 模块只读导入、未修改。
 
 | 结论 | 精确 Lean 声明 | 模块:行号 | 信任边界 |
 |---|---|---|---|
@@ -90,7 +90,7 @@
 
 ---
 
-**慢调制连续极限（Lean 4.36.0）**：`SlowModulation.lean` 在 `BindingEnergyWaveform`、闭合的 `ContinuousPeriodicOrbit` 族及准静态占据几乎处处收敛假设下，调用 Mathlib 控制收敛定理严格证明 $\lim\bar J_{i,T}=\int_0^1 J_{\rm ss}(\Delta G(s))\,ds\le\max J_{\rm ss}$。该结论仍为条件式，不假设周期 ODE 解的存在唯一性。
+**慢调制连续极限（Lean 4.36.0）**：`SlowModulation.lean` 在 `BindingEnergyWaveform`、闭合的 `ContinuousPeriodicOrbit` 族，其周期无界（$T_n\to\infty$），且正、逆速率在归一化相位 $T_ns$ 精确匹配同一波形，并假设准静态占据几乎处处收敛，调用 Mathlib 控制收敛定理严格证明 $\lim\bar J_{i,T}=\int_0^1 J_{\rm ss}(\Delta G(s))\,ds\le\max J_{\rm ss}$。该结论仍为条件式，不假设周期 ODE 解的存在唯一性。
 
 ## 3. 实验与计算图谱结论
 
@@ -142,6 +142,6 @@
 
 ## 7. 归档状态与复现说明
 
-- Lean 4.36 模块（[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)，5 模块、2,757 行、422 环境常量、`nonstandard=0`）与开源工具（[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)，8 文件）均已合入公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；论文正文与数据可用性声明均已锚定该公开提交。
+- Lean 4.36 模块（[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)，当前 6 模块、2,934 行；旧 422 环境常量为早期五模块基线 `f735187d` 审计值，`nonstandard=0`）与开源工具（[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)，8 文件）位于公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)（早期五模块基线于 `cf85a86c` / `f735187d` 合入，新增 `SlowModulation.lean` 位于当前仓库树）。
 - 从仓库检出复现时，计算器与图谱脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.DynamicElectrocatalysis.Statement` 可复核形式化声明。
 - 数据缺口与保留假设（归档说明）：D7 实验频率/电位窗口需查原文 SI；D3/D4 的频率与电位窗口、D8 的槽压/TOF 需补公开 SI；D2 的 $E_{\rm thermo}=1.15$ V 与 $J_{\max}=1$ s⁻¹ 目前为显式假设，如原文给出实测值应替换并重算；所有 $C_{\rm dl}$ 数值均按 10–40 $\mu\mathrm{F\,cm^{-2}}$ 灵敏度带报告。
