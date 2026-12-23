@@ -379,15 +379,29 @@ $a\in S$, or $v$ is an endpoint of a private dimer $e\in (M\setminus K)\cap E(a)
 and dimers are pairwise vertex-disjoint and every edge outside $K$ belongs to a unique cell, each
 vertex of $H$ is owned by at most one cell; any vertex not owned by any cell is covered by an edge
 of $M\cap K$. Call a cell $a\in H$ \emph{mixed} if it owns some of its corners and fails to own
-others. Since $V(a)$ is partitioned by the three edges of $M(a,p(a))\subseteq K$, a mixed cell $a$
-has some edge $e=\mathrm{side}(a,i)\in K$ with one owned endpoint $v$ and one unowned endpoint $w$.
-Then $e\notin M$ (since $v$ is already owned by $a$), so $w$ cannot be covered by an edge of
-$M\cap K$ (the unique $K$-edge at $w$ is $e$) and must therefore be owned by a distinct cell
-$b=a+\mathrm{dir}(i)\in H$ sharing $e$. Because $b$ owns $w$ and cannot own $v$ (already owned by
-$a$), $b$ is also mixed, and its split $K$-edge $e$ is distinct from any other split $K$-edge
-leaving $b$ (otherwise $b$ would backtrack to $a$). Repeating this step from any mixed cell
-produces a non-backtracking walk in $\mathrm{dualGraph}(H)$, which is impossible because
-$\mathrm{dualGraph}(H)$ is a finite tree.
+others. To rule out mixed cells, fix a mixed cell $a\in H$ and cyclically read around its six corners the
+Boolean ownership marks $\mathrm{own}(a,v_r)\in\{\mathrm{true},\mathrm{false}\}$, where
+$v_r$ is the $r$-th corner of $a$. Since $E(a)\setminus K$ is a perfect matching of $V(a)$ and
+every private edge $\mathrm{side}(a,i)\in E(a)\setminus K$ satisfies $i\not\equiv p(a)\pmod 2$,
+the two endpoints of each private edge carry the same ownership mark: if $a\in S$ then both are
+owned by $a$, while if $a\notin S$ the only way for a vertex to be owned by $a$ is for the unique
+private edge containing it to belong to $M\setminus K$, which covers both endpoints at once.
+Because $a$ is mixed, the cyclic Boolean sequence is not constant, so there exist at least two
+\emph{distinct} indices $i\neq j$ at which the mark changes along the side,
+$\mathrm{own}(a,v_i)\neq\mathrm{own}(a,v_{i+1})$ and
+$\mathrm{own}(a,v_j)\neq\mathrm{own}(a,v_{j+1})$. A private edge cannot exhibit such a change,
+so both $\mathrm{side}(a,i)$ and $\mathrm{side}(a,j)$ belong to $K$. Each split $K$-edge
+$e=\mathrm{side}(a,i)$ has one endpoint owned by $a$ and one unowned endpoint $w$; then $e\notin M$
+(its owned endpoint is already covered), so $w$ cannot be covered by an edge of $M\cap K$ (whose
+unique $K$-edge at $w$ is $e$) and must be owned by a distinct cell $b=a+\mathrm{dir}(i)\in H$
+sharing $e$. Since $b$ owns $w$ and cannot own the other endpoint of $e$ (already owned by $a$),
+$b$ is also mixed. The two splitting $K$-edges $\mathrm{side}(a,i)$ and $\mathrm{side}(a,j)$
+produce two distinct mixed neighbours $a+\mathrm{dir}(i)$ and $a+\mathrm{dir}(j)$ of $a$ in
+$\mathrm{dualGraph}(H)$. Hence every mixed cell has at least two distinct mixed neighbours, so
+the nonempty set of mixed cells would be a finite induced subgraph of the tree
+$\mathrm{dualGraph}(H)$ in which every vertex has degree at least $2$. But every nonempty finite
+induced subgraph of a finite tree contains a vertex of degree at most $1$ (a leaf), a
+contradiction. Therefore no cell of $H$ is mixed.
 
 Thus no cell is mixed: every cell $a\in H$ owns either none of its corners or all six of them. Let
 $J\subseteq H$ be the set of cells owning all six of their corners. Then $S\subseteq J$, and

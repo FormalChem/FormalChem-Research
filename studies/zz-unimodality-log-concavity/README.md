@@ -21,22 +21,22 @@ lake build Conjectures.ZZUnimodality.Main Conjectures.ZZUnimodality.Unconditiona
 
 ## Contents
 
-- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
 
-## Page guide (19-page PDF)
+## Page guide (20-page PDF)
 
 | Content | Page |
 |---|---|
 | Abstract; Section 1 (introduction and headline results); Table 1 | 1–3 |
 | Section 2 (lattice model and ZZ polynomial) | 3–5 |
-| Section 3 (block-graph identity and right-half antitonicity) | 5–6 |
-| Section 4 (unconditional catacondensed unimodality) | 6–9 |
-| Section 5 (comb family and unbounded log-concavity failure); Figure 1 | 9–12 |
+| Section 3 (block-graph identity and right-half antitonicity) | 5–7 |
+| Section 4 (unconditional catacondensed unimodality) | 7–10 |
+| Section 5 (comb family and unbounded log-concavity failure); Figure 1 | 10–12 |
 | Section 6 (pericondensed family and posets) | 12–13 |
-| Section 7 (formal verification and trust boundary); Figure 2 | 13–16 |
-| Table 2 (theorem-to-declaration map) | 16 |
-| Appendix A and Table 3 (declaration index) | 16–19 |
-| References | 18–19 |
+| Section 7 (formal verification and trust boundary); Figure 2 | 14–16 |
+| Table 2 (theorem-to-declaration map) | 17 |
+| Appendix A and Table 3 (declaration index) | 15–19 |
+| References | 19–20 |
 
 ## See also
 

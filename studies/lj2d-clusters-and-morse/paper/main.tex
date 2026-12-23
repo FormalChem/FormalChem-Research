@@ -500,18 +500,63 @@ $D_4 = 443/256$, $D_5 = 589/256$, $D_6 = 1373/512$, and $D_7 = 1225/512$.
 \begin{proof}
 The proof has an analytic reduction and a finite interval-certification part. For the analytic
 part, let $X\in\mathcal S_N$ be stationary and let $(i,j)$ be a closest pair with separation
-$r=\|x_j-x_i\|=\sqrt{q_{ij}}$. Projecting $\nabla_{x_i}E_N(X)=0$ onto the unit axis
-$u_{ij}=(x_j-x_i)/r$ and writing $\gamma(q):=2(q^{-7}-q^{-4})$ yields the exact axial-force
-identity
+$r=\|x_j-x_i\|=\sqrt{q_{ij}}$. Write $u(r):=r^{-6}$, so that $v_{\LJ}(r)=u(r)^2-2u(r)$ and
+$q_{ij}^{-7}-q_{ij}^{-4}=(u(r)^2-u(r))/q_{ij}$. Projecting $\nabla_{x_i}E_N(X)=0$ and
+$\nabla_{x_j}E_N(X)=0$ onto the unit axes $(x_j-x_i)/r$ and $(x_i-x_j)/r$ yields the exact
+axial-force identities at the two endpoints,
 \[
-  \gamma(q_{ij}) + \sum_{k \notin \{i, j\}} \gamma(q_{ik}) \frac{\langle x_j - x_i, x_k - x_i \rangle}{q_{ij}} = 0
+  (u(r)^2-u(r)) + \sum_{k\notin\{i,j\}}\bigl(u(a_k)^2-u(a_k)\bigr)
+  \frac{\langle x_k-x_i,\,x_j-x_i\rangle}{a_k^2} = 0,
 \]
-(catalogued in Section~\ref{sec:trust}). For each third particle $k\notin\{i,j\}$, set
-$a=\|x_k-x_i\|$, $b=\|x_k-x_j\|$ and pass to normalized triangle coordinates $x=a/r\ge 1$ and
-$t=(b-a)/r\in[0,1]$ (after ordering $i,j$ so $b\ge a$, using the closest-pair condition
-$a,b\ge r$). Separating the pair $(i,j)$ from the remaining $N-2$ particles bounds the background
-energy by a convex combination of the inductive floors $L_{N-2}$ and $L_{N-1}$, reducing the
-target energy per third particle to $(U_N-\mathrm{background})/(N-2)$. Because the domain
+\[
+  (u(r)^2-u(r)) + \sum_{k\notin\{i,j\}}\bigl(u(b_k)^2-u(b_k)\bigr)
+  \frac{\langle x_k-x_j,\,x_i-x_j\rangle}{b_k^2} = 0,
+\]
+where $a_k:=\|x_k-x_i\|$ and $b_k:=\|x_k-x_j\|$ (catalogued in Section~\ref{sec:trust}), together
+with the exact virial identity
+\[
+  \sum_{p<q}\bigl(u(\|x_p-x_q\|)^2-u(\|x_p-x_q\|)\bigr)=0.
+\]
+Let $\lambda\ge0$ be the axial weight and $\sigma\ge0$ the virial shift. Adding the equal-weight
+average (weights $\lambda/2$ and $\lambda/2$) of the two endpoint identities and $\sigma$ times
+the virial identity to $E_N(X)$ gives
+\[
+\begin{aligned}
+ E_N(X)={}&v_{\sigma+\lambda}(r)
+ +\Bigl(1-\frac{\mu}{2}\Bigr)\sum_{k\notin\{i,j\}}\bigl(v_\sigma(a_k)+v_\sigma(b_k)\bigr)\\
+ &+\frac{\lambda}{2}\sum_{k\notin\{i,j\}}\Bigl(h_x(k)\bigl(u(a_k)^2-u(a_k)\bigr)
+ +h_z(k)\bigl(u(b_k)^2-u(b_k)\bigr)\Bigr)+R_\mu,
+\end{aligned}
+\]
+where $R_\mu:=(1-\mu)E^{(\sigma)}_{N-2}+\frac{\mu}{2}\bigl(E^{(\sigma,-i)}_{N-1}+E^{(\sigma,-j)}_{N-1}\bigr)$
+combines the residual $(N-2)$-particle energy (both endpoints removed) with the average of the two
+residual $(N-1)$-particle energies (one endpoint removed), and $\mu\in[0,1]$. Indeed, the shifted
+pair potential $v_\sigma(s)=(1+\sigma)u(s)^2-(2+\sigma)u(s)$ becomes
+$\frac{(2+\sigma)^2}{4(1+\sigma)}v_{\LJ}(s')$ under the uniform dilation $s\mapsto s'$ with
+$(s'/s)^{-6}=2(1+\sigma)/(2+\sigma)$, so each residual energy is bounded below by the scaled
+inductive floor: $E^{(\sigma)}_{N-2}\ge C L_{N-2}$ and
+$E^{(\sigma,-i)}_{N-1},E^{(\sigma,-j)}_{N-1}\ge C L_{N-1}$ with
+$C=(2+\sigma)^2/(4(1+\sigma))$. Therefore the $(1-\mu)$ double-removal $(N-2)$-background plus the
+$\mu$ averaged single-removal $(N-1)$-background yields the total background bound
+\[
+  \mathrm{background}=\frac{(2+\sigma)^2}{4(1+\sigma)}
+  \bigl((1-\mu)L_{N-2}+\mu L_{N-1}\bigr),
+\]
+the remaining incident pairs $(a_k,b_k)$ carry the coating coefficient $1-\mu/2$, the nearest
+pair $(i,j)$ carries the effective shift $\sigma+\lambda$, and the interval lower-bound target
+per third particle is $(U_N-\mathrm{background})/(N-2)$.
+
+Because the two endpoint identities enter with equal weights $\lambda/2$, the contribution of
+each third particle $k\notin\{i,j\}$ is symmetric under exchanging $i\leftrightarrow j$, which
+swaps $(a_k,h_x(k))$ with $(b_k,h_z(k))$. Hence one may choose the endpoint order independently
+for each $k$ so that $a_k\le b_k$, i.e.\ $x=a_k/r\ge1$ and $t=(b_k-a_k)/r\in[0,1]$, without
+changing any summand or the target value. In these normalized triangle coordinates, with
+$z=x+t$, the law of cosines gives the geometric projection coefficients
+\[
+  h_x=-\frac{\mathrm{depth}}{x^2},\qquad h_z=\frac{1+\mathrm{depth}}{z^2},\qquad
+  \mathrm{depth}:=\frac{t(2x+t)-1}{2}=\frac{z^2-x^2-1}{2}.
+\]
+Because the domain
 $\{x\ge 1,\ t\in[0,1]\}$ is unbounded in $x$, the finite interval verifier handles each radial
 interval $[r_{\mathrm{lo}},r_{\mathrm{hi}}]$ in two steps: first it certifies an analytic tail
 lower bound on the unbounded region $x\ge x_{\mathrm{tail}}:=\max(2,\lceil 1/r_{\mathrm{lo}}\rceil)$,

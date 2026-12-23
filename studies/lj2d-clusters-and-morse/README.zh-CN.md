@@ -3,7 +3,7 @@
 **一句话核心结论：** 对二维未截断 $(12,6)$ Lennard–Jones 势，$N=5,6,7$ 的全局极小构型在平面等距变换与粒子置换商 $\mathrm{E}(2)\times S_N$ 意义下存在且唯一；其中魔数团簇 $N=7$ 必为 $C_{6v}$ 对称的中心正六边形，其基态能量为精确有理数 $E_7^*=-149827467/11952857$，而 $N=5,6$ 的基态能量被 160-bit 精确有理 Krawczyk 区间分别锁定在宽度 $5.70\times10^{-24}$ 与 $3.65\times10^{-21}$ 之内。该结论的验证层级为 Lean 内核（抽象健全性与装配，且仅对论文表 4 所列行族有核内定理）+ 作者运行的外部精确有理重放（198 份证书，证书本体尚未公开分发）。
 
 - **英文原题：** *Rigorous Global Optimality and Uniqueness of Two-Dimensional Untruncated Lennard–Jones Clusters for $N = 5, 6, 7$ via Exact Spectral Gram Relaxations*
-- **论文 PDF：** [main.pdf](paper/main.pdf)（17 页；源文件 [main.tex](paper/main.tex)）
+- **论文 PDF：** [main.pdf](paper/main.pdf)（18 页；源文件 [main.tex](paper/main.tex)）
 - **Lean 4 形式化目录：** [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)
 
 ## 一、背景与问题难点
@@ -68,9 +68,9 @@ flowchart TD
 
 这项工作给出了二维未截断 Lennard–Jones 势在 $N=5,6,7$ 上完整、可复核的严格基态认证：它补上了从三粒子等边三角形到七粒子魔数中心正六边形的有限团簇成核序列，并把二维谱 Gram 松弛的结构（无迹方向张量锥、秩-2 距离矩、平面高度方向投影）推进到具有实际竞争力的计算规模（$443.15$ 秒、峰值内存 $147.05$ MiB）。其中未启用平面距离投影的 $N=6$ 仅 $41$ 个非候选图就需要 $1841$ 个树节点，而 $N=7$ 借助平面距离投影把 $142$ 个非候选树压缩到 $770$ 个节点（全部 $N=4,5,6,7$ 合计 $190$ 个非候选图共 $2786$ 个树节点），说明维度专用几何约束在规模扩展中的关键作用。同一套 $(d,N)$ 一般化组件也构成把二维认证推进到 $N\ge8$ 以及研究三维变程 Morse 团簇结构相变的直接基础。
 
-快速导读路线（页码对应 17 页版 `main.pdf`）：
+快速导读路线（页码对应 18 页版 `main.pdf`）：
 
-| 内容 | 位置（17 页版） | 说明 |
+| 内容 | 位置（18 页版） | 说明 |
 |---|---|---|
 | 摘要、引言与严格优先权声明 | 摘要与第 1 节（p.1–3） | 研究背景、$N=5,6,7$ 优先权边界与 $N=4$ 自包含说明 |
 | 问题表述与主结果 | 第 2 节（p.3–5） | Theorem 1、Proposition 2、Lemma 3、Theorem 4、Lemma 5、Proposition 6；图 1 在 p.5，表 1 与表 2 在 p.6 |
@@ -78,12 +78,12 @@ flowchart TD
 | 160-bit 见证与 $E_7^*$ 推导 | 3.1 节（p.5–7） | 轮图自同构包含、$C_{6v}$ 对称性、$E_7^*$ 精确有理式 |
 | Tier-3 驻点分离与有限直径 | 3.2 节（p.7–9） | 短弱分支消除、轴向力恒等式、$r_{\min}$ 与 $D_N$ |
 | Burnside 普查与顶点删除过滤 | 3.3 节（p.9） | $438\to194$、$190$ 个非候选图 |
-| 二维秩-2 谱 Gram 松弛与精确对偶 | 3.4 节（p.9–11） | $K^{(2)}(W)$、二维距离矩、压缩谱割、44-bit 整数对偶 |
+| 二维秩-2 谱 Gram 松弛与精确对偶 | 3.4 节（p.10–11） | $K^{(2)}(W)$、二维距离矩、压缩谱割、44-bit 整数对偶 |
 | 单遍定位、Krawczyk 与 Procrustes 刚性 | 3.5 节（p.11–12） | $322$ 叶、$12$ 定位、$0$ 开叶、$R_{\max}=1/32$；表 3（p.12） |
-| 无求解器精确重放与有限审计 | 4.1 节（p.12–13） | $198$ 份证书、$8718016$ 次端点/角点有限审计；表 5（p.17）行族有效性矩阵 |
-| 形式化框架与三层信任边界 | 第 4 节（p.12–17） | 表 4（p.16）、Lean 模块、`CollisionFree` 细节 |
-| 数据、代码与复现可用性 | 第 5 节（p.13） | 表 6（p.17）清单、重放脚本路径、Lean 编译与公理审计命令、待归档证书说明 |
+| 无求解器精确重放与有限审计 | 4.1 节（p.13–14） | $198$ 份证书、$8718016$ 次端点/角点有限审计；表 5（p.17）行族有效性矩阵 |
+| 形式化框架与三层信任边界 | 第 4 节（p.13–18） | 表 4（p.17）、Lean 模块、`CollisionFree` 细节 |
+| 数据、代码与复现可用性 | 第 5 节（p.14） | 表 6（p.18）清单、重放脚本路径、Lean 编译与公理审计命令、待归档证书说明 |
 | 讨论与展望 | 第 6 节（p.14） | 成核路径、算法要点与 $N\ge8$ 展望 |
-| AI 工具声明与参考文献 | p.14–17 | AI 声明与参考文献起于 p.14，表 4–6 在 p.16–17 |
+| AI 工具声明与参考文献 | p.15–18 | AI 声明与参考文献起于 p.15，表 4–6 在 p.17–18 |
 
 **关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)；认证元数据为 [`studies/morse8-global-optimality/evidence/certificates/manifest.json`](../../studies/morse8-global-optimality/evidence/certificates/manifest.json) 与 [`studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json`](../../studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json)。
