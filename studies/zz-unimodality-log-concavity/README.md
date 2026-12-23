@@ -13,6 +13,8 @@ Unbounded failure of log-concavity for Clar cover polynomials of benzenoid syste
 
 `catacondensed_zzPoly_unimodal_unconditional` has zero size cap and zero hypotheses, discharging both the 18-panel / 9,727-cell certificate and `LVZGeneralTheorem56`. Unimodality for general pericondensed benzenoid systems remains open.
 
+Zhang–Zhang (2000) proved strict right-half decrease for all hexagonal systems; this paper gives a Lean 4 block-graph reproof of the nonincreasing catacondensed case. Sellitto (2026) disproved the Li–Liu–Wang log-concavity conjecture with a single system, $C_{52}$. The new comb family rules out any uniform log-concavity constant.
+
 ## Verify
 
 ```bash
@@ -21,22 +23,22 @@ lake build Conjectures.ZZUnimodality.Main Conjectures.ZZUnimodality.Unconditiona
 
 ## Contents
 
-- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 21-page manuscript source, bibliography and compiled `main.pdf`.
 
-## Page guide (20-page PDF)
+## Page guide (21-page PDF)
 
 | Content | Page |
 |---|---|
 | Abstract; Section 1 (introduction and headline results); Table 1 | 1–3 |
 | Section 2 (lattice model and ZZ polynomial) | 3–5 |
 | Section 3 (block-graph identity and right-half antitonicity) | 5–7 |
-| Section 4 (unconditional catacondensed unimodality) | 7–10 |
-| Section 5 (comb family and unbounded log-concavity failure); Figure 1 | 10–12 |
-| Section 6 (pericondensed family and posets) | 12–13 |
-| Section 7 (formal verification and trust boundary); Figure 2 | 14–16 |
-| Table 2 (theorem-to-declaration map) | 17 |
-| Appendix A and Table 3 (declaration index) | 15–19 |
-| References | 19–20 |
+| Section 4 (unconditional catacondensed unimodality) | 7–11 |
+| Section 5 (comb family and unbounded log-concavity failure); Figure 1 | 11–14 |
+| Section 6 (pericondensed family and posets) | 14–15 |
+| Section 7 (formal verification and trust boundary); Figure 2 | 16–18 |
+| Table 2 (theorem-to-declaration map) | 18 |
+| Appendix A and Table 3 (declaration index) | 19–20 |
+| References | 20–21 |
 
 ## See also
 
