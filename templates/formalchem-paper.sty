@@ -161,6 +161,9 @@
     \fi
   \fi
   \ifx\fc@pdftitle\@empty
+    \PackageWarning{formalchem-paper}{%
+      pdftitle not set in \string\fcPaperMeta; falling back to slug%
+    }%
     \ifx\fc@slug\@empty\else
       \edef\fc@pdftitle{\fc@slug}%
     \fi
@@ -247,7 +250,7 @@
       \fc@metacell{Study slug}{\texttt{\footnotesize\fc@slug}} &
       \fc@metacell{Domain}{\fc@domain} &
       \fc@metacell{Verification level}{\fc@level} &
-      \fc@metacell{Lean version}{\fc@lean} \\
+      \fc@metacell{Toolchain}{\fc@lean} \\
     \end{tabularx}
   \end{tcolorbox}%
 }
@@ -296,6 +299,7 @@
 % ---------------------------------------------------------------------------
 % Breakable monospace paths and Lean identifiers
 % ---------------------------------------------------------------------------
-\DeclareRobustCommand{\codepath}[1]{{\small\path{#1}}}
+\DeclareRobustCommand{\fcCodepath}[1]{{\small\path{#1}}}
+\providecommand{\codepath}[1]{\fcCodepath{#1}}
 
 \endinput

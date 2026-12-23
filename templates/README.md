@@ -26,9 +26,9 @@
 | 章节标题 | `titlesec`：section/subsection 为海军蓝无衬线粗体，subsubsection 为石板灰；兼容 `cleveref` 与 `\appendix` |
 | 页眉页脚 | `fancyhdr`：首页 `plain`（仅居中页码、无眉线）；正文页左短标题、右 `FormalChem Research Series`、细灰横线、底居中页码 |
 | 链接与 PDF 元数据 | `hyperref`：`colorlinks=true, linkcolor=fcNavy, citecolor=fcTeal, urlcolor=fcNavy, pdfauthor={FormalChem Collaboration}`，`pdftitle` 由 `\fcPaperMeta` 设置 |
-| 首页视觉 | 顶部系列眉标（`FORMALCHEM RESEARCH SERIES · MACHINE-CHECKED CHEMISTRY` + 海军蓝细线 + 青色短线）、标题区、首页研究元信息条（Study slug · Domain · Verification level · Lean version） |
+| 首页视觉 | 顶部系列眉标（`FORMALCHEM RESEARCH SERIES · MACHINE-CHECKED CHEMISTRY` + 海军蓝细线 + 青色短线）、标题区、首页研究元信息条（Study slug · Domain · Verification level · Toolchain） |
 | 信任边界框 | `\begin{fcVerificationBox}[可选标题] ... \end{fcVerificationBox}`（可跨页） |
-| 断行代码路径 | `\codepath{...}`（`xurl` + `\ttfamily\small`）与 `\setlength{\emergencystretch}{3em}` |
+| 断行代码路径 | `\fcCodepath{...}`（主宏）及 `\providecommand{\codepath}{...}`（`xurl` + `\ttfamily\small`）与 `\setlength{\emergencystretch}{3em}` |
 
 统一色板（与 `formalchem_figstyle.py` 精确一致）：
 
@@ -56,7 +56,7 @@
    ```bash
    cp templates/formalchem-paper.sty studies/<slug>/paper/formalchem-paper.sty
    ```
-2. **删除与样式包冲突的重复加载**（否则会产生 option clash 或覆盖统一外观）：
+2. **删除与样式包冲突的重复加载**（否则在现代 LaTeX 内核下会静默保留旧选项、覆盖统一外观，或产生 option clash；注意检查同一行连写多条 `\usepackage` 的情况，如 `coulomb-hk-vrep/paper/main.tex` 第 8 行同行加载 `geometry` 与 `caption`，须拆开只删冲突包）：
    - `\usepackage[...]{geometry}`
    - `\usepackage[...]{xcolor}`（若论文在加载后立刻 `\definecolor` 自定义颜色，则把这组 `\definecolor` 移到样式包加载之后）
    - `\usepackage[...]{caption}`、`\usepackage[font=...,skip=...]{caption}` 及覆盖性的 `\captionsetup{...}`（如 `font=`、`skip=`、`width=`；仅保留必要的内容级设置）
@@ -65,6 +65,7 @@
    - `\usepackage{titlesec}` 与 `\titlespacing*` 覆盖（章节标题由样式包统一）
    - `\usepackage{lmodern}`（默认字体由样式包加载；`[nofont]` 论文原本就不应加载 `lmodern`）
    - `\usepackage{microtype}`、`\usepackage{xurl}`、`\usepackage{booktabs}`、`\usepackage{tikz}` 可删（样式包已加载）；若论文有自定义 `\usetikzlibrary{...}` 可保留
+   - 论文自定义的 `\NewDocumentCommand{\codepath}` / `\newcommand{\codepath}`（如 `fancher-horowitz-tur/paper/main.tex`）：须删除以统一复用样式包的 `\codepath`（否则会报 `Command '\codepath' already defined`），或改用 `\fcCodepath`
    - 论文自定义的 `\renewcommand\section{\@startsection...}` / `\renewcommand\subsection{...}`（如 `coulomb-hk-vrep` 的紧凑章节 hack）须删除，以使用统一样式
    - 论文自设的 `\setlength{\emergencystretch}{...}` 须删除（样式包统一设为 `3em`）
 3. **保持加载顺序**：
@@ -102,12 +103,14 @@
    | `domain` | 是 | 研究领域短语，显示于 `Domain`（建议 ≤ 28 字符，避免换行） |
    | `level` | 是 | 验证级别短语，显示于 `Verification level`（如 `Kernel-verified`、`Analytic proofs + kernel-checked certificates`） |
    | `shorttitle` | 建议 | 正文页眉左侧短标题（纯文本，建议 ≤ 55 字符；缺省回退到 `pdftitle`） |
-   | `pdftitle` | 是 | PDF `Title` 元数据（纯文本，不含数学与 `\\`；可含 `--` 与 `: `） |
-   | `lean` | 否 | 元信息条 `Lean version`，默认 `Lean 4.36.0` |
+   | `pdftitle` | 是 | PDF `Title` 元数据（纯文本，不得含 `$...$`、`\\` 或裸 `^`/`_`/`&`/`%`/`#`；若必须出现脱字符须用 `\string^`，或改写为纯 ASCII 文本并经 `pdfinfo` 核验零丢字；缺失会发 `\PackageWarning`） |
+   | `lean` | 否 | 元信息条 `Toolchain`，默认 `Lean 4.36.0` |
    | `subject` | 否 | PDF `Subject` 元数据 |
    | `keywords` | 否 | PDF `Keywords` 元数据 |
 
-   **注意**：`pdftitle` 中若含逗号，必须用花括号包住整个值（`pdftitle={...}`）。
+   **注意**：
+   - `pdftitle` 中若含逗号，必须用花括号包住整个值（`pdftitle={...}`）；编译后务必用 `pdfinfo main.pdf` 肉眼核对 `Title` 未被静默吞字符（例如 `2^(1/3)` 若不写 `2\string^(1/3)` 会被吞成 `2(1/3)`）。
+   - **章节标题数学与 0 hyperref 警告**：凡 `\section` / `\subsection` / `\subsubsection` 标题中含数学公式（例如 `perdew-sun-exact-exchange/paper/main.tex` 中多处裸数学标题），必须用 `\texorpdfstring{$...$}{plain text}` 包裹，否则会产生 `Token not allowed in a PDF string` 警告。
 5. **首页样式**：`\maketitle` 自动输出系列眉标、标题、作者、日期与元信息条，并自动使用 `plain` 页眉；论文中 `\maketitle` 之后的 `\thispagestyle{fancy}`（如 `electrocatalysis-limits`）须删除，否则首页会出现正文页眉。
 6. **信任边界框**：在摘要后或结论处使用，例如：
    ```latex
@@ -124,13 +127,14 @@
 ### 1.4 双引擎编译命令
 
 ```bash
-# 发布主引擎（生成入库 main.pdf）
+# 发布主引擎（生成入库 main.pdf；确保 tectonic 在 PATH 中或通过 TECTONIC 指定）
 cd studies/<slug>/paper
-/home/hkq/.local/opt/tectonic/tectonic main.tex
+TECTONIC="${TECTONIC:-$(command -v tectonic)}"
+"$TECTONIC" main.tex
 
 # arXiv 兼容引擎（必须在临时副本目录中验证，避免 TeX 中间文件入库）
 cd /path/to/temp/copy/paper
-TINYTEX=/mnt/nvme01/hkq/.local/TinyTeX/bin/x86_64-linux
+TINYTEX="${TINYTEX:-$(dirname "$(command -v pdflatex)")}"
 if grep -q '\\bibliography{' main.tex; then
   "$TINYTEX/pdflatex" -interaction=nonstopmode main.tex
   "$TINYTEX/bibtex" main
@@ -156,9 +160,10 @@ TinyTeX 最小安装可能缺少样式包依赖的宏包；若报 `File ... not 
 - [ ] preamble 无重复 `geometry`/`xcolor`/`caption`/`fancyhdr`/`hyperref`/`titlesec`/`lmodern` 加载；
 - [ ] `cleveref`（如有）在 `formalchem-paper` 之后；`[nofont]` 论文带 `[nofont]`；
 - [ ] `\fcPaperMeta` 的 `slug`/`domain`/`level`/`shorttitle`/`pdftitle` 全部填写且 `pdftitle` 为纯文本；
-- [ ] 信任边界摘要使用 `fcVerificationBox`；长 Lean 标识符/路径使用 `\codepath{...}`；
+- [ ] 信任边界摘要使用 `fcVerificationBox`；长 Lean 标识符/路径使用 `\codepath{...}`；章节标题数学已用 `\texorpdfstring` 包裹；
 - [ ] `tectonic` 主编译与临时副本 `pdflatex` 兼容编译均通过；
-- [ ] `pdfinfo` 确认 `Title`/`Author`；
+- [ ] `pdfinfo` 确认 `Title`（零吞字）与 `Author`；
+- [ ] 改动文本与生成的 PDF（`pdftotext`）零本机绝对路径泄漏；
 - [ ] 用 `pdftoppm -png -r 150` 渲染首页、含图页与末页并目视检查无重叠、无裁切、无错位；
 - [ ] 工作树内无 `.aux`/`.log`/`.out`/`.toc`/`.bbl`/`.blg`/`.fls`/`.fdb_latexmk` 等 TeX 中间文件。
 
