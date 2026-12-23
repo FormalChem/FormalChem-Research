@@ -10,9 +10,9 @@ for which exponents; the answer is a sharp threshold.
 \label{thm:power}
 Let $q=2$, $M_{\mathrm{nuc}}=1$, $N=2$ (He-like, $K=1$), and $\alpha\in(1/2,1]$. Then
 there is an explicit integer $Z_{0}(\alpha)$ such that for every integer
-$Z\ge Z_{0}(\alpha)$ (Lean formalizes the real threshold \texttt{chargeThreshold} $\alpha$
-and quantifies $Z$ over $\mathbb R$; the algebraic comparison with the displayed formula and the integer rounding of that threshold are carried out
-outside Lean),
+$Z\ge Z_{0}(\alpha)$ (the formal chain quantifies a real threshold over $\mathbb R$; the
+comparison with the displayed formula and its integer rounding are recorded in
+Section~\ref{sec:verification}),
 \begin{equation}
 \EP(2,Z;\alpha)-\Eex(2,Z)\;\ge\;\begin{cases}\dfrac{784}{129140163}=6.0709231\ldots\times10^{-6}\ \Ha, & \alpha<1,\\[8pt]
 \dfrac{392}{43046721}=9.1063847\ldots\times10^{-6}\ \Ha, & \alpha=1.\end{cases}
@@ -106,36 +106,28 @@ $3g/4=392/43046721$ holds (correction term inactive). Table~\ref{tab:power} eval
 \eqref{eq:Z0-alpha}: e.g.\ $4C/g=8.8949\times10^{10}$ with square root
 $298{,}242.488\ldots$, so $Z_{0}(3/4)=298{,}243$, the $(4C/g)^{1/p}$ ceiling binding; at
 $\alpha=1$ this term is absent and $200/\sqrt g=57{,}396.8\ldots$ gives $57{,}397$.
-The threshold formalized in Lean (\texttt{PowerFunctionalSharpThreshold.lean}) has the
-different form
-\[\max\Big(57397,\;\big(4\,\mathrm{powerConstant}\,\alpha/\mathrm{pairDrop}\big)^{1/\mathrm{powerExponent}\,\alpha}\Big),\]
+The real threshold formalized in the verification chain has a slightly different form,
 in which the branch $200/\sqrt g$ is replaced by $57397$; the arithmetic equivalence
-$57397\ge200/\sqrt g$ is not proved inside Lean, so the Lean threshold is a different (but
-independently valid) explicit real threshold, and the integer thresholds of
-Table~\ref{tab:power} are computed outside Lean.
+$57397\ge200/\sqrt g$ is not proved inside the formal development, so that threshold is a
+different (but independently valid) explicit real threshold, and the integer thresholds of
+Table~\ref{tab:power} are computed outside it. Section~\ref{sec:verification} records the
+correspondence.
 
 \subsection{\texorpdfstring{The endpoint $\alpha=1/2$ and the meaning of ``sharp''}{The
 endpoint alpha=1/2 and the meaning of sharp}}
 At $\alpha=1/2$ the exponent $p$ vanishes and \eqref{eq:power-lower} degenerates. This is
 intrinsic: \cite[Prop.~12]{FLSS2007} proves $\EM(2,Z)\le\Eex(2,Z)$, so the bound holds at
-$\alpha=1/2$. That endpoint is an \emph{external} Tier~C input, appearing only in the
-docstring of \texttt{PowerFunctionalSharpThreshold} (35 theorems), which formalises the
-surrounding structure:
-\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
-\item $P^{\alpha}=P$ (\texttt{power\_projection}), boundedness (\texttt{power\_bounded}),
-monotonicity (\texttt{power\_mono}) on $[1/2,1]$, giving
-$\EP(1/2)\le\EP(\alpha)\le\EHF$ (\texttt{muller\_le\_power\_and\_hf});
-\item a non-vacuity witness (\texttt{heLikeContinuumModel\_nonempty});
-\item $d=112/6561$ and $g=1568/129140163$ (\texttt{pair\_drop\_exact});
-\item the four thresholds (\texttt{power\_functional\_alpha\_three\_quarters},
-\texttt{\_two\_thirds}, \texttt{\_three\_fifths}, \texttt{\_one}).
-\end{itemize}
+$\alpha=1/2$. That endpoint is an \emph{external} Tier~C input; the formal power-functional module
+formalises the surrounding structure: $P^{\alpha}=P$ for projections, boundedness,
+monotonicity on $[1/2,1]$ giving $\EP(1/2)\le\EP(\alpha)\le\EHF$, a degenerate non-vacuity
+witness, the exact constants $d=112/6561$ and $g=1568/129140163$, and the four thresholds of
+Table~\ref{tab:power}. The declaration names are collected in
+Section~\ref{sec:verification}.
 
 \begin{remark}[Monotonicity and $\alpha_{c}$]
 \label{rem:alpha-c}
 Positivity of pair-exchange integrals makes $\EP[\cdot;\alpha]$ non-decreasing in $\alpha$
-(\texttt{power\_mono}: $\gamma^{\alpha_1}\ge\gamma^{\alpha_2}$ for
-$\alpha_1\le\alpha_2$), allowing
+(since $\gamma^{\alpha_1}\ge\gamma^{\alpha_2}$ for $\alpha_1\le\alpha_2$), allowing
 $\alpha_{c}(Z)=\inf\{\alpha\in[1/2,1]:\EP(\alpha,Z)>\Eex(Z)\}$. Then
 $\alpha_{c}(Z)\to1/2$ since every fixed $\alpha>1/2$ enters the set for large $Z$ by
 Theorem~\ref{thm:power}; finite-$Z$ values in Section~\ref{sec:exploratory} illustrate the

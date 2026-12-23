@@ -107,9 +107,9 @@ equality at $N=7$, and grows with slope $\tau_2+g=6/35$.  All
 finite-dimensional components --- the $1$D/$2$D Bernstein criteria, the
 trial-energy bound, the screen inequality, the four Riccati certificates and
 the occupation arithmetic --- are verified by the \textsf{Lean}~4.36.0 kernel
-with \code{propext}, \code{Classical.choice} and \code{Quot.sound} as the
-only axioms, with no \code{sorry}, \code{admit}, \code{axiom},
-\code{native\_decide} or \code{ofReduceBool}; the four headline theorems are
+with \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as the
+only axioms, with no \texttt{sorry}, \texttt{admit}, \texttt{axiom},
+\texttt{native\_decide} or \texttt{ofReduceBool}; the four headline theorems are
 kernel-verified relative to an explicit five-field spectral interface whose
 analytic content, including the composite removal and occupation criterion,
 is proved in the text.  We also report a quantitative diagnosis at $N=6$
@@ -129,19 +129,18 @@ moments. The finite-dimensional components---the 1D/2D integer-scaled Bernstein
 criteria, the exact rational Slater--Condon trial energy
 $E_{\mathrm{trial}}(4,1)<-289/20$, the 11-leaf bivariate screen certificate, the
 four Riccati certificates ($160$ depth-zero rational intervals) and their
-checker soundness---are unconditional kernel theorems in Lean~4.36.0 ($19$
-declarations in \code{Bernstein}, \code{NeutralBeTrial},
-\code{HomogeneousBe7}, \code{RadialRiccati}, and \code{RiccatiData}). The four
-headline theorems of \code{Main.lean} are kernel-verified relative to the
-explicit five-field spectral interface \code{AtomicSpectralModel}; no
-\code{Nonempty AtomicSpectralModel} witness is proved in Lean. Field~3 of the
-interface is the composite removal-and-occupation criterion
-(Theorem~\ref{thm:criterion}), proved analytically in this paper; Fields~1, 2,
-4, and 5 have named sources or are proved in the text. No Lean \code{axiom} is
-declared: the axiom set is exactly
-$\{\code{propext},\code{Classical.choice},\code{Quot.sound}\}$, with zero
-\code{sorry}, \code{admit}, \code{native\_decide}, or \code{ofReduceBool}. The
-statements at $N=6$ and $N=5$ are not claimed.
+checker soundness---are unconditional kernel theorems in Lean~4.36.0. The four
+headline theorems are kernel-verified relative to an explicit five-field
+spectral interface; no witness establishing that the interface is nonempty is
+proved in Lean. Field~3 of the interface is the composite removal-and-occupation
+criterion (Theorem~\ref{thm:criterion}), proved analytically in this paper;
+Fields~1, 2, 4, and 5 have named sources or are proved in the text. No Lean
+\texttt{axiom} is declared: the axiom set is exactly
+$\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$, with zero
+\texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or
+\texttt{ofReduceBool}. The statements at $N=6$ and $N=5$ are not claimed.
+Section~\ref{sec:lean} gives the full declaration correspondence and
+satisfiability disclosure.
 \end{fcVerificationBox}
 
 % ===========================================================================
@@ -313,17 +312,18 @@ ordered-radius simplex used in earlier implementations
 $N\ge7$, where $7\cdot\frac{791}{1000}>5.427$.
 
 Every finite-dimensional claim is verified in the \Lean{} kernel; the independent
-exact-rational Python replay scripts are not included in this consolidated archive.
-The seven Lean modules comprise $1{,}331$ lines and compile in $251$~s of wall time; $23$
-declarations pass an axiom audit with exact axiom set
-$[\code{propext},\code{Classical.choice},\code{Quot.sound}]$, and no source
-contains \code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide} or
-\code{ofReduceBool}.  Nineteen are unconditional; the four headline
-statements of \code{BeIonization.Main} are proved under an explicit
-hypothesis $M:\code{AtomicSpectralModel}$, a five-field record isolating the
-infinite-dimensional functional analysis not yet in Mathlib.  Field~3 is
-Theorem~\ref{thm:criterion-intro}, proved here in full; the other four are
-standard results with named sources (Section~\ref{sec:lean}).
+exact-rational Python replay scripts are not included in this consolidated
+archive. The seven Lean modules comprise $1{,}331$ lines and compile in
+$251$~s of wall time; $23$ declarations pass an axiom audit with exact axiom
+set $[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$, and
+no source contains \texttt{sorry}, \texttt{admit}, \texttt{axiom},
+\texttt{native\_decide} or \texttt{ofReduceBool}. Nineteen are unconditional;
+the four headline statements are proved under an explicit five-field spectral
+hypothesis isolating the infinite-dimensional functional analysis not yet in
+Mathlib. Field~3 is Theorem~\ref{thm:criterion-intro}, proved here in full;
+the other four are standard results with named sources. Full details of the
+formal trust boundary and its satisfiability are recorded in
+Section~\ref{sec:lean}.
 
 \section{Setting, units and the negative spectral index}\label{sec:setting}
 
@@ -389,9 +389,10 @@ on which $q$ is negative definite.  We abbreviate
 $\NegIndex(A-\tau)=\NegIndex(q-\tau\norm{\cdot}^2)$.
 \end{definition}
 
-The value $\infty$ occurs below and must be representable; in \Lean{} this
-is why $\code{radialNegIndex}$ is typed in $\code{ENat}=\Ncal$ rather than
-$\N$ (Remark~\ref{rem:enat}).
+The value $\infty$ occurs below and must be representable; this is the reason
+for allowing the index to take values in $\Ncal$ rather than $\N$
+(Remark~\ref{rem:enat}, and Section~\ref{sec:lean} for the formal
+correspondence).
 
 % ===========================================================================
 \section{The composite removal and occupation criterion}\label{sec:criterion}
@@ -537,8 +538,8 @@ Let $a(r)=r^2+\beta$, $\sqrt a=\sqrt{r^2+\beta}$, so that
 $\Delta\sqrt a=(3\beta+2r^2)/a^{3/2}$ in $\R^3$ (from
 $f''+2f'/r=(3a-r^2)/a^{3/2}$ for $f=\sqrt a$).
 
-\begin{lemma}[Substitution identity]\label{lem:subst}
-Let $a(r)>0$ be a radial weight with
+\begin{lemma}[Liouville substitution and radial reduction]\label{lem:subst}\label{lem:radial}
+(i) Let $a(r)>0$ be a radial weight with
 $x\mapsto a(\abs{x})\in C^{1,1}_{\mathrm{loc}}(\R^3)$, let $W:(0,\infty)\to\R$
 be measurable with $\int_0^R\abs{W(r)/a(r)}\,r^2\dd r<\infty$ for every
 $R>0$ (equivalently $W/a\in L^1_{\mathrm{loc}}(\R^3)$, excluding
@@ -557,6 +558,18 @@ Consequently, with $a(r)=r^2+\beta$ and $W_\tau=-(2/r+\tfrac32+\tau)$,
 where
 \begin{equation}\label{eq:Vtau-explicit}
 V_\tau(r)\;=\;-\frac{2}{r\,a(r)}-\frac{\tau}{a(r)}-\frac{r^2}{2a(r)^2} .
+\end{equation}
+(ii) Let $V$ be as in \eqref{eq:Vtau-explicit} and
+$W_{\tau,\ell}(r)=V_\tau(r)+\ell(\ell+1)/(2r^2)$.  For the 3D operator
+$h_0$ of \eqref{eq:h0-form} one has, with spin excluded,
+\begin{equation}\label{eq:radial-sum}
+\NegIndex(h_0-\tau)\;=\;\sum_{\ell\ge0}(2\ell+1)\,\NegIndex(q_{\ell,\tau}),
+\end{equation}
+where
+\begin{equation}\label{eq:radial-form}
+q_{\ell,\tau}[u]\;=\;\int_0^\infty\Bigl(\frac12\abs{u'}^2
++W_{\tau,\ell}(r)\abs{u}^2\Bigr)\dd r,
+\qquad u\in H^1_0((0,\infty)).
 \end{equation}
 \end{lemma}
 
@@ -584,9 +597,7 @@ V_\tau(r)\,a(r)^2=-2r-\frac1r-\bigl(\tau+\tfrac12\bigr)r^2-\frac{\tau}{2},
 \qquad a(r)=\tfrac12+r^2 ,
 \end{equation}
 which is \eqref{eq:Vtau-explicit}.
-\end{proof}
 
-\begin{remark}[Equality of the two negative indices]\label{rem:index-bridge}
 Identity \eqref{eq:Vtau} holds on $C_c^\infty$ and upgrades to an equality of
 negative indices by form-core approximation: multiplication by $\sqrt a$ is a
 bijection of $C_c^\infty(\R^3)$ onto itself, $C_c^\infty$ is a form core for
@@ -597,26 +608,9 @@ bijectively; form-core approximation preserves negative definiteness, giving
 \NegIndex(q)=\sup\bigl\{m\in\N:\ \exists\,V\subset\mathcal{D}_{\text{core}},
 \ \dim V=m,\ q[v]<0\ \ \forall v\in V\setminus\{0\}\bigr\}.
 \end{equation}
-Thus $\NegIndex(q_1)=\NegIndex(\tilde q_1)$ in $\Ncal$.
-\end{remark}
+Thus $\NegIndex(q_1)=\NegIndex(\tilde q_1)$ in $\Ncal$.  This proves (i).
 
-\begin{lemma}[Radial reduction]\label{lem:radial}
-Let $V$ be as in \eqref{eq:Vtau-explicit} and
-$W_{\tau,\ell}(r)=V_\tau(r)+\ell(\ell+1)/(2r^2)$.  For the 3D operator
-$h_0$ of \eqref{eq:h0-form} one has, with spin excluded,
-\begin{equation}\label{eq:radial-sum}
-\NegIndex(h_0-\tau)\;=\;\sum_{\ell\ge0}(2\ell+1)\,\NegIndex(q_{\ell,\tau}),
-\end{equation}
-where
-\begin{equation}\label{eq:radial-form}
-q_{\ell,\tau}[u]\;=\;\int_0^\infty\Bigl(\frac12\abs{u'}^2
-+W_{\tau,\ell}(r)\abs{u}^2\Bigr)\dd r,
-\qquad u\in H^1_0((0,\infty)).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Use the orthogonal decomposition
+For (ii), use the orthogonal decomposition
 $L^2(\R^3)=\bigoplus_{\ell\ge0}\bigoplus_{m=-\ell}^{\ell}
 L^2((0,\infty);r^2\dd r)\otimes\operatorname{span}\{Y_{\ell m}\}$ and write
 $\psi=\sum_{\ell,m}r^{-1}u_{\ell m}(r)Y_{\ell m}(\hat x)$.  The substitution
@@ -665,8 +659,8 @@ q_{0,\tau}[v_R]
 with $O(1)$ independent of $L,R$; choosing $L$ large and $R_k=L^kR_0$ gives
 infinitely many disjointly supported negative test functions, so
 $\NegIndex(q_{0,\tau})=\infty$.  All certificates of
-Section~\ref{sec:riccati} lie below ($\tau_2=-0.4<-0.375$), and the Lean
-interface types $\code{radialNegIndex}:\N\to\R\to\code{ENat}$, used only
+Section~\ref{sec:riccati} lie below ($\tau_2=-0.4<-0.375$), and the
+corresponding index is allowed to take the value $\infty$; it is used only
 through values $\le3$.  At $\ell\ge1$ the centrifugal term dominates: the
 index is infinite only if $\tau>\ell(\ell+1)/2-\tfrac38$ (for $\ell=1$,
 $\tau>\tfrac58$, far above $\tau_2=-\tfrac25$).
@@ -785,10 +779,11 @@ energy $\lambda\le E(N-1)$.
 \end{theorem}
 
 \begin{proof}
-\emph{Step 1.}  By Lemma~\ref{lem:centrifugal},
-$\NegIndex(q_{\ell,\tau_2})=0$ for $\ell\ge1$ follows from
-$\NegIndex(q_{1,\tau_2})=0$; by Lemma~\ref{lem:radial} and
-Remark~\ref{rem:enat},
+\emph{Step 1.}  Since $\ell(\ell+1)/(2r^2)\ge1/r^2$ for $\ell\ge1$, the
+forms $q_{\ell,\tau}$ are increasing in $\ell$; monotonicity of the negative
+index under form domination (min--max) gives
+$\NegIndex(q_{\ell,\tau_2})\le\NegIndex(q_{1,\tau_2})=0$ for all $\ell\ge1$.
+By Lemma~\ref{lem:radial} and Remark~\ref{rem:enat},
 \begin{equation}\label{eq:three-levels}
 \NegIndex(h_0-\tau_0)=0,\qquad
 \NegIndex(h_0-\tau_1)\le1,\qquad
@@ -816,18 +811,6 @@ Since $\norm{u_R}\to1$, this contradicts $\limsup M_{\beta,U_0}[u_R]\le0$.
 $\sigma_{\mathrm{ess}}(H_{N,4})=[T,\infty)$.  If $E(N)<T$, then $E(N)$ is an
 eigenvalue below the essential spectrum, contradicting Step~3; since
 $E(N)\le T$, we conclude $E(N)=T$.
-\end{proof}
-
-\begin{lemma}[Centrifugal monotonicity]\label{lem:centrifugal}
-For every $\tau\in\R$ and every $\ell\ge1$,
-$\NegIndex(q_{\ell,\tau})\le\NegIndex(q_{1,\tau})$, since
-$\ell(\ell+1)/(2r^2)\ge1/r^2=1\cdot 2/(2r^2)$.
-\end{lemma}
-
-\begin{proof}
-The forms $q_{\ell,\tau}$ differ only by $\ell(\ell+1)/(2r^2)$, increasing in
-$\ell$; the negative index of a bounded-below form is monotone under form
-domination by the min--max principle \cite[Thm.~4.10]{teschl2009}.
 \end{proof}
 
 Theorem~\ref{thm:criterion-intro} is exactly
@@ -891,21 +874,9 @@ $\frac{14294867652191618157997}{1846930296109072330141440}\approx0.00774$~Ha.
 \begin{proof}
 The value \eqref{eq:trial-value} follows from \eqref{eq:slater-condon},
 \eqref{eq:radial-coulomb} and the moment formula by exact rational
-arithmetic; in \Lean{} it is \code{NeutralBeTrial.slater1s22s2Energy\_4\_1\_eq}
-(proved by \code{norm\_num}), the comparison is
-\code{neutral\_be\_upper\_bound}, and \eqref{eq:orth} is
-\code{orthogonality\_1s\_2s}.
-\end{proof}
-
-\begin{corollary}[Hypothesis (a)]\label{cor:U0}
-For every $N\ge5$, $E(N-1)\le E(4)\le-\frac{289}{20}$.  Hence
-$U_0=-\frac{289}{20}$ satisfies hypothesis (a) of
-Theorem~\ref{thm:criterion} for all $N\ge5$, in particular $N\ge7$.
-\end{corollary}
-
-\begin{proof}
-Iterate $E(n)\le E(n-1)$ from $n=N-1$ down to $4$ and apply
-Proposition~\ref{prop:trial}.
+arithmetic. The formal polynomial arithmetic and its comparison with
+$-289/20$ are kernel-checked; Section~\ref{sec:lean} records the declaration
+correspondence.
 \end{proof}
 
 The bound is deliberately coarse: the variational value is $-14.66736$~Ha
@@ -959,9 +930,8 @@ $Q(v,w)\ge0$ for all $(v,w)\in[0,1]^2$.
 \end{lemma}
 
 \begin{proof}[Proof (computer-assisted, kernel-checked)]
-Multiplying $Q$ by $4\cdot10^6$ gives the integer-coefficient bivariate
-polynomial $\code{gridPoly}$ of bidegree $(9,7)$ in
-\code{HomogeneousBe7.lean}.  Subdivide $[0,1]^2$ alternately in $v$ and $w$
+Multiplying $Q$ by $4\cdot10^6$ gives an integer-coefficient bivariate
+polynomial of bidegree $(9,7)$.  Subdivide $[0,1]^2$ alternately in $v$ and $w$
 by bisection to depth $6$ and retain the leaves
 \begin{equation}\label{eq:leaves}
 \begin{aligned}
@@ -978,17 +948,11 @@ by bisection to depth $6$ and retain the leaves
 [\tfrac34,1]\times[\tfrac34,1].
 \end{aligned}
 \end{equation}
-On each leaf the rescaled $2$D Bernstein coefficients of $\code{gridPoly}$,
+On each leaf the rescaled $2$D Bernstein coefficients of the polynomial,
 after clearing positive integer denominators, are nonnegative integers, so
-$Q\ge0$ there; the leaves tile $[0,1]^2$.  In \Lean{} this is
-\code{minorant\_square\_nonneg}, with data the $11$ leaves of
-\code{studies/\allowbreak be-ionization/\allowbreak evidence/\allowbreak cert/\allowbreak homogeneous\_leaves.json}.
+$Q\ge0$ there; the leaves tile $[0,1]^2$.  The certificate data consist of
+these $11$ leaves (Section~\ref{sec:lean}).
 \end{proof}
-
-\begin{corollary}[Pairwise form]\label{cor:pair}
-For all $x_i\ne x_j$,
-$\dfrac{r_i^2+r_j^2}{d_{ij}}\ge(r_i+r_j)\,m(v_{ij},w_{ij})$.
-\end{corollary}
 
 For $k\in\{1,2,4\}$ and $\ell\in\{1,2,3\}$ put
 \begin{equation}\label{eq:kernel}
@@ -1020,8 +984,7 @@ $P_\ell(\langle\hat x,\hat y\rangle)=\frac{4\pi}{2\ell+1}
 each integrand is a positive semidefinite kernel on $\R^3$, and so is the
 integral with nonnegative weight.  Hence
 $\sum_{i<j}K_{k,\ell}(x_i,x_j)\ge-\tfrac12\sum_i K_{k,\ell}(x_i,x_i)$,
-with diagonal $2r_i$.  In \Lean{} this is
-\code{laplace\_legendre\_pair\_bound}.
+with diagonal $2r_i$.
 \end{proof}
 
 Summing \eqref{eq:pair-goal} over pairs and using \eqref{eq:laplace-bound}
@@ -1042,25 +1005,10 @@ For every $N\ge2$ and pairwise distinct $x_1,\dots,x_N$,
 \end{lemma}
 
 \begin{proof}
-Sum Corollary~\ref{cor:pair} over pairs, apply
-Lemma~\ref{lem:laplace} to each $P$-term, and use
-$\sum_{i<j}(r_i+r_j)=(N-1)R$.
-\end{proof}
-
-\begin{lemma}[Tangent estimate]\label{lem:cauchy}
-For every $N\ge2$ and pairwise distinct $x_1,\dots,x_N$,
-\begin{equation}\label{eq:cauchy}
-\sum_{1\le i<j\le N}\frac{1}{d_{ij}}\;\ge\;\frac{N^2(N-1)}{4R} .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-By convexity of $d\mapsto1/d$, for $a=2R/N$,
-$\frac{a^2}{d_{ij}}\ge2a-d_{ij}\ge2a-(r_i+r_j)$ by the triangle
-inequality.  Summing over the $\binom N2$ pairs gives
-$\sum_{i<j}1/d_{ij}\ge2\binom N2/a-(N-1)R/a^2
-=\frac{N^2(N-1)}{2R}-\frac{N^2(N-1)}{4R}$.  In \Lean{} this is
-\code{cauchy\_pair\_bound}.
+By \eqref{eq:pair-goal}--\eqref{eq:Q}, for all $x_i\ne x_j$ one has
+$\frac{r_i^2+r_j^2}{d_{ij}}\ge(r_i+r_j)\,m(v_{ij},w_{ij})$.  Summing over
+pairs, applying Lemma~\ref{lem:laplace} to each $P$-term, and using
+$\sum_{i<j}(r_i+r_j)=(N-1)R$ gives \eqref{eq:homog}.
 \end{proof}
 
 \begin{theorem}[Constant screen]\label{thm:screen}
@@ -1072,8 +1020,14 @@ For every $N\ge7$ and pairwise distinct $x_1,\dots,x_N\in\R^3$,
 \end{theorem}
 
 \begin{proof}
+By convexity of $d\mapsto1/d$, for $a=2R/N$ and $i\ne j$,
+$\frac{a^2}{d_{ij}}\ge2a-d_{ij}\ge2a-(r_i+r_j)$ by the triangle inequality;
+summing over the $\binom N2$ pairs gives the tangent estimate
+\begin{equation}\label{eq:cauchy}
+\sum_{1\le i<j\le N}\frac{1}{d_{ij}}\;\ge\;\frac{N^2(N-1)}{4R} .
+\end{equation}
 Adding $\tfrac12\sum_{i<j}1/d_{ij}$ to \eqref{eq:homog} and using
-Lemma~\ref{lem:cauchy} gives
+\eqref{eq:cauchy} gives
 $\sum_{i<j}\frac{r_i^2+r_j^2+\tfrac12}{d_{ij}}-4R
 \ge\delta_NR+\frac{N^2(N-1)}{8R}$.  For $N\ge7$,
 $\delta_N\ge\delta_7=\frac{11}{100}>0$, so AM--GM gives a lower bound
@@ -1087,9 +1041,7 @@ $\delta_N(N-1)\ge\frac{32}{49}$, and in rational form
 Both $\delta_N$ and $N-1$ are positive and strictly increasing for $N\ge7$,
 and at $N=7$,
 $\frac12\delta_7\cdot6-\frac{16}{49}=\frac{33}{100}-\frac{16}{49}
-=\frac{17}{4900}$, so the strict inequality holds for all $N\ge8$.  In
-\Lean{} this is \code{constant\_screen\_ge\_seven}, proved by
-\code{nlinarith} on \eqref{eq:discriminant}.
+=\frac{17}{4900}$, so the strict inequality holds for all $N\ge8$.
 \end{proof}
 
 At $N=6$, $\delta_6=\frac{791\cdot6-5427}{1000}=-\frac{681}{1000}<0$: the
@@ -1207,9 +1159,9 @@ R_{\mathrm{seg}}(r)\;\ge\;0
 2W_{\tau,\ell}(r)-\bigl(y'(r)+y(r)^2\bigr)\;\ge\;0 ,
 \end{equation}
 the factor relating the two sides being $ra(r)^2Q(r)^2>0$.  At a cut $c_m$,
-Lemma~\ref{lem:junctions} makes $2W_{\tau,\ell}-(y'+y^2)$ bounded across
-$c_m$ while $Q(r)^2$ has a double zero, so $R_{\mathrm{seg}}$ vanishes to
-at least second order there.
+the junction conditions \eqref{eq:junctions} make
+$2W_{\tau,\ell}-(y'+y^2)$ bounded across $c_m$ while $Q(r)^2$ has a double
+zero, so $R_{\mathrm{seg}}$ vanishes to at least second order there.
 \end{lemma}
 
 \begin{proof}
@@ -1223,8 +1175,7 @@ the bracket collecting $y'+y^2-\ell(\ell+1)/r^2$ with denominator $rQ^2$
 gives \eqref{eq:Rseg}; the degree is at most $2+2k+3+2=2k+7$.
 \end{proof}
 
-\begin{lemma}[Junction conditions]\label{lem:junctions}
-Suppose the knot table satisfies
+The junction conditions for the knot table are
 \begin{equation}\label{eq:junctions}
 \begin{aligned}
 z(0)&=-\frac{4}{\ell+1}+\sum_{m}\frac{1}{c_m},
@@ -1234,21 +1185,14 @@ z(R_{\mathrm{end}})&=\frac{\alpha_{\mathrm{tail}}-(\ell+1)}{R_{\mathrm{end}}}
 -\sum_m\frac{1}{R_{\mathrm{end}}-c_m}.
 \end{aligned}
 \end{equation}
-Then the poles at $r=0$ and $r=c_m$ cancel identically,
-$R_{\mathrm{seg}}(0)=0$, $R_{\mathrm{seg}}(c_m)=R_{\mathrm{seg}}'(c_m)=0$,
-and the tail is continuous at $R_{\mathrm{end}}$.
-\end{lemma}
-
-\begin{proof}
 At $r=0$, $z(0)=-4/(\ell+1)+\sum_m1/c_m$ gives
 $y=(\ell+1)/r-4/(\ell+1)+O(r)$, so $y'+y^2$ has $1/r^2$ part
 $\ell(\ell+1)/r^2$ and $1/r$ part $-8/r$, cancelling $2V_\tau\sim-8/r$.
 At a cut $c_m$, residue $1$ cancels the second-order pole, and the
 first-order residue $2(\ell+1)/c_m+2z(c_m)+2\sum_{n\ne m}1/(c_m-c_n)$
-vanishes by \eqref{eq:junctions}, giving the double zero in $R_{\mathrm{seg}}$.
-\end{proof}
+vanishes by \eqref{eq:junctions}, giving the double zero in
+$R_{\mathrm{seg}}$; the tail is continuous at $R_{\mathrm{end}}$.
 
-\begin{lemma}[Tail]\label{lem:tail}
 On $[R_{\mathrm{end}},\infty)$ set $y=\alpha_{\mathrm{tail}}/r$.  Then
 \begin{equation}\label{eq:Ttail}
 2W_{\tau,\ell}-\frac{\alpha(\alpha-1)}{r^2}\;\ge\;0
@@ -1256,12 +1200,8 @@ On $[R_{\mathrm{end}},\infty)$ set $y=\alpha_{\mathrm{tail}}/r$.  Then
 T_{\mathrm{tail}}(r):=-4ra-2\tau r^2a-r^4
 +\bigl(\ell(\ell+1)-\alpha(\alpha-1)\bigr)a^2\;\ge\;0 ,
 \end{equation}
-and $T_{\mathrm{tail}}$ has degree at most $4$.
-\end{lemma}
-
-\begin{proof}
-Multiply by $r^2a^2>0$ and use \eqref{eq:Vtau-check}.
-\end{proof}
+and $T_{\mathrm{tail}}$ has degree at most $4$ (multiply by $r^2a^2>0$ and
+use \eqref{eq:Vtau-check}).
 
 Each certificate is a rational tuple
 $(\ell,\tau,\{c_m\},\alpha_{\mathrm{tail}},\{r_j\})$.  Positivity of
@@ -1278,25 +1218,26 @@ Taylor coefficients of $T_{\mathrm{tail}}(R_{\mathrm{end}}+t)$.
 certificate & $\ell$ & $\tau$ & cuts $c_m$ & $R_{\mathrm{end}}$ &
 $\alpha_{\mathrm{tail}}$ & intervals & max input denom. & conclusion \\
 \midrule
-\code{certS0} & $0$ & $-\frac{102}{25}$ & --- & $\frac74$ & $-\frac{31}{19}$
+$C_0$ & $0$ & $-\frac{102}{25}$ & --- & $\frac74$ & $-\frac{31}{19}$
  & $29$ & $954$ & $\NegIndex(q_{0,\tau_0})=0$ \\
-\code{certS1} & $0$ & $-\frac{81}{100}$ & $\frac{11}{21}$ & $10$ & $-\frac{3}{17}$
+$C_1$ & $0$ & $-\frac{81}{100}$ & $\frac{11}{21}$ & $10$ & $-\frac{3}{17}$
  & $73$ & $3383$ & $\NegIndex(q_{0,\tau_1})\le1$ \\
-\code{certS2} & $0$ & $-\frac25$ & $\frac12,\frac{40}{9}$ & $88$ & $\frac12$
+$C_2$ & $0$ & $-\frac25$ & $\frac12,\frac{40}{9}$ & $88$ & $\frac12$
  & $55$ & $723800$ & $\NegIndex(q_{0,\tau_2})\le2$ \\
-\code{certP0} & $1$ & $-\frac25$ & --- & $\frac32$ & $\frac{5}{18}$
+$P_0$ & $1$ & $-\frac25$ & --- & $\frac32$ & $\frac{5}{18}$
  & $3$ & $225$ & $\NegIndex(q_{1,\tau_2})=0$ \\
 \midrule
 total & & & & & & $160$ & & all $\ell\ge1$ at $\tau_2$ \\
 \bottomrule
 \end{tabular}
 \caption{The four Riccati certificates; each interval passes its Bernstein
-test at depth $0$.  ``Max input denom.'' is the field \code{maxDenominator}
-of \code{studies/\allowbreak be-ionization/\allowbreak evidence/\allowbreak cert/\allowbreak riccati\_certs.json} (input rationals only, including junction
-ordinates from \eqref{eq:junctions}); zero minimum coefficients occur on $10$
-of the $160$ segments, and each certificate's global minimum is $0$.  Knot
-counts are $30,74,56,4$ with largest free denominators $954,2041,1993,225$;
-the JSON data are re-emitted byte-for-byte into \code{RiccatiData.lean}.}
+test at depth $0$.  ``Max input denom.'' is the largest denominator among the
+input rationals, including junction ordinates from \eqref{eq:junctions}; zero
+minimum coefficients occur on $10$ of the $160$ segments, and each
+certificate's global minimum is $0$.  Knot counts are $30,74,56,4$ with largest
+free denominators $954,2041,1993,225$; the rational data are recorded in the
+verification archive and re-emitted verbatim in the formal data module
+(Table~\ref{tab:correspondence}).}
 \label{tab:riccati}
 \end{table}
 
@@ -1310,23 +1251,25 @@ the tail.  Consequently
 \NegIndex(q_{0,\tau_2})\le2,\quad
 \NegIndex(q_{1,\tau_2})=0 .
 \end{equation}
-Combined with Lemma~\ref{lem:centrifugal}, $\NegIndex(q_{\ell,\tau_2})=0$
-for all $\ell\ge1$.
+By the centrifugal monotonicity used in the proof of
+Theorem~\ref{thm:criterion}, $\NegIndex(q_{\ell,\tau_2})=0$ for all
+$\ell\ge1$.
 \end{theorem}
 
 \begin{proof}
-Each certificate satisfies Lemma~\ref{lem:junctions}, so its $z$ and tail
-splice into $y\in C^{0,1}_{\mathrm{loc}}((0,\infty)\setminus\{c_1,\dots,c_k\})$
+Each certificate satisfies the junction conditions \eqref{eq:junctions}, so
+its $z$ and tail splice into
+$y\in C^{0,1}_{\mathrm{loc}}((0,\infty)\setminus\{c_1,\dots,c_k\})$
 with simple poles of residue~$1$ at the $k=0,1,2,0$ cut points.  The exact
 Bernstein and shifted-Taylor checks certify $R_{\mathrm{seg}}\ge0$ and
-$T_{\mathrm{tail}}\ge0$, so Lemmas~\ref{lem:reduced} and~\ref{lem:tail}
-give $y'+y^2\le 2W_{\tau,\ell}$ a.e.\ off the cuts.  Lemma~\ref{lem:multicut}
-with $k=0,1,2,0$ gives the four bounds; since $\NegIndex\ge0$, the first and
-fourth force equality to $0$.
+$T_{\mathrm{tail}}\ge0$, so Lemma~\ref{lem:reduced} and the tail
+equivalence \eqref{eq:Ttail} give $y'+y^2\le 2W_{\tau,\ell}$ a.e.\ off the
+cuts.  Lemma~\ref{lem:multicut} with $k=0,1,2,0$ gives the four bounds; since
+$\NegIndex\ge0$, the first and fourth force equality to $0$.
 \end{proof}
 
-The negative tail exponent in \code{certS0} and \code{certS1} is legitimate
-since $\alpha(\alpha-1)>0$ for $\alpha<0$.  For \code{certS2},
+The negative tail exponent in $C_0$ and $C_1$ is legitimate
+since $\alpha(\alpha-1)>0$ for $\alpha<0$.  For $C_2$,
 $\alpha=\frac12$ is critical, $\alpha(\alpha-1)=-\frac14$, and
 \begin{equation}\label{eq:certS2-tail}
 T_{\mathrm{tail}}(r)=\tfrac{1}{20}r^4-4r^3+\tfrac{13}{20}r^2-2r+\tfrac1{16}
@@ -1341,9 +1284,9 @@ $1,t,t^2,t^3,t^4$ in $T_{\mathrm{tail}}(88+t)$ are
 \frac{68}{5},\quad \frac1{20},
 \end{equation}
 all strictly positive, so $T_{\mathrm{tail}}(88+t)\ge\frac{22195717}{80}$ for
-$t\ge0$; \code{RadialRiccati.lean} shifts the tail and checks these
-coefficients.  The endpoint $R_{\mathrm{end}}=88$ arises because the leading
-term $+\frac{1}{20}r^4$ overtakes $-4r^3$ only above $r=80$.
+$t\ge0$; the formal checker shifts the tail and verifies these coefficients.
+The endpoint $R_{\mathrm{end}}=88$ arises because the leading term
+$+\frac{1}{20}r^4$ overtakes $-4r^3$ only above $r=80$.
 
 % ===========================================================================
 
@@ -1351,14 +1294,13 @@ term $+\frac{1}{20}r^4$ overtakes $-4r^3$ only above $r=80$.
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_riccati_structure.pdf}
 \caption{Zero-box quantitative structure of the beryllium proof. (a) The four
-one-dimensional Riccati certificates \code{certS0}, \code{certS1},
-\code{certS2}, and \code{certP0}, plotted on a logarithmic radial axis; ticks
-mark the rational knots, red vertical lines mark the cuts $c_m$, diamonds mark
-$R_{\mathrm{end}}$, and dashed segments show the tail
-$y=\alpha_{\mathrm{tail}}/r$. Their exact data in
-\codepath{evidence/cert/riccati_certs.json} give the certified negative-index
-bounds of Theorem~\ref{thm:indices}, totaling $29+73+55+3=160$ depth-zero
-Bernstein intervals. (b) The Pauli/Ky Fan occupation margin
+one-dimensional Riccati certificates $C_0$, $C_1$, $C_2$, and $P_0$ (records
+certS0, certS1, certS2, and certP0 in the data archive), plotted on a
+logarithmic radial axis; ticks mark the rational knots, red vertical lines
+mark the cuts $c_m$, diamonds mark $R_{\mathrm{end}}$, and dashed segments
+show the tail $y=\alpha_{\mathrm{tail}}/r$. Their exact rational data give the
+certified negative-index bounds of Theorem~\ref{thm:indices}, totaling
+$29+73+55+3=160$ depth-zero Bernstein intervals. (b) The Pauli/Ky Fan occupation margin
 $2\tau_0+2\tau_1+(N-4)\tau_2+Ng-U_0/2=-191/200+(6/35)N$, equal to $+49/200$
 Ha at $N=7$, with the exact trial-energy gate
 $E_{\mathrm{trial}}(4,1)=-14.4577397981\ldots$ Ha $<-289/20$ Ha. (c) The
@@ -1372,8 +1314,10 @@ mechanism stops at $N=6$.}
 % ===========================================================================
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Fix $N\ge7$ and use \eqref{eq:params}.  Hypothesis (a) is
-Corollary~\ref{cor:U0}; (b) is Theorem~\ref{thm:screen} with $g=\frac47$;
+Fix $N\ge7$ and use \eqref{eq:params}.  Hypothesis (a) follows by
+iterating $E(n)\le E(n-1)$ from $n=N-1$ down to $4$ and applying
+Proposition~\ref{prop:trial}: $E(N-1)\le E(4)\le-289/20$ for every $N\ge5$.
+Hypothesis (b) is Theorem~\ref{thm:screen} with $g=\frac47$;
 (c) is Theorem~\ref{thm:indices}, including
 $\NegIndex(q_{\ell,\tau_2})=0$ for $\ell\ge1$; and for (d), $N\ge7$ gives
 \begin{equation}\label{eq:margin}
@@ -1397,7 +1341,7 @@ $\sqrt{33/100}\approx0.57446$ at $N=7$, keeping the arithmetic exact while
 leaving discriminant $\frac{17}{100}$ at $N=7$.
 
 % ===========================================================================
-\section{Formalization in Lean 4 and provenance grading}\label{sec:lean}
+\section{Formal Verification, Declaration Correspondence, and Trust Boundary}\label{sec:lean}
 
 All sources live in \code{lean/Conjectures/BeIonization/} and
 compile with \textsf{Lean}~4.36.0 \cite{demoura2021} against Mathlib
@@ -1444,12 +1388,50 @@ M.\code{HasEigenLeThreshold}\,N$), \code{be\_nonbinding\_seven} and
 \code{be\_nonbinding\_eight} (the cases $N=7,8$), and
 \code{be\_ionization\_bound\_le\_six}
 ($M.E\,N<M.E\,(N-1)\Rightarrow N\le6$); their proofs use the five fields, the
-four certified Riccati data, Lemma~\ref{lem:centrifugal} as
-\code{radial\_index\_mono\_ell}, and \code{constant\_screen\_ge\_seven}.
+four certified Riccati data, the angular-momentum monotonicity used in
+Theorem~\ref{thm:criterion}, and the constant-screen proof.
 
 No Lean \code{axiom} is declared: five statements of infinite-dimensional
 functional analysis absent from Mathlib 4.36.0 are passed as an explicit
 hypothesis, graded in Table~\ref{tab:prov}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+mathematical statement & Lean declaration(s) \\
+\midrule
+Theorem~\ref{thm:main}, \eqref{eq:main-conclusion} &
+\code{be\_nonbinding\_ge\_seven}, \code{be\_nonbinding\_seven},
+\code{be\_nonbinding\_eight}, \code{be\_ionization\_bound\_le\_six} \\
+Theorem~\ref{thm:criterion} (Field~3) &
+\code{quadratic\_removal\_constant\_screen} \\
+Proposition~\ref{prop:trial}, \eqref{eq:orth} &
+\code{slater1s22s2Energy\_4\_1\_eq},
+\code{neutral\_be\_upper\_bound}, \code{orthogonality\_1s\_2s} \\
+Lemma~\ref{lem:coercivity}, \eqref{eq:leaves} &
+\code{minorant\_square\_nonneg}, \code{gridPoly},
+\code{homogeneous\_leaves.json} \\
+Lemma~\ref{lem:laplace} &
+\code{laplace\_legendre\_pair\_bound} \\
+Theorem~\ref{thm:screen}, \eqref{eq:cauchy} &
+\code{constant\_screen\_ge\_seven}, \code{cauchy\_pair\_bound} \\
+Theorem~\ref{thm:indices} &
+\code{certS0}, \code{certS1}, \code{certS2}, \code{certP0};
+\code{checkRiccatiCert}, \code{RiccatiCertValid},
+\code{checkRiccatiCert\_sound} \\
+Appendix~\ref{app:bernstein} criteria &
+\code{checkBernstein1D}, \code{checkBernstein1D\_sound},
+\code{checkBernstein2D\_sound}, \code{shiftPoly\_nonneg} \\
+\bottomrule
+\end{tabular}
+\caption{Mathematical statement to Lean declaration correspondence for the
+beryllium proof. Certificate labels $C_0,C_1,C_2,P_0$ of
+Table~\ref{tab:riccati} correspond to the data records
+\code{certS0}, \code{certS1}, \code{certS2}, \code{certP0}.}
+\label{tab:correspondence}
+\end{table}
 
 \begin{table}[t]
 \centering
@@ -1737,8 +1719,8 @@ $h=0.05$.  Within this family:
  $\beta\in[0,2]$, $\theta\in\{0,0.35\}$, $r_0\in[0,2]$, with joint
  reoptimization over $\theta\in[0,0.84]$ with screen, moment coefficients
  and curvature.  Every sampled margin is negative (best $-0.012187$); the
- rational enclosure for the best joint candidate \code{joint\_80\_55\_adapt}
- ($\beta=0.01$, $\theta=0.55$) is
+ rational enclosure for the best joint candidate (recorded in the
+ exploratory archive; $\beta=0.01$, $\theta=0.55$) is
  \begin{equation}\label{eq:joint}
  -\frac{17977}{5000000}=-0.0035954 ,
  \end{equation}
@@ -1931,14 +1913,10 @@ $p(\sigma)=\sigma^2$ on $[0,1]$ has $n=2$, $a_2=1$, $a_0=a_1=0$, giving
 $b_0=b_1=0$, $b_2=1$.
 \end{definition}
 
-\begin{lemma}[$1$D criterion]\label{lem:bern1}
-If $b_k\ge0$ for all $k$, then $p(r)\ge0$ for all $r\in[lo,hi]$.
-\end{lemma}
-
-\begin{proof}
-The Bernstein basis $\{\binom nk\sigma^k(1-\sigma)^{n-k}\}$ is a partition
-of unity on $[0,1]$ with nonnegative elements.
-\end{proof}
+The $1$D criterion is immediate: if $b_k\ge0$ for all $k$, then
+$p(r)\ge0$ on $[lo,hi]$, because the Bernstein basis
+$\{\binom nk\sigma^k(1-\sigma)^{n-k}\}$ is a partition of unity on $[0,1]$
+with nonnegative elements.
 
 The \Lean{} checker \code{checkBernstein1D} clears denominators
 ($b_k=N_k/D$, $D>0$ integral) and tests $N_k\ge0$, so no rational GCD

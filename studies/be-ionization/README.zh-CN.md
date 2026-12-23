@@ -41,7 +41,7 @@ $$E(N,4)=E(N-1,4),$$
 
 $$\beta=\frac12,\quad g=\frac47,\quad U_0=-\frac{289}{20}=-14.45,\quad \tau_0=-\frac{102}{25},\quad \tau_1=-\frac{81}{100},\quad \tau_2=-\frac25,\quad \varepsilon=\frac{49}{200}.$$
 
-在复合判据（Theorem 1.2 / Theorem 3.9）中，余量为
+在复合判据（Theorem 1.2 / Theorem 3.7）中，余量为
 
 $$2\tau_0+2\tau_1+(N-4)\tau_2+Ng-\frac12 U_0
 =-\frac{191}{200}+\frac{6}{35}N
@@ -75,7 +75,7 @@ flowchart TD
     A["中性铍 1s²2s² 试探函数 (第4节)"] --> D["Hypothesis (a): E(N−1,4) ≤ −289/20"]
     B["11叶 Bernstein 证书 + Legendre–Laplace 核 (第5节)"] --> E["Hypothesis (b): 常数屏蔽 g=4/7, N≥7"]
     C["四份 Riccati 证书, 160 个深度0区间 (第6节)"] --> F["Hypothesis (c): 径向负指数界"]
-    D --> G["复合移除—占据判据 Theorem 3.9 (第3节)"]
+    D --> G["复合移除—占据判据 Theorem 3.7 (第3节)"]
     E --> G
     F --> G
     G --> H["Theorem 1.1: Nc(4) ≤ 6, E(N,4)=E(N−1,4), N≥7"]
@@ -100,11 +100,11 @@ $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 |---|---|---|
 | `hvz_mono` | $E(N,4)\le E(N-1,4)$，$N\ge2$ | HVZ 定理（Teschl 2009 Thm. 11.2；Nam 2012），已确立 |
 | `rayleigh_ritz_1s2_2s2` | $E(4,4)\le\text{Slater–Condon 能量}(\alpha,\gamma)$ | 极小极大原理 + Slater–Condon 规则，已确立 |
-| `quadratic_removal_constant_screen` | $\beta=1/2$、无矩、常数屏蔽；推出 $E(N)=E(N-1)$ 及阈值本征函数缺失 | **本文 Theorem 3.9 在正文完整证明**（Field 3） |
+| `quadratic_removal_constant_screen` | $\beta=1/2$、无矩、常数屏蔽；推出 $E(N)=E(N-1)$ 及阈值本征函数缺失 | **本文 Theorem 3.7 在正文完整证明**（Field 3） |
 | `radial_index_mono_ell` | $\operatorname{NegIndex}(q_{\ell,\tau})\le\operatorname{NegIndex}(q_{1,\tau})$，$\ell\ge1$ | 二次型单调性/极小极大，已确立 |
 | `riccati_supersolution` | $\texttt{RiccatiCertValid}\,c\Rightarrow\operatorname{NegIndex}\le\#\text{cuts}$ | Barta–Sturm 上解判据，正文 Lemma 6.1–6.2 完整证明；外部相关判据见 Shelley–Yang–Tartakovsky 2026 附录 D.2（Hexagon 2611.00325v1，内部标签在本仓不可核），文献已确立且本文正文证明 |
 
-因此准确说法是：**有限维部件（Bernstein 判据、试探能量、11 叶证书、Legendre–Laplace 核、切线估计、常数屏蔽、四份 Riccati 证书及其检验器可靠性）是无条件内核定理；四个主定理是相对于显式五字段谱接口的内核定理；HVZ 定理、多体极小极大原理、无限维上解判据以及 Field 3/Field 5 的解析证明并未在 Lean 中形式化，其中 Field 3 就是正文 Theorem 3.9。** 这一边界在论文第 8 节、第 10 节和 `lean/Conjectures/BeIonization/README.md` 中均有明确定义，不把“相对接口验证”说成“从零假设证明谱理论”。
+因此准确说法是：**有限维部件（Bernstein 判据、试探能量、11 叶证书、Legendre–Laplace 核、切线估计、常数屏蔽、四份 Riccati 证书及其检验器可靠性）是无条件内核定理；四个主定理是相对于显式五字段谱接口的内核定理；HVZ 定理、多体极小极大原理、无限维上解判据以及 Field 3/Field 5 的解析证明并未在 Lean 中形式化，其中 Field 3 就是正文 Theorem 3.7。** 这一边界在论文第 8 节、第 10 节和 `lean/Conjectures/BeIonization/README.md` 中均有明确定义，不把“相对接口验证”说成“从零假设证明谱理论”。
 
 **接口可满足性未在 Lean 中建立：** 整个 Lean 开发没有 `Nonempty AtomicSpectralModel` 证明。平凡见证（如 $E\equiv0$、`HasEigenLeThreshold := fun _ => False`、`radialNegIndex := fun _ _ => 0`）被 Field 2 的全称量词 $\forall\alpha\,\gamma>0$ 阻塞——Lean 中只有单点界 `slater1s22s2Energy 4 1 ≤ -289/20`，不存在 `slater1s22s2Energy α γ` 的全局下界。因此四个主定理条件于模型存在，非空性未经机器核验（`Main.lean` 只用到 $(\alpha,\gamma)=(4,1)$ 一个实例）。此外，Field 3 写作 $4\le N$，但其屏蔽假设在 $N\le6$ 不可满足（正四面体通道系数 $3\sqrt6-16<0$），有效范围为 $N\ge7$；`RiccatiCertValid` 只断言段/尾多项式非负与结点结构，正文的代数约化 `lem:reduced` 未形式化；`Bernstein.boxes_sound` 与 `checkSubdivided_sound` 保留但未被任何下游声明使用。
 
@@ -126,13 +126,13 @@ $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\app
 |---|---|---|
 | 摘要、历史与主定理 | 第 1 节（p.2–4） | Theorem 1.1（主定理）、Theorem 1.2（复合判据）与四支柱概览 |
 | 单位约定与负谱指数 | 第 2 节（p.4–5） | Hartree/Rydberg/单位拉普拉斯归一化；$\mathbb{N}_\infty$ 值负指数 |
-| 复合移除—占据判据 | 第 3 节（p.5–9） | 3.1 加权形式与一体分解；3.2 Part A 截断二次权重恒等式；3.3 Part B Liouville 代换与径向约化；3.4 Part C Pauli/Ky Fan 占据；3.5 判据的装配证明（Theorem 3.9） |
+| 复合移除—占据判据 | 第 3 节（p.5–10） | 3.1 加权形式与一体分解；3.2 Part A 截断二次权重恒等式；3.3 Part B Liouville 代换与径向约化；3.4 Part C Pauli/Ky Fan 占据；3.5 判据的装配证明（Theorem 3.7） |
 | 支柱 P1：中性铍试探函数 | 第 4 节（p.10） | $1s^22s^2$ 试探自旋量、精确 Slater–Condon 能量、$-289/20$ 上界 |
-| 支柱 P2：$N\ge7$ 常数屏蔽 | 第 5 节（p.11–12） | 两体约化、11 叶 Bernstein 证书、Legendre–Laplace 核、切线估计、常数屏蔽定理 |
-| 支柱 P3：四份 Riccati 证书 | 第 6 节（p.13–15） | 上解判据、多切口指数界、约化多项式、连接条件、尾项与四证书表 |
+| 支柱 P2：$N\ge7$ 常数屏蔽 | 第 5 节（p.10–12） | 两体约化、11 叶 Bernstein 证书、Legendre–Laplace 核、切线估计、常数屏蔽定理 |
+| 支柱 P3：四份 Riccati 证书 | 第 6 节（p.12–15） | 上解判据、多切口指数界、约化多项式、连接条件、尾项与四证书表 |
 | 主定理装配与余量结构 | 第 7 节（p.15） | Theorem 1.1 的证明；$+49/200\ \text{Ha}$ 余量与斜率 $6/35$ |
-| Lean 4 形式化与来源分级 | 第 8 节（p.15–17；Table 3 p.17、Table 4 p.18、架构图 Figure 2 p.19） | 7 模块表、4 个主定理、五字段谱接口与来源表（Table 4）、验证架构图（Figure 2）、公理审计 |
-| $N=6$ 障碍与展望 | 第 9 节（p.17–20） | 四面体通道、第三矩、IMS 外隙、精确负见证、开放问题 |
+| 形式验证、声明对应与信任边界 | 第 8 节（p.16–18；Table 3 p.16、Table 4 p.16、Table 5 p.17、架构图 Figure 2 p.18） | 7 模块表、4 个主定理与声明对应表（Table 4）、五字段谱接口与来源表（Table 5）、验证架构图（Figure 2）、公理审计与非空性披露 |
+| $N=6$ 障碍与展望 | 第 9 节（p.18–20） | 四面体通道、第三矩、IMS 外隙、精确负见证、开放问题 |
 | AI 辅助研究与验证披露 | 第 10 节（p.20–21） | 两阶段流程、验证链、人工责任与审计记录 |
 | 复现命令 | 第 11 节（p.21–22） | 精确有理重放、Lean 数据再生成、公理审计与重新编译 |
 | Bernstein 正性判据 | 附录 A（p.22） | 一维/二维 Bernstein 系数与判据 |

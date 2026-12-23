@@ -27,8 +27,8 @@ The proof is a two-sided envelope. With
 \end{equation}
 $-2$ is the hydrogenic leading term of $1s^{2}2s^{2}2p^{6}$, and
 $2455271/279936=8.7708297610882\ldots$ is the exact first-order direct-minus-exchange
-coefficient (formalised: \texttt{neon\_first\_order\_energy\_exact},
-\texttt{neon\_closed\_shell\_agrees}). We prove
+coefficient (its formal arithmetic and closed-shell agreement are recorded in
+Section~\ref{sec:verification}). We prove
 \begin{align}
 \EM(10,Z)&\;\ge\;\mathsf{common}(Z)+\ell_{0}-\frac{c_{\mathrm M}}{Z},
 \label{eq:lower}\\
@@ -61,7 +61,8 @@ certificate}}
 The separation $\ell_{0}-u_{0}=0.01296850783793617\ldots$ Ha is certified in directed
 interval arithmetic at $105$ decimal digits with no numerical quadrature: every integral is
 evaluated by exact rational manipulation of Sturmian matrix elements or an explicit analytic
-bound. The certificate is \texttt{sturmian\_o1\_certified.json} ($2{,}585{,}832$ bytes).
+bound. The certificate is the directed-interval file of Section~\ref{sec:verification}
+($2{,}585{,}832$ bytes).
 
 \paragraph{Sturmian representation.} The radial Sturmian functions of order $l$,
 \begin{equation}
@@ -72,7 +73,7 @@ S_{n l}^{(\zeta_l)}(r)\;=\;\mathcal N_{nl}\;e^{-\zeta_l r}\,(2\zeta_l r)^{l+1}L^
 form a complete set in $L^{2}((0,\infty))$ and diagonalise
 $(-\tfrac12\Delta-\tfrac12 Z_{\mathrm{eff}})^{-1}$. $\mathcal N_{nl}$ normalises
 $\langle S_{nl},S_{nl}\rangle=1$ with factorial $(n+2l)!$, and $\zeta_l=\tfrac12$ for
-$l\in\{0,1\}$, $\zeta_l=(l+2)/7$ for $2\le l\le14$ (\texttt{sturmian.py}). Matrix elements
+$l\in\{0,1\}$, $\zeta_l=(l+2)/7$ for $2\le l\le14$. Matrix elements
 of $1/r$, $r$, $r^{2}$ are rational in the indices, so every Galerkin element is rational
 and no quadrature error enters; square roots are bracketed rationally.
 
@@ -107,7 +108,7 @@ angular sum, tightened in response to independent review.
 \footnotesize
 \caption{Certified $Z^{0}$-order pieces for the Neon-like shell ($N=10$, $q=2$), in Hartree.
 Decimals are the $55$-decimal-place outward-rounded rational endpoints ($10^{55}$
-denominators in \texttt{sturmian\_o1\_certified.json}), truncated conservatively; working
+denominators in the interval certificate), truncated conservatively; working
 precision is $105$ digits. Bottom row: $\ell_{0}-u_{0}$.}
 \label{tab:sturmian}
 \begin{tabular}{@{}lrr@{}}
@@ -146,8 +147,8 @@ Proposition~\ref{prop:deficit} requires at $K=1$.
 \subsection{The 18-step continuum operator lower bound}
 \label{sec:chain}
 Inequality \eqref{eq:lower} is a chain of $18$ continuum operator inequalities, recorded in
-\texttt{ne\_finite\_z\_continuum\_proof.json} and proved in
-\texttt{MullerQ2NeonContinuum.lean}. Work in scaled units of \eqref{eq:G}, with $t=1/Z$ and
+the continuum ledger and formalized as described in Section~\ref{sec:verification}. Work in
+scaled units of \eqref{eq:G}, with $t=1/Z$ and
 energy $E/Z^{2}$. Let $P$ be the rank-five hydrogenic core projection onto the spatial
 orbitals $1s,2s,2p_x,2p_y,2p_z$ (spin-summed), $\Tr(TP)=2$. Let $\gamma$ be the
 spin-summed 1-RDM with $\Tr\gamma=5$, $0\le\gamma\le1$, finite kinetic form, and put
@@ -159,11 +160,11 @@ A\;:=\;\gamma^{1/2}-P,\notag\\
 \label{eq:chain-notation}
 \end{align}
 with $D$ the excitation-cost operator on $Q=\mathbb 1-P$. Here $e$ is the \emph{virtual
-occupation defect} and $\delta$ the \emph{shifted one-body energy excess}
-(\texttt{LowEnergyForms}); Step~\ref{st:gap} gives
+occupation defect} and $\delta$ the \emph{shifted one-body energy excess}; Step~\ref{st:gap}
+gives
 $e\le\tfrac{72}{5}\delta=14.4\,\delta\le15\,\delta$.
 
-\begin{step}[Spectral gap {\normalfont\texttt{spectral\_gap}}]
+\begin{step}[Spectral gap]
 \label{st:gap}
 Assume $0\le\gamma\le\mathbb 1$, $\Tr\gamma=5$, finite kinetic form. Then
 \begin{equation}
@@ -172,7 +173,7 @@ QDQ\;\ge\;\tfrac{5}{72}\,Q,\qquad D\;\ge\;\tfrac14T-\tfrac78,\qquad \delta\ge0,\
 $5/72$ is the effective gap, $D\ge T/4-7/8$ translated Hardy, $e\le15\delta$ kinetic cost.
 \end{step}
 
-\begin{step}[Localisation norms {\normalfont\texttt{localization\_norms}}]
+\begin{step}[Localisation norms]
 \label{st:norms}
 Assume Step~\ref{st:gap}, translated Hardy, and $\Tr(TP)=2$. Then
 \begin{equation}
@@ -180,10 +181,12 @@ Assume Step~\ref{st:gap}, translated Hardy, and $\Tr(TP)=2$. Then
 \norm{A}_{\HS}\;\le\;6\sqrt{\delta},\qquad
 \norm{\nabla A}_{\HS}\;\le\;16\sqrt{\delta}.
 \end{equation}
-The trace-norm bound $\norm{\gamma-P}_1\le4\sqrt{5e}$ is derived here (in Lean it enters as the explicit hypothesis \texttt{trace\_norm}); the constant is not attributed to \cite{WignerYanase1963}. HS bounds control amplitude and gradient.
+The trace-norm bound $\norm{\gamma-P}_1\le4\sqrt{5e}$ is derived here; the formal chain
+carries it as an explicit hypothesis (Section~\ref{sec:verification}). The constant is not
+attributed to \cite{WignerYanase1963}. HS bounds control amplitude and gradient.
 \end{step}
 
-\begin{step}[Core Coulomb bounds {\normalfont\texttt{core\_coulomb}}]
+\begin{step}[Core Coulomb bounds]
 \label{st:core}
 Assume translated Hardy and rank-five hydrogenic $P$. Then
 \begin{equation}
@@ -193,7 +196,7 @@ $V_{P}=\rho_{P}*|\cdot|^{-1}$ and $K_{P}$ its exchange; actual values $\le2$ and
 $\le2\sqrt2$ leave deliberate slack (ratios $0.286$, $0.943$).
 \end{step}
 
-\begin{step}[Prelocalisation {\normalfont\texttt{prelocalization}}]
+\begin{step}[Prelocalisation]
 \label{st:preloc}
 Assume Steps~\ref{st:norms}--\ref{st:core}, positivity of the direct term $J$, and
 $\EM(\gamma)\le\EM(P)$. Then
@@ -205,7 +208,7 @@ $1044$ collects $\norm{A}_{\HS}\norm{\nabla A}_{\HS}$ and $\norm{A}_{\HS}\norm{V
 $192$ collects $\norm{\nabla A}_{\HS}^{2}$ and $\norm{A}_{\HS}\norm{K_{P}}$.
 \end{step}
 
-\begin{step}[Localisation {\normalfont\texttt{localization}}]
+\begin{step}[Localisation]
 \label{st:loc}
 Assume Step~\ref{st:preloc} and $0<t\le10^{-6}$. Then
 \begin{equation}
@@ -215,7 +218,7 @@ Dividing by $\sqrt{\delta}$ gives $\sqrt{\delta}\le1044t/(2-192t)\le1100\,t$, he
 $\delta\le1100^{2}t^{2}=1{,}210{,}000\,t^{2}$.
 \end{step}
 
-\begin{step}[Rounding {\normalfont\texttt{rounding}}]
+\begin{step}[Rounding]
 \label{st:rounding}
 Assume Step~\ref{st:loc}, sphericity of $\gamma$, the Ky Fan principle, and
 $R:=\mathbb 1_{(1/2,1]}(\gamma)$. Then $R$ has the core angular multiplicities, and with
@@ -226,7 +229,7 @@ $\eta$ the trace defect and $w$ the virtual weight,
 Rounding at $1/2$ converts fractional $\gamma$ into a projection with loss linear in $\delta$.
 \end{step}
 
-\begin{step}[Rounding norms {\normalfont\texttt{rounding\_norms}}]
+\begin{step}[Rounding norms]
 \label{st:rnorm}
 Assume Step~\ref{st:rounding} and $D\ge T/4-7/8$. Then
 \begin{equation}
@@ -238,7 +241,7 @@ with $b=\sqrt{B}$; $\norm{\nabla R}_{\HS}<3$ since $R$ is supported, up to $\del
 five hydrogenic orbitals.
 \end{step}
 
-\begin{step}[Exchange monotonicity {\normalfont\texttt{exchange\_monotonicity}}]
+\begin{step}[Exchange monotonicity]
 \label{st:exmono}
 Write $\gamma=R-H+B$ with $H$ the core holes, $B$ the virtual part, $b=\sqrt{B}$, and
 assume natural-orbital pair Coulomb positivity. Then
@@ -249,7 +252,7 @@ $\X$ positive quadratic on pair densities: replacing $\gamma^{1/2}$ by $R+b$ onl
 increases $\X$ and decreases $\EM$.
 \end{step}
 
-\begin{step}[Virtual projection {\normalfont\texttt{virtual\_projection}}]
+\begin{step}[Virtual projection]
 \label{st:virtproj}
 Assume Step~\ref{st:rnorm}, put $U=QbQ$, and assume $QBQ\ge U^{2}$. Then
 \begin{equation}
@@ -258,7 +261,7 @@ Assume Step~\ref{st:rnorm}, put $U=QbQ$, and assume $QBQ\ge U^{2}$. Then
 $400$ accounts for virtual weight on core directions; $43$ is the amplitude defect.
 \end{step}
 
-\begin{step}[Virtual remainder {\normalfont\texttt{virtual\_remainder}}]
+\begin{step}[Virtual remainder]
 \label{st:virtrem}
 Assume Steps~\ref{st:virtproj}, \ref{st:exmono}, translated Hardy, and
 $\delta^{2}\le2t\delta$. Then
@@ -267,21 +270,20 @@ $\delta^{2}\le2t\delta$. Then
 \X(b,b)\le64\,\delta,\quad \text{virtual energy loss}\le2266\,t\,\delta .
 \end{equation}
 The constants bookkeep the Hartree shift ($840$), exchange cross term ($281$), pure
-virtual exchange ($64$): $2266=2\cdot400+840+2\cdot281+64$
-(\texttt{virtual\_remainder\_per\_t\_delta}).
+virtual exchange ($64$): $2266=2\cdot400+840+2\cdot281+64$.
 \end{step}
 
-\begin{step}[Virtual square completion {\normalfont\texttt{virtual\_square\_completion}}]
+\begin{step}[Virtual square completion]
 \label{st:virtsq}
 Let $L:=D(\cdot)+(\cdot)D$ on $Q$ and $K_{Q}:=QK_{P}Q$. Then
 \begin{equation}
 2\Tr D U^{2}-2t\Tr K_{P}U\;\ge\;-t^{2}\big\langle K_{Q},L^{-1}K_{Q}\big\rangle .
 \end{equation}
 Completing the square turns $-2t\Tr K_{P}U$ into order $t^{2}$, making the $1/Z$ error
-linear rather than $t^{1/2}$; algebraic (\texttt{virtual\_projection\_identity}, only \texttt{propext}).
+linear rather than $t^{1/2}$; this step is purely algebraic.
 \end{step}
 
-\begin{step}[Singles projection {\normalfont\texttt{singles\_projection}}]
+\begin{step}[Singles projection]
 \label{st:singproj}
 Assume Step~\ref{st:rnorm} and put $Y:=QRP$ ($R,P$ orthogonal projections). Then
 \begin{equation}
@@ -291,19 +293,19 @@ QRQ\ge YY^{*},\qquad P(P-R)P\ge Y^{*}Y,\qquad
 $Y$ is the rounding off-diagonal block; the inequalities are the two sides of $P-R$.
 \end{step}
 
-\begin{step}[Singles remainder {\normalfont\texttt{singles\_remainder}}]
+\begin{step}[Singles remainder]
 \label{st:singrem}
 Assume Steps~\ref{st:singproj}, \ref{st:core}, translated Hardy, and positivity of $J$. Then
 \begin{equation}
 \text{diagonal Fock loss}\le2040\,\delta,\quad \text{quadratic exchange}\le304\,\delta,\quad
 \text{singles energy loss}\le2344\,t\,\delta .
 \end{equation}
-$(2040,304)$ plays the role of $(840,281)$ for singles; $2344=2040+304$
-(\texttt{singles\_remainder\_per\_t\_delta}). Since $2266+2344=4610\le5000$, the round
+$(2040,304)$ plays the role of $(840,281)$ for singles; $2344=2040+304$.
+Since $2266+2344=4610\le5000$, the round
 number $5000$ follows.
 \end{step}
 
-\begin{step}[Singles square completion {\normalfont\texttt{singles\_square\_completion}}]
+\begin{step}[Singles square completion]
 \label{st:singlesq}
 Assume Step~\ref{st:singrem} and $(h-\varepsilon_i)|_{Q}>0$. Then
 \begin{equation}
@@ -313,12 +315,11 @@ Assume Step~\ref{st:singrem} and $(h-\varepsilon_i)|_{Q}>0$. Then
 S=-2\sum_i\big\langle F_{P}o_i,(h-\varepsilon_i)^{-1}F_{P}o_i\big\rangle\;&\le0,
 \end{split}
 \end{equation}
-the analogue of Step~\ref{st:virtsq} for single excitations
-(\texttt{singles\_projection\_identity}; Lean records \texttt{hResponse}: $-2B(r,r)=s$ with
-$0\le B(r,r)$).
+the analogue of Step~\ref{st:virtsq} for single excitations; the formal ledger records the
+additional response identity $-2B(r,r)=s$ with $0\le B(r,r)$.
 \end{step}
 
-\begin{step}[M\"uller lower bound {\normalfont\texttt{muller\_lower}}]
+\begin{step}[M\"uller lower bound]
 \label{st:mullerlower}
 Assume Steps~\ref{st:loc}, \ref{st:virtsq}, \ref{st:singlesq}, and the Sturmian continuum
 offset lower bounds of Section~\ref{sec:sturmian}. Then
@@ -331,10 +332,9 @@ $\delta\le1100^{2}t^{2}$ times $(2266+2344)t\le5000\,t$ gives $c_{\mathrm M}t^{3
 $1044^{2}<1100^{2}$, $2266+2344=4610\le5000$.
 \end{step}
 
-\begin{step}[Exact trial remainder {\normalfont\texttt{exact\_trial\_remainder}}]
+\begin{step}[Exact trial remainder]
 \label{st:exactrem}
-Ledger ID \texttt{exact\_trial\_remainder}; Lean declaration
-\texttt{exact\_trial\_interaction\_bound}. Assume translated Hardy, $h\ge T/4-1$,
+Assume translated Hardy, $h\ge T/4-1$,
 $E^{(0)}=-2$, and $\chi\perp\Phi_{0}$. Then
 \begin{equation}
 H_{0}-E^{(0)}\;\ge\;\frac14 T_{\mathrm{tot}}-8,\qquad \langle\chi,W\chi\rangle\;\le\;189\,n+18\,d .
@@ -343,7 +343,7 @@ The shift $-10\to-8$ sums ten Hardy bounds; nine partners per electron give the 
 double sum at most $45n+\tfrac92T_{\mathrm{tot}}$, reorganised into $189n+18d$.
 \end{step}
 
-\begin{step}[Exact upper bound {\normalfont\texttt{exact\_upper}}]
+\begin{step}[Exact upper bound]
 \label{st:exactupper}
 Assume Step~\ref{st:exactrem}, $E^{(1)}\ge0$, $t\le1$, and a Sturmian Hylleraas trial. Then
 \begin{equation}
@@ -364,7 +364,7 @@ artificial slack. Moreover $|A|-d\approx1.1\times10^{-13}$: the trial's net Coul
 overlap with the core vanishes at the certified precision.
 \end{step}
 
-\begin{step}[Separation {\normalfont\texttt{separation}}]
+\begin{step}[Separation]
 \label{st:separation}
 Assume Steps~\ref{st:mullerlower}, \ref{st:exactupper}, $\mathrm{gap}:=\ell_{0}-u_{0}>0$,
 and $Z\ge Z_{0}$. Then
@@ -378,7 +378,7 @@ closure and the threshold Z\_0}}
 \label{sec:closure}
 The remaining content is integer arithmetic, formalised as a single kernel computation.
 
-\begin{lemma}[Threshold {\normalfont\texttt{finite\_charge\_cutoff}}]
+\begin{lemma}[Threshold]
 \label{lem:z0}
 With $c_{\mathrm M}=6{,}050{,}000{,}000$, $c_{\mathrm{exact}}=37{,}002$ and
 $\mathrm{gap}_{\mathrm{cert}}=\tfrac12(\ell_{0}-u_{0})=0.00648425391896808\ldots$,
@@ -393,9 +393,9 @@ the \emph{smallest} integer threshold certifying \eqref{eq:envelope} against
 $\mathrm{gap}_{\mathrm{cert}}$ (not mere positivity).
 \end{lemma}
 \begin{proof}
-Both inequalities are verified by exact rational arithmetic in Lean
-(\texttt{finite\_charge\_cutoff}), with $\mathrm{gap}_{\mathrm{cert}}=\mathrm{gap}/2$
-and the integers above; no floating-point step is involved. The quotient is
+Both inequalities are verified by exact rational arithmetic (Section~\ref{sec:verification}),
+with $\mathrm{gap}_{\mathrm{cert}}=\mathrm{gap}/2$ and the integers above; no floating-point
+step is involved. The quotient is
 $(c_{\mathrm M}+c_{\mathrm{exact}})/\mathrm{gap}_{\mathrm{cert}}=933{,}035{,}176{,}846.19\ldots$,
 whose ceiling is $Z_{0}$.
 \end{proof}
@@ -432,7 +432,7 @@ Proposition~12 input.}
 \end{figure}
 
 \subsection{Formal statement, non-vacuity, and what the kernel checks}
-\begin{theorem}[Formalised main theorem {\normalfont\texttt{muller\_q2\_neon\_continuum\_disproof}}]
+\begin{theorem}[Formalised main theorem]
 \label{thm:lean-main}
 In the Lean~4 formalisation, for every model $\mathcal M$ of the Neon continuum interface
 (density, sphericity and exact-state data) and every $Z\ge Z_{0}$,
@@ -440,23 +440,22 @@ In the Lean~4 formalisation, for every model $\mathcal M$ of the Neon continuum 
 \mathrm{gap}_{\mathrm{cert}}\;\le\;\EM(\mathcal M,Z)-\Eex(\mathcal M,Z),
 \end{equation}
 where $\mathrm{gap}_{\mathrm{cert}}=\tfrac{16210634797420223845659242421051492128862955704803961}{2.5\times10^{54}}$;
-moreover $(6484/10^{6})<\EM-\Eex$ and $\Eex<\EM$. The axiom set is
-\texttt{[propext, Classical.choice, Quot.sound]}; no \texttt{sorry}, no
-\texttt{native\_decide}, no custom axiom.
+moreover $(6484/10^{6})<\EM-\Eex$ and $\Eex<\EM$. The formal axiom set is the standard
+three, with no forbidden commands and no custom axiom
+(Section~\ref{sec:verification}).
 \end{theorem}
 
-\paragraph{Non-vacuity and the interface.} The module
-\texttt{neon\_continuum\_model\_nonvacuous} constructs, for every $Z\ge Z_{\min}$, data
-satisfying every interface field, so the implications are not vacuous. The witness is
-degenerate: it takes constant functionals
-\texttt{muller := sphericalEnergy := fun \_ => scaledCore (1/Z)}, sets all numerical
-chain data (localisation, rounding, virtual, singles, core) to zero and the angular tail
-bound \texttt{tailMagnitude} to $0$, and uses a synthetic pair matrix (\texttt{pair} $=0$ on
-the diagonal and $1$ off it, giving $W=45$ rather than the physical bound $W\le34151.7$).
-The witness therefore establishes only that the interface is satisfiable; it is not evidence
-that a physical continuum model satisfies the interface, and it does not exercise the
-non-trivial constants of the chain. (The \texttt{heLikeContinuumModel\_nonempty} witness in
-\texttt{PowerFunctionalSharpThreshold.lean} is of the same degenerate type.)
+\paragraph{Non-vacuity and the interface.} The formal development constructs, for every
+$Z\ge Z_{\min}$, data satisfying every interface field, so the implications are not vacuous.
+The witness is degenerate: it takes constant functionals
+$\EM=\Eex=\text{scaledCore}(1/Z)$, sets all numerical chain data (localisation, rounding,
+virtual, singles, core) to zero and the angular tail bound to $0$, and uses a synthetic pair
+matrix (zero on the diagonal and $1$ off it, giving $W=45$ rather than the physical bound
+$W\le34151.7$). The witness therefore establishes only that the interface is satisfiable; it
+is not evidence that a physical continuum model satisfies the interface, and it does not
+exercise the non-trivial constants of the chain. (The analogous witness for the power
+functional is of the same degenerate type; Section~\ref{sec:verification} records the
+declaration names.)
 The continuum inequalities of Section~\ref{sec:chain} are not reproved in Lean---that would
 need a Schr\"odinger-operator theory absent from Mathlib---but absorbed as explicit interface
 fields: Sturmian endpoints (Section~\ref{sec:sturmian}) and Sobolev/Hardy bounds (translated

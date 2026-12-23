@@ -2,8 +2,8 @@
 
 The Riccati knot/cut data are read from evidence/cert/riccati_certs.json;
 the energy and occupation parameters are printed verbatim in the manuscript
-(Section 1.2, Proposition 4.1, Lemma 5.3, Lemma 6.5, Theorems 5.6 and 6.6,
-and Eq. (1.3)).
+(Section 1.2, Proposition 4.1, Lemma 5.3, Theorems 5.4 and 6.4,
+and Eq. (1.6)).
 """
 from pathlib import Path
 import json

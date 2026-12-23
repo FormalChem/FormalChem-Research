@@ -156,9 +156,9 @@ flowchart TD
 - **第 1 节（Introduction）**：先读 1.4 节「Results」，用一页掌握三条主结论与全部关键常数；再看 1.3 节了解与 Yang（2026）多核非构造性反例的区别。
 - **第 2 节（Setting）**：留意 $d=112/6561$ 与 $F^0=59/243$ 这两个极易混淆的 Coulomb 积分；正文用 Remark 2.5 说明为何必须使用前者。
 - **第 3 节（Mechanism）**：Proposition 3.1 的两式、比值 $2K-1$ 与 $K=1$ 消失是理解全篇的钥匙。
-- **第 4 节（Main theorem）**：Theorem 4.1 看结论；4.2 节看 Sturmian 区间证书与 Table 1 的各分项；4.3 节 18 步链可先读 Step 4.2、4.5–4.7、4.9–4.12、4.16；4.4 节给出阈值引理与各常数紧松分析；4.5 节是 Lean 形式化陈述与非空性。
+- **第 4 节（Main theorem）**：Theorem 4.1 看结论；4.2 节看 Sturmian 区间证书与 Table 1 的各分项；4.3 节 18 步链可先读 Step 4.2、4.5–4.7、4.9–4.12、4.16；4.4 节给出阈值引理与各常数紧松分析；4.5 节是形式化主定理陈述与非空性披露。
 - **第 5 节（CHF）与第 6 节（Power）**：分别读 Theorem 5.1/5.3（及 Table 2 的 $\mathrm{H}_2^+$ 构造）与 Theorem 6.1、Table 3，再看第 6.2 节的分步证明。
-- **第 7 节（Verification）**：Table 4 与 Table 5 是信任边界总览，务必读 7.5 节的三条边界说明。
+- **第 7 节（Verification）**：Table 4、Table 5 与 Table 6 是验证与信任边界总览，务必读 7.5 节的三条边界说明。
 - **第 8 节（Exploratory）**：只作为机制与阈值大小由来的说明；所有数字均为 Tier D。
 - **第 9–10 节**：范围、开放问题、AI 使用披露与数据/代码可用性。
 - **关键文件**：Lean 源码位于 [`lean/Conjectures/MullerQ2Atomic/`](../../lean/Conjectures/MullerQ2Atomic/)；仓库级校验可运行 `lake build Conjectures.MullerQ2Atomic.Main`、`bash scripts/verify_axioms.sh` 与 `python3 -B scripts/check_repo.py`。
