@@ -3,7 +3,7 @@
 > **一句话核心结论**：对耦合簇双激发（CCD）振幅方程二次截断所定义的仿射簇 $Z(d,v)$，在全部 $4 \le d \le v$ 上，约化零点集满足期望维数条件 $\operatorname{krullDim} Z(d,v)=N-M$（即本文的完全交谓词，不声称原二次式生成 vanishing ideal 或构成正则序列）当且仅当 $(d,v)$ 属于六个离散对 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$；临界情形 $Z(4,11)=Z(4,7)$ 被无条件证明维数为 $91=126-35$，其形式 Fulton–Segre delta 和为精确整数 $93\cdot 2^{35}-1=3\,195\,455\,668\,223$（Stage 10 内核认证幂级数算术与整数；与一般哈密顿量耦合簇根数 $\mathrm{CCdeg}$ 的相等是依赖图次数理论与 Sverrisdóttir 定理的经典识别，Stage 13 接口为显式假设）；此外给出四阶关联 CCSD 的精确分岔边界，并证明五电子情形 $Z(5,11)$ 可约、非等维且不存在正则有序性，从而给出该方法的边界。
 
 - **英文原题**：*Complete Intersection Classification of the CCD Truncated Cluster Variety*
-- **论文全文**：[main.pdf](paper/main.pdf)（17 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（19 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）
 
 ---
@@ -92,16 +92,16 @@ flowchart TD
 
 ## 五、学术意义与快速导读路线
 
-本文把“四电子 CCD 完全交猜想”在全部 $(d,v)$ 上一次性判定，给出临界情形 $Z(4,11)$ 的无条件证明与精确 delta 和，并以独立于轨道分类的任意域三分定理提供交叉验证；五电子边界说明该框架在 $(5,6)$ 处根本失效，同时把四阶 CCSD 的根存在阈值化为对 $\beta_0$ 线性的显式闭式，否定了“判别式即阈值”的自然猜测。对于计算代数几何与量子化学的交叉研究，它提供了“分类—证书—信任边界”完整论证与核验范例：所有维数结论都落在显式商环的 Krull 维数上，所有整数常数与秩下界都由有限证书在内核中判定，所有未能覆盖的问题都以明确的开放问题形式列出。读者若只关注几何分类，可阅读 §1、§3、§4；若关注任意域方法，可阅读 §5；若关注 CCSD 分析或形式化审计，则可分别阅读 §7 与 §10、Appendix A。
+本文把“四电子 CCD 完全交猜想”在全部 $(d,v)$ 上一次性判定，给出临界情形 $Z(4,11)$ 的无条件证明与精确 delta 和，并以独立于轨道分类的任意域三分定理提供交叉验证；五电子边界说明该框架在 $(5,6)$ 处根本失效，同时把四阶 CCSD 的根存在阈值化为对 $\beta_0$ 线性的显式闭式，否定了“判别式即阈值”的自然猜测。对于计算代数几何与量子化学的交叉研究，它提供了“分类—证书—信任边界”完整论证与核验范例：所有维数结论都落在显式商环的 Krull 维数上，所有整数常数与秩下界都由有限证书在内核中判定，所有未能覆盖的问题都以明确的开放问题形式列出。读者若只关注几何分类，可阅读 §1、§3、§4；若关注任意域方法，可阅读 §5；若关注 CCSD 分析或形式化审计，则可分别阅读 §7 与 §10。
 
 | 阅读目标 | 论文对应章节 | 关键声明 / 模块 |
 | :--- | :--- | :--- |
 | 问题背景、主结果与开放问题 | §1（pp. 2–5，Table 1，Problems 1.2–1.3） | Definition 1.1；Problem 1.2, 1.3 |
-| 组合指标、二次式与 Krull 维数定义 | §2（p. 6） | Definition 2.1–2.2，Lemma 2.3，Remark 2.4 |
-| 临界情形 $Z(4,11)$ 与 delta 和 | §3（pp. 7–9，Theorems 3.1, 3.4, 3.5, 3.9，Remark 3.11） | `CCZ412NullconeClassification.lean`, `CCDProjection.lean`, `CCGeneralClassificationComplete.lean` |
+| 组合指标、二次式与 Krull 维数定义 | §2（pp. 5–6） | Definition 2.1–2.2，Lemma 2.3，Remark 2.4 |
+| 临界情形 $Z(4,11)$ 与 delta 和 | §3（pp. 6–9，Theorems 3.1, 3.4, 3.5, 3.9，Remark 3.11） | `CCZ412NullconeClassification.lean`, `CCDProjection.lean`, `CCGeneralClassificationComplete.lean` |
 | 完全交分类与洞星排除 | §4（pp. 9–11，Theorems 4.1, 4.4, 4.5） | `CCGeneralCCDBreakdown.lean` |
 | 任意域支撑–秩三分与严格边距 | §5（pp. 11–12，Theorems 5.3, 5.5） | `WedgeCoordinates.lean`–`Z411SupportClosure.lean` |
 | 超余交集模型与严格下降 | §6（pp. 12–13，Theorem 6.2） | `CCGlobalCIAndExcess.lean` |
 | 四阶 CCSD 分岔边界与反例 | §7（pp. 13–14，Theorems 7.2, 7.4, 7.7） | `QuarticCCSDBifurcation.lean` |
 | 五电子边界 $Z(5,11)$ | §8（pp. 14–15，Theorems 8.1–8.3） | `CCZ511NonEquidimAndPfaffian.lean`, `CCZ511SmoothAndToys.lean` |
-| 讨论、形式化核验与模块索引 | §9–§10 与 Appendix A（pp. 15–17） | `Stage10Closure/` 全部 33 个模块 |
+| 讨论、形式化核验与模块索引 | §9–§10（pp. 15–18；图 2 p. 16） | `Stage10Closure/` 全部 33 个模块 |

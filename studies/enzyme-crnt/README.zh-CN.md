@@ -27,7 +27,7 @@ $$\exists\, a \in \mathrm{Fin}\,r, \qquad 2 \le \bigl|\{i \in \mathrm{Fin}\,m \m
 
 进一步，当上述条件成立时，所构造的不收敛见证轨迹对一切 $t \ge 0$ 严格位于正相容类内部（`joshi_nguyen_conjecture_9_1_sufficiency`）。
 
-**（2）双重无效循环 16 维全正象限无条件 Hurwitz 稳定性与带多项式判据（Theorem 2，§1 p. 2，§3 pp. 6–10）**：对任意 $\mathbf{p} \in \mathbb{R}_{>0}^{16}$，设特征多项式 $g_{\mathrm{red}}(\mathbf{p}; s) = \det(s I_6 - G_{\mathrm{red}}(\mathbf{p})) = s^6 + \mathfrak{c}_1 s^5 + \dots + \mathfrak{c}_6$（$\mathfrak{c}_6 = \det G_{\mathrm{red}}(\mathbf{p}) = P_6 - N_6$），则
+**（2）双重无效循环 16 维全正象限无条件 Hurwitz 稳定性与带多项式判据（Theorem 2，§1 p. 2，§3 pp. 6–9）**：对任意 $\mathbf{p} \in \mathbb{R}_{>0}^{16}$，设特征多项式 $g_{\mathrm{red}}(\mathbf{p}; s) = \det(s I_6 - G_{\mathrm{red}}(\mathbf{p})) = s^6 + \mathfrak{c}_1 s^5 + \dots + \mathfrak{c}_6$（$\mathfrak{c}_6 = \det G_{\mathrm{red}}(\mathbf{p}) = P_6 - N_6$），则
 
 $$\det G_{\mathrm{red}}(\mathbf{p}) > 0 \;\Longrightarrow\; \forall\, s \in \mathbb{C},\; \bigl(g_{\mathrm{red}}(\mathbf{p}; s) = 0 \implies \operatorname{Re}(s) < 0\bigr).$$
 
@@ -84,7 +84,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全部源码位于 [`lean/Conjectures/EnzymeCRNT/`](../../lean/Conjectures/EnzymeCRNT/)，构建于 `Chemlib` 之上且未改动任何共享库或构建清单，在 `leanprover/lean4:v4.36.0` 与 Mathlib v4.36.0 下仅需 CPU 即可完整复现（§4 pp. 11–12，Appendix A p. 13）：
+全部源码位于 [`lean/Conjectures/EnzymeCRNT/`](../../lean/Conjectures/EnzymeCRNT/)，构建于 `Chemlib` 之上且未改动任何共享库或构建清单，在 `leanprover/lean4:v4.36.0` 与 Mathlib v4.36.0 下仅需 CPU 即可完整复现（§4 p. 9，Appendix B pp. 10–14）：
 
 - **模块与代码规模（Table 1，p. 11）**：受信任证明闭包共 **85 个导入模块、267,980 行**（全部编译生成新鲜 `.olean` 产物），包括 Part I 的 7 个模块（4,340 行）、Part II 的 14 个核心模块（33,038 行）与 64 个带多项式分片模块（230,602 行）。目录内另含 1 个未导入历史文件（总计 86 文件、268,187 行）。
 - **核心导出声明与公理审计（Tables 2–3，p. 12）**：经论文记录的自动化传递公理审计命令 `./scripts/verify_axioms.sh --profile standard_only`（本仓库随附 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)），全部 4 条顶层定理——`joshi_nguyen_conjecture_9_1_iff`、`vassena_conjecture_3_1`、`vassena_conjecture_3_1_eigenvalue`、`vassena_conjecture_3_1_R_uPlus_ge_N6`——均严格仅依赖 Lean 标准三条公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`，零自定义模型公理。
@@ -107,10 +107,10 @@ flowchart TD
 
 | 阅读目标 | 论文对应章节与页码（`main.pdf`） | 对应 Lean 4 模块（`lean/Conjectures/EnzymeCRNT/`） |
 | :--- | :--- | :--- |
-| 10 分钟把握两项猜想动机、定理陈述与证明总览 | Abstract（p. 1）、§1（pp. 1–4，Theorem 1 在 p. 2，Theorem 2 在 p. 3，Remark 3 在 p. 4） | `JoshiNguyenConj91Full.lean`、`VassenaConj31.lean` |
-| 精读 Part I 模型构造、平衡态唯一性与必要性证明 | §2.1–§2.2（pp. 3–5） | `CycleNetwork.lean`、`CycleConvergence.lean` |
-| 精读 Part I 实 Lyapunov 提升与单鼓包 Baire 逆向流 | §2.3（pp. 5–7） | `MatrixLifting.lean`、`LyapunovLifting.lean`、`LyapunovInstability.lean`、`JoshiNguyenConj91.lean` |
-| 精读 Part II 16 维雅可比、双支路稳定与 $v_6$ 同伦约化 | §3.1–§3.3（pp. 7–9，Proposition 5 在 p. 7，Proposition 6 在 p. 8） | `VassenaBoundary15D.lean`、`VassenaGPlus16D.lean`、`VassenaReduction16D.lean` |
-| 精读 Part II 34 面 / 17 射线树与 64 分片纯内核带证书 | §3.4–§3.5（pp. 9–10） | `VassenaFaceCore16D.lean`、`VassenaPolyEngine.lean`、`VassenaRayCerts16D.lean`、`VassenaLeafCerts16D.lean`、`VassenaHalfTree16D.lean`、`VassenaBandFast*`、`VassenaBandShard00..63.lean`、`VassenaBandCert16D.lean` |
-| 核对模块清单、声明索引、公理审计与信任边界 | §4（pp. 10–12，Table 1 在 p. 10，Tables 2–3 在 p. 12） | [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh) |
-| 方法学讨论、AI 协助披露、复现命令与参考文献 | §5（p. 12）、AI-assistance statement & Appendix A（p. 13）、References（p. 14） | — |
+| 10 分钟把握两项猜想动机、定理陈述与证明总览 | Abstract（p. 1）、§1（pp. 1–3，Theorem 1 在 p. 2，Theorem 2 在 p. 2，Remark 3 在 p. 4） | `JoshiNguyenConj91Full.lean`、`VassenaConj31.lean` |
+| 精读 Part I 模型构造、平衡态唯一性与必要性证明 | §2.1–§2.2（pp. 3–4） | `CycleNetwork.lean`、`CycleConvergence.lean` |
+| 精读 Part I 实 Lyapunov 提升与单鼓包 Baire 逆向流 | §2.3（pp. 5–6） | `MatrixLifting.lean`、`LyapunovLifting.lean`、`LyapunovInstability.lean`、`JoshiNguyenConj91.lean` |
+| 精读 Part II 16 维雅可比、双支路稳定与 $v_6$ 同伦约化 | §3.1–§3.3（pp. 6–8，Proposition 5 在 p. 7，Proposition 6 在 p. 8） | `VassenaBoundary15D.lean`、`VassenaGPlus16D.lean`、`VassenaReduction16D.lean` |
+| 精读 Part II 34 面 / 17 射线树与带多项式归约 | §3.4–§3.5（pp. 8–9）；64 分片纯内核带证书细节见 Appendix B.1（pp. 10–11） | `VassenaFaceCore16D.lean`、`VassenaPolyEngine.lean`、`VassenaRayCerts16D.lean`、`VassenaLeafCerts16D.lean`、`VassenaHalfTree16D.lean`、`VassenaBandFast*`、`VassenaBandShard00..63.lean`、`VassenaBandCert16D.lean` |
+| 核对模块清单、声明索引、公理审计与信任边界 | Appendix B（pp. 10–14，Table 1 在 p. 10，Tables 2–3 在 p. 12，Figure 2 在 p. 11） | [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh) |
+| 方法学讨论、AI 协助披露、复现命令与参考文献 | §4（p. 9）、AI-assistance statement & Appendix A（p. 10）、Appendix B（pp. 10–14）、References（p. 14） | — |

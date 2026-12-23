@@ -96,7 +96,7 @@ linkage-class scaling, positive diagonal rescaling, and arbitrary real kinetic s
 (Regime~2A), permitting negative inhibitory kinetic orders. All core persistence theorems, the
 structural and non-existence properties of the three-dimensional network, and the Regime~2A
 results (Table~\ref{tab:correspondence}) are formalized in Lean~4 with Mathlib (seven modules,
-$1{,}444$ lines, no \texttt{sorry}; checked with \path{-DwarningAsError=true} during development, though the repository build configuration does not enforce this flag), with
+$1{,}444$ lines, no \texttt{sorry}; checked with warnings as errors during development, though the repository build configuration does not enforce this flag), with
 the four classical analytical complements explicitly delineated in Section~\ref{sec:lean}.
 \end{abstract}
 
@@ -118,7 +118,7 @@ complements are deliberately proved on paper and excluded from the kernel: the
 two-dimensional global unbounded counterexample, the linearized stability of
 $p=(1,1,1)$, the uniform basin-compactness bound in
 Corollary~\ref{cor:3dpersist}, and the maximal-solution explosion statement.
-The development was checked with \path{-DwarningAsError=true} during
+The development was checked with warnings as errors during
 development, although the repository build configuration does not enforce that
 flag.
 \end{fcVerificationBox}
@@ -251,7 +251,7 @@ rescaling, and arbitrary real shifts, allowing negative inhibitory kinetic order
 persistence theorems, the structural classification and non-existence of global solutions from
 $(1,1,4)$ for $N_{3\mathrm{D}}$, and the Regime~2A theorems are verified in Lean~4 with Mathlib
 ($7$ modules, $1{,}444$ lines, zero \texttt{sorry}; checked with
-\path{-DwarningAsError=true} during development, though the repository build configuration does not enforce this flag), while four classical analytical complements are explicitly
+warnings-as-errors during development, though the repository build configuration does not enforce this flag), while four classical analytical complements are explicitly
 separated from the formal kernel.
 \end{enumerate}
 
@@ -391,9 +391,8 @@ x_i(t) = x_{0,i} + \int_0^t f_{\kappa(\tau)}(x(\tau))_i \dd\tau,
 No continuity or bounded-variation assumption is placed on $\kappa$: measurability and the box
 bounds \eqref{eq:ratebox} suffice for local integrability, absolute continuity of each $x_i$ on
 $[0,T]$, and $x_i'(t)=f_{\kappa(t)}(x(t))_i$ almost everywhere. Every classical $C^1$ global
-positive solution is a Carath\'eodory solution. In Lean, \texttt{IsCaratheodorySolution}
-requires only \texttt{continuousOn} together with the integral identity; the a.e.
-differentiability of the classical definition is not derived there. Positivity of the
+positive solution is a Carath\'eodory solution. Continuity together with the integral identity is all that is used; the a.e.
+differentiability of the classical definition is not required separately. Positivity of the
 trajectory is an explicit hypothesis of the main theorem: forward invariance of the positive
 orthant is not proved here and fails for general real-complex networks with negative kinetic
 orders.
@@ -422,12 +421,24 @@ Definition~\ref{def:direndo} is the minimal-source-face formulation of Pantea
 \cite[Definition~3.5]{pantea2012}; over finite networks it is equivalent to the sweep form of
 \cite[\S6.1]{craciun2013} and the witness form of \cite[Definition~3.1(2)]{jpd2016}.
 
-\begin{lemma}[Witness form]\label{lem:witness}
+\begin{lemma}[Witness form and global equivalences]\label{lem:witness}
 For a finite network $N$ and $r\in\R^d$, the following are equivalent:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt,topsep=2pt]
 \item $N$ is $r$-endotactic in the sense of Definition~\ref{def:direndo};
 \item for every $e\in\cR$ with $r\cdot\nu_e<0$ there exists $j\in\cR$ with
-$r\cdot\nu_j>0$ and $r\cdot y_j<r\cdot y_e$.
+$r\cdot\nu_j>0$ and $r\cdot y_j<r\cdot y_e$;
+\item if $N$ is lower endotactic and $r\in\R^d_{\ge0}$ admits at least one adverse reaction,
+there is a single $e^{\ast}\in\cR$ such that
+\[
+r\cdot\nu_{e^{\ast}}>0
+\qquad\text{and}\qquad
+r\cdot y_{e^{\ast}}<r\cdot y_e
+\quad\text{for every } e\in\cR \text{ with } r\cdot\nu_e<0 ;
+\]
+\item $N$ is lower endotactic (resp.\ ordinary endotactic) if and only if (ii) holds for
+every $r\in\R^d_{\ge0}$ (resp.\ every $r\in\R^d$); both properties depend only on the sign
+patterns of $r\cdot\nu_e$ and $r\cdot(y_j-y_e)$ ($e,j\in\cR$), and are invariant under
+positive rescaling of $r$ and under a common additive shift of all complexes.
 \end{enumerate}
 \end{lemma}
 
@@ -441,46 +452,12 @@ $\cR_{\mathrm{ess}}:=\{j\in\cR : r\cdot\nu_j\ne0\}$ is finite and nonempty, so s
 $e^\ast\in\cR_{\mathrm{ess}}$ minimizes $r\cdot y$ on $\cR_{\mathrm{ess}}$. By (i),
 $r\cdot\nu_{e^\ast}>0$. Since $e\in\cR_{\mathrm{ess}}$, $r\cdot y_{e^\ast}\le r\cdot y_e$;
 equality would make $e$ a minimizer and force $r\cdot\nu_e>0$ by (i), a contradiction. Hence
-$r\cdot y_{e^\ast}<r\cdot y_e$.
-\end{proof}
+$r\cdot y_{e^\ast}<r\cdot y_e$. Notice that the minimizer $e^\ast$ depends only on $r$, not
+on the adverse reaction $e$, which gives the single-witness statement (iii) directly.
 
-Notice that the minimizer $e^\ast$ in the proof of (i)$\Rightarrow$(ii) depends only on $r$, not
-on the adverse reaction $e$. This yields the single-witness refinement directly.
-
-\begin{lemma}[Single strict witness]\label{lem:single}
-Let $N$ be lower endotactic and let $r\in\R^d_{\ge0}$ admit at least one adverse reaction
-($r\cdot\nu_e<0$). Then there is a single $e^{\ast}\in\cR$ such that
-\[
-r\cdot\nu_{e^{\ast}}>0
-\qquad\text{and}\qquad
-r\cdot y_{e^{\ast}}<r\cdot y_e
-\quad\text{for every } e\in\cR \text{ with } r\cdot\nu_e<0.
-\]
-\end{lemma}
-
-\begin{proof}
-Choose $e^\ast$ minimizing $r\cdot y$ over the nonempty finite set
-$\cR_{\mathrm{ess}}:=\{j\in\cR:r\cdot\nu_j\ne0\}$; as shown in the proof of
-Lemma~\ref{lem:witness}, Definition~\ref{def:direndo} implies $r\cdot\nu_{e^\ast}>0$ and
-$r\cdot y_{e^\ast}<r\cdot y_e$ for every adverse $e$.
-\end{proof}
-
-\begin{corollary}[Equivalent global forms]\label{cor:forms}
-For a finite network $N$:
-\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt,topsep=2pt]
-\item $N$ is lower endotactic (resp.\ ordinary endotactic) if and only if for every
-$r\in\R^d_{\ge0}$ (resp.\ every $r\in\R^d$) and every adverse $e$, there is a witness $j$ as in
-Lemma~\ref{lem:witness}\textup{(ii)};
-\item both properties depend only on the sign patterns of $r\cdot\nu_e$ and
-$r\cdot(y_j-y_e)$ ($e,j\in\cR$), and are hence invariant under positive rescaling of $r$ and
-under a common additive shift of all complexes.
-\end{enumerate}
-\end{corollary}
-
-\begin{proof}
-Part (i) applies Lemma~\ref{lem:witness} directionwise; part (ii) follows because
-$r\cdot\nu_e$ and $r\cdot(y_j-y_e)$ are positive-homogeneous in $r$ and invariant under a
-common shift of complexes.
+Part (iv) applies (i)$\Leftrightarrow$(ii) directionwise; the sign-pattern claim follows
+because $r\cdot\nu_e$ and $r\cdot(y_j-y_e)$ are positive-homogeneous in $r$ and invariant
+under a common shift of complexes.
 \end{proof}
 
 \section{The main theorem}\label{sec:main}
@@ -554,34 +531,27 @@ S := 2M > 0, \qquad u(t) := \frac{x(t)}{S}, \qquad
 \quad \sigma_e:=\sum_{i=1}^d y_{e,i}.
 \end{equation}
 
-\begin{lemma}[Normalized solution]\label{lem:scaling}
+\begin{lemma}[Normalization and rescaled rate box]\label{lem:scaling}
 If $x$ is a global positive Carath\'eodory solution of $N$ under $\kappa$ with $x(0)=x_0$, then
 $u=x/S$ is a global positive Carath\'eodory solution of $N$ under $\widetilde\kappa$ with
 $u(0)=x_0/S$, and
 \begin{equation}\label{eq:scaledfield}
 \frac{1}{S}f_{\kappa(t)}(x(t)) = f_{\widetilde\kappa(t)}(u(t)) \qquad\text{for all } t\ge0.
 \end{equation}
+Moreover, if $0<k_{\min}\le k_{\max}$ and $S>0$, there exist $0<\ell\le L$, depending only on
+$(N,k_{\min},k_{\max},S)$, such that whenever $\kappa$ is admissible in $[k_{\min},k_{\max}]$,
+$\widetilde\kappa$ is admissible in $[\ell,L]$.
 \end{lemma}
 
 \begin{proof}
 Since $x(t)=Su(t)$, we have
-$k_e x(t)^{y_e} = k_e S^{\sigma_e} u(t)^{y_e} = S\,\widetilde\kappa(t)_e u(t)^{y_e}$. Summing
-against $\nu_{e,i}$ and dividing by $S$ yields \eqref{eq:scaledfield}; dividing
+$k_e x(t)^{y_e} = k_e S^{\sigma_e} u(t)^{y_e} = S\,\widetilde{\kappa}(t)_e u(t)^{y_e}$.
+Summing against $\nu_{e,i}$ and dividing by $S$ yields \eqref{eq:scaledfield}; dividing
 \eqref{eq:carath} by $S$ preserves local integrability and yields the Carath\'eodory identity
-for $u$.
-\end{proof}
-
-\begin{lemma}[Rescaled rate box]\label{lem:ratebox}
-Let $0<k_{\min}\le k_{\max}$ and $S>0$. There exist $0<\ell\le L$, depending only on
-$(N,k_{\min},k_{\max},S)$, such that whenever $\kappa$ is admissible in $[k_{\min},k_{\max}]$,
-$\widetilde\kappa$ in \eqref{eq:S} is admissible in $[\ell,L]$.
-\end{lemma}
-
-\begin{proof}
-Set $\Phi:=\{S^{\sigma_e-1}: e\in\cR\}\cup\{1\}$, $\ell:=k_{\min}\min\Phi$, and
-$L:=k_{\max}\max\Phi$. Then $0<\ell\le L$, multiplication by $S^{\sigma_e-1}$ preserves
-measurability, and $\ell\le k_{\min}S^{\sigma_e-1}\le\widetilde\kappa(t)_e\le
-k_{\max}S^{\sigma_e-1}\le L$ for almost every $t\ge0$.
+for $u$. For the box, set $\Phi:=\{S^{\sigma_e-1}: e\in\cR\}\cup\{1\}$,
+$\ell:=k_{\min}\min\Phi$, and $L:=k_{\max}\max\Phi$. Then $0<\ell\le L$, multiplication by
+$S^{\sigma_e-1}$ preserves measurability, and
+$\ell\le\widetilde\kappa(t)_e\le L$ for almost every $t\ge0$.
 \end{proof}
 
 Under $S=2M$ and \eqref{eq:apriori}, the normalized trajectory satisfies
@@ -590,7 +560,7 @@ Under $S=2M$ and \eqref{eq:apriori}, the normalized trajectory satisfies
 u_i(0)\ge \delta:=\frac{\delta_0}{2M}\in(0,\tfrac12],
 \qquad t\ge0,\ i=1,\dots,d.
 \end{equation}
-By Lemmas~\ref{lem:scaling} and~\ref{lem:ratebox}, Theorem~\ref{thm:main} reduces (with
+By Lemma~\ref{lem:scaling}, Theorem~\ref{thm:main} reduces (with
 $\eps:=2Mh$) to the following scale-free statement, whose strict bound $u_i(t)>h$ implies
 $u_i(t)\ge h$ a fortiori.
 
@@ -618,8 +588,8 @@ with $\delta\le\tfrac12$ is the paper statement.
 The external ingredients in the proof of Theorem~\ref{thm:main} are the affine
 approximation theorem of \cite{openai2026} (Result~149), instantiated at $[a,b]=[0,1]$
 (Proposition~\ref{prop:certificate}), the helper estimates of
-Lemmas~\ref{lem:margin}--\ref{lem:gap}, the vendor-library declarations underlying
-Lemmas~\ref{lem:zeroslope}--\ref{lem:boundary}, and the vendor helper lemmas
+Lemma~\ref{lem:margin}, the vendor-library declarations underlying
+Lemma~\ref{lem:boundary}, and the vendor helper lemmas
 listed in Table~\ref{tab:correspondence}.
 
 \begin{definition}[One-sided certificate]\label{def:certificate}
@@ -668,19 +638,31 @@ D := \{e_1,\dots,e_d\}\cup\{y-z : y,z\in\cC(N)\}\subset\R^d,
 \end{equation}
 where $e_i$ is the $i$-th standard basis vector.
 
-\begin{lemma}[Sign margins]\label{lem:margin}
-There exists $\rho\colon\R^d\to\R$ with $0<\rho(r)\le\tfrac12$ for all $r$ such that whenever
-$r,p\in\R^d$ satisfy $\abs{p_i-r_i}<\rho(r)$ for every $i$, and $v\in D$ satisfies
+\begin{lemma}[Comparison estimates]\label{lem:margin}
+Let $D$ be the finite set of \eqref{eq:comparison}. The following hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item There exists $\rho\colon\R^d\to\R$ with $0<\rho(r)\le\tfrac12$ for all $r$ such that
+whenever $r,p\in\R^d$ satisfy $\abs{p_i-r_i}<\rho(r)$ for every $i$, and $v\in D$ satisfies
 $r\cdot v\ne0$,
 \begin{equation}\label{eq:margin}
 \sgn(p\cdot v)=\sgn(r\cdot v)
 \qquad\text{and}\qquad
 \tfrac12\abs{r\cdot v}<\abs{p\cdot v}.
 \end{equation}
+\item For every finite $R\subset\R^d$ there is $H\in(0,1]$ such that
+\begin{equation}\label{eq:gap}
+H\le \tfrac12\abs{r\cdot v}
+\qquad\text{for all } r\in R,\ v\in D \text{ with } r\cdot v\ne0.
+\end{equation}
+\item If $0<h\le1$, $p,y,z\in\R^d$, and $H>0$ with $p\cdot(z-y)\ge H$, then
+\begin{equation}\label{eq:dominance}
+\bigl(h^{p}\bigr)^{z}\ \le\ h^{H}\,\bigl(h^{p}\bigr)^{y}.
+\end{equation}
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Define pointwise (with no regularity required)
+For (i), define pointwise (with no regularity required)
 \begin{equation}\label{eq:rho}
 \rho(r) := \min\Bigl\{\tfrac12,\ \min\bigl\{\abs{r\cdot v}/\bigl(2\norm{v}_1\bigr) :
 v\in D,\ r\cdot v\ne0\bigr\}\Bigr\},
@@ -695,30 +677,9 @@ $r\cdot v\ne0$,
 \le \tfrac12\abs{r\cdot v},
 \]
 which implies both claims of \eqref{eq:margin} whether $r\cdot v>0$ or $r\cdot v<0$.
-\end{proof}
-
-\begin{lemma}[Uniform gap]\label{lem:gap}
-For every finite $R\subset\R^d$ there is $H\in(0,1]$ such that
-\begin{equation}\label{eq:gap}
-H\le \tfrac12\abs{r\cdot v}
-\qquad\text{for all } r\in R,\ v\in D \text{ with } r\cdot v\ne0.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Take $H:=\min(\{1\}\cup\{\tfrac12\abs{r\cdot v}: r\in R,\ v\in D,\ r\cdot v\ne0\})\in(0,1]$.
-\end{proof}
-
-\begin{lemma}[Monomial dominance]\label{lem:dominance}
-Let $0<h\le1$, $p,y,z\in\R^d$, and $H>0$ with $p\cdot(z-y)\ge H$. Then
-\begin{equation}\label{eq:dominance}
-\bigl(h^{p}\bigr)^{z}\ \le\ h^{H}\,\bigl(h^{p}\bigr)^{y}.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-By \eqref{eq:monomial}, $(h^p)^w = h^{p\cdot w}$. Since $0<h\le1$ and $p\cdot z\ge H+p\cdot y$,
-$h^{p\cdot z}\le h^{H+p\cdot y}=h^H(h^p)^y$.
+For (ii), take $H:=\min(\{1\}\cup\{\tfrac12\abs{r\cdot v}: r\in R,\ v\in D,\ r\cdot v\ne0\})$.
+For (iii), by \eqref{eq:monomial} $(h^p)^w = h^{p\cdot w}$; since $0<h\le1$ and
+$p\cdot z\ge H+p\cdot y$, we get $h^{p\cdot z}\le h^{H+p\cdot y}=h^H(h^p)^y$.
 \end{proof}
 
 The next lemma is where lower endotacticity enters: for a fixed nonnegative slope $r$, a single
@@ -742,7 +703,7 @@ Write $a_e:=r\cdot\nu_e$, $m_e:=x^{y_e}>0$, and $E^-:=\{e\in\cR : a_e<0\}$. If
 $E^-=\emptyset$, every term of $r\cdot f_k(x)=\sum_e k_e m_e a_e$ is nonnegative, so $C:=1$
 works.
 
-If $E^-\ne\emptyset$, Lemma~\ref{lem:single} supplies $e^\ast\in\cR\setminus E^-$ with
+If $E^-\ne\emptyset$, Lemma~\ref{lem:witness} supplies $e^\ast\in\cR\setminus E^-$ with
 $a_{e^\ast}>0$ and $r\cdot y_{e^\ast}<r\cdot y_e$ for all $e\in E^-$. Put
 \begin{equation}\label{eq:C}
 B := \sum_{e\in E^-}L\,\abs{a_e}>0,
@@ -765,90 +726,59 @@ finitely many slopes of a certificate are evaluated.
 
 \subsection{Carath\'eodory monotonicity and the initial constant branch}\label{sec:monotone}
 
-\begin{lemma}[Absolute continuity of finite minima]\label{lem:acmin}
-Let $I=[a,b]\subset\R$ and let $g_1,\dots,g_n$ be absolutely continuous on $I$. Then
-$t\mapsto\min_{j\le n}g_j(t)$ is absolutely continuous on $I$.
-\end{lemma}
-
-\begin{proof}
-By induction it suffices to check $n=2$, where $\min(u,v)=\tfrac12(u+v-\abs{u-v})$ is a linear
-combination of absolutely continuous functions and the composition of the $1$-Lipschitz map
-$\abs{\cdot}$ with $g_1-g_2$.
-\end{proof}
-
-\begin{lemma}[Monotonicity of a finite minimum]\label{lem:monotone}
+\begin{lemma}[Monotonicity of finite minima along a Carath\'eodory trajectory]\label{lem:monotone}
 Let $T\ge0$ and let $(g_\lambda)_{\lambda\in\cL}$ be a nonempty finite family of absolutely
 continuous functions on $[0,T]$ with a.e.\ derivatives $g_\lambda'$. Put
-$F(t):=\min_{\lambda\in\cL}g_\lambda(t)$. If for almost every $t\in(0,T)$ and every
-$\lambda\in\cL$ active at $t$ ($g_\lambda(t)=F(t)$) one has $g_\lambda'(t)\ge0$, then $F$ is
-nondecreasing on $[0,T]$; in particular $F(0)\le F(T)$.
+$F(t):=\min_{\lambda\in\cL}g_\lambda(t)$. Then $F$ is absolutely continuous. If for almost
+every $t\in(0,T)$ and every $\lambda\in\cL$ active at $t$ ($g_\lambda(t)=F(t)$) one has
+$g_\lambda'(t)\ge0$, then $F$ is nondecreasing on $[0,T]$; in particular $F(0)\le F(T)$.
+In particular, if $u\colon[0,T]\to\R^d$ satisfies $u_i(t)=u_i(0)+\int_0^t v_i(\tau)\dd\tau$
+for locally integrable $v_i$, and $\cL$ is a nonempty finite set with $r_\lambda\in\R^d$ and
+$c_\lambda\in\R$, then $F(t):=\min_{\lambda\in\cL}(r_\lambda\cdot u(t)+c_\lambda)$ is
+absolutely continuous with $F'(t)=r_{\lambda_0}\cdot v(t)$ a.e.\ for any active $\lambda_0$;
+if $r_\lambda\cdot v(t)\ge0$ a.e.\ for every active $\lambda$, then $F(0)\le F(T)$.
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{lem:acmin}, $F$ is absolutely continuous on $[0,T]$, so $F$ is differentiable
-a.e.\ and $F(v)-F(u)=\int_u^v F'(\tau)\dd\tau$ for $0\le u\le v\le T$. At any $t\in(0,T)$
-outside the null set where $F$ or some $g_\lambda$ fails to be differentiable or the active
-derivative hypothesis fails, pick $\lambda_0\in\cL$ active at $t$. Then
+Absolute continuity of $F$ follows from $\min(u,v)=\tfrac12(u+v-\abs{u-v})$ and induction on
+the number of functions, the map $\abs{\cdot}$ being $1$-Lipschitz. Hence $F$ is
+differentiable a.e.\ and $F(v)-F(u)=\int_u^v F'(\tau)\dd\tau$ for $0\le u\le v\le T$. At any
+$t\in(0,T)$ outside the null set where $F$ or some $g_\lambda$ fails to be differentiable or
+the active derivative hypothesis fails, pick $\lambda_0\in\cL$ active at $t$. Then
 $g_{\lambda_0}-F\ge0$ on $[0,T]$ with equality at the interior point $t$, so Fermat's theorem
 gives $0=(g_{\lambda_0}-F)'(t)=g_{\lambda_0}'(t)-F'(t)$, whence
-$F'(t)=g_{\lambda_0}'(t)\ge0$. Integrating gives $F(v)\ge F(u)$.
-\end{proof}
-
-\begin{corollary}[Affine minimum along a Carath\'eodory trajectory]\label{cor:affinemin}
-Let $T\ge0$, let $\cL$ be a nonempty finite set with $r_\lambda\in\R^d$ and $c_\lambda\in\R$,
-and let $u\colon[0,T]\to\R^d$ satisfy $u_i(t)=u_i(0)+\int_0^t v_i(\tau)\dd\tau$ for locally
-integrable $v_i$. Then $F(t):=\min_{\lambda\in\cL}(r_\lambda\cdot u(t)+c_\lambda)$ is
-absolutely continuous on $[0,T]$ with $F'(t)=r_{\lambda_0}\cdot v(t)$ a.e.\ for any active
-$\lambda_0$. In particular, if $r_\lambda\cdot v(t)\ge0$ for a.e.\ $t\in(0,T)$ and every
-active $\lambda$, then $F(0)\le F(T)$.
-\end{corollary}
-
-\begin{proof}
-Each $g_\lambda:=r_\lambda\cdot u+c_\lambda$ is absolutely continuous with
-$g_\lambda'=r_\lambda\cdot v$ a.e.; apply Lemma~\ref{lem:monotone}.
+$F'(t)=g_{\lambda_0}'(t)\ge0$. Integrating gives $F(v)\ge F(u)$. The affine statement is the
+special case $g_\lambda=r_\lambda\cdot u+c_\lambda$.
 \end{proof}
 
 Next we identify the active branch at $t=0$ and exclude it from the lower boundary.
 
-\begin{lemma}[Initial exponents are subcritical]\label{lem:subcritical}
-Let $h\in(0,1)$, $0<H\le1$, and $u^{(0)}\in\R^d_{>0}$ with $h^H<u^{(0)}_i\le\tfrac12$ for all
-$i$. Then $p^{(0)}_i:=\log_h u^{(0)}_i$ satisfies $0<p^{(0)}_i<H$.
-\end{lemma}
-
-\begin{proof}
-Because $t\mapsto h^t$ is strictly decreasing on $\R$ with $h^0=1$, the bounds
-$h^H<u^{(0)}_i\le\tfrac12<h^0$ yield $0<p^{(0)}_i<H$.
-\end{proof}
-
-\begin{lemma}[The initially active slope vanishes]\label{lem:zeroslope}
+\begin{lemma}[Initial and boundary active slopes]\label{lem:boundary}
 Let $\rho$ be the tolerance of Lemma~\ref{lem:margin} for $D$ in \eqref{eq:comparison}, let
 $(\cL,h_0)$ be a $(0,1;\rho)$-certificate, let $R:=\{r_\lambda:\lambda\in\cL\}$, let $H$ be
-the uniform gap of Lemma~\ref{lem:gap} for $R$, and let $h\in(0,h_0)$. If $p^{(0)}\in[0,1]^d$
-satisfies $\abs{p^{(0)}_i}<H$ for all $i$, then every $\lambda_0\in\cL$ active at
-$u^{(0)}=h^{p^{(0)}}$ satisfies $r_{\lambda_0}=0$.
+the uniform gap of Lemma~\ref{lem:margin} for $R$, and let $h\in(0,h_0)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item If $u^{(0)}\in\R^d_{>0}$ satisfies $h^H<u^{(0)}_i\le\tfrac12$ for all $i$, then
+$p^{(0)}_i:=\log_h u^{(0)}_i$ satisfies $0<p^{(0)}_i<H$, and every $\lambda_0\in\cL$ active
+at $u^{(0)}=h^{p^{(0)}}$ satisfies $r_{\lambda_0}=0$.
+\item If $\lambda_0\in\cL$ satisfies $r_{\lambda_0}=0$ and $p\in[0,1]^d$ has
+$\abs{p_{i^\ast}}=1$ for some $i^\ast$, then $\lambda_0$ is not active at $h^{p}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-If $r_{\lambda_0,i}\ne0$ for some $i$, then $e_i\in D$ has
-$r_{\lambda_0}\cdot e_i=r_{\lambda_0,i}\ne0$. By (C2), Lemma~\ref{lem:margin}, and
-Lemma~\ref{lem:gap}, $H\le\tfrac12\abs{r_{\lambda_0,i}}<\abs{p^{(0)}_i}<H$, a contradiction.
-\end{proof}
-
-\begin{lemma}[A zero slope cannot be active on the boundary]\label{lem:boundary}
-Let $(\cL,h_0)$ be a $(0,1;\rho)$-certificate with $0<\rho\le\tfrac12$, let $h\in(0,h_0)$, and
-let $\lambda_0\in\cL$ satisfy $r_{\lambda_0}=0$. If $p\in[0,1]^d$ has $\abs{p_{i^\ast}}=1$ for
-some $i^\ast$, then $\lambda_0$ is not active at $h^{p}$.
-\end{lemma}
-
-\begin{proof}
-Activity of $\lambda_0$ at $h^p$ would give $\abs{p_{i^\ast}-0}<\rho(0)\le\tfrac12$ by (C2),
-contradicting $\abs{p_{i^\ast}}=1$.
+(i) Since $t\mapsto h^t$ is strictly decreasing with $h^0=1$, the bounds
+$h^H<u^{(0)}_i\le\tfrac12<h^0$ yield $0<p^{(0)}_i<H$. If $r_{\lambda_0,i}\ne0$ for some $i$,
+then $e_i\in D$ has $r_{\lambda_0}\cdot e_i\ne0$; by (C2) and Lemma~\ref{lem:margin},
+$H\le\tfrac12\abs{r_{\lambda_0,i}}<\abs{p^{(0)}_i}<H$, a contradiction. Hence $r_{\lambda_0}=0$.
+(ii) Activity of $\lambda_0$ at $h^p$ would give $\abs{p_{i^\ast}}<\rho(0)\le\tfrac12$ by
+(C2), contradicting $\abs{p_{i^\ast}}=1$.
 \end{proof}
 
 \begin{remark}\label{rem:whycoords}
-Lemma~\ref{lem:zeroslope} is the sole place where the basis vectors $e_i\in D$ are used (to
-isolate individual slope coordinates), and Lemma~\ref{lem:boundary} is the sole place where
-$\rho\le\tfrac12$ is used (to separate the boundary $\abs{p_{i^\ast}}=1$ from $0$).
+Lemma~\ref{lem:boundary} is the sole place where the basis vectors $e_i\in D$ isolate
+individual slope coordinates, and where $\rho\le\tfrac12$ separates the boundary
+$\abs{p_{i^\ast}}=1$ from $0$.
 \end{remark}
 
 \subsection{Assembly and corollaries}\label{sec:assembly}
@@ -860,7 +790,7 @@ Fix $d\ge1$, a finite lower-endotactic network $N$, $0<\ell\le L$, and $0<\delta
 \eqref{eq:comparison}, $\rho$ as in Lemma~\ref{lem:margin}, and $(\cL,h_0)$ a
 $(0,1;\rho)$-certificate from Proposition~\ref{prop:certificate}. Then
 $R:=\{r_\lambda:\lambda\in\cL\}\subset[0,1]^d\subset\R^d_{\ge0}$ is finite and nonempty. Let
-$H\in(0,1]$ be the uniform gap of Lemma~\ref{lem:gap} for $R$. For each $\lambda\in\cL$, apply
+$H\in(0,1]$ be the uniform gap of Lemma~\ref{lem:margin} for $R$. For each $\lambda\in\cL$, apply
 Lemma~\ref{lem:budget} at $r=r_\lambda\in\R^d_{\ge0}$ to obtain $C_\lambda>0$, and set
 \[
 C_{\min} := \min\bigl(\{1\}\cup\{C_\lambda:\lambda\in\cL\}\bigr)>0.
@@ -876,8 +806,8 @@ r_\lambda\cdot f_k(h^{p})\ge 0.
 \end{equation}
 Indeed, set $q:=h^H\le C_{\min}\le C_\lambda$. If $e,f\in\cR$ satisfy
 $r_\lambda\cdot y_f<r_\lambda\cdot y_e$, then $v:=y_e-y_f\in D$ has $r_\lambda\cdot v>0$; by
-(C2), Lemma~\ref{lem:margin}, and Lemma~\ref{lem:gap},
-$p\cdot v>\tfrac12\abs{r_\lambda\cdot v}\ge H$. Lemma~\ref{lem:dominance} then yields
+(C2), Lemma~\ref{lem:margin}, and Lemma~\ref{lem:margin},
+$p\cdot v>\tfrac12\abs{r_\lambda\cdot v}\ge H$. Lemma~\ref{lem:margin} then yields
 $(h^p)^{y_e}\le h^H(h^p)^{y_f}=q(h^p)^{y_f}$, so \eqref{eq:budget-hyp} holds at $x=h^p$ and
 Lemma~\ref{lem:budget} gives \eqref{eq:inward}.
 
@@ -889,12 +819,12 @@ h^{H}<\delta
 \end{equation}
 both hold. Now let $\kappa$ be admissible in $[\ell,L]$ and let $u$ be a global positive
 Carath\'eodory solution satisfying \eqref{eq:normhyp}. Define $p_i(t):=\log_h u_i(t)$, so
-$h^{p(t)}=u(t)$. Since $h^H<\delta\le u_i(0)\le\tfrac12$, Lemma~\ref{lem:subcritical} gives
+$h^{p(t)}=u(t)$. Since $h^H<\delta\le u_i(0)\le\tfrac12$, Lemma~\ref{lem:boundary} gives
 $p(0)\in[0,1]^d$ with
 \begin{equation}\label{eq:p0small}
 0<p_i(0)<H, \qquad i=1,\dots,d.
 \end{equation}
-Choose $\lambda_0\in\cL$ active at $u(0)=h^{p(0)}$. By Lemma~\ref{lem:zeroslope} and
+Choose $\lambda_0\in\cL$ active at $u(0)=h^{p(0)}$. By Lemma~\ref{lem:boundary} and
 \eqref{eq:p0small},
 \begin{equation}\label{eq:r0}
 r_{\lambda_0}=0,
@@ -912,7 +842,7 @@ $u_{i^\ast}(\tau)=h$ for some $i^\ast$, while $u_j(t)>h$ for $t\in[0,\tau)$. On 
 $h\le u_j(t)\le\tfrac12<1$, so $p(t)\in[0,1]^d$. At almost every $t\in(0,\tau)$,
 \eqref{eq:ratebox} holds for $\kappa(t)$ and hence \eqref{eq:inward} gives
 $r_\lambda\cdot f_{\kappa(t)}(u(t))\ge0$ for every $\lambda$ active at $u(t)=h^{p(t)}$.
-Corollary~\ref{cor:affinemin} therefore yields
+Lemma~\ref{lem:monotone} therefore yields
 \begin{equation}\label{eq:mono}
 F(u(0))\le F(u(\tau)).
 \end{equation}
@@ -927,10 +857,9 @@ $t\ge0$ and all $i$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 If $\cR=\emptyset$, then $f_k\equiv0$, every solution is constant, and $\eps:=\delta_0$ works.
-Otherwise set $S:=2M$, let $[\ell,L]$ be the rescaled rate box of Lemma~\ref{lem:ratebox}, let
+Otherwise set $S:=2M$, let $[\ell,L]$ be the rescaled rate box of Lemma~\ref{lem:scaling}, let
 $h$ be the constant of Proposition~\ref{prop:normalized} for $(N,\ell,L,\delta_0/(2M))$, and
-set $\eps:=2Mh>0$. For any admissible $(\kappa,x_0,x)$, Lemma~\ref{lem:scaling} and
-Lemma~\ref{lem:ratebox} show that $u=x/(2M)$ satisfies the hypotheses of
+set $\eps:=2Mh>0$. For any admissible $(\kappa,x_0,x)$, Lemma~\ref{lem:scaling} shows that $u=x/(2M)$ satisfies the hypotheses of
 Proposition~\ref{prop:normalized}, whence $u_i(t)>h$ and $x_i(t)\ge2Mh=\eps$ for all $t\ge0$
 and $i$. Consequently $\liminf_{t\to\infty}x_i(t)\ge\eps$.
 \end{proof}
@@ -949,7 +878,7 @@ problem of \cite[Definition~3.5]{pantea2012}, \cite[\S6.1]{craciun2013},
 \begin{proof}
 Embedding $\N^d\hookrightarrow\R^d$ produces a real-complex network $N$ whose vector field
 agrees with that of $\tilde N$ on $\R^d_{>0}$, and whose lower endotacticity matches the
-classical condition by Corollary~\ref{cor:forms}(ii). Every global positive $C^1$ solution is
+classical condition by Corollary~\ref{lem:witness}(ii). Every global positive $C^1$ solution is
 a Carath\'eodory solution under the constant rate history, which is admissible in $[\ell,L]$
 with $\ell:=\min(\{k_e:e\in\cR(\tilde N)\}\cup\{1\})$ and
 $L:=\max(\{k_e:e\in\cR(\tilde N)\}\cup\{1\})$. Applying Theorem~\ref{thm:main} with
@@ -1427,207 +1356,6 @@ Section~\ref{sec:main} nor Section~\ref{sec:gmas} applies there, and identifying
 change-of-variables class preserving lower endotacticity remains open.
 \end{remark}
 
-\section{Machine-checked verification}\label{sec:lean}
-
-\subsection{Architecture and verification procedure}
-
-All core persistence theorems, the structural and non-existence results for $N_{3\mathrm{D}}$,
-and the Regime~2A theorems---the declarations marked ``yes'' in
-Table~\ref{tab:correspondence}, together with the inline estimates of Lemmas~11--13, 15 and
-16 (Lemma~16 only in one direction)---are verified in Lean~4.36.0 with Mathlib~4.36.0 inside
-\path{lean/Conjectures/LowerEndotacticPersistence} of the FormalChem repository, atop a read-only
-vendor library of $71$ modules under the Apache License~2.0 (the formalization of
-\cite{openai2026} at commit \texttt{1581d4c}, adapted by
-BitMiracle-AI/detailed-balance-gac at commit \texttt{c0598eb}, Apache-2.0; see
-\path{vendor/openai-math-persistence/ATTRIBUTION.md}, with renamed paths and intact
-mathematics, supplying Proposition~\ref{prop:certificate}, the helper estimates of
-Lemmas~\ref{lem:margin}--\ref{lem:gap}, and the vendor declarations behind
-Lemmas~\ref{lem:zeroslope}--\ref{lem:boundary}; Table~\ref{tab:correspondence}). Our
-development spans $7$ modules and $1{,}444$ lines (Table~\ref{tab:modules}), contains no
-\texttt{sorry}, and compiles under \path{-DautoImplicit=false} and
-\path{-DrelaxedAutoImplicit=false}; it was checked with \path{-DwarningAsError=true}
-during development, although the repository build configuration does not enforce that flag.
-From the repository root, the three targets \texttt{Main},
-\texttt{GMASRegime2A}, and \texttt{Examples/BlowUp3D} under
-\path{Conjectures.LowerEndotacticPersistence} are built explicitly;
-building only \texttt{Main} does not cover \texttt{GMASRegime2A} or \texttt{Examples/BlowUp3D}
-(together $8$ of the $14$ registered declarations).
-
-The script \path{scripts/verify_axioms.sh} audits the \texttt{standard\_only} axiom profile on
-the $14$ exported declarations marked ``yes'' in Table~\ref{tab:correspondence}, confirming
-that each depends solely on \texttt{\{propext, Classical.choice, Quot.sound\}}. Helper
-declarations marked $^{\dagger}$ are \texttt{private} and entered only via the audited exports.
-
-\begin{table}[t]
-\centering
-\caption{The seven Lean~4 modules in \texttt{lean/Conjectures/LowerEndotacticPersistence}.}
-\label{tab:modules}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.6cm} r >{\raggedright\arraybackslash}p{3.0cm}@{}}
-\toprule
-Module & Role in the paper & Lines & Imports \\
-\midrule
-\texttt{Defs} & Defs.~\ref{def:network}--\ref{def:carath}, Lemmas~\ref{lem:scaling},
-  \ref{lem:dominance}, Cor.~\ref{cor:classical} embed. & 186 & Mathlib; vendor model \\
-\texttt{LowerEndotactic} & Def.~\ref{def:direndo}, Lemmas~\ref{lem:witness}, \ref{lem:single},
-  Cor.~\ref{cor:forms} & 68 & \texttt{Defs} \\
-\texttt{CaratheodoryMono} & Lemmas~\ref{lem:acmin}, \ref{lem:monotone},
-  Cor.~\ref{cor:affinemin} & 135 & Mathlib; vendor \texttt{dot} \\
-\texttt{OneSidedBarrier} & Lemmas~\ref{lem:ratebox}, \ref{lem:budget},
-  Prop.~\ref{prop:normalized} & 350 & above + vendor barrier \\
-\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf}
-  & 72 & \texttt{OneSidedBarrier} \\
-\texttt{Examples/BlowUp3D} & Lemma~\ref{lem:3dfield}, Props.~\ref{prop:3dlower},
-  \ref{prop:3dnot}, Thm.~\ref{thm:3dblowup}, Cor.~\ref{cor:3dpersist}
-  & 223 & \texttt{Main} \\
-\texttt{GMASRegime2A} & Lemmas~\ref{lem:fiber}--\ref{lem:preserve}, Thm.~\ref{thm:gmas},
-  Cor.~\ref{cor:gmas-global}, Ex.~\ref{ex:inhibitory} & 410 & \texttt{Main} \\
-\midrule
-\textbf{Total} & & \textbf{1{,}444} & \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Statement-to-declaration correspondence and trust boundaries}
-
-Four analytical complements are proved conventionally and deliberately excluded from the Lean~4
-kernel: (1) the two-dimensional global unbounded counterexample
-(Proposition~\ref{prop:counterexample}); (2) the linearized stability of $p=(1,1,1)$
-(Proposition~\ref{prop:3deq}); (3) the uniform basin-compactness bound in
-Corollary~\ref{cor:3dpersist}; and (4) the maximal-solution explosion statement
-(Proposition~\ref{prop:explosion}).
-
-Two fidelity properties deserve note. First, the formalized main theorem carries the exact
-hypotheses of Theorem~\ref{thm:main}, including $d\ge1$ and the a priori upper bound
-\eqref{eq:apriori} explicitly (no hidden boundedness assumption). Second, in
-\texttt{BlowUp3D} the vector field \eqref{eq:3dode} and scores \eqref{eq:3dscores} are derived
-by expanding \eqref{eq:field} rather than postulated, and Theorem~\ref{thm:3dblowup} is proved
-directly from Mathlib's derivative-sign monotonicity without appealing to maximal ODE
-existence.
-
-{
-\scriptsize
-\renewcommand{\arraystretch}{0.94}
-\setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}p{6.10cm}r c@{}}
-\caption{Correspondence between numbered statements and verified Lean~4 declarations.
-Declarations marked $^{\dagger}$ are \texttt{private}. Line numbers refer to the module in the
-same row; ``Audited'' marks the $14$ declarations verified against the
-\texttt{standard\_only} axiom profile. Vendor rows cite the file under
-\texttt{vendor/openai-math-persistence/lean/GAC/Persistence/}. The Lean declaration for
-Corollary~\ref{cor:affinemin} provides \texttt{MonotoneOn}; the a.e.\ derivative identity of
-Corollary~\ref{cor:affinemin} is not exported. Lemma~\ref{lem:singleclass} is formalized in
-one direction only (lower-endotactic $\Rightarrow$ classwise lower-endotactic).}
-\label{tab:correspondence}\\
-\toprule
-Statement & Module & Declaration & Line & Audited \\
-\midrule
-\endfirsthead
-\multicolumn{5}{@{}l}{\footnotesize\itshape Table~\ref{tab:correspondence}, continued}\\
-\toprule
-Statement & Module & Declaration & Line & Audited \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-Defs.~\ref{def:network} and~\ref{def:field}
-  & \texttt{Defs} & \texttt{RealReactionNetwork, realMassAction} & 13, 74 & -- \\
-Defs.~\ref{def:rate} and~\ref{def:carath}
-  & \texttt{Defs} & \texttt{IsAdmissibleRateHistory, IsCaratheodorySolution} & 78, 101 & -- \\
-Lemma~\ref{lem:dominance}
-  & \texttt{Defs} & \texttt{realMonomial\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}exponent\_\allowbreak{}gap} & 48 & -- \\
-Lemma~\ref{lem:scaling} (normalization)
-  & \texttt{OneSidedBarrier} & \texttt{scaled\_\allowbreak{}solution}$^{\dagger}$ & 49 & -- \\
-Cor.~\ref{cor:classical} (embedding)
-  & \texttt{Defs} & \texttt{IsGlobalForwardSolution.toCaratheodory} & 153 & -- \\
-Prop.~\ref{prop:certificate}
-  & vendor (\texttt{Approximation/\allowbreak{}Gluing/\allowbreak{}FullExistence}) & \texttt{exists\_\allowbreak{}full\_\allowbreak{}certificate} & 15 & vendor \\
-Lemma~\ref{lem:margin}
-  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{exists\_\allowbreak{}sign\_\allowbreak{}margin\_\allowbreak{}function} & 102 & vendor \\
-Lemma~\ref{lem:gap}
-  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{exists\_\allowbreak{}uniform\_\allowbreak{}sign\_\allowbreak{}gap} & 87 & vendor \\
-Helper (drift)
-  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{finite\_\allowbreak{}positive\_\allowbreak{}lower\_\allowbreak{}bound} & 71 & vendor \\
-Helper (limit)
-  & vendor (\texttt{Asymptotics/\allowbreak{}ParameterChoice}) & \texttt{tendsto\_\allowbreak{}positive\_\allowbreak{}rpow\_\allowbreak{}nhdsGT\_\allowbreak{}zero} & 82 & vendor \\
-Helper (active branch)
-  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{exists\_\allowbreak{}affineActive} & 19 & vendor \\
-Lemma~\ref{lem:zeroslope}
-  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{affineActive\_\allowbreak{}slope\_\allowbreak{}eq\_\allowbreak{}zero} & 28 & vendor \\
-Lemma~\ref{lem:boundary}
-  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{constant\_\allowbreak{}branch\_\allowbreak{}not\_\allowbreak{}active\_\allowbreak{}on\_\allowbreak{}boundary} & 55 & vendor \\
-Def.~\ref{def:direndo}
-  & \texttt{LowerEndotactic} & \texttt{IsDirEndotactic, IsLowerEndotactic, IsOrdinaryEndotactic} & 10, 15, 18 & -- \\
-Lemma~\ref{lem:witness}, fixed $r$
-  & \texttt{LowerEndotactic} & \texttt{isDirEndotactic\_\allowbreak{}iff\_\allowbreak{}witness} & 41 & -- \\
-Lemma~\ref{lem:witness}, Cor.~\ref{cor:forms}
-  & \texttt{LowerEndotactic} & \texttt{isLowerEndotactic\_\allowbreak{}iff\_\allowbreak{}witness} & 54 & yes \\
-Lemma~\ref{lem:single}
-  & \texttt{LowerEndotactic} & \texttt{exists\_\allowbreak{}single\_\allowbreak{}strict\_\allowbreak{}witness\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 61 & yes \\
-Lemma~\ref{lem:acmin}
-  & \texttt{CaratheodoryMono} & \texttt{ac\_\allowbreak{}finset\_\allowbreak{}inf'} & 34 & -- \\
-Lemma~\ref{lem:monotone}
-  & \texttt{CaratheodoryMono} & \texttt{caratheodory\_\allowbreak{}finset\_\allowbreak{}inf'\_\allowbreak{}monotoneOn} & 46 & -- \\
-Cor.~\ref{cor:affinemin}
-  & \texttt{CaratheodoryMono} & \texttt{caratheodory\_\allowbreak{}affineMinimum\_\allowbreak{}monotoneOn} & 97 & yes \\
-Lemma~\ref{lem:ratebox}
-  & \texttt{OneSidedBarrier} & \texttt{scaled\_\allowbreak{}rate\_\allowbreak{}box}$^{\dagger}$ & 25 & -- \\
-Lemma~\ref{lem:budget}
-  & \texttt{OneSidedBarrier} & \texttt{exists\_\allowbreak{}drift\_\allowbreak{}ratio}$^{\dagger}$ & 100 & -- \\
-Lemma~\ref{lem:subcritical} (inline)
-  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
-Lemma~\ref{lem:zeroslope} (inline)
-  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
-Lemma~\ref{lem:boundary} (inline)
-  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
-Prop.~\ref{prop:normalized} (normalized)
-  & \texttt{OneSidedBarrier} & \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
-Prop.~\ref{prop:normalized} (unscaled $M$)
-  & \texttt{OneSidedBarrier} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory\_\allowbreak{}aux} & 319 & -- \\
-Theorem~\ref{thm:main}
-  & \texttt{Main} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 7 & yes \\
-Cor.~\ref{cor:classical}
-  & \texttt{Main} & \texttt{bounded\_\allowbreak{}persistent\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 58 & yes \\
-Cor.~\ref{cor:liminf}
-  & \texttt{Main} & \texttt{liminf\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 39 & yes \\
-Lemma~\ref{lem:3dfield}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}massAction} & 76 & -- \\
-Prop.~\ref{prop:3dlower}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}isLowerEndotactic} & 97 & yes \\
-Prop.~\ref{prop:3dnot}\textup{(i)}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}ordinaryEndotactic} & 116 & yes \\
-Prop.~\ref{prop:3dnot}\textup{(ii)}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}weaklyReversible} & 130 & yes \\
-Theorem~\ref{thm:3dblowup}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & yes \\
-Lemma~\ref{lem:blowupest} (inline)
-  & \texttt{BlowUp3D} & inline in \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & -- \\
-Prop.~\ref{prop:3deq} (eq.), Cor.~\ref{cor:3dpersist}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}has\_\allowbreak{}bounded\_\allowbreak{}solution\_\allowbreak{}and\_\allowbreak{}persistent} & 195 & yes \\
-Lemma~\ref{lem:fiber}
-  & \texttt{GMASRegime2A} & \texttt{Regime2A.massAction\_\allowbreak{}eq} & 173 & -- \\
-Lemma~\ref{lem:preserve}
-  & \texttt{GMASRegime2A} & \texttt{Regime2A.lowerEndotactic} & 205 & -- \\
-Lemma~\ref{lem:transfer}\textup{(i)}
-  & \texttt{GMASRegime2A} & \texttt{Regime2A.admissible\_\allowbreak{}rate\_\allowbreak{}box} & 142 & -- \\
-Lemma~\ref{lem:transfer}\textup{(ii)}
-  & \texttt{GMASRegime2A} & \texttt{Regime2A.solution\_\allowbreak{}iff} & 226 & -- \\
-Theorem~\ref{thm:gmas}
-  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}linkage\_\allowbreak{}persistence} & 266 & yes \\
-Cor.~\ref{cor:gmas-global}
-  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}global\_\allowbreak{}persistence} & 294 & yes \\
-Ex.~\ref{ex:inhibitory}, negative orders
-  & \texttt{GMASRegime2A} & \texttt{Inhibitory3D.inhibitory\_\allowbreak{}orders} & 353 & -- \\
-Ex.~\ref{ex:inhibitory}, classwise
-  & \texttt{GMASRegime2A} & \texttt{Inhibitory3D.classwiseLowerEndotactic} & 359 & -- \\
-Ex.~\ref{ex:inhibitory}, persistence
-  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}3D\_\allowbreak{}example} & 391 & yes \\
-Lemma~\ref{lem:singleclass} (one direction only)
-  & \texttt{GMASRegime2A} & \texttt{isClasswiseLowerEndotactic\_\allowbreak{}of\_\allowbreak{}single\_\allowbreak{}class} & 51 & -- \\
-\end{longtable}
-}
-
 \section{Discussion and open questions}\label{sec:discussion}
 
 Theorem~\ref{thm:main} isolates the boundary between boundedness and persistence: once
@@ -1705,6 +1433,207 @@ bound $h_0$ (property~(C2)) with all slopes remaining in $[a,b]^d$.
 \end{itemize}
 Theorem~\ref{thm:main} consumes only (C1) and (C2); neither the offset decay rate nor any bound
 on $\abs{\cL}$ enters except through the finite minimum $C_{\min}$ of Lemma~\ref{lem:budget}.
+
+\section{Formal Verification and Declaration Correspondence}\label{sec:lean}
+
+\subsection{Architecture and verification procedure}
+
+All core persistence theorems, the structural and non-existence results for $N_{3\mathrm{D}}$,
+and the Regime~2A theorems---the declarations marked ``yes'' in
+Table~\ref{tab:correspondence}, together with the inline estimates of Lemmas~11--13, 15 and
+16 (Lemma~16 only in one direction)---are verified in Lean~4.36.0 with Mathlib~4.36.0 inside
+\path{lean/Conjectures/LowerEndotacticPersistence} of the FormalChem repository, atop a read-only
+vendor library of $71$ modules under the Apache License~2.0 (the formalization of
+\cite{openai2026} at commit \texttt{1581d4c}, adapted by
+BitMiracle-AI/detailed-balance-gac at commit \texttt{c0598eb}, Apache-2.0; see
+\path{vendor/openai-math-persistence/ATTRIBUTION.md}, with renamed paths and intact
+mathematics, supplying Proposition~\ref{prop:certificate}, the helper estimates of
+Lemma~\ref{lem:margin}, and the vendor declarations behind
+Lemma~\ref{lem:boundary}; Table~\ref{tab:correspondence}). Our
+development spans $7$ modules and $1{,}444$ lines (Table~\ref{tab:modules}), contains no
+\texttt{sorry}, and compiles under \path{-DautoImplicit=false} and
+\path{-DrelaxedAutoImplicit=false}; it was checked with warnings-as-errors
+during development, although the repository build configuration does not enforce that flag.
+From the repository root, the three targets \texttt{Main},
+\texttt{GMASRegime2A}, and \texttt{Examples/BlowUp3D} under
+\path{Conjectures.LowerEndotacticPersistence} are built explicitly;
+building only \texttt{Main} does not cover \texttt{GMASRegime2A} or \texttt{Examples/BlowUp3D}
+(together $8$ of the $14$ registered declarations).
+
+The script \path{scripts/verify_axioms.sh} audits the \texttt{standard\_only} axiom profile on
+the $14$ exported declarations marked ``yes'' in Table~\ref{tab:correspondence}, confirming
+that each depends solely on \texttt{\{propext, Classical.choice, Quot.sound\}}. Helper
+declarations marked $^{\dagger}$ are \texttt{private} and entered only via the audited exports.
+
+\begin{table}[t]
+\centering
+\caption{The seven Lean~4 modules in \texttt{lean/Conjectures/LowerEndotacticPersistence}.}
+\label{tab:modules}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.6cm} r >{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+Module & Role in the paper & Lines & Imports \\
+\midrule
+\texttt{Defs} & Defs.~\ref{def:network}--\ref{def:carath}, Lemma~\ref{lem:scaling}, Lemma~\ref{lem:margin}, Cor.~\ref{cor:classical} embed. & 186 & Mathlib; vendor model \\
+\texttt{LowerEndotactic} & Def.~\ref{def:direndo}, Lemma~\ref{lem:witness},
+  Lemma~\ref{lem:witness} & 68 & \texttt{Defs} \\
+\texttt{CaratheodoryMono} & Lemma~\ref{lem:monotone},
+  Lemma~\ref{lem:monotone} & 135 & Mathlib; vendor \texttt{dot} \\
+\texttt{OneSidedBarrier} & Lemmas~\ref{lem:scaling}, \ref{lem:budget},
+  Prop.~\ref{prop:normalized} & 350 & above + vendor barrier \\
+\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf}
+  & 72 & \texttt{OneSidedBarrier} \\
+\texttt{Examples/BlowUp3D} & Lemma~\ref{lem:3dfield}, Props.~\ref{prop:3dlower},
+  \ref{prop:3dnot}, Thm.~\ref{thm:3dblowup}, Cor.~\ref{cor:3dpersist}
+  & 223 & \texttt{Main} \\
+\texttt{GMASRegime2A} & Lemmas~\ref{lem:fiber}--\ref{lem:preserve}, Thm.~\ref{thm:gmas},
+  Cor.~\ref{cor:gmas-global}, Ex.~\ref{ex:inhibitory} & 410 & \texttt{Main} \\
+\midrule
+\textbf{Total} & & \textbf{1{,}444} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statement-to-declaration correspondence and trust boundaries}
+
+Four analytical complements are proved conventionally and deliberately excluded from the Lean~4
+kernel: (1) the two-dimensional global unbounded counterexample
+(Proposition~\ref{prop:counterexample}); (2) the linearized stability of $p=(1,1,1)$
+(Proposition~\ref{prop:3deq}); (3) the uniform basin-compactness bound in
+Corollary~\ref{cor:3dpersist}; and (4) the maximal-solution explosion statement
+(Proposition~\ref{prop:explosion}).
+
+Two fidelity properties deserve note. First, the formalized main theorem carries the exact
+hypotheses of Theorem~\ref{thm:main}, including $d\ge1$ and the a priori upper bound
+\eqref{eq:apriori} explicitly (no hidden boundedness assumption). Second, in
+\texttt{BlowUp3D} the vector field \eqref{eq:3dode} and scores \eqref{eq:3dscores} are derived
+by expanding \eqref{eq:field} rather than postulated, and Theorem~\ref{thm:3dblowup} is proved
+directly from Mathlib's derivative-sign monotonicity without appealing to maximal ODE
+existence.
+
+{
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}p{6.10cm}r c@{}}
+\caption{Correspondence between numbered statements and verified Lean~4 declarations.
+Declarations marked $^{\dagger}$ are \texttt{private}. Line numbers refer to the module in the
+same row; ``Audited'' marks the $14$ declarations verified against the
+\texttt{standard\_only} axiom profile. Vendor rows cite the file under
+\texttt{vendor/openai-math-persistence/lean/GAC/Persistence/}. The Lean declaration for
+Lemma~\ref{lem:monotone} provides \texttt{MonotoneOn}; the a.e.\ derivative identity of
+the affine derivative identity of Lemma~\ref{lem:monotone} is not exported. Lemma~\ref{lem:singleclass} is formalized in
+one direction only (lower-endotactic $\Rightarrow$ classwise lower-endotactic).}
+\label{tab:correspondence}\\
+\toprule
+Statement & Module & Declaration & Line & Audited \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\footnotesize\itshape Table~\ref{tab:correspondence}, continued}\\
+\toprule
+Statement & Module & Declaration & Line & Audited \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Defs.~\ref{def:network} and~\ref{def:field}
+  & \texttt{Defs} & \texttt{RealReactionNetwork, realMassAction} & 13, 74 & -- \\
+Defs.~\ref{def:rate} and~\ref{def:carath}
+  & \texttt{Defs} & \texttt{IsAdmissibleRateHistory, IsCaratheodorySolution} & 78, 101 & -- \\
+Lemma~\ref{lem:margin}
+  & \texttt{Defs} & \texttt{realMonomial\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}exponent\_\allowbreak{}gap} & 48 & -- \\
+Lemma~\ref{lem:scaling} (normalization)
+  & \texttt{OneSidedBarrier} & \texttt{scaled\_\allowbreak{}solution}$^{\dagger}$ & 49 & -- \\
+Cor.~\ref{cor:classical} (embedding)
+  & \texttt{Defs} & \texttt{IsGlobalForwardSolution.toCaratheodory} & 153 & -- \\
+Prop.~\ref{prop:certificate}
+  & vendor (\texttt{Approximation/\allowbreak{}Gluing/\allowbreak{}FullExistence}) & \texttt{exists\_\allowbreak{}full\_\allowbreak{}certificate} & 15 & vendor \\
+Lemma~\ref{lem:margin}
+  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{exists\_\allowbreak{}sign\_\allowbreak{}margin\_\allowbreak{}function} & 102 & vendor \\
+Lemma~\ref{lem:margin}
+  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{exists\_\allowbreak{}uniform\_\allowbreak{}sign\_\allowbreak{}gap} & 87 & vendor \\
+Helper (drift)
+  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{finite\_\allowbreak{}positive\_\allowbreak{}lower\_\allowbreak{}bound} & 71 & vendor \\
+Helper (limit)
+  & vendor (\texttt{Asymptotics/\allowbreak{}ParameterChoice}) & \texttt{tendsto\_\allowbreak{}positive\_\allowbreak{}rpow\_\allowbreak{}nhdsGT\_\allowbreak{}zero} & 82 & vendor \\
+Helper (active branch)
+  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{exists\_\allowbreak{}affineActive} & 19 & vendor \\
+Lemma~\ref{lem:boundary}
+  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{affineActive\_\allowbreak{}slope\_\allowbreak{}eq\_\allowbreak{}zero} & 28 & vendor \\
+Lemma~\ref{lem:boundary}
+  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{constant\_\allowbreak{}branch\_\allowbreak{}not\_\allowbreak{}active\_\allowbreak{}on\_\allowbreak{}boundary} & 55 & vendor \\
+Def.~\ref{def:direndo}
+  & \texttt{LowerEndotactic} & \texttt{IsDirEndotactic, IsLowerEndotactic, IsOrdinaryEndotactic} & 10, 15, 18 & -- \\
+Lemma~\ref{lem:witness}, fixed $r$
+  & \texttt{LowerEndotactic} & \texttt{isDirEndotactic\_\allowbreak{}iff\_\allowbreak{}witness} & 41 & -- \\
+Lemma~\ref{lem:witness}, Lemma~\ref{lem:witness}
+  & \texttt{LowerEndotactic} & \texttt{isLowerEndotactic\_\allowbreak{}iff\_\allowbreak{}witness} & 54 & yes \\
+Lemma~\ref{lem:witness}
+  & \texttt{LowerEndotactic} & \texttt{exists\_\allowbreak{}single\_\allowbreak{}strict\_\allowbreak{}witness\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 61 & yes \\
+Lemma~\ref{lem:monotone}
+  & \texttt{CaratheodoryMono} & \texttt{ac\_\allowbreak{}finset\_\allowbreak{}inf'} & 34 & -- \\
+Lemma~\ref{lem:monotone}
+  & \texttt{CaratheodoryMono} & \texttt{caratheodory\_\allowbreak{}finset\_\allowbreak{}inf'\_\allowbreak{}monotoneOn} & 46 & -- \\
+Lemma~\ref{lem:monotone}
+  & \texttt{CaratheodoryMono} & \texttt{caratheodory\_\allowbreak{}affineMinimum\_\allowbreak{}monotoneOn} & 97 & yes \\
+Lemma~\ref{lem:scaling}
+  & \texttt{OneSidedBarrier} & \texttt{scaled\_\allowbreak{}rate\_\allowbreak{}box}$^{\dagger}$ & 25 & -- \\
+Lemma~\ref{lem:budget}
+  & \texttt{OneSidedBarrier} & \texttt{exists\_\allowbreak{}drift\_\allowbreak{}ratio}$^{\dagger}$ & 100 & -- \\
+Lemma~\ref{lem:boundary} (inline)
+  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
+Lemma~\ref{lem:boundary} (inline)
+  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
+Lemma~\ref{lem:boundary} (inline)
+  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
+Prop.~\ref{prop:normalized} (normalized)
+  & \texttt{OneSidedBarrier} & \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
+Prop.~\ref{prop:normalized} (unscaled $M$)
+  & \texttt{OneSidedBarrier} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory\_\allowbreak{}aux} & 319 & -- \\
+Theorem~\ref{thm:main}
+  & \texttt{Main} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 7 & yes \\
+Cor.~\ref{cor:classical}
+  & \texttt{Main} & \texttt{bounded\_\allowbreak{}persistent\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 58 & yes \\
+Cor.~\ref{cor:liminf}
+  & \texttt{Main} & \texttt{liminf\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 39 & yes \\
+Lemma~\ref{lem:3dfield}
+  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}massAction} & 76 & -- \\
+Prop.~\ref{prop:3dlower}
+  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}isLowerEndotactic} & 97 & yes \\
+Prop.~\ref{prop:3dnot}\textup{(i)}
+  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}ordinaryEndotactic} & 116 & yes \\
+Prop.~\ref{prop:3dnot}\textup{(ii)}
+  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}weaklyReversible} & 130 & yes \\
+Theorem~\ref{thm:3dblowup}
+  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & yes \\
+Lemma~\ref{lem:blowupest} (inline)
+  & \texttt{BlowUp3D} & inline in \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & -- \\
+Prop.~\ref{prop:3deq} (eq.), Cor.~\ref{cor:3dpersist}
+  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}has\_\allowbreak{}bounded\_\allowbreak{}solution\_\allowbreak{}and\_\allowbreak{}persistent} & 195 & yes \\
+Lemma~\ref{lem:fiber}
+  & \texttt{GMASRegime2A} & \texttt{Regime2A.massAction\_\allowbreak{}eq} & 173 & -- \\
+Lemma~\ref{lem:preserve}
+  & \texttt{GMASRegime2A} & \texttt{Regime2A.lowerEndotactic} & 205 & -- \\
+Lemma~\ref{lem:transfer}\textup{(i)}
+  & \texttt{GMASRegime2A} & \texttt{Regime2A.admissible\_\allowbreak{}rate\_\allowbreak{}box} & 142 & -- \\
+Lemma~\ref{lem:transfer}\textup{(ii)}
+  & \texttt{GMASRegime2A} & \texttt{Regime2A.solution\_\allowbreak{}iff} & 226 & -- \\
+Theorem~\ref{thm:gmas}
+  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}linkage\_\allowbreak{}persistence} & 266 & yes \\
+Cor.~\ref{cor:gmas-global}
+  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}global\_\allowbreak{}persistence} & 294 & yes \\
+Ex.~\ref{ex:inhibitory}, negative orders
+  & \texttt{GMASRegime2A} & \texttt{Inhibitory3D.inhibitory\_\allowbreak{}orders} & 353 & -- \\
+Ex.~\ref{ex:inhibitory}, classwise
+  & \texttt{GMASRegime2A} & \texttt{Inhibitory3D.classwiseLowerEndotactic} & 359 & -- \\
+Ex.~\ref{ex:inhibitory}, persistence
+  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}3D\_\allowbreak{}example} & 391 & yes \\
+Lemma~\ref{lem:singleclass} (one direction only)
+  & \texttt{GMASRegime2A} & \texttt{isClasswiseLowerEndotactic\_\allowbreak{}of\_\allowbreak{}single\_\allowbreak{}class} & 51 & -- \\
+\end{longtable}
+}
+
 
 \bibliographystyle{plain}
 \bibliography{references}
