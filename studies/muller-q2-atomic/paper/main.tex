@@ -1,29 +1,14 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[T1]{fontenc}
-\ifdefined\XeTeXrevision\else\ifdefined\luatexversion\else\usepackage[utf8]{inputenc}\fi\fi
-\usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{mathrsfs}
-\usepackage{booktabs}
-\usepackage{array}
 \usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{caption}
 \usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{microtype}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{formalchem-paper}
 
 \numberwithin{equation}{section}
 \allowdisplaybreaks
-\emergencystretch=3em
 % Modest vertical-spacing compaction (body font and margins unchanged).
-\titlespacing*{\section}{0pt}{1.1ex plus .2ex minus .1ex}{0.45ex}
-\titlespacing*{\subsection}{0pt}{0.8ex plus .15ex minus .1ex}{0.3ex}
-\titlespacing*{\subsubsection}{0pt}{0.9ex plus .2ex minus .2ex}{0.4ex}
 \setlength{\abovedisplayskip}{5pt plus 1.5pt minus 1.5pt}
 \setlength{\belowdisplayskip}{5pt plus 1.5pt minus 1.5pt}
 \setlength{\abovedisplayshortskip}{3pt plus 1pt}
@@ -31,7 +16,6 @@
 \makeatletter
 \def\thm@space@setup{\thm@preskip=4pt \thm@postskip=4pt}
 \makeatother
-\captionsetup{aboveskip=4pt,belowskip=4pt}
 \setlength{\tabcolsep}{4pt}
 % Allow line breaks after underscores inside monospaced identifiers.
 \let\origunderscore\_
@@ -75,16 +59,18 @@
 \newcommand{\CorrespondingEmail}{hkq@lvzhou.tech}
 \newcommand{\RepositoryURL}{\url{https://github.com/FormalChem/FormalChem-Research}}
 
-\hypersetup{
-  pdftitle={The Mueller lower-bound conjecture fails for physical spin q=2:
-    a certified single-nucleus atomic counterexample, a two-sided continuum
-    disproof of CHF, and the sharp exponent alpha-c = 1/2},
-  pdfauthor={FormalChem Collaboration}
+\fcPaperMeta{
+  slug=muller-q2-atomic,
+  domain=RDM functional theory,
+  level=Lean certificates + analytic continuum,
+  shorttitle=Muller lower-bound failure at q=2,
+  pdftitle={The Mueller lower-bound conjecture fails for physical spin q=2: a certified single-nucleus atomic counterexample, a two-sided continuum disproof of CHF, and the sharp exponent alpha-c = 1/2},
+  subject={Muller functional; RDMFT; lower-bound conjecture; corrected Hartree-Fock; power functionals; Lean 4},
+  keywords={Muller functional; reduced density-matrix functional theory; lower-bound conjecture; continuum operator inequalities; Lean 4}
 }
 
 \title{\bfseries The M\"uller lower-bound conjecture fails for physical spin
-\texorpdfstring{$q=2$}{q=2}:\\
-a certified single-nucleus atomic counterexample, a two-sided\\
+\texorpdfstring{$q=2$}{q=2}: a certified single-nucleus atomic counterexample, a two-sided
 continuum disproof of CHF, and the sharp exponent
 \texorpdfstring{$\alpha_c=1/2$}{alpha\_c=1/2}}
 
@@ -151,6 +137,24 @@ separated from the certified theorems.
 \noindent\textbf{Keywords:} reduced density-matrix functional theory; M\"uller functional;
 $N$-representability; lower-bound conjecture; continuum operator inequalities; interval
 arithmetic; formal verification; power functionals; corrected Hartree--Fock.
+
+\vspace{0.2em}
+\begin{fcVerificationBox}[Four-tier trust boundary and scope of verification]
+The finite-dimensional inequality layer is kernel-checked in Lean~4.36.0:
+$149$ public theorems across four modules ($3{,}607$ lines) in
+\codepath{MullerQ2Atomic}, using only the standard axioms
+\codepath{propext}, \codepath{Classical.choice}, and \codepath{Quot.sound} (except two
+purely algebraic projection identities that use only \codepath{propext}). The Lean
+theorems are conditional on explicit continuum interfaces (Sturmian endpoints,
+Sobolev/Hardy bounds, IMS and cutoff trial data); the continuum operator chain
+is analytic (Tier~C), the $105$-digit directed interval certificate is Tier~B
+(zero quadrature), the $277$-density-matrix $\times$ $79$-inequality numerical
+replay is Tier~C and not part of the formal chain, and finite-basis scans are
+Tier~D and enter no theorem's truth value. The interval certificate and replay
+scripts are not distributed in this checkout. The power-functional endpoint
+$\alpha=1/2$ uses the external FLSS Proposition~12 input.
+\end{fcVerificationBox}
+\vspace{0.2em}
 
 \input{sections/01_introduction}
 \input{sections/02_setting}

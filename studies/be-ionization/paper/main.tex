@@ -4,20 +4,20 @@
 % ---------------------------------------------------------------------------
 \documentclass[11pt]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{microtype}
+\usepackage{graphicx}
 \usepackage[numbers,sort&compress]{natbib}
-\setlength{\emergencystretch}{3em}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
-            pdfauthor={FormalChem Collaboration},
-            pdftitle={An Improved Rigorous Ionization Bound for Beryllium},
-            pdfkeywords={ionization problem, Beryllium, Coulomb systems,
-                         computer-assisted proof, Lean 4, Riccati certificate}]{hyperref}
+\usepackage{formalchem-paper}
+
+\fcPaperMeta{
+  slug=be-ionization,
+  domain=Atomic ionization bounds,
+  level=Lean certificates + analytic paper,
+  shorttitle=Improved ionization bound for beryllium,
+  pdftitle={An Improved Rigorous Ionization Bound for Beryllium (N\string_c(4) <= 6) via a Zero-Box Constant-Screen Proof and Machine-Checked Certificates in Lean 4},
+  subject={Ionization problem; beryllium; Coulomb systems; Lean 4; Riccati certificate},
+  keywords={ionization problem; beryllium; Coulomb systems; computer-assisted proof; Lean 4; Riccati certificate}
+}
 
 % --- Author metadata --------------------------------------------------------
 \newcommand{\ManuscriptAuthor}{FormalChem Collaboration}
@@ -122,6 +122,27 @@ negative for every one-body screen in the tested families, including
 core-vanishing $C^{1,1}$ weights.  $N=6$ and $N=5$ are left open and not
 claimed.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+The proof is zero-box: it uses no phase-space box tree and no ordered-radius
+moments. The finite-dimensional components---the 1D/2D integer-scaled Bernstein
+criteria, the exact rational Slater--Condon trial energy
+$E_{\mathrm{trial}}(4,1)<-289/20$, the 11-leaf bivariate screen certificate, the
+four Riccati certificates ($160$ depth-zero rational intervals) and their
+checker soundness---are unconditional kernel theorems in Lean~4.36.0 ($19$
+declarations in \code{Bernstein}, \code{NeutralBeTrial},
+\code{HomogeneousBe7}, \code{RadialRiccati}, and \code{RiccatiData}). The four
+headline theorems of \code{Main.lean} are kernel-verified relative to the
+explicit five-field spectral interface \code{AtomicSpectralModel}; no
+\code{Nonempty AtomicSpectralModel} witness is proved in Lean. Field~3 of the
+interface is the composite removal-and-occupation criterion
+(Theorem~\ref{thm:criterion}), proved analytically in this paper; Fields~1, 2,
+4, and 5 have named sources or are proved in the text. No Lean \code{axiom} is
+declared: the axiom set is exactly
+$\{\code{propext},\code{Classical.choice},\code{Quot.sound}\}$, with zero
+\code{sorry}, \code{admit}, \code{native\_decide}, or \code{ofReduceBool}. The
+statements at $N=6$ and $N=5$ are not claimed.
+\end{fcVerificationBox}
 
 % ===========================================================================
 \section{Introduction}
@@ -1325,6 +1346,28 @@ coefficients.  The endpoint $R_{\mathrm{end}}=88$ arises because the leading
 term $+\frac{1}{20}r^4$ overtakes $-4r^3$ only above $r=80$.
 
 % ===========================================================================
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_riccati_structure.pdf}
+\caption{Zero-box quantitative structure of the beryllium proof. (a) The four
+one-dimensional Riccati certificates \code{certS0}, \code{certS1},
+\code{certS2}, and \code{certP0}, plotted on a logarithmic radial axis; ticks
+mark the rational knots, red vertical lines mark the cuts $c_m$, diamonds mark
+$R_{\mathrm{end}}$, and dashed segments show the tail
+$y=\alpha_{\mathrm{tail}}/r$. Their exact data in
+\codepath{evidence/cert/riccati_certs.json} give the certified negative-index
+bounds of Theorem~\ref{thm:indices}, totaling $29+73+55+3=160$ depth-zero
+Bernstein intervals. (b) The Pauli/Ky Fan occupation margin
+$2\tau_0+2\tau_1+(N-4)\tau_2+Ng-U_0/2=-191/200+(6/35)N$, equal to $+49/200$
+Ha at $N=7$, with the exact trial-energy gate
+$E_{\mathrm{trial}}(4,1)=-14.4577397981\ldots$ Ha $<-289/20$ Ha. (c) The
+homogeneous screen constant $\delta_N=(791N-5427)/1000$: $\delta_7=11/100>0$
+for $N\ge7$, whereas $\delta_6=-681/1000<0$ explains why the constant-screen
+mechanism stops at $N=6$.}
+\label{fig:be-riccati}
+\end{figure}
+
 \section{Assembly: proof of Theorem~\ref{thm:main}}\label{sec:assembly}
 % ===========================================================================
 
@@ -1517,6 +1560,82 @@ the interface it certifies the four headline statements, not the HVZ
 theorem, the many-body min--max principle, or the infinite-dimensional
 supersolution criterion (Fields 1, 2, 4, 5, with named sources); Field 3 is
 proved on paper here.
+
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=fcNavy, line width=0.4pt, rounded corners=1.5pt, fill=white,
+              text=fcNavy, align=center, inner sep=3pt},
+  tbox/.style={box, draw=fcRule, fill=fcTint},
+  ext/.style={box, draw=fcSlate, dashed, text=fcSlate, fill=white},
+  acc/.style={box, draw=fcTeal, line width=0.6pt, fill=white},
+  arr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, draw=fcSlate, line width=0.5pt},
+  darr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, draw=fcSlate, line width=0.5pt, dashed},
+  lbl/.style={font=\scriptsize\sffamily, text=fcSlate, inner sep=1pt}
+]
+\node[acc, text width=4.7cm] (kern) at (2.7,7.0)
+  {\textbf{Kernel-checked layer (unconditional)}\\
+   19 declarations in Lean~4.36.0\\
+   \code{Bernstein}: 1D/2D Bernstein criteria (6)\\
+   \code{NeutralBeTrial}: $E_{\rm trial}<-289/20$ (4)\\
+   \code{HomogeneousBe7}: 11-leaf screen, $N\ge7$ (4)\\
+   \code{RadialRiccati}+\code{RiccatiData}:\\
+   four certificates, 160 intervals (5)};
+\node[tbox, text width=4.7cm] (p4) at (2.7,3.8)
+  {\textbf{P4 occupation count (paper)}\\
+   Pauli/Ky Fan margin\\
+   $2\tau_0+2\tau_1+(N-4)\tau_2$\\
+   $+Ng-U_0/2=-191/200+(6/35)N$\\
+   $\ge49/200$ at $N=7$};
+\node[acc, text width=4.4cm] (criterion) at (7.5,5.9)
+  {\textbf{Composite criterion (Field 3)}\\
+   Theorem~\ref{thm:criterion}: zero-box,\\
+   $\beta=1/2$, no moments, screen $g=4/7$\\
+   Part A: cutoff quadratic-weight removal\\
+   Part B: Liouville substitution and radial index\\
+   Part C: Pauli/Ky Fan occupation\\
+   $\Rightarrow E(N,4)=E(N-1,4)$ and no\\
+   $L^2$ eigenfunction at or below threshold};
+\node[tbox, text width=4.1cm] (iface) at (12.1,8.1)
+  {\textbf{\code{AtomicSpectralModel}}\\
+   five fields: \code{hvz\_mono},\\
+   \code{rayleigh\_ritz\_1s2\_2s2},\\
+   \code{quadratic\_removal\_constant\_screen}\\
+   (Field 3, paper Theorem~\ref{thm:criterion}),\\
+   \code{radial\_index\_mono\_ell},\\
+   \code{riccati\_supersolution}\\
+   (Field 5, paper Lemmas~6.1--6.2);\\
+   \emph{no Nonempty witness in Lean}};
+\node[acc, text width=4.1cm] (main) at (12.1,4.4)
+  {\textbf{\code{Main.lean} (conditional)}\\
+   \code{be\_nonbinding\_ge\_seven}\\
+   \code{be\_ionization\_bound\_le\_six}\\
+   Theorem~\ref{thm:main}: $N_c(4)\le6$;\\
+   $E(N,4)=E(N-1,4)$ for all $N\ge7$;\\
+   $H_{N,4}$ has no threshold eigenfunction};
+\node[ext, text width=13.3cm] (paper) at (7.4,1.2)
+  {\textbf{Paper-level analytic boundary and provenance}\\
+   Fields 1, 2, 4: established literature (HVZ, Rayleigh--Ritz/min--max, angular-momentum monotonicity). Field 3: Theorem~\ref{thm:criterion} proved in this paper. Field 5: Barta--Sturm multi-cut criterion proved in this paper.\\
+   Lean kernel + standard axioms $\{\code{propext},\code{Classical.choice},\code{Quot.sound}\}$; zero \code{sorry}/\code{admit}/\code{axiom}/\code{native\_decide}/\code{ofReduceBool}; no phase-space box tree.};
+\draw[arr] (kern.east) -- (criterion.west);
+\draw[arr] (p4.east) -- (criterion.south west);
+\draw[darr] (criterion.north east) -- node[lbl,above] {Field 3} (iface.south west);
+\draw[darr] (iface.south) -- node[lbl,right] {quantified over $M$} (main.north);
+\draw[arr] (criterion.south east) -- node[lbl,below] {assembly} (main.west);
+\draw[darr] (paper.north) .. controls (7.4,2.4) and (9.5,2.4) .. (main.south);
+\end{tikzpicture}}
+\caption{Zero-box proof flow and trust boundary for $N_c(4)\le6$. The
+finite-dimensional certificates are unconditional Lean~4.36.0 kernel theorems.
+They feed the composite removal-and-occupation criterion (Theorem~\ref{thm:criterion},
+Field~3 of the interface), whose analytic proof is given in the text. The
+\code{Main.lean} headline theorems are kernel-verified relative to the explicit
+five-field record \code{AtomicSpectralModel}; no \code{Nonempty} witness for
+this record is proved in Lean.}
+\label{fig:be-architecture}
+\end{figure}
 
 \section{Structural obstructions at \texorpdfstring{$N=6$ ($\mathrm{Be}^{2-}$)}{N=6 (Be2-)} and outlook}
 \label{sec:n6}

@@ -21,7 +21,7 @@ lake build Conjectures.MullerQ2Atomic.Main
 
 ## Contents
 
-- `paper/` — 23-page manuscript source, section sources and compiled `main.pdf`.
+- `paper/` — 24-page manuscript source, section sources and compiled `main.pdf`.
 
 (No `evidence/` directory is distributed in this checkout: the interval certificate `sturmian_o1_certified.json`, the `sturmian.py` / `verify_finite_z_chain.py` scripts, and the superseded `paper_archive/` drafts are not included here.)
 

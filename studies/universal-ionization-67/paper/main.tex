@@ -4,25 +4,22 @@
 % ---------------------------------------------------------------------------
 \documentclass[11pt]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1.0in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
 \usepackage{enumitem}
-\usepackage{microtype}
+\usepackage{graphicx}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{formalchem-paper}
 \setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
-\setlength{\emergencystretch}{10em}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
-            pdfauthor={FormalChem Collaboration},
-            pdftitle={Unconditional Asymptotic Neutrality with an Explicit
-                      Excess: Nc(Z) at most Z + 160 Z to the power 6/7 for
-                      Every Nuclear Charge, Machine-Checked in Lean 4},
-            pdfkeywords={ionization problem, asymptotic neutrality, Coulomb
-                         systems, excess charge, computer-assisted proof,
-                         Lean 4}]{hyperref}
+
+\fcPaperMeta{
+  slug=universal-ionization-67,
+  domain=Atomic ionization bounds,
+  level={Unconditional, kernel-verified},
+  shorttitle=Universal ionization bound for all Z,
+  pdftitle={Unconditional Asymptotic Neutrality with an Explicit Excess: N\string_c(Z) at most Z + 160 Z\string^(6/7) for Every Nuclear Charge, Machine-Checked in Lean 4},
+  subject={Ionization problem; asymptotic neutrality; Coulomb systems; excess charge; Lean 4},
+  keywords={ionization problem; asymptotic neutrality; Coulomb systems; excess charge; computer-assisted proof; Lean 4}
+}
 
 % --- Author metadata --------------------------------------------------------
 \newcommand{\ManuscriptAuthor}{FormalChem Collaboration}
@@ -122,6 +119,25 @@ formalized explicit bound $N<\tfrac{100000}{94807}Z+\tfrac{34}{5}Z^{1/3}$
 Ionization Conjecture $N_c(Z)\le Z+1$ remains open.
 \end{abstract}
 
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+The main theorem \code{universal\_ionization\_67\_refined} is unconditional in
+Lean~4.36.0: its sole parameters are $Z:\mathbb{N}$ and $1\le Z$, covering
+every integer $Z\ge1$ with zero analytic hypotheses. The six unconditional
+modules \code{Scales}, \code{Near}, \code{Far}, \code{Box}, \code{Critical},
+and \code{Main} (15 modules in total, 1,655 lines, 182 declarations; transitive
+closure 244 modules and 9,872 declarations) use only the standard axioms
+$\{\code{propext},\code{Classical.choice},\code{Quot.sound}\}$, with zero
+\code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide}, or
+\code{ofReduceBool}. The conditional Thomas--Fermi route (the remaining nine
+modules, with nine undischarged analytic inputs) is isolated from the proof
+chain and yields only the independent interface constant $16077/100$. The
+residual human trust boundary is semantic fidelity of the definitions of
+\code{E}, \code{HasEigenLeThreshold}, and \code{criticalNumber} to the
+Hartree-unit Coulomb Hamiltonian. The Ionization Conjecture $N_c(Z)\le Z+1$ is
+not proved, and the analytic Fefferman--Seco bound $Z+CZ^{5/7}$ is
+asymptotically stronger with a non-explicit constant $C$.
+\end{fcVerificationBox}
+
 % ===========================================================================
 \section{Introduction}
 \label{sec:intro}
@@ -185,6 +201,25 @@ machine-checked in the same formal project; the remaining rows are analytic
 results from the literature.}
 \label{tab:prior}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ionization_bounds.pdf}
+\caption{Exact upper-bound comparison for the ionization number. (a) Log-log
+plot of the excess $N_{\max}(Z)-Z$ for the unconditional bound
+$Z+160Z^{6/7}$ (Theorem~\ref{thm:main}), the earlier uniform-smearing bound
+$Z+180Z^{8/9}$, the conditional Thomas--Fermi interface
+$Z+(16077/100)Z^{6/7}$, Nam's $1.22Z+3Z^{1/3}$, Lieb's $2Z+1$, and the
+formalized explicit kinetic bound
+$(100000/94807)Z+(34/5)Z^{1/3}$. The vertical line marks the small/large-charge
+split $Z=50^{14}\approx6.10\times10^{23}$; the kinetic bound becomes smaller
+than $160Z^{6/7}$ only for $Z\gtrsim10^{24}$. Fefferman--Seco
+$Z+CZ^{5/7}$ is not plotted because $C$ is not explicit. (b) Linear-scale
+small-$Z$ window, valid for every integer $Z\ge1$: the kinetic, Lieb, and Nam
+bounds are numerically tighter at small $Z$, while the new theorem supplies
+the leading coefficient $1$.}
+\label{fig:univ-bounds}
+\end{figure}
 
 \subsection{Main result and scope}
 \label{sec:main}
@@ -904,11 +939,11 @@ $\sqrt{2430}\,x^{36}=49.2949\ldots x^{36}$ would give $155.1$.}
 \subsection{Module architecture and headline declarations}
 
 The formalization is compiled in \LeanV{} \cite{demoura2021} against Mathlib
-\cite{mathlib2020} using the flags \code{-DwarningAsError=\allowbreak true},
-\code{-DautoImplicit=\allowbreak false}, and
-\code{-DrelaxedAutoImplicit=\allowbreak false}, with no linter disabled.
+\cite{mathlib2020} using the flags \codepath{-DwarningAsError=true},
+\codepath{-DautoImplicit=false}, and
+\codepath{-DrelaxedAutoImplicit=false}, with no linter disabled.
 The $15$ modules ($1{,}655$ lines, $182$ declarations) reside in directory
-\code{lean/\allowbreak Conjectures/\allowbreak UniversalIonization/\allowbreak Stage9Unconditional67/}
+\codepath{lean/Conjectures/UniversalIonization/Stage9Unconditional67/}
 of \RepoURL{} and import the repository's existing spectral library unchanged
 (Table~\ref{tab:modules}).  Table~\ref{tab:headline} lists the verbatim
 headline declarations of the unconditional proof.
@@ -978,10 +1013,97 @@ Theorem~\ref{thm:main} in its two equivalent forms.}
 \label{tab:headline}
 \end{table}
 
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=fcNavy, line width=0.4pt, rounded corners=1.5pt, fill=white,
+              text=fcNavy, align=center, inner sep=3pt},
+  tbox/.style={box, draw=fcRule, fill=fcTint},
+  ext/.style={box, draw=fcSlate, dashed, text=fcSlate, fill=white},
+  acc/.style={box, draw=fcTeal, line width=0.6pt, fill=white},
+  arr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, draw=fcSlate, line width=0.5pt},
+  darr/.style={-{Stealth[length=1.8mm,width=1.2mm]}, draw=fcSlate, line width=0.5pt, dashed},
+  lbl/.style={font=\scriptsize\sffamily, text=fcSlate, inner sep=1pt}
+]
+\node[box, text width=3.4cm] (input) at (2.2,10.8)
+  {\textbf{Input}\\
+   $Z:\mathbb{N}$, $1\le Z$;\\
+   $H_{N,Z}$, $E(N,Z)$;\\
+   $N_c(Z)=\code{criticalNumber}\ E\ Z$};
+\node[tbox, text width=3.4cm] (stage7) at (2.2,6.8)
+  {\textbf{Stage 7 library}\\
+   224 earlier + 5 interface modules\\
+   kinetic bound $(100000/94807)Z$\\
+   $+(34/5)Z^{1/3}$; uniform $Z+180Z^{8/9}$\\
+   small-charge branch $Z^{1/14}\le50$};
+\node[acc, text width=4.7cm] (scales) at (6.9,10.8)
+  {\textbf{\code{Scales} (171 lines)}\\
+   $x=Z^{1/42}$, $R=2x^{-5}$, $\beta=2x^{31}$;\\
+   $w=a/(12x^6)$; $KR=16Z^{12/7}$;\\
+   $14\sqrt{RK}=56x^{36}$; uniform floor $8/9$;\\
+   smearing at $R$ gives $25/28$};
+\node[acc, text width=4.7cm] (near) at (6.9,8.2)
+  {\textbf{\code{Near} (121 lines)}\\
+   hollow annulus, remove only $\Delta=N-Z$;\\
+   transition $(5/3)x^{36}\Delta$; quadratic\\
+   $y^2-(253+\frac23)y+14992\le0$;\\
+   $y\le159.92\ldots<160$};
+\node[acc, text width=4.7cm] (far) at (6.9,5.6)
+  {\textbf{\code{Far} (132) + \code{Box} (164)}\\
+   occupation $\alpha=\Delta_r/Z$; $Z$ orthogonal modes;\\
+   $\mathrm{kin}/2\le154x^{28}/r^2$; tower ratio $19/20$;\\
+   $Z-m_F(R)\le50x^{36}$; total $2\cdot50+56+\frac12$\\
+   $=156.5<160$};
+\node[acc, text width=4.7cm] (critical) at (6.9,3.1)
+  {\textbf{\code{Critical} (74 lines)}\\
+   split $Z^{1/14}\le50$ vs.\ large charges;\\
+   supremum passage \code{critical\_of\_eigen}};
+\node[tbox, text width=4.1cm] (audit) at (12.0,11.2)
+  {\textbf{Axiom audit}\\
+   15 modules; 1,655 lines; 182 declarations\\
+   244-module closure; 9,872 declarations\\
+   standard axioms; zero sorry/admit/axiom;\\
+   residual: semantic fidelity of definitions};
+\node[acc, text width=4.1cm] (main) at (12.0,7.3)
+  {\textbf{\code{Main} (103 lines)}\\
+   \code{state\_bound}, \code{eigen\_bound};\\
+   \code{universal\_ionization\_67\_refined}:\\
+   $N_c(Z)\le Z+160Z^{6/7}$ for all $Z\ge1$;\\
+   \code{real\_asymptotic\_neutrality\_67\_from\_stage7}:\\
+   $N>Z+160Z^{6/7}\Rightarrow E(N,Z)=E(N-1,Z)$};
+\node[ext, text width=4.1cm] (tf) at (12.0,2.9)
+  {\textbf{Conditional Thomas--Fermi route}\\
+   \emph{not in the Theorem~\ref{thm:main} chain}\\
+   nine modules: Trace, ShellKernel, Cloud,\\
+   Exterior, Field, Configuration, Bridge,\\
+   ThomasFermi, Radial; nine undischarged inputs;\\
+   interface constant $16077/100$};
+\draw[arr] (input) -- (scales);
+\draw[arr] (scales) -- (near);
+\draw[arr] (near) -- (far);
+\draw[arr] (far) -- (critical);
+\draw[arr] (critical.east) .. controls (9.7,3.1) and (9.7,7.3) .. (main.south west);
+\draw[arr] (main) -- node[lbl,right] {audit} (audit);
+\draw[darr] (stage7.north) -- node[lbl,left] {shared library} (input.south);
+\draw[darr] (stage7.east) .. controls (4.3,6.8) and (4.3,3.1) .. (critical.west);
+\draw[darr] (tf.north) -- node[lbl,right] {isolated} (main.south east);
+\end{tikzpicture}}
+\caption{Stage~7/Stage~9 pipeline for the unconditional bound
+$N_c(Z)\le Z+160Z^{6/7}$ valid for every integer $Z\ge1$. The six teal-outlined
+modules (\code{Scales}, \code{Near}, \code{Far}, \code{Box}, \code{Critical},
+\code{Main}) carry the unconditional proof; the conditional Thomas--Fermi
+route and its nine undischarged analytic inputs are isolated. The only
+residual human trust boundary is semantic fidelity of the formal definitions
+to the Hartree Coulomb Hamiltonian.}
+\label{fig:univ-architecture}
+\end{figure}
+
 \subsection{Axiom audit and trust boundary}
 
 The repository verifier \code{verify.py} in
-\code{lean/\allowbreak Conjectures/\allowbreak UniversalIonization/\allowbreak Stage9Unconditional67/} replays the build from pinned
+\codepath{lean/Conjectures/UniversalIonization/Stage9Unconditional67/} replays the build from pinned
 read-only sources and inspects every constant in the transitive import closure:
 \begin{itemize}
 \item \code{Lean.collectAxioms} across $244$ modules and $9{,}872$ distinct
@@ -1106,8 +1228,12 @@ proofs, formal-to-mathematical fidelity, and literature comparisons rest with
 Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
 
 % ===========================================================================
+\begingroup
+\scriptsize
+\setlength{\bibsep}{0pt plus 1pt}
 \bibliographystyle{plainnat}
 \bibliography{refs}
+\endgroup
 % ===========================================================================
 
 \end{document}

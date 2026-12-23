@@ -5,7 +5,7 @@
 **英文原题**：*The Müller lower-bound conjecture fails for physical spin $q=2$: a certified single-nucleus atomic counterexample, a two-sided continuum disproof of CHF, and the sharp exponent $\alpha_c = 1/2$*
 
 **论文与代码**：
-- 完整论文：[main.pdf](paper/main.pdf)（23 页，含全部定理、常数与信任边界说明）
+- 完整论文：[main.pdf](paper/main.pdf)（24 页，含全部定理、常数与信任边界说明）
 - Lean 4 形式化目录：[`lean/Conjectures/MullerQ2Atomic/`](../../lean/Conjectures/MullerQ2Atomic/)
 
 ---
