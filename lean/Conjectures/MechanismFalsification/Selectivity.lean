@@ -93,6 +93,129 @@ theorem alphaApp_envelope_unit_n {m : ℕ} [NeZero m] (p : UnicyclicECatParams m
   · linarith [henv.1]
   · linarith [henv.2]
 
+/-! ### General nonnegative electron counts -/
+
+/-- Minimum electron count of the cycle. -/
+def nMin {m : ℕ} [NeZero m] (p : UnicyclicECatParams m) : ℝ :=
+  Finset.univ.inf' Finset.univ_nonempty p.n
+
+theorem nMin_le {m : ℕ} [NeZero m] (p : UnicyclicECatParams m) (i : Fin m) :
+    nMin p ≤ p.n i := Finset.inf'_le p.n (Finset.mem_univ i)
+
+theorem nMin_nonneg {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
+    (hn : ∀ i, 0 ≤ p.n i) : 0 ≤ nMin p :=
+  Finset.le_inf' Finset.univ_nonempty p.n (fun i _ => hn i)
+
+theorem cumElec_nonneg {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
+    (hn : ∀ i, 0 ≤ p.n i) (j i : Fin m) : 0 ≤ p.cumElec j i := by
+  unfold UnicyclicECatParams.cumElec
+  exact Finset.sum_nonneg fun r _ => hn _
+
+/-- The cumulative electron count from `j` to `i`, plus the electron count of
+step `i`, never exceeds the total electron count of the cycle. -/
+theorem cumElec_add_le_nTotal {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
+    (hn : ∀ i, 0 ≤ p.n i) (j i : Fin m) :
+    p.cumElec j i + p.n i ≤ p.nTotal := by
+  classical
+  set d : ℕ := (i - j).val with hd_def
+  have hd_lt : d < m := (i - j).isLt
+  have htrans : (∑ r : Fin m, p.n (j + r)) = p.nTotal := by
+    have h := Equiv.sum_comp (Equiv.addLeft j) p.n
+    have h' : (∑ i : Fin m, p.n i) = p.nTotal := rfl
+    rw [← h']
+    simpa using h
+  have hrange : (∑ r : Fin m, p.n (j + r))
+      = ∑ r ∈ Finset.range m, p.n (j + (r : Fin m)) := by
+    calc (∑ r : Fin m, p.n (j + r))
+        = ∑ r : Fin m, p.n (j + ((r.val : ℕ) : Fin m)) := by
+            apply Finset.sum_congr rfl; intro r _; rw [Fin.cast_val_eq_self]
+      _ = ∑ r ∈ Finset.range m, p.n (j + (r : Fin m)) :=
+            Fin.sum_univ_eq_sum_range (fun r : ℕ => p.n (j + (r : Fin m))) m
+  rw [hrange] at htrans
+  have hdm : d + (m - d) = m := Nat.add_sub_of_le hd_lt.le
+  have hsplit : (∑ r ∈ Finset.range m, p.n (j + (r : Fin m)))
+      = (∑ r ∈ Finset.range d, p.n (j + (r : Fin m)))
+        + ∑ r ∈ Finset.range (m - d), p.n (j + ((d + r : ℕ) : Fin m)) := by
+    have h := Finset.sum_range_add (fun r : ℕ => p.n (j + (r : Fin m))) d (m - d)
+    rw [hdm] at h
+    exact h
+  have hcum : p.cumElec j i = ∑ r ∈ Finset.range d, p.n (j + (r : Fin m)) := by
+    unfold UnicyclicECatParams.cumElec
+    have h := Fin.sum_univ_eq_sum_range (fun r : ℕ => p.n (j + (r : Fin m))) ((i - j).val)
+    have h' : (i - j).val = d := hd_def.symm
+    rw [← h']
+    exact h
+  have hd_fin : ((d : ℕ) : Fin m) = i - j := by
+    apply Fin.ext
+    simp [hd_def]
+  have hterm0 : p.n i = p.n (j + ((d + 0 : ℕ) : Fin m)) := by
+    congr 2
+    rw [Nat.add_zero]
+    rw [hd_fin, add_sub_cancel]
+  have hle_second : p.n i ≤ ∑ r ∈ Finset.range (m - d), p.n (j + ((d + r : ℕ) : Fin m)) := by
+    have hmem0 : (0 : ℕ) ∈ Finset.range (m - d) := by
+      rw [Finset.mem_range]
+      exact Nat.sub_pos_of_lt hd_lt
+    have hsumle := Finset.single_le_sum
+      (f := fun r => p.n (j + ((d + r : ℕ) : Fin m)))
+      (fun r _ => hn _) hmem0
+    simpa [hterm0] using hsumle
+  have htotal : p.nTotal = (∑ r ∈ Finset.range d, p.n (j + (r : Fin m)))
+      + ∑ r ∈ Finset.range (m - d), p.n (j + ((d + r : ℕ) : Fin m)) := by
+    rw [← hsplit, ← htrans]
+  rw [hcum]
+  linarith
+
+theorem cumElec_le_nTotal_sub_nMin {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
+    (hn : ∀ i, 0 ≤ p.n i) (j i : Fin m) :
+    p.cumElec j i ≤ p.nTotal - nMin p := by
+  have h1 := cumElec_add_le_nTotal p hn j i
+  have h2 := nMin_le p i
+  linarith
+
+/-- Lower envelope of the Christiansen slope `slopeX i j`. -/
+theorem slopeX_ge {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
+    (hn : ∀ i, 0 ≤ p.n i) {αMin αMax : ℝ} (hαMin : 0 ≤ αMin)
+    (hα : ∀ i, αMin ≤ p.α i ∧ p.α i ≤ αMax) (i j : Fin m) :
+    αMin * nMin p ≤ p.slopeX i j := by
+  unfold UnicyclicECatParams.slopeX
+  have hprod : αMin * nMin p ≤ p.α i * p.n i := by
+    exact mul_le_mul (hα i).1 (nMin_le p i) (nMin_nonneg p hn) (le_trans hαMin (hα i).1)
+  have hc : 0 ≤ p.cumElec j i := cumElec_nonneg p hn j i
+  linarith
+
+/-- Upper envelope of the Christiansen slope `slopeX i j`. -/
+theorem slopeX_le {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
+    (hn : ∀ i, 0 ≤ p.n i) {αMin αMax : ℝ} (hαMax : αMax ≤ 1)
+    (hα : ∀ i, αMin ≤ p.α i ∧ p.α i ≤ αMax) (i j : Fin m) :
+    p.slopeX i j ≤ p.nTotal - (1 - αMax) * nMin p := by
+  unfold UnicyclicECatParams.slopeX
+  have h1 : p.cumElec j i + p.n i ≤ p.nTotal := cumElec_add_le_nTotal p hn j i
+  have hni : nMin p ≤ p.n i := nMin_le p i
+  have hαi : p.α i ≤ αMax := (hα i).2
+  have h1α : 0 ≤ 1 - αMax := by linarith
+  have hprod : (1 - αMax) * nMin p ≤ (1 - p.α i) * p.n i := by
+    have ha : 1 - αMax ≤ 1 - p.α i := by linarith
+    exact mul_le_mul ha hni (nMin_nonneg p hn) (by linarith)
+  have hrew : p.cumElec j i + p.α i * p.n i
+      = (p.cumElec j i + p.n i) - (1 - p.α i) * p.n i := by ring
+  linarith
+
+/-- Apparent transfer coefficient envelope for arbitrary nonnegative electron
+counts.  When all `n i = 1`, `nMin = 1` and `nTotal = m`, so this reduces
+exactly to `alphaApp_envelope_unit_n`. -/
+theorem alphaApp_envelope_general {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
+    {αMin αMax η : ℝ} (hn : ∀ i, 0 ≤ p.n i) (hαMin : 0 ≤ αMin) (hαMax : αMax ≤ 1)
+    (hη : 0 < η) (hα : ∀ i, αMin ≤ p.α i ∧ p.α i ≤ αMax) :
+    αMin * nMin p + p.nTotal / (Real.exp (p.nTotal * p.f * η) - 1) ≤ p.alphaApp η ∧
+      p.alphaApp η ≤ p.nTotal - (1 - αMax) * nMin p
+        + p.nTotal / (Real.exp (p.nTotal * p.f * η) - 1) := by
+  have hmem := p.alphaTilde_mem_Icc_of_bounds η (fun i j =>
+    ⟨slopeX_ge p hn hαMin hα i j, slopeX_le p hn hαMax hα i j⟩)
+  have hν : 0 < p.nTotal / (Real.exp (p.nTotal * p.f * η) - 1) := p.nernstTerm_pos hη
+  unfold UnicyclicECatParams.alphaApp
+  constructor <;> linarith [hmem.1, hmem.2, hν]
+
 /-! ### Selectivity slope box bound for two parallel unicyclic branches -/
 
 /-- **C2, selectivity slope box bound.** For two parallel unicyclic branches
@@ -141,6 +264,107 @@ theorem selectivity_slope_box_bound
     have h2 : pB.f * (αMinB + νB) ≤ pB.f * pB.alphaApp η :=
       mul_le_mul_of_nonneg_left henvB.1 pB.f_pos.le
     linarith
+
+/-- **C2, generalized selectivity slope box bound.** For two parallel unicyclic
+branches with arbitrary nonnegative electron counts (`0 ≤ n i`, `∑ n i > 0`),
+including pure chemical steps `n i = 0` and multi-electron steps `n i ≥ 2`, the
+selectivity slope is confined to the box determined by the generalized
+envelopes of `alphaApp_envelope_general`. -/
+theorem selectivity_slope_box_bound_general
+    {m₁ m₂ : ℕ} [NeZero m₁] [NeZero m₂]
+    (pA : UnicyclicECatParams m₁) (pB : UnicyclicECatParams m₂)
+    (hnA : ∀ i, 0 ≤ pA.n i) (hnB : ∀ i, 0 ≤ pB.n i)
+    {αMinA αMaxA αMinB αMaxB : ℝ}
+    (hαMinA : 0 ≤ αMinA) (hαMaxA : αMaxA ≤ 1)
+    (hαMinB : 0 ≤ αMinB) (hαMaxB : αMaxB ≤ 1)
+    (hαA : ∀ i, αMinA ≤ pA.α i ∧ pA.α i ≤ αMaxA)
+    (hαB : ∀ i, αMinB ≤ pB.α i ∧ pB.α i ≤ αMaxB)
+    {η : ℝ} (hη : 0 < η) :
+    let νA : ℝ := pA.nTotal / (Real.exp (pA.nTotal * pA.f * η) - 1)
+    let νB : ℝ := pB.nTotal / (Real.exp (pB.nTotal * pB.f * η) - 1)
+    deriv (fun t => Real.log (pA.flux t / pB.flux t)) η
+        = pA.f * pA.alphaApp η - pB.f * pB.alphaApp η ∧
+    pA.f * (αMinA * nMin pA + νA)
+        - pB.f * (pB.nTotal - (1 - αMaxB) * nMin pB + νB) ≤
+        deriv (fun t => Real.log (pA.flux t / pB.flux t)) η ∧
+    deriv (fun t => Real.log (pA.flux t / pB.flux t)) η ≤
+        pA.f * (pA.nTotal - (1 - αMaxA) * nMin pA + νA)
+          - pB.f * (αMinB * nMin pB + νB) := by
+  intro νA νB
+  have hA := pA.hasDerivAt_flux hη
+  have hB := pB.hasDerivAt_flux hη
+  have hpA : 0 < pA.flux η := pA.flux_pos_of_eta_pos hη
+  have hpB : 0 < pB.flux η := pB.flux_pos_of_eta_pos hη
+  have hslope : deriv (fun t => Real.log (pA.flux t / pB.flux t)) η
+      = pA.f * pA.alphaApp η - pB.f * pB.alphaApp η :=
+    selectivity_slope_eq hA hB hpA hpB
+  have henvA := alphaApp_envelope_general pA hnA hαMinA hαMaxA hη hαA
+  have henvB := alphaApp_envelope_general pB hnB hαMinB hαMaxB hη hαB
+  refine ⟨hslope, ?_, ?_⟩
+  · rw [hslope]
+    have h1 : pA.f * (αMinA * nMin pA + νA) ≤ pA.f * pA.alphaApp η :=
+      mul_le_mul_of_nonneg_left henvA.1 pA.f_pos.le
+    have h2 : pB.f * pB.alphaApp η ≤
+        pB.f * (pB.nTotal - (1 - αMaxB) * nMin pB + νB) :=
+      mul_le_mul_of_nonneg_left henvB.2 pB.f_pos.le
+    linarith
+  · rw [hslope]
+    have h1 : pA.f * pA.alphaApp η ≤
+        pA.f * (pA.nTotal - (1 - αMaxA) * nMin pA + νA) :=
+      mul_le_mul_of_nonneg_left henvA.2 pA.f_pos.le
+    have h2 : pB.f * (αMinB * nMin pB + νB) ≤ pB.f * pB.alphaApp η :=
+      mul_le_mul_of_nonneg_left henvB.1 pB.f_pos.le
+    linarith
+
+/-- Minimum electron count equals one when all electron counts are one. -/
+theorem nMin_eq_one_of_unit {m : ℕ} [NeZero m] (p : UnicyclicECatParams m)
+    (hn : ∀ i, p.n i = 1) : nMin p = 1 := by
+  apply le_antisymm
+  · have h0 : nMin p ≤ p.n ⟨0, Nat.pos_of_ne_zero (NeZero.ne m)⟩ := nMin_le p _
+    simpa [hn _] using h0
+  · exact Finset.le_inf' Finset.univ_nonempty p.n (fun i _ => by rw [hn i])
+
+/-- Unit-electron specialization of `selectivity_slope_box_bound_general`,
+recovering the exact bounds of `selectivity_slope_box_bound`. -/
+theorem selectivity_slope_box_bound_general_unit
+    {m₁ m₂ : ℕ} [NeZero m₁] [NeZero m₂]
+    (pA : UnicyclicECatParams m₁) (pB : UnicyclicECatParams m₂)
+    (hnA : ∀ i, pA.n i = 1) (hnB : ∀ i, pB.n i = 1)
+    {αMinA αMaxA αMinB αMaxB : ℝ}
+    (hαMinA : 0 ≤ αMinA) (hαMaxA : αMaxA ≤ 1)
+    (hαMinB : 0 ≤ αMinB) (hαMaxB : αMaxB ≤ 1)
+    (hαA : ∀ i, αMinA ≤ pA.α i ∧ pA.α i ≤ αMaxA)
+    (hαB : ∀ i, αMinB ≤ pB.α i ∧ pB.α i ≤ αMaxB)
+    {η : ℝ} (hη : 0 < η) :
+    let νA : ℝ := (m₁ : ℝ) / (Real.exp ((m₁ : ℝ) * pA.f * η) - 1)
+    let νB : ℝ := (m₂ : ℝ) / (Real.exp ((m₂ : ℝ) * pB.f * η) - 1)
+    deriv (fun t => Real.log (pA.flux t / pB.flux t)) η
+        = pA.f * pA.alphaApp η - pB.f * pB.alphaApp η ∧
+    pA.f * (αMinA + νA) - pB.f * (((m₂ - 1 : ℕ) : ℝ) + αMaxB + νB) ≤
+        deriv (fun t => Real.log (pA.flux t / pB.flux t)) η ∧
+    deriv (fun t => Real.log (pA.flux t / pB.flux t)) η ≤
+        pA.f * (((m₁ - 1 : ℕ) : ℝ) + αMaxA + νA) - pB.f * (αMinB + νB) := by
+  intro νA νB
+  have hgen := selectivity_slope_box_bound_general pA pB
+    (fun i => by rw [hnA i]; norm_num) (fun i => by rw [hnB i]; norm_num)
+    hαMinA hαMaxA hαMinB hαMaxB hαA hαB hη
+  have hntA := nTotal_eq_card_of_unit pA hnA
+  have hntB := nTotal_eq_card_of_unit pB hnB
+  have hnminA := nMin_eq_one_of_unit pA hnA
+  have hnminB := nMin_eq_one_of_unit pB hnB
+  have hm1 : 1 ≤ m₁ := Nat.one_le_iff_ne_zero.mpr (NeZero.ne m₁)
+  have hm2 : 1 ≤ m₂ := Nat.one_le_iff_ne_zero.mpr (NeZero.ne m₂)
+  have hcastA : ((m₁ - 1 : ℕ) : ℝ) = (m₁ : ℝ) - 1 := by
+    rw [Nat.cast_sub hm1]; norm_num
+  have hcastB : ((m₂ - 1 : ℕ) : ℝ) = (m₂ : ℝ) - 1 := by
+    rw [Nat.cast_sub hm2]; norm_num
+  rw [hntA] at hgen
+  rw [hntB] at hgen
+  rw [hnminA] at hgen
+  rw [hnminB] at hgen
+  simp only [mul_one, hcastA, hcastB] at hgen ⊢
+  dsimp only [νA, νB]
+  exact ⟨hgen.1, by linarith [hgen.2.1], by linarith [hgen.2.2]⟩
 
 /-- Common-`f` form: when both branches share the same `f`, the selectivity slope
 is `f (α_app,A - α_app,B)`. -/
