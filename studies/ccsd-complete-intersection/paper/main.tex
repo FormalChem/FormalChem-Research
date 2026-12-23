@@ -1150,25 +1150,31 @@ Krull-dimension infrastructure on which the dimension layer rests.
 \node[out=4.4cm] (o3) at (12.0,1.0) {Rank $56$ (corank $4$), rank $54$ (corank $6$)\\determinant-$1$ minors, null spaces};
 \draw[arr] (e1.south) -- (n1.north);
 \draw[arr] (e2.south) -- (n2.north);
-\draw[arr] (e3.south) -- (n1.north east);
+\draw[arr] (e3.south) -- ++(0,-0.32) -| (n1.north east);
 \draw[arr] (n1.south) -- (s1.north);
 \draw[arr] (n2.south) -- (s2.north);
 \draw[arr] (n3.south) -- (s3.north);
 \draw[arr] (s1.south) -- (f1.north);
 \draw[arr] (s2.south) -- (f2.north);
 \draw[arr] (s3.south) -- (f3.north);
-\draw[arr] (n2.south east) -- (o1.north east);
-\draw[arr] (s2.south) -- (o2.north);
-\draw[arr] (f2.south) -- (o3.north);
-\draw[arr] (f3.south) -- (o3.north east);
-\draw[arr] (s2.south west) -- (o1.north);
+% Route cross-layer edges through the open inter-column gutters (x=4.6 and x=9.5)
+\draw[arr] (n2.west) -- ++(-0.18,0) |- (4.62,2.08) -| (o1.north east);
+\draw[arr] (s2.west) -- ++(-0.18,0) |- (4.48,1.92) -| (o1.north);
+\draw[arr] (s2.east) -- ++(0.28,0) |- (9.50,2.08) -| (o2.north east);
+\draw[arr] (f1.south) -- (o1.north west);
+\draw[arr] (f2.south) -- (o2.north);
+\draw[arr] (f2.south east) -- ++(0,-0.35) -| (o3.north west);
+\draw[arr] (f3.south) -- (o3.north);
 \end{tikzpicture}}
-\caption{Architecture of the $42$-module \texttt{Stage11CCSD} formalisation. The base layer
-fixes indexing, weights and the singles-off slice; the negative and positive layers export
-the classification $\kd+\E=\V$; the fibre layer records the exact $(4,4)$ kernel dimensions
-and the two five-electron integral rank certificates. All modules compile against Lean~4.36.0
-with no \texttt{sorry} and no \texttt{native\_decide}; \texttt{Audit.lean} reports the axiom
-base \texttt{[propext, Classical.choice, Quot.sound]} for $36$ declarations.}
+\caption{Architecture of the $42$-module \texttt{Stage11CCSD} formalisation ($34$ principal
+modules shown across the four layers; $8$ auxiliary support modules---\texttt{Exterior},
+\texttt{FiberBound}, \texttt{GenericPoint}, \texttt{Pivot}, \texttt{Shift},
+\texttt{Shuffle}, \texttt{WitnessData}, \texttt{WitnessMatrix}---support these layers). The
+base layer fixes indexing, weights and the singles-off slice; the negative and positive layers
+export the classification $\kd+\E=\V$; the fibre layer records the exact $(4,4)$ kernel
+dimensions and the two five-electron integral rank certificates. All modules compile against
+Lean~4.36.0 with no \texttt{sorry} and no \texttt{native\_decide}; \texttt{Audit.lean}
+reports the axiom base \texttt{[propext, Classical.choice, Quot.sound]} for $36$ declarations.}
 \label{fig:stage11-pipeline}
 \end{figure}
 
