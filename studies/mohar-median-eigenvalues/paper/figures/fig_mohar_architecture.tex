@@ -1,0 +1,121 @@
+\begin{tikzpicture}[
+  font=\sffamily,
+  >=Stealth,
+  pillar/.style={
+    rectangle, rounded corners=2.5pt, draw=#1, fill=#1!5, line width=0.7pt,
+    text width=3.65cm, minimum height=4.45cm, align=left, inner sep=4pt, font=\scriptsize, text=fcSlate
+  },
+  thm/.style={
+    rectangle, rounded corners=3pt, draw=fcNavy, fill=fcNavy!6, line width=0.85pt,
+    text width=14.7cm, align=center, inner sep=4.5pt, font=\scriptsize, text=fcNavy
+  },
+  ext/.style={
+    rectangle, rounded corners=2.5pt, draw=#1, fill=#1!5, line width=0.7pt,
+    text width=4.65cm, minimum height=4.55cm, align=left, inner sep=4.5pt, font=\scriptsize, text=fcSlate
+  },
+  arr/.style={-{Stealth[length=2.0mm,width=1.3mm]}, draw=fcSlate, line width=0.65pt},
+  bus/.style={draw=fcSlate, line width=0.65pt},
+  note/.style={rectangle, rounded corners=2pt, draw=fcRule, fill=fcTint,
+    line width=0.5pt, text width=14.7cm, align=left, inner sep=4pt,
+    font=\scriptsize, text=fcSlate}
+]
+
+% ---------- Top: problem ----------
+\node[thm] (prob) at (8.0, 0.0)
+  {\textbf{Mohar's median-eigenvalue conjecture.} For every integer $d\ge 2$ and every nonempty
+   finite simple graph $G$ with $\Delta(G)\le d$, $\vert\lambda_h(G)\vert,\,\vert\lambda_\ell(G)\vert\le\sqrt{d-1}$,
+   where $h=\lfloor (n+1)/2\rfloor$ and $\ell=\lceil (n+1)/2\rceil$.};
+
+% ---------- Four pillars ----------
+\node[pillar=fcTeal, anchor=north] (pA) at (2.02, -1.25) {
+  \textbf{Pillar A: upper bound}\\
+  $d\ge 3$; $s=\sqrt{d-1}$, $A=d+2s$, $B=d^2+2ds+2s^2$;\\
+  quartic $f(x)=(B-Ax)(x+s)^2(x+d)$\\
+  $\Rightarrow\ \lambda_h(G)\le\sqrt{d-1}$.\\
+  {\color{fcNavy}\texttt{MoharTheorem.lean}}
+};
+\node[pillar=fcTeal, anchor=north] (pC) at (5.95, -1.25) {
+  \textbf{Pillar C: perfect squares}\\
+  $d=k^2+1$; resultant integrality:\\
+  $\sum_v\log\lvert k+\lambda_v\rvert\ge 0$;\\
+  $\Rightarrow\ \lambda_\ell(G)\ge -\sqrt{d-1}$.\\
+  Includes $d=2$ ($k=1$); quartic $f_2$ for $\lambda_h$.\\
+  {\color{fcNavy}\texttt{MoharTheorem.lean}}
+};
+\node[pillar=fcAmber, anchor=north] (pB) at (9.88, -1.25) {
+  \textbf{Pillar B: five intervals}\\
+  $d\ge 40$, $s=\sqrt{d-1}\ge 156/25$;\\
+  quartic $q_s(z)=A+Bz+Kz^2-ez^3(4s+z)$;\\
+  $\log\lvert x^2-s^2\rvert\le\varphi_s(x)$ in five regimes;\\
+  $E(s)<-1/2000$, $E'(s)\le -1/(20s)<0$.\\
+  {\color{fcNavy}\texttt{LargeD.lean}}
+};
+\node[pillar=fcAmber, anchor=north] (pD) at (13.81, -1.25) {
+  \textbf{Pillar D: 32 finite degrees}\\
+  $3\le d\le 39$, $d-1$ non-square\\
+  Lemma 2.1 wedge ($d=3,7$), Lemma 2.2\\
+  $31$ files: $89$ polys, $1{,}919$ leaves\\
+  $d=4$: $5$ polys, $85$ leaves\\
+  {\color{fcNavy}\texttt{ReflectiveChecker},\ \texttt{D4/Main}}
+};
+
+% Bus from problem to pillars
+\draw[bus] (8.0,-0.78) -- (8.0,-1.02);
+\draw[bus] (2.02,-1.02) -- (13.81,-1.02);
+\foreach \x in {2.02,5.95,9.88,13.81} { \draw[arr] (\x,-1.02) -- (\x,-1.25); }
+
+% Bus from pillars to Theorem 1.1
+\coordinate (busy) at (0,-5.92);
+\foreach \p in {pA,pC,pB,pD} { \draw[bus] (\p.south) -- (\p.south |- busy); }
+\draw[bus] (2.02,-5.92) -- (13.81,-5.92);
+\draw[arr] (8.0,-5.92) -- (8.0,-6.12);
+
+\node[thm, anchor=north] (thm11) at (8.0, -6.12) {
+  \textbf{Theorem 1.1 (all $d\ge 2$):}
+  \texttt{MoharGeneral.mohar\_median\_abs\_bounds\_ge\_two}:
+  $-\sqrt{d-1}\le\lambda_\ell(G)\le\lambda_h(G)\le\sqrt{d-1}$\\
+  {\color{fcSlate}Lean 4.36.0 / Mathlib 4.36.0 kernel; $0$ \texttt{sorry}, $0$ \texttt{native\_decide};
+  axioms $\{$propext, Classical.choice, Quot.sound$\}$;}
+};
+
+% ---------- Extension band ----------
+\node[font=\scriptsize\bfseries, text=fcNavy, anchor=west] at (0.55, -7.95)
+  {Kernel-verified extensions ($64$ exported declarations $\cdot$ $52$ modules $\cdot$ $12{,}559$ LOC total):};
+
+\node[ext=fcTeal, anchor=north] (e64) at (2.72, -8.25) {
+  \textbf{Thm.~1.2: AJZ Conj.~6.4 ($\bar d\le d$)}\\
+  Disproofs (Lean):\\
+  $G_0=\mathrm{Petersen}\sqcup(K_4\square K_4)$: $n=26$, $\bar d=\tfrac{63}{13}$, $\lambda_\ell=-2$;\\
+  $E_8$-root $G_{\mathrm{conn}}$: $n=16$, $m=39$, $\bar d=\tfrac{39}{8}$, $\lambda_\ell=-2$.\\
+  Positive: bipartite, $\alpha\ge n/2$;\\
+  obstructions: rank-$2$ resolvent, $250$-point multiset.\\
+  {\color{fcNavy}\texttt{Conjecture64Disproof/Connected} ($17$ exports)}
+};
+\node[ext=fcAmber, anchor=north] (eGap) at (8.00, -8.25) {
+  \textbf{Thm.~1.3: non-projective-plane gaps}\\
+  $d=7$ (uncond., Bruck--Ryser $6$): $\lambda_h<\sqrt6-1/47{,}752{,}317{,}312$;\\
+  $d=11$ (cond.\ $\neg\mathrm{PP}(10)$): $\lambda_h<\sqrt{10}-1/4{,}572{,}158{,}008{,}704$;\\
+  $d=4$ (conn.\ non-bip.): $\lambda_h<\sqrt3-1/166{,}723{,}584$;\\
+  $P_d^2$ spectral defect; $Q(x)=(x^2-q)^2(d^2-x^2)$.\\
+  {\color{fcNavy}\texttt{NonProjectivePlaneGaps} ($10$ exports)}
+};
+\node[ext=fcCoral, anchor=north] (e62) at (13.28, -8.25) {
+  \textbf{Thm.~1.4: AJZ Conj.~6.2 ($\Delta\le 4$)}\\
+  Girth $\ge 7$: $\vert\lambda_h\vert,\vert\lambda_\ell\vert\le 5/4$;\\
+  sparse short cycles / cubic line graphs: $\le 7/5$;\\
+  induced-path, clique, balanced-partition criteria.\\
+  Obstructions: $22$-vertex girth-$5$;\\
+  $78$-vertex girth-$6$ degree-$\le 8$ moment no-go.\\
+  {\color{fcNavy}\texttt{Conjecture62Girth/Extensions} ($26$ exports)}
+};
+
+% ---------- Trust boundary ----------
+\node[note, anchor=north] (bound) at (8.0, -13.05) {
+  \textbf{Trust boundary.} Kernel: Theorems~1.1, 1.2(a--b), 1.3(a), 1.4 and Bruck--Ryser order $6$
+  ($7$ \texttt{General/}, $53$ \texttt{Extensions/}, $4$ \texttt{D4/}; zero \texttt{sorry}, standard axioms only).
+  Outside the kernel: Theorems~1.2(c--e), 1.3(b--c), 4.3 (analytic proofs and exact rational certificates).
+  $d=11$ is conditional on $\neg\mathrm{PP}(10)$; the $78$-vertex girth-$6$ moment tuple is supplied externally.
+  \textbf{Open:} Conjecture~6.2 for general connected non-bipartite graphs with $\Delta(G)\le 4$.
+};
+
+\end{tikzpicture}

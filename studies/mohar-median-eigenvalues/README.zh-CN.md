@@ -3,7 +3,7 @@
 > **一句话核心结论**：对任意整数 $d \ge 2$ 与任意最大度不超过 $d$ 的有限简单图 $G$，其上、下中位数特征值均满足 $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$；这完整解决了 Mohar（2015）猜想及 Acharya–Jiang–Zhang（2026）遗留的 64 个开放度数。同时，本文否定了平均度松弛猜想 6.4 的连通与不连通两种形式，证明了非射影平面度数下的定量谱隙，并对猜想 6.2 给出结构性上界与矩方法障碍。
 
 - **英文原题**：*Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps*
-- **论文全文**：[main.pdf](paper/main.pdf)（19 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（20 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)（`General/`、`Extensions/`、`D4/`，共 64 条导出声明）
 
 ---
@@ -108,4 +108,4 @@ flowchart TD
 4. **§4.1–§4.4**：先看 Theorem 4.1 的 $6$ 阶 Bruck–Ryser 有理证明，再看 $P_d^2$ 缺陷、$Q(x)$ 第六矩缺陷与高三角形/中三角形线性规划相变窗口。
 5. **§5–§6**：按围长、三次线图、诱导子图判据、8 阶矩不可行与 $n\le12$ 普查阅读猜想 6.2 的部分结果，并核对 §6.2 的 Lean 模块与声明表；最后阅读 §7 的五个开放问题。
 
-关键文件：`main.tex` 为论文源文件（19 页），`main.pdf` 为编译结果，[`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 用于复核仓库声明哈希；Lean 4 代码位于 [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)，解析与有理证书脚本位于论文所在的研究档案目录中。
+关键文件：`main.tex` 为论文源文件（20 页），`main.pdf` 为编译结果，[`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 用于复核仓库声明哈希；Lean 4 代码位于 [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)，解析与有理证书脚本位于论文所在的研究档案目录中。

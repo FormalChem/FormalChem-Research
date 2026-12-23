@@ -1,0 +1,135 @@
+\begin{tikzpicture}[
+  font=\sffamily,
+  >=Stealth,
+  topbox/.style={
+    rectangle, rounded corners=3pt, draw=fcNavy, fill=fcNavy!6, line width=0.85pt,
+    text width=14.5cm, align=center, inner sep=4.5pt, font=\scriptsize, text=fcNavy
+  },
+  step/.style={
+    rectangle, rounded corners=2.5pt, draw=#1, fill=#1!5, line width=0.7pt,
+    text width=3.62cm, minimum height=3.95cm, align=left, inner sep=4pt,
+    font=\scriptsize, text=fcSlate
+  },
+  bar/.style={
+    rectangle, rounded corners=2pt, draw=fcRule, fill=fcTint, line width=0.5pt,
+    text width=14.5cm, align=left, inner sep=3.5pt, font=\scriptsize, text=fcSlate
+  },
+  arr/.style={-{Stealth[length=1.9mm,width=1.25mm]}, draw=fcSlate, line width=0.65pt},
+  head/.style={font=\scriptsize\bfseries, text=fcNavy, anchor=west}
+]
+
+\node[topbox] (prob) at (8.0, 0.0)
+  {\textbf{ZZ (Clar covering) polynomial.} $\mathrm{ZZ}(H;\mathrm{X})=\sum_{(S,M)} \mathrm{X}^{|S|}$
+   enumerates Clar covers of a benzenoid system $H$; the conjecture asserts that its coefficient
+   sequence is weakly unimodal for every benzenoid $H$.};
+
+% ---------- Row A ----------
+\node[head] at (0.75, -1.08)
+  {(A) Unconditional weak unimodality for every catacondensed benzenoid system};
+
+\node[step=fcTeal, anchor=north] (a1) at (2.06, -1.42) {
+  \textbf{1. Lattice model}\\
+  hexagonal cells, corners, sides;\\
+  benzenoid conditions;\\
+  catacondensed $\Leftrightarrow$ dual tree;\\
+  $|V|=4h+2$, $|E|=5h+1$;\\
+  $\mathrm{ZZ}(\text{benzene})=2+\mathrm{X}$;\\
+  {\color{fcNavy}\texttt{IsBenzenoid},\\
+  \texttt{catacondensed}}
+};
+\node[step=fcTeal, anchor=north] (a2) at (5.91, -1.42) {
+  \textbf{2. Block-graph identity}\\
+  $\mathrm{ZZ}(H;\mathrm{X})=I(B(H);\mathrm{X}+1)$, |V(B)|=|H|\\
+  universal right-half antitonicity;\\
+  acenes; $|V|\le24$; $6$-hex\\
+  forest obstruction;\\
+  {\color{fcNavy}\texttt{blockgraph\_identity},\\
+  \texttt{right\_half\_antitone}}
+};
+\node[step=fcAmber, anchor=north] (a3) at (9.76, -1.42) {
+  \textbf{3. Kernel certificates}\\
+  Darroch mode bound;\\
+  $18$-panel / $9{,}727$-cell enclosure;\\
+  zero-offset LVZ Thm.~5.6;\\
+  \texttt{decide +kernel} / \texttt{Eq.refl};\\
+  {\color{fcNavy}\texttt{blockEnclosure}\\\texttt{CertificateHolds},\\
+  \texttt{lvzGeneralTheorem56\_}\\\texttt{holds}}
+};
+\node[step=fcCoral, anchor=north] (a4) at (13.61, -1.42) {
+  \textbf{4. Unconditional closure}\\
+  zero size cap, zero hypotheses;\\
+  every catacondensed $H$:\\
+  $\mathrm{ZZ}(H;\mathrm{X})$ weakly unimodal.\\
+  {\color{fcNavy}\texttt{catacondensed\_zzPoly\_}\\\texttt{unimodal\_unconditional}}\\
+  \texttt{Unconditional}\\\texttt{Catacondensed/Main.lean}
+};
+
+\foreach \a/\b in {a1/a2,a2/a3,a3/a4} { \draw[arr] (\a.east) -- (\b.west); }
+
+\node[bar, anchor=north] (info1) at (8.0, -5.58) {
+  \textbf{Lean~4.36.0 / Mathlib~v4.36.0 kernel.} $179$ root-buildable modules
+  ($84$ base modules, $21{,}347$ lines, $10$ entry modules exporting $86$ registered declarations;
+  $95$ closure modules, $3{,}373$ lines, $1{,}713$ non-unsafe constants audited);
+  zero \texttt{sorry}, zero custom \texttt{axiom}, zero \texttt{native\_decide};
+  axioms $\{$propext, Classical.choice, Quot.sound$\}$.
+};
+
+% ---------- Row B ----------
+\node[head] at (0.75, -6.95)
+  {(B) Unbounded log-concavity failure on the explicit comb family $\mathrm{comb}_k$};
+
+\node[step=fcTeal, anchor=north] (b1) at (2.06, -7.28) {
+  \textbf{1. Comb construction}\\
+  $18k+4$ cells: centre cell\\
+  $+\,3$ arms of $6k+1$ cells\\
+  at $120^\circ$ rotations; alternating;\\
+  catacondensed, Kekul\'ean;\\
+  {\color{fcNavy}\texttt{combSystem\_card},\\
+  \texttt{combSystem\_}\\\texttt{catacondensed},\\
+  \texttt{combSystem\_kekulean}}
+};
+\node[step=fcTeal, anchor=north] (b2) at (5.91, -7.28) {
+  \textbf{2. Transfer recursion}\\
+  $\mathrm{armStates}(t)$, $t=\mathrm{X}+1$;\\
+  $\mathrm{ZZ}(\mathrm{comb}_k;\mathrm{X})=$\\
+  $f_k^{3}+(\mathrm{X}+1)u_k^{3}$;\\
+  degree $9k+3$; weights $w_1,w_2,e_1,e_2$;\\
+  {\color{fcNavy}\texttt{armStates},\ \texttt{zzPoly\_comb},\\
+  \texttt{combTransfer\_tail}}
+};
+\node[step=fcAmber, anchor=north] (b3) at (9.76, -7.28) {
+  \textbf{3. Exact tail \& defect}\\
+  $c_{9k+3}=1$;\\
+  $c_{9k+2}=45\cdot2^{k}-9k-39$;\\
+  $c_{9k+1}\ge(5\cdot2^{k}-4)^{3}$;\\
+  $\rho_k\ge2^{k}/2025$;\\
+  $\forall M\,\exists H,m:\ c_{m-1}c_{m+1}>M c_m^{2}$\\
+  {\color{fcNavy}\texttt{zzPoly\_comb\_}\\\texttt{exponential\_bound},\\
+  \texttt{zz\_log\_concavity\_}\\\texttt{unbounded\_failure}}
+};
+\node[step=fcCoral, anchor=north] (b4) at (13.61, -7.28) {
+  \textbf{4. Separation}\\
+  every $\mathrm{comb}_k$: right-half\\
+  antitonic and weakly unimodal;\\
+  yet $\rho_k\ge2^{k}/2025$;\\
+  log-concavity fails;\\
+  unimodality holds.\\
+  {\color{fcNavy}\texttt{combSystem\_right\_}\\\texttt{half\_antitone},\\
+  \texttt{comb-unimodal}}
+};
+
+\foreach \a/\b in {b1/b2,b2/b3,b3/b4} { \draw[arr] (\a.east) -- (\b.west); }
+
+% ---------- Trust boundary ----------
+\node[bar, anchor=north] (bound) at (8.0, -11.52) {
+  \textbf{Trust boundary.} Settled unconditionally in the Lean~4.36.0 kernel: the lattice model,
+  block-graph identity, right-half antitonicity, small-order/acene unimodality, Darroch mode bound,
+  $18$-panel/$9{,}727$-cell enclosure, zero-offset LVZ no-valley theorem, unconditional catacondensed
+  unimodality, the full comb family, the pinned family and the two non-unimodal posets.
+  \textbf{Open:} weak unimodality for general pericondensed benzenoids (Problem~1.1).
+  The registry entry covers the catacondensed class only; the archived companion forest pathway
+  \texttt{forest\_shift\_unimodal} carries explicit binders and is superseded on all catacondensed systems.
+  Every $\mathrm{comb}_k$ refutes log-concavity, not unimodality.
+};
+
+\end{tikzpicture}
