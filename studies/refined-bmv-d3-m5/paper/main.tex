@@ -719,11 +719,24 @@ arithmetic.  The three regimes are:
   ($5\le m\le 10$), $a_i^{n/5}=a_i^m$ is an exact integer power in
   $(1+X_0)^5$ and $(1+Y_0)^5$, yielding $6\times 42=252$ exact polynomial
   certificates.
-\item \textbf{Non-multiples of $5$ in $26\le n\le 49$:} each fractional power
-  $(1+t)^{m/5}$ on $t\ge 0$ is bracketed between exact degree-$5$ lower and
-  degree-$6$ upper generalized binomial polynomials with common denominator
-  $11{,}250{,}000$.  Sign-respecting substitution gives a strict polynomial
-  lower bound for each boundary row, certified across all $42$ charts by $132$
+\item \textbf{Non-multiples of $5$ in $26\le n\le 49$:} write $m=5q+r$ with
+  $1\le r\le 4$ and $q\ge 5$, and on $t\ge0$ factor
+  \[
+    (1+t)^{m/5}=(1+t)^{q-5}\,(1+t)^{5+r/5}.
+  \]
+  The polynomial factor $(1+t)^{q-5}$ is extracted exactly; only the residual
+  power $(1+t)^{5+r/5}$, whose exponent satisfies $5<5+r/5\le 5.8<6$, is
+  bracketed between exact degree-$5$ lower and degree-$6$ upper generalized
+  binomial polynomials with common denominator $11{,}250{,}000$.  This
+  factorization is essential: a single degree-$6$ polynomial cannot bound
+  $(1+t)^{m/5}$ directly, since for $m=31$ one has $m/5=6.2>6$.  Sign-respecting
+  substitution gives a strict polynomial lower bound for each boundary row; on
+  rows with negative coefficients, the product of two one-dimensional brackets
+  $[a_{\mathrm{lo}},a_{\mathrm{hi}}]$ and $[b_{\mathrm{lo}},b_{\mathrm{hi}}]$
+  is estimated with the mixed-width correction
+  $a_{\mathrm{hi}}b_{\mathrm{hi}}-(a_{\mathrm{hi}}-a_{\mathrm{lo}})
+  (b_{\mathrm{hi}}-b_{\mathrm{lo}})$, while positive rows use
+  $a_{\mathrm{hi}}b_{\mathrm{hi}}$.  All $42$ charts are certified by $132$
   polynomial certificates.
 \end{enumerate}
 Together these establish fixed-order closure for every $1\le n\le 50$, so
@@ -808,12 +821,34 @@ Suppose $xs$ begins with an arithmetic progression $x_i=a+id$
   $\phi_{\mathrm{mid}}^2\le 2\phi_{\mathrm{left}}\phi_{\mathrm{right}}$
   propagates through any prefix prepended to a regular tail and across
   diagonal $(x,y)$-steps at $k=5$.
-\item For degree-$5$ monomials $(m_L,m_C,m_R)$ with
-  $m_L+m_R=2m_C$, integers $a,b,c>0$ with $c^2\le 2ab$, and
-  $M$-exponents $d_L+d_R=2d_C$, the inequality $Z^2\le 2LR$ yields
+\item Let $\alpha_L,\alpha_C,\alpha_R\in\N^3$ be exponent triples satisfying
+  $\alpha_L+\alpha_R=2\alpha_C$, and let
+  $m_X(s,v,w):=s^{\alpha_{X,1}}v^{\alpha_{X,2}}w^{\alpha_{X,3}}$
+  ($X\in\{L,C,R\}$) be the associated degree-$5$ monomials; then, for all
+  $s,v,w\ge0$,
+  \[
+    m_L(s,v,w)\,m_R(s,v,w)=m_C(s,v,w)^2.
+  \]
+  Let $d_L,d_C,d_R\in\N$ satisfy $d_L+d_R=2d_C$, so that
+  $M^{d_L}M^{d_R}=(M^{d_C})^2$ for $M\ge0$.  Write $L=M^{d_L}L_0$,
+  $R=M^{d_R}R_0$, and $Z=M^{d_C}Z_0$ with $L_0,R_0,Z_0\ge0$ and
+  $Z_0^2\le 2L_0R_0$.  Then
+  \[
+    Z^2=M^{d_L+d_R}Z_0^2\le 2\,(M^{d_L}L_0)(M^{d_R}R_0)=2LR.
+  \]
+  For integers $a,b,c>0$ with $c^2\le 2ab$, applying AM--GM to
+  $\sqrt{a\,L\,m_L}$ and $\sqrt{b\,R\,m_R}$ gives
+  \[
+    a\,L\,m_L+b\,R\,m_R
+    \;\ge\; 2\sqrt{ab\,LR\,m_Lm_R}
+    \;=\; 2\sqrt{ab}\,m_C\sqrt{LR}
+    \;\ge\; \sqrt{2ab}\,Z\,m_C
+    \;\ge\; c\,Z\,m_C,
+  \]
+  because $m_Lm_R=m_C^2$, $Z^2\le 2LR$, and $c^2\le 2ab$.  Hence, for all
+  $s,v,w\ge0$,
   \begin{equation}
-    a\,L\,m_L(s,v,w) + b\,R\,m_R(s,v,w) - c\,Z\,m_C(s,v,w) \;\ge\; 0
-    \qquad (s,v,w\ge 0).
+    a\,L\,m_L(s,v,w) + b\,R\,m_R(s,v,w) - c\,Z\,m_C(s,v,w) \;\ge\; 0.
     \label{eq:donor-amgm}
   \end{equation}
 \end{enumerate}
@@ -886,7 +921,7 @@ recorded there.
 \node[out=4.2cm] (b3) at (11.8,8.5) {$7\times6=42$ boundary charts};
 \node[base=4.4cm] (c1) at (2.2,6.2) {\textbf{Fixed order} $1\le n\le50$:\\$1$--$24$: exact bivariate certificates;\\multiples of $5$: $252$;\\$26$--$49$: $132$ envelope certificates};
 \node[st=4.4cm] (c2) at (7.0,6.2) {Fixed-order closure\\for $1\le n\le50$};
-\node[base=4.2cm] (d1) at (11.8,6.2) {\textbf{Tail} $n=51+M$, $M\ge0$:\\Newton basis, axis vanishing $i,j<4$,\\$5{,}303$ donors ($659$ at stage $51$)};
+\node[base=4.2cm] (d1) at (11.8,6.2) {\textbf{Tail} $n=51+M$, $M\ge0$:\\Newton basis, axis vanishing\\$i<4 \text{ or } j<4$,\\$5{,}303$ donors ($659$ at stage $51$)};
 \node[base=4.4cm] (d2) at (2.2,3.7) {\textbf{42/42 charts closed}:\\$18$ direct ($q_5,q_6,q_7$),\\$12$ dense ($q_1,q_2$),\\$12$ hybrid ($q_3,q_4$)};
 \node[st=4.4cm] (d3) at (7.2,3.7) {Tail closure + fixed-order closure\\$\Rightarrow$ all four assertions};
 \node[out=4.2cm] (e1) at (12.1,3.7) {Theorem~\ref{thm:main}: $(E_{n,5})$, $(L_{n,5})$, $(L_{5,n})$\\for all $n\ge1$, and $(\mathcal{C}_5)$};
@@ -1202,12 +1237,18 @@ $n/5$:
   modules (\code{fiveRows\_large}).
 \item \textbf{Non-multiples of $5$ in $26\le n\le 49$}
   (\code{EnvelopeCore.lean}, \code{EnvelopeCharts.lean},
-  \code{ThroughFifty.lean}): each fractional power $(1+t)^{m/5}$ on $t\ge 0$ is
-  bracketed by exact degree-$5$ lower and degree-$6$ upper generalized binomial
-  polynomials cleared by $\code{den}=11{,}250{,}000$ (\code{bracket},
-  \code{bounds}, \code{majorant}).  Sign-respecting substitution gives a strict
-  polynomial lower bound for each $R_k$, certified across all $42$ charts by
-  $132$ \code{Bound*} modules (\code{Envelope.strictRows\_finite}).
+  \code{ThroughFifty.lean}): for $m=5q+r$ ($1\le r\le4$, $q\ge5$),
+  \code{bounds} extracts the exact polynomial factor $(t+1)^{m/5-5}$ and
+  multiplies it by \code{bracket} at $r=m\bmod 5$, which brackets only the
+  residual power $(1+t)^{5+r/5}$ (exponent in $(5,5.8]$) by exact degree-$5$
+  lower and degree-$6$ upper generalized binomial polynomials cleared by
+  $\code{den}=11{,}250{,}000$.  The sign correction encoded in \code{majorant}
+  uses $a_{\mathrm{hi}}b_{\mathrm{hi}}$ for positive rows and
+  $a_{\mathrm{hi}}b_{\mathrm{hi}}-(a_{\mathrm{hi}}-a_{\mathrm{lo}})
+  (b_{\mathrm{hi}}-b_{\mathrm{lo}})$ for negative rows.  Sign-respecting
+  substitution gives a strict polynomial lower bound for each $R_k$, certified
+  across all $42$ charts by $132$ \code{Bound*} modules
+  (\code{Envelope.strictRows\_finite}).
 \end{enumerate}
 Together these give \code{strictRows\_through\_fifty}, so
 \code{TailReduction.lean} (\code{claims\_of\_tail}) reduces Theorem~\ref{thm:main}
@@ -1354,7 +1395,7 @@ Declaration & Module & Role \\
 \code{strictRows\_through\_fifty} & \code{ThroughFifty.lean} & Fixed-order closure $1\le n\le 50$ \\
 \code{claims\_of\_tail} & \code{TailReduction.lean} & Joins $n\le 50$ with stage $51+M$ \\
 \code{J}, \code{basis}, \code{two\_axes}, \code{pivot} & \code{Newton.lean} & Two-axis Newton exponential basis \\
-\code{pivot\_zero}, \code{residual\_zero} & \code{AxisBoundary.lean} & Fourth-order axis vanishing ($i,j<4$) \\
+\code{pivot\_zero}, \code{residual\_zero} & \code{AxisBoundary.lean} & Fourth-order axis vanishing ($i<4$ or $j<4$) \\
 \code{basis\_regular}, \code{adjacent}, \code{initial\_bound} & \code{EqualSpacing.lean} & Regular-spacing log-concavity \\
 \code{donor\_sound}, \code{suffix\_bound} & \code{Transfers.lean} & AM--GM transfer soundness \\
 \code{weighted\_charge}, \code{series\_of\_residuals} & \code{Ledger.lean} & Residual positivity implies series $\ge 0$ \\

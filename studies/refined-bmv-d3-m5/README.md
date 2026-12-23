@@ -36,7 +36,7 @@ only the in-tree `lake build` command.
 
 ## Contents
 
-- `paper/` — 17-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
 - `workspaces/Phase7D3M5AllN/` — the 5,100-module all-$n$ development and its `verify.py` runner (5,101 files, 33 MB); archived in the tag `v3.0-pre-overhaul-archive` with sibling pointer `workspaces/Phase7D3M5AllN.ARCHIVE.md`.
 - `evidence/` — contains `phase6_design/probes/certificate_dagger4_false.json` (the `dagger4` witness); superseded drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 

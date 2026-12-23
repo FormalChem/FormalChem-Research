@@ -617,9 +617,11 @@ the strict inequality $E_8(\Ycrit)<\Ueight$).}
 \subsection{Rational exponential enclosures, upper witness, and weak-pair budget}
 
 To evaluate $V_3(r)$ rigorously in rational arithmetic, we bound $e^x$ for
-$\abs{x} \le 8$ by range reduction
-$e^x = (e^{\abs{x}/16})^{16}$ with degree-$10$ Taylor remainder on
-$[0,1/2]$, propagate through
+$\abs{x} \le 8$ by range reduction with degree-$10$ Taylor remainder on
+$[0,1/2]$: for $x \ge 0$ we use $e^x = (e^{x/16})^{16}$, while for $x < 0$
+we use the reciprocal form $e^x = (e^{\abs{x}/16})^{-16}$; if
+$e^{\abs{x}/16} \in [L,U]$ with $L>0$, then $e^x \in [U^{-16}, L^{-16}]$
+(the interval endpoints are reversed).  We propagate through
 $V_3(r) = (e^{3(1-r)} - 1)^2 - 1$, and apply outward dyadic rounding at $64$ bits.
 Evaluating the check on the $10^{-19}$-scaled integer grid witness yields the
 strict upper bound
@@ -1184,18 +1186,48 @@ Because $B_{\mathrm{ref}}$ is an explicit rational approximation in the
 $18$-coordinate triangular gauge chart whereas $\Ycrit$ is the exact irrational
 stationary point constructed in Section~\ref{sec:attainment-critical}, an exact
 translation and rotation in the $(y,z)$-plane maps $\Ycrit$ into the triangular
-chart, and one certifies the squared-distance error
-$\mathrm{DistErr}(B_{\mathrm{ref}}, \Ycrit) \le \varepsilon$.  Applying the
-Cauchy--Schwarz triangle inequality transports the localization bound to the
-exact critical point $\Ycrit$:
+chart.  The transfer proof keeps three rational parameters separate, as in
+\code{Rigidity.lean}: the localization tolerance $d$ of
+\eqref{eq:box-error}, the reference squared-distance error $e$, and the
+Procrustes parameter $\varepsilon$.  The rational certificate verifies
+$0 \le \varepsilon < \lambda_0 = 5205831/4194304$, $R = 15/512$,
+$\varepsilon^2 \le 2 R^2 (\lambda_0 - \varepsilon)$, and, with
+\[
+  s \;:=\; 2\varepsilon^2 - d - e,
+\]
+the slack conditions $s \ge 0$ and $4de \le s^2$
+(numerically $d \approx 0.0041056550$, $\varepsilon \approx 0.045308$,
+$2\varepsilon^2 \approx 0.00410565$); the reference bound is
+$\mathrm{DistErr}(B_{\mathrm{ref}}, \Ycrit) \le e$, while
+$\mathrm{DistErr}(\sigma \cdot X, B_{\mathrm{ref}}) \le d$ is the localization
+bound.  To transfer the localization bound to $\Ycrit$, for each unordered pair
+$q=\{i,j\}\subset\{1,\dots,8\}$ set
+$f_q := \lVert x_{\sigma(i)} - x_{\sigma(j)}\rVert^2 - \norm{b_i - b_j}^2$
+and
+$g_q := \norm{b_i - b_j}^2 - \lVert y^\star_i - y^\star_j\rVert^2$.
+Then
+\[
+  \mathrm{DistErr}(\sigma \cdot X, Y^\star)
+  = \sum_q (f_q + g_q)^2
+  = \mathrm{DistErr}(\sigma \cdot X, B_{\mathrm{ref}})
+    + \mathrm{DistErr}(B_{\mathrm{ref}}, Y^\star)
+    + 2\sum_q f_q g_q .
+\]
+The Cauchy--Schwarz inequality gives
+$\bigl(\sum_q f_q g_q\bigr)^2 \le
+\mathrm{DistErr}(\sigma\cdot X,B_{\mathrm{ref}})\,
+\mathrm{DistErr}(B_{\mathrm{ref}},Y^\star) \le de$, and
+$4de \le s^2$ with $s\ge0$ implies
+$2\sum_q f_q g_q \le 2\sqrt{de} \le s$.  Hence
 \begin{equation}
-  \mathrm{DistErr}(\sigma \cdot X, \Ycrit) \;\le\; 2\,\varepsilon^2,
+  \mathrm{DistErr}(\sigma \cdot X, \Ycrit)
+  \;\le\; d + e + 2\sqrt{de} \;\le\; d + e + s \;=\; 2\,\varepsilon^2,
   \label{eq:transfer-bound}
 \end{equation}
-where the rational parameters satisfy
-$0 \le \varepsilon < \lambda_0 = 5205831/4194304$, $R = 15/512$, and
-$\varepsilon^2 \le 2 R^2 (\lambda_0 - \varepsilon)$
-(numerically $\varepsilon \approx 0.045308$, $2\varepsilon^2 \approx 0.00410565$).
+equivalently $(\sqrt d+\sqrt e)^2=d+e+2\sqrt{de}\le d+e+s=2\varepsilon^2$.
+(Using only $\mathrm{DistErr}(B_{\mathrm{ref}},\Ycrit)\le\varepsilon$ would
+not justify the transfer; the certificate supplies the separate bounds $d$ and
+$e$ together with the two slack inequalities.)
 
 Next, quantitative orthogonal Procrustes alignment \cite{Schonemann1966}
 gives:
@@ -1578,9 +1610,12 @@ text.
 
 \paragraph{Rational exponential enclosures and the rational witness.}
 To evaluate $V_3(r)$ rigorously in rational arithmetic inside the kernel
-(\code{Potential.lean}), $e^x$ for $\abs{x} \le 8$ is bounded by range
-reduction $e^x = (e^{\abs{x}/16})^{16}$ with degree-$10$ Taylor remainder on
-$[0,1/2]$ (\code{expRange\_sound}), propagated through
+(\code{Potential.lean}), $e^x$ for $\abs{x} \le 8$ is bounded with
+degree-$10$ Taylor remainder on $[0,1/2]$ (\code{expRange\_sound}): for
+$x \ge 0$ one uses $e^x = (e^{x/16})^{16}$, whereas for $x < 0$ one uses
+$e^x = (e^{\abs{x}/16})^{-16}$ and reverses the interval endpoints, so that
+$e^{\abs{x}/16} \in [L,U]$ with $L>0$ implies $e^x \in [U^{-16}, L^{-16}]$.
+The bounds are propagated through
 $V_3(r) = (e^{3(1-r)} - 1)^2 - 1$ (\code{pairRange\_sound}), and rounded
 outwardly at $64$-bit dyadic precision (\code{dyadic\_sound}).  Evaluating
 \code{witnessCheck} (\code{Witness.lean}) on the $10^{-19}$-scaled integer grid
@@ -1737,8 +1772,8 @@ Declaration & Module & Role \\
 \code{model}, \code{model\_distance}, \code{model\_gram}, \code{contraction\_root} & \code{Morse8Lean/Orbit.lean}, \code{Contraction.lean} & $4$-parameter $\Dtwod$ model \& Banach contraction \\
 \code{criticalPoint}, \code{critical\_free}, \code{critical\_stationary}, \code{critical\_gram} & \code{Morse8Lean/Critical.lean} & Exact critical point $\Ycrit$ \& $\lambda_0 = 5205831/4194304$ \\
 \code{critical\_symmetry}, \code{generator\_relations} & \code{Morse8Lean/Symmetry.lean} & Explicit $\Dtwod$ generators $S_4$ and $\sigma_d$ \\
-\code{five/six/seven\_rank\_floor}, \code{rank\_delete}, \code{high\_degree\_excluded} & \code{Morse8Lean/RankFive.lean} & Rank-$3$ moment floors \& degree-deletion bounds \\
-\code{diameter\_five/six/seven/eight} & \code{Morse8Lean/Diameter.lean} & Field-free pair-sum diameter ceilings \\
+\code{five\_rank\_floor}, \code{six\_rank\_floor}, \code{seven\_rank\_floor}, \code{rank\_delete}, \code{high\_degree\_excluded} & \code{Morse8Lean/RankFive.lean} & Rank-$3$ moment floors \& degree-deletion bounds \\
+\code{diameter\_five}, \code{diameter\_six}, \code{diameter\_seven}, \code{diameter\_eight} & \code{Morse8Lean/Diameter.lean} & Field-free pair-sum diameter ceilings \\
 \code{seven\_floor}, \code{seven\_reduction}, \code{seven\_excluded}, \code{candidate\_floor7} & \code{Morse8Lean/Seven.lean}, \code{SeptetCatalogue} & Complete $40$-graph $7$-point floor $E_7 \ge L_7$ \\
 \code{NewtonData.localize}, \code{anchor\_valid}, \code{into\_chart}, \code{routed} & \code{Morse8Lean/SevenNewton.lean}, \code{SevenAnchor.lean}, \code{SevenChart.lean} & $21$-distance Newton tube ($10^{-23}$) \& chart map \\
 \code{virtual\_seven}, \code{radial\_all}, \code{triangle\_all}, \code{separation\_of\_seven} & \code{Morse8Lean/Virtual.lean}, \code{SeparationTails.lean}, \code{Strong.lean} & Virtual-particle virial separation $r_{\min} \ge 0.7974$ \\
@@ -1751,7 +1786,7 @@ Declaration & Module & Role \\
 \code{boxError\_sound}, \code{localizedBox\_sound}, \code{Outside} & \code{Morse8Lean/LocalizedBox.lean} & Candidate $G_{390}$ box-error localization \\
 \code{chart\_fits}, \code{reference\_sound}, \code{transfer}, \code{move\_reference} & \code{Morse8Lean/Gauge.lean}, \code{Rigidity.lean}, \code{Assembly.lean} & Reference-point transfer from \code{centreLarger} \\
 \code{procrustes\_glue\_of\_distance\_bound}, \code{sliced\_hessian\_strict\_minimum} & \code{GeneralRigidityUniqueness.lean} & Quantitative Procrustes gluing \& Taylor coercivity \\
-\code{slices\_valid}, \code{checkedStart}, \code{checkedEnd}, \code{local\_certificate}, \code{local\_strict} & \code{Morse8Lean/SliceBounds.lean}, \code{FactorStart/End.lean}, \code{Local.lean} & $32$-slice integrated Hessian certificate ($R=15/512$) \\
+\code{slices\_valid}, \code{checkedStart}, \code{checkedEnd}, \code{local\_certificate}, \code{local\_strict} & \code{Morse8Lean/SliceBounds.lean}, \code{FactorStart.lean}, \code{FactorEnd.lean}, \code{Local.lean} & $32$-slice integrated Hessian certificate ($R=15/512$) \\
 \code{morse4\_global\_min\_and\_unique}, \code{morse8\_structural\_phase\_transition} & \code{MorseSeparationAndTransition.lean} & Exact $N=4$ tetrahedron \& $\rho=3$/$6$ transition \\
 \bottomrule
 \end{tabular}
