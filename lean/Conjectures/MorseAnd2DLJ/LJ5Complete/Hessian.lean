@@ -33,53 +33,37 @@ private theorem path (Y D : Config 2 5) (i j : Fin 5) (t : ℝ) :
   simp only [sqDist,projection,segment,q,Fin.sum_univ_two]
   ring
 
-private theorem shiftBound {Z : Points 2 5} (near : frobSq (Z-reference) ≤ 1/10^8)
-    (i j : Fin 5) (ne : i ≠ j) (b : sqDist trapezoid i j ≤ 4) :
-    sqDist trapezoid i j-1/1000 ≤ sqDist Z i j ∧ sqDist Z i j ≤ sqDist trapezoid i j+1/1000 := by
-  let E := Z-reference
-  have s : sqDist E i j ≤ 2/10^8 := by linarith [edgeBound E i j ne,show frobSq E ≤ 1/10^8 from near]
-  have l : 0 ≤ sqDist E i j := Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have t : (projection trapezoid E i j)^2 ≤ 8/10^8 := by
-    linarith [cs trapezoid E i j,mul_le_mul_of_nonneg_right b l]
-  have e := path trapezoid E i j 1
-  rw [show segment trapezoid E 1 = Z by funext i j; simp [segment,E]] at e
-  unfold q at e
-  constructor <;> nlinarith only [s,l,t,e]
-
-private theorem shortEdge {Z : Points 2 5} (near : frobSq (Z-reference) ≤ 1/10^8)
+private theorem shortEdge {Z : Points 2 5} (near : frobSq (Z-reference) ≤ (85/1000)^2)
     (D : Points 2 5) (i j : Fin 5) (ne : i ≠ j)
-    (b : sqDist trapezoid i j ∈ Set.Icc (991/1000:ℝ) (1009/1000)) :
-    0 < sqDist Z i j ∧ 25*(projection trapezoid D i j)^2-2*sqDist D i j ≤
+    (b : sqDist Z i j ∈ Set.Icc (96/100:ℝ) (1024/1000)) :
+    0 < sqDist Z i j ∧ 312/10*(projection trapezoid D i j)^2-31/10*sqDist D i j ≤
       hess (sqDist Z i j) (projection Z D i j) (sqDist D i j) 0 := by
-  obtain ⟨l,r⟩ := shiftBound near i j ne (by linarith [b.2])
-  have lo : 99/100 ≤ sqDist Z i j := by linarith [b.1]
-  have hi : sqDist Z i j ≤ 101/100 := by linarith [b.2]
+  have lo := b.1
+  have hi := b.2
   have hx : 0 < sqDist Z i j := by linarith
   refine ⟨hx,?_⟩
-  have h : 14 ≤ 42/(sqDist Z i j)^8-24/(sqDist Z i j)^5 := by
+  have h : 13 ≤ 42/(sqDist Z i j)^8-24/(sqDist Z i j)^5 := by
     field_simp
     linarith [pow_le_pow_left₀ hx.le hi 8,pow_le_pow_left₀ hx.le hi 3]
-  have u : -1/4 ≤ g (sqDist Z i j) := by
+  have u : -95/100 ≤ g (sqDist Z i j) := by
     unfold g
     field_simp
     linarith [pow_le_pow_left₀ (by norm_num) lo 7,pow_le_pow_left₀ (by norm_num) lo 3]
   have hd : 0 ≤ sqDist D i j := Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have m : (projection Z D i j-projection trapezoid D i j)^2 ≤ 2/10^8*sqDist D i j := by
+  have m : (projection Z D i j-projection trapezoid D i j)^2 ≤ 2*(85/1000)^2*sqDist D i j := by
     rw [show projection Z D i j-projection trapezoid D i j =
       projection (Z-reference) D i j by simp only [projection,subval]; ring]
     exact (cs _ _ _ _).trans (mul_le_mul_of_nonneg_right (by
       linarith [edgeBound (Z-reference) i j ne]) hd)
   simp only [hess,q,mul_zero,zero_mul,show (0:ℝ)^2 = 0 by norm_num,add_zero]
   linarith only [mul_le_mul_of_nonneg_right h (sq_nonneg (2*projection Z D i j)),
-    mul_le_mul_of_nonneg_right u hd,m,hd,sq_nonneg (2*projection Z D i j-projection trapezoid D i j),
+    mul_le_mul_of_nonneg_right u hd,m,hd,sq_nonneg (5*projection Z D i j-3*projection trapezoid D i j),
     sq_nonneg (projection trapezoid D i j),sq_nonneg (projection Z D i j)]
 
-private theorem longEdgeH {Z : Points 2 5} (near : frobSq (Z-reference) ≤ 1/10^8)
-    (D : Points 2 5) (i j : Fin 5) (ne : i ≠ j)
-    (b : sqDist trapezoid i j ∈ Set.Icc (296/100:ℝ) 4) :
-    0 < sqDist Z i j ∧ -2*sqDist D i j ≤
+private theorem longEdgeH {Z : Points 2 5}
+    (D : Points 2 5) (i j : Fin 5) (lo : 266/100 ≤ sqDist Z i j) :
+    0 < sqDist Z i j ∧ -31/10*sqDist D i j ≤
       hess (sqDist Z i j) (projection Z D i j) (sqDist D i j) 0 := by
-  have lo : 295/100 ≤ sqDist Z i j := by linarith [b.1,(shiftBound near i j ne b.2).1]
   have hx : 0 < sqDist Z i j := by linarith
   refine ⟨hx,?_⟩
   have hd : 0 ≤ sqDist D i j := Finset.sum_nonneg fun _ _ => sq_nonneg _
@@ -95,7 +79,7 @@ private theorem longEdgeH {Z : Points 2 5} (near : frobSq (Z-reference) ≤ 1/10
   simp only [hess,q,mul_zero,zero_mul,show (0:ℝ)^2 = 0 by norm_num,add_zero]
   rw [div_eq_mul_inv] at m
   rw [div_eq_mul_inv (-(1/2):ℝ)] at l
-  linarith only [m,mul_le_mul_of_nonneg_right l (sq_nonneg (2*projection Z D i j)),
+  linarith only [m,hd,mul_le_mul_of_nonneg_right l (sq_nonneg (2*projection Z D i j)),
     mul_le_mul_of_nonneg_right u hd]
 
 private theorem spread (D : Points 2 5) (hs : rigidSlice reference D) :
@@ -105,23 +89,30 @@ private theorem spread (D : Points 2 5) (hs : rigidSlice reference D) :
   norm_num [pairs5,sqDist,frobSq,Fin.sum_univ_succ] at x y ⊢
   linarith only [congrArg (fun a : ℝ => a^2) x,congrArg (fun a : ℝ => a^2) y]
 
+def tube (X : Config 2 5) : Prop :=
+  let s := Set.Icc (96/100:ℝ) (1024/1000);
+  266/100 ≤ sqDist X 0 1 ∧ 266/100 ≤ sqDist X 0 3 ∧ 266/100 ≤ sqDist X 1 2 ∧
+  sqDist X 0 4 ∈ s ∧ sqDist X 1 4 ∈ s ∧ sqDist X 0 2 ∈ s ∧ sqDist X 1 3 ∈ s ∧
+  sqDist X 2 3 ∈ s ∧ sqDist X 2 4 ∈ s ∧ sqDist X 3 4 ∈ s
+
 set_option maxHeartbeats 3000000 in
-theorem hessian (Z D : Points 2 5) (near : frobSq (Z-reference) ≤ 1/10^8)
-    (hs : rigidSlice reference D) :
+theorem wide_hessian (Z D : Points 2 5) (near : frobSq (Z-reference) ≤ (85/1000)^2)
+    (bounds : tube Z) (hs : rigidSlice reference D) :
     CollisionFree Z ∧
     HasDerivAt (fun t => ljEnergy 2 5 (segment Z D t)) (sumAlong slope Z D 0) 0 ∧
     HasDerivAt (sumAlong slope Z D) (sumAlong hess Z D 0) 0 ∧
-    5/2*frobSq D ≤ sumAlong hess Z D 0 := by
-  have b01 := longEdgeH near D 0 1 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b02 := shortEdge near D 0 2 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b03 := longEdgeH near D 0 3 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b04 := shortEdge near D 0 4 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b12 := longEdgeH near D 1 2 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b13 := shortEdge near D 1 3 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b14 := shortEdge near D 1 4 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b23 := shortEdge near D 2 3 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b24 := shortEdge near D 2 4 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
-  have b34 := shortEdge near D 3 4 (by decide) (by norm_num [sqDist,trapezoid,Fin.sum_univ_two])
+    1/10*frobSq D ≤ sumAlong hess Z D 0 := by
+  obtain ⟨r01,r03,r12,r04,r14,r02,r13,r23,r24,r34⟩ := bounds
+  have b01 := longEdgeH D 0 1 r01
+  have b03 := longEdgeH D 0 3 r03
+  have b12 := longEdgeH D 1 2 r12
+  have b02 := shortEdge near D 0 2 (by decide) r02
+  have b04 := shortEdge near D 0 4 (by decide) r04
+  have b13 := shortEdge near D 1 3 (by decide) r13
+  have b14 := shortEdge near D 1 4 (by decide) r14
+  have b23 := shortEdge near D 2 3 (by decide) r23
+  have b24 := shortEdge near D 2 4 (by decide) r24
+  have b34 := shortEdge near D 3 4 (by decide) r34
   have hf : CollisionFree Z := by
     have pos (i j : Fin 5) (lt : i < j) : 0 < sqDist Z i j := by
       fin_cases i <;> fin_cases j <;> norm_num [Fin.lt_def] at lt <;>

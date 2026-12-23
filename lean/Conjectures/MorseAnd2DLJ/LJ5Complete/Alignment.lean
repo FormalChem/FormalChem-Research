@@ -5,8 +5,8 @@ namespace MorseAnd2DLJ
 noncomputable section
 open Five
 
-private theorem invariant5 : SymmetryInvariant (ljEnergy 2 5) := by
-  rintro X _ ⟨σ,g,rfl⟩
+private theorem same5 (X : Points 2 5) (σ : Five.Perm) (g : RigidMotion 2) (a b : Fin 5) :
+    sqDist (g.act (GeneralRigidityUniqueness.relabel σ X)) a b = sqDist X (σ a) (σ b) := by
   let Y := GeneralRigidityUniqueness.relabel σ X
   let Q : OrthogonalMatrix 2 := g.orthogonal
   have hQ : Q * Qᵀ = 1 := (Matrix.mem_orthogonalGroup_iff _ _).mp g.orthogonal.property
@@ -20,23 +20,26 @@ private theorem invariant5 : SymmetryInvariant (ljEnergy 2 5) := by
     change sqDist (GeneralRigidityUniqueness.translate g.translation (Y*Q)) i j = _
     rw [show sqDist (GeneralRigidityUniqueness.translate g.translation (Y*Q)) i j = sqDist (Y*Q) i j by
       simp only [GeneralRigidityUniqueness.translate,of_apply,sqDist,add_sub_add_right_eq_sub],formula,he,← formula]
-  change ljEnergy 2 5 X = ljEnergy 2 5 (g.act Y)
+  exact same a b
+
+private theorem invariant5 : SymmetryInvariant (ljEnergy 2 5) := by
+  rintro X _ ⟨σ,g,rfl⟩
   unfold ljEnergy
-  simp_rw [same]
+  simp_rw [same5]
   exact (Five.invariant X σ ljPair (by norm_num [ljPair])).symm
 
-private theorem conditioning : gramLower (1/2) ((GeneralRigidityUniqueness.center reference)ᵀ * GeneralRigidityUniqueness.center reference) := by
+private theorem conditioning : gramLower (89/100) ((GeneralRigidityUniqueness.center reference)ᵀ * GeneralRigidityUniqueness.center reference) := by
   intro v
   norm_num [Function.swap,quadratic,dotProduct,mulVec,Matrix.mul_apply,transpose_apply,
     GeneralRigidityUniqueness.center,GeneralRigidityUniqueness.translate,centerShift,reference,trapezoid,Fin.sum_univ_succ]
   linarith only [sq_nonneg (v 0),sq_nonneg (v 1)]
 
 private theorem align5 (X : Points 2 5) (σ : Equiv.Perm (Fin 5))
-    (hd : distanceError (GeneralRigidityUniqueness.relabel σ X) reference ≤ 1/10^8) :
+    (hd : distanceError (GeneralRigidityUniqueness.relabel σ X) reference ≤ 2*(104/1000:ℝ)^2) :
     ∃ Z : Points 2 5, congruent X Z ∧ rigidSlice reference (Z-reference) ∧
-      frobSq (Z-reference) ≤ 1/10^8 := by
+      frobSq (Z-reference) ≤ (85/1000)^2 := by
   obtain ⟨W,hw,s,n⟩ := procrustes_glue_of_distance_bound X (GeneralRigidityUniqueness.center reference) σ
-    (Dmax := 8/100000) (R := 1/10000) (centered_center _) conditioning
+    (Dmax := 104/1000) (R := 85/1000) (centered_center _) conditioning
     (by
       have e (i j : Fin 5) : sqDist (GeneralRigidityUniqueness.center reference) i j = sqDist reference i j := by
         simp only [GeneralRigidityUniqueness.center,GeneralRigidityUniqueness.translate,of_apply,sqDist,add_sub_add_right_eq_sub]
@@ -90,16 +93,61 @@ private theorem common5 {X Y Z : Points 2 5} (hx : congruent X Z) (hy : congruen
   rw [← vecMul_vecMul, ← add_vecMul, ← add_sub_assoc, t, add_sub_cancel_right,
     vecMul_vecMul, hr, vecMul_one]
 
-/-- Two minimizers localized by squared distances to the same rational trapezoid
-are congruent. Each may use a different labeling. -/
-theorem lj5_localized_minimizers_congruent (X Y : Config 2 5)
+private theorem spanEdge (X : Points 2 5) (i j : Fin 5) (hne : i ≠ j) :
+    sqDist X i j ≤ 2*frobSq X := by
+  let r := fun k => ∑ l, X k l ^ 2
+  have le : ∑ k ∈ ({i,j} : Finset (Fin 5)), r k ≤ frobSq X :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+      (fun _ _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  simp [r,hne,Fin.sum_univ_two] at le
+  simp only [sqDist,Fin.sum_univ_two]
+  linarith only [le,sq_nonneg (X i 0+X j 0),sq_nonneg (X i 1+X j 1)]
+
+private theorem transported {X Z : Points 2 5} (rx : region X) (c : congruent X Z)
+    (b : frobSq (Z-reference) ≤ (85/1000)^2) : region Z := by
+  let good (x : ℝ) := 268/100 ≤ x ∨ x ∈ Set.Icc (976/1000:ℝ) (1024/1000)
+  have dich (i j : Fin 5) (ne : i ≠ j) : good (sqDist X i j) := by
+    suffices t : ∀ i j : Fin 5, i < j → good (sqDist X i j) by
+      rcases lt_or_gt_of_ne ne with h|h
+      · exact t _ _ h
+      · rw [Five.sym X j i]; exact t _ _ h
+    obtain ⟨r01,r03,r12,r04,r14,r02,r13,r23,r24,r34⟩ := rx
+    intro a d lt
+    fin_cases a <;> fin_cases d <;> norm_num [Fin.lt_def] at lt <;>
+      first | exact Or.inl r01 | exact Or.inl r03 | exact Or.inl r12 | exact Or.inr r04 |
+        exact Or.inr r14 | exact Or.inr r02 | exact Or.inr r13 | exact Or.inr r23 |
+        exact Or.inr r24 | exact Or.inr r34
+  have gz (i j : Fin 5) (ne : i ≠ j) : good (sqDist Z i j) := by
+    obtain ⟨σ,g,rfl⟩ := c
+    rw [same5]
+    exact dich _ _ (σ.injective.ne ne)
+  have close (i j : Fin 5) (ne : i ≠ j) :
+      sqDist Z i j ≤ 2*sqDist reference i j + 3/100 ∧
+      sqDist reference i j ≤ 2*sqDist Z i j + 3/100 := by
+    have h := (spanEdge _ i j ne).trans (mul_le_mul_of_nonneg_left b (by norm_num))
+    simp only [sqDist,Matrix.sub_apply,Fin.sum_univ_two] at h ⊢
+    constructor
+    · linarith only [h,sq_nonneg (Z i 0-Z j 0-2*(reference i 0-reference j 0)),
+        sq_nonneg (Z i 1-Z j 1-2*(reference i 1-reference j 1))]
+    · linarith only [h,sq_nonneg (reference i 0-reference j 0-2*(Z i 0-Z j 0)),
+        sq_nonneg (reference i 1-reference j 1-2*(Z i 1-Z j 1))]
+  have lo (i j : Fin 5) (ne : i ≠ j) (w : 29/10 ≤ sqDist reference i j) : 268/100 ≤ sqDist Z i j :=
+    (gz i j ne).resolve_right (fun h => by linarith only [w,(close i j ne).2,h.2])
+  have hi (i j : Fin 5) (ne : i ≠ j) (w : sqDist reference i j ≤ 11/10) :
+      sqDist Z i j ∈ Set.Icc (976/1000:ℝ) (1024/1000) :=
+    (gz i j ne).resolve_left (fun h => by linarith only [w,(close i j ne).1,h])
+  refine ⟨lo 0 1 (by decide) ?_,lo 0 3 (by decide) ?_,lo 1 2 (by decide) ?_,
+    hi 0 4 (by decide) ?_,hi 1 4 (by decide) ?_,hi 0 2 (by decide) ?_,hi 1 3 (by decide) ?_,
+    hi 2 3 (by decide) ?_,hi 2 4 (by decide) ?_,hi 3 4 (by decide) ?_⟩ <;>
+    norm_num [sqDist,reference,trapezoid,Fin.sum_univ_two]
+
+theorem lj5_candidate_unique (X Y : Config 2 5)
     (hx : GlobalMinimizer (ljEnergy 2 5) X) (hy : GlobalMinimizer (ljEnergy 2 5) Y)
-    (σ τ : Equiv.Perm (Fin 5))
-    (dx : distanceError (GeneralRigidityUniqueness.relabel σ X) reference ≤ 1/10^8)
-    (dy : distanceError (GeneralRigidityUniqueness.relabel τ Y) reference ≤ 1/10^8) :
-    congruent X Y := by
-  obtain ⟨U,cu,su,bu⟩ := align5 X σ dx
-  obtain ⟨V,cv,sv,bv⟩ := align5 Y τ dy
+    (mx : mask X = 21) (my : mask Y = 21) : congruent X Y := by
+  obtain ⟨rx,dx⟩ := candidate_region X hx mx
+  obtain ⟨ry,dy⟩ := candidate_region Y hy my
+  obtain ⟨U,cu,su,bu⟩ := align5 X (Equiv.refl _) dx
+  obtain ⟨V,cv,sv,bv⟩ := align5 Y (Equiv.refl _) dy
   have mu := (congruent_globalMinimizer invariant5 cu).mp hx
   have mv := (congruent_globalMinimizer invariant5 cv).mp hy
   have s : rigidSlice reference (V-U) := by
@@ -109,7 +157,7 @@ theorem lj5_localized_minimizers_congruent (X Y : Config 2 5)
       change (∑ i, ((V-reference) i a - (U-reference) i a)) = 0
       rw [Finset.sum_sub_distrib,sv.1 a,su.1 a,sub_self]
     · rw [transpose_sub,Matrix.sub_mul,transpose_sub,sv.2,su.2]
-  have eq := lj5_slice_stationary_unique U V bu bv s
+  have eq := lj5_slice_stationary_unique U V bu bv (transported rx cu bu) (transported ry cv bv) s
     (lj5_global_minimizer_stationary U mu) (lj5_global_minimizer_stationary V mv)
   exact common5 cu (eq.symm ▸ cv)
 
