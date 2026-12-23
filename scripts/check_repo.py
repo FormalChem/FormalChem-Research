@@ -47,9 +47,15 @@ def is_archive_entry(node):
 
 def unknown_archive_statuses(node, prefix=""):
     if isinstance(node, dict):
-        if "archive_status" in node and node["archive_status"] not in ALLOWED_ARCHIVE_STATUSES:
+        status = node.get("archive_status")
+        if "archive_status" in node and status not in ALLOWED_ARCHIVE_STATUSES:
             label = node.get("path") or node.get("name") or prefix or "<entry>"
-            yield f"{label}: unknown archive_status {node['archive_status']!r} (expected one of {sorted(ALLOWED_ARCHIVE_STATUSES)})"
+            yield f"{label}: unknown archive_status {status!r} (expected one of {sorted(ALLOWED_ARCHIVE_STATUSES)})"
+        elif status == "in_tree":
+            stray = sorted(k for k in node if k.startswith("archive_") and k != "archive_status")
+            if stray:
+                label = node.get("path") or node.get("name") or prefix or "<entry>"
+                yield f"{label}: archive_status='in_tree' must not carry archive metadata fields {stray}"
         for key, value in node.items():
             yield from unknown_archive_statuses(value, f"{prefix}.{key}" if prefix else key)
     elif isinstance(node, list):
