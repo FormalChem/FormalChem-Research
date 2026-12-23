@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：在任意特征零的代数闭域上，对任意 $3 \le d \le v$，CCSD 截断耦合簇代数簇的仿射约化零点集 $Z_{\mathrm{CCSD}}(d,v)$ 满足期望余维完全交谓词 $\operatorname{krullDim} Z+\mathcal E=\mathcal V$（不声称原方程生成 vanishing ideal、处处局部完全交或排除非约化结构），当且仅当 $(d,v)\in\{(3,3),(3,4),(3,5),(4,4)\}$；四个正例由 $\mathrm{GL}(d)\times\mathrm{GL}(v)$ 单激发秩分层给出精确的层维数与核维数，其余情形由计数机制 $(\mathrm D)$ 或单激发关闭切片上的维数超额机制 $(\mathrm S)$ 排除；五电子纤维矩阵另有两枚 $60\times 60$ 整数秩证书（余秩 $4$ 与余秩 $6$）。全部内核锚定陈述在 Lean 4.36.0 中经内核验证，明确标注的 paper-only 推导使用经典论证。
 
-- **英文原题**：*Complete Intersection Classification of the CCSD Truncated Cluster Variety: Kernel-Verified Geometry of the Affine Zero Locus of the Singles-and-Doubles Exponential, and Two Integral Fibre-Matrix Rank Certificates at Five Electrons*（FormalChem Collaboration, Preprint, 19 pp.）
+- **英文原题**：*Complete Intersection Classification of the CCSD Truncated Cluster Variety: Kernel-Verified Geometry of the Affine Zero Locus of the Singles-and-Doubles Exponential, and Two Integral Fibre-Matrix Rank Certificates at Five Electrons*（FormalChem Collaboration, Preprint, 18 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（源码入口 [`main.tex`](paper/main.tex)，参考文献 [`refs.bib`](paper/refs.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/CoupledCluster/Stage11CCSD/`](../../lean/Conjectures/CoupledCluster/Stage11CCSD/)
 
@@ -120,12 +120,12 @@ flowchart TD
 
 该结果把 Faulstich–Oster（2024）与 Faulstich–Galgano–Neuhaus–Portakal（2026）开启的耦合簇代数簇代数几何研究推进到单激发与双激发完整模型：与伴随论文对 CCD 截断的六对完全交 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$ 相比，CCSD 的完全交窗口更小且起点更低（$(3,3)$ 起），两者互不包含；CCD 的关键情形 $(4,7)$ 在 CCSD 中因 $\mathcal{E}=175>\mathcal{V}=154$ 被计数直接排除；CCSD 的失败机制完全是初等的计数与切片超额，而不依赖三向量支持–秩三分法。方法上，加权的 $\mathrm{GL}(d)\times\mathrm{GL}(v)$ 秩分层与显式整数证书给出了一个可复用的“分层维数 + 双边夹逼”范式，对加权簇的完全交判定尤为直接。
 
-| 阅读目标 | 推荐章节与页码（19 页 `main.pdf`） | 关键图表 / 对应 Lean 模块 |
+| 阅读目标 | 推荐章节与页码（18 页 `main.pdf`） | 关键图表 / 对应 Lean 模块 |
 |---|---|---|
-| 15 分钟把握主定理与分类总表 | 摘要（p. 1）、第 3 节（p. 5）：定理 3.1–3.4、表 1 | 表 1（p. 5）；`Classification.lean` |
+| 15 分钟把握主定理与分类总表 | 摘要（p. 1）、第 3 节（pp. 5–6）：定理 3.1–3.4、表 1 | 表 1（p. 6）；`Classification.lean` |
 | 理解加权齐次与特征零约定 | 第 2 节（pp. 3–4）：定义 2.1、定理 2.2 | `Equations.lean`、`Components.lean` |
-| 精读反例的双机制与组合不等式 | 第 5.1 节（pp. 6–8）：命题 5.1、定理 5.3、引理 5.4–5.5、推论 5.6 | `Singles.lean`、`Negative.lean`、`Complete.lean` |
+| 精读反例的双机制与组合不等式 | 第 5 节（pp. 7–8）：命题 5.1、定理 5.3、引理 5.4–5.5、推论 5.6 | `Singles.lean`、`Negative.lean`、`Complete.lean` |
 | 精读秩分层与 $d=3$、$(4,4)$ 的精确层维数 | 第 6 节（pp. 8–10）：定理 6.2–6.5 | `Strata.lean`、`StratumLower.lean`、`FibreRanks.lean`、`Quadric.lean` |
 | 精读正例维数夹逼、双分支与光滑见证 | 第 7–8 节（pp. 11–13）：定理 7.1–7.4、推论 7.5、定理 7.6 | `SmallThree.lean`、`Cubic.lean`、`Smooth.lean` |
 | 五电子 $60\times 60$ 纤维矩阵的两枚整数秩证书 | 第 9 节（pp. 13–15）：定理 9.1–9.2、问题 9.3 | `Fiber.lean`、`Minor.lean`、`Z511X0.lean`、`Z511X6.lean` |
-| 形式化审计、模块布局与开放问题 | 第 10–11 节（pp. 15–17）、附录 A–B（p. 17） | `Audit.lean`；表 2（p. 15）、表 3 与表 4（p. 17） |
+| 形式化审计、模块布局与开放问题 | 第 10–11 节（pp. 14–15）、附录 A–B（pp. 16–18） | `Audit.lean`；表 2（p. 15）、表 3（p. 16）与表 4（p. 18） |

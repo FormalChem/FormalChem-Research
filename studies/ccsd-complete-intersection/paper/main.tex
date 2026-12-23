@@ -1,15 +1,9 @@
 \documentclass[11pt]{article}
 
-\usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{microtype}
-\usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
-\usepackage{xcolor}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+\usepackage{formalchem-paper}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -23,13 +17,10 @@
 \theoremstyle{plain}
 
 \numberwithin{equation}{section}
-\usepackage{titlesec}
-\titlespacing*{\section}{0pt}{2.6ex plus 1ex minus .2ex}{1.4ex plus .2ex}
 \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
 \setlength{\abovedisplayshortskip}{3pt plus 1pt}
 \setlength{\belowdisplayshortskip}{3pt plus 1pt}
-\setlength{\emergencystretch}{4em}
 \tolerance=3000
 
 \newcommand{\C}{\mathbb{C}}
@@ -69,6 +60,16 @@ All Lean~4 modules and verification scripts are archived publicly at
 \normalsize\texttt{hkq@lvzhou.tech}}
 
 \date{}
+
+\fcPaperMeta{
+  slug=ccsd-complete-intersection,
+  domain=Quantum chemistry,
+  level=Full Lean Kernel,
+  shorttitle={CCSD truncated cluster variety},
+  pdftitle={Complete Intersection Classification of the CCSD Truncated Cluster Variety: Kernel-Verified Geometry of the Affine Zero Locus of the Singles-and-Doubles Exponential, and Two Integral Fibre-Matrix Rank Certificates at Five Electrons},
+  subject={Coupled-cluster theory; algebraic geometry; Krull dimension; Lean 4},
+  keywords={coupled-cluster singles and doubles; complete intersection; rank stratification; Lean 4}
+}
 
 \begin{document}
 
@@ -121,6 +122,18 @@ declarations, and an audited axiom base of exactly \texttt{propext},
 statement is accompanied by its declaration; explicitly marked derivations use
 classical arguments (listed in Section~\ref{sec:formal}).
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+The classification and the two integral fibre-matrix rank certificates are formalised in
+Lean~4.36.0 with Mathlib~v4.36.0 across 42 modules of \codepath{Stage11CCSD}, with zero
+\texttt{sorry} and zero \texttt{native\_decide}, depending only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The negative direction is stated under
+\texttt{[CharZero K]} and \texttt{[IsAlgClosed K]}. The two-component argument, the
+Jacobian-criterion smoothness at $(4,4)$, the fibre-dimension equality, and the external
+$\CCdeg=55$ value are paper-only classical derivations, marked explicitly in
+Section~\ref{sec:formal}.
+\end{fcVerificationBox}
+
 
 {\small\tableofcontents}
 
@@ -354,6 +367,21 @@ $\binom{d}{3}\binom{v}{3}-dv$ of Theorem~\ref{thm:sexcess}. $(5,5)$ is the small
 notation, discussed in Section~\ref{sec:z511}.}
 \label{tab:main}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ccsd_classification_and_strata.pdf}
+\caption{Classification and exact strata of $Z_{\mathrm{CCSD}}(d,v)$. (a)~The classification
+map over $3\le d\le v\le8$: ``CI'' cells give $\dim=\V-\E$ for the four pairs of
+Theorem~\ref{thm:classification}; ``S'' cells are excluded by the singles-off slice with
+guaranteed excess $\binom{d}{3}\binom{v}{3}-dv>0$ (Corollary~\ref{cor:quant}); ``D'' cells have
+$\E>\V$ and are excluded by mechanism~(D). (b)~Exact rank-stratum dimensions $\beta_3(v,r)$ and
+$\beta_4(r)$ of Theorems~\ref{thm:strata3} and~\ref{thm:44-strata}; the $(4,4)$ list
+$35,33,34,34,35$ is non-monotone. (c)~The $(4,4)$ kernel dimensions
+$\dim\ker\mathrm{ins}(S)=36,27,23,20,20$ for $r=0,\dots,4$, with uniform restricted Hessian
+rank $\ge12$ (Theorem~\ref{thm:44-fibre}).}
+\label{fig:ccsd-classification}
+\end{figure}
 
 \begin{theorem}[The five-electron boundary is a count]\label{thm:56}
 In the electron-orbital notation $Z(n_e,n_o)$ of \cite{FaulstichOster2024,FGN2026}, the variety
@@ -684,7 +712,7 @@ an $r\times4$ singles matrix, $(4-r)r$ the residual entries, and the third term 
 Compare $\beta_3$, whose bracket in \eqref{eq:stratum3} has no $-1$: at $d=3$ the fibre is linear,
 at $d=4$ it is a quadric hypersurface, and the single lost dimension makes the rank-$1$ and
 rank-$2$ strata strictly thinner than the top ones. Thus $\beta_4$ is not monotone: it reads
-$35,33,34,34,35$, dips and recovers, and the two endpoints tie at the maximum — the reason
+$35,33,34,34,35$, dips and recovers, and the two endpoints tie at the maximum---the reason
 $(4,4)$ has more than one top-dimensional piece.
 
 \section{The positive direction}\label{sec:positive}
@@ -1091,6 +1119,58 @@ Project supervision and scholarly responsibility rest with Keqin Hu (Oasis Era,
 \texttt{hkq@lvzhou.tech}). We thank the several large language models that participated in the
 exploration and formalisation, and the maintainers of Mathlib for the algebraic-geometry and
 Krull-dimension infrastructure on which the dimension layer rests.
+
+\begin{figure}[htbp]
+\centering\noindent
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize\sffamily},
+  lay/.style={draw=fcNavy, line width=0.5pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=3pt, text width=#1},
+  base/.style={draw=fcRule, line width=0.5pt, rounded corners=2pt, fill=fcTint,
+    align=center, inner sep=3pt, text width=#1},
+  out/.style={draw=fcTeal, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=3pt, text width=#1},
+  arr/.style={-{Stealth[length=2mm,width=1.4mm]}, draw=fcSlate, line width=0.55pt}
+]
+\node[base=4.4cm] (e1) at (2.2,9.4) {\textbf{Equations.lean}\\indexing, Koszul product, weights\\\texttt{ccsdZeroLocus}};
+\node[base=4.0cm] (e2) at (7.0,9.4) {\textbf{Dimension.lean}\\Krull dimension, origin height};
+\node[base=4.4cm] (e3) at (12.0,9.4) {\textbf{Singles.lean}\\singles-off slice $\{S=0\}\cap Z=Z_{\mathrm{CCD}}$};
+\node[lay=4.0cm] (n1) at (2.2,7.3) {\textbf{Negative.lean}\\mechanisms (D) and (S)};
+\node[lay=4.4cm] (n2) at (7.0,7.3) {\textbf{Complete.lean}\\strict excess, $\kd+\E=\V$};
+\node[lay=4.0cm] (n3) at (12.0,7.3) {\textbf{Action, Transport,}\\\textbf{Representative}\\$\mathrm{GL}(d)\times\mathrm{GL}(v)$ normal forms};
+\node[lay=4.4cm] (s1) at (2.2,5.3) {\textbf{ThreeHoles, Polar,}\\\textbf{PolarBound, Quadric}\\kernel bounds, symplectic pairing};
+\node[lay=4.0cm] (s2) at (7.0,5.3) {\textbf{Strata, StratumUpper,}\\\textbf{StratumLower}\\$\beta_3(v,r)$, $\beta_4(r)$};
+\node[lay=4.4cm] (s3) at (12.0,5.3) {\textbf{Cubic, SmallThree}\\\textbf{Classification, Components}\\positive cases, equidimensionality};
+\node[lay=4.4cm] (f1) at (2.2,3.3) {\textbf{FibreEquation, Rank0--Rank4,}\\\textbf{FibreRanks}\\\textbf{Jets, Differential, Smooth}};
+\node[lay=4.0cm] (f2) at (7.0,3.3) {\textbf{Fiber, Minor}\\\textbf{Z511X0, Z511X6}\\corank $4$ and corank $6$ certificates};
+\node[lay=4.4cm] (f3) at (12.0,3.3) {\textbf{Audit.lean}\\36 declarations, axiom profile};
+\node[out=4.6cm] (o1) at (2.2,1.0) {\texttt{ccsd\_complete\_intersection\_}\\\texttt{iff\_in\_four}\\classification $\iff$ four pairs};
+\node[out=4.4cm] (o2) at (7.0,1.0) {Exact strata lists;\\$\dim\ker\mathrm{ins}(S)=36,27,23,20,20$};
+\node[out=4.4cm] (o3) at (12.0,1.0) {Rank $56$ (corank $4$), rank $54$ (corank $6$)\\determinant-$1$ minors, null spaces};
+\draw[arr] (e1.south) -- (n1.north);
+\draw[arr] (e2.south) -- (n2.north);
+\draw[arr] (e3.south) -- (n1.north east);
+\draw[arr] (n1.south) -- (s1.north);
+\draw[arr] (n2.south) -- (s2.north);
+\draw[arr] (n3.south) -- (s3.north);
+\draw[arr] (s1.south) -- (f1.north);
+\draw[arr] (s2.south) -- (f2.north);
+\draw[arr] (s3.south) -- (f3.north);
+\draw[arr] (n2.south east) -- (o1.north east);
+\draw[arr] (s2.south) -- (o2.north);
+\draw[arr] (f2.south) -- (o3.north);
+\draw[arr] (f3.south) -- (o3.north east);
+\draw[arr] (s2.south west) -- (o1.north);
+\end{tikzpicture}}
+\caption{Architecture of the $42$-module \texttt{Stage11CCSD} formalisation. The base layer
+fixes indexing, weights and the singles-off slice; the negative and positive layers export
+the classification $\kd+\E=\V$; the fibre layer records the exact $(4,4)$ kernel dimensions
+and the two five-electron integral rank certificates. All modules compile against Lean~4.36.0
+with no \texttt{sorry} and no \texttt{native\_decide}; \texttt{Audit.lean} reports the axiom
+base \texttt{[propext, Classical.choice, Quot.sound]} for $36$ declarations.}
+\label{fig:stage11-pipeline}
+\end{figure}
 
 \appendix
 

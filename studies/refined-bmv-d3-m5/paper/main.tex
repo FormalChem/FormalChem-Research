@@ -4,28 +4,13 @@
 % ---------------------------------------------------------------------------
 \documentclass[11pt]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
 \usepackage{enumitem}
-\usepackage{caption}
-\usepackage{microtype}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{formalchem-paper}
+\sloppy
 \setlength{\bibsep}{3pt plus 1pt}
-\setlength{\emergencystretch}{3em}
 \setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
-\captionsetup{font=small,labelfont=bf}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
-            pdfauthor={FormalChem Collaboration},
-            pdftitle={Unconditional Resolution of the Refined Bessis-Moussa-Villani
-                      Lower-Bound Conjecture at d = 3, m = 5 for All Orders n >= 1
-                      and the Quintic Continuum Limit, Machine-Checked in Lean 4},
-            pdfkeywords={Bessis-Moussa-Villani conjecture, refined BMV inequality,
-                         matrix trace inequalities, Araki-Lieb-Thirring inequality,
-                         computer-assisted proof, Lean 4}]{hyperref}
 
 % --- Author metadata --------------------------------------------------------
 \newcommand{\ManuscriptAuthor}{FormalChem Collaboration}
@@ -88,6 +73,16 @@ is publicly archived at \RepoURL{} under
 
 \date{\today}
 
+\fcPaperMeta{
+  slug=refined-bmv-d3-m5,
+  domain=Statistical mechanics,
+  level=Full Lean Kernel,
+  shorttitle={Refined BMV lower bound at d = 3, m = 5},
+  pdftitle={Unconditional Resolution of the Refined Bessis-Moussa-Villani Lower-Bound Conjecture at d = 3, m = 5 for All Orders n >= 1 and the Quintic Continuum Limit, Machine-Checked in Lean 4},
+  subject={Bessis-Moussa-Villani conjecture; matrix trace inequalities; Lean 4},
+  keywords={Bessis-Moussa-Villani conjecture; refined BMV inequality; matrix trace inequalities; Araki-Lieb-Thirring inequality; computer-assisted proof; Lean 4}
+}
+
 \maketitle
 
 \begin{abstract}
@@ -131,6 +126,19 @@ kernel-verified in \LeanV{} / Mathlib~v4.36.0 across $5{,}100$ modules
 \code{native\_decide}, and no external oracle.  General $(d,m)$ beyond
 $(3,5)$---including $d=3, m\ge 6$ and $d\ge 4$---remain open.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+Theorem~\ref{thm:main} is kernel-checked in Lean~4.36.0 with Mathlib~v4.36.0 across 5,100
+modules of the archived workspace \codepath{workspaces/Phase7D3M5AllN/}, with 36,844 kernel
+environment constants, zero \texttt{sorry}, zero \texttt{native\_decide}, and dependence only
+on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; all $7\times 6=42$
+boundary charts are closed (42/42). The root-Lake companion modules under
+\codepath{lean/Conjectures/RefinedBMV/} are independent and are not imported by
+\codepath{workspaces/Phase7D3M5AllN/}; in particular \codepath{AllMPhaseMonotonicity.lean}
+proves phase-monotonicity statements for its own defect function under explicit positivity
+and basis hypotheses, and contains none of the four statements of Theorem~\ref{thm:main}.
+\end{fcVerificationBox}
+
 
 % ===========================================================================
 \section{Introduction}
@@ -377,6 +385,24 @@ Declaration (\code{AllN.lean}) & Exact kernel type (\code{namespace RefinedBMV.P
 \caption{Zero-hypothesis top-level declarations exported by \bmvalln{}.}
 \label{tab:main-decls}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_continuum_defect_and_chart_cover.pdf}
+\caption{Quantitative evaluation of the quintic continuum defect and the exact chart cover.
+(a)~For $H=\mathrm{diag}(-1,0,1)$, $B_2=\mathrm{diag}(1,2,4)$ and the positive definite
+$B_1$ with diagonal $(1,2,4)$ and off-diagonal entries $0.3+0.2i$, $0.2-0.1i$, $0.4+0.1i$, the
+finite-order defect $\RePart\Aavg_{n,5}(e^{H/n},B)-\RePart\Tr((e^{H/5}B)^5)$ of
+Definition~\ref{def:discrete} is nonnegative and decreases to the quintic continuum defect
+$\Delta_{\mathrm{cont},5}(H,B)$ of Definition~\ref{def:continuum} (dashed lines: $5.375$ for
+$B_1$ and $0$ for the commuting pair $B_2$), illustrating Proposition~\ref{prop:continuum-bridge}.
+(b)~The seven cone charts of Table~\ref{tab:charts} covering $\mathbb{R}_{\ge0}^3$ in
+$(X,Y,Z)$; the dominant cone $X\ge Y\ge Z$ is split into charts \code{first} and \code{second}.
+Each chart carries the six boundary rows $R_{113},R_{122},R_{131},R_{212},R_{221},R_{311}$,
+giving $7\times 6=42$ boundary-chart obligations (Lemma~\ref{lem:chart-cover}), closed as
+$18$ \code{close\_simple}, $12$ \code{close\_dense} and $12$ \code{close\_chart}.}
+\label{fig:continuum-charts}
+\end{figure}
 
 In \code{MatrixReduction.lean} (\code{claims\_of\_strictRows}), parts~(ii)--(iv)
 follow formally from part~(i) via two self-contained propositions proved from
@@ -1005,6 +1031,56 @@ $18$ \code{close\_simple}.}
 \label{tab:tail-charts}
 \end{table}
 
+\begin{figure}[htbp]
+\centering\noindent
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize\sffamily},
+  st/.style={draw=fcNavy, line width=0.5pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=3pt, text width=#1},
+  base/.style={draw=fcRule, line width=0.5pt, rounded corners=2pt, fill=fcTint,
+    align=center, inner sep=3pt, text width=#1},
+  out/.style={draw=fcTeal, line width=0.7pt, rounded corners=2pt, fill=white,
+    align=center, inner sep=3pt, text width=#1},
+  arr/.style={-{Stealth[length=2mm,width=1.4mm]}, draw=fcSlate, line width=0.55pt}
+]
+\node[base=4.2cm] (a1) at (2.2,10.6) {$3^5=243$ closed $5$-walks\\$\to 18$ multiplicity weights $w_{\alpha_0\alpha_1\alpha_2}$};
+\node[base=4.4cm] (a2) at (7.0,10.6) {Complex-phase comparison identity (Lemma~\ref{lem:comparison}) + $40$-monomial simplex identity};
+\node[base=4.2cm] (a3) at (11.8,10.6) {Six boundary rows\\$R_{113},R_{122},R_{131},$\\$R_{212},R_{221},R_{311}$};
+\node[st=4.4cm] (b1) at (2.2,8.5) {Divided-difference clearing\\$F_n=D^4\cdot24\binom{n+4}{4}>0$};
+\node[st=4.2cm] (b2) at (7.0,8.5) {Seven cone charts\\cover $\mathbb{R}_{\ge0}^3$ (Lemma~\ref{lem:chart-cover})};
+\node[out=4.2cm] (b3) at (11.8,8.5) {$7\times6=42$ boundary charts};
+\node[base=4.4cm] (c1) at (2.2,6.2) {\textbf{Fixed order} $1\le n\le50$:\\$1$--$24$: $546$ Check*, $162$ CheckOrders*;\\multiples of $5$: $252$ Five*;\\$26$--$49$: $132$ Bound*};
+\node[st=4.4cm] (c2) at (7.0,6.2) {\texttt{strictRows\_through\_fifty}\\(ThroughFifty.lean)};
+\node[base=4.2cm] (d1) at (11.8,6.2) {\textbf{Tail} $n=51+M$, $M\ge0$:\\Newton basis, axis vanishing $i,j<4$,\\$5{,}303$ donors ($659$ at stage $51$)};
+\node[base=4.4cm] (d2) at (2.2,3.7) {\textbf{42/42 charts closed} (\texttt{all\_closed}):\\$18$ \texttt{close\_simple} ($c201,c210,c021$),\\$12$ \texttt{close\_dense} (\texttt{first,second}),\\$12$ \texttt{close\_chart} ($c102,c120$)};
+\node[st=4.4cm] (d3) at (7.0,3.7) {\texttt{claims\_of\_tail} + \texttt{stage\_of\_closed}\\$\to$ \texttt{quinticClaims}};
+\node[out=4.2cm] (e1) at (11.8,3.7) {Theorem~\ref{thm:main}: $(E_{n,5})$, $(L_{n,5})$, $(L_{5,n})$\\for all $n\ge1$, and $(\mathcal{C}_5)$};
+\node[base=5.2cm] (note) at (7.0,1.2) {\textbf{Trust boundary:} root-Lake \texttt{AllMPhaseMonotonicity.lean} is independent, not imported by the workspace; its \texttt{defect\_monotone\_phase} is distinct from Lemma~\ref{lem:comparison} and carries its own hypotheses.};
+\draw[arr] (a1.south) -- (b1.north);
+\draw[arr] (a2.south) -- (b2.north);
+\draw[arr] (a3.south) -- (b3.north);
+\draw[arr] (b1.south) -- (c1.north);
+\draw[arr] (b2.south) -- (c2.north);
+\draw[arr] (b2.south east) -- (d1.north);
+\draw[arr] (c1.south) -- (d2.north);
+\draw[arr] (c2.south) -- (d3.north);
+\draw[arr] (d1.south) -- (d2.north east);
+\draw[arr] (d2.south east) -- (e1.north west);
+\draw[arr] (d3.south) -- (e1.north);
+\draw[arr] (d2.south) -- (note.north);
+\end{tikzpicture}}
+\caption{Proof architecture for the $7\times6=42$ boundary charts and the all-$n$ closure.
+The walk-orbit reduction yields six boundary rows; divided-difference spectral clearing and
+seven cone charts produce $7\times6=42$ boundary-chart obligations. Fixed orders $1\le n\le50$
+are discharged by three arithmetic regimes, and the uniform tail $n=51+M$ ($M\ge0$) closes all
+$42/42$ charts via Newton bases, fourth-order axis vanishing, $5{,}303$ donor transfers
+($659$ at stage~$51$), and the three closing families. The root-Lake companion theorem
+\texttt{defect\_monotone\_phase} in \texttt{AllMPhaseMonotonicity.lean} is independent and is
+not used.}
+\label{fig:bmv-pipeline}
+\end{figure}
+
 Combining \code{all\_closed} with \code{stage\_of\_closed}
 (\code{TailCompletion.lean}) proves \code{Stage 51 (51+M) M} for all real
 $M\ge 0$; passing this into \code{claims\_of\_tail} (\code{TailReduction.lean})
@@ -1123,6 +1199,14 @@ coupling.  In \code{Phase6R1N1/RankOneAllDAllNAllM.lean}, the module name
 $d$, all $n$, and all $m\ge 2$ with \code{Even m} or $0 \le \sigma$ (the
 binder \code{\_hn} is unused).
 
+The complex-phase comparison identity of Lemma~\ref{lem:comparison} is an exact ring identity
+inside the archived workspace (\code{comparison\_identity} in \code{Comparison.lean}). It is
+distinct from the root-Lake theorem \code{defect\_monotone\_phase} in
+\code{AllMPhaseMonotonicity.lean}, which is an independent phase-monotonicity statement for its
+own defect function under explicit hypotheses (nonnegative diagonal $a$, $B\succeq0$, representatives
+with equal off-diagonal modulus and ordered real parts of $z$, and $m\ge1$); that theorem is
+neither imported nor used by Theorem~\ref{thm:main}.
+
 \paragraph{Independent reproduction.}
 From a checkout of \RepoURL{} with Mathlib~v4.36.0 built in
 \code{.lake/\allowbreak packages/}, run
@@ -1133,6 +1217,17 @@ inside \bmvdir{} (optional
 \code{[workers]}, default~$10$).  The harness rebuilds all $5{,}100$ modules
 under \code{-DwarningAsError=true} and runs \code{Audit.lean}, exiting with
 status~$0$ only when \code{nonstandard=0}.
+
+\paragraph{Archived workspace and data availability.}
+The workspace \bmvdir{} ($5{,}101$ files, $33$ MB) is not present in the current working tree;
+it is preserved in the git tag \code{v3.0-pre-overhaul-archive} and documented by the sibling
+pointer \code{studies/\allowbreak refined-bmv-d3-m5/\allowbreak workspaces/\allowbreak Phase7D3M5AllN.ARCHIVE.md}.
+Restore it before running the full all-$n$ verification with
+\begin{quote}\footnotesize\raggedright
+\code{git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN \&\& git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN}
+\end{quote}
+and check the full $5{,}101$-file set before invoking \code{verify.py}; a partial restore is
+rejected by the repository checks.
 
 % ===========================================================================
 \section{Scope Boundary and Open Problems}
