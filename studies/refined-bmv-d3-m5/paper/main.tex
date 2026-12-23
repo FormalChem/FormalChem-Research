@@ -99,8 +99,7 @@ $\Delta_{\mathrm{cont},m}(H,B):=\left.\frac{\mathrm{d}^m}{\mathrm{d}t^m}\right|_
 \Tr e^{H+tB}-\Tr((e^{H/m}B)^m)\ge 0$.  Whereas Cha and Lee \cite{cha2026}
 disproved the refined BMV \emph{upper} bound at $d=3$, $(n,m)=(5,5)$, we prove
 unconditionally that the \emph{lower} bound holds for $d=3$, $m=5$ at every
-integer $n\ge 1$ (\code{ConjectureE 3 n 5}, \code{ConjectureL 3 n 5},
-\code{ConjectureL 3 5 n}) together with the quintic continuum limit
+integer $n\ge 1$ together with the quintic continuum limit
 $0\le\Delta_{\mathrm{cont},5}(H,B)$ for all $H\in\Herm_3(\C)$ and
 $B\in\PSD_3(\C)$.
 
@@ -111,31 +110,34 @@ $t=\RePart(B_{01}B_{12}B_{20})$, and a $40$-monomial simplex decomposition
 reduce the matrix inequality to six quintic boundary rows on $\R_{\ge 0}^3$;
 (2) exponential parametrization $(1,e^{5t},e^{5t+5u})$, divided-difference
 clearing, and seven cone charts produce $42$ boundary charts; (3) orders
-$1\le n\le 50$ are discharged by radix-packed bivariate polynomial certificates
-($1\le n\le 24$, multiples of $5$ in $\{25,\dots,50\}$, and degree-$5/6$
-generalized binomial envelopes for the remaining orders); and (4) for
-$n=51+M$ ($M\ge 0$), a two-axis Newton exponential basis with fourth-order axis
-vanishing, $5{,}303$ certified donor transfers ($659$ at stage~$51$), and
-bidirectional radix-packed sweeps with degree-splitting Bernstein-simplex plans
-close all $42/42$ charts ($18$ direct, $12$ dense, $12$ hybrid), whence
-dominated convergence gives $\Delta_{\mathrm{cont},5}\ge 0$.  The full proof is
-kernel-verified in \LeanV{} / Mathlib~v4.36.0 across $5{,}100$ modules
-($193{,}762$ lines; $36{,}844$ kernel environment constants) using only
-\code{\{propext, Classical.choice, Quot.sound\}}, with zero \code{sorry}, zero
-\code{native\_decide}, and no external oracle.  General $(d,m)$ beyond
-$(3,5)$---including $d=3, m\ge 6$ and $d\ge 4$---remain open.
+$1\le n\le 50$ are discharged by exact rational bivariate polynomial
+certificates in three arithmetic regimes ($1\le n\le 24$, multiples of $5$ in
+$\{25,\dots,50\}$, and degree-$5/6$ generalized binomial envelopes for the
+remaining orders); and (4) for $n=51+M$ ($M\ge 0$), a two-axis Newton
+exponential basis with fourth-order axis vanishing, $5{,}303$ certified donor
+transfers ($659$ at stage~$51$), and certified finite sweeps with
+degree-splitting simplex-subdivision plans close all $42/42$ charts
+($18$ direct, $12$ dense, $12$ hybrid), whence dominated convergence gives
+$\Delta_{\mathrm{cont},5}\ge 0$.  The full proof is kernel-verified in
+\LeanV{} / Mathlib~v4.36.0 across $5{,}100$ modules ($193{,}762$ lines;
+$36{,}844$ kernel environment constants) with no unproved steps, no
+computational-reflection axioms, and no external oracle; only the standard
+axioms $\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$
+are used.  General $(d,m)$ beyond $(3,5)$---including $d=3, m\ge 6$ and
+$d\ge 4$---remain open.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 Theorem~\ref{thm:main} is kernel-checked in Lean~4.36.0 with Mathlib~v4.36.0 across 5,100
-modules of the archived workspace \codepath{workspaces/Phase7D3M5AllN/}, with 36,844 kernel
-environment constants, zero \texttt{sorry}, zero \texttt{native\_decide}, and dependence only
-on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; all $7\times 6=42$
-boundary charts are closed (42/42). The root-Lake companion modules under
-\codepath{lean/Conjectures/RefinedBMV/} are independent and are not imported by
-\codepath{workspaces/Phase7D3M5AllN/}; in particular \codepath{AllMPhaseMonotonicity.lean}
-proves phase-monotonicity statements for its own defect function under explicit positivity
-and basis hypotheses, and contains none of the four statements of Theorem~\ref{thm:main}.
+modules of the archived workspace of this study, with 36,844 kernel
+environment constants, zero unproved steps, zero computational-reflection axioms, and dependence only
+on $\mathrm{propext}$, $\mathrm{Classical.choice}$ and $\mathrm{Quot.sound}$; all $7\times 6=42$
+boundary charts are closed (42/42). The separate root-Lake companion development is independent and
+is not imported by the archived workspace; in particular its phase-monotonicity module proves
+phase-monotonicity statements for its own defect function under
+explicit positivity and basis hypotheses, and contains none of the four statements of
+Theorem~\ref{thm:main}.  The declaration correspondence and low-level certificate
+encodings are recorded in Appendix~\ref{app:encoding} and Appendix~\ref{app:decls}.
 \end{fcVerificationBox}
 
 
@@ -192,13 +194,13 @@ hierarchy for $\alpha,\beta,H\in\Herm_d(\C)$ and $A,B\in\PSD_d(\C)$ ($m\ge 1$):
     \left.\frac{\mathrm{d}^m}{\mathrm{d}t^m}\right|_{t=0}\!\Tr\bigl(e^{H+tB}\bigr)
     && (\mathcal{C}_m). \label{eq:Cm}
 \end{align}
-As formalized in Section~\ref{sec:formulation}, the Araki--Lieb--Thirring (ALT)
-inequality \cite{lieb1976,araki1990,audenaert2008} and the Lie--Trotter product
-formula give $(E_{n,m})\implies(L_{n,m})$, word-reversal symmetry gives
+As formalized in Section~\ref{sec:formulation}, the Araki--Lieb--Thirring
+(ALT) inequality \cite{lieb1976,araki1990,audenaert2008} and the Lie--Trotter
+product formula give $(E_{n,m})\implies(L_{n,m})$, word-reversal symmetry gives
 $(L_{n,m})\iff(L_{m,n})$, and setting $A=e^{H/n}$ with $n\to\infty$ passes from
-$(E_{n,m})$ to $(\mathcal{C}_m)$.  (The formal proof does not import the ALT
-inequality itself: \code{ArakiLiebThirring.lean} derives the needed dyadic
-trace inequality from Schur triangularization and scalar Jensen.)
+$(E_{n,m})$ to $(\mathcal{C}_m)$.  For a self-contained development, the ALT
+inequality needed here is derived from Schur triangularization and scalar
+Jensen rather than imported as an external statement.
 
 \subsection{Structural obstructions at \texorpdfstring{$d=3$, $m=5$}{d = 3, m = 5} and roadmap}
 
@@ -211,26 +213,24 @@ nonnegative \cite{hagele2026}); $d=3, m=3$ at $n\in\{3,4\}$ ($S_{6,3},S_{7,3}$)
 via H\"agele's reciprocal-ratio AM--GM elimination and blown-up Bernstein
 certificates \cite{hagele2026}; and earlier fixed-order or restricted-spectrum
 certificates archived in \cite{formalchemRefinedBMV}.  The repository's own
-root-Lake companion development also contains two kernel-checked unconditional
-results outside the $(3,5)$ theorem: \code{refinedBMV\_E1m\_psd} in
-\code{lean/Conjectures/RefinedBMV/\allowbreak Phase6QmALT/\allowbreak RefinedBMVE1m.lean} proves
-\code{ConjectureE d 1 m} for every $d$ and every $m\ge 1$, and \code{rankOne\_E}
-in \code{lean/Conjectures/RefinedBMV/\allowbreak Phase6R1N1/\allowbreak RankOneAllDAllNAllM.lean}
-proves the rank-one case $B=\sigma vv^\ast$ for all $d$ and $n$ with $m\ge 2$
-and \code{Even m} or $0 \le \sigma$.
+companion development also contains two kernel-checked unconditional
+results outside the $(3,5)$ theorem: the case $m=1$ for every $d$ and every
+$m\ge 1$ with $m=1$, and the rank-one case $B=\sigma vv^\ast$ for all $d$ and
+$n$ with $m\ge 2$ and $m$ even or $0\le\sigma$; these are independent of the
+present theorem.
 
 At $d=3$ and $m=5$, two obstructions arise simultaneously.  First, $3^5=243$
 closed $5$-walks enter the eigenbasis expansion, and $90$ of them carry the
 indefinite cubic Bargmann cyclic phase invariant
 $t=\RePart(B_{01}B_{12}B_{20})$; discarding the $3\times 3$ determinant
-constraint $\det B\ge 0$ (which suffices at $m=3$ \cite{hagele2026}) is too
+constraint $\det B\ge 0$ (which suffices at $d=3, m=3$ \cite{hagele2026}) is too
 weak at $m=5$, so the exact boundary of $\PSD_3(\C)$ must be retained.  Second,
 proving $(E_{n,5})$ for \emph{all} integers $n\ge 1$---and thereby also
 capturing $(\mathcal{C}_5)$---requires uniform control over an infinite family
 whose polynomial degrees and exponential spectral rates grow linearly in $n$.
 
 \paragraph{Organization.}
-Section~\ref{sec:formulation} states the formal definitions, the unconditional
+Section~\ref{sec:formulation} states the definitions, the unconditional
 main theorem (Theorem~\ref{thm:main}, covering $(E_{n,5})$, $(L_{n,5})$,
 $(L_{5,n})$ for all $n\ge 1$, including the Cha--Lee point $(3,5,5)$, and
 $(\mathcal{C}_5)$), and the self-contained ALT--Lie--Trotter and continuum
@@ -238,17 +238,18 @@ bridges.  Section~\ref{sec:reduction} executes the exact complex-phase and
 $40$-monomial simplex reduction to six homogeneous quintic boundary rows on
 $\R_{\ge 0}^3$.  Section~\ref{sec:charts} applies divided-difference spectral
 clearing and seven cone charts to obtain $42$ boundary charts.
-Section~\ref{sec:fixed-order} discharges $1\le n\le 50$ via radix-packed
-bivariate certificates across three arithmetic regimes.
+Section~\ref{sec:fixed-order} discharges $1\le n\le 50$ by exact rational
+bivariate polynomial certificates in three arithmetic regimes.
 Section~\ref{sec:tail} closes the uniform real-parameterized tail $n=51+M$
 ($M\ge 0$) on all $42/42$ charts using two-axis Newton exponential bases,
 fourth-order axis vanishing, $5{,}303$ certified regular-spacing donor
-transfers ($659$ at stage~$51$), and bidirectional sweeps with degree-splitting
-Bernstein-simplex plans.  Section~\ref{sec:verification} documents the
-\LeanV{} / Mathlib~v4.36.0 verification ($5{,}100$ modules, $36{,}844$ kernel
-constants, standard axioms only) and independent reproduction;
+transfers ($659$ at stage~$51$), and finite simplex-subdivision certificates.
+Section~\ref{sec:verification} documents the \LeanV{} / Mathlib~v4.36.0
+verification ($5{,}100$ modules, $36{,}844$ kernel constants, standard axioms
+only), the certificate encodings, and independent reproduction;
 Sections~\ref{sec:scope}--\ref{sec:ai} record open problems and AI-assistance
-disclosures; Appendix~\ref{app:decls} indexes the principal Lean declarations.
+disclosures; Appendices~\ref{app:encoding}--\ref{app:decls} record the
+certificate encoding and the declaration correspondence.
 
 % ===========================================================================
 \section{Problem Formulation and Main Theorem}
@@ -257,30 +258,26 @@ disclosures; Appendix~\ref{app:decls} indexes the principal Lean declarations.
 
 \subsection{Exact mathematical and formal definitions}
 
-Fix $d\in\N$ and write $M_d(\C)$ for complex $d\times d$ matrices
-(\code{Matrix (Fin d) (Fin d) $\C$}, abbreviated \code{Mat d} in
-\code{Interfaces.lean}), $\Herm_d(\C)$ for Hermitian matrices ($H^\ast=H$,
-\code{H.IsHermitian}), and $\PSD_d(\C)$ for positive semidefinite matrices
-(\code{A.PosSemidef}).  For $A\in\PSD_d(\C)$ and real $r\ge 0$, $A^r$ denotes
-the continuous functional calculus power (\code{CFC.rpow}).
+Fix $d\in\N$ and write $M_d(\C)$ for complex $d\times d$ matrices,
+$\Herm_d(\C)$ for Hermitian matrices ($H^\ast=H$), and $\PSD_d(\C)$ for
+positive semidefinite matrices.  For $A\in\PSD_d(\C)$ and real $r\ge 0$, $A^r$
+denotes the continuous functional-calculus power.
 
 \begin{definition}[Word sum, word average, and discrete conjectures]
 \label{def:discrete}
 Let $d,n,m\in\N$ and $A,B\in M_d(\C)$.
 \begin{enumerate}
 \item For $S\subseteq\{0,\dots,n+m-1\}$ with $\abs{S}=m$, define the word
-  $W_S(A,B):=\prod_{i=0}^{n+m-1}(B\text{ if }i\in S\text{ else }A)$
-  (\code{wordProd}), the word sum $S_{n+m,m}(A,B):=\sum_{\abs{S}=m} W_S(A,B)$
-  (\code{wordSum}), and the normalized trace average
-  $\Aavg_{n,m}(A,B):=\binom{n+m}{m}^{-1}\Tr S_{n+m,m}(A,B)$ (\code{wordAvg}).
-\item \code{RefinedBMV.ConjectureE d n m} asserts that for all
-  $A,B\in\PSD_d(\C)$,
+  $W_S(A,B):=\prod_{i=0}^{n+m-1}(B\text{ if }i\in S\text{ else }A)$,
+  the word sum $S_{n+m,m}(A,B):=\sum_{\abs{S}=m} W_S(A,B)$, and the
+  normalized trace average
+  $\Aavg_{n,m}(A,B):=\binom{n+m}{m}^{-1}\Tr S_{n+m,m}(A,B)$.
+\item The assertion $(E_{n,m})$ is that for all $A,B\in\PSD_d(\C)$,
   \begin{equation}
     \RePart\Tr\bigl((A^{n/m}B)^m\bigr) \;\le\; \RePart\Aavg_{n,m}(A,B).
     \label{eq:def-E}
   \end{equation}
-\item \code{RefinedBMV.ConjectureL d n m} asserts that for all
-  $\alpha,\beta\in\Herm_d(\C)$,
+\item The assertion $(L_{n,m})$ is that for all $\alpha,\beta\in\Herm_d(\C)$,
   \begin{equation}
     \RePart\Tr\bigl(e^{n\alpha+m\beta}\bigr) \;\le\;
     \RePart\Aavg_{n,m}(e^\alpha,e^\beta).
@@ -290,16 +287,13 @@ Let $d,n,m\in\N$ and $A,B\in M_d(\C)$.
 \end{definition}
 
 When $A,B\in\PSD_d(\C)$, reversing words pairs each $W_S(A,B)$ with its
-adjoint (\code{wordSum\_isHermitian}, \code{wordAvg\_im\_eq\_zero}), and trace
-cyclicity makes $\Tr((A^{n/m}B)^m)$ real (\code{evenTrace\_im\_eq\_zero}), so
+adjoint, and trace cyclicity makes $\Tr((A^{n/m}B)^m)$ real, so
 \eqref{eq:def-E} is equivalent to the complex-order inequality
-$\Tr((A^{n/m}B)^m)\le\Aavg_{n,m}(A,B)$ (\code{conjectureE\_iff\_complexOrder}
-in \code{Foundation.lean}).
+$\Tr((A^{n/m}B)^m)\le\Aavg_{n,m}(A,B)$.
 
 \begin{definition}[Continuum defect]
 \label{def:continuum}
-For $d,m\in\N$ and $H,B\in M_d(\C)$, define (\code{coeff} and
-\code{continuousDefect} in \code{Interfaces.lean}):
+For $d,m\in\N$ and $H,B\in M_d(\C)$, define
 \begin{align}
   \operatorname{coeff}_m(H,B)
   &\;:=\; \left.\frac{\mathrm{d}^m}{\mathrm{d}t^m}\right|_{t=0}
@@ -315,75 +309,40 @@ $\RePart\Tr(e^{H+tB})=\sum_{m=0}^\infty\frac{t^m}{m!}\operatorname{coeff}_m(H,B)
 with
 \begin{equation}
   \operatorname{coeff}_m(H,B)
-  \;=\; \sum_{k=0}^\infty \frac{\RePart\Aavg_{k,m}(H,B)}{k!}
-  \qquad (\code{coeff\_series}\ \text{in}\ \code{TraceSeries.lean}).
+  \;=\; \sum_{k=0}^\infty \frac{\RePart\Aavg_{k,m}(H,B)}{k!}.
   \label{eq:coeff-series}
 \end{equation}
-In \code{SpecDefeq.lean}, pure kernel reflexivity (\code{rfl}) confirms that
-all nine core symbols in the narrow-import mirror
-\code{RefinedBMV.Phase5R3.Mirror} are definitionally equal to the frozen
-definitions in \code{Foundation.lean} and \code{ArakiLiebThirring.lean}.
-The \code{SpecDefeq} gate covers only the workspace \code{RefinedBMV} /
-\code{RefinedBMV.Phase5R3.Mirror} pair; the separate root-Lake copies in
-\code{lean/Conjectures/RefinedBMV/Phase6QmALT/} and
-\code{.../Phase7AsymptoticAndD3M5/} are independent definitions and are not used
-by Theorem~\ref{thm:main}.
-
 Degenerate spectra ($a_i=a_j$) and singular $A$ are covered by continuity:
-\code{MatrixReduction.\allowbreak pathSum\_sorted} approximates any spectrum by a strictly
-increasing one and passes to the limit, and \code{conjectureE\_of\_diagonal}
-requires only $\forall i,\ 0 \le a\,i$.
+approximating the spectrum by a strictly increasing positive one and passing
+to the limit reduces the verification to the case of diagonal $A$ with
+nonnegative entries.
 
 \subsection{Main Theorem and self-contained bridges}
 
-All four results are bundled in \code{QuinticClaims}
-(\code{MatrixReduction.lean}) and exported unconditionally from
-\code{AllN.lean} in \code{namespace RefinedBMV.Phase7H}
-(Table~\ref{tab:main-decls}).
+The four assertions below form the main theorem.  Their formal declaration
+names are recorded in Appendix~\ref{app:encoding}, Table~\ref{tab:main-decls}.
 
 \begin{theorem}[Unconditional $d=3, m=5$ Refined BMV Lower Bounds and Continuum Limit]
 \label{thm:main}
 For complex $3\times 3$ matrices in the stated classes, the following four
 inequalities hold unconditionally:
 \begin{enumerate}
-\item[\textnormal{(i)}] \textbf{All-$n$ evenly spread word inequality}
-  \textnormal{(\code{conjectureE\_d3\_all\_n\_5}):} for every integer $n\ge 1$
-  and all $A,B\in\PSD_3(\C)$,
+\item[\textnormal{(i)}] \textbf{All-$n$ evenly spread word inequality:}
+  for every integer $n\ge 1$ and all $A,B\in\PSD_3(\C)$,
   $\Tr((A^{n/5}B)^5) \le \Aavg_{n,5}(A,B)$.
-\item[\textnormal{(ii)}] \textbf{All-$n$ exponential lower bound}
-  \textnormal{(\code{conjectureL\_d3\_all\_n\_5}):} for every integer $n\ge 1$
-  and all $\alpha,\beta\in\Herm_3(\C)$,
+\item[\textnormal{(ii)}] \textbf{All-$n$ exponential lower bound:}
+  for every integer $n\ge 1$ and all $\alpha,\beta\in\Herm_3(\C)$,
   $\Tr(e^{n\alpha+5\beta}) \le \Aavg_{n,5}(e^\alpha,e^\beta)$.
-\item[\textnormal{(iii)}] \textbf{Symmetric exponential lower bound}
-  \textnormal{(\code{conjectureL\_d3\_5\_all\_n}):} for every integer $n\ge 1$
-  and all $\alpha,\beta\in\Herm_3(\C)$,
+\item[\textnormal{(iii)}] \textbf{Symmetric exponential lower bound:}
+  for every integer $n\ge 1$ and all $\alpha,\beta\in\Herm_3(\C)$,
   $\Tr(e^{5\alpha+n\beta}) \le \Aavg_{5,n}(e^\alpha,e^\beta)$.
-\item[\textnormal{(iv)}] \textbf{Quintic continuum limit}
-  \textnormal{(\code{continuum\_d3\_m5}):} for all $H\in\Herm_3(\C)$ and
-  $B\in\PSD_3(\C)$,
+\item[\textnormal{(iv)}] \textbf{Quintic continuum limit:}
+  for all $H\in\Herm_3(\C)$ and $B\in\PSD_3(\C)$,
   $0 \le \Delta_{\mathrm{cont},5}(H,B) =
   \left.\frac{\mathrm{d}^5}{\mathrm{d}t^5}\right|_{t=0}\Tr(e^{H+tB})
   - \Tr((e^{H/5}B)^5)$.
 \end{enumerate}
 \end{theorem}
-
-\begin{table}[t]
-\centering
-\footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
-\toprule
-Declaration (\code{AllN.lean}) & Exact kernel type (\code{namespace RefinedBMV.Phase7H}) \\
-\midrule
-\code{quinticClaims} & \code{QuinticClaims} (conjunction of the four claims below) \\
-\code{conjectureE\_d3\_all\_n\_5} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureE 3 n 5} \\
-\code{conjectureL\_d3\_all\_n\_5} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureL 3 n 5} \\
-\code{conjectureL\_d3\_5\_all\_n} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureL 3 5 n} \\
-\code{continuum\_d3\_m5} & \code{(H B : Mat 3) (hH : H.IsHermitian) (hB : B.PosSemidef) : 0 $\le$ continuousDefect 5 H B} \\
-\bottomrule
-\end{tabular}
-\caption{Zero-hypothesis top-level declarations exported by \bmvalln{}.}
-\label{tab:main-decls}
-\end{table}
 
 \begin{figure}[t]
 \centering
@@ -396,75 +355,65 @@ Definition~\ref{def:discrete} is nonnegative and decreases to the quintic contin
 $\Delta_{\mathrm{cont},5}(H,B)$ of Definition~\ref{def:continuum} (dashed lines: $5.375$ for
 $B_1$ and $0$ for the commuting pair $B_2$), illustrating Proposition~\ref{prop:continuum-bridge}.
 (b)~The seven cone charts of Table~\ref{tab:charts} covering $\mathbb{R}_{\ge0}^3$ in
-$(X,Y,Z)$; the dominant cone $X\ge Y\ge Z$ is split into charts \code{first} and \code{second}.
+$(X,Y,Z)$; the dominant cone $X\ge Y\ge Z$ is split into charts $q_1$ and $q_2$.
 Each chart carries the six boundary rows $R_{113},R_{122},R_{131},R_{212},R_{221},R_{311}$,
 giving $7\times 6=42$ boundary-chart obligations (Lemma~\ref{lem:chart-cover}), closed as
-$18$ \code{close\_simple}, $12$ \code{close\_dense} and $12$ \code{close\_chart}.}
+$18$ direct, $12$ dense-subdivision and $12$ hybrid certificates.}
 \label{fig:continuum-charts}
 \end{figure}
 
-In \code{MatrixReduction.lean} (\code{claims\_of\_strictRows}), parts~(ii)--(iv)
-follow formally from part~(i) via two self-contained propositions proved from
-first principles:
+Parts~(ii)--(iv) follow formally from part~(i) via two self-contained
+propositions proved from first principles.
 
-\begin{proposition}[ALT--Lie--Trotter bridge and symmetry; \code{ArakiLiebThirring.lean}]
+\begin{proposition}[ALT--Lie--Trotter bridge and symmetry]
 \label{prop:alt-bridge}
 For all $d,n\in\N$ and $m\ge 1$:
-\textnormal{(1)} \code{ConjectureE d n m} $\implies$ \code{ConjectureL d n m}
-(\code{conjectureE\_implies\_conjectureL});
-\textnormal{(2)} \code{ConjectureL d n m} $\implies$ \code{ConjectureL d m n}
-(\code{conjectureL\_symm}).
+\textnormal{(1)} $(E_{n,m})\implies(L_{n,m})$;
+\textnormal{(2)} $(L_{n,m})\implies(L_{m,n})$.
 \end{proposition}
 
 \begin{proof}[Proof outline]
-The formal proof does not import the ALT inequality itself; it derives the
+The proof does not import the ALT inequality itself; it derives the
 needed dyadic trace inequality from Schur triangularization and scalar Jensen.
-For~(1), \code{ArakiLiebThirring.lean} constructs a Schur upper-triangularizing
-orthonormal basis (\code{schur\_basis}) and applies scalar Jensen on the
-diagonal (\code{psd\_diag\_pow}) to prove
-$\RePart\Tr(Z^{2r})\le\RePart\Tr((Z^\ast Z)^r)$ (\code{trace\_bound}), hence
+For~(1), choose a Schur upper-triangularizing orthonormal basis and apply
+scalar Jensen on the diagonal to prove
+$\RePart\Tr(Z^{2r})\le\RePart\Tr((Z^\ast Z)^r)$ for $r\ge 1$, hence
 $\RePart\Tr((XY)^{2r})\le\RePart\Tr((X^2 Y^2)^r)$ for $X,Y\in\PSD_d(\C)$ and
-$r\ge 1$ (\code{trace\_pow\_two\_mul\_le}).  Iterating dyadic doubling $2^k m$
-with a self-contained proof of the Lie--Trotter product formula
+$r\ge 1$.  Iterating dyadic doubling $2^k m$ with a self-contained proof of the
+Lie--Trotter product formula
 $\lim_{N\to\infty}(e^{H/N}e^{K/N})^N=e^{H+K}$ via the local inverse of $\exp$
-at $0$ (\code{lie\_trotter}) yields
-$\RePart\Tr e^{H+K}\le\RePart\Tr((e^{H/m}e^{K/m})^m)$
-(\code{trace\_exp\_add\_le\_trace\_pow}); setting $H=n\alpha$, $K=m\beta$ and
-using $e^{(n/m)\alpha}=(e^\alpha)^{n/m}$ (\code{exp\_smul\_eq\_rpow}) connects
-to $(E_{n,m})$.  Part~(2) follows from $\Aavg_{n,m}(A,B)=\Aavg_{m,n}(B,A)$
-(\code{wordAvg\_symm}, complementing subsets $S\mapsto S^c$).
+at $0$ yields
+$\RePart\Tr e^{H+K}\le\RePart\Tr((e^{H/m}e^{K/m})^m)$; setting
+$H=n\alpha$, $K=m\beta$ and using $e^{(n/m)\alpha}=(e^\alpha)^{n/m}$ connects
+to $(E_{n,m})$.  Part~(2) follows from $\Aavg_{n,m}(A,B)=\Aavg_{m,n}(B,A)$,
+by complementing subsets $S\mapsto S^c$.
 \end{proof}
 
-\begin{proposition}[Continuum limit from all finite orders; \code{MatrixReduction.lean}]
+\begin{proposition}[Continuum limit from all finite orders]
 \label{prop:continuum-bridge}
-If \code{ConjectureE 3 n 5} holds for every integer $n\ge 1$, then
+If $(E_{n,5})$ holds for every integer $n\ge 1$, then
 $0\le\Delta_{\mathrm{cont},5}(H,B)$ for all $H\in\Herm_3(\C)$ and
-$B\in\PSD_3(\C)$ (\code{continuum\_of\_finite}).
+$B\in\PSD_3(\C)$.
 \end{proposition}
 
 \begin{proof}[Proof outline]
-For $n\ge 1$, $A_n:=e^{n^{-1}H}$ is positive definite
-(\code{exp\_scaled\_posDef}) with $A_n^{n/5}=e^{5^{-1}H}$
-(\code{scaled\_exp\_rpow}).  Writing $A_n=I+n^{-1}X_n$ with
-$X_n:=n(e^{n^{-1}H}-I)\to H$ (\code{expDifference\_limit}), the binomial shift
-identity \code{wordAvg\_shift} (\code{BinomialShift.lean}) gives
+For $n\ge 1$, $A_n:=e^{n^{-1}H}$ is positive definite with
+$A_n^{n/5}=e^{5^{-1}H}$.  Writing $A_n=I+n^{-1}X_n$ with
+$X_n:=n(e^{n^{-1}H}-I)\to H$, the binomial shift identity gives
 \[
   \RePart\Aavg_{n,5}(e^{n^{-1}H},B)
   \;=\; \sum_{k=0}^{n} \frac{(n)_k}{n^k}\,
-        \frac{\RePart\Aavg_{k,5}(X_n,B)}{k!}
-  \qquad (\code{finiteTerm\_sum}),
+        \frac{\RePart\Aavg_{k,5}(X_n,B)}{k!},
 \]
-where $(n)_k/n^k=\code{sampleWeight n k}\in[0,1]\to 1$ for fixed $k$
-(\code{sampleWeight\_limit}).  By $\norm{\Aavg_{k,m}(A,B)}\le
-d\,\norm{B}^m\norm{A}^k$ (\code{norm\_wordAvg}), the summands are dominated for
-large $n$ by $d\,\norm{B}^5(\norm{H}+1)^k/k!$ (\code{finiteTerm\_bound}).
-Dominated convergence (\code{tendsto\_tsum\_of\_dominated\_convergence}) with
-\eqref{eq:coeff-series} gives
-$\lim_{n\to\infty}\RePart\Aavg_{n,5}(e^{n^{-1}H},B)=\operatorname{coeff}_5(H,B)$
-(\code{wordAvg\_limit}), hence
+where $(n)_k/n^k\in[0,1]\to 1$ for fixed $k$.  By
+$\norm{\Aavg_{k,m}(A,B)}\le d\,\norm{B}^m\norm{A}^k$, the summands are
+dominated for large $n$ by $d\,\norm{B}^5(\norm{H}+1)^k/k!$.
+Dominated convergence together with \eqref{eq:coeff-series} gives
+$\lim_{n\to\infty}\RePart\Aavg_{n,5}(e^{n^{-1}H},B)=\operatorname{coeff}_5(H,B)$,
+hence
 $\RePart\Aavg_{n,5}(e^{n^{-1}H},B)-\RePart\Tr((e^{H/5}B)^5)\to
-\Delta_{\mathrm{cont},5}(H,B)$ (\code{defect\_limit}), which is nonnegative as
-a limit of nonnegative terms.
+\Delta_{\mathrm{cont},5}(H,B)$, which is nonnegative as a limit of
+nonnegative terms.
 \end{proof}
 
 % ===========================================================================
@@ -475,15 +424,13 @@ a limit of nonnegative terms.
 \subsection{Unitary diagonalization and closed \texorpdfstring{$5$}{5}-walk expansion}
 
 Both sides of \eqref{eq:def-E} are invariant under simultaneous unitary
-conjugation $(A,B)\mapsto(UAU^\ast,UBU^\ast)$ (\code{wordAvg\_unitary},
-\code{evenTrace\_unitary}), reducing \code{ConjectureE 3 n 5} to diagonal
+conjugation $(A,B)\mapsto(UAU^\ast,UBU^\ast)$, reducing $(E_{n,5})$ to diagonal
 $A=\operatorname{diag}(a_0,a_1,a_2)$ ($a_i\ge 0$) and arbitrary
-$B\in\PSD_3(\C)$ (\code{conjectureE\_of\_diagonal}).
+$B\in\PSD_3(\C)$.
 
 Let $\Ccomp_{n,m}:=\{c\in\N^m:\sum_{j=0}^{m-1}c_j=n\}$, of cardinality
-$\abs{\Ccomp_{n,m}}=\binom{n+m-1}{m-1}$ (\code{card\_compositions}).  Double
-counting marked $B$-positions (\code{markBlocks\_bijective}) yields the cyclic
-composition identity (\code{wordAvg\_eq\_compAvg}):
+$\abs{\Ccomp_{n,m}}=\binom{n+m-1}{m-1}$.  Double counting marked $B$-positions
+yields the cyclic composition identity:
 $\Aavg_{n,m}(A,B)=\binom{n+m-1}{m-1}^{-1}\sum_{c\in\Ccomp_{n,m}}
 \Tr(BA^{c_0}\cdots BA^{c_{m-1}})$.  For $x\in\R_{\ge 0}^m$, define the
 composition average and AM--GM defect kernel
@@ -495,10 +442,8 @@ composition average and AM--GM defect kernel
   \label{eq:delta-kernel}
 \end{equation}
 By coordinate symmetry, each $x_j$ has average exponent $n/m$, so weighted
-AM--GM gives $\delta_{n,m}(x)\ge 0$ on $\R_{\ge 0}^m$
-(\code{deltaKernel\_nonneg}), vanishing on the diagonal
-$\delta_{n,m}(x,\dots,x)=0$ (\code{deltaKernel\_const}).  Expanding each trace
-in the eigenbasis of $A$ (\code{path\_expansion\_re} in \code{Foundation.lean})
+AM--GM gives $\delta_{n,m}(x)\ge 0$ on $\R_{\ge 0}^m$, vanishing on the diagonal
+$\delta_{n,m}(x,\dots,x)=0$.  Expanding each trace in the eigenbasis of $A$
 gives
 \begin{equation}
   \RePart\Aavg_{n,5}(A,B) - \RePart\Tr\bigl((A^{n/5}B)^5\bigr)
@@ -506,31 +451,29 @@ gives
         \RePart\bigl(w_B(p)\bigr)\,\delta_{n,5}(a\circ p),
   \label{eq:path-expansion}
 \end{equation}
-with $w_B(p):=\prod_{j=0}^{4} B_{p(j),p((j+1)\bmod 5)}$ (\code{pathWeight}).
+with $w_B(p):=\prod_{j=0}^{4} B_{p(j),p((j+1)\bmod 5)}$.
 
 Since $\delta_{n,5}$ is symmetric and vanishes on monochromatic walks, all
 $3^5=243$ walks group by their vertex-multiplicity signatures
 $(\alpha_0,\alpha_1,\alpha_2)$ with $\sum\alpha_i=5$ and $\max\alpha_i\le 4$.
-There are $\binom{7}{2}-3=18$ such multisets, stored in \code{Weights}
-(\code{Weights.lean}) as
+There are $\binom{7}{2}-3=18$ such multisets, and we set
 $w_{\alpha_0\alpha_1\alpha_2}:=\delta_{n,5}(a_0^{(\alpha_0)},a_1^{(\alpha_1)},
-a_2^{(\alpha_2)})\ge 0$ (\code{slots n a}, \code{slots\_nonneg}).  Introduce
-the seven real invariants of $B\in\PSD_3(\C)$:
+a_2^{(\alpha_2)})\ge 0$.  Introduce the seven real invariants of
+$B\in\PSD_3(\C)$:
 \begin{equation}
   x:=B_{00},\ y:=B_{11},\ z:=B_{22},\quad
   p:=\abs{B_{12}}^2,\ q:=\abs{B_{02}}^2,\ r:=\abs{B_{01}}^2,\quad
   t:=\RePart(B_{01}B_{12}B_{20}).
   \label{eq:B-invariants}
 \end{equation}
-Grouping all $243$ walks gives the exact polynomial identity (\code{walk\_sum},
-\code{paths\_eq\_quintic} in \code{Walk.lean})
+Grouping all $243$ walks gives the exact polynomial identity
 \begin{equation}
   \sum_{p\colon\mathrm{Fin}\,5\to\mathrm{Fin}\,3}
   \RePart\bigl(w_B(p)\bigr)\,\delta_{n,5}(a\circ p)
   \;=\; 5\,\Omega(w; x,y,z,p,q,r,t),
   \label{eq:orbit-sum}
 \end{equation}
-where $\Omega=\code{orbitSum}$ (\code{Weights.lean}) is
+where the homogeneous quintic orbit sum is
 \begin{align}
   \Omega(w;x,y,z,p,q,r,t)
   &= w_{014}z^3 p + w_{023}zp(zy+p) + w_{032}yp(yz+p) + w_{041}y^3 p
@@ -549,15 +492,13 @@ where $\Omega=\code{orbitSum}$ (\code{Weights.lean}) is
 
 \subsection{Eliminating complex phases: the positive-bonus factorization}
 
-The condition $B\in\PSD_3(\C)$ enforces (\code{psd\_entry\_norm\_sq\_le},
-\code{determinant\_bound}, \code{triangle\_bound})
+The condition $B\in\PSD_3(\C)$ enforces
 \begin{align}
   &x,y,z,p,q,r\ge 0, \qquad p\le yz,\quad q\le xz,\quad r\le xy, \label{eq:psd-2x2}\\
   &t^2 \;\le\; pqr, \qquad xp + yq + zr \;\le\; xyz + 2t. \label{eq:psd-3x3}
 \end{align}
-If $t\ge 0$, every term in \eqref{eq:orbit-explicit} is manifestly nonnegative
-(\code{orbit\_nonneg}).  Assume therefore $t<0$, so $pqr\ge t^2>0$ forces
-$p,q,r>0$, and set
+If $t\ge 0$, every term in \eqref{eq:orbit-explicit} is manifestly nonnegative.
+Assume therefore $t<0$, so $pqr\ge t^2>0$ forces $p,q,r>0$, and set
 \begin{equation}
   L \;:=\; \frac{pqr}{t^2} \;\ge\; 1, \qquad
   a \;:=\; \frac{-t}{p} > 0,\qquad
@@ -573,7 +514,7 @@ $bc\le p\le yz$, $ac\le q\le xz$, $ab\le r\le xy$, and $abc\le -t$, whence
   \label{eq:real-det}
 \end{equation}
 
-\begin{lemma}[Complex-phase comparison identity; \code{Comparison.lean}]
+\begin{lemma}[Complex-phase comparison identity]
 \label{lem:comparison}
 For arbitrary weights $w$ and real scalars $x,y,z,a,b,c,L$,
 \begin{equation}
@@ -582,7 +523,7 @@ For arbitrary weights $w$ and real scalars $x,y,z,a,b,c,L$,
       + L(L-1)\,\mathcal{B}(w;x,y,z,a,b,c),
   \label{eq:comparison-id}
 \end{equation}
-where the bonus term (\code{bonus}) is
+where the bonus term is
 \begin{align*}
   \mathcal{B}(w;x,y,z,a,b,c)
   &= w_{023}zc^2b^2 + w_{032}yb^2c^2 + 2w_{113}zc^2ab
@@ -591,14 +532,14 @@ where the bonus term (\code{bonus}) is
   &\quad + w_{230}yb^2a^2 + w_{302}xa^2c^2 + 2w_{311}xa^2bc + w_{320}xa^2b^2.
 \end{align*}
 Whenever $w\ge 0$, $x,y,z\ge 0$, $a,b,c>0$, and $bc\le yz$, $ac\le xz$,
-$ab\le xy$, we have $\mathcal{B}(w;x,y,z,a,b,c)\ge 0$ (\code{bonus\_nonneg}).
+$ab\le xy$, we have $\mathcal{B}(w;x,y,z,a,b,c)\ge 0$.
 \end{lemma}
 
 \begin{proof}
-Identity \eqref{eq:comparison-id} is an exact ring identity
-(\code{comparison\_identity}).  By AM--GM, $(yc+zb)^2\ge 4yzbc\ge 4(bc)^2$, so
-$yc+zb-2bc\ge 0$ (\code{pair\_amgm}), and symmetrically $xc+za-2ac\ge 0$ and
-$xb+ya-2ab\ge 0$; thus every summand of $\mathcal{B}$ is nonnegative.
+Identity \eqref{eq:comparison-id} is an exact ring identity.  By AM--GM,
+$(yc+zb)^2\ge 4yzbc\ge 4(bc)^2$, so $yc+zb-2bc\ge 0$, and symmetrically
+$xc+za-2ac\ge 0$ and $xb+ya-2ab\ge 0$; thus every summand of $\mathcal{B}$ is
+nonnegative.
 \end{proof}
 
 Because $L\ge 1$, Lemma~\ref{lem:comparison} eliminates the complex phase
@@ -619,7 +560,6 @@ Then $XYZ\cdot v = xyz-(xbc+yac+zab+2abc)\ge 0$, so $(s,\tau,u,v)$ lies in the
 standard $3$-simplex $\Delta_3\subset\R_{\ge 0}^4$, with $x=X(\tau+u+v)$,
 $y=Y(s+u+v)$, $z=Z(s+\tau+v)$, $bc=YZ\tau u$, $ac=XZsu$, $ab=XYs\tau$, and
 $-abc=-XYZs\tau u$.  Defining the $(X,Y,Z)$-rescaled weights
-$w^{(X,Y,Z)}=\code{w.scale X Y Z}$ by
 \begin{equation}
   w^{(X,Y,Z)}_{\alpha_0\alpha_1\alpha_2}
   \;:=\; w_{\alpha_0\alpha_1\alpha_2}\,X^{\alpha_0} Y^{\alpha_1} Z^{\alpha_2},
@@ -628,15 +568,13 @@ $w^{(X,Y,Z)}=\code{w.scale X Y Z}$ by
 homogeneity yields
 $\Omega(w;x,y,z,bc,ac,ab,-abc)=\Omega(w^{(X,Y,Z)};\,\tau+u+v,s+u+v,s+\tau+v,
 \tau u,su,s\tau,-s\tau u)$.  Expanding as a homogeneous quintic in
-$(s,\tau,u,v)$ gives an exact $40$-monomial identity (\code{simplex\_identity}
-in \code{Simplex.lean}):
+$(s,\tau,u,v)$ gives an exact $40$-monomial identity:
 \begin{itemize}
 \item $30$ coefficients are positive integer linear combinations of
   $w^{(X,Y,Z)}_\alpha\ge 0$;
 \item $6$ boundary-face coefficients (on $s\tau u^3$, $s\tau^2 u^2$,
   $s\tau^3 u$, $s^2\tau u^2$, $s^2\tau^2 u$, $s^3\tau u$) are the signed linear
-  forms \code{row113}, \code{row122}, \code{row131}, \code{row212},
-  \code{row221}, \code{row311} (\code{Simplex.lean}):
+  forms $R_{113}, R_{122}, R_{131}, R_{212}, R_{221}, R_{311}$:
   {\small\begin{align}
     R_{113}(w) &= w_{032}+3w_{041}+w_{122}-2w_{131}+w_{140}+w_{212}-2w_{221} \nonumber\\
                &\quad +w_{230}+w_{302}-2w_{311}+w_{320}+3w_{401}+w_{410}, \nonumber\\
@@ -645,7 +583,8 @@ in \code{Simplex.lean}):
     R_{131}(w) &= 3w_{014}+w_{023}+w_{104}-2w_{113}+w_{122}+w_{203}-2w_{212} \nonumber\\
                &\quad +w_{221}+w_{302}-2w_{311}+w_{320}+w_{401}+3w_{410}, \nonumber\\
     R_{212}(w) &= w_{023}+2w_{032}+3w_{041}+2w_{113}-w_{122}-4w_{131}+3w_{140} \nonumber\\
-               &\quad +3w_{203}-4w_{212}-w_{221}+2w_{230}+3w_{302}+2w_{311}+w_{320}, \nonumber\\
+               &\quad +3w_{203}-4w_{212}-w_{221}+2w_{230} \nonumber\\
+               &\quad +3w_{302}+2w_{311}+w_{320}, \nonumber\\
     R_{221}(w) &= 3w_{014}+2w_{023}+w_{032}+3w_{104}-4w_{113}-w_{122}+2w_{131} \nonumber\\
                &\quad +2w_{203}-w_{212}-4w_{221}+3w_{230}+w_{302}+2w_{311}+3w_{320}, \nonumber\\
     R_{311}(w) &= w_{014}+w_{023}+w_{032}+w_{041}+3w_{104}-2w_{113}-2w_{122} \nonumber\\
@@ -654,9 +593,7 @@ in \code{Simplex.lean}):
   \end{align}}
 \item the $4$ remaining interior coefficients (on $s\tau uv^2$, $s\tau u^2v$,
   $s\tau^2uv$, $s^2\tau uv$) are exact positive rational combinations of
-  \eqref{eq:six-rows} (the local hypotheses \code{e1112}, \code{e1121},
-  \code{e1211}, \code{e2111} inside \code{simplex\_identity} in
-  \code{Simplex.lean}):
+  \eqref{eq:six-rows}:
   \begin{equation}
     \begin{aligned}
       c_{1112} &= \tfrac{1}{2}R_{113} + \tfrac{1}{3}R_{122} + \tfrac{1}{2}R_{131}
@@ -669,22 +606,22 @@ in \code{Simplex.lean}):
   \end{equation}
 \end{itemize}
 
-Set $\code{Boundary}(w):\iff\bigwedge_{k\in\mathcal{I}}R_k(w)\ge 0$ with
-$\mathcal{I}=\{113,122,131,212,221,311\}$,
-$\code{Rows}(w):\iff\forall X,Y,Z\ge 0,\ \code{Boundary}(w^{(X,Y,Z)})$, and
-$\code{StrictRows}(n):\iff\forall\,0<a_0<a_1<a_2,\
-\code{Rows}(\code{slots}\ n\ (a_0,a_1,a_2))$.  Combining
-Lemma~\ref{lem:comparison}, \eqref{eq:interior-identities}
-(\code{real\_comparison}, \code{orbit\_of\_rows}), eigenvalue sorting
-(\code{pathSum\_perm}), and continuity along $a_i+t(i+1)$ as $t\downarrow 0$
-(\code{pathSum\_sorted}) yields:
+Write $\mathcal{I}=\{113,122,131,212,221,311\}$.  For a weight vector $w$, let
+$\mathrm{Boundary}(w)$ denote the conjunction $R_k(w)\ge 0$ for all
+$k\in\mathcal{I}$, let
+$\mathrm{Rows}(w)$ denote $\forall X,Y,Z\ge 0,\
+\mathrm{Boundary}(w^{(X,Y,Z)})$, and let $\mathrm{StrictRows}(n)$ denote
+$\forall\, 0<a_0<a_1<a_2,\ \mathrm{Rows}(w(n;a_0,a_1,a_2))$, where
+$w_\alpha(n;a):=\delta_{n,5}(a_0^{(\alpha_0)},a_1^{(\alpha_1)},a_2^{(\alpha_2)})$.
+Combining Lemma~\ref{lem:comparison}, \eqref{eq:interior-identities},
+eigenvalue sorting, and continuity along $a_i+t(i+1)$ as $t\downarrow 0$
+yields:
 
-\begin{proposition}[Master matrix reduction; \code{MatrixReduction.lean}]
+\begin{proposition}[Master matrix reduction]
 \label{prop:strict-rows}
-For every $n\ge 1$, $\code{StrictRows}(n)\implies\code{ConjectureE 3 n 5}$
-(\code{conjectureE\_of\_strictRows}).  Hence if $\code{StrictRows}(n)$ holds
-for all $n\ge 1$, then \code{QuinticClaims} holds
-(\code{claims\_of\_strictRows}).
+For every $n\ge 1$, $\mathrm{StrictRows}(n)\implies(E_{n,5})$.  Hence if
+$\mathrm{StrictRows}(n)$ holds for all $n\ge 1$, then all four assertions of
+Theorem~\ref{thm:main} hold.
 \end{proposition}
 
 % ===========================================================================
@@ -698,36 +635,29 @@ By degree-$n$ homogeneity in $0<a_0<a_1<a_2$, we normalize $a_0=1$ and set
   \qquad (t,u > 0),
   \label{eq:exp-spec}
 \end{equation}
-with $b:=e^{5t}>1$, $c:=e^{5u}>1$, $x:=e^{nt}$, $y:=e^{nu}$
-(\code{basisPoint n t u} in \code{Source.lean}), so every fifth root
-$(a_0^{\alpha_0}a_1^{\alpha_1}a_2^{\alpha_2})^{n/5}=x^{\alpha_1+\alpha_2}y^{\alpha_2}$
+with $b:=e^{5t}>1$, $c:=e^{5u}>1$, $x:=e^{nt}$, $y:=e^{nu}$, so every fifth
+root $(a_0^{\alpha_0}a_1^{\alpha_1}a_2^{\alpha_2})^{n/5}=x^{\alpha_1+\alpha_2}y^{\alpha_2}$
 is an exact monomial.  To express the complete homogeneous symmetric sum
 $h_n(\xi_0,\dots,\xi_4)=\sum_{c\in\Ccomp_{n,5}}\prod_j\xi_j^{c_j}$ with
 $n$-independent degree, we iterate the divided-difference recurrence
 $(\xi_q-\xi_p)h_k(\xi_0,\dots,\xi_r)=h_{k+1}(\dots,\widehat{\xi_p},\dots)
--h_{k+1}(\dots,\widehat{\xi_q},\dots)$ (\code{homog\_diff} in
-\code{Spectrum.lean}) four times from $\{1,b,bc\}$ (\code{Polynomials.lean}).
+-h_{k+1}(\dots,\widehat{\xi_q},\dots)$ four times from $\{1,b,bc\}$.
 With discriminant $D:=(b-1)(bc-1)(bc-b)>0$ and
 $m(n):=(n+1)(n+2)(n+3)(n+4)=24\binom{n+4}{4}$, multiplying every
 $\delta_{n,5}$-kernel by the strictly positive common factor
 \begin{equation}
   F_n(r,s) \;:=\; D^4 \cdot 24\binom{n+4}{4} \;>\; 0
-  \qquad (\code{factor},\ \code{factor\_pos})
   \label{eq:clearing-factor}
 \end{equation}
-clears all denominators simultaneously (\code{Poles.lean}, \code{Source.lean}):
-each cleared weight $W_\alpha=F_n(r,s)w_\alpha$ is an exact bounded-degree
-polynomial in $(n,b,c,x,y)$ (\code{basis\_values}), i.e.\ a finite sum of
-bivariate exponentials $e^{at}e^{b'u}$ with coefficients of degree $\le 4$ in
-$n$ and rates $(a,b')$ affine in $n$.
+clears all denominators simultaneously: each cleared weight
+$W_\alpha=F_n(r,s)w_\alpha$ is an exact bounded-degree polynomial in
+$(n,b,c,x,y)$, i.e.\ a finite sum of bivariate exponentials $e^{at}e^{b'u}$
+with coefficients of degree $\le 4$ in $n$ and rates $(a,b')$ affine in $n$.
 
 To match near-coalescing cancellations as $t\to 0$, $u\to 0$, and $n\to\infty$
-order by order, \code{Charts.lean} covers the six total orderings of
-$(X,Y,Z)\in\R_{\ge 0}^3$ by \textbf{seven cone charts}
-$q\in\mathcal{Q}:=\{\code{first},\code{second},\code{c102},\code{c120},
-\code{c201},\code{c210},\code{c021}\}$, splitting the dominant cone
-$X\ge Y\ge Z\ge 0$ along its edge diagonal into \code{first} and \code{second}
-(Table~\ref{tab:charts}).
+order by order, we cover the six total orderings of $(X,Y,Z)\in\R_{\ge 0}^3$
+by \textbf{seven cone charts} $q_1,\dots,q_7$, splitting the dominant cone
+$X\ge Y\ge Z\ge 0$ along its edge diagonal (Table~\ref{tab:charts}).
 
 \begin{table}[t]
 \centering
@@ -735,98 +665,71 @@ $X\ge Y\ge Z\ge 0$ along its edge diagonal into \code{first} and \code{second}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Chart $q$ & Cone of $(X,Y,Z)$ & Edge blocks $(L,M,R)$ & $(X,Y,Z)$ parametrization \\
+Chart & Cone of $(X,Y,Z)$ & Edge blocks $(L,M,R)$ & $(X,Y,Z)$ parametrization \\
 \midrule
-\code{first}  (\code{\_0})   & $X\ge Y\ge Z$ (half~1) & $L=(b-1)ny(s+v),\ M=b(c-1)nyv,\ R=bcw$ & $(L+M+R,\, M+R,\, R)$ \\
-\code{second} (\code{\_1})   & $X\ge Y\ge Z$ (half~2) & $L=(b-1)nyv,\ M=b(c-1)ny(s+v),\ R=bcw$ & $(L+M+R,\, M+R,\, R)$ \\
-\code{c102}   (\code{\_102}) & $Y\ge X\ge Z$          & $L=b(c-1)ys,\ M=b(c-1)yv,\ R=(bc-1)w$  & $(M+R,\, L+M+R,\, R)$ \\
-\code{c120}   (\code{\_120}) & $Y\ge Z\ge X$          & $L=b(c-1)s,\ M=(b-1)v,\ R=(b-1)w$      & $(R,\, L+M+R,\, M+R)$ \\
-\code{c201}   (\code{\_201}) & $Z\ge X\ge Y$          & unit simplex edges                     & $(v+w,\, w,\, s+v+w)$ \\
-\code{c210}   (\code{\_210}) & $Z\ge Y\ge X$          & unit simplex edges                     & $(w,\, v+w,\, s+v+w)$ \\
-\code{c021}   (\code{\_021}) & $X\ge Z\ge Y$          & unit simplex edges                     & $(s+v+w,\, w,\, v+w)$ \\
+$q_1$ & $X\ge Y\ge Z$ (half~1) & $L=(b-1)ny(s+v),\ M=b(c-1)nyv,\ R=bcw$ & $(L+M+R,\, M+R,\, R)$ \\
+$q_2$ & $X\ge Y\ge Z$ (half~2) & $L=(b-1)nyv,\ M=b(c-1)ny(s+v),\ R=bcw$ & $(L+M+R,\, M+R,\, R)$ \\
+$q_3$ & $Y\ge X\ge Z$ & $L=b(c-1)ys,\ M=b(c-1)yv,\ R=(bc-1)w$ & $(M+R,\, L+M+R,\, R)$ \\
+$q_4$ & $Y\ge Z\ge X$ & $L=b(c-1)s,\ M=(b-1)v,\ R=(b-1)w$ & $(R,\, L+M+R,\, M+R)$ \\
+$q_5$ & $Z\ge X\ge Y$ & unit simplex edges & $(v+w,\, w,\, s+v+w)$ \\
+$q_6$ & $Z\ge Y\ge X$ & unit simplex edges & $(w,\, v+w,\, s+v+w)$ \\
+$q_7$ & $X\ge Z\ge Y$ & unit simplex edges & $(s+v+w,\, w,\, v+w)$ \\
 \bottomrule
 \end{tabular}
-\caption{Exact parametrization $(X,Y,Z)=\code{Chart.atGaps}(q;n,b,c,y;s,v,w)$
-for $(s,v,w)\in\R_{\ge 0}^3$ in \code{Charts.lean}, covering $\R_{\ge 0}^3$ for
-$n>0$, $b>1$, $c>1$, $y>0$ (\code{chart\_cover}).}
+\caption{Exact parametrization of $(X,Y,Z)$ by $(s,v,w)\in\R_{\ge 0}^3$ in the seven cone charts,
+covering $\R_{\ge 0}^3$ for $n>0$, $b>1$, $c>1$, $y>0$.}
 \label{tab:charts}
 \end{table}
 
-\begin{lemma}[Cone covering; \code{Charts.lean}]
+\begin{lemma}[Cone covering]
 \label{lem:chart-cover}
 For any $n>0$, $b>1$, $c>1$, $y>0$, the seven chart images in
-Table~\ref{tab:charts} cover $\R_{\ge 0}^3$ (\code{chart\_cover}).  Hence
-$\code{ChartRows}(n,b,c,y,W)\implies\code{Rows}(W)$ (\code{rows\_of\_charts}),
-reducing \code{StrictRows}(n) to $7\times 6=42$ boundary-chart obligations
-(\code{Cleared n}, \code{strictRows\_of\_cleared}).
+Table~\ref{tab:charts} cover $\R_{\ge 0}^3$.  Consequently, nonnegativity of
+the six boundary rows on all seven chart images implies
+$\mathrm{Rows}(W)$, reducing $\mathrm{StrictRows}(n)$ to $7\times 6=42$
+boundary-chart obligations.
 \end{lemma}
 
 On each chart $(q,k)$, $R_k(W^{(X,Y,Z)})$ is a homogeneous quintic in
 $(s,v,w)\in\R_{\ge 0}^3$ (at most $\binom{7}{2}=21$ monomials
 $s^\alpha v^\beta w^\gamma$) whose coefficients are bivariate exponential sums
-in $(t,u)\in(0,\infty)^2$ with polynomial coefficients in $n$ (\code{source},
-\code{eval\_source} in \code{SourceReduction.lean}).
+in $(t,u)\in(0,\infty)^2$ with polynomial coefficients in $n$.
 
 % ===========================================================================
 \section{Fixed-Order Closure for \texorpdfstring{$1 \le n \le 50$}{1 <= n <= 50}}
 \label{sec:fixed-order}
 % ===========================================================================
 
-The uniform tail theorem (Section~\ref{sec:tail}) starts at $n=51$, where
+The uniform tail theorem of Section~\ref{sec:tail} starts at $n=51$, where
 asymptotic rate separations between leading and cross exponential terms are
-strictly established.  The prefix $1\le n\le 50$ is discharged directly in
-\code{ThroughFifty.lean} (\code{strictRows\_through\_fifty}) by a
-kernel-checked radix-packed bivariate polynomial engine (\code{RadixCore.lean},
-\code{Formula.lean}, \code{Slot.lean}).
+strictly established.  The prefix $1\le n\le 50$ is discharged directly by
+exact rational bivariate polynomial certificates in three arithmetic regimes.
 
-\paragraph{Radix-packed bivariate polynomial verification.}
-For fixed $n$, write $X_0:=e^t-1>0$ and $Y_0:=e^u-1>0$.  A bivariate integer
-polynomial $P(X_0,Y_0)=\sum_{i<S,\,j<H}c_{i,j}X_0^i Y_0^j$ is packed in
-\code{RadixCore.lean} into a single integer \code{raw} at radix base
-$B=2^{w+1}$ and stride $S=\code{f.stride}$ via Kronecker substitution:
-\begin{equation}
-  \code{raw} \;=\; \sum_{i<S,\, j<H} c_{i,j}\, B^{\,i + S j},
-  \label{eq:kronecker-pack}
-\end{equation}
-tracked with an upper bound \code{mass} on $\sum\abs{c_{i,j}}$
-(\code{Word.Valid}, \code{Form.run\_sound}).  Whenever $2\cdot\code{mass}<B$,
-no carry crosses any lane boundary, so $c_{i,j}\ge 0$ for all $(i,j)$ reduces
-to two comparisons and one bitwise AND with the lane-positive mask
-$M_{B,SH}:=(2^w-1)\frac{B^{SH}-1}{B-1}$:
-$0\le\code{raw}\ \wedge\ (\code{raw.toNat}\ \texttt{\&\&\&}\ M_{B,SH})
-=\code{raw.toNat}$ (\code{Form.check}, \code{Form.check\_sound}).  When a
-homogeneous quintic in $(s,v,w)$ has negative interior coefficients, it is held
-as a $6\times 6$ triangular grid of packed polynomials and certified on
-$\R_{\ge 0}^3$ by recursively splitting $v\ge w$ (\code{high}) and $v\le w$
-(\code{low}), applying positive rational rescalings $(a,b)$ (\code{scaled}), or
-homogeneous factor lifts (\code{liftMatrix}, \code{patches}, \code{checkSlot}),
-executed entirely in the Lean kernel via \code{decide +kernel} or reflexivity.
-
-\paragraph{Three arithmetic regimes.}
-\code{ThroughFifty.lean} splits $1\le n\le 50$ according to the arithmetic of
-$n/5$:
+For fixed $n$, write $X_0:=e^t-1>0$ and $Y_0:=e^u-1>0$.  After substitution,
+each boundary-row polynomial is an ordinary bivariate polynomial in
+$(X_0,Y_0)$ on the positive quadrant, with integer coefficients.  Its
+nonnegativity is certified by an exact integer-polynomial representation in
+which the sign of every coefficient is controlled without floating-point
+arithmetic.  The three regimes are:
 \begin{enumerate}
-\item \textbf{Orders $1\le n\le 24$} (\code{Prefix.lean}, \code{Order6.lean},
-  \code{Direct\allowbreak Reduction.lean}): certified directly in $(X_0,Y_0)$ across all
-  $42$ charts (\code{checkedRows\_\allowbreak prefix}, \code{checkedRows6}), comprising
-  $546$ \code{Check*} and $162$ \code{Check\allowbreak Orders*} modules.
-\item \textbf{Multiples of $5$: $n\in\{25,30,35,40,45,50\}$}
-  (\code{Multiples.lean}, \code{Five\allowbreak Core.lean}, \code{Five\allowbreak Bridge.lean}): with
-  $n=5m$ ($5\le m\le 10$), $a_i^{n/5}=a_i^m$ is an exact integer power in
-  $(1+X_0)^5$ and $(1+Y_0)^5$, yielding $6\times 42=252$ exact \code{Five*}
-  modules (\code{fiveRows\_large}).
-\item \textbf{Non-multiples of $5$ in $26\le n\le 49$}
-  (\code{EnvelopeCore.lean}, \code{EnvelopeCharts.lean},
-  \code{ThroughFifty.lean}): each fractional power $(1+t)^{m/5}$ on $t\ge 0$ is
-  bracketed by exact degree-$5$ lower and degree-$6$ upper generalized binomial
-  polynomials cleared by $\code{den}=11{,}250{,}000$ (\code{bracket},
-  \code{bounds}, \code{majorant}).  Sign-respecting substitution gives a strict
-  polynomial lower bound for each $R_k$, certified across all $42$ charts by
-  $132$ \code{Bound*} modules (\code{Envelope.strictRows\_finite}).
+\item \textbf{Orders $1\le n\le 24$:} each of the $42$ chart polynomials is
+  certified directly in $(X_0,Y_0)$ by exact polynomial positivity
+  certificates (546 direct and 162 order-specific certificates).
+\item \textbf{Multiples of $5$, $n\in\{25,30,\dots,50\}$:} for $n=5m$
+  ($5\le m\le 10$), $a_i^{n/5}=a_i^m$ is an exact integer power in
+  $(1+X_0)^5$ and $(1+Y_0)^5$, yielding $6\times 42=252$ exact polynomial
+  certificates.
+\item \textbf{Non-multiples of $5$ in $26\le n\le 49$:} each fractional power
+  $(1+t)^{m/5}$ on $t\ge 0$ is bracketed between exact degree-$5$ lower and
+  degree-$6$ upper generalized binomial polynomials with common denominator
+  $11{,}250{,}000$.  Sign-respecting substitution gives a strict polynomial
+  lower bound for each boundary row, certified across all $42$ charts by $132$
+  polynomial certificates.
 \end{enumerate}
-Together these give \code{strictRows\_through\_fifty}, so
-\code{TailReduction.lean} (\code{claims\_of\_tail}) reduces Theorem~\ref{thm:main}
-to the real-parameterized tail $n=51+M$ for all $M\ge 0$.
+Together these establish fixed-order closure for every $1\le n\le 50$, so
+Theorem~\ref{thm:main} reduces to the real-parameterized tail $n=51+M$ with
+$M\ge 0$.  The exact integer encoding used to check these finite polynomials
+is documented in Appendix~\ref{app:encoding}.
 
 % ===========================================================================
 \section{All-\texorpdfstring{$n$}{n} Tail Closure (\texorpdfstring{$n \ge 51$}{n >= 51}) and the Continuum Limit}
@@ -836,41 +739,38 @@ to the real-parameterized tail $n=51+M$ for all $M\ge 0$.
 Write $n=51+M$ with a continuous real parameter $M\ge 0$.  Under
 \eqref{eq:exp-spec}, every exponential rate in $R_k(W^{(X,Y,Z)})$ is affine:
 \begin{equation}
-  \rho(r;M) \;:=\; r_1 M + r_0 \qquad (r=(r_1,r_0)\in\N\times\N,\ \code{rateValue M r}),
+  \rho(r;M) \;:=\; r_1 M + r_0 \qquad (r=(r_1,r_0)\in\N\times\N),
   \label{eq:affine-rate}
 \end{equation}
-with $0\le r_1\le 10$ and $0\le r_0\le 600$ (\code{bounded} in
-\code{TailBounds.lean}), while every coefficient is a polynomial in $51+M$ of
-degree $\le 10$ times a degree-$5$ monomial in $(s,v,w)$.
+with $0\le r_1\le 10$ and $0\le r_0\le 600$, while every coefficient is a
+polynomial in $51+M$ of degree $\le 10$ times a degree-$5$ monomial in
+$(s,v,w)$.
 
 \subsection{Two-axis Newton exponential basis and fourth-order axis vanishing}
 
 For a rate list $xs=[x_0,\dots,x_{P-1}]\subset\R$, define the integral operator
 \begin{equation}
   (J_r f)(t) \;:=\; e^{rt}\int_0^t e^{-ru} f(u)\dd u
-  \qquad (\code{J}\ \text{in}\ \code{Newton.lean})
   \label{eq:J-op}
 \end{equation}
-and the \emph{Newton exponential basis} $\phi_k(xs;t)$ (\code{basis xs k t}) by
+and the \emph{Newton exponential basis} $\phi_k(xs;t)$ by
 $\phi_0(r::rs;t):=e^{rt}$ and $\phi_{k+1}(r::rs;t):=(J_r\phi_k(rs;\cdot))(t)$.
-Since $J_r$ preserves nonnegativity on $[0,\infty)$ (\code{J\_nonneg}),
-$\phi_k(xs;t)\ge 0$ for all $t\ge 0$ (\code{basis\_nonneg}).  By the
-fundamental theorem of calculus, $e^{at}=e^{rt}+(a-r)\,J_r(u\mapsto e^{au})(t)$
-(\code{exp\_step}); induction along $xs$ gives
+Since $J_r$ preserves nonnegativity on $[0,\infty)$,
+$\phi_k(xs;t)\ge 0$ for all $t\ge 0$.  By the fundamental theorem of calculus,
+$e^{at}=e^{rt}+(a-r)\,J_r(u\mapsto e^{au})(t)$; induction along $xs$ gives
 \begin{equation}
   e^{at} \;=\; \sum_{k=0}^{P-1} \Bigl(\prod_{p=0}^{k-1}(a-x_p)\Bigr)\phi_k(xs;t)
-  \qquad (\forall a\in xs,\ \code{expand}).
+  \qquad (a\in xs).
   \label{eq:newton-1d}
 \end{equation}
 Applying \eqref{eq:newton-1d} on both axes to any bivariate exponential sum
-$S(t,u)=\sum_z c_z e^{a_z t}e^{b_z u}$ with $a_z\in xs$ and $b_z\in ys$
-(\code{Covered}) yields (\code{two\_axes} in \code{Newton.lean})
+$S(t,u)=\sum_z c_z e^{a_z t}e^{b_z u}$ with $a_z\in xs$ and $b_z\in ys$ yields
 \begin{equation}
   S(t,u) \;=\; \sum_{i=0}^{\abs{xs}-1}\sum_{j=0}^{\abs{ys}-1}
     \operatorname{pivot}_{xs,ys}(i,j)\,\phi_i(xs;t)\,\phi_j(ys;u),
   \label{eq:two-axes}
 \end{equation}
-with Newton pivots (\code{pivot})
+with Newton pivots
 \begin{equation}
   \operatorname{pivot}_{xs,ys}(i,j)
   \;:=\; \sum_z c_z \Bigl(\prod_{p=0}^{i-1}(a_z-x_p)\Bigr)
@@ -878,157 +778,92 @@ with Newton pivots (\code{pivot})
   \label{eq:pivot}
 \end{equation}
 Because every cleared weight $W_\alpha$ carries $D^4$, each cleared boundary
-row vanishes to order $\ge 4$ at $t=0$ and $u=0$; \code{AxisH.lean},
-\code{AxisV.lean}, and \code{AxisBoundary.lean} prove that all horizontal and
+row vanishes to order $\ge 4$ at $t=0$ and $u=0$; hence all horizontal and
 vertical moments of degree $<4$ vanish identically, giving
 \begin{equation}
   \operatorname{pivot}_{xs,ys}(i,j) \;=\; 0
-  \qquad \text{whenever } i < 4 \text{ or } j < 4
-  \qquad (\code{pivot\_zero},\ \code{residual\_zero}).
+  \qquad \text{whenever } i < 4 \text{ or } j < 4.
   \label{eq:axis-vanishing}
 \end{equation}
 
 \subsection{Regular-spacing log-concavity and donor transfer calculus}
 
-On charts \code{c102} and \code{c120}, certain interior pivots are not
-pointwise nonnegative on their own; positive mass from adjacent cells absorbs
-them via basis log-concavity.
+On charts $q_3$ and $q_4$, certain interior pivots are not pointwise
+nonnegative on their own; positive mass from adjacent cells absorbs them via
+basis log-concavity.
 
-\begin{lemma}[Regular-spacing basis identities and transfer bounds;
-\code{EqualSpacing.lean}, \code{Transfers.lean}]
+\begin{lemma}[Regular-spacing basis identities and transfer bounds]
 \label{lem:regular-transfers}
 Suppose $xs$ begins with an arithmetic progression $x_i=a+id$
-($0\le i\le k+2$, $d>0$, \code{Regular xs a d (k+2)}).  Then:
+($0\le i\le k+2$, $d>0$).  Then:
 \begin{enumerate}
-\item[\textnormal{(1)}] $\phi_i(xs;t)=e^{at}\bigl(\frac{e^{dt}-1}{d}\bigr)^i/i!$
-  for $0\le i\le k+2$ (\code{basis\_regular}), whence
+\item $\phi_i(xs;t)=e^{at}\bigl(\frac{e^{dt}-1}{d}\bigr)^i/i!$
+  for $0\le i\le k+2$, whence
   \begin{equation}
-    (k+1)\,\phi_{k+1}(xs;t)^2 \;=\; (k+2)\,\phi_k(xs;t)\,\phi_{k+2}(xs;t)
-    \qquad (\code{adjacent}).
+    (k+1)\,\phi_{k+1}(xs;t)^2 \;=\; (k+2)\,\phi_k(xs;t)\,\phi_{k+2}(xs;t).
     \label{eq:adjacent}
   \end{equation}
-\item[\textnormal{(2)}] Since $J_r$ preserves $g^2\le 2fh$ via positive
-  semidefiniteness of $a^2 f+2abg+2b^2 h$ (\code{J\_bound}), the inequality
+\item Since $J_r$ preserves $g^2\le 2fh$ via positive semidefiniteness of
+  $a^2 f+2abg+2b^2 h$, the inequality
   $\phi_{\mathrm{mid}}^2\le 2\phi_{\mathrm{left}}\phi_{\mathrm{right}}$
-  propagates through any prefix \code{pre} prepended to a regular tail
-  (\code{suffix\_bound}) and across diagonal $(x,y)$-steps at $k=5$
-  (\code{fixed\_y\_bound}, \code{initial\_bound}).
-\item[\textnormal{(3)}] For degree-$5$ monomials $(m_L,m_C,m_R)$ with
-  $m_L+m_R=2m_C$, integers $a,b,c>0$ with $c^2\le 2ab$ (\code{donor}), and
-  $M$-exponents $d_L+d_R=2d_C$ (\code{exponent\_bound}), $Z^2\le 2LR$ yields
+  propagates through any prefix prepended to a regular tail and across
+  diagonal $(x,y)$-steps at $k=5$.
+\item For degree-$5$ monomials $(m_L,m_C,m_R)$ with
+  $m_L+m_R=2m_C$, integers $a,b,c>0$ with $c^2\le 2ab$, and
+  $M$-exponents $d_L+d_R=2d_C$, the inequality $Z^2\le 2LR$ yields
   \begin{equation}
     a\,L\,m_L(s,v,w) + b\,R\,m_R(s,v,w) - c\,Z\,m_C(s,v,w) \;\ge\; 0
-    \qquad (\forall s,v,w\ge 0,\ \code{donor\_sound}).
+    \qquad (s,v,w\ge 0).
     \label{eq:donor-amgm}
   \end{equation}
 \end{enumerate}
 \end{lemma}
 
-A certified \code{Donor} record (\code{Records.lean}, \code{Ledger.lean})
-deducts $aM^{d_L}m_L$ from $(k-1,\code{leftY})$ and $bM^{d_R}m_R$ from
-$(k+1,\code{rightY})$ while crediting $cM^{d_C}m_C$ to $(k,l)$
-(\code{Donor.charge}).  Because the weighted charge sum is nonnegative
-(\code{weighted\_charge}), nonnegativity of the \emph{residual}
+A certified donor record deducts $aM^{d_L}m_L$ from $(k-1,\text{left})$ and
+$bM^{d_R}m_R$ from $(k+1,\text{right})$ while crediting $cM^{d_C}m_C$ to
+$(k,l)$.  Because the weighted charge sum is nonnegative, nonnegativity of the
+residual
 \begin{equation}
   \operatorname{residual}(i,j)
   \;:=\; \operatorname{pivot}_{xs,ys}(i,j)
-       - \sum_{q\in\mathrm{moves}} q.\code{charge}(M,s,v,w,i,j)
-  \qquad (\code{residual})
+       - \sum_{q\in\mathrm{moves}} q.\mathrm{charge}(M,s,v,w,i,j)
   \label{eq:residual}
 \end{equation}
-for all $i,j$ implies $S(t,u)\ge 0$ for all $t,u\ge 0$
-(\code{series\_of\_residuals}).  Every donor across all $42$ tables satisfies
-$k\ge 5$ and $l,\code{leftY},\code{rightY}\ge 4$ (\code{away\_from\_axes}), so
-\eqref{eq:axis-vanishing} persists for residuals (\code{residual\_zero}).
+for all $i,j$ implies $S(t,u)\ge 0$ for all $t,u\ge 0$.  Every donor across all
+$42$ tables satisfies $k\ge 5$ and $l,\text{left},\text{right}\ge 4$, so
+\eqref{eq:axis-vanishing} persists for residuals.
 
-Across the $42$ rate tables \code{Rates*.lean} (each carrying $51$ stage
-records, validated in-kernel by \code{valid\_tables} via
-\code{decide +kernel}), there are \textbf{$5{,}303$ donor transfers} in total
-($5{,}195$ on \code{c102}, $108$ on \code{c120}, $0$ on the remaining $30$
-charts), with \textbf{$659$ active at stage~$51$} ($551$ on \code{c102}, $108$
-on \code{c120}).  On $23$ stage-$51$ cells ($10$ in \code{c102} with exponent
-triple $(1,1,0)$; $13$ in \code{c120} with $(1,0,0)$), \code{rescale}
-(\code{CertifiedData.lean}) applies the positivity-preserving homogeneous map
-$(s,v,w)\mapsto((51+M)^{e_s}s,(51+M)^{e_v}v,(51+M)^{e_w}w)$ to equalize powers
-of $51+M$ prior to subdivision.
+Across the $42$ rate tables there are \textbf{$5{,}303$ donor transfers} in
+total ($5{,}195$ on chart $q_3$, $108$ on chart $q_4$, and $0$ on the remaining
+$30$ charts), with \textbf{$659$ active at stage~$51$} ($551$ on $q_3$, $108$
+on $q_4$).  On $23$ stage-$51$ cells, a positivity-preserving homogeneous
+rescaling $(s,v,w)\mapsto((51+M)^{e_s}s,(51+M)^{e_v}v,(51+M)^{e_w}w)$
+equalizes powers of $51+M$ prior to subdivision.
 
-\subsection{Bidirectional radix-packed Newton sweeps and 42/42 chart closure}
+\subsection{Finite certificate closure of all 42 charts}
 
-To avoid symbolic cell-by-cell evaluation on grids up to $83\times 154$,
-\code{TailSweep.lean}, \code{TailSweep\allowbreak Sound.lean}, \code{Tail\allowbreak Projection.lean},
-and \code{TailEndpoint.lean} run a two-stage bidirectional Newton projection in
-radix-packed integer arithmetic:
-\begin{enumerate}
-\item Each affine rate $r=(r_1,r_0)$ is encoded as
-  $\code{rate}\ B\ r := r_1 B + r_0$, representing $r_1 M+r_0$ in $M\ge 0$
-  (\code{Bound.affine}, \code{Bound.falling}).
-\item Each boundary row matches its symbolic expansion (\code{matchesRow},
-  \code{of\_fragments}, \code{pivot\_eq}) and is stored as a sparse table of
-  $21$-monomial slices with total mass $\code{weight}\ t<2^{39}$.
-\item Along $x$, \code{accumulate} and \code{parts} separate signs and build
-  running falling products $\prod_{p<i}(a-x_p)$ once per slice into horizontal
-  \code{bands} (\code{line\_bound}, \code{slice\_bound}), tracking the exact
-  no-carry bound $\code{weight}(t)\cdot 52^{10}\cdot 1024^i\cdot 1024^j$.
-\item Along $y$, \code{scan} projects each column $i$ across all $j$ into
-  packed integer streams within formal budget
-  $\code{budget}(i,j):=2^{39}\cdot 52^{10}\cdot 1024^i\cdot 1024^j$
-  (\code{scan\_bound}).
-\end{enumerate}
-
-\code{TailCompletion.lean} and \code{TailBatch.lean} close all $42$ stage-$51$
-charts via three certified theorems assembled in \code{TailRemainder.lean}
-(\code{all\_closed}, Table~\ref{tab:tail-charts}):
+After \eqref{eq:residual}, every remaining obligation is a finite collection
+of homogeneous quintic positivity statements on $\R_{\ge 0}^3$ over grid boxes
+$(i,j)$ with polynomial dependence on $M\ge 0$.  The $42$ stage-$51$ charts
+are closed by three certified methods:
 \begin{itemize}
-\item \textbf{Direct stripe closure (\code{close\_simple}, $18$ charts:
-  \code{c201}, \code{c210}, \code{c021}).}  Zero donors ($\code{skip}=0$);
-  every monomial slice at $i,j\ge 4$ is certified nonnegative directly by
-  bitwise masking of the projected radix integer (\code{Stripe},
-  \code{direct\_nonneg}, \code{regular\_nonneg}), with no $(s,v,w)$-subdivision.
-\item \textbf{Dense endpoint-sweep closure (\code{close\_dense}, $12$ charts:
-  \code{first}, \code{second}).}  Zero donors, with interior $(s,v,w)$
-  cancellation.  Interior cells ($i,j\ge 4$) are verified in row batches
-  (\code{batch}, \code{batch\_done}) by \code{verifyAt}: \code{runPlan} splits
-  the $M$-degree range by balanced division (\code{Plan.cut}, \code{Poly.split}
-  via \code{bmod}/\code{bdiv} in \code{TailCell.lean}) and certifies each slice
-  on $\R_{\ge 0}^3$ using $6\times 6$ packed-cell Bernstein-simplex tiling
-  (\code{TailTile.lean}, \code{TailTileSound.lean}, \code{slot\_sound},
-  \code{plan\_sound}, \code{verified}).
-\item \textbf{Hybrid stripe-plus-endpoint closure (\code{close\_chart}, $12$
-  charts: \code{c102}, \code{c120}).}  A bitmask \code{skip} flags all cells
-  touched by the $659$ stage-$51$ donors (\code{flaggedMoves}) or requiring
-  subdivision.  Unflagged cells have zero donor charge (\code{residual\_eq})
-  and close via \code{Stripe} / \code{regular\_nonneg}; flagged cells are
-  discharged by \code{verifyAt} after combining the projected stream with
-  radix-encoded donor charges (\code{encodeCharge}, \code{charge\_bound}) and
-  any homogeneous rescaling (\code{scaledRaw}, \code{Represents.nonneg}).
+\item \textbf{Direct stripe closure ($18$ charts: $q_5,q_6,q_7$).}  Zero
+  donors; every monomial slice at $i,j\ge 4$ is certified nonnegative directly
+  on $\R_{\ge 0}^3$, with no $(s,v,w)$-subdivision.
+\item \textbf{Dense endpoint-sweep closure ($12$ charts: $q_1,q_2$).}  Zero
+  donors, with interior $(s,v,w)$ cancellation.  Interior cells ($i,j\ge 4$)
+  are certified in row batches after splitting the $M$-degree range and
+  tiling each slice by $6\times 6$ Bernstein--simplex cells.
+\item \textbf{Hybrid stripe-plus-endpoint closure ($12$ charts: $q_3,q_4$).}
+  Cells touched by the $659$ stage-$51$ donors or requiring subdivision are
+  discharged after combining the projected stream with the donor charges and
+  any homogeneous rescaling; all other cells close by the direct stripe
+  criterion.
 \end{itemize}
-
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrl@{}}
-\toprule
-Chart family & Charts & $\abs{xs}$ (st.\ 51) & $\abs{ys}$ (st.\ 51)
-  & Donors (all) & Donors (st.\ 51) & Closing \\
-\midrule
-\code{first}  (\code{\_0})   &  6 & $38$--$67$ & $99$--$100$  &     $0$ &   $0$ & \code{close\_dense} \\
-\code{second} (\code{\_1})   &  6 & $38$--$67$ & $99$--$100$  &     $0$ &   $0$ & \code{close\_dense} \\
-\code{c102}   (\code{\_102}) &  6 & $53$--$83$ & $151$--$154$ & $5{,}195$ & $551$ & \code{close\_chart} \\
-\code{c120}   (\code{\_120}) &  6 & $53$--$83$ & $48$--$71$   &   $108$ & $108$ & \code{close\_chart} \\
-\code{c201}   (\code{\_201}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
-\code{c210}   (\code{\_210}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
-\code{c021}   (\code{\_021}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
-\midrule
-\textbf{Total} & \textbf{42} & --- & --- & \textbf{5,303} & \textbf{659} & \textbf{12/12/18} \\
-\bottomrule
-\end{tabular}
-\caption{Stage-$51$ grid dimensions, donor counts across all $42$ rate tables
-(\code{Rates*.lean}), and closing theorems in \code{TailRemainder.lean}
-(\code{all\_closed}): $12$ \code{close\_dense}, $12$ \code{close\_chart}, and
-$18$ \code{close\_simple}.}
-\label{tab:tail-charts}
-\end{table}
+Table~\ref{tab:tail-charts} in Appendix~\ref{app:encoding} records the
+stage-$51$ grid dimensions, donor counts across all $42$ rate tables, and
+closing method for each chart family; the exact integer encodings are also
+recorded there.
 
 \begin{figure}[htbp]
 \centering\noindent
@@ -1049,13 +884,13 @@ $18$ \code{close\_simple}.}
 \node[st=4.4cm] (b1) at (2.2,8.5) {Divided-difference clearing\\$F_n=D^4\cdot24\binom{n+4}{4}>0$};
 \node[st=4.2cm] (b2) at (7.0,8.5) {Seven cone charts\\cover $\mathbb{R}_{\ge0}^3$ (Lemma~\ref{lem:chart-cover})};
 \node[out=4.2cm] (b3) at (11.8,8.5) {$7\times6=42$ boundary charts};
-\node[base=4.4cm] (c1) at (2.2,6.2) {\textbf{Fixed order} $1\le n\le50$:\\$1$--$24$: $546$ Check*, $162$ CheckOrders*;\\multiples of $5$: $252$ Five*;\\$26$--$49$: $132$ Bound*};
-\node[st=4.4cm] (c2) at (7.0,6.2) {\texttt{strictRows\_through\_fifty}\\(ThroughFifty.lean)};
+\node[base=4.4cm] (c1) at (2.2,6.2) {\textbf{Fixed order} $1\le n\le50$:\\$1$--$24$: exact bivariate certificates;\\multiples of $5$: $252$;\\$26$--$49$: $132$ envelope certificates};
+\node[st=4.4cm] (c2) at (7.0,6.2) {Fixed-order closure\\for $1\le n\le50$};
 \node[base=4.2cm] (d1) at (11.8,6.2) {\textbf{Tail} $n=51+M$, $M\ge0$:\\Newton basis, axis vanishing $i,j<4$,\\$5{,}303$ donors ($659$ at stage $51$)};
-\node[base=4.4cm] (d2) at (2.2,3.7) {\textbf{42/42 charts closed} (\texttt{all\_closed}):\\$18$ \texttt{close\_simple} ($c201,c210,c021$),\\$12$ \texttt{close\_dense} (\texttt{first,second}),\\$12$ \texttt{close\_chart} ($c102,c120$)};
-\node[st=4.4cm] (d3) at (7.2,3.7) {\texttt{claims\_of\_tail} + \texttt{stage\_of\_closed}\\$\to$ \texttt{quinticClaims}};
+\node[base=4.4cm] (d2) at (2.2,3.7) {\textbf{42/42 charts closed}:\\$18$ direct ($q_5,q_6,q_7$),\\$12$ dense ($q_1,q_2$),\\$12$ hybrid ($q_3,q_4$)};
+\node[st=4.4cm] (d3) at (7.2,3.7) {Tail closure + fixed-order closure\\$\Rightarrow$ all four assertions};
 \node[out=4.2cm] (e1) at (12.1,3.7) {Theorem~\ref{thm:main}: $(E_{n,5})$, $(L_{n,5})$, $(L_{5,n})$\\for all $n\ge1$, and $(\mathcal{C}_5)$};
-\node[base=8.8cm] (note) at (7.2,1.2) {\textbf{Trust boundary:} root-Lake \texttt{AllMPhaseMonotonicity.lean} is independent, not imported by the workspace; its \texttt{defect\_monotone\_phase} is distinct from Lemma~\ref{lem:comparison} and carries its own hypotheses.};
+\node[base=8.8cm] (note) at (7.2,1.2) {\textbf{Trust boundary:} the independent root-Lake companion module is not imported by the archived workspace; its phase-monotonicity statement is distinct from Lemma~\ref{lem:comparison} and carries its own hypotheses.};
 \draw[arr] (a1.south) -- (b1.north);
 \draw[arr] (a2.south) -- (b2.north);
 \draw[arr] (a3.south) -- (b3.north);
@@ -1074,22 +909,21 @@ The walk-orbit reduction yields six boundary rows; divided-difference spectral c
 seven cone charts produce $7\times6=42$ boundary-chart obligations. Fixed orders $1\le n\le50$
 are discharged by three arithmetic regimes, and the uniform tail $n=51+M$ ($M\ge0$) closes all
 $42/42$ charts via Newton bases, fourth-order axis vanishing, $5{,}303$ donor transfers
-($659$ at stage~$51$), and the three closing families. The root-Lake companion theorem
-\texttt{defect\_monotone\_phase} in \texttt{AllMPhaseMonotonicity.lean} is independent and is
-not used.}
+($659$ at stage~$51$), and the three closing families.}
 \label{fig:bmv-pipeline}
 \end{figure}
 
-Combining \code{all\_closed} with \code{stage\_of\_closed}
-(\code{TailCompletion.lean}) proves \code{Stage 51 (51+M) M} for all real
-$M\ge 0$; passing this into \code{claims\_of\_tail} (\code{TailReduction.lean})
-exports \code{quinticClaims} in \code{AllN.lean}, completing
-Theorem~\ref{thm:main}.
+Combining the fixed-order closure of Section~\ref{sec:fixed-order} with the
+stage-$51$ closure of all $42$ charts proves the tail assertion for every real
+$M\ge 0$; the master reduction of Proposition~\ref{prop:strict-rows} then
+yields Theorem~\ref{thm:main}.
 
 % ===========================================================================
 \section{Formal Verification, Scale, and Audit Boundary}
 \label{sec:verification}
 % ===========================================================================
+
+The human-readable reductions of Sections~\ref{sec:reduction}--\ref{sec:tail} follow the same declaration chain: each analytic lemma corresponds to the kernel declarations listed in Appendix~\ref{app:encoding} and Appendix~\ref{app:decls}, and the finite arithmetic encodings are recorded in Appendix~\ref{app:encoding}.
 
 \paragraph{Toolchain and module inventory.}
 The standalone bare-module workspace \bmvdir{} in the FormalChem-Research
@@ -1320,6 +1154,175 @@ infrastructure underlying this formalization.
 
 % ===========================================================================
 \appendix
+% ===========================================================================
+\section{Certificate Encoding and Kernel Closure}
+\label{app:encoding}
+% ===========================================================================
+
+This appendix records the low-level certificate encodings and declaration
+correspondence used to check the finite obligations of
+Sections~\ref{sec:fixed-order}--\ref{sec:tail}.  None of these implementation
+details is needed in the mathematical argument of the main text.
+
+\paragraph{Radix-packed bivariate polynomial verification.}
+For fixed $n$, write $X_0:=e^t-1>0$ and $Y_0:=e^u-1>0$.  A bivariate integer
+polynomial $P(X_0,Y_0)=\sum_{i<S,\,j<H}c_{i,j}X_0^i Y_0^j$ is packed in
+\code{RadixCore.lean} into a single integer \code{raw} at radix base
+$B=2^{w+1}$ and stride $S=\code{f.stride}$ via Kronecker substitution:
+\begin{equation}
+  \code{raw} \;=\; \sum_{i<S,\, j<H} c_{i,j}\, B^{\,i + S j},
+  \label{eq:kronecker-pack}
+\end{equation}
+tracked with an upper bound \code{mass} on $\sum\abs{c_{i,j}}$
+(\code{Word.Valid}, \code{Form.run\_sound}).  Whenever $2\cdot\code{mass}<B$,
+no carry crosses any lane boundary, so $c_{i,j}\ge 0$ for all $(i,j)$ reduces
+to two comparisons and one bitwise AND with the lane-positive mask
+$M_{B,SH}:=(2^w-1)\frac{B^{SH}-1}{B-1}$:
+$0\le\code{raw}\ \wedge\ (\code{raw.toNat}\ \texttt{\&\&\&}\ M_{B,SH})
+=\code{raw.toNat}$ (\code{Form.check}, \code{Form.check\_sound}).  When a
+homogeneous quintic in $(s,v,w)$ has negative interior coefficients, it is held
+as a $6\times 6$ triangular grid of packed polynomials and certified on
+$\R_{\ge 0}^3$ by recursively splitting $v\ge w$ (\code{high}) and $v\le w$
+(\code{low}), applying positive rational rescalings $(a,b)$ (\code{scaled}), or
+homogeneous factor lifts (\code{liftMatrix}, \code{patches}, \code{checkSlot}),
+executed entirely in the Lean kernel via \code{decide +kernel} or reflexivity.
+
+\paragraph{Three arithmetic regimes (module inventory).}
+\code{ThroughFifty.lean} splits $1\le n\le 50$ according to the arithmetic of
+$n/5$:
+\begin{enumerate}
+\item \textbf{Orders $1\le n\le 24$} (\code{Prefix.lean}, \code{Order6.lean},
+  \code{Direct\allowbreak Reduction.lean}): certified directly in $(X_0,Y_0)$ across all
+  $42$ charts (\code{checkedRows\_\allowbreak prefix}, \code{checkedRows6}), comprising
+  $546$ \code{Check*} and $162$ \code{Check\allowbreak Orders*} modules.
+\item \textbf{Multiples of $5$: $n\in\{25,30,35,40,45,50\}$}
+  (\code{Multiples.lean}, \code{Five\allowbreak Core.lean}, \code{Five\allowbreak Bridge.lean}): with
+  $n=5m$ ($5\le m\le 10$), $a_i^{n/5}=a_i^m$ is an exact integer power in
+  $(1+X_0)^5$ and $(1+Y_0)^5$, yielding $6\times 42=252$ exact \code{Five*}
+  modules (\code{fiveRows\_large}).
+\item \textbf{Non-multiples of $5$ in $26\le n\le 49$}
+  (\code{EnvelopeCore.lean}, \code{EnvelopeCharts.lean},
+  \code{ThroughFifty.lean}): each fractional power $(1+t)^{m/5}$ on $t\ge 0$ is
+  bracketed by exact degree-$5$ lower and degree-$6$ upper generalized binomial
+  polynomials cleared by $\code{den}=11{,}250{,}000$ (\code{bracket},
+  \code{bounds}, \code{majorant}).  Sign-respecting substitution gives a strict
+  polynomial lower bound for each $R_k$, certified across all $42$ charts by
+  $132$ \code{Bound*} modules (\code{Envelope.strictRows\_finite}).
+\end{enumerate}
+Together these give \code{strictRows\_through\_fifty}, so
+\code{TailReduction.lean} (\code{claims\_of\_tail}) reduces Theorem~\ref{thm:main}
+to the real-parameterized tail $n=51+M$ for all $M\ge 0$.
+
+\paragraph{Bidirectional radix-packed Newton sweeps.}
+To avoid symbolic cell-by-cell evaluation on grids up to $83\times 154$,
+\code{TailSweep.lean}, \code{TailSweep\allowbreak Sound.lean}, \code{Tail\allowbreak Projection.lean},
+and \code{TailEndpoint.lean} run a two-stage bidirectional Newton projection in
+radix-packed integer arithmetic:
+\begin{enumerate}
+\item Each affine rate $r=(r_1,r_0)$ is encoded as
+  $\code{rate}\ B\ r := r_1 B + r_0$, representing $r_1 M+r_0$ in $M\ge 0$
+  (\code{Bound.affine}, \code{Bound.falling}).
+\item Each boundary row matches its symbolic expansion (\code{matchesRow},
+  \code{of\_fragments}, \code{pivot\_eq}) and is stored as a sparse table of
+  $21$-monomial slices with total mass $\code{weight}\ t<2^{39}$.
+\item Along $x$, \code{accumulate} and \code{parts} separate signs and build
+  running falling products $\prod_{p<i}(a-x_p)$ once per slice into horizontal
+  \code{bands} (\code{line\_bound}, \code{slice\_bound}), tracking the exact
+  no-carry bound $\code{weight}(t)\cdot 52^{10}\cdot 1024^i\cdot 1024^j$.
+\item Along $y$, \code{scan} projects each column $i$ across all $j$ into
+  packed integer streams within formal budget
+  $\code{budget}(i,j):=2^{39}\cdot 52^{10}\cdot 1024^i\cdot 1024^j$
+  (\code{scan\_bound}).
+\end{enumerate}
+
+\code{TailCompletion.lean} and \code{TailBatch.lean} close all $42$ stage-$51$
+charts via three certified theorems assembled in \code{TailRemainder.lean}
+(\code{all\_closed}, Table~\ref{tab:tail-charts}):
+\begin{itemize}
+\item \textbf{Direct stripe closure (\code{close\_simple}, $18$ charts:
+  \code{c201}, \code{c210}, \code{c021}).}  Zero donors ($\code{skip}=0$);
+  every monomial slice at $i,j\ge 4$ is certified nonnegative directly by
+  bitwise masking of the projected radix integer (\code{Stripe},
+  \code{direct\_nonneg}, \code{regular\_nonneg}), with no $(s,v,w)$-subdivision.
+\item \textbf{Dense endpoint-sweep closure (\code{close\_dense}, $12$ charts:
+  \code{first}, \code{second}).}  Zero donors, with interior $(s,v,w)$
+  cancellation.  Interior cells ($i,j\ge 4$) are verified in row batches
+  (\code{batch}, \code{batch\_done}) by \code{verifyAt}: \code{runPlan} splits
+  the $M$-degree range by balanced division (\code{Plan.cut}, \code{Poly.split}
+  via \code{bmod}/\code{bdiv} in \code{TailCell.lean}) and certifies each slice
+  on $\R_{\ge 0}^3$ using $6\times 6$ packed-cell Bernstein-simplex tiling
+  (\code{TailTile.lean}, \code{TailTileSound.lean}, \code{slot\_sound},
+  \code{plan\_sound}, \code{verified}).
+\item \textbf{Hybrid stripe-plus-endpoint closure (\code{close\_chart}, $12$
+  charts: \code{c102}, \code{c120}).}  A bitmask \code{skip} flags all cells
+  touched by the $659$ stage-$51$ donors (\code{flaggedMoves}) or requiring
+  subdivision.  Unflagged cells have zero donor charge (\code{residual\_eq})
+  and close via \code{Stripe} / \code{regular\_nonneg}; flagged cells are
+  discharged by \code{verifyAt} after combining the projected stream with
+  radix-encoded donor charges (\code{encodeCharge}, \code{charge\_bound}) and
+  any homogeneous rescaling (\code{scaledRaw}, \code{Represents.nonneg}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Chart family & Charts & $\abs{xs}$ (st.\ 51) & $\abs{ys}$ (st.\ 51)
+  & Donors (all) & Donors (st.\ 51) & Closing \\
+\midrule
+\code{first}  (\code{\_0})   &  6 & $38$--$67$ & $99$--$100$  &     $0$ &   $0$ & \code{close\_dense} \\
+\code{second} (\code{\_1})   &  6 & $38$--$67$ & $99$--$100$  &     $0$ &   $0$ & \code{close\_dense} \\
+\code{c102}   (\code{\_102}) &  6 & $53$--$83$ & $151$--$154$ & $5{,}195$ & $551$ & \code{close\_chart} \\
+\code{c120}   (\code{\_120}) &  6 & $53$--$83$ & $48$--$71$   &   $108$ & $108$ & \code{close\_chart} \\
+\code{c201}   (\code{\_201}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
+\code{c210}   (\code{\_210}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
+\code{c021}   (\code{\_021}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
+\midrule
+\textbf{Total} & \textbf{42} & --- & --- & \textbf{5,303} & \textbf{659} & \textbf{12/12/18} \\
+\bottomrule
+\end{tabular}
+\caption{Stage-$51$ grid dimensions, donor counts across all $42$ rate tables
+(\code{Rates*.lean}), and closing theorems in \code{TailRemainder.lean}
+(\code{all\_closed}): $12$ \code{close\_dense}, $12$ \code{close\_chart}, and
+$18$ \code{close\_simple}.}
+\label{tab:tail-charts}
+\end{table}
+
+\paragraph{Top-level declaration correspondence.}
+The four assertions of Theorem~\ref{thm:main} are exported by the workspace
+\code{AllN.lean} (\code{namespace RefinedBMV.Phase7H}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
+\toprule
+Declaration (\code{AllN.lean}) & Exact kernel type (\code{namespace RefinedBMV.Phase7H}) \\
+\midrule
+\code{quinticClaims} & \code{QuinticClaims} (conjunction of the four claims below) \\
+\code{conjectureE\_d3\_all\_n\_5} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureE 3 n 5} \\
+\code{conjectureL\_d3\_all\_n\_5} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureL 3 n 5} \\
+\code{conjectureL\_d3\_5\_all\_n} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureL 3 5 n} \\
+\code{continuum\_d3\_m5} & \code{(H B : Mat 3) (hH : H.IsHermitian) (hB : B.PosSemidef) : 0 $\le$ continuousDefect 5 H B} \\
+\bottomrule
+\end{tabular}
+\caption{Zero-hypothesis top-level declarations exported by \bmvalln{}.}
+\label{tab:main-decls}
+\end{table}
+
+The analytic reductions of Sections~\ref{sec:reduction}--\ref{sec:tail} are
+formalized by the declaration chain indexed in Appendix~\ref{app:decls};
+in particular Lemma~\ref{lem:comparison} corresponds to
+\code{comparison\_identity} and \code{bonus\_nonneg} in \code{Comparison.lean},
+the simplex identity to \code{simplex\_identity} in \code{Simplex.lean}, the
+cone cover to \code{chart\_cover} in \code{Charts.lean}, the Newton expansion
+to \code{two\_axes} and \code{pivot} in \code{Newton.lean}, and the donor
+calculus to \code{donor\_sound} and \code{series\_of\_residuals} in
+\code{Transfers.lean} and \code{Ledger.lean}.
+
+% ===========================================================================
 \section{Declaration Index}
 \label{app:decls}
 % ===========================================================================

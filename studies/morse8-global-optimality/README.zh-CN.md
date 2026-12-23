@@ -40,7 +40,7 @@ $$E_{N,\rho}(X) = \sum_{1 \le i < j \le N} V_\rho\bigl(\|x_i - x_j\|\bigr).$$
 
 $$\texttt{GlobalMinimizer}\; E_8\; Y^\star \;\wedge\; \forall X \in (\mathbb{R}^3)^8,\;\bigl(\texttt{GlobalMinimizer}\; E_8\; X \;\leftrightarrow\; X \sim Y^\star\bigr).$$
 
-其中 $Y^\star$（`Morse8.criticalPoint`）是由四参数 $D_{2d}$ 轨道模型经压缩映射严格构造出的无碰撞、质心居中、梯度严格为零的精确临界构型，$\sim$ 表示在全欧氏群 $\mathrm{E}(3)$（含反射）与粒子置换群 $S_8$ 作用下的全等关系。下表汇总了论文中由 Lean 内核直接认证的关键常数与结构指标（与 `main.pdf` 正文及 Table 1–Table 5 一致，十进制列为四舍五入值）：
+其中 $Y^\star$（`Morse8.criticalPoint`）是由四参数 $D_{2d}$ 轨道模型经压缩映射严格构造出的无碰撞、质心居中、梯度严格为零的精确临界构型，$\sim$ 表示在全欧氏群 $\mathrm{E}(3)$（含反射）与粒子置换群 $S_8$ 作用下的全等关系。下表汇总了论文中由 Lean 内核直接认证的关键常数与结构指标（与 `main.pdf` 正文及 Table 1–Table 6 一致，十进制列为四舍五入值）：
 
 | 核心指标 | 论文中的精确有理数 / 认证值 | 十进制近似值 | 对应论文位置与 Lean 声明 |
 | :--- | :--- | :--- | :--- |
@@ -150,8 +150,8 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 | 你的关注点 | 推荐阅读论文章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–5）、Sec. 7.2（p. 20） | `workspaces/Morse8Lean/Assembly.lean`、`Symmetry.lean` |
-| **关注分析技巧（可达性、七粒子下界与虚拟粒子分离）** | Sec. 2.1（pp. 5–6）、Sec. 3（pp. 8–11） | `Attainment.lean`、`RankFive.lean`、`Seven.lean`、`SevenNewton.lean`、`Virtual.lean`、`Strong.lean` |
-| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 11–15；Table 3 在 p. 11、Table 4 在 p. 14） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
-| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 15–18） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
-| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 18–20，Table 5 在 p. 18）、Appendix A（p. 21，Table 6） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |
+| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–4）、Sec. 7.2（p. 18） | `workspaces/Morse8Lean/Assembly.lean`、`Symmetry.lean` |
+| **关注分析技巧（可达性、七粒子下界与虚拟粒子分离）** | Sec. 2.1（pp. 5–6）、Sec. 3（pp. 8–10） | `Attainment.lean`、`RankFive.lean`、`Seven.lean`、`SevenNewton.lean`、`Virtual.lean`、`Strong.lean` |
+| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 10–13；Table 3 在 p. 11、Table 5 在 p. 21） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
+| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 13–15） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
+| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 15–18，Table 4 在 p. 17）、Appendix A（pp. 20–21，Table 5 在 p. 21）、Appendix B（p. 22，Table 6） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |
