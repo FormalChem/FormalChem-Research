@@ -1,14 +1,13 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=2.45cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,multirow,longtable}
 \usepackage{enumitem}
-\usepackage{microtype}
-\usepackage{xcolor}
-\usepackage{titlesec}
-\usepackage{caption}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+\usepackage{graphicx}
+
+% FormalChem Research Series style (owns geometry, fonts, colours, captions,
+% tables, hyperref, TikZ, page headers and metadata)
+\usepackage{formalchem-paper}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -40,21 +39,26 @@
 \newcommand{\pathcode}[1]{\nolinkurl{#1}}
 \urlstyle{tt}
 \renewcommand{\UrlFont}{\ttfamily}
-\setlength{\emergencystretch}{1.8em}
 \newcommand{\ind}[1]{\mathbf{1}_{#1}}
 
-\titlespacing*{\section}{0pt}{1.3ex plus .5ex minus .2ex}{0.6ex}
-\titlespacing*{\subsection}{0pt}{1.0ex plus .4ex minus .2ex}{0.4ex}
-\titlespacing*{\paragraph}{0pt}{1.0ex plus .4ex minus .2ex}{0.5em}
 \setlength{\abovedisplayskip}{2.5pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{2.5pt plus 1pt minus 1pt}
 \setlength{\abovedisplayshortskip}{1pt plus 1pt}
 \setlength{\belowdisplayshortskip}{1pt plus 1pt}
 \renewcommand{\arraystretch}{0.95}
 \setlist{itemsep=0pt,parsep=0pt,topsep=2pt}
-\captionsetup{skip=3pt}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\floatsep}{6pt plus 2pt minus 2pt}
+
+\fcPaperMeta{
+  slug=mohar-median-eigenvalues,
+  domain=Spectral graph theory,
+  level=Kernel-verified + exact rational certificates,
+  shorttitle=Mohar median eigenvalue theorem and spectral gaps,
+  pdftitle={Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps},
+  subject={Spectral graph theory; median eigenvalues; Lean 4 formal verification},
+  keywords={median eigenvalues; HOMO-LUMO gap; maximum degree; average degree; Lean 4}
+}
 
 \title{Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps}
 \author{FormalChem Collaboration\thanks{Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}). This work was conducted in collaboration with the AI models \textbf{Gemini, Claude, and GPT} (architecture exploration, Lean~4 formalization, exact-certificate verification, cross-model auditing, and manuscript preparation); Keqin Hu takes full scholarly responsibility for all mathematical statements, formal proofs, and text of this paper.}\\[2pt]
@@ -77,6 +81,19 @@ Fourth, toward Conjecture~6.2 of Acharya--Jiang--Zhang ($|\lambda_h|, |\lambda_\
 
 The $64$ Lean-exported declarations---split by directory into $7$ in \pathcode{General/}, $53$ in \pathcode{Extensions/}, $4$ in \pathcode{D4/} (by namespace: $17$ in \code{MoharGeneral}, including $10$ exported by \pathcode{Extensions/NonProjectivePlaneGaps.lean}; $43$ in \code{MoharExtensions}; $4$ in \code{MoharD4}) and covering Theorems~1.1, 1.2(a--b), 1.3(a), 1.4, and 4.1---are machine-checked in Lean~4 (\code{v4.36.0}) with zero \code{sorry}, zero \code{native\_decide}, and axioms restricted to \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}; the remaining results (Theorems~1.2(c--e), 1.3(b--c), and 4.3) are verified by explicit proofs and exact rational certificates.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+The $64$ exported declarations covering Theorems~1.1, 1.2(a--b), 1.3(a), 1.4, and the
+Bruck--Ryser order-$6$ theorem are kernel-checked in Lean~4.36.0 / Mathlib~4.36.0
+($7$ in \codepath{General/}, $53$ in \codepath{Extensions/}, $4$ in \codepath{D4/}; $52$ modules,
+$12{,}559$ lines) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard
+axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. Theorems~1.2(c--e),
+1.3(b--c), and~4.3 are proved analytically and checked by exact rational certificates outside the
+kernel. The $d=11$ spectral gap is conditional on the nonexistence of a projective plane of order
+$10$, and the $78$-vertex girth-$6$ graph supplying the degree-$\le 8$ moment tuple is external
+to Lean; the kernel verifies the moment-matching measures and polynomial obstruction on that
+stored tuple. General connected non-bipartite graphs with $\Delta(G) \le 4$ remain open.
+\end{fcVerificationBox}
 
 % ============================================================================
 \section{Introduction and Main Results}
@@ -450,6 +467,15 @@ By direct matrix multiplication (verified by \code{decide} in \code{Conjecture64
 so every eigenvalue satisfies $\lambda_i(G_{\mathrm{conn}}) \ge -2$. Since $\rank(R_{\Z}) \le 8$, $\dim\ker(A_{G_{\mathrm{conn}}} + 2I_{16}) \ge 8$ (witnessed in Lean~4 by $8$ integer eigenvectors with diagonal pivots $(3,3,1,3,3,1,1,1)$ on coordinates $8$--$15$). Hence $\lambda_9(G_{\mathrm{conn}}) = \cdots = \lambda_{16}(G_{\mathrm{conn}}) = -2$ and $\lambda_\ell(G_{\mathrm{conn}}) = \lambda_9(G_{\mathrm{conn}}) = -2$. For every $d \in [39/8, 5)$, $\bar{d}(G_{\mathrm{conn}}) \le d$ whereas $|\lambda_\ell(G_{\mathrm{conn}})| = 2 > \sqrt{d-1}$ (at $d = 39/8$, $2 - \sqrt{31/8} \approx 0.031498 > 0$). Exact rational $LDL^\top$ congruences confirm inertia $(8, 0, 8)$ at $q = 199/100$ (where $q^2 - 31/8 = 851/10000 > 0$) and $(8, 8, 0)$ at $q = 2$ (diagonal entries $(2, 2, 3/2, 3/2, 4/3, 7/12, 2, 9/14, 0, \dots, 0)$).
 \end{proof}
 
+Figure~\ref{fig:mohar_spectrum} displays the exact adjacency spectra of both counterexamples against the average-degree target $\pm\sqrt{\bar{d}-1}$ and Mohar's maximum-degree bound $\pm\sqrt{\Delta-1}$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_mohar_spectrum.pdf}
+  \caption{Exact spectra of the two average-degree counterexamples and the median bounds. (a)~$G_0=\mathrm{Petersen}\sqcup(K_4\square K_4)$ has $n=26$, $\bar{d}=63/13$, $\Delta=6$ and exact spectrum $\{6^{(1)},3^{(1)},2^{(6)},1^{(5)},(-2)^{(13)}\}$; $\lambda_{14}(G_0)=-2<-\sqrt{50/13}\approx-1.9612$, while $|\lambda_i|\le\sqrt{\Delta-1}=\sqrt5$ still holds. (b)~The $16$-vertex, $39$-edge $E_8$-root graph $G_{\mathrm{conn}}$ has $\bar{d}=39/8$, $\Delta=6$ and exact characteristic polynomial $(x-5)(x-3)(x-2)^2(x-1)^4(x+2)^8$; $\lambda_{9}(G_{\mathrm{conn}})=-2<-\sqrt{31/8}\approx-1.9685$. Both violate Conjecture~6.4 on $d\in[63/13,5)$ and $d\in[39/8,5)$, respectively, while respecting Mohar's maximum-degree bound.}
+  \label{fig:mohar_spectrum}
+\end{figure}
+
 \subsection{Positive Analytic Theorems under Average Degree}
 \label{subsec:conj64-positive}
 
@@ -747,6 +773,15 @@ Further censuses of cubic-root line graphs up to $n_H = 18$ ($41{,}301$ cubic gr
 % ============================================================================
 
 All machine-verified theorems are checked in Lean~4 (\code{v4.36.0}) with Mathlib (\code{v4.36.0}) under \code{FormalChem} (ported from \code{v4.34.1} with zero statement changes), strict options \code{autoImplicit = false}, \code{relaxedAutoImplicit = false}, escape-token scanning, and kernel \code{collectAxioms} auditing.
+
+\begin{figure}[tbp]
+  \centering
+  \resizebox{0.96\textwidth}{!}{\input{figures/fig_mohar_architecture}}%
+  \caption{Proof architecture and Lean~4 verification dependencies for Theorems~\ref{thm:mohar-all-d}--\ref{thm:conj62}. Theorem~\ref{thm:mohar-all-d} combines Pillar~A (general upper bound, $d\ge3$), Pillar~C (perfect squares $d=k^2+1$ and $d=2$), Pillar~B (five-interval analytic lower bound, $d\ge40$) and Pillar~D ($32$ finite non-square degrees via the odd-degree wedge and resultant integrality; $31$ reflective files plus the \code{D4} module). The lower band summarizes the kernel-verified extension theorems and the analytic/exact-rational trust boundary ($64$ exported declarations, $52$ modules, $12{,}559$ LOC).}
+  \label{fig:mohar_architecture}
+\end{figure}
+
+Figure~\ref{fig:mohar_architecture} summarizes the theorem-by-case dependency structure and the split between kernel-checked Lean~4 declarations and analytic or exact-rational certificates.
 
 \subsection{Kernel Reflective Checker without \texorpdfstring{\code{native\_decide}}{native\_decide}}
 \label{subsec:reflective}

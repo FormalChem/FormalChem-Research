@@ -21,7 +21,7 @@ lake build Conjectures.Mohar.General.MoharAllD Conjectures.Mohar.General.MoharTh
 
 ## Contents
 
-- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also

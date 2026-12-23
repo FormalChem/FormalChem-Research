@@ -1,43 +1,22 @@
 \documentclass[11pt,a4paper]{article}
 
-% --- Encoding, Fonts, and Microtypography ---
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage[margin=2.2cm]{geometry}
-
-% --- Mathematics ---
+% --- Encoding and Mathematics ---
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 
-% --- Colors and Links ---
-\usepackage[dvipsnames]{xcolor}
-\definecolor{fhnavy}{HTML}{1B365D}
-\definecolor{fhslate}{HTML}{475569}
-\definecolor{fhcrimson}{HTML}{9B2226}
-\definecolor{fhteal}{HTML}{0F766E}
-\definecolor{fhamber}{HTML}{B45309}
+% --- Citations (before the series style) ---
+\usepackage[numbers,sort&compress]{natbib}
 
-\usepackage{xurl}
-\usepackage[
-  colorlinks=true,
-  linkcolor=fhnavy,
-  citecolor=fhnavy,
-  urlcolor=fhslate,
-  bookmarksopen=true,
-  pdfauthor={FormalChem Collaboration},
-  pdftitle={Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher-Horowitz Nonequilibrium Response Conjectures}
-]{hyperref}
+% --- FormalChem Research Series style (owns geometry, fonts, colours,
+%     captions, tables, hyperref, TikZ, page headers and metadata) ---
+\usepackage{formalchem-paper}
 
-% --- Tables, Lists, Captions, Graphics ---
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{multirow}
-\usepackage{caption}
+% --- Packages that must load after the series style ---
 \usepackage{subcaption}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+
+% --- Tables, Lists, Graphics ---
+\usepackage{multirow}
 \usepackage{enumitem}
-\usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,backgrounds}
 
 % --- Standard Float Placement Parameters ---
@@ -49,10 +28,8 @@
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
 
-% --- Citations & Smart Cross-References ---
-\usepackage[numbers,sort&compress]{natbib}
+% --- Bibliography spacing ---
 \setlength{\bibsep}{1pt plus 0.5pt}
-\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
 
 % Allow clean line breaks inside Lean 4 declaration identifiers and file paths
 \ExplSyntaxOn
@@ -78,7 +55,6 @@
 \NewDocumentCommand{\lean}{m}{ \fh_format_code:nn { \small } { #1 } }
 \NewDocumentCommand{\leantbl}{m}{ \fh_format_code:nn { \scriptsize } { #1 } }
 \NewDocumentCommand{\modname}{m}{ \fh_format_code:nn { \small } { #1 } }
-\NewDocumentCommand{\codepath}{m}{ \fh_format_code:nn { \small } { #1 } }
 \ExplSyntaxOff
 
 % --- Math Operators & Shortcuts ---
@@ -126,17 +102,26 @@
 % --- Table Column Helpers ---
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\captionsetup{font=small,labelfont={bf,color=fhnavy}}
+% Caption style is provided by formalchem-paper.sty.
 
 % --- Title Block ---
-\title{\textbf{\color{fhnavy}Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher--Horowitz Nonequilibrium Response Conjectures}}
+\fcPaperMeta{
+  slug=fancher-horowitz-tur,
+  domain=Nonequilibrium response,
+  level=Kernel-verified,
+  shorttitle=Fancher--Horowitz response conjectures,
+  pdftitle={Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher-Horowitz Nonequilibrium Response Conjectures},
+  subject={Nonequilibrium statistical mechanics; Markov jump networks; lean 4 formal verification},
+  keywords={Markov jump networks; Matrix-Tree Theorem; convex response bounds; treewidth; Lean 4}
+}
+
+\title{Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher--Horowitz Nonequilibrium Response Conjectures}
 
 \author{FormalChem Collaboration\thanks{Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}). Developed in collaboration with \textbf{Gemini, Claude, and GPT}; see Acknowledgments for details. Code: \url{https://github.com/FormalChem/FormalChem-Research}.}\\[2pt]
 \small Oasis Era \quad$\cdot$\quad \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}}
 
 \date{December 2026}
 
-\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 
@@ -149,6 +134,21 @@ Second, for fixed-$(W,d)$ Conjecture~C at all $N$, a determinant-free \emph{Adjo
 \end{abstract}
 
 \noindent\textbf{Keywords:} nonequilibrium steady state, Matrix-Tree Theorem, Markov jump networks, convex response bounds, $K_4$-minor-free graphs, treewidth, Lean~4 formalization.
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All headline Lean results were checked in Lean~4.36.0 with Mathlib~4.36.0 across $58$ files
+($24{,}407$ lines, $457$ public theorems: the $24$-file base suite, the $33$-file
+\codepath{FixedWDAndSI1/} extension under \codepath{lean/Conjectures/FancherHorowitz/}, and the
+standalone \codepath{BipartiteCutAllN.lean}), with zero \texttt{sorry}, zero
+\texttt{native\_decide}, zero custom axioms, and only the standard axioms
+\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. External exact-rational
+censuses (the $K_5$ enumeration and the $N=4\text{--}12$ LP/Fourier--Motzkin campaigns) are
+independent cross-validations and are not part of the kernel proof: SI Theorem~1 for all $N$ is
+kernel-checked via \texttt{all\_N\_si1} and \texttt{all\_N\_multiSI1}. The formalization treats
+$d_e$ as a free real parameter; the analytic identity identifying it with the derivative of
+$\ln\pi$ and any entropy-production statement are not formalized. One frontier remains open:
+general fixed-$(W,d)$ Conjecture~C for strongly connected digraphs with $N \ge 5$.
+\end{fcVerificationBox}
 
 %==============================================================================
 \section{Introduction, Physical Setting, and Summary of Main Results}

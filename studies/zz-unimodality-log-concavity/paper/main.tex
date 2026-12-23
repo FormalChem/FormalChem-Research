@@ -1,17 +1,16 @@
 \documentclass[11pt]{article}
 
-\usepackage[margin=1.0in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
-\usepackage{microtype}
-\usepackage{titlesec}
-\usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
-\usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdfauthor={FormalChem Collaboration}]{hyperref}
+
+% FormalChem Research Series style (owns geometry, fonts, colours, captions,
+% tables, hyperref, TikZ, page headers and metadata)
+\usepackage{formalchem-paper}
 
 \pdfstringdefDisableCommands{%
   \def\\{ }%
@@ -34,12 +33,7 @@
 
 \numberwithin{equation}{section}
 \allowdisplaybreaks
-\setlength{\emergencystretch}{3.5em}
 \tolerance=2500
-
-\titlespacing*{\section}{0pt}{1.35ex plus .25ex minus .15ex}{0.5ex}
-\titlespacing*{\subsection}{0pt}{0.95ex plus .2ex minus .1ex}{0.35ex}
-\titlespacing*{\paragraph}{0pt}{0.65ex plus .15ex minus .1ex}{0.75em}
 \setlength{\abovedisplayskip}{5pt plus 1.5pt minus 1.5pt}
 \setlength{\belowdisplayskip}{5pt plus 1.5pt minus 1.5pt}
 \setlength{\abovedisplayshortskip}{3pt plus 1pt}
@@ -47,7 +41,6 @@
 \makeatletter
 \def\thm@space@setup{\thm@preskip=4.5pt plus 1pt minus 1pt \thm@postskip=4.5pt plus 1pt minus 1pt}
 \makeatother
-\captionsetup{aboveskip=4pt,belowskip=4pt}
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Q}{\mathbb{Q}}
@@ -76,7 +69,17 @@
 }
 \ExplSyntaxOff
 
-\title{\bfseries Unbounded Failure of Log-Concavity for Clar Cover Polynomials\\[2pt]
+\fcPaperMeta{
+  slug=zz-unimodality-log-concavity,
+  domain=Mathematical chemistry,
+  level=Kernel-verified,
+  shorttitle=Clar cover log-concavity and catacondensed unimodality,
+  pdftitle={Unbounded Failure of Log-Concavity for Clar Cover Polynomials of Benzenoid Systems, with an Unconditional Kernel-Verified Proof of Catacondensed Unimodality},
+  subject={Mathematical chemistry; Clar covering polynomial; Lean 4 formal verification},
+  keywords={Clar covering polynomial; Zhang-Zhang polynomial; log-concavity; unimodality; benzenoid; Lean 4}
+}
+
+\title{Unbounded Failure of Log-Concavity for Clar Cover Polynomials\\[2pt]
 of Benzenoid Systems,\\[4pt]
 \large with an Unconditional Kernel-Verified Proof of Catacondensed Unimodality}
 
@@ -129,6 +132,19 @@ $1\,713$ non-\leanm{unsafe} constants audited by \leanm{Lean.collectAxioms}), wi
 \leanm{sorry}, zero custom \leanm{axiom}, zero \leanm{native\_decide}, and axioms strictly within
 $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All results are kernel-checked in Lean~4.36.0 / Mathlib~v4.36.0 across $179$ root-buildable
+modules ($84$ base modules plus $95$ modules in \codepath{UnconditionalCatacondensed/} comprising
+$3{,}373$ lines and $1{,}713$ non-unsafe constants audited), with zero \texttt{sorry}, zero custom
+axioms, zero \texttt{native\_decide}, and axioms strictly within
+\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. Unconditional weak unimodality
+for every catacondensed benzenoid is proved with zero size cap and zero hypotheses
+(\texttt{catacondensed\_zzPoly\_unimodal\_unconditional}). Every $\mathrm{comb}_k$ is weakly
+unimodal and right-half antitonic while its log-concavity defect is at least $2^{k}/2025$; the comb
+family refutes log-concavity, not unimodality. Weak unimodality for general pericondensed benzenoids
+remains open; the registry entry covers the catacondensed class only.
+\end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
 
@@ -684,6 +700,15 @@ $(1,3s)=(1,45\cdot 2^{k}-9k-39)$, while $(X+1)u_k^{3}$ enters at degree $9k+1$ w
 $u^{3}=(5\cdot 2^{k}-4)^{3}$, giving the lower bound on $c_{9k+1}$.
 \end{proof}
 
+Figure~\ref{fig:zz_comb} displays exact integer coefficient data for the comb family: panel~(a) plots the full coefficient sequence of $\ZZ(\mathrm{comb}_4;X)$ (degree $39$) on a logarithmic scale, and panel~(b) plots the exact defect ratio $\rho_k=c_{9k+1}c_{9k+3}/c_{9k+2}^2$ for $k=0,\dots,10$ together with the proven lower bound $2^{k}/2025$ of Theorem~\ref{thm:defect}. The first violation $\rho_k>1$ occurs at $k=4$, where $\rho_4=592\,378/416\,025\approx1.4239$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig_comb_exact.pdf}
+  \caption{Exact ZZ coefficients and log-concavity defect of the comb family, computed in exact integer arithmetic from Definition~\ref{def:armstates} and Theorem~\ref{thm:combtail}. (a)~The full coefficient sequence of $\ZZ(\mathrm{comb}_4;X)$ (degree $9\cdot4+3=39$); the shaded region $j\ge19$ is right-half antitonic, and the top three coefficients $c_{37}=592\,378$, $c_{38}=645$, $c_{39}=1$ satisfy $c_{37}c_{39}>c_{38}^{2}$, violating log-concavity at $m=38$. (b)~Exact defect ratios $\rho_k=c_{9k+1}c_{9k+3}/c_{9k+2}^2$ for $k=0,\dots,10$ (solid) against the proven lower bound $2^k/2025$ of Theorem~\ref{thm:defect} (dashed); $\rho_k>1$ from $k=4$ onward in this range.}
+  \label{fig:zz_comb}
+\end{figure}
+
 \subsection{Unbounded violation and separation from unimodality}
 
 \begin{theorem}[Unbounded log-concavity failure]\label{thm:unbounded}
@@ -867,6 +892,15 @@ including \leanm{catacondensed\_zzPoly\_unimodal\_unconditional}, lies outside t
 $86$-declaration catalog in \leanm{registry/formalization.yaml}; the registry entry is project-level
 (\leanm{kind: conjecture}, \leanm{status: proved}) and refers to the catacondensed class only, while
 the general pericondensed case remains open.
+
+Figure~\ref{fig:zz_architecture} summarizes the two proof pipelines: the unconditional catacondensed unimodality closure (row~A) and the unbounded log-concavity failure on the explicit comb family (row~B), together with their Lean~4 kernel anchors and trust boundary.
+
+\begin{figure}[tbp]
+  \centering
+  \resizebox{0.96\textwidth}{!}{\input{figures/fig_zz_architecture}}%
+  \caption{Proof pipelines and Lean~4 kernel dependencies. (A)~Unconditional weak unimodality for every catacondensed benzenoid system: lattice model and catacondensed duality, the block-graph identity $\ZZ(H;X)=I(B(H);X+1)$ with right-half antitonicity, kernel-checked certificates (Darroch mode bound, $18$-panel/$9{,}727$-cell block enclosure, zero-offset LVZ Theorem~5.6), and the closure \leanm{catacondensed\_zzPoly\_unimodal\_unconditional} with zero size cap and zero hypotheses. (B)~Unbounded log-concavity failure on $\mathrm{comb}_k$ ($18k+4$ cells): transfer recursion $\ZZ(\mathrm{comb}_k;X)=f_k^3+(X+1)u_k^3$, exact top-three coefficients, defect $\rho_k\ge2^k/2025$, and separation from unimodality on the same family. The trust boundary lists the kernel-settled scope and the open general pericondensed problem.}
+  \label{fig:zz_architecture}
+\end{figure}
 
 \subsection{Architecture, axiom audit, and reproduction}
 
