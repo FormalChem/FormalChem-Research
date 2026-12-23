@@ -3,7 +3,7 @@
 import argparse
 from html import unescape
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shlex
 import shutil
@@ -254,13 +254,31 @@ def study_registry_problems(studies):
             value = study.get(key)
             if isinstance(value, str) and not (ROOT / value).is_file():
                 problems.append(f"{slug}: {key} path missing: {value}")
-        if "paper_pages" in study:
+        if "paper_pages" not in study:
+            problems.append(f"{slug}: missing field paper_pages")
+        else:
             pages = study.get("paper_pages")
             if not isinstance(pages, int) or isinstance(pages, bool) or pages <= 0:
                 problems.append(f"{slug}: paper_pages must be a positive integer, got {pages!r}")
-        for value in study.get("tools_paths", []):
-            if not isinstance(value, str) or not (ROOT / value).is_dir():
-                problems.append(f"{slug}: tools_path missing: {value}")
+        if "tools_paths" in study:
+            tools_paths = study.get("tools_paths")
+            if not isinstance(tools_paths, list) or not all(isinstance(p, str) for p in tools_paths):
+                problems.append(f"{slug}: tools_paths must be a list of strings, got {tools_paths!r}")
+            else:
+                seen_tools = set()
+                base = f"studies/{slug}/tools"
+                for value in tools_paths:
+                    if value in seen_tools:
+                        problems.append(f"{slug}: duplicate tools_path: {value}")
+                        continue
+                    seen_tools.add(value)
+                    parts = PurePosixPath(value).parts
+                    if (value.startswith("/") or ".." in parts
+                            or not (value == base or value.startswith(base + "/"))
+                            or parts[:3] != ("studies", slug, "tools")):
+                        problems.append(f"{slug}: tools_path must lie under {base}: {value}")
+                    elif not (ROOT / value).is_dir():
+                        problems.append(f"{slug}: tools_path missing: {value}")
         for target in study.get("lean_targets", []):
             if not (ROOT / target).exists():
                 problems.append(f"{slug}: lean_target missing: {target}")
@@ -293,6 +311,20 @@ def study_registry_problems(studies):
                 problems.append(
                     f"{slug}: archived_verify_commands entry lacks a matching archived_in_tag declaration: {command}"
                 )
+    registered_tools = {
+        value
+        for study in studies
+        if isinstance(study.get("tools_paths"), list)
+        for value in study.get("tools_paths")
+        if isinstance(value, str)
+    }
+    disk_tools = sorted(
+        p.relative_to(ROOT).as_posix() for p in (ROOT / "studies").glob("*/tools") if p.is_dir()
+    )
+    for rel in disk_tools:
+        if rel not in registered_tools:
+            slug = PurePosixPath(rel).parts[1]
+            problems.append(f"{slug}: unregistered tools directory on disk: {rel}")
     return problems
 
 
@@ -307,6 +339,8 @@ def v3_paper_problems(studies):
         problems.append("pdfinfo not found in PATH (install poppler-utils)")
     for study in studies:
         slug = study["slug"]
+        if "paper_pages" not in study:
+            problems.append(f"{slug}: missing paper_pages in registry/studies.json")
         paper = ROOT / "studies" / slug / "paper"
         sty = paper / "formalchem-paper.sty"
         if not sty.is_file():
