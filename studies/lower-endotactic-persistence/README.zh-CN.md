@@ -4,7 +4,7 @@
 
 - **英文原题**：*Uniform Persistence of Bounded Trajectories in Arbitrary-Dimension Lower-Endotactic Reaction Networks*
 - **论文全文**：[main.pdf](paper/main.pdf)（20 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
-- **Lean 4 形式化目录**：[`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)（7 个模块，1,444 行代码，零 `sorry`）
+- **Lean 4 形式化目录**：[`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)（12 个模块，2,012 行代码，零 `sorry`）
 
 ---
 
@@ -19,7 +19,7 @@ $$\text{弱可逆（weakly reversible）} \;\subsetneq\; \text{普通端向（or
 - **普通端向**要求对**全部** $r \in \mathbb{R}^d$ 成立：非负方向控制极小源面（防止浓度趋零），含负分量的方向控制极大源面（防止浓度逃逸至无穷）。因此普通端向网络天然排除了爆破（blow-up），轨迹自动有界。
 - **下端向**（Definition 5）仅要求对**非负方向** $r \in \mathbb{R}_{\ge 0}^d$ 成立。它只守住“下边界”，完全不约束“上边界”，因此允许系统出现无界增长甚至有限时间爆破。
 
-正是这一“少了一半方向”的放宽，筑起了一道持续十余年的高墙。2012–2013 年间，Pantea 与 Craciun–Nazarov–Pantea 依靠平面相图与几何扫描，在化学计量空间维数不超过 2（$\dim S \le 2$）或双物种情形下证明了有界下端向轨迹的持久性；但在高维 $d \ge 3$ 中，几何扫面方法难以推广。近期关于弱可逆网络（OpenAI Result 149）与普通端向网络（Mislan、Craciun 等）的突破，本质上都依赖一种**双边仿射屏障（two-sided barrier）**：在 $[-1,1]^d$ 中构造带正负斜率的仿射证书，把归一化轨迹直接锁死在双边紧盒 $[h, h^{-1}]^d$ 内。然而，只要进入下端向网络，负斜率方向便失去任何结构约束，双边紧盒会因系统本身可能爆破而彻底失效。高维下端向持久性问题由此成为该谱系中最后一块悬而未决的拼图。
+正是这一“少了一半方向”的放宽，筑起了一道持续十余年的高墙。2012–2013 年间，Pantea 与 Craciun–Nazarov–Pantea 依靠平面相图与几何扫描，在化学计量空间维数不超过 2（$\dim S \le 2$）或双物种情形下证明了有界下端向轨迹的持久性；但在高维 $d \ge 3$ 中，几何扫描方法难以推广。近期关于弱可逆网络（OpenAI Result 149）与普通端向网络（Mislan、Craciun 等）的突破，本质上都依赖一种**双边仿射屏障（two-sided barrier）**：在 $[-1,1]^d$ 中构造带正负斜率的仿射证书，把归一化轨迹直接锁死在双边紧盒 $[h, h^{-1}]^d$ 内。然而，只要进入下端向网络，负斜率方向便失去任何结构约束，双边紧盒会因系统本身可能爆破而彻底失效。高维下端向持久性问题由此成为该谱系中最后一块悬而未决的拼图。
 
 ---
 
@@ -83,19 +83,37 @@ flowchart TD
 
 ## 四、Lean 4 形式化与严格信任边界
 
-> **构建目标说明**：仅运行 `lake build Conjectures.LowerEndotacticPersistence.Main` 不会编译 `GMASRegime2A` 与 `Examples/BlowUp3D`（14 条注册声明中有 8 条位于这两个模块）；请显式构建 `Conjectures.LowerEndotacticPersistence.GMASRegime2A` 与 `Conjectures.LowerEndotacticPersistence.Examples.BlowUp3D`，或构建整库 `lake build Conjectures.LowerEndotacticPersistence`。
+> **构建与审计**：目标目录实测 12 个 `.lean` 模块、2,012 行，零 `sorry`。核心开发在 Lean 4.36.0 / Mathlib 4.36.0 中。四项新增闭环证明分别位于 `Examples/Escape2D.lean`、`Examples/Stability3D.lean`、`Examples/Bounds3D.lean` 与 `Examples/Explosion3D.lean`。原 14 项注册声明仍为目录登记范围；新增结果的 `verify_axioms.sh` 命令必须按定义模块分别运行，不能把声明交给错误模块。
 
-本文核心证明已全部在 Lean 4.36.0 与 Mathlib 4.36.0 中完成机器核验（Appendix B，Tables 3–4），体现出两个显著特征：
+```bash
+scripts/verify_axioms.sh \\
+  Conjectures.LowerEndotacticPersistence.Examples.Escape2D \\
+  LowerEndotacticPersistence.escape2D_massAction \\
+  LowerEndotacticPersistence.escape2D_isLowerEndotactic \\
+  LowerEndotacticPersistence.escape2D_global
+scripts/verify_axioms.sh \\
+  Conjectures.LowerEndotacticPersistence.Examples.Stability3D \\
+  LowerEndotacticPersistence.blowup3D_linearization \\
+  LowerEndotacticPersistence.blowup3D_characteristic \\
+  LowerEndotacticPersistence.blowup3D_hurwitz
+scripts/verify_axioms.sh \\
+  Conjectures.LowerEndotacticPersistence.Examples.Bounds3D \\
+  LowerEndotacticPersistence.blowup3D_lower_box \\
+  LowerEndotacticPersistence.blowup3D_z_growth \\
+  LowerEndotacticPersistence.blowup3D_upper_box \\
+  LowerEndotacticPersistence.blowup3D_uniform_compact
+scripts/verify_axioms.sh \\
+  Conjectures.LowerEndotacticPersistence.Examples.Explosion3D \\
+  LowerEndotacticPersistence.blowup3D_exists_maximal \\
+  LowerEndotacticPersistence.blowup3D_explosion
+```
 
-- **可复现的核验规模与公理审计**：主开发位于 [`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)，共 7 个模块、**1,444 行** Lean 代码，零 `sorry`，在 `-DautoImplicit=false`、`-DrelaxedAutoImplicit=false` 下编译，开发期另以 `-DwarningAsError=true` 检查零警告（仓库构建配置未强制该标志）。通过仓库脚本 `scripts/verify_axioms.sh` 对 14 个核心导出定理执行 `standard_only` 公理检查，确认全部仅依赖 Mathlib 标准基础公理 `{propext, Classical.choice, Quot.sound}`。其中单边仿射证书（Proposition 3）与比较估计与边界引理（Lemmas 3、6）复用自只读的 71 模块 Apache 2.0 第三方库（源自 OpenAI Result 149 commit `1581d4c`，经 BitMiracle-AI/detailed-balance-gac（commit `c0598eb`，Apache-2.0，见 `vendor/openai-math-persistence/ATTRIBUTION.md`）调整模块路径、命名空间与声明名并针对 Lean 4.36.0 做少量兼容性修改，数学内容保持不变）。
-- **语句忠实性**：Lean 中的主定理声明 `uniform_persistence_of_lowerEndotactic_caratheodory` 显式携带维数条件 $d \ge 1$ 与先验上界 $x_i(t) \le M$，杜绝任何隐式假设；`BlowUp3D.lean` 中的向量场与源得分直接由反应集求和展开推导，而非直接公理化；无全局正解定理（Theorem 2）直接由 Mathlib 的导数符号单调性推出，不依赖常微分方程最大解存在定理。
+- 二维反例由 `escape2D_massAction`、`escape2D_isLowerEndotactic`、`escape2D_global` 形式化：$0<x(t)\le 1/2$、$x(t)\to0$、$y(t)=2+t\to\infty$。
+- 三维稳定性由 `blowup3D_linearization`、`blowup3D_characteristic`、`blowup3D_hurwitz` 形式化，结论止于线性化矩阵的精确特征多项式与全部复特征值实部严格为负；没有形式化非线性 Lyapunov 间接法的局部渐近稳定定理，也没有形式化吸引盆开放性。
+- 统一盆紧性由 `blowup3D_lower_box`、`blowup3D_z_growth`、`blowup3D_upper_box`、`blowup3D_uniform_compact` 形式化：任意紧正初值集上的全局正解共用同一正紧盒。
+- 极大解存在与有限时爆破由 `blowup3D_exists_maximal`、`blowup3D_explosion` 形式化：$0<T\le1/4$ 且 $z(t)\to+\infty$（$t\uparrow T$），通过 Mathlib Picard–Lindelöf 局部存在唯一性及重叠区间拼接。
 
-**忠实的信任边界（4 项经典分析补充未纳入 Lean 4 内核）**：论文在 Appendix B 中明确标出了 4 处以经典数学手算证明、刻意未纳入形式化内核的补充结论：
-1. 二维全局无界衰减反例（Proposition 1，$N_{\mathrm{c}}$）；
-2. $N_{3\mathrm{D}}$ 在平衡点 $(1,1,1)$ 处的 Routh–Hurwitz 线性化局部渐近稳定性（Proposition 6 的稳定性部分；平衡点本身已形式化）；
-3. $N_{3\mathrm{D}}$ 吸引域内紧集 $K \subset \mathcal{B}$ 存在统一上界 $M_K$ 的紧致性论证（Corollary 3 的紧集一致版本）；
-4. 从 $(1,1,4)$ 出发的最大解在 $T_{\max} \le \tfrac{1}{4}$ 内满足 $z(t) \to +\infty$ 的经典 ODE 延拓爆破证明（Proposition 7；“无全局正解”本身已由 Theorem 2 形式化）。
-
+论文其余主定理、Regime 2A 结果及既有网络结构结论仍按声明对应表说明；形式化结果只代表 Lean 内核检查过的精确声明，不自动推出论文中未形式化的更强结论。
 ---
 
 ## 五、意义、开放问题与快速导读路线
@@ -108,7 +126,7 @@ Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界�
 3. **广义质量作用的最大保持类**：超越 Regime 2A 的非对角动力学可诱发 Hopf 分岔与不稳定正平衡点，哪些更一般的坐标变换能保持下端向性尚未解决；
 4. **上边界的结构刻画**：哪些严格弱于普通端向的下端向网络能够自动阻止上界逃逸，从而重新恢复无需先验上界的双边永久性（permanence）。
 
-### 快速导读路线（对应 20 页 `main.pdf` 与 Lean 模块）
+### 快速导读路线（对应重编译后的 `main.pdf` 与 Lean 模块）
 
 | 阅读目标 | 论文对应章节与页码（[main.pdf](paper/main.pdf)） | 对应 Lean 4 模块 |
 | :--- | :--- | :--- |
