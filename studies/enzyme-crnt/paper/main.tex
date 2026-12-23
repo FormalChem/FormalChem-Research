@@ -8,6 +8,7 @@
 \usepackage{mathtools}
 \usepackage{enumitem}
 \usepackage{etoolbox}
+\usepackage{longtable}
 \usepackage{formalchem-paper}
 
 \fcPaperMeta{
@@ -90,17 +91,16 @@ Arbitrary-Length Transformation Cycles and the Unconstrained
 We give complete, unconditional, kernel-checked Lean~4 resolutions of two open
 conjectures in enzymatic chemical reaction network theory (CRNT), verified in
 Lean~4.36.0 / Mathlib~v4.36.0 across $85$ imported modules ($267{,}980$ lines)
-under \lean{[propext, Classical.choice, Quot.sound]}.
+with axiom closure exactly the three standard axioms.
 
 \textbf{Part~I (Joshi--Nguyen Conjecture~9.1, \texttt{arXiv:2611.02523v1}).}
 For every $m \ge 1$, $r \ge 0$, and arbitrary
 $\sigma : \mathrm{Fin}\,m \to \mathrm{Option}(\mathrm{Fin}\,r)$ (not requiring
 every enzyme label to be used) on an $m$-step Henri--Michaelis--Menten (HMM)
 cycle with enzyme-free steps allowed, we build the mass-action system from
-first principles and prove (\lean{joshi\_nguyen\_conjecture\_9\_1\_iff}): some
-positive rates and positive class admit a global trajectory in
-\lean{ClosedCompatClass} not converging to the unique positive steady state iff
-some enzyme catalyzes at least two and fewer than $m$ steps. Necessity combines
+first principles and prove: some positive rates and positive compatibility class admit a
+global trajectory in the closed compatibility class not converging to the unique positive
+steady state if and only if some enzyme catalyzes at least two and fewer than $m$ steps. Necessity combines
 Lemma~5.11 positivity, persistence, Horn--Jackson entropy, and maximum-flux
 monotonicity; sufficiency settles all $m \ge 4$ via a $5\times 5$ integer
 Lyapunov witness at $m=3$, block-shear lifting, excess-enzyme decoupling, and
@@ -114,8 +114,7 @@ independence of the sixteen parameters, is carried out on paper and is not
 formalized; $\Gred(\mathbf{p})$ is a literal matrix in the Lean development),
 we prove on
 $\mathbf{p} \in \RR_{>0}^{16}$---removing \textup{(MA1)}--\textup{(MA2)}---that
-$\det \Gred(\mathbf{p}) > 0$ implies Hurwitz stability
-(\lean{vassena\_conjecture\_3\_1}, \lean{vassena\_conjecture\_3\_1\_eigenvalue}).
+$\det \Gred(\mathbf{p}) > 0$ implies Hurwitz stability.
 We prove two-branch stability of $g^+(s)$, reduce via $v_6$-homotopy to
 $N_6 \le R(u_+)$ on $\cfrak{6} \ge 0$, decompose the $16$D cone via a symmetric
 $34$-face / $17$-ray tree ($9$ ray and $4$ leaf certificates), and certify
@@ -126,20 +125,18 @@ generation script, not asserted in Lean.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-Both headline theorems (\lean{joshi\_nguyen\_conjecture\_9\_1\_iff} and
-\lean{vassena\_conjecture\_3\_1}, together with
-\lean{vassena\_conjecture\_3\_1\_eigenvalue} and
-\lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6}) are kernel-checked in
+Both headline theorems (Theorems~\ref{thm:jn91} and~\ref{thm:v31}, together with
+the eigenvalue and upper-root forms of Theorem~\ref{thm:v31}) are kernel-checked in
 Lean~4.36.0 with Mathlib~v4.36.0 across $85$ imported proof modules
-($267{,}980$ lines) with zero \texttt{sorry}, zero custom axioms, and axiom
-closure exactly \texttt{[propext, Classical.choice, Quot.sound]}. The passage
+($267{,}980$ lines) with no unfinished proof, no custom axioms, and axiom
+closure exactly the three standard axioms. The passage
 from the sequential distributive dual futile cycle to the literal $6\times 6$
 matrix $\Gred(\mathbf{p})$, including the independence of the sixteen
 parameters, is a paper-level reduction not formalized in Lean. The aggregate
 certificate counts ($14{,}590$ keys; $1{,}710{,}855$ monomials) are reported by
 the generation script, whereas the kernel checks per-key coefficient
-nonnegativity across the $64$ shards; the unimported historical generator
-\lean{VassenaBandFastGen.lean} lies outside the proof closure.
+nonnegativity across the $64$ shards; one unimported historical generator lies
+outside the proof closure.
 \end{fcVerificationBox}
 
 % ===========================================================================
@@ -190,7 +187,7 @@ Two recent preprints isolate open problems at this boundary:
 
 We resolve both conjectures completely and unconditionally in Lean~4~\cite{deMoura2021,mathlib2020}.
 
-\begin{theorem}[Joshi--Nguyen Conjecture~9.1; \lean{joshi\_nguyen\_conjecture\_9\_1\_iff}]
+\begin{theorem}[Joshi--Nguyen Conjecture~9.1]
 \label{thm:jn91}
 Let $m \ge 1$, $r \ge 0$, and let $\sigma : \mathrm{Fin}\,m \to \mathrm{Option}(\mathrm{Fin}\,r)$
 be any enzyme assignment on the $m$-step HMM transformation cycle
@@ -207,13 +204,11 @@ $\mathcal{N}_{m,r,\sigma}$. Then the following statements are equivalent:
 \end{enumerate}
 Moreover, when~(2) holds, the witnessing non-convergent trajectory lies
 strictly inside the positive stoichiometric compatibility class for all
-$t \ge 0$ (\lean{joshi\_nguyen\_conjecture\_9\_1\_sufficiency}), and for all
-positive rates every positive compatibility class admits a unique positive
-equilibrium (\lean{cycleNetwork\_existsUnique\_posEquilibrium}).
+$t \ge 0$, and for all positive rates every positive compatibility class admits
+a unique positive equilibrium.
 \end{theorem}
 
-\begin{theorem}[Vassena Conjecture~3.1; \lean{vassena\_conjecture\_3\_1},
-\lean{vassena\_conjecture\_3\_1\_eigenvalue}]
+\begin{theorem}[Vassena Conjecture~3.1]
 \label{thm:v31}
 For every $\mathbf{p} \in \RR_{>0}^{16}$, if $\det \Gred(\mathbf{p}) > 0$, then
 $\Gred(\mathbf{p})$ is Hurwitz stable: every root $s \in \CC$ of
@@ -234,16 +229,15 @@ avoids expanding Vassena's mixed-sign polynomial
 $\mathcal{T} = P_5 \Delta_4 - P_6 B_1^+ - N_5 B_2^+$ (tens of millions of
 monomials) by combining two-branch stability of $g^+(s) = \gred(s)+N_5s+N_6$
 and the $15$D faces $v_6=0$, $y_{12}=0$, $v_6$-homotopy reduction to
-$N_6 \le R(u_+)$, stability on all $1{,}024$ \lean{CorePositive} faces with
+$N_6 \le R(u_+)$, stability on all $1{,}024$ core-positive faces with
 cubic-product base $4N_6 \le R(u_+)$, a symmetric $34$-face / $17$-ray
 affine-pair tree split at $P_6 = 6N_6$, and a Mathlib-free $64$-shard kernel
 certificate for $D_0^+ + W_0(P_6 - 6N_6) \ge 0$. Section~\ref{sec:audit}
 audits all $85$ imported proof modules ($7$ modules, $4{,}340$ lines for
 Theorem~\ref{thm:jn91}; $78$ modules, $263{,}640$ lines for
 Theorem~\ref{thm:v31}) under \texttt{leanprover/lean4:v4.36.0} /
-Mathlib~v4.36.0 with zero custom axioms, exact axiom closure
-\lean{[propext, Classical.choice, Quot.sound]}, and one unimported historical
-generator (\lean{VassenaBandFastGen.lean}, $207$ lines) outside the proof
+Mathlib~v4.36.0 with zero custom axioms, exact axiom closure consisting of the
+three standard axioms, and one unimported historical generator ($207$ lines) outside the proof
 closure.
 
 % ===========================================================================
@@ -329,14 +323,10 @@ $\RR_{>0}^{16}$ (Theorem~\ref{thm:v31}).}
 \label{sec:jn91-model}
 
 Fix $m \ge 1$, $r \ge 0$, and $\sigma : \mathrm{Fin}\,m \to \mathrm{Option}(\mathrm{Fin}\,r)$.
-In \lean{CycleNetwork.lean}, we instantiate \lean{cycleNetwork m r hm $\sigma$}
-directly as a \lean{Chemlib.Kinetics.ReactionNetwork} rather than prescribing a
-surrogate ODE: species (\lean{CycleSpecies m r}) comprise $m$ substrates $X_i$
-(\lean{sub i}), $r$ free enzymes $E_a$ (\lean{enz a}), and $m$ intermediate
-complexes $C_i$ (\lean{cmp i}) for $i \in \mathrm{Fin}\,m$, $a \in \mathrm{Fin}\,r$;
-reactions (\lean{CycleRxn m}) comprise reversible binding \lean{bind i}
-($k_i^+$), dissociation \lean{unbind i} ($k_i^-$), and irreversible catalysis
-\lean{cat i} ($k_i$) with modulo-$m$ indices (\lean{nextIdx}, \lean{prevIdx}):
+The network $\mathcal{N}_{m,r,\sigma}$ has $m$ substrates $X_i$, $r$ free enzymes $E_a$, and
+$m$ intermediate complexes $C_i$ ($i \in \mathrm{Fin}\,m$, $a \in \mathrm{Fin}\,r$). Its reactions
+are reversible binding with rates $k_i^+$, dissociation with rates $k_i^-$, and irreversible
+catalysis with rates $k_i$, with modulo-$m$ indices:
 \[
   X_i + E_a \xrightleftharpoons[k_i^-]{k_i^+} C_i \xrightarrow{k_i} X_{i+1} + E_a
   \quad (\sigma(i) = \mathrm{some}\,a),
@@ -344,175 +334,150 @@ reactions (\lean{CycleRxn m}) comprise reversible binding \lean{bind i}
   X_i \xrightleftharpoons[k_i^-]{k_i^+} C_i \xrightarrow{k_i} X_{i+1}
   \quad (\sigma(i) = \mathrm{none}).
 \]
-With $e_{\sigma(i)} := E_a$ for $\sigma(i) = \mathrm{some}\,a$ and
-$e_{\sigma(i)} := 1$ for $\sigma(i) = \mathrm{none}$ (\lean{enzymeFactor}),
-evaluating \lean{Chemlib.Kinetics.ReactionNetwork.massActionVF} gives
-(\lean{massActionVF\_sub}, \lean{massActionVF\_cmp}, \lean{massActionVF\_enz}):
+Writing $e_{\sigma(i)} := E_a$ for $\sigma(i) = \mathrm{some}\,a$ and
+$e_{\sigma(i)} := 1$ for $\sigma(i) = \mathrm{none}$, mass-action kinetics gives
 \begin{equation}
   \label{eq:cycle-ode}
   \dot{x}_i = J_{i-1} - \phi_i, \qquad
   \dot{c}_i = \phi_i - J_i, \qquad
   \dot{e}_a = -\sum_{\sigma(i)=\mathrm{some}\,a} \dot{c}_i,
 \end{equation}
-where $\phi_i = k_i^+ e_{\sigma(i)} x_i - k_i^- c_i$ (\lean{netBinding} in
-\lean{CycleConvergence.lean}, from \lean{bindingFlux} in
-\lean{CycleNetwork.lean}) and $J_i = k_i c_i$ (\lean{catalytic}), so
-$\dot{c}_i = \phi_i - J_i$ equals \lean{complexFlux}. Because
-\lean{massActionVF} sums over reaction channels, degenerate lengths $m=1$
-(coincident reactant and product complexes) and $m=2$ require no special cases.
+where $\phi_i = k_i^+ e_{\sigma(i)} x_i - k_i^- c_i$ is the net binding flux on step $i$ and
+$J_i = k_i c_i$ is the catalytic flux. Because the field is the sum over reaction channels,
+the degenerate lengths $m=1$ (coincident reactant and product complexes) and $m=2$ require no
+special treatment.
 
 \begin{remark}[Relaxation of the enzyme-usage hypothesis]
-Our formalization does not assume that every enzyme label is used; this is a
-deliberate relaxation of the convention in \cite{JoshiNguyen2026} that each
-$a \in \mathrm{Fin}\,r$ catalyzes at least one step. Removing this hypothesis
-(without requiring
-$\sigma$ to hit \lean{none}) leaves unused enzymes constant ($\dot{e}_a = 0$)
-and ineligible for $2 \le \abs{\{i \mid \sigma(i) = \mathrm{some}\,a\}} < m$,
-so restricting Theorem~\ref{thm:jn91} to full-usage assignments recovers the
-published conjecture verbatim.
+The formalization does not assume that every enzyme label is used; this is a deliberate
+relaxation of the convention in \cite{JoshiNguyen2026} that each $a \in \mathrm{Fin}\,r$
+catalyzes at least one step. Removing this hypothesis leaves unused enzymes constant
+($\dot{e}_a = 0$) and ineligible for $2 \le \abs{\{i \mid \sigma(i) = \mathrm{some}\,a\}} < m$,
+so restricting Theorem~\ref{thm:jn91} to full-usage assignments recovers the published
+conjecture verbatim.
 \end{remark}
 
-Define the linear conservation functionals (\lean{substrateTotal}, \lean{enzymeTotal})
+Define the linear conservation functionals
 \begin{equation}
   \label{eq:cycle-conserv}
   S(u) = \sum_{i \in \mathrm{Fin}\,m} (x_i + c_i), \qquad
   T_a(u) = e_a + \sum_{\sigma(i) = \mathrm{some}\,a} c_i \quad (a \in \mathrm{Fin}\,r).
 \end{equation}
-An explicit basis \lean{cycleStoichBasis} of the $(2m-1)$-dimensional
-stoichiometric subspace---the $m$ binding vectors $\mathrm{rxnVec}(\mathrm{bind}\,i)$
-and $m-1$ transfer vectors $\mathrm{rxnVec}(\mathrm{bind}\,i) + \mathrm{rxnVec}(\mathrm{cat}\,i)$
-for $i < m-1$---characterizes \lean{PosCompatClass xStar y} by strict positivity
-plus $S(y) = S(x^*)$ and $T_a(y) = T_a(x^*)$ (\lean{posCompatClass\_iff}), and
-similarly \lean{ClosedCompatClass} with nonnegativity. Every positive initial
-state yields a global strictly positive forward solution in its class
-(\lean{exists\_global\_pos\_solution}), bounded coordinatewise by
-$M_0 = S(x_0) + \sum_a T_a(x_0)$ (with uniqueness on compact intervals from
-local Lipschitz continuity, as used in \lean{CycleConvergence.lean}).
+The stoichiometric subspace has dimension $2m-1$ and an explicit basis consisting of the $m$
+binding vectors and $m-1$ transfer vectors (the sum of the binding and catalytic vectors for
+$i < m-1$). It follows that a state $y$ lies in the positive stoichiometric compatibility class
+of $x^*$ if and only if $y_i>0$ for all species and $S(y) = S(x^*)$, $T_a(y) = T_a(x^*)$; the
+closed class is characterized similarly with $y \ge 0$. Every positive initial state yields a
+global strictly positive forward solution in its class, bounded coordinatewise by
+$M_0 = S(x_0) + \sum_a T_a(x_0)$; uniqueness on compact intervals follows from local
+Lipschitz continuity.
 
-At any positive steady state,~\eqref{eq:cycle-ode} forces a common catalytic
-throughput $J_0 = \dots = J_{m-1} = \lambda > 0$, hence
+At any positive steady state, \eqref{eq:cycle-ode} forces a common catalytic throughput
+$J_0 = \cdots = J_{m-1} = \lambda > 0$, hence
 \begin{equation}
   \label{eq:cycle-ss}
   c_i(\lambda) = \frac{\lambda}{k_i}, \qquad
   e_a(\lambda) = T_a - \lambda A_a, \qquad
   x_i(\lambda) = \frac{(k_i^- + k_i)\,\lambda}{k_i k_i^+ e_{\sigma(i)}(\lambda)},
 \end{equation}
-with $A_a = \sum_{\sigma(i)=\mathrm{some}\,a} 1/k_i$. On $(0, \lambda_{\max})$,
-where $\lambda_{\max} = \min\{T_a / A_a \mid A_a > 0\}$ (or $+\infty$ if no step
-is enzymatic), $\lambda \mapsto \sum_i (x_i(\lambda) + c_i(\lambda))$ is
-continuous, strictly increasing, tends to $0$ as $\lambda \to 0^+$, and
-diverges as $\lambda \to \lambda_{\max}^-$, giving a unique positive
-equilibrium in every positive compatibility class
-(\lean{cycleNetwork\_existsUnique\_posEquilibrium}).
+with $A_a = \sum_{\sigma(i)=\mathrm{some}\,a} 1/k_i$. On $(0, \lambda_{\max})$, where
+$\lambda_{\max} = \min\{T_a / A_a \mid A_a > 0\}$ (or $+\infty$ if no step is enzymatic),
+$\lambda \mapsto \sum_i (x_i(\lambda) + c_i(\lambda))$ is continuous, strictly increasing,
+tends to $0$ as $\lambda \to 0^+$, and diverges as $\lambda \to \lambda_{\max}^-$, giving a
+unique positive equilibrium in every positive compatibility class. The monotonicity follows
+because every summand in \eqref{eq:cycle-ss} is a constant plus a strictly increasing multiple
+of $\lambda/(T_a - \lambda A_a)$.
 
 \subsection{Necessary direction: boundary positivity, persistence, and global convergence}
 \label{sec:jn91-nec}
 
 Assume $\neg \exists a \in \mathrm{Fin}\,r,\; 2 \le \abs{\sigma^{-1}(\mathrm{some}\,a)} < m$.
 To include trajectories initialized on the boundary of a positive compatibility
-class~\cite[Sections~3 and~9]{JoshiNguyen2026}, \lean{CycleConvergence.lean}
-proves four steps:
-\begin{enumerate}
-  \item \textbf{Compactness and bounded speed.} Every closed compatibility
-    class is compact (\lean{closedCompatClass\_compact}), and every positive
-    global forward solution remains in it with uniformly bounded velocity
-    (\lean{solution\_closedCompatClass\_boundedSpeed}).
-  \item \textbf{Boundary-to-interior positivity (Lemma~5.11 of~\cite{JoshiNguyen2026}).}
-    Any global forward solution $x$ in \lean{ClosedCompatClass xStar} is
-    strictly positive for all $t > 0$ (\lean{solution\_pos\_of\_closedCompatClass},
-    \lean{solution\_posCompatClass\_of\_closedCompatClass}): a zero coordinate
-    at $t > 0$ would be a local minimum with vanishing derivative, and cyclic
-    propagation of zeros would force $S(x(t))=0$ or some $T_a(x(t))=0$,
-    contradicting $S(x^*), T_a(x^*) > 0$.
-  \item \textbf{Persistence.} Derivative vanishing at $\limsup$/$\liminf$
-    cluster points of bounded-speed curves
-    (\lean{deriv\_eq\_zero\_at\_limsup\_cluster},
-    \lean{deriv\_eq\_zero\_at\_liminf\_cluster}) forces every $\omega$-limit
-    cluster point of a positive trajectory to be strictly positive
-    (\lean{cycleNetwork\_clusterPoint\_isPos}).
-  \item \textbf{Exhaustive global-convergence cases}
-    (\lean{cycleNetwork\_global\_convergence\_of\_not\_shared}; both hold when
-    $m=1$ and the step is enzymatic):
-    \begin{itemize}
-      \item \emph{Single enzyme on the entire cycle}
-        ($\exists a,\; \forall i,\; \sigma(i) = \mathrm{some}\,a$): the network
-        is weakly reversible and complex balanced (these two properties of this
-        sub-case are established on paper and are not formalized in Lean).
-        The Horn--Jackson relative entropy~\cite{HornJackson1972} (see also
-        \cite{Feinberg1987})
-        $V_{\mathrm{HJ}}(u) = \sum_{s \in \mathrm{CycleSpecies}} (u_s (\ln(u_s/x_s^*) - 1) + x_s^*)$
-        decreases along trajectories with dissipation vanishing on
-        $\RR_{>0}^{2m+r}$ only at equilibria, yielding global convergence by
-        persistence and uniqueness
-        (\lean{global\_convergence\_of\_all\_same\_enzyme}).
-      \item \emph{At most one step per enzyme}
-        ($\forall a,\; \abs{\sigma^{-1}(\mathrm{some}\,a)} \le 1$): no two
-        modules share an enzyme, so the maximum flux
-        $M(u) = \max_{i \in \mathrm{Fin}\,m} \max(\phi_i(u), J_i(u))$
-        (\lean{maxFlux}) is nonincreasing along positive trajectories
-        (\lean{antitoneOn\_maxFlux}). At any $\omega$-limit cluster point $p$,
-        vanishing derivatives of maximizing channels
-        (\lean{deriv\_eq\_zero\_at\_limsup\_cluster}) propagate
-        $\phi_i(p) = J_i(p) = M(p)$ around the cycle
-        (\lean{fluxVal\_eq\_max\_of\_zero}), forcing $p = x^*$
-        (\lean{global\_convergence\_of\_at\_most\_one\_per\_enzyme}).
-    \end{itemize}
-\end{enumerate}
-Time-shifting any closed-class trajectory by $1$ via Lemma~5.11 gives
-\lean{cycleNetwork\_global\_convergence\_of\_not\_shared\_closed}, proving
-necessity in Theorem~\ref{thm:jn91}.
+class~\cite[Sections~3 and~9]{JoshiNguyen2026}, we prove the following four steps.
+
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:jn91}]
+\textup{(1) \emph{Compactness and bounded speed.}} Every closed compatibility class is compact,
+and every positive global forward solution remains in it with uniformly bounded velocity.
+
+\textup{(2) \emph{Boundary-to-interior positivity (Lemma~5.11 of~\cite{JoshiNguyen2026}).}}
+Any global forward solution $x$ in a closed compatibility class is strictly positive for all
+$t > 0$: a zero coordinate at $t > 0$ would be a local minimum with vanishing derivative, and
+cyclic propagation of zeros would force $S(x(t))=0$ or some $T_a(x(t))=0$, contradicting
+$S(x^*), T_a(x^*) > 0$.
+
+\textup{(3) \emph{Persistence.}} Derivative vanishing at $\limsup$ and $\liminf$ cluster points
+of bounded-speed curves forces every $\omega$-limit cluster point of a positive trajectory to
+be strictly positive.
+
+\textup{(4) \emph{Exhaustive global-convergence cases.}} Both cases below hold when $m=1$ and
+the step is enzymatic.
+\begin{itemize}
+  \item \emph{Single enzyme on the entire cycle}
+    ($\exists a,\; \forall i,\; \sigma(i) = \mathrm{some}\,a$): the network is weakly
+    reversible and complex balanced (these two properties of this sub-case are established on
+    paper and are not formalized). The Horn--Jackson relative entropy~\cite{HornJackson1972}
+    (see also \cite{Feinberg1987})
+    $V_{\mathrm{HJ}}(u) = \sum_{s} (u_s (\ln(u_s/x_s^*) - 1) + x_s^*)$ decreases along
+    trajectories with dissipation vanishing on $\RR_{>0}^{2m+r}$ only at equilibria, yielding
+    global convergence by persistence and uniqueness.
+  \item \emph{At most one step per enzyme}
+    ($\forall a,\; \abs{\sigma^{-1}(\mathrm{some}\,a)} \le 1$): no two modules share an
+    enzyme, so the maximum flux
+    $M(u) = \max_{i \in \mathrm{Fin}\,m} \max(\phi_i(u), J_i(u))$
+    is nonincreasing along positive trajectories. At any $\omega$-limit cluster point $p$,
+    vanishing derivatives of maximizing channels propagate
+    $\phi_i(p) = J_i(p) = M(p)$ around the cycle, forcing $p = x^*$.
+\end{itemize}
+Time-shifting any closed-class trajectory by $1$ using the positivity step gives global
+convergence on closed classes as well, proving necessity.
+\end{proof}
 
 \subsection{Sufficient direction for all \texorpdfstring{$m \ge 1$}{m >= 1}: real Lyapunov lifting and Baire non-convergence}
 \label{sec:jn91-suf}
 
 Now suppose some enzyme $a_0 \in \mathrm{Fin}\,r$ satisfies
 $2 \le \abs{\sigma^{-1}(\mathrm{some}\,a_0)} < m$ (so $m \ge 3$). Eliminating
-$x_{m-1}$ and $(e_a)_{a \in \mathrm{Fin}\,r}$ via~\eqref{eq:cycle-conserv}
+$x_{m-1}$ and $(e_a)_{a \in \mathrm{Fin}\,r}$ via \eqref{eq:cycle-conserv}
 yields reduced coordinates $u = (x_0,\dots,x_{m-2}, c_0,\dots,c_{m-1}) \in \RR^{2m-1}$
-(\lean{ReducedState m}) on the bounded open set
-$\Omega_{S,T} = \iota_{S,T}^{-1}(\RR_{>0}^{2m+r})$ (\lean{reducedDomain}),
-with polynomial vector field \lean{reducedVF} and Jacobian
-$J = \lean{reducedJacobian}\;\lean{hm}\;\sigma\;k\;x^*$ at $u^* = \pi(x^*)$.
-We work directly with a real matrix certificate (\lean{MatrixLifting.lean}).
+on the bounded open set
+$\Omega_{S,T} = \iota_{S,T}^{-1}(\RR_{>0}^{2m+r})$,
+with polynomial vector field and Jacobian
+$J$ at $u^* = \pi(x^*)$. We work directly with a real matrix certificate.
 
 \begin{definition}[Real Lyapunov instability witness]
 \label{def:lyap-witness}
 Let $J, P \in \RR^{n \times n}$. The pair $(J,P)$ is a \emph{Lyapunov
-instability witness} (\lean{IsLyapunovWitness J P}) if:
+instability witness} if:
 (i) $P^\top = P$;
 (ii) there exists $\alpha > 0$ such that
 $\inner{y}{(J^\top P + P J)y} \ge \alpha \norm{y}^2$ for all $y \in \RR^n$;
 and (iii) there exists $v \in \RR^n$ such that $\inner{v}{P v} > 0$.
 \end{definition}
 
-For Hurwitz-stable $J$, $J^\top P + P J \succ 0$ forces $P \prec 0$; thus~(iii)
-certifies right-half-plane spectrum without characteristic polynomials.
-Moreover, \lean{IsLyapunovWitness} is invariant under similarity
+For Hurwitz-stable $J$, $J^\top P + P J \succ 0$ forces $P \prec 0$; thus (iii)
+certifies right-half-plane spectrum without characteristic polynomials. Moreover, the witness
+property is invariant under similarity
 $(J,P) \mapsto (U J U^{-1}, (U^{-1})^\top P U^{-1})$
-(\lean{isLyapunovWitness\_conj}) and open under affine perturbations
-$J \mapsto J + M^{-1} K$ for large $M$
-(\lean{isLyapunovWitness\_affine\_perturbation}). Sufficiency follows in four steps:
+and open under affine perturbations
+$J \mapsto J + M^{-1} K$ for large $M$. Sufficiency follows in four steps.
 
-\paragraph{Step 1: Exact $5\times 5$ integer base certificate at $m=3$, $\sigma=(1,1,0)$.}
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:jn91}]
+\textbf{Step 1: Exact $5\times 5$ integer base certificate at $m=3$, $\sigma=(1,1,0)$.}
 At the rational steady state $x = (1/2, 50, 10)$, $e_0 = 1/20$, $\lambda = 50$,
 $k^- = (1/2, 1/2, 1/2)$, $k = (5/2, 100, 5)$ (with $c_i = \lambda/k_i$ and
-$k_i^+ = (k_i^- + k_i)c_i / (e_{\sigma(i)} x_i)$ via \lean{fromEquilibriumRates}),
-the $5\times 5$ Jacobian $J_0 = \frac{1}{200} J_{\ZZ}$ satisfies
-$J_0^\top P_0 + P_0 J_0 = I_5$ for the rational symmetric matrix
-$P_0 = d^{-1} P_{\ZZ}$ with
+$k_i^+ = (k_i^- + k_i)c_i / (e_{\sigma(i)} x_i)$), the $5\times 5$ Jacobian
+$J_0 = \frac{1}{200} J_{\ZZ}$ satisfies $J_0^\top P_0 + P_0 J_0 = I_5$ for the rational
+symmetric matrix $P_0 = d^{-1} P_{\ZZ}$ with
 $d = 210{,}460{,}109{,}931{,}216{,}616{,}708{,}969{,}531{,}926{,}260{,}833{,}353{,}600$
-and positive $(0,0)$-entry. Clearing denominators reduces this to a $5\times 5$
-integer identity checked in the Lean kernel by \lean{decide +kernel}
-(\lean{base\_m3\_isLyapunovWitness}, \lean{hasCycleLyapunovWitness\_base}).
+and positive $(0,0)$-entry. Clearing denominators reduces this to a $5\times 5$ integer
+identity recorded in Section~\ref{sec:audit}.
 
-\paragraph{Step 2: Singular-perturbation block-shear lifting for binary cycles.}
+\textbf{Step 2: Singular-perturbation block-shear lifting for binary cycles.}
 Restrict first to binary $\tilde{\sigma} : \mathrm{Fin}\,m \to \mathrm{Option}(\mathrm{Fin}\,1)$
 with $2 \le \abs{\tilde{\sigma}^{-1}(\mathrm{some}\,0)} < m$. To step from
 $m-1$ to $m \ge 4$, pick a step whose deletion preserves
 $2 \le \abs{\tilde{\sigma}^{-1}(\mathrm{some}\,0)} < m-1$ (a shared step if at
-least three are shared, else an enzyme-free step), rotate it to index $0$
-(\lean{hasCycleLyapunovWitness\_rotate}), and insert a fast step at index $0$
-on timescale $\varepsilon^{-1}$ ($\varepsilon \to 0^+$). Ordering slow
+least three are shared, else an enzyme-free step), rotate it to index $0$, and insert a fast
+step at index $0$ on timescale $\varepsilon^{-1}$ ($\varepsilon \to 0^+$). Ordering slow
 $(m-1)$-cycle coordinates before fast coordinates $(x_0, c_0)$ puts the
 $(2m-1)\times(2m-1)$ reduced Jacobian into exact block form:
 \begin{equation}
@@ -528,8 +493,7 @@ $(2m-1)\times(2m-1)$ reduced Jacobian into exact block form:
 \end{equation}
 with $A, B_{-1}, B_0, C, D_0$ independent of $\varepsilon$ and Schur complement
 $A - B_{-1} F(\lambda)^{-1} C = J_{\mathrm{small}}$. For every $\lambda > 0$,
-the fast block has the explicit symmetric Lyapunov inverse (\lean{fastBlockPF},
-\lean{fastBlock\_lyapunov\_eq}):
+the fast block has the explicit symmetric Lyapunov inverse
 \begin{equation}
   \label{eq:fast-PF}
   P_F(\lambda) = -\frac{1}{8\lambda(\lambda+1)}
@@ -550,26 +514,23 @@ yields coercivity of
 $\widetilde{J}(\varepsilon)^\top \widetilde{P} + \widetilde{P}\widetilde{J}(\varepsilon)$
 for small $\varepsilon > 0$. Pulling back $P = T^\top \widetilde{P} T$ satisfies
 $J(\varepsilon)^\top P + P J(\varepsilon) = T^\top (\widetilde{J}(\varepsilon)^\top \widetilde{P} + \widetilde{P}\widetilde{J}(\varepsilon)) T$
-and preserves both coercivity and the positive direction of $P_{\mathrm{small}}$
-via \lean{isLyapunovWitness\_conj} (\lean{isLyapunovWitness\_block\_shear}).
+and preserves both coercivity and the positive direction of $P_{\mathrm{small}}$.
 Induction on $m \ge 3$ covers all partially shared binary assignments.
 
-\paragraph{Step 3: Excess-enzyme affine decoupling for general $\sigma$.}
+\textbf{Step 3: Excess-enzyme affine decoupling for general $\sigma$.}
 Given general $\sigma$ with partially shared enzyme $a_0$, project every
-$a \ne a_0$ to \lean{none} to obtain a binary witness
+$a \ne a_0$ to the enzyme-free option to obtain a binary witness
 $(k_{\tilde{\sigma}}, x^*_{\tilde{\sigma}}, P)$. Keep $x^*, c^*, e_{a_0}^*, k^-, k$
 fixed, set $e_a^* = M > 0$ for all $a \ne a_0$, and rescale
 $k_i^+ = \tilde{k}_i^+ / M$ whenever $\sigma(i) = \mathrm{some}\,a$ ($a \ne a_0$).
 Then $k_i^+ e_{\sigma(i)}^* = \tilde{k}_i^+$ preserves the equilibrium exactly
 while $J_\sigma(M) = J_{\tilde{\sigma}} + M^{-1} K$ with $K$ independent of $M$;
-taking $M$ large transfers $P$ to $\sigma$
-(\lean{hasCycleLyapunovWitness\_of\_shared} in \lean{LyapunovLifting.lean}).
+taking $M$ large transfers $P$ to $\sigma$.
 
-\paragraph{Step 4: Baire backward-flow non-convergence.}
-In \lean{LyapunovInstability.lean}, we prove a network-independent theorem
-(\lean{exists\_nonconvergent\_of\_lyapunov\_clm}): if $F \in C^1(\RR^n, \RR^n)$
+\textbf{Step 4: Baire backward-flow non-convergence.}
+We prove a network-independent theorem: if $F \in C^1(\RR^n, \RR^n)$
 admits global forward solutions inside a bounded open set $\Omega \ni u^*$ with
-$F(u^*) = 0$, $\mathrm{D}F(u^*) = J$, and Lyapunov witness $(J,P)$, then some
+$F(u^*) = 0$, $\mathrm{D}F(u^*) = J$, and a Lyapunov witness $(J,P)$, then some
 $u_0 \in \Omega$ has a non-convergent forward trajectory. Briefly:
 \begin{enumerate}
   \item Choose a smooth bump $\beta \equiv 1$ on a closed ball containing
@@ -597,13 +558,10 @@ $u_0 \in \Omega$ has a non-convergent forward trajectory. Briefly:
     $h(t) = \inner{z(t)}{P z(t)}$ starts positive and grows at uniform rate
     $\ge c_0 > 0$, contradicting boundedness of $h$ on $\overline{B_\delta(u^*)}$.
 \end{enumerate}
-Lifting this trajectory via $\iota_{S,T}$ (\lean{liftState\_globalForwardSolution})
-gives \lean{joshi\_nguyen\_conjecture\_9\_1\_sufficiency}
-(\lean{JoshiNguyenConj91.lean}), and combining with Section~\ref{sec:jn91-nec}
-gives \lean{joshi\_nguyen\_conjecture\_9\_1\_iff}
-(\lean{JoshiNguyenConj91Full.lean}).
+Lifting this trajectory via $\iota_{S,T}$ gives the witnessing non-convergent trajectory of
+Theorem~\ref{thm:jn91}; combining the two directions proves the theorem.
+\end{proof}
 
-% ===========================================================================
 \section{Part II: Unconditional 16-Dimensional Proof of Vassena Conjecture 3.1}
 \label{sec:v31}
 % ===========================================================================
@@ -620,10 +578,9 @@ phosphatase $F$ via complexes $(U,V,X,Y)$:
 \]
 Under general monotone kinetics, eliminating $[E]+[U]+[V]$, $[F]+[X]+[Y]$, and
 $[A]+[B]+[C]+[U]+[V]+[X]+[Y]$ via $Q_1 = [A]+[U]$ and $Q_2 = [C]+[X]$ yields
-the $6\times 6$ reduced Jacobian in coordinates $(Q_1, Q_2, U, V, Y, X)$
-(\lean{G\_red} in \lean{VassenaBoundary15D.lean}; the elimination and the
-independence of the sixteen parameters are carried out on paper and are not
-formalized, and $\Gred$ is a literal matrix in the Lean development):
+the $6\times 6$ reduced Jacobian in coordinates $(Q_1, Q_2, U, V, Y, X)$; the elimination and
+the independence of the sixteen parameters are carried out on paper and are not formalized,
+and $\Gred$ is a literal matrix:
 \begin{equation}
   \label{eq:Gred}
   \Gred(\mathbf{p}) =
@@ -637,13 +594,12 @@ formalized, and $\Gred$ is a literal matrix in the Lean development):
   \end{pmatrix},
 \end{equation}
 with $L_1 = a + e_1 + u_2 + u_3$, $L_2 = c + f_7 + x_8 + x_9$, and
-$\mathbf{p} = (a, b_4, b_{10}, c, e_1, e_4, f_7, f_{10},\allowbreak u_2, u_3, v_5, v_6, x_8, x_9, y_{11}, y_{12}) \in \RR_{>0}^{16}$
-(\lean{VassenaParams}, \lean{AllPositive}). The involution
-$\tau = \lean{swapParams}$ swapping
+$\mathbf{p} = (a, b_4, b_{10}, c, e_1, e_4, f_7, f_{10},\allowbreak u_2, u_3, v_5, v_6, x_8, x_9, y_{11}, y_{12}) \in \RR_{>0}^{16}$.
+The involution $\tau$ swapping
 $(a, b_4, e_1, e_4, u_2, u_3, v_5, v_6)$ with
 $(c, b_{10}, f_7, f_{10}, x_8, x_9, y_{11}, y_{12})$
 conjugates $\Gred$ by $(0\,1)(2\,5)(3\,4)$ and preserves
-$\gred(s) = \det(s I_6 - \Gred(\mathbf{p}))$ (\lean{charPolyComplex\_swap}).
+$\gred(s) = \det(s I_6 - \Gred(\mathbf{p}))$.
 
 Write the characteristic polynomial as
 \begin{equation}
@@ -660,7 +616,7 @@ in multiples of $v_6 y_{12}$:
   N_5 = v_6 y_{12} (b_4 c f_{10} + a b_{10} e_4), \qquad
   N_6 = v_6 y_{12} (L_1 b_4 c f_{10} + L_2 a b_{10} e_4 + a c e_4 f_{10}).
 \end{equation}
-We define the positive part (\lean{gPlusComplex} in \lean{VassenaGPlus16D.lean})
+Define the positive part
 \begin{equation}
   \label{eq:gplus}
   g^+(s) := \gred(s) + N_5 s + N_6
@@ -681,7 +637,7 @@ with $\ell_B = \alpha + \epsilon + \nu_2 + \nu$ and four polynomials:
 \end{align*}
 Setting $B_1 = (a, e_1, u_2, u_3, e_4, v_5 + v_6)$ and
 $B_2 = (c, f_7, x_8, x_9, f_{10}, y_{11} + y_{12})$ yields the exact five-term
-identity (\lean{gPlusComplex\_eq\_branch})
+identity
 \begin{equation}
   \label{eq:two-branch}
   g^+(s) = h_1 h_2 + b_4 k_1 h_2 + b_{10} h_1 k_2
@@ -695,44 +651,36 @@ with $B_1|_{v_6=0}$.
 \label{prop:gplus-stable}
 \leavevmode
 \begin{enumerate}
-  \item On the $15$D boundary $v_6 = 0$ (\lean{PositiveExceptV6}) or
-    $y_{12} = 0$ (\lean{PositiveExceptY12}), $\Gred(\mathbf{p})$ is Hurwitz
-    stable with $\det \Gred(\mathbf{p}) > 0$: see
-    \lean{vassena\_v6\_zero\_hurwitz\_stable},
-    \lean{vassena\_y12\_zero\_hurwitz\_stable},
-    \lean{vassena\_v6\_zero\_det\_pos}, and
-    \lean{vassena\_y12\_zero\_det\_pos}.
-  \item For every $\mathbf{p} \in \RR_{>0}^{16}$ (\lean{AllPositive}),
-    $g^+(s)$ has no zero in $\{\RePart(s) \ge 0\}$
-    (\lean{vassena\_gPlus\_nonzero\_closedRHP},
-    \lean{vassena\_gPlus\_hurwitz\_stable}).
+  \item On the $15$D boundary $v_6 = 0$ or $y_{12} = 0$, $\Gred(\mathbf{p})$ is Hurwitz
+    stable with $\det \Gred(\mathbf{p}) > 0$.
+  \item For every $\mathbf{p} \in \RR_{>0}^{16}$, $g^+(s)$ has no zero in
+    $\{\RePart(s) \ge 0\}$.
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[Proof outline]
+\begin{proof}
 For $\RePart(s) \ge 0$ and $\ImPart(s) > 0$, positivity of
 $\mathrm{dot}(z,w) = \RePart(\bar{z} w)$ and
 $\mathrm{cross}(z,w) = \ImPart(\bar{z} w)$ shows for $j \in \{1,2\}$ that
 $d_j := h_j / p_j$, $t_j / h_j$, $k_j / p_j$, $t_j / k_j$, and $t_j / p_j$ lie
 in the open right half-plane while $\ImPart(r_j) < 0$ for $r_j := k_j / h_j$.
-Dividing~\eqref{eq:two-branch} by $h_1 h_2 \ne 0$ produces
+Dividing \eqref{eq:two-branch} by $h_1 h_2 \ne 0$ produces
 $1 + b_4 r_1 + b_{10} r_2 + (b_{10} y_{12}) q_1 + (b_4 v_6) q_2$ with
 $q_1 = (t_1/h_1)/d_2$ and $q_2 = (t_2/h_2)/d_1$. If
 $\ImPart(q_1), \ImPart(q_2) \le 0$, the imaginary part is strictly negative;
 otherwise, taking the cross product against the upper-half-plane $q_j$ of
-larger argument (using \lean{cross\_of\_opposite\_im} when $q_1, q_2$ straddle
+larger argument (using $\mathrm{cross\_of\_opposite\_im}$ when $q_1, q_2$ straddle
 the real axis) makes the $1, r_1, r_2$ contributions strictly positive, the
 chosen $q_j$ term zero, and the other $q$-term nonnegative
-(\lean{separated\_nonzero}, vanishing only when both branches coincide).
-Conjugate symmetry and positivity on $[0,\infty)$ finish~(2); setting $v_6=0$
-and applying \lean{swapParams} give~(1).
+(vanishing only when both branches coincide). Conjugate symmetry and positivity
+on $[0,\infty)$ finish (2); setting $v_6=0$ and applying the symmetric involution
+give (1).
 \end{proof}
 
 \subsection{Hybrid \texorpdfstring{$v_6$}{v6}-homotopy reduction to the upper-root inequality}
 \label{sec:v31-reduction}
 
-On the imaginary axis $s = i\omega$ ($u = \omega^2$),
-\lean{gPlusComplex\_imaginary} and \lean{charPolyComplex\_imaginary} split
+On the imaginary axis $s = i\omega$ ($u = \omega^2$), the real and imaginary parts split:
 \begin{align}
   \label{eq:RQ}
   g^+(i\omega) &= R(u) + i\omega Q(u), &
@@ -742,8 +690,7 @@ On the imaginary axis $s = i\omega$ ($u = \omega^2$),
   Q(u) &= \cfrak{1} u^2 - \cfrak{3} u + P_5.
 \end{align}
 By Proposition~\ref{prop:gplus-stable} and the self-contained
-Hermite--Biehler interlacing theorem (\lean{gPlus\_interlacing\_roots} in
-\lean{VassenaReduction16D.lean}), $\cfrak{3}^2 - 4\cfrak{1} P_5 > 0$, $Q$ has
+Hermite--Biehler interlacing theorem, $\cfrak{3}^2 - 4\cfrak{1} P_5 > 0$, $Q$ has
 two positive roots
 \begin{equation}
   \label{eq:uPlus}
@@ -753,36 +700,29 @@ two positive roots
 and the three positive roots of $R$ strictly interlace them:
 $0 < r_1 < u_- < r_2 < u_+ < r_3$, with $R(u_-) < 0 < R(u_+)$.
 
-Two global $16$D inequalities in \lean{VassenaReduction16D.lean}---the
-\textbf{slope inequality} $P_5 N_6 > P_6 N_5$ (\lean{p5\_mul\_n6\_gt\_p6\_mul\_n5})
+Two global $16$D inequalities---the \textbf{slope inequality} $P_5 N_6 > P_6 N_5$
 and the \textbf{coefficient gap} $\cfrak{3}\Delta_2 > \cfrak{1}^2 \cfrak{4}$
-with $\Delta_2 = \cfrak{1}\cfrak{2} - \cfrak{3}$
-(\lean{c3\_mul\_delta2\_gt\_c1\_sq\_mul\_c4})---localize any purely imaginary
+with $\Delta_2 = \cfrak{1}\cfrak{2} - \cfrak{3}$---localize any purely imaginary
 root $i\omega$ ($\omega > 0$) of $\gred$ when $\cfrak{6} = P_6 - N_6 \ge 0$.
-Since~\eqref{eq:RQ} forces $Q(\omega^2) = N_5 > 0$ and $R(\omega^2) = N_6$,
+Since \eqref{eq:RQ} forces $Q(\omega^2) = N_5 > 0$ and $R(\omega^2) = N_6$,
 combining the slope inequality, root interlacing,
 $R(\cfrak{3}/\cfrak{1}) > P_6 \ge N_6$, and log-concavity of
-$R(u) = (u - r_1)(u - r_2)(r_3 - u)$ on $(r_2, r_3)$ (\lean{log\_R\_ge}) gives
+$R(u) = (u - r_1)(u - r_2)(r_3 - u)$ on $(r_2, r_3)$ gives
 \begin{equation}
   \label{eq:freq-loc}
   u_+ < \omega^2 < \frac{\cfrak{3}}{\cfrak{1}}, \qquad
   \cfrak{3} < 2\cfrak{1}\omega^2, \qquad
-  R(u_+) < N_6
+  R(u_+) < N_6.
 \end{equation}
-(\lean{imag\_root\_strict\_bounds}, weak export \lean{imag\_root\_freq\_bounds}).
 Hence $N_6 \le R(u_+)$ (including equality) precludes roots on
-$i\RR \setminus \{0\}$ (\lean{no\_imag\_root\_of\_R\_uPlus\_ge\_N6\_aux},
-strict form \lean{no\_imag\_root\_of\_R\_uPlus\_gt\_N6}).
+$i\RR \setminus \{0\}$ (the strict form $N_6 < R(u_+)$ is immediate).
 
-Deforming $\mathbf{p}$ along $\mathbf{p}(t) := \lean{scaleV6}(\mathbf{p}, t)$
-($v_6 \mapsto t v_6$, $t \in [0,1]$), $\cfrak{6}(\mathbf{p}(t))$ is affine in
-$t$ with positive endpoints $\cfrak{6}(\mathbf{p}(0)) > 0$
-(Proposition~\ref{prop:gplus-stable}) and
+Deforming $\mathbf{p}$ along $\mathbf{p}(t)$ with $v_6 \mapsto t v_6$, $t \in [0,1]$,
+$\cfrak{6}(\mathbf{p}(t))$ is affine in $t$ with positive endpoints
+$\cfrak{6}(\mathbf{p}(0)) > 0$ (Proposition~\ref{prop:gplus-stable}) and
 $\cfrak{6}(\mathbf{p}(1)) = \det\Gred(\mathbf{p}) > 0$, blocking real crossings
 at $s=0$. Since $\Gred(\mathbf{p}(0))$ is Hurwitz stable, compactness and connectedness
-of the parameter set yield
-(\lean{hurwitz\_of\_hybrid\_ge\_along\_v6\_homotopy} in
-\lean{VassenaFaceCore16D.lean}):
+of the parameter set yield the following reduction.
 
 \begin{proposition}[Homotopy reduction to $N_6 \le R(u_+)$]
 \label{prop:homotopy}
@@ -791,7 +731,16 @@ $\mathbf{q} \in \RR_{>0}^{16}$ with $\cfrak{6}(\mathbf{q}) \ge 0$, then
 Theorem~\ref{thm:v31} holds.
 \end{proposition}
 
-Dividing $R(u) - P_6$ by $Q(u)$ yields the degree-$10$ polynomial (\lean{D0Plus})
+\begin{proof}
+For fixed $\mathbf{q}$ with $\cfrak{6}(\mathbf{q})\ge0$, the deformation in
+$t\in[0,1]$ joins $\mathbf{q}$ to the boundary point with $v_6=0$. The determinant
+along the path is affine with positive endpoints, so no eigenvalue crosses $0$;
+the roots on $i\RR\setminus\{0\}$ are excluded by $N_6\le R(u_+)$ and
+\eqref{eq:freq-loc}; hence the Hurwitz property of the boundary point propagates
+to $t=1$.
+\end{proof}
+
+Dividing $R(u) - P_6$ by $Q(u)$ yields the degree-$10$ polynomial
 \begin{equation}
   \label{eq:D0Plus}
   D_0^+(\mathbf{p})
@@ -800,21 +749,19 @@ Dividing $R(u) - P_6$ by $Q(u)$ yields the degree-$10$ polynomial (\lean{D0Plus}
 \end{equation}
 and the exact identity
 $\cfrak{1}^5 (R(u_-) - P_6)(R(u_+) - P_6) = -\cfrak{1}^2 P_5 D_0^+$. Since
-$R(u_-) - P_6 < 0$, $D_0^+ \ge 0 \implies P_6 \le R(u_+)$, which implies
-$N_6 \le R(u_+)$ whenever $\cfrak{6} \ge 0$ (\lean{R\_uPlus\_ge\_of\_D0Plus\_nonneg}).
+$R(u_-) - P_6 < 0$, $D_0^+ \ge 0$ implies $P_6 \le R(u_+)$, which implies
+$N_6 \le R(u_+)$ whenever $\cfrak{6} \ge 0$.
 
 \subsection{Core-positive faces, symmetric 34-face recursion tree, and band split}
 \label{sec:v31-tree}
 
 Because $D_0^+$ can turn negative when $P_6$ is large relative to $N_6$, while
 $P_6 \ge 6N_6$ leaves ample margin between $N_6$ and $R(u_+)$, we work on the
-\lean{CorePositive} cone where the $6$ core rates $(a, c, u_3, v_6, x_9, y_{12})$
+\emph{core-positive} cone where the $6$ core rates $(a, c, u_3, v_6, x_9, y_{12})$
 are strictly positive and the $10$ parameters
 $(b_4, b_{10}, e_1, e_4, f_7,\allowbreak f_{10}, u_2, v_5, x_8, y_{11})$ are
-nonnegative ($2^{10} = 1{,}024$ faces). In \lean{VassenaFaceCore16D.lean},
-$g^+(s)$ remains Hurwitz stable with root interlacing on all
-\lean{CorePositive} faces (\lean{vassena\_gPlus\_hurwitz\_corePositive},
-\lean{gPlus\_interlacing\_corePositive}). Define (\lean{H}, \lean{conditionalH}):
+nonnegative ($2^{10} = 1{,}024$ faces). On this cone, $g^+(s)$ remains Hurwitz
+stable with root interlacing. Define
 \begin{align}
   H(\mathbf{p})
   &:= P_5 (D_0^+ + \cfrak{1}\cfrak{6}\Delta_2)
@@ -823,16 +770,14 @@ $g^+(s)$ remains Hurwitz stable with root interlacing on all
   H_{\mathrm{cond}}(\mathbf{p})
   &:= H(\mathbf{p}) - \cfrak{1}^3 N_6 (P_6 - 6 N_6).
 \end{align}
-On \lean{CorePositive}, either $H \ge 0$ or ($6 N_6 \le P_6$ and
-$H_{\mathrm{cond}} \ge 0$) implies $N_6 \le R(u_+)$
-(\lean{R\_uPlus\_ge\_N6\_of\_H\_nonneg\_corePositive},
-\lean{R\_uPlus\_ge\_N6\_of\_conditionalH\_nonneg\_corePositive}).
+On the core-positive cone, either $H \ge 0$ or ($6 N_6 \le P_6$ and
+$H_{\mathrm{cond}} \ge 0$) implies $N_6 \le R(u_+)$.
 
 We partition the goal $N_6 \le R(u_+)$ (under $N_6 \le P_6$) at $P_6 = 6N_6$:
 \begin{itemize}
   \item \textbf{Non-band regime ($N_6 \le P_6 \le 6 N_6$).}
     With $\ell = e_1 + u_2 + u_3$, $m = f_7 + x_8 + x_9$, and the nonnegative
-    degree-$4$ multiplier (\lean{W0Formula} in \lean{VassenaPolyEngine.lean})
+    degree-$4$ multiplier
     \begin{equation}
       \label{eq:W0}
       \begin{aligned}
@@ -847,7 +792,7 @@ We partition the goal $N_6 \le R(u_+)$ (under $N_6 \le P_6$) at $P_6 = 6N_6$:
     \begin{equation}
       \label{eq:band-poly}
       B(\mathbf{p}) := D_0^+(\mathbf{p}) + W_0(\mathbf{p})\bigl(P_6(\mathbf{p}) - 6 N_6(\mathbf{p})\bigr) \ge 0
-      \qquad (\text{on \lean{CorePositive}})
+      \qquad (\text{on the core-positive cone})
     \end{equation}
     forces $D_0^+ \ge 0$ whenever $P_6 \le 6 N_6$, simultaneously discharging
     the entire non-band regime ($N_6 \le P_6 \le R(u_+)$) and supplying the
@@ -856,57 +801,44 @@ We partition the goal $N_6 \le R(u_+)$ (under $N_6 \le P_6$) at $P_6 = 6N_6$:
   \item \textbf{Band regime ($6 N_6 \le P_6$).}
     On any face parametrization $\varphi(x,y)$ ($(x,y) \in \RR_{\ge 0}^2$) where
     $\cfrak{1},\dots,\cfrak{4}, P_5, P_6, N_6$ are affine in $(x,y)$ and both
-    slopes of $\cfrak{1}$ are positive (\lean{AffinePairCoefficients}:
-    \lean{c1\_x\_pos}, \lean{c1\_y\_pos}), fix $u = u_+(\varphi(x,y))$ and pick
-    a nonzero direction $(\dd x, \dd y)$ keeping $Q(\cdot, u) = 0$
-    (\lean{qSlope}~$=0$) with $\dd(R(\cdot, u) - N_6) \le 0$. If any of
+    slopes of $\cfrak{1}$ are positive, fix $u = u_+(\varphi(x,y))$ and pick
+    a nonzero direction $(\dd x, \dd y)$ keeping $Q(\cdot, u) = 0$ with
+    $\dd(R(\cdot, u) - N_6) \le 0$. If any of
     $\dd x, \dd y, \dd(P_6 - 6 N_6)$ is negative, stepping to the first boundary
-    hit on $x=0$, $y=0$, or $P_6 = 6 N_6$ (\lean{line\_first\_boundary})
-    transfers $N_6 \le R(\cdot, u)$ back to $(x,y)$. Otherwise $(\dd x, \dd y)$
-    gives an unbounded nonnegative recession ray with $\dd\cfrak{1} > 0$, where
-    nonnegativity of \lean{d0Leading} (or \lean{hLeading} under
-    $6\,\dd N_6 \le \dd P_6$) contradicts $\dd(R(\cdot, u) - N_6) < 0$
-    (\lean{ray\_gap\_slope}). Thus \lean{affine\_pair\_reduction\_D0Ray} and
-    \lean{affine\_pair\_reduction\_HRay} reduce $N_6 \le R(u_+)$ on
-    $6 N_6 \le P_6$ to the axes $x=0, y=0$, the boundary
-    $P_6 = 6 N_6 \implies D_0^+ \ge 0$, and the leading ray certificate.
+    hit on $x=0$, $y=0$, or $P_6 = 6 N_6$ transfers $N_6 \le R(\cdot, u)$
+    back to $(x,y)$. Otherwise $(\dd x, \dd y)$ gives an unbounded nonnegative
+    recession ray with $\dd\cfrak{1} > 0$, where nonnegativity of the leading
+    coefficient $d_0^{\mathrm{lead}}$ (or $h^{\mathrm{lead}}$ under
+    $6\,\dd N_6 \le \dd P_6$) contradicts $\dd(R(\cdot, u) - N_6) < 0$.
+    Thus the affine-pair reduction reduces $N_6 \le R(u_+)$ on $6 N_6 \le P_6$
+    to the axes $x=0, y=0$, the boundary $P_6 = 6 N_6 \implies D_0^+ \ge 0$, and
+    the leading-ray certificate.
 \end{itemize}
 
-Starting at the full cone \lean{face65535} varying $(b_4, b_{10})$, the
-involution \lean{swapParams} mirrors the $b_{10}=0$ branch onto the $b_4=0$
-half-tree (\lean{face65533}): $1$ root plus $8$ internal half-tree faces and
-their $8$ mirror images yield $17$ recession-ray steps and $34$ faces in the
-full mirrored tree. Every $b_4=0$ branch terminates in one of three certified
-leaf families:
+Starting at the full core-positive cone varying $(b_4, b_{10})$, the involution
+$\tau$ mirrors the $b_{10}=0$ branch onto the $b_4=0$ half-tree: $1$ root plus
+$8$ internal half-tree faces and their $8$ mirror images yield $17$
+recession-ray steps and $34$ faces in the full mirrored tree. Every $b_4=0$
+branch terminates in one of three certified leaf families:
 \begin{enumerate}
-  \item \textbf{Analytic cubic-product leaf} ($b_4 = b_{10} = 0$):
-    \lean{cubic\_product\_R\_uPlus\_ge\_four\_N6} proves $4 N_6 \le R(u_+)$.
+  \item \textbf{Analytic cubic-product leaf} ($b_4 = b_{10} = 0$): the direct
+    cubic-product identity proves $4 N_6 \le R(u_+)$.
   \item \textbf{Analytic zero-$N_6$ leaf} ($b_4 = f_{10} = e_4 = 0$): $N_6 = 0 < R(u_+)$.
-  \item \textbf{Sparse-polynomial leaves} (\lean{VassenaLeafCerts16D.lean},
-    certified via the prime-encoded engine \lean{VassenaPolyEngine.lean}):
-    \lean{leaf47917\_R\_uPlus\_ge\_N6} ($b_4{=}f_{10}{=}y_{11}{=}e_1{=}v_5{=}f_7{=}0$)
-    and \lean{leaf47661\_R\_uPlus\_ge\_N6} (plus $u_2{=}0$) certify
-    $D_0^+ \ge 0$ (giving $N_6 \le R(u_+)$ under $N_6 \le P_6$);
-    \lean{leaf43885\_R\_uPlus\_ge\_N6} ($b_4{=}f_{10}{=}y_{11}{=}e_1{=}v_5{=}x_8{=}0$)
-    and \lean{leaf43629\_R\_uPlus\_ge\_N6} (plus $u_2{=}0$) certify
-    $H_{\mathrm{cond}} \ge 0$ under $6 N_6 \le P_6$.
+  \item \textbf{Sparse-polynomial leaves}: four leaves, with
+    $b_4=f_{10}=y_{11}=e_1=f_7=0$ and $b_4=f_{10}=y_{11}=e_1=f_7=v_5=0$ on the
+    $x_8=0$ side, and their analogues with $u_2=0$, certify $D_0^+ \ge 0$ or
+    $H_{\mathrm{cond}} \ge 0$ under the corresponding boundary conditions.
 \end{enumerate}
-The $9$ half-tree ray certificates (\lean{VassenaRayCerts16D.lean}) comprise
-$6$ \lean{d0Leading} faces (\lean{face65535}, \lean{face65533},
-\lean{face65405}, \lean{face49021}, \lean{face49005}, \lean{face48765}),
-$2$ direct \lean{hLeading} faces (\lean{face47981}, \lean{face47725}), and $1$
-exceptional \lean{hLeading} face (\lean{face47741}) split into a nonnegative
-analytic base (\lean{exceptionalBase\_nonneg}) plus a kernel-checked sparse
-positive difference (\lean{exceptionalConditionalLeading\_sub\_base\_nonneg}).
-\lean{VassenaHalfTree16D.lean} (\lean{R\_uPlus\_ge\_N6\_of\_band\_poly},
-\lean{vassena\_conjecture\_3\_1\_of\_band\_poly}) thus reduces Theorem~\ref{thm:v31}
-to~\eqref{eq:band-poly}.
+The $9$ half-tree ray certificates comprise $6$ leading-$D_0^+$ faces, $2$ direct
+leading-$H$ faces, and $1$ exceptional leading-$H$ face split into a nonnegative
+analytic base plus a sparse positive difference. The symmetric half-tree reduction
+therefore reduces Theorem~\ref{thm:v31} to \eqref{eq:band-poly}; the explicit
+face labels and certificate data are listed in Section~\ref{sec:audit}.
 
-\subsection{The 64-shard pure-kernel band polynomial certificate}
+\subsection{The band certificate}
 \label{sec:v31-band}
 
-In \lean{VassenaBandFastSemantics.lean} (\lean{eval\_band\_expression}), we
-rewrite~\eqref{eq:band-poly} as four bilinear products:
+Write the four bilinear products
 \begin{equation}
   \label{eq:four-products}
   B(\mathbf{p})
@@ -916,52 +848,99 @@ rewrite~\eqref{eq:band-poly} as four bilinear products:
     + (P_6 - 6 N_6) W_0,
   \qquad \ell_5 := \cfrak{1}\cfrak{4} - P_5.
 \end{equation}
-Expanded in the $16$ parameters,~\eqref{eq:four-products} has $1{,}710{,}855$
+Expanded in the $16$ parameters, \eqref{eq:four-products} has $1{,}710{,}855$
 monomials with strictly nonnegative integer coefficients ($0$ negative terms);
-these aggregate counts are reported by the generation script and are not
-asserted in Lean, whereas the kernel checks per-key coefficient nonnegativity
-on Cauchy slices via \lean{evalPoly8\_nonneg\_of\_coefficientCheck8}.
-\lean{VassenaBandFastCore.lean} (zero Mathlib imports, pure \texttt{Init}) and
-\lean{VassenaBandFastSemantics.lean} verify~\eqref{eq:band-poly} in the Lean
-kernel via four optimizations:
+these aggregate counts are produced by exact generation and are not themselves
+asserted by the kernel, whereas the kernel checks per-key coefficient
+nonnegativity on Cauchy slices. The $14{,}590$ outer keys are split across
+$64$ balanced shards; the complete coefficient check and the module accounting
+are recorded in Section~\ref{sec:audit}. Combining the band certificate
+\eqref{eq:band-poly} with the half-tree reduction and Proposition~\ref{prop:homotopy}
+establishes Theorem~\ref{thm:v31} and its eigenvalue form.
+
+\section{Discussion and Outlook}
+\label{sec:discussion}
+% ===========================================================================
+
+Beyond settling both conjectures unconditionally, our formalization contributes
+three reusable CRNT techniques:
 \begin{enumerate}
-  \item \textbf{Carry-free 4-bit base-16 packed keys.} Split the $16$ variables
-    into an $8$-variable outer key $(a, b_4, b_{10}, c, e_4, f_{10}, e_1, f_7)$
-    and an $8$-variable inner rate-sum key $(U, u_3, V, v_6, X, x_9, Y, y_{12})$
-    with $U = u_2 + u_3$, $V = v_5 + v_6$, $X = x_8 + x_9$, $Y = y_{11} + y_{12}$,
-    each packed as eight $4$-bit nibbles into one natural number $< 2^{32}$.
-    Every variable and rate-sum pair has degree $\le 4 < 16$
-    in~\eqref{eq:four-products}, so monomial multiplication is carry-free GMP
-    \lean{Nat} addition (\lean{evalPack8\_add}).
-  \item \textbf{Subtree-split balanced BST (\lean{BlockMap}).} Factor maps
-    (\lean{d2c3Map}, \lean{negD2c2Map}, \lean{negL5Map}, \lean{W0Map}) are
-    strictly ordered balanced BSTs indexed by outer keys
-    (\lean{BlockMap.bstOrdered}); subtrees lifted into
-    \lean{VassenaBandFastData.lean} give $O(\log N)$ kernel
-    \lean{BlockMap.lookup} per Cauchy slice.
-  \item \textbf{Staged rate-sum re-expansion (\lean{coefficientCheck8}).} At
-    each outer key $k$, the kernel merges the four Cauchy slices into
-    $p \in \lean{Poly8}$ in $(U, u_3, V, v_6, X, x_9, Y, y_{12})$; only slices
-    with a negative inner term expand $(U, X)$ and, if needed, $(V, Y)$
-    binomially back to $(u_2, u_3, v_5, v_6,\allowbreak x_8, x_9, y_{11}, y_{12})$
-    (\lean{evalPoly8\_nonneg\_of\_coefficientCheck8}).
-  \item \textbf{64 balanced shards.} All $14{,}590$ strictly increasing outer
-    keys (a generation-script count, not a Lean assertion) are split across \lean{VassenaBandShard00.lean}--\lean{VassenaBandShard63.lean}
-    ($227$--$228$ keys and $1{,}746$--$5{,}812$ lines per shard; $230{,}602$
-    lines total), compiling in $4.98$ CPU-hours with peak RSS $\le 2.03$~GiB
-    per shard.
+  \item \textbf{Reusable instability-lifting infrastructure.}
+    The block-shear singular perturbation of real Lyapunov witnesses and the
+    single-bump Baire backward-flow non-convergence argument are cycle-independent
+    and extend to broader
+    substrate hypergraphs and multisite networks. While Theorem~\ref{thm:jn91}
+    yields a non-convergent forward trajectory for every partially shared
+    pattern as conjectured in~\cite[Conjecture~9.1]{JoshiNguyen2026}, proving a
+    \emph{stable limit cycle} for all $m \ge 4$ remains open.
+  \item \textbf{Algebraic compression of positivity certificates.}
+    The $64$-shard band certificate accounts for $230{,}602$ of $267{,}980$
+    proof lines and $4.98$ CPU-hours. Because $B(\mathbf{p})$ is
+    monomial-nonnegative (and mostly nonnegative in the rate-sum basis),
+    structured factorizations or sum-of-nonnegative-circuit (SONC)
+    decompositions in $(L_1, L_2, U, V, X, Y)$ could compress certificate size
+    and compile time by orders of magnitude without altering the trust boundary.
+  \item \textbf{Positive-part frequency-domain homotopy.}
+    Isolating a Hurwitz-stable positive part $g^+(s)$ plus localized negative
+    feedback, paired with boundary homotopy and Hermite--Biehler interlacing,
+    replaces high-degree Routh--Hurwitz determinants ($\deg \Delta_4 = 10$,
+    $\deg \Delta_5 = 15$, $\deg \Delta_6 = 21$ in $16$ parameters) by one
+    scalar inequality at $u_+$, naturally suited to higher-site distributive
+    phosphorylation cascades.
 \end{enumerate}
-In \lean{VassenaBandFastFactorChecks.lean}, the literal factor tables are
-certified against \lean{VassenaBandFastCore}; then
-\lean{VassenaBandCert16D.lean} merges all $64$ shards into
-\lean{band\_poly\_nonneg}, and \lean{VassenaConj31.lean} combines this result
-with \lean{VassenaHalfTree16D} to establish
-\lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6},
-\lean{vassena\_conjecture\_3\_1}, and
-\lean{vassena\_conjecture\_3\_1\_eigenvalue}.
 
 % ===========================================================================
-\section{Formalization Architecture, Declaration Index, and Axiom Audit}
+\section*{AI-assistance statement}
+\label{sec:ai}
+% ===========================================================================
+
+This work was produced under human supervision with substantial assistance from
+three AI systems. \textbf{Keqin Hu} (Oasis Era, \PaperEmail) set the research
+direction and verification standard, directed the mathematical and formalization
+strategy, reviewed all deliverables, and bears full human academic
+responsibility for every claim, its correctness, and adherence to publication
+norms. The three AI systems contributed to the mathematical derivations and
+manuscript, Lean~4 formalization and polynomial certificate tooling, and
+independent cross-model verification and review; their outputs served as
+working material rather than authority. No AI system is an author. Every
+claimed theorem rests on an unconditional Lean~4 kernel proof with automated
+transitive axiom auditing and on Keqin Hu's scholarly decisions.
+
+% ===========================================================================
+\appendix
+\section{Reproducibility and Verification Commands}
+\label{app:repro}
+% ===========================================================================
+
+The suite compiles on CPU only under \texttt{leanprover/lean4:v4.36.0} and
+Mathlib~v4.36.0. From the repository root, the commands below build
+\texttt{Chemlib}, compile all $85$ imported proof modules in topological order,
+and audit transitive axioms for all four top-level theorems
+(\lean{VassenaBandFastGen.lean}, $207$ lines, is an unimported historical
+formatting reference whose four \lean{partial def} helpers lie strictly outside
+the trusted proof closure):
+\begin{flushleft}\scriptsize\ttfamily
+BASE="lean/Conjectures/EnzymeCRNT"; OUT=".lake/build/lib/lean/Conjectures/EnzymeCRNT"\\
+FLAGS="-j 2 -DautoImplicit=false -DrelaxedAutoImplicit=false"\\
+export LEAN\_NUM\_THREADS=2; lake build +Chemlib.Dynamics.Flow \&\& mkdir -p "\$OUT"\\[2pt]
+for mod in MatrixLifting LyapunovInstability CycleNetwork LyapunovLifting \textbackslash\\
+\hspace*{1em}JoshiNguyenConj91 CycleConvergence JoshiNguyenConj91Full \textbackslash\\
+\hspace*{1em}VassenaBoundary15D VassenaGPlus16D VassenaReduction16D VassenaFaceCore16D \textbackslash\\
+\hspace*{1em}VassenaPolyEngine VassenaRayCerts16D VassenaLeafCerts16D VassenaHalfTree16D \textbackslash\\
+\hspace*{1em}VassenaBandFastCore VassenaBandFastSemantics VassenaBandFastData VassenaBandFastFactorChecks;\\
+\hspace*{1em}do lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; done\\[2pt]
+for n in \$(seq -w 0 63); do lake env lean \$FLAGS -o "\$OUT/VassenaBandShard\$\{n\}.olean" "\$BASE/VassenaBandShard\$\{n\}.lean"; done\\[2pt]
+for mod in VassenaBandCert16D VassenaConj31; do lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; done\\[2pt]
+./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.JoshiNguyenConj91Full \textbackslash\\
+\hspace*{1em}Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi\_nguyen\_conjecture\_9\_1\_iff\\[2pt]
+./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.VassenaConj31 \textbackslash\\
+\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1 \textbackslash\\
+\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_eigenvalue \textbackslash\\
+\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6
+\end{flushleft}
+
+{\small
+\section{Formal Verification and Declaration Correspondence}
 \label{sec:audit}
 % ===========================================================================
 
@@ -1141,7 +1120,176 @@ branches are audited against the standard three axioms only.}
   \end{tabular}
 \end{table}
 
+
+\subsection{The 64-shard band-polynomial certificate}
+\label{sec:band-cert}
+
+The formal certificate for \eqref{eq:band-poly} is isolated here. In
+\lean{VassenaBandFastSemantics.lean} (\lean{eval\_band\_expression}), \eqref{eq:band-poly} is
+rewritten as the four bilinear products of \eqref{eq:four-products}. Expanded in the $16$
+parameters it has $1{,}710{,}855$ monomials with strictly nonnegative integer coefficients
+($0$ negative terms); these aggregate counts are reported by the generation script and are not
+asserted in Lean, whereas the kernel checks per-key coefficient nonnegativity on Cauchy slices
+via \lean{evalPoly8\_nonneg\_of\_coefficientCheck8}. \lean{VassenaBandFastCore.lean} (zero
+Mathlib imports, pure \texttt{Init}) and \lean{VassenaBandFastSemantics.lean}
+verify \eqref{eq:band-poly} in the Lean kernel via four optimizations:
+\begin{enumerate}
+  \item \textbf{Carry-free 4-bit base-16 packed keys.} Split the $16$ variables
+    into an $8$-variable outer key $(a, b_4, b_{10}, c, e_4, f_{10}, e_1, f_7)$
+    and an $8$-variable inner rate-sum key $(U, u_3, V, v_6, X, x_9, Y, y_{12})$
+    with $U = u_2 + u_3$, $V = v_5 + v_6$, $X = x_8 + x_9$, $Y = y_{11} + y_{12}$,
+    each packed as eight $4$-bit nibbles into one natural number $< 2^{32}$.
+    Every variable and rate-sum pair has degree $\le 4 < 16$
+    in \eqref{eq:four-products}, so monomial multiplication is carry-free GMP
+    \lean{Nat} addition (\lean{evalPack8\_add}).
+  \item \textbf{Subtree-split balanced BST (\lean{BlockMap}).} Factor maps
+    (\lean{d2c3Map}, \lean{negD2c2Map}, \lean{negL5Map}, \lean{W0Map}) are
+    strictly ordered balanced BSTs indexed by outer keys
+    (\lean{BlockMap.bstOrdered}); subtrees lifted into
+    \lean{VassenaBandFastData.lean} give $O(\log N)$ kernel
+    \lean{BlockMap.lookup} per Cauchy slice.
+  \item \textbf{Staged rate-sum re-expansion (\lean{coefficientCheck8}).} At
+    each outer key $k$, the kernel merges the four Cauchy slices into
+    $p \in \lean{Poly8}$ in $(U, u_3, V, v_6, X, x_9, Y, y_{12})$; only slices
+    with a negative inner term expand $(U, X)$ and, if needed, $(V, Y)$
+    binomially back to $(u_2, u_3, v_5, v_6,\allowbreak x_8, x_9, y_{11}, y_{12})$
+    (\lean{evalPoly8\_nonneg\_of\_coefficientCheck8}).
+  \item \textbf{64 balanced shards.} All $14{,}590$ strictly increasing outer
+    keys (a generation-script count, not a Lean assertion) are split across
+    \lean{VassenaBandShard00.lean}--\lean{VassenaBandShard63.lean}
+    ($227$--$228$ keys and $1{,}746$--$5{,}812$ lines per shard; $230{,}602$
+    lines total), compiling in $4.98$ CPU-hours with peak RSS $\le 2.03$~GiB
+    per shard.
+\end{enumerate}
+In \lean{VassenaBandFastFactorChecks.lean}, the literal factor tables are
+certified against \lean{VassenaBandFastCore}; then
+\lean{VassenaBandCert16D.lean} merges all $64$ shards into
+\lean{band\_poly\_nonneg}, and \lean{VassenaConj31.lean} combines this result
+with \lean{VassenaHalfTree16D} to establish
+\lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6},
+\lean{vassena\_conjecture\_3\_1}, and
+\lean{vassena\_conjecture\_3\_1\_eigenvalue}.
+
+\subsection{Statement-to-declaration correspondence}
+\label{sec:decl-corr}
+
+Table~\ref{tab:corr} complements Table~\ref{tab:decls} by mapping every body statement and
+construction to its kernel declarations, including the types, instances, and certificate data
+that support the analytic proofs of Sections~\ref{sec:jn91} and~\ref{sec:v31}. Module names
+are relative to \texttt{lean/Conjectures/EnzymeCRNT/}.
+
+{\footnotesize\raggedright
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{10.2cm}@{}}
+\toprule
+Statement & Kernel declarations \\
+\midrule
+\endfirsthead
+\toprule
+Statement & Kernel declarations (continued) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Part~I model, \eqref{eq:cycle-ode}--\eqref{eq:cycle-ss}
+ & \lean{CycleNetwork.lean}, \lean{Chemlib.Kinetics.ReactionNetwork},
+   \lean{Chemlib.Kinetics.ReactionNetwork.massActionVF}, \lean{CycleSpecies m r},
+   \lean{sub i}, \lean{enz a}, \lean{cmp i}, \lean{CycleRxn m}, \lean{bind i},
+   \lean{unbind i}, \lean{cat i}, \lean{nextIdx}, \lean{prevIdx},
+   \lean{cycleNetwork m r hm $\sigma$}, \lean{enzymeFactor},
+   \lean{massActionVF\_sub}, \lean{massActionVF\_cmp}, \lean{massActionVF\_enz},
+   \lean{netBinding}, \lean{bindingFlux}, \lean{catalytic}, \lean{complexFlux},
+   \lean{massActionVF}, \lean{none}, \lean{substrateTotal}, \lean{enzymeTotal},
+   \lean{cycleStoichBasis}, \lean{PosCompatClass xStar y},
+   \lean{posCompatClass\_iff}, \lean{ClosedCompatClass},
+   \lean{ClosedCompatClass xStar}, \lean{exists\_global\_pos\_solution},
+   \lean{cycleNetwork\_existsUnique\_posEquilibrium} \\
+Necessity in Theorem~\ref{thm:jn91} (Section~\ref{sec:jn91-nec})
+ & \lean{CycleConvergence.lean}, \lean{closedCompatClass\_compact},
+   \lean{solution\_closedCompatClass\_boundedSpeed},
+   \lean{solution\_pos\_of\_closedCompatClass},
+   \lean{solution\_posCompatClass\_of\_closedCompatClass},
+   \lean{deriv\_eq\_zero\_at\_limsup\_cluster},
+   \lean{deriv\_eq\_zero\_at\_liminf\_cluster},
+   \lean{cycleNetwork\_clusterPoint\_isPos},
+   \lean{cycleNetwork\_global\_convergence\_of\_not\_shared},
+   \lean{cycleNetwork\_global\_convergence\_of\_not\_shared\_closed},
+   \lean{global\_convergence\_of\_all\_same\_enzyme}, \lean{maxFlux},
+   \lean{antitoneOn\_maxFlux}, \lean{fluxVal\_eq\_max\_of\_zero},
+   \lean{global\_convergence\_of\_at\_most\_one\_per\_enzyme} \\
+Sufficiency in Theorem~\ref{thm:jn91} (Section~\ref{sec:jn91-suf})
+ & \lean{ReducedState m}, \lean{reducedDomain}, \lean{reducedVF},
+   \lean{reducedJacobian}, \lean{hm}, \lean{IsLyapunovWitness},
+   \lean{IsLyapunovWitness J P}, \lean{isLyapunovWitness\_conj},
+   \lean{isLyapunovWitness\_affine\_perturbation}, \lean{fromEquilibriumRates},
+   \lean{decide +kernel}, \lean{base\_m3\_isLyapunovWitness},
+   \lean{hasCycleLyapunovWitness\_base}, \lean{hasCycleLyapunovWitness\_rotate},
+   \lean{fastBlockPF}, \lean{fastBlock\_lyapunov\_eq},
+   \lean{isLyapunovWitness\_block\_shear},
+   \lean{hasCycleLyapunovWitness\_of\_shared}, \lean{LyapunovLifting.lean},
+   \lean{MatrixLifting.lean}, \lean{exists\_nonconvergent\_of\_lyapunov\_clm},
+   \lean{liftState\_globalForwardSolution},
+   \lean{joshi\_nguyen\_conjecture\_9\_1\_sufficiency},
+   \lean{JoshiNguyenConj91.lean}, \lean{JoshiNguyenConj91Full.lean},
+   \lean{joshi\_nguyen\_conjecture\_9\_1\_iff} \\
+Part~II setup, \eqref{eq:Gred}--\eqref{eq:gplus}
+ & \lean{G\_red}, \lean{VassenaParams}, \lean{AllPositive}, \lean{swapParams},
+   \lean{charPolyComplex\_swap}, \lean{gPlusComplex},
+   \lean{VassenaBoundary15D.lean}, \lean{VassenaGPlus16D.lean} \\
+Proposition~\ref{prop:gplus-stable}, \eqref{eq:two-branch}
+ & \lean{gPlusComplex\_eq\_branch}, \lean{PositiveExceptV6},
+   \lean{PositiveExceptY12}, \lean{vassena\_v6\_zero\_hurwitz\_stable},
+   \lean{vassena\_y12\_zero\_hurwitz\_stable}, \lean{vassena\_v6\_zero\_det\_pos},
+   \lean{vassena\_y12\_zero\_det\_pos}, \lean{cross\_of\_opposite\_im},
+   \lean{separated\_nonzero}, \lean{vassena\_gPlus\_nonzero\_closedRHP},
+   \lean{vassena\_gPlus\_hurwitz\_stable} \\
+Section~\ref{sec:v31-reduction}, Proposition~\ref{prop:homotopy}
+ & \lean{gPlusComplex\_imaginary}, \lean{charPolyComplex\_imaginary},
+   \lean{gPlus\_interlacing\_roots}, \lean{VassenaReduction16D.lean},
+   \lean{p5\_mul\_n6\_gt\_p6\_mul\_n5},
+   \lean{c3\_mul\_delta2\_gt\_c1\_sq\_mul\_c4}, \lean{log\_R\_ge},
+   \lean{imag\_root\_strict\_bounds}, \lean{imag\_root\_freq\_bounds},
+   \lean{no\_imag\_root\_of\_R\_uPlus\_ge\_N6\_aux},
+   \lean{no\_imag\_root\_of\_R\_uPlus\_gt\_N6}, \lean{scaleV6},
+   \lean{hurwitz\_of\_hybrid\_ge\_along\_v6\_homotopy},
+   \lean{VassenaFaceCore16D.lean}, \lean{D0Plus},
+   \lean{R\_uPlus\_ge\_of\_D0Plus\_nonneg} \\
+Section~\ref{sec:v31-tree} (faces, rays, leaves)
+ & \lean{CorePositive}, \lean{vassena\_gPlus\_hurwitz\_corePositive},
+   \lean{gPlus\_interlacing\_corePositive}, \lean{H}, \lean{conditionalH},
+   \lean{R\_uPlus\_ge\_N6\_of\_H\_nonneg\_corePositive},
+   \lean{R\_uPlus\_ge\_N6\_of\_conditionalH\_nonneg\_corePositive},
+   \lean{W0Formula}, \lean{VassenaPolyEngine.lean},
+   \lean{AffinePairCoefficients}, \lean{c1\_x\_pos}, \lean{c1\_y\_pos},
+   \lean{qSlope}, \lean{line\_first\_boundary}, \lean{d0Leading},
+   \lean{hLeading}, \lean{ray\_gap\_slope},
+   \lean{affine\_pair\_reduction\_D0Ray},
+   \lean{affine\_pair\_reduction\_HRay}, \lean{face65535}, \lean{face65533},
+   \lean{cubic\_product\_R\_uPlus\_ge\_four\_N6}, \lean{VassenaLeafCerts16D.lean},
+   \lean{leaf47917\_R\_uPlus\_ge\_N6}, \lean{leaf47661\_R\_uPlus\_ge\_N6},
+   \lean{leaf43885\_R\_uPlus\_ge\_N6}, \lean{leaf43629\_R\_uPlus\_ge\_N6},
+   \lean{VassenaRayCerts16D.lean}, \lean{face65405}, \lean{face49021},
+   \lean{face49005}, \lean{face48765}, \lean{face47981}, \lean{face47725},
+   \lean{face47741}, \lean{exceptionalBase\_nonneg},
+   \lean{exceptionalConditionalLeading\_sub\_base\_nonneg},
+   \lean{VassenaHalfTree16D.lean}, \lean{R\_uPlus\_ge\_N6\_of\_band\_poly},
+   \lean{vassena\_conjecture\_3\_1\_of\_band\_poly} \\
+Section~\ref{sec:v31-band} and Section~\ref{sec:band-cert}
+ & \lean{VassenaBandFastSemantics.lean}, \lean{eval\_band\_expression},
+   \lean{evalPoly8\_nonneg\_of\_coefficientCheck8},
+   \lean{VassenaBandFastCore.lean}, \lean{Nat}, \lean{evalPack8\_add},
+   \lean{BlockMap}, \lean{BlockMap.bstOrdered}, \lean{BlockMap.lookup},
+   \lean{d2c3Map}, \lean{negD2c2Map}, \lean{negL5Map}, \lean{W0Map},
+   \lean{VassenaBandFastData.lean}, \lean{coefficientCheck8}, \lean{Poly8},
+   \lean{VassenaBandShard00.lean}, \lean{VassenaBandShard63.lean},
+   \lean{VassenaBandFastFactorChecks.lean}, \lean{VassenaBandCert16D.lean},
+   \lean{band\_poly\_nonneg}, \lean{VassenaConj31.lean},
+   \lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6},
+   \lean{vassena\_conjecture\_3\_1}, \lean{vassena\_conjecture\_3\_1\_eigenvalue} \\
+\end{longtable}}
+
+
 \subsection{Trust boundary and metaprogramming}
+\begin{sloppypar}
 \label{sec:trust}
 
 The axiom audit above covers logical dependencies; the following elaboration
@@ -1169,90 +1317,10 @@ do not change the kernel-checked statements, but they do affect elaboration
 time limits (in particular, the shards run with unbounded heartbeats). The
 unimported historical generator \lean{VassenaBandFastGen.lean} lies outside the
 proof closure as noted in Appendix~\ref{app:repro}.
+\end{sloppypar}
 
 % ===========================================================================
-\section{Discussion and Outlook}
-\label{sec:discussion}
-% ===========================================================================
 
-Beyond settling both conjectures unconditionally, our formalization contributes
-three reusable CRNT techniques:
-\begin{enumerate}
-  \item \textbf{Reusable instability-lifting infrastructure.}
-    \lean{MatrixLifting.lean} (block-shear singular perturbation of real
-    Lyapunov witnesses) and \lean{LyapunovInstability.lean} (single-bump Baire
-    backward-flow non-convergence) are cycle-independent and extend to broader
-    substrate hypergraphs and multisite networks. While Theorem~\ref{thm:jn91}
-    yields a non-convergent forward trajectory for every partially shared
-    pattern as conjectured in~\cite[Conjecture~9.1]{JoshiNguyen2026}, proving a
-    \emph{stable limit cycle} for all $m \ge 4$ remains open.
-  \item \textbf{Algebraic compression of positivity certificates.}
-    The $64$-shard band certificate accounts for $230{,}602$ of $267{,}980$
-    proof lines and $4.98$ CPU-hours. Because $B(\mathbf{p})$ is
-    monomial-nonnegative (and mostly nonnegative in the rate-sum basis),
-    structured factorizations or sum-of-nonnegative-circuit (SONC)
-    decompositions in $(L_1, L_2, U, V, X, Y)$ could compress certificate size
-    and compile time by orders of magnitude without altering the trust boundary.
-  \item \textbf{Positive-part frequency-domain homotopy.}
-    Isolating a Hurwitz-stable positive part $g^+(s)$ plus localized negative
-    feedback, paired with boundary homotopy and Hermite--Biehler interlacing,
-    replaces high-degree Routh--Hurwitz determinants ($\deg \Delta_4 = 10$,
-    $\deg \Delta_5 = 15$, $\deg \Delta_6 = 21$ in $16$ parameters) by one
-    scalar inequality at $u_+$, naturally suited to higher-site distributive
-    phosphorylation cascades.
-\end{enumerate}
-
-% ===========================================================================
-\section*{AI-assistance statement}
-\label{sec:ai}
-% ===========================================================================
-
-This work was produced under human supervision with substantial assistance from
-three AI systems. \textbf{Keqin Hu} (Oasis Era, \PaperEmail) set the research
-direction and verification standard, directed the mathematical and formalization
-strategy, reviewed all deliverables, and bears full human academic
-responsibility for every claim, its correctness, and adherence to publication
-norms. The three AI systems contributed to the mathematical derivations and
-manuscript, Lean~4 formalization and polynomial certificate tooling, and
-independent cross-model verification and review; their outputs served as
-working material rather than authority. No AI system is an author. Every
-claimed theorem rests on an unconditional Lean~4 kernel proof with automated
-transitive axiom auditing and on Keqin Hu's scholarly decisions.
-
-% ===========================================================================
-\appendix
-\section{Reproducibility and Verification Commands}
-\label{app:repro}
-% ===========================================================================
-
-The suite compiles on CPU only under \texttt{leanprover/lean4:v4.36.0} and
-Mathlib~v4.36.0. From the repository root, the commands below build
-\texttt{Chemlib}, compile all $85$ imported proof modules in topological order,
-and audit transitive axioms for all four top-level theorems
-(\lean{VassenaBandFastGen.lean}, $207$ lines, is an unimported historical
-formatting reference whose four \lean{partial def} helpers lie strictly outside
-the trusted proof closure):
-\begin{flushleft}\scriptsize\ttfamily
-BASE="lean/Conjectures/EnzymeCRNT"; OUT=".lake/build/lib/lean/Conjectures/EnzymeCRNT"\\
-FLAGS="-j 2 -DautoImplicit=false -DrelaxedAutoImplicit=false"\\
-export LEAN\_NUM\_THREADS=2; lake build +Chemlib.Dynamics.Flow \&\& mkdir -p "\$OUT"\\[2pt]
-for mod in MatrixLifting LyapunovInstability CycleNetwork LyapunovLifting \textbackslash\\
-\hspace*{1em}JoshiNguyenConj91 CycleConvergence JoshiNguyenConj91Full \textbackslash\\
-\hspace*{1em}VassenaBoundary15D VassenaGPlus16D VassenaReduction16D VassenaFaceCore16D \textbackslash\\
-\hspace*{1em}VassenaPolyEngine VassenaRayCerts16D VassenaLeafCerts16D VassenaHalfTree16D \textbackslash\\
-\hspace*{1em}VassenaBandFastCore VassenaBandFastSemantics VassenaBandFastData VassenaBandFastFactorChecks;\\
-\hspace*{1em}do lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; done\\[2pt]
-for n in \$(seq -w 0 63); do lake env lean \$FLAGS -o "\$OUT/VassenaBandShard\$\{n\}.olean" "\$BASE/VassenaBandShard\$\{n\}.lean"; done\\[2pt]
-for mod in VassenaBandCert16D VassenaConj31; do lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; done\\[2pt]
-./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.JoshiNguyenConj91Full \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi\_nguyen\_conjecture\_9\_1\_iff\\[2pt]
-./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.VassenaConj31 \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1 \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_eigenvalue \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6
-\end{flushleft}
-
-{\small
 \bibliographystyle{unsrt}
 \bibliography{references}
 }
