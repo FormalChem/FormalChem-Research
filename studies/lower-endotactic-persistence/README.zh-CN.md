@@ -86,25 +86,25 @@ flowchart TD
 > **构建与审计**：目标目录实测 12 个 `.lean` 模块、2,012 行，零 `sorry`。核心开发在 Lean 4.36.0 / Mathlib 4.36.0 中。四项新增闭环证明分别位于 `Examples/Escape2D.lean`、`Examples/Stability3D.lean`、`Examples/Bounds3D.lean` 与 `Examples/Explosion3D.lean`。原 14 项注册声明仍为目录登记范围；新增结果的 `verify_axioms.sh` 命令必须按定义模块分别运行，不能把声明交给错误模块。
 
 ```bash
-scripts/verify_axioms.sh \\
-  Conjectures.LowerEndotacticPersistence.Examples.Escape2D \\
-  LowerEndotacticPersistence.escape2D_massAction \\
-  LowerEndotacticPersistence.escape2D_isLowerEndotactic \\
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Escape2D \
+  LowerEndotacticPersistence.escape2D_massAction \
+  LowerEndotacticPersistence.escape2D_isLowerEndotactic \
   LowerEndotacticPersistence.escape2D_global
-scripts/verify_axioms.sh \\
-  Conjectures.LowerEndotacticPersistence.Examples.Stability3D \\
-  LowerEndotacticPersistence.blowup3D_linearization \\
-  LowerEndotacticPersistence.blowup3D_characteristic \\
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Stability3D \
+  LowerEndotacticPersistence.blowup3D_linearization \
+  LowerEndotacticPersistence.blowup3D_characteristic \
   LowerEndotacticPersistence.blowup3D_hurwitz
-scripts/verify_axioms.sh \\
-  Conjectures.LowerEndotacticPersistence.Examples.Bounds3D \\
-  LowerEndotacticPersistence.blowup3D_lower_box \\
-  LowerEndotacticPersistence.blowup3D_z_growth \\
-  LowerEndotacticPersistence.blowup3D_upper_box \\
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Bounds3D \
+  LowerEndotacticPersistence.blowup3D_lower_box \
+  LowerEndotacticPersistence.blowup3D_z_growth \
+  LowerEndotacticPersistence.blowup3D_upper_box \
   LowerEndotacticPersistence.blowup3D_uniform_compact
-scripts/verify_axioms.sh \\
-  Conjectures.LowerEndotacticPersistence.Examples.Explosion3D \\
-  LowerEndotacticPersistence.blowup3D_exists_maximal \\
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Explosion3D \
+  LowerEndotacticPersistence.blowup3D_exists_maximal \
   LowerEndotacticPersistence.blowup3D_explosion
 ```
 
@@ -132,8 +132,12 @@ Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界�
 | :--- | :--- | :--- |
 | 快速把握动机、文献定位与双边/单边几何对比 | §1（pp. 2–4，Table 1、Figure 1） | — |
 | 形式定义、Carathéodory 解与下端向等价见证 | §2（pp. 4–6，Defs. 1–5、Lemma 1 等） | `Defs.lean`, `LowerEndotactic.lean` |
-| 主定理、二维无界反例与单边屏障完整证明 | §3（pp. 6–11，Thm. 1、Props. 1–3、Lemmas 2–6、Cors. 1–2） | `CaratheodoryMono.lean`, `OneSidedBarrier.lean`, `Main.lean` |
-| 7 反应三维爆破网络 $N_{3\mathrm{D}}$ 与吸引域共存 | §4（pp. 11–14，Table 2 在 p. 11、Fig. 2 在 p. 14、Lemma 7–8、Thm. 2、Props. 4–7、Cor. 3） | `Examples/BlowUp3D.lean` |
+| 主定理与单边屏障完整证明 | §3（pp. 6–11，Thm. 1、Prop. 3、Lemmas 2–6、Cors. 1–2） | `CaratheodoryMono.lean`, `OneSidedBarrier.lean`, `Persistence.lean`, `Main.lean` |
+| 二维全局逃逸反例 | §3（Proposition 1） | `Examples/Escape2D.lean` |
+| 7 反应三维网络与结构结论 | §4（pp. 11–14，Table 2 在 p. 11、Fig. 2 在 p. 14、Lemma 7–8、Thm. 2、Props. 4–7、Cor. 3） | `Examples/BlowUp3D.lean` |
+| 三维线性 Hurwitz 谱与特征多项式 | §4（Proposition 6） | `Examples/Stability3D.lean` |
+| 三维统一紧盒界 | §4（Corollary 3） | `Examples/Bounds3D.lean` |
+| 极大正解与有限时爆破 | §4（Proposition 7） | `Examples/Explosion3D.lean` |
 | Regime 2A 广义质量作用与负抑制阶三维示例 | §5（pp. 14–16，Thm. 3、Cor. 4、Example 1） | `GMASRegime2A.lean` |
-| 机器核验架构、定理映射与 4 项信任边界 | Appendix B（pp. 17–19，Tables 3–4：表 3 在 p. 18、表 4 在 pp. 18–19） | `scripts/verify_axioms.sh` |
+| 机器核验架构与声明对应表 | Appendix B（表 3 在 p. 18；表 4 在 pp. 19–20） | `scripts/verify_axioms.sh` |
 | 开放问题、AI 贡献披露、单边仿射证书构造梗概与参考文献 | §6–§7、Appendix A & References（pp. 16–20） | 只读 vendor 证书库（71 模块） |

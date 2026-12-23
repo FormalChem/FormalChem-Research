@@ -4,7 +4,7 @@ Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotac
 
 - **Domain (chemlib):** `Kinetics`
 - **Verification:** Full Lean Kernel
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) (20 pages) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
 - **Lean sources:** [`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
@@ -30,7 +30,7 @@ scripts/verify_axioms.sh Conjectures.LowerEndotacticPersistence.Examples.Bounds3
 scripts/verify_axioms.sh Conjectures.LowerEndotacticPersistence.Examples.Explosion3D LowerEndotacticPersistence.blowup3D_exists_maximal LowerEndotacticPersistence.blowup3D_explosion
 ```
 
-Building only `Conjectures.LowerEndotacticPersistence.Main` does **not** compile `GMASRegime2A` or `Examples/BlowUp3D` (8 of the 14 registered declarations live in those two modules); build all three targets (or `lake build Conjectures.LowerEndotacticPersistence`).
+Build `Main` to compile the persistence development and its five directly imported `Examples` modules; build `GMASRegime2A` separately to cover the independent generalized mass-action results.
 
 ## Contents
 

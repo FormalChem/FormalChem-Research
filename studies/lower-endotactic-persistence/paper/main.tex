@@ -1456,38 +1456,34 @@ BitMiracle-AI/detailed-balance-gac at commit \texttt{c0598eb}, Apache-2.0; see
 mathematics, supplying Proposition~\ref{prop:certificate}, the helper estimates of
 Lemma~\ref{lem:margin}, and the vendor declarations behind
 Lemma~\ref{lem:boundary}; Table~\ref{tab:correspondence}). Our
-development spans $7$ modules and $1{,}444$ lines (Table~\ref{tab:modules}), contains no
+development spans $12$ modules and $2{,}012$ lines (Table~\ref{tab:modules}), contains no
 \texttt{sorry}, and compiles under \path{-DautoImplicit=false} and
 \path{-DrelaxedAutoImplicit=false}; it was checked with warnings-as-errors
 during development, although the repository build configuration does not enforce that flag.
-From the repository root, the three targets \texttt{Main},
-\texttt{GMASRegime2A}, and \texttt{Examples/BlowUp3D} under
-\path{Conjectures.LowerEndotacticPersistence} are built explicitly;
-building only \texttt{Main} does not cover \texttt{GMASRegime2A} or \texttt{Examples/BlowUp3D}
-(together $8$ of the $14$ registered declarations).
+From the repository root, build the two independent targets \path{Conjectures.LowerEndotacticPersistence.Main} and \path{Conjectures.LowerEndotacticPersistence.GMASRegime2A} to cover registered declarations. \texttt{Main} directly imports all five \texttt{Examples} modules; \texttt{GMASRegime2A} is not imported by \texttt{Main} and must be built explicitly.
 
 The existing registry entry records $14$ declarations; the new results are audited by
 module-specific invocations of \path{scripts/verify_axioms.sh} (run from the repository root):
 \begin{verbatim}
-scripts/verify_axioms.sh \\
-  Conjectures.LowerEndotacticPersistence.Examples.Escape2D \\
-  LowerEndotacticPersistence.escape2D_massAction \\
-  LowerEndotacticPersistence.escape2D_isLowerEndotactic \\
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Escape2D \
+  LowerEndotacticPersistence.escape2D_massAction \
+  LowerEndotacticPersistence.escape2D_isLowerEndotactic \
   LowerEndotacticPersistence.escape2D_global
-scripts/verify_axioms.sh \\
-  Conjectures.LowerEndotacticPersistence.Examples.Stability3D \\
-  LowerEndotacticPersistence.blowup3D_linearization \\
-  LowerEndotacticPersistence.blowup3D_characteristic \\
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Stability3D \
+  LowerEndotacticPersistence.blowup3D_linearization \
+  LowerEndotacticPersistence.blowup3D_characteristic \
   LowerEndotacticPersistence.blowup3D_hurwitz
-scripts/verify_axioms.sh \\
-  Conjectures.LowerEndotacticPersistence.Examples.Bounds3D \\
-  LowerEndotacticPersistence.blowup3D_lower_box \\
-  LowerEndotacticPersistence.blowup3D_z_growth \\
-  LowerEndotacticPersistence.blowup3D_upper_box \\
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Bounds3D \
+  LowerEndotacticPersistence.blowup3D_lower_box \
+  LowerEndotacticPersistence.blowup3D_z_growth \
+  LowerEndotacticPersistence.blowup3D_upper_box \
   LowerEndotacticPersistence.blowup3D_uniform_compact
-scripts/verify_axioms.sh \\
-  Conjectures.LowerEndotacticPersistence.Examples.Explosion3D \\
-  LowerEndotacticPersistence.blowup3D_exists_maximal \\
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Explosion3D \
+  LowerEndotacticPersistence.blowup3D_exists_maximal \
   LowerEndotacticPersistence.blowup3D_explosion
 \end{verbatim}
 Each invocation uses the exact defining module, as required by the script's ownership check.
@@ -1507,12 +1503,12 @@ Module & Role in the paper & Lines & Imports \\
 \texttt{LowerEndotactic} & Directional endotacticity & 68 & \path{Defs} \\
 \texttt{CaratheodoryMono} & Finite-minimum monotonicity & 135 & Mathlib; vendor \\
 \texttt{OneSidedBarrier} & Barrier and normalized bounds & 350 & above + vendor \\
-\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf} & 66 & \path{OneSidedBarrier} \\
-\texttt{Persistence} & Persistence interfaces & 36 & \path{Main} \\
-\path{Examples/BlowUp3D} & 3D network & 223 & Main \\
+\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf} & 66 & All 5 \path{Examples} \\
+\texttt{Persistence} & Persistence interfaces & 36 & \path{OneSidedBarrier} \\
+\path{Examples/BlowUp3D} & 3D network & 223 & Persist. \\
 \path{Examples/Bounds3D} & Uniform compact bounds & 160 & BlowUp3D \\
 \path{Examples/Escape2D} & Global escape & 145 & LE \\
-\path{Examples/Explosion3D} & Maximal solution & 178 & BlowUp3D \\
+\path{Examples/Explosion3D} & Maximal solution & 178 & Bounds \\
 \path{Examples/Stability3D} & Linear Hurwitz spectrum & 55 & BlowUp3D \\
 \texttt{GMASRegime2A} & Regime 2A persistence and example & 410 & \path{Main} \\
 \midrule
@@ -1616,11 +1612,11 @@ Prop.~\ref{prop:normalized} (normalized)
 Prop.~\ref{prop:normalized} (unscaled $M$)
   & \texttt{OneSidedBarrier} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory\_\allowbreak{}aux} & 319 & -- \\
 Theorem~\ref{thm:main}
-  & \texttt{Main} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 7 & yes \\
+  & \texttt{Main} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 11 & yes \\
 Cor.~\ref{cor:classical}
-  & \texttt{Main} & \texttt{bounded\_\allowbreak{}persistent\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 58 & yes \\
+  & \texttt{Main} & \texttt{bounded\_\allowbreak{}persistent\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 55 & yes \\
 Cor.~\ref{cor:liminf}
-  & \texttt{Main} & \texttt{liminf\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 39 & yes \\
+  & \texttt{Main} & \texttt{liminf\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 36 & yes \\
 Lemma~\ref{lem:3dfield}
   & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}massAction} & 76 & -- \\
 Prop.~\ref{prop:3dlower}
