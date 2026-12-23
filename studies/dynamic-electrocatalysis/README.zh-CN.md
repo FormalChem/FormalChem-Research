@@ -4,7 +4,7 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（26 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（5 模块，2,757 行，422 环境常量：115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，`nonstandard=0`）
 - **开源设计计算器**：[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)（8 文件；命令行入口 `PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electrocatalysis.pulsed_design_calculator`）
 - **公开归档**：已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）。
@@ -48,7 +48,7 @@
 
 ---
 
-## 2. 核心定理与 Lean 4.36 形式化（Table 1 摘要）
+## 2. 核心定理与 Lean 4.36 形式化（第 9 节 Table 3–4 摘要）
 
 环境：`leanprover/lean4:v4.36.0`、`chemlib v0.20.0`、`mathlib v4.36.0`；5 个模块、2,757 行；源码显式声明 115 条 `theorem`/`lemma`、31 个 `def`、4 个 `structure`、76 条 `alias`，经 Lean 精化后共 **422 个环境常量（含结构投影、构造器、方程引理与私有辅助 `christiansenTerm_smul`，并非源码关键字计数）**；**0 `sorry`、0 `native_decide`**；公理审计 `nonstandard=0`、`unsafe=0`、`axioms=0`，全部定理仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`。锁定的 `ElectrocatalysisGlobalLimits` 模块只读导入、未修改。
 
@@ -101,7 +101,7 @@
 - 扩展电势窗口扫描（$\eta_1=0.08$ V、$\eta_2=0.32$ V）最高 $\mathrm{FE}=0.9187$，为静态窗口最大值的 **$1.5085\times$**（即约 $1.51\times$），同样趋近快极限（$0.99998$）。
 - 数值验证：425 个网格点全部收敛，最大周期残差 $9.18\times10^{-12}$；最优点 BDF/Radau 与 LSODA 差异分别为 $1.7\times10^{-12}$、$1.4\times10^{-15}$，周期残差 $5.3\times10^{-13}$、$5.6\times10^{-14}$；慢极限验证误差 $1.9\times10^{-5}$，快极限 $9.7\times10^{-10}$。
 
-### D1–D8 公开实验体系图谱（图 2 与 Table 3）
+### D1–D8 公开实验体系图谱（图 2 与 Table 2）
 
 - 判定统计：4 个体系超过静态混合界（D1、D4、D7、D8），1 个混合（D2，强 CH₄ 增益超出静态），1 个公开基线不足（D3），1 个属传质/重构机制（D5），1 个属非法拉第动态促进（D6）。
 - D2 截止频率可定量计算的体系：D1、D2、D7（$\varepsilon_t=0.5$，标称 $C_{\rm dl}=20\ \mu\mathrm{F\,cm^{-2}}$，灵敏度带 $10$–$40\ \mu\mathrm{F\,cm^{-2}}$）：
@@ -120,15 +120,25 @@
 
 ---
 
-## 5. 编译与引用质量
+## 5. 页码导读（26 页 `main.pdf`）
 
-- 在 `paper/` 目录使用 `tectonic main.tex`（基于 `formalchem-paper.sty` 样式包）编译，生成 `main.pdf`（27 页，A4）。
+| 内容 | 页码 |
+|---|---|
+| 摘要 / 引言 / 模型与记号 | p. 1 / p. 3 / p. 5 |
+| 定理 U 与推论 1（纯电势 No-Go）/ 推论 2（结合能调制） | p. 7 / p. 9 |
+| 平均极限 A1–A3 / 选择性 C1 与 D2 电容截止 | p. 10 / p. 13 |
+| 表 1（D2 示例）/ 图 1 / 图 2 与表 2 / 图 3 | p. 14 / p. 15 / p. 16 / p. 17 |
+| 讨论 / 结论 / 形式化验证与声明对照（表 3–4） | p. 18 / p. 19 / pp. 19–22 |
+
+## 6. 编译与引用质量
+
+- 在 `paper/` 目录使用 `tectonic main.tex`（基于 `formalchem-paper.sty` 样式包）编译，生成 `main.pdf`（26 页，A4）。
 - 编译统计：**0 Error**、**0 Undefined references/citations**、**0 hyperref PDF string warning**、**0 严重 Overfull `\hbox`**（无 $>5\mathrm{pt}$ 溢出）、0 缺失字符；仅有若干轻微 Underfull `\hbox` 提示（不影响排版）。
 - `references.bib`：共 **54 条**文献（均经 Crossref/arXiv 元数据核对），正文 `\cite` 覆盖率 **100%**（0 条未引用、0 条缺失）。
 
 ---
 
-## 6. 归档状态与复现说明
+## 7. 归档状态与复现说明
 
 - Lean 4.36 模块（[`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)，5 模块、2,757 行、422 环境常量、`nonstandard=0`）与开源工具（[`studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)，8 文件）均已合入公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；论文正文与数据可用性声明均已锚定该公开提交。
 - 从仓库检出复现时，计算器与图谱脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.DynamicElectrocatalysis.Statement` 可复核形式化声明。

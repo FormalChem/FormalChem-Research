@@ -40,7 +40,14 @@ PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify
 
 ## Contents
 
-- `paper/` — 27-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
+- `paper/` — 26-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
+
+## Page guide (`main.pdf`, 26 pages)
+
+- p. 1 Abstract; p. 3 Introduction; p. 6 Models, notation, and theorem inventory.
+- p. 7 Theorem A; p. 10 Theorem B; p. 11 Table 1; p. 12 Figure 1.
+- p. 12 Theorem C; p. 14 Open-source diagnostic and validation; p. 17 Figure 2; p. 19 Figure 3.
+- p. 17 Trust boundaries; p. 20 Discussion and conclusion; pp. 21–26 Formal verification and declaration correspondence (Tables 7–9).
 
 ## See also
 

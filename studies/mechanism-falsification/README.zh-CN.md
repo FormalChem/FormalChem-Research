@@ -4,7 +4,7 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（26 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（7 模块，6,206 行，564 环境常量：202 条 `theorem`/`lemma`、67 个 `def`、3 个 `structure`、1 个 `abbrev`，`NONSTANDARD=0`）
 - **开源诊断工具**：[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)（9 文件，4,728 行；命令行入口 `PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify.falsify`）
 - **公开归档**：已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
@@ -37,10 +37,10 @@
 - **0 Error**
 - **0 Undefined references/citations**
 - **0 hyperref PDF string warning**（`Token not allowed in a PDF string` 为 0；标题中的 $\alpha$ 已用 `\texorpdfstring` 处理）
-- **0 Overfull `\hbox` > 5pt**（仅 1 处 0.16pt 微超）
+- **0 Overfull `\hbox` > 5pt**（无溢出）
 - **0 Float too large**
 - 仅保留若干 Underfull `\hbox` 排版提示（不影响版面与内容）
-- `pdfinfo main.pdf`：**Pages 27**，Page size 595.28 × 841.89 pts (A4)
+- `pdfinfo main.pdf`：**Pages 26**，Page size 595.28 × 841.89 pts (A4)
 
 ---
 
@@ -131,7 +131,18 @@
 
 ---
 
-## 5. 三张矢量图
+## 5. 章节与图表页码导读（26 页 `main.pdf`）
+
+| 内容 | 页码 |
+|---|---|
+| 摘要 / 引言 / 模型、记号与定理清单 | p. 1 / p. 3 / p. 6 |
+| 定理 A（曲率 No-Go）/ 定理 B（Frumkin 阈值与反演） | p. 7 / p. 10 |
+| 表 1（反演高精度核对）/ 图 1（PDF；`fig2_frumkin_inversion_curve.pdf`） | p. 11 / p. 12 |
+| 定理 C（反应级数–$\alpha$ 锥与线性网络）/ 开源诊断与验证 | p. 12 / p. 14 |
+| 图 2（PDF；`fig1_tafel_curvature_falsification.pdf`）/ 图 3（PDF；`fig3_order_alpha_cone.pdf`） | p. 17 / p. 19 |
+| 信任边界 / 讨论与结论 / 形式化验证与声明对照（表 7–9） | p. 17 / p. 20 / pp. 21–26 |
+
+## 6. 三张矢量图
 
 - **图 1** `fig1_tafel_curvature_falsification.pdf`：合成地标曲线四列（理想三循环+传质+$R_u$、排斥 Frumkin $g=+2.5$、吸引 Frumkin $g=-2.8$、并行双路径），上排 $\log_{10}j$ 与拟合，下排 $\mathrm{d}\alpha_{\mathrm{app}}/\mathrm{d}E$ 与同时 sup-$t$ 95% 置信带；标注 $M_{\mathrm{low}}$ 与 $\Gamma_{\mathrm{lo}}$。
 - **图 2** `fig2_frumkin_inversion_curve.pdf`：精确 QE 包络 $\Gamma_{\min}(m)$、闭式三次下界 $\Gamma_{\mathrm{lo}}(m)$、9 个高精度参考点及场景 3 的点估计/保守下界。
@@ -139,7 +150,7 @@
 
 ---
 
-## 6. 归档状态与复现说明
+## 7. 归档状态与复现说明
 
 - Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，7 模块、6,206 行、564 环境常量、`NONSTANDARD=0`）与诊断工具（[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)，9 文件、4,728 行）均已合入公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`），Lean 4.36 证明基线锚定 `f735187d`（全长 `f735187da44c9c1e709e9b10722a459ac5ad2539`）；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。论文正文与数据可用性声明均已锚定该公开提交。
 - 持久化验证产物位于项目证据目录 `pract2_runs/exp_validation/` 与 `pract2_runs/`（非仓库内路径，正文已按相对目录列明）；从仓库检出复现时，诊断脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.MechanismFalsification.Statement` 可复核形式化声明。

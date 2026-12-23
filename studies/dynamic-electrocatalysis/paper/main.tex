@@ -39,13 +39,13 @@
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\Fe}{\mathrm{FE}}
 \newcommand{\TOF}{\mathrm{TOF}}
-\newcommand{\unicyclic}{\operatorname{unicyclicNetFlux}}
-\newcommand{\sabatierCeiling}{\operatorname{sabatierCeiling}}
-\newcommand{\sabatierCeilingGen}{\operatorname{sabatierCeilingGen}}
-\newcommand{\hetCeilingGen}{\operatorname{hetCeilingGen}}
-\newcommand{\kFwd}{\operatorname{kFwd}}
-\newcommand{\kRev}{\operatorname{kRev}}
-\newcommand{\flux}{\operatorname{flux}}
+\newcommand{\unicyclic}{\mathcal{U}}
+\newcommand{\sabatierCeiling}{J_{\mathrm{Sab}}}
+\newcommand{\sabatierCeilingGen}{J_{\mathrm{Sab}}^{(n)}}
+\newcommand{\hetCeilingGen}{J_{\mathrm{het}}^{(n)}}
+\newcommand{\kFwd}{k^{+}}
+\newcommand{\kRev}{k^{-}}
+\newcommand{\flux}{J_{\mathrm{ss}}}
 \newcommand{\bepFwd}{\operatorname{bepFwd}}
 \newcommand{\bepRev}{\operatorname{bepRev}}
 \newcommand{\Jmax}{J_{\max}}
@@ -73,13 +73,13 @@ to Capacitive Frequency Cutoffs}}
 \maketitle
 
 \begin{abstract}
-Pulsed and dynamic electrocatalysis now spans formic-acid oxidation, CO$_2$ reduction, nitrate-to-ammonia conversion, ethylene hydrogenation, and acidic water oxidation, with reported rate or selectivity gains ranging from a few tens of percent to more than two orders of magnitude. Three disagreements keep the field unsettled: when pulsing can genuinely beat the static Sabatier volcano rather than merely time-average two static states; when pulsing is strictly \emph{worse} than a static electrode at the same mean overpotential; and when high-frequency double-layer charging consumes the Faradaic gain. We resolve these questions with a small, self-contained suite of theorems on the unicyclic $m$-step Langmuir microkinetic model, formalized without gaps in Lean~4.36. We frame the theory as a \emph{mechanism-attribution pruning} (No-Go diagnostic), not as a claim that pulsing is useless: Theorem~U establishes a tight static envelope ceiling that no pure-potential waveform can cross within the ideal unicyclic family, in the same tight-bound logic as a Bell inequality or the Carnot bound. Consequently, any experimentally observed activity or selectivity gain above the static $\etamax$ limit is itself rigorous counter-evidence that a mechanism outside that family---mass transport or local-pH refresh, surface reconstruction, multi-path coupling, or binding-energy modulation---is at work. The central result, Theorem~U (Universal Dynamic Envelope Bound), states that for \emph{any} periodic occupation measure, \emph{any} waveform, \emph{any} period, and \emph{any} step count $m$, the cycle-averaged flux cannot exceed the static unicyclic flux evaluated at the pointwise rate envelope. Two corollaries separate the mechanisms: under pure potential control at fixed binding energies, pulsing at $\eta(t)\le\etamax$ cannot exceed the static flux at $\etamax$ nor the Sabatier (or heterogeneous harmonic) ceiling (Corollary~1); under binding-energy modulation $\Delta G_i(t)$, an explicit envelope bound holds, and for the equal-$\alpha$ two-step linear-scaling model it reduces to a closed form at the effective overpotential $u+\beta A_x$ with maximum amplification $g(u+\beta A_x)/g(u)$ (Corollary~2). Breaking the static top requires either edge minima that no thermodynamically consistent configuration realizes (mixed-sign linear-scaling slopes) or departure from the linear single-site model. Averaging limits A1--A3 further locate the exact convexity threshold $u_c=2\ln[(1-\alpha)/\alpha]$: fast pulsing at positive overpotentials gains over the mean potential for $\alpha\ge 1/2$ but can strictly lose for $\alpha<1/2$ and $u<u_c$. For selectivity, the slow-pulse Faradaic efficiency is a current-weighted average of static efficiencies (C1). For device energy efficiency, achieving $\eps\ge\eps_t$ implies $f_{\rm sw}\le f_{\max}(\eps_t)=\nTot e\Jmax(\Ethermo/\eps_t-\Ecell)/[\Cdl(\dE)^2]$ (D2), with a separate galvanic net-power cutoff. All premises and upstream inheritance boundaries are stated explicitly: the general-$n$ equal-$\alpha$ Sabatier ceiling \path{sabatier_global_ceiling_general_n} requires only equal transfer coefficients $\alpha_i\equiv\alpha$ and $\eta>0$, with $\sum_i n_i>0$ supplied by the parameter structure itself, whereas the general-$n$ heterogeneous harmonic ceiling \path{sabatier_het_global_ceiling_general_n} additionally assumes $n_i\ge0$ explicitly (covering pure chemical steps $n_i=0$ and concerted multi-electron steps $n_i\ge2$), and both specialize exactly to the unit-electron forms at $n_i=1$; the continuous-time bridge is formalized as a conditional $C^1$ periodic-orbit hypothesis structure without assuming periodic ODE existence, the nonnegative phase electron-flux condition of the CO$_2$RR selectivity No-Go, and the ideal no-recovery square-wave capacitance model behind D2. We illustrate these results on a five-species CO$_2$RR/HER periodic-shooting map (Faradaic efficiency up to $0.8455$, $1.388\times$ the static-window optimum, approaching but never exceeding the fast limit), on an eight-case experimental atlas D1--D8 that separates verified public parameters from explicit sensitivity assumptions, and on three vector figures. The formalization comprises five Lean~4.36 modules (2{,}757 lines; 422 environment constants: 115 \texttt{theorem}/\texttt{lemma}, 31 \texttt{def}, 4 \texttt{structure}, and 76 \texttt{alias} declarations), with zero \texttt{sorry}, zero \path{native_decide}, and only the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. An open-source calculator translates the bounds into experimental design checks.
+Pulsed and dynamic electrocatalysis now spans formic-acid oxidation, CO$_2$ reduction, nitrate-to-ammonia conversion, ethylene hydrogenation, and acidic water oxidation, with reported rate or selectivity gains ranging from a few tens of percent to more than two orders of magnitude. Three disagreements keep the field unsettled: when pulsing can genuinely beat the static Sabatier volcano rather than merely time-average two static states; when pulsing is strictly \emph{worse} than a static electrode at the same mean overpotential; and when high-frequency double-layer charging consumes the Faradaic gain. We resolve these questions with a small, self-contained suite of theorems on the unicyclic $m$-step Langmuir microkinetic model, formalized without gaps in Lean~4.36. We frame the theory as a \emph{mechanism-attribution pruning} (No-Go diagnostic), not as a claim that pulsing is useless: Theorem~U establishes a tight static envelope ceiling that no pure-potential waveform can cross within the ideal unicyclic family, in the same tight-bound logic as a Bell inequality or the Carnot bound. Consequently, any experimentally observed activity or selectivity gain above the static $\etamax$ limit is itself rigorous counter-evidence that a mechanism outside that family---mass transport or local-pH refresh, surface reconstruction, multi-path coupling, or binding-energy modulation---is at work. The central result, Theorem~U (Universal Dynamic Envelope Bound), states that for \emph{any} periodic occupation measure, \emph{any} waveform, \emph{any} period, and \emph{any} step count $m$, the cycle-averaged flux cannot exceed the static unicyclic flux evaluated at the pointwise rate envelope. Two corollaries separate the mechanisms: under pure potential control at fixed binding energies, pulsing at $\eta(t)\le\etamax$ cannot exceed the static flux at $\etamax$ nor the Sabatier (or heterogeneous harmonic) ceiling (Corollary~1); under binding-energy modulation $\Delta G_i(t)$, an explicit envelope bound holds, and for the equal-$\alpha$ two-step linear-scaling model it reduces to a closed form at the effective overpotential $u+\beta A_x$ with maximum amplification $g(u+\beta A_x)/g(u)$ (Corollary~2). Breaking the static top requires either edge minima that no thermodynamically consistent configuration realizes (mixed-sign linear-scaling slopes) or departure from the linear single-site model. Averaging limits A1--A3 further locate the exact convexity threshold $u_c=2\ln[(1-\alpha)/\alpha]$: fast pulsing at positive overpotentials gains over the mean potential for $\alpha\ge 1/2$ but can strictly lose for $\alpha<1/2$ and $u<u_c$. For selectivity, the slow-pulse Faradaic efficiency is a current-weighted average of static efficiencies (C1). For device energy efficiency, achieving $\eps\ge\eps_t$ implies $f_{\rm sw}\le f_{\max}(\eps_t)=\nTot e\Jmax(\Ethermo/\eps_t-\Ecell)/[\Cdl(\dE)^2]$ (D2), with a separate galvanic net-power cutoff. All premises and upstream inheritance boundaries are stated explicitly: the general-$n$ equal-$\alpha$ Sabatier ceiling requires only equal transfer coefficients $\alpha_i\equiv\alpha$ and $\eta>0$, with $\sum_i n_i>0$ supplied by the parameter structure itself, whereas the general-$n$ heterogeneous harmonic ceiling additionally assumes $n_i\ge0$ explicitly (covering pure chemical steps $n_i=0$ and concerted multi-electron steps $n_i\ge2$), and both specialize exactly to the unit-electron forms at $n_i=1$; the continuous-time bridge is formalized as a conditional $C^1$ periodic-orbit hypothesis structure without assuming periodic ODE existence, the nonnegative phase electron-flux condition of the CO$_2$RR selectivity No-Go, and the ideal no-recovery square-wave capacitance model behind D2. We illustrate these results on a five-species CO$_2$RR/HER periodic-shooting map (Faradaic efficiency up to $0.8455$, $1.388\times$ the static-window optimum, approaching but never exceeding the fast limit), on an eight-case experimental atlas D1--D8 that separates verified public parameters from explicit sensitivity assumptions, and on three vector figures. The formalization comprises five Lean~4.36 modules (2{,}757 lines; 422 environment constants: 115 \texttt{theorem}/\texttt{lemma}, 31 \texttt{def}, 4 \texttt{structure}, and 76 \texttt{alias} declarations), with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. An open-source calculator translates the bounds into experimental design checks.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 The core envelope, pure-potential No-Go, binding-energy modulation, averaging,
 selectivity, and capacitive-cutoff theorems are formalized in Lean~4.36 with
-zero \texttt{sorry}, zero \path{native_decide}, and only the standard axioms
+zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard axioms
 \texttt{[propext, Classical.choice, Quot.sound]}. Continuous-time statements are
 conditional on an explicit closed $C^1$ periodic-orbit hypothesis structure;
 existence and uniqueness of periodic ODE solutions is not formalized. The
@@ -118,26 +118,26 @@ Three concrete questions therefore confront an experimentalist:
 This paper answers all three with machine-checked mathematics. Our contributions are:
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
 \item \textbf{Theorem~U} (Universal Dynamic Envelope Bound): a four-line occupation-measure argument that bounds the cycle-averaged flux of any periodic orbit by the static unicyclic flux at the pointwise rate envelope, for any $m$, waveform, period, and frequency (Section~\ref{sec:envelope}).
-\item \textbf{Corollary~1} (pure-potential pulsing No-Go): with fixed $G^0$, arbitrary nonnegative step electron counts $n_i\ge0$ (including pure chemical steps $n_i=0$ and multi-electron steps $n_i\ge2$), $0\le\alpha_i\le1$, and $\eta(t)\le\etamax$, pulsing cannot exceed the static flux at $\etamax$, and hence cannot exceed the general-$n$ Sabatier ceiling (equal $\alpha$) or the general-$n$ heterogeneous harmonic ceiling (Section~\ref{sec:cor1}); the unit-electron forms are recovered exactly at $n_i=1$. The continuous-time bridge is formalized for any closed $C^1$ periodic orbit through the \texttt{ContinuousPeriodicOrbit} hypothesis structure.
+\item \textbf{Corollary~1} (pure-potential pulsing No-Go): with fixed $G^0$, arbitrary nonnegative step electron counts $n_i\ge0$ (including pure chemical steps $n_i=0$ and multi-electron steps $n_i\ge2$), $0\le\alpha_i\le1$, and $\eta(t)\le\etamax$, pulsing cannot exceed the static flux at $\etamax$, and hence cannot exceed the general-$n$ Sabatier ceiling (equal $\alpha$) or the general-$n$ heterogeneous harmonic ceiling (Section~\ref{sec:cor1}); the unit-electron forms are recovered exactly at $n_i=1$. The continuous-time bridge is formalized for any closed $C^1$ periodic orbit under an explicit closed-orbit hypothesis structure (Section~\ref{sec:lean}).
 \item \textbf{Corollary~2} (binding-energy modulation): an explicit envelope bound for $\Delta G_i(t)$; the exact equal-$\alpha$ two-step linear-scaling closed form at $u_{\rm eff}=u+\beta A_x$, the maximum amplification $g(u+\beta A_x)/g(u)$, the static-realizability No-Go, and the necessity of mixed-sign scaling slopes or nonlinear/multi-site kinetics to break the static top (Section~\ref{sec:cor2}).
 \item \textbf{Averaging limits A1--A3} (Section~\ref{sec:averaging}): slow-pulse No-Go; the fast-limit exact formula with its equality conditions; the corrected rate-monotonicity derivatives including the $m=1$ boundary; and the convexity threshold $u_c=2\ln[(1-\alpha)/\alpha]$ separating Jensen gain from Jensen loss.
 \item \textbf{Selectivity C1 and device limit D2} (Section~\ref{sec:selectivity}): slow-pulse FE is a current-weighted average of static FE values; the electrolyzer efficiency cutoff $f_{\max}(\eps_t)$ and the galvanic net-power cutoff.
 \item \textbf{Experimental guidance} (Section~\ref{sec:atlas}): a five-species CO$_2$RR/HER periodic-shooting atlas (Figure~\ref{fig:co2rr}), a two-step/three-step binding-energy resonance comparison and pure-potential No-Go (Figure~\ref{fig:envelope}), a D1--D8 public-experiment atlas with explicit verified-versus-assumed provenance and a $\Cdl$ sensitivity band (Figure~\ref{fig:d2} and Table~\ref{tab:atlas}), and a pre-experiment checklist.
-\item \textbf{Lean~4.36 formalization and open tooling} (Section~\ref{sec:lean}): five modules, 2{,}757 lines; the source explicitly declares 115 \texttt{theorem}/\texttt{lemma}, 31 \texttt{def}, 4 \texttt{structure}, and 76 \texttt{alias} commands, which elaborate to 422 environment constants (including structure projections, constructors, and equation lemmas; axiom audit \texttt{nonstandard=0}); zero \texttt{sorry}, zero \path{native_decide}, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}; an open-source command-line design calculator.
+\item \textbf{Lean~4.36 formalization and open tooling} (Section~\ref{sec:lean}): five modules, 2{,}757 lines; the source explicitly declares 115 \texttt{theorem}/\texttt{lemma}, 31 \texttt{def}, 4 \texttt{structure}, and 76 \texttt{alias} commands, which elaborate to 422 environment constants (including structure projections, constructors, and equation lemmas; axiom audit \texttt{nonstandard=0}); zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}; an open-source command-line design calculator.
 \end{itemize}
 
 \paragraph{Honest archival statement.}
 The Lean~4.36 modules and the open-source tools described here are publicly available in the repository \url{https://github.com/FormalChem/FormalChem-Research} on \texttt{main} (merged at commit \texttt{cf85a86c}), with the Lean~4.36 formalization anchored at commit \texttt{f735187d} (full SHA \texttt{f735187da44c9c1e709e9b10722a459ac5ad2539}). At that commit the directory \path{lean/Conjectures/DynamicElectrocatalysis/} contains five modules (2{,}757 lines; 422 environment constants, \texttt{nonstandard=0}) and \path{studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/} contains eight files. All numerical values reported in this paper are taken from the persisted evidence files produced on 2026-12-22; values not publicly reported by the original experimental papers are explicitly labelled as assumptions and are never presented as measurements.
 
-\section{Models, notation, and the machine-checked theorem inventory}
+\section{Models and notation}
 \label{sec:models}
 
 \subsection{Unicyclic \texorpdfstring{$m$}{m}-step Langmuir microkinetics}
 \label{sec:model-unicyclic}
 
-We consider a single active site with $m$ intermediates on a cycle. The parameter tuple mirrors the frozen static interface \texttt{UnicyclicECatParams} of the \texttt{ElectrocatalysisGlobalLimits} development:
+We consider a single active site with $m$ intermediates on a cycle. The parameter tuple is
 \[
-G^0:\mathrm{Fin}\,m\to\R,\quad E_a,\alpha,\nu,n:\mathrm{Fin}\,m\to\R,\quad
+G^0:\{0,\dots,m-1\}\to\R,\quad E_a,\alpha,\nu,n:\{0,\dots,m-1\}\to\R,\quad
 \beta>0,\ f>0,\ \nu_i>0,\ \sum_i n_i>0 ,
 \]
 where $G_i^0$ are reference free energies, $E_{a,i}$ activation barriers, $\alpha_i$ transfer coefficients, $\nu_i$ attempt frequencies, $n_i$ electron numbers, $\beta=1/(k_BT)$ (with $E_a$, $G^0$ in eV or equivalently $k_BT$ units), and $f=F/(RT)>0$ is the inverse thermal voltage. The step free energies are $\Delta G_i^0=G_{i+1}^0-G_i^0$, and the reference rates are
@@ -155,18 +155,18 @@ k_i^-(\eta)=k_{0,i}^- e^{-(1-\alpha_i)n_i f\eta} .
 The coverages $\theta=(\theta_0,\dots,\theta_{m-1})$ lie in the simplex and obey the master equation
 \begin{equation}
 \dot\theta_j=k_{j-1}^+(\eta(t))\theta_{j-1}+k_j^-(\eta(t))\theta_{j+1}
--\big(k_j^+(\eta(t))+k_{j-1}^-(\eta(t))\big)\theta_j,\qquad j\in\mathrm{Fin}\,m,
+-\big(k_j^+(\eta(t))+k_{j-1}^-(\eta(t))\big)\theta_j,\qquad j\in\{0,\dots,m-1\},
 \label{eq:master}
 \end{equation}
 with indices modulo $m$. The static flux at fixed $\eta$ is
 \begin{equation}
-p.\flux\,\eta=\unicyclic(k^+(\eta),k^-(\eta))
-=\frac{1-\prod_i k_i^-/k_i^+}{\operatorname{christiansenDenom}(k^+,k^-)},
+J_{\mathrm{ss}}(\eta)=\unicyclic(k^+(\eta),k^-(\eta))
+=\frac{1-\prod_i k_i^-/k_i^+}{\mathcal{D}(k^+,k^-)},
 \label{eq:flux}
 \end{equation}
-where the Christiansen denominator is the standard cycle-sum expression for the steady state of \eqref{eq:master}. For $n_i=1$, $\eta>0$, and equal $\alpha_i=\alpha\in(0,1)$, the static Sabatier ceiling is
+where $\mathcal{D}(k^+,k^-)$ is the Christiansen denominator, the standard cycle-sum expression for the steady state of \eqref{eq:master}. For $n_i=1$, $\eta>0$, and equal $\alpha_i=\alpha\in(0,1)$, the static Sabatier ceiling is
 \begin{equation}
-p.\sabatierCeiling\,\alpha\,\eta
+J_{\mathrm{Sab}}(\alpha,\eta)
 =\frac{\bar\nu_G}{m}e^{-\beta\bar E_a}e^{\alpha f\eta}(1-e^{-f\eta}),
 \qquad
 \bar\nu_G=\Big(\prod_i\nu_i\Big)^{1/m},\quad
@@ -175,13 +175,13 @@ p.\sabatierCeiling\,\alpha\,\eta
 \end{equation}
 For $m\ge2$, $0<\alpha_i<1$, the heterogeneous harmonic ceiling replaces $\alpha$ by the harmonic mean $\bar\alpha_H=(\frac1m\sum_i\alpha_i^{-1})^{-1}$ and the reverse complement by its harmonic analogue:
 \begin{equation}
-p.\flux\,\eta\le
+J_{\mathrm{ss}}(\eta)\le
 \frac{1-e^{-mf\eta}}
-{p.\mathrm{hetPrefactorFwd}\,e^{-\bar\alpha_H f\eta}
-+p.\mathrm{hetPrefactorRev}\,e^{-(m-\overline{1-\alpha}_H)f\eta}} .
+{P_{\mathrm{f}}\,e^{-\bar\alpha_H f\eta}
++P_{\mathrm{r}}\,e^{-(m-\overline{1-\alpha}_H)f\eta}} .
 \label{eq:het}
 \end{equation}
-These static ceilings are imported read-only from the locked \texttt{ElectrocatalysisGlobalLimits} development; no static object is redefined here.
+Here $P_{\mathrm{f}},P_{\mathrm{r}}>0$ are the forward and reverse heterogeneous prefactors determined by $(\nu,E_a,\alpha)$. These static ceilings are imported read-only from the locked static development; no static object is redefined here.
 
 \subsection{Periodic forcing, occupation measures, and finite-phase orbits}
 \label{sec:model-periodic}
@@ -193,11 +193,11 @@ Let $\eta(t)$ be $T$-periodic and bounded above by $\etamax$. For a $T$-periodic
 \bar J=\frac1T\int_0^T\big(k_i^+(t)\theta_i(t)-k_i^-(t)\theta_{i+1}(t)\big)\,\dd t .
 \label{eq:muJ}
 \end{equation}
-Integrating $\dot\theta_j$ over one period gives equality of all edge-averaged fluxes, so $\bar J$ is independent of the edge index $i$. In the Lean development, the continuous-time bridge is packaged as a conditional hypothesis structure, while finite-phase periodic orbits are formalized unconditionally:
+Integrating $\dot\theta_j$ over one period gives equality of all edge-averaged fluxes, so $\bar J$ is independent of the edge index $i$. The continuous-time bridge is stated conditionally on a closed periodic orbit; finite-phase periodic orbits are treated as finite-dimensional objects:
 
 \begin{definition}[Periodic occupation measure; finite-phase orbit]
 \label{def:periodic}
-A \emph{periodic occupation measure} for envelope rates $K^\pm:\mathrm{Fin}\,m\to\R$ is a pair $(\mu,J)$ with $\mu_i\ge0$, $\sum_i\mu_i=1$, and
+A \emph{periodic occupation measure} for envelope rates $K^\pm:\{0,\dots,m-1\}\to\R$ is a pair $(\mu,J)$ with $\mu_i\ge0$, $\sum_i\mu_i=1$, and
 $J\le K_i^+\mu_i-K_i^-\mu_{i+1}$ for every $i$.
 A \emph{finite-phase periodic orbit} over a finite phase type $\iota$ consists of duty weights $w_r\ge0$ with $\sum_r w_r=1$, normalized nonnegative occupation vectors $\theta^{(r)}\in\Delta^{m-1}$, instantaneous rates $k^{\pm}_{(r)}$ with $k^+_{(r),i}\le K_i^+$ and $k^-_{(r),i}\ge K_i^-$, and a common flux $J=\sum_r w_r(k^+_{(r),i}\theta^{(r)}_i-k^-_{(r),i}\theta^{(r)}_{i+1})$ independent of $i$.
 \end{definition}
@@ -258,55 +258,6 @@ P_{\mathrm{out}}=e\,\nTot\bar J(\Ethermo-\bar\eta)-\Cdl(\dE)^2 f_{\rm sw}.
 \label{eq:galvanic}
 \end{equation}
 
-\subsection{The machine-checked theorem inventory}
-\label{sec:inventory}
-
-Table~\ref{tab:lean} summarizes the Lean~4.36 declarations that constitute the formal core. Every statement is a theorem in the \path{Conjectures.DynamicElectrocatalysis} namespace, built on \path{leanprover/lean4:v4.36.0}, \texttt{chemlib v0.20.0}, and \texttt{mathlib v4.36.0}. The exact module names, line numbers, and trust boundaries are given in Table~\ref{tab:lean} and discussed in Section~\ref{sec:lean}.
-
-\begin{table}[tbp]
-\centering
-\caption{Machine-checked theorem inventory. Module names are relative to \texttt{lean/Conjectures/DynamicElectrocatalysis/}; line numbers refer to commit \texttt{f735187d} (merged into \texttt{main} at \texttt{cf85a86c}). The ``trust boundary'' column records the explicit hypotheses of each declaration and whether continuous-time ODE existence is assumed (conditional on a closed periodic orbit) or a finite-phase orbit is given outright (unconditional).}
-\label{tab:lean}
-\scriptsize
-\renewcommand{\arraystretch}{0.93}
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}L{2.55cm} L{4.05cm} L{2.85cm} Y@{}}
-\toprule
-Result & Lean declaration & Module:line & Trust boundary \\
-\midrule
-Lemma~L (sign propagation) & \texttt{sign\_\allowbreak{}propagation\_\allowbreak{}lemma} & EnvelopeNoGo:34 & Conditional on $K^\pm>0$, $\sum_i\delta_i=0$, and edge fluxes $\ge0$. \\
-Theorem~U (occupation form) & \texttt{universal\_\allowbreak{}dynamic\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:64 & Conditional on \texttt{PeriodicOccupation}: $\mu\ge0$, $\sum\mu=1$, pointwise edge bound; no ODE existence assumed. \\
-Theorem~U (orbit form) & \texttt{finitePeriodOrbit\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:103 & Unconditional for any \texttt{FinitePeriodOrbit} (finite phases). \\
-Corollary~1 (pure-potential No-Go) & \texttt{pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo} & EnvelopeNoGo:200 & $n_i=1$, $0\le\alpha_i\le1$, $\etamax>0$. \\
-Corollary~1 (equal-$\alpha$ ceiling) & \texttt{pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo\_\allowbreak{}equal\_\allowbreak{}alpha} & EnvelopeNoGo:220 & Adds $\alpha_i\equiv\alpha\in(0,1)$; calls locked \texttt{thm1a\_\allowbreak{}sabatier\_\allowbreak{}global\_\allowbreak{}ceiling}. \\
-Corollary~1 (heterogeneous ceiling) & \texttt{pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo\_\allowbreak{}het} & EnvelopeNoGo:234 & $m\ge2$, $0<\alpha_i<1$; calls locked \texttt{thm1a\_\allowbreak{}het\_\allowbreak{}global\_\allowbreak{}ceiling}. \\
-Corollary~2 (binding-energy envelope) & \texttt{bindingEnergy\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:296 & $0\le\alpha_i\le1$, $n_i\ge0$, $\Delta G_i\ge\dGmin_i$. \\
-Corollary~2 (orbit form) & \texttt{dauenhauer\_\allowbreak{}binding\_\allowbreak{}energy\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:317 & Unconditional for any \texttt{BindingEnergyPulse}. \\
-Corollary~2 (two-step closed form) & \texttt{dauenhauer\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}lsr\_\allowbreak{}closed\_\allowbreak{}form} & EnvelopeNoGo:431 & $m=2$, equal $\alpha,\nu,E_a$, $x\in[x_{\min},x_{\max}]$. \\
-Corollary~2 (two-step envelope) & \texttt{dauenhauer\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}lsr\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:548 & Bound by static top at $u_{\rm eff}=u+\beta A_x$. \\
-Corollary~2 (amplification) & \texttt{dauenhauer\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}lsr\_\allowbreak{}amplification} & EnvelopeNoGo:617 & Ratio bound $g(u+\beta A_x)/g(u)$. \\
-Corollary~2 (static-realizability) & \texttt{static\_\allowbreak{}realizable\_\allowbreak{}nogo} & EnvelopeNoGo:680 & If $\dGmin_i=G^*_{i+1}-G^*_i$ for one allowed $G^*$. \\
-LSR mixed signs & \texttt{lsr\_\allowbreak{}mixed\_\allowbreak{}sign\_\allowbreak{}of\_\allowbreak{}ne\_\allowbreak{}zero} & EnvelopeNoGo:659 & Nonconstant 1D LSR $\Rightarrow\exists i,j:\lambda_i<0<\lambda_j$. \\
-A3 rate monotonicity & \texttt{unicyclicNetFlux\_\allowbreak{}strictMono\_\allowbreak{}kFwd}, \texttt{\_\allowbreak{}strictAnti\_\allowbreak{}kRev} & Monotonicity\allowbreak And\allowbreak Limits:160, :173 & Strict in each forward/reverse rate; $m=1$ check at :185. \\
-A1 slow-pulse No-Go & \texttt{slow\_\allowbreak{}pulse\_\allowbreak{}sabatier\_\allowbreak{}nogo}, \texttt{\_\allowbreak{}le\_\allowbreak{}etaMax}, \texttt{\_\allowbreak{}ceiling} & Monotonicity\allowbreak And\allowbreak Limits:235, :243, :256 & Duty-weighted average over finite phases. \\
-A2 fast-limit ceiling & \texttt{fast\_\allowbreak{}limit\_\allowbreak{}sabatier\_\allowbreak{}ceiling} & Monotonicity\allowbreak And\allowbreak Limits:451 & $n_i=1$, $0<\alpha<1$, $\eta_k>0$. \\
-A2 equality condition & \texttt{fast\_\allowbreak{}limit\_\allowbreak{}eq\_\allowbreak{}iff} & Monotonicity\allowbreak And\allowbreak Limits:472 & $m\ge2$; iff all $G_i^0$ equal and all $\nu_i e^{-\beta E_{a,i}}$ equal. \\
-A2 convexity threshold & \texttt{fast\_\allowbreak{}limit\_\allowbreak{}convexity\_\allowbreak{}threshold} & Monotonicity\allowbreak And\allowbreak Limits:661 & $u_c=2\ln[(1-\alpha)/\alpha]$; convex/concave intervals. \\
-A2 Jensen gain/loss & \texttt{sabatierG\_\allowbreak{}jensen\_\allowbreak{}gain}, \texttt{\_\allowbreak{}gain\_\allowbreak{}strict}, \texttt{\_\allowbreak{}loss} & Monotonicity\allowbreak And\allowbreak Limits:697, :708, :722 & Finite-phase weights; sign of Jensen gap. \\
-C1 slow-pulse FE No-Go & \texttt{slow\_\allowbreak{}pulse\_\allowbreak{}co2rr\_\allowbreak{}fe\_\allowbreak{}nogo}, \texttt{\_\allowbreak{}bv} & Selectivity\allowbreak And\allowbreak Capacitive:44, :62 & $D$-weighted average $\le\max_k\Fe_{\rm ss}(\eta_k)$. \\
-D2 efficiency range & \texttt{electrolyzerEfficiency\_\allowbreak{}mem\_\allowbreak{}Ioo} & Selectivity\allowbreak And\allowbreak Capacitive:81 & Positive parameters, $\Ethermo\le\Ecell$. \\
-D2 efficiency cutoff & \texttt{electrolyzer\_\allowbreak{}efficiency\_\allowbreak{}freq\_\allowbreak{}cutoff} & Selectivity\allowbreak And\allowbreak Capacitive:103 & $J\le\Jmax$, $\eps_t>0$, margin $\Ethermo/\eps_t-\Ecell>0$. \\
-D2b galvanic cutoff & \texttt{galvanic\_\allowbreak{}net\_\allowbreak{}power\_\allowbreak{}freq\_\allowbreak{}cutoff} & Selectivity\allowbreak And\allowbreak Capacitive:154 & $\Ethermo>\bar\eta$, $P_{\mathrm{out}}\ge0$. \\
-Continuous orbit structure & \texttt{Continuous}\allowbreak\texttt{Periodic}\allowbreak\texttt{Orbit} & Defs:109 & Closed $C^1$ orbit: $\theta(T)=\theta(0)$, simplex, circulation ODE, integrable $\theta$ and edge fluxes; no ODE existence assumed. \\
-Continuous envelope bound & \texttt{continuous}\allowbreak\texttt{Periodic}\allowbreak\texttt{Orbit}\allowbreak\texttt{\_\allowbreak{}envelope}\allowbreak\texttt{\_\allowbreak{}bound} & EnvelopeNoGo:837 & Via \texttt{toPeriodicOccupation} (:825); $\eta$ bounded only; no continuity/periodicity of $\eta$ assumed. \\
-Continuous pure-potential No-Go & \texttt{continuous\_\allowbreak{}pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo} & EnvelopeNoGo:901 & $n_i\ge0$, $\sum n_i>0$, $0\le\alpha_i\le1$; $\eta(t)\in[\eta_{\min},\etamax]$; closed $C^1$ orbit. \\
-General-$n$ pure-potential No-Go & \texttt{pure}\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo\_\allowbreak{}general\_\allowbreak{}n & EnvelopeNoGo:886 & $n_i\ge0$, $\sum n_i>0$, $0\le\alpha_i\le1$, $\etamax>0$; occupation bound. \\
-General-$n$ Sabatier ceiling & \texttt{sabatier}\_\allowbreak{}global\_\allowbreak{}ceiling\_\allowbreak{}general\_\allowbreak{}n & EnvelopeNoGo:1130 & $n_i\ge0$; equal $\alpha$; ceiling \texttt{sabatier}\_\allowbreak{}Ceiling\_\allowbreak{}Gen (:947); $n_i=1$ degeneration :951. \\
-General-$n$ heterogeneous ceiling & \texttt{sabatier}\_\allowbreak{}het\_\allowbreak{}global\_\allowbreak{}ceiling\_\allowbreak{}general\_\allowbreak{}n & EnvelopeNoGo:1405 & $m\ge2$, $n_i\ge0$, $0<\alpha_i<1$; \texttt{het}\_\allowbreak{}Ceiling\_\allowbreak{}Gen (:1371); $n_i=1$ degeneration :1439. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
 \section{The universal envelope bound and pure-potential No-Go}
 \label{sec:envelope}
 
@@ -314,9 +265,9 @@ General-$n$ heterogeneous ceiling & \texttt{sabatier}\_\allowbreak{}het\_\allowb
 
 \begin{lemma}[Sign propagation on a positive cycle]
 \label{lem:L}
-Let $m\ge1$, $K^+,K^-:\mathrm{Fin}\,m\to\R$ with $K_i^\pm>0$ for all $i$. If $\delta:\mathrm{Fin}\,m\to\R$ satisfies $\sum_i\delta_i=0$ and
+Let $m\ge1$, $K^+,K^-:\{0,\dots,m-1\}\to\R$ with $K_i^\pm>0$ for all $i$. If $\delta:\{0,\dots,m-1\}\to\R$ satisfies $\sum_i\delta_i=0$ and
 \[
-K_i^+\delta_i-K_i^-\delta_{i+1}\ge0\qquad\text{for all }i\in\mathrm{Fin}\,m
+K_i^+\delta_i-K_i^-\delta_{i+1}\ge0\qquad\text{for all }i\in\{0,\dots,m-1\}
 \]
 (indices modulo $m$), then $\delta=0$.
 \end{lemma}
@@ -325,15 +276,15 @@ K_i^+\delta_i-K_i^-\delta_{i+1}\ge0\qquad\text{for all }i\in\mathrm{Fin}\,m
 Since $\sum_i\delta_i=0$, some $j$ has $\delta_j\le0$. The edge inequality at $j$ gives $\delta_{j+1}\le(K_j^+/K_j^-)\delta_j\le0$. Induction around the cycle yields $\delta_i\le0$ for all $i$. Since their sum is zero, every $\delta_i$ must vanish.
 \end{proof}
 
-In Lean this is \path{sign_propagation_lemma} (\texttt{EnvelopeNoGo.lean:34}); it is proved independently of the private lemma in the locked static development, so no locked file is modified.
+The lemma is proved independently of the corresponding private lemma in the locked static development, so no locked file is modified.
 
 \subsection{Theorem~U: Universal Dynamic Envelope Bound}
 
 \begin{theorem}[Universal Dynamic Envelope Bound]
 \label{thm:U}
-Let $m\ge1$ and $K^+,K^-:\mathrm{Fin}\,m\to\R$ with $K_i^\pm>0$. Let $\mu:\mathrm{Fin}\,m\to\R$ satisfy $\mu_i\ge0$ and $\sum_i\mu_i=1$, and let $J\in\R$ satisfy
+Let $m\ge1$ and $K^+,K^-:\{0,\dots,m-1\}\to\R$ with $K_i^\pm>0$. Let $\mu:\{0,\dots,m-1\}\to\R$ satisfy $\mu_i\ge0$ and $\sum_i\mu_i=1$, and let $J\in\R$ satisfy
 \[
-J\le K_i^+\mu_i-K_i^-\mu_{i+1}\qquad\text{for all }i\in\mathrm{Fin}\,m .
+J\le K_i^+\mu_i-K_i^-\mu_{i+1}\qquad\text{for all }i\in\{0,\dots,m-1\} .
 \]
 Then
 \[
@@ -350,7 +301,7 @@ K_i^+\delta_i-K_i^-\delta_{i+1}
 Lemma~\ref{lem:L} forces $\delta=0$, contradicting the strict positivity. Hence $J\le J^*$.
 \end{proof}
 
-Theorem~U is \path{universal_dynamic_envelope_bound} (\texttt{EnvelopeNoGo.lean:64}). Its orbit form, \path{finitePeriodOrbit_envelope_bound} (:103), applies it to any finite-phase periodic orbit without any ODE existence assumption.
+The orbit form of Theorem~U applies it directly to any finite-phase periodic orbit without any ODE existence assumption.
 
 \begin{remark}[Bridge from a continuous periodic orbit]
 \label{rem:bridge}
@@ -358,7 +309,9 @@ If $\theta(t)$ is a $T$-periodic solution of \eqref{eq:master} and $k_i^\pm(t)$ 
 \[
 \bar J\le\frac1T\int_0^T\big(K_i^+\theta_i(t)-K_i^-\theta_{i+1}(t)\big)\,\dd t=K_i^+\mu_i-K_i^-\mu_{i+1}
 \]
-for every $i$, so Theorem~U gives $\bar J\le\unicyclic(K^+,K^-)$. The continuous period-integration bridge is now formalized in Lean for a conditional class of closed orbits: the structure \texttt{ContinuousPeriodicOrbit} (\texttt{Defs.lean:109}) packages a period $T>0$, an occupation curve $\theta$, rates dominated pointwise by $(K^+,K^-)$, closure $\theta(T)=\theta(0)$, the simplex constraints $\theta\ge0$, $\sum_i\theta_i=1$, the circulation law $\dot\theta_i=J_{i-1}-J_i$ on $[0,T]$, and explicit integrability of $\theta$ and of the edge fluxes. From these hypotheses Lean proves that adjacent edge averages coincide (\texttt{ContinuousPeriodicOrbit.avgFlux\_sub\_adjacent}, \texttt{EnvelopeNoGo.lean:703}), that the average defines a \texttt{PeriodicOccupation} (\texttt{toPeriodicOccupation}, :825), and the continuous envelope bound \texttt{continuousPeriodicOrbit\_envelope\_bound} (:837). For a unicyclic parameter set with arbitrary nonnegative step electron counts $n_i\ge0$, $\sum_i n_i>0$, and $0\le\alpha_i\le1$, an overpotential waveform $\eta(t)\in[\eta_{\min},\eta_{\max}]$ on $[0,T]$ with no additional continuity or periodicity hypothesis, and any closed orbit as above, Lean proves \texttt{continuous\_pure\_potential\_pulsing\_nogo} (:901): $T^{-1}\int_0^T J_0(t)\,\dd t\le p.\flux\,\etamax$. The structure is conditional: Lean does not prove existence or uniqueness of periodic solutions of non-autonomous ODEs (nor Floquet theory), and no solution existence is assumed beyond the stated closed-orbit hypotheses. For finite-phase periodic orbits (\texttt{FinitePeriodOrbit}, \texttt{BindingEnergyPulse}) the bound is an unconditional Lean theorem.
+for every $i$, so Theorem~U gives $\bar J\le\unicyclic(K^+,K^-)$.
+
+The continuous-time period-integration bridge is proved conditionally for a class of closed orbits: the hypothesis structure packages a period $T>0$, an occupation curve $\theta$, rates dominated pointwise by $(K^+,K^-)$, closure $\theta(T)=\theta(0)$, the simplex constraints $\theta\ge0$, $\sum_i\theta_i=1$, the circulation law $\dot\theta_i=J_{i-1}-J_i$ on $[0,T]$, and explicit integrability of $\theta$ and of the edge fluxes. Under these hypotheses adjacent edge averages coincide, the average defines a periodic occupation measure, and the envelope bound holds. For a unicyclic parameter set with arbitrary nonnegative step electron counts $n_i\ge0$, $\sum_i n_i>0$, and $0\le\alpha_i\le1$, an overpotential waveform $\eta(t)\in[\eta_{\min},\eta_{\max}]$ on $[0,T]$ with no additional continuity or periodicity hypothesis, and any closed orbit as above, the formal development proves $T^{-1}\int_0^T J_0(t)\,\dd t\le J_{\mathrm{ss}}(\etamax)$. The structure is conditional: existence and uniqueness of periodic solutions of non-autonomous ODEs (nor Floquet theory) is not formalized, and no solution existence is assumed beyond the stated closed-orbit hypotheses. For finite-phase periodic orbits the bound is unconditional. The exact declarations are listed in Section~\ref{sec:lean}.
 \end{remark}
 
 \subsection{Corollary~1: pure-potential pulsing No-Go}
@@ -368,35 +321,34 @@ for every $i$, so Theorem~U gives $\bar J\le\unicyclic(K^+,K^-)$. The continuous
 \label{cor:1}
 Let $p$ be a unicyclic $m$-step parameter set with arbitrary nonnegative step electron counts $n_i\ge0$ and $\sum_i n_i>0$, $0\le\alpha_i\le1$, and $\etamax>0$. Let $\eta(t)$ be any waveform bounded by $\eta(t)\le\etamax$ on $[0,T]$, and let $\theta(t)$ be a corresponding closed $C^1$ periodic orbit on the simplex with cycle-averaged flux $\bar J$. Then
 \[
-\bar J\le p.\flux\,\etamax .
+\bar J\le J_{\mathrm{ss}}(\etamax) .
 \]
 If in addition $\alpha_i\equiv\alpha\in(0,1)$ for all $i$, then
 \[
-\bar J\le p.\flux\,\etamax\le\sabatierCeilingGen(p,\alpha,\etamax),
+\bar J\le J_{\mathrm{ss}}(\etamax)\le J_{\mathrm{Sab}}^{(n)}(\alpha,\etamax),
 \]
-which reduces exactly to $p.\sabatierCeiling\,\alpha\,\etamax$ when $n_i=1$ for all $i$. If $m\ge2$ and $0<\alpha_i<1$ for all $i$, then $\bar J$ is also bounded by the general-$n$ heterogeneous harmonic ceiling \texttt{hetCeilingGen} (which reduces to the unit-electron harmonic ceiling \eqref{eq:het} when $n_i=1$).
+which reduces exactly to $J_{\mathrm{Sab}}(\alpha,\etamax)$ when $n_i=1$ for all $i$. If $m\ge2$ and $0<\alpha_i<1$ for all $i$, then $\bar J$ is also bounded by the general-$n$ heterogeneous harmonic ceiling $J_{\mathrm{het}}^{(n)}(\etamax)$ (which reduces to the unit-electron harmonic ceiling \eqref{eq:het} when $n_i=1$).
 \end{corollary}
 
 \begin{proof}
-For $\eta(t)\le\etamax$, $n_i\ge0$, and $0\le\alpha_i\le1$, the forward rate $k_i^+(\eta)=k_{0,i}^+e^{\alpha_i n_i f\eta}$ is nondecreasing in $\eta$ and the reverse rate $k_i^-(\eta)=k_{0,i}^-e^{-(1-\alpha_i)n_i f\eta}$ is nonincreasing in $\eta$; hence
+For $\eta(t)\le\etamax$, $n_i\ge0$, and $0\le\alpha_i\le1$, the forward rate $k_i^+(\eta)=k_{0,i}^+e^{\alpha_i n_i f\eta}$ is nondecreasing in $\eta$ and the reverse rate $k_i^-(\eta)=k_{0,i}^-e^{-(1-\alpha_i)n_i f\eta}$ is nonincreasing in $\eta$. Hence
 \[
-k_i^+(\eta(t))\le k_i^+(\etamax)=p.\kFwd\,\etamax\,i,
-\qquad
-k_i^-(\eta(t))\ge k_i^-(\etamax)=p.\kRev\,\etamax\,i .
+k_i^+(\eta(t))\le k_i^+(\etamax),\qquad
+k_i^-(\eta(t))\ge k_i^-(\etamax)
+\qquad\text{for all }t,i .
 \]
-Take $K^\pm=p.\kFwd/\kRev\,\etamax$. The conditional continuous-time theorem \path{continuous_pure_potential_pulsing_nogo} (or Theorem~U through \path{ContinuousPeriodicOrbit.toPeriodicOccupation}) yields $\bar J\le\unicyclic(K^+,K^-)=p.\flux\,\etamax$. The two ceiling refinements are the general-$n$ static theorems \path{sabatier_global_ceiling_general_n} and \path{sabatier_het_global_ceiling_general_n}. The equal-$\alpha$ form takes only $\alpha_i\equiv\alpha$ and $\eta>0$ as explicit hypotheses, with $\sum_i n_i>0$ guaranteed by the \texttt{UnicyclicECatParams} structure (\texttt{n\_total\_pos}); the heterogeneous form explicitly assumes $m\ge2$, $n_i\ge0$, $0<\alpha_i<1$, and $\eta>0$. At $n_i=1$ they coincide with the imported unit-electron theorems \path{thm1a_sabatier_global_ceiling} and \path{thm1a_het_global_ceiling}.
+Taking $K_i^\pm=k_i^\pm(\etamax)$ in the periodic occupation measure \eqref{eq:muJ}, Theorem~U (or its conditional continuous-time form, Remark~\ref{rem:bridge}) yields $\bar J\le\unicyclic(K^+,K^-)=J_{\mathrm{ss}}(\etamax)$. The two ceiling refinements are the general-$n$ static ceiling theorems. The equal-$\alpha$ ceiling takes only $\alpha_i\equiv\alpha$ and $\eta>0$ as explicit hypotheses, with $\sum_i n_i>0$ guaranteed by the parameter structure; the heterogeneous ceiling explicitly assumes $m\ge2$, $n_i\ge0$, $0<\alpha_i<1$, and $\eta>0$. At $n_i=1$ they coincide with the unit-electron static ceilings.
 \end{proof}
 
-In Lean: the general-$n$ form is \path{pure_potential_pulsing_nogo_general_n} (:886), its equal-$\alpha$ and heterogeneous refinements are \path{pure_potential_pulsing_nogo_general_n_equal_alpha} (:1144) and \path{pure_potential_pulsing_nogo_general_n_het} (:1426), and the continuous-time form is \path{continuous_pure_potential_pulsing_nogo} (:901); the unit-electron statement is \path{pure_potential_pulsing_nogo} (:200), with \path{pure_potential_pulsing_nogo_equal_alpha} (:220), \path{pure_potential_pulsing_nogo_het} (:234), and the orbit form \path{pure_potential_pulse_finiteOrbit_nogo} (:211). The general-$n$ ceilings are \path{sabatierCeilingGen} (:947), \path{sabatier_global_ceiling_general_n} (:1130), \path{sabatierCeilingGen_of_n_eq_one} (:951), \path{hetCeilingGen} (:1371), \path{sabatier_het_global_ceiling_general_n} (:1405), and \path{hetCeilingGen_of_n_eq_one} (:1439). The monotonicities $k_i^+(\eta_1)\le k_i^+(\eta_2)$ and $k_i^-(\eta_2)\le k_i^-(\eta_1)$ for $\eta_1\le\eta_2$ are \path{kFwd_mono_eta} (:146), \path{kRev_anti_eta} (:158), \path{kFwd_mono_eta_of_nonneg} (:861), and \path{kRev_anti_eta_of_nonneg} (:872).
 
 \begin{remark}[Endpoints and negative overpotentials]
-The rate inequalities hold for every $\eta(t)\le\etamax$, including negative overpotentials and waveforms that cross zero; the proof does not require $\eta(t)\ge0$. At the endpoints $\alpha_i\in\{0,1\}$ the monotonicity still holds (one of the two rates becomes potential-independent), so $\bar J\le p.\flux\,\etamax$ remains valid, but the heterogeneous harmonic theorem requires strict $0<\alpha_i<1$ and cannot be invoked at the endpoints.
+The rate inequalities hold for every $\eta(t)\le\etamax$, including negative overpotentials and waveforms that cross zero; the proof does not require $\eta(t)\ge0$. At the endpoints $\alpha_i\in\{0,1\}$ the monotonicity still holds (one of the two rates becomes potential-independent), so $\bar J\le J_{\mathrm{ss}}(\etamax)$ remains valid, but the heterogeneous harmonic theorem requires strict $0<\alpha_i<1$ and cannot be invoked at the endpoints.
 \end{remark}
 
 The practical meaning is stark: under fixed reference binding energies and pure potential control, a periodic waveform with maximum overpotential $\etamax$ can never exceed the static electrode held at $\etamax$, and therefore can never exceed the static volcano top. Any reported gain above the static-mixing bound (Section~\ref{sec:atlas}) therefore requires a mechanism outside this model: binding-energy modulation, coverage-dependent barriers, multi-site or nonlinear kinetics, mass transport, local-pH swings, or surface reconstruction.
 
 \paragraph{Premise ledger for Corollary~1 and its upstream inheritance.}
-The universal envelope theorem \path{universal_dynamic_envelope_bound} (and its orbit form \path{finitePeriodOrbit_envelope_bound}) requires only positive envelope rates $K_i^\pm>0$ and holds for any step count $m$ and general positive rates. The pure-potential specialization $J\le p.\flux\,\etamax$ is stated for arbitrary nonnegative step electron counts in \path{pure_potential_pulsing_nogo_general_n} and in the conditional continuous-time form \path{continuous_pure_potential_pulsing_nogo} (no $n_i=1$ restriction; pure chemical steps $n_i=0$ and concerted multi-electron steps $n_i\ge2$ are covered as long as $\sum_i n_i>0$). Its ceiling refinements are the general-$n$ equal-$\alpha$ Sabatier ceiling \path{sabatier_global_ceiling_general_n}, whose explicit hypotheses are equal transfer coefficients $\alpha_i\equiv\alpha$ and $\eta>0$ with $\sum_i n_i>0$ supplied by the structure, and the general-$n$ heterogeneous harmonic ceiling \path{sabatier_het_global_ceiling_general_n}, which explicitly assumes $m\ge2$, $n_i\ge0$, $0<\alpha_i<1$, and $\eta>0$. The unit-electron specialization is exact: \path{sabatierCeilingGen_of_n_eq_one} proves $\mathrm{sabatierCeilingGen}=p.\sabatierCeiling$ when $n_i=1$, and \path{hetCeilingGen_of_n_eq_one} proves the analogous identity for the heterogeneous ceiling; the original statements \path{pure_potential_pulsing_nogo}, \path{pure_potential_pulsing_nogo_equal_alpha}, and \path{pure_potential_pulsing_nogo_het} remain in the development and call the locked static theorems \path{thm1a_sabatier_global_ceiling} and \path{thm1a_het_global_ceiling} of \texttt{ElectrocatalysisGlobalLimits}. Monotonicity in $\eta$ uses \path{kFwd_mono_eta_of_nonneg} and \path{kRev_anti_eta_of_nonneg} under $n_i\ge0$ and $0\le\alpha_i\le1$.
+The universal envelope theorem (and its orbit form) requires only positive envelope rates $K_i^\pm>0$ and holds for any step count $m$ and arbitrary positive rates. The pure-potential specialization $\bar J\le J_{\mathrm{ss}}(\etamax)$ is stated for arbitrary nonnegative step electron counts $n_i\ge0$, $\sum_i n_i>0$, and $0\le\alpha_i\le1$; pure chemical steps $n_i=0$ and concerted multi-electron steps $n_i\ge2$ are covered. Its ceiling refinements are the general-$n$ equal-$\alpha$ Sabatier ceiling, whose explicit hypotheses are equal transfer coefficients $\alpha_i\equiv\alpha$ and $\eta>0$ with $\sum_i n_i>0$ supplied by the parameter structure, and the general-$n$ heterogeneous harmonic ceiling, which explicitly assumes $m\ge2$, $n_i\ge0$, $0<\alpha_i<1$, and $\eta>0$. The unit-electron specialization is exact: the general-$n$ ceilings reduce to $J_{\mathrm{Sab}}(\alpha,\eta)$ and \eqref{eq:het} when $n_i=1$, and the original unit-electron statements remain available and call the locked static theorems. Monotonicity in $\eta$ holds under $n_i\ge0$ and $0\le\alpha_i\le1$. The declaration-level correspondence is given in Section~\ref{sec:lean}.
 
 \subsection{Corollary~2: binding-energy modulation and the Dauenhauer envelope}
 \label{sec:cor2}
@@ -421,7 +373,7 @@ with $K^\pm$ from \eqref{eq:Kenv}. In particular, in the slow-modulation limit t
 \end{corollary}
 
 \begin{proof}
-The first claim is the orbit form of Theorem~U applied to the pointwise bounds $k_i^+(t)\le K_i^+$ and $k_i^-(t)\ge K_i^-$; the slow limit follows by dominated convergence of the instantaneous static fluxes. The statements are \path{bindingEnergy_envelope_bound} (:296) and \path{dauenhauer_binding_energy_envelope_bound} (:317).
+The first claim is the orbit form of Theorem~U applied to the pointwise bounds $k_i^+(t)\le K_i^+$ and $k_i^-(t)\ge K_i^-$. In the slow-modulation limit $\theta(t)\to\theta_{\mathrm{ss}}(\Delta G(t))$, dominated convergence of the instantaneous static fluxes over one period gives $\bar J_{\rm slow}\le\max_G J_{\rm ss}(G)$.
 \end{proof}
 
 \paragraph{Two-step linear-scaling closed form.}
@@ -445,7 +397,7 @@ This is exactly the static Sabatier top evaluated at the effective overpotential
 \frac{\bar J}{J_{\rm volcano}(u)}\le\frac{g(u+\beta A_x)}{g(u)} .
 \label{eq:amp}
 \end{equation}
-In Lean these are \path{dauenhauer_two_step_lsr_closed_form} (:431), \path{dauenhauer_two_step_lsr_envelope_bound} (:548), and \path{dauenhauer_two_step_lsr_amplification} (:617). For the representative parameters $\alpha=0.5$, $\beta=1$, $u=1$, $A_x=1$, $\delta=0.5$, $A_0=1$, the static top is $0.521095$, the envelope is $1.175201$, the amplification bound is $g(2)/g(1)=2.2553$, the slow limit is $0.462117$, and the fast-limit plateau is $0.587600$ ($1.1276\times$ the static top). Thus binding-energy modulation can indeed beat the static top in a two-step linear-scaling model, but the actual periodic orbit reaches only about half of the envelope bound.
+For the representative parameters $\alpha=0.5$, $\beta=1$, $u=1$, $A_x=1$, $\delta=0.5$, $A_0=1$, the static top is $0.521095$, the envelope is $1.175201$, the amplification bound is $g(2)/g(1)=2.2553$, the slow limit is $0.462117$, and the fast-limit plateau is $0.587600$ ($1.1276\times$ the static top). Thus binding-energy modulation can indeed beat the static top in a two-step linear-scaling model, but the actual periodic orbit reaches only about half of the envelope bound.
 
 \paragraph{When can the static top be broken?}
 The envelope bound in Corollary~2 is always a safe upper bound, but it collapses to a static value whenever the edge minima are thermodynamically consistent:
@@ -462,7 +414,7 @@ If a single allowed configuration $G^*$ realizes all edge minima, $\dGmin_i=G^*_
 Substituting $\dGmin_i=G^*_{i+1}-G^*_i$ into \eqref{eq:Kenv} gives exactly the static rates of the configuration $G^*$.
 \end{proof}
 
-In Lean: \path{static_realizable_nogo} (:680). For a one-dimensional LSR, the slopes satisfy $\sum_i\lambda_i=0$ identically (\path{lsr_sum_delta_eq_zero}, :636). If all slopes were nonnegative or all nonpositive, they would all vanish (\path{lsr_delta_eq_zero_of_nonneg}, :642; \path{_of_nonpos}, :649). Hence any nonconstant one-dimensional LSR modulation has mixed-sign slopes, $\exists i,j$ with $\lambda_i<0<\lambda_j$ (\path{lsr_mixed_sign_of_ne_zero}, :659). Therefore, at fixed overpotential, a periodic binding-energy modulation can exceed the static top only if at least one of the following holds:
+For a one-dimensional LSR, the slopes satisfy $\sum_i\lambda_i=0$ identically. If all slopes were nonnegative or all nonpositive, they would all vanish. Hence any nonconstant one-dimensional LSR modulation has mixed-sign slopes, $\exists i,j$ with $\lambda_i<0<\lambda_j$. Therefore, at fixed overpotential, a periodic binding-energy modulation can exceed the static top only if at least one of the following holds:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
 \item the edge minima $\dGmin_i$ cannot be realized by any thermodynamically consistent configuration satisfying $\sum_i\Delta G_i=0$ (in a one-dimensional LSR this is automatic for nonconstant modulation because the slopes must have mixed signs);
 \item the system leaves the linear single-site model: coverage-dependent barriers (Frumkin interactions), multi-site cooperativity, or bimolecular steps such as *CO--*CO dimerization.
@@ -480,7 +432,7 @@ For any $m\ge1$ and positive rates $K^\pm>0$, $J=\unicyclic(K^+,K^-)$ is strictl
 \end{lemma}
 
 \begin{proof}
-Let $R=\prod_i K_i^-/K_i^+$ and $D=\operatorname{christiansenDenom}(K^+,K^-)$.
+Let $R=\prod_i K_i^-/K_i^+$ and $D=\mathcal{D}(K^+,K^-)$.
 
 \emph{Forward scaling $K_s^+\mapsto\lambda K_s^+$ ($\lambda>0$).} Then $R\mapsto R/\lambda$ and $D=D_0+D_1/\lambda$, where $D_1>0$ collects terms containing $K_s^+$ and $D_0\ge0$ collects terms without it ($D_0=0$ when $m=1$). Hence
 \[
@@ -501,7 +453,7 @@ J'(\mu)=\frac{-R(D_0+\mu D_1)-D_1(1-\mu R)}{(D_0+\mu D_1)^2}
 For $m=1$, $D_1=0$ and $J(\mu)=(1-\mu R)/D_0$ with $J'(\mu)=-R/D_0<0$.
 \end{proof}
 
-In Lean: \path{unicyclicNetFlux_strictMono_kFwd} (:160), \path{unicyclicNetFlux_strictAnti_kRev} (:173), \path{unicyclicNetFlux_fin_one} (:185), and the pointwise version \path{unicyclicNetFlux_mono_of_pointwise_le} (:32). Numerical validation over $m=1,\dots,5$ with random positive rates spanning $e^{\pm20}$ checked 30{,}000 forward and 30{,}000 reverse scalings with zero violations (316 and 399 floating-point saturation equalities were recorded separately); the closed form matched direct evaluation to a maximum relative error of $1.42\times10^{-13}$, and finite-difference derivatives over $6{,}000$ non-saturated checks agreed to $5.44\times10^{-7}$.
+Numerical validation over $m=1,\dots,5$ with random positive rates spanning $e^{\pm20}$ checked 30{,}000 forward and 30{,}000 reverse scalings with zero violations (316 and 399 floating-point saturation equalities were recorded separately); the closed form matched direct evaluation to a maximum relative error of $1.42\times10^{-13}$, and finite-difference derivatives over $6{,}000$ non-saturated checks agreed to $5.44\times10^{-7}$.
 
 \subsection{A1: slow-pulse No-Go}
 
@@ -509,18 +461,18 @@ In Lean: \path{unicyclicNetFlux_strictMono_kFwd} (:160), \path{unicyclicNetFlux_
 \label{thm:A1}
 Let $\eta(t)$ be a periodic waveform that is slow compared with coverage relaxation, so that $\theta(t)\approx\theta_{\rm ss}(\eta(t))$. Then for duty weights $w_k\ge0$, $\sum_k w_k=1$, on phases $\eta_k$,
 \[
-\bar J_{\rm slow}=\sum_k w_k p.\flux\,\eta_k\le\max_k p.\flux\,\eta_k .
+\bar J_{\rm slow}=\sum_k w_k J_{\mathrm{ss}}(\eta_k)\le\max_k J_{\mathrm{ss}}(\eta_k) .
 \]
-If $n_i=1$, $0\le\alpha_i\le1$, and $\eta_k\le\etamax$ for all $k$, then $\bar J_{\rm slow}\le p.\flux\,\etamax$; with equal $\alpha\in(0,1)$ it is further bounded by $p.\sabatierCeiling\,\alpha\,\etamax$.
+If $n_i=1$, $0\le\alpha_i\le1$, and $\eta_k\le\etamax$ for all $k$, then $\bar J_{\rm slow}\le J_{\mathrm{ss}}(\etamax)$; with equal $\alpha\in(0,1)$ it is further bounded by $J_{\mathrm{Sab}}(\alpha,\etamax)$.
 \end{theorem}
 
 \begin{proof}
-The first inequality is the convex-combination bound; the second uses monotonicity of $p.\flux$ in $\eta$ from Lemma~\ref{lem:M} and the rate monotonicities; the third imports \path{thm1a_sabatier_global_ceiling}. Lean: \path{slow_pulse_sabatier_nogo} (:235), \path{_le_etaMax} (:243), \path{_ceiling} (:256).
+The first inequality is the convex-combination bound. The second uses monotonicity of $J_{\mathrm{ss}}$ in $\eta$ from Lemma~\ref{lem:M} together with the rate monotonicities. The third imports the static Sabatier ceiling theorem at $\etamax$.
 \end{proof}
 
 \begin{remark}[Mean potential versus window maximum]
 \label{rem:mean}
-The slow-pulse average can exceed the static flux at the \emph{mean} overpotential $\bar\eta$ because $p.\flux$ is not necessarily concave in $\eta$ on the Tafel branch (the log-flux is concave, but the flux itself need not be). For an illustrative equal-$\alpha$ $m=3$ case with $\alpha=0.5$, $G^0=(-0.748,0.009,-0.878)$, $\eta_1=0.2$, $\eta_2=2.0$, $\delta=0.5$---an analytic example obtained by direct substitution into the closed-form expressions, not a persisted scan output---one finds $\bar J_{\rm slow}=0.39734>p.\sabatierCeiling\,0.5\,1.1=0.38543$, yet $\bar J_{\rm slow}<J_{\rm ss}(2.0)$ and below the static top at $\eta_2$. Thus ``slow pulsing beats the fixed mean potential'' is true, while ``slow pulsing beats the window maximum or the global static volcano'' is false.
+The slow-pulse average can exceed the static flux at the \emph{mean} overpotential $\bar\eta$ because $J_{\mathrm{ss}}$ is not necessarily concave in $\eta$ on the Tafel branch (the log-flux is concave, but the flux itself need not be). For an illustrative equal-$\alpha$ $m=3$ case with $\alpha=0.5$, $G^0=(-0.748,0.009,-0.878)$, $\eta_1=0.2$, $\eta_2=2.0$, $\delta=0.5$---an analytic example obtained by direct substitution into the closed-form expressions, not a persisted scan output---one finds $\bar J_{\rm slow}=0.39734>J_{\mathrm{Sab}}(0.5,1.1)=0.38543$, yet $\bar J_{\rm slow}<J_{\rm ss}(2.0)$ and below the static top at $\eta_2$. Thus ``slow pulsing beats the fixed mean potential'' is true, while ``slow pulsing beats the window maximum or the global static volcano'' is false.
 \end{remark}
 
 \subsection{A2: equal-\texorpdfstring{$\alpha$}{alpha} fast-limit exact formula, equality, and convexity}
@@ -537,7 +489,7 @@ u_{\rm eff}=\ln(A_+/A_-),\qquad
 In the fast-pulsing limit (period much shorter than coverage relaxation, so the averaged rates are $\bar k_i^\pm=k_{0,i}^\pm A_\pm$), the flux is
 \[
 \bar J_{\rm fast}=\Phi\,J_{\rm ss}(u_{\rm eff};k_0,G^0)
-\le \Phi\,p.\sabatierCeiling\,\alpha\,\eta_{\rm eff}
+\le \Phi\,J_{\mathrm{Sab}}(\alpha,\eta_{\rm eff})
 =C(A_+-A_-),
 \]
 where $C=\bar\nu_G e^{-\beta\bar E_a}/m$ and $\eta_{\rm eff}=u_{\rm eff}/f$. For $m\ge2$, equality holds if and only if
@@ -549,10 +501,10 @@ where $C=\bar\nu_G e^{-\beta\bar E_a}/m$ and $\eta_{\rm eff}=u_{\rm eff}/f$. For
 \end{theorem}
 
 \begin{proof}
-The averaged rates satisfy $\bar k_i^+=\Phi k_{0,i}^+e^{\alpha u_{\rm eff}}$ and $\bar k_i^-=\Phi k_{0,i}^-e^{-(1-\alpha)u_{\rm eff}}$, so $\bar J_{\rm fast}=\Phi J_{\rm ss}(u_{\rm eff};k_0,G^0)$ by positive homogeneity of $\unicyclic$ (\path{unicyclicNetFlux_smul}, :125). Since $u_{\rm eff}>0$, the static Sabatier ceiling applies at $u_{\rm eff}$. Simplifying $\Phi\,p.\sabatierCeiling\,\alpha\,\eta_{\rm eff}=\Phi C e^{\alpha u_{\rm eff}}(1-e^{-u_{\rm eff}})=C\Phi e^{\alpha u_{\rm eff}}(1-A_-/A_+)=C(A_+-A_-)$ gives the ceiling. The equality statement is the static equality theorem \path{thm1a_sabatier_ceiling_eq_iff} transported through the positive factor $\Phi$.
+The averaged rates satisfy $\bar k_i^+=\Phi k_{0,i}^+e^{\alpha u_{\rm eff}}$ and $\bar k_i^-=\Phi k_{0,i}^-e^{-(1-\alpha)u_{\rm eff}}$, so $\bar J_{\rm fast}=\Phi J_{\rm ss}(u_{\rm eff};k_0,G^0)$ by positive homogeneity of the unicyclic flux. Since $u_{\rm eff}>0$, the static Sabatier ceiling applies at $u_{\rm eff}$. Simplifying $\Phi\,J_{\mathrm{Sab}}(\alpha,\eta_{\rm eff})=\Phi C e^{\alpha u_{\rm eff}}(1-e^{-u_{\rm eff}})=C\Phi e^{\alpha u_{\rm eff}}(1-A_-/A_+)=C(A_+-A_-)$ gives the ceiling. The equality clause is the static ceiling equality condition (Section~\ref{sec:lean}) transported through the positive factor $\Phi$.
 \end{proof}
 
-In Lean: \path{fast_limit_sabatier_ceiling} (:451) and \path{fast_limit_eq_iff} (:472); auxiliary definitions are \texttt{fastAplus}, \texttt{fastAminus}, \texttt{fastUEff}, \texttt{fastPhi} (:271--:289). The domain condition is essential: if $u(t)$ can be negative or cross zero, $u_{\rm eff}$ may be negative, and the ceiling identity can fail. For example, with $\alpha=1/2$, $u_1=-1$, $u_2=-0.5$, $\delta=1/2$, one has $\E[g(u)]=-0.7737<g(-0.75)=-0.7677$, so the naive ``$\alpha\ge1/2$ always gains'' statement is false on the negative half-axis. We therefore restrict A2 to $u(t)>0$ (or $u(t)\ge0$ with $u_{\rm eff}>0$).
+The domain condition is essential: if $u(t)$ can be negative or cross zero, $u_{\rm eff}$ may be negative, and the ceiling identity can fail. For example, with $\alpha=1/2$, $u_1=-1$, $u_2=-0.5$, $\delta=1/2$, one has $\E[g(u)]=-0.7737<g(-0.75)=-0.7677$, so the naive ``$\alpha\ge1/2$ always gains'' statement is false on the negative half-axis. We therefore restrict A2 to $u(t)>0$ (or $u(t)\ge0$ with $u_{\rm eff}>0$).
 
 \begin{theorem}[A2, convexity threshold and Jensen gain/loss]
 \label{thm:uc}
@@ -572,10 +524,10 @@ Consequently:
 \end{theorem}
 
 \begin{proof}
-Differentiating twice gives the displayed $g''$; $g''(0)=2\alpha-1$, $g''(u_c)=0$, and $g'''(u)=\alpha^3e^{\alpha u}+(1-\alpha)^3e^{-(1-\alpha)u}>0$ show strict monotonicity. The convexity/concavity conclusions follow from the sign of $g''$ on the stated intervals, and the Jensen inequalities from the finite-sum Jensen inequality for convex/concave functions. Lean: \path{fast_limit_convexity_threshold} (:661), \path{sabatierG_strictConvexOn_Ioi} (:624), \path{_strictConcaveOn_Ioo} (:640), \path{_strictConvexOn_Ioi_uc} (:649), and \path{sabatierG_jensen_gain} (:697), \path{_gain_strict} (:708), \path{_loss} (:722).
+Differentiating twice gives the displayed $g''$; $g''(0)=2\alpha-1$, $g''(u_c)=0$, and $g'''(u)=\alpha^3e^{\alpha u}+(1-\alpha)^3e^{-(1-\alpha)u}>0$ show strict monotonicity. The convexity and concavity conclusions follow from the sign of $g''$ on the stated intervals, and the Jensen inequalities from the finite-sum Jensen inequality for strictly convex or concave functions.
 \end{proof}
 
-For equal prefactors $\kappa_i=\nu_i e^{-\beta E_{a,i}}$, the equality theorem identifies $G_i^0$ all equal as the maximizer, so the comparison with the static mean-potential top reduces to $\E[g(u)]$ versus $g(\E u)$. An illustrative equal-prefactor example with $\alpha=0.2$, $u_1=0.1$, $u_2=0.5$, $\delta=0.5$ (an analytic example obtained by direct substitution into the closed-form expressions, distinct from the scan JSON/CSV persisted under \path{pract1_runs/}) gives $\max_{G^0}\bar J_{\rm fast}=0.08866<0.09174=\max_{G^0}J_{\rm ss}(\bar u)$, a ratio of $0.9664$. The endpoints $\alpha=0$ and $\alpha=1$ are excluded from the strict theorem: $g(u)=1-e^{-u}$ is concave on the whole axis, while $g(u)=e^u-1$ is convex on the whole axis.
+For equal prefactors $\kappa_i=\nu_i e^{-\beta E_{a,i}}$, the equality theorem identifies $G_i^0$ all equal as the maximizer, so the comparison with the static mean-potential top reduces to $\E[g(u)]$ versus $g(\E u)$. An illustrative equal-prefactor example with $\alpha=0.2$, $u_1=0.1$, $u_2=0.5$, $\delta=0.5$ (an analytic example obtained by direct substitution into the closed-form expressions, distinct from the persisted scan outputs) gives $\max_{G^0}\bar J_{\rm fast}=0.08866<0.09174=\max_{G^0}J_{\rm ss}(\bar u)$, a ratio of $0.9664$. The endpoints $\alpha=0$ and $\alpha=1$ are excluded from the strict theorem: $g(u)=1-e^{-u}$ is concave on the whole axis, while $g(u)=e^u-1$ is convex on the whole axis.
 
 \subsection{A3: heterogeneous transfer coefficients and finite-period evidence}
 
@@ -583,16 +535,16 @@ For equal prefactors $\kappa_i=\nu_i e^{-\beta E_{a,i}}$, the equality theorem i
 \label{thm:A3}
 Let $n_i=1$, $0<\alpha_i<1$, $\etamax>0$, and let $\eta(t)\le\etamax$. In the fast-pulsing limit,
 \[
-\bar J_{\rm fast}=p.\flux(\bar k^+,\bar k^-)\le p.\flux\,\etamax,
+\bar J_{\rm fast}=J_{\mathrm{ss}}(\bar k^+,\bar k^-)\le J_{\mathrm{ss}}(\etamax),
 \]
 and hence $\bar J_{\rm fast}$ is bounded by the equal-$\alpha$ Sabatier ceiling when $\alpha_i\equiv\alpha$, or by the heterogeneous harmonic ceiling \eqref{eq:het} when $m\ge2$.
 \end{theorem}
 
 \begin{proof}
-Averaging \eqref{eq:rates} over a period gives $\bar k_i^+=\frac1T\int k_i^+(\eta(t))\,\dd t\le k_{0,i}^+e^{\alpha_i f\etamax}=p.\kFwd\,\etamax\,i$ and $\bar k_i^-=\frac1T\int k_i^-(\eta(t))\,\dd t\ge p.\kRev\,\etamax\,i$. Lemma~\ref{lem:M} then yields $\bar J_{\rm fast}\le p.\flux\,\etamax$, and the two static ceiling theorems finish the proof.
+Averaging \eqref{eq:rates} over a period gives $\bar k_i^+=\frac1T\int_0^T k_i^+(\eta(t))\,\dd t\le k_i^+(\etamax)$ and $\bar k_i^-=\frac1T\int_0^T k_i^-(\eta(t))\,\dd t\ge k_i^-(\etamax)$ because $\eta(t)\le\etamax$, $n_i=1$, and $0<\alpha_i<1$. Lemma~\ref{lem:M} then yields $\bar J_{\rm fast}\le J_{\mathrm{ss}}(\etamax)$, and the two static ceiling theorems finish the proof.
 \end{proof}
 
-At finite period, the theorem above does not apply directly, but Theorem~U does. A numerical scan of 400 random parameter sets ($m\in\{2,3,4\}$, mixed transfer coefficients, five periods each in $[10^{-5},10^5]$) produced 2{,}000 periodic-orbit evaluations with zero violations of $\bar J\le p.\flux\,\etamax$ and a maximum ratio $\bar J/p.\flux\,\etamax=0.9994516$. For $m=2$ a scalar first-order ODE makes $\bar J(T)$ monotone in $T$ in 100/100 random square-wave scans (empirical evidence only, not a Lean theorem). For $m\ge3$, heterogeneous transfer coefficients can produce a genuine interior finite-frequency resonance: a three-step witness ($\alpha=(0.130269,0.930422,0.122563)$, $E_a=(-0.094974,0.274840,0.043811)$, $\nu=(1.325683,0.896718,1.200115)$, $G^0=(-1.656903,0.768286,0.136645)$, $u_1=0.276489$, $u_2=2.280030$, $\delta=0.583020$, $\beta=f=1$, $n_i=1$) has slow limit $0.30467736$, fast limit $0.30564995$, and an interior peak $0.31539992$ at $T_{\rm peak}=1.14943$ ($+3.19\%$ over the larger of the two limits). Yet the static flux at $\eta_{\max}$ is $0.65948263$, so the resonance peak is only $0.4783$ of the No-Go ceiling. Independent Radau integration agrees with the matrix-exponential propagation to $2.2\times10^{-16}$, with a periodicity residual of $6.1\times10^{-16}$. Thus interior resonance exists but does not violate Theorem~U or Corollary~1.
+At finite period, the theorem above does not apply directly, but Theorem~U does. A numerical scan of 400 random parameter sets ($m\in\{2,3,4\}$, mixed transfer coefficients, five periods each in $[10^{-5},10^5]$) produced 2{,}000 periodic-orbit evaluations with zero violations of $\bar J\le J_{\mathrm{ss}}(\etamax)$ and a maximum ratio $\bar J/J_{\mathrm{ss}}(\etamax)=0.9994516$. For $m=2$ a scalar first-order ODE makes $\bar J(T)$ monotone in $T$ in 100/100 random square-wave scans (empirical evidence only, not a formal theorem). For $m\ge3$, heterogeneous transfer coefficients can produce a genuine interior finite-frequency resonance: a three-step witness ($\alpha=(0.130269,0.930422,0.122563)$, $E_a=(-0.094974,0.274840,0.043811)$, $\nu=(1.325683,0.896718,1.200115)$, $G^0=(-1.656903,0.768286,0.136645)$, $u_1=0.276489$, $u_2=2.280030$, $\delta=0.583020$, $\beta=f=1$, $n_i=1$) has slow limit $0.30467736$, fast limit $0.30564995$, and an interior peak $0.31539992$ at $T_{\rm peak}=1.14943$ ($+3.19\%$ over the larger of the two limits). Yet the static flux at $\eta_{\max}$ is $0.65948263$, so the resonance peak is only $0.4783$ of the No-Go ceiling. Independent Radau integration agrees with the matrix-exponential propagation to $2.2\times10^{-16}$, with a periodicity residual of $6.1\times10^{-16}$. Thus interior resonance exists but does not violate Theorem~U or Corollary~1.
 
 \subsection{C1: slow-pulse selectivity No-Go}
 
@@ -608,14 +560,14 @@ For duty weights $w_k\ge0$ and instantaneous total fluxes $D_k\ge0$ with $\sum_k
 \end{theorem}
 
 \begin{proof}
-The weights $w_kD_k/\sum_j w_jD_j$ are nonnegative and sum to one, so the ratio is a convex combination of the static efficiencies. Lean: \path{slow_pulse_co2rr_fe_nogo} (:44) and its Butler--Volmer specialization \path{_bv} (:62).
+The weights $w_kD_k/\sum_j w_jD_j$ are nonnegative and sum to one, so the ratio is a convex combination of the static efficiencies.
 \end{proof}
 
 \paragraph{Premise on phase electron flux.}
-The Butler--Volmer specialization \path{slow_pulse_co2rr_fe_nogo_bv} carries the explicit hypothesis $0\le\operatorname{totalElectronFlux}(p.\mathrm{ratesAt}(\eta_k))$ for every phase $k$ (the denominator is assumed positive), i.e.\ the total electron flux $D_k$ in each pulse phase is nonnegative. This holds on pure cathodic pulse intervals, where every partial current has the same sign; if a pulse crosses into an anodic oxidation or stripping interval in which the total electron flux can change sign, the convex-combination bound is not applicable and the theorem must not be invoked.
+The Butler--Volmer specialization carries the explicit hypothesis $D_k\ge0$ for every phase $k$ (the denominator is assumed positive), i.e.\ the total electron flux $D_k$ in each pulse phase is nonnegative. This holds on pure cathodic pulse intervals, where every partial current has the same sign; if a pulse crosses into an anodic oxidation or stripping interval in which the total electron flux can change sign, the convex-combination bound is not applicable and the theorem must not be invoked.
 
 \paragraph{C2: fast-limit selectivity.}
-In the fast limit, the averaged rates enter the static network and $\Fe_{\rm fast}$ is bounded by the static efficiency over the convex hull of the rate vectors. Complete-parameter witnesses for the fast limit give $\Fe_{\rm fast}=0.800827$ versus a static-window maximum of $0.609074$ ($1.3148\times$) for a moderate witness, and $0.721938/0.138492$ ($5.2128\times$) and $0.849588/0.008167$ ($104.02\times$) for extreme parameter sets whose rate constants span many orders of magnitude. The branching-ratio bound $R<2\bar\chi/(1+\sqrt{1+8\bar\chi})$ from \path{thm3b_co2rr_selectivity_upper_bound} is satisfied in all witnesses. The multiplicative part of $\chi$ at the fast limit involves $E_w[e^{pu}]E_w[e^{qu}]$ with $p=\alpha_2-\alpha_1$, $q=\alpha_A-\alpha_1$; when $p$ and $q$ have opposite signs, the bound can exceed the static endpoint value. These witnesses are numerical evidence, not Lean theorems, and the extreme witnesses should be read as illustrations of the mechanism rather than as physically calibrated parameter sets.
+In the fast limit, the averaged rates enter the static network and $\Fe_{\rm fast}$ is bounded by the static efficiency over the convex hull of the rate vectors. Complete-parameter witnesses for the fast limit give $\Fe_{\rm fast}=0.800827$ versus a static-window maximum of $0.609074$ ($1.3148\times$) for a moderate witness, and $0.721938/0.138492$ ($5.2128\times$) and $0.849588/0.008167$ ($104.02\times$) for extreme parameter sets whose rate constants span many orders of magnitude. The static branching-ratio bound $R<2\bar\chi/(1+\sqrt{1+8\bar\chi})$ is satisfied in all witnesses. The multiplicative part of $\chi$ at the fast limit involves $E_w[e^{pu}]E_w[e^{qu}]$ with $p=\alpha_2-\alpha_1$, $q=\alpha_A-\alpha_1$; when $p$ and $q$ have opposite signs, the bound can exceed the static endpoint value. These witnesses are numerical evidence, not formal theorems, and the extreme witnesses should be read as illustrations of the mechanism rather than as physically calibrated parameter sets.
 
 \section{Electrolyzer efficiency and capacitive frequency cutoffs (D2)}
 \label{sec:selectivity}
@@ -635,7 +587,7 @@ From $\eps\ge\eps_t$ we get $e\nTot\bar J\Ethermo\ge\eps_t(e\nTot\bar J\Ecell+\C
 \Cdl(\dE)^2f_{\rm sw}\le e\nTot\bar J(\Ethermo/\eps_t-\Ecell)
 \le e\nTot\Jmax(\Ethermo/\eps_t-\Ecell),
 \]
-and dividing by $\Cdl(\dE)^2>0$ gives the cutoff. The range $\eps\in(0,1)$ follows from $\Ethermo\le\Ecell$ and $\Cdl(\dE)^2f_{\rm sw}>0$. Lean: \path{electrolyzerEfficiency_mem_Ioo} (:81), \path{electrolyzer_efficiency_freq_cutoff} (:103).
+and dividing by $\Cdl(\dE)^2>0$ gives the cutoff. The range $\eps\in(0,1)$ follows from $\Ethermo\le\Ecell$ and $\Cdl(\dE)^2f_{\rm sw}>0$.
 \end{proof}
 
 \begin{theorem}[D2b, galvanic net-power cutoff]
@@ -647,7 +599,7 @@ f_{\rm sw}\le\frac{\nTot\,e\,\Jmax(\Ethermo-\bar\eta)}{\Cdl(\dE)^2}.
 \end{theorem}
 
 \begin{proof}
-$P_{\rm out}\ge0$ gives $\Cdl(\dE)^2f_{\rm sw}\le e\nTot\bar J(\Ethermo-\bar\eta)\le e\nTot\Jmax(\Ethermo-\bar\eta)$. Lean: \path{galvanic_net_power_freq_cutoff} (:154).
+$P_{\rm out}\ge0$ gives $\Cdl(\dE)^2f_{\rm sw}\le e\nTot\bar J(\Ethermo-\bar\eta)\le e\nTot\Jmax(\Ethermo-\bar\eta)$.
 \end{proof}
 
 \paragraph{Model assumptions and scope.}
@@ -677,12 +629,12 @@ Table~\ref{tab:d2} applies Theorem~\ref{thm:D2} to D1, D2, and D7. For D2 (Cu CO
 
 \subsection{Binding-energy resonance versus the pure-potential envelope}
 
-Figure~\ref{fig:envelope} contrasts the three regimes. In panel~(a), the equal-$\alpha$ two-step LSR model ($\alpha=0.5$, $u=1$, $A_x=1$, $\delta=0.5$) has static top $0.5211$, slow limit $0.4621$, fast-limit plateau $0.5876$ ($1.1276\times$ static), and Theorem~U envelope $1.1752$; the maximum amplification bound $g(2)/g(1)=2.255$ is shown as a reference. The periodic orbit beats the static top because the binding-energy modulation creates a non-realizable envelope configuration (mixed-sign LSR slopes), yet it stays well below the envelope. In panel~(b), a three-step heterogeneous model has static top $0.1220$, slow limit $0.1107$, fast limit $0.1292$, and an interior resonance peak $0.1311$ at $T=0.8558$ ($+7.5\%$ versus static; envelope $0.3350$). A second three-step parameter set behaves similarly (static $0.0649$, peak $0.0689$ at $T=2.9837$, $+6.1\%$; envelope $0.3450$). Panel~(c) shows the pure-potential case of Corollary~1: the slow limit $0.3047$, fast limit $0.3056$, and a small interior peak $0.3154$ at $T=1.149$ ($+3.19\%$ over the larger limit) remain far below the static No-Go ceiling $p.\flux\,\etamax=0.6595$ at $\etamax$. The lesson for experiments is that a modest resonance peak in a pure-potential protocol is fully compatible with the No-Go theorem; only a gain above the static ceiling at the maximum applied overpotential demands binding-energy, nonlinear, or reconstruction mechanisms.
+Figure~\ref{fig:envelope} contrasts the three regimes. In panel~(a), the equal-$\alpha$ two-step LSR model ($\alpha=0.5$, $u=1$, $A_x=1$, $\delta=0.5$) has static top $0.5211$, slow limit $0.4621$, fast-limit plateau $0.5876$ ($1.1276\times$ static), and Theorem~U envelope $1.1752$; the maximum amplification bound $g(2)/g(1)=2.255$ is shown as a reference. The periodic orbit beats the static top because the binding-energy modulation creates a non-realizable envelope configuration (mixed-sign LSR slopes), yet it stays well below the envelope. In panel~(b), a three-step heterogeneous model has static top $0.1220$, slow limit $0.1107$, fast limit $0.1292$, and an interior resonance peak $0.1311$ at $T=0.8558$ ($+7.5\%$ versus static; envelope $0.3350$). A second three-step parameter set behaves similarly (static $0.0649$, peak $0.0689$ at $T=2.9837$, $+6.1\%$; envelope $0.3450$). Panel~(c) shows the pure-potential case of Corollary~1: the slow limit $0.3047$, fast limit $0.3056$, and a small interior peak $0.3154$ at $T=1.149$ ($+3.19\%$ over the larger limit) remain far below the static No-Go ceiling $J_{\mathrm{ss}}(\etamax)=0.6595$ at $\etamax$. The lesson for experiments is that a modest resonance peak in a pure-potential protocol is fully compatible with the No-Go theorem; only a gain above the static ceiling at the maximum applied overpotential demands binding-energy, nonlinear, or reconstruction mechanisms.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_envelope_vs_resonance.pdf}
-\caption{Binding-energy resonance versus the pure-potential No-Go. (a) Two-step equal-$\alpha$ LSR modulation: static top $0.5211$, slow limit $0.4621$, fast limit $0.5876$, Theorem~U envelope $1.1752$ ($u_{\rm eff}=u+\beta A_x=2.00$), and maximum amplification bound $g(2)/g(1)=2.255$. (b) Three-step heterogeneous binding-energy modulation with an interior resonance peak $0.1311$ at $T=0.8558$ ($+7.5\%$ versus static top $0.1220$), envelope $0.3350$. (c) Pure-potential pulsing under Corollary~1: periodic flux stays far below the No-Go ceiling $p.\flux\,\etamax=0.6595$ despite a small interior peak $0.3154$ at $T=1.149$. Curves are numerical periodic-orbit solutions; horizontal lines are the analytic bounds.}
+\caption{Binding-energy resonance versus the pure-potential No-Go. (a) Two-step equal-$\alpha$ LSR modulation: static top $0.5211$, slow limit $0.4621$, fast limit $0.5876$, Theorem~U envelope $1.1752$ ($u_{\rm eff}=u+\beta A_x=2.00$), and maximum amplification bound $g(2)/g(1)=2.255$. (b) Three-step heterogeneous binding-energy modulation with an interior resonance peak $0.1311$ at $T=0.8558$ ($+7.5\%$ versus static top $0.1220$), envelope $0.3350$. (c) Pure-potential pulsing under Corollary~1: periodic flux stays far below the No-Go ceiling $J_{\mathrm{ss}}(\etamax)=0.6595$ despite a small interior peak $0.3154$ at $T=1.149$. Curves are numerical periodic-orbit solutions; horizontal lines are the analytic bounds.}
 \label{fig:envelope}
 \end{figure}
 
@@ -742,7 +694,27 @@ The theorems translate into the following checks that an experimentalist can per
 \item Report full pulse parameters: frequency, duty, $E_1$, $E_2$, waveform and rise/fall times, $iR$ correction, reference electrode, cell type, and whether selectivity refers to the cathodic phase or the full cycle.
 \end{enumerate}
 
-\section{Lean~4.36 formalization and open-source tools}
+\section{Discussion, limitations, and outlook}
+\label{sec:discussion}
+
+\paragraph{What is proved and what is not.}
+Theorem~U, Corollaries~1--2, A1, A2, A3, C1, D2, and D2b are proved in Lean~4.36 with only the standard axioms. One clause is established only analytically: the continuous-time slow-modulation limit of Corollary~2 (dominated convergence) is proved in the text but not separately formalized in Lean, where the finite weighted slow-pulse case and the envelope upper bound are formalized. The continuous-time period-integration bridge is formalized conditionally through the closed-orbit hypothesis structure (closed $C^1$ orbit on the simplex with integrable edge fluxes), yielding the continuous envelope bound and the continuous pure-potential No-Go; existence and uniqueness of periodic ODE solutions is not formalized. The explicit Sabatier and heterogeneous harmonic ceilings are formalized for arbitrary nonnegative step electron counts $n_i\ge0$ and specialize exactly to the unit-electron premises at $n_i=1$; the general envelope bound $J\le\unicyclic(K^+,K^-)$ does not require any $n_i$ restriction. The CO$_2$RR selectivity No-Go requires nonnegative total electron flux in each pulse phase, and the D2 cutoff is a first-order ideal-square-wave no-recovery model that omits $R_s\Cdl$ filtering and capacitive energy recovery. In contrast, the following results are numerical or exploratory and are labelled accordingly: (i) the $m=2$ absence of finite-frequency resonance is empirical (100/100 random scans), not a theorem; (ii) the $m\ge3$ interior resonance is a numerical witness (3.19\% above the larger limit, still at $0.478$ of the static No-Go ceiling), with no closed-form criterion; (iii) the fast-limit selectivity witnesses and the five-species finite-frequency map are numerical; (iv) the Frumkin/non-ideal interaction case is exploratory, because multi-stability for $a>4$ can break the single-adjustment monotonicity used in A1--A3; and (v) the experimental atlas is a mapping of reported public values, not a new measurement.
+
+\paragraph{Tightness of the envelope.}
+The Theorem~U envelope is a safe upper bound, not a tight prediction. For the two-step LSR model the actual fast-limit plateau is $0.50$ of the envelope; for the three-step heterogeneous models the peaks are $0.39$ and $0.20$ of the envelope. The reason is that the envelope evaluates each edge at its own $\dGmin_i$, which need not satisfy the thermodynamic cycle constraint $\sum_i\Delta G_i=0$ or be realizable by a single configuration. Adding cycle-conservation constraints to obtain a tighter envelope is a natural open problem, as is a sharp criterion for when a finite-frequency interior peak exists.
+
+\paragraph{Comparison with the literature.}
+Our pure-potential No-Go (Corollary~1) is consistent with the specific PEM-cell Jensen no-go of Puteanus et al.~\cite{puteanus2025unjustified}, but is derived from a different mechanism (occupation-measure envelope rather than a cell-polarization model) and covers microkinetic turnover, selectivity, and arbitrary waveforms. Our binding-energy envelope (Corollary~2) formalizes and bounds the Dauenhauer ``super-volcano'' mechanism~\cite{ardagh2019resonance,ardagh2019supervolcano,gathmann2022negative}; it explains why two-step LSR models can beat the static top while identifying exactly what must be given up (thermodynamic realizability of edge minima or the linear single-site assumption). The convexity threshold $u_c$ sharpens the earlier observation that fast pulsing can be either beneficial or detrimental depending on $\alpha$ and potential range, and provides a quantitative answer to the second experimental debate. The D2 cutoff answers the third debate: at low frequency (D2, D5, D6, D8) double-layer charging is negligible; at high frequency (D1 at $100$ Hz, or future devices approaching the MHz range) the cutoff must be checked explicitly against the target efficiency and the cell voltage.
+
+\paragraph{Implications for experiments.}
+The atlas shows that the largest reported gains (D1 $20\times$, D4 $33\times$, D7 $480\%$, D8 $1.4$--$2.5\times$) exceed the pure-potential static-mixing bound, so they cannot be dismissed as duty-cycle mixing; they require mechanisms outside the fixed-$G^0$ unicyclic model. D2's C$_2$H$_4$ and ethanol gains are modest and close to the static baseline, whereas its CH$_4$ gain at $E_{\rm an}=1.2$ V is enormous and coincides with a change in surface reconstruction and local pH. D5's HER suppression and CO$_2$ replenishment are explicitly mass-transport and reconstruction effects, and D6 is non-Faradaic. Thus ``pulsed electrocatalysis'' is not one mechanism: the field needs to report static baselines at both pulse potentials, separate Faradaic from non-Faradaic and transport from kinetic effects, and state the capacitive energy budget. The theorems and the checklist in Section~\ref{sec:atlas} provide a common language for doing so.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have established a machine-checked envelope theory for pulsed electrocatalysis. Theorem~U bounds any periodic occupation measure by the static unicyclic flux at the pointwise rate envelope, for any waveform, frequency, period, and step count. Corollary~1 gives a pure-potential pulsing No-Go with Sabatier and heterogeneous harmonic ceilings; Corollary~2 gives a binding-energy-modulation envelope, an exact two-step LSR closed form, a maximum amplification bound, and a static-realizability No-Go that identifies mixed-sign scaling slopes or nonlinear/multi-site kinetics as the route to breaking the static volcano. The averaging limits A1--A3 locate the convexity threshold $u_c=2\ln[(1-\alpha)/\alpha]$ and the exact equality conditions; C1 bounds slow-pulse selectivity; D2 and D2b give electrolyzer efficiency and galvanic net-power frequency cutoffs. Numerical maps for the five-species CO$_2$RR/HER network and an eight-system public experimental atlas translate the theorems into experimental design rules. All core theorems are formalized in Lean~4.36 with zero \texttt{sorry}, zero \path{native_decide}, and only the standard axioms; the Lean modules and the open-source calculator are publicly available at \path{github.com/FormalChem/FormalChem-Research} on \texttt{main} (merged at commit \texttt{cf85a86c}), with the formalization anchored at commit \texttt{f735187d}.
+
+\section{Formal verification and declaration correspondence}
 \label{sec:lean}
 
 \subsection{Modules, declarations, and axiom audit}
@@ -769,6 +741,77 @@ The development is built with \path{leanprover/lean4:v4.36.0}, \texttt{chemlib v
 
 The trust boundary is explicit. Lean does not formalize existence or uniqueness of periodic solutions of non-autonomous ODEs (nor Floquet theory). Instead, continuous-time statements are conditional on the \texttt{ContinuousPeriodicOrbit} hypothesis structure---a closed $C^1$ orbit on the simplex satisfying the circulation law and integrability of $\theta$ and the edge fluxes---from which the period-integral bridge to \texttt{PeriodicOccupation} is formalized (\texttt{ContinuousPeriodicOrbit.toPeriodicOccupation}) and yields \texttt{continuousPeriodicOrbit\_envelope\_bound} and \texttt{continuous\_pure\_potential\_pulsing\_nogo}. The finite-phase objects (\texttt{FinitePeriodOrbit}, \texttt{BindingEnergyPulse}) give unconditional Lean theorems. The explicit Sabatier and heterogeneous harmonic ceilings are proved for arbitrary nonnegative step electron counts $n_i\ge0$ via \texttt{sabatier\_global\_ceiling\_general\_n} and \texttt{sabatier\_het\_global\_ceiling\_general\_n}, and specialize exactly to the unit-electron ceilings at $n_i=1$ via \texttt{sabatierCeilingGen\_of\_n\_eq\_one} and \texttt{hetCeilingGen\_of\_n\_eq\_one}; the earlier unit-electron theorems remain and call the locked static development. The slow-pulse CO$_2$RR selectivity bound \path{slow_pulse_co2rr_fe_nogo_bv} assumes nonnegative total electron flux in every pulse phase, and the D2 cutoff assumes the ideal no-recovery square-wave capacitance model with $\eps_t<\Ethermo/\Ecell$.
 
+\begin{table}[tbp]
+\centering
+\caption{Declaration correspondence for the formal core. Module names are relative to \texttt{lean/Conjectures/DynamicElectrocatalysis/}; line numbers refer to commit \texttt{f735187d} (merged into \texttt{main} at \texttt{cf85a86c}). The ``trust boundary'' column records the explicit hypotheses of each declaration and whether continuous-time ODE existence is assumed (conditional on a closed periodic orbit) or a finite-phase orbit is given outright (unconditional).}
+\label{tab:lean}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{2.55cm} L{4.05cm} L{2.85cm} Y@{}}
+\toprule
+Result & Lean declaration & Module:line & Trust boundary \\
+\midrule
+Lemma~L (sign propagation) & \texttt{sign\_\allowbreak{}propagation\_\allowbreak{}lemma} & EnvelopeNoGo:34 & Conditional on $K^\pm>0$, $\sum_i\delta_i=0$, and edge fluxes $\ge0$. \\
+Theorem~U (occupation form) & \texttt{universal\_\allowbreak{}dynamic\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:64 & Conditional on \texttt{PeriodicOccupation}: $\mu\ge0$, $\sum\mu=1$, pointwise edge bound; no ODE existence assumed. \\
+Theorem~U (orbit form) & \texttt{finitePeriodOrbit\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:103 & Unconditional for any \texttt{FinitePeriodOrbit} (finite phases). \\
+Corollary~1 (pure-potential No-Go) & \texttt{pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo} & EnvelopeNoGo:200 & $n_i=1$, $0\le\alpha_i\le1$, $\etamax>0$. \\
+Corollary~1 (equal-$\alpha$ ceiling) & \texttt{pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo\_\allowbreak{}equal\_\allowbreak{}alpha} & EnvelopeNoGo:220 & Adds $\alpha_i\equiv\alpha\in(0,1)$; calls locked \texttt{thm1a\_\allowbreak{}sabatier\_\allowbreak{}global\_\allowbreak{}ceiling}. \\
+Corollary~1 (heterogeneous ceiling) & \texttt{pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo\_\allowbreak{}het} & EnvelopeNoGo:234 & $m\ge2$, $0<\alpha_i<1$; calls locked \texttt{thm1a\_\allowbreak{}het\_\allowbreak{}global\_\allowbreak{}ceiling}. \\
+Corollary~2 (binding-energy envelope) & \texttt{bindingEnergy\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:296 & $0\le\alpha_i\le1$, $n_i\ge0$, $\Delta G_i\ge\dGmin_i$. \\
+Corollary~2 (orbit form) & \texttt{dauenhauer\_\allowbreak{}binding\_\allowbreak{}energy\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:317 & Unconditional for any \texttt{BindingEnergyPulse}. \\
+Corollary~2 (two-step closed form) & \texttt{dauenhauer\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}lsr\_\allowbreak{}closed\_\allowbreak{}form} & EnvelopeNoGo:431 & $m=2$, equal $\alpha,\nu,E_a$, $x\in[x_{\min},x_{\max}]$. \\
+Corollary~2 (two-step envelope) & \texttt{dauenhauer\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}lsr\_\allowbreak{}envelope\_\allowbreak{}bound} & EnvelopeNoGo:548 & Bound by static top at $u_{\rm eff}=u+\beta A_x$. \\
+Corollary~2 (amplification) & \texttt{dauenhauer\_\allowbreak{}two\_\allowbreak{}step\_\allowbreak{}lsr\_\allowbreak{}amplification} & EnvelopeNoGo:617 & Ratio bound $g(u+\beta A_x)/g(u)$. \\
+Corollary~2 (static-realizability) & \texttt{static\_\allowbreak{}realizable\_\allowbreak{}nogo} & EnvelopeNoGo:680 & If $\dGmin_i=G^*_{i+1}-G^*_i$ for one allowed $G^*$. \\
+LSR mixed signs & \texttt{lsr\_\allowbreak{}mixed\_\allowbreak{}sign\_\allowbreak{}of\_\allowbreak{}ne\_\allowbreak{}zero} & EnvelopeNoGo:659 & Nonconstant 1D LSR $\Rightarrow\exists i,j:\lambda_i<0<\lambda_j$. \\
+A3 rate monotonicity & \texttt{unicyclicNetFlux\_\allowbreak{}strictMono\_\allowbreak{}kFwd}, \texttt{\_\allowbreak{}strictAnti\_\allowbreak{}kRev} & Monotonicity\allowbreak And\allowbreak Limits:160, :173 & Strict in each forward/reverse rate; $m=1$ check at :185. \\
+A1 slow-pulse No-Go & \texttt{slow\_\allowbreak{}pulse\_\allowbreak{}sabatier\_\allowbreak{}nogo}, \texttt{\_\allowbreak{}le\_\allowbreak{}etaMax}, \texttt{\_\allowbreak{}ceiling} & Monotonicity\allowbreak And\allowbreak Limits:235, :243, :256 & Duty-weighted average over finite phases. \\
+A2 fast-limit ceiling & \texttt{fast\_\allowbreak{}limit\_\allowbreak{}sabatier\_\allowbreak{}ceiling} & Monotonicity\allowbreak And\allowbreak Limits:451 & $n_i=1$, $0<\alpha<1$, $\eta_k>0$. \\
+A2 equality condition & \texttt{fast\_\allowbreak{}limit\_\allowbreak{}eq\_\allowbreak{}iff} & Monotonicity\allowbreak And\allowbreak Limits:472 & $m\ge2$; iff all $G_i^0$ equal and all $\nu_i e^{-\beta E_{a,i}}$ equal. \\
+A2 convexity threshold & \texttt{fast\_\allowbreak{}limit\_\allowbreak{}convexity\_\allowbreak{}threshold} & Monotonicity\allowbreak And\allowbreak Limits:661 & $u_c=2\ln[(1-\alpha)/\alpha]$; convex/concave intervals. \\
+A2 Jensen gain/loss & \texttt{sabatierG\_\allowbreak{}jensen\_\allowbreak{}gain}, \texttt{\_\allowbreak{}gain\_\allowbreak{}strict}, \texttt{\_\allowbreak{}loss} & Monotonicity\allowbreak And\allowbreak Limits:697, :708, :722 & Finite-phase weights; sign of Jensen gap. \\
+C1 slow-pulse FE No-Go & \texttt{slow\_\allowbreak{}pulse\_\allowbreak{}co2rr\_\allowbreak{}fe\_\allowbreak{}nogo}, \texttt{\_\allowbreak{}bv} & Selectivity\allowbreak And\allowbreak Capacitive:44, :62 & $D$-weighted average $\le\max_k\Fe_{\rm ss}(\eta_k)$. \\
+D2 efficiency range & \texttt{electrolyzerEfficiency\_\allowbreak{}mem\_\allowbreak{}Ioo} & Selectivity\allowbreak And\allowbreak Capacitive:81 & Positive parameters, $\Ethermo\le\Ecell$. \\
+D2 efficiency cutoff & \texttt{electrolyzer\_\allowbreak{}efficiency\_\allowbreak{}freq\_\allowbreak{}cutoff} & Selectivity\allowbreak And\allowbreak Capacitive:103 & $J\le\Jmax$, $\eps_t>0$, margin $\Ethermo/\eps_t-\Ecell>0$. \\
+D2b galvanic cutoff & \texttt{galvanic\_\allowbreak{}net\_\allowbreak{}power\_\allowbreak{}freq\_\allowbreak{}cutoff} & Selectivity\allowbreak And\allowbreak Capacitive:154 & $\Ethermo>\bar\eta$, $P_{\mathrm{out}}\ge0$. \\
+Continuous orbit structure & \texttt{Continuous}\allowbreak\texttt{Periodic}\allowbreak\texttt{Orbit} & Defs:109 & Closed $C^1$ orbit: $\theta(T)=\theta(0)$, simplex, circulation ODE, integrable $\theta$ and edge fluxes; no ODE existence assumed. \\
+Continuous envelope bound & \texttt{continuous}\allowbreak\texttt{Periodic}\allowbreak\texttt{Orbit}\allowbreak\texttt{\_\allowbreak{}envelope}\allowbreak\texttt{\_\allowbreak{}bound} & EnvelopeNoGo:837 & Via \texttt{toPeriodicOccupation} (:825); $\eta$ bounded only; no continuity/periodicity of $\eta$ assumed. \\
+Continuous pure-potential No-Go & \texttt{continuous\_\allowbreak{}pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo} & EnvelopeNoGo:901 & $n_i\ge0$, $\sum n_i>0$, $0\le\alpha_i\le1$; $\eta(t)\in[\eta_{\min},\etamax]$; closed $C^1$ orbit. \\
+General-$n$ pure-potential No-Go & \texttt{pure}\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo\_\allowbreak{}general\_\allowbreak{}n & EnvelopeNoGo:886 & $n_i\ge0$, $\sum n_i>0$, $0\le\alpha_i\le1$, $\etamax>0$; occupation bound. \\
+General-$n$ Sabatier ceiling & \texttt{sabatier}\_\allowbreak{}global\_\allowbreak{}ceiling\_\allowbreak{}general\_\allowbreak{}n & EnvelopeNoGo:1130 & $n_i\ge0$; equal $\alpha$; ceiling \texttt{sabatier}\_\allowbreak{}Ceiling\_\allowbreak{}Gen (:947); $n_i=1$ degeneration :951. \\
+General-$n$ heterogeneous ceiling & \texttt{sabatier}\_\allowbreak{}het\_\allowbreak{}global\_\allowbreak{}ceiling\_\allowbreak{}general\_\allowbreak{}n & EnvelopeNoGo:1405 & $m\ge2$, $n_i\ge0$, $0<\alpha_i<1$; \texttt{het}\_\allowbreak{}Ceiling\_\allowbreak{}Gen (:1371); $n_i=1$ degeneration :1439. \\
+\end{tabularx}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Declaration correspondence (continuation of Table~\ref{tab:lean}): fine-grained auxiliary declarations and unit-electron degeneracies.}
+\label{tab:lean2}
+\scriptsize
+\renewcommand{\arraystretch}{0.93}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{2.55cm} L{4.05cm} L{2.85cm} Y@{}}
+\toprule
+Result & Lean declaration & Module:line & Trust boundary \\
+\midrule
+Additional fine-grained declarations & \texttt{pure\_\allowbreak{}potential\_\allowbreak{}pulsing\_\allowbreak{}nogo\_\allowbreak{}general\_\allowbreak{}n\_\allowbreak{}equal\_\allowbreak{}alpha}, \texttt{\_\allowbreak{}het} & EnvelopeNoGo:1144, :1426 & General-$n$ equal-$\alpha$ and heterogeneous refinements. \\
+ & \texttt{pure\_\allowbreak{}potential\_\allowbreak{}pulse\_\allowbreak{}finiteOrbit\_\allowbreak{}nogo} & EnvelopeNoGo:211 & Finite-phase orbit form of Corollary~1. \\
+ & \texttt{sabatierCeilingGen}, \texttt{hetCeilingGen} & EnvelopeNoGo:947, :1371 & General-$n$ ceiling definitions. \\
+ & \texttt{sabatierCeilingGen\_\allowbreak{}of\_\allowbreak{}n\_\allowbreak{}eq\_\allowbreak{}one}, \texttt{hetCeilingGen\_\allowbreak{}of\_\allowbreak{}n\_\allowbreak{}eq\_\allowbreak{}one} & EnvelopeNoGo:951, :1439 & Exact unit-electron degeneration. \\
+ & \texttt{kFwd\_\allowbreak{}mono\_\allowbreak{}eta}, \texttt{kRev\_\allowbreak{}anti\_\allowbreak{}eta}, \texttt{kFwd\_\allowbreak{}mono\_\allowbreak{}eta\_\allowbreak{}of\_\allowbreak{}nonneg}, \texttt{kRev\_\allowbreak{}anti\_\allowbreak{}eta\_\allowbreak{}of\_\allowbreak{}nonneg} & EnvelopeNoGo:146, :158, :861, :872 & Rate monotonicity in $\eta$. \\
+ & \texttt{lsr\_\allowbreak{}sum\_\allowbreak{}delta\_\allowbreak{}eq\_\allowbreak{}zero}, \texttt{lsr\_\allowbreak{}delta\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}nonneg}, \texttt{\_\allowbreak{}of\_\allowbreak{}nonpos} & EnvelopeNoGo:636, :642, :649 & One-dimensional LSR slope identities. \\
+ & \texttt{unicyclicNetFlux\_\allowbreak{}smul}, \texttt{unicyclicNetFlux\_\allowbreak{}mono\_\allowbreak{}of\_\allowbreak{}pointwise\_\allowbreak{}le}, \texttt{unicyclicNetFlux\_\allowbreak{}fin\_\allowbreak{}one} & EnvelopeNoGo:125, :32; Monotonicity\allowbreak And\allowbreak Limits:185 & Positive homogeneity, pointwise monotonicity, $m=1$ check. \\
+ & \texttt{fastAplus}, \texttt{fastAminus}, \texttt{fastUEff}, \texttt{fastPhi} & Monotonicity\allowbreak And\allowbreak Limits:271--:289 & Auxiliary A2 definitions. \\
+ & \texttt{sabatierG\_\allowbreak{}strictConvexOn\_\allowbreak{}Ioi}, \texttt{\_\allowbreak{}strictConcaveOn\_\allowbreak{}Ioo}, \texttt{\_\allowbreak{}strictConvexOn\_\allowbreak{}Ioi\_\allowbreak{}uc} & Monotonicity\allowbreak And\allowbreak Limits:624, :640, :649 & Convexity/concavity of $g$. \\
+ & \texttt{sabatierG\_\allowbreak{}jensen\_\allowbreak{}gain}, \texttt{\_\allowbreak{}gain\_\allowbreak{}strict}, \texttt{\_\allowbreak{}loss} & Monotonicity\allowbreak And\allowbreak Limits:697, :708, :722 & Jensen gain/loss inequalities. \\
+ & \texttt{thm1a\_\allowbreak{}sabatier\_\allowbreak{}ceiling\_\allowbreak{}eq\_\allowbreak{}iff} & Electrocatalysis\allowbreak Global\allowbreak Limits & Imported static equality condition. \\
+ & \texttt{continuousPeriodicOrbit\_\allowbreak{}avgFlux\_\allowbreak{}sub\_\allowbreak{}adjacent}, \texttt{toPeriodicOccupation} & EnvelopeNoGo:703, :825 & Adjacent edge averages coincide; periodic occupation construction. \\
+ & \texttt{christiansenTerm\_\allowbreak{}smul} & EnvelopeNoGo & Private helper for positive homogeneity. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \subsection{Open-source design calculator}
 
 The repository ships a lightweight Python toolkit under \path{studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/} (standard library plus NumPy/SciPy/Matplotlib; CPU only). Its command-line entry point is \path{pulsed_design_calculator.py}, which outputs four sections for an experimentalist: (a) the pure-potential pulse No-Go diagnosis and a mechanism checklist; (b) the A2 equal-$\alpha$ Jensen gain/loss with $u_c=2\ln[(1-\alpha)/\alpha]$; (c) the D2 cutoff $f_{\max}(\eps_t)$ with the $\Cdl$ sensitivity band, capacitive loss share, and galvanic cutoff; and (d) the Theorem~U binding-energy amplification bound for a given $A_x$. A representative invocation is
@@ -783,26 +826,6 @@ and \texttt{--self-test} passes. The companion modules \texttt{bounds.py}, \path
 
 \paragraph{Archival status.}
 As stated in Section~\ref{sec:intro}, the Lean modules and the toolkit are publicly available at \path{github.com/FormalChem/FormalChem-Research} on \texttt{main} (merged at commit \texttt{cf85a86c}), with the formalization anchored at commit \texttt{f735187d}; the line numbers in Table~\ref{tab:lean} refer to that commit.
-
-\section{Discussion, limitations, and outlook}
-\label{sec:discussion}
-
-\paragraph{What is proved and what is not.}
-Theorem~U, Corollaries~1--2, A1, A2, A3, C1, D2, and D2b are proved in Lean~4.36 with only the standard axioms. One clause is established only analytically: the continuous-time slow-modulation limit of Corollary~2 (dominated convergence) is proved in the text but not separately formalized in Lean, where the finite weighted slow-pulse case and the envelope upper bound are formalized. The continuous-time period-integration bridge is formalized conditionally through the \texttt{ContinuousPeriodicOrbit} hypothesis structure (closed $C^1$ orbit on the simplex with integrable edge fluxes), yielding \texttt{continuousPeriodicOrbit\_envelope\_bound} and \texttt{continuous\_pure\_potential\_pulsing\_nogo}; existence and uniqueness of periodic ODE solutions is not formalized. The explicit Sabatier and heterogeneous harmonic ceilings are formalized for arbitrary nonnegative step electron counts $n_i\ge0$ and specialize exactly to the unit-electron premises at $n_i=1$; the general envelope bound $J\le\unicyclic(K^+,K^-)$ does not require any $n_i$ restriction. The CO$_2$RR selectivity No-Go requires nonnegative total electron flux in each pulse phase, and the D2 cutoff is a first-order ideal-square-wave no-recovery model that omits $R_s\Cdl$ filtering and capacitive energy recovery. In contrast, the following results are numerical or exploratory and are labelled accordingly: (i) the $m=2$ absence of finite-frequency resonance is empirical (100/100 random scans), not a theorem; (ii) the $m\ge3$ interior resonance is a numerical witness (3.19\% above the larger limit, still at $0.478$ of the static No-Go ceiling), with no closed-form criterion; (iii) the fast-limit selectivity witnesses and the five-species finite-frequency map are numerical; (iv) the Frumkin/non-ideal interaction case is exploratory, because multi-stability for $a>4$ can break the single-adjustment monotonicity used in A1--A3; and (v) the experimental atlas is a mapping of reported public values, not a new measurement.
-
-\paragraph{Tightness of the envelope.}
-The Theorem~U envelope is a safe upper bound, not a tight prediction. For the two-step LSR model the actual fast-limit plateau is $0.50$ of the envelope; for the three-step heterogeneous models the peaks are $0.39$ and $0.20$ of the envelope. The reason is that the envelope evaluates each edge at its own $\dGmin_i$, which need not satisfy the thermodynamic cycle constraint $\sum_i\Delta G_i=0$ or be realizable by a single configuration. Adding cycle-conservation constraints to obtain a tighter envelope is a natural open problem, as is a sharp criterion for when a finite-frequency interior peak exists.
-
-\paragraph{Comparison with the literature.}
-Our pure-potential No-Go (Corollary~1) is consistent with the specific PEM-cell Jensen no-go of Puteanus et al.~\cite{puteanus2025unjustified}, but is derived from a different mechanism (occupation-measure envelope rather than a cell-polarization model) and covers microkinetic turnover, selectivity, and arbitrary waveforms. Our binding-energy envelope (Corollary~2) formalizes and bounds the Dauenhauer ``super-volcano'' mechanism~\cite{ardagh2019resonance,ardagh2019supervolcano,gathmann2022negative}; it explains why two-step LSR models can beat the static top while identifying exactly what must be given up (thermodynamic realizability of edge minima or the linear single-site assumption). The convexity threshold $u_c$ sharpens the earlier observation that fast pulsing can be either beneficial or detrimental depending on $\alpha$ and potential range, and provides a quantitative answer to the second experimental debate. The D2 cutoff answers the third debate: at low frequency (D2, D5, D6, D8) double-layer charging is negligible; at high frequency (D1 at $100$ Hz, or future devices approaching the MHz range) the cutoff must be checked explicitly against the target efficiency and the cell voltage.
-
-\paragraph{Implications for experiments.}
-The atlas shows that the largest reported gains (D1 $20\times$, D4 $33\times$, D7 $480\%$, D8 $1.4$--$2.5\times$) exceed the pure-potential static-mixing bound, so they cannot be dismissed as duty-cycle mixing; they require mechanisms outside the fixed-$G^0$ unicyclic model. D2's C$_2$H$_4$ and ethanol gains are modest and close to the static baseline, whereas its CH$_4$ gain at $E_{\rm an}=1.2$ V is enormous and coincides with a change in surface reconstruction and local pH. D5's HER suppression and CO$_2$ replenishment are explicitly mass-transport and reconstruction effects, and D6 is non-Faradaic. Thus ``pulsed electrocatalysis'' is not one mechanism: the field needs to report static baselines at both pulse potentials, separate Faradaic from non-Faradaic and transport from kinetic effects, and state the capacitive energy budget. The theorems and the checklist in Section~\ref{sec:atlas} provide a common language for doing so.
-
-\section{Conclusion}
-\label{sec:conclusion}
-
-We have established a machine-checked envelope theory for pulsed electrocatalysis. Theorem~U bounds any periodic occupation measure by the static unicyclic flux at the pointwise rate envelope, for any waveform, frequency, period, and step count. Corollary~1 gives a pure-potential pulsing No-Go with Sabatier and heterogeneous harmonic ceilings; Corollary~2 gives a binding-energy-modulation envelope, an exact two-step LSR closed form, a maximum amplification bound, and a static-realizability No-Go that identifies mixed-sign scaling slopes or nonlinear/multi-site kinetics as the route to breaking the static volcano. The averaging limits A1--A3 locate the convexity threshold $u_c=2\ln[(1-\alpha)/\alpha]$ and the exact equality conditions; C1 bounds slow-pulse selectivity; D2 and D2b give electrolyzer efficiency and galvanic net-power frequency cutoffs. Numerical maps for the five-species CO$_2$RR/HER network and an eight-system public experimental atlas translate the theorems into experimental design rules. All core theorems are formalized in Lean~4.36 with zero \texttt{sorry}, zero \path{native_decide}, and only the standard axioms; the Lean modules and the open-source calculator are publicly available at \path{github.com/FormalChem/FormalChem-Research} on \texttt{main} (merged at commit \texttt{cf85a86c}), with the formalization anchored at commit \texttt{f735187d}.
 
 \section*{Data and code availability}
 
