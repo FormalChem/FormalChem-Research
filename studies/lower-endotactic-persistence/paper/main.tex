@@ -1,28 +1,18 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
 \usepackage{enumitem}
-\usepackage{xcolor}
 \usepackage{longtable}
-\usepackage{caption}
-\usepackage{microtype}
-\usepackage{tikz}
+\usepackage{formalchem-paper}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,patterns}
-\usepackage{hyperref}
-\hypersetup{
+
+\fcPaperMeta{
+  slug=lower-endotactic-persistence,
+  domain=Reaction networks,
+  level=Kernel-verified,
+  shorttitle={Persistence in lower-endotactic reaction networks},
   pdftitle={Uniform Persistence of Bounded Trajectories in Arbitrary-Dimension Lower-Endotactic Reaction Networks},
-  pdfauthor={FormalChem Collaboration},
-  pdfsubject={Dynamical systems: persistence and permanence of reaction networks (MSC 34D05, 92C42)},
-  pdfkeywords={reaction networks; persistence; endotactic networks; Caratheodory solutions;
-               measurable rates; generalized mass action; formal verification; Lean 4},
-  colorlinks=true,
-  linkcolor=blue!45!black,
-  citecolor=blue!45!black,
-  urlcolor=blue!45!black
+  subject={Dynamical systems: persistence and permanence of reaction networks (MSC 34D05, 92C42)},
+  keywords={reaction networks; persistence; endotactic networks; Caratheodory solutions; measurable rates; generalized mass action; formal verification; Lean 4}
 }
 
 \theoremstyle{plain}
@@ -57,7 +47,6 @@
 \DeclareMathOperator*{\essinf}{ess\,inf}
 \DeclareMathOperator{\dist}{dist}
 
-\captionsetup{font=small,labelfont=bf}
 
 \title{\bfseries Uniform Persistence of Bounded Trajectories\\[2pt]
 in Arbitrary-Dimension Lower-Endotactic Reaction Networks}
@@ -117,6 +106,22 @@ solutions; measurable rates; generalized mass action; formal verification.
 
 \smallskip
 \noindent\textbf{Mathematics Subject Classification.} 34D05, 92C42, 34A34, 37N25, 68V20.
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All core persistence theorems, the structural and non-existence results for
+$N_{3\mathrm{D}}$, and the Regime~2A results marked ``yes'' in
+Table~\ref{tab:correspondence} are verified in Lean~4.36.0 with
+Mathlib~4.36.0 across seven modules ($1{,}444$ lines), with no \texttt{sorry}
+and the $14$ audited declarations depending only on
+\texttt{\{propext, Classical.choice, Quot.sound\}}. Four classical analytical
+complements are deliberately proved on paper and excluded from the kernel: the
+two-dimensional global unbounded counterexample, the linearized stability of
+$p=(1,1,1)$, the uniform basin-compactness bound in
+Corollary~\ref{cor:3dpersist}, and the maximal-solution explosion statement.
+The development was checked with \path{-DwarningAsError=true} during
+development, although the repository build configuration does not enforce that
+flag.
+\end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
 
@@ -262,25 +267,25 @@ $\tfrac12$ (Figure~\ref{fig:boxes}).
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[scale=0.84,>=Stealth]
+\begin{tikzpicture}[scale=0.84,>=Stealth,text=fcSlate]
   % ================= left panel: two-sided box =================
   \begin{scope}
-    \fill[blue!6] (0.60,0.60) rectangle (3.80,3.80);
-    \draw[thick] (0.60,0.60) rectangle (3.80,3.80);
-    \fill[red!16] (0.60,0.60) rectangle (1.00,1.00);
-    \draw[red!70!black,thick] (0.60,0.60) rectangle (1.00,1.00);
-    \node[red!70!black,font=\scriptsize] at (0.80,0.80) {$L_h$};
-    \draw[->] (0,0) -- (4.5,0) node[right,font=\small] {$u_1$};
-    \draw[->] (0,0) -- (0,4.4) node[above,font=\small] {$u_2$};
+    \fill[fcNavy!6] (0.60,0.60) rectangle (3.80,3.80);
+    \draw[draw=fcSlate,line width=0.6pt] (0.60,0.60) rectangle (3.80,3.80);
+    \fill[fcCoral!16] (0.60,0.60) rectangle (1.00,1.00);
+    \draw[fcCoral,thick] (0.60,0.60) rectangle (1.00,1.00);
+    \node[fcCoral,font=\scriptsize] at (0.80,0.80) {$L_h$};
+    \draw[draw=fcSlate,line width=0.6pt,-{Stealth[length=2.0mm,width=1.3mm]}] (0,0) -- (4.5,0) node[right,font=\small] {$u_1$};
+    \draw[draw=fcSlate,line width=0.6pt,-{Stealth[length=2.0mm,width=1.3mm]}] (0,0) -- (0,4.4) node[above,font=\small] {$u_2$};
     \node[font=\scriptsize,below] at (2.20,0.60) {$u_2=h$};
     \node[font=\scriptsize,above] at (2.20,3.80) {$u_2=h^{-1}$};
     \node[font=\scriptsize,left,rotate=90]  at (0.44,2.20) {$u_1=h$};
     \node[font=\scriptsize,right,rotate=90] at (3.96,2.20) {$u_1=h^{-1}$};
     \foreach \a in {-135,-90,-45,0,45,90,135}{
-      \draw[gray!75,thin,->] (2.20,2.20) -- ++(\a:1.15);
+      \draw[fcSlate!70,thin,->] (2.20,2.20) -- ++(\a:1.15);
     }
-    \node[gray!55!black,font=\scriptsize] at (1.30,3.35) {$[-1,1]^2$};
-    \draw[very thick,green!45!black,->]
+    \node[fcSlate,font=\scriptsize] at (1.30,3.35) {$[-1,1]^2$};
+    \draw[draw=fcTeal,line width=1.1pt,-{Stealth[length=2.0mm,width=1.3mm]}]
       plot[smooth] coordinates {(1.45,1.30) (2.10,2.45) (2.75,1.95) (3.30,2.95)};
     \node[font=\small\bfseries] at (2.20,-0.75) {(a) ordinary endotactic};
     \node[font=\scriptsize,align=center] at (2.20,-1.25)
@@ -288,19 +293,19 @@ $\tfrac12$ (Figure~\ref{fig:boxes}).
   \end{scope}
   % ================= right panel: one-sided box =================
   \begin{scope}[xshift=7.3cm]
-    \fill[blue!6] (0.60,0.60) rectangle (3.80,3.80);
-    \fill[gray!20,pattern=north east lines,pattern color=gray!55]
+    \fill[fcNavy!6] (0.60,0.60) rectangle (3.80,3.80);
+    \fill[fcSlate!14,pattern=north east lines,pattern color=fcSlate!55]
       (2.30,0.60) rectangle (3.80,3.80);
-    \fill[gray!20,pattern=north east lines,pattern color=gray!55]
+    \fill[fcSlate!14,pattern=north east lines,pattern color=fcSlate!55]
       (0.60,2.30) rectangle (3.80,3.80);
-    \draw[thick] (0.60,0.60) rectangle (3.80,3.80);
-    \draw[dashed,thick] (2.30,0.60) -- (2.30,3.80);
-    \draw[dashed,thick] (0.60,2.30) -- (3.80,2.30);
-    \fill[red!16] (0.60,0.60) rectangle (1.00,1.00);
-    \draw[red!70!black,thick] (0.60,0.60) rectangle (1.00,1.00);
-    \node[red!70!black,font=\scriptsize] at (0.80,0.80) {$L_h$};
-    \draw[->] (0,0) -- (4.5,0) node[right,font=\small] {$u_1$};
-    \draw[->] (0,0) -- (0,4.4) node[above,font=\small] {$u_2$};
+    \draw[draw=fcSlate,line width=0.6pt] (0.60,0.60) rectangle (3.80,3.80);
+    \draw[dashed,draw=fcSlate,line width=0.6pt] (2.30,0.60) -- (2.30,3.80);
+    \draw[dashed,draw=fcSlate,line width=0.6pt] (0.60,2.30) -- (3.80,2.30);
+    \fill[fcCoral!16] (0.60,0.60) rectangle (1.00,1.00);
+    \draw[fcCoral,thick] (0.60,0.60) rectangle (1.00,1.00);
+    \node[fcCoral,font=\scriptsize] at (0.80,0.80) {$L_h$};
+    \draw[draw=fcSlate,line width=0.6pt,-{Stealth[length=2.0mm,width=1.3mm]}] (0,0) -- (4.5,0) node[right,font=\small] {$u_1$};
+    \draw[draw=fcSlate,line width=0.6pt,-{Stealth[length=2.0mm,width=1.3mm]}] (0,0) -- (0,4.4) node[above,font=\small] {$u_2$};
     \node[font=\scriptsize,below] at (2.20,0.60) {$u_2=h$};
     \node[font=\scriptsize,above] at (2.20,3.80) {$u_2=1$};
     \node[font=\scriptsize,left,rotate=90]  at (0.44,2.20) {$u_1=h$};
@@ -308,10 +313,10 @@ $\tfrac12$ (Figure~\ref{fig:boxes}).
     \node[font=\scriptsize,right] at (2.36,0.95) {$u_1=\tfrac12$};
     \node[font=\scriptsize,above] at (1.10,2.32) {$u_2=\tfrac12$};
     \foreach \a in {0,22,45,67,90}{
-      \draw[gray!75,thin,->] (1.20,1.20) -- ++(\a:1.30);
+      \draw[fcSlate!70,thin,->] (1.20,1.20) -- ++(\a:1.30);
     }
-    \node[gray!55!black,font=\scriptsize] at (2.00,0.90) {$[0,1]^2$};
-    \draw[very thick,green!45!black,->]
+    \node[fcSlate,font=\scriptsize] at (2.00,0.90) {$[0,1]^2$};
+    \draw[draw=fcTeal,line width=1.1pt,-{Stealth[length=2.0mm,width=1.3mm]}]
       plot[smooth] coordinates {(1.15,1.10) (1.75,1.85) (2.05,1.45) (2.25,1.95)};
     \node[font=\small\bfseries] at (2.20,-0.75) {(b) lower endotactic};
     \node[font=\scriptsize,align=center] at (2.20,-1.25)
@@ -1170,46 +1175,46 @@ $\delta_K:=\min_{y\in K}\min_i y_i>0$; Theorem~\ref{thm:main} supplies a single 
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[>=Stealth,scale=0.84]
+\begin{tikzpicture}[>=Stealth,scale=0.84,text=fcSlate]
   % ---------- panel (a): species interaction diagram ----------
   \begin{scope}
-    \node[circle,draw,thick,fill=blue!8,minimum size=6mm,inner sep=0pt] (X) at (0,0) {$X$};
-    \node[circle,draw,thick,fill=blue!8,minimum size=6mm,inner sep=0pt] (Y) at (3.4,0) {$Y$};
-    \node[circle,draw,thick,fill=blue!8,minimum size=6mm,inner sep=0pt] (Z) at (1.7,2.4) {$Z$};
-    \node[circle,draw,thick,fill=gray!15,minimum size=6mm,inner sep=0pt] (O) at (1.7,-1.5) {$0$};
-    \draw[->,thick,blue!55!black] (X) to[bend left=12] node[below,font=\scriptsize]
+    \node[circle,draw,thick,fill=fcNavy!8,minimum size=6mm,inner sep=0pt] (X) at (0,0) {$X$};
+    \node[circle,draw,thick,fill=fcNavy!8,minimum size=6mm,inner sep=0pt] (Y) at (3.4,0) {$Y$};
+    \node[circle,draw,thick,fill=fcNavy!8,minimum size=6mm,inner sep=0pt] (Z) at (1.7,2.4) {$Z$};
+    \node[circle,draw,thick,fill=fcTint,minimum size=6mm,inner sep=0pt] (O) at (1.7,-1.5) {$0$};
+    \draw[->,thick,fcNavy] (X) to[bend left=12] node[below,font=\scriptsize]
       {$X\to X+Y$} (Y);
-    \draw[->,thick,blue!55!black] (Y) to[bend left=12] node[right,font=\scriptsize]
+    \draw[->,thick,fcNavy] (Y) to[bend left=12] node[right,font=\scriptsize]
       {$Y\to Y+Z$} (Z);
-    \draw[->,thick,blue!55!black] (Z) to[bend left=12] node[left,font=\scriptsize]
+    \draw[->,thick,fcNavy] (Z) to[bend left=12] node[left,font=\scriptsize]
       {$Z\to X+Z$} (X);
-    \draw[->,thick,red!60!black] (X) to[bend right=18] node[right,font=\scriptsize]
+    \draw[->,thick,fcCoral] (X) to[bend right=18] node[right,font=\scriptsize]
       {$2X\to0$} (O);
-    \draw[->,thick,red!60!black] (Y) to[loop right,looseness=7] node[right,font=\scriptsize]
+    \draw[->,thick,fcCoral] (Y) to[loop right,looseness=7] node[right,font=\scriptsize]
       {$2Y\to Y$} (Y);
-    \draw[->,thick,red!60!black] (Z) to[loop above,looseness=7] node[above,font=\scriptsize]
+    \draw[->,thick,fcCoral] (Z) to[loop above,looseness=7] node[above,font=\scriptsize]
       {$2Z\to Z$} (Z);
-    \draw[->,thick,orange!80!black] (Z) to[loop left,looseness=6] node[left,font=\scriptsize]
+    \draw[->,thick,fcAmber] (Z) to[loop left,looseness=6] node[left,font=\scriptsize]
       {$3Z\to4Z$} (Z);
     \node[font=\small\bfseries] at (1.7,-2.35) {(a) species interaction diagram};
   \end{scope}
   % ---------- panel (b): trajectories ----------
   \begin{scope}[xshift=7.4cm]
-    \draw[->] (0,0) -- (4.9,0) node[right,font=\small] {$t$};
-    \draw[->] (0,0) -- (0,4.9) node[above,font=\small] {$z$};
-    \draw[dashed,gray] (0,1) -- (4.6,1) node[right,font=\scriptsize] {$z=1$};
-    \fill[black] (4.15,1) circle (1.6pt);
-    \draw[very thick,blue!60!black]
+    \draw[draw=fcSlate,line width=0.6pt,-{Stealth[length=2.0mm,width=1.3mm]}] (0,0) -- (4.9,0) node[right,font=\small] {$t$};
+    \draw[draw=fcSlate,line width=0.6pt,-{Stealth[length=2.0mm,width=1.3mm]}] (0,0) -- (0,4.9) node[above,font=\small] {$z$};
+    \draw[dashed,draw=fcSlate,line width=0.5pt] (0,1) -- (4.6,1) node[right,font=\scriptsize] {$z=1$};
+    \fill[fcNavy] (4.15,1) circle (1.6pt);
+    \draw[very thick,fcNavy]
       plot[domain=0:4.2,samples=140,smooth] (\x,{1+0.9*exp(-0.9*\x)*cos(deg(1.6*\x))});
-    \node[blue!60!black,font=\scriptsize,align=left] at (2.55,2.05)
+    \node[fcNavy,font=\scriptsize,align=left] at (2.55,2.05)
       {bounded, $z(0)=1.9$};
-    \draw[dashed,red!60!black,thick] (1.15,0) -- (1.15,4.75);
-    \node[red!60!black,font=\scriptsize,rotate=90,above] at (1.13,2.75)
+    \draw[dashed,fcCoral,thick] (1.15,0) -- (1.15,4.75);
+    \node[fcCoral,font=\scriptsize,rotate=90,above] at (1.13,2.75)
       {$t=T_{\max}\le\tfrac14$};
-    \draw[very thick,orange!80!black,->]
+    \draw[draw=fcAmber,line width=1.1pt,-{Stealth[length=2.0mm,width=1.3mm]}]
       plot[smooth] coordinates {(0,4.0) (0.42,4.16) (0.78,4.42) (1.02,4.70)};
-    \node[orange!80!black,font=\scriptsize,align=left,right] at (1.20,4.55) {$z(t)\to\infty$};
-    \node[orange!80!black,font=\scriptsize,align=right,left] at (-0.05,3.75) {$z(0)=4$};
+    \node[fcAmber,font=\scriptsize,align=left,right] at (1.20,4.55) {$z(t)\to\infty$};
+    \node[fcAmber,font=\scriptsize,align=right,left] at (-0.05,3.75) {$z(0)=4$};
     \node[font=\small\bfseries] at (2.3,-0.7) {(b) two trajectories in $z$};
     \node[font=\scriptsize,align=center] at (2.3,-1.25)
       {schematic (distinct time scales)};

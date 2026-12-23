@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：在无截断、无平滑化假设的三维连续空间 $(\mathbb{R}^3)^8$ 中，八粒子 Morse 势能（作用程参数 $\rho = 3$）在精确的 $D_{2d}$ 对称扭棱锲形体（十二面体）构型处取得严格全局极小，且在三维欧氏群 $\mathrm{E}(3) = \mathrm{O}(3) \ltimes \mathbb{R}^3$ 与粒子置换群 $S_8$ 意义下**全局唯一**；从可达性、分离界、全部 436 张弱对图的穷举与排除，到候选构型局部化与 32 切片 Hessian 刚性，全流程均在 **Lean 4.36.0 内核中零假设证毕**，不再保留任何外部数值重放环节。
 >
-> - **英文原题**：*Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at $\rho = 3$*（24 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
+> - **英文原题**：*Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at $\rho = 3$*（23 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
 > - **核心 Lean 4 定理**：`Morse8.unique_unconditional`（依赖公理严格限于 `[propext, Classical.choice, Quot.sound]`，源码位于 [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/)，审计日志位于 [`evidence/logs/`](evidence/logs/)）
 > - **归档轨道数据**：`evidence/morse8_data/orbits/`（385 文件，286 MB）已从工作树剥离并保存在标签 `v3.0-pre-overhaul-archive`，见同级指针 [`evidence/morse8_data/orbits.ARCHIVE.md`](evidence/morse8_data/orbits.ARCHIVE.md)；现地保留 `cell_coefficients.json`、`orbit_coefficients.json`、`projection_coefficients.json`。
 
@@ -84,7 +84,7 @@ python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lak
 
 ## 三、证明架构：四大核心几何与代数思想
 
-这篇 24 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
+这篇 23 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
 
 ```mermaid
 flowchart TD

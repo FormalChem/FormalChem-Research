@@ -3,7 +3,7 @@
 > **一句话核心结论**：针对完整 18 反应质量作用 ERK 双位点磷酸化网络，本文给出显式有理速率与守恒总量 $(c_1,c_2,c_3)=(107/25,37/10,1)$，证明其在同一相容类中存在恰 5 个正稳态且其中恰 3 个 Hurwitz 稳定（呈“稳定—鞍点—稳定—鞍点—稳定”交错分布；其中鞍点“恰含 1 个右半平面特征值”的计数依赖未随本仓库分发的向外舍入有理区间 Routh 证书 `certificates.json`，见论文 §6.3），并证明普遍上界为 $(5,3)$，从而全面推翻 Obatake–Shiu–Tang–Torres（2019）猜想 5.10 的前半部分；同时给出 $k_{\mathrm{on}}=0$ 的 17 反应子网络显式 $(3,2)$ 见证与匹配上界，证实该猜想后半部分。全部计数上界、显式见证与指定稳态的 Hurwitz 稳定性均在 Lean 4.36.0 与 Mathlib 中完成机器核验。
 
 - **英文原题**：*Tristability and five positive steady states in the full ERK dual-site phosphorylation network: disproof of Conjecture 5.10 and a complete Lean 4 formalization*
-- **论文全文**：[main.pdf](paper/main.pdf)（17 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（15 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/CatalysisHopfERK/`](../../lean/Conjectures/CatalysisHopfERK/)（核心 ERK 证明位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，共 32 个模块、8 个导出主定理，零 `sorry`）
 
 ---
@@ -108,7 +108,7 @@ Theorem 15 与 Corollary 16 表明，单个随机顺序双位点磷酸化循环�
 
 本文在 §7 指出若干局限（见证速率旨在证明网络容量而非拟合实测动力学；稳定性限于局部 Hurwitz 意义，全局吸引域与滞回路径仍属动力学猜想）并提出四个开放问题：（1）确定混合体积低于 7 的部分不可逆 ERK 子网络的精确极大值对；（2）刻画完整网络中支持 5 个稳态的参数区域规模与几何形态；（3）判定三个稳定稳态能否在同一相容类中与 Hopf 分岔共存；（4）将解析族穿越引理形式化，使该计数架构推广至一般多位点修饰循环。
 
-### 快速导读路线（对应 17 页 `main.pdf` 与 Lean 模块）
+### 快速导读路线（对应 15 页 `main.pdf` 与 Lean 模块）
 
 | 阅读目标 | 论文对应章节与页码（[main.pdf](paper/main.pdf)） | 对应 Lean 4 模块（`ERK/`） |
 | :--- | :--- | :--- |

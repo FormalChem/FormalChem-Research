@@ -4,23 +4,21 @@
 % ---------------------------------------------------------------------------
 \documentclass[11pt]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{microtype}
+\usepackage{graphicx}
 \usepackage[numbers,sort&compress]{natbib}
-\setlength{\emergencystretch}{10em}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
-            pdfauthor={FormalChem Collaboration},
-            pdftitle={Unconditional Machine-Checked Proof of Global Optimality
-                      and Uniqueness for the Eight-Particle Three-Dimensional
-                      Morse Cluster at rho = 3},
-            pdfkeywords={Morse clusters, global optimization, distance geometry,
-                         D2d dodecahedron, semidefinite relaxation,
-                         Procrustes rigidity, computer-assisted proof, Lean 4}]{hyperref}
+\usepackage{formalchem-paper}
+\usetikzlibrary{patterns}
+
+\fcPaperMeta{
+  slug=morse8-global-optimality,
+  domain=Cluster optimization,
+  level=Kernel-verified,
+  shorttitle={Global optimality of the eight-particle 3D Morse cluster},
+  pdftitle={Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at rho = 3},
+  subject={Morse clusters; distance geometry; Lean 4; computer-assisted proof},
+  keywords={Morse clusters, global optimization, distance geometry, D2d dodecahedron, semidefinite relaxation, Procrustes rigidity, computer-assisted proof, Lean 4}
+}
 
 % --- Author metadata --------------------------------------------------------
 \newcommand{\ManuscriptAuthor}{FormalChem Collaboration}
@@ -73,8 +71,8 @@
 
 \begin{document}
 
-\title{\bfseries Unconditional Machine-Checked Proof of Global Optimality\\
-and Uniqueness for the Eight-Particle Three-Dimensional\\
+\title{\bfseries Unconditional Machine-Checked Proof of Global Optimality
+and Uniqueness for the Eight-Particle Three-Dimensional
 Morse Cluster at \texorpdfstring{$\rho = 3$}{rho = 3}}
 
 \author{\ManuscriptAuthor\thanks{Project supervision, research direction, and
@@ -82,14 +80,22 @@ verification review: Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
 Prepared with AI-assisted proof exploration, \textsf{Lean}~4 formalization,
 manuscript drafting, and independent cross-model technical auditing by
 \textbf{Claude, Gemini, and GPT}; Keqin~Hu assumes full scientific and academic
-responsibility for all claims and proofs.  The $83$ hand-written core
-\textsf{Lean}~4 modules and shard generators (\texttt{verify.py}) are archived
-at \RepoURL{} under \texttt{lean/Conjectures/MorseAnd2DLJ/Morse8Lean/}; the
-$388$ per-graph JSON summaries, kernel audit logs, and \texttt{m8\_engine}
-sources are archived under \texttt{studies/morse8-global-optimality/evidence/}
-(\texttt{morse8\_data/}, \texttt{logs/}, and \texttt{m8\_engine/});
-regenerating all $9{,}280$ modules requires supplying the external
-\texttt{morse3d} certificate archive
+responsibility for all claims and proofs.  The $86$ hand-written core
+\textsf{Lean}~4 modules ($3$ shared foundation modules plus $83$ modules in
+\texttt{Morse8Lean/}) and shard generators (\texttt{verify.py}) are archived
+at \RepoURL{} under \texttt{lean/Conjectures/MorseAnd2DLJ/}; the $388$
+per-graph JSON summaries, kernel audit logs, and \texttt{m8\_engine} sources
+are archived under \texttt{studies/morse8-global-optimality/evidence/}
+(\texttt{morse8\_data/}, \texttt{logs/}, and \texttt{m8\_engine/}), where the
+three core summary coefficient JSON files
+(\texttt{cell\_coefficients.json}, \texttt{orbit\_coefficients.json},
+\texttt{projection\_coefficients.json}) and the $83$ \texttt{Morse8Lean/}
+modules remain in the working tree.  The $385$ per-orbit JSON files of
+\texttt{evidence/morse8\_data/orbits/} are preserved in the immutable tag
+\texttt{v3.0-pre-overhaul-archive} with sibling pointer
+\texttt{orbits.ARCHIVE.md}; a full orbit replay requires restoring
+\texttt{orbits/} and supplying the external \texttt{MORSE8\_ARCHIVES} and
+\texttt{MORSE3D\_ROOT} archives
 (\texttt{verify.py -{}-archives ... -{}-clusters ...}).}\\[2pt]
 \small \ManuscriptAffiliation\\[2pt]
 \small \ManuscriptEmail}
@@ -150,6 +156,20 @@ proof $\cdot$ Lean~4
 \medskip
 \noindent\textbf{MSC 2020:} 90C26, 90C22, 52C25, 68V20, 81V55.
 \end{abstract}
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+Every logical, combinatorial, analytic, and numerical deduction from the
+definitions of \code{morsePair 3}, \code{Morse8.E}, \code{GlobalMinimizer},
+\code{congruent}, and the explicit $\Dtwod$ orbit model to
+\code{Morse8.unique\_unconditional} is checked directly by the \LeanV{}
+kernel with zero \code{sorry} and axioms restricted to
+\code{[propext, Classical.choice, Quot.sound]}. No external conic solver,
+Python generator, floating-point routine, or unverified certificate replayer
+lies in the trusted computing base; the trusted base consists solely of the
+\LeanV{} kernel, the standard Mathlib axioms, and human inspection that the
+formal definitions faithfully represent the physical three-dimensional Morse
+cluster problem.
+\end{fcVerificationBox}
 
 % ===========================================================================
 \section{Introduction}
@@ -285,8 +305,9 @@ full stabilizer is exactly $\Dtwod$), such that:
   \end{equation}
 \end{enumerate}
 In \LeanV{}, this theorem is proved unconditionally with zero hypotheses as
-\code{Morse8.unique\_unconditional}, with $\Dtwod$ invariance established by
-\code{Morse8.critical\_symmetry} and \code{Morse8.generator\_relations}.
+\code{Morse8.unique\_unconditional}; $\Dtwod$ invariance is established by
+the declarations \code{Morse8.critical\_symmetry} and
+\code{Morse8.generator\_relations}.
 \end{theorem}
 
 \begin{remark}[Unrestricted versus collision-free minimization]
@@ -588,6 +609,26 @@ $\Ycrit$ (\code{Morse8.criticalPoint}), evaluated at the rational center
 \label{tab:d2d-orbits}
 \end{table}
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_morse_landscape.pdf}
+\caption{Three certified ingredients of the $\rho=3$ ground state. (a)~The
+untruncated Morse pair potential $V_3(r)$ with its unique minimum
+$V_3(1)=-1$; markers show the seven distance orbits of
+Table~\ref{tab:d2d-orbits} (all $28$ pairs), and the dashed line
+$V_3=-0.3$ is the weak-pair threshold of \eqref{eq:weak-graph}. (b)~An
+orthographic view of the exact $\Dtwod$ configuration $\Ycrit=M(x^\star)$
+from the four-parameter orbit model \eqref{eq:d2d-model} at the rational
+centre $(c_0,c_1,c_2,c_3)$ of Section~\ref{sec:local-rigidity}; edges are
+coloured by pair distance (navy $r<1$, teal $1\le r<1.5$, dashed coral
+$r\ge1.5$, the four weak edges $\{(0,2),(0,3),(1,2),(1,3)\}$). (c)~Certified
+energy levels: seven-point retained floor
+$L_7=-4388240251/250000000$ (off scale), strict upper witness bound
+$\Ueight=-2204290079/10^8$, and $E_8(\Ycrit)\approx-22.042900790869$, with
+the certified gap $\Ueight-E_8(\Ycrit)\approx 8.689\times10^{-10}$.}
+\label{fig:landscape}
+\end{figure}
+
 \subsection{Rational exponential enclosures, upper witness, and weak-pair budget}
 
 To evaluate $V_3(r)$ rigorously in rational arithmetic inside the kernel
@@ -739,8 +780,9 @@ by the kernel:
   (\code{sevenProjected}), and
   $10$ orbit-split quadratic-certificate trees (totaling $480$ quadratic
   certificates across $10$ septet orbit groups).
-\item \emph{Closure of the $\Dfiveh$ candidate graph $G_{2380}$.}  Mask $2380$
-  has $5$ weak edges $\{(0,3),(0,4),(1,2),(1,4),(2,3)\}$, forming the
+\item \emph{Closure of the $\Dfiveh$ candidate graph $G_{2380}$.}
+  Mask~$2380$
+  has $5$ weak edges $\{(0,3)$, $(0,4)$, $(1,2)$, $(1,4)$, $(2,3)\}$, forming the
   equatorial $5$-cycle $C_5$ plus the two apex vertices $\{5,6\}$
   ($\abs{\Aut(G_{2380})} = 20$).  A chain of $38$ orbit-cut reductions
   (\code{Orbit7\_2380}, $38$ quadratic certificates) confines any competitor
@@ -1230,7 +1272,9 @@ leaves):
 \end{itemize}
 Thus \code{Morse8.graph\_390} proves unconditionally that every
 \code{Physical 390 X} satisfies
-$\code{Localized}\ X\ (\code{reference centreLarger})\ \code{limitsLarger.distance}$.
+\[
+  \code{Localized}\ X\ (\code{reference centreLarger})\ \code{limitsLarger.distance}.
+\]
 
 \subsection{Reference transfer and quantitative Procrustes gluing}
 
@@ -1380,19 +1424,87 @@ generation from the frozen certificate data (\code{verify.py},
 \code{cluster\_charts.py}) emits $9{,}194$ generated modules alongside the
 $86$ hand-written core Lean files ($3$ shared foundation modules in
 \code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/} plus $83$ files in \code{Morse8Lean/}),
-totaling exactly $9{,}280$ Lean modules.  The git repository archives all $86$
-hand-written core Lean files and generator scripts under
+totaling exactly $9{,}280$ Lean modules.  The git repository retains all $86$
+hand-written core Lean files ($3$ shared foundation modules plus $83$
+\code{Morse8Lean/} modules) and generator scripts under
 \code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/}, and the $388$
 per-graph JSON summaries, \code{m8\_engine} sources, and complete kernel audit
 logs under \code{studies/\allowbreak morse8-global-optimality/\allowbreak evidence/} (\code{morse8\_data/},
-\code{m8\_engine/}, \code{logs/}); the $9{,}194$ generated shard modules and
+\code{m8\_engine/}, \code{logs/}).  Of the data files under
+\code{evidence/morse8\_data/}, the three core summary coefficient JSON files
+(\code{cell\_coefficients.json}, \code{orbit\_coefficients.json},
+\code{projection\_coefficients.json}) remain in the working tree, whereas the
+$385$ per-orbit JSON files of \code{evidence/morse8\_data/orbits/} ($286\,\mathrm{MB}$)
+are preserved in the immutable tag \code{v3.0-pre-overhaul-archive} with sibling
+pointer \code{orbits.ARCHIVE.md}; restoring them in place is a single
+\code{git checkout v3.0-pre-overhaul-archive -{}- ...} followed by
+\code{git restore -{}-staged ...}.  The $9{,}194$ generated shard modules and
 external \code{morse3d} certificate archives (\code{*.json.gz}) are omitted from
 git for size, so independent end-to-end regeneration via
-\code{verify.py -{}-archives ... -{}-clusters ...} requires the external
-\code{morse3d} archive.  Running \code{verify.py} without both options is a
-core-only verification: it does not generate \code{CombinedResult} and therefore
-does not check \code{unique\_unconditional}.  Table~\ref{tab:audit} summarizes the verified kernel
+\code{verify.py -{}-archives ... -{}-clusters ...} requires both the restored
+\code{orbits/} directory and the external \code{MORSE8\_ARCHIVES} and
+\code{MORSE3D\_ROOT} archives.  Without \code{orbits/}, \code{Morse8Lean/orbit\_data.py}
+raises a \code{FileNotFoundError} with the restore command; running
+\code{verify.py} without both archive options is a core-only verification that
+does not generate \code{CombinedResult} and therefore does not check
+\code{unique\_unconditional}.  Table~\ref{tab:audit} summarizes the verified kernel
 audit from \code{phase15\_kernel.log}.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+  \node[fcBox, text width=2.3cm] (defs) at (1.3,0)
+    {\textbf{Definitions}\\[1pt]\scriptsize\ttfamily morsePair 3\\
+     Morse8.E\\ GlobalMinimizer\\ congruent};
+  \node[fcNode, text width=3.5cm] (core) at (5.0,1.05)
+    {\textbf{Hand-written core}\\[1pt]\small $86$ modules\\
+     \scriptsize $3$ shared foundation\\ $+\ 83$ \texttt{Morse8Lean/}};
+  \node[fcNode, text width=3.5cm] (gen) at (5.0,-1.05)
+    {\textbf{Generated shards}\\[1pt]\small $9{,}194$ modules\\
+     \scriptsize $2{,}203$ fresh\\ $+\ 7{,}077$ SHA-256 reused};
+  \node[fcAccent, text width=2.1cm] (mods) at (8.7,0)
+    {\textbf{Total}\\[1pt]\small $9{,}280$\\ modules};
+  \node[fcNode, text width=2.7cm] (kernel) at (11.7,0)
+    {\textbf{Lean 4.36.0 kernel}\\[1pt]\scriptsize $0$ errors, $0$ warnings\\
+     $0$ \texttt{sorry}/\texttt{admit}\\ $0$ \texttt{native\_decide}};
+  \node[fcAccent, text width=3.3cm] (thm) at (15.1,0)
+    {\textbf{\scriptsize\ttfamily Morse8.\\ unique\_unconditional}\\[1pt]\scriptsize
+     $2{,}253{,}101$ declarations\\ $336{,}127$ exported theorems\\
+     $2{,}300{,}620$ transitive deps};
+  \draw[fcArrow] (defs.east) -- ++(0.55,0) |- (core.west);
+  \draw[fcArrow] (defs.east) -- ++(0.55,0) |- (gen.west);
+  \draw[fcArrow] (core.east) -- (mods.west);
+  \draw[fcArrow] (gen.east) -- (mods.west);
+  \draw[fcArrow] (mods.east) -- (kernel.west);
+  \draw[fcArrow] (kernel.east) -- (thm.west);
+  \node[fcNode, text width=4.8cm] (audit) at (11.7,-2.25)
+    {\textbf{Independent audit}\\[1pt]\scriptsize $2$ process replays, identical
+     SHA-256 \texttt{14a42860...e6b25f}\\ $19/19$ statement-hash lock};
+  \draw[fcArrow] (kernel.south) -- (audit.north);
+  \node[fcBox, text width=15.6cm] (tcb) at (8.2,-4.30)
+    {\textbf{Trust boundary.}\ \scriptsize Trusted base: the Lean~4.36.0 kernel,
+     the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, and human
+     inspection that the formal definitions faithfully represent the physical
+     three-dimensional Morse cluster problem. Outside the trusted base: Clarabel/CVXOPT
+     conic solvers, Python generators, floating-point routines, and any unverified
+     certificate replayer.};
+  \node[fcLabel, text width=15.6cm] (data) at (8.2,-5.75)
+    {Data in tree: $3$ core coefficient JSONs and all $86$ core modules;
+     \texttt{evidence/morse8\_data/orbits/} ($385$ files) archived in tag
+     \texttt{v3.0-pre-overhaul-archive} (\texttt{orbits.ARCHIVE.md}); full replay
+     needs restored \texttt{orbits/} plus external \texttt{MORSE8\_ARCHIVES} and
+     \texttt{MORSE3D\_ROOT}.};
+\end{tikzpicture}%
+}
+\caption{Verification architecture and trust boundary of the unconditional
+proof. Hand-written core modules ($86=3+83$) and generated shards
+($9{,}194=2{,}203+7{,}077$) total $9{,}280$ Lean modules; the kernel checks
+every deduction down to \texttt{Morse8.unique\_unconditional} with standard
+axioms only, and two independent audit replays produce identical output
+hashes.}
+\label{fig:architecture}
+\end{figure}
 
 \begin{table}[!htbp]
 \centering
@@ -1474,6 +1586,7 @@ that our formal definitions faithfully represent the physical three-dimensional
 Morse cluster problem.
 
 \medskip
+\begin{sloppypar}
 \noindent\textbf{Relation to the structural phase transition at $N = 8$.}
 In \code{MorseSeparationAndTransition.lean}, the theorem
 \code{morse8\_structural\_phase\_transition} proves that if every global
@@ -1487,6 +1600,7 @@ crossover existence \code{exists\_morse8\_energy\_crossover}).  Our
 \code{Morse8.unique\_unconditional} completely discharges the $\rho = 3$
 global-optimality half unconditionally inside Lean.  Three natural problems
 remain open:
+\end{sloppypar}
 
 \begin{problem}[Unconditional global optimality for $M_8(6.0)$ and the exact transition point $\rho_c$]
 \label{prob:m8-rho6}

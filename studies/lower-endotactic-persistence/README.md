@@ -25,7 +25,7 @@ Building only `Conjectures.LowerEndotacticPersistence.Main` does **not** compile
 
 ## Contents
 
-- `paper/` — 22-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 20-page manuscript source, bibliography and compiled `main.pdf`.
 - No `evidence/` directory is distributed; superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
