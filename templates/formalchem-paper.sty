@@ -1,0 +1,301 @@
+%% formalchem-paper.sty
+%% FormalChem Research Series -- unified, non-intrusive publication style.
+%% Version: 1.0 (2026-12-23)
+%%
+%% Owns: page geometry, running heads, series masthead, first-page metadata
+%%       strip, colour palette, captions, booktabs tables, TikZ node styles,
+%%       hyperref setup and the verification-boundary box.
+%% Does NOT own: theorem environments, bibliography packages (natbib/biblatex),
+%%       or any paper-specific math shorthand.
+%%
+%% Options:
+%%   nofont  skip loading lmodern (use when the paper loads newtxtext/newtxmath)
+%%
+%% Usage (see templates/README.md for the full migration contract):
+%%   \usepackage[numbers,sort&compress]{natbib}   % or author-year, if used
+%%   % newtxtext,newtxmath (with [nofont]) or nothing (default lmodern)
+%%   \usepackage{formalchem-paper}                % or \usepackage[nofont]{formalchem-paper}
+%%   \usepackage{cleveref}                        % strictly after formalchem-paper
+%%   \fcPaperMeta{slug=..., domain=..., level=..., shorttitle=..., pdftitle=...}
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{formalchem-paper}[2026/12/23 v1.0 FormalChem Research Series style]
+
+% ---------------------------------------------------------------------------
+% Options
+% ---------------------------------------------------------------------------
+\newif\iffc@nofont
+\DeclareOption{nofont}{\fc@nofonttrue}
+\DeclareOption*{%
+  \PackageWarning{formalchem-paper}{Unknown option `\CurrentOption' ignored}%
+}
+\ProcessOptions\relax
+
+% ---------------------------------------------------------------------------
+% Fonts and micro-typography
+% ---------------------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\iffc@nofont\else
+  \RequirePackage{lmodern}
+\fi
+\RequirePackage{microtype}
+\setlength{\emergencystretch}{3em}
+
+% ---------------------------------------------------------------------------
+% Page geometry and running heads
+% ---------------------------------------------------------------------------
+\RequirePackage[a4paper,margin=2.2cm,headheight=14pt,footskip=24pt]{geometry}
+\RequirePackage{fancyhdr}
+
+% ---------------------------------------------------------------------------
+% Colour palette (shared with templates/formalchem_figstyle.py)
+% ---------------------------------------------------------------------------
+\RequirePackage[dvipsnames]{xcolor}
+\definecolor{fcNavy}{HTML}{1B365D}
+\definecolor{fcTeal}{HTML}{1D6F8A}
+\definecolor{fcAmber}{HTML}{B45309}
+\definecolor{fcCoral}{HTML}{B91C1C}
+\definecolor{fcSlate}{HTML}{475569}
+\definecolor{fcTint}{HTML}{F4F7FA}
+\definecolor{fcRule}{HTML}{CBD5E1}
+
+% ---------------------------------------------------------------------------
+% Tables, captions, URLs
+% ---------------------------------------------------------------------------
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage[font=small,labelfont=bf,skip=8pt]{caption}
+\RequirePackage{xurl}
+
+% ---------------------------------------------------------------------------
+% Graphics: TikZ node styles and lightweight tcolorbox
+% ---------------------------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,backgrounds}
+
+\tikzset{
+  fcNode/.style={
+    draw=fcNavy, line width=0.5pt, fill=white, rounded corners=1.5pt,
+    font=\small\sffamily, text=fcNavy, align=center, inner sep=4pt
+  },
+  fcBox/.style={
+    draw=fcRule, line width=0.5pt, fill=fcTint, rounded corners=2pt,
+    font=\small\sffamily, align=center, inner sep=5pt
+  },
+  fcAccent/.style={
+    draw=fcTeal, line width=0.7pt, fill=white, rounded corners=1.5pt,
+    font=\small\sffamily\bfseries, text=fcNavy, align=center, inner sep=4pt
+  },
+  fcArrow/.style={
+    -{Stealth[length=2.2mm,width=1.5mm]}, draw=fcSlate, line width=0.6pt
+  },
+  fcLabel/.style={
+    font=\scriptsize\sffamily, text=fcSlate, inner sep=2pt
+  }
+}
+
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% ---------------------------------------------------------------------------
+% Section headings (titlesec; compatible with cleveref and \appendix)
+% ---------------------------------------------------------------------------
+\RequirePackage{titlesec}
+\titleformat{\section}
+  {\normalfont\Large\sffamily\bfseries\color{fcNavy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\normalfont\large\sffamily\bfseries\color{fcNavy}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\sffamily\bfseries\color{fcSlate}}{\thesubsubsection}{0.5em}{}
+\titleformat{\paragraph}[runin]
+  {\normalfont\normalsize\sffamily\bfseries\color{fcNavy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .5ex minus .2ex}{1.1ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex minus .2ex}{0.7ex plus .2ex}
+\titlespacing*{\subsubsection}{0pt}{1.4ex plus .3ex minus .2ex}{0.5ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{1.2ex plus .3ex minus .2ex}{0.6em}
+
+% ---------------------------------------------------------------------------
+% Hyperref (loaded here so every paper gets identical link and metadata policy)
+% ---------------------------------------------------------------------------
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=fcNavy,
+  citecolor=fcTeal,
+  urlcolor=fcNavy,
+  pdfauthor={FormalChem Collaboration}
+}
+
+% ---------------------------------------------------------------------------
+% Paper metadata: \fcPaperMeta{key=value, ...} (several brace groups allowed)
+% Keys: slug, domain, level, shorttitle, pdftitle, lean, subject, keywords
+% ---------------------------------------------------------------------------
+\def\fc@slug{}
+\def\fc@domain{---}
+\def\fc@level{Kernel-verified}
+\def\fc@shorttitle{}
+\def\fc@pdftitle{}
+\def\fc@lean{Lean 4.36.0}
+\def\fc@subject{}
+\def\fc@keywords{}
+
+\pgfkeys{
+  /fcmeta/.is family, /fcmeta/.cd,
+  slug/.store in=\fc@slug,
+  domain/.store in=\fc@domain,
+  level/.store in=\fc@level,
+  shorttitle/.store in=\fc@shorttitle,
+  pdftitle/.store in=\fc@pdftitle,
+  lean/.store in=\fc@lean,
+  subject/.store in=\fc@subject,
+  keywords/.store in=\fc@keywords
+}
+
+\newcommand{\fc@syncmeta}{%
+  \ifx\fc@shorttitle\@empty
+    \ifx\fc@pdftitle\@empty
+      \def\fc@shorttitle{FormalChem Research Series}%
+    \else
+      \let\fc@shorttitle\fc@pdftitle
+    \fi
+  \fi
+  \ifx\fc@pdftitle\@empty
+    \ifx\fc@slug\@empty\else
+      \edef\fc@pdftitle{\fc@slug}%
+    \fi
+  \fi
+  \hypersetup{
+    colorlinks=true,
+    linkcolor=fcNavy,
+    citecolor=fcTeal,
+    urlcolor=fcNavy,
+    pdfauthor={FormalChem Collaboration},
+    pdftitle={\fc@pdftitle}
+  }%
+  \ifx\fc@subject\@empty\else
+    \hypersetup{pdfsubject={\fc@subject}}%
+  \fi
+  \ifx\fc@keywords\@empty\else
+    \hypersetup{pdfkeywords={\fc@keywords}}%
+  \fi
+}
+
+\newcommand{\fcPaperMeta}[1]{%
+  \pgfkeys{/fcmeta/.cd,#1}%
+  \fc@syncmeta
+  \@ifnextchar\bgroup{\fc@meta@again}{}%
+}
+\newcommand{\fc@meta@again}[1]{\fcPaperMeta{#1}}
+
+% ---------------------------------------------------------------------------
+% Running heads: first page plain (no rule), subsequent pages with thin rule
+% ---------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{fcSlate}\fc@shorttitle}
+\fancyhead[R]{\footnotesize\sffamily\color{fcNavy}FormalChem Research Series}
+\fancyfoot[C]{\footnotesize\sffamily\color{fcSlate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{%
+  {\color{fcRule}\hrule height\headrulewidth width\headwidth}%
+  \vskip-\headrulewidth
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\footnotesize\sffamily\color{fcSlate}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% ---------------------------------------------------------------------------
+% Series masthead and first-page metadata strip
+% ---------------------------------------------------------------------------
+\newcommand{\fc@masthead}{%
+  \noindent\begin{minipage}{\textwidth}
+    \raggedright
+    {\sffamily\bfseries\fontsize{8}{9.6}\selectfont\color{fcNavy}%
+      FORMALCHEM RESEARCH SERIES\,\textperiodcentered\, MACHINE-CHECKED CHEMISTRY\par}
+    \vspace{3pt}%
+    {\color{fcNavy}\rule{\textwidth}{0.7pt}\par}
+    \vspace{1pt}%
+    {\color{fcTeal}\rule{3.2cm}{0.4pt}\par}
+  \end{minipage}\par
+  \vspace{1.3em}%
+}
+
+\newcommand{\fc@metacell}[2]{%
+  {\sffamily\bfseries\fontsize{6.4}{7.6}\selectfont\color{fcSlate}%
+    \MakeUppercase{#1}}\par\vspace{1.5pt}%
+  {\sffamily\fontsize{8.2}{9.8}\selectfont\color{fcNavy}#2}%
+}
+
+\newcommand{\fc@metastrip}{%
+  \noindent
+  \begin{tcolorbox}[
+      enhanced, colback=fcTint, colframe=fcRule,
+      boxrule=0.4pt, arc=2pt, outer arc=2pt,
+      left=8pt, right=8pt, top=5pt, bottom=5pt,
+      width=\textwidth, before skip=0pt, after skip=0pt
+    ]
+    \footnotesize
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\hsize=1.3\hsize}X
+        >{\raggedright\arraybackslash\hsize=1.15\hsize}X
+        >{\raggedright\arraybackslash\hsize=1.05\hsize}X
+        >{\raggedright\arraybackslash\hsize=0.5\hsize}X@{}}
+      \fc@metacell{Study slug}{\texttt{\footnotesize\fc@slug}} &
+      \fc@metacell{Domain}{\fc@domain} &
+      \fc@metacell{Verification level}{\fc@level} &
+      \fc@metacell{Lean version}{\fc@lean} \\
+    \end{tabularx}
+  \end{tcolorbox}%
+}
+
+% ---------------------------------------------------------------------------
+% Title block: masthead + title + authors + date + metadata strip
+% ---------------------------------------------------------------------------
+\def\fc@maketitle{%
+  \null
+  \vskip 0.4em
+  \fc@masthead
+  \begin{center}%
+    \let\footnote\thanks
+    {\LARGE\bfseries\color{fcNavy}\@title\par}%
+    \vskip 1.0em
+    {\large\lineskip .5em
+      \begin{tabular}[t]{c}\@author\end{tabular}\par}%
+    \ifx\@date\@empty\else
+      \vskip 0.7em
+      {\normalsize\color{fcSlate}\@date\par}%
+    \fi
+  \end{center}%
+  \vskip 0.8em
+  \fc@metastrip
+  \par\vskip 0.7em
+}
+\AtBeginDocument{\let\@maketitle\fc@maketitle}
+
+% ---------------------------------------------------------------------------
+% Verification-boundary box
+%   \begin{fcVerificationBox}[Optional title] ... \end{fcVerificationBox}
+% ---------------------------------------------------------------------------
+\newtcolorbox{fcVerificationBox}[1][]{%
+  enhanced, breakable,
+  colback=fcTint, colframe=fcRule,
+  boxrule=0.4pt, arc=2pt, outer arc=2pt,
+  leftrule=0pt, borderline west={2.5pt}{0pt}{fcNavy},
+  left=9pt, right=9pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt,
+  title={#1},
+  fonttitle=\small\sffamily\bfseries,
+  coltitle=fcNavy, colbacktitle=fcTint,
+  toptitle=0pt, bottomtitle=3pt, titlerule=0pt
+}
+
+% ---------------------------------------------------------------------------
+% Breakable monospace paths and Lean identifiers
+% ---------------------------------------------------------------------------
+\DeclareRobustCommand{\codepath}[1]{{\small\path{#1}}}
+
+\endinput
