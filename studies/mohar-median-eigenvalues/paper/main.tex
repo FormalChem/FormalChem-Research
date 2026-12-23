@@ -337,17 +337,60 @@ For every $s \ge 6$ and $x \in [-d, d]$ ($d = s^2 + 1$), $\log|x^2 - s^2| \le \v
 \end{proposition}
 
 \begin{proof}
-At $x = \pm s$, $\varphi_s(-s) \ge \varphi_s(s) = A(s) \ge \delta > 0 = \log 0$. On $(-s, d] \setminus \{s\}$, let $z = x - s$ and $y = |z|/w(s) > 0$. Applying $\log u \le u - 1$ to both factors in $|x^2 - s^2| = (2r\sqrt{s})\cdot y \cdot (1 + \frac{z}{2s})$, with $Kz^2 = \frac{1}{2}y^2$, $r^2 = sw^2$, gives
+Throughout $s\ge6$; the following elementary rational bounds are used repeatedly:
+\[
+\begin{gathered}
+  0<e\le\frac1{500},\quad 0<w=\frac r{\sqrt s}\le\frac{11}{24},\quad D\ge30,\quad
+  12s\le5D,\quad s^4\le V,\\
+  K\ge2,\quad T\le\frac1{250},\quad
+  B\le\frac1{10},\quad g\ge2s,\quad A\ge\delta .
+\end{gathered}
+\]
+They follow directly from $s\ge6$ (for example $V-s^4=2s^3-s^2+2s+1>0$, $e=(K-T)/V\le K/V\le50/(121s^3)\le1/500$, $w\le(11/10)/\sqrt6<11/24$, and $g\ge2s$ is part of the same bound package verified in the Lean module \texttt{LargeD.lean}). At $x = \pm s$, $\varphi_s(-s) \ge \varphi_s(s) = A(s) \ge \delta > 0 = \log 0$. On $(-s, d] \setminus \{s\}$, let $z = x - s$ and $y = |z|/w(s) > 0$. Applying $\log u \le u - 1$ to both factors in $|x^2 - s^2| = (2r\sqrt{s})\cdot y \cdot (1 + \frac{z}{2s})$, with $Kz^2 = \frac{1}{2}y^2$ and $r^2 = sw^2$, gives
 \[
   q_s(z) - \log|x^2 - s^2| \ge \delta + \frac{(y-1)^2}{2} + 4er^2 z - ez^3(4s + z).
 \]
 Positivity holds in five regimes:
 \begin{enumerate}[label=(\arabic*),leftmargin=2em]
-  \item \emph{Near-root ($0 < y \le 2$)}: using $y(y+1) \le 6$, $y^4 \le 1 + 15|y-1|$, $e \le 1/500$, $w \le 11/24$, completing the square in $|y-1|$ with center $C = 7/250$ gives $\ge 1/125000 > 0$.
-  \item \emph{Central-left ($-2s < z < 0$, $y \ge 2$)}: $z^3(4s+z) < 0$ and $4er^2 w \le 1/4$, leaving $\ge \delta + \frac{(y-2)(2y-1)}{4} \ge \delta > 0$.
-  \item \emph{Central-right ($0 \le z \le D/3$, $y \ge 2$)}: $12s \le 5D$ gives $z(4s+z) \le V/4$ and $ez(4s+z) < K/4$, leaving $\ge \delta + \frac{(y-2)(3y-2)}{8} \ge \delta > 0$.
-  \item \emph{Far-right ($D/3 \le z \le D$)}: $q_s(z) - q_s(D) = (D-z)[ez^2(Y+z) - B - T(D+z)] \ge 0$ gives $q_s(z) \ge q_s(D) > A + \frac{D}{2s} + \rho$, while $\log(s/7) \le s/7 - 1$, $\log 7 \le 3\log 2 - 1/8$, $\log(2r) \ge \log 2 + 1/11$ give $\log(d^2 - s^2) < A + \frac{D}{2s} + \rho$.
-  \item \emph{Left tail ($-d \le x < -s$)}: with $v = -s - x \in (0, D]$, $\varphi_s(-s-v) = U + Sv + v^2[T + e(D-v)(Y+v)] > U + Sv \ge \log(v(2s+v))$ by $\log u \le u - 1$ on $gv$ and $1 + \frac{v}{2s}$. \qedhere
+  \item \emph{Near-root ($0 < y \le 2$)}: here $|z|=wy\le (11/24)\cdot2<1$ and $0<y\le2$. Using $y(y+1)\le6$, $y^4\le1+15|y-1|$, $e\le1/500$, $w\le11/24$ and completing the square in $|y-1|$ with center $C=7/250$, the right-hand side is at least $1/125000>0$; this is a purely rational inequality in $y$ and $w$ on the compact range $0<y\le2$, $0<w\le11/24$.
+  \item \emph{Central-left ($-2s < z < 0$, $y \ge 2$)}: $z^3(4s+z) < 0$, so $-ez^3(4s+z)>0$; writing $z=-wy$ and using $4er^2 w\le4(1/500)(121/100)(11/24)<1/4$, we get $4er^2 z\ge -y/4$ and hence
+  \[
+    \delta+\frac{(y-1)^2}{2}-\frac y4
+    =\delta+\frac{(y-2)(2y-1)}{4}\ge\delta>0.
+  \]
+  \item \emph{Central-right ($0 \le z \le D/3$, $y \ge 2$)}: since $5D-12s=5s^2-17s+5>0$ for $s\ge6$, we have $12s\le5D$, and the monotone function $z(4s+z)$ on $[0,D/3]$ satisfies
+  \[
+    z(4s+z)\le \frac D3\Bigl(4s+\frac D3\Bigr)\le\frac V4
+  \]
+  (equivalently $4D(12s+D)\le9DY$, i.e.\ $48s+4D\le9Y$, which is $5s^2-17s+5\ge0$). Consequently
+  \[
+    ez^3(4s+z)=e\,z^2\cdot z(4s+z)\le e\,w^2y^2\frac V4
+    =\frac{(K-T)r^2}{4s}y^2\le\frac{K r^2}{4s}y^2=\frac{y^2}{8},
+  \]
+  using $eV=K-T$ and $Kr^2/s=kr^2=1/2$. Hence
+  \[
+    \delta+\frac{(y-1)^2}{2}-\frac{y^2}{8}
+    =\delta+\frac{(y-2)(3y-2)}{8}\ge\delta>0.
+  \]
+  \item \emph{Far-right ($D/3 \le z \le D$)}: since $q_s(D)=A+BD+KD^2-eD^3(4s+D)$ and $q_s$ is quartic, a direct expansion gives
+  \[
+    q_s(z) - q_s(D) = (D-z)\bigl[ez^2(Y+z) - B - T(D+z)\bigr].
+  \]
+  On $D/3\le z\le D$ we have $e z^2(Y+z)\ge eD^2Y/9=(K-T)D/9$ and $B+T(D+z)\le B+2TD$; the inequality $9(B+2TD)<(K-T)D$ is elementary for $s\ge6$ (after clearing denominators it is a rational inequality with positive leading term), so the bracket is positive and $q_s(z)\ge q_s(D)$. Moreover $q_s(D)>A+\frac D{2s}+\rho$ by the same expansion at $z=D$ (where $eD^3(4s+D)<\rho$ and $KD^2+BD>\frac D{2s}+\rho$; both are direct from the displayed bounds and $s\ge6$). Finally $\log(s/7)\le s/7-1$, $\log 7\le3\log2-1/8$, $\log(2r)\ge\log2+1/11$ give
+  \[
+    \log(d^2-s^2)=\log\bigl((s^2+1)^2-s^2\bigr)<A+\frac{D}{2s}+\rho<q_s(z).
+  \]
+  \item \emph{Left tail ($-d \le x < -s$)}: with $v = -s - x \in (0, D]$, the identity
+  \[
+    \varphi_s(-s-v)=U+Sv+v^2\bigl[T+e(D-v)(Y+v)\bigr]>U+Sv
+  \]
+  holds because $T,e,D-v,Y+v>0$; and $U+Sv\ge\log(v(2s+v))$: using $\log u\le u-1$ on $gv$ and on $1+\frac v{2s}$,
+  \[
+    \log(v(2s+v))=\log(2sv)+\log\Bigl(1+\frac v{2s}\Bigr)
+    \le \log(2sv)+\frac v{2s}
+    =U+Sv-\bigl(-1+gv-\log(gv)\bigr)\le U+Sv,
+  \]
+  since $gv\ge0$ and $\log u\le u-1$ gives $\log(gv)\ge1-gv$. \qedhere
 \end{enumerate}
 \end{proof}
 
@@ -365,12 +408,40 @@ $E\!\left(\frac{156}{25}\right) < -\frac{1}{2000}$ and $E'(s) \le -\frac{1}{20s}
 \end{proposition}
 
 \begin{proof}
-At $s_0 = 156/25$, one application of $\log t_0 \le t_0 - 1$ reduces $E(s_0)$ to an exact rational number $\approx -0.000557845 < -1/2000$. For $s \ge 6$, $E'(s) = \frac{3}{4s} - \frac{g'(s)}{2g(s)} + R'(s)$. With $Q(s) := e(s)s^3$, direct differentiation gives $Q'(s) \ge 0$, hence $g'(s) \ge 8ks$ while $g(s) \le 4k(s^2 + 4)$, so $\frac{g'(s)}{g(s)} \ge \frac{9}{5s}$ and $-\frac{g'(s)}{2g(s)} \le -\frac{9}{10s}$. For the second term of $R(s)$, $H > 0$, $sH' \le 5H$, and $s(D^3 Y)' \ge 6(D^3 Y)$ make its derivative $\le 0$. For the first term, $\left(\frac{2kF}{V}\right)' \le \frac{1}{10s}$ is equivalent to nonnegativity of $P_8(s) := 121 V(s)^2 - 1000s(F'(s)V(s) - F(s)V'(s))$, which in $t = s - 6 \ge 0$ has strictly positive coefficients:
+At $s_0=156/25$ define
+\[
+  t_0:=\frac{16r^2 s_0^3}{g(s_0)^2},\qquad
+  E(s_0)=\frac14\log t_0-\frac34+\frac\delta2+R(s_0).
+\]
+One application of $\log t_0\le t_0-1$ shows that the rational number
+\[
+\begin{aligned}
+  U_0:={}&\frac14(t_0-1)-\frac34+\frac\delta2+R(s_0)\\
+  ={}&-\frac{\scriptstyle 57928843041084831246831210183823596858273560691416518551516426544125123}
+          {\scriptstyle 103843959874641081378828170145957345006795071937742000762501216423179380000}
+  \approx -0.000557845 .
+\end{aligned}
+\]
+is an \emph{upper bound} for $E(s_0)$ (not an equality: the logarithm was replaced by its tangent); in particular $E(s_0)\le U_0<-1/2000$. This arithmetic is exact rational arithmetic on $t_0$ and the rational functions defining $R(s_0)$.
+
+For $s\ge6$, $E'(s)=\frac{3}{4s}-\frac{g'(s)}{2g(s)}+R'(s)$. Put $Q(s):=e(s)s^3=ks^4/V-\rho s^3/J$ with $J=D^3Y$. Direct differentiation gives
+\[
+  Q'(s)=\frac{2s^2\bigl(250s^8-750s^7+2000s^6-2250s^5+7445s^4+10640s^3-1339s^2-6034s-3267\bigr)}
+              {605\,D(s)^4Y(s)^2},
+\]
+and substituting $s=6+t$ ($t\ge0$) into the numerator polynomial yields
+\[
+\begin{aligned}
+  &500t^{10}+28500t^9+733000t^8+11203500t^7+112721890t^6+780371320t^5\\
+  &\quad +3766752322t^4+12527117260t^3+27500080194t^2+36030858696t+21429164520>0,
+\end{aligned}
+\]
+so $Q'(s)\ge0$. Since $g(s)=4Ks+16Qs-B(s)-\frac1{2s}$, differentiating and using $Q'\ge0$, $B'(s)\le\frac1{2s^2}$ (from the displayed bounds) gives $g'(s)\ge4K+16Q(s)/s=4ks+16e(s)s^2\ge8ks$; and $g(s)=4ks^2+16Qs-B-\frac1{2s}\le4k(s^2+4)$. Hence $g'(s)/g(s)\ge8ks/(4k(s^2+4))\ge\frac{9}{5s}$ for $s\ge6$ and $-\frac{g'(s)}{2g(s)}\le-\frac{9}{10s}$. For the second term of $R(s)$, $H>0$, $sH'\le5H$, and $s(D^3Y)'\ge6(D^3Y)$ make its derivative $\le0$. For the first term, $\left(\frac{2kF}{V}\right)'\le\frac{1}{10s}$ is equivalent to nonnegativity of $P_8(s):=121V(s)^2-1000s(F'(s)V(s)-F(s)V'(s))$, which in $t=s-6\ge0$ has strictly positive coefficients:
 \begin{align*}
   P_8(6+t) &= 223{,}590{,}025 + 274{,}608{,}700\,t + 148{,}262{,}010\,t^2 + 46{,}364{,}800\,t^3 \\
            &\quad + 9{,}270{,}171\,t^4 + 1{,}223{,}232\,t^5 + 104{,}538\,t^6 + 5{,}292\,t^7 + 121\,t^8 > 0.
 \end{align*}
-Thus $E'(s) \le \frac{3}{4s} - \frac{9}{10s} + \frac{1}{10s} = -\frac{1}{20s} < 0$.
+Thus $E'(s)\le\frac{3}{4s}-\frac{9}{10s}+\frac{1}{10s}=-\frac{1}{20s}<0$.
 \end{proof}
 
 \subsection{Pillar D: The \texorpdfstring{$32$}{32} Finite Non-Square Degrees Below \texorpdfstring{$40$}{40}}
@@ -584,14 +655,28 @@ For $d \ge 3$, define $P_d(x) := (x^2 - (d-1))(x^2 - d^2)$, the radius-$3$ ball 
 \label{prop:pd-defect}
 Let $G$ be a nonempty finite simple graph with $\Delta(G) \le d$ ($d \ge 3$).
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
-  \item If $G$ is connected, $d$-regular, and $P_d(A_G) = 0$, then a projective plane of order $d-1$ exists; moreover, either $G$ is bipartite (the incidence graph of $PG(2, d-1)$) or $G$ has order $m = (d-1)^2 + (d-1) + 1$ with $A_G^2 = (d-1)I + J$.
-  \item If $\neg\mathrm{HasProjectivePlane}(d-1)$, then $\big(d - M_2(G)\big) + \E\big[P_d(X)^2\big] \ge \frac{1}{B(d)}$.
+  \item If $G$ is connected, $d$-regular, and $P_d(A_G) = 0$, then a finite projective plane of order $d-1$ exists; moreover, either $G$ is bipartite (the incidence graph of such a plane) or $G$ has order $m = (d-1)^2 + (d-1) + 1$ with $A_G^2 = (d-1)I + J$. Here ``projective plane'' means an arbitrary finite projective plane (a symmetric $2$-$(q^2+q+1,q+1,1)$ design, i.e.\ an incidence matrix with $NN^\top=qI+J$), not only the Desarguesian plane $\mathrm{PG}(2,q)$ coordinatized by $\mathbb F_q$.
+  \item If no finite projective plane of order $d-1$ exists, then $\big(d - M_2(G)\big) + \E\big[P_d(X)^2\big] \ge \frac{1}{B(d)}$.
   \item If $d = 4$ and $G$ is connected and non-bipartite, then $P_4(A_G) \neq 0$ (even if $4$-regular), and the same defect bound holds with $B(4) = 53$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For~(a), if $G$ is connected, $d$-regular, and $P_d(A_G) = 0$, every non-Perron eigenvalue is $\pm\sqrt{d-1}$ or $-d$; if bipartite, its biadjacency matrix satisfies $NN^\top = (d-1)I + J$; if non-bipartite, $A_G^2 - (d-1)I$ has rank~$1$ with eigenvector $\mathbf{1}$, forcing $A_G^2 = (d-1)I + J$ of order $m = d^2 - d + 1$. For~(b), on every connected component that is not $d$-regular or has $P_d(A) \neq 0$, every vertex lies within distance~$3$ of either a vertex of degree $< d$ or a nonzero entry of $P_d(A)$ (contributing $\ge 1$ to $\tr(P_d(A)^2)$ by integrality), so each defect pays for at most $B(d)$ vertices. For~(c), if $G$ has a vertex of degree $< 4$, every vertex lies within distance~$3$ of a degree-deficient vertex (paying $\ge 1/53$ via $4 - M_2(G)$) or at distance~$4$ from some vertex (giving a nonzero entry of $P_4(A_G)$); if $G$ is $4$-regular and $P_4(A_G) = 0$, then~(a) forces $n = 13$ and $A_G^2 = 3I + J$. Modulo~$3$, $A_G^2 \equiv J$, hence $A_G^3 \equiv A_G J = 4J \equiv J$ and $\tr(A_G^3) \equiv 13 \equiv 1 \pmod 3$, whereas every simple graph has $\tr(A_G^3) = 6\cdot(\#\,\text{triangles}) \equiv 0 \pmod 3$, a contradiction.
+For~(a), if $G$ is connected, $d$-regular, and $P_d(A_G)=0$, every eigenvalue is a root of $(x^2-(d-1))(x^2-d^2)$; since $A_G$ is symmetric with Perron eigenvalue $d$, every other eigenvalue is $\pm\sqrt{d-1}$ or $-d$. If $G$ is bipartite with biadjacency matrix $N$, then $NN^\top=(d-1)I+J$ (for the connected $d$-regular bipartite graph with parts of size $q^2+q+1$, $q=d-1$), which is exactly the incidence matrix axiom of a finite projective plane of order $q$ (not necessarily Desarguesian). If $G$ is not bipartite, $A_G^2-(d-1)I$ has rank~$1$ (the only remaining eigenvalues are $d^2-(d-1)$ on $\mathbf 1$ and $0$), so $A_G^2=(d-1)I+J$ with $J$ of order $m=d^2-d+1$.
+
+For~(b), write $P_d(A_G)$ for the integer matrix $(A_G^2-(d-1)I)(A_G^2-d^2I)$ and let $n_G$ be the order of a connected component $H$ of $G$. By hypothesis, $H$ is not a $d$-regular component with $P_d(A_H)=0$, so either $H$ has a vertex of degree $<d$ or $P_d(A_H)\neq0$ (equivalently, on $H$ at least one of the integers $d-d_v$ and $(P_d(A_H))_{vw}$ is nonzero). Define the row defect
+\[
+  \rho_v:=(d-d_v)+\sum_w (P_d(A_H))_{vw}^2\ge0.
+\]
+Every vertex with $d_v<d$ or with a nonzero entry in its row has $\rho_v\ge1$ (integrality), and $\sum_v\rho_v = n_H(d-M_2(H)) + \tr(P_d(A_H)^2)$. We show $n_H/B(d)\le\sum_v\rho_v$ by the radius-$3$ ball argument:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item If $n_H\le B(d)$, then $\sum_v\rho_v\ge1$ (some defect exists on $H$), so $n_H/B(d)\le1\le\sum_v\rho_v$.
+\item If $n_H>B(d)$, fix any vertex $v$. The ball of radius $3$ around $v$ has at most $B(d)=1+d+d(d-1)+d(d-1)^2$ vertices (by the degree bound, layer $k$ has at most $d(d-1)^{k-1}$ vertices), hence there is $w$ with $\operatorname{dist}(v,w)\ge4$. Choosing a shortest path $v=v_0,v_1,\dots,v_4=w$ gives $(A_H^2)_{vw}=0$ and $(A_H^4)_{vw}>0$; since $v\neq w$, the diagonal term $d^2(d-1)I$ vanishes and the $A_H^2$ term vanishes, so $(P_d(A_H))_{vw}=(A_H^4)_{vw}>0$. Thus $\rho_v\ge1$ for every vertex $v$ (the argument is independent of whether $H$ is regular; in particular it covers a $d$-regular component with $P_d(A)\neq0$), and summing gives $\sum_v\rho_v\ge n_H>n_H/B(d)$.
+\end{itemize}
+Summing over components gives $\sum_v\rho_v\ge n/B(d)$ and hence, dividing by $n$,
+$\big(d-M_2(G)\big)+\E[P_d(X)^2]\ge1/B(d)$.
+
+For~(c), $d=4$ and $G$ is connected and non-bipartite. The same dichotomy with $B(4)=53$ applies: if $n>53$, every vertex has $\rho_v\ge1$ by the distance-$4$ argument, while if $n\le53$ then some defect exists because a $4$-regular graph with $P_4(A_G)=0$ would, by~(a), be bipartite or satisfy $n=13$ and $A_G^2=3I+J$. In the latter case reducing modulo~$3$ gives $A_G^2\equiv J$, hence $A_G^3\equiv A_GJ=4J\equiv J$ and $\tr(A_G^3)\equiv13\equiv1\pmod3$, whereas every simple graph has $\tr(A_G^3)=6\cdot(\#\,\text{triangles})\equiv0\pmod3$, a contradiction. Hence $\sum_v\rho_v\ge1$ and $n/53\le\sum_v\rho_v$.
 \end{proof}
 
 Penalizing the unscaled Pillar~A quartic by $g(x) := f(x) - \frac{1}{4d^4} P_d(x)^2$ preserves $g \ge 0$ on $[-d, d]$ and $g(x) \ge f(d)$ on $[\sqrt{d-1}, d]$, with Lipschitz constant $L(d) = 48d^3$. Applying Proposition~\ref{prop:pd-defect} to $g(\lambda_v)$ (and $g(-\lambda_v)$ when $\tr(A_G^3) = 0$) proves Theorem~\ref{thm:non-pp-gaps}(a) with:
@@ -812,11 +897,11 @@ All \textbf{$64$ exported public theorems} are built via \code{lake build Conjec
 Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 3$); \pathcode{lean/Conjectures/Mohar/General/MoharTheorem.lean} (+45 deps), $8{,}807$ LOC, $5$ exports: \code{mohar\_neg\_tail\_lt}, \code{mohar\_lower\_bound}, \code{mohar\_median\_bounds}, \code{mohar\_median\_abs\_bounds}, \code{mohar\_median\_abs\_bounds\_fin}. \\
 Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 2$); \pathcode{lean/Conjectures/Mohar/General/MoharAllD.lean}, $155$ LOC, $2$: \code{mohar\_median\_abs\_bounds\_ge\_two}, \code{mohar\_median\_abs\_bounds\_ge\_two\_fin}. \\
 Thm.~\ref{thm:mohar-all-d} ($d = 4$); \pathcode{lean/Conjectures/Mohar/D4/Main.lean} (+5 deps), $2{,}599$ LOC, $4$: \code{mohar\_d4\_neg\_tail\_lt\_general}, \code{mohar\_d4\_neg\_tail\_lt}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three\_general}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three}. \\
-Thm.~\ref{thm:conj64}(a); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture64Disproof.lean}, $208$ LOC, $9$: \code{petersenRook\_lower\_median\_le\_neg\_two}, \code{conjecture64\_disproved}, \code{not\_conjecture64} (+6). \\
-Thm.~\ref{thm:conj64}(b); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture64Connected.lean}, $301$ LOC, $8$: \code{connectedWitness\_connected}, \code{connectedWitness\_lower\_median\_eq\_neg\_two}, \code{conjecture64\_connected\_disproved}, \code{not\_conjecture64\_connected} (+4). \\
-Thm.~\ref{thm:conj62}(a); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture62Girth.lean}, $676$ LOC, $5$: \code{mohar\_d4\_girth7\_median\_abs\_le\_five\_fourths}, \code{mohar\_d4\_girth7\_median\_abs\_le\_sqrt\_two}, \code{mohar\_d4\_tf\_sparse\_cycles\_le\_seven\_fifths} (+2). \\
-Thm.~\ref{thm:conj62}(b--d); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture62Extensions.lean}, $1{,}032$ LOC, $21$: \code{lineGraph\_median\_abs\_le\_seven\_fifths}, \code{lineGraph\_squareFree\_cubic\_median\_abs\_le\_seven\_fifths}, \code{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}, \code{degreeEight\_moment\_matching\_tail\_obstruction}, \code{no\_degreeEight\_tail\_majorant} (+16). \\
-Thm.~\ref{thm:non-pp-gaps}(a), Thm.~\ref{thm:br6}; \pathcode{lean/Conjectures/Mohar/Extensions/NonProjectivePlaneGaps.lean}, $1{,}375$ LOC, $10$: \code{bruck\_ryser\_order\_six}, \code{not\_hasProjectivePlane\_six}, \code{projectivePlane\_spectral\_defect}, \code{mohar\_d4\_connected\_nonbipartite\_upper\_gap}, \code{mohar\_d7\_upper\_gap}, \code{mohar\_d7\_triangle\_free\_lower\_gap}, \code{mohar\_d11\_upper\_gap}, \code{mohar\_d11\_triangle\_free\_lower\_gap} (+2). \\
+Thm.~\ref{thm:conj64}(a); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture64Disproof.lean}, $208$ LOC, $9$: \code{petersenRook\_degree\_sum}, \code{petersenRook\_average\_degree}, \code{petersenRook\_average\_degree\_range}, \code{petersenRookVector\_eigen}, \code{petersenRookVector\_independent}, \code{petersenRook\_card\_eigenvalues\_le\_neg\_two}, \code{petersenRook\_lower\_median\_le\_neg\_two}, \code{conjecture64\_disproved}, \code{not\_conjecture64}. \\
+Thm.~\ref{thm:conj64}(b); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture64Connected.lean}, $301$ LOC, $8$: \code{connectedWitness\_connected}, \code{connectedWitness\_degree\_sum}, \code{connectedWitness\_average\_degree}, \code{connectedWitness\_card\_eigenvalues\_le\_neg\_two}, \code{connectedWitness\_lower\_median\_le\_neg\_two}, \code{connectedWitness\_lower\_median\_eq\_neg\_two}, \code{conjecture64\_connected\_disproved}, \code{not\_conjecture64\_connected}. \\
+Thm.~\ref{thm:conj62}(a); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture62Girth.lean}, $676$ LOC, $5$: \code{mohar\_d4\_median\_abs\_le\_five\_fourths\_of\_traces}, \code{girth7\_adjacency\_moments}, \code{mohar\_d4\_girth7\_median\_abs\_le\_five\_fourths}, \code{mohar\_d4\_girth7\_median\_abs\_le\_sqrt\_two}, \code{mohar\_d4\_tf\_sparse\_cycles\_le\_seven\_fifths}. \\
+Thm.~\ref{thm:conj62}(b--d); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture62Extensions.lean}, $1{,}032$ LOC, $21$: \code{card\_eigenvalue\_tail\_add\_finrank\_le}, \code{card\_eigenvalue\_tail\_le\_compl}, \code{median\_abs\_le\_of\_principal\_form}, \code{lower\_median\_of\_principal\_form}, \code{lower\_median\_ge\_neg\_one\_of\_induced\_cliques}, \code{median\_abs\_le\_of\_weighted\_adjacency}, \code{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}, \code{block\_tail\_le\_of\_one\_vector}, \code{median\_abs\_le\_of\_independent\_part\_vector}, \code{median\_abs\_le\_sqrt\_two\_of\_cross\_neighbor\_difference}, \code{cubic\_adjacency\_tail\_counts}, \code{edgeIncidence\_mul\_transpose}, \code{edgeIncidence\_transpose\_mul}, \code{lineGraph\_median\_abs\_le\_seven\_fifths}, \code{squareFree\_regular\_fourth\_diag}, \code{cubic\_squareFree\_fourth\_trace}, \code{lineGraph\_squareFree\_cubic\_median\_abs\_le\_seven\_fifths}, \code{projectivePlanePolynomial\_diagonal\_zero}, \code{projectivePlanePolynomial\_indefinite}, \code{degreeEight\_moment\_matching\_tail\_obstruction}, \code{no\_degreeEight\_tail\_majorant}. \\
+Thm.~\ref{thm:non-pp-gaps}(a), Thm.~\ref{thm:br6}; \pathcode{lean/Conjectures/Mohar/Extensions/NonProjectivePlaneGaps.lean}, $1{,}375$ LOC, $10$: \code{bruck\_ryser\_order\_six}, \code{not\_hasProjectivePlane\_six}, \code{projectivePlane\_spectral\_defect}, \code{mohar\_non\_pp\_upper\_gap}, \code{mohar\_non\_pp\_triangle\_free\_lower\_gap}, \code{mohar\_d4\_connected\_nonbipartite\_upper\_gap}, \code{mohar\_d7\_upper\_gap}, \code{mohar\_d7\_triangle\_free\_lower\_gap}, \code{mohar\_d11\_upper\_gap}, \code{mohar\_d11\_triangle\_free\_lower\_gap}. \\
 \bottomrule
 \end{tabular}
 \caption{Traceability from Lean-verified theorem components to modules (under \code{lean/\allowbreak Conjectures/\allowbreak Mohar/\allowbreak\{D4,General,Extensions\}/} in \code{FormalChem}; namespaces: \code{MoharD4} for \pathcode{D4/}, \code{MoharGeneral} for \pathcode{General/} and \pathcode{Extensions/NonProjectivePlaneGaps.lean}, \code{MoharExtensions} for the other four \pathcode{Extensions/} modules). Analytic/exact-rational components are classified in Section~\ref{subsec:status}. \code{D4} ($6$ modules, $2{,}599$~LOC) is imported by \code{MoharTheorem.lean} and counted once inside the $47$-module ($8{,}965$~LOC) \code{MoharAllD} dependency graph; adding the $5$ \code{Extensions} modules ($3{,}594$~LOC) yields $52$ modules and $12{,}559$~LOC.}
@@ -837,10 +922,12 @@ Theorem~\ref{thm:conj62}(d) (majority criteria) & \pathcode{median\_abs\_le\_sqr
 Theorem~\ref{thm:conj62}(a) (girth moments) & \pathcode{girth7\_adjacency\_moments} & \pathcode{Extensions/Conjecture62Girth.lean} \\
 Theorem~\ref{thm:conj64}(a) & \pathcode{petersenRook\_lower\_median\_le\_neg\_two} & \pathcode{Extensions/Conjecture64Disproof.lean} \\
 Theorem~\ref{thm:br6} & \pathcode{bruck\_ryser\_order\_six}, \pathcode{not\_hasProjectivePlane\_six} & \pathcode{Extensions/NonProjectivePlaneGaps.lean} \\
-Finite non-square degrees-D3 & \pathcode{SmallDegrees/D3.lean}, \pathcode{Pilot6.lean}, \pathcode{Pilot7.lean}, \pathcode{SmallDegrees/D8.lean}--\pathcode{D39.lean} & \pathcode{General/} \\
+Finite non-square degrees & \pathcode{mohar\_small\_d\_neg\_tail\_lt}, \pathcode{mohar\_small\_d\_lower\_bound} & \pathcode{General/SmallDegreesAll.lean} \\
 Finite non-square degree-D4 & \pathcode{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three} & \pathcode{D4/Main.lean} \\
-Reflective checker & \pathcode{checkLog}, \pathcode{checkIsolation}, \pathcode{checkIrreducible}, \pathcode{checkCertificate\_sound} & \pathcode{General/ReflectiveChecker.lean} \\
-Analytic large-$d$ certificates & \pathcode{LargeD.lean} (five-interval bounds) & \pathcode{General/} \\
+Reflective checker (logarithms) & \pathcode{checkLog} & \pathcode{General/ReflectiveArithmetic.lean} \\
+Reflective checker (isolation/irreducibility) & \pathcode{checkIsolation}, \pathcode{checkIrreducible} & \pathcode{General/ReflectivePolynomials.lean} \\
+Reflective checker (soundness) & \pathcode{checkCertificate\_sound} & \pathcode{General/ReflectiveChecker.lean} \\
+Analytic large-$d$ certificates & \pathcode{mohar\_large\_d\_neg\_tail\_lt}, \pathcode{mohar\_large\_d\_lower\_bound} & \pathcode{General/LargeD.lean} \\
 \bottomrule
 \end{tabularx}
 \end{table}

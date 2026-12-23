@@ -242,8 +242,9 @@ and $\mathrm{side}(c,i)=\{\mathrm{corner}(c,i),\mathrm{corner}(c,i+1)\}$.
 
 The axial-to-oblique map $(c_1,c_2)\mapsto(c_1-c_2,c_1+2c_2)$ keeps all coordinates integral while
 placing each cell's six corners on a regular hexagon. For a finite set $H$ of cells we set
-$V(H)=\bigcup_{c\in H}\mathrm{faceVerts}(c)$ and $E(H)=\bigcup_{c\in H}\mathrm{faceEdges}(c)$,
-with $|\mathrm{faceVerts}(c)|=|\mathrm{faceEdges}(c)|=6$. Two cells are \emph{adjacent}, written
+$V(H)=\bigcup_{c\in H}V(c)$ and $E(H)=\bigcup_{c\in H}E(c)$, where
+$V(c)=\{\mathrm{corner}(c,i):i\in\Z/6\Z\}$ is the six-vertex set of $c$ and
+$E(c)=\{\mathrm{side}(c,i)\}$ its six edges, so $|V(c)|=|E(c)|=6$. Two cells are \emph{adjacent}, written
 $\mathrm{Adj}(a,b)$, when $b=a+\mathrm{dir}(i)$ for some $i$; adjacency is symmetric and
 irreflexive and defines the dual graph $\mathrm{dualGraph}(H)$ on $H$.
 
@@ -349,6 +350,11 @@ $\ZZ(\text{benzene};1)=3$.
 
 For catacondensed systems, $\ZZ(H;X)$ reduces cleanly to a shifted independence polynomial.
 
+Call a catacondensed system $H$ of \emph{alternating sides} if there is a parity assignment
+$p\colon H\to\Z/2\Z$ such that every side shared by two cells $a,b\in H$ has index $i\in\Z/6\Z$
+with $i\equiv p(a)\pmod 2$ (and hence also $i\equiv p(b)\pmod 2$, since the opposite side of a
+cell has index $i+3$).
+
 \begin{theorem}[Clar covers as marked independent sets]\label{thm:bijection}
 Let $H$ be catacondensed with alternating sides. There is a bijection between Clar covers of $H$ and
 pairs $(J,S)$ where $J$ is an independent set of $\mathrm{dualGraph}(H)$ and $S\subseteq J$ (with
@@ -359,15 +365,41 @@ $S$ the sextets and $J\setminus S$ the flipped faces), yielding
 \end{theorem}
 
 \begin{proof}
-Contract each hexagon to a vertex of $\mathrm{dualGraph}(H)$. Because $H$ has alternating sides,
-a face carrying a sextet excludes its neighbours, so the faces supporting sextets form an
-independent set. More precisely, a Clar cover is uniquely described by an independent set $J$ of
-the dual graph together with a subset $S\subseteq J$: the faces in $S$ carry the aromatic sextets,
-while each face in $J\setminus S$ is covered by the alternating dimer pattern forced by the
-alternating-sides condition, and all remaining vertices are matched along the boundary in the
-unique alternating way. Thus Clar covers biject with pairs $(J,S)$ with $J$ independent and
-$S\subseteq J$, and the sextet count is $|S|$. Summing over $S\subseteq J$ gives
-$\sum_{(J,S)}X^{|S|}=\sum_J(1+X)^{|J|}=I(\mathrm{dualGraph}(H);X+1)$.
+Fix the parity assignment $p$ and let $K\subset E(H)$ be the union, over all cells $c\in H$, of
+the three sides of $c$ whose indices have parity $p(c)$. The alternating-sides condition makes
+$K$ well defined on shared sides (the opposite side has index $i+3$, of the same parity). At each
+corner of a cell exactly one of the two incident sides belongs to $K$, so $K$ covers every vertex
+of $H$ exactly once and is a matching; it is the residual matching of every cell with no dimer or
+sextet.
+
+Given a Clar cover $(S,M)$, a cell $c\in H$ is called \emph{active} if either $c\in S$, or some
+edge $e\in M\setminus K$ lies on the boundary of $c$. Set $J$ to be the set of active cells. Then
+$S\subseteq J$; moreover $J$ is independent in $\mathrm{dualGraph}(H)$: two distinct active cells
+cannot share a vertex (if, say, $c\in S$ and $c'\in J$ share a vertex, the matching $M$ would
+either cover a vertex of the sextet or use an edge of $c'$ touching it, contradicting the
+definition of a Clar cover), and two flipped cells sharing a vertex would force $M$ to contain
+two distinct edges at that vertex. This gives a map $(S,M)\mapsto(J,S)$ with $S\subseteq J$.
+
+Conversely, given an independent set $J$ and a subset $S\subseteq J$, define the set of dimers
+\[
+\begin{aligned}
+M(J,S):={}&\bigl\{e\in K:\ e\text{ has both endpoints outside }\textstyle\bigcup_{c\in J}V(c)\bigr\}\\
+&\cup\; \bigl\{e\in E(c)\setminus K:\ c\in J\setminus S,\ e\subseteq V(c)\bigr\}.
+\end{aligned}
+\]
+The first family matches all vertices outside the active faces. For each $c\in J\setminus S$,
+the alternating-sides condition makes $E(c)\setminus K$ the other alternating triple of sides; it
+is a perfect matching of the four corners of $c$ not lying on a side abutting a cell of $J$
+(independence of $J$ ensures that a cell of $J$ meets its neighbours only along entire sides and
+that the exposed vertices of $c$ are matched by $E(c)\setminus K$). For $c\in S$ the sextet $c$
+covers all its corners. Hence $(S,M(J,S))$ is a Clar cover.
+
+The construction is inverse to the first map: the two steps agree on the active cells ($J$ is
+recovered as the set of cells containing an edge of $M\setminus K$ or lying in $S$), the baseline
+edges $K$ outside the active cells are forced, and on each flipped cell $c\in J\setminus S$ the
+non-$K$ sides are uniquely determined by $p$. Therefore Clar covers biject with pairs $(J,S)$
+with $J$ independent and $S\subseteq J$, and the sextet count is $|S|$. Summing over $S\subseteq J$
+gives $\sum_{(J,S)}X^{|S|}=\sum_J(1+X)^{|J|}=I(\mathrm{dualGraph}(H);X+1)$.
 \end{proof}
 
 Summing $X^{|S|}$ over $S\subseteq J$ yields $(1+X)^{|J|}$: each face in $J$ contributes either a
@@ -375,19 +407,25 @@ sextet or a dimer pattern, explaining the shift $X\mapsto X+1$. Replacing the du
 \emph{block graph} removes the alternating-sides hypothesis completely.
 
 \begin{theorem}[Block-graph identity for all catacondensed systems]\label{thm:blockgraph}
-For every catacondensed $H$ there exist a finite vertex type $V$ and a block graph $B$ on $V$ such
-that $|V|=|H|$ and $\ZZ(H;X)=I(B;X+1)$.
+For every catacondensed $H$ there exist a finite vertex set $V$ and a block graph $B$ on $V$ such
+that $|V|=|H|$ and $\ZZ(H;X)=I(B;X+1)$. Moreover every vertex of $B$ belongs to at most three
+blocks (maximal cliques) of $B$.
 \end{theorem}
 
 \begin{proof}
-We assign to each catacondensed shape a block graph $B(H)$ with one vertex per hexagon and cliques
-of size at most three recording the local side types at which hexagons can be attached. The
-assignment is defined by induction on the grammar of catacondensed shapes: disjoint unions of
-blocks multiply their shifted independence polynomials, and gluing a new hexagon along a marked
-side (a clique of size at most three) replaces the marked-vertex factor by the corresponding
-marked independence polynomial. Induction over the grammar then gives
-$\ZZ(H;X)=I(B(H);X+1)$ with $|V(B(H))|=|H|$; the alternating-sides case of
-Theorem~\ref{thm:bijection} is the specialisation in which every block is an edge.
+We assign to each catacondensed shape a rooted branch state on a finite set $V$ with one vertex per
+hexagon; each vertex carries a set of labels recording the sides at which it can be attached, and
+the size of this label set is at most three (the block size is not bounded: the linear acene on
+$n$ cells has $B=K_n$, one block of size $n$). The assignment is defined by the grammar of
+catacondensed shapes: the incidence graph between vertices and labels is a tree, so the graph
+$B(H)$ joining two vertices exactly when they share a label is connected; each label class is a
+clique, distinct labels meet in at most one vertex, and every vertex belongs to at most three
+labels, so $B(H)$ is a block graph with $|V(B(H))|=|H|$ and vertex membership at most three. The
+shifted independence polynomial of $B(H)$ is evaluated by induction over the rooted grammar: at a
+leaf the marked-vertex factor is $1+(X+1)$, and gluing a new hexagon along its unique parent
+side updates the marked independence polynomial exactly as the transfer profile of the
+rooted branch; comparing the two recursions yields $\ZZ(H;X)=I(B(H);X+1)$. In the alternating-sides
+case of Theorem~\ref{thm:bijection}, every block is an edge.
 \end{proof}
 
 \begin{example}[Acenes and anthracene]\label{ex:acenes}
@@ -473,10 +511,29 @@ h-1<\sum_{i=1}^{r}\frac{m_i}{1+2m_i}.
 \end{theorem}
 
 \begin{proof}
-This is Darroch's mode bound \cite{Darroch1964} for the Poisson--binomial law, applied to the
-independent Bernoulli factors with odds $m_i$ normalised as $1+m_i(1+X)=1+m_i+m_iX$; the first
-mode is the integer part of the mean-plus-one Poisson-binomial centre, and the displayed strict
-bound is the one-sided form used for the no-valley argument.
+Normalise each factor as
+\[
+  1+m_i(1+X)=(1+m_i)+m_iX=(1+2m_i)\bigl((1-p_i)+p_iX\bigr),\qquad
+  p_i:=\frac{m_i}{1+2m_i}\in\Bigl[0,\frac12\Bigr);
+\]
+note that $p_i$ is the Bernoulli parameter, whereas $m_i/(1+m_i)=p_i/(1-p_i)$ is merely the odds.
+Consequently $v_j\big/\prod_i(1+2m_i)$ is the probability that a sum of independent
+$\operatorname{Bernoulli}(p_i)$ variables equals $j$, with mean $\mu=\sum_i p_i$.
+
+For the Poisson--binomial law Darroch's mode theorem \cite{Darroch1964} locates every mode at
+distance $<1$ from $\mu$ (the two modes $\lfloor\mu\rfloor$ and $\lceil\mu\rceil$, with
+$\lfloor\mu\rfloor-1$ also possible only when $\mu$ is an integer); in particular the least mode
+$h$ satisfies $h-1<\mu$. Equivalently, in coefficient form, a strict ascent $v_k<v_{k+1}$ can
+occur only for $k<\mu$: indeed
+\[
+  (k+1)v_{k+1}=\sum_{i=1}^r m_i\,[X^k]\prod_{j\neq i}\bigl(1+m_j(1+X)\bigr),
+\]
+and log-concavity of each deleted product bounds the adjacent ratio; the kernel proof uses
+exactly this identity and the marked-count relation. Applying this at $k=h-1$ (where
+$v_{h-1}<v_h$ by definition of the first mode) gives $h-1<\mu=\sum_i m_i/(1+2m_i)$.
+In particular, for the single factor $m=1$ the polynomial is $2+X$, whose coefficients $(2,1)$
+have first mode $h=0$, while $\lfloor\mu+1\rfloor=\lfloor 1/3+1\rfloor=1$; the bound used here is
+the one-sided inequality $h-1= -1<1/3$, not an equality with $\lfloor\mu+1\rfloor$.
 \end{proof}
 
 \subsection{Unconditional catacondensed unimodality}\label{sec:unconditional}
@@ -529,9 +586,9 @@ interval-arithmetic branch-and-bound proof tree combining activity bisection, le
 and input-list splitting. Every leaf is a closed Boolean equality discharged by kernel conversion
 (zero \emph{native\_decide}) and lifted to real reserve and occupancy inequalities by local step
 and box rules. The last bucket is stated at $L=16$ with the mixing weight $u$ ranging over the
-whole interval $[\mathrm{straightU}(16,t,p),1]$; since $\mathrm{straightU}(L,t,p)$ is increasing
-in $L$ and bounded by $1$, and $\mathrm{weight}(n)\le 1/2$ for all $n$, this single bucket covers
-every $L\ge 16$.
+whole interval $[u_{\min}(16,t,p),1]$; since the minimal straight-extension weight
+$u_{\min}(L,t,p)$ is increasing in $L$ and bounded by $1$, and $\mathrm{weight}(n)\le 1/2$ for
+all $n$, this single bucket covers every $L\ge 16$.
 \end{enumerate}
 \end{proof}
 
@@ -550,16 +607,38 @@ $c_{i+1}\le\min(c_i,c_{i+2})$ for $c_n=[X^{n}]\,P(X+1)$. The proof splits at $i+
 cover across the $8$ zones (each verified by a finite kernel check) is queried, and the box-shift
 gap inequality contradicts $c_{i+1}\le\min(c_i,c_{i+2})$.
 \item \emph{High ranks $i+1\ge 14$.} An $8$-zone table of $34$ rational box entries (verified by a
-finite kernel check) feeds real interval parameters into the uniform pointwise quadratic minorant
-(using an elementary binomial peak bound). Writing $k=i+1$ and $v=1/s$, summing against the
-positive Boltzmann weights $\mathrm{mass}(P,1+s,j)$, and applying the exact identity
+finite kernel check) supplies, for each surviving $j$ in the support of $P$, a pointwise quadratic
+minorant. Writing $k=i+1$, $v=1/s$, $\mu=k(1+v)$ and
+\[
+  g(i,s,j):=\frac{\binom{j}{i}}{(1+s)^j}>0,\qquad
+  \mathrm{gap}(k,v,j):=1+2kv+k(v-1)^2(j-k+1)-\bigl(j-k(1+v)\bigr)^2,
+\]
+the box certificate gives $A,x,l,u$ and $G>0$ such that for every $j\ge 0$,
+\[
+  0< G\Bigl(kA(1+u)-(j-\mu)^2\Bigr) < g(i,s,j)\,\mathrm{gap}(k,v,j).
+\]
+Here $m_j:=P_j(1+s)^j$ (the Boltzmann weight $\mathrm{mass}(P,1+s,j)$) satisfy
+$\sum_j m_j=P(1+s)=Z(1+s,P)$ (normalisation), and the box upper bound on the variance
+implies $\sum_j m_j(j-\mu)^2\le Z(1+s,P)\,kA(1+u)$; since $m_j\ge0$, $G>0$ and
+$\sum_j m_j=Z(1+s,P)$, it follows that
+\[
+  0\le \sum_j m_j G\Bigl(kA(1+u)-(j-\mu)^2\Bigr)
+  < \sum_j m_j g(i,s,j)\,\mathrm{gap}(k,v,j).
+\]
+In the last sum the normalisation cancels exactly: $m_j\,g(i,s,j)
+=P_j\binom{j}{i}$, because $(1+s)^j$ cancels $(1+s)^{-j}$. The exact identity
 \[
 \binom{j}{i}\,\mathrm{gap}(k,v,j)
 = k^{2}v^{2}\!\left(\binom{j}{i+1}-\binom{j}{i}\right)
-  + k(k+1)\!\left(\binom{j}{i+1}-\binom{j}{i+2}\right),
+  + k(k+1)\!\left(\binom{j}{i+1}-\binom{j}{i+2}\right)
 \]
-yields $0<k^{2}v^{2}(c_{i+1}-c_i)+k(k+1)(c_{i+1}-c_{i+2})$, contradicting
-$c_{i+1}\le\min(c_i,c_{i+2})$.
+then converts the right-hand side into
+\[
+  k^{2}v^{2}(c_{i+1}-c_i)+k(k+1)(c_{i+1}-c_{i+2}),
+\]
+where $c_n=[X^n]\,P(X+1)=\sum_j P_j\binom{j}{n}$. Under the hypothetical valley
+$c_{i+1}\le\min(c_i,c_{i+2})$ this quantity is $\le 0$, contradicting the strict inequality
+$0<\cdots\le 0$.
 \end{enumerate}
 \end{proof}
 
@@ -599,7 +678,7 @@ Every finite dataset in the catacondensed proof---the $42$ rank boxes ($k\le 3$)
 activity table, the $18$-panel / $9\,727$-cell enclosure dataset, the ten rank-box covers
 ($4\le k\le 13$), and the $34$-box high-rank cover ($k\ge 14$)---is verified inside the Lean kernel
 by kernel evaluation or kernel conversion, with zero \emph{native\_decide}.
-Deductive real-analysis lemmas (pointwise RankBox bounds, local step and box rules, the quadratic
+Deductive real-analysis lemmas (pointwise box bounds, local step and box rules, the quadratic
 minorant bound, and the gap identity) then lift these checks to universal statements over all real
 activities and all catacondensed benzenoids.
 \end{remark}
@@ -609,15 +688,20 @@ activities and all catacondensed benzenoids.
 \subsection{Construction and structural properties}
 
 \begin{definition}[Comb system]\label{def:comb}
-For $k\in\N$, define $\mathrm{comb}_k=\mathrm{combSystem}(k)$ as a set of $18k+4$ cells consisting
-of a central cell at $(0,0)$ and three arms of $6k+1$ cells each, separated by $120^{\circ}$
-rotations. Each arm follows a period-$6$ offset map $n\mapsto\mathrm{armCell}(n)$, interleaved by
+For $k\in\N$ let $\mathrm{comb}_k$ be the set of $18k+4$ cells consisting of a central cell
+$c_0=(0,0)$ and three arms of $6k+1$ cells each, separated by $120^{\circ}$ rotations. Each arm
+follows the period-$6$ offset map $n\mapsto a_n$ given, for $n=6q+r$ with $0\le r<6$, by
+\[
+  a_{6q}=(2q+1,2q),\quad a_{6q+1}=(2q+2,2q-1),\quad a_{6q+2}=(2q+3,2q-1),
+\]
+\[
+  a_{6q+3}=(2q+1,2q+1),\quad a_{6q+4}=(2q+2,2q+1),\quad a_{6q+5}=(2q+2,2q+2).
+\]
+Interleaving the three order-$3$ rotations $R$ of these arms gives
 \begin{equation}\label{eq:combcell}
-\mathrm{combCell}(0)=(0,0),\qquad
-\mathrm{combCell}(n+1)=\mathrm{rot}_{n\bmod 3}\bigl(\mathrm{armCell}(\lfloor n/3\rfloor)\bigr),
+c_0=(0,0),\qquad c_{n+1}=R^{\,n\bmod 3}\bigl(a_{\lfloor n/3\rfloor}\bigr),
+\qquad \mathrm{comb}_k=\{c_n:0\le n<18k+4\}.
 \end{equation}
-where $\mathrm{rot}$ cycles the three order-$3$ rotations, and
-$\mathrm{comb}_k=\{\mathrm{combCell}(n):0\le n<18k+4\}$.
 \end{definition}
 
 \begin{proposition}[Structural properties of $\mathrm{comb}_k$]\label{prop:combstruct}
@@ -627,11 +711,17 @@ system; (iii)~$\mathrm{comb}_k$ has alternating sides; and (iv)~$\mathrm{comb}_k
 \end{proposition}
 
 \begin{proof}
-(i) Injectivity of \eqref{eq:combcell} follows by arithmetic case analysis modulo $3$ and $6$.
-(ii) Prefix induction shows each new cell has exactly one earlier neighbour, so the dual graph is
-built by single-cell attachments and is a tree. (iii) An explicit constant parity function
-assigns alternating directions to all adjacent pairs. (iv) Alternating sides force a Kekul\'e
-matching by alternating edge selection around each hexagon.
+(i) The six offsets $a_{6q},\dots,a_{6q+5}$ are pairwise distinct modulo the shift $(2q,2q)$;
+each arm lies in a distinct sector ($x_1\ge1$ or $x_1+x_2\ge1$ after rotation) and no rotated
+arm cell equals $c_0$, so \eqref{eq:combcell} is injective and $|\mathrm{comb}_k|=18k+4$.
+(ii) Prefix induction shows each new cell has exactly one earlier neighbour (its arm parent), so
+the dual graph is built by single-cell attachments and is a tree. (iii) The alternating-sides
+parity is \emph{not} constant along an arm: the explicit function $p(c_0)=0$ and
+$p(c_n)=(\lfloor (n-1)/3\rfloor+1)\bmod 2$ for $n\ge1$ alternates between the two alternating
+triples of directions from one three-cell block of the arm to the next; a check modulo $3$ and
+$6$ shows that every adjacent pair satisfies $i\equiv p(c)\pmod 2$ on its shared side.
+(iv) Alternating sides force a Kekul\'e matching by alternating edge selection around each hexagon
+(the base matching formed by the three sides of parity $p$ in each cell).
 \end{proof}
 
 \subsection{Transfer recursion and top three coefficients}
@@ -641,7 +731,8 @@ shifted independence polynomial of its dual/block graph, governed along each arm
 three-state transfer system.
 
 \begin{definition}[Arm recursion]\label{def:armstates}
-For a polynomial $t$, let $\mathrm{armStates}(t)=(f_j,u_j)_{j\ge 0}$ with $(f_0,u_0)=(1+t,1)$ and
+For a polynomial $t$, let $(f_j,u_j)_{j\ge 0}$ be the sequence of polynomials with
+$(f_0,u_0)=(1+t,1)$ and
 \begin{align*}
 \mathrm{excluded}_{j+1}&=(1+2t)\bigl((1+2t)f_j+(t+t^{2})u_j\bigr), &
 \mathrm{selected}_{j+1}&=t(1+t)\bigl((1+t)f_j+t\,u_j\bigr),\\
@@ -659,7 +750,7 @@ w_1&=X^{3}+9X^{2}+20X+13, & w_2&=3X^{3}+13X^{2}+18X+8,\\
 e_1&=4X^{2}+12X+9, & e_2&=2X^{3}+9X^{2}+13X+6.
 \end{aligned}
 \]
-Writing $(f_k,u_k)=\mathrm{armStates}(X+1)(k)$, there exist integers
+Writing $(f_k,u_k)=(f_k(X+1),u_k(X+1))$, there exist integers
 $s,u,w$ such that $f_k$ has degree $3k+1$ with top two coefficients $(1,s)$ and $u_k$ has top two
 coefficients $(u,w)$ padded to degree $3k$, where
 \[
@@ -669,14 +760,23 @@ s+3k+13=15\cdot 2^{k},\qquad u+4=5\cdot 2^{k}.
 
 \begin{proof}
 The weight polynomials follow by substituting $t=X+1$ into the recursion of
-Definition~\ref{def:armstates}. The top-two coefficient statement is an immediate induction on
-$k$: the leading terms of the transfer weights are $w_1=X^3+9X^2+\cdots$ and $e_2=2X^3+\cdots$,
-so the pair $(f_k,u_k)$ propagates through the $2\times 2$ top-two recursion, whose eigenvalue
-pair is $(1,2)$ in the relevant direction and yields the displayed closed forms for $s$ and $u$.
+Definition~\ref{def:armstates}. The initial data are $f_0=X+2$ and $u_0=1$, hence $s_0=2$ and
+$u_0+4=5\cdot2^0$. Comparing the two leading terms in $(f_{k+1},u_{k+1})=(f_kw_1+u_kw_2,\ f_ke_1+u_ke_2)$
+gives the explicit recursion
+\[
+  s_{k+1}=s_k+9+3u_k,\qquad u_{k+1}=4+2u_k.
+\]
+Induction on $k$ yields $u_k+4=5\cdot2^k$; substituting this into the first recurrence gives
+$s_{k+1}+3(k+1)+13=2\,(s_k+3k+13)$, so $s_k+3k+13=15\cdot2^k$. The leading coefficients of
+$w_1$ and $e_2$ are $1$ and $2$, so $f_k$ has degree $3k+1$ with leading term $X^{3k+1}$ while
+$u_k$ has degree $3k$; the recurrences track the top two coefficients and yield the stated data
+$(1,s)$ and $(u,w)$. In $f_k^3$ the coefficient at degree $9k+1$ is a nonnegative integer (all
+coefficients of $f_k$ are nonnegative), while $(X+1)u_k^3$ contributes $u_k^3=u^3$ at that degree;
+thus $c_{9k+1}=[X^{9k+1}]f_k^3+u^3\ge u^3$ is a lower bound, not an equality.
 \end{proof}
 
 \begin{theorem}[ZZ polynomial and tail of the comb]\label{thm:combtail}
-For every $k\in\N$, with $(f_k,u_k)=\mathrm{armStates}(X+1)(k)$,
+For every $k\in\N$, with $(f_k,u_k)=(f_k(X+1),u_k(X+1))$,
 \begin{equation}\label{eq:zzcomb}
 \ZZ(\mathrm{comb}_k;X)=f_k^{3}+(X+1)\,u_k^{3}.
 \end{equation}
@@ -695,7 +795,8 @@ the central cell, whose independence constraint against its three arm roots yiel
 \eqref{eq:zzcomb}. By Lemma~\ref{lem:weights}, the algebra of top-two coefficient pairs (closed
 under addition, multiplication, padding, and cubing) gives that $f_k^{3}$ has degree $9k+3$ and
 top two coefficients $(1,3s)=(1,45\cdot 2^{k}-9k-39)$, while $(X+1)u_k^{3}$ enters at degree
-$9k+1$ with leading term $u^{3}=(5\cdot 2^{k}-4)^{3}$, giving the lower bound on $c_{9k+1}$.
+$9k+1$ with leading term $u^{3}=(5\cdot 2^{k}-4)^{3}$ and $[X^{9k+1}]f_k^{3}\ge 0$, giving
+$c_{9k+1}=[X^{9k+1}]f_k^{3}+u^{3}\ge(5\cdot 2^{k}-4)^{3}$.
 \end{proof}
 
 Figure~\ref{fig:zz_comb} displays exact integer coefficient data for the comb family: panel~(a) plots the full coefficient sequence of $\ZZ(\mathrm{comb}_4;X)$ (degree $39$) on a logarithmic scale, and panel~(b) plots the exact defect ratio $\rho_k=c_{9k+1}c_{9k+3}/c_{9k+2}^2$ for $k=0,\dots,10$ together with the proven lower bound $2^{k}/2025$ of Theorem~\ref{thm:defect}. The first violation $\rho_k>1$ occurs at $k=4$, where $\rho_4=592\,378/416\,025\approx1.4239$.
@@ -794,6 +895,19 @@ with $2n+6$ hexagons and an internal vertex met by three cells, satisfying
 Its ZZ polynomial equals the cube polynomial of an associated pinned poset.
 \end{theorem}
 
+\begin{proof}
+The system $\mathrm{pinned}_n$ is built from two overlapping caps of two hexagons each (meeting
+at a common internal vertex, which makes it pericondensed) and a straight column of $n$ hexagons
+attached along one edge. The value of $\ZZ(\mathrm{pinned}_n;X)$ is evaluated in the kernel by an
+explicit finite tile-profile computation on the list of $2n+6$ cells, not by expanding $\ZZ$ for
+symbolic $n$: the cap profile contributes $3+2X$, the column profile contributes $2+X$, and the
+overlap identities multiply these to give $(3+2X)^2(2+X)^n$ (the theorems
+\texttt{pinnedSystem\_zzPoly} and \texttt{pinnedSystem\_first\_principles} in the verification section). The
+associated pinned poset is the disjoint union of two two-element chains and one $n$-element
+antichain, whose antichain polynomial is $(1+2X)^2(1+X)^n$, the reverse shift of the displayed
+factorization. Hence the ZZ polynomial coincides with the cube polynomial of the pinned poset.
+\end{proof}
+
 \begin{theorem}[Roots, variance-to-mean ratio, and unimodality]\label{thm:ratio}
 For $n\ge 1$, $\ZZ(\mathrm{pinned}_n;X)$ has distinct complex roots $-3/2$ and $-2$, while its
 reverse shift $(1+2X)^{2}(1+X)^{n}$ has roots $-1/2$ and $-1$. At activity $t=1$, its
@@ -806,14 +920,18 @@ weakly unimodal.
 \end{theorem}
 
 \begin{proof}
-The roots are read off directly from the factorisation
-$(3+2X)^2(2+X)^n$ and its reverse shift. For the reverse shift
-$Q_n(X)=(1+2X)^2(1+X)^n$, evaluate at activity $t=1$: the factors have means
-$2\cdot\frac{2}{3}=\frac{4}{3}$ and $n\cdot\frac{1}{2}=\frac{n}{2}$, and variances
-$2\cdot\frac{2}{3}\cdot\frac{1}{3}=\frac{4}{9}$ and $\frac{n}{4}$, so
+Taking the factorisation $(3+2X)^2(2+X)^n$ as given (it is verified by explicit
+kernel computation of the tile profiles as stated in the proof of Theorem~\ref{thm:pinned}, not
+by symbolic expansion in the text), the roots follow directly: a product of linear factors
+vanishes exactly at the zeros of its factors, giving $-3/2$ and $-2$, and multiplying by $X\mapsto X-1$
+gives the reverse-shift polynomial $Q_n(X)=(1+2X)^2(1+X)^n$ with roots $-1/2$ and $-1$. At
+activity $t=1$ the factors of $Q_n$ are two Bernoulli-type factors $(1+2X)$ and $n$ factors
+$(1+X)$: their means are $2\cdot\frac{2}{3}=\frac{4}{3}$ and $n\cdot\frac{1}{2}=\frac{n}{2}$,
+and variances $2\cdot\frac{2}{3}\cdot\frac{1}{3}=\frac{4}{9}$ and $\frac{n}{4}$, so
 $V_1/\mu_1=(\frac{4}{9}+\frac{n}{4})/(\frac{4}{3}+\frac{n}{2})=(9n+16)/(18n+48)$.
 Log-concavity follows because a product of real-rooted polynomials with nonpositive roots has
-log-concave coefficient sequence, and weak unimodality is its immediate consequence.
+log-concave coefficient sequence, and weak unimodality is its immediate consequence; these latter
+two conclusions use only the displayed factorization.
 \end{proof}
 
 \begin{remark}[Analytic significance]\label{rem:ratio}
@@ -826,23 +944,53 @@ in general.
 
 The cube polynomial connects benzenoid ZZ polynomials to finite posets, where unimodality can fail.
 
+Let $C_P(X)$ denote the cube polynomial of a finite poset $P$, and $A_P(X)$ its antichain
+polynomial $[X^k]A_P=\#\{\text{$k$-element antichains of }P\}$.
+
 \begin{theorem}[Cube polynomial $=$ shifted antichain polynomial]\label{thm:cube}
-For every finite poset $P$, $\mathrm{cubePoly}(P)=(\mathrm{antichainPoly}(P))\circ(X+1)$, where
-$[X^{k}]\,\mathrm{antichainPoly}(P)$ counts $k$-element antichains and
-$[X^{k}]\,\mathrm{cubePoly}(P)=\sum_{A}\binom{|A|}{k}$ over all antichains $A$ of $P$; the
+For every finite poset $P$, $C_P(X)=A_P(X+1)$, where
+$[X^{k}]\,C_P(X)=\sum_{A}\binom{|A|}{k}$ over all antichains $A$ of $P$; the
 right-half strict antitonicity holds under the hypotheses $k<\mathrm{width}\,P$ and
 $\mathrm{width}\,P\le 2k+1$.
 \end{theorem}
 
+\begin{proof}
+Every order ideal $I$ of $P$ is uniquely determined by its set of maximal elements $\max(I)$,
+which is an antichain, and every antichain $A$ determines the ideal $I=\downarrow A$ with
+$\max(I)=A$. By the definition $C_P(X)=\sum_{I}(1+X)^{|\max(I)|}$ over order ideals, this
+bijection gives
+\[
+  C_P(X)=\sum_{A\text{ antichain}}(1+X)^{|A|}=A_P(X+1).
+\]
+Extracting coefficients gives $[X^k]C_P=\sum_A\binom{|A|}{k}$. For strict antitonicity, let
+$w=\mathrm{width}\,P$ and $k<w\le 2k+1$. For every antichain $A$ with $m=|A|\le w$,
+$\binom{m}{k+1}\le\binom{m}{k}$ since $(m-k)/(k+1)\le(w-k)/(k+1)\le1$; equality requires
+$m=2k+1=w$. Since an antichain of size $w$ exists and all its subsets are antichains of $P$, at
+least one summand with $m\le w-1\le2k$ is present and strictly smaller (including $m\le k$ where
+$\binom{m}{k+1}=0<\binom{m}{k}$). Summing yields $[X^{k+1}]C_P<[X^k]C_P$.
+\end{proof}
+
 \begin{theorem}[Explicit non-unimodal cube polynomials]\label{thm:nonuni}
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
 \item For the ordinal sum $P=C_{2305}\oplus A_9$ of a $2305$-element chain and a $9$-element
-antichain, the coefficients of $\mathrm{cubePoly}(P)$ satisfy $4609>4608<5376$, violating weak
+antichain, the coefficients of $C_P(X)$ satisfy $4609>4608<5376$, violating weak
 unimodality.
 \item For the comb-tree poset $P$ with lower cover degree $\le 1$ and upper cover degree $\le 2$,
-the coefficients of $\mathrm{cubePoly}(P)$ satisfy $6401>6400<7168$.
+the coefficients of $C_P(X)$ satisfy $6401>6400<7168$.
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+(i) The antichain polynomial of $C_{2305}\oplus A_9$ is $(1+X)^9+2305X$ (the ideal generated by the
+$9$-element antichain, or a single chain element), hence
+$C_P(X)=(X+2)^9+2305(X+1)$. The coefficients of $X^1,X^2,X^3$ are
+$9\cdot2^8+2305=4609$, $\binom92 2^7=4608$ and $\binom93 2^6=5376$.
+(ii) For the comb-tree poset, $A_P(X)=(1+X)^9+3073X+\sum_{j=0}^7 X(1+X)^j$, so
+$C_P(X)=(X+2)^9+3073(X+1)+\sum_{j=0}^7(X+1)(X+2)^j$; expanding the first four coefficients gives
+$(6401,6400,7168)$ (constant $3840$). These explicit expansions are also computed in the kernel
+(\texttt{antichainPoly\_C2305A9}, \texttt{antichainPoly\_combTree3073}, \texttt{cubePoly\_C2305A9\_coeffs},
+\texttt{cubePoly\_combTree3073\_coeffs}).
+\end{proof}
 
 Neither poset is claimed to arise from a benzenoid system or to satisfy the $\N^{3}$-filter
 property; they delimit the wider poset class and show that any poset-based attack on
@@ -962,20 +1110,24 @@ Lean~v4.36.0), both targets compile cleanly under the standard-axiom audit with 
 \toprule
 Result & Principal declaration(s) & Module(s) \\
 \midrule
-Theorem~\ref{thm:dualtree} & \leanm{catacondensedTree\_iff\_dual\_isTree}, \leanm{IsCatacondensedTree.dual\_isTree} & \leanm{HexSystem.lean} \\
-Theorem~\ref{thm:counts} & \leanm{IsCatacondensedTree.counts}, \leanm{IsCatacondensedTree.isBenzenoid}, \leanm{no\_three\_at\_vertex} & \leanm{HexSystem.lean} \\
-Proposition~\ref{prop:benzene} & \leanm{zzPoly\_benzene} & \leanm{HexSystem.lean} \\
-Theorem~\ref{thm:bijection} & \leanm{clarCoverPairEquiv}, \leanm{clarCoverEquiv}, \leanm{zzPoly\_eq\_indepPoly\_shift} & \leanm{CatacondensedBijection.lean} \\
-Theorem~\ref{thm:blockgraph} & \leanm{catacondensed\_grammar\_complete}, \leanm{catacondensed\_shape\_identity}, \leanm{catacondensed\_zzPoly\_eq\_blockGraph\_indepPoly\_shift} & \leanm{BlockGraphIdentity.lean} \\
-Theorem~\ref{thm:antitone}, Corollary~\ref{cor:cata-antitone} & \leanm{coeff\_shift}, \leanm{weighted\_shift\_coeff\_le}, \leanm{right\_half\_antitone}, \leanm{catacondensed\_right\_half\_antitone} & \leanm{RightHalfMonotone.lean}, \leanm{Applications.lean} \\
-Theorem~\ref{thm:smallgraph}, \ref{thm:acenes} & \leanm{small\_graph\_unimodal}, \leanm{catacondensed\_small\_unimodal}, \leanm{catacondensed\_small\_no\_valley}, \leanm{acene\_zzPoly\_unimodal} & \leanm{ShiftedUnimodality/Statements.lean}, \leanm{Catacondensed/Statements.lean} \\
+Theorem~\ref{thm:dualtree} & \leanm{catacondensedTree\_iff\_dual\_isTree}, \leanm{IsCatacondensedTree.dual\_isTree} & \leanm{HexagonalSystems/HexSystem.lean} \\
+Theorem~\ref{thm:counts} & \leanm{IsCatacondensedTree.counts}, \leanm{IsCatacondensedTree.isBenzenoid}, \leanm{no\_three\_at\_vertex} & \leanm{HexagonalSystems/HexSystem.lean} \\
+Proposition~\ref{prop:benzene} & \leanm{zzPoly\_benzene} & \leanm{HexagonalSystems/HexSystem.lean} \\
+Theorem~\ref{thm:bijection} & \leanm{clarCoverPairEquiv}, \leanm{clarCoverEquiv}, \leanm{zzPoly\_eq\_indepPoly\_shift} & \leanm{HexagonalSystems/CatacondensedBijection.lean} \\
+Theorem~\ref{thm:blockgraph} & \leanm{catacondensed\_grammar\_complete} & \leanm{BlockGraph/CatacondensedGrammar.lean} \\
+ & \leanm{catacondensed\_shape\_identity}, \leanm{catacondensed\_zzPoly\_eq\_blockGraph\_indepPoly\_shift} & \leanm{BlockGraph/BlockGraphIdentity.lean} \\
+Theorem~\ref{thm:antitone}, Corollary~\ref{cor:cata-antitone} & \leanm{coeff\_shift}, \leanm{weighted\_shift\_coeff\_le}, \leanm{right\_half\_antitone} & \leanm{HexagonalSystems/RightHalfMonotone.lean} \\
+ & \leanm{catacondensed\_right\_half\_antitone} & \leanm{Catacondensed/Applications.lean} \\
+Theorem~\ref{thm:smallgraph}, \ref{thm:acenes} & \leanm{small\_graph\_unimodal} & \leanm{ShiftedUnimodality/Statements.lean} \\
+ & \leanm{catacondensed\_small\_unimodal}, \leanm{catacondensed\_small\_no\_valley}, \leanm{acene\_zzPoly\_unimodal} & \leanm{Catacondensed/Statements.lean} \\
 Theorem~\ref{thm:darroch} & \leanm{darrochModeBound\_holds} & \leanm{DarrochAndPinned/Statements.lean} \\
-Theorem~\ref{thm:cata-unconditional} & \leanm{catacondensed\_zzPoly\_unimodal\_unconditional}, \leanm{general\_catacondensed\_zzPoly\_unimodal\_two\_hypotheses} & \leanm{UnconditionalCatacondensed/Main.lean}, \leanm{DarrochAndPinned/Statements.lean} \\
+Theorem~\ref{thm:cata-unconditional} & \leanm{catacondensed\_zzPoly\_unimodal\_unconditional} & \leanm{UnconditionalCatacondensed/Main.lean} \\
+ & \leanm{general\_catacondensed\_zzPoly\_unimodal\_two\_hypotheses} & \leanm{DarrochAndPinned/Statements.lean} \\
 Theorem~\ref{thm:cert-holds} & \leanm{blockEnclosureCertificateHolds}, \leanm{panel0\_closed}--\leanm{panel17\_closed} & \leanm{UnconditionalCatacondensed/Certificate.lean} \\
 Theorem~\ref{thm:lvz-holds} & \leanm{lvzGeneralTheorem56\_holds}, \leanm{gap\_identity} & \leanm{UnconditionalCatacondensed/LVZ.lean} \\
 Proposition~\ref{prop:boxes} & \leanm{rank\_boxes\_cover}, \leanm{lvz\_table\_checks}, \leanm{activity\_row\_moments} & \leanm{Catacondensed/Statements.lean} \\
-Theorem~\ref{thm:combtail} & \leanm{zzPoly\_comb}, \leanm{armStates}, \leanm{combTransfer\_tail}, \leanm{zzPoly\_comb\_tail} & \leanm{UnboundedLogConcavityFailure.lean} \\
-Theorems~\ref{thm:unbounded}--\ref{thm:comb-antitone} & \leanm{zz\_log\_concavity\_unbounded\_failure}, \leanm{zz\_log\_concavity\_false}, \leanm{zzPoly\_comb\_exponential\_bound}, \leanm{combSystem\_right\_half\_antitone} & \leanm{UnboundedLogConcavityFailure.lean} \\
+Theorem~\ref{thm:combtail} & \leanm{zzPoly\_comb}, \leanm{armStates}, \leanm{combTransfer\_tail}, \leanm{zzPoly\_comb\_tail} & \leanm{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+Theorems~\ref{thm:unbounded}--\ref{thm:comb-antitone} & \leanm{zz\_log\_concavity\_unbounded\_failure}, \leanm{zz\_log\_concavity\_false}, \leanm{zzPoly\_comb\_exponential\_bound}, \leanm{combSystem\_right\_half\_antitone} & \leanm{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
 Theorem~\ref{thm:pinned}, \ref{thm:ratio} & \leanm{pinnedSystem\_first\_principles}, \leanm{pinnedSystem\_zzPoly}, \leanm{pinnedSystem\_ratio\_tendsto} & \leanm{DarrochAndPinned/Statements.lean} \\
 Theorems~\ref{thm:cube}, \ref{thm:nonuni} & \leanm{cubePoly\_eq\_antichainPoly\_shift}, \leanm{not\_weaklyUnimodal\_cubePoly\_C2305A9}, \leanm{not\_weaklyUnimodal\_cubePoly\_combTree3073} & \leanm{PericondensedPoset/Statements.lean} \\
 \bottomrule
@@ -1006,27 +1158,30 @@ Declaration & Module \\
 \bottomrule
 \endlastfoot
 \multicolumn{2}{@{}l}{\emph{Lattice model and ZZ polynomial}}\\
-\leanm{Cell}, \leanm{dir}, \leanm{corner}, \leanm{side}, \leanm{faceVerts}, \leanm{faceEdges} & \leanfile{HexSystem.lean} \\
-\leanm{verts}, \leanm{edges}, \leanm{Adj}, \leanm{dualGraph}, \leanm{IsBenzenoid}, \leanm{IsCatacondensedTree} & \leanfile{HexSystem.lean} \\
-\leanm{IsClarCover}, \leanm{clarCovers}, \leanm{zzPoly}, \leanm{zzPoly\_coeff}, \leanm{IsKekulean} & \leanfile{HexSystem.lean} \\
-\leanm{adj\_of\_common\_vertex}, \leanm{adj\_shared\_edges}, \leanm{shared\_vertices\_side} & \leanfile{HexSystem.lean} \\
-\leanm{adj\_shared\_verts}, \leanm{faceVerts\_card}, \leanm{adj\_iff\_bounds}, \leanm{zzPoly\_benzene} & \leanfile{HexSystem.lean} \\
-\leanm{not\_isBenzenoid\_sixCoronoid}, \leanm{IsCatacondensedTree.counts}, \leanm{IsCatacondensedTree.isBenzenoid} & \leanfile{HexSystem.lean} \\
-\leanm{catacondensedTree\_iff\_dual\_isTree}, \leanm{no\_three\_at\_vertex} & \leanfile{HexSystem.lean} \\
+\leanm{Cell}, \leanm{dir}, \leanm{corner}, \leanm{side}, \leanm{faceVerts}, \leanm{faceEdges} & \leanfile{HexagonalSystems/HexSystem.lean} \\
+\leanm{verts}, \leanm{edges}, \leanm{Adj}, \leanm{dualGraph}, \leanm{IsBenzenoid}, \leanm{IsCatacondensedTree} & \leanfile{HexagonalSystems/HexSystem.lean} \\
+\leanm{IsClarCover}, \leanm{clarCovers}, \leanm{zzPoly}, \leanm{zzPoly\_coeff}, \leanm{IsKekulean} & \leanfile{HexagonalSystems/HexSystem.lean} \\
+\leanm{adj\_of\_common\_vertex}, \leanm{adj\_shared\_edges}, \leanm{shared\_vertices\_side} & \leanfile{HexagonalSystems/HexSystem.lean} \\
+\leanm{adj\_shared\_verts}, \leanm{faceVerts\_card}, \leanm{adj\_iff\_bounds}, \leanm{zzPoly\_benzene} & \leanfile{HexagonalSystems/HexSystem.lean} \\
+\leanm{not\_isBenzenoid\_sixCoronoid}, \leanm{IsCatacondensedTree.counts}, \leanm{IsCatacondensedTree.isBenzenoid} & \leanfile{HexagonalSystems/HexSystem.lean} \\
+\leanm{catacondensedTree\_iff\_dual\_isTree}, \leanm{no\_three\_at\_vertex} & \leanfile{HexagonalSystems/HexSystem.lean} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Block-graph identity and right-half antitonicity}}\\
-\leanm{clarCoverPairEquiv}, \leanm{clarCoverEquiv}, \leanm{zzPoly\_eq\_indepPoly\_shift}, \leanm{clarCoverPairEquiv\_marks} & \leanfile{CatacondensedBijection.lean} \\
-\leanm{catacondensed\_shape\_identity}, \leanm{catacondensed\_zzPoly\_eq\_blockGraph\_indepPoly\_shift} & \leanfile{BlockGraphIdentity.lean} \\
-\leanm{avoiding\_disjSum}, \leanm{avoiding\_joinMarked}, \leanm{acene\_zzPoly}, \leanm{anthracene\_zzPoly} & \leanfile{BlockGraphIdentity.lean} \\
-\leanm{hex6\_zzPoly}, \leanm{no\_positive\_weighted\_forest\_for\_hex6} & \leanfile{WeightedForestCounterexample.lean} \\
-\leanm{coeff\_shift}, \leanm{weighted\_shift\_coeff\_le}, \leanm{right\_half\_antitone} & \leanfile{RightHalfMonotone.lean} \\
-\leanm{catacondensed\_right\_half\_antitone} & \leanfile{Applications.lean} \\
+\leanm{clarCoverPairEquiv}, \leanm{clarCoverEquiv}, \leanm{zzPoly\_eq\_indepPoly\_shift}, \leanm{clarCoverPairEquiv\_marks} & \leanfile{HexagonalSystems/CatacondensedBijection.lean} \\
+\leanm{catacondensed\_shape\_identity}, \leanm{catacondensed\_zzPoly\_eq\_blockGraph\_indepPoly\_shift} & \leanfile{BlockGraph/BlockGraphIdentity.lean} \\
+\leanm{avoiding\_disjSum}, \leanm{avoiding\_joinMarked}, \leanm{acene\_zzPoly}, \leanm{anthracene\_zzPoly} & \leanfile{BlockGraph/BlockGraphIdentity.lean} \\
+\leanm{hex6\_zzPoly}, \leanm{no\_positive\_weighted\_forest\_for\_hex6} & \leanfile{BlockGraph/WeightedForestCounterexample.lean} \\
+\leanm{coeff\_shift}, \leanm{weighted\_shift\_coeff\_le}, \leanm{right\_half\_antitone} & \leanfile{HexagonalSystems/RightHalfMonotone.lean} \\
+\leanm{catacondensed\_right\_half\_antitone} & \leanfile{Catacondensed/Applications.lean} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Unimodality: base interfaces}}\\
 \leanm{small\_graph\_unimodal}, \leanm{centered\_reserve\_of\_box\_certificate} & \leanfile{ShiftedUnimodality/Statements.lean} \\
 \leanm{forest\_shift\_unimodal}, \leanm{catacondensed\_unimodal}, \leanm{sellitto\_C52\_unimodal}, \leanm{sellitto\_C52\_counts} & \leanfile{ShiftedUnimodality/Statements.lean} \\
 \leanm{catacondensed\_small\_unimodal}, \leanm{catacondensed\_small\_no\_valley}, \leanm{acene\_zzPoly\_unimodal} & \leanfile{Catacondensed/Statements.lean} \\
-\leanm{rank\_boxes\_cover}, \leanm{box\_band}, \leanm{RankBox.Valid}, \leanm{RankBox.pointwise} & \leanfile{Catacondensed/Statements.lean} \\
+\leanm{rank\_boxes\_cover} & \leanfile{Catacondensed/Statements.lean} \\
+\leanm{box\_band} & \leanfile{Catacondensed/BoxBands.lean} \\
+\leanm{RankBox.Valid} & \leanfile{Catacondensed/Box.lean} \\
+\leanm{RankBox.pointwise} & \leanfile{Catacondensed/Pointwise.lean} \\
 \leanm{lvz\_table\_checks}, \leanm{activity\_row\_moments}, \leanm{low\_rank\_real\_unimodal\_step} & \leanfile{Catacondensed/Statements.lean} \\
 \leanm{certified\_variance}, \leanm{certified\_tail\_price} & \leanfile{Catacondensed/Statements.lean} \\
 \leanm{general\_catacondensed\_zzPoly\_unimodal\_two\_hypotheses}, \leanm{darrochModeBound\_holds} & \leanfile{DarrochAndPinned/Statements.lean} \\
@@ -1036,22 +1191,25 @@ Declaration & Module \\
 \leanm{blockEnclosureCertificateHolds}, \leanm{panel0\_closed}--\leanm{panel17\_closed} & \leanfile{UnconditionalCatacondensed/Certificate.lean} \\
 \leanm{published\_eq}, \leanm{certificate\_iff} & \leanfile{UnconditionalCatacondensed/Published.lean} \\
 \leanm{panels}, \leanm{counts}, \leanm{positive}, \leanm{coverage}, \leanm{tail\_coverage} & \leanfile{UnconditionalCatacondensed/Metadata.lean} \\
-\leanm{assemble}, \leanm{local\_step}, \leanm{box}, \leanm{bisectT}, \leanm{bisectL} & \leanfile{UnconditionalCatacondensed/Assembly.lean}, \leanfile{Local.lean}, \leanfile{Rules.lean} \\
+\leanm{assemble} & \leanfile{UnconditionalCatacondensed/Assembly.lean} \\
+\leanm{local\_step} & \leanfile{UnconditionalCatacondensed/Local.lean} \\
+\leanm{box}, \leanm{bisectT}, \leanm{bisectL} & \leanfile{UnconditionalCatacondensed/Rules.lean} \\
 \leanm{lvzGeneralTheorem56\_holds}, \leanm{gap\_identity} & \leanfile{UnconditionalCatacondensed/LVZ.lean} \\
 \leanm{zones}, \leanm{zone\_exists}, \leanm{select}, \leanm{checked} & \leanfile{UnconditionalCatacondensed/ActivityCover.lean} \\
 \leanm{checked4}--\leanm{checked13} & \leanfile{UnconditionalCatacondensed/Rank4.lean}--\leanfile{Rank13.lean} \\
 \leanm{largeTable}, \leanm{largeChecked}, \leanm{real\_box} & \leanfile{UnconditionalCatacondensed/LargeCover.lean} \\
-\leanm{quadratic\_bound}, \leanm{gap}, \leanm{peak\_bound} & \leanfile{UnconditionalCatacondensed/Quadratic.lean}, \leanfile{Binomial.lean} \\
+\leanm{quadratic\_bound}, \leanm{gap} & \leanfile{UnconditionalCatacondensed/Quadratic.lean} \\
+\leanm{peak\_bound} & \leanfile{UnconditionalCatacondensed/Binomial.lean} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{The comb family}}\\
-\leanm{combSystem}, \leanm{combCell}, \leanm{armCell}, \leanm{rotated}, \leanm{combSystem\_card} & \leanfile{UnboundedLogConcavityFailure.lean} \\
-\leanm{combSystem\_catacondensed}, \leanm{combSystem\_benzenoid}, \leanm{combSystem\_alternating} & \leanfile{UnboundedLogConcavityFailure.lean} \\
-\leanm{combSystem\_kekulean}, \leanm{comb\_triple}, \leanm{triple\_dir}, \leanm{prefix\_tree}, \leanm{older\_neighbor} & \leanfile{UnboundedLogConcavityFailure.lean} \\
-\leanm{armStates}, \leanm{combTransfer}, \leanm{zzPoly\_comb}, \leanm{arm\_step}, \leanm{firstWeight}, \leanm{secondWeight} & \leanfile{UnboundedLogConcavityFailure.lean} \\
-\leanm{excludedFirst}, \leanm{excludedSecond}, \leanm{arm\_top}, \leanm{TopTwo}, \leanm{TopTwo.add}, \leanm{TopTwo.mul}, \leanm{TopTwo.cube} & \leanfile{UnboundedLogConcavityFailure.lean} \\
-\leanm{combTransfer\_tail}, \leanm{zzPoly\_comb\_tail}, \leanm{combTransfer\_unbounded} & \leanfile{UnboundedLogConcavityFailure.lean} \\
-\leanm{zz\_log\_concavity\_unbounded\_failure}, \leanm{zz\_log\_concavity\_false} & \leanfile{UnboundedLogConcavityFailure.lean} \\
-\leanm{zzPoly\_comb\_exponential\_bound}, \leanm{zzPoly\_comb\_recurrence}, \leanm{combSystem\_right\_half\_antitone} & \leanfile{UnboundedLogConcavityFailure.lean} \\
+\leanm{combSystem}, \leanm{combCell}, \leanm{armCell}, \leanm{rotated}, \leanm{combSystem\_card} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+\leanm{combSystem\_catacondensed}, \leanm{combSystem\_benzenoid}, \leanm{combSystem\_alternating} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+\leanm{combSystem\_kekulean}, \leanm{comb\_triple}, \leanm{triple\_dir}, \leanm{prefix\_tree}, \leanm{older\_neighbor} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+\leanm{armStates}, \leanm{combTransfer}, \leanm{zzPoly\_comb}, \leanm{arm\_step}, \leanm{firstWeight}, \leanm{secondWeight} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+\leanm{excludedFirst}, \leanm{excludedSecond}, \leanm{arm\_top}, \leanm{TopTwo}, \leanm{TopTwo.add}, \leanm{TopTwo.mul}, \leanm{TopTwo.cube} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+\leanm{combTransfer\_tail}, \leanm{zzPoly\_comb\_tail}, \leanm{combTransfer\_unbounded} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+\leanm{zz\_log\_concavity\_unbounded\_failure}, \leanm{zz\_log\_concavity\_false} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+\leanm{zzPoly\_comb\_exponential\_bound}, \leanm{zzPoly\_comb\_recurrence}, \leanm{combSystem\_right\_half\_antitone} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Pinned family and posets}}\\
 \leanm{pinnedSystem\_first\_principles}, \leanm{pinnedSystem\_zzPoly}, \leanm{pinnedSystem\_cubePoly} & \leanfile{DarrochAndPinned/Statements.lean} \\
