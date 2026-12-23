@@ -175,7 +175,15 @@ theorem checkBernstein1D_sound (p : List ℚ) (lo hi : ℚ)
   rw [he] at hh
   exact nonneg_of_mul_nonneg_right hh (by exact_mod_cast hd)
 
-private theorem eval_mul (p q : List ℚ) (x : ℝ) :
+theorem eval_addPoly (p q : List ℚ) (x : ℝ) :
+    evalPolyReal (addPoly p q) x = evalPolyReal p x + evalPolyReal q x :=
+  eval_add _ _ (fun _ _ => Rat.cast_add ..) p q x
+
+theorem eval_scale (s : ℚ) (p : List ℚ) (x : ℝ) :
+    evalPolyReal (p.map (s * ·)) x = (s : ℝ) * evalPolyReal p x :=
+  eval_map _ _ _ _ _ (fun _ => Rat.cast_mul ..) p
+
+theorem eval_mul (p q : List ℚ) (x : ℝ) :
     evalPolyReal (mulPoly p q) x = evalPolyReal p x * evalPolyReal q x := by
   let f := fun z : ℚ => (z : ℝ)
   change horner f x _ = horner f x _ * horner f x _
