@@ -1219,12 +1219,28 @@ prerequisites) and proves
 \[
   C_2 = C_1 \;\land\; \frac{1091817185}{10^9} < C_1.
 \]
-The proof proceeds through a variational characterization.  Let $C_1$ be the
-supremum of $\mathrm{hartreeEnergy}(f)/\mathrm{densityMoment}(f)$ over unit
-densities $f$, and let $C_2$ be the corresponding supremum over fully occupied
-rank-$2$ 1-RDMs.  The latter is rewritten as a supremum over complex
-orthonormal orbital pairs $\psi : \{0,1\} \to \R^3 \to \C$ and
-$\mathrm{negExchange}(\psi)/\mathrm{densityMoment}(\mathrm{pairDensity}\,\psi)$.
+The proof proceeds through a variational characterization.  For a density
+$f:\R^3\to\R_{\ge0}$ write
+\[
+  I[f] \;:=\; \int_{\R^3} f(x)^{4/3}\dd x,
+  \qquad
+  J[f] \;:=\; \frac{1}{2}\iint_{\R^3\times\R^3}
+    \frac{f(x)f(y)}{\abs{x-y}}\dd x\dd y
+\]
+for its density moment and Hartree energy, and let $C_1$ be the supremum of
+$J[f]/I[f]$ over unit densities $f$ ($\int_{\R^3} f=1$).  Let $C_2$ be the
+corresponding supremum over fully occupied rank-$2$ 1-RDMs.  The latter is
+rewritten as a supremum over complex orthonormal orbital pairs
+$\psi=(\psi_0,\psi_1):\{0,1\}\to\R^3\to\C$ of the ratio
+$\mathcal{E}[\gamma_\psi]/I[\rho_\psi]$, where
+\[
+  \gamma_\psi(x,y) \;:=\; \sum_{i=0}^{1}\psi_i(x)\overline{\psi_i(y)},
+  \qquad
+  \rho_\psi(x) \;:=\; \abs{\psi_0(x)}^2+\abs{\psi_1(x)}^2,
+\]
+and $\mathcal{E}[\gamma_\psi]=\frac{1}{2}\iint
+\abs{\gamma_\psi(x,y)}^2\abs{x-y}^{-1}\dd x\dd y$ is the exchange magnitude
+of \eqref{eq:finite-real}.
 Here $C_1$ is defined as the supremum over unit densities; its identification
 with the classical Lane--Emden/HLS numerical constant is the literature
 identification from Section~\ref{sec:intro}, not re-derived here.  The
@@ -1271,12 +1287,20 @@ between $D=128$ and $D=512$:
   exact integer Gram matrix of a Laguerre basis of dimension $D$.  One proves
   that the integer Gram entries reproduce the exact Gram matrix without carry,
   and that the infinite-dimensional kernel equals the finite series kernel of
-  dimension $D$.  The exchange bound is reduced to the series upper-bound
-  inequality with error term
-  $\mathrm{matrixUpper}(D,C_{\mathrm{tab}})$, namely
-  $\mathrm{roundedSeries}\,(D,C_{\mathrm{tab}})
-  (\arccos((y-x)/(x+y)))\,(6xy/(x+y)) +
-  ((D+2)(2D+2))/2^{56}$.
+  dimension $D$.  The exchange bound is reduced to the series upper-bound inequality with error
+  $E_D:=(D+2)(2D+2)/2^{56}$, namely to
+  \[
+    \overline{S}_D(y,x;C_{\mathrm{tab}})
+    \;:=\; \widetilde{S}_D\bigl(\arccos((y-x)/(x+y)),\,6xy/(x+y);\,C_{\mathrm{tab}}\bigr)
+    + \frac{(D+2)(2D+2)}{2^{56}},
+  \]
+  where $C_{\mathrm{tab}}=(c_{j,k})\in\Z^{(D+2)\times(2D+2)}$ are the
+  $2^{56}$-scaled tabular coefficients and
+  \[
+    \widetilde{S}_D(\varphi,w;c)
+    \;:=\; \sum_{k=1}^{2D+2}\sin\bigl(k\cdot 2\arctan w\bigr)
+      \sum_{j=0}^{D+1}\frac{c_{j,k}}{2^{56}}\cos(2j\varphi).
+  \]
 \item \textbf{Analytic envelopes and exact rational budget.}  Laurent
   expansion, contraction error, axis/root/leaf bounds, and the transfer theorem
   turn the series-chart inequality into the exchange bound.  The constant is a
@@ -1285,10 +1309,17 @@ between $D=128$ and $D=512$:
   $\mathrm{limit}_D = 1091996806736/10^{12}$ ($D=128$) or
   $1091839549855/10^{12}$ ($D=512$); the three rational decimal upper bounds
   $C < \mathrm{limit}_D$, $C/2^{1/3} < \cdots$, and $\Fx < \cdots$ are proved
-  as in Theorem~\ref{thm:stage8-universal}.  For $D=512$ the contraction
-  budget is
-  $\frac{(512+2)(2\cdot 512+2)}{2^{56}} + \mathrm{contractionError} \le
-  \frac{220}{2^{44}}$.
+  as in Theorem~\ref{thm:stage8-universal}.  The contraction error is
+  \[
+    \varepsilon_{\mathrm{contr}}(D)
+    \;:=\; \Bigl(\sum_{j=0}^{D+1}\sum_{k=1}^{2D+2}\frac{\abs{c_{j,k}}}{2^{56}}\Bigr)
+      (e_a+e_b+e_ae_b)
+      + \frac{(D+2)(1+e_a)}{2^{48}} + \frac{1}{2^{44}},
+  \]
+  where $e_a,e_b$ are the certified angular and radial rounding errors; for
+  $D=512$ the contraction budget is
+  $\frac{(512+2)(2\cdot 512+2)}{2^{56}}+\varepsilon_{\mathrm{contr}}(512)
+  \le\frac{220}{2^{44}}$.
 \item \textbf{Exact domain partition and leaf certificates.}  The $(t,u)$
   domain is partitioned into rational boxes; each root carries exact rational
   radial and angular tables, and each leaf is discharged by a checked tree.
@@ -1303,9 +1334,14 @@ between $D=128$ and $D=512$:
     P_p(x,y) = a y^5 + 5 b x y^4 + 10 c x^2 y^3 + 10 d x^3 y^2 + 5 e x^4 y + f x^5,
     \qquad x = n - l d,\quad y = r d - n,
   \]
-  with integer denominator $d$.  The quintic-floor inequality proves
-  $p.\mathrm{floor}/V \le \mathrm{quintic}\,p\,x$ on $[0,1]$, and exact
-  segment integrals prove the profile integrals.  This degree-$5$ Bernstein
+  with integer denominator $d$.  For each piece $p$ put
+  $\underline{c}_p:=\min_{0\le i\le5}c_{p,i}$ and
+  \[
+    Q_p(x) \;:=\; \sum_{i=0}^{5}\binom{5}{i}c_{p,i}\,x^i(1-x)^{5-i}.
+  \]
+  The quintic-floor inequality proves
+  $\underline{c}_p/V \le Q_p(x)$ on $[0,1]$, and exact segment integrals
+  prove the profile integrals.  This degree-$5$ Bernstein
   witness is discharged by $4{,}316$ kernel-checked leaves for $D=128$ and
   $39{,}315$ kernel-checked leaves across $18{,}624$ root boxes for $D=512$.
 \end{enumerate}
@@ -1500,7 +1536,10 @@ proof chain.}
 
 \subsection{Automated \code{Lean.\allowbreak collectAxioms} audit and trusted computing base}
 
-On every run, \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak verify.\allowbreak py} performs
+Once the Stage~7C closure is restored from tag
+\code{v2.0-pre-cleanup-archive} as described in
+Section~\ref{sec:verification}, every run of
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak verify.\allowbreak py} performs
 three checks:
 \begin{enumerate}
 \item \textbf{Static scan (\code{scan}):} rejects any occurrence of
@@ -1536,8 +1575,24 @@ of Definitions~\ref{def:finite-rank}--\ref{def:spectral-rep} and
 
 \subsection{Independent reproduction and resource envelope}
 
+The live tree retains only
+\code{workspaces/\allowbreak Stage7CClosure/\allowbreak TraceClass.\allowbreak lean};
+the bulk Stage~7C closure, its verifier \code{verify.\allowbreak py}, and the
+\code{Stage7BridgeRepair/\allowbreak } analytic bridge are archived in the
+immutable tag \code{v2.0-pre-cleanup-archive} (matching the English and Chinese
+READMEs).  From the repository root, restore them before reproducing:
+\begin{small}
+\begin{verbatim}
+git checkout v2.0-pre-cleanup-archive -- \
+  studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure \
+  studies/perdew-sun-exact-exchange/workspaces/Stage7BridgeRepair && \
+git restore --staged \
+  studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure \
+  studies/perdew-sun-exact-exchange/workspaces/Stage7BridgeRepair
+\end{verbatim}
+\end{small}
 With prebuilt Mathlib~v4.36.0 in \code{.lake/\allowbreak packages/\allowbreak }, an independent reader
-can execute a cold rebuild and full axiom audit from
+can then execute a cold rebuild and full axiom audit from
 \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak } via
 \begin{small}
 \begin{verbatim}
@@ -1557,9 +1612,12 @@ The Stage~8 developments have their own isolated drivers.  The
 \code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md}; restore it from the
 repository root before running its drivers from their workspace directory:
 \begin{small}
-\noindent\codepath{git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal}
-
 \begin{verbatim}
+git checkout v3.0-pre-overhaul-archive -- \
+  studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && \
+git restore --staged \
+  studies/perdew-sun-exact-exchange/workspaces/Stage8Universal
+
 python3 -B Stage8N2Sharp/verify.py
 python3 -B Stage8Universal/verify.py
 python3 -B Stage8Universal/verify_d512.py -j 6
@@ -1835,14 +1893,14 @@ $\mathrm{rawGram}\,i\,(j+3)\,(-2)^{i+j}$ without carry
 reduced by \code{exchange\_of\_series\_charts},
 \code{exchange\_of\_matrix}, and \code{exchange\_of\_table\_charts} to
 \code{ChartsHold} for the series upper-bound function with error term
-\code{matrixUpper D Ctab}.  Each root carries radial and angular tables with
+$\overline{S}_D$ (\code{matrixUpper D Ctab}).  Each root carries radial and angular tables with
 integer entries bounded by $2^{60}+1$ (intermediate products $2^{61}$), and
 each leaf is discharged by a \code{CheckedTree}; \code{all\_certified\_boxes}
 and \code{exchange} assemble the root evidence into \code{ExchangeBound C}.
 Each root carries radial and angular tables with integer entries bounded by
 $2^{60}+1$ (intermediate products by $2^{61}$).  For the piecewise-quintic
 Bernstein profile witness, \code{quintic\_floor}
-proves $p.\mathrm{floor}/V \le \mathrm{quintic}\,p\,x$ on $[0,1]$, and
+proves $\underline{c}_p/V \le Q_p(x)$ on $[0,1]$, and
 \code{segment\_integral}, \code{H\_integral}, and \code{g\_integral} prove the
 exact profile integrals.
 
@@ -1899,6 +1957,40 @@ countable/trace-class transfer (\code{countable\_moment\_ne\_top\_iff},
 Table~\ref{tab:decl-index} indexes the principal \LeanV{} declarations cited in
 this manuscript; module paths are relative to \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }.
 
+\paragraph{In-tree and archived modules.}
+At the current revision, the live \code{workspaces/\allowbreak } directory
+contains \code{Stage8N2Sharp/\allowbreak }, \code{SchurPSD/\allowbreak lean/\allowbreak },
+and \code{Stage7CClosure/\allowbreak TraceClass.\allowbreak lean}.  The remaining
+\code{Stage7CClosure/\allowbreak } modules (including
+\code{Objective.\allowbreak lean}, \code{Unconditional.\allowbreak lean},
+\code{UnconditionalTraceClass.\allowbreak lean}, \code{Certificate.\allowbreak lean},
+\code{Profile.\allowbreak lean}, \code{Direct.\allowbreak lean},
+\code{Small.\allowbreak lean}, \code{TailClosure.\allowbreak lean},
+\code{SignPrefix.\allowbreak lean}, \code{Sign80.\allowbreak lean},
+\code{Sign80Batches.\allowbreak lean}, and \code{verify.\allowbreak py}) and the
+\code{Stage7BridgeRepair/\allowbreak } modules (\code{S7Assembly.\allowbreak lean}
+et al.) must be restored from the immutable tag
+\code{v2.0-pre-cleanup-archive} before use:
+\begin{small}
+\begin{verbatim}
+git checkout v2.0-pre-cleanup-archive -- \
+  studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure \
+  studies/perdew-sun-exact-exchange/workspaces/Stage7BridgeRepair
+\end{verbatim}
+\end{small}
+followed by \code{git restore --staged} on the same paths.  The modules
+under \code{Stage8Universal/} and \code{Stage8Universal/\allowbreak D512/}
+are archived in the immutable tag \code{v3.0-pre-overhaul-archive} and must
+be restored via
+\begin{small}
+\begin{verbatim}
+git checkout v3.0-pre-overhaul-archive -- \
+  studies/perdew-sun-exact-exchange/workspaces/Stage8Universal
+\end{verbatim}
+\end{small}
+(with sibling pointer \code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md})
+before running their drivers.
+
 \begin{table}[!htbp]
 \centering
 \fontsize{6.2}{7.2}\selectfont
@@ -1935,9 +2027,11 @@ Declaration & Module & Role \\
 \code{mellin\_majorant\_lift} & \code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD/\allowbreak M1AllDensityMaster.\allowbreak lean} & Scale-covariant $(t,u) \to (a,b,r)$ lifting theorem \\
 \midrule
 \code{sharp\_constants}, \code{C2\_eq\_C1}, \code{C1\_gt\_1091817185}, \code{rank2\_sharp}, \code{complex\_pair\_sharp}, \code{unpolarized}, \code{doubly\_occupied}, \code{spin\_exchange} & \code{Stage8N2Sharp/\allowbreak Main.\allowbreak lean}, \code{VariationalC1.\allowbreak lean}, \code{C1LowerBound.\allowbreak lean} & Exact $C_2 = C_1 > 1.091817185$; $N=2$ sharp bounds for complex pairs \& doubly occupied states \\
+\code{UnitDensity}, \code{hartreeEnergy}, \code{densityMoment}, \code{pairDensity}, \code{negExchange} & \code{Stage8N2Sharp/\allowbreak VariationalSets.\allowbreak lean}, \code{VariationalC1.\allowbreak lean} & Variational notation $J[f]$, $I[f]$, $\rho_\psi$, $\mathcal{E}[\gamma_\psi]$ in the definition of $C_1,C_2$ \\
 \code{scalarS54}, \code{fillmore3D}, \code{signedCoulomb}, \code{balance}, \code{hartree\_identity} & \code{Stage8N2Sharp/\allowbreak ScalarS54.\allowbreak lean}, \code{Fillmore3D.\allowbreak lean}, \code{SignedCoulomb.\allowbreak lean}, \code{Balance.\allowbreak lean}, \code{Energy.\allowbreak lean} & Algebraic and measure-theoretic pillars of $C_2 \le C_1$ \\
 \code{D512.C\_lt}, \code{spin\_lt}, \code{Fx\_lt}, \code{exchange}, \code{finiteRank\_exchange}, \code{countable\_extended\_exchange}, \code{traceClass\_exchange}, \code{compact\_operator\_exchange}, \code{unpolarized\_exchange}, \code{enhancement\_factor} & \code{Stage8Universal/\allowbreak D512/\allowbreak Main.\allowbreak lean} & $C < 1.091839549855$, $C/2^{1/3} < 0.866593625011$, $\Fx < 1.173357712963$; unconditional all-rank \& compact bounds \\
 \code{D128.C\_lt}, \code{spin\_lt}, \code{Fx\_lt}, \code{exchange}, \code{compact\_operator\_exchange} & \code{Stage8Universal/\allowbreak Main.\allowbreak lean} & Intermediate $D=128$ certificate: $C < 1.091996806736$ \\
+\code{roundedSeries}, \code{matrixUpper}, \code{contractionError}, \code{quintic}, \code{quintic\_floor}, \code{Piece.\allowbreak floor} & \code{Stage8Universal/\allowbreak Analytic/\allowbreak Laurent.\allowbreak lean}, \code{Analytic/\allowbreak ProfileReduction.\allowbreak lean}, \code{Core/\allowbreak IntegerDefs.\allowbreak lean} & Rounded series $\widetilde{S}_D$, upper bound $\overline{S}_D$, contraction error $\varepsilon_{\mathrm{contr}}$, profile polynomials $Q_p$, and $\underline{c}_p$ \\
 \code{quintic\_floor}, \code{quintic}, \code{segment\_integral}, \code{H\_integral}, \code{g\_integral} & \code{Stage8Universal/\allowbreak Analytic/\allowbreak QuinticForm.\allowbreak lean}, \code{Analytic/\allowbreak ProfileReduction.\allowbreak lean} & Piecewise-quintic Bernstein witness and exact profile integrals (\code{ProfileReduction} is a module name) \\
 \code{all\_certified\_boxes}, \code{counts}, \code{simple\_count}, \code{boxes\_eq}, \code{trees\_eq} & \code{Stage8Universal/\allowbreak D512/\allowbreak Main.\allowbreak lean}, \code{D512/\allowbreak Core/\allowbreak Partition.\allowbreak lean}, \code{D512/\allowbreak Core/\allowbreak SimpleD512.\allowbreak lean} & $18{,}624$ boxes, $39{,}315$ leaves, $10{,}533$ simple leaves; packed box/tree tables \\
 \bottomrule
