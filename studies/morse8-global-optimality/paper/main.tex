@@ -81,10 +81,11 @@ Prepared with AI-assisted proof exploration, \textsf{Lean}~4 formalization,
 manuscript drafting, and independent cross-model technical auditing by
 \textbf{Claude, Gemini, and GPT}; Keqin~Hu assumes full scientific and academic
 responsibility for all claims and proofs.  The $86$ hand-written core
-\textsf{Lean}~4 modules ($3$ shared foundation modules plus $83$ modules in
-\texttt{Morse8Lean/}) and shard generators (\texttt{verify.py}) are archived
-at \RepoURL{} under \texttt{lean/Conjectures/MorseAnd2DLJ/}; the $388$
-per-graph JSON summaries, kernel audit logs, and \texttt{m8\_engine} sources
+\textsf{Lean}~4 modules consist of $3$ shared foundation modules under
+\texttt{lean/Conjectures/MorseAnd2DLJ/} plus $83$ \texttt{Morse8Lean/}
+modules and shard generators (\texttt{verify.py}) under
+\texttt{studies/morse8-global-optimality/workspaces/Morse8Lean/} at \RepoURL{};
+the $388$ per-graph JSON summaries, kernel audit logs, and \texttt{m8\_engine} sources
 are archived under \texttt{studies/morse8-global-optimality/evidence/}
 (\texttt{morse8\_data/}, \texttt{logs/}, and \texttt{m8\_engine/}), where the
 three core summary coefficient JSON files
@@ -612,20 +613,23 @@ $\Ycrit$ (\code{Morse8.criticalPoint}), evaluated at the rational center
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_morse_landscape.pdf}
-\caption{Three certified ingredients of the $\rho=3$ ground state. (a)~The
+\caption{Three key ingredients of the $\rho=3$ ground state. (a)~The
 untruncated Morse pair potential $V_3(r)$ with its unique minimum
 $V_3(1)=-1$; markers show the seven distance orbits of
 Table~\ref{tab:d2d-orbits} (all $28$ pairs), and the dashed line
 $V_3=-0.3$ is the weak-pair threshold of \eqref{eq:weak-graph}. (b)~An
-orthographic view of the exact $\Dtwod$ configuration $\Ycrit=M(x^\star)$
-from the four-parameter orbit model \eqref{eq:d2d-model} at the rational
-centre $(c_0,c_1,c_2,c_3)$ of Section~\ref{sec:local-rigidity}; edges are
-coloured by pair distance (navy $r<1$, teal $1\le r<1.5$, dashed coral
-$r\ge1.5$, the four weak edges $\{(0,2),(0,3),(1,2),(1,3)\}$). (c)~Certified
-energy levels: seven-point retained floor
-$L_7=-4388240251/250000000$ (off scale), strict upper witness bound
-$\Ueight=-2204290079/10^8$, and $E_8(\Ycrit)\approx-22.042900790869$, with
-the certified gap $\Ueight-E_8(\Ycrit)\approx 8.689\times10^{-10}$.}
+orthographic view of the rational-centre $\Dtwod$ configuration $M(c)$
+from the four-parameter orbit model \eqref{eq:d2d-model} at the $27$-digit
+rational centre $(c_0,c_1,c_2,c_3)$ of Section~2.2 (the certified stationary
+point $\Ycrit=M(x^\star)$ lies within the certified Krawczyk neighbourhood of
+$c$); edges are coloured by pair distance (navy $r<1$, teal $1\le r<1.5$,
+dashed coral $r\ge1.5$, the four weak edges $\{(0,2),(0,3),(1,2),(1,3)\}$).
+(c)~Comparison of the certified seven-point retained floor
+$L_7=-4388240251/250000000$ (off scale), the certified strict upper witness
+bound $\Ueight=-2204290079/10^8$, and the high-precision numerical estimate
+$E_8(\Ycrit)\approx-22.042900790869$ (numerical margin
+$\Ueight-E_8(\Ycrit)\approx 8.689\times10^{-10}$; the Lean kernel certifies
+the strict inequality $E_8(\Ycrit)<\Ueight$).}
 \label{fig:landscape}
 \end{figure}
 
@@ -1425,10 +1429,11 @@ generation from the frozen certificate data (\code{verify.py},
 $86$ hand-written core Lean files ($3$ shared foundation modules in
 \code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/} plus $83$ files in \code{Morse8Lean/}),
 totaling exactly $9{,}280$ Lean modules.  The git repository retains all $86$
-hand-written core Lean files ($3$ shared foundation modules plus $83$
-\code{Morse8Lean/} modules) and generator scripts under
-\code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/}, and the $388$
-per-graph JSON summaries, \code{m8\_engine} sources, and complete kernel audit
+hand-written core Lean files ($3$ shared foundation modules under
+\code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/} plus $83$
+\code{Morse8Lean/} modules and generator scripts under
+\code{studies/\allowbreak morse8-global-optimality/\allowbreak workspaces/\allowbreak Morse8Lean/}),
+and the $388$ per-graph JSON summaries, \code{m8\_engine} sources, and complete kernel audit
 logs under \code{studies/\allowbreak morse8-global-optimality/\allowbreak evidence/} (\code{morse8\_data/},
 \code{m8\_engine/}, \code{logs/}).  Of the data files under
 \code{evidence/morse8\_data/}, the three core summary coefficient JSON files
@@ -1462,13 +1467,14 @@ audit from \code{phase15\_kernel.log}.
      \scriptsize $3$ shared foundation\\ $+\ 83$ \texttt{Morse8Lean/}};
   \node[fcNode, text width=3.5cm] (gen) at (5.0,-1.05)
     {\textbf{Generated shards}\\[1pt]\small $9{,}194$ modules\\
-     \scriptsize $2{,}203$ fresh\\ $+\ 7{,}077$ SHA-256 reused};
-  \node[fcAccent, text width=2.1cm] (mods) at (8.7,0)
-    {\textbf{Total}\\[1pt]\small $9{,}280$\\ modules};
-  \node[fcNode, text width=2.7cm] (kernel) at (11.7,0)
+     \scriptsize emitted from frozen\\ certificate archives};
+  \node[fcAccent, text width=2.8cm] (mods) at (8.9,0)
+    {\textbf{Total}\\[1pt]\small $9{,}280$ modules\\
+     \scriptsize $2{,}203$ fresh\\ $+\ 7{,}077$ reused};
+  \node[fcNode, text width=2.7cm] (kernel) at (12.1,0)
     {\textbf{Lean 4.36.0 kernel}\\[1pt]\scriptsize $0$ errors, $0$ warnings\\
      $0$ \texttt{sorry}/\texttt{admit}\\ $0$ \texttt{native\_decide}};
-  \node[fcAccent, text width=3.3cm] (thm) at (15.1,0)
+  \node[fcAccent, text width=3.3cm] (thm) at (15.5,0)
     {\textbf{\scriptsize\ttfamily Morse8.\\ unique\_unconditional}\\[1pt]\scriptsize
      $2{,}253{,}101$ declarations\\ $336{,}127$ exported theorems\\
      $2{,}300{,}620$ transitive deps};
@@ -1478,18 +1484,18 @@ audit from \code{phase15\_kernel.log}.
   \draw[fcArrow] (gen.east) -- (mods.west);
   \draw[fcArrow] (mods.east) -- (kernel.west);
   \draw[fcArrow] (kernel.east) -- (thm.west);
-  \node[fcNode, text width=4.8cm] (audit) at (11.7,-2.25)
+  \node[fcNode, text width=4.8cm] (audit) at (12.1,-2.25)
     {\textbf{Independent audit}\\[1pt]\scriptsize $2$ process replays, identical
      SHA-256 \texttt{14a42860...e6b25f}\\ $19/19$ statement-hash lock};
   \draw[fcArrow] (kernel.south) -- (audit.north);
-  \node[fcBox, text width=15.6cm] (tcb) at (8.2,-4.30)
+  \node[fcBox, text width=15.6cm] (tcb) at (8.4,-4.30)
     {\textbf{Trust boundary.}\ \scriptsize Trusted base: the Lean~4.36.0 kernel,
      the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, and human
      inspection that the formal definitions faithfully represent the physical
      three-dimensional Morse cluster problem. Outside the trusted base: Clarabel/CVXOPT
      conic solvers, Python generators, floating-point routines, and any unverified
      certificate replayer.};
-  \node[fcLabel, text width=15.6cm] (data) at (8.2,-5.75)
+  \node[fcLabel, text width=15.6cm] (data) at (8.4,-5.75)
     {Data in tree: $3$ core coefficient JSONs and all $86$ core modules;
      \texttt{evidence/morse8\_data/orbits/} ($385$ files) archived in tag
      \texttt{v3.0-pre-overhaul-archive} (\texttt{orbits.ARCHIVE.md}); full replay
@@ -1498,11 +1504,11 @@ audit from \code{phase15\_kernel.log}.
 \end{tikzpicture}%
 }
 \caption{Verification architecture and trust boundary of the unconditional
-proof. Hand-written core modules ($86=3+83$) and generated shards
-($9{,}194=2{,}203+7{,}077$) total $9{,}280$ Lean modules; the kernel checks
-every deduction down to \texttt{Morse8.unique\_unconditional} with standard
-axioms only, and two independent audit replays produce identical output
-hashes.}
+proof. Hand-written core modules ($86=3+83$) and generated shards ($9{,}194$)
+total $9{,}280$ Lean modules ($2{,}203$ freshly compiled plus $7{,}077$
+SHA-256 reused in the Phase~15 build); the kernel checks every deduction down
+to \texttt{Morse8.unique\_unconditional} with standard axioms only, and two
+independent audit replays produce identical output hashes.}
 \label{fig:architecture}
 \end{figure}
 

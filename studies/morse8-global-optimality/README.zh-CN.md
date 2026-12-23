@@ -152,6 +152,6 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 | :--- | :--- | :--- |
 | **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–5）、Sec. 7.2（p. 20） | `workspaces/Morse8Lean/Assembly.lean`、`Symmetry.lean` |
 | **关注分析技巧（可达性、七粒子下界与虚拟粒子分离）** | Sec. 2.1（pp. 5–6）、Sec. 3（pp. 8–11） | `Attainment.lean`、`RankFive.lean`、`Seven.lean`、`SevenNewton.lean`、`Virtual.lean`、`Strong.lean` |
-| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 11–15；Table 3 在 p. 12、Table 4 在 p. 16） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
+| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 11–15；Table 3 在 p. 11、Table 4 在 p. 14） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
 | **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 15–18） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
-| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 18–20，Table 5 在 p. 19）、Appendix A（p. 22，Table 6） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |
+| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 18–20，Table 5 在 p. 18）、Appendix A（p. 21，Table 6） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |

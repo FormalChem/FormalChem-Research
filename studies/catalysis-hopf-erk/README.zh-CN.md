@@ -120,4 +120,4 @@ Theorem 15 与 Corollary 16 表明，单个随机顺序双位点磷酸化循环�
 | 完整网络 $(5,3)$ 见证、45 特征值与分支曲线 | §4（pp. 9–12，Tables 4–7，Figure 2，Theorem 15，Corollary 16） | `WitnessFull`, `FullPolynomialMatrix`, `FullStability`, `RootIntervals` |
 | $k_{\mathrm{on}}=0$ 子网络 $(3,2)$ 见证与 27 特征值 | §5（pp. 10–13，Tables 8–9，Theorem 17） | `WitnessKonZero`, `KonZeroPolynomialMatrix`, `KonZeroStability` |
 | 32 模块架构、整数区间 Gershgorin 证书与信任边界 | §6（pp. 12–14，Tables 10–11） | `Gershgorin`, `IntervalMatrix`, `StableWitnesses`, `Sharpness`, `Statement` |
-| 生物学解读、混合体积对比与四个开放问题 | §7（pp. 15–16） | — |
+| 生物学解读、混合体积对比与四个开放问题 | §7（pp. 14–15） | — |

@@ -79,22 +79,23 @@ def main() -> None:
     ax.plot(r, morse(r), color=NAVY, lw=1.4, zorder=3)
     ax.axhline(WEAK_THRESHOLD, color=AMBER, ls="--", lw=0.9, zorder=2)
     ax.axhline(-1.0, color=RULE, ls=":", lw=0.8, zorder=1)
-    ax.text(2.62, WEAK_THRESHOLD + 0.06, r"$V_3=-0.3$", color=AMBER,
-            ha="right", va="bottom", fontsize=8)
+    ax.text(2.62, WEAK_THRESHOLD - 0.08, r"$V_3=-0.3$", color=AMBER,
+            ha="right", va="top", fontsize=7.6)
     ax.plot([1.0], [-1.0], marker="o", ms=4.0, color=NAVY, zorder=5)
-    ax.annotate(r"$(1,-1)$", xy=(1.0, -1.0), xytext=(1.18, -0.80),
-                fontsize=8, color=NAVY)
+    ax.annotate(r"$(1,-1)$", xy=(1.0, -1.0), xytext=(1.22, -1.06),
+                fontsize=7.6, color=NAVY, va="center",
+                arrowprops=dict(arrowstyle="-", color=NAVY, lw=0.5))
     orbit_colors = [NAVY, TEAL, AMBER, CORAL, SLATE, "#5B21B6", "#0F766E"]
     for (mult, rk, vk), col in zip(ORBITS, orbit_colors):
-        ax.plot([rk], [vk], marker="o", ms=4.2, color=col, mec="white",
+        ax.plot([rk], [vk], marker="o", ms=4.0, color=col, mec="white",
                 mew=0.5, zorder=6)
-    ax.annotate("7 orbit distances", xy=(1.64, -0.272), xytext=(1.66, 0.18),
-                fontsize=8, color=SLATE,
+    ax.annotate("7 orbit distances", xy=(1.64, -0.272), xytext=(1.42, 0.42),
+                fontsize=7.4, color=SLATE,
                 arrowprops=dict(arrowstyle="-", color=SLATE, lw=0.5))
-    ax.text(0.06, 1.62, r"$V_3(0)=(e^3-1)^2-1\approx 363.26$",
+    ax.text(0.95, 1.66, r"$V_3(0)\approx 363.26$",
             fontsize=7.4, color=SLATE)
     ax.set_xlim(0.0, 2.65)
-    ax.set_ylim(-1.12, 1.95)
+    ax.set_ylim(-1.18, 1.98)
     ax.set_xlabel(r"pair distance $r$")
     ax.set_ylabel(r"$V_3(r)$")
     ax.set_title(r"(a) Morse potential ($\rho=3$)", loc="left", pad=5)
@@ -116,42 +117,46 @@ def main() -> None:
     ax3.scatter(M[:, 0], M[:, 1], M[:, 2], s=26, color="white",
                 edgecolor=NAVY, linewidth=0.9, depthshade=False, zorder=10)
     for i in range(8):
-        ax3.text(M[i, 0] * 1.30, M[i, 1] * 1.30, M[i, 2] * 1.30, str(i),
-                 fontsize=7.2, color=NAVY, ha="center", va="center")
-    lim = 0.90
+        ax3.text(M[i, 0] * 1.34, M[i, 1] * 1.34, M[i, 2] * 1.34, str(i),
+                 fontsize=7.0, color=NAVY, ha="center", va="center",
+                 bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.88),
+                 zorder=20)
+    lim = 0.96
     ax3.set_xlim(-lim, lim)
     ax3.set_ylim(-lim, lim)
     ax3.set_zlim(-lim, lim)
     ax3.set_box_aspect((1, 1, 1))
     ax3.view_init(elev=18, azim=28)
     ax3.set_axis_off()
-    ax3.set_title(r"(b) $D_{2d}$ snub disphenoid $Y^\star$", loc="left", pad=0)
+    ax3.set_title(r"(b) $D_{2d}$ rational centre $M(c)$", loc="left", pad=0)
     ax3.text2D(0.02, 0.01,
-               r"$28$ pairs $=7$ orbits; $E_8(Y^\star)\approx-22.04290079$",
-               transform=ax3.transAxes, fontsize=7.2, color=SLATE)
+               r"$28$ pairs $=7$ orbits; $E_8(M(c))\approx-22.04290079$",
+               transform=ax3.transAxes, fontsize=7.0, color=SLATE)
 
-    # ---------------- (c) certified energy gap ----------------
+    # ---------------- (c) upper witness vs numerical energy ----------------
     axc = fig.add_subplot(gs[0, 2])
     gap = (U8 - E8) * 1e9          # 0.8689 in units of 1e-9
-    axc.set_xlim(-2.0, 1.5)
-    axc.set_ylim(-0.55, 0.75)
+    axc.set_xlim(-3.55, 2.75)
+    axc.set_ylim(-0.62, 0.78)
     axc.axvline(0.0, color=NAVY, lw=1.0)
     axc.plot([0.0], [0.0], marker="o", ms=5.0, color=NAVY, zorder=4)
     axc.plot([-gap], [0.0], marker="o", ms=5.0, color=TEAL, zorder=4)
-    axc.annotate("", xy=(-gap, -0.22), xytext=(0.0, -0.22),
+    axc.annotate("", xy=(-gap, -0.20), xytext=(0.0, -0.20),
                  arrowprops=dict(arrowstyle="<->", color=SLATE, lw=0.8))
-    axc.text(-gap / 2, -0.34, r"$8.689\times10^{-10}$", fontsize=7.6,
-             color=SLATE, ha="center", va="top")
-    axc.text(0.12, 0.34, r"$U_8=-22.04290079$", fontsize=7.2, color=NAVY)
-    axc.text(-gap - 0.12, 0.34, r"$E_8(Y^\star)$", fontsize=7.2, color=TEAL,
+    axc.text(-gap / 2, -0.32, r"$\approx 8.69\times10^{-10}$", fontsize=7.0,
+             color=SLATE, ha="center", va="top",
+             bbox=dict(boxstyle="round,pad=0.12", fc=TINT, ec="none", alpha=0.92))
+    axc.text(0.14, 0.42, r"$U_8$ (certified)", fontsize=6.8, color=NAVY, ha="left")
+    axc.text(0.14, 0.22, r"$-22.04290079$", fontsize=6.4, color=NAVY, ha="left")
+    axc.text(-gap - 0.14, 0.42, r"$E_8(Y^\star)$ (est.)", fontsize=6.8, color=TEAL,
              ha="right")
-    axc.text(-gap - 0.12, 0.16, r"$-22.042900790869$", fontsize=6.9, color=TEAL,
+    axc.text(-gap - 0.14, 0.22, r"$-22.042900790869$", fontsize=6.1, color=TEAL,
              ha="right")
-    axc.text(-1.9, -0.50, r"$L_7=-17.552961004$ (off scale)", fontsize=7.0,
-             color=SLATE)
+    axc.text(-3.35, -0.54, r"$L_7=-17.552961004$ (off scale)", fontsize=6.3,
+             color=SLATE, bbox=dict(boxstyle="round,pad=0.08", fc=TINT, ec="none", alpha=0.9))
     axc.set_yticks([])
     axc.set_xlabel(r"energy $-\,U_8$ ($10^{-9}$)")
-    axc.set_title("(c) certified gap", loc="left", pad=5)
+    axc.set_title("(c) witness margin (est.)", loc="left", pad=5)
     axc.grid(axis="y", visible=False)
     axc.set_facecolor(TINT)
 
