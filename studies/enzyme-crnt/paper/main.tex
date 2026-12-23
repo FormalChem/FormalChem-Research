@@ -406,16 +406,23 @@ bound on $\norm{f_k}$ makes $t\mapsto x(t)$ Lipschitz on $[0,\infty)$ (bounded s
 
 \textup{(2) \emph{Boundary-to-interior positivity (Lemma~5.11 of~\cite{JoshiNguyen2026}).}}
 Any global forward solution $x$ in a closed compatibility class is strictly positive for all
-$t > 0$. Indeed, if $x_s(t)=0$ at some $t>0$, then $s$ attains its minimum on the closed class,
-so $t$ is a local minimum of $u\mapsto x_s(u)$ and $f_k(x(t))_s=0$. Zero coordinates propagate
-around the binding and catalytic cycle, and this propagation forces $S(x(t))=0$ or some
-$T_a(x(t))=0$, contradicting $S(x^*), T_a(x^*) > 0$.
+$t > 0$. Indeed, if a coordinate vanishes at some $t>0$, then it attains its minimum on the
+closed class, so $t$ is a local minimum of that coordinate and its time derivative vanishes:
+$f_k(x(t))_s=0$. Zero coordinates propagate in a definite order: first, if any free enzyme
+satisfies $e_a=0$ with $\dot e_a=0$, then every complex $c_i$ bound to enzyme $a$ must vanish
+(as each contributes $(k_i^-+k_i)c_i\ge0$ to $\dot e_a$), forcing $T_a=0$ and contradicting
+$T_a(x^*)>0$. Thus every free enzyme is strictly positive; with $e_a>0$, any vanishing
+substrate $x_i=0$ or complex $c_i=0$ with zero derivative forces its cycle neighbors to vanish
+in turn, propagating around the binding and catalytic cycle until $S=0$, contradicting
+$S(x^*)>0$.
 
 \textup{(3) \emph{Persistence.}} Let $p$ be an $\omega$-limit (cluster) point of a trajectory
-$x$ in the class. By compactness $p$ lies in the class. If $p_s=0$, then along a sequence
-tending to $p$ the coordinate $x_s$ reaches its running infimum; bounded speed and the
-liminf-cluster-point lemma give $f_k(p)_s=0$. Propagating zero coordinates as in step (2)
-contradicts the positive conserved totals, so every cluster point $p$ is strictly positive.
+$x$ in the class. By compactness $p$ lies in the closed class. If $p_s=0$, then nonnegativity
+of the trajectory immediately supplies the eventual lower bound $p_s-\varepsilon \le x_s(t)$
+for every $\varepsilon>0$ and all $t\ge0$; bounded speed and the liminf-cluster-point lemma
+therefore give $f_k(p)_s=0$. Applying the same two-stage zero-coordinate propagation from
+step~(2) contradicts the positive conserved totals $T_a(x^*),S(x^*)>0$, so every cluster point
+$p$ is strictly positive.
 
 \textup{(4) \emph{Exhaustive global-convergence cases.}} Both cases below hold when $m=1$ and
 the step is enzymatic.
@@ -432,8 +439,9 @@ the step is enzymatic.
     ($\forall a,\; \abs{\sigma^{-1}(\mathrm{some}\,a)} \le 1$): no two modules share an
     enzyme, so the maximum flux
     $M(u) = \max_{i \in \mathrm{Fin}\,m} \max(\phi_i(u), J_i(u))$
-    is nonincreasing along positive trajectories. Along a trajectory, the binding flux has
-    derivative $k_i^+ e_{\sigma(i)}(\phi_{i-1}-\phi_i)+
+    is nonincreasing along positive trajectories. Along a trajectory, since
+    $\dot x_i = J_{i-1}-\phi_i$ by~\eqref{eq:cycle-ode}, the binding flux has
+    derivative $k_i^+ e_{\sigma(i)}(J_{i-1}-\phi_i)+
     \bigl(k_i^- + \mathbf 1_{\sigma(i)\ne\mathrm{none}}k_i^+ x_i\bigr)(J_i-\phi_i)$ and the
     catalytic flux $J_i=k_i c_i$ has
     derivative $k_i(\phi_i-J_i)$; at a
@@ -552,8 +560,7 @@ We prove a network-independent theorem: if $F \in C^1(\RR^n, \RR^n)$
 admits global forward solutions inside a bounded open set $\Omega \ni u^*$ with
 $F(u^*) = 0$, $\mathrm{D}F(u^*) = J$, and a Lyapunov witness $(J,P)$, then there is
 $u_0 \in \Omega$ whose forward trajectory does not tend to the specified equilibrium $u^*$ as
-$t\to\infty$ (the conclusion is $\neg\,\mathrm{Tendsto}(t\mapsto u(t),\,\mathrm{atTop},\,
-\mathcal N(u^*))$, stronger than mere non-convergence to some point). Briefly:
+$t\to\infty$. Briefly:
 \begin{enumerate}
   \item Choose a smooth bump $\beta \equiv 1$ on a closed ball containing
     $\overline{\Omega}$ and set $G(y) = \beta(y) F(y)$, which is compactly

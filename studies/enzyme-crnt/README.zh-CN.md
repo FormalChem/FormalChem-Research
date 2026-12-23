@@ -91,7 +91,7 @@ flowchart TD
 - **编译器选项与明确信任边界（§4 p. 10，Appendix A p. 10）**：
   1. 在 85 个导入证明模块中，84 个在文件内显式声明 `set_option autoImplicit false`，唯一未在文件内声明的 `VassenaBandFastSemantics.lean` 已确认在 `-DautoImplicit=false -DrelaxedAutoImplicit=false` 命令行标志下编译一致；21 个非分片导入模块中有 19 个在文件内显式声明 `set_option relaxedAutoImplicit false`（两处例外为 `VassenaBandFastSemantics.lean` 与 `VassenaBandFastFactorChecks.lean`）。
   2. 离线表格格式化脚本 `VassenaBandFastGen.lean`（207 行）仅作为历史参考保留，**未被任何证明模块导入**，其内部的 4 个 `partial def` 辅助函数严格位于受信任证明闭包之外；表数据与符号公式的一致性由证明闭包内的 `VassenaBandFastFactorChecks.lean` 在内核中独立认证。
-  3. 论文 §4 的 Trust boundary 小节同时列出五类元编程与展开设置：`VassenaReduction16D.lean` 中 5 个 `private partial def` MetaM 函数（`gapSummands` :1003、`gapGrade` :1013、`reifyGapRing` :1079、`reifyGapAddition` :1151、`proveIndexPermutation` :1159）、自定义策略语法 `positive_gap_blocks`（:1198）、`set_option Elab.async false / maxHeartbeats 30000000 / maxRecDepth 24000`（:1290–1292）、64 个分片与 `VassenaBandFastFactorChecks.lean` 中的 `maxHeartbeats 0`（各文件第 7 行 / 第 5 行），以及 `VassenaGPlus16D.lean:56–67` 的跨模块私有别名；这些仅为元编程与展开便利，不增加公理，但会放宽展开时间上限。
+  3. 论文 Appendix B.3（p. 14）的 Trust boundary 小节同时列出五类元编程与展开设置：`VassenaReduction16D.lean` 中 5 个 `private partial def` MetaM 函数（`gapSummands` :1003、`gapGrade` :1013、`reifyGapRing` :1079、`reifyGapAddition` :1151、`proveIndexPermutation` :1159）、自定义策略语法 `positive_gap_blocks`（:1198）、`set_option Elab.async false / maxHeartbeats 30000000 / maxRecDepth 24000`（:1290–1292）、64 个分片与 `VassenaBandFastFactorChecks.lean` 中的 `maxHeartbeats 0`（各文件第 7 行 / 第 5 行），以及 `VassenaGPlus16D.lean:56–67` 的跨模块私有别名；这些仅为元编程与展开便利，不增加公理，但会放宽展开时间上限。
 
 ---
 

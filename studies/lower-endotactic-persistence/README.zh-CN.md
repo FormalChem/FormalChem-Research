@@ -118,4 +118,4 @@ Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界�
 | 7 反应三维爆破网络 $N_{3\mathrm{D}}$ 与吸引域共存 | §4（pp. 11–14，Table 2 在 p. 11、Fig. 2 在 p. 14、Lemma 7–8、Thm. 2、Props. 4–7、Cor. 3） | `Examples/BlowUp3D.lean` |
 | Regime 2A 广义质量作用与负抑制阶三维示例 | §5（pp. 14–16，Thm. 3、Cor. 4、Example 1） | `GMASRegime2A.lean` |
 | 机器核验架构、定理映射与 4 项信任边界 | Appendix B（pp. 17–19，Tables 3–4：表 3 在 p. 18、表 4 在 pp. 18–19） | `scripts/verify_axioms.sh` |
-| 开放问题、AI 贡献披露、单边仿射证书构造梗概与参考文献 | §6–§7、Appendix A & References（pp. 16–19） | 只读 vendor 证书库（71 模块） |
+| 开放问题、AI 贡献披露、单边仿射证书构造梗概与参考文献 | §6–§7、Appendix A & References（pp. 16–20） | 只读 vendor 证书库（71 模块） |
