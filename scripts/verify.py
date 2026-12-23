@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "registry" / "studies.json"
 ARCHIVE_STATUS = "archived_in_tag"
+PATH_PREFIXES = ("lean/", "studies/", "docs/", "scripts/")
 
 # Canonical ordering of the official chemlib domain names used in this archive.
 DOMAIN_ORDER = [
@@ -71,8 +73,13 @@ def archive_entries(study: dict) -> list[dict]:
     entries = []
     for key in ("archived_lean_targets", "archived_paths"):
         for entry in study.get(key, []):
-            if isinstance(entry, dict) and entry.get("archive_status") == ARCHIVE_STATUS:
-                entries.append(entry)
+            if not isinstance(entry, dict) or entry.get("archive_status") != ARCHIVE_STATUS:
+                bad = entry.get("archive_status") if isinstance(entry, dict) else type(entry).__name__
+                raise SystemExit(
+                    f"error: {study.get('slug')}: {key} entry has invalid archive_status {bad!r} "
+                    f"(expected {ARCHIVE_STATUS!r})"
+                )
+            entries.append(entry)
     return entries
 
 
@@ -106,21 +113,28 @@ def check_archive(entry: dict) -> str | None:
     actual = {p.relative_to(target).as_posix() for p in target.rglob("*") if p.is_file()}
     tag = entry.get("archive_tag", "")
     expected = tag_file_set(tag, path) if tag and tag_exists(tag) else None
+    expected_count = entry.get("archive_expected_file_count")
     if expected is None:
         sentinels = entry.get("archive_sentinel_files", [])
         missing = [s for s in sentinels if not (ROOT / s).is_file()]
         if missing:
             return (f"partial restore error: {path}: missing sentinel(s) {missing[:3]}\n"
                     f"  restore: {restore}")
-        expected_count = entry.get("archive_expected_file_count")
         if expected_count is not None and len(actual) != expected_count:
             return (f"partial restore error: {path}: found {len(actual)} files, "
                     f"expected {expected_count}\n  restore: {restore}")
         return None
+    if expected_count is not None and len(expected) != expected_count:
+        return (f"archive metadata mismatch: {path}: registry expects {expected_count} files, "
+                f"but tag {tag} has {len(expected)}")
     missing = sorted(expected - actual)
+    extra = sorted(actual - expected)
     if missing:
         return (f"partial restore error: {path}: missing {len(missing)} of {len(expected)} "
                 f"archived files (e.g. {missing[:3]})\n  restore: {restore}")
+    if extra:
+        return (f"unexpected files in restored archive {path}: {len(extra)} extra file(s) "
+                f"(e.g. {extra[:3]})\n  restore: {restore}")
     return None
 
 
@@ -238,6 +252,16 @@ def main() -> int:
     # Pre-check every required archived directory and environment variable before
     # running the first command: never run a partial sequence or print PASS.
     precheck_failures = []
+    if arch_cmds and not args.in_tree_only and not args.full_replay:
+        prefixes = [e["path"].rstrip("/") + "/" for e in required_archives]
+        for cmd in arch_cmds:
+            cmd_paths = [a for a in shlex.split(cmd) if a.startswith(PATH_PREFIXES)]
+            if not prefixes or not cmd_paths or not any(
+                any(a == p.rstrip("/") or a.startswith(p) for p in prefixes) for a in cmd_paths
+            ):
+                precheck_failures.append(
+                    f"archived_verify_commands entry lacks a matching archived_in_tag declaration: {cmd}"
+                )
     for entry in required_archives:
         problem = check_archive(entry)
         if problem:
@@ -248,9 +272,12 @@ def main() -> int:
             precheck_failures.append(
                 f"required environment variable {name} is not set for --full-replay of {study['slug']}"
             )
-        elif not Path(value).expanduser().exists():
+            continue
+        raw_path = Path(value).expanduser()
+        resolved = raw_path if raw_path.is_absolute() else (ROOT / raw_path)
+        if not resolved.is_dir():
             precheck_failures.append(
-                f"environment variable {name}={value!r} does not point to an existing path"
+                f"environment variable {name}={value!r} (resolved to {resolved}) is not an existing directory"
             )
     if precheck_failures:
         print(f"error: {study['slug']} cannot start verification:", file=sys.stderr)

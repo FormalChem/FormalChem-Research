@@ -36,6 +36,7 @@ TEX_SUFFIXES = (".aux", ".bbl", ".blg", ".log", ".fls", ".fdb_latexmk", ".out", 
                 ".synctex.gz", ".lof", ".lot", ".bcf", ".run.xml", ".nav", ".snm", ".vrb")
 PATH_PREFIXES = ("lean/", "studies/", "docs/", "scripts/")
 ARCHIVE_STATUS = "archived_in_tag"
+ALLOWED_ARCHIVE_STATUSES = {"in_tree", ARCHIVE_STATUS}
 ARCHIVE_FIELDS = ("path", "archive_status", "archive_tag", "archive_pointer",
                   "archive_restore_cmd", "archive_expected_file_count", "archive_sentinel_files")
 
@@ -44,11 +45,25 @@ def is_archive_entry(node):
     return isinstance(node, dict) and node.get("archive_status") == ARCHIVE_STATUS
 
 
+def unknown_archive_statuses(node, prefix=""):
+    if isinstance(node, dict):
+        if "archive_status" in node and node["archive_status"] not in ALLOWED_ARCHIVE_STATUSES:
+            label = node.get("path") or node.get("name") or prefix or "<entry>"
+            yield f"{label}: unknown archive_status {node['archive_status']!r} (expected one of {sorted(ALLOWED_ARCHIVE_STATUSES)})"
+        for key, value in node.items():
+            yield from unknown_archive_statuses(value, f"{prefix}.{key}" if prefix else key)
+    elif isinstance(node, list):
+        for idx, item in enumerate(node):
+            yield from unknown_archive_statuses(item, f"{prefix}[{idx}]")
+
+
 def registry_paths(node):
     if isinstance(node, dict):
-        if is_archive_entry(node):
-            return
+        archived = is_archive_entry(node)
         for key, value in node.items():
+            if archived and key in ("path", "commands", "archive_pointer",
+                                    "archive_sentinel_files", "archive_restore_cmd"):
+                continue
             if key == "path" or key.endswith("_path"):
                 yield value
             elif key == "commands":
@@ -193,11 +208,21 @@ def archive_problems(entry):
                 f"partial restore error: {label}: found {len(actual)} files, expected {expected_count}"
             )
     else:
+        if len(expected) != expected_count:
+            problems.append(
+                f"{label}: archive_expected_file_count={expected_count} disagrees with tag {tag} ({len(expected)} files)"
+            )
         missing = sorted(expected - actual)
+        extra = sorted(actual - expected)
         if missing:
             problems.append(
                 f"partial restore error: {label}: missing {len(missing)} of {len(expected)} archived files "
                 f"(e.g. {missing[:3]})"
+            )
+        if extra:
+            problems.append(
+                f"unexpected files in restored archive {label}: {len(extra)} extra file(s) "
+                f"(e.g. {extra[:3]})"
             )
         for sentinel in sentinels:
             rel = str(sentinel)[len(path.rstrip("/")) + 1:]
@@ -226,8 +251,16 @@ def study_registry_problems(studies):
         for target in study.get("lean_targets", []):
             if not (ROOT / target).exists():
                 problems.append(f"{slug}: lean_target missing: {target}")
+        archived_prefixes = []
         for key in ("archived_lean_targets", "archived_paths"):
             for entry in study.get(key, []):
+                if not isinstance(entry, dict) or entry.get("archive_status") != ARCHIVE_STATUS:
+                    problems.append(
+                        f"{slug}: {key} entry must declare archive_status={ARCHIVE_STATUS!r}, "
+                        f"got {entry.get('archive_status') if isinstance(entry, dict) else type(entry).__name__!r}"
+                    )
+                else:
+                    archived_prefixes.append(entry["path"].rstrip("/") + "/")
                 problems.extend(f"{slug}: {issue}" for issue in archive_problems(entry))
         commands = study.get("verify_commands") or [study.get("workspace_verify_cmd", "")]
         for command in commands:
@@ -238,8 +271,15 @@ def study_registry_problems(studies):
             for arg in command_paths(command):
                 if not (ROOT / arg).exists():
                     problems.append(f"{slug}: full_replay_commands path missing: {arg}")
-        # archived_verify_commands point into archived directories: their files are
-        # validated by archive_problems() when the directory is restored.
+        for command in study.get("archived_verify_commands", []):
+            cmd_paths = list(command_paths(command))
+            if not archived_prefixes or not cmd_paths or not any(
+                any(arg == pref.rstrip("/") or arg.startswith(pref) for pref in archived_prefixes)
+                for arg in cmd_paths
+            ):
+                problems.append(
+                    f"{slug}: archived_verify_commands entry lacks a matching archived_in_tag declaration: {command}"
+                )
     return problems
 
 
@@ -310,7 +350,7 @@ def main():
     paths = registry_paths([catalog, workspaces])
     check("registry paths", (str(p) for p in paths if not isinstance(p, str) or not p
                              or not (ROOT / p).resolve().is_relative_to(ROOT) or not (ROOT / p).exists()))
-    archive_issues = []
+    archive_issues = list(unknown_archive_statuses([workspaces, studies_doc]))
     for entry in archive_entries([workspaces, studies_doc]):
         archive_issues.extend(archive_problems(entry))
     check("archived paths", archive_issues)

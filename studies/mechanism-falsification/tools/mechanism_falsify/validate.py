@@ -44,7 +44,7 @@ def _find_repo_root(start: Path) -> Path:
     for candidate in (start, *start.parents):
         if (candidate / ".git").exists():
             return candidate
-    return start.parents[4]
+    return start.parents[3]
 
 
 REPO_ROOT = _find_repo_root(HERE.parent)
