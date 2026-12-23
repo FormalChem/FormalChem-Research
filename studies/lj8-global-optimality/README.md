@@ -1,33 +1,32 @@
-# Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard-Jones Cluster
+# Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard–Jones Cluster: A Computer-Assisted Proof (v2)
 
-Exact global optimality and uniqueness of the eight-particle three-dimensional Lennard-Jones cluster. Every global minimizer is congruent to the $C_s$ capped pentagonal bipyramid, with its energy enclosed to width $9.31\times 10^{-46}$. (Verification layer: Lean kernel conditional assembly plus external exact-rational replay of the numerical hypotheses; the certificate archive is not yet publicly deposited.)
+The collision-free global minimisers are exactly the orbit of the $C_s$-symmetric capped pentagonal bipyramid under Euclidean isometries (including reflections) and particle relabelling. The minimum is near $-19.8214891921547606$ and is enclosed in an interval of width less than $9.31\times10^{-46}$. The claim is about global minimisers, not the entire energy sublevel.
 
-- **Domain (chemlib):** `Structure`
-- **Verification:** Lean Kernel + Exact-Rational Replay
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
-- **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/LJ8GlobalMin/`](../../lean/Conjectures/LJ8GlobalMin/)
-- **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
+[Paper (PDF)](paper/main.pdf) · [TeX source](paper/main.tex) · [中文导读](README.zh-CN.md) · [Lean sources](../../lean/Conjectures/LJ8GlobalMin/) · [Catalogue](../../docs/CATALOG.md)
 
-## Key result
+## Replay v2
 
-The Lean layer certifies that the stated abstract hypotheses imply the conclusion; a solver-free exact-rational replay certifies that the numerical hypotheses hold. The replay script runs without any SDP solver.
+Download `lj8_certificates_v2.tar.gz` from the [Zenodo dataset DOI **10.5281/zenodo.25583006**](https://zenodo.org/records/25583006). The archive is 177,329,224 bytes and contains 1,080 files including `README.md`, `LICENSE`, and `SHA256SUMS.txt`. Its SHA-256 is `7e1bc530502327071de34ba51d2da3676941ec10b3c13644518374b3c3c8eee4`.
 
-## Verify
-
-Lean layer only (the main theorem additionally requires the external exact-rational replay against the certificate archive, which is not yet distributed):
+Extract it and run from the directory containing the verifier:
 
 ```bash
-lake build Conjectures.LJ8GlobalMin.Main
+python3 -B -I -S verify_lj8_all.py
 ```
 
-## Contents
+Use Python 3.10+ on a Unix-like system with `resource`; keep assertions enabled. The clean reference run took **434.69 seconds** with 16 CPU workers, **0 failures**, and **0 open leaves**. Only the Python standard library is required: no NumPy, SciPy, Clarabel, GPU, or network access. All code and certificates are distributed in the archive; proof comparisons cover entire boxes rather than samples.
 
-- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — certificate manifests (`manifest/master_non_cs_manifest.json`, `manifest/master_cs_localization_receipt.json`, `manifest/master_full_lj8_report.json`) and the exact-rational replay scripts `scripts/verify_all_non_cs.py` and `scripts/verify_cs_v5.py`. The certificate bodies themselves are not in this repository.
+| Layer | v2 replay result |
+|---|---|
+| 1. Witness and rigidity | Krawczyk stationary point; 160-bit outward arithmetic, 32 Taylor slices, radius $R=1/25=0.0400$. The distance-to-Gram comparison has four units of $2^{-160}$ of strict slack; the Procrustes comparison is strict. |
+| 2. Stationary radial bounds | Route-S2: 12 tasks, 26 continuous sections, 2,464 boxes; $r_{\min}>0.9013$ (minimum energy slack $\approx0.177072$). Independently derived $D_8<2.4827$ (energy slack $\approx1.311\times10^{-4}$). |
+| 3. Weak-graph census | Orbit mass 24,821,333: 1,501 isomorphism classes, 445 removed by deletion, 1,056 survivors. |
+| 4. Non-candidate exclusion | 1,055/1,055 trees, 8,597 nodes, 4,826 leaves; minimum dual gap above $U_8$ about $1.087\times10^{-5}$. |
+| 5. Candidate exterior | Canonical mask `304679`, labelled mask `153240326`: 497 nodes, 249 exterior leaves, 0 open; minimum dual gap about $1.375\times10^{-5}$. Equality at the distance cutoff is excluded; the remaining region aligns inside Layer 1's rigidity ball. |
+| Tree total | 9,094 nodes, 5,075 leaves, 0 failures, 0 open leaves. |
 
-## See also
+## What Lean checks
 
-Lean sources: [`lean/Conjectures/LJ8GlobalMin/`](../../lean/Conjectures/LJ8GlobalMin/). Full certificate replay requires the external `LJ8_ARCHIVE_ROOT` archive.
-- Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
-- Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)
+From the repository root, `lake build Conjectures.LJ8GlobalMin.Main` builds the conditional assembly theorem and general lemmas. It does not run the Python replay. The locked assembly uses a different fixed radius and different budgets: the v2 manuscript applies the parameterised Procrustes and rigidity arguments to the new data explicitly, rather than claiming a new Lean instance or that Lean checks the arithmetic of all five layers. The narrow energy interval is obtained by a separate rational Taylor estimate on the released stationary-point box.
+
+The only imported mathematical premises are the $L_5,L_6,L_7$ energy bounds from [Li (2026), arXiv:2611.37098v1](https://arxiv.org/abs/2611.37098v1), in the untruncated potential normalisation of Eq. (2): Prop. B.1 Eq. (66), Thm. 1.1 Eq. (3), and Thms. 1.2–1.3, respectively. The diameter bound is not imported. The repository's [`evidence/`](evidence/) directory contains historical material; the dataset DOI above identifies the v2 inputs and entry point.

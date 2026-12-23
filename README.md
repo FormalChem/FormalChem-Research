@@ -28,7 +28,7 @@
 
 ## At a Glance
 
-- **24 self-contained studies** under [`studies/`](studies/) — **557 compiled paper pages**, a Chinese deep-dive guide for every study, and **1,762 `.lean` files in the tree**: **1,536** under the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462), **155** under `studies/`, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total). The repository tracks **2,415 files** in total; `studies/` holds **725 files / 41.4 MB** (Git tracked blob size, $1\text{ MB}=10^6\text{ bytes}$).
+- **24 self-contained studies** under [`studies/`](studies/) — **556 compiled paper pages**, a Chinese deep-dive guide for every study, and **1,762 `.lean` files in the tree**: **1,536** under the root [`lean/`](lean/) Lake libraries (`Papers` 66, `ComparatorChallenges` 8, `Conjectures` 1,462), **155** under `studies/`, plus **71** vendored `GACPersistence` modules (**1,607 root Lake modules** in total). The repository tracks **2,415 files** in total; `studies/` holds **725 files / 41.4 MB** (Git tracked blob size, $1\text{ MB}=10^6\text{ bytes}$).
 - **Verification standard:** every kernel-checked theorem has zero `sorry`, no custom axioms, and depends only on `{propext, Classical.choice, Quot.sound}`. Each study states its own trust boundary — what is proved in the Lean kernel, what is certified by exact-arithmetic replay, and what is proved analytically in the paper. All **19/19** audited statement files remain byte-locked in [`registry/statement_hashes.json`](registry/statement_hashes.json).
 
 | Repository | Role |
