@@ -1,4 +1,5 @@
 import Conjectures.FancherHorowitz.Defs
+import Conjectures.FancherHorowitz.MarkovTreeBridge
 import Conjectures.FancherHorowitz.GeneralTheorems
 import Conjectures.FancherHorowitz.N3Complete
 import Conjectures.FancherHorowitz.BidirectedCycles
