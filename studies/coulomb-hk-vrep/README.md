@@ -21,7 +21,7 @@ lake build Conjectures.CoulombHKVRep.W4_5_3DCoulombCertificates Conjectures.Coul
 
 ## Contents
 
-- `paper/` — 58-page manuscript source, figures and compiled `main.pdf`.
+- `paper/` — 59-page manuscript source, figures and compiled `main.pdf`.
 - `evidence/` — derivation notes, handoff specification, numerical scripts and logs, and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
 
 ## See also

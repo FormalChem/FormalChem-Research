@@ -3,7 +3,7 @@
 > **一句话核心结论**：对任意整数 $d \ge 2$ 与任意最大度不超过 $d$ 的有限简单图 $G$，其上、下中位数特征值均满足 $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$；这完整解决了 Mohar（2015）猜想及 Acharya–Jiang–Zhang（2026）遗留的 64 个开放度数。同时，本文否定了平均度松弛猜想 6.4 的连通与不连通两种形式，证明了非射影平面度数下的定量谱隙，并对猜想 6.2 给出结构性上界与矩方法障碍。
 
 - **英文原题**：*Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps*
-- **论文全文**：[main.pdf](paper/main.pdf)（23 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（25 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)（`General/`、`Extensions/`、`D4/`，64 条原有导出声明与 45 条新增公开定理）
 
 ---
@@ -91,7 +91,9 @@ Lean 4.36.0 / Mathlib 4.36.0 使用 `standard_only` 核验 64 条原有导出声
 - **新增证明**：Theorem 1.2(c–e) 覆盖最小绝对特征值、实数参数二分图、大独立集整数参数中位界、两种简单星桥与 250 元有理多重集；Theorems 1.3(b–c)、4.3 覆盖精确低三角形密度间隙、两套高密度对偶、加权 Laplacian 恒等式及两条缺陷下界。
 - **两类证书不可混淆**：Lean 在 `HighTriangle7.lean` 检查 89 个对偶叶区间（左 48、右 41），在 `HighTriangle11.lean` 检查 43 个（左 18、右 25）；78／38 是历史证书的统计。四份端点测度及其凸组合满足完整 LP 约束池，覆盖 $[0.031,10.075]$ 与 $[0.016,15.725]$；另外两份内部测度仅按各自较小的原始约束池核验。
 - **$d=11$ 的条件性**：Theorem 1.3(a–b) 的 $d=11$ 非射影平面谱隙显式假设 `¬ HasProjectivePlane 10`（Lam–Thiel–Swiercz）。$d=7$ 由内核中的 6 阶 Bruck–Ryser 定理支撑；高密度对偶不使用 10 阶不存在性。
-- **AJZ 猜想 6.2 仍未完全解决**：围长、短圈、三次图线图和诱导子图条件下的上界不等于一般情形。Lean 从 78 顶点图的原始边表核验 4-正则、连通、非二分、围长恰为 6，并将其前九个谱矩与既有证书及两份矩匹配测度对应。该结论排除的是只用这些矩的低阶多项式证明，不是对猜想的反例。
+- **高三角形对偶与中三角形 LP 障碍的 Lean 位置**：`MoharGeneral.mohar_d7_high_triangle_gap`（`lean/Conjectures/Mohar/Extensions/HighTriangle7.lean`）、`MoharGeneral.mohar_d11_high_triangle_gap`（`Extensions/HighTriangle11.lean`）及健全性定理 `MoharGeneral.Reflective.high_sound`（`Extensions/HighTriangle.lean`）；中三角形区间为 `MoharGeneral.Primal.mid_triangle_7`（`Extensions/Primal7.lean`）与 `MoharGeneral.Primal.mid_triangle_11`（`Extensions/Primal11.lean`），由 `interior7_feasible`／`upper7_feasible`／`lower7_feasible`、`feasible_interval`、`check_sound`（`Extensions/Primal.lean`）、`bounded_sound`／`add_bounded`（`Extensions/PrimalPool.lean`）及 `bounded7_properties`／`augmented_interval_7`、`bounded11_properties`／`augmented_interval_11`（`Extensions/BoundedPool7.lean`／`BoundedPool11.lean`）组成。近边界谱质量百分比（$d=7$ 的 $0.6609\%$ 与 $d=11$ 的 $2.5214\%$）是同一对偶数据的精确有理推论，当前 checkout 中未单列为 Lean 声明。
+- **AJZ 猜想 6.2 仍未完全解决**：围长、短圈、三次图线图和诱导子图条件下的上界不等于一般情形。Lean 在 `lean/Conjectures/Mohar/Extensions/Quartic78.lean` 中定义 `MoharExtensions.quartic78`，核验 4-正则（`quartic78_regular`）、顶点数 78（`quartic78_card`）、连通（`quartic78_connected`）、非二分（`quartic78_nonbipartite`）、围长恰为 6（`quartic78_girth`、`quartic78_six_cycle`）与九个谱矩（`quartic78_moments`）；矩匹配测度与无多项式优函数的声明为 `Extensions/Conjecture62Extensions.lean` 中的 `degreeEight_moment_matching_tail_obstruction`、`no_degreeEight_tail_majorant`，打包导出 `MoharExtensions.quartic78_matching_measures` 在 `lean/Conjectures/Mohar/LocalCertificates.lean`。该结论排除的是只用这些矩的低阶多项式证明，不是对猜想的反例。
+- **猜想 6.2 的原文误印**：arXiv:2603.27434v1 中猜想 6.2 误印为“至多 $2\sqrt{2}$”，该界在 $d=4$ 时由 Mohar 的 $\sqrt d$ 界平凡推出；本文采用其本意 $\sqrt2$ 的修正读法。
 
 ---
 
@@ -99,12 +101,12 @@ Lean 4.36.0 / Mathlib 4.36.0 使用 `standard_only` 核验 64 条原有导出声
 
 这项工作在谱图论与代数图论之间搭建了可机器核验的桥梁：一方面，它用统一的解析框架解决了 Mohar 猜想在全部度数上的最后 $64$ 个开放情形，并给出非射影平面度数的显式定量谱隙；另一方面，它通过显式图构造与精确有理见证厘清了平均度松弛猜想 6.4 的失效范围——不连通反例从 $d=63/13$ 开始，连通反例从 $d=39/8$ 开始，而二分图、大独立数整数度数等正向情形仍成立。在方法层面，多多项式 Sylvester 结式证书与纯核反射检查器展示了一条将“代数整数性 $+$ 符号对数不等式”大规模形式化的工程路径，且不牺牲证书的可复核性。论文同时把每一条机器验证结论映射到具体模块、导出声明与代码行数，使读者可以独立复现从原始谱矩估计到 Lean 内核检查的完整证据链。
 
-建议按以下顺序阅读（页码对应 23 页版 `main.pdf`）：
+建议按以下顺序阅读（页码对应 25 页版 `main.pdf`）：
 
 1. **Theorem 1.1–1.4**（§1.1 起于 p.2，§1.2 在 p.4）：先掌握四条主定理与精确常数，并对照 §1.2 的验证层级与开放边界。
 2. **§2.1–§2.4**（p.5–10）：按“矩不等式与结式证书 → Pillar A/C 与 $d=2$ → Pillar B 五区间解析族 → Pillar D 有限度数反射证书”的顺序理解完整证明；Table 1 在 p.10。其中 $d=7$ 的奇度楔形不等式（§2.1）与 32 个有限非平方度数的纯核反射证书（§2.4）值得重点核对。
 3. **§3.1–§3.3**（p.10–13）：检查两个反例图（$26$ 顶点 $G_0$ 与 $16$ 顶点 $E_8$ 根图 $G_{\mathrm{conn}}$，Table 2 在 p.11、Figure 1 在 p.11）、正向定理的 Schur 补证明以及 $250$ 点四矩障碍。
-4. **§4.1–§4.4**（p.13–16）：先看 Theorem 4.1 的 $6$ 阶 Bruck–Ryser 有理证明，再看 $P_d^2$ 缺陷、$Q(x)$ 第六矩缺陷（Table 3 在 p.16）与高三角形/中三角形线性规划相变窗口。
-5. **§5–§7**（p.17–23）：按围长、三次线图、诱导子图判据、8 阶矩不可行与 $n\le12$ 普查阅读猜想 6.2 的部分结果（p.17–19）；§6（p.19–22）核对 Figure 2（p.20）、Table 4（p.21）、Table 5（p.21）、Table 6（p.22）的 Lean 模块与声明对应；最后阅读 §7 的五个开放问题（p.22），参考文献在 p.23。
+4. **§4.1–§4.4**（p.13–17）：先看 Theorem 4.1 的 $6$ 阶 Bruck–Ryser 有理证明，再看 $P_d^2$ 缺陷、$Q(x)$ 第六矩缺陷（Table 3 在 p.17）与高三角形/中三角形线性规划相变窗口。
+5. **§5–§7**（p.18–25）：按围长、三次线图、诱导子图判据、8 阶矩不可行与 $n\le12$ 普查阅读猜想 6.2 的部分结果（p.18–20）；§6（p.20–23）核对 Figure 2（p.21）、Table 4（p.22）、Table 5（p.23）、Table 6（p.23）的 Lean 模块与声明对应；最后阅读 §7 的五个开放问题（p.24），参考文献在 pp.24–25。
 
-关键文件：`main.tex` 为论文源文件（23 页），`main.pdf` 为编译结果，[`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 用于复核仓库声明哈希；Lean 4 代码位于 [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)，解析与有理证书脚本位于论文所在的研究档案目录中。
+关键文件：`main.tex` 为论文源文件，`main.pdf` 为编译结果，[`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 用于复核仓库声明哈希；Lean 4 代码位于 [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)，所有 Lean 证书与声明均可从该目录直接重放。

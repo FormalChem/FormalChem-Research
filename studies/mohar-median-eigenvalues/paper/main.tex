@@ -112,6 +112,8 @@ Acharya, Jiang, and Zhang~\cite{AcharyaJiangZhang2026} proved $\lambda_h(G) \le 
   \item \textbf{Conjecture~6.2 of~\cite{AcharyaJiangZhang2026}}: Every graph of maximum degree at most~$4$ that is not a vertex-disjoint union of incidence graphs of $PG(2,3)$ satisfies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$. By~\cite{MoharTayfehRezaie2015}, the remaining open case is connected non-bipartite graphs with $\Delta(G) \le 4$.
   \item \textbf{Conjecture~6.4 of~\cite{AcharyaJiangZhang2026}}: For every real $d \ge 2$, every graph with $\bar{d}(G) \le d$ satisfies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$.
 \end{itemize}
+In the arXiv version of~\cite{AcharyaJiangZhang2026} (arXiv:2603.27434v1), the display of Conjecture~6.2 is misprinted as ``at most $2\sqrt{2}$''. Read literally, that bound is already an immediate consequence of Mohar's $\sqrt{d}$ theorem at $d = 4$ (since $\sqrt{4} = 2 < 2\sqrt{2}$) and carries no content; the intended and non-trivial statement has constant $\sqrt{2}$, and this paper adopts that reading throughout.
+
 We resolve Mohar's conjecture for all $d \ge 2$, disprove Conjecture~6.4 for disconnected and connected graphs while establishing its sharp positive regimes, prove quantitative strict gaps below $\sqrt{d-1}$, and establish structural theorems and formalized moment obstructions for Conjecture~6.2.
 
 \subsection{Statements of Main Results}
@@ -131,7 +133,7 @@ Theorem~\ref{thm:mohar-all-d} is machine-verified unconditionally in Lean~4 by c
 \label{thm:conj64}
 Let $d \ge 2$ be a real parameter.
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
-  \item \emph{(Disconnected disproof, Lean~4 verified)} The $26$-vertex, $63$-edge graph $G_0 = \mathrm{Petersen} \sqcup (K_4 \square K_4)$ has $\bar{d}(G_0) = 63/13$ and $\lambda_\ell(G_0) \le -2$, refracting Conjecture~6.4 for every $d \in [63/13, 5)$; exact equality $\lambda_\ell(G_0) = -2$ follows from the disjoint-union spectrum in Section~\ref{subsec:conj64-disproofs}.
+  \item \emph{(Disconnected disproof, Lean~4 verified)} The $26$-vertex, $63$-edge graph $G_0 = \mathrm{Petersen} \sqcup (K_4 \square K_4)$ has $\bar{d}(G_0) = 63/13$ and $\lambda_\ell(G_0) \le -2$, refuting Conjecture~6.4 for every $d \in [63/13, 5)$; exact equality $\lambda_\ell(G_0) = -2$ follows from the disjoint-union spectrum in Section~\ref{subsec:conj64-disproofs}.
   \item \emph{(Connected disproof, Lean~4 verified)} There exists an explicit $16$-vertex, $39$-edge connected $E_8$-root graph $G_{\mathrm{conn}}$ with $\bar{d}(G_{\mathrm{conn}}) = 39/8$ and $\lambda_\ell(G_{\mathrm{conn}}) = -2$, disproving the connected version of Conjecture~6.4 for every $d \in [39/8, 5)$.
   \item \emph{(Minimum absolute eigenvalue and bipartite graphs)} Every nonempty finite simple graph $G$ satisfies
   \[
@@ -734,7 +736,34 @@ Every $z$ with $k_z > 0$ has $d_z = d$ by the radius-$3$ condition, and $\sum_z 
 Now let $H$ be $d$-regular and $U$ a component of $G^{(2)}(H)$ of size $m$. If $m > m_0 = 1 + dq$, then $|S_v| \le \sum_u B_{vu} = m_0 < m$, so $S_v \subsetneq U$ is proper and every $v \in U$ contributes $\ge 2q$. If $m < m_0$, every vertex of $U$ lies on a $C_4$ (off-diagonal entry $\ge 2$ in $B$); allocating $2\beta$ per $C_4$-vertex from $nS \ge 2|\{C_4\text{-vertices}\}|$ contributes $2\beta \ge 2q$ per vertex. If $m = m_0$, call $v \in U$ \emph{good} if $B_v = \mathbf{1}_U$ (no $C_4$ through $v$), else \emph{bad}, with $h$ bad vertices. If $h = 0$, $B = J$ on $U$ contradicts nonexistence of $PG(2, q)$. For $h > 0$, $C := (B - J)|_{U \times U}$ is symmetric with zero diagonal and row sums, and every nonzero row is supported on the $h$ bad vertices. This rules out $h \in \{1, 2, 3\}$: for $h = 1$ the unique bad row is zero; for $h = 2$ each bad row has one off-diagonal entry, forced to $0$; for $h = 3$ on $\{v, u, w\}$, row sums at $v, u$ force $C_{vu} = -C_{vw} = k \neq 0$, $C_{uw} = -k$, and row $w$ sums to $-2k \neq 0$, a contradiction. Thus $h \ge 4$. Every ordered good--bad pair has $(A^2)_{vu} = 1$ and $\|B_v - B_u\|_2^2 \ge 2$, so $U$ contributes $\ge 2h(m_0 - h) + 2\beta h$, averaging $2h\big(1 + \frac{\beta - h}{m_0}\big)$ per vertex. This is concave in $h$ and $\ge 2q$ at $h = 4$ (by definition of $\beta$) and $h = m_0$ (since $\beta \ge q$), hence for all $4 \le h \le m_0$.
 \end{proof}
 
-Applying $h(x) := f(x) - Q(x)/K$ to $-X$ (where $f(x) = (\alpha - x)(x+s)^2(x+d)$, $\alpha = d + \frac{2q}{d+2s}$, $C = d + 2s - \alpha$, $K \ge \max\big((d+\sqrt{q})^2, \frac{2qb}{d(d-3)+2}, \beta\big)$, $L = 36d^3$), the identity $\E[f(-X)] = \frac{F}{2} - (d(d-3)+2)D - S + C M_3$ yields $\E[h(-X)] \le \frac{F}{2} - \frac{2q}{K} + C M_3$, proving Theorem~\ref{thm:non-pp-gaps}(b). Table~\ref{tab:sixth-vs-p2} compares the bounds.
+We now spell out the passage from Theorem~\ref{thm:sixth-defect} to Theorem~\ref{thm:non-pp-gaps}(b), together with its exact constants. Put $s := \sqrt{q}$, $\alpha := d + \frac{2q}{d+2s}$, $C := d + 2s - \alpha = \frac{2s(d+s)}{d+2s}$, $f(x) := (\alpha - x)(x+s)^2(x+d)$, and $F := f(d)$. Let $D := d - M_2(G) \ge 0$ and $S := 2dq - (4d-3)M_2(G) + M_4(G) = \frac{1}{n}\bigl(2d(d-1)n - (4d-3)\textstyle\sum_i\lambda_i^2 + \sum_i\lambda_i^4\bigr) \ge 0$; the nonnegativity of $S$ is the fourth-moment slack of~\eqref{eq:fourth-exact}. Expanding $f(-x)$ in powers of $x$ and using $M_1 = 0$ and $q = d-1$ gives the identity
+\[
+  \E[f(-X)] = \frac{F}{2} - (d(d-3)+2)D - S + C M_3.
+\]
+Set $h(x) := f(x) - Q(x)/K$ with $K \ge \max\bigl((d+s)^2, \frac{2qb}{d(d-3)+2}, \beta\bigr)$. Since $Q$ is even, Theorem~\ref{thm:sixth-defect} yields $\E[Q(X)] \ge 2q - 2qb\,D - \beta S$, so
+\[
+\begin{aligned}
+  \E[h(-X)]
+  &= \E[f(-X)] - \frac{1}{K}\E[Q(X)] \\
+  &\le \frac{F}{2} - \frac{2q}{K} - \Bigl(d(d-3)+2 - \frac{2qb}{K}\Bigr)D - \Bigl(1 - \frac{\beta}{K}\Bigr)S + C M_3 \\
+  &\le \frac{F}{2} - \frac{2q}{K} + C M_3,
+\end{aligned}
+\]
+because $K \ge \frac{2qb}{d(d-3)+2}$, $K \ge \beta$, and $D, S \ge 0$. For the pointwise side, the identities in Lean's \code{corrected\_nonneg} and \code{corrected\_tail} (\pathcode{lean/Conjectures/Mohar/Extensions/SixthDefect.lean}) give $h(x) \ge 0$ on $[-d, d]$ and, for $0 \le \varepsilon \le s$ and $x \in [s-\varepsilon, d]$,
+\[
+  h(x) - F = (x-s)(d-x)(x^2 + b(x) - c(x)), \qquad
+  h(x) \ge F - 30d^3\varepsilon,
+\]
+with $b(x) = \frac{(d+s)(d+4s)x + s(3d^2+6ds+2s^2)}{d+2s}$ and $c(x) = \frac{(x-s)(x+s)^2(d+x)}{K}$: for $x \ge s$ both factors $(x-s)$ and $(d-x)$ make the difference nonnegative, while for $x \in [s-\varepsilon, s]$ one has $(s-x)(d-x)(x^2+b-c) \le \varepsilon \cdot d \cdot 30d^2 = 30d^3\varepsilon$. (The coarse Lipschitz constant $L = 36d^3$ recorded in Table~\ref{tab:sixth-vs-p2} satisfies $|h'| \le L$ on $[-d,d]$ and supplies the same linear-in-$\varepsilon$ tail estimate $F - L\varepsilon$; the kernel proof uses the sharper one-sided constant $30d^3$.) Let $T := \{i : \lambda_i \le -s + \varepsilon\}$. For $i \in T$ we have $h(-\lambda_i) = h(\lambda_i) \ge F - 30d^3\varepsilon$, and $h(-\lambda_i) \ge 0$ for every $i$, hence
+\[
+  |T|\bigl(F - 30d^3\varepsilon\bigr) \le \sum_i h(-\lambda_i) \le n\Bigl(\frac{F}{2} - \frac{2q}{K} + C M_3\Bigr).
+\]
+Consequently $2|T| < n$, i.e.\ $\lambda_\ell(G) > -s + \varepsilon$, whenever
+\begin{equation}
+\label{eq:sixth-gap-condition}
+  K C M_3 + 15 K d^3 \varepsilon < 2q;
+\end{equation}
+this is precisely the implication formalized in \code{lower\_gap\_of\_sixth\_combined}. At $d = 7$: $q = 6$, $s = \sqrt6$, $b = 259$, $\beta = 51/2$, $2qb = 3108$, $d(d-3)+2 = 30$, and $K = 104$ (as $3108/30 = 103.6$, $(7+\sqrt6)^2 \approx 89.28$, and $51/2 \le 104$). Rationalizing $q/(KC)$ gives $m_7 := \frac{21}{4472} + \frac{37}{8944}\sqrt6$, which satisfies $K C m_7 = 6$; with $\varepsilon = 1/214032$ one has $15 K d^3 \varepsilon = \frac{15\cdot 104\cdot 343}{214032} = \frac{5}{2}$, so $M_3 \le m_7$ gives $K C M_3 + 15Kd^3\varepsilon \le 6 + \frac52 = \frac{17}{2} < 12 = 2q$, proving $\lambda_\ell(G) > -\sqrt6 + \frac{1}{214032}$. For the strict form, $2m_7 \approx 0.0296584 > \frac{29658}{1000000}$, so $M_3 < \frac{29658}{1000000}$ already gives $K C M_3 < 2q$ with $\varepsilon = 0$. At $d = 11$: $q = 10$, $s = \sqrt{10}$, $b = 1111$, $\beta = 341/2$, $2qb = 22220$, $d(d-3)+2 = 90$, and $K = 247$; rationalizing $q/(KC)$ gives $m_{11} := \frac{55}{27417} + \frac{101}{54834}\sqrt{10}$ with $K C m_{11} = 10$. For $\varepsilon = \frac{5}{5917626}$, $15 K d^3 \varepsilon = \frac{15\cdot 247\cdot 1331\cdot 5}{5917626} = \frac{25}{6}$, so $M_3 \le m_{11}$ yields $10 + \frac{25}{6} = \frac{85}{6} < 20 = 2q$ and hence $\lambda_\ell(G) > -\sqrt{10} + \frac{5}{5917626}$; for the strict form, $2m_{11} \approx 0.015662 > \frac{15661}{1000000}$, so $M_3 < \frac{15661}{1000000}$ gives $\lambda_\ell(G) > -\sqrt{10}$. This proves Theorem~\ref{thm:non-pp-gaps}(b); Table~\ref{tab:sixth-vs-p2} compares the bounds.
 
 \begin{table}[ht]
 \centering
@@ -762,8 +791,11 @@ Combining Theorem~\ref{thm:sixth-defect} with $\tr(A^5) = 10 C_5 + 10\sum_{T=\{u
   \item $d = 11$, $M_3 \ge 15.75$: $\lambda_\ell(G) > -\sqrt{10} + 1/1000$ ($2$ polynomials, $38$ historical leaves, $E \approx -0.001315$, min leaf margin $\ge 9.90 \times 10^{-5}$).
 \end{itemize}
 These historical dual statistics are not the Lean leaf counts. The kernel
-checks $89$ leaves ($48$ left, $41$ right) in \code{HighTriangle7.lean} and
-$43$ ($18$ left, $25$ right) in \code{HighTriangle11.lean}.
+checks $89$ leaves ($48$ left, $41$ right) in \pathcode{lean/Conjectures/Mohar/Extensions/HighTriangle7.lean} and
+$43$ ($18$ left, $25$ right) in \pathcode{lean/Conjectures/Mohar/Extensions/HighTriangle11.lean}; the corresponding
+kernel-checked statements are \code{MoharGeneral.mohar\_d7\_high\_triangle\_gap} and
+\code{MoharGeneral.mohar\_d11\_high\_triangle\_gap}, both obtained from the soundness theorem
+\code{MoharGeneral.Reflective.high\_sound} in \pathcode{lean/Conjectures/Mohar/Extensions/HighTriangle.lean}.
 
 Conversely, four endpoint witnesses encoded by rational data satisfy the complete augmented
 LP pools (the base rows and polynomials plus $115$ bounded polynomials for
@@ -772,7 +804,16 @@ entire intervals $[0.031,10.075]$ and $[0.016,15.725]$, respectively. The
 other two of the six checked measures are the original interior witnesses,
 verified only against the smaller original pools. The endpoint values are: at $d = 7$, $M_3 = 0.031$ ($96.39\%$ mass on $x^2-6$) and $M_3 = 10.075$ ($67.43\%$ on $x^2-6$); at $d = 11$, $M_3 = 0.016$ ($98.48\%$ on $x^2-10$) and $M_3 = 15.725$ ($74.77\%$ on $x^2-10$).
 
-Pure-rational dual certificates prove near-boundary spectral-mass bounds: any graph with $\Delta(G) \le 7$ and $\lambda_\ell(G) \le -2.449$ has at least $0.6609\%$ of its eigenvalues at $\pm\sqrt{6}$, and any graph with $\Delta(G) \le 11$ and $\lambda_\ell(G) \le -3.162$ has at least $2.5214\%$ at $\pm\sqrt{10}$. Conditional macro-gaps are certified pure-rationally as well (e.g., $M_3 \ge 0.06 \implies \lambda_h < \sqrt{q} - 1/100$ for $d = 7, 11$; triangle-free with $M_5 \ge 0.1 \implies \lambda_\ell > -\sqrt{q} + 1/1000$).
+The kernel-checked mid-triangle statements are \code{MoharGeneral.Primal.mid\_triangle\_7} and
+\code{MoharGeneral.Primal.mid\_triangle\_11} in \pathcode{lean/Conjectures/Mohar/Extensions/Primal7.lean} and
+\pathcode{lean/Conjectures/Mohar/Extensions/Primal11.lean}, assembled from the endpoint certificates
+\code{interior7\_feasible}, \code{upper7\_feasible}, \code{lower7\_feasible} and their $d = 11$ analogues via
+\code{feasible\_interval} (\pathcode{Extensions/Primal.lean}) and the soundness/merging lemmas
+\code{check\_sound} (\pathcode{Extensions/Primal.lean}), \code{bounded\_sound} and \code{add\_bounded}
+(\pathcode{Extensions/PrimalPool.lean}); the augmented pools are certified by
+\code{bounded7\_properties}, \code{augmented\_interval\_7} (\pathcode{Extensions/BoundedPool7.lean}) and
+\code{bounded11\_properties}, \code{augmented\_interval\_11} (\pathcode{Extensions/BoundedPool11.lean}).
+Pure-rational dual certificates also give near-boundary spectral-mass bounds: any graph with $\Delta(G) \le 7$ and $\lambda_\ell(G) \le -2.449$ has at least $0.6609\%$ of its eigenvalues at $\pm\sqrt{6}$, and any graph with $\Delta(G) \le 11$ and $\lambda_\ell(G) \le -3.162$ has at least $2.5214\%$ at $\pm\sqrt{10}$. These two percentages are exact-rational consequences of the same dual data, not separately packaged as a Lean declaration in this checkout. Conditional macro-gaps are certified pure-rationally as well (e.g., $M_3 \ge 0.06 \implies \lambda_h < \sqrt{q} - 1/100$ for $d = 7, 11$; triangle-free with $M_5 \ge 0.1 \implies \lambda_\ell > -\sqrt{q} + 1/1000$).
 
 Across $2{,}520{,}426$ evaluations for $d = 7$ and $119{,}665{,}952$ for $d = 11$ (with exact characteristic-polynomial oracle certification), the best known lower bounds remain the bipartite incidence graphs $PG(2,5)$ ($n=62$, $6$-regular, $\pm\sqrt{5}$) and $PG(2,9)$ ($n=182$, $10$-regular, $\pm 3$), giving $R(7) \ge \sqrt{5}$ and $R(11) \ge 3$. Best non-bipartite examples are the Hoffman--Singleton graph ($\lambda_h = \lambda_\ell = 2$) and $K_3 \square K_4$ ($\lambda_\ell = -2$) at $d = 7$, and a single-edge addition to $PG(2,9)$ ($\lambda_h \approx 2.5414$) and a $32$-vertex $11$-regular vertex-transitive graph ($\lambda_\ell = -\sqrt{7} \approx -2.6458$) at $d = 11$.
 
@@ -852,10 +893,15 @@ and maximum $\{K_1, K_2, P_3\}$-induced subgraph order $\alpha_{P_3} = 11 = n/2$
 \label{subsec:conj62-nogo}
 
 We prove in Lean~4 that degree-$8$ moment methods cannot close Conjecture~6.2 at girth~$6$ for the following graph. Starting from the original adjacency table,
-\code{Quartic78.lean} verifies regularity of degree $4$, connectivity, an
-odd cycle, the absence of shorter cycles than $6$, and a $6$-cycle. It
-computes the nine traces and proves that the corresponding normalized
-moments are those of the actual adjacency spectrum. The exact traces $\tr(A^0), \dots, \tr(A^8)$ are
+\pathcode{lean/Conjectures/Mohar/Extensions/Quartic78.lean} defines the graph \code{MoharExtensions.quartic78}
+and verifies regularity of degree $4$ (\code{quartic78\_regular}), cardinality $78$ (\code{quartic78\_card}),
+connectivity (\code{quartic78\_connected}), non-bipartiteness (\code{quartic78\_nonbipartite}), the absence of
+shorter cycles than $6$ (\code{quartic78\_girth}), the existence of a $6$-cycle (\code{quartic78\_six\_cycle}),
+and the nine traces (\code{quartic78\_moments}); the matching-measure and no-majorant statements are
+\code{degreeEight\_moment\_matching\_tail\_obstruction} and \code{no\_degreeEight\_tail\_majorant} in
+\pathcode{lean/Conjectures/Mohar/Extensions/Conjecture62Extensions.lean}, and the packaged export
+\code{MoharExtensions.quartic78\_matching\_measures} lives in
+\pathcode{lean/Conjectures/Mohar/LocalCertificates.lean} (which also exports \code{MoharGeneral.sixth\_moment\_defects}). The exact traces $\tr(A^0), \dots, \tr(A^8)$ are
 \[
   (78,\; 0,\; 312,\; 0,\; 2184,\; 0,\; 24624,\; 56,\; 343880).
 \]

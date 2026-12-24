@@ -168,11 +168,24 @@ Two recent preprints isolate open problems at this boundary:
     positive steady state, global convergence absent partial sharing (every
     enzyme catalyzes at most one step, or one enzyme catalyzes all $m$ steps),
     and supercritical Hopf bifurcations for the two partially shared $m=3$
-    patterns $(1,1,2)$ and $(1,1,0)$. For $m=4$ they found numerical
+    patterns $(1,1,2)$ and $(1,1,0)$. Their Theorem~1.3 already settles $m \le 3$:
+    apart from those two partially shared $m=3$ patterns, every assignment
+    converges globally for all positive rates. Their Theorem~1.2 (at most one
+    step per enzyme) and Proposition~7.4 (one enzyme on every step) already
+    establish most of the convergent (``only if'') direction, and the
+    non-convergent side for the two $m=3$ patterns is covered by Theorem~1.3
+    and the Hopf analyses of their Propositions~7.1--7.3. For $m=4$ they found numerical
     instability for all $11$ partially shared patterns and conjectured that
     partial enzyme sharing characterizes non-convergence for every $m \ge 1$;
     prior analytical proofs for $m \ge 4$ covered only specific instances via
     subnetwork lifting~\cite{ConradiMincheva2024,BanajiBorosHofbauer2025}.
+    Our contribution is therefore specific: we prove sufficiency---a
+    non-convergent trajectory exists whenever some enzyme catalyzes between
+    $2$ and $m-1$ steps---for all $m \ge 4$ and arbitrary $\sigma$, and we
+    give a complete Lean~4 formalization of the equivalence for every
+    $m \ge 1$ and $\sigma$, together with the already merged formalized
+    stoichiometric reduction and $16$-parameter positive realization bridge
+    for the dual futile cycle (Part~II).
 
   \item \textbf{Vassena Conjecture~3.1~\cite{Vassena2026}.}
     In the sequential and distributive dual futile cycle on three phosphoforms
@@ -438,12 +451,19 @@ the step is enzymatic.
 \begin{itemize}
   \item \emph{Single enzyme on the entire cycle}
     ($\exists a,\; \forall i,\; \sigma(i) = \mathrm{some}\,a$): the network is weakly
-    reversible and complex balanced (these two properties of this sub-case are established on
-    paper and are not formalized). The Horn--Jackson relative entropy~\cite{HornJackson1972}
-    (see also \cite{Feinberg1987})
-    $V_{\mathrm{HJ}}(u) = \sum_{s} (u_s (\ln(u_s/x_s^*) - 1) + x_s^*)$ decreases along
-    trajectories with dissipation vanishing on $\RR_{>0}^{2m+r}$ only at equilibria, yielding
-    global convergence by persistence and uniqueness.
+    reversible and complex balanced; these two structural properties are used as
+    motivation and are not separately formalized as Lean predicates. The convergence
+    conclusion itself is kernel-checked: in \lean{CycleConvergence.lean},
+    \lean{global\_convergence\_of\_all\_same\_enzyme} proves
+    $\mathrm{Tendsto}\;x\;\mathrm{atTop}\;(\mathcal{N}\,x^*)$ directly from the
+    Horn--Jackson relative entropy~\cite{HornJackson1972} (see also \cite{Feinberg1987})
+    $V_{\mathrm{HJ}}(u) = \sum_{s} (u_s (\ln(u_s/x_s^*) - 1) + x_s^*)$: it verifies that
+    $V_{\mathrm{HJ}}$ is nonincreasing along positive trajectories
+    (\lean{energySlope\_nonpos\_and\_eq\_zero}) and that equality at a positive point
+    forces all fluxes to equal the throughput of $x^*$, after which persistence and
+    uniqueness yield global convergence (\lean{tendsto\_of\_cluster\_equilibrium}).
+    The complex-balance remark is thus an explanation of the Lyapunov choice, not a
+    gap in the formalism.
   \item \emph{At most one step per enzyme}
     ($\forall a,\; \abs{\sigma^{-1}(\mathrm{some}\,a)} \le 1$): no two modules share an
     enzyme, so the maximum flux
@@ -802,7 +822,8 @@ straddle the real axis) makes the $1, r_1, r_2$ contributions strictly positive,
 chosen $q_j$ term zero, and the other $q$-term nonnegative
 (vanishing only when both branches coincide). Conjugate symmetry and positivity
 on $[0,\infty)$ finish (2); setting $v_6=0$ and applying the symmetric involution
-give (1).
+give (1). Elementary details of the sign case analysis and the exact dot/cross
+identities are expanded in Appendix~\ref{app:sign-ray}.
 \end{proof}
 
 \subsection{Hybrid \texorpdfstring{$v_6$}{v6}-homotopy reduction to the upper-root inequality}
@@ -979,7 +1000,9 @@ The $9$ half-tree ray certificates comprise $6$ leading-$D_0^+$ faces, $2$ direc
 leading-$H$ faces, and $1$ exceptional leading-$H$ face split into a nonnegative
 analytic base plus a sparse positive difference. The symmetric half-tree reduction
 therefore reduces Theorem~\ref{thm:v31} to \eqref{eq:band-poly}; the explicit
-face labels and certificate data are listed in Section~\ref{sec:audit}.
+face labels and certificate data are listed in Section~\ref{sec:audit}, and the
+affine-pair recession-ray steps of the band regime are expanded in
+Appendix~\ref{app:sign-ray}.
 
 \subsection{The band certificate}
 \label{sec:v31-band}
@@ -1505,6 +1528,145 @@ time limits (in particular, the shards run with unbounded heartbeats). The
 unimported historical generator \lean{VassenaBandFastGen.lean} lies outside the
 proof closure as noted in Appendix~\ref{app:repro}.
 \end{sloppypar}
+
+% ===========================================================================
+
+\section{Elementary details of the sign and recession-ray arguments}
+\label{app:sign-ray}
+
+This appendix expands the two steps that are compressed in
+Section~\ref{sec:v31-gplus} (Proposition~\ref{prop:gplus-stable}(2)) and
+Section~\ref{sec:v31-tree} (the affine-pair reduction), and records the exact
+Lean declarations in \lean{lean/Conjectures/EnzymeCRNT/} that check them.
+
+\paragraph{Sign argument for $1+b_4r_1+b_{10}r_2+(b_{10}y_{12})q_1+(b_4v_6)q_2$.}
+Fix $s\in\CC$ with $\RePart s\ge0$ and $\ImPart s>0$. For $j\in\{1,2\}$
+with branch data $(\alpha_j,\epsilon_j,\nu_{2,j},\nu_j,\gamma_j,\phi_j)$, set
+$p_j=p_{B_j}(s)$, $k_j=k_{B_j}(s)$, $h_j=h_{B_j}(s)$, $t_j=t_{B_j}(s)$,
+$d_j:=h_j/p_j$, $r_j:=k_j/h_j$, $q_1:=(t_1/h_1)/d_2$, $q_2:=(t_2/h_2)/d_1$,
+so that after dividing \eqref{eq:two-branch} by $h_1h_2$ the normalized
+expression is
+\[
+  N(s):=1+b_4r_1+b_{10}r_2+(b_{10}y_{12})q_1+(b_4v_6)q_2.
+\]
+Write $\operatorname{dot}(z,w)=\RePart(\bar z w)$ and
+$\operatorname{cross}(z,w)=\ImPart(\bar z w)=\RePart z\,\ImPart w-\ImPart z\,\RePart w$;
+for real-positive data one has $\RePart(z/w)=\operatorname{dot}(w,z)/|w|^2$ and
+$\ImPart(z/w)=-\operatorname{cross}(z,w)/|w|^2$, so positivity of dot/cross products
+is exactly the hypothesis $\RePart(z/w)>0$ or $\ImPart(z/w)<0$ used below.
+The branch identities give, for each $j$,
+\[
+  \RePart d_j>0,\quad \RePart(t_j/h_j)>0,\quad \RePart(k_j/p_j)>0,\quad
+  \RePart(t_j/k_j)>0,\quad \RePart(t_j/p_j)>0,\quad \ImPart r_j<0,
+\]
+and the algebraic identities
+$q_1d_2=t_1/h_1$, $q_2d_1=t_2/h_2$,
+$(t_j/h_j)/r_j=t_j/k_j$, $r_jd_j=k_j/p_j$. Let $y:=b_{10}y_{12}>0$ and
+$v:=b_4v_6>0$. Three elementary facts complete the sign analysis.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item If $\ImPart q_1\le0$ and $\ImPart q_2\le0$, then
+  $\ImPart N=b_4\ImPart r_1+b_{10}\ImPart r_2+y\ImPart q_1+v\ImPart q_2<0$, so $N\neq0$.
+  \item Suppose $\ImPart q>0$ for one of $q\in\{q_1,q_2\}$ and the other
+  complex number $q'$ satisfies $\operatorname{cross}(q',q)\ge0$. Then
+  $\operatorname{cross}(N,q)=\ImPart q+b_4\operatorname{cross}(r_1,q)
+  +b_{10}\operatorname{cross}(r_2,q)+v\operatorname{cross}(q',q)$
+  (the $q$-term drops because $\operatorname{cross}(q,q)=0$). Moreover
+  $\operatorname{cross}(r_j,q)>0$ for both $j$: with $t:=t_1/h_1=q\,d_2$ (the case $q=q_1$)
+  and $d:=d_2$, the exact identity
+  \[
+    \RePart(t)\operatorname{cross}(r_1,q)
+    =\operatorname{dot}(r_1,t)\,\ImPart q-\ImPart(r_1)\operatorname{dot}(q,t)
+  \]
+  has right side positive because $\RePart(t)>0$, $\ImPart q>0$,
+  $\operatorname{dot}(r_1,t)>0$, $\ImPart(r_1)<0$, and
+  $\operatorname{dot}(q,t)=|q|^2\RePart d>0$; for $j=2$ one uses the analogous identity
+  \[
+    \RePart(d)\operatorname{cross}(r_2,q)
+    =\RePart(r_2d)\,\ImPart q-\ImPart(r_2)\,\RePart(t),
+  \]
+  again positive since $\RePart(d)>0$, $\RePart(r_2d)=\RePart(k_2/p_2)>0$,
+  $\ImPart q>0$, $\ImPart(r_2)<0$ and $\RePart(t)>0$. Hence
+  $\operatorname{cross}(N,q)>0$ and $N\neq0$.
+  \item If $\ImPart q_1>0\ge\ImPart q_2$, then
+  $\operatorname{cross}(q_2,q_1)>0$. Indeed, with $d:=d_1d_2$ one has
+  $\RePart d\ge0$ (if $\RePart(d_1d_2)<0$, the positive real parts of $t_1/h_1$,
+  $t_2/h_2$, $q_1d$ and $q_2d$ yield a sign contradiction), and the identity
+  $\RePart d\cdot\operatorname{cross}(q_2,q_1)
+   =\ImPart q_1\,\RePart(q_2d)-\ImPart q_2\,\RePart(q_1d)$
+  has a strictly positive right side; hence case~(ii) applies with $q=q_1$.
+  The case $\ImPart q_1\le0<\ImPart q_2$ is symmetric, and the case where one of
+  $q_1,q_2$ lies in the open upper half-plane with the other cross-product
+  negative is reduced to it by the same identity.
+\end{enumerate}
+Thus $N(s)\neq0$ in the open upper half-plane; conjugate symmetry covers the
+lower half-plane, and $\RePart g^+(s)>0$ on the real axis. In Lean these steps are
+\lean{branch\_ratios}, \lean{cross\_branch\_ratios}, \lean{cross\_of\_opposite\_im},
+\lean{separated\_nonzero}, \lean{upperHalfPlane\_nonzero},
+\lean{realAxis\_re\_pos}, \lean{vassena\_gPlus\_nonzero\_closedRHP} and
+\lean{vassena\_gPlus\_hurwitz\_stable} in
+\lean{VassenaGPlus16D.lean} (with the auxiliary dot/cross lemmas imported from
+\lean{VassenaBoundary15D.lean}).
+
+\paragraph{Affine-pair reduction and recession rays.}
+On a face parametrization $\varphi:\RR_{\ge0}^2\to\RR_{>0}^{16}$ with
+coefficients $\mathfrak{c}_1,\dots,\mathfrak{c}_4,P_5,P_6,N_6$ affine in $(x,y)$
+and positive said slopes for $\mathfrak{c}_1$ (Lean structure
+\lean{AffinePairCoefficients}), let $u=u_+(\varphi(x,y))$ and define the
+directional slopes
+\[
+  \mathrm{qSlope}(u;\dd x,\dd y):=\dot{\mathfrak{c}}_1u^2-\dot{\mathfrak{c}}_3u+\dot P_5,
+\quad
+  \mathrm{rSlope}(u):=\dot P_6-\dot{\mathfrak{c}}_4u+\dot{\mathfrak{c}}_2u^2,
+\quad
+  \mathrm{bandSlope}:=\dot P_6-6\dot N_6.
+\]
+Along the line $(x+t\dd x,y+t\dd y)$ Lean's \lean{along\_QR} proves that
+$Q(\varphi,u)$ and $R(\varphi,u)$ are affine in $t$ with these slopes;
+\lean{upper\_root\_on\_line} shows that if $\mathrm{qSlope}=0$ then $u_+$ stays
+constant along the line, because $Q(\varphi,u)=0$ persists and $R(\varphi,u)$ cannot
+change sign (a zero of $R$ at some intermediate $t$ would give a closed
+right-half-plane root $i\sqrt u$ of $g^+$, contradicting
+Proposition~\ref{prop:gplus-stable}). The leading coefficients at infinity are
+\[
+  \mathrm{d}_0^{\mathrm{lead}}:=\operatorname{ResD}_0(\dot{\mathfrak{c}}_1,\dot{\mathfrak{c}}_2,\dot{\mathfrak{c}}_3,\dot{\mathfrak{c}}_4,\dot P_5),
+  \qquad
+  \mathrm{h}^{\mathrm{lead}}:=\operatorname{ResH}_0(\dot{\mathfrak{c}}_1,\dots,\dot N_6),
+\]
+the degree-$4$ and degree-$5$ leading forms of $D_0^+$ and $H$ along the ray;
+Lean's \lean{affine\_pair\_leading\_limits} identifies them as the limits of
+$D_0^+/t^4$ and $H/t^5$. The key implication \lean{ray\_gap\_slope} says: in the
+core-positive cone, if $\dd x,\dd y\ge0$, $\dd x+\dd y>0$, $\mathrm{bandSlope}\ge0$,
+$\mathrm{qSlope}=0$ and $\mathrm{d}_0^{\mathrm{lead}}\ge0$ or $\mathrm{h}^{\mathrm{lead}}\ge0$,
+then $\mathrm{rSlope}(u_+)-\dot N_6\ge0$. Its proof uses the two resultant identities
+(checked in \lean{resultants})
+\[
+  P_5\,\mathrm{d}_0^{\mathrm{lead}}=-\dot{\mathfrak{c}}_1^3
+    \bigl(E(l)-\dot P_6\bigr)\bigl(E(u_+)-\dot P_6\bigr),\qquad
+  \mathrm{h}^{\mathrm{lead}}=-\dot{\mathfrak{c}}_1^3
+    \bigl(E(l)-\dot N_6\bigr)\bigl(E(u_+)-\dot N_6\bigr),
+\]
+where $E(z)=\dot P_6-\dot{\mathfrak{c}}_4z+\dot{\mathfrak{c}}_2z^2$ and the
+second root at infinity is $l=\dot{\mathfrak{c}}_3/\dot{\mathfrak{c}}_1-u_+$;
+the bounds $E(l)\le0\le E(u_+)$ follow from the interlacing of the roots of $R$
+along the ray, and $\mathrm{bandSlope}\ge0$ gives $6\dot N_6\le\dot P_6$. If
+$\mathrm{rSlope}(u_+)-\dot N_6<0$, then $\dot N_6>0$ and
+$\dot P_6>0$, and either resultant identity has the wrong sign, contradicting
+nonnegativity of the leading form. For the reduction itself, Lean's
+\lean{affine\_pair\_reduction} picks a nonzero direction with
+$\mathrm{qSlope}=0$ (a linear equation in $(\dd x,\dd y)$), reverses it if
+necessary so that $0\le\dot N_6-\mathrm{rSlope}(u_+)$, and separates two cases.
+If either $\beta:=\mathrm{rSlope}(u_+)-\dot N_6<0$ or one of $\dd x,\dd y$ is negative,
+the ray reaches the first boundary of the cone $x\ge0$, $y\ge0$,
+$P_6-6N_6\ge0$ at distance $t\ge0$ (Lean \lean{line\_first\_boundary}); using
+\lean{upper\_root\_on\_line}, the affine evolution of $R-N_6$ and the boundary
+hypotheses at $x=0$, $y=0$ and $P_6=6N_6$, one transfers $N_6\le R(u_+)$ back to the
+starting point. Otherwise $\dd x,\dd y,\mathrm{bandSlope}\ge0$ and
+$\mathrm{rSlope}(u_+)-\dot N_6<0$, and \lean{ray\_gap\_slope} contradicts the ray
+certificate. The specializations with a $D_0^+$ or $H$ leading certificate are
+\lean{affine\_pair\_reduction\_D0Ray} and \lean{affine\_pair\_reduction\_HRay};
+the direction choice and boundary transfer are in
+\lean{VassenaFaceCore16D.lean} together with \lean{d0Leading},
+\lean{hLeading}, \lean{qSlope}, \lean{rSlope} and \lean{bandSlope}.
 
 % ===========================================================================
 

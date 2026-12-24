@@ -14,8 +14,9 @@ Resolution of Mohar's median eigenvalue conjecture, disproof of the average-degr
 Lean 4.36.0 checks the 64 baseline exports and 45 additional `standard_only` public theorems. The local upgrade adds 17 modules (4,449 source lines), bringing the source tree to 69 modules and 17,008 lines. The integration commit `4a4e7449` adds `LocalCertificates.lean` and completes the primal checks; the earlier local modules were introduced by preceding commits.
 
 - Theorem 1.2(c–e): minimum absolute eigenvalue bound and real-parameter bipartite corollary; integer-parameter median bounds for large independent sets; both simple star-bridge models (external singleton hub and internal block hub) and the 250-entry rational multiset.
-- Theorems 1.3(b–c) and 4.3: weighted Laplacian identity and two defect bounds, exact low-triangle gaps, and two high-triangle dual certificates. The Lean duals check 89 leaves (48 left + 41 right) for $d=7$ and 43 (18 + 25) for $d=11$; 78 and 38 refer to the historical certificates. Four endpoint measures and their convex combinations satisfy the full augmented LP pools across $[0.031,10.075]$ and $[0.016,15.725]$; two original interior measures are checked only against the smaller original pools.
-- The explicit 78-vertex graph uses the original adjacency table. Lean checks degree 4, connectivity, non-bipartiteness, girth exactly 6, and all nine spectral moments against the prior certificate. The moment-matching measures and polynomial obstruction now apply to the verified graph.
+- Theorems 1.3(b–c) and 4.3: weighted Laplacian identity and two defect bounds, exact low-triangle gaps, and two high-triangle dual certificates, kernel-checked as `MoharGeneral.mohar_d7_high_triangle_gap` (`lean/Conjectures/Mohar/Extensions/HighTriangle7.lean`) and `MoharGeneral.mohar_d11_high_triangle_gap` (`lean/Conjectures/Mohar/Extensions/HighTriangle11.lean`) via `MoharGeneral.Reflective.high_sound` (`Extensions/HighTriangle.lean`). The Lean duals check 89 leaves (48 left + 41 right) for $d=7$ and 43 (18 + 25) for $d=11$; 78 and 38 refer to the historical certificates. Four endpoint measures and their convex combinations satisfy the full augmented LP pools across $[0.031,10.075]$ and $[0.016,15.725]$, kernel-checked by `MoharGeneral.Primal.mid_triangle_7` and `mid_triangle_11` in `Extensions/Primal7.lean` and `Extensions/Primal11.lean` (endpoint certificates `interior7_feasible`, `upper7_feasible`, `lower7_feasible`, and their $d=11$ analogues; `feasible_interval` and `check_sound` in `Extensions/Primal.lean`; `bounded_sound` and `add_bounded` in `Extensions/PrimalPool.lean`; `bounded7_properties`, `augmented_interval_7` in `Extensions/BoundedPool7.lean`; `bounded11_properties`, `augmented_interval_11` in `Extensions/BoundedPool11.lean`). Two original interior measures are checked only against the smaller original pools. The near-boundary spectral-mass percentages (0.6609% at $d=7$, 2.5214% at $d=11$) are exact-rational consequences of the same dual data and are not a separate Lean declaration in this checkout.
+- The explicit 78-vertex graph uses the original adjacency table (`MoharExtensions.quartic78` in `lean/Conjectures/Mohar/Extensions/Quartic78.lean`). Lean checks degree 4 (`quartic78_regular`), cardinality 78 (`quartic78_card`), connectivity (`quartic78_connected`), non-bipartiteness (`quartic78_nonbipartite`), girth exactly 6 (`quartic78_girth`, `quartic78_six_cycle`), and all nine spectral moments (`quartic78_moments`) against the prior certificate. The matching-measure and polynomial-obstruction statements are `degreeEight_moment_matching_tail_obstruction` and `no_degreeEight_tail_majorant` in `Extensions/Conjecture62Extensions.lean`, with the packaged export `MoharExtensions.quartic78_matching_measures` in `lean/Conjectures/Mohar/LocalCertificates.lean` (which also exports `MoharGeneral.sixth_moment_defects`).
+- Conjecture 6.2 is stated in arXiv:2603.27434v1 with the misprint “at most $2\sqrt{2}$”, which is already implied by Mohar's $\sqrt d$ bound at $d=4$; the paper adopts the intended non-trivial $\sqrt2$ reading.
 - The $d=11$ non-projective-plane gaps retain the explicit external premise `¬ HasProjectivePlane 10` (Lam–Thiel–Swiercz); the high-triangle bound does not require it. AJZ Conjecture 6.2 remains open in general.
 
 ## Verify
@@ -280,20 +281,19 @@ bash scripts/verify_axioms.sh --profile standard_only \
 
 ## Contents
 
-- `paper/` — 23-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — manuscript source, bibliography, figures and compiled `main.pdf`.
 
-## Page guide (23-page PDF)
+## Page guide
 
 | Content | Page |
 |---|---|
 | Section 1 (introduction and main theorems) | 2–4 |
-| Section 2 (proof of Mohar's conjecture, Pillars A–D); Table 1 | 4–10 |
-| Section 3 (average-degree Conjecture 6.4); Tables 2, Figure 1 | 10–13 |
-| Section 4 (quantitative gaps, Bruck–Ryser, sixth-moment defect); Table 3 | 13–16 |
-| Section 5 (Conjecture 6.2 structural bounds) | 17–19 |
-| Section 6 (Lean 4 formalization and traceability); Figure 2, Tables 4–6 | 19–22 |
-| Section 7 (open problems); References | 22–23 |
-- `evidence/` — superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
+| Section 2 (proof of Mohar's conjecture, Pillars A–D); Table 1 | 5–10 |
+| Section 3 (average-degree Conjecture 6.4); Table 2, Figure 1 | 10–13 |
+| Section 4 (quantitative gaps, Bruck–Ryser, sixth-moment defect); Table 3 | 13–17 |
+| Section 5 (Conjecture 6.2 structural bounds) | 18–20 |
+| Section 6 (Lean 4 formalization and traceability); Figure 2, Tables 4–6 | 20–23 |
+| Section 7 (open problems); References | 24–25 |
 
 ## See also
 
