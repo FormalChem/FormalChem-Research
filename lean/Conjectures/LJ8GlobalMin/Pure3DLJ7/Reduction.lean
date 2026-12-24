@@ -171,13 +171,20 @@ theorem classify {X : Config 7} (h : Minimizer X) :
   · obtain ⟨b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15,b16,b17,b18,b19,b20⟩ := ranges _ hy h39456
     exact False.elim (exclude39456 c b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17 b18 b19 b20)
 
+theorem support_of_region {X : Config 7} (h : Minimizer X) (r : Region X) :
+    -165053841681/10000000000 + LJ8RigidityUniqueness.distanceError X witness / 100 <
+      ljEnergy X := by
+  have c : Context X (-1650538416801) := replay_context h (by
+    simpa [upper] using minimizer_upper h)
+  exact pentagon_support c r.b0 r.b1 r.b2 r.b3 r.b4 r.b5 r.b6 r.b7 r.b8 r.b9 r.b10 r.b11 r.b12 r.b13 r.b14 r.b15 r.b16 r.b17 r.b18 r.b19 r.b20
+
 theorem minimizer_lower {X : Config 7} (h : Minimizer X) :
     -165053841681/10000000000 ≤ ljEnergy X := by
   obtain ⟨σ,hy,r⟩ := classify h
   rw [← Pure3DLJ6.energy_perm X σ]
-  by_contra! ht
-  have c : Context (X ∘ σ) (-1650538416810) := replay_context hy (by norm_num; linarith)
-  exact pentagon c r.b0 r.b1 r.b2 r.b3 r.b4 r.b5 r.b6 r.b7 r.b8 r.b9 r.b10 r.b11 r.b12 r.b13 r.b14 r.b15 r.b16 r.b17 r.b18 r.b19 r.b20
+  have hn : 0 ≤ LJ8RigidityUniqueness.distanceError (X ∘ σ) witness :=
+    Finset.sum_nonneg fun _ _ => sq_nonneg _
+  linarith only [hn, support_of_region hy r]
 
 theorem lj3d_n7_global_minimizer_exists :
     ∃ X : Config 7, Minimizer X ∧ -165053841681/10000000000 ≤ ljEnergy X ∧
