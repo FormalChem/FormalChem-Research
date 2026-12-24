@@ -27,7 +27,7 @@ lake build Conjectures.PhaseEqThermo.Main
 
 - p. 1 Abstract; p. 2 Introduction; pp. 3–4 Thermodynamic setting and exact NRTL structure.
 - p. 6 Theorem 3.4 (strict convexity criterion); p. 7 Symmetric calibration; p. 8 Exact tightness as alpha -> 0; p. 9 Figure 1; p. 10 Figure 2.
-- p. 9 Ternary three-liquid equilibrium; p. 11 Table 1; p. 11 Companion formalisation suite; p. 12 Table 2.
+- p. 9 Ternary three-liquid equilibrium; p. 11 Table 1; p. 11 Companion formalisation suite; p. 13 Table 2.
 - p. 13 Verification architecture; p. 13 Related work and conclusion; p. 15 Appendix: Formal verification and declaration correspondence (Table 3).
 - `evidence/` — two certificate JSON files under `evidence/certificates/` (`regular_llle_analysis.json`, `nrtl_llle_cert.json`); superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 

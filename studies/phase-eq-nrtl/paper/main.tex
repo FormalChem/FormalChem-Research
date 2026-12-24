@@ -475,7 +475,7 @@ common-tangent equilibrium exists.
 \end{corollary}
 
 \begin{remark}[Kernel boundary versus paper bridge]\label{rem:scope}
-For every $n\ge1$ (Lean parameter `[Nonempty (Fin n)]`) and every matrix satisfying $\forall i\,j,\ 0<G_{ij}$, with no symmetry assumption, Lean proves the bridge from explicit column oscillations to \(\mathrm{Bound}(\tau,G,d,b)\), then strict convexity and both no-phase-split/no-common-tangent corollaries. The chemical phase-equilibrium discussion below naturally takes $n\ge2$. On the symmetric cross-section of Section~\ref{sec:calibration}, however, the closed forms \(d=(1-q)/(2q)\), \(b=t/(2q)\) are instantiated inside the kernel, and the concrete ternary instance \(\tau=3/4,\ \alpha=1/5\) is discharged end-to-end in the kernel (Appendix~\ref{app:index}).
+For every $n\ge1$ (Lean parameter `[Nonempty (Fin n)]`) and every matrix satisfying $\forall i\,j,\ 0<G_{ij}$, with no symmetry assumption, Lean proves the bridge from explicit column oscillations to \(\mathrm{Bound}(\tau,G,d,b)\), then strict convexity and both no-phase-split/no-common-tangent corollaries. Hence the general convexity criterion holds for every $n\ge1$; for $n=1$ the open simplex is the singleton \(\Dsimplex=\{(1)\}\), the column oscillations are \(d=b=0\), and the criterion is trivially satisfied. The symmetric cross-section calibration of Section~\ref{sec:calibration} concerns $n\ge2$ (in particular the ternary case $n=3$): there the closed forms \(d=(1-q)/(2q)\), \(b=t/(2q)\) are instantiated inside the kernel, and the concrete ternary instance \(\tau=3/4,\ \alpha=1/5\) is discharged end-to-end in the kernel (Appendix~\ref{app:index}).
 \end{remark}
 
 \paragraph{Three load-bearing qualifiers.}
@@ -670,13 +670,22 @@ Set \(q=1\) in \eqref{eq:bincurv}, or differentiate
 
 As \(\alpha\) increases from \(0\), \(q\) departs from \(1\) and the denominator
 oscillation \(d\) widens the gap. On the symmetric ternary at \(\alpha=0\), where
-\(\omega=2t\), the threshold chain of Section~\ref{sec:companion} shows that
-strict convexity holds for \(\omega\le 2\) and is lost as soon as \(\omega>2\),
-i.e.\ \(t>1\), already near the binary edges; the centre spinodal
-\(\omega_{\mathrm{c}}=2t=3\) (\(t=3/2\)) is therefore not the onset of
-nonconvexity. Consequently, at \(\alpha=0\) the criterion \(t<1\) is tight for the
-symmetric ternary as well, with no loss of a constant factor, and the \(L^{1}\)
-bound is sharp in the ternary interior (Theorem~\ref{thm:l1-sharp}).
+\(\omega=2t\), the kernel-verified theorem \Lean{regSym\_strictConvex}
+(Section~\ref{sec:companion}) establishes strict convexity for \(\omega\le 2\).
+Conversely, for \(\omega>2\) convexity fails near the binary edges: at the
+near-binary composition
+\(x=((1-\epsilon)/2,(1-\epsilon)/2,\epsilon)\) with direction
+\(v=(1,-1,0)\), the directional curvature is
+\[
+\frac{4}{1-\epsilon}-2\omega,
+\]
+which is strictly negative for every sufficiently small \(\epsilon>0\), since
+\(4/(1-\epsilon)\to 4<2\omega\). Thus the onset of nonconvexity is at
+\(\omega=2\) (\(t=1\)), already near the binary edges, and the centre spinodal
+\(\omega_{\mathrm{c}}=2t=3\) (\(t=3/2\)) is not the onset. Consequently, at
+\(\alpha=0\) the criterion \(t<1\) is tight for the symmetric ternary as well,
+with no loss of a constant factor, and the \(L^{1}\) bound is sharp in the
+ternary interior (Theorem~\ref{thm:l1-sharp}).
 
 To gauge bulk tightness beyond the symmetric section, the excess bound of
 Theorem~\ref{thm:excess} was sampled directly in floating point (seed \(827011\),

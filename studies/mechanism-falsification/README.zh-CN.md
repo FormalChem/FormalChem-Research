@@ -145,7 +145,7 @@ lake build Conjectures.MechanismFalsification.Statement
 
 - **工具**：[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/) 共 9 文件、4,728 行；CLI `--help`/`--version` 退出码 0，缺失输入退出码 2。
 - **Frumkin 反演高精度核对**：精确包络最大绝对误差 `4.01e-11`，三次下界最大绝对误差 `5.00e-11`；$\Gamma_{\min}(m)$ 严格递增；三次下界恒 $\le$ 精确包络（最小余量 `0.2744882982`）；9 组高精度表已收入正文 Table 2。
-- **合成 6 场景 CLI 判定**：场景 1、2、6（无噪声）A3/B1/attractive 均 `consistent`；场景 3 为 A3/B1 `falsified`、attractive `requires_interaction_at_least`（$\Gamma_{\mathrm{pt}}=2.690$，$\Gamma_{\mathrm{lo}}=2.550\le2.8$）；场景 4 为 A3/B1 `falsified`；场景 5 为 C1 `falsified`（最大上界违例 `0.770`，120 个违例格点）；场景 5 显式声明零电子步变体返回 C1 `unknown`（前提 `violated`）。
+- **合成 6 场景 CLI 判定**：场景 1、2、6（无噪声）A3/B1/attractive 均 `consistent`；场景 3 为 A3/B1 `falsified`、attractive `requires_interaction_at_least`（$\Gamma_{\mathrm{pt}}=2.690$、精确包络 $\Gamma_{\min}(m_{\mathrm{low}})=2.550\le2.8$、三次下界 $\Gamma_{\mathrm{lo}}(m_{\mathrm{low}})=1.538$）；场景 4 为 A3/B1 `falsified`；场景 5 为 C1 `falsified`（最大上界违例 `0.770`，120 个违例格点）；场景 5 显式声明零电子步变体返回 C1 `unknown`（前提 `violated`）。
 - **Monte Carlo**：场景 1–5 各 30 次（1%/2%/3% 噪声，$B=200$）假阳性 A3/B1 均为 0，场景 3/4/5 召回率均为 1.0；场景 6（2% 噪声、200 次持久化校准）A3=4.0%（8/200，95% Wilson CI [2.04%, 7.69%]）、B1=4.0%（8/200，同 CI）、C1=4.5%（9/200，[2.39%, 8.33%]）、任一家族=7.0%（14/200，[4.22%, 11.41%]）；有限 120 点样本与数据驱动带宽下的渐近校准边界说明已写入正文。
 - **3 例文献特征值示范**（`literature_feature_demo`，`raw_curve_digitized=false`，不编造离散点或置信区间）：
   - OER（IrO$_2$/NiFe-LDH）：Tafel 斜率 $\sim30$–$60\to\sim120$ mV/dec，对应 $\alpha(30)=1.972$、$\alpha(60)=0.986$、$\alpha(120)=0.493$，为负曲率，与 A3/B1 一致，不构成排伪；

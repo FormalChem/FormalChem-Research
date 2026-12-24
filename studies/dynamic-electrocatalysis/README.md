@@ -42,7 +42,7 @@ PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electroc
 - p. 7 Theorem U; p. 8 Corollary 1 (pure-potential No-Go); p. 9 Corollary 2.
 - p. 11 Averaging limits A1–A3; p. 13 C1; p. 14 Theorem D2 (capacitive cutoff); p. 15 Table 1.
 - p. 16 Figure 1; p. 17 Figure 2 and Table 2; p. 18 Figure 3.
-- p. 18 Discussion; p. 20 Conclusion and formal verification (Section 9; Tables 3–4 on pp. 21–23).
+- p. 18 Discussion; p. 20 Conclusion and formal verification (Section 9; Tables 3–4 on pp. 22–23).
 
 ## See also
 

@@ -67,7 +67,7 @@
 - **代码位置**：[`lean/Conjectures/MLIPFaithfulness/`](../../lean/Conjectures/MLIPFaithfulness/)，11 模块，2,171 行。
 - **声明计数**：114 条公开 `theorem`（0 `lemma`）、74 个公开 `def`、8 个 `structure`、5 个 `abbrev`，共 201 条公开源码声明；精化环境声明 470 条。
 - **公理审计**：0 `sorry`，0 `native_decide`，仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`，`nonstandard=0`。
-- **模块分布**（详表见论文第 30 页 Table 3）：
+- **模块分布**（详表见论文第 31 页 Table 3）：
   - `Defs.lean`（51 行，3 条定理）：误差盒、线性分数、加权半径、逆角。
   - `SaddlePersistence.lean`（331 行，11 条）：局部持久性、惯性、值与势垒界。
   - `SaddleCounterexamples.lean`（251 行，6 条）：指标翻转、Hessian 阈值、三次分岔、相对势垒反例。
@@ -79,7 +79,7 @@
   - `Transfer.lean`（351 行，24 条）：自由能界与 OER/HER/DRC 端到端传递。
   - `Main.lean`（20 行，0 条）：局部持久性声明 barrel 重导出。
   - `Audit.lean`（42 行，0 条）：公理与声明计数审计。
-- **正文与形式化对应**：论文第 9 节给出全部 114 条公开定理与正文结果的逐条对照（Table 4–7，第 30–33 页），每条给出完整限定声明名与 `文件:行号`；正文数学区（第 9 节之前）不含任何 Lean 声明名、`.lean` 文件名或 `\codepath` 等代码宏。
+- **正文与形式化对应**：论文第 9 节给出全部 114 条公开定理与正文结果的逐条对照（Table 4–7，第 31–33 页），每条给出完整限定声明名与 `文件:行号`；正文数学区（第 9 节之前）不含任何 Lean 声明名、`.lean` 文件名或 `\codepath` 等代码宏。
 
 ---
 
@@ -91,7 +91,7 @@
 - **PDF 页数：35**；`pdfinfo`：`Title` 为完整论文标题，`Author` 为 `FormalChem Collaboration`，A4。
 - **ASCII 纪律**：`main.tex` 非 ASCII 字节数为 0，全部破折号使用 ASCII `--`/`---`。
 - **arXiv 兼容验证**：本机 TinyTeX 缺少 `xurl.sty`，原生 `pdflatex` 在加载样式包时因 `File 'xurl.sty' not found` 停止（实况记录）。在仓库外临时目录放置仅用于测试的本地 `xurl` shim 后，`pdflatex` → `bibtex` → `pdflatex` ×2 全部退出码 0，无其他报错；仓库内未添加任何 shim 或 TeX 中间文件。
-- **目视核验**：使用 `pdftoppm -png -r 150` 渲染首页、全部含图页（第 5、28、29 页）、关键表格页（第 26、29、30、32、33 页）与末页，逐页确认无重叠、无裁切、无公式溢出，临时 PNG 已删除。
+- **目视核验**：使用 `pdftoppm -png -r 150` 渲染首页、全部含图页（第 5、29、30 页）、关键表格页（第 27、28、31、32、33 页）与末页，逐页确认无重叠、无裁切、无公式溢出，临时 PNG 已删除。
 
 ---
 

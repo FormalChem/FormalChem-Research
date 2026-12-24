@@ -218,10 +218,13 @@ def build_atlas() -> dict:
         f_exp=0.5)
     d2_d2["assumptions_note"] = (
         "n_tot=12 (CO2->C2H4); E_thermo=1.15 V is a blueprint thermodynamic "
-        "estimate (not reported in the abstract); E_cell=1.6 V = E_an(0.9 V) - "
-        "E_cathode(-0.7 V) from reported potentials; DeltaE=1.6 V at E_an=0.9 V "
-        "(range 1.3-2.2 V across E_an=0.6-1.5 V); J_max=1 s^-1 is an explicit "
-        "assumption (TOF not reported)."
+        "estimate (not reported in the abstract); E_cell=1.6 V is an illustrative "
+        "assumption numerically equal to the reported working-electrode swing "
+        "DeltaE=1.6 V at E_an=0.9 V vs RHE (cathode fixed at -0.7 V vs RHE); "
+        "DeltaE is a single working-electrode potential swing, not a two-electrode "
+        "cell voltage; DeltaE=1.6 V at E_an=0.9 V (C2 condition) and 1.9 V at "
+        "E_an=1.2 V (CH4 condition; range 1.3-2.2 V across E_an=0.6-1.5 V); "
+        "J_max=1 s^-1 is an explicit assumption (TOF not reported)."
     )
     cases.append({
         "id": "D2",
@@ -260,8 +263,8 @@ def build_atlas() -> dict:
                            "basis": "blueprint estimate for CO2->C2H4 + OER",
                            "is_assumption": True},
             "E_cell_V": {"value": 1.6,
-                         "basis": "E_an(0.9 V) - E_cathode(-0.7 V)",
-                         "is_assumption": False},
+                         "basis": "assumed illustrative cell voltage, numerically equal to reported DeltaE=1.6 V at E_an=0.9 V",
+                         "is_assumption": True},
             "J_max_s-1": {"value": 1.0,
                           "basis": "assumed per-site TOF (not reported)",
                           "is_assumption": True},
