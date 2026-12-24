@@ -106,7 +106,7 @@ Lean 4.36.0 内核验证了精确证书和局部 Riccati 证明。8 个模块共
 
 因此准确说法是：**有限维部件（Bernstein 判据、试探能量、11 叶证书、Legendre–Laplace 核、切线估计、常数屏蔽、四份 Riccati 证书及其检验器可靠性）是无条件内核定理；四个主定理是相对于显式五字段谱接口的内核定理；HVZ 定理、多体极小极大原理、无限维上解判据以及 Field 3/Field 5 的解析证明并未在 Lean 中形式化，其中 Field 3 就是正文 Theorem 3.7。** 这一边界在论文第 8 节、第 10 节和 `lean/Conjectures/BeIonization/README.md` 中均有明确定义，不把“相对接口验证”说成“从零假设证明谱理论”。
 
-**接口可满足性未在 Lean 中建立：** 整个 Lean 开发没有 `Nonempty AtomicSpectralModel` 证明。平凡见证（如 $E\equiv0$、`HasEigenLeThreshold := fun _ => False`、`radialNegIndex := fun _ _ => 0`）被 Field 2 的全称量词 $\forall\alpha\,\gamma>0$ 阻塞——Lean 中只有单点界 `slater1s22s2Energy 4 1 ≤ -289/20`，不存在 `slater1s22s2Energy α γ` 的全局下界。因此四个主定理条件于模型存在，非空性未经机器核验（`Main.lean` 只用到 $(\alpha,\gamma)=(4,1)$ 一个实例）。此外，Field 3 写作 $4\le N$，但其屏蔽假设在 $N\le6$ 不可满足（正四面体通道系数 $3\sqrt6-16<0$），有效范围为 $N\ge7$；`RiccatiCertValid` 只断言段/尾多项式非负与结点结构，独立的局部定理从该证书推出上述代数恒等式、逐段上解不等式与连接性质；`Bernstein.boxes_sound` 与 `checkSubdivided_sound` 保留但未被任何下游声明使用。
+**接口可满足性未在 Lean 中建立：** 整个 Lean 开发没有 `Nonempty AtomicSpectralModel` 证明。平凡见证（如 $E\equiv0$、`HasEigenLeThreshold := fun _ => False`、`radialNegIndex := fun _ _ => 0`）被 Field 2 的全称量词 $\forall\alpha\,\gamma>0$ 阻塞——Lean 中只有单点界 `slater1s22s2Energy 4 1 ≤ -289/20`，不存在 `slater1s22s2Energy α γ` 的全局下界。因此四个主定理条件于模型存在，非空性未经机器核验（`Main.lean` 只用到 $(\alpha,\gamma)=(4,1)$ 一个实例）。此外，Field 3 写作 $4\le N$，但其屏蔽假设在 $N\le6$ 不可满足（正四面体通道系数 $3\sqrt6-8<0$），有效范围为 $N\ge7$；`RiccatiCertValid` 只断言段/尾多项式非负与结点结构，独立的局部定理从该证书推出上述代数恒等式、逐段上解不等式与连接性质；`Bernstein.boxes_sound` 与 `checkSubdivided_sound` 保留但未被任何下游声明使用。
 
 另一个值得强调的验证细节是：Riccati 证书的初始数值来自双精度射击，但最终证书被转换成有限多个精确有理数，所有 Bernstein 系数与尾部 Taylor 系数都在有理/整数算术中判定；浮点轨迹即使有缺陷，也只能产生一个通不过精确检验的证书。因此证明链不依赖浮点近似，也不依赖随机种子。
 
@@ -116,7 +116,7 @@ Lean 4.36.0 内核验证了精确证书和局部 Riccati 证明。8 个模块共
 
 $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\approx-0.6515<0,$$
 
-说明仅用两个有序半径矩无法控制该通道。引入第三矩后，三内三外的等半径三角形通道给出 $(2\sqrt3-3)R\approx+0.4641R>0$，渐近障碍在第三阶被移除；配合六阶 Hylleraas–Temple 下界 $E(2,4)>-6827897/500000=-13.655794\ \text{Ha}$ 与分支 IMS 外隙（119 个外隙，代表值 $d_1=8.352187$、$d_2=1.742867$、$d_3=0.186944$ 或 $0.429562$），渐近正性可以恢复。但有限半径处仍有亏空：在所测试的径向屏蔽族（包括核心消失的 $C^{1,1}$ 权重）中，所有采样余量均为负，且若干候选有严格精确有理上界，例如 $-\frac{315141}{312500}=-1.0084512\ \text{Ha}$ 与 $-\frac{17977}{5000000}=-0.0035954$。因此 $N=6,5$ 仍是公开问题；若要推进到 $N_c(4)\le5$ 或 $N_c(4)=4$，需要真正的两体算符、空间局域化以及更精细的中性铍/少电子核心界。
+说明仅用两个有序半径矩无法控制该通道。引入第三矩后，三内三外的等半径三角形通道给出 $(2\sqrt3-3)R\approx+0.4641R>0$，渐近障碍在第三阶被移除；配合六阶 Hylleraas–Temple 下界 $E(2,4)>-6827897/500000=-13.655794\ \text{Ha}$（该界条件于自旋反对称第二本征值下界 $\lambda_2\ge-10\ \text{Ha}$，本文与仓库均未证明该假设）与分支 IMS 外隙（119 个外隙，代表值 $d_1=8.352187$、$d_2=1.742867$、$d_3=0.186944$ 或 $0.429562$），渐近正性可以恢复。但有限半径处仍有亏空：在所测试的径向屏蔽族（包括核心消失的 $C^{1,1}$ 权重）中，所有采样余量均为负，且若干候选有严格精确有理上界，例如 $-\frac{315141}{312500}=-1.0084512\ \text{Ha}$ 与 $-\frac{17977}{5000000}=-0.0035954$。因此 $N=6,5$ 仍是公开问题；若要推进到 $N_c(4)\le5$ 或 $N_c(4)=4$，需要真正的两体算符、空间局域化以及更精细的中性铍/少电子核心界。
 
 从方法上看，本文的价值不只在把铍的界从 8 改进到 6，还在于给出了一套可复用的“零盒子、零矩、常数屏蔽 + 精确证书 + Lean 内核审计”的模板：它把原本需要相空间覆盖的几何估计替换为有限个有理多项式不等式，并把所有有限维验证压缩到可在普通机器上完整重放的规模。这为继续研究 $N=6,5$ 以及更重元素的电离问题提供了清晰的基线。
 
@@ -134,8 +134,8 @@ $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\app
 | 形式验证、声明对应与信任边界 | 第 8 节（p.16–18；Table 3 p.16、Table 4 p.16、Table 5 p.17、架构图 Figure 2 p.18） | 8 模块表、4 个主定理与声明对应表（Table 4）、五字段谱接口与来源表（Table 5）、验证架构图（Figure 2）、公理审计与非空性披露 |
 | $N=6$ 障碍与展望 | 第 9 节（p.18–20） | 四面体通道、第三矩、IMS 外隙、精确负见证、开放问题 |
 | AI 辅助研究与验证披露 | 第 10 节（p.20–21） | 两阶段流程、验证链、人工责任与审计记录 |
-| 复现命令 | 第 11 节（p.21–22） | 证书数据位置、Lean 构建、公理审计与重新编译 |
+| 复现命令 | 第 11 节（p.22–23） | 证书数据位置、Lean 构建、公理审计与重新编译 |
 | 参考文献 | p.23–24 | |
-| Bernstein 正性判据 | 附录 A（p.22–23） | 一维/二维 Bernstein 系数与判据 |
+| Bernstein 正性判据 | 附录 A（p.23） | 一维/二维 Bernstein 系数与判据 |
 
 **关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)（`Bernstein.lean`、`NeutralBeTrial.lean`、`HomogeneousBe7.lean`、`RadialRiccati.lean`、`LocalRiccati.lean`、`SpectralFramework.lean`、`RiccatiData.lean`、`Main.lean`）；精确证书数据为 [`studies/be-ionization/evidence/cert/riccati_certs.json`](../../studies/be-ionization/evidence/cert/riccati_certs.json) 与 [`studies/be-ionization/evidence/cert/homogeneous_leaves.json`](../../studies/be-ionization/evidence/cert/homogeneous_leaves.json)。

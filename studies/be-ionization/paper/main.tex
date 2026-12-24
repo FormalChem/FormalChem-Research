@@ -1,5 +1,5 @@
 % ---------------------------------------------------------------------------
-%  ChemRxiv preprint source.
+%  Preprint source.
 %  Build:  tectonic -X compile main.tex     (pdflatex + bibtex compatible)
 % ---------------------------------------------------------------------------
 \documentclass[11pt]{article}
@@ -115,8 +115,9 @@ analytic content, including the composite removal and occupation criterion,
 is proved in the text.  We also report a quantitative diagnosis at $N=6$
 ($\mathrm{Be}^{2-}$): $2$-moment quadratic weights diverge along the
 four-electron tetrahedral channel with coefficient $3\sqrt6-8\approx-0.6515$,
-a sixth-order Hylleraas--Temple bound $E(2,4)>-13.655794$~Ha with branchwise
-IMS gap restores positivity $(2\sqrt3-3)\approx+0.4641$ on the
+a sixth-order Hylleraas--Temple bound $E(2,4)>-13.655794$~Ha (conditional on the
+second spin-antisymmetric eigenvalue bound $\lambda_2\ge-10$~Ha for $H_{2,4}$)
+with branchwise IMS gap restores positivity $(2\sqrt3-3)\approx+0.4641$ on the
 three-electron channel, yet exact rational upper bounds remain strictly
 negative for every one-body screen in the tested families, including
 core-vanishing $C^{1,1}$ weights.  $N=6$ and $N=5$ are left open and not
@@ -216,9 +217,11 @@ zero moments, four Riccati certificates \\
 \end{table}
 
 The sharp answers $N_c(2)=2$ and $N_c(3)=4$ were settled only recently
-\cite{shelley2026,shelley2026dianion}; an earlier announcement for $Z=4$
-(\href{https://arxiv.org/abs/2207.08328}{arXiv:2207.08328}) was withdrawn and
-produced no result.  The methods of \cite{nam2012,benguria2025,shelley2026}
+\cite{shelley2026,shelley2026dianion}; an earlier preprint of Benguria,
+Gonz\'alez-Brantes and Tubino
+(\href{https://arxiv.org/abs/2207.08328}{arXiv:2207.08328}) claimed an
+excess-charge bound for general fermionic systems (in particular for $Z\le26$),
+not a bound specific to beryllium at $Z=4$; it was withdrawn and produced no result.  The methods of \cite{nam2012,benguria2025,shelley2026}
 improve as $Z\to\infty$ and are weaker than Lieb's $2Z+1$, or silent, at
 $Z=4$; thus $N_c(4)\le6$ is the first rigorous improvement for beryllium
 since 1984.  The proof follows the computer-assisted tradition
@@ -1493,7 +1496,7 @@ AtomicSpectralModel} would make satisfiability kernel-checked, at the cost of ch
 registered statement hash.)
 Field~3 is stated for $4\le N$, but its screen hypothesis (b) is unsatisfiable for $N\le6$
 (for example, along the regular-tetrahedral escape channel the left-hand side tends to
-$-\infty$, with coefficient $3\sqrt6-16<0$), so its effective range is $N\ge7$, matching the
+$-\infty$, with coefficient $3\sqrt6-8<0$, the computation of \eqref{eq:tetra}), so its effective range is $N\ge7$, matching the
 instantiation in \code{Main.lean}.
 
 \paragraph{Local Riccati proof.}
@@ -1676,12 +1679,17 @@ Going beyond two moments requires a third moment, hence an exterior gap for
 a core of at most two electrons, hence a lower bound for $E(2,4)$.  A
 sixth-order Hylleraas trial function $\exp(-4s)C(s,\xi,d)$ in the even $\xi$
 sector gives expectation $\mu\approx-13.655556$~Ha with variance at most
-$0.000867$; with the spin-antisymmetric second eigenvalue bounded below by
-$-10$~Ha, Temple's inequality
+$0.000867$.  The Temple step requires a lower bound for the spin-antisymmetric
+second eigenvalue $\lambda_2$ of $H_{2,4}$.  We use $\lambda_2\ge-10$~Ha as an
+explicit hypothesis: this bound is not proved in this paper, is not formalised
+in the repository, and no classical source for it is asserted here.  Conditional
+on $\lambda_2\ge-10$~Ha, Temple's inequality
 $E\ge\mu-(\lambda_2-\mu)^{-1}\lVert(H-\mu)\psi\rVert^2$ gives
 \begin{equation}\label{eq:temple}
 E(2,4)\;>\;-\frac{6827897}{500000}\;=\;-13.655794\ \text{Ha}.
 \end{equation}
+Thus \eqref{eq:temple}, and with it the following core bound and IMS gaps, are
+conditional on $\lambda_2\ge-10$~Ha.
 With this core bound and $E(5,4)\le E(4,4)\le U$ ($U=-14.665$~Ha as working
 value, justified by the variational value $-14.66736$~Ha \cite{sims2014}),
 branchwise IMS localization with cutoffs $b_1=1.25$, $b_2=1.5$,
@@ -1784,7 +1792,7 @@ core lower bounds in the spirit of \cite{ireland2022lower,king1995}.
 
 \section{AI-assisted research and verification disclosure}\label{sec:ai}
 
-In accordance with ChemRxiv policy, AI systems were used for proof
+AI systems were used for proof
 \emph{exploration}, certificate construction and manuscript preparation:
 (i) searching for $(\beta,g,U_0,\tau_0,\tau_1,\tau_2)$ and proposing $m$ of
 \eqref{eq:m}; (ii) shooting, knotting and subdividing the Riccati
@@ -1829,7 +1837,9 @@ shooting trajectory; a defect in the shooting could only produce a
 certificate that fails the exact test.  The $N=6$ screening is exploratory
 in the same sense; its certified statements are exact rational evaluations,
 and the Temple variance for \eqref{eq:temple} is upper-bounded in exact
-rational arithmetic in the exploratory $N=6$ probe code before substitution.
+rational arithmetic in the exploratory $N=6$ probe code before substitution
+(the resulting bound \eqref{eq:temple} remains conditional on
+$\lambda_2\ge-10$~Ha).
 
 The verification chain has no probabilistic step.
 \emph{Finite-dimensional claims:} every polynomial inequality used --- the

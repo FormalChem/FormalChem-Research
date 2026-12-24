@@ -15,7 +15,7 @@ Lean 4.36.0 checks the local Riccati proof introduced in `ca019659`: nine public
 
 On each open knot interval the kernel proves $r>0$, $Q(r)\ne0$, a genuine `HasDerivAt`, the exact identity $R_{\mathrm{seg}}=r a^2Q^2(2W-y'-y^2)$, and $y'+y^2\le2W$ from the segment certificate. It verifies the matching one-sided limits at ordinary nodes and the tail junction. At a cut $c$, $Q(c)=0$ and $y(r)-1/(r-c)$ tends to zero from both sides.
 
-The four headline results still assume `AtomicSpectralModel`. Its five continuous analytic fields are HVZ monotonicity, closed-shell Rayleigh–Ritz, weighted particle removal with Pauli/Ky Fan occupation, centrifugal negative-index monotonicity, and the Riccati supersolution-to-negative-index criterion. These fields are justified in the paper or its references, not proved in Lean for the Coulomb operator. No `Nonempty AtomicSpectralModel` witness is proved in Lean. The rational certificate data are in `evidence/cert/`.
+The four headline results still assume `AtomicSpectralModel`. Its five continuous analytic fields are HVZ monotonicity, closed-shell Rayleigh–Ritz, weighted particle removal with Pauli/Ky Fan occupation, centrifugal negative-index monotonicity, and the Riccati supersolution-to-negative-index criterion. These fields are justified in the paper or its references, not proved in Lean for the Coulomb operator. No `Nonempty AtomicSpectralModel` witness is proved in Lean. The rational certificate data are in `evidence/cert/`. The $N=6$ Hylleraas--Temple bound $E(2,4)>-13.655794$~Ha reported in §9 is conditional on $\lambda_2\ge-10$~Ha for the spin-antisymmetric second eigenvalue of $H_{2,4}$; that lower bound is stated as an explicit hypothesis and is not proved in the paper or the repository.
 
 ## Verify
 
@@ -56,8 +56,8 @@ bash scripts/verify_axioms.sh --profile standard_only \
 | Trial function, constant screen, and Riccati certificates (§§4–6) | 10–15 |
 | Main theorem assembly (§7) | 15 |
 | Formalization and trust boundary (§8); Tables 3–5 and Figure 2 | 16–18 |
-| Obstructions and research disclosure (§§9–10) | 18–21 |
-| Reproducibility and Bernstein criteria (§11 and Appendix A) | 21–23 |
+| Obstructions and research disclosure (§§9–10) | 19–21 |
+| Reproducibility and Bernstein criteria (§11 and Appendix A) | 22–23 |
 | References | 23–24 |
 
 ## See also

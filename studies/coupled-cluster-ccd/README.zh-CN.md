@@ -3,7 +3,7 @@
 > **一句话核心结论**：对耦合簇双激发（CCD）振幅方程二次截断所定义的仿射簇 $Z(d,v)$，在全部 $4 \le d \le v$ 上，约化零点集满足期望维数条件 $\operatorname{krullDim} Z(d,v)=N-M$（即本文的完全交谓词，不声称原二次式生成 vanishing ideal 或构成正则序列）当且仅当 $(d,v)$ 属于六个离散对 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$；临界情形 $Z(4,11)=Z(4,7)$ 被无条件证明维数为 $91=126-35$，其形式 Fulton–Segre 和为精确整数 $93\cdot 2^{35}-1=3\,195\,455\,668\,223$（作为 CC 度则是 FGN Conjecture 4.3 的预测）；本文还确定四次 CCSD 标量优函数条件的精确阈值，并证明 $Z(5,11)$ 可约、非等维且其二次式没有正则序列排序；`Stage13TruncationBridge.lean` 把真实截断映射接入 CC 度接口，在 $Z(2,4)$ 上全部前提均已证明，$Z(4,8)$ 的 73 解仍依赖 `FultonBridge` 以及解数与图度数的识别前提。
 
 - **英文原题**：*Complete Intersection Classification of the CCD Truncated Cluster Variety: Kernel-Verified Geometry of $Z(d,v)$, the Critical Case $Z(4,11)$, and the Exact Threshold for the Quartic CCSD Majorant*
-- **论文全文**：[main.pdf](paper/main.pdf)（22 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（23 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）· [`lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean`](../../lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean)（截断映射桥接，根模块）
 
 ---
@@ -16,7 +16,7 @@ $$X = \binom{[d]}{2} \times \binom{[v]}{2} \text{ 个双激发坐标， } N(d,v)
 
 $Z(d,v)$ 是这 $M$ 个反对称化二分和二次式 $Q_{H,V}$ 的公共零点集。在文献记法 $Z(n_e, n_o)$（$n_e$ 个电子、$n_o$ 个自旋轨道）中，有 $d=n_e$、$v=n_o-n_e$；故临界情形 $Z(4,11)=Z(4,7)$ 具有 $N=126$ 个变量、$M=35$ 个二次方程，而五电子边界 $Z(5,11)=Z(5,6)$ 具有 $N=150$、$M=75$。
 
-核心几何问题是：约化零点集 $Z(d,v)$ 是否具有**期望维数** $N-M$？本文的完全交谓词即 Krull 维数等式 $\operatorname{krullDim} Z(d,v)=N-M$（等价于约化坐标环 $\mathbb C[x]/I(Z(d,v))$ 的维数），它不声称原 $M$ 个二次式生成 vanishing ideal $I(Z(d,v))$、不声称坐标环作为概形约化、也不声称二次式构成正则序列。期望维数成立时可计算形式 Fulton–Segre 和；若维数超出期望，形式模型不能单独确定实际超额交的贡献。Faulstich–Galgano–Neuhaus–Portakal（FGN，arXiv:2602.16580）已在 Proposition 2.7 排除四电子 $n_o\ge13$，并在 Conjecture 2.8 断言四电子 CCD 的完全交条件恰在 $n_o\le12$ 成立。本文解决该猜想，并将分类扩展到 $4\le d\le v$。
+核心几何问题是：约化零点集 $Z(d,v)$ 是否具有**期望维数** $N-M$？本文的完全交谓词即 Krull 维数等式 $\operatorname{krullDim} Z(d,v)=N-M$（等价于约化坐标环 $\mathbb C[x]/I(Z(d,v))$ 的维数），它不声称原 $M$ 个二次式生成 vanishing ideal $I(Z(d,v))$、不声称坐标环作为概形约化、也不声称二次式构成正则序列。期望维数成立时可计算形式 Fulton–Segre 和；若维数超出期望，形式模型不能单独确定实际超额交的贡献。Faulstich–Galgano–Neuhaus–Portakal（FGN，arXiv:2602.16580）已在 Proposition 2.7 排除四电子 $n_o\ge13$，并在 Conjecture 2.8 断言四电子 CCD 的完全交条件恰在 $n_o\le12$ 成立。本文解决该猜想（并在 §4 明确仿射期望维数条件与猜想 2.8 的齐次完全交/无混性表述之等价），并将分类扩展到 $4\le d\le v$。
 
 难点集中在三处：其一，$(4,7)$ 处有 126 个变量与 35 个二次式，直接分类三向量的轨道正规形极为繁琐，且现有轨道分类并不能直接给出 Krull 维数；其二，负方向不能只靠逐例验证，需要一个对全体 $(d,v)$ 成立的算术判据，并说明超余分量何时出现、如何影响形式 Segre 不变量；其三，五电子情形出现超余分量与不可约分解，单纯维数计数不再适用，必须给出显式有理点、Jacobian 与 Syzygy 证书并严格界定方法的失效边界。论文的核心策略是把几何问题分为“完全交判据、精确整数证书、诚实边界”三层：正方向通过局部坐标分裂与维数夹逼完成，负方向通过线性子空间下界完成，形式不变量则全部由内核对精确整数运算判定。
 
@@ -115,9 +115,9 @@ grep -cE '^private ' "$F"
 | 组合指标、二次式与 Krull 维数定义 | §2（p. 6） | Definition 2.1–2.2，Lemma 2.3，Remark 2.4 |
 | 临界情形 $Z(4,11)$ 与 delta 和 | §3.1–§3.4（pp. 7–10，Theorems 3.1, 3.4, 3.5, 3.9，Remark 3.11） | `CCZ412NullconeClassification.lean`, `CCDProjection.lean`, `CCGeneralClassificationComplete.lean` |
 | 截断映射与 CC 度接口桥接 | §3.5（pp. 10–11，Theorems 3.12–3.14，Remark 3.15） | `Stage13TruncationBridge.lean`, `Stage13CCdegProof.lean` |
-| 完全交分类与洞星排除 | §4（pp. 11–13，Theorems 4.1, 4.4, 4.5） | `CCGeneralCCDBreakdown.lean` |
-| 任意域支撑–秩三分与严格边距 | §5（pp. 13–15，Theorems 5.3, 5.5） | `WedgeCoordinates.lean`–`Z411SupportClosure.lean` |
-| 超余交集模型与严格下降 | §6（p. 15，Theorem 6.2） | `CCGlobalCIAndExcess.lean` |
-| 四次 CCSD 优函数阈值与判别式 | §7（pp. 15–17，Theorems 7.2, 7.4，Proposition 7.7） | `QuarticCCSDBifurcation.lean` |
-| 五电子边界 $Z(5,11)$ | §8（pp. 17–18，Theorems 8.1–8.3） | `CCZ511NonEquidimAndPfaffian.lean`, `CCZ511SmoothAndToys.lean` |
-| 讨论、形式化核验与模块索引 | §9–§10（pp. 18–22；图 2 p. 19，表 2 自 p. 20 起） | `Stage10Closure/` 全部 33 个模块与 `Stage13TruncationBridge.lean` |
+| 完全交分类与洞星排除 | §4（pp. 12–14，Theorems 4.1, 4.4, 4.5） | `CCGeneralCCDBreakdown.lean` |
+| 任意域支撑–秩三分与严格边距 | §5（pp. 14–15，Theorems 5.3, 5.5） | `WedgeCoordinates.lean`–`Z411SupportClosure.lean` |
+| 超余交集模型与严格下降 | §6（p. 16，Theorem 6.2） | `CCGlobalCIAndExcess.lean` |
+| 四次 CCSD 优函数阈值与判别式 | §7（pp. 16–18，Theorems 7.2, 7.4，Proposition 7.7） | `QuarticCCSDBifurcation.lean` |
+| 五电子边界 $Z(5,11)$ | §8（pp. 18–19，Theorems 8.1–8.3） | `CCZ511NonEquidimAndPfaffian.lean`, `CCZ511SmoothAndToys.lean` |
+| 讨论、形式化核验与模块索引 | §9–§10（pp. 19–22；图 2 p. 20，表 2 自 p. 21 起） | `Stage10Closure/` 全部 33 个模块与 `Stage13TruncationBridge.lean` |

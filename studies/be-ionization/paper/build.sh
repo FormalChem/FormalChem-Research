@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the ChemRxiv preprint PDF from main.tex + refs.bib.
+# Build the preprint PDF from main.tex + refs.bib.
 #
 # Requires a TeX engine that runs pdflatex + bibtex. Two routes:
 #

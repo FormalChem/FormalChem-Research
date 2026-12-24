@@ -514,10 +514,22 @@ $\pi(R_k)=\pi(\mathfrak c\cap R_k)$ and the nullcone classification above.
 For the latter, $\pi(\alpha)=0$ implies that both matrix products
 $B_\alpha B_{\alpha^\vee}$ and $B_{\alpha^\vee}B_\alpha$ have zero $28$th power;
 the $E_7$ reduction and the enumeration then give zero or a point in one of
-the listed orbits. Orbit dimensions are bounded by the certified ranks of the
+the listed orbits. The $94$ nilpotent orbit representatives and the $E_7$
+graded structure are classical: the classification of four-vectors in
+dimension eight is due to Antonyan \cite{Antonyan1981}, and the
+$\mathrm{SL}(8)$-grading by the $E_7$ reflection representation belongs to
+Vinberg's $\theta$-group theory \cite{Vinberg1976}. Orbit dimensions are
+bounded by the certified ranks of the
 infinitesimal $\mathrm{SL}(E)$ action matrices. The resulting nullcone dimension
 bounds on $R_k$, for $k=6,\dots,23$, are
 $17,17,17,17,26,26,33,33,42,42,42,42,48,48,54,54,56,57$.
+The certified Cartan-slice bounds on the image $\dim\pi(C)$ used below are
+$0$ for $6\le k\le11$, $1$ for $12\le k\le15$, $2$ for $16\le k\le19$ and
+$3$ for $20\le k\le23$ (\leanm{cartanDimBound} in
+\leanfile{CCZ412CompleteIntersection.lean}); adding them to the nullcone
+bounds gives $17,17,17,17,26,26,34,34,43,43,44,44,50,50,57,57,59,60$ for
+$k=6,\dots,23$, each at most $3k$ (at $k=14$ the sum $43$ is replaced by the
+separate bordered-minor bound $42$ below).
 
 Every irreducible component $C$ of $R_k$ is an $\mathrm{SL}(E)$-invariant cone. The invariants
 are homogeneous of positive degree, so the zero-fibre bound for cones gives
@@ -727,7 +739,7 @@ series over $\Z$.
 Let $\Gamma$ denote the closure of the graph of the projective truncation map,
 and $\delta_i$ its mixed degree with $N-i$ source hyperplanes and $i$ target
 hyperplanes. Its total degree in the multidegree-sum convention is $\sum_i\delta_i$.
-Sverrisd\'ottir \cite[Theorem~6.1]{Sverrisdottir2025} gives a condition for
+Sverrisd\'ottir \cite[Theorem~28]{Sverrisdottir2025} (in Section~6) gives a condition for
 $\CCdeg$ to equal this total degree: no retained excitation level may admit an even
 partition of length greater than one into retained levels. For CCD the retained
 doubles level has no such partition. This theorem does not evaluate the $\delta_i$.
@@ -976,6 +988,27 @@ with a lower bound on its dimension (Remark~\ref{rem:six}). Since $n_o=4+v$ at
 $d=4$, the equivalence resolves FGN Conjecture~2.8 \cite{FGN2026}.
 \end{proof}
 
+\paragraph{Equivalence with the homogeneous complete-intersection reading of FGN Conjecture~2.8.}
+FGN state Conjecture~2.8 for the homogeneous system obtained by adding a homogenising variable
+$x_0$; the condition is that the resulting homogeneous ideal defines an unmixed complete
+intersection of the expected codimension. In our coordinates, homogenising the $M$ quadratic
+forms $Q_\alpha(x)$ gives $M$ homogeneous forms $Q_\alpha^{h}(x_0,x)=Q_\alpha(x)$ in
+$K[x_0,x_1,\dots,x_N]$. Let $J=(Q_\alpha^{h})$ and let $\widetilde Z=V(J)\subset\PP^N$ be its
+reduced zero locus. The hyperplane at infinity $H=\{x_0=0\}$ cuts $\widetilde Z$ in the common
+zero locus of the leading forms, while the affine chart $\{x_0\ne0\}$ is identified with
+$\Aff^N$ carrying $Z(d,v)$; dehomogenisation sends $J$ to the ideal of the original $M$
+quadrics. By Krull's height theorem the $M$ forms have height at most $M$, so
+$\dim\widetilde Z\ge N-M$ always; the homogeneous complete-intersection predicate asks that $J$
+have height exactly $M$, equivalently that $\widetilde Z$ be unmixed of codimension $M$: every
+irreducible component, whether it meets the affine chart or is contained in the hyperplane
+section $\widetilde Z\cap H$, has dimension $N-M$, and there is no embedded component. When no
+component of $\widetilde Z$ is supported in $H$ (equivalently
+$\dim(\widetilde Z\cap H)\le N-M-1$), the projective closure of $Z(d,v)$ is $\widetilde Z$, and
+height $M$ is equivalent to every component of $Z(d,v)$ having dimension $N-M$, i.e.\ to
+$\kd_N(Z(d,v))=N-M$ together with unmixedness of the reduced affine complete-intersection
+scheme on $\{x_0\ne0\}$. This is the precise sense in which Theorem~\ref{thm:classification}
+settles FGN Conjecture~2.8.
+
 \begin{remark}[Six is exact, not an approximation]\label{rem:six}
 The assertion that the property fails at $(4,9)$ means a specific excess component exists there,
 not merely that the equality was not verified.
@@ -1088,12 +1121,18 @@ covector, whose contraction is decomposable and has support three.
 \subsection{The incidence margin}
 
 \begin{definition}[Stratum and margin]\label{def:margin}
-For $s\in\N$ let $\pi(s)=\min\bigl(34,\ s(7-s)+\binom{s}{3}-1\bigr)$ and $\beta(s)=\pi(s)$ for
+For $s\in\N$ let $\varpi(s)=\min\bigl(34,\ s(7-s)+\binom{s}{3}-1\bigr)$ and $\beta(s)=\varpi(s)$ for
 $s<6$, $\beta(s)=34$ for $s\ge6$. The \emph{incidence margin} of a nonzero trivector is
 $\beta(\supp\omega)+3\,(21-\rank\psi_\omega)$.
+Here $\varpi(s)$ (and its capped value $\beta(s)$) is a dimension bound for the projective
+locus of trivectors of support $s$: $s(7-s)$ is the dimension of the Grassmannian of $s$-planes
+in $V$ and $\binom{s}{3}-1$ that of the projective trivectors on such a plane, capped by
+$\dim\PP(\Lambda^3V)=34$; and $21-\rank\psi_\omega=\dim\ker\psi_\omega$ is the dimension of
+the linear space in which each bivector factor $U_i$ of $\omega\wedge U_i=0$ may vary. The
+margin is therefore the resulting incidence dimension count for the stratum.
 \end{definition}
 
-The representative values are $\pi(3)=12$, $\pi(5)=19$, $\beta(6)=34$; with ranks
+The representative values are $\varpi(3)=12$, $\varpi(5)=19$, $\beta(6)=34$; with ranks
 $6,10,12$ the margin takes the values $12+45=57$, $19+33=52$, $34+27=61$.
 
 \begin{theorem}[Uniform strict margin]\label{thm:margin}
