@@ -173,8 +173,17 @@ networks and shows that positive transversality and lower endotacticity are inco
 systems under two-sided hypotheses.
 \end{itemize}
 
-Table~\ref{tab:compare} summarizes the structural position of our main theorem relative to
-these results.
+Weakly reversible networks are lower endotactic, so Theorem~\ref{thm:main} implies persistence
+for their bounded positive trajectories. In particular, complex-balanced mass-action systems are
+weakly reversible and their positive trajectories are bounded (by the relative-entropy Lyapunov
+function). The theorem therefore gives the persistence step of the Global Attractor Conjecture,
+not the convergence statement itself. We reuse the affine certificate from \texttt{openai/math}
+Result~149 directly in its one-sided form on $[0,1]^d$. Unlike Result~149's permanence theorem,
+our result assumes an upper bound instead of deriving one; it establishes persistence of bounded
+positive Carath\'eodory solutions for general lower-endotactic real-complex networks in any
+dimension, including with measurable box-bounded rates.
+
+Table~\ref{tab:compare} summarizes the structural position of our main theorem.
 
 \begin{table}[t]
 \centering
@@ -461,9 +470,7 @@ If an adverse reaction exists, $\cR_{\mathrm{ess}}$ is finite and nonempty and s
 $e^\ast$ of $r\cdot y$ on $\cR_{\mathrm{ess}}$ exists; by (a) it satisfies
 $r\cdot\nu_{e^\ast}>0$, and the strict inequality against every adverse reaction follows
 exactly as in the proof of (a). The minimiser depends only on $r$, not on the adverse reaction
-$e$. Conversely, (c) is not equivalent to (a): for the one-reaction network $\{X\to0\}$ and
-$r=1$ the implication in (c) is vacuous (the network is not lower endotactic) while the
-directional witness conditions in (a) both fail.
+$e$.
 \end{proof}
 
 \section{The main theorem}\label{sec:main}
@@ -1040,7 +1047,7 @@ elementary estimate.
 \begin{lemma}[Blow-up estimate]\label{lem:blowupest}
 Let $z\colon[0,T]\to(0,\infty)$ be continuous and differentiable on $(0,T)$ with $z(0)=4$, and
 suppose there is a continuous $v\colon[0,T]\to\R$ with $z'(t)\ge v(t)$ and $v(t)>z(t)^2$ on
-$(0,T)$. Then $T\le\tfrac14$.
+$(0,T)$. Then $T<\tfrac14$.
 \end{lemma}
 
 \begin{proof}
@@ -1055,7 +1062,7 @@ $(1,1,4)$. Fix any $T>0$. If $z$ attained $3$ on $[0,T]$, let $\sigma\in(0,T]$ b
 $z(\sigma)=3$. On $[0,\sigma)$, $z>3$ and $y>0$, so
 $z'=y+z^2(z-2)>z^2>0$, making $z$ strictly increasing on $[0,\sigma]$ and contradicting
 $3=z(\sigma)\ge z(0)=4$. Hence $z>3$ on $[0,T]$, so $v:=y+z^2(z-2)$ is continuous with
-$z'=v>z^2$ on $(0,T)$. Lemma~\ref{lem:blowupest} gives $T\le\tfrac14$ for every $T>0$, a
+$z'=v>z^2$ on $(0,T)$. Lemma~\ref{lem:blowupest} gives $T<\tfrac14$ for every $T>0$, a
 contradiction.
 \end{proof}
 
@@ -1072,8 +1079,9 @@ $[0,T_{\max})$. On any interval where $x,y,z>0$, $\dot x=z-x^2>-x^2$ gives
 $\frac{\dd}{\dd t}(1/x)\le1$ and hence $x(t)\ge(1+t)^{-1}>0$; likewise $\dot y=x-y^2>-y^2$
 gives $y(t)\ge(1+t)^{-1}>0$, so neither $x$ nor $y$ can hit zero at any finite time. By the
 same first-exit argument as in Theorem~\ref{thm:3dblowup}, $z(t)>3$ and $\dot z>z^2>0$ on
-$[0,T_{\max})$. Integrating $\frac{\dd}{\dd t}(1/z)\le-1$ gives $1/z(t)\le\tfrac14-t$, so
-$T_{\max}\le\tfrac14$.
+$[0,T_{\max})$. Lemma~\ref{lem:blowupest} gives $T<\tfrac14$ on each closed subinterval
+$[0,T]$ with $0<T<T_{\max}$. Taking the supremum over $T$ gives $T_{\max}\le\tfrac14$,
+the non-strict maximal-endpoint bound stated in Lean by \texttt{blowup3D\_explosion}.
 
 Because $\dot z>0$, $L:=\lim_{t\uparrow T_{\max}}z(t)\in(4,\infty]$ exists. If $L<\infty$,
 then $4\le z(t)\le L$, $\dot x\le L$, and $\dot y\le x\le x(0)+LT_{\max}$, confining the orbit
@@ -1091,9 +1099,9 @@ on $[0,T_{\max})$, contradicting maximality by ODE continuation. Hence $L=+\inft
 Let $\kappa$ be a constant positive rate vector on $N_{3\mathrm{D}}$, and let $x$ be a global
 positive solution of the associated mass-action system that is bounded above. Then there is
 $\eps>0$, depending on $\min_e k_e$, $\max_e k_e$, the upper bound, and $\min_i x_i(0)$, such
-that $x_i(t)\ge\eps$ for all $t\ge0$ and all $i$. In particular, every trajectory in the basin
-$\mathcal B$ of Proposition~\ref{prop:3deq} is uniformly persistent, and for every compact
-$K\subset\mathcal B$ a single $\eps_K>0$ works for all trajectories starting in $K$.
+that $x_i(t)\ge\eps$ for all $t\ge0$ and all $i$. For the rates in \eqref{eq:3dode}, every
+trajectory in the basin $\mathcal B$ of Proposition~\ref{prop:3deq} is persistent. For every
+compact $K\subset\mathcal B$, a single $\eps_K>0$ works for all trajectories starting in $K$.
 \end{corollary}
 
 \begin{proof}
@@ -1101,9 +1109,11 @@ The first claim is Corollary~\ref{cor:classical} applied to $N_{3\mathrm{D}}$
 (Proposition~\ref{prop:3dlower}). For a compact $K\subset\mathcal B$, asymptotic stability
 (Proposition~\ref{prop:3deq}) provides a bounded forward-invariant neighbourhood
 $V\subset\R^3_{>0}$ of $p$ (e.g.\ a sublevel set of a quadratic Lyapunov function for $J$).
-Every orbit from $x_0\in K$ enters $V$ in finite time; by continuous dependence on initial data
-and compactness of $K$, there is $T_K<\infty$ such that every orbit starting in $K$ lies in
-$V$ for all $t\ge T_K$. Continuity on $[0,T_K]\times K$ yields finite
+Each orbit from $x_0\in K$ converges to $p\in\operatorname{int} V$ and therefore enters
+$\operatorname{int} V$ at some finite time $t_{x_0}$. By continuous dependence, orbits from
+a neighbourhood of $x_0$ also lie in $V$ at that same time. A finite subcover of $K$ bounds
+these entry times by a common $T_K$; forward invariance keeps all the orbits in $V$ for
+$t\ge T_K$. Continuity on $[0,T_K]\times K$ yields finite
 $M_K:=\max\{\sup_{t\le T_K,\,y\in K}\max_i x_i(t;y),\,\sup_{v\in V}\max_i v_i\}$ and
 $\delta_K:=\min_{y\in K}\min_i y_i>0$; Theorem~\ref{thm:main} supplies a single $\eps_K>0$.
 \end{proof}
@@ -1444,10 +1454,9 @@ on $\abs{\cL}$ enters except through the finite minimum $C_{\min}$ of Lemma~\ref
 
 \subsection{Architecture and verification procedure}
 
-All core persistence theorems, the structural and non-existence results for $N_{3\mathrm{D}}$,
-and the Regime~2A theorems---the declarations marked ``yes'' in
-Table~\ref{tab:correspondence}, together with the inline estimates of Lemmas~11--13, 15 and
-16 (Lemma~16 only in one direction)---are verified in Lean~4.36.0 with Mathlib~4.36.0 inside
+Table~\ref{tab:correspondence} records the Lean coverage of the persistence, structural,
+example, and Regime~2A results, distinguishing registered declarations, additional audited
+example declarations, and inline estimates. The development uses Lean~4.36.0 with Mathlib~4.36.0 inside
 \path{lean/Conjectures/LowerEndotacticPersistence} of the FormalChem repository, atop a read-only
 vendor library of $71$ modules under the Apache License~2.0 (the formalization of
 \cite{openai2026} at commit \texttt{1581d4c}, adapted by
@@ -1460,7 +1469,13 @@ development spans $12$ modules and $2{,}012$ lines (Table~\ref{tab:modules}), co
 \texttt{sorry}, and compiles under \path{-DautoImplicit=false} and
 \path{-DrelaxedAutoImplicit=false}; it was checked with warnings-as-errors
 during development, although the repository build configuration does not enforce that flag.
-From the repository root, build the two independent targets \path{Conjectures.LowerEndotacticPersistence.Main} and \path{Conjectures.LowerEndotacticPersistence.GMASRegime2A} to cover registered declarations. \texttt{Main} directly imports all five \texttt{Examples} modules; \texttt{GMASRegime2A} is not imported by \texttt{Main} and must be built explicitly.
+From the repository root, build the following targets (the first is a dependency of the second).
+\texttt{Main} directly imports all five \texttt{Examples} modules;
+\texttt{GMASRegime2A} is not imported by \texttt{Main} and must be built explicitly.
+\begin{verbatim}
+lake build Conjectures.LowerEndotacticPersistence.Main
+lake build Conjectures.LowerEndotacticPersistence.GMASRegime2A
+\end{verbatim}
 
 The existing registry entry records $14$ declarations; the new results are audited by
 module-specific invocations of \path{scripts/verify_axioms.sh} (run from the repository root):
@@ -1491,25 +1506,35 @@ Helper declarations marked $^{\dagger}$ are \texttt{private} and entered only vi
 
 \begin{table}[t]
 \centering
-\caption{The twelve Lean~4 modules in \texttt{lean/Conjectures/LowerEndotacticPersistence}.}
+\caption{The twelve Lean~4 modules in \texttt{lean/Conjectures/LowerEndotacticPersistence}.
+Imports are direct: local names omit \texttt{Conjectures.LowerEndotacticPersistence.},
+with \texttt{Examples/} denoting the example namespace; vendor names are relative to
+\texttt{GAC.Persistence}.}
 \label{tab:modules}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}p{3.5cm} >{\raggedright\arraybackslash}p{5.3cm} r >{\raggedright\arraybackslash}p{2.1cm}@{}}
+\begin{tabular}{@{}p{3.7cm} >{\raggedright\arraybackslash}p{3.4cm} r >{\raggedright\arraybackslash}p{7.2cm}@{}}
 \toprule
 Module & Role in the paper & Lines & Imports \\
 \midrule
-\texttt{Defs} & Definitions and basic estimates & 186 & Mathlib; vendor model \\
+\texttt{Defs} & Definitions and basic estimates & 186
+  & \path{Mathlib}; vendor: \path{Model.Network}, \path{Model.Smoothness} \\
 \texttt{LowerEndotactic} & Directional endotacticity & 68 & \path{Defs} \\
-\texttt{CaratheodoryMono} & Finite-minimum monotonicity & 135 & Mathlib; vendor \\
-\texttt{OneSidedBarrier} & Barrier and normalized bounds & 350 & above + vendor \\
-\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf} & 66 & All 5 \path{Examples} \\
+\texttt{CaratheodoryMono} & Finite-minimum monotonicity & 135
+  & \path{Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun},
+    \path{Mathlib.Analysis.Calculus.LocalExtr.Basic}; vendor: \path{Model.Network} \\
+\texttt{OneSidedBarrier} & Barrier and normalized bounds & 350
+  & \path{Defs}, \path{LowerEndotactic}, \path{CaratheodoryMono}; vendor:
+    \path{Approximation.Gluing.FullExistence},
+    \path{Approximation.Uniform.FromFullCertificates},
+    \path{Asymptotics.SignMargins}, \path{Barrier.ConstantBranch}, \path{Barrier.Construction} \\
+\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf} & 66 & All five \path{Examples} modules listed below \\
 \texttt{Persistence} & Persistence interfaces & 36 & \path{OneSidedBarrier} \\
-\path{Examples/BlowUp3D} & 3D network & 223 & Persist. \\
-\path{Examples/Bounds3D} & Uniform compact bounds & 160 & BlowUp3D \\
-\path{Examples/Escape2D} & Global escape & 145 & LE \\
-\path{Examples/Explosion3D} & Maximal solution & 178 & Bounds \\
-\path{Examples/Stability3D} & Linear Hurwitz spectrum & 55 & BlowUp3D \\
+\path{Examples/BlowUp3D} & 3D network & 223 & \path{Persistence} \\
+\path{Examples/Bounds3D} & Uniform compact bounds & 160 & \path{Examples/BlowUp3D} \\
+\path{Examples/Escape2D} & Global escape & 145 & \path{LowerEndotactic} \\
+\path{Examples/Explosion3D} & Maximal solution & 178 & \path{Examples/Bounds3D} \\
+\path{Examples/Stability3D} & Linear Hurwitz spectrum & 55 & \path{Examples/BlowUp3D} \\
 \texttt{GMASRegime2A} & Regime 2A persistence and example & 410 & \path{Main} \\
 \midrule
 \textbf{Total} & & \textbf{2{,}012} & \\
@@ -1526,7 +1551,9 @@ characteristic polynomial, and strict Hurwitz spectrum at $p=(1,1,1)$ (Propositi
 (Corollary~\ref{cor:3dpersist}); and (4) existence of a non-extendable maximal positive solution
 and finite-time explosion (Proposition~\ref{prop:explosion}). The formalized stability claim is
 precisely linear Hurwitz stability; the nonlinear Lyapunov indirect theorem and openness of the
-attraction basin are not formalized.
+attraction basin are not formalized. For Corollary~\ref{cor:3dpersist}, \texttt{Bounds3D}
+derives the uniform bounds directly from coordinate estimates for global positive solutions
+at the rates in \eqref{eq:3dode}; it does not use continuous dependence or entry into $V$.
 
 Two fidelity properties deserve note. First, the formalized main theorem carries the exact
 hypotheses of Theorem~\ref{thm:main}, including $d\ge1$ and the a priori upper bound
@@ -1543,11 +1570,12 @@ existence.
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}p{6.10cm}r c@{}}
 \caption{Correspondence between numbered statements and verified Lean~4 declarations.
 Declarations marked $^{\dagger}$ are \texttt{private}. Line numbers refer to the module in the
-same row; ``Audited'' marks the $14$ declarations verified against the
-\texttt{standard\_only} axiom profile. Vendor rows cite the file under
+same row; in the ``Audited'' column, ``yes'' marks the $14$ registered declarations and
+``B.1'' the $12$ additional declarations audited by the commands in Appendix~B.1. Both use
+the \texttt{standard\_only} axiom profile. Example module names omit \texttt{Examples/}. Vendor rows cite the file under
 \texttt{vendor/openai-math-persistence/lean/GAC/Persistence/}. The Lean declaration for
-Lemma~\ref{lem:monotone} provides \texttt{MonotoneOn}; the a.e.\ derivative identity of
-the affine derivative identity of Lemma~\ref{lem:monotone} is not exported. Lemma~\ref{lem:singleclass} is formalized in
+Lemma~\ref{lem:monotone} provides \texttt{MonotoneOn}; the a.e.\ affine derivative identity
+is not exported. Lemma~\ref{lem:singleclass} is formalized in
 one direction only (lower-endotactic $\Rightarrow$ classwise lower-endotactic).}
 \label{tab:correspondence}\\
 \toprule
@@ -1627,10 +1655,34 @@ Prop.~\ref{prop:3dnot}\textup{(ii)}
   & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}weaklyReversible} & 130 & yes \\
 Theorem~\ref{thm:3dblowup}
   & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & yes \\
-Lemma~\ref{lem:blowupest} (inline)
+Lemma~\ref{lem:blowupest} (related inline estimate)
   & \texttt{BlowUp3D} & inline in \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & -- \\
 Prop.~\ref{prop:3deq} (eq.), Cor.~\ref{cor:3dpersist}
   & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}has\_\allowbreak{}bounded\_\allowbreak{}solution\_\allowbreak{}and\_\allowbreak{}persistent} & 195 & yes \\
+Prop.~\ref{prop:counterexample} (field)
+  & \texttt{Escape2D} & \texttt{escape2D\_\allowbreak{}massAction} & 50 & B.1 \\
+Prop.~\ref{prop:counterexample} (structure)
+  & \texttt{Escape2D} & \texttt{escape2D\_\allowbreak{}isLowerEndotactic} & 60 & B.1 \\
+Prop.~\ref{prop:counterexample} (trajectory)
+  & \texttt{Escape2D} & \texttt{escape2D\_\allowbreak{}global} & 77 & B.1 \\
+Prop.~\ref{prop:3deq} (linearization)
+  & \texttt{Stability3D} & \texttt{blowup3D\_\allowbreak{}linearization} & 12 & B.1 \\
+Prop.~\ref{prop:3deq} (characteristic polynomial)
+  & \texttt{Stability3D} & \texttt{blowup3D\_\allowbreak{}characteristic} & 36 & B.1 \\
+Prop.~\ref{prop:3deq} (Hurwitz spectrum)
+  & \texttt{Stability3D} & \texttt{blowup3D\_\allowbreak{}hurwitz} & 42 & B.1 \\
+Cor.~\ref{cor:3dpersist} (lower box)
+  & \texttt{Bounds3D} & \texttt{blowup3D\_\allowbreak{}lower\_\allowbreak{}box} & 12 & B.1 \\
+Cor.~\ref{cor:3dpersist} ($z$ growth estimate)
+  & \texttt{Bounds3D} & \texttt{blowup3D\_\allowbreak{}z\_\allowbreak{}growth} & 57 & B.1 \\
+Cor.~\ref{cor:3dpersist} (upper box)
+  & \texttt{Bounds3D} & \texttt{blowup3D\_\allowbreak{}upper\_\allowbreak{}box} & 96 & B.1 \\
+Cor.~\ref{cor:3dpersist} (uniform bounds)
+  & \texttt{Bounds3D} & \texttt{blowup3D\_\allowbreak{}uniform\_\allowbreak{}compact} & 123 & B.1 \\
+Prop.~\ref{prop:explosion} (existence)
+  & \texttt{Explosion3D} & \texttt{blowup3D\_\allowbreak{}exists\_\allowbreak{}maximal} & 63 & B.1 \\
+Prop.~\ref{prop:explosion} ($T_{\max}\le\tfrac14$, $z\to+\infty$)
+  & \texttt{Explosion3D} & \texttt{blowup3D\_\allowbreak{}explosion} & 144 & B.1 \\
 Lemma~\ref{lem:fiber}
   & \texttt{GMASRegime2A} & \texttt{Regime2A.massAction\_\allowbreak{}eq} & 173 & -- \\
 Lemma~\ref{lem:preserve}

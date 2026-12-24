@@ -3,7 +3,7 @@
 > **一句话核心结论**：在任意维度 $d \ge 1$ 的有限**下端向（lower-endotactic）**实复合物反应网络中，只要一条正 Carathéodory 轨迹具有先验上界且可测时变速率落在正紧盒内，所有物种浓度便拥有一个对初值、可测速率历史与时间均**一致**的正下界（Theorem 1）；同时，一个显式 7 反应三维网络 $N_{3\mathrm{D}}$（Theorem 2 / Proposition 7）与一个二维全局无界反例 $N_{\mathrm{c}}$（Proposition 1）共同表明，先验上界假设在结构上不可移除。
 
 - **英文原题**：*Uniform Persistence of Bounded Trajectories in Arbitrary-Dimension Lower-Endotactic Reaction Networks*
-- **论文全文**：[main.pdf](paper/main.pdf)（20 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
+- **论文全文**：[main.pdf](paper/main.pdf)（21 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
 - **Lean 4 形式化目录**：[`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)（12 个模块，2,012 行代码，零 `sorry`）
 
 ---
@@ -33,13 +33,13 @@ $$\text{弱可逆（weakly reversible）} \;\subsetneq\; \text{普通端向（or
 
 $$\forall t \ge 0,\ \forall i \in \{1,\dots,d\}: \quad \bigl(\delta_0 \le x_i(0) \le M \ \wedge\ x_i(t) \le M\bigr) \;\Longrightarrow\; x_i(t) \ge \varepsilon > 0.$$
 
-特别地，$\liminf_{t\to\infty} x_i(t) \ge \varepsilon$。当复合物为非负整数且速率恒定时，这直接解决了 Pantea（2012）与 Craciun–Nazarov–Pantea（2013）提出的高维下端向持久性问题（Corollary 3）。
+特别地，$\liminf_{t\to\infty} x_i(t) \ge \varepsilon$。当复合物为非负整数且速率恒定时，这直接解决了 Pantea（2012）与 Craciun–Nazarov–Pantea（2013）提出的高维下端向持久性问题（Corollary 1）。弱可逆网络都是下端向网络，复平衡质量作用系统的正轨迹有界，因此 Theorem 1 包含全局吸引子猜想的持久性一步，但不主张轨迹收敛。本文直接复用 `openai/math` Result 149 的单边仿射证书；与该结果的永久性定理不同，本文以先验上界为假设，证明一般下端向实复合物网络有界轨迹的持久性。
 
 **（2）三维 7 反应有限时间爆破分离见证 $N_{3\mathrm{D}}$（Lemma 7、Lemma 8、Theorem 2、Proposition 7，§4）**：在物种 $(X,Y,Z)$ 上由循环催化（$e_1,e_2,e_3$）、二次降解（$e_4,e_5,e_6$）与三次自催化（$e_7: 3Z \to 4Z$）构成的经典质量作用网络，其向量场为
 
 $$\dot{x} = z - x^2, \qquad \dot{y} = x - y^2, \qquad \dot{z} = y - 2z^2 + z^3.$$
 
-该网络严格满足下端向性（Proposition 4），但既非普通端向（在 $r=(0,0,-1)$ 处 $e_7$ 给出负漂移）亦非弱可逆（零复合物 $(0,0,0)$ 出度为零，Proposition 5）。它在 $(1,1,1)$ 处拥有局部渐近稳定的正平衡点（特征多项式 $\lambda^3+5\lambda^2+8\lambda+3$，Proposition 6），吸引域内一切有界轨迹均一致持久（Corollary 3）；但从正初值 $(1,1,4)$ 出发不存在任何全局正解（Theorem 2），最大解在 $T_{\max} \le \tfrac{1}{4}$ 内发生有限时间爆破 $z(t) \to +\infty$（Proposition 7）。
+该网络严格满足下端向性（Proposition 4），但既非普通端向（在 $r=(0,0,-1)$ 处 $e_7$ 给出负漂移）亦非弱可逆（零复合物 $(0,0,0)$ 出度为零，Proposition 5）。它在 $(1,1,1)$ 处拥有局部渐近稳定的正平衡点（特征多项式 $\lambda^3+5\lambda^2+8\lambda+3$，Proposition 6），吸引域内每条轨迹都持久，同一紧初值集上的轨迹共用一个正下界（Corollary 3）；但从正初值 $(1,1,4)$ 出发不存在任何全局正解（Theorem 2），最大解在 $T_{\max} \le \tfrac{1}{4}$ 内发生有限时间爆破 $z(t) \to +\infty$（Proposition 7）。
 
 ### 2. 结构类别与本文结论对比
 
@@ -63,7 +63,7 @@ $$\dot{x} = z - x^2, \qquad \dot{y} = x - y^2, \qquad \dot{z} = y - 2z^2 + z^3.$
 1. **$S = 2M$ 归一化与上界脱耦（§3.2，Lemma 2、Proposition 2）**：令 $u(t) = x(t)/(2M)$，将比例因子吸收进重标度速率盒 $[\ell, L]$。此时轨迹自动满足 $0 < u_i(t) \le \tfrac{1}{2} < 1$。这留出了整整 $\tfrac{1}{2}$ 的安全余量，使得轨迹永远无法触碰单边盒子的上表面 $u_i = 1$，从而彻底解除了对负斜率方向的需求。
 2. **仅实例化在 $[0,1]^d$ 上的单边仿射证书（§3.3 & Appendix A，Proposition 3）**：从外部仅黑盒引用一个关键构件——将仿射逼近定理实例化在区间 $[a,b] = [0,1]$ 而非 $[-1,1]$。这带来一个决定性后果：有限族 $\Lambda$ 中每一个仿射分支 $r_\lambda \cdot u + c_\lambda(h)$ 的斜率均满足 $r_\lambda \in [0,1]^d \subset \mathbb{R}_{\ge 0}^d$（性质 (C1)），恰好全部落入下端向条件生效的锥内；且当分支 $\lambda$ 在 $u = h^p$ 处取到极小值（激活）时，对数坐标 $p$ 与斜率 $r_\lambda$ 逐分量贴近：$|p_i - r_{\lambda,i}| < \rho(r_\lambda)$（性质 (C2)）。
 3. **单一严格见证与漂移预算（§2.2 & §3.4，Lemma 1(c)、Lemma 3、Lemma 4）**：对每个非负斜率 $r_\lambda$，只要存在反向漂移反应（$r_\lambda \cdot \nu_e < 0$），有限网络上的下端向性便保证存在**同一个**正向见证反应 $e^\ast$（$r_\lambda \cdot \nu_{e^\ast} > 0$），其源得分严格小于所有反向反应。借助符号余量 $\rho$ 与一致间隙 $H \in (0,1]$，当 $h^H \le C_{\min}$ 足够小时，单项式优势 $(h^p)^{y_e} \le h^H (h^p)^{y_{e^\ast}}$ 使得 $e^\ast$ 的向内通量独自足以支付全部反向通量，确保每个激活分支满足 $r_\lambda \cdot f_k(h^p) \ge 0$。
-4. **Carathéodory 有限极小值单调性与首触矛盾（§3.5–3.6，Lemmas 5–6、Corollary 2）**：由于速率仅 Lebesgue 可测，轨道 $u(t)$ 只是绝对连续函数。本文证明有限个绝对连续函数的下包络 $F(t) = \min_{\lambda\in\Lambda}(r_\lambda \cdot u(t) + c_\lambda(h))$ 仍绝对连续，且在几乎处处可微点上由 Fermat 极值条件满足 $F'(t) = r_{\lambda_0}\cdot f_{\kappa(t)}(u(t)) \ge 0$，故 $F$ 单调不减。初值在 $h^H < \delta \le u_i(0) \le \tfrac{1}{2}$ 下对应对数坐标 $p_i(0) < H$，迫使初始激活分支 $\lambda_0$ 必为零斜率（$r_{\lambda_0} = 0$，Lemma 6(i)），即 $F(u(0)) = c_{\lambda_0}(h)$。若轨迹在首次触底时刻 $\tau$ 碰到下表面 $u_{i^\ast}(\tau) = h$（即 $p_{i^\ast}(\tau) = 1$），单调性与下包络定义夹出 $F(u(\tau)) = c_{\lambda_0}(h)$，意味着零斜率分支 $\lambda_0$ 在边界依然激活——与 $\rho(0) \le \tfrac{1}{2}$ 所要求的 $|p_{i^\ast}(\tau) - 0| < \tfrac{1}{2}$ 矛盾（Lemma 6(ii)）。
+4. **Carathéodory 有限极小值单调性与首触矛盾（§3.5–3.6，Lemmas 5–6、式 (3.24)）**：由于速率仅 Lebesgue 可测，轨道 $u(t)$ 只是绝对连续函数。本文证明有限个绝对连续函数的下包络 $F(t) = \min_{\lambda\in\Lambda}(r_\lambda \cdot u(t) + c_\lambda(h))$ 仍绝对连续，且在几乎处处可微点上由 Fermat 极值条件满足 $F'(t) = r_{\lambda_0}\cdot f_{\kappa(t)}(u(t)) \ge 0$，故 $F$ 单调不减。初值在 $h^H < \delta \le u_i(0) \le \tfrac{1}{2}$ 下对应对数坐标 $p_i(0) < H$，迫使初始激活分支 $\lambda_0$ 必为零斜率（$r_{\lambda_0} = 0$，Lemma 6(i)），即 $F(u(0)) = c_{\lambda_0}(h)$。若轨迹在首次触底时刻 $\tau$ 碰到下表面 $u_{i^\ast}(\tau) = h$（即 $p_{i^\ast}(\tau) = 1$），单调性与下包络定义夹出 $F(u(\tau)) = c_{\lambda_0}(h)$，意味着零斜率分支 $\lambda_0$ 在边界依然激活——与 $\rho(0) \le \tfrac{1}{2}$ 所要求的 $|p_{i^\ast}(\tau) - 0| < \tfrac{1}{2}$ 矛盾（Lemma 6(ii)）。
 
 ```mermaid
 flowchart TD
@@ -71,7 +71,7 @@ flowchart TD
     B --> C["实例化 [0,1]^d 单边仿射证书，所有斜率 r_λ ∈ [0,1]^d（Prop. 3）"]
     C --> D["符号余量 + 单项式优势 + 单一见证漂移预算：r_λ · f_k(h^p) ≥ 0（Lemma 1(c)、Lemma 3、Lemma 4）"]
     B --> E["初值对数坐标 0 < p_i(0) < H，初始激活分支斜率 r_{λ_0} = 0（Lemma 6(i)）"]
-    D --> F["Carathéodory 下包络单调性：F(u(0)) ≤ F(u(τ))（Lemma 5, Cor. 2）"]
+    D --> F["Carathéodory 下包络单调性：F(u(0)) ≤ F(u(τ))（Lemma 5, 式 (3.24)）"]
     E --> F
     F --> G["若首触下界 u_{i*}(τ) = h，零斜率分支仍在边界激活，与 |p_{i*}(τ)| = 1 ≥ ρ(0) 矛盾（Lemma 6(ii)）"]
     G --> H["结论：u_i(t) > h，即 x_i(t) ≥ ε = 2Mh（Theorem 1）"]
@@ -110,8 +110,8 @@ scripts/verify_axioms.sh \
 
 - 二维反例由 `escape2D_massAction`、`escape2D_isLowerEndotactic`、`escape2D_global` 形式化：$0<x(t)\le 1/2$、$x(t)\to0$、$y(t)=2+t\to\infty$。
 - 三维稳定性由 `blowup3D_linearization`、`blowup3D_characteristic`、`blowup3D_hurwitz` 形式化，结论止于线性化矩阵的精确特征多项式与全部复特征值实部严格为负；没有形式化非线性 Lyapunov 间接法的局部渐近稳定定理，也没有形式化吸引盆开放性。
-- 统一盆紧性由 `blowup3D_lower_box`、`blowup3D_z_growth`、`blowup3D_upper_box`、`blowup3D_uniform_compact` 形式化：任意紧正初值集上的全局正解共用同一正紧盒。
-- 极大解存在与有限时爆破由 `blowup3D_exists_maximal`、`blowup3D_explosion` 形式化：$0<T\le1/4$ 且 $z(t)\to+\infty$（$t\uparrow T$），通过 Mathlib Picard–Lindelöf 局部存在唯一性及重叠区间拼接。
+- 统一紧盒界由 `blowup3D_lower_box`、`blowup3D_z_growth`、`blowup3D_upper_box`、`blowup3D_uniform_compact` 形式化：任意紧正初值集上的全局正解共用同一正紧盒。论文 Corollary 3 对紧初值集的论证用到轨迹进入正向不变邻域 $V$ 的内部。`Bounds3D.lean` 不使用吸引域或连续依赖性，而是对指定速率下的全局正解直接估计坐标上下界。
+- 极大解存在与有限时爆破由 `blowup3D_exists_maximal`、`blowup3D_explosion` 形式化：$0<T\le1/4$ 且 $z(t)\to+\infty$（$t\uparrow T$），通过 Mathlib Picard–Lindelöf 局部存在唯一性及重叠区间拼接。论文 Lemma 8 的闭区间估计是严格的 $T<1/4$；取这些闭区间端点的上确界得到 Lean 陈述的非严格最大端点上界。
 
 论文其余主定理、Regime 2A 结果及既有网络结构结论仍按声明对应表说明；形式化结果只代表 Lean 内核检查过的精确声明，不自动推出论文中未形式化的更强结论。
 ---
@@ -120,7 +120,7 @@ scripts/verify_axioms.sh \
 
 ### 科学意义与四个开放问题（§6）
 
-Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界：在任意维度、任意实指数、可测时变速率框架下，只要排除逃逸至无穷，下端向性这一最弱几何方向条件就足以保证一致持久。文章在 §7 留下四个自然的后续问题：
+Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界：在任意维度、任意实指数、可测时变速率框架下，只要排除逃逸至无穷，下端向性这一最弱几何方向条件就足以保证一致持久。文章在 §6 留下四个自然的后续问题：
 1. **定量下界**：目前 $\varepsilon = 2Mh$ 由证书与漂移常数 $C_\lambda$ 构造性地给出，但如何导出对 $(N, k_{\min}, k_{\max}, M, \delta_0)$ 的显式锐界仍待探索；
 2. **收敛速率**：在对抗性切换的可测速率下，即使对弱可逆网络，刻画逼近 $\omega$-极限集的速率亦十分微妙；
 3. **广义质量作用的最大保持类**：超越 Regime 2A 的非对角动力学可诱发 Hopf 分岔与不稳定正平衡点，哪些更一般的坐标变换能保持下端向性尚未解决；
@@ -133,11 +133,11 @@ Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界�
 | 快速把握动机、文献定位与双边/单边几何对比 | §1（pp. 2–4，Table 1、Figure 1） | — |
 | 形式定义、Carathéodory 解与下端向等价见证 | §2（pp. 4–6，Defs. 1–5、Lemma 1 等） | `Defs.lean`, `LowerEndotactic.lean` |
 | 主定理与单边屏障完整证明 | §3（pp. 6–11，Thm. 1、Prop. 3、Lemmas 2–6、Cors. 1–2） | `CaratheodoryMono.lean`, `OneSidedBarrier.lean`, `Persistence.lean`, `Main.lean` |
-| 二维全局逃逸反例 | §3（Proposition 1） | `Examples/Escape2D.lean` |
+| 二维全局逃逸反例 | §3（p. 6，Proposition 1） | `Examples/Escape2D.lean` |
 | 7 反应三维网络与结构结论 | §4（pp. 11–14，Table 2 在 p. 11、Fig. 2 在 p. 14、Lemma 7–8、Thm. 2、Props. 4–7、Cor. 3） | `Examples/BlowUp3D.lean` |
-| 三维线性 Hurwitz 谱与特征多项式 | §4（Proposition 6） | `Examples/Stability3D.lean` |
-| 三维统一紧盒界 | §4（Corollary 3） | `Examples/Bounds3D.lean` |
-| 极大正解与有限时爆破 | §4（Proposition 7） | `Examples/Explosion3D.lean` |
+| 三维线性 Hurwitz 谱与特征多项式 | §4（p. 12，Proposition 6） | `Examples/Stability3D.lean` |
+| 三维统一紧盒界 | §4（p. 13，Corollary 3） | `Examples/Bounds3D.lean` |
+| 极大正解与有限时爆破 | §4（p. 13，Proposition 7） | `Examples/Explosion3D.lean` |
 | Regime 2A 广义质量作用与负抑制阶三维示例 | §5（pp. 14–16，Thm. 3、Cor. 4、Example 1） | `GMASRegime2A.lean` |
-| 机器核验架构与声明对应表 | Appendix B（表 3 在 p. 18；表 4 在 pp. 19–20） | `scripts/verify_axioms.sh` |
-| 开放问题、AI 贡献披露、单边仿射证书构造梗概与参考文献 | §6–§7、Appendix A & References（pp. 16–20） | 只读 vendor 证书库（71 模块） |
+| 机器核验架构与声明对应表 | Appendix B（表 3 在 p. 19；表 4 在 pp. 19–20） | `scripts/verify_axioms.sh` |
+| 开放问题、AI 贡献披露、单边仿射证书构造梗概与参考文献 | §6–§7、Appendix A（pp. 16–17）；References（pp. 20–21） | 只读 vendor 证书库（71 模块） |
