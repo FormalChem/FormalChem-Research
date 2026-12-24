@@ -3,7 +3,7 @@
 Panel (a) plots the conditional lower bound (assuming the listed Z^0 Sturmian endpoints)
     E_M(10,Z) - E_ex(10,Z) >= (l0 - u0) - (c_M + c_exact)/Z,
 with l0, u0, c_M, c_exact and Z0 from Theorem 4.1 and Section 4.4.
-Panel (b) plots the power-functional threshold Z0(alpha) from Eq. (6.6),
+Panel (b) plots the power-functional threshold Z0(alpha) from Eq. (6.8),
 Table 3 and Theorem 6.1.
 """
 from pathlib import Path
@@ -43,7 +43,7 @@ def _ceil_sqrt_fraction(x: Fraction) -> int:
 
 
 def power_threshold_exact(num: int, den: int) -> int:
-    """Exact integer threshold Z0(alpha) from Eq. (6.6) for rational alpha."""
+    """Exact integer threshold Z0(alpha) from Eq. (6.8) for rational alpha."""
     a = Fraction(num, den)
     if a >= 1:
         return 57397
@@ -63,7 +63,7 @@ def power_threshold_exact(num: int, den: int) -> int:
 
 
 def power_threshold(alpha: float) -> int:
-    """Threshold Z0(alpha) from Eq. (6.6), high-precision Decimal for plotting."""
+    """Threshold Z0(alpha) from Eq. (6.8), high-precision Decimal for plotting."""
     getcontext().prec = 70
     a = Decimal(str(alpha))
     if a >= 1:
