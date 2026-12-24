@@ -1,10 +1,10 @@
 # 耦合簇双激发（CCD）截断簇的完全交分类：论文深度解读
 
-> **一句话核心结论**：对耦合簇双激发（CCD）振幅方程二次截断所定义的仿射簇 $Z(d,v)$，在全部 $4 \le d \le v$ 上，约化零点集满足期望维数条件 $\operatorname{krullDim} Z(d,v)=N-M$（即本文的完全交谓词，不声称原二次式生成 vanishing ideal 或构成正则序列）当且仅当 $(d,v)$ 属于六个离散对 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$；临界情形 $Z(4,11)=Z(4,7)$ 被无条件证明维数为 $91=126-35$，其形式 Fulton–Segre 和为精确整数 $93\cdot 2^{35}-1=3\,195\,455\,668\,223$（作为 CC 度则是 FGN Conjecture 4.3 的预测）；本文还确定四次 CCSD 标量优函数条件的精确阈值，并证明 $Z(5,11)$ 可约、非等维且其二次式没有正则序列排序。
+> **一句话核心结论**：对耦合簇双激发（CCD）振幅方程二次截断所定义的仿射簇 $Z(d,v)$，在全部 $4 \le d \le v$ 上，约化零点集满足期望维数条件 $\operatorname{krullDim} Z(d,v)=N-M$（即本文的完全交谓词，不声称原二次式生成 vanishing ideal 或构成正则序列）当且仅当 $(d,v)$ 属于六个离散对 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$；临界情形 $Z(4,11)=Z(4,7)$ 被无条件证明维数为 $91=126-35$，其形式 Fulton–Segre 和为精确整数 $93\cdot 2^{35}-1=3\,195\,455\,668\,223$（作为 CC 度则是 FGN Conjecture 4.3 的预测）；本文还确定四次 CCSD 标量优函数条件的精确阈值，并证明 $Z(5,11)$ 可约、非等维且其二次式没有正则序列排序；`Stage13TruncationBridge.lean` 把真实截断映射接入 CC 度接口，在 $Z(2,4)$ 上全部前提均已证明，$Z(4,8)$ 的 73 解仍依赖 `FultonBridge` 以及解数与图度数的识别前提。
 
 - **英文原题**：*Complete Intersection Classification of the CCD Truncated Cluster Variety: Kernel-Verified Geometry of $Z(d,v)$, the Critical Case $Z(4,11)$, and the Exact Threshold for the Quartic CCSD Majorant*
-- **论文全文**：[main.pdf](paper/main.pdf)（21 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
-- **Lean 4 形式化目录**：[`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）
+- **论文全文**：[main.pdf](paper/main.pdf)（22 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **Lean 4 形式化目录**：[`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)（33 个生产模块）· [`lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean`](../../lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean)（截断映射桥接，根模块）
 
 ---
 
@@ -32,6 +32,7 @@ $Z(d,v)$ 是这 $M$ 个反对称化二分和二次式 $Q_{H,V}$ 的公共零点�
 | 无分类支撑–秩三分 | 任意域上非零三向量 $\operatorname{supp}\in\{3,5,\ge 6\}$，无支撑 4；$\operatorname{rank}\psi_\omega\in\{6,10,\ge 12\}$；边距 $61<62$ | Theorem 5.3, 5.5 |
 | 四次 CCSD 优函数阈值 | $\varphi(r)$ 严格凸，唯一临界点 $r^\ast$ 与 $\beta_0$ 无关；$\exists r\ge 0,\ \varphi(r)<0 \iff \beta_0<\beta_{\mathrm{crit}}$；非正值条件对应弱不等号 | Theorems 7.2, 7.4 |
 | 五电子方法边界 | 任意特征零域上 $Z(5,11)$ 可约；在 $\mathbb{C}$ 上存在维数 $80$ 与维数 $79$ 两类分量（非等维）且无正则序列排序 | Theorem 8.1–8.3 |
+| 截断映射与小体系桥接 | $\Psi(t)=e^{T_2(t)}\lvert 0\rangle=(1,t,Q(t))$；$Z(2,4)$ 在非空 Zariski 主开集上恰 2 解且等于 $\Delta_{\mathrm{FS}}$（无额外几何假设）；$Z(2,5)$、$Z(3,6)$ 在谱可分与参考可见下为 4、10 解；$Z(4,8)$ 正则性、射影饱和与闭包理想无条件成立，73 解仍依赖 `FultonBridge` 与解数–图度数识别 | Theorems 3.12–3.14, Remark 3.15 |
 
 **主公式 1（完全交判据与分类）**：
 
@@ -84,6 +85,20 @@ flowchart TD
 
 内核认证的代数结论（Krull 维数分类、形式 Segre 幂级数算术与精确整数）在 **Lean 4.36.0** 与 **Mathlib v4.36.0** 中通过内核检查；$\Delta_{\mathrm{FS}}=\mathrm{CCdeg}$ 是四电子 CC 度的条件性识别；`Stage13CCdegProof.lean` 的正则性、交数和 CC 度接口是显式假设。形式化位于 [`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/)，共 **33 个生产模块**：顶层 10 个模块（`CCDProjection.lean`、`CCGeneralClassificationComplete.lean`、`QuarticCCSDBifurcation.lean`、`SupportContraction.lean`、`TrivectorFrame.lean`、`TrivectorReduction.lean`、`WedgeCoordinates.lean`、`WedgeLowRank.lean`、`WedgeMinors.lean`、`Z411SupportClosure.lean`）与 `Prerequisites/` 下 23 个基础模块（覆盖 $Z(4,12)$ 零锥分类与 $E_7$ 约化、Krull 维数桥接、二次式计数、三向量正规形、五电子证书等）。总计 **620 条非私有定理声明**（含私有辅助引理共 1,438 条定理与引理声明）及 **400 个公开定义、结构与缩写**；无 `sorry`、无 `native_decide`，所有声明通过 `standard_only` 公理审计，仅依赖三条标准基础公理 `propext`、`Classical.choice`、`Quot.sound`。
 
+**截断映射桥接（§3.5，`Stage13TruncationBridge.lean`）**：该根模块位于 `lean/Conjectures/CoupledCluster/`，已注册于 `lakefile.toml`，共 1,027 行、59 条公开定理与 29 个公开定义/缩写（合计 88 条公开声明，另有 11 条私有辅助定理）；88 条全部通过 `standard_only`，其中 87 条恰依赖 `[propext, Classical.choice, Quot.sound]`，索引 `onlyDouble` 不依赖任何公理。内容分四层：(1) 一般结论——秩 $\le4$ 激发空间上的截断映射等于指数（`psi_eq_exp`），坐标为 $(1,t,Q(t))$（`psi_coordinates`），其四激发分量的零点集即 $Z(d,v)$ 并直接接入分类（`psi_zero_locus`、`psi_classification`）；对正则序列族证明中心化序列正则、图理想射影饱和（`center_regular_of_family`、`saturated_of_family`），对任意族证明图理想的 $z_0$-饱和等于图锥消失理想（`graph_saturation_eq_vanishing`），并在补足 `FultonBridge` 与根数识别后给出解数等于 $\Delta_{\mathrm{FS}}$（`count_of_regular_family`）；(2) $Z(2,4)$——在非空 Zariski 主开集 `GenericBlock`（`blockOpen_ne_zero`、`genericBlock_iff`、`swap_generic`）上恰有 2 个互异解（`two_four_count`），完整实例化 `CCGeometry` 的四个字段（`twoFourGeometry`），无额外几何假设地证明解数等于 $\Delta_{\mathrm{FS}}=2$（`two_four_FS`）；(3) $Z(2,5)$ 与 $Z(3,6)$——在谱可分（特征多项式可分）与参考可见（`Visible`）条件下分别为 4 解与 10 解（`two_five_count`、`three_six_count`），三角见证矩阵 `triangularBlock` 同时满足两项前提（`triangular_visible`、`triangular_separable`、`small_counts`），故结论非空真；(4) $Z(4,8)$——无条件证明正则性（`four_eight_regular`）、射影饱和（`four_eight_saturated`）与闭包消失理想（`four_eight_closure`）。
+
+**诚实边界**：`four_eight_count`（$Z(4,8)$ 的 73 解）显式以 `FultonBridge` 与解数–图度数识别为前提；四电子 $8\le n_o\le12$ 的一般 $\mathrm{CCdeg}=\Delta_{\mathrm{FS}}$ 仍逐个依赖 `CCGeometry`（FGN Conjecture 4.3）。全部前提均已证明的体系只有 $Z(2,4)$；本模块不是无条件的四电子根数定理。复核命令（已通过 `bash -n`）：
+
+```bash
+lake build Conjectures.CoupledCluster.Stage13TruncationBridge
+# Stage13TruncationBridge 行数、公开定理、公开定义/缩写、私有声明（期望 1027、59、29、11）
+F=lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean; \
+wc -l < "$F"; \
+grep -cE '^theorem ' "$F"; \
+grep -cE '^(def|abbrev|structure|instance) ' "$F"; \
+grep -cE '^private ' "$F"
+```
+
 内核检查的关键在于精确整数运算与显式证书：$93\cdot 2^{35}-1=3\,195\,455\,668\,223$ 由内核归约判定；秩下界由整数矩阵连同模素数（$\mathbb{Z}/10007$）右逆证书给出（`MinorCertificate`），而非作为公理断言；所有维数都落实到显式商环的 `ringKrullDim`。
 
 **五电子方法边界与诚实边界**：Theorem 8.1–8.3 证明 $Z(5,11)$ 可约、非等维且不存在正则序列排序，但论文明确不计算超余修正后的 Segre 不变量、$\mathrm{CCdeg}(Z(5,11))$，也不计算全支撑高余秩层 $D^{\mathrm{full}}_{\ge 10}$ 的余维（Problem 1.2）；同时包含单激发（$T_1$）的全局 CCSD 截断簇（Problem 1.3）亦未解决。§3 的投影是本文临界维数证明；§5 独立给出任意域上的三向量支撑–秩三分及计数界。
@@ -92,16 +107,17 @@ flowchart TD
 
 ## 五、学术意义与快速导读路线
 
-本文解决 FGN 的四电子 CCD 完全交猜想，关键新步骤是证明 $Z(4,12)$ 的维数为 $98$，再用投影推出 $Z(4,11)$ 的维数为 $91$。任意域上的支撑–秩三分和四次优函数的标量阈值是独立结果。读者若只关注几何分类，可阅读 §1、§3、§4；若关注任意域方法，可阅读 §5；若关注 CCSD 分析或形式化审计，则可分别阅读 §7 与 §10。
+本文解决 FGN 的四电子 CCD 完全交猜想，关键新步骤是证明 $Z(4,12)$ 的维数为 $98$，再用投影推出 $Z(4,11)$ 的维数为 $91$。任意域上的支撑–秩三分和四次优函数的标量阈值是独立结果。读者若只关注几何分类，可阅读 §1、§3、§4；若关注任意域方法，可阅读 §5；若关注真实截断映射与 CC 度接口可阅读 §3.5；若关注 CCSD 分析或形式化审计，则可分别阅读 §7 与 §10。
 
 | 阅读目标 | 论文对应章节 | 关键声明 / 模块 |
 | :--- | :--- | :--- |
 | 问题背景、主结果与开放问题 | §1（pp. 2–5，Table 1 在 p. 4，Problems 1.2–1.3 在 p. 5） | Definition 1.1；Problem 1.2, 1.3 |
-| 组合指标、二次式与 Krull 维数定义 | §2（pp. 5–6） | Definition 2.1–2.2，Lemma 2.3，Remark 2.4 |
-| 临界情形 $Z(4,11)$ 与 delta 和 | §3（pp. 6–10，Theorems 3.1, 3.4, 3.5, 3.9，Remark 3.11） | `CCZ412NullconeClassification.lean`, `CCDProjection.lean`, `CCGeneralClassificationComplete.lean` |
-| 完全交分类与洞星排除 | §4（pp. 10–12，Theorems 4.1, 4.4, 4.5） | `CCGeneralCCDBreakdown.lean` |
-| 任意域支撑–秩三分与严格边距 | §5（pp. 12–14，Theorems 5.3, 5.5） | `WedgeCoordinates.lean`–`Z411SupportClosure.lean` |
-| 超余交集模型与严格下降 | §6（p. 14，Theorem 6.2） | `CCGlobalCIAndExcess.lean` |
-| 四次 CCSD 优函数阈值与判别式 | §7（pp. 14–16，Theorems 7.2, 7.4，Proposition 7.7） | `QuarticCCSDBifurcation.lean` |
-| 五电子边界 $Z(5,11)$ | §8（pp. 16–17，Theorems 8.1–8.3） | `CCZ511NonEquidimAndPfaffian.lean`, `CCZ511SmoothAndToys.lean` |
-| 讨论、形式化核验与模块索引 | §9–§10（pp. 17–20；图 2 p. 18，表 2 自 p. 19 起） | `Stage10Closure/` 全部 33 个模块 |
+| 组合指标、二次式与 Krull 维数定义 | §2（p. 6） | Definition 2.1–2.2，Lemma 2.3，Remark 2.4 |
+| 临界情形 $Z(4,11)$ 与 delta 和 | §3.1–§3.4（pp. 7–10，Theorems 3.1, 3.4, 3.5, 3.9，Remark 3.11） | `CCZ412NullconeClassification.lean`, `CCDProjection.lean`, `CCGeneralClassificationComplete.lean` |
+| 截断映射与 CC 度接口桥接 | §3.5（pp. 10–11，Theorems 3.12–3.14，Remark 3.15） | `Stage13TruncationBridge.lean`, `Stage13CCdegProof.lean` |
+| 完全交分类与洞星排除 | §4（pp. 11–13，Theorems 4.1, 4.4, 4.5） | `CCGeneralCCDBreakdown.lean` |
+| 任意域支撑–秩三分与严格边距 | §5（pp. 13–15，Theorems 5.3, 5.5） | `WedgeCoordinates.lean`–`Z411SupportClosure.lean` |
+| 超余交集模型与严格下降 | §6（p. 15，Theorem 6.2） | `CCGlobalCIAndExcess.lean` |
+| 四次 CCSD 优函数阈值与判别式 | §7（pp. 15–17，Theorems 7.2, 7.4，Proposition 7.7） | `QuarticCCSDBifurcation.lean` |
+| 五电子边界 $Z(5,11)$ | §8（pp. 17–18，Theorems 8.1–8.3） | `CCZ511NonEquidimAndPfaffian.lean`, `CCZ511SmoothAndToys.lean` |
+| 讨论、形式化核验与模块索引 | §9–§10（pp. 18–22；图 2 p. 19，表 2 自 p. 20 起） | `Stage10Closure/` 全部 33 个模块与 `Stage13TruncationBridge.lean` |

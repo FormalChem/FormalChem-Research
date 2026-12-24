@@ -103,8 +103,12 @@ negative case by one of two mechanisms: a count $\E>\V$ (already at $(5,5)$, whe
 excess of the singles-off slice $\{T_1=0\}\cap Z_{\mathrm{CCSD}}=Z_{\mathrm{CCD}}$, forced above
 $\V-\E$ by $dv<\binom{d}{3}\binom{v}{3}$. The reduced zero locus is equidimensional in each positive case; at
 $(4,4)$ the two strata of dimension $35$ are the singles-off CCD variety and the closure of the
-full-rank stratum, each carrying a Jacobian-rank witness of rank $17$ (smoothness follows by the classical
-Jacobian criterion). Two exact integral rank
+full-rank stratum, each carrying an integral witness of Jacobian rank $17$ at which the reduced
+zero locus is smooth with local Krull dimension $35$; two distinct $35$-dimensional minimal primes
+pass through the two witnesses, one through each, and every minimal prime lies in one of the two
+stratum closures.
+Over each fixed singles amplitude the doubles fibre is nonempty of dimension
+$\dim\ker\mathrm{ins}(S)-1\in\{35,26,22,19,19\}$. Two exact integral rank
 certificates are recorded for the $60\times60$ fibre matrix of the five-electron problem, at
 corank $4$ and corank $6$, each proved by a principal minor of determinant $1$ together with an
 explicit null space.
@@ -115,22 +119,24 @@ statement is therefore made for the affine zero locus, not a projective variety,
 denominators $2,3,4,6$ in the exponential recurrences are why characteristic zero is required.
 
 Every kernel-anchored statement is formalised and kernel-checked in
-\textbf{Lean~4.36.0} with \textbf{Mathlib v4.36.0}, across $42$ modules
-containing $359$ non-private theorem and definition declarations ($5211$ lines),
+\textbf{Lean~4.36.0} with \textbf{Mathlib v4.36.0}, across $43$ modules
+containing $394$ non-private theorem and definition declarations ($5916$ lines),
 with no unfinished proof, no native evaluation, and no custom axiom, with the
 three standard axioms as its audited axiom base. Every kernel-anchored statement
-is matched to its declaration in the final verification section; explicitly
-marked derivations use classical arguments (listed there).
+is matched to its declaration in the final verification section; the only
+value not formalised is the external $\CCdeg=55$ at $(3,3)$ (listed there).
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 The classification and the two integral fibre-matrix rank certificates are formalised in
-Lean~4.36.0 with Mathlib~v4.36.0 across 42 modules, with no unfinished proof and no native
+Lean~4.36.0 with Mathlib~v4.36.0 across 43 modules, with no unfinished proof and no native
 evaluation, depending only on the three standard axioms. The negative direction is stated
-under characteristic zero and algebraic closure. The two-component argument, the
-Jacobian-criterion smoothness at $(4,4)$, the fibre-dimension equality, and the external
-$\CCdeg=55$ value are paper-only classical derivations, marked explicitly in the final
-verification section, where the complete declaration correspondence is also recorded.
+under characteristic zero and algebraic closure. The $(4,4)$ fibre dimensions, the
+Jacobian-criterion smoothness and local dimension at the two witnesses, and the separation of
+two $35$-dimensional minimal primes are kernel-checked in \texttt{LocalGeometryBridge.lean};
+no exact component count is derived from that module. The value $\CCdeg=55$ at $(3,3)$ is an
+external computation and is not formalised. The complete declaration correspondence is recorded
+in the final verification section.
 \end{fcVerificationBox}
 
 
@@ -415,7 +421,7 @@ runs through a binomial count and an excess argument on the singles-off slice
 
 The contribution is a complete unconditional answer in the CCSD case with every
 kernel-anchored step kernel-checked, the exact structure of the four positive cases, and two
-integral certificates at five electrons; classical derivations are marked explicitly.
+integral certificates at five electrons; the one external value is marked explicitly.
 
 \section{The variety and the tools that see it}\label{sec:setup}
 
@@ -661,14 +667,12 @@ quadratic equation $9\langle y,y\rangle=2\langle a,a\rangle$. Thus the fibre ove
 That the quadric cuts down exactly one dimension is where the quartic nature of CCSD enters: for
 \emph{every} quadratic form $\mathrm{quadratic}(A,U)$ that can arise, the restricted Hessian has
 rank at least $12$ (in particular the underlying symmetric pairing is not identically zero on
-the kernel), so the restricted quadratic form is not identically zero. Consequently the
-classical dimension count gives
+the kernel), so the restricted quadratic form is not identically zero. Consequently
 \begin{equation}\label{eq:fibre4}
-\dim\bigl(\text{fibre over }S\bigr)=\dim\ker\mathrm{ins}(S)-1 .
+\dim\bigl(\text{fibre over }S\bigr)=\dim\ker\mathrm{ins}(S)-1 ,
 \end{equation}
-This fibre-dimension equality is a classical derivation from the quadric equation: the kernel
-dimension is finite and the restricted quadric is not identically zero, so the quadric defines a
-nonempty hypersurface of dimension $\dim\ker\mathrm{ins}(S)-1$.
+which is kernel-checked for every $S$, together with the nonemptiness of the fibre, in
+Theorem~\ref{thm:44-fibredim} below.
 
 \begin{theorem}[Exact fibre data at $(4,4)$]\label{thm:44-fibre}
 Let $K$ be a field of characteristic zero and $S\colon\mathcal{X}_1\to K$ with $r=\rank S\le4$. Then
@@ -695,6 +699,32 @@ dimensions are thus independent of the orbit representative, pinned from both si
 the same size.
 \end{proof}
 
+\begin{theorem}[Doubles fibres over fixed singles]\label{thm:44-fibredim}
+Let $K$ be an algebraically closed field of characteristic zero, fix $S\colon\mathcal{X}_1\to K$
+with $r=\rank S$, and let $F_S=\{D:(S,D)\in Z_{\mathrm{CCSD}}(4,4)\}$ be the fibre in the
+original doubles coordinates. Then $F_S\neq\varnothing$ and
+\[
+\kd(F_S)+1=\dim\ker\mathrm{ins}(S),\qquad \kd(F_S)=19+\delta(r),
+\]
+so $\kd(F_S)=35,26,22,19,19$ for $r=0,1,2,3,4$.
+\end{theorem}
+\begin{proof}
+\emph{Nonemptiness.} The symmetric pairing is not identically zero on $\ker\mathrm{ins}(S)$, so by
+polarization some $y$ in the kernel has $\langle y,y\rangle\neq0$; algebraic closure gives $t$
+with $9t^2\langle y,y\rangle=2\langle a,a\rangle$, and $D=a/3-ty$ lies in $F_S$ by
+Theorem~\ref{thm:fibre44}. \emph{Upper bound.} $F_S$ lies in the affine translate
+$a/3+\ker\mathrm{ins}(S)$, and the quadratic polynomial $D\mapsto\langle D,a-D\rangle$ vanishes
+on $F_S$ but not on the translate, so the coordinate ring of $F_S$ is a proper quotient of that of the translate and
+$\kd(F_S)\le\dim\ker\mathrm{ins}(S)-1$. \emph{Lower bound.} Near a point of $F_S$ (which exists by
+the first step) the fibre is cut out by $\rank\mathrm{inc}(S)$ linear equations and one further equation,
+and the height bound gives the reverse inequality. The second identity follows from
+Theorem~\ref{thm:44-fibre}.
+\end{proof}
+The dimension $\kd$ of a subset is defined through the coordinate ring
+$K[\mathrm{Var}]/I(F)$ and is clipped at $0$, so on the empty set it would return $0$ without
+geometric meaning; the nonemptiness of $F_S$ is what makes the identity a genuine dimension
+statement for every $S$.
+
 \begin{theorem}[Exact strata, $d=v=4$]\label{thm:44-strata}
 For $K$ algebraically closed of characteristic zero and $0\le r\le4$,
 \[
@@ -713,7 +743,7 @@ $35,33,34,34,35$.
 \end{proof}
 In $\beta_4$, the term $4r$ is the transcendence degree from
 an $r\times4$ singles matrix, $(4-r)r$ the residual entries, and the third term is
-\eqref{eq:fibre4}: kernel dimension $20+\delta(r)$ minus the one dimension removed by the quartic.
+\eqref{eq:fibre4}: kernel dimension $20+\delta(r)$ minus the one dimension removed by the fibre quadric.
 Compare $\beta_3$, whose bracket in \eqref{eq:stratum3} has no $-1$: at $d=3$ the fibre is linear,
 at $d=4$ it is a quadric hypersurface, and the single lost dimension makes the rank-$1$ and
 rank-$2$ strata strictly thinner than the top ones. Thus $\beta_4$ is not monotone: it reads
@@ -807,49 +837,68 @@ Theorem~\ref{thm:equidim}, and the complete-intersection equality is $52-17=35$.
 
 \paragraph{The two components at $(4,4)$.}
 \begin{corollary}[Two top-dimensional pieces]\label{cor:two}
-Let $K$ be algebraically closed of characteristic zero. Then $Z_{\mathrm{CCSD}}(4,4)$ has at least
-two irreducible components of dimension $35$, namely the singles-off CCD variety $\Zccd(4,4)$ and
-the closure of the full-rank stratum $\mathrm{Stratum}_4(4,4)$. Moreover \emph{every} irreducible
-component is contained in the closure of $\mathrm{Stratum}_0$ or in the closure of
-$\mathrm{Stratum}_4$.
+Let $K$ be algebraically closed of characteristic zero, let $x_0,x_4$ be the integral points of
+Theorem~\ref{thm:smooth} ($\rank S=0$ and $\rank S=4$), and let
+$\overline{\mathrm{Stratum}_4}=V(I(\mathrm{Stratum}_4(4,4)))$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=2pt]
+\item every minimal prime $P$ of the defining ideal satisfies $V(P)\subseteq\Zccd(4,4)$ or
+$V(P)\subseteq\overline{\mathrm{Stratum}_4}$;
+\item there are minimal primes $P\neq Q$ with $x_0\in V(P)\subseteq\Zccd(4,4)$,
+$x_4\in V(Q)\subseteq\overline{\mathrm{Stratum}_4}$ and $\kd V(P)=\kd V(Q)=35$.
+\end{enumerate}
 \end{corollary}
 \begin{proof}
-By Theorem~\ref{thm:44}, every irreducible component has dimension $35$. The stratum
-$\mathrm{Stratum}_0$ is closed and has dimension $35$; it therefore contains a component in its
-entirety, which lies in $\Zccd(4,4)=\mathrm{Stratum}_0$ (Proposition~\ref{prop:singles-off}).
-$\mathrm{Stratum}_4$ is disjoint from it, nonempty and of dimension $35$,
-so it meets a component not inside $\mathrm{Stratum}_0$, also of
-dimension $35$. For the last claim, a component $C$ equals the closure of its intersection with one
-stratum $r_0$ (the intersections are constructible and cover $C$); that intersection has dimension
-at most $\beta_4(r_0)$, and $35=\dim C\le\beta_4(r_0)$ forces $r_0\in\{0,4\}$ by
-Theorem~\ref{thm:44-strata}.
+(i) The strata cover $V(P)$, so for some $r$ the vanishing ideal of $V(P)\cap\mathrm{Stratum}_r$
+equals $P$; its dimension is then $35$ by Theorem~\ref{thm:44}, and $35\le\beta_4(r)$ forces
+$r\in\{0,4\}$ by Theorem~\ref{thm:44-strata}. For $r=0$ this gives $V(P)\subseteq\Zccd(4,4)$
+(Proposition~\ref{prop:singles-off}); for $r=4$, $V(P)\subseteq\overline{\mathrm{Stratum}_4}$.
+(ii) Write $y=D-S^2/6$ and let $\mathrm{cubicDet}$ be the determinant of the $16\times16$ map on
+singles given by multiplication by $y$. On the zero locus, $\mathrm{cubicDet}\neq0$ forces $S=0$;
+since $\mathrm{Stratum}_4$ has $S\neq0$, $\mathrm{cubicDet}$ vanishes on
+$\overline{\mathrm{Stratum}_4}$, while $\mathrm{cubicDet}(x_0)\neq0$. Hence $x_0\notin
+\overline{\mathrm{Stratum}_4}$, and $x_4\notin\Zccd(4,4)$ because $S(x_4)\neq0$. A minimal
+prime through $x_0$ and one through $x_4$ therefore fall on different sides of (i) and are
+distinct; both have dimension $35$ by equidimensionality (Theorem~\ref{thm:equidim}).
 \end{proof}
 
 \begin{theorem}[Smooth witnesses]\label{thm:smooth}
-Let $K$ be a field of characteristic zero. There exist $x,y\in Z_{\mathrm{CCSD}}(4,4)$ with
+Let $K$ be a field of characteristic zero. There exist $x_0,x_4\in Z_{\mathrm{CCSD}}(4,4)$ with
 \[
-\rank S(x)=0,\qquad \rank S(y)=4,\qquad
-\rank\mathrm{Jac}(x)=\rank\mathrm{Jac}(y)=17 .
+\rank S(x_0)=0,\qquad \rank S(x_4)=4,\qquad
+\rank\mathrm{Jac}(x_0)=\rank\mathrm{Jac}(x_4)=17 .
 \]
+If moreover $K$ is algebraically closed, then at each $x\in\{x_0,x_4\}$ the Jacobian kernel has
+dimension $52-17=35$, and the point $\mathfrak q_x$ of $\operatorname{Spec}K[\mathrm{Var}]/I$
+defined by $x$, for $I$ both the ideal of the original equations and the vanishing ideal of the
+reduced zero locus, satisfies $\operatorname{IsSmoothAt}$, has a standard smooth neighbourhood
+$D(g)$, $g\notin\mathfrak q_x$, of relative dimension $35$, and has local Krull dimension
+$\dim\mathcal O_{\mathfrak q_x}=35$.
 \end{theorem}
 \begin{proof}
 The points are explicit and the rank computation uses an abstract surjectivity criterion for
-the Jacobian map. The kernel proves the membership of the points in the zero locus and the exact
-Jacobian rank $17$, which is the number of equations $\E(4,4)=17$ and hence the codimension;
-the deduction that the variety is smooth there, of local dimension
-$\V-17=52-17=35$, is the classical Jacobian criterion, recorded among the paper-only derivations
-in the verification section. The witnesses are computed from integral data: the rank-$4$ point
-has $S=3\cdot1$, $D=D_4$, and the rank-$0$ point has $S=0$, $D=D_0$; the corroborating small
-integer identities are recorded in the verification section. Since the Jacobian has rank
-$17=\E$ and $\V-\E=52-17=35$, the classical Jacobian criterion gives smoothness of the zero
-locus at both points and local dimension $\V-17=35$.
+the Jacobian map: the rank-$4$ point has $S=3\cdot1$, $D=D_4$, and the rank-$0$ point has $S=0$,
+$D=D_0$; the corroborating small integer identities are recorded in the verification section.
+For the second part, a $17\times17$ pivot minor of the Jacobian at $x$ is a unit away from
+some $g\notin\mathfrak q_x$, which yields a submersive presentation of the localization and hence
+a standard smooth chart of relative dimension $52-17=35$ around $\mathfrak q_x$ (the Jacobian
+criterion). The local dimension $35$ of the equation ring holds at \emph{every} point of
+$Z_{\mathrm{CCSD}}(4,4)$, independently of smoothness: the height of $\mathfrak q_x$ is at most
+the global dimension $35$ (Theorem~\ref{thm:44}) and at least $52-17$ by Krull's height theorem
+for the $17$ equations. Nilpotents of $K[\mathrm{Var}]/I$ do not change heights, so the same
+value holds in the reduced coordinate ring. A standard smooth algebra is reduced, so on $D(g)$
+the nilpotent kernel of $K[\mathrm{Var}]/I\to K[\mathrm{Var}]/I(Z)$ vanishes and the chart passes
+to the reduced ring; in particular the Jacobian kernel is the full tangent space of the reduced
+zero locus at $x$.
 \end{proof}
 
 \begin{remark}[What is and is not claimed about the component count]
-Corollary~\ref{cor:two} proves \emph{at least} two components and locates every component in the
-closure of one of the two top strata. It does not prove there are exactly two, which would require
-proving each closure irreducible; we therefore claim no component count and do not claim that
-$\Zccd(4,4)$ or $\overline{\mathrm{Stratum}_4}$ is irreducible. The same caution applies at
+Corollary~\ref{cor:two} proves \emph{at least} two $35$-dimensional components and locates every
+component in one of the two stratum closures. It does not prove there are exactly two, which
+would require proving each closure irreducible; we therefore claim no component count and do not
+claim that $\Zccd(4,4)$ or $\overline{\mathrm{Stratum}_4}$ is irreducible. A separate
+development, \texttt{Stage12CCdeg/Irreducible.lean}, contains a declaration with the same short
+name \leanm{ccsd\_44\_two\_components} but a different statement; it is not part of
+\texttt{Stage11CCSD} and is not used here. The same caution applies at
 $(3,4)$ and $(3,5)$, where the maximal-rank stratum is dense (Theorem~\ref{thm:strata3}) but
 irreducibility is not claimed; the only kernel-level irreducibility statement is at $(3,3)$, where
 the defining ideal is prime (Theorem~\ref{thm:33}).
@@ -974,31 +1023,36 @@ No sampling or extrapolation from the two certified coranks is offered as eviden
 
 \section{Formal Verification and Declaration Correspondence}\label{sec:formal}
 
-\paragraph{Paper-only derivations.}
-The kernel declarations listed below do not by themselves assert the following
-classical deductions; these are explicitly marked derivations in the text and
-are not counted as kernel-checked statements.
+\paragraph{Formalised local geometry and the remaining external value.}
+The module \leanfile{LocalGeometryBridge.lean} kernel-checks the three $(4,4)$ statements that
+earlier versions of this paper derived classically: the fibre dimension \eqref{eq:fibre4}
+together with the nonemptiness of every fibre (Theorem~\ref{thm:44-fibredim}); the Jacobian
+criterion at the two witnesses, with $\operatorname{IsSmoothAt}$, a standard smooth
+neighbourhood of relative dimension $35$ and local Krull dimension $35$ in both the equation ring
+and the reduced coordinate ring (Theorem~\ref{thm:smooth}); and the location of every minimal
+prime together with the separation of two distinct $35$-dimensional minimal primes
+(Corollary~\ref{cor:two}). Two points of reading apply. The local dimension
+\leanm{ccsd\_44\_local\_dimension} uses only the complete-intersection property and the global
+dimension $35$, not smoothness. The module proves \emph{at least} two components; it does not
+prove that there are exactly two.
 
 \begin{center}
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{10.2cm}@{}}
 \toprule
-Paper statement & Kernel input and classical step \\
+Paper statement & Status \\
 \midrule
-Corollary~\ref{cor:two} (two top-dimensional pieces) & Kernel dimension and stratum inputs; the component-location argument is a classical derivation. \\
-Smoothness at $(4,4)$ & \leanm{ccsd\_44\_smooth\_witnesses} gives point membership and Jacobian rank $17$; smoothness and local dimension $35$ follow from the classical Jacobian criterion. \\
-Fibre-dimension equality \eqref{eq:fibre4} & Kernel dimension of $\ker\mathrm{ins}(S)$ and non-vanishing of the restricted quadric; the codimension-one conclusion is classical. \\
 External $\CCdeg=55$ at $(3,3)$ & Reported by an external resolvent computation; not formalised in Lean. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 The development is written in Lean~4 with Mathlib, pinned at \texttt{leanprover/lean4:v4.36.0}
-\cite{Lean4,Mathlib2020}. It occupies $42$ modules under
+\cite{Lean4,Mathlib2020}. It occupies $43$ modules under
 \leanfile{lean/Conjectures/CoupledCluster/Stage11CCSD/} in the public repository
-\url{https://github.com/FormalChem/FormalChem-Research}, comprising $5211$ lines and $359$
+\url{https://github.com/FormalChem/FormalChem-Research}, comprising $5916$ lines and $394$
 non-private top-level declarations (theorems, lemmas, definitions, abbreviations, instances and
-structures), together with $41$ private auxiliary declarations.
+structures), together with $57$ private auxiliary declarations.
 
 \begin{table}[t]
 \centering
@@ -1023,7 +1077,8 @@ module & role & principal declarations \\
 \leanm{ccsd\_strict\_excess\_outside\_four}, \leanm{ccsd\_krullDim\_iff\_in\_four} \\
 \leanfile{Action.lean}, \leanfile{Transport.lean}, \leanfile{Representative.lean} &
 $\mathrm{GL}(d)\times\mathrm{GL}(v)$ action and normal forms &
-\leanm{action}, \leanm{normal4}, \leanm{action\_wedge}, \leanm{HessianRank} \\
+\leanm{action}, \leanm{normal4}, \leanm{action\_wedge}, \leanm{HessianRank},
+\leanm{FibreCertificate.sound} \\
 \leanfile{ThreeHoles.lean}, \leanfile{Polar.lean}, \leanfile{PolarBound.lean},
 \leanfile{Quadric.lean} & kernel bounds and symmetric pairing &
 \leanm{kernel\_three\_bound}, \leanm{dualBound}, \leanm{kernel\_bound}, \leanm{pairing},
@@ -1038,10 +1093,13 @@ stratification and exact dimensions &
 \leanm{ccsd\_complete\_intersection\_iff\_in\_four}, \leanm{ccsd\_equidimensional} \\
 \leanfile{FibreEquation.lean}, \leanfile{Rank0.lean}--\leanfile{Rank4.lean}, \leanfile{FibreRanks.lean} &
 the $(4,4)$ fibre &
-\leanm{fibre44}, \leanm{FibreCertificate.sound}, \leanm{ccsd\_44\_fibre\_ranks} \\
+\leanm{fibre44}, \leanm{representative0}, \leanm{representative4}, \leanm{ccsd\_44\_fibre\_ranks} \\
 \leanfile{Jets.lean}, \leanfile{Differential.lean}, \leanfile{Smooth.lean} &
 Jacobians and smooth witnesses &
 \leanm{jacobian}, \leanm{jacobian\_full}, \leanm{ccsd\_44\_smooth\_witnesses} \\
+\leanfile{LocalGeometry\allowbreak Bridge.lean} & $(4,4)$ fibres, Jacobian criterion, components &
+\leanm{ccsd\_44\_fibre\_dimension}, \leanm{ccsd\_44\_witness\_geometry},
+\leanm{ccsd\_44\_component\_location}, \leanm{ccsd\_44\_two\_components} \\
 \leanfile{Fiber.lean}, \leanfile{Minor.lean}, \leanfile{Z511X0.lean}, \leanfile{Z511X6.lean} &
 integrals at five electrons &
 \leanm{z511FiberMatrix}, \leanm{MinorCertificate}, \leanm{z511\_rank\_B\_ge\_56\_witness} \\
@@ -1055,13 +1113,14 @@ integrals at five electrons &
 
 \paragraph{Axiom hygiene and declaration audit.}
 The development contains no \texttt{sorry}, no \texttt{admit}, no \texttt{axiom} declaration and no
-\texttt{native\_decide}; all decidable steps use \texttt{decide +kernel}, evaluation by Lean's
-kernel rather than compiled code. \leanfile{Audit.lean} runs \texttt{\#print axioms} on $36$
+\texttt{native\_decide}; all decidable steps use kernel-checked \texttt{decide +kernel} or
+standard \texttt{decide}, never compiled-code \texttt{native\_decide}. \leanfile{Audit.lean} runs \texttt{\#print axioms} on $36$
 declarations spanning every layer; all $36$ reports are identical,
 \texttt{[propext,\ Classical.choice,\ Quot.sound]}, the three standard axioms of Lean's dependent
-type theory. There is no further axiom, no compiled-code trust path and no foreign implementation.
+type theory. The $24$ non-private declarations of \leanfile{LocalGeometryBridge.lean}, checked by
+the same command, report exactly the same three axioms. There is no further axiom, no compiled-code trust path and no foreign implementation.
 In particular the two integral rank certificates of Section~\ref{sec:z511} and the classification theorem itself have
-exactly this axiom base. An audit script matches every Lean name cited here against the $42$
+exactly this axiom base. An audit script matches every Lean name cited here against the $43$
 modules, requiring a line-initial declaration keyword followed by the exact name (qualified names
 such as \leanm{Four.fibre44}, \leanm{MinorCertificate.det\_eq\_one} and
 \leanm{FibreCertificate.sound} are resolved by their final component).
@@ -1234,7 +1293,19 @@ Theorems~\ref{thm:33}, \ref{thm:34-35}, \ref{thm:44}
 Corollary~\ref{cor:two}, Theorem~\ref{thm:smooth}
  & \leanm{ccsd\_44\_smooth\_witnesses}, \leanm{point0}, \leanm{point4},
    \leanm{jacobian\_full}, \leanm{S4\_square}, \leanm{zeroD0}, \leanm{zeroT4},
-   \leanm{zeroQ4}, \leanm{ker4}, \leanm{dQ4}, \leanm{dQ0} \\
+   \leanm{zeroQ4}, \leanm{ker4}, \leanm{dQ4}, \leanm{dQ0},
+   \leanm{ccsd\_44\_tangent\_dim}, \leanm{Four.equationPoint}, \leanm{Four.reducedPoint},
+   \leanm{ccsd\_44\_local\_dimension}, \leanm{ccsd\_44\_jacobian\_criterion},
+   \leanm{ccsd\_44\_reduced\_local\_dimension}, \leanm{ccsd\_44\_reduced\_jacobian\_criterion},
+   \leanm{ccsd\_44\_mem\_reduced\_tangent}, \leanm{ccsd\_44\_witness\_geometry},
+   \leanm{Four.fullClosure}, \leanm{ccsd\_44\_full\_stratum}, \leanm{ccsd\_44\_zero\_stratum},
+   \leanm{ccsd\_44\_dense\_stratum}, \leanm{ccsd\_44\_component\_location},
+   \leanm{cubicDet}, \leanm{cubicDet\_forces\_singles\_off}, \leanm{cubicDet\_point0},
+   \leanm{cubicDet\_fullClosure}, \leanm{ccsd\_44\_separate\_witnesses},
+   \leanm{ccsd\_44\_two\_components} \\
+Theorem~\ref{thm:44-fibredim}
+ & \leanm{Four.doublesFibre}, \leanm{ccsd\_44\_fibre\_nonempty},
+   \leanm{ccsd\_44\_fibre\_codimension}, \leanm{ccsd\_44\_fibre\_dimension} \\
 Theorems~\ref{thm:X0}--\ref{thm:X6}
  & \leanm{z511\_rank\_B\_ge\_56\_witness},
    \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness}, \leanm{coord},
@@ -1280,7 +1351,7 @@ Krull-dimension infrastructure on which the dimension layer rests.
 \node[lay=4.4cm] (s1) at (2.2,5.3) {\textbf{ThreeHoles, Polar,}\\\textbf{PolarBound, Quadric}\\kernel bounds, symmetric pairing};
 \node[lay=4.0cm] (s2) at (7.0,5.3) {\textbf{Strata, StratumUpper,}\\\textbf{StratumLower}\\$\beta_3(v,r)$, $\beta_4(r)$};
 \node[lay=4.4cm] (s3) at (12.0,5.3) {\textbf{Cubic, SmallThree}\\\textbf{Classification, Components}\\positive cases, equidimensionality};
-\node[lay=4.4cm] (f1) at (2.2,3.3) {\textbf{FibreEquation, Rank0--Rank4,}\\\textbf{FibreRanks}\\\textbf{Jets, Differential, Smooth}};
+\node[lay=4.4cm] (f1) at (2.2,3.3) {\textbf{FibreEquation, Rank0--Rank4,}\\\textbf{FibreRanks, Jets, Differential,}\\\textbf{Smooth, LocalGeometryBridge}};
 \node[lay=4.0cm] (f2) at (7.0,3.3) {\textbf{Fiber, Minor}\\\textbf{Z511X0, Z511X6}\\corank $4$ and corank $6$ certificates};
 \node[lay=4.4cm] (f3) at (12.0,3.3) {\textbf{Audit.lean}\\36 declarations, axiom profile};
 \node[out=4.6cm] (o1) at (2.2,1.0) {\texttt{ccsd\_complete\_intersection\_}\\\texttt{iff\_in\_four}\\classification $\iff$ four pairs};
@@ -1304,13 +1375,14 @@ Krull-dimension infrastructure on which the dimension layer rests.
 \draw[arr] (f2.south east) -- ++(0,-0.35) -| (o3.north west);
 \draw[arr] (f3.south) -- (o3.north);
 \end{tikzpicture}}
-\caption{Architecture of the $42$-module \texttt{Stage11CCSD} formalisation ($34$ principal
+\caption{Architecture of the $43$-module \texttt{Stage11CCSD} formalisation ($35$ principal
 modules shown across the four layers; $8$ auxiliary support modules---\texttt{Exterior},
 \texttt{FiberBound}, \texttt{GenericPoint}, \texttt{Pivot}, \texttt{Shift},
 \texttt{Shuffle}, \texttt{WitnessData}, \texttt{WitnessMatrix}---support these layers). The
 base layer fixes indexing, weights and the singles-off slice; the negative and positive layers
-export the classification $\kd+\E=\V$; the fibre layer records the exact $(4,4)$ kernel
-dimensions and the two five-electron integral rank certificates. All modules compile against
+export the classification $\kd+\E=\V$; the fibre layer records the exact $(4,4)$ kernel and
+fibre dimensions, the Jacobian criterion at the two witnesses, the separation of two
+$35$-dimensional minimal primes, and the two five-electron integral rank certificates. All modules compile against
 Lean~4.36.0 with no \texttt{sorry} and no \texttt{native\_decide}; \texttt{Audit.lean}
 reports the axiom base \texttt{[propext, Classical.choice, Quot.sound]} for $36$ declarations.}
 \label{fig:stage11-pipeline}
@@ -1375,6 +1447,8 @@ $r\le3$).}
 \leanm{ccsd\_44\_upper} (\leanfile{Classification.lean})\\
 \leanm{ccsd\_44\_smooth\_witnesses} (\leanfile{Smooth.lean})\\
 \leanm{ccsd\_44\_fibre\_ranks} (\leanfile{FibreRanks.lean})\\
+\leanm{ccsd\_44\_fibre\_dimension}, \leanm{ccsd\_44\_jacobian\_criterion} (\leanfile{LocalGeometryBridge.lean})\\
+\leanm{ccsd\_44\_component\_location}, \leanm{ccsd\_44\_two\_components} (\leanfile{LocalGeometryBridge.lean})\\
 \leanm{ccsd\_three\_fibre\_ranks} (\leanfile{FibreRanks.lean})\\
 \leanm{stratum3\_dim}, \leanm{stratum4\_dim} (\leanfile{StratumLower.lean})\\
 \leanm{ccsd\_34\_strata}, \leanm{ccsd\_35\_strata}, \leanm{ccsd\_44\_strata} (\leanfile{Strata.lean})\\

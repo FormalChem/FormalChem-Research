@@ -112,10 +112,18 @@ the method: over every field of characteristic zero $Z(5,11)$ is reducible, and 
 non-equidimensional with components of dimensions $80$ and $79$ and its quadrics
 admit no regular ordering, so the five-electron extension of the complete-intersection premise
 fails.
+A further module realises the actual CCD truncation map $\Psi(t)=e^{T_2(t)}\lvert0\rangle$ on the
+rank-$\le4$ excitation space and connects it to the geometric interfaces of the CC degree. At
+$Z(2,4)$ every interface is discharged: on a nonempty Zariski-open set of Hamiltonian blocks there
+are exactly $2=\FSdeg$ solutions. At $Z(2,5)$ and $Z(3,6)$ the counts $4$ and $10$ hold under
+spectral separability and reference visibility, both realised by an explicit matrix. At $Z(4,8)$
+regularity, projective saturation and the closure ideal are unconditional, while the count $73$
+remains conditional on the Fulton intersection input and the identification of solution count with graph degree.
 
 All kernel-anchored algebraic results are formalised and kernel-checked in
 \textbf{Lean~4.36.0} with \textbf{Mathlib v4.36.0}, across $33$ production
-modules containing $620$ non-private theorem declarations, with no unfinished
+modules containing $620$ non-private theorem declarations, together with the
+truncation-bridge module of $88$ public declarations, with no unfinished
 proof and no native evaluation, depending only on the three standard
 foundational axioms. Every kernel-anchored statement below is matched to its
 declaration in the final verification section. The kernel checks the formal sums, not the
@@ -128,7 +136,10 @@ across 33 production modules, with no unfinished proof and no native evaluation,
 only on the three standard axioms. The kernel checks the Krull-dimension classification, the
 formal Fulton--Segre power-series arithmetic and the exact integers. For the four-electron
 cases the geometric reading $\FSdeg=\CCdeg$ is conditional; Stage~13 spells out the
-intersection-theoretic and CC degree interfaces. The complete module and declaration correspondence is collected in the final
+intersection-theoretic and CC degree interfaces. \texttt{Stage13TruncationBridge.lean}
+discharges them at $Z(2,4)$, proves the counts at $Z(2,5)$ and $Z(3,6)$ under explicit spectral
+hypotheses, and proves regularity, saturation and the closure ideal at $Z(4,8)$, where the
+$73$-root count still assumes \leanm{FultonBridge} and the root-count identification. The complete module and declaration correspondence is collected in the final
 verification section.
 \end{fcVerificationBox}
 
@@ -267,6 +278,14 @@ the unrestricted quartic discriminant (Proposition~\ref{thm:disc}).
 Zariski-reducible, non-equidimensional with components of dimensions $80$ and $79$, and admits no
 regular ordering of its quadrics, so the complete-intersection premise fails at five electrons
 (Theorems~\ref{thm:z511-red}, \ref{thm:z511-noneq} and \ref{thm:fgnp}).
+
+\item \emph{The truncation map and small systems.} The CCD map is the exponential
+$\Psi(t)=e^{T_2(t)}\lvert0\rangle$ truncated at rank four, with coordinates $(1,t,Q(t))$; its
+quadruples coordinate cuts out $Z(d,v)$ and reproduces the classification~(C). For a regular
+family the regularity and saturation inputs of the CC-degree interface are proved. At $Z(2,4)$
+every input is discharged and generic blocks have exactly $2=\FSdeg$ solutions; at $Z(2,5)$ and
+$Z(3,6)$ the counts are $4$ and $10$ under two spectral hypotheses; at $Z(4,8)$ the count $73$
+remains conditional on the Fulton input and the solution-count/graph-degree identification (Section~\ref{sec:truncation}).
 \end{enumerate}
 
 Table~\ref{tab:main} collects the six complete-intersection pairs with their dimensions and formal
@@ -730,11 +749,81 @@ The kernel proves the formal identity $\Delta(\sigma_M)(i)=2^{\min(i,M)}$.
 Stage~13 derives the same formula for mixed intersections \emph{in its abstract
 intersection model}. It reaches the actual degrees only conditionally, through
 \leanm{RegularityBridge}, \leanm{FultonBridge} and \leanm{CCGeometry.cc\_eq\_graph};
-it does not unconditionally compute the actual graph's multidegrees. Under the
+it does not unconditionally compute the actual graph's multidegrees;
+Section~\ref{sec:truncation} discharges these inputs at $Z(2,4)$ and the regularity and
+saturation inputs at $Z(4,8)$. Under the
 model identification the top multidegree is $2^M$, distinct from the total sum.
 The top multidegree of this graph is the degree of the image, since the
 parametrization is birational onto it. Neither this individual multidegree nor
 a generic affine slice count should be called the total CC degree.
+\end{remark}
+
+\subsection{The truncation map and the geometric interfaces}\label{sec:truncation}
+
+The formal sums above are attached to the quadrics. This subsection connects them to the actual
+truncated cluster map and records which inputs of the CC-degree interface of Stage~13
+(\leanm{CCGeometry}, with fields \texttt{regularity}, \texttt{graphDegree}, \texttt{fulton} and
+\texttt{cc\_eq\_graph}) are discharged. Write $N=N(d,v)$, $M=M(d,v)$ and let
+$\mathcal{S}=\C\times\C^{N}\times\C^{M}$ be the rank-$\le4$ quotient of the excitation space
+(reference, doubles, quadruples), with reference vector $\lvert0\rangle=(1,0,0)$. A
+\emph{projected Hamiltonian} is a linear map $H\colon\mathcal{S}\to\C\times\C^{N}$ (the rows
+retained by CCD), and its solution set is
+$\mathrm{Sol}(H)=\{t\in\C^{N}:\exists E\in\C,\ H\Psi(t)=E\,(1,t)\}$.
+
+\begin{theorem}[The CCD truncation map]\label{thm:psi}
+For $t\in\C^{N}$ let $T_2(t)$ be the doubles excitation operator on $\mathcal{S}$ and
+$\Psi(t)=(1+T_2(t)+\tfrac12T_2(t)^2)\lvert0\rangle$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
+\item $T_2(t)^3=0$ and $\Psi(t)=\exp(T_2(t))\lvert0\rangle$.
+\item $\Psi(t)=(1,t,Q(t))$ with $Q=(Q_\alpha)_\alpha$ the quadrics of
+Definition~\ref{def:ccdquad}; hence the quadruples coordinate of $\Psi$ vanishes exactly on
+$Z(d,v)$, and for $4\le d\le v$ the classification of Theorem~\ref{thm:classification} holds
+verbatim for this locus.
+\item If $d<4$ or $v<4$, then $\Psi(t)=(1,t,0)$.
+\item On the reference chart $z_0=1$, the point $(1,t;y)$ satisfies the graph equations of
+$[z_0:x]\mapsto[z_0^2:z_0x:Q(x)]$ if and only if $y=Q(t)$, and the parametrisation is
+birational onto its image (field degree $1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Regular families]\label{thm:regular-bridge}
+Let $P=(P_1,\dots,P_s)$ be homogeneous quadrics in $m$ variables. For every such family the
+$z_0$-saturation of the graph ideal equals the vanishing ideal of the chart cone. If $P$ is a
+regular sequence, then the centred sequence $(z_0,\tilde P_1,\dots,\tilde P_s)$ is regular, the
+graph ideal is projectively saturated and therefore equals the vanishing ideal of the chart
+cone, and the regularity input \leanm{RegularityBridge} holds; for $s=0$ and $s=1$ no
+additional regularity-sequence hypothesis beyond the expected-dimension drop encoded in \leanm{RegularityBridge} is needed (in particular, a single nonzero quadric such as $Z(4,8)$ is automatically regular). Consequently, for a complete-intersection pair whose CCD family is regular,
+$|\mathrm{Sol}(H)|=\FSdeg$ as soon as the Fulton input \leanm{FultonBridge} and the
+identification of $|\mathrm{Sol}(H)|$ with the graph degree are supplied.
+\end{theorem}
+
+\begin{theorem}[Small systems]\label{thm:small}
+Let $H$ be a projected Hamiltonian.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
+\item \emph{$Z(2,4)$, i.e.\ $(d,v)=(2,2)$, $N=1$, $M=0$.} The reference and the unique double
+select a $2\times2$ block $B$ of $H$. On the principal open set
+$B_{01}\neq0$, $\mathrm{disc}(B_{01},B_{00}-B_{11},-B_{10})\neq0$, which is nonempty, there are
+exactly two distinct solutions. All four fields of \leanm{CCGeometry} are instantiated, and
+the graph is projectively saturated with
+$|\mathrm{Sol}(H)|=\sum_{i<2}\Delta(\sigma_0)(i)=\FSdeg=2$, with no further geometric hypothesis.
+\item \emph{$d<4$ or $v<4$.} If no eigenvector of the retained block
+$(x_0,x)\mapsto H(x_0,x,0)$ has zero reference component (\emph{visibility}) and its
+characteristic polynomial is separable, then $|\mathrm{Sol}(H)|=N+1=\FSdeg$. At $Z(2,5)$ and
+$Z(3,6)$ this gives $4$ and $10$. The block with first row $(0,1,\dots,1)$ and doubles diagonal
+$1,\dots,N$ satisfies both hypotheses in every dimension, so neither count is vacuous.
+\item \emph{$Z(4,8)$, i.e.\ $(d,v)=(4,4)$, one quadric.} The regularity input, projective
+saturation, and the equality of the graph ideal with the vanishing ideal of its chart cone hold
+unconditionally. The count $|\mathrm{Sol}(H)|=73$ follows once \leanm{FultonBridge} for the
+lifted quadric and the identification of $|\mathrm{Sol}(H)|$ with the graph degree are supplied.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[What remains conditional]\label{rem:truncation-scope}
+Theorem~\ref{thm:small}\,(iii) is not an unconditional root count: the $73$-solution statement
+carries the Fulton input and the root-count identification as explicit hypotheses. The general
+identification $\CCdeg=\FSdeg$ for four electrons and $8\le n_o\le12$ likewise remains
+conditional on the interface structure \leanm{CCGeometry} for each $n_o$ (FGN
+Conjecture~4.3). The only system for which every input is discharged is $Z(2,4)$.
 \end{remark}
 
 \section{The complete classification}\label{sec:classification}
@@ -1295,6 +1384,9 @@ $98-91=7=42-35$. The arbitrary-field trichotomy in Section~\ref{sec:trichotomy}
 is a separate result, not a second dimension proof. The exact formal
 Fulton--Segre sum at $Z(4,11)$ is $3\,195\,455\,668\,223$; its interpretation as
 $\CCdeg$ is FGN's conditional prediction (Remark~\ref{rem:ccdeg-distinction}).
+The truncation bridge of Section~\ref{sec:truncation} proves the CC-degree identity with every
+input discharged only at $Z(2,4)$; at $Z(4,8)$ it reduces the count $73$ to the Fulton input
+and the root-count identification.
 For the quartic CCSD majorant, the minimum is $\beta_0-\beta_{\mathrm{crit}}$,
 so the scalar nonpositivity condition holds exactly at or below the threshold.
 This does not settle existence or sharpness for the original amplitude equations.
@@ -1314,6 +1406,13 @@ intersection and root-count inputs of \leanfile{Stage13CCdegProof.lean}
 (Remark~\ref{rem:ccdeg-distinction}). In particular the theorem names
 containing \leanm{ccdeg} in Stage~10 refer to exact formal sums, not to
 unconditional theorems about the geometric CC degree.
+The root module \leanfile{Stage13TruncationBridge.lean} ($1\,027$ lines, in
+\texttt{lean/Conjectures/CoupledCluster/} and registered in \texttt{lakefile.toml}) contributes
+the statements of Section~\ref{sec:truncation}: $59$ public theorems and $29$ public definitions
+and abbreviations, $88$ public declarations in all, together with $11$ private auxiliary
+theorems. All $88$ pass \leanm{standard\_only}: $87$ report exactly
+$\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$ and the index
+\leanm{onlyDouble} depends on no axiom.
 The development comprises $33$ production modules with $620$ non-private theorem declarations
 ($1\,438$ theorem and lemma declarations including private auxiliary lemmas) and $400$ public
 definitions, structures and abbreviations. All modules compile against \textbf{Lean~4.36.0} and
@@ -1383,7 +1482,8 @@ $23$ prerequisite modules are shown above the $10$ top-level modules and their r
 The trivector result is separate from the complete-intersection classification. Every module compiles against Lean~4.36.0 and
 Mathlib~v4.36.0 with no \texttt{sorry} and no \texttt{native\_decide}; the trust boundary
 is that the identification $\FSdeg=\CCdeg$ is conditional on the geometric inputs of
-\texttt{Stage13CCdegProof.lean}.}
+\texttt{Stage13CCdegProof.lean}, which \texttt{Stage13TruncationBridge.lean} discharges in full
+only at $Z(2,4)$.}
 \label{fig:stage10-pipeline}
 \end{figure}
 
@@ -1420,7 +1520,8 @@ witnesses.\par}
 Table~\ref{tab:decl-correspondence} maps every numbered mathematical statement of the body to
 its kernel declarations. All module names are relative to
 \texttt{lean/Conjectures/CoupledCluster/Stage10Closure/}, except that the interface module
-\texttt{Stage13CCdegProof.lean} sits in the parent directory
+\texttt{Stage13CCdegProof.lean} and the bridge module \texttt{Stage13TruncationBridge.lean} sit
+in the parent directory
 \texttt{lean/Conjectures/CoupledCluster/} (not in the \texttt{Stage10Closure/} subdirectory);
 the top-level modules are
 \texttt{CCDProjection.lean}, \texttt{CCGeneralClassificationComplete.lean},
@@ -1495,6 +1596,23 @@ Theorem~\ref{thm:segre411}, Remark~\ref{rem:ccdeg-distinction}
    \leanm{RegularityBridge}, \leanm{FultonBridge}, \leanm{CCGeometry.cc\_eq\_graph},
    \leanm{IntersectionModel.multidegree}, \leanm{ccdSum\_exact},
    \leanm{conjecture\_4\_2}, \leanm{conjecture\_4\_3} \\
+Theorems~\ref{thm:psi}--\ref{thm:small}, Remark~\ref{rem:truncation-scope}
+(\leanfile{Stage13Truncation\allowbreak Bridge.lean})
+ & \leanm{psi\_eq\_exp}, \leanm{psi\_coordinates}, \leanm{psi\_zero\_locus},
+   \leanm{psi\_classification}, \leanm{psi\_linear}, \leanm{small\_systems},
+   \leanm{psi\_graph\_iff}, \leanm{psi\_image\_chart}, \leanm{psi\_field\_degree},
+   \leanm{graph\_saturation\_eq\_vanishing}, \leanm{center\_regular\_of\_family},
+   \leanm{saturated\_of\_family}, \leanm{regularity\_of\_family},
+   \leanm{graph\_ideal\_of\_saturated}, \leanm{linear\_regularity},
+   \leanm{single\_regularity}, \leanm{count\_of\_regular\_family},
+   \leanm{solutions}, \leanm{projected\_eigenpair\_iff}, \leanm{retained}, \leanm{Visible},
+   \leanm{linear\_count}, \leanm{linear\_FS}, \leanm{two\_five\_count},
+   \leanm{three\_six\_count}, \leanm{triangularBlock}, \leanm{triangular\_visible},
+   \leanm{triangular\_separable}, \leanm{small\_counts}, \leanm{blockOpen\_ne\_zero},
+   \leanm{genericBlock\_iff}, \leanm{swap\_generic}, \leanm{two\_four\_count},
+   \leanm{twoFourGeometry}, \leanm{two\_four\_FS}, \leanm{four\_eight\_regular},
+   \leanm{four\_eight\_saturated}, \leanm{four\_eight\_closure},
+   \leanm{fourEightGeometry}, \leanm{four\_eight\_count} \\
 Theorem~\ref{thm:low}
  & \leanm{z48\_weight\_certificate}, \leanm{z48\_initial\_monomials\_regular},
    \leanm{z48\_complete\_intersection\_krullDim},
