@@ -266,7 +266,7 @@ All three assertions are read off directly from the six directions: the differen
 of distinct cells is one of the six lattice vectors only when the corresponding cells differ by a
 direction vector, in which case the two cells share the two corners of that side. The six
 inequalities expressing $b-a\in\{\mathrm{dir}(0),\dots,\mathrm{dir}(5)\}$ are
-$|b_1-a_1|\le 1$, $|b_2-a_2|\le 1$, and $b_1-a_1$ and $b_2-a_2$ not of the same strict sign (so the mixed-sign directions $(-1,1)$ and $(1,-1)$ are included, while $(1,1)$ and $(-1,-1)$ are excluded).
+$a\ne b$, $|b_1-a_1|\le 1$, $|b_2-a_2|\le 1$, and $b_1-a_1$ and $b_2-a_2$ not of the same strict sign (so the mixed-sign directions $(-1,1)$ and $(1,-1)$ are included, while $(1,1)$, $(-1,-1)$, and the zero difference are excluded). This matches \leanm{adj\_iff\_bounds}.
 \end{proof}
 
 By Lemma~\ref{lem:geometry}(i), vertex-only contacts between hexagons cannot occur on this lattice,
@@ -745,8 +745,9 @@ $[X^j]P(X+1)<[X^{j+1}]P(X+1)$. Applied at $j=k-1$ under $k\le\mu_{4/3}(P)/4$ thi
 yields $c_{k-1}<c_k$ (while \leanm{marked\_prefix\_upper} is the underlying
 antitone bound $\mu_{4/3}(P)/4\le\mu_1(P)/3$). At the other end let $h$ be the
 first mode of the comparison polynomial $\prod_i(1+m_i(1+X))$ from a minimum-price
-clique partition with block sizes $m_i$ (definition \leanm{linearFactor} and
-\leanm{comparisonPoly} in \leanm{Catacondensed/CliqueTail.lean}). The clique rank
+clique partition with block sizes $m_i$ (definitions \leanm{linearFactor} in
+\leanm{Catacondensed/RankOrder.lean} and \leanm{comparisonPoly} in
+\leanm{Catacondensed/CliqueTail.lean}). The clique rank
 comparison supplies $c_{k+1}\le c_k$ for $k\ge h$ through two declarations of
 \leanm{ZZCatacondensedUnimod.Statements}: \leanm{clique\_partition\_rank\_ratio}
 gives, for a clique partition of the block graph, $b_j\le v_j$ and
@@ -1248,13 +1249,26 @@ Lean~v4.36.0), both targets compile cleanly under the standard-axiom audit with 
 \end{center}
 The local reproduction audit additionally runs
 \texttt{python3 -B scripts/check\_statement\_hashes.py} and
-\texttt{python3 -B scripts/check\_repo.py} (without \texttt{--skip-axioms}, this invokes
-\texttt{scripts/verify\_axioms.sh --all-registered}), whose standard-axiom audit is
-the basis for the counts above. The repository's GitHub Actions workflow
-(\texttt{.github/workflows/ci.yml}) runs only \texttt{check\_statement\_hashes.py},
-\texttt{check\_repo.py --skip-axioms}, and \texttt{scripts/verify.py --list}; it does
-not run \texttt{lake build} or the axiom audit, so the kernel build and axiom
-audit reported here are reproduced locally rather than in CI.
+\texttt{python3 -B scripts/check\_repo.py} (without
+\texttt{--skip-axioms}, this invokes
+\texttt{scripts/verify\_axioms.sh --all-registered}).
+\emph{Scope of that command:} it audits the registered catalog
+declarations across the repository (for this study, the $10$ entry modules
+exporting $86$ declarations in \texttt{registry/formalization.yaml}); it does
+not iterate over the closure environment constants.  The $1\,713$-constant closure figure in
+this section comes instead from a separate local full-environment
+\texttt{Lean.collectAxioms} sweep under the root import
+\texttt{Conjectures.ZZUnimodality.Main}, covering every non-unsafe
+theorem/definition environment constant attributed to
+\texttt{UnconditionalCatacondensed/} (source-level declarations, the $978$
+kernel-emitted certificate theorems, and the $40$ decoded enclosure-data
+definitions); the sweep's counts and standard-axiom outcome are recorded in
+\texttt{lean/Conjectures/ZZUnimodality/README.md}.  The repository's GitHub
+Actions workflow (\texttt{.github/workflows/ci.yml}) runs only
+\texttt{check\_statement\_hashes.py}, \texttt{check\_repo.py --skip-axioms},
+and \texttt{scripts/verify.py --list}; it runs neither \texttt{lake build} nor
+either axiom audit, so the kernel build and both axiom audits reported here
+are reproduced locally rather than in CI.
 
 \begin{table}[htbp]
 \centering

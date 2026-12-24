@@ -92,13 +92,13 @@ flowchart TD
 
 整个形式化库位于 `lean/Conjectures/ZZUnimodality/`，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0**，共 **179 个根可构建模块**（24,720 行代码）：
 
-- **基础套件（84 个模块，21,347 行）**：含 424 条非私有定理（含私有共 739 条）、240 条公开定义/结构/归纳/缩写及 11 个公开实例；其中 10 个入口模块导出 `registry/formalization.yaml` 锁定的 86 项注册目录声明。
+- **核心套件（84 个模块，21,347 行）**：含 424 条非私有定理（含私有共 739 条）、240 条公开定义/结构/归纳/缩写及 11 个公开实例；其中 10 个入口模块导出 `registry/formalization.yaml` 锁定的 86 项注册目录声明。
 - **无条件链状收束子库 `UnconditionalCatacondensed/`（95 个模块，3,373 行）**：源码层含 157 条定理（109 公开、48 私有）与 114 条定义/类型；此外通过 91 次 `run_cmd` 调用 `addDecl`（`Data.lean` 与 50 个 `Verify*.lean` 模块）程序化生成 978 条内核验证的证书定理（18 面板 × 5 长度桶共 90 条顶层桶定理，加 888 条中间剖分定理）与 40 条解码数据定义。
-- **零外部预言机的公理审计**：在统一根入口 `Conjectures.ZZUnimodality.Main` 下，`Lean.collectAxioms` 对归属 `UnconditionalCatacondensed/` 的全部 1,713 个非 `unsafe` 定理与定义环境常量（1,364 条定理、345 条 `safe` 定义、4 条编译器生成的 `partial` `._unsafe_rec` 辅助项；总计 1,745 个环境常量中其余为 10 个归纳类型、11 个构造子、10 个递归子与 1 个 `unsafe` 编译器实现辅助项 `Tree.ctorIdx._impl`）以及基础套件进行了全量审查。传递公理并集严格为 `{propext, Classical.choice, Quot.sound}`，**零 `sorry`、零自定义 `axiom`、零 `native_decide`**。所有有限检查均由内核归约（`decide +kernel` 或 `Eq.refl`）直接完成。
+- **零外部预言机的公理审计**：在统一根入口 `Conjectures.ZZUnimodality.Main` 下，`Lean.collectAxioms` 对归属 `UnconditionalCatacondensed/` 的全部 1,713 个非 `unsafe` 定理与定义环境常量（1,364 条定理、345 条 `safe` 定义、4 条编译器生成的 `partial` `._unsafe_rec` 辅助项；总计 1,745 个环境常量中其余为 10 个归纳类型、11 个构造子、10 个递归子与 1 个 `unsafe` 编译器实现辅助项 `Tree.ctorIdx._impl`）以及核心套件进行了全量审查。传递公理并集严格为 `{propext, Classical.choice, Quot.sound}`，**零 `sorry`、零自定义 `axiom`、零 `native_decide`**。所有有限检查均由内核归约（`decide +kernel` 或 `Eq.refl`）直接完成。
 
 **清晰的信任与结论边界**：
 1. **无条件完全解决的范围**：全部链状苯系烃的 ZZ 弱单峰性（`catacondensed_zzPoly_unimodal_unconditional`）、梳状族对数凹性无界失效、任意 $\le 24$ 顶点图平移独立多项式弱单峰性、全部线性并苯与无限周稠合族 $\mathrm{pinned}_n$ 的精确计算。
-2. **存档伴随路径**：基础套件仍保留需要显式 `LVZBridgeHypotheses` 与 `BoxCertificateHolds` 且限交替边的森林路径（`forest_shift_unimodal`、`catacondensed_unimodal`，Remark 4.8），在链状类上已被零假设的 Theorem 4.4 完全取代。
+2. **存档伴随路径**：核心套件仍保留需要显式 `LVZBridgeHypotheses` 与 `BoxCertificateHolds` 且限交替边的森林路径（`forest_shift_unimodal`、`catacondensed_unimodal`，Remark 4.8），在链状类上已被零假设的 Theorem 4.4 完全取代。
 3. **明确未解决的开放边界**：**一般周稠合（pericondensed）苯系烃的 ZZ 单峰性猜想（Problem 1.1）仍然开放**。本文既未证明一般周稠合单峰性，也未推翻它（$\mathrm{comb}_k$ 反驳的是对数凹性，其自身完全弱单峰）；第 6.2 节的两个非单峰偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）不宣称源自苯系烃，仅说明若从偏序集立方体多项式进攻 Problem 1.1，必须实质利用诸如 $\mathbb{N}^3$ 主滤子（Remark 6.6）之类的几何结构条件。
 
 ---

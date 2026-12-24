@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：针对三维空间 $L^2(\mathbb{R}^3,\mathbb{C})$ 上任意满足泡利不相容原理 $0 \le T \le 1$ 的费米子单粒子约化密度矩阵——涵盖有限秩、可数秩、迹类以及一般紧正自旋收缩算子（经由显式谱表示与谱密度形式化；对紧正收缩算子，结论针对谱表示给出的扩展实值交换与密度泛函，未在所述可积性假设之外断言有限迹或有限 Bochner 泛函）——我们在 **Lean 4.36.0 内核中**形式化了 Ye Li 预印本（`arXiv:2612.19596v2`，六位小数舍入上界 $C \le 1.091840$；其式 S41 给出 $1.091839180624$）的通用构造（复编码其 Gram 因子并配以新的分段五次 Bernstein 轮廓见证与严格误差预算）与二电子论证，并将通用上界从 Slater 行列式推广至上述四类正收缩算子：证毕 Stage 8 通用上界 $C < 1091839549855/10^{12} = 1.091839549855 < 1.091840$、$C/2^{1/3} < 866593625011/10^{12} = 0.866593625011 < 0.867$ 与 $F_x = C/C_{\mathrm{Dirac}} < 1173357712963/10^{12} = 1.173357712963 < 1.174$（$D=512$ 闭包经分批缓存构建并完成 248,610 条内核声明审计），同时在 `Stage8N2Sharp` 中形式化了 Li 的双电子等式 $C_2 = C_1$ 并独立证出 Bernstein 试探密度下界 $C_1 > 1.091817185$。
 >
-> - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact Spectral Densities of Positive Contractions*（27 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
+> - **英文原题**：*Unconditional Machine-Checked Proof of the Global Perdew–Sun Exact-Exchange Bounds ($F_x < 1.174$ and $C / 2^{1/3} < 0.867$) for All Finite-Rank, Trace-Class, and Compact Spectral Densities of Positive Contractions*（28 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
 > - **Stage 8 通用证明（当前主结果）**：`studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`（3,768 文件、92 MB，已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Stage8Universal.ARCHIVE.md`](workspaces/Stage8Universal.ARCHIVE.md)）给出 $D=512$ 轮廓证书（3,585 个 Lean 4.36.0 模块的闭包：3,555 个 $D=512$ 模块与 30 个共享前置模块；248,610 条内核审计声明）及 $D=128$ 中间证书（204 个 Stage 8 模块、21,498 条审计声明），两者均仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`；[`studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/) 给出双电子尖锐界（`sharp_constants : C2 = C1 ∧ 1091817185 / 10^9 < C1`，19 个模块、476 条审计声明）。
 > - **Stage 7C 框架（早期里程碑）**：[`studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/)（含 25 个前置解析模块与 5,212 个核心证明模块，5,237 个模块、122,460 条审计声明；完整闭包与验证脚本归档于标签 `v2.0-pre-cleanup-archive`，当前目录仅保留 [`TraceClass.lean`](../../studies/perdew-sun-exact-exchange/workspaces/Stage7CClosure/TraceClass.lean)）给出 $C < 1.09235112$、$C/2^{1/3} < 0.86699966 < 0.867$ 与 $F_x < 1.17390748 < 1.174$，建立了复 Hermitian Schur–Bochner 对偶与全秩/紧算子延拓框架；其数值上界已被 Stage 8 严格改进。
 
@@ -176,7 +176,7 @@ Lean 内核保证了从形式化定义到 Stage 8 Theorems 2.9–2.10 与 Stage 
 
 在数学物理、密度泛函理论与形式化验证的交叉层面，本研究的核心价值集中在三个互补方向：其一，Stage 8 在 **零外部数值预言机的纯 Lean 4.36.0 内核**中证毕 $C < 1.091839549855 < 1.091840$、$C/2^{1/3} < 0.866593625011 < 0.867$ 与 $F_x < 1.173357712963 < 1.174$，通用构造来自 Ye Li 的预印本（其式 S41 的未舍入值 $1.091839180624$ 略紧），同时以纯内核认证覆盖全部紧正收缩算子 $0 \le S \le 1$；其二，`Stage8N2Sharp` 在 Lean 4.36.0 中形式化 Li 的双电子等式 $C_2=C_1$，并另证 $C_1>1.091817185$；其三，Stage 7C 建立了复 Hermitian Schur–Bochner 对偶、80 位 Lobatto 引擎与显式连续算子形式化框架，并经单调收敛 / Fatou 传递与内核证毕的 $L^2(\mathbb{R}^3,\mathbb{C})$ 谱定理覆盖四类嵌套 1-RDM。
 
-以下导读表按读者需求精准对应最终 27 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
+以下导读表按读者需求精准对应最终 28 页 `main.pdf` 的章节页码与核心 Lean 4 文件：
 
 | 读者关注点 | 推荐阅读章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
@@ -189,4 +189,4 @@ Lean 内核保证了从形式化定义到 Stage 8 Theorems 2.9–2.10 与 Stage 
 | **查看 Stage 7C 二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 12–13） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
 | **深入了解 Stage 7C 高精度定点与变阶 Lobatto 引擎** | Sec. 5（pp. 13–14） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
 | **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 14–15） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
-| **核查模块清单、公理审计与开放边界** | Sec. 8–9（pp. 18–23，Table 3 在 p. 19，Figure 2 在 p. 20）、Appendix A（pp. 24–25，Table 4 在 p. 25）、Appendix B（pp. 25–26，Table 5 在 p. 26） | `verify.py`、`verify_d512.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |
+| **核查模块清单、公理审计与开放边界** | Sec. 8–9（pp. 19–23，Table 3 在 p. 19，Figure 2 在 p. 20）、Appendix A（pp. 24–25，Table 4 在 p. 25）、Appendix B（pp. 25–27，Table 5 在 p. 27） | `verify.py`、`verify_d512.py`、`Unconditional.lean`、`UnconditionalTraceClass.lean` |

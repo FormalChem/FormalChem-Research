@@ -15,6 +15,8 @@ Unbounded failure of log-concavity for Clar cover polynomials of benzenoid syste
 
 Zhang–Zhang (2000) proved strict right-half decrease for all hexagonal systems; this paper gives a Lean 4 block-graph reproof of the nonincreasing catacondensed case. Sellitto (2026) disproved the Li–Liu–Wang log-concavity conjecture with a single system, $C_{52}$. The new comb family rules out any uniform log-concavity constant.
 
+The 179 root-buildable Lean modules split as **84 core-suite modules** (21,347 lines; 10 registered entry modules exporting 86 catalog declarations) plus the **95-module unconditional catacondensed closure** (3,373 lines).
+
 ## Verify
 
 ```bash
