@@ -3,7 +3,7 @@
 **一句话结论：** 对任意 $N\ge 7$，铍核（$Z=4$）的 $N$ 电子库仑哈密顿量满足 $E(N,4)=E(N-1,4)$，且在阈值 $E(N-1,4)$ 及以下不存在非零 $L^2$ 本征函数，从而 $N_c(4)\le 6$；证明的核心是一条对所有 $N\ge7$ 同时成立的常数屏蔽估计，以及 $N=7$ 处恰好为 $+49/200\ \text{Ha}=+0.245\ \text{Ha}$ 的占据余量。
 
 - **英文原题：** *An Improved Rigorous Ionization Bound for Beryllium ($N_c(4)\le 6$) via a Zero-Box Constant-Screen Proof and Machine-Checked Certificates in Lean 4*
-- **论文 PDF：** [main.pdf](paper/main.pdf)（23 页；源文件 [main.tex](paper/main.tex)）
+- **论文 PDF：** [main.pdf](paper/main.pdf)（24 页；源文件 [main.tex](paper/main.tex)）
 - **Lean 4 形式化目录：** [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)
 - **证书数据：** [`studies/be-ionization/evidence/cert/`](../../studies/be-ionization/evidence/cert/)
 
@@ -84,17 +84,17 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-所有有限维命题都在 Lean 4.36.0 内核中核验；独立的 Python 精确有理数重放脚本未随本归档分发。形式化由 7 个模块组成（`Bernstein`、`NeutralBeTrial`、`HomogeneousBe7`、`RadialRiccati`、`SpectralFramework`、`RiccatiData`、`Main`），共 1,331 行，完整构建约 251 s；23 个登记声明全部通过公理审计，公理集恰好为
+Lean 4.36.0 内核验证了精确证书和局部 Riccati 证明。8 个模块共 1,723 行、48 条公开定理（含未列入以下审计集合的辅助结果）；原有 23 条审计声明与 `ca019659` 新增的 10 条局部定理均采用 `standard_only`，只允许 `propext`、`Classical.choice`、`Quot.sound`。新增定理分属 `LocalRiccati.lean`（9 条）和 `Main.lean`（1 条）；完整声明和审计命令见[英文导读](README.md#verify)及论文第 8、11 节。
 
-$$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
+在每个开段内，内核证明 $r>0$、$Q(r)\ne 0$、真实导数 `HasDerivAt` 和恒等式 $R_{\mathrm{seg}}=r a^2 Q^2(2W-y'-y^2)$，并由既有分段证书推出 $y'+y^2\le2W$。普通节点左右极限相等，最后一个节点与尾段 $\alpha/r$ 连续拼接。切口 $c$ 处 $Q(c)=0$，且 $y(r)-1/(r-c)$ 的左右极限均为零。
 
-源码中不存在 `sorry`、`admit`、`axiom`、`native_decide` 或 `ofReduceBool`。其中 19 个声明是无条件定理；`Main` 中的 4 个主定理在显式假设 $M:\texttt{AtomicSpectralModel}$ 下由内核验证：
+上述审计声明中，29 条不依赖谱接口；`Main` 中的 4 个主定理仍在显式假设 $M:\texttt{AtomicSpectralModel}$ 下由内核验证：
 
 - `BeIonization.be_nonbinding_ge_seven`：$\forall N\ge7,\ M.E\,N=M.E\,(N-1)\wedge\neg M.\texttt{HasEigenLeThreshold}\,N$；
 - `BeIonization.be_nonbinding_seven` 与 `BeIonization.be_nonbinding_eight`：$N=7,8$ 的具体情形；
 - `BeIonization.be_ionization_bound_le_six`：$M.E\,N<M.E\,(N-1)\Rightarrow N\le6$。
 
-**信任边界必须讲清楚：** 开发中没有声明任何 Lean `axiom`，但五条无限维泛函分析事实被装入记录 `AtomicSpectralModel` 作为显式假设，由主定理携带：
+**连续 Coulomb 算符的信任边界：** 开发中没有声明任何 Lean `axiom`，但五条无限维泛函分析事实被装入记录 `AtomicSpectralModel` 作为显式假设，由主定理携带：
 
 | 字段 | 数学内容 | 来源 |
 |---|---|---|
@@ -106,7 +106,7 @@ $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 
 因此准确说法是：**有限维部件（Bernstein 判据、试探能量、11 叶证书、Legendre–Laplace 核、切线估计、常数屏蔽、四份 Riccati 证书及其检验器可靠性）是无条件内核定理；四个主定理是相对于显式五字段谱接口的内核定理；HVZ 定理、多体极小极大原理、无限维上解判据以及 Field 3/Field 5 的解析证明并未在 Lean 中形式化，其中 Field 3 就是正文 Theorem 3.7。** 这一边界在论文第 8 节、第 10 节和 `lean/Conjectures/BeIonization/README.md` 中均有明确定义，不把“相对接口验证”说成“从零假设证明谱理论”。
 
-**接口可满足性未在 Lean 中建立：** 整个 Lean 开发没有 `Nonempty AtomicSpectralModel` 证明。平凡见证（如 $E\equiv0$、`HasEigenLeThreshold := fun _ => False`、`radialNegIndex := fun _ _ => 0`）被 Field 2 的全称量词 $\forall\alpha\,\gamma>0$ 阻塞——Lean 中只有单点界 `slater1s22s2Energy 4 1 ≤ -289/20`，不存在 `slater1s22s2Energy α γ` 的全局下界。因此四个主定理条件于模型存在，非空性未经机器核验（`Main.lean` 只用到 $(\alpha,\gamma)=(4,1)$ 一个实例）。此外，Field 3 写作 $4\le N$，但其屏蔽假设在 $N\le6$ 不可满足（正四面体通道系数 $3\sqrt6-16<0$），有效范围为 $N\ge7$；`RiccatiCertValid` 只断言段/尾多项式非负与结点结构，正文的代数约化 `lem:reduced` 未形式化；`Bernstein.boxes_sound` 与 `checkSubdivided_sound` 保留但未被任何下游声明使用。
+**接口可满足性未在 Lean 中建立：** 整个 Lean 开发没有 `Nonempty AtomicSpectralModel` 证明。平凡见证（如 $E\equiv0$、`HasEigenLeThreshold := fun _ => False`、`radialNegIndex := fun _ _ => 0`）被 Field 2 的全称量词 $\forall\alpha\,\gamma>0$ 阻塞——Lean 中只有单点界 `slater1s22s2Energy 4 1 ≤ -289/20`，不存在 `slater1s22s2Energy α γ` 的全局下界。因此四个主定理条件于模型存在，非空性未经机器核验（`Main.lean` 只用到 $(\alpha,\gamma)=(4,1)$ 一个实例）。此外，Field 3 写作 $4\le N$，但其屏蔽假设在 $N\le6$ 不可满足（正四面体通道系数 $3\sqrt6-16<0$），有效范围为 $N\ge7$；`RiccatiCertValid` 只断言段/尾多项式非负与结点结构，独立的局部定理从该证书推出上述代数恒等式、逐段上解不等式与连接性质；`Bernstein.boxes_sound` 与 `checkSubdivided_sound` 保留但未被任何下游声明使用。
 
 另一个值得强调的验证细节是：Riccati 证书的初始数值来自双精度射击，但最终证书被转换成有限多个精确有理数，所有 Bernstein 系数与尾部 Taylor 系数都在有理/整数算术中判定；浮点轨迹即使有缺陷，也只能产生一个通不过精确检验的证书。因此证明链不依赖浮点近似，也不依赖随机种子。
 
@@ -122,7 +122,7 @@ $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\app
 
 ## 六、快速导读路线
 
-| 内容 | 位置（改后 23 页版） | 说明 |
+| 内容 | 位置（24 页版） | 说明 |
 |---|---|---|
 | 摘要、历史与主定理 | 第 1 节（p.2–4） | Theorem 1.1（主定理）、Theorem 1.2（复合判据）与四支柱概览 |
 | 单位约定与负谱指数 | 第 2 节（p.4–5） | Hartree/Rydberg/单位拉普拉斯归一化；$\mathbb{N}_\infty$ 值负指数 |
@@ -131,10 +131,11 @@ $$\sum_{i<j}\frac{r_i^2+r_j^2}{d_{ij}}-4R=(3\sqrt6-8)R+O(1),\qquad 3\sqrt6-8\app
 | 支柱 P2：$N\ge7$ 常数屏蔽 | 第 5 节（p.10–12） | 两体约化、11 叶 Bernstein 证书、Legendre–Laplace 核、切线估计、常数屏蔽定理 |
 | 支柱 P3：四份 Riccati 证书 | 第 6 节（p.12–15） | 上解判据、多切口指数界、约化多项式、连接条件、尾项与四证书表 |
 | 主定理装配与余量结构 | 第 7 节（p.15） | Theorem 1.1 的证明；$+49/200\ \text{Ha}$ 余量与斜率 $6/35$ |
-| 形式验证、声明对应与信任边界 | 第 8 节（p.16–18；Table 3 p.16、Table 4 p.16、Table 5 p.17、架构图 Figure 2 p.18） | 7 模块表、4 个主定理与声明对应表（Table 4）、五字段谱接口与来源表（Table 5）、验证架构图（Figure 2）、公理审计与非空性披露 |
+| 形式验证、声明对应与信任边界 | 第 8 节（p.16–18；Table 3 p.16、Table 4 p.16、Table 5 p.17、架构图 Figure 2 p.18） | 8 模块表、4 个主定理与声明对应表（Table 4）、五字段谱接口与来源表（Table 5）、验证架构图（Figure 2）、公理审计与非空性披露 |
 | $N=6$ 障碍与展望 | 第 9 节（p.18–20） | 四面体通道、第三矩、IMS 外隙、精确负见证、开放问题 |
 | AI 辅助研究与验证披露 | 第 10 节（p.20–21） | 两阶段流程、验证链、人工责任与审计记录 |
-| 复现命令 | 第 11 节（p.21–22） | 精确有理重放、Lean 数据再生成、公理审计与重新编译 |
-| Bernstein 正性判据 | 附录 A（p.22） | 一维/二维 Bernstein 系数与判据 |
+| 复现命令 | 第 11 节（p.21–22） | 证书数据位置、Lean 构建、公理审计与重新编译 |
+| 参考文献 | p.23–24 | |
+| Bernstein 正性判据 | 附录 A（p.22–23） | 一维/二维 Bernstein 系数与判据 |
 
-**关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)（`Bernstein.lean`、`NeutralBeTrial.lean`、`HomogeneousBe7.lean`、`RadialRiccati.lean`、`SpectralFramework.lean`、`RiccatiData.lean`、`Main.lean`）；精确证书数据为 [`studies/be-ionization/evidence/cert/riccati_certs.json`](../../studies/be-ionization/evidence/cert/riccati_certs.json) 与 [`studies/be-ionization/evidence/cert/homogeneous_leaves.json`](../../studies/be-ionization/evidence/cert/homogeneous_leaves.json)。
+**关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/BeIonization/`](../../lean/Conjectures/BeIonization/)（`Bernstein.lean`、`NeutralBeTrial.lean`、`HomogeneousBe7.lean`、`RadialRiccati.lean`、`LocalRiccati.lean`、`SpectralFramework.lean`、`RiccatiData.lean`、`Main.lean`）；精确证书数据为 [`studies/be-ionization/evidence/cert/riccati_certs.json`](../../studies/be-ionization/evidence/cert/riccati_certs.json) 与 [`studies/be-ionization/evidence/cert/homogeneous_leaves.json`](../../studies/be-ionization/evidence/cert/homogeneous_leaves.json)。

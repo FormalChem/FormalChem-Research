@@ -79,20 +79,23 @@ Third, strict upper-median gaps below $\sqrt{d-1}$ hold at non-projective-plane 
 
 Fourth, toward Conjecture~6.2 of Acharya--Jiang--Zhang ($|\lambda_h|, |\lambda_\ell| \le \sqrt{2}$ for connected non-bipartite graphs with $\Delta(G) \le 4$), we prove bounds $5/4$ at girth~$\ge 7$, $7/5$ for triangle-free graphs with sparse short cycles, and $7/5$ for cubic line graphs with $\tr(A_H^4) \le \frac{63}{4}|V(H)|$ (covering all $C_4$-free cubic roots), develop induced-subgraph and balanced-partition criteria, exhibit a $22$-vertex girth-$5$ obstruction to universal $\{K_1, K_2, P_3\}$ majorities, and formalize a degree-$\le 8$ moment no-go theorem at girth~$6$ via a $78$-vertex graph.
 
-The $64$ exported declarations covering Theorems~1.1, 1.2(a--b), 1.3(a), 1.4, and 4.1 are machine-checked in Lean~4.36.0 with zero \emph{sorry}, zero \emph{native\_decide}, and axioms restricted to $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$ (module and declaration mapping in Section~\ref{sec:lean}); the remaining results (Theorems~1.2(c--e), 1.3(b--c), and 4.3) are verified by explicit proofs and exact rational certificates.
+Lean~4.36.0 checks $64$ baseline exports and $45$ additional local theorems,
+including the average-degree results, sixth-moment defect, triangle-density
+certificates, and the explicit $78$-vertex graph and its moments. The
+proofs use only the standard Lean axioms; the order-$10$ projective-plane
+nonexistence result remains an external premise where required.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-The $64$ exported declarations covering Theorems~1.1, 1.2(a--b), 1.3(a), 1.4, and the
-Bruck--Ryser order-$6$ theorem are kernel-checked in Lean~4.36.0 / Mathlib~4.36.0
-($7$ in \codepath{General/}, $53$ in \codepath{Extensions/}, $4$ in \codepath{D4/}; $52$ modules,
-$12{,}559$ lines) with zero \texttt{sorry}, zero \texttt{native\_decide}, and only the standard
-axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. Theorems~1.2(c--e),
-1.3(b--c), and~4.3 are proved analytically and checked by exact rational certificates outside the
-kernel. The $d=11$ spectral gap is conditional on the nonexistence of a projective plane of order
-$10$, and the $78$-vertex girth-$6$ graph supplying the degree-$\le 8$ moment tuple is external
-to Lean; the kernel verifies the moment-matching measures and polynomial obstruction on that
-stored tuple. General connected non-bipartite graphs with $\Delta(G) \le 4$ remain open.
+The development contains $69$ modules ($17{,}008$ source lines):
+$64$ baseline exports and $45$ additional public theorems use the
+\code{standard\_only} profile in Lean~4.36.0 / Mathlib~4.36.0. The new
+proofs cover Theorems~1.2(c--e), 1.3(b--c), and~4.3, and verify the
+explicit $78$-vertex graph, its girth, and its nine moments. For the
+$d=11$ non-projective-plane gaps, $\neg$ \code{HasProjectivePlane 10}
+is an explicit external premise (Lam--Thiel--Swiercz). The high-triangle
+duals do not use that premise. AJZ Conjecture~6.2 remains open for general
+connected non-bipartite graphs of maximum degree~$4$.
 \end{fcVerificationBox}
 
 % ============================================================================
@@ -167,7 +170,7 @@ Let $d \ge 2$ be a real parameter.
     \item at $d = 7$: $\lambda_\ell(G) > -\sqrt{6} + \frac{1}{214{,}032}$ whenever $M_3(G) \le \frac{21}{4472} + \frac{37}{8944}\sqrt{6} \approx 0.014829$ (and $\lambda_\ell(G) > -\sqrt{6}$ whenever $M_3(G) < 0.029658$);
     \item at $d = 11$: $\lambda_\ell(G) > -\sqrt{10} + \frac{5}{5{,}917{,}626}$ whenever $M_3(G) \le \frac{55}{27417} + \frac{101}{54834}\sqrt{10} \approx 0.007831$ (and $\lambda_\ell(G) > -\sqrt{10}$ whenever $M_3(G) < 0.015661$).
   \end{itemize}
-  \item \emph{(High-triangle duals and mid-triangle LP obstructions, pure-rational verified)} For $\Delta(G) \le 7$ with $M_3(G) \ge 10.1$, $\lambda_\ell(G) > -\sqrt{6} + \frac{1}{1000}$; for $\Delta(G) \le 11$ with $M_3(G) \ge 15.75$, $\lambda_\ell(G) > -\sqrt{10} + \frac{1}{1000}$. Conversely, six exact rational primal measures certify that the enriched moment-and-integrality LP up to $M_8$ cannot close the intermediate triangle-density regimes ($M_3 \in [0.031, 10.075]$ for $d=7$ and $M_3 \in [0.016, 15.725]$ for $d=11$).
+  \item \emph{(High-triangle duals and mid-triangle LP obstructions, Lean~4 verified)} For $\Delta(G) \le 7$ with $M_3(G) \ge 10.1$, $\lambda_\ell(G) > -\sqrt{6} + \frac{1}{1000}$; for $\Delta(G) \le 11$ with $M_3(G) \ge 15.75$, $\lambda_\ell(G) > -\sqrt{10} + \frac{1}{1000}$. Conversely, four endpoint measures with exact rational certificate data and their convex combinations certify that the enriched moment-and-integrality LP up to $M_8$ cannot close the intermediate triangle-density regimes ($M_3 \in [0.031, 10.075]$ for $d=7$ and $M_3 \in [0.016, 15.725]$ for $d=11$).
 \end{enumerate}
 \end{theorem}
 
@@ -178,7 +181,7 @@ Let $G$ be a nonempty finite simple graph with $\Delta(G) \le 4$.
   \item \emph{(High girth and sparse short cycles, Lean~4 verified)} If $G$ has girth at least~$7$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 5/4 < \sqrt{2}$. If $G$ is triangle-free and satisfies $\frac{\tr(A_G^5)}{10} + \frac{\max(0, \Delta_6(G))}{12} \le \frac{4}{3}n$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 7/5 < \sqrt{2}$.
   \item \emph{(Cubic line graphs, Lean~4 verified)} If $G = L(H)$ is the line graph of a $3$-regular graph $H$ satisfying $\tr(A_H^4) \le \frac{63}{4}|V(H)|$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le 7/5 < \sqrt{2}$. In particular, this holds unconditionally for every $C_4$-free cubic root graph $H$ (where $\tr(A_H^4) = 15|V(H)|$).
   \item \emph{(Majority-subgraph and balanced-partition criteria, Lean~4 verified)} If $G$ admits a vertex subset $S$ with $|V| < 2|S|$ whose induced subgraph $G[S]$ is a disjoint union of copies of $K_1, K_2, P_3$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$; if $G[S]$ is a disjoint union of cliques, then $\lambda_\ell(G) \ge -1$. If $V = U \sqcup W$ with $U$ independent, $|W| \le |U| + 1$, and there exist nonadjacent $u,v \in W$ whose neighborhoods in $U$ have symmetric difference at most~$4$, then $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$. However, there exists an explicit $22$-vertex girth-$5$ $4$-regular graph whose maximum $\{K_1, K_2, P_3\}$-induced subgraph has order $\alpha_{P_3} = 11 = n/2$.
-  \item \emph{(Formalized degree-$\le 8$ moment no-go theorem at girth~$6$, Lean~4 verified on stored moment tuple)} On the stored normalized trace tuple $M_0, \dots, M_8$ computed externally for an explicit $78$-vertex girth-$6$ $4$-regular non-bipartite graph, a kernel-checked finite verification certifies positive $10$-point rational measures supported in $(-4,4]$ with single mass $1/78$ at~$4$ whose strict upper and lower $\pm\sqrt{2}$ tail masses each exceed $1/2$ ($50\%$); exact rational evaluation of the stored rational witness weights yields sharper tail masses of $\approx 50.96\%$ and $\approx 51.01\%$ (exceeding $50.96\%$ and $51.00\%$), respectively. Consequently, no real polynomial majorant of degree at most~$8$ can prove Conjecture~6.2 at girth~$6$ from those spectral moments alone.
+  \item \emph{(Formalized degree-$\le 8$ moment no-go theorem at girth~$6$, Lean~4 verified)} For the normalized trace tuple $M_0, \dots, M_8$ of an explicit connected $78$-vertex girth-$6$ $4$-regular non-bipartite graph, a kernel-checked finite verification certifies positive $10$-point rational measures supported in $(-4,4]$ with single mass $1/78$ at~$4$ whose strict upper and lower $\pm\sqrt{2}$ tail masses each exceed $1/2$ ($50\%$); exact rational evaluation of the stored rational witness weights yields sharper tail masses of $\approx 50.96\%$ and $\approx 51.01\%$ (exceeding $50.96\%$ and $51.00\%$), respectively. Consequently, no real polynomial majorant of degree at most~$8$ can prove Conjecture~6.2 at girth~$6$ from those spectral moments alone.
 \end{enumerate}
 \end{theorem}
 
@@ -189,9 +192,9 @@ We distinguish four verification levels: (i)~\emph{Lean~4 verified} (machine-che
 
 \begin{itemize}[leftmargin=1.5em]
   \item \textbf{Mohar ($\forall d \ge 2$)}: $|\lambda_h|,|\lambda_\ell| \le \sqrt{d-1}$ (Theorem~\ref{thm:mohar-all-d}); Lean~4 ($47$ modules, $7$ exports; $+4$ in the $d=4$ module); none open.
-  \item \textbf{AJZ 6.4}: disproved for disconnected ($[63/13,5)$) and connected ($[39/8,5)$); holds for bipartite graphs, integer $d$ with $\alpha \ge n/2$, and square $d-1=k^2$; obstructions. Disproofs Lean~4 ($17$ exports); positives/obstructions math / exact $\Q$; open: integer $d$ ($\alpha < n/2$, non-square $d-1$), upper side.
-  \item \textbf{Non-PP gaps, $d=4$}: gaps at $d=7$ (uncond.), $d=11$ (cond.\ $\neg\mathrm{PP}(10)$), $d=4$ connected non-bipartite; $Q(x)$ duals; $6$ LP obstructions. $P_d^2$/Bruck--Ryser Lean~4 ($10$ exports); $Q(x)$, duals, LP math / exact $\Q$, $1.22 \times 10^8$ search; open: mid-$M_3$ gaps, exact $R(7),R(11)$.
-  \item \textbf{AJZ 6.2}: girth $\ge 7$ ($5/4$), sparse cycles ($7/5$), cubic line graphs ($7/5$), criteria, girth-$6$ degree-$\le 8$ no-go Lean~4 ($26$ exports); $22$-vertex obstacle exact $\Q$; $7.59\times 10^6$ census; open: girth $\le 6$.
+  \item \textbf{AJZ 6.4}: disproved for disconnected ($[63/13,5)$) and connected ($[39/8,5)$); holds for bipartite graphs, integer $d$ with $\alpha \ge n/2$, and square $d-1=k^2$; obstructions. Disproofs, positive regimes and stated obstructions Lean~4; open: integer $d$ ($\alpha < n/2$, non-square $d-1$), upper side.
+  \item \textbf{Non-PP gaps, $d=4$}: gaps at $d=7$ (uncond.), $d=11$ (cond.\ $\neg\mathrm{PP}(10)$), $d=4$ connected non-bipartite; $Q(x)$ duals; $6$ LP obstructions. $P_d^2$, Bruck--Ryser, $Q(x)$, both high-triangle duals and the two full primal intervals Lean~4, $1.22 \times 10^8$ search; open: mid-$M_3$ gaps, exact $R(7),R(11)$.
+  \item \textbf{AJZ 6.2}: girth $\ge 7$ ($5/4$), sparse cycles ($7/5$), cubic line graphs ($7/5$), criteria, girth-$6$ degree-$\le 8$ no-go including the graph and its moments Lean~4; $22$-vertex obstacle exact $\Q$; $7.59\times 10^6$ census; open: girth $\le 6$.
 \end{itemize}
 
 % ============================================================================
@@ -743,7 +746,7 @@ $d$ & Baseline $P_d^2$ gap / $M_3$ split & $(2qb, \beta, K, L)$ & New $Q$ gap & 
 \midrule
 $7$  & $\frac{1}{95{,}504{,}634{,}624}$ / $4.43{\times}10^{-8}$ & $(3108, \frac{51}{2}, 104, 12348)$ & $\frac{1}{214{,}032} \approx 4.67{\times}10^{-6}$ & $\le 0.014829$ / $< 0.029658$ \\
 \addlinespace
-$11$ & $\frac{1}{9{,}144{,}316{,}017{,}408}$ / $1.35{\times}10^{-9}$ & $(22220, \frac{341}{2}, 247, 47916)$ & $\frac{5}{5{,}917{,}626} \approx 8.45{\times}10^{-7}$ & $\le 0.007831$ / $< 0.015661$ \\
+$11$ & $\frac{1}{9{,}144{,}316{,}017{,}408}$ / $1.35{\times}10^{-9}$ & $(22220, \frac{341}{2}, 247, 47916)$ & $\frac{5}{5{,}917{,}626} \approx 8.45{\times}10^{-7}$ & $\le 0.007830$ / $< 0.015661$ \\
 \bottomrule
 \end{tabular}
 \caption{Five-order-of-magnitude improvement in low-triangle negative-median gaps via $Q(x) = (x^2-q)^2(d^2-x^2)$. Exact algebraic thresholds are $\frac{21}{4472} + \frac{37}{8944}\sqrt{6}$ ($d=7$) and $\frac{55}{27417} + \frac{101}{54834}\sqrt{10}$ ($d=11$).}
@@ -755,10 +758,19 @@ $11$ & $\frac{1}{9{,}144{,}316{,}017{,}408}$ / $1.35{\times}10^{-9}$ & $(22220, 
 
 Combining Theorem~\ref{thm:sixth-defect} with $\tr(A^5) = 10 C_5 + 10\sum_{T=\{u,v,w\}} (d_u + d_v + d_w - 3)$ and moment inequalities up to $M_8$ (verified on $2{,}072$ graphs), pure-rational $\operatorname{atanh}$ dual certificates close the high-triangle regime:
 \begin{itemize}[leftmargin=1.8em]
-  \item $d = 7$, $M_3 \ge 10.1$: $\lambda_\ell(G) > -\sqrt{6} + 1/1000$ ($7$ polynomials, $78$ continuous leaves, $E \approx -0.002235$, min leaf margin $\ge 2.53 \times 10^{-5}$);
-  \item $d = 11$, $M_3 \ge 15.75$: $\lambda_\ell(G) > -\sqrt{10} + 1/1000$ ($2$ polynomials, $38$ leaves, $E \approx -0.001315$, min leaf margin $\ge 9.90 \times 10^{-5}$).
+  \item $d = 7$, $M_3 \ge 10.1$: $\lambda_\ell(G) > -\sqrt{6} + 1/1000$ ($7$ polynomials, $78$ historical continuous leaves, $E \approx -0.002235$, min leaf margin $\ge 2.53 \times 10^{-5}$);
+  \item $d = 11$, $M_3 \ge 15.75$: $\lambda_\ell(G) > -\sqrt{10} + 1/1000$ ($2$ polynomials, $38$ historical leaves, $E \approx -0.001315$, min leaf margin $\ge 9.90 \times 10^{-5}$).
 \end{itemize}
-Conversely, even with all enhanced $M_0$--$M_8$ constraints and wide degree-$\le 5$, height-$\le 20$ polynomial pools ($115$ polynomials for $d=7$, $102$ for $d=11$), six exact rational primal measures locate the phase-transition windows: at $d = 7$, $M_3 = 0.031$ ($96.39\%$ mass on $x^2-6$) and $M_3 = 10.075$ ($67.43\%$ on $x^2-6$); at $d = 11$, $M_3 = 0.016$ ($98.48\%$ on $x^2-10$) and $M_3 = 15.725$ ($74.77\%$ on $x^2-10$).
+These historical dual statistics are not the Lean leaf counts. The kernel
+checks $89$ leaves ($48$ left, $41$ right) in \code{HighTriangle7.lean} and
+$43$ ($18$ left, $25$ right) in \code{HighTriangle11.lean}.
+
+Conversely, four endpoint witnesses encoded by rational data satisfy the complete augmented
+LP pools (the base rows and polynomials plus $115$ bounded polynomials for
+$d=7$ or $102$ for $d=11$). Their convex combinations give feasibility on the
+entire intervals $[0.031,10.075]$ and $[0.016,15.725]$, respectively. The
+other two of the six checked measures are the original interior witnesses,
+verified only against the smaller original pools. The endpoint values are: at $d = 7$, $M_3 = 0.031$ ($96.39\%$ mass on $x^2-6$) and $M_3 = 10.075$ ($67.43\%$ on $x^2-6$); at $d = 11$, $M_3 = 0.016$ ($98.48\%$ on $x^2-10$) and $M_3 = 15.725$ ($74.77\%$ on $x^2-10$).
 
 Pure-rational dual certificates prove near-boundary spectral-mass bounds: any graph with $\Delta(G) \le 7$ and $\lambda_\ell(G) \le -2.449$ has at least $0.6609\%$ of its eigenvalues at $\pm\sqrt{6}$, and any graph with $\Delta(G) \le 11$ and $\lambda_\ell(G) \le -3.162$ has at least $2.5214\%$ at $\pm\sqrt{10}$. Conditional macro-gaps are certified pure-rationally as well (e.g., $M_3 \ge 0.06 \implies \lambda_h < \sqrt{q} - 1/100$ for $d = 7, 11$; triangle-free with $M_5 \ge 0.1 \implies \lambda_\ell > -\sqrt{q} + 1/1000$).
 
@@ -832,14 +844,18 @@ Courant--Fischer codimension bounds give sufficient conditions:
   \item \emph{Local indefiniteness of $P_4(A)$}: For $C_4$-free $4$-regular $G$, the diagonal of $P_4(A_G) = A_G^4 - 19A_G^2 + 48I$ vanishes identically; thus $P_4(A_G) \neq 0$ admits both positive and negative quadratic directions.
 \end{enumerate}
 
-However, the $\{K_1, K_2, P_3\}$ criterion is not universal at girth~$5$: among all $131$ connected $22$-vertex $4$-regular graphs of girth $\ge 5$, a unique graph has $n = 22$, $m = 44$, girth~$5$, graph6 encoding
-\begin{center}\small\verb|U????A?O@?R?T?K_?Y_`oJC?HI?JACKOB`??Qg??|\end{center}
+However, the $\{K_1, K_2, P_3\}$ criterion is not universal at girth~$5$: among all $131$ connected $22$-vertex $4$-regular graphs of girth $\ge 5$, a unique graph has $n = 22$, $m = 44$, girth~$5$, and the graph6 byte sequence below (hexadecimal; concatenate the two groups before decoding),
+\begin{center}\small\verb|553f3f3f3f413f4f403f523f543f4b5f3f595f60| \verb|6f4a433f48493f4a41434b4f42603f3f51673f3f|\end{center}
 and maximum $\{K_1, K_2, P_3\}$-induced subgraph order $\alpha_{P_3} = 11 = n/2$. Its upper median is $\frac{\sqrt{13}-1}{2} \approx 1.302776 < \sqrt{2}$ (certified inside $[52111/40000, 162847/125000]$).
 
 \subsection{Formalized Degree-\texorpdfstring{$\le 8$}{<= 8} Moment No-Go Theorem at Girth~\texorpdfstring{$6$}{6}}
 \label{subsec:conj62-nogo}
 
-We prove in Lean~4 that degree-$8$ moment methods cannot close Conjecture~6.2 at girth~$6$ for the stored moment tuple. For the $78$-vertex girth-$6$ $4$-regular non-bipartite graph (a square-free quartic graph with $7$-cycles), the exact traces $\tr(A^0), \dots, \tr(A^8)$ are
+We prove in Lean~4 that degree-$8$ moment methods cannot close Conjecture~6.2 at girth~$6$ for the following graph. Starting from the original adjacency table,
+\code{Quartic78.lean} verifies regularity of degree $4$, connectivity, an
+odd cycle, the absence of shorter cycles than $6$, and a $6$-cycle. It
+computes the nine traces and proves that the corresponding normalized
+moments are those of the actual adjacency spectrum. The exact traces $\tr(A^0), \dots, \tr(A^8)$ are
 \[
   (78,\; 0,\; 312,\; 0,\; 2184,\; 0,\; 24624,\; 56,\; 343880).
 \]
@@ -871,11 +887,11 @@ All machine-verified theorems are checked in Lean~4 (\code{v4.36.0}) with Mathli
 \begin{figure}[tbp]
   \centering
   \resizebox{0.96\textwidth}{!}{\input{figures/fig_mohar_architecture}}%
-  \caption{Proof architecture and Lean~4 verification dependencies for Theorems~\ref{thm:mohar-all-d}--\ref{thm:conj62}. Theorem~\ref{thm:mohar-all-d} combines Pillar~A (general upper bound, $d\ge3$), Pillar~C (perfect squares $d=k^2+1$ and $d=2$), Pillar~B (five-interval analytic lower bound, $d\ge40$) and Pillar~D ($32$ finite non-square degrees via the odd-degree wedge and resultant integrality; $31$ reflective certificates plus the dedicated $d=4$ module). The lower band summarizes the kernel-verified extension theorems and the analytic/exact-rational trust boundary ($64$ exported declarations, $52$ modules, $12{,}559$ LOC).}
+  \caption{Proof architecture and Lean~4 verification dependencies for Theorems~\ref{thm:mohar-all-d}--\ref{thm:conj62}. Theorem~\ref{thm:mohar-all-d} combines Pillar~A (general upper bound, $d\ge3$), Pillar~C (perfect squares $d=k^2+1$ and $d=2$), Pillar~B (five-interval analytic lower bound, $d\ge40$) and Pillar~D ($32$ finite non-square degrees via the odd-degree wedge and resultant integrality; $31$ reflective certificates plus the dedicated $d=4$ module). The lower band summarizes the kernel-verified extension theorems and their remaining external premise ($64$ baseline exports plus $45$ new theorems; $69$ modules, $17{,}008$ source lines).}
   \label{fig:mohar_architecture}
 \end{figure}
 
-Figure~\ref{fig:mohar_architecture} summarizes the theorem-by-case dependency structure and the split between kernel-checked Lean~4 declarations and analytic or exact-rational certificates.
+Figure~\ref{fig:mohar_architecture} summarizes the theorem-by-case dependency structure and the scope of kernel checking.
 
 \subsection{Kernel Reflective Checker without \texorpdfstring{\code{native\_decide}}{native\_decide}}
 \label{subsec:reflective}
@@ -891,7 +907,13 @@ To keep the trusted computing base minimal while certifying $31$ finite non-squa
 \label{subsec:traceability}
 
 \begin{sloppypar}
-All \textbf{$64$ exported public theorems} are built via \code{lake build Conjectures} (or \code{bash scripts/build\_all.sh}), audited per module via \code{bash scripts/verify\_axioms.sh -{}-profile standard\_only <Module> <FQN>...}, and repository-wide via \code{python3 -B scripts/check\_repo.py}. By directory they split into $7$ in \pathcode{lean/Conjectures/Mohar/General/}, $53$ in \pathcode{lean/Conjectures/Mohar/Extensions/}, and $4$ in \pathcode{lean/Conjectures/Mohar/D4/Main.lean}; by namespace into $17$ in \code{MoharGeneral} (as \pathcode{Extensions/NonProjectivePlaneGaps.lean} exports $10$ declarations in namespace \code{MoharGeneral}), $43$ in \code{MoharExtensions}, and $4$ in \code{MoharD4}. Table~\ref{tab:traceability} maps each Lean-verified component to its module, declarations, and line counts; the remaining analytic and exact-rational components---Theorems~\ref{thm:conj64}(c--e), \ref{thm:non-pp-gaps}(b--c), and~\ref{thm:sixth-defect}---are verified by explicit proofs and exact rational certificates as summarized in Section~\ref{subsec:status}.
+Table~\ref{tab:traceability} maps the $64$ baseline exports to their modules.
+The local upgrade adds $17$ modules ($4{,}449$ source lines) and $45$ public
+theorems (Table~\ref{tab:local-trace}). The final integration commit
+\code{4a4e7449} adds \code{LocalCertificates.lean} and the completed primal
+checks; the earlier local modules enter in the preceding commits. The
+$64$ baseline exports and the $45$ local public theorems are distinct audit
+sets, not a count of all public declarations in their dependencies.
 \end{sloppypar}
 
 \begin{table}[htbp]
@@ -903,13 +925,13 @@ All \textbf{$64$ exported public theorems} are built via \code{lake build Conjec
 \toprule
 \textbf{Traceability ($64$ declarations, $52$ unique modules, $12{,}559$ LOC; all pass static escape scan and \code{standard\_only} axiom audit)} \\
 \midrule
-Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 3$); \pathcode{lean/Conjectures/Mohar/General/MoharTheorem.lean} (+45 deps), $8{,}807$ LOC, $5$ exports: \code{mohar\_neg\_tail\_lt}, \code{mohar\_lower\_bound}, \code{mohar\_median\_bounds}, \code{mohar\_median\_abs\_bounds}, \code{mohar\_median\_abs\_bounds\_fin}. \\
+Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 3$); \pathcode{lean/Conjectures/Mohar/General/MoharTheorem.lean} (+45 deps), $8{,}810$ LOC, $5$ exports: \code{mohar\_neg\_tail\_lt}, \code{mohar\_lower\_bound}, \code{mohar\_median\_bounds}, \code{mohar\_median\_abs\_bounds}, \code{mohar\_median\_abs\_bounds\_fin}. \\
 Thm.~\ref{thm:mohar-all-d} ($\forall d \ge 2$); \pathcode{lean/Conjectures/Mohar/General/MoharAllD.lean}, $155$ LOC, $2$: \code{mohar\_median\_abs\_bounds\_ge\_two}, \code{mohar\_median\_abs\_bounds\_ge\_two\_fin}. \\
 Thm.~\ref{thm:mohar-all-d} ($d = 4$); \pathcode{lean/Conjectures/Mohar/D4/Main.lean} (+5 deps), $2{,}599$ LOC, $4$: \code{mohar\_d4\_neg\_tail\_lt\_general}, \code{mohar\_d4\_neg\_tail\_lt}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three\_general}, \code{mohar\_d4\_lower\_median\_ge\_neg\_sqrt\_three}. \\
 Thm.~\ref{thm:conj64}(a); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture64Disproof.lean}, $208$ LOC, $9$: \code{petersenRook\_degree\_sum}, \code{petersenRook\_average\_degree}, \code{petersenRook\_average\_degree\_range}, \code{petersenRookVector\_eigen}, \code{petersenRookVector\_independent}, \code{petersenRook\_card\_eigenvalues\_le\_neg\_two}, \code{petersenRook\_lower\_median\_le\_neg\_two}, \code{conjecture64\_disproved}, \code{not\_conjecture64}. \\
 Thm.~\ref{thm:conj64}(b); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture64Connected.lean}, $301$ LOC, $8$: \code{connectedWitness\_connected}, \code{connectedWitness\_degree\_sum}, \code{connectedWitness\_average\_degree}, \code{connectedWitness\_card\_eigenvalues\_le\_neg\_two}, \code{connectedWitness\_lower\_median\_le\_neg\_two}, \code{connectedWitness\_lower\_median\_eq\_neg\_two}, \code{conjecture64\_connected\_disproved}, \code{not\_conjecture64\_connected}. \\
 Thm.~\ref{thm:conj62}(a); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture62Girth.lean}, $676$ LOC, $5$: \code{mohar\_d4\_median\_abs\_le\_five\_fourths\_of\_traces}, \code{girth7\_adjacency\_moments}, \code{mohar\_d4\_girth7\_median\_abs\_le\_five\_fourths}, \code{mohar\_d4\_girth7\_median\_abs\_le\_sqrt\_two}, \code{mohar\_d4\_tf\_sparse\_cycles\_le\_seven\_fifths}. \\
-Thm.~\ref{thm:conj62}(b--d); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture62Extensions.lean}, $1{,}032$ LOC, $21$: \code{card\_eigenvalue\_tail\_add\_finrank\_le}, \code{card\_eigenvalue\_tail\_le\_compl}, \code{median\_abs\_le\_of\_principal\_form}, \code{lower\_median\_of\_principal\_form}, \code{lower\_median\_ge\_neg\_one\_of\_induced\_cliques}, \code{median\_abs\_le\_of\_weighted\_adjacency}, \code{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}, \code{block\_tail\_le\_of\_one\_vector}, \code{median\_abs\_le\_of\_independent\_part\_vector}, \code{median\_abs\_le\_sqrt\_two\_of\_cross\_neighbor\_difference}, \code{cubic\_adjacency\_tail\_counts}, \code{edgeIncidence\_mul\_transpose}, \code{edgeIncidence\_transpose\_mul}, \code{lineGraph\_median\_abs\_le\_seven\_fifths}, \code{squareFree\_regular\_fourth\_diag}, \code{cubic\_squareFree\_fourth\_trace}, \code{lineGraph\_squareFree\_cubic\_median\_abs\_le\_seven\_fifths}, \code{projectivePlanePolynomial\_diagonal\_zero}, \code{projectivePlanePolynomial\_indefinite}, \code{degreeEight\_moment\_matching\_tail\_obstruction}, \code{no\_degreeEight\_tail\_majorant}. \\
+Thm.~\ref{thm:conj62}(b--d); \pathcode{lean/Conjectures/Mohar/Extensions/Conjecture62Extensions.lean}, $1{,}034$ LOC, $21$: \code{card\_eigenvalue\_tail\_add\_finrank\_le}, \code{card\_eigenvalue\_tail\_le\_compl}, \code{median\_abs\_le\_of\_principal\_form}, \code{lower\_median\_of\_principal\_form}, \code{lower\_median\_ge\_neg\_one\_of\_induced\_cliques}, \code{median\_abs\_le\_of\_weighted\_adjacency}, \code{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}, \code{block\_tail\_le\_of\_one\_vector}, \code{median\_abs\_le\_of\_independent\_part\_vector}, \code{median\_abs\_le\_sqrt\_two\_of\_cross\_neighbor\_difference}, \code{cubic\_adjacency\_tail\_counts}, \code{edgeIncidence\_mul\_transpose}, \code{edgeIncidence\_transpose\_mul}, \code{lineGraph\_median\_abs\_le\_seven\_fifths}, \code{squareFree\_regular\_fourth\_diag}, \code{cubic\_squareFree\_fourth\_trace}, \code{lineGraph\_squareFree\_cubic\_median\_abs\_le\_seven\_fifths}, \code{projectivePlanePolynomial\_diagonal\_zero}, \code{projectivePlanePolynomial\_indefinite}, \code{degreeEight\_moment\_matching\_tail\_obstruction}, \code{no\_degreeEight\_tail\_majorant}. \\
 Thm.~\ref{thm:non-pp-gaps}(a), Thm.~\ref{thm:br6}; \pathcode{lean/Conjectures/Mohar/Extensions/NonProjectivePlaneGaps.lean}, $1{,}375$ LOC, $10$: \code{bruck\_ryser\_order\_six}, \code{not\_hasProjectivePlane\_six}, \code{projectivePlane\_spectral\_defect}, \code{mohar\_non\_pp\_upper\_gap}, \code{mohar\_non\_pp\_triangle\_free\_lower\_gap}, \code{mohar\_d4\_connected\_nonbipartite\_upper\_gap}, \code{mohar\_d7\_upper\_gap}, \code{mohar\_d7\_triangle\_free\_lower\_gap}, \code{mohar\_d11\_upper\_gap}, \code{mohar\_d11\_triangle\_free\_lower\_gap}. \\
 \bottomrule
 \end{tabular}
@@ -927,7 +949,7 @@ Thm.~\ref{thm:non-pp-gaps}(a), Thm.~\ref{thm:br6}; \pathcode{lean/Conjectures/Mo
 \toprule
 Statement & Principal declaration(s) & Module \\
 \midrule
-Theorem~\ref{thm:conj62}(d) (majority criteria) & \pathcode{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}, \pathcode{lower\_median\_ge\_neg\_one\_of\_induced\_cliques}, \pathcode{median\_abs\_le\_sqrt\_two\_of\_cross\_neighbor\_difference}, \pathcode{projectivePlanePolynomial\_indefinite} & \pathcode{Extensions/Conjecture62Extensions.lean} \\
+Theorem~\ref{thm:conj62}(c) (majority criteria) & \pathcode{median\_abs\_le\_sqrt\_two\_of\_induced\_paths}, \pathcode{lower\_median\_ge\_neg\_one\_of\_induced\_cliques}, \pathcode{median\_abs\_le\_sqrt\_two\_of\_cross\_neighbor\_difference} & \pathcode{Extensions/Conjecture62Extensions.lean} \\
 Theorem~\ref{thm:conj62}(a) (girth moments) & \pathcode{girth7\_adjacency\_moments} & \pathcode{Extensions/Conjecture62Girth.lean} \\
 Theorem~\ref{thm:conj64}(a) & \pathcode{petersenRook\_lower\_median\_le\_neg\_two} & \pathcode{Extensions/Conjecture64Disproof.lean} \\
 Theorem~\ref{thm:br6} & \pathcode{bruck\_ryser\_order\_six}, \pathcode{not\_hasProjectivePlane\_six} & \pathcode{Extensions/NonProjectivePlaneGaps.lean} \\
@@ -941,7 +963,52 @@ Analytic large-$d$ certificates & \pathcode{mohar\_large\_d\_neg\_tail\_lt}, \pa
 \end{tabularx}
 \end{table}
 
-Static scans confirm zero occurrences of \code{sorry}, \code{sorryAx}, \code{admit}, \code{native\_decide}, \code{axiom}, \code{unsafe}, \code{implemented\_by}, \code{extern}, or \code{csimp}. Axiom audits via \code{scripts/check\_repo.py} and \code{scripts/verify\_axioms.sh -{}-profile standard\_only} show all $64$ declarations have axioms within $\{\text{\code{propext}},\; \text{\code{Classical.choice}},\; \text{\code{Quot.sound}}\}$. All $52$ modules build via \code{bash scripts/build\_all.sh} (\code{lake build Conjectures}); non-Lean rational certificates live in the companion research archive.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Local module & Source lines & Public theorems \\
+\midrule
+\pathcode{AverageDegree} & 347 & 5 \\
+\pathcode{BoundedPool11} & 129 & 2 \\
+\pathcode{BoundedPool7} & 142 & 2 \\
+\pathcode{CombinedDefect} & 565 & 3 \\
+\pathcode{HighTriangle} & 180 & 1 \\
+\pathcode{HighTriangle11} & 77 & 1 \\
+\pathcode{HighTriangle7} & 128 & 1 \\
+\pathcode{LaplacianBound} & 323 & 1 \\
+\pathcode{Primal} & 309 & 2 \\
+\pathcode{Primal11} & 405 & 4 \\
+\pathcode{Primal7} & 466 & 4 \\
+\pathcode{PrimalPool} & 55 & 2 \\
+\pathcode{Quartic78} & 265 & 8 \\
+\pathcode{SixthDefect} & 357 & 5 \\
+\pathcode{StarBridges} & 379 & 1 \\
+\pathcode{StarInertia} & 276 & 1 \\
+\pathcode{LocalCertificates} & 46 & 2 \\
+\midrule
+Total & 4,449 & 45 \\
+\bottomrule
+\end{tabular}
+\caption{The 17 local modules. All are under \pathcode{Extensions/} except
+\pathcode{LocalCertificates.lean}. The study guide lists all declarations by
+fully qualified name and links to their source.}
+\label{tab:local-trace}
+\end{table}
+
+The \code{standard\_only} axiom audit admits only
+$\{\text{\code{propext}},\text{\code{Classical.choice}},\text{\code{Quot.sound}}\}$.
+From the repository root, build and audit the two declarations owned by the
+local entry module as follows. The study guide gives per-module commands for
+all $45$ local theorems.
+\begin{verbatim}
+lake build Conjectures.Mohar.LocalCertificates
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.Mohar.LocalCertificates \
+  MoharGeneral.sixth_moment_defects \
+  MoharExtensions.quartic78_matching_measures
+\end{verbatim}
 
 % ============================================================================
 \section{Open Problems}
@@ -966,8 +1033,9 @@ Does every connected non-bipartite graph with $\Delta(G) \le 4$ satisfy $|\lambd
 For $d = 7$ ($M_3 \in [0.029658, 10.1)$) and $d = 11$ ($M_3 \in [0.015661, 15.75)$), establish a uniform strict negative-median gap below $\sqrt{d-1}$ and determine $R(7), R(11)$. In particular, is $R(7) = \sqrt{5}$ and $R(11) = 3$ (attained by $PG(2,5)$ and $PG(2,9)$)?
 \end{problem}
 
-\begin{problem}[Complete Lean~4 Formalization of Analytic and Sixth-Moment Results]
-Formalize in Lean~4 the remaining mathematically and pure-rationally verified results---Theorem~\ref{thm:conj64}(c--e), Theorem~\ref{thm:sixth-defect}, the high-triangle dual certificates of Theorem~\ref{thm:non-pp-gaps}(c)---and the $10$-order projective plane nonexistence theorem (currently carried as an explicit hypothesis in the formalization).
+\begin{problem}[Formalize Nonexistence of the Order-$10$ Projective Plane]
+Formalize the Lam--Thiel--Swiercz nonexistence theorem in Lean~4 to
+discharge the explicit order-$10$ premise of the non-projective-plane gaps.
 \end{problem}
 
 % ============================================================================

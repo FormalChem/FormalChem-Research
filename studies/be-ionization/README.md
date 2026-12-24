@@ -11,7 +11,11 @@ An improved rigorous ionization bound for beryllium, $N_c(4) \le 6$, via a zero-
 
 ## Key result
 
-The four headline Lean theorems are verified relative to an explicit five-field spectral interface whose analytic content is proved in the paper; satisfiability of the interface (a `Nonempty AtomicSpectralModel` witness) is not proved in Lean, and the Lean toolchain is `leanprover/lean4:v4.36.0`. Exact-rational certificate data are archived under `evidence/cert/`.
+Lean 4.36.0 checks the local Riccati proof introduced in `ca019659`: nine public theorems in `LocalRiccati.lean` and one in `Main.lean`, all `standard_only`. The eight source modules total 1,723 lines and contain 48 public theorems, including supporting results outside the stated audit sets. The 23 baseline audited declarations and 10 new local theorems form distinct audit sets.
+
+On each open knot interval the kernel proves $r>0$, $Q(r)\ne0$, a genuine `HasDerivAt`, the exact identity $R_{\mathrm{seg}}=r a^2Q^2(2W-y'-y^2)$, and $y'+y^2\le2W$ from the segment certificate. It verifies the matching one-sided limits at ordinary nodes and the tail junction. At a cut $c$, $Q(c)=0$ and $y(r)-1/(r-c)$ tends to zero from both sides.
+
+The four headline results still assume `AtomicSpectralModel`. Its five continuous analytic fields are HVZ monotonicity, closed-shell Rayleigh–Ritz, weighted particle removal with Pauli/Ky Fan occupation, centrifugal negative-index monotonicity, and the Riccati supersolution-to-negative-index criterion. These fields are justified in the paper or its references, not proved in Lean for the Coulomb operator. No `Nonempty AtomicSpectralModel` witness is proved in Lean. The rational certificate data are in `evidence/cert/`.
 
 ## Verify
 
@@ -19,10 +23,42 @@ The four headline Lean theorems are verified relative to an explicit five-field 
 lake build Conjectures.BeIonization.Main
 ```
 
+The local declarations and their source lines are listed in §8 of the paper. From the repository root, after building:
+
+```bash
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.BeIonization.LocalRiccati \
+  BeIonization.RadialRiccati.hasDerivAt_eval \
+  BeIonization.RadialRiccati.Q_ne_iff \
+  BeIonization.RadialRiccati.segment_identity \
+  BeIonization.RadialRiccati.interior_regular \
+  BeIonization.RadialRiccati.closed_segment_regular \
+  BeIonization.RadialRiccati.segment_supersolution \
+  BeIonization.RadialRiccati.ordinary_junction \
+  BeIonization.RadialRiccati.tail_junction \
+  BeIonization.RadialRiccati.cut_junction
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.BeIonization.Main \
+  BeIonization.riccati_segment
+```
+
 ## Contents
 
-- `paper/` — 23-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 24-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — rational certificates (`cert/`) and superseded `paper_archive/` drafts (preserved in the tag `v2.0-pre-cleanup-archive`).
+
+## Page guide (24-page PDF)
+
+| Content | Pages |
+|---|---|
+| Introduction, setting, and negative spectral index (§§1–2) | 2–5 |
+| Removal and occupation criterion (§3) | 5–10 |
+| Trial function, constant screen, and Riccati certificates (§§4–6) | 10–15 |
+| Main theorem assembly (§7) | 15 |
+| Formalization and trust boundary (§8); Tables 3–5 and Figure 2 | 16–18 |
+| Obstructions and research disclosure (§§9–10) | 18–21 |
+| Reproducibility and Bernstein criteria (§11 and Appendix A) | 21–23 |
+| References | 23–24 |
 
 ## See also
 

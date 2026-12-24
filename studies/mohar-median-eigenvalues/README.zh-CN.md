@@ -4,7 +4,7 @@
 
 - **英文原题**：*Resolution of Mohar's Median Eigenvalue Conjecture, Disproof of the Average-Degree Variant, and Quantitative Spectral Gaps*
 - **论文全文**：[main.pdf](paper/main.pdf)（23 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
-- **Lean 4 形式化目录**：[`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)（`General/`、`Extensions/`、`D4/`，共 64 条导出声明）
+- **Lean 4 形式化目录**：[`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)（`General/`、`Extensions/`、`D4/`，64 条原有导出声明与 45 条新增公开定理）
 
 ---
 
@@ -44,12 +44,12 @@ $$\lambda_h(G) < \sqrt{10} - \frac{1}{4\,572\,158\,008\,704}\quad (d=11,\ \text{
 
 | 问题 / 结论 | 关键刻画或常数 | 证明状态与验证层级 | 章节 |
 | :--- | :--- | :--- | :---: |
-| Mohar 猜想（所有 $d\ge 2$） | $|\lambda_h|,|\lambda_\ell|\le\sqrt{d-1}$；$d\ge 40$、$d=k^2+1$、$32$ 个非平方度、$d=2$ | Lean 4 无条件验证（64 条声明中的 Theorem 1.1 部分） | §1.1, §2 |
+| Mohar 猜想（所有 $d\ge 2$） | $|\lambda_h|,|\lambda_\ell|\le\sqrt{d-1}$；$d\ge 40$、$d=k^2+1$、$32$ 个非平方度、$d=2$ | Lean 4 无条件验证（Theorem 1.1） | §1.1, §2 |
 | 猜想 6.4 不连通反例 | $G_0=\mathrm{Petersen}\sqcup(K_4\square K_4)$，$\bar d=63/13$，$\lambda_\ell=-2$，反例区间 $[63/13,5)$ | Lean 4 验证（Theorem 1.2(a)） | §3.1 |
 | 猜想 6.4 连通反例 | $16$ 顶点、$39$ 边 $E_8$ 根图，$\bar d=39/8$，$\lambda_\ell=-2$，区间 $[39/8,5)$ | Lean 4 验证（Theorem 1.2(b)） | §3.1 |
-| 猜想 6.4 正向情形 | $\min_i|\lambda_i|\le\sqrt{\max(2,\bar d)-1}$；对任意二分图及任意实数 $d\ge2$ 成立；整数 $d$ 且 $\alpha\ge n/2$ 时成立 | 解析证明 / 精确有理算术（Theorem 1.2(c–d)） | §3.2 |
-| 猜想 6.4 障碍 | rank-$2$ 预解式排除简单星桥并；$250$ 点四矩有理多重集 $\{10^{(1)},(9/5)^{(125)},(-235/124)^{(124)}\}$ | 精确有理验证（Theorem 1.2(e)、Prop. 3.1、Remark 3.2） | §3.3 |
-| 猜想 6.2（$\Delta\le4$ 连通非二分） | 围长 $\ge7$ 时 $\le5/4$；稀疏短圈与 $C_4$-free 三次线图时 $\le7/5$；$22$ 顶点围长 $5$ 障碍；$78$ 顶点围长 $6$ 的 $8$ 阶矩不可行（图的存在、围长和迹元组由外部计算提供；Lean 验证的是该存储元组上的矩匹配测度与多项式障碍） | Lean 4 验证主要上界与矩障碍；尚未完全解决 | §5, Theorem 1.4 |
+| 猜想 6.4 正向情形 | $\min_i|\lambda_i|\le\sqrt{\max(2,\bar d)-1}$；对任意二分图及任意实数 $d\ge2$ 成立；整数 $d$ 且 $\alpha\ge n/2$ 时成立 | Lean 4 内核验证（Theorem 1.2(c–d)） | §3.2 |
+| 猜想 6.4 障碍 | 排除外置单点枢纽和内置块枢纽两种简单星桥；$250$ 点四矩有理多重集 $\{10^{(1)},(9/5)^{(125)},(-235/124)^{(124)}\}$ | Lean 4 验证两类星桥排除与多重集（Theorem 1.2(e)） | §3.3 |
+| 猜想 6.2（$\Delta\le4$ 连通非二分） | 围长 $\ge7$ 时 $\le5/4$；稀疏短圈与 $C_4$-free 三次线图时 $\le7/5$；$22$ 顶点围长 $5$ 障碍；$78$ 顶点围长 $6$ 的 $8$ 阶矩不可行（Lean 从原始邻接表验证 4-正则、连通、非二分、围长恰为 6、九个谱矩及其匹配测度与障碍） | Lean 4 验证主要上界与矩障碍；尚未完全解决 | §5, Theorem 1.4 |
 
 ---
 
@@ -86,13 +86,12 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-论文的机器验证部分覆盖 **64 条导出声明**，按目录分为 `General/` 中的 7 条、`Extensions/` 中的 53 条与 `D4/` 中的 4 条独立导出；按命名空间分为 `MoharGeneral` 17 条（其中 `Extensions/NonProjectivePlaneGaps.lean` 导出其中的 10 条）、`MoharExtensions` 43 条与 `MoharD4` 4 条。所有声明在 Lean 4 `v4.36.0` 与 Mathlib `v4.36.0` 下检查，配置 `autoImplicit = false` 与 `relaxedAutoImplicit = false`，静态扫描不含 `sorry`、`sorryAx`、`admit`、`native_decide`、`axiom`、`unsafe`、`implemented_by`、`extern`、`csimp`，传递公理均限制在 $\{\mathrm{propext},\ \mathrm{Classical.choice},\ \mathrm{Quot.sound}\}$ 三条标准公理内。表 4（§6.2）逐模块列出了声明与行数：`MoharTheorem.lean`（含 45 个依赖，其中包含 `D4/` 6 个模块 2,599 行）共 8,807 行、`MoharAllD.lean` 155 行（以上合为 47 个唯一模块 8,965 行），外加 5 个 `Extensions/` 模块（`Conjecture64Disproof.lean` 208 行、`Conjecture64Connected.lean` 301 行、`Conjecture62Girth.lean` 676 行、`Conjecture62Extensions.lean` 1,032 行、`NonProjectivePlaneGaps.lean` 1,375 行，合计 3,594 行），总计 52 个唯一模块、12,559 行代码。
+Lean 4.36.0 / Mathlib 4.36.0 使用 `standard_only` 核验 64 条原有导出声明与 45 条新增公开定理。新增 17 个模块、4,449 行；当前源码共 69 个模块、17,008 行。整合提交 `4a4e7449` 新增 `LocalCertificates.lean` 与 6 个原始测度/区间模块（共 7 个模块），其余 10 个新增模块陆续进入此前的实现提交。论文表 4–6 提供模块对应，[英文导读](README.md#local-theorem-audit)列出 45 条声明的完整命名空间、源码行号和逐模块审计命令。
 
-需要明确三条边界：
-
-- **`d = 11` 的条件性**：Theorem 1.3(a) 关于 $d=11$ 的谱隙以“不存在 $10$ 阶有限射影平面”为条件；该不存在性本身尚未在论文中形式化，属于显式假设，而 $d=7$ 由论文内自足的形式化 $6$ 阶 Bruck–Ryser 定理（Theorem 4.1，§4.1）无条件支撑。
-- **Acharya–Jiang–Zhang 猜想 6.2 并未完全解决**：Theorem 1.4 仅对围长 $\ge7$、满足短圈稀疏条件的无三角形图、满足 $\mathrm{tr}(A_H^4)\le\frac{63}{4}|V(H)|$ 的三次图线图、以及特定诱导子图/平衡划分条件给出 $\sqrt{2}$ 内或更紧的界（$5/4$、$7/5$）；$22$ 顶点图说明通用的 $\{K_1,K_2,P_3\}$ 多数障碍界在围长 $5$ 失效，$78$ 顶点图的 8 阶矩见证说明度数 $\le8$ 的矩主函数在围长 $6$ 不可能闭合（该 $78$ 顶点图的存在性、围长与迹元组由外部计算提供，Lean 验证的是该存储矩元组上的矩匹配测度与多项式障碍）。一般连通非二分四次图仍是开放问题（§7，问题 7.3）。
-- **未形式化的解析与精确有理结果**：Theorem 1.2(c–e)、Theorem 1.3(b–c) 及 Theorem 4.3 由完整代数证明与精确 `Fraction` 有理证书验证，但未进入 Lean 4 内核；其中 `verify_analytic.py` 检查 $d\ge40$ 及 $999\,961$ 个整数度数 $d\in[40,10^6]$，`verify_general.py` 交叉复核 $[6,74]$ 的全部 $63/63$ 个非平方度数，高三角形对偶与中线 $M_3$ 线性规划障碍分别由 `non_pp_neg_triangle/verify.py`、`non_pp_rd/verify_bounds.py` 及 `certificates.jsonl` 给出。第 7 节的问题 7.5 明确列出将上述结果及 $10$ 阶射影平面不存在性完全形式化的目标。
+- **新增证明**：Theorem 1.2(c–e) 覆盖最小绝对特征值、实数参数二分图、大独立集整数参数中位界、两种简单星桥与 250 元有理多重集；Theorems 1.3(b–c)、4.3 覆盖精确低三角形密度间隙、两套高密度对偶、加权 Laplacian 恒等式及两条缺陷下界。
+- **两类证书不可混淆**：Lean 在 `HighTriangle7.lean` 检查 89 个对偶叶区间（左 48、右 41），在 `HighTriangle11.lean` 检查 43 个（左 18、右 25）；78／38 是历史证书的统计。四份端点测度及其凸组合满足完整 LP 约束池，覆盖 $[0.031,10.075]$ 与 $[0.016,15.725]$；另外两份内部测度仅按各自较小的原始约束池核验。
+- **$d=11$ 的条件性**：Theorem 1.3(a–b) 的 $d=11$ 非射影平面谱隙显式假设 `¬ HasProjectivePlane 10`（Lam–Thiel–Swiercz）。$d=7$ 由内核中的 6 阶 Bruck–Ryser 定理支撑；高密度对偶不使用 10 阶不存在性。
+- **AJZ 猜想 6.2 仍未完全解决**：围长、短圈、三次图线图和诱导子图条件下的上界不等于一般情形。Lean 从 78 顶点图的原始边表核验 4-正则、连通、非二分、围长恰为 6，并将其前九个谱矩与既有证书及两份矩匹配测度对应。该结论排除的是只用这些矩的低阶多项式证明，不是对猜想的反例。
 
 ---
 
@@ -102,10 +101,10 @@ flowchart TD
 
 建议按以下顺序阅读（页码对应 23 页版 `main.pdf`）：
 
-1. **Theorem 1.1–1.4**（§1.1 起于 p.3，§1.2 起于 p.4 并延至 p.5）：先掌握四条主定理与精确常数，并对照 §1.2 的验证层级与开放边界。
+1. **Theorem 1.1–1.4**（§1.1 起于 p.2，§1.2 在 p.4）：先掌握四条主定理与精确常数，并对照 §1.2 的验证层级与开放边界。
 2. **§2.1–§2.4**（p.5–10）：按“矩不等式与结式证书 → Pillar A/C 与 $d=2$ → Pillar B 五区间解析族 → Pillar D 有限度数反射证书”的顺序理解完整证明；Table 1 在 p.10。其中 $d=7$ 的奇度楔形不等式（§2.1）与 32 个有限非平方度数的纯核反射证书（§2.4）值得重点核对。
 3. **§3.1–§3.3**（p.10–13）：检查两个反例图（$26$ 顶点 $G_0$ 与 $16$ 顶点 $E_8$ 根图 $G_{\mathrm{conn}}$，Table 2 在 p.11、Figure 1 在 p.11）、正向定理的 Schur 补证明以及 $250$ 点四矩障碍。
 4. **§4.1–§4.4**（p.13–16）：先看 Theorem 4.1 的 $6$ 阶 Bruck–Ryser 有理证明，再看 $P_d^2$ 缺陷、$Q(x)$ 第六矩缺陷（Table 3 在 p.16）与高三角形/中三角形线性规划相变窗口。
-5. **§5–§7**（p.16–23）：按围长、三次线图、诱导子图判据、8 阶矩不可行与 $n\le12$ 普查阅读猜想 6.2 的部分结果（p.16–19）；§6（p.19–22）核对 Figure 2（p.20）、Table 4（p.21）、Table 5（p.21）的 Lean 模块与声明对应；最后阅读 §7 的五个开放问题（p.22），参考文献在 p.22–23。
+5. **§5–§7**（p.17–23）：按围长、三次线图、诱导子图判据、8 阶矩不可行与 $n\le12$ 普查阅读猜想 6.2 的部分结果（p.17–19）；§6（p.19–22）核对 Figure 2（p.20）、Table 4（p.21）、Table 5（p.21）、Table 6（p.22）的 Lean 模块与声明对应；最后阅读 §7 的五个开放问题（p.22），参考文献在 p.23。
 
 关键文件：`main.tex` 为论文源文件（23 页），`main.pdf` 为编译结果，[`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 用于复核仓库声明哈希；Lean 4 代码位于 [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)，解析与有理证书脚本位于论文所在的研究档案目录中。

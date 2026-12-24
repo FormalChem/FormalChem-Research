@@ -106,7 +106,7 @@ occupation margin is at least $+49/200$~Ha $=+0.245$~Ha for all $N\ge7$, with
 equality at $N=7$, and grows with slope $\tau_2+g=6/35$.  All
 finite-dimensional components --- the $1$D/$2$D Bernstein criteria, the
 trial-energy bound, the screen inequality, the four Riccati certificates and
-the occupation arithmetic --- are verified by the \textsf{Lean}~4.36.0 kernel
+the local Riccati reduction and junctions, and the occupation arithmetic --- are verified by the \textsf{Lean}~4.36.0 kernel
 with \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as the
 only axioms, with no \texttt{sorry}, \texttt{admit}, \texttt{axiom},
 \texttt{native\_decide} or \texttt{ofReduceBool}; the four headline theorems are
@@ -129,7 +129,7 @@ moments. The finite-dimensional components---the 1D/2D integer-scaled Bernstein
 criteria, the exact rational Slater--Condon trial energy
 $E_{\mathrm{trial}}(4,1)<-289/20$, the 11-leaf bivariate screen certificate, the
 four Riccati certificates ($160$ depth-zero rational intervals) and their
-checker soundness---are unconditional kernel theorems in Lean~4.36.0. The four
+checker soundness, the local Riccati identity, and the junction limits---are unconditional kernel theorems in Lean~4.36.0. The four
 headline theorems are kernel-verified relative to an explicit five-field
 spectral interface; no witness establishing that the interface is nonempty is
 proved in Lean. Field~3 of the interface is the composite removal-and-occupation
@@ -311,13 +311,13 @@ ordered-radius simplex used in earlier implementations
 \cite{nam2012,shelley2026}; the price is that the screen works only for
 $N\ge7$, where $7\cdot\frac{791}{1000}>5.427$.
 
-Every finite-dimensional claim is verified in the \Lean{} kernel; the independent
-exact-rational Python replay scripts are not included in this consolidated
-archive. The seven Lean modules comprise $1{,}331$ lines and compile in
-$251$~s of wall time; $23$ declarations pass an axiom audit with exact axiom
-set $[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$, and
-no source contains \texttt{sorry}, \texttt{admit}, \texttt{axiom},
-\texttt{native\_decide} or \texttt{ofReduceBool}. Nineteen are unconditional;
+The certificate arithmetic and local Riccati arguments are verified in the
+\Lean{} kernel. The independent exact-rational Python replay scripts are not
+included in this archive. The eight Lean modules comprise $1{,}723$ lines.
+Of the $48$ public theorems in these sources, the $23$-declaration baseline
+audit and the $10$ new local Riccati theorems
+use the \code{standard\_only} profile. Of these $33$ audited declarations,
+$29$ do not require the spectral interface;
 the four headline statements are proved under an explicit five-field spectral
 hypothesis isolating the infinite-dimensional functional analysis not yet in
 Mathlib. Field~3 is Theorem~\ref{thm:criterion-intro}, proved here in full;
@@ -1353,39 +1353,39 @@ leaving discriminant $\frac{17}{100}$ at $N=7$.
 
 All sources live in \code{lean/Conjectures/BeIonization/} and
 compile with \textsf{Lean}~4.36.0 \cite{demoura2021} against Mathlib
-\cite{mathlib2020}.  The seven modules are listed in Table~\ref{tab:lean}.
+\cite{mathlib2020}.  The eight modules are listed in Table~\ref{tab:lean}.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{0.60\textwidth}@{}}
 \toprule
-module & lines & compile & content \\
+module & lines & content \\
 \midrule
-\code{Bernstein} & $301$ & $23$~s &
+\code{Bernstein} & $309$ &
 $1$D/$2$D integer-scaled Bernstein positivity, De Casteljau subdivision,
 Taylor-shift check; soundness \\
-\code{NeutralBeTrial} & $79$ & $26$~s &
+\code{NeutralBeTrial} & $79$ &
 $1s/2s$ orthogonality, exact Slater--Condon energy, bound $\le-289/20$ \\
-\code{HomogeneousBe7} & $467$ & $61$~s &
+\code{HomogeneousBe7} & $467$ &
 $11$-leaf bivariate certificate, Legendre--Laplace kernels, Cauchy estimate,
 screen for $N\ge7$ \\
-\code{RadialRiccati} & $88$ & $23$~s &
+\code{RadialRiccati} & $88$ &
 \code{RiccatiCert}, reduced segment and tail polynomials,
 \code{checkRiccatiCert} and soundness \\
-\code{SpectralFramework} & $83$ & $22$~s &
+\code{LocalRiccati} & $363$ &
+real segment derivative and identity, supersolution inequality and junction limits \\
+\code{SpectralFramework} & $83$ &
 five-field record \code{AtomicSpectralModel}; no \code{axiom} \\
-\code{RiccatiData} & $252$ & $83$~s &
+\code{RiccatiData} & $252$ &
 four certificates as data and kernel-checked validity proofs \\
-\code{Main} & $61$ & $13$~s &
-assembly of the four headline theorems \\
+\code{Main} & $82$ &
+four headline theorems and \code{riccati\_segment} \\
 \midrule
-total & $1{,}331$ & $251$~s & full build and audit: $1{,}177.79$~s wall \\
+total & $1{,}723$ & eight modules \\
 \bottomrule
 \end{tabular}
-\caption{Lean modules, sizes and compile times in the latest complete audit
-(wall-clock values from the verification audit log; each module compiled
-in dependency order with two logical CPUs).}
+\caption{Lean modules and source line counts for the updated development.}
 \label{tab:lean}
 \end{table}
 
@@ -1494,10 +1494,25 @@ registered statement hash.)
 Field~3 is stated for $4\le N$, but its screen hypothesis (b) is unsatisfiable for $N\le6$
 (for example, along the regular-tetrahedral escape channel the left-hand side tends to
 $-\infty$, with coefficient $3\sqrt6-16<0$), so its effective range is $N\ge7$, matching the
-instantiation in \code{Main.lean}. In the Riccati layer, \code{RiccatiCertValid} asserts only
-nonnegativity of the segment and tail polynomials plus the node structure; the algebraic
-reduction \code{lem:reduced} ($R_{\mathrm{seg}}=r a^2 Q^2(2W-y'-y^2)$) is not formalized, and
-the passage from a supersolution to the negative-index bound is Field~5.
+instantiation in \code{Main.lean}.
+
+\paragraph{Local Riccati proof.}
+At commit \code{ca019659}, \code{LocalRiccati.lean} proves nine public
+lemmas in namespace \code{BeIonization.RadialRiccati} (source lines in
+parentheses): \code{hasDerivAt\_eval} (38), \code{Q\_ne\_iff} (71),
+\code{segment\_identity} (135), \code{interior\_regular} (195),
+\code{closed\_segment\_regular} (206), \code{segment\_supersolution} (222),
+\code{ordinary\_junction} (245), \code{tail\_junction} (260), and
+\code{cut\_junction} (350). The tenth theorem,
+\code{BeIonization.riccati\_segment} (\code{Main.lean}, line 69), bundles
+$r>0$, $Q(r)\ne0$, a genuine \code{HasDerivAt}, the exact reduction
+$R_{\mathrm{seg}}=r a^2 Q^2(2W-y'-y^2)$ of Lemma~\ref{lem:reduced}, and
+$y'+y^2\le 2W$ from the existing segment certificate on each open interval.
+The one-sided limits agree at ordinary nodes and match the tail profile
+$\alpha/r$ at the last node. At a cut $c$, $Q(c)=0$ and
+$y(r)-1/(r-c)\to 0$ from both sides. The tail polynomial nonnegativity is
+checked separately in \code{RadialRiccati.lean}; the analytic implication
+from the supersolution to the negative-index bound remains Field~5.
 In \code{Bernstein.lean}, the declarations \code{boxes\_sound} and
 \code{checkSubdivided\_sound} are retained but unused by any downstream declaration.
 
@@ -1527,13 +1542,14 @@ Lemma~\ref{lem:pauli}.
 \end{remark}
 
 The script \code{scripts/verify\_axioms.sh} checks each listed declaration
-for theorem status, expected type, and axiom set contained in the standard
-three.  All $23$ declarations pass with exact set
+for ownership in its defining module and verifies that its transitive axiom
+set is contained in the standard three (and compares against an expected
+statement type when \code{--statement-module} is supplied).  The baseline $23$ declarations pass with exact set
 $[\code{propext},\code{Classical.choice},\code{Quot.sound}]$: $6$ in
 \code{Bernstein}, $4$ in \code{NeutralBeTrial}, $4$ in
 \code{HomogeneousBe7}, $1$ in \code{RadialRiccati}, $4$ in
 \code{RiccatiData} (unconditional) and $4$ in \code{Main} (conditional on
-$M$).  Scanning all seven sources for \code{sorry}, \code{admit},
+$M$).  The $10$ local Riccati theorems also pass the standard-only profile. Scanning the eight sources for \code{sorry}, \code{admit},
 \code{axiom}, \code{native\_decide} and \code{ofReduceBool} returns zero
 matches. The standalone generator that would regenerate \code{RiccatiData.lean} from
 \code{studies/\allowbreak be-ionization/\allowbreak evidence/\allowbreak cert/\allowbreak riccati\_certs.json} is not included in this consolidated archive; the committed
@@ -1545,7 +1561,7 @@ soundness (\code{Bernstein}); the trial orthogonality and exact rational
 Slater--Condon energy (\code{NeutralBeTrial}), with bound $-289/20$; the
 $11$-leaf certificate, Legendre--Laplace bound, tangent estimate and screen
 for $N\ge7$ (\code{HomogeneousBe7}); and the Riccati checker and data
-(\code{RadialRiccati}, \code{RiccatiData}).  Relative to
+(\code{RadialRiccati}, \code{RiccatiData}), including the separate local reduction and junction theorems. Relative to
 the interface it certifies the four headline statements, not the HVZ
 theorem, the many-body min--max principle, or the infinite-dimensional
 supersolution criterion (Fields 1, 2, 4, 5, with named sources); Field 3 is
@@ -1569,12 +1585,13 @@ proved on paper here.
 ]
 \node[acc, text width=4.6cm] (kern) at (2.5,7.0)
   {\textbf{Kernel-checked layer (unconditional)}\\
-   19 declarations in Lean~4.36.0\\
+   29 audited declarations in Lean~4.36.0\\
    \code{Bernstein}: 1D/2D Bernstein criteria (6)\\
    \code{NeutralBeTrial}: $E_{\rm trial}<-289/20$ (4)\\
    \code{HomogeneousBe7}: 11-leaf screen, $N\ge7$ (4)\\
    \code{RadialRiccati}+\code{RiccatiData}:\\
-   four certificates, 160 intervals (5)};
+   four certificates, 160 intervals (5)\\
+   Local Riccati reduction and junctions (10)};
 \node[tbox, text width=4.6cm] (p4) at (2.5,3.8)
   {\textbf{P4 occupation count (paper)}\\
    Pauli/Ky Fan margin\\
@@ -1822,11 +1839,11 @@ the screen arithmetic and the occupation margin --- is verified in the
 \textsf{Lean}~4.36.0 kernel by exact rational or integer arithmetic, with no
 floating point; the independent exact-rational replay scripts are not included
 in this consolidated archive.  \emph{Formal
-statements:} the $23$ audited declarations depend only on \code{propext},
+statements:} the $33$ audited declarations depend only on \code{propext},
 \code{Classical.choice} and \code{Quot.sound}; no \code{sorry},
 \code{admit}, \code{axiom}, \code{native\_decide} or \code{ofReduceBool}
-occurs in the seven modules.  \emph{Analytic statements:} the criterion of
-Section~\ref{sec:criterion}, the reduction of Section~\ref{sec:riccati} and
+occurs in the eight modules.  \emph{Analytic statements:} the criterion of
+Section~\ref{sec:criterion}, the radial index argument of Section~\ref{sec:riccati} and
 the estimates of Section~\ref{sec:screen} are proved in the text, with
 constants recomputed by hand and cross-checked against certificate data; the
 provenance of each unformalized interface field is in Table~\ref{tab:prov}.
@@ -1841,7 +1858,7 @@ The certificate data are stored in machine-readable form under
 accompanied by exact rational certificate data; the standalone replay script and the
 generator of \code{RiccatiData.lean} are not included in this consolidated archive, and the
 committed Lean data module is verified directly by the kernel. The verification audit log
-records the compile times, axiom sets and wall-clock totals quoted in Table~\ref{tab:lean}.  No \emph{proved} result depends on floating point:
+records the baseline axiom sets and build timings; Table~\ref{tab:lean} reports current source sizes.  No \emph{proved} result depends on floating point:
 the bound $N_c(4)\le6$, the exact Slater--Condon trial energy, the screen and
 occupation arithmetic, and the exact-rational negative witnesses of
 Section~\ref{sec:n6} are all exact; floating-point computation, an optimizer
@@ -1861,31 +1878,42 @@ the standalone replay scripts are not included in this consolidated archive.
 The committed data in \code{studies/be-ionization/evidence/cert/} encode the trial
 energy, $11$-leaf certificate, $160$ Riccati intervals and occupation
 margin $+49/200$.
-\item Regenerate the Lean data module from the JSON and confirm byte-identity:
-the standalone generator is not included in this consolidated archive; the
-generated module is \code{lean/Conjectures/BeIonization/RiccatiData.lean}.
+\item The standalone JSON-to-Lean generator is not included in this archive.
+The generated module checked directly by the kernel is \code{lean/Conjectures/BeIonization/RiccatiData.lean}.
 \item Confirm absence of forbidden commands (expects no match, exit status $1$):
 \begin{verbatim}
 rg -n -w "sorry|admit|axiom|native_decide|ofReduceBool" \
   lean/Conjectures/BeIonization -g "*.lean"
 \end{verbatim}
-\item Compile the seven modules in dependency order:
+\item Compile the eight modules in dependency order:
 \begin{verbatim}
 lake build Conjectures.BeIonization.Main
 \end{verbatim}
 writes \code{.olean} files to \code{.lake/build/lib/lean/\allowbreak Conjectures/BeIonization/}.
-\item Audit the four headline theorems:
+\item Audit the headline theorems and local Riccati reduction:
 \begin{verbatim}
 ./scripts/verify_axioms.sh --profile standard_only \
   Conjectures.BeIonization.Main \
     BeIonization.be_nonbinding_ge_seven \
     BeIonization.be_nonbinding_seven \
     BeIonization.be_nonbinding_eight \
-    BeIonization.be_ionization_bound_le_six
+    BeIonization.be_ionization_bound_le_six \
+    BeIonization.riccati_segment
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.BeIonization.LocalRiccati \
+    BeIonization.RadialRiccati.hasDerivAt_eval \
+    BeIonization.RadialRiccati.Q_ne_iff \
+    BeIonization.RadialRiccati.segment_identity \
+    BeIonization.RadialRiccati.interior_regular \
+    BeIonization.RadialRiccati.closed_segment_regular \
+    BeIonization.RadialRiccati.segment_supersolution \
+    BeIonization.RadialRiccati.ordinary_junction \
+    BeIonization.RadialRiccati.tail_junction \
+    BeIonization.RadialRiccati.cut_junction
 \end{verbatim}
 \item Rebuild this manuscript:
 \begin{verbatim}
-cd manuscripts/be-ionization-arxiv && tectonic -X compile main.tex
+(cd studies/be-ionization/paper && tectonic main.tex)
 \end{verbatim}
 \end{enumerate}
 The $N=6$ diagnostics of Section~\ref{sec:n6} are reproduced by the

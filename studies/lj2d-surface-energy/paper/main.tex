@@ -72,14 +72,14 @@ All Lean~4 modules cited here are archived publicly at
 \begin{abstract}
 \sloppy
 \noindent
-We prove, and verify inside the pure Lean~4.36.0 kernel, shell-resolved $O(\sqrt{N})$ lower bounds for the surface energy of finite patches of the optimal triangular lattice under the \emph{untruncated} two-dimensional Lennard--Jones $(12,6)$ potential $\VLj(r)=r^{-12}-2r^{-6}$. With $\VLj(1)=-1$, unordered-pair energy $E_{\Lj}(T)=\tfrac12\sum_{x\neq y\in T}\VLj(|x-y|)$, equilibrium spacing $\astarr=(Z_{\Tri}(12)/Z_{\Tri}(6))^{1/6}=0.9901936363\ldots$ and bulk energy per particle $\etri=-\tfrac12 Z_{\Tri}(6)^{2}/Z_{\Tri}(12)=-3.3821234786\ldots$, every finite $T\subset\astarr\Tri$ with $N=|T|$ satisfies
+We prove, and verify inside the pure Lean~4.36.0 kernel, shell-resolved $O(\sqrt{N})$ lower bounds for the surface energy of finite patches of the triangular lattice at its energy-minimising spacing under the \emph{untruncated} two-dimensional Lennard--Jones $(12,6)$ potential $\VLj(r)=r^{-12}-2r^{-6}$. With $\VLj(1)=-1$, unordered-pair energy $E_{\Lj}(T)=\tfrac12\sum_{x\neq y\in T}\VLj(|x-y|)$, equilibrium spacing $\astarr=(Z_{\Tri}(12)/Z_{\Tri}(6))^{1/6}=0.9901936363\ldots$ and bulk energy per particle $\etri=-\tfrac12 Z_{\Tri}(6)^{2}/Z_{\Tri}(12)=-3.3821234786\ldots$, every finite $T\subset\astarr\Tri$ with $N=|T|$ satisfies
 \[
 E_{\Lj}(T)-N\etri\;\ge\;\frac{39053398016173}{10^{13}}\sqrt{N}-\frac{52322}{10^{5}}
 \;=\;3.9053398016173\,\sqrt{N}-0.52322 ,\quad N\ge 1,
 \]
-sharp at $N=1$ to within $3.68\times10^{-6}$, together with the pure-square-root bound $3.834967554736\sqrt{N}$ for $N\ge 2$ and the nearest-neighbour bound $3.451249\sqrt{N}-\tfrac12$. The mechanism is threefold and discrete: the exact triangular-lattice isoperimetric inequality $\bnd(T)^{2}\ge 48N-12$ for directed nearest-neighbour exits $\bnd(T)$, sharp on every hexagonal cluster and pinning the small-$N$ minima $\bnd=6,10,12,18$ at $N=1,2,3,7$; the exact cut identity $E_{\Lj}(T)-N\etri=\mathrm{cut}(T)$ with displacement regrouping $\sum_{d}(\#\partial_{d}T)\,\mathrm{bond}(d)=2\,\mathrm{cut}(T)$, converting a bulk-sized quantity into a boundary count; and a rotated-frame three-exit inequality for the $120^{\circ}$ rotation, valid for every nonzero displacement $d$, which sums the estimate over all shells. Its constant uses the full-lattice bond weight $-2\etri\approx 6.764$ rather than the nearest-neighbour weight $6|\VLj(\astarr)|\approx 5.977$; the ratio $1.1316$ is exactly the improvement from $3.4512$ to $3.9053$. Proposition~\ref{prop:S} records the exact-shell structure at $\astarr$: a single strict certificate realises the primal shell equalities, dual-ring vanishings, physical reciprocal-shell vanishings, and an exact Fourier representation of the lattice cut.
+sharp at $N=1$ to within $3.68\times10^{-6}$, together with the pure-square-root bound $3.834967554736\sqrt{N}$ for $N\ge 2$ and the nearest-neighbour bound $3.451249\sqrt{N}-\tfrac12$. We give a three-projection proof and a Lean~4 formalization of the classical triangular-lattice edge bound of Harborth \cite{Harborth1974}, used by Heitmann and Radin \cite{HeitmannRadin1980} for sticky disks. In directed-exit form it is $\bnd(T)^{2}\ge48N-12$ and gives the small-$N$ minima $\bnd=6,10,12,18$ at $N=1,2,3,7$. The surface estimate uses the exact lattice cut identity, regroups the cut by displacement, and applies a rotated three-exit estimate to every nonzero displacement to sum over all shells. Its constant uses the full-lattice bond weight $-2\etri\approx 6.764$ rather than the nearest-neighbour weight $6|\VLj(\astarr)|\approx 5.977$; their ratio, about $1.1316$, is the improvement factor. Separately, Proposition~\ref{prop:S} records the exact-shell structure at $\astarr$: a single strict certificate realises the primal shell equalities, dual-ring vanishings, physical reciprocal-shell vanishings, and an exact Fourier representation of the lattice cut.
 
-All theorems concern finite subsets of the \emph{fixed} lattice $\astarr\Tri$; the scope record of the audited modules carries \texttt{"off\_lattice": false}, and \emph{no} statement is made for arbitrary $N$-point configurations in $\R^{2}$. The constant $3.9053$ is an unconditional lower bound, not the sharp asymptotic Wulff surface tension; it is about $87.4\%$ of the value $\approx 4.47$ attained by hexagonal clusters in the limit, a numerical observation only. The off-lattice finite-$N$ problem, defect-free finite-$N$ monocrystalline rigidity, and sharp Wulff-shape convergence remain open. Every cited declaration was re-checked verbatim against the six Lean modules, and the development passed an independent cross-model blind review with no blocking findings and $40/40$ isolated module rebuilds.
+All theorems concern finite subsets of the \emph{fixed} lattice $\astarr\Tri$; the scope record of the audited modules carries \texttt{"off\_lattice": false}, and \emph{no} statement is made for arbitrary $N$-point configurations in $\R^{2}$. The constant $3.9053$ is an unconditional lower bound, not the sharp asymptotic Wulff surface tension; it is about $87.4\%$ of the value $\approx 4.47$ extrapolated from finite hexagonal clusters, a numerical observation only. The off-lattice finite-$N$ problem, defect-free finite-$N$ monocrystalline rigidity, and sharp Wulff-shape convergence remain open. Every cited declaration was re-checked verbatim against the six Lean modules, and the development passed an independent cross-model blind review with no blocking findings and $40/40$ isolated module rebuilds.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
@@ -128,7 +128,7 @@ Numerically $Z_{\Tri}(6)=6.3758815527\ldots$, $Z_{\Tri}(12)=6.0098139279\ldots$,
 \caption{Geometry and certified bounds. (a) The untruncated $(12,6)$ potential $\VLj(r)=r^{-12}-2r^{-6}$ with its minimum $\VLj(1)=-1$ and the optimal lattice scale $\astarr=0.9901936363\ldots$, where $\VLj(\astarr)=-0.9962897721\ldots$; dotted lines mark the lattice shells $r=\astarr\sqrt{q}$ for $q=1,3,4$. (b) The hexagonal patch $H_2\subset\astarr\Tri$ ($N=19$) with nearest-neighbour bonds; red arrows are the directed nearest-neighbour exits $\partial_{d}H_2$ ($d\in\bD$), giving $\bnd(H_2)=30$ and saturating $\bnd^{2}=48N-12=900$. (c) The three certified lower bounds of Table~\ref{tab:constants} against the exact hexagonal excess divided by $\sqrt{N}$ from Table~\ref{tab:hex} (calibration data, not a theorem).}\label{fig:geometry}
 \end{figure}
 
-The \emph{bulk} question---ground-state energy per particle and its minimisers for \eqref{eq:lj}---was settled in \cite{HuCompanion}, with pair energy per particle $-3.382123\ldots$ attained exactly by $\astarr\Tri$ in the thermodynamic limit. We address the complementary \emph{finite-$N$} question: how far above $N\etri$ must an $N$-particle patch lie, and is the excess bounded below by a constant times $\sqrt{N}$?
+The published literature treats free-density crystallization for the untruncated two-dimensional Lennard--Jones potential as open \cite{BlancLewin2015,BeterminZhang2015}. The unrefereed companion manuscript \cite{HuCompanion}, with a Lean development in the same repository, reports a thermodynamic-limit result identifying $\etri$ and the triangular lattice. Theorems~\ref{thm:A}--\ref{thm:F} do not depend on that result. We ask instead how far above $N\etri$ the energy of an $N$-site patch of $\astarr\Tri$ must lie.
 
 The exponent $\tfrac12$ is the standard surface-versus-volume scaling: an $N$-particle patch in two dimensions has $O(\sqrt{N})$ boundary particles, so a surface energy proportional to unsatisfied bonds grows like $\sqrt{N}$. For short-range potentials this heuristic is a theorem, most completely by Theil \cite{Theil2006} in two dimensions and Flatley--Theil \cite{FlatleyTheil2015} in three; see \cite{AuYeungFrieseckeSchmidt2012} for the Wulff formulation and \cite{BlancLewin2015} for the general landscape. For the \emph{untruncated} $(12,6)$ potential no such bound was available; we supply one on the lattice, with explicit constants.
 
@@ -136,9 +136,9 @@ The exponent $\tfrac12$ is the standard surface-versus-volume scaling: an $N$-pa
 
 \emph{Short-range crystallization.} Theil \cite{Theil2006} proved that minimisers of suitable short-range pair energies in the plane are triangular-lattice configurations up to boundary errors, via a Delaunay decomposition and a discrete isoperimetric argument; Flatley--Theil \cite{FlatleyTheil2015} extended this to three dimensions, and Au Yeung--Friesecke--Schmidt \cite{AuYeungFrieseckeSchmidt2012} recast the finite-$N$ problem as $\Gamma$-convergence to a Wulff functional.
 
-\emph{Long-range potentials.} The $(12,6)$ potential has neither a hard core nor finite range, and its Laplace density changes sign, so it is not completely monotone and the tools of Theil's class fail quantitatively. The bulk analysis used a Fourier minorant matched to every lattice shell \cite{HuCompanion}, giving an exact bulk constant and structural rigidity in the thermodynamic limit, but nothing about the $O(\sqrt{N})$ term.
+\emph{Long-range potentials.} The $(12,6)$ potential has neither a hard core nor finite range, and its Laplace density changes sign, so it is not completely monotone and the tools of Theil's class fail quantitatively. The companion manuscript uses a Fourier minorant matched to every lattice shell \cite{HuCompanion}; the surface estimate here does not use that certificate.
 
-\emph{Optimal lattices.} B\'etermin--Zhang \cite{BeterminZhang2015} study optimality among Bravais lattices in their fixed-density Lennard--Jones regimes; here the scale $\astarr$ follows directly by minimising the triangular-lattice Epstein-sum expression \eqref{eq:etri}, while the free-density arbitrary-configuration bulk bound is taken from \cite{HuCompanion}. B\'etermin \cite{Betermin2018,Betermin2023} studies local and computer-assisted global optimality. Gardner--Radin \cite{GardnerRadin1979} and Radin \cite{Radin1981} establish infinite-volume ground states in related settings; finite-$N$ rigidity has been approached by stratification \cite{FriedrichKreutz2023} and discrete Gauss--Bonnet methods \cite{DeLucaFriesecke2018}. We take the optimal lattice and scale from \cite{HuCompanion} and transfer the discrete isoperimetric machinery of \cite{Theil2006} to the untruncated potential; the transfer is not mechanical, and summation over all shells is what improves the constant.
+\emph{Optimal lattices.} B\'etermin--Zhang \cite{BeterminZhang2015} study optimality among Bravais lattices in their fixed-density Lennard--Jones regimes; here the scale $\astarr$ follows directly by minimising the triangular-lattice Epstein-sum expression \eqref{eq:etri}. B\'etermin \cite{Betermin2018,Betermin2023} studies local and computer-assisted global optimality. Gardner--Radin \cite{GardnerRadin1979} and Radin \cite{Radin1981} establish infinite-volume ground states in related settings; finite-$N$ rigidity has been approached by stratification \cite{FriedrichKreutz2023} and discrete Gauss--Bonnet methods \cite{DeLucaFriesecke2018}. We fix the triangular lattice at the scale $\astarr$ and extend the discrete boundary estimate to all displacements; summation over all shells is what improves the constant.
 
 \subsection{Main results}\label{sec:main-results}
 
@@ -161,7 +161,7 @@ E_{\Lj}(T)-N\etri\;\ge\;\frac{39053398016173}{10^{13}}\sqrt{N}-\frac{52322}{10^{
 The bound is sharp at $N=1$ to within $3.68\times10^{-6}$: there $E_{\Lj}(T)-N\etri=-\etri=3.382123478611066\ldots$, while the right-hand side of \eqref{eq:thmA} equals $3.3821198016\ldots$.
 \end{theorem}
 
-Theorem~\ref{thm:A} is the kernel declaration \leanm{lj2d\_exact\_a2\_patch\_surface\_energy\_lower}. Its two ingredients are proved separately and are individually stronger:
+Theorem~\ref{thm:A} is the kernel declaration \leanm{lj2d\_exact\_a2\_patch\_surface\_energy\_lower}. Two companion forms are also proved separately:
 
 \begin{theorem}[Pure square-root form]\label{thm:B}
 For every finite $T\subset\Z^{2}$ with $N=|T|\ge 2$,
@@ -195,7 +195,11 @@ and if $N\ge2$ the right-hand side may be replaced by $3.834967554736\sqrt{N}$.
 
 Theorem~\ref{thm:enum} is \leanm{lj2d\_lattice\_sites\_surface\_energy\_lower}: each injective enumeration $X$ of $N$ lattice points has a coordinate patch $T$ with $|T|=N$ and $E_{\Lj}(X)=E_{\Lj}(T)$ (\leanm{energy\_of\_lattice\_sites}), so enumeration order is immaterial.
 
-The combinatorial core is a sharp discrete isoperimetric inequality for the triangular lattice.
+The combinatorial input is Harborth's classical edge bound \cite{Harborth1974}, used in the sticky-disk ground-state theorem of Heitmann and Radin \cite{HeitmannRadin1980}. Writing $E_{\mathrm{nn}}(T)$ for the number of unordered nearest-neighbour edges internal to $T$, we have
+\begin{equation}\label{eq:edge-count}
+\bnd(T)=6N-2E_{\mathrm{nn}}(T),
+\end{equation}
+since each site has six directed neighbours and each internal edge accounts for two directions. For $N\ge1$, the bound $\bnd(T)^2\ge48N-12$ is therefore equivalent to $E_{\mathrm{nn}}(T)\le3N-\sqrt{12N-3}$. Theorems~\ref{thm:D} and~\ref{thm:E} give a three-direction projection proof and a Lean~4 formalization of the bound and its small-$N$ consequences.
 
 \begin{theorem}[Discrete triangular-lattice isoperimetry]\label{thm:D}
 For every finite $T\subset\Z^{2}$,
@@ -209,7 +213,7 @@ Theorem~\ref{thm:D} is \leanm{a2\_boundary\_sq} (real-cast form \leanm{a2\_bound
 \begin{equation}\label{eq:iso-cont}
 \bnd(T)\;\ge\;\sqrt{48|T|-12}\;\ge\;4\sqrt3\,\sqrt{|T|}-1\qquad (T\neq\emptyset)
 \end{equation}
-is \leanm{a2\_isoperimetric}. The exact small-$N$ boundary minima are also certified.
+is \leanm{a2\_isoperimetric}. The classical bound directly gives the following exact small-$N$ minima, with attainment by the configurations in Section~\ref{sec:isoperimetry}.
 
 \begin{theorem}[Exact small-$N$ minima]\label{thm:E}
 For $(n,\beta)\in\{(1,6),(2,10),(3,12),(7,18)\}$, the integer $\beta$ is the least value of $\bnd$ among all $T\subset\Z^{2}$ with $|T|=n$; that is, $\beta$ is the least element of $\{\bnd(T):\ T\subset\Z^{2},\ |T|=n\}$.
@@ -232,7 +236,7 @@ Then
 \end{equation}
 \end{theorem}
 
-Theorem~\ref{thm:F} is \leanm{threeExits\_sq} and \leanm{threeExits\_pure} (the quantity \eqref{eq:threeExits} being \leanm{threeExits}). Its point is that the \emph{same} numerical constant $12$ holds for every direction $d$, including directions of arbitrarily large length; summing against the bond weight over all $d$ produces the all-shell theorem.
+Theorem~\ref{thm:F} is \leanm{threeExits\_sq} and \leanm{threeExits\_pure} (the quantity \eqref{eq:threeExits} being \leanm{threeExits}). Its point is that the \emph{same} numerical constant $12$ holds for every direction $d$, including directions of arbitrarily large length; summing against the bond weight over all $d$ produces the all-shell theorem. The constant $81/7$ is optimal uniformly in $d$: for $T=H_{1}$ and any nearest-neighbour $d$, $N=7$ and $\Theta_{d}(T)=9$, so $81\cdot7=7\cdot9^{2}$.
 
 \begin{proposition}[Exact-shell structure at the optimal scale]\label{prop:S}
 There exists a strict certificate $z$ such that, with $f=f_{\Lj}(z)$ the associated radial minorant and $\widehat f$ its Fourier transform,
@@ -253,7 +257,7 @@ where $\pth{i}$ enumerates the physical sites of $T$.
 \end{enumerate}
 \end{proposition}
 
-Proposition~\ref{prop:S} is \leanm{lj2d\_proposition\_s}; its clauses are \leanm{primal\_node}, \leanm{physical\_dual\_node} and \leanm{spectral\_cut}, with specialisations \leanm{primal\_lattice}, \leanm{dual\_lattice} and pair exactness \leanm{patch\_pair\_exact}. It documents the structure behind $\etri$ and is \emph{not} used in Theorems~\ref{thm:A}--\ref{thm:F} (Remark~\ref{rem:role-S}).
+Proposition~\ref{prop:S} is \leanm{lj2d\_proposition\_s}; its clauses are \leanm{primal\_node}, \leanm{physical\_dual\_node} and \leanm{spectral\_cut}, with specialisations \leanm{primal\_lattice}, \leanm{dual\_lattice} and pair exactness \leanm{patch\_pair\_exact}. It gives a separate Fourier representation of the lattice cut and is \emph{not} used in Theorems~\ref{thm:A}--\ref{thm:F} (Remark~\ref{rem:role-S}).
 
 \subsection{Scope and non-claims}\label{sec:scope}
 
@@ -286,7 +290,7 @@ A \emph{site} is $p=(m,n)\in\Z^{2}$ (\leanm{Site}) with physical position $\iota
 For $d\in\Z^{2}$, the \emph{bond weight} is $\mathrm{bond}(d)=-\VLj(\|\iota(d)\|)$ (\leanm{bond}). If $d\neq0$ then $\mathrm{bond}(d)>0$ (\leanm{bond\_pos}), and $\mathrm{bond}(0)=0$.
 \end{definition}
 
-Nonnegativity says every shell is attractive at $\astarr$; in lattice units it is $\tfrac12 q\,t^{2}-q^{2}t<0$ for all $q\ge1$, with $t=\astarrp{-6}=Z_{\Tri}(6)/Z_{\Tri}(12)\in(1,2)$.
+For $q=q(d)\ge1$ and $t=\astarrp{-6}=Z_{\Tri}(6)/Z_{\Tri}(12)\in(1,2)$, the bond weight is $2t/q^{3}-t^{2}/q^{6}=t(2q^{3}-t)/q^{6}$. It is strictly positive exactly when $t<2q^{3}$, so every nonzero shell is attractive at $\astarr$.
 
 \begin{definition}[Cut]\label{def:cut}
 For finite $T\subset\Z^{2}$ the \emph{cut} is
@@ -305,7 +309,7 @@ $\displaystyle\sum_{d\in\Z^{2}}\mathrm{bond}(d)=-2\etri$, equivalently $\display
 \end{theorem}
 
 \begin{proof}
-\leanm{bond\_hasSum}, the negated lattice Poisson sum of \cite{HuCompanion}, equal to $-\tfrac12\widehat f_{\Lj}(0)=\etri$ at the optimal scale. It is used as a numerical input: it is how the \emph{full} lattice of shells enters the surface estimate.
+\leanm{bond\_hasSum} negates \leanm{a2\_potential\_hasSum}, which evaluates the lattice series at $a=\astarr$. Indeed, the absolutely convergent Epstein series give the sum of $\VLj$ as $\astarrp{-12}Z_{\Tri}(12)-2\astarrp{-6}Z_{\Tri}(6)=2\etri$. No Fourier certificate or bulk crystallization result is needed.
 \end{proof}
 
 \begin{theorem}[Patch energy as a double sum]\label{thm:patchenergy}
@@ -348,7 +352,7 @@ Let $X=(x_{0},\dots,x_{N-1})\in(\R^{2})^{N}$ be injective with $x_{i}\in\astarr\
 
 \section{Discrete isoperimetry on the triangular lattice}\label{sec:isoperimetry}
 
-Theorem~\ref{thm:D} follows from a chain bound for three integral projections, an optimisation over projection counts, and the passage to exits. For finite $A\subset\Z$ write $\min A,\max A$, and for $T\subset\Z^{2}$ abbreviate
+We prove Harborth's edge bound \cite{Harborth1974}, in the form \eqref{eq:isoper}, by three integral projections. Heitmann and Radin used the same edge bound for sticky disks \cite{HeitmannRadin1980}. The proof works first in projection form, $12|T|\le s^{2}+3$ for the sum $s$ of the three projection counts, then uses $2s\le\bnd(T)$. The two bounds coincide when each occupied nearest-neighbour lattice line meets $T$ in a single interval, as for the hexagons below. For finite $A\subset\Z$ write $\min A,\max A$, and for $T\subset\Z^{2}$ abbreviate
 \begin{gather*}
 a(T)=\#\pi_{1}T,\quad b_{2}(T)=\#\pi_{2}T,\quad c(T)=\#\Delta T,\\
 \pi_{1}(m,n)=m,\quad \pi_{2}(m,n)=n,\quad \Delta(m,n)=m+n .
@@ -392,7 +396,7 @@ If $a,b,c\ge0$ are integers with $a+b\le c$, then $12ab\le(a+b+c)^{2}$.
 \end{proof}
 
 \begin{remark}[Why three projections]\label{rem:three}
-Two projections give only $|T|\le a(T)b_{2}(T)\le\tfrac1{16}\bnd(T)^{2}$, i.e.\ $\bnd(T)\ge4\sqrt{|T|}$, far from the hexagonal $4\sqrt3\sqrt{N}$. The third projection---along the diagonal, a lattice direction of $A_{2}$ but not of $\Z^{2}$---restores the hexagonal constant: with $\bnd\ge2(a+b_{2}+c)$ it gives $|T|\le\bnd^{2}/48$, i.e.\ $\bnd\ge4\sqrt3\sqrt N$. The factor $\sqrt3$ gain comes from hexagonal geometry.
+Two projections give only $|T|\le a(T)b_{2}(T)\le\tfrac1{16}\bnd(T)^{2}$, i.e.\ $\bnd(T)\ge4\sqrt{|T|}$, far from the hexagonal $4\sqrt3\sqrt{N}$. The third projection---along the diagonal, a lattice direction of $A_{2}$ but not of $\Z^{2}$---restores the hexagonal constant: with $\bnd\ge2(a+b_{2}+c)$ it gives $|T|\le(\bnd^{2}+12)/48$, i.e.\ $\bnd\ge\sqrt{48N-12}$. The factor $\sqrt3$ gain comes from hexagonal geometry.
 \end{remark}
 
 The passage from projections to exits uses the discrete substitute for the divergence theorem.
@@ -432,7 +436,7 @@ The invariance conditions hold because $\Delta(p+(1,-1))=\Delta(p)=\Delta(p+(-1,
 \end{proof}
 
 \begin{proof}[Sharpness on hexagons]
-The map $(m,n)\mapsto(m,n,m+n)$ sends $H_{k}$ bijectively onto $[-k,k]^{3}\cap\{x+y=z\}$ up to relabelling, so $a=b_{2}=c=2k+1$, $s=6k+3$ and $s^{2}+3=36k^{2}+36k+12=12|H_{k}|$, so \eqref{eq:projection} is an equality. Each of the six sides has $2k+1$ sites and contributes one directed exit, so $\bnd(H_{k})=6(2k+1)$ and $36(2k+1)^{2}=48(3k^{2}+3k+1)-12$; small $k$ appear in Table~\ref{tab:hex-sharp}.
+The map $(m,n)\mapsto(m,n,m+n)$ sends $H_{k}$ bijectively onto $[-k,k]^{3}\cap\{x+y=z\}$ up to relabelling, so $a=b_{2}=c=2k+1$, $s=6k+3$ and $s^{2}+3=36k^{2}+36k+12=12|H_{k}|$, so \eqref{eq:projection} is an equality. Each of the six sides has $k+1$ sites. For each of the six directed nearest-neighbour steps there are $2k+1$ occupied parallel lattice lines, each meeting $H_{k}$ in an interval and contributing one exit. Thus $\bnd(H_{k})=6(2k+1)$ and $36(2k+1)^{2}=48(3k^{2}+3k+1)-12$; small $k$ appear in Table~\ref{tab:hex-sharp}.
 \end{proof}
 
 \begin{table}[t]
@@ -450,7 +454,7 @@ $4$ & $61$  & $54$  & $2916$ & $2928$ & $732$ \\
 $5$ & $91$  & $66$  & $4356$ & $4368$ & $1092$ \\
 \bottomrule
 \end{tabular}
-\caption{Sharpness of the discrete isoperimetric inequality on hexagonal clusters: the fourth and fifth columns agree with $\bnd(H_{k})^{2}=36(2k+1)^{2}$, so $\bnd^{2}\ge48|H_{k}|-12$ is an equality for every $k$; the last column records $12|H_{k}|$, compare \eqref{eq:projection}.}
+\caption{Sharpness of the discrete isoperimetric inequality on hexagonal clusters: the fourth column records $\bnd(H_{k})^{2}=36(2k+1)^{2}$ and the fifth records $48|H_{k}|=\bnd(H_{k})^{2}+12$, so $\bnd^{2}\ge48|H_{k}|-12$ is an equality for every $k$; the last column records $12|H_{k}|$, compare \eqref{eq:projection}.}
 \label{tab:hex-sharp}
 \end{table}
 
@@ -471,7 +475,7 @@ are checked directly, as the kernel does by evaluation.
 \end{proof}
 
 \begin{remark}[The role of the small cases]\label{rem:small}
-Theorem~\ref{thm:E} shows \eqref{eq:isoper} loses nothing at small $N$: for $N=7$ the hexagonal cluster has $\bnd=18$ and \eqref{eq:isoper} reads $324\ge324$. The values $6,10,12,18$ are the boundary counts of the four cluster geometries minimising the short-range problem, and they reappear in the constant $\frac{81}{7}$ of Theorem~\ref{thm:F}, the largest multiple of $|T|$ compatible with the worst case $N=2$, $\Theta_{d}=5$.
+Harborth's bound gives the small-$N$ minima of Theorem~\ref{thm:E}. For a nearest-neighbour $d$ the three directions $d,\tau d,\tau^2d$ and their opposites exhaust the six directions, and opposite directions have equal exit counts. Thus $\Theta_{d}=\bnd/2$. The adjacent pair gives $N=2$, $\Theta_{d}=5$ and $81\cdot2=162<175=7\cdot5^{2}$; the centred hexagon $H_{1}$ gives $N=7$, $\Theta_{d}=9$ and forces the constant $81/7$ in Theorem~\ref{thm:F}.
 \end{remark}
 
 \section{The lattice cut and its displacement decomposition}\label{sec:cut}
@@ -571,7 +575,7 @@ The constant $12$ does not depend on $d$: \eqref{eq:frame} rescales $d$ to a coo
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:F}, second inequality]
-\leanm{threeExits\_pure}. Let $\Theta=\Theta_{d}(T)$ and $N=|T|\ge2$. If $N\ge7$ then $7(\Theta^{2}+3)\ge84N\ge81N$; if $N\le6$ and $\Theta\ge9$ then $7\Theta^{2}\ge567\ge81N$. For $N\le6$, $\Theta\le8$, finitely many integer pairs remain, each satisfying $12N\le\Theta^{2}+3$ and $81N\le7\Theta^{2}$; the kernel checks this by case analysis on $\Theta$ (\texttt{interval\_cases}). The bound is attained at $N=2$, $\Theta=5$: $162\le175$.
+\leanm{threeExits\_pure}. Let $\Theta=\Theta_{d}(T)$ and $N=|T|\ge2$. If $N\ge7$ then $7\Theta^{2}\ge84N-21\ge81N$; if $N\le6$ and $\Theta\ge9$ then $7\Theta^{2}\ge567\ge81N$. For $N\le6$, $\Theta\le8$, one checks $81N\le7\Theta^{2}$ for each integer pair satisfying $12N\le\Theta^{2}+3$; the kernel checks this by case analysis on $\Theta$ (\texttt{interval\_cases}). The adjacent pair gives a strict inequality ($162<175$); equality holds at $N=7$, $\Theta=9$ for $H_{1}$ and a nearest-neighbour displacement.
 \end{proof}
 
 \section{Summation over all shells}\label{sec:allshells}
@@ -635,7 +639,7 @@ Both sides are positive for $N\ge1$, so compare squares. Since $\sqrt N\ge1$, $(
 \[
 \Bigl(\frac{4e_{0}^{2}}{3}-c_{1}^{2}\Bigr)(N-1)+\bigl(e_{0}^{2}-(c_{1}-c_{0})^{2}\bigr),
 \]
-nonnegative because $c_{1}\le\frac{2e_{0}}{\sqrt3}$ and $c_{1}-c_{0}\le e_{0}$. Both hold with margin: $\frac{2e_{0}}{\sqrt3}=3.9053398016173049\ldots$, $c_{1}=3.9053398016173$, and $c_{1}-c_{0}=3.3821198016173$ against $e_{0}=3.382123478611066$, a margin of $3.6769\ldots\times10^{-6}$. The kernel closes the chain by linear arithmetic after squaring.
+nonnegative because $c_{1}\le\frac{2e_{0}}{\sqrt3}$ and $c_{1}-c_{0}\le e_{0}$. Here $2e_{0}/\sqrt3=3.9053398016173049\ldots$ exceeds $c_{1}=3.9053398016173$. Also, $c_{1}-c_{0}=3.3821198016173$ is below $e_{0}$ by $3.6769\ldots\times10^{-6}$. The kernel closes the chain by linear arithmetic after squaring.
 \end{proof}
 
 \begin{proof}[Proof of Theorems~\ref{thm:A} and~\ref{thm:B}]
@@ -660,7 +664,7 @@ The all-shell weight is larger by the outer-shell contribution $0.7865083\ldots$
 \[
 \frac{3.9053398\ldots}{3.4512490\ldots}=\frac{-2\etri}{6|\VLj(\astarr)|}=1.1315728\ldots .
 \]
-Thus Theorem~\ref{thm:triple} converts a $13\%$ underestimate of boundary cost into a $13\%$ larger guaranteed excess. The remaining gap to the hexagonal benchmark is not a shell effect but the mismatch between $4\sqrt3$ and the true boundary cost of a hexagonal patch.
+Thus summing the outer shells increases the guaranteed coefficient by about $13\%$. For $N=|H_k|$ we have $\bnd(H_k)/\sqrt N=6(2k+1)/\sqrt{3k^2+3k+1}\to4\sqrt3$, so the nearest-neighbour term is asymptotically tight. For the two-step displacement $d=2u_1$ (lattice coordinates $(2,0)$), each occupied line has at least $k+1$ sites. Thus for $k\ge1$ there are two exits per line in each of the three rotated directions. Hence $\Theta_d(H_k)=6(2k+1)$ and $\Theta_d(H_k)/\sqrt N\to4\sqrt3$, twice the uniform asymptotic coefficient $2\sqrt3$. The gap between $3.9053$ and the extrapolated $4.47$ comes from longer displacements, whose actual exit counts can substantially exceed the asymptotic lower bound $\sqrt{12N}$.
 \end{remark}
 
 \begin{table}[t]
@@ -703,18 +707,18 @@ $20$ & $1261$ & $4.457985$ \\
 \end{table}
 
 \begin{remark}[Why absolute convergence]\label{rem:absolute}
-The comparison in Theorem~\ref{thm:allshell-lower} uses termwise domination of absolutely convergent series. This is not a technicality: bond weights decay like $|d|^{-12}$ far out and $|d|^{-6}$ at moderate distances, and the interchange in Theorem~\ref{thm:cross-sum} would fail without absolute convergence; in the kernel, summability of rows is established before any rearrangement.
+The comparison in Theorem~\ref{thm:allshell-lower} uses termwise domination of absolutely convergent series. This is not a technicality: bond weights decay like $|d|^{-6}$ at large distances, and the interchange in Theorem~\ref{thm:cross-sum} would fail without absolute convergence; in the kernel, summability of rows is established before any rearrangement.
 \end{remark}
 
 \section{Exact shells at the optimal scale}\label{sec:exactshells}
 
-This section records the analytic structure producing the bulk constant. It is independent of Sections~\ref{sec:isoperimetry}--\ref{sec:allshells}: tightness on every shell and vanishing on every dual ring explain in what sense $\astarr$ and $\etri$ are the right constants.
+This section records the shell equalities of a strict certificate and a Fourier representation of the cut. Those results are separate from the lattice-series argument used for the surface bounds.
 
-Recall from \cite{HuCompanion} a strict certificate: rational data $z$ such that $f_{\Lj}(z)$ has a nonnegative integrable Fourier transform, is recovered by Fourier inversion, minorises $\VLj$ at $\ell^{-1}x$ strictly off admissible shells, and satisfies $-\tfrac12 f_{\Lj}(z)(0)=\etri$; here $\ell=\sqrt{\sqrt3/2}\,\astarr$ is the unit-covolume length. Admissible shell indices are the values of $q=m^{2}+mn+n^{2}$; modulo $36$ they form the fifteen residues
+Recall from \cite{HuCompanion} a strict certificate: rational data $z$ such that $f_{\Lj}(z)$ has a nonnegative integrable Fourier transform, is recovered by Fourier inversion, minorises $\VLj$ at $\ell^{-1}x$ strictly off admissible shells, and satisfies $-\tfrac12 f_{\Lj}(z)(0)=\etri$; here $\ell=\sqrt{\sqrt3/2}\,\astarr$ is the unit-covolume length. Admissible shell indices of $A_{2}$ are the values of $q=m^{2}+mn+n^{2}$; modulo $36$ they lie in the fifteen residue classes
 \begin{equation}\label{eq:residues}
 \{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\},
 \end{equation}
-the modulo-$36$ reduction of the quadratic form. The shell index of $d$ is $n_{d}=q(d)$, and the node object carries the proof that $n_{d}$ is admissible.
+the modulo-$36$ reduction of the quadratic form. In the Lean formalisation, the certificate node predicate (\leanm{Node}) admits every positive integer in these fifteen residue classes modulo $36$ (a superset of actual lattice shell indices, including e.g.\ $40$), and the shell index $n_{d}=q(d)$ of every nonzero $d\in\Z^{2}$ satisfies this predicate.
 
 \begin{theorem}[Primal shell equality]\label{thm:primal}
 Let $z$ be a strict certificate, let $n$ be an admissible shell index, and let $x\in\R^{2}$ with $\|x\|^{2}=n\,\astarrp{2}$. Then $f_{\Lj}(z)\bigl(\ell^{-1}x\bigr)=\VLj(\|x\|)$.
@@ -757,7 +761,7 @@ The four clauses are assembled in \leanm{lj2d\_proposition\_s} from a single cer
 \end{proof}
 
 \begin{remark}[Logical role of Proposition~\ref{prop:S}]\label{rem:role-S}
-Proposition~\ref{prop:S} is not used in Theorems~\ref{thm:A}--\ref{thm:F}, which use only Lemma~\ref{lem:bulk} and Theorem~\ref{thm:bondsum}. It supplies the \emph{reason} those numbers are what they are: $\etri$ is pinned by an exact identity rather than an optimisation outcome, and equality of primal slacks on every shell makes the all-shell summation of Section~\ref{sec:allshells} legitimate at the optimal scale.
+Proposition~\ref{prop:S} assembles primal shell equality, dual vanishing (in unit-covolume and physical coordinates), and the Fourier cut identity for one strict certificate. Theorems~\ref{thm:A}--\ref{thm:F} do not use this certificate or the companion bulk theorem. In the all-shell proof \leanm{crossing\_hasSum} restricts the summable bond series to the exits of each site and sums over the finite patch. Rotation invariance of the bond weights and reindexing give \leanm{triple\_hasSum}. The comparison \leanm{all\_shell\_lower} uses \leanm{bond\_hasSum}, \leanm{triple\_hasSum}, nonnegativity of the bond weights, and the uniform three-exit bounds to obtain the explicit choices of $c$. It is this absolute convergence, not shell equality for the certificate, that justifies the summation.
 \end{remark}
 
 \section{Formal verification}\label{sec:formal}
@@ -821,7 +825,7 @@ The development is checked by the Lean~4 kernel at \texttt{leanprover/lean4:v4.3
 \item \texttt{Unconditional.lean}: the declaration assembling Proposition~\ref{prop:S}.
 \end{itemize}
 
-Every theorem here is a Lean theorem with no hypotheses beyond those displayed, checked with \texttt{autoImplicit} disabled. The axiom audit applies \texttt{Lean.collectAxioms} to each module's declarations; the only axioms occurring are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No \texttt{sorry}, additional axiom or native oracle occurs. Table~\ref{tab:census} gives the census: the six modules contain $43$ source theorems, $6$ \texttt{private}, and $12$ public definitions and abbreviations; the audit covers $134$ declarations, the excess being inherited and generated declarations. The $29$ companion dependency modules, audited too, contribute to a total of $5\,061$ declarations with the same three-axiom base.
+Every theorem here is a Lean theorem with no hypotheses beyond those displayed, checked with \texttt{autoImplicit} disabled. The axiom audit applies \texttt{Lean.collectAxioms} to each module's declarations; the only axioms occurring are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No \texttt{sorry}, additional axiom or native oracle occurs. Table~\ref{tab:census} gives the census: the six modules contain $43$ public source theorems, $6$ \texttt{private} theorems ($49$ source theorems in total), and $12$ public definitions and abbreviations; the audit covers $134$ declarations, the excess being inherited and generated declarations. The $29$ companion dependency modules, audited too, contribute to a total of $5\,061$ declarations with the same three-axiom base.
 
 \begin{table}[t]
 \centering
@@ -852,19 +856,19 @@ The six modules are archived at \url{https://github.com/FormalChem/FormalChem-Re
 
 \subsection{What is settled}
 
-The surface energy of a finite patch of the optimal triangular lattice under the untruncated $(12,6)$ potential is bounded below by an explicit multiple of $\sqrt{N}$, with a certified constant tight to six decimal places at $N=1$; nothing is truncated and no short-range or hard-core hypothesis is used. The discrete isoperimetric inequality $\bnd^{2}\ge48N-12$ is exact: sharp on all hexagonal clusters, determining the boundary minima at $N=1,2,3,7$ without search. The improvement mechanism is identified exactly: the boundary weight is the full lattice bond sum $-2\etri$, not $6|\VLj(\astarr)|$, a factor $1.1316$ with no approximation.
+The new results are the explicit surface-energy lower bounds in Theorems~\ref{thm:A} and~\ref{thm:B}, the displacement-uniform rotated-frame estimate in Theorem~\ref{thm:F}, and the all-shell summation linking them. For the untruncated $(12,6)$ potential, the full lattice bond weight $-2\etri$ replaces $6|\VLj(\astarr)|$, increasing the guaranteed square-root coefficient by the exact weight ratio (approximately $1.1316$). Theorems~\ref{thm:D} and~\ref{thm:E} are a projection proof and Lean formalization of Harborth's classical bound and its small-$N$ consequences \cite{Harborth1974,HeitmannRadin1980}, not new inequalities.
 
 \subsection{What is not settled}
 
-Four components separate Theorem~\ref{thm:A} from a complete finite-$N$ theory, in increasing difficulty. \emph{Shape constant:} $4\sqrt3$ is exact for the hexagonal perimeter but applied to exits rather than surface energy; sharper corner and severed-bond analysis would move towards Table~\ref{tab:hex}, a tractable computation not done here. \emph{Lattice restriction:} an off-lattice surface bound needs quantitative rigidity---an $N$-point configuration within $O(\sqrt N)$ of $N\etri$ must be close to a lattice patch at the same scale; the bulk results give compactness at the energy-per-particle level only. \emph{Monocrystalline rigidity:} even on the lattice, a finite-$N$ ground state could be a polycrystal with $o(N)$ defects, which the present results do not exclude and the statistical bulk theory does not address. \emph{Wulff convergence:} sharp convergence of minimisers to a Wulff shape and identification of the surface tension as the $O(\sqrt N)$ constant would need all of the above plus an analysis of the surface free-energy functional; for short-range potentials this is \cite{AuYeungFrieseckeSchmidt2012}, for the untruncated $(12,6)$ potential it is open.
+Four components separate Theorem~\ref{thm:A} from a complete finite-$N$ theory, in increasing difficulty. \emph{Shape constant:} $4\sqrt3$ is exact for the hexagonal perimeter but applied to exits rather than surface energy; sharper corner and severed-bond analysis would move towards Table~\ref{tab:hex}, a tractable computation not done here. \emph{Lattice restriction:} an off-lattice surface bound needs quantitative rigidity---an $N$-point configuration within $O(\sqrt N)$ of $N\etri$ must be close to a lattice patch at the same scale; an energy-per-particle result alone would not provide this control. \emph{Monocrystalline rigidity:} even on the lattice, a finite-$N$ ground state could be a polycrystal with $o(N)$ defects, which the present results do not exclude. \emph{Wulff convergence:} sharp convergence of minimisers to a Wulff shape and identification of the surface tension as the $O(\sqrt N)$ constant would need all of the above plus an analysis of the surface free-energy functional; for short-range potentials this is \cite{AuYeungFrieseckeSchmidt2012}, for the untruncated $(12,6)$ potential it is open.
 
 \subsection{Relationship to the bulk theory}
 
-The bulk theory of \cite{HuCompanion} bounds the energy per particle below by $\etri$ exactly, with no error term: the leading term. The present paper bounds the next term on the lattice by $3.9053\sqrt N$. Neither implies the other: an exact bulk constant does not give a surface bound, since a configuration could average exactly $\etri$ while its excess is uncontrolled by $\sqrt N$, for instance with logarithmic corrections. A surface bound is available here because restriction to lattice subsets makes the excess combinatorial.
+The unrefereed companion manuscript \cite{HuCompanion} reports a thermodynamic-limit result with leading term $\etri$. Theorems~\ref{thm:A}--\ref{thm:F} use $\etri$ only as the directly evaluated lattice energy per particle. A bulk limit by itself does not yield a rate of approach on the $\sqrt N$ scale, and a bound for fixed lattice patches does not give a bulk bound over arbitrary configurations.
 
 \section{Conclusion}\label{sec:conclusion}
 
-We have proved, and machine-checked in Lean~4.36.0, that finite patches of the optimal triangular lattice under the untruncated two-dimensional Lennard--Jones $(12,6)$ potential carry surface excess at least $3.9053398016173\sqrt{N}-0.52322$, with pure form $3.834967554736\sqrt N$ for $N\ge2$ and nearest-neighbour form $3.451249\sqrt N-\tfrac12$; that $\bnd^{2}\ge48N-12$ holds with equality on every hexagonal cluster and determines the small-$N$ minima; and that the improvement from nearest-neighbour to all-shell constants is exactly $-2\etri/(6|\VLj(\astarr)|)=1.1316$. The proof is discrete throughout: exact cut identity, displacement decomposition of an absolutely convergent lattice sum, order-three rotation making a three-exit estimate available in every direction, and the isoperimetric inequality converting exits into $\sqrt N$.
+We have proved, and machine-checked in Lean~4.36.0, that finite patches of the triangular lattice at its energy-minimising spacing under the untruncated two-dimensional Lennard--Jones $(12,6)$ potential carry surface excess at least $3.9053398016173\sqrt{N}-0.52322$, with pure form $3.834967554736\sqrt N$ for $N\ge2$ and nearest-neighbour form $3.451249\sqrt N-\tfrac12$. The proof formalizes and uses Harborth's classical boundary bound and its small-$N$ consequences. The improvement factor from nearest-neighbour to all-shell coefficients is exactly $-2\etri/(6|\VLj(\astarr)|)\approx1.1316$. The proof is discrete throughout: exact cut identity, displacement decomposition of an absolutely convergent lattice sum, order-three rotation making a three-exit estimate available in every direction, and the isoperimetric inequality converting exits into $\sqrt N$.
 
 The restrictions are part of the statement: all results concern finite subsets of one fixed lattice at one fixed scale; the off-lattice problem, defect-free finite-$N$ rigidity and sharp Wulff convergence remain open, and $3.9053$ is a lower bound, not the surface tension. The untruncated potential admits a shell-resolved surface theory with explicit certified constants, the shell summation---unnecessary for finite-range potentials---improving the constant by exactly the ratio of full lattice bond weight to its nearest-neighbour part.
 
