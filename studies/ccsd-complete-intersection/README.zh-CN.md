@@ -135,8 +135,8 @@ grep -cE '^(theorem|lemma|def|abbrev|instance|structure) ' "$D"/LocalGeometryBri
 |---|---|---|
 | 15 分钟把握主定理与分类总表 | 摘要（p. 1）、第 3 节（pp. 5–6）：定理 3.1–3.4、表 1 | 表 1（p. 5）；`Classification.lean` |
 | 理解加权齐次与特征零约定 | 第 2 节（pp. 4–5）：定义 2.1、定理 2.2 | `Equations.lean`、`Components.lean` |
-| 精读反例的双机制与组合不等式 | 第 5 节（pp. 6–8）：命题 5.1、定理 5.3、引理 5.4–5.5、推论 5.6 | `Singles.lean`、`Negative.lean`、`Complete.lean` |
+| 精读反例的双机制与组合不等式 | 第 5 节（pp. 7–8）：命题 5.1、定理 5.3、引理 5.4–5.5、推论 5.6 | `Singles.lean`、`Negative.lean`、`Complete.lean` |
 | 精读秩分层与 $d=3$、$(4,4)$ 的精确层维数 | 第 6 节（pp. 8–11）：定理 6.2–6.6 | `Strata.lean`、`StratumLower.lean`、`FibreRanks.lean`、`Quadric.lean`、`LocalGeometryBridge.lean` |
 | 精读正例维数夹逼、双分支与光滑见证 | 第 7–8 节（pp. 11–13）：定理 7.1–7.4、推论 7.5、定理 7.6、注 7.7 | `SmallThree.lean`、`Cubic.lean`、`Smooth.lean`、`LocalGeometryBridge.lean` |
-| 五电子 $60\times 60$ 纤维矩阵的两枚整数秩证书 | 第 9 节（pp. 13–14）：定理 9.1–9.2、问题 9.3 | `Fiber.lean`、`Minor.lean`、`Z511X0.lean`、`Z511X6.lean` |
+| 五电子 $60\times 60$ 纤维矩阵的两枚整数秩证书 | 第 9 节（pp. 14–15）：定理 9.1–9.2、问题 9.3（p. 15） | `Fiber.lean`、`Minor.lean`、`Z511X0.lean`、`Z511X6.lean` |
 | 形式化审计、模块布局与开放问题 | 第 10–11 节（pp. 15–20）：表 2（p. 16）、表 3（p. 17）、表 4（pp. 17–18）、图 2（p. 19）、表 5–6（p. 20） | `Audit.lean`、`LocalGeometryBridge.lean` |
