@@ -78,7 +78,7 @@ Grouped by the official [`FormalChem/chemlib`](https://github.com/FormalChem/che
 
 | Study · PDF · 中文 | Verification | Result |
 |---|---|---|
-| [`lj2d-clusters-and-morse`](studies/lj2d-clusters-and-morse/) · [PDF](studies/lj2d-clusters-and-morse/paper/main.pdf) · [中文](studies/lj2d-clusters-and-morse/README.zh-CN.md) | Lean Kernel + Exact-Rational Replay | Global optimality and uniqueness of 2D Lennard–Jones clusters for $N = 5, 6, 7$ |
+| [`lj2d-clusters-and-morse`](studies/lj2d-clusters-and-morse/) · [PDF](studies/lj2d-clusters-and-morse/paper/main.pdf) · [中文](studies/lj2d-clusters-and-morse/README.zh-CN.md) | Full Lean Kernel | Unconditional 100% pure Lean 4 global optimality and uniqueness of 2D Lennard–Jones clusters for $N = 4, 5, 6, 7$ |
 | [`lj8-global-optimality`](studies/lj8-global-optimality/) · [PDF](studies/lj8-global-optimality/paper/main.pdf) · [中文](studies/lj8-global-optimality/README.zh-CN.md) | Lean Kernel + Exact-Rational Replay | Global optimality and uniqueness of the 3D eight-particle Lennard–Jones cluster |
 | [`mohar-median-eigenvalues`](studies/mohar-median-eigenvalues/) · [PDF](studies/mohar-median-eigenvalues/paper/main.pdf) · [中文](studies/mohar-median-eigenvalues/README.zh-CN.md) | Full Lean Kernel | Resolution of Mohar's median eigenvalue conjecture and quantitative spectral gaps |
 | [`morse8-global-optimality`](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文](studies/morse8-global-optimality/README.zh-CN.md) | Full Lean Kernel | Global optimality and uniqueness of the 3D eight-particle Morse cluster at $\rho = 3$ |

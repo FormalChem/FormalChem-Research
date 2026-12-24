@@ -99,7 +99,7 @@ The first replay stops after N = 4; the second replays N = 4–7 and took 443.15
 
 | Content | Page |
 |---|---|
-| Abstract | 1 |
+| Abstract | 1–2 |
 | Trust-boundary box and Section 1 (introduction, priority and trust statement) | 2–3 |
 | Section 2 (Theorem 1, Proposition 2); Figure 1; Tables 1–2 | 3–6 |
 | Section 3.1–3.2 (witness, Lemma 3, Theorem 4; separation and attainment, Lemma 5, Proposition 6); Figure 2 | 5–9 |

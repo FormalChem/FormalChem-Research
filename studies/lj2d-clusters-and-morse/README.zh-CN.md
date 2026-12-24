@@ -151,7 +151,7 @@ python3.12 -B -S -m Conjectures.MorseAnd2DLJ.m8_engine.lj2d.verify_lj2d_4_7 \
 
 | 内容 | 位置（19 页版） | 说明 |
 |---|---|---|
-| 摘要 | 摘要（p.1） | 纯 Lean 信任边界与主结果 |
+| 摘要 | 摘要（p.1–2） | 纯 Lean 信任边界与主结果 |
 | 验证范围框、引言与优先权声明 | 验证范围框与第 1 节（p.2–3） | $N=5,6,7$ 优先权边界与 $N=4$ 自包含说明 |
 | 问题表述与主结果 | 第 2 节（p.3–6） | Theorem 1（p.3）、Proposition 2（p.5）；图 1 在 p.5，表 1 与表 2 在 p.6 |
 | 160-bit 见证与 $E_7^*$ 推导 | 3.1 节（p.5–7） | Lemma 3（p.5）、Theorem 4（p.6）；轮图自同构包含、$C_{6v}$ 对称性、$E_7^*$ 精确有理式 |
@@ -163,7 +163,7 @@ python3.12 -B -S -m Conjectures.MorseAnd2DLJ.m8_engine.lj2d.verify_lj2d_4_7 \
 | Lean 陈述与三层信任边界 | 第 4 节（p.13–16） | 表 4（p.14）信任边界、表 5（p.15）逐 $N$ 纯 Lean 统计、`CollisionFree` 与形式化细节（p.15–16） |
 | 独立 Python 重放与有限审计 | 4.1 节（p.13–16） | $198$ 份证书、$8718016$ 次端点/角点有限审计；表 6（p.16）行族有效性矩阵（仅针对归档） |
 | 数据、代码与复现可用性 | 第 5 节（p.16–17） | Zenodo DOI、表 7（p.17）证书清单、Lean 编译与公理审计命令、归档重放命令 |
-| 讨论与展望 | 第 6 节（p.17） | 成核路径、算法要点与 $N\ge8$ 展望 |
+| 讨论与展望 | 第 6 节（p.17–18） | 成核路径、算法要点与 $N\ge8$ 展望 |
 | AI 工具声明与参考文献 | p.18–19 | |
 
 **关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)；认证元数据为 [`studies/morse8-global-optimality/evidence/certificates/manifest.json`](../../studies/morse8-global-optimality/evidence/certificates/manifest.json) 与 [`studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json`](../../studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json)；证书本体见 Zenodo DOI [10.5281/zenodo.25580806](https://doi.org/10.5281/zenodo.25580806)。

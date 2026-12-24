@@ -80,7 +80,7 @@
 
 | 研究 · 论文 · 中文 | 验证口径 | 成果 |
 |---|---|---|
-| [`lj2d-clusters-and-morse`](studies/lj2d-clusters-and-morse/) · [PDF](studies/lj2d-clusters-and-morse/paper/main.pdf) · [中文](studies/lj2d-clusters-and-morse/README.zh-CN.md) | Lean 内核 + 精确有理重放 | 二维 Lennard–Jones 团簇 $N = 5, 6, 7$ 的全局最优性与唯一性 |
+| [`lj2d-clusters-and-morse`](studies/lj2d-clusters-and-morse/) · [PDF](studies/lj2d-clusters-and-morse/paper/main.pdf) · [中文](studies/lj2d-clusters-and-morse/README.zh-CN.md) | 纯 Lean 内核 | 二维 Lennard–Jones 团簇 $N = 4, 5, 6, 7$ 的 100% 纯 Lean 4 无条件全局最优性与唯一性 |
 | [`lj8-global-optimality`](studies/lj8-global-optimality/) · [PDF](studies/lj8-global-optimality/paper/main.pdf) · [中文](studies/lj8-global-optimality/README.zh-CN.md) | Lean 内核 + 精确有理重放 | 三维八粒子 Lennard–Jones 团簇的全局最优性与唯一性 |
 | [`mohar-median-eigenvalues`](studies/mohar-median-eigenvalues/) · [PDF](studies/mohar-median-eigenvalues/paper/main.pdf) · [中文](studies/mohar-median-eigenvalues/README.zh-CN.md) | 纯 Lean 内核 | Mohar 中位数特征值猜想的解决与定量谱隙 |
 | [`morse8-global-optimality`](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文](studies/morse8-global-optimality/README.zh-CN.md) | 纯 Lean 内核 | 三维八粒子 Morse 团簇在 $\rho = 3$ 处的全局最优性与唯一性 |
