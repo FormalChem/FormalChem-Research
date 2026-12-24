@@ -79,8 +79,162 @@ Minimizing over $\varepsilon\ge0$ and restoring $Z^{2}$ gives
 \end{equation}
 $p>0$ iff $\alpha>1/2$, diverging as $\alpha\uparrow1$.
 
-\paragraph{P5: two-determinant upper bound.} Let $U_{\phi}$ be the closed-shell $1s^{2}$
-determinant and $V$ the hydrogenic $2p_z^{2}$ double with one electron of each spin.
+\paragraph{P4$'$: the CHF correction.} For CHF write
+$C:=\gamma^{1/2}(\mathbb 1-\gamma)^{1/2}=\sum_{k}\sqrt{n_{k}(1-n_{k})}\,|\varphi_{k}\rangle\langle\varphi_{k}|$
+in the natural basis; by \eqref{eq:chf} the correction lowers the scaled excess by
+$\frac t2\X(C)$, on top of the $\alpha=1$ exchange of P3. Since $\Tr\gamma=\Tr R=2$, the hole
+trace of the two leading orbitals equals the tail trace $\varepsilon$, and
+$n(1-n)\le\min(n,1-n)$; hence $\norm C_{\HS}^{2}=\sum_{k}n_{k}(1-n_{k})\le2\varepsilon$. For the
+gradient, each leading orbital has $1-n_{k}\le\varepsilon$, and (T2) gives $T\le4G+2$, so
+$\Tr(TB_{0})\le4u+2\varepsilon$; therefore
+$\norm{\nabla C}_{\HS}^{2}=\sum_{k}n_{k}(1-n_{k})\norm{\nabla\varphi_{k}}^{2}\le\varepsilon\Tr(TR)+4u+2\varepsilon$.
+With $\varepsilon\le4u$ (P3) and $\Tr(TR)<5$ (P2), $\norm C_{\HS}^{2}\le8u$ and
+$\norm{\nabla C}_{\HS}^{2}\le32u$, so (T3) gives
+$\frac12\X(C)\le\norm C_{\HS}\norm{\nabla C}_{\HS}\le16u$. Adding the $\alpha=1$ exchange loss
+$5\varepsilon+7u$ and the direct loss $7\varepsilon$ of P3, the scaled CHF excess above
+$\EHF/Z^{2}$ is at least
+\[
+\frac u2-t\big(12\varepsilon+23u\big)\;\ge\;u\Big(\frac12-71\,t\Big)\;\ge\;0\qquad(Z\ge256),
+\]
+again by $\varepsilon\le4u$. Candidates above the $1s$ determinant energy are discarded as in
+P1, and every rank-two projection is CHF-admissible with $C=0$, so $\EC(2,Z)=\EHF(2,Z)$ for
+$Z\ge256$. Lean: \texttt{chf\_natural\_orbital\_rounding}, \texttt{chf\_rounding\_nonneg},
+\texttt{HeLikeContinuumModel.chf\_eq\_hf}.
+
+\paragraph{P5: the coherent reference.} Write $a(\mathbf r)=\pi^{-1/2}e^{-r}$ for the scaled
+$1s$ orbital, so $h_{1}a=-\frac12a$, $\norm{\nabla a}=1$ and $\langle a,r^{2}a\rangle=3$. For
+$v\in H^{1}(\R^{3})$ let $J_{v}:=|v|^{2}*|\cdot|^{-1}$ and let $P_{v}$ project onto $v$. Then
+$J_{a}(r)=1/r-e^{-2r}(1+1/r)$ decreases from $1$ to $0$, and $\langle a,J_{a}a\rangle=5/8$. Let $f$
+be the radial solution of
+\begin{equation}
+G(fa)=-\big(J_{a}-\tfrac58\big)a,\qquad\langle a,fa\rangle=0 .
+\label{eq:response}
+\end{equation}
+For radial $f$, $G(fa)=-\frac12a\,\big(f''+2f'(1/r-1)\big)$, so \eqref{eq:response} reads
+$(r^{2}e^{-2r}f')'=2r^{2}e^{-2r}(J_{a}-\frac58)$. The solution regular at the origin is
+\begin{equation}
+f'(r)=\frac{e^{2r}}{r^{2}}I(r),\quad I(r):=\int_{0}^{r}2s^{2}e^{-2s}\big(J_{a}(s)-\tfrac58\big)\dd s,\qquad
+f'(r)=\frac58-\frac3{8r}-\frac3{16r^{2}}+e^{-2r}\Big(\frac12+\frac3{4r}+\frac3{16r^{2}}\Big),
+\label{eq:fprime}
+\end{equation}
+and the condition $\langle a,fa\rangle=0$ fixes the additive constant of $f$. With $t=1/Z$ set
+\[
+\phi:=\frac{a+t\,fa}{\mathcal N},\quad\mathcal N^{2}=1+t^{2}\norm{fa}^{2},\qquad
+R_{\phi}:=|\phi\rangle\langle\phi|\otimes\mathbb 1_{\C^{2}},\qquad
+E_{\mathrm{ref}}:=Z^{2}\mathcal E_{t}(R_{\phi}),
+\]
+where $\mathcal E_{t}(R):=\Tr(h_{1}R)+t\big(\frac12D[\rho_{R}]-\frac12\X(R)\big)$ is the scaled
+Hartree--Fock functional on rank-two projections $R$ of $L^{2}(\R^{3};\C^{2})$ with
+$\Tr(TR)<\infty$; thus $\EHF(2,Z)=Z^{2}\inf_{R}\mathcal E_{t}(R)$, and $R_{\phi}$ is the closed shell
+of the first-order Hartree--Fock orbital.
+
+\begin{lemma}[Coherent reference]
+\label{lem:coherent}
+Let $0<t\le1/256$. For every rank-two projection $R$ on $L^{2}(\R^{3};\C^{2})$ with
+$\Tr(TR)<\infty$, $\mathcal E_{t}(R)\ge\mathcal E_{t}(R_{\phi})-10000\,t^{4}$. Consequently
+$\EHF(2,Z)\ge E_{\mathrm{ref}}-10000/Z^{2}$ for $Z\ge256$.
+\end{lemma}
+\begin{proof}
+\emph{(i) Orbital bounds.} Since $J_{a}-\frac58$ changes sign once, from positive to negative,
+$I$ first increases and then decreases. As $I(0)=0$ and
+$I(\infty)=\frac12\langle a,(J_{a}-\frac58)a\rangle=0$, we get $I\ge0$, hence $f'\ge0$. Also
+$f'\le\frac58$, because the last three terms of \eqref{eq:fprime} have a nonpositive sum (Lean:
+\texttt{radial\_response\_slope\_upper}). Hence $0\le f(r)-f(0)\le\frac58r$. Since $fa\perp a$,
+\[
+\norm{fa}\le\norm{(f-f(0))a}\le\tfrac58\norm{ra}=\tfrac58\sqrt3<1.09,\qquad
+\norm{\nabla(fa)}=\norm{(f'-f)a}\le\tfrac58+1.09<\tfrac74 .
+\]
+Consequently $\norm{\nabla\phi}\le1+\frac74t<1.01$. Next,
+$\norm{\phi-a}^{2}=2-2/\mathcal N\le\mathcal N^{2}-1=t^{2}\norm{fa}^{2}$ (as
+$(\mathcal N-1)^{2}(\mathcal N+2)\ge0$), so $\norm{\phi-a}\le1.09\,t$, and
+$\sigma:=1-\langle a,\phi\rangle^{2}=t^{2}\norm{fa}^{2}/\mathcal N^{2}\le1.2\,t^{2}$. By (T4) with
+$k=1$, $0\le J_{\phi}\le2\norm{\nabla\phi}<2.02$, so $\norm{J_{\phi}-\frac58}_{\infty}<1.4$. By
+Cauchy--Schwarz and (T1) centred at $\mathbf x$,
+$|J_{\phi}-J_{a}|(\mathbf x)\le\int|\phi-a|\,|\phi+a|\,|\mathbf y-\mathbf x|^{-1}\dd\mathbf y\le2\norm{\phi-a}\norm{\nabla(\phi+a)}<4.4\,t$.
+Finally $\langle a,h_{1}fa\rangle=-\frac12\langle a,fa\rangle=0$ and
+$\langle fa,h_{1}fa\rangle\le\frac12\norm{\nabla(fa)}^{2}<1.54$ give
+$\langle\phi,h_{1}\phi\rangle\le(-\frac12+1.54t^{2})/\mathcal N^{2}\le-\frac12+\frac\sigma2+1.54t^{2}<-\frac12+2.2t^{2}$,
+hence the occupied orbital energy satisfies
+\[
+\epsilon_{\mathrm{occ}}:=\langle\phi,h_{1}\phi\rangle+t\langle\phi,J_{\phi}\phi\rangle<-\tfrac12+2.02\,t+2.2\,t^{2}<-\tfrac{49}{100}.
+\]
+
+\emph{(ii) Expansion.} Let $\Delta:=R-R_{\phi}$, $Q:=\mathbb 1-R_{\phi}$, $e:=\Tr(QR)=\Tr(QRQ)\ge0$
+and $\kappa:=\Tr(TQRQ)$. Because $\mathcal E_{t}$ is quadratic in $R$,
+\[
+\mathcal E_{t}(R)-\mathcal E_{t}(R_{\phi})=\Tr(F_{\phi}\Delta)+t\big(\tfrac12D[\rho_{\Delta}]-\tfrac12\X(\Delta)\big),\qquad
+F_{\phi}:=h_{1}+t\big(2J_{\phi}-K_{\phi}\big)\otimes\mathbb 1_{\C^{2}},
+\]
+with $K_{\phi}$ the exchange operator with kernel $\phi(\mathbf x)\phi(\mathbf y)|\mathbf x-\mathbf y|^{-1}$.
+$F_{\phi}$ is spin independent and $(2J_{\phi}-K_{\phi})\phi=J_{\phi}\phi$, so
+$R_{\phi}F_{\phi}R_{\phi}=\epsilon_{\mathrm{occ}}R_{\phi}$; and $\Tr R=\Tr R_{\phi}=2$ gives
+$\Tr(R_{\phi}\Delta R_{\phi})=-\Tr(R_{\phi}(\mathbb 1-R))=-e$. Splitting $\Delta$ into blocks,
+\[
+\Tr(F_{\phi}\Delta)=\mathfrak d+\mathfrak o,\qquad
+\mathfrak d:=\Tr\big((QF_{\phi}Q-\epsilon_{\mathrm{occ}}Q)\,QRQ\big),\qquad
+\mathfrak o:=2\operatorname{Re}\Tr\big(QF_{\phi}R_{\phi}\cdot R_{\phi}RQ\big).
+\]
+
+\emph{(iii) Diagonal block.} For real $\phi$,
+$\langle v,(J_{\phi}-K_{\phi})v\rangle=\frac12\iint|v(\mathbf x)\phi(\mathbf y)-\phi(\mathbf x)v(\mathbf y)|^{2}|\mathbf x-\mathbf y|^{-1}\ge0$,
+so $F_{\phi}\ge h_{1}$. For $v\perp\phi$ write $v=ca+w$ with $w\perp a$; the hydrogen spectrum
+gives $\langle v,h_{1}v\rangle\ge-\frac12|c|^{2}-\frac18\norm w^{2}=-\frac18\norm v^{2}-\frac38|c|^{2}$,
+and $|c|=|\langle a-\langle\phi,a\rangle\phi,v\rangle|\le\sqrt\sigma\norm v$. Hence
+$QF_{\phi}Q\ge\big(-\frac12+\frac38(1-\sigma)\big)Q$, and by (T5)
+$\mathfrak d\ge(-\frac18-\frac38\sigma-\epsilon_{\mathrm{occ}})e\ge\frac e3$. By (T2),
+$QF_{\phi}Q\ge Q(\frac T4-1)Q$, so $\mathfrak d\ge\frac\kappa4-(1+\epsilon_{\mathrm{occ}})e\ge\frac\kappa4-e$.
+The combination with weights $\frac78$ and $\frac18$ gives $\mathfrak d\ge\frac e6+\frac\kappa{32}$.
+
+\emph{(iv) Off-diagonal block.} By Cauchy--Schwarz,
+$|\mathfrak o|\le2\norm{QF_{\phi}R_{\phi}}_{\HS}\norm{R_{\phi}RQ}_{\HS}$, and
+$\norm{R_{\phi}RQ}_{\HS}^{2}=\Tr(QRR_{\phi}RQ)\le\Tr(QRQ)=e$. The two spin components give
+$\norm{QF_{\phi}R_{\phi}}_{\HS}^{2}=2\norm{(\mathbb 1-P_{\phi})F_{\phi}\phi}^{2}$ with
+$F_{\phi}\phi=(h_{1}+tJ_{\phi})\phi$. By \eqref{eq:response} and $h_{1}a=-\frac12a$,
+\[
+(h_{1}+tJ_{\phi})(a+tfa)=-\tfrac12(a+tfa)+t(J_{\phi}-J_{a})a+\tfrac58ta+t^{2}J_{\phi}fa .
+\]
+Apply $\mathbb 1-P_{\phi}$, which annihilates $a+tfa$ and therefore maps $a$ to
+$-t(\mathbb 1-P_{\phi})fa$:
+\[
+\mathcal N(\mathbb 1-P_{\phi})F_{\phi}\phi=t(\mathbb 1-P_{\phi})(J_{\phi}-J_{a})a+t^{2}(\mathbb 1-P_{\phi})\big(J_{\phi}-\tfrac58\big)fa .
+\]
+By (i), $\norm{(\mathbb 1-P_{\phi})F_{\phi}\phi}\le t\norm{J_{\phi}-J_{a}}_{\infty}+t^{2}\norm{fa}\norm{J_{\phi}-\frac58}_{\infty}<(4.4+1.09\cdot1.4)\,t^{2}<6t^{2}\le25t^{2}$.
+Therefore $\mathfrak o\ge-2\cdot\sqrt2\cdot25t^{2}\sqrt e=-50\sqrt2\,t^{2}\sqrt e$.
+
+\emph{(v) Second order.} $\frac12D[\rho_{\Delta}]\ge0$ by (T5). For two projections,
+$\Delta^{2}=QRQ+R_{\phi}(\mathbb 1-R)R_{\phi}$, so $\norm\Delta_{\HS}^{2}=2e$ and
+$\norm{\nabla\Delta}_{\HS}^{2}=\Tr(T\Delta^{2})=\kappa+\norm{\nabla\phi}^{2}e\le\kappa+2e$. By (T3),
+$\frac12\X(\Delta)\le\norm\Delta_{\HS}\norm{\nabla\Delta}_{\HS}\le\sqrt{2e(2\kappa+4e)}\le\kappa+4e$,
+the last step because $(\kappa+4e)^{2}-2e(2\kappa+4e)=\kappa^{2}+4e\kappa+8e^{2}\ge0$.
+
+\emph{(vi) Assembly.} With $t\le1/256$, (ii)--(v) give
+\[
+\mathcal E_{t}(R)-\mathcal E_{t}(R_{\phi})\ge\frac e6+\frac\kappa{32}-50\sqrt2\,t^{2}\sqrt e-\frac{\kappa+4e}{256}
+\ge\frac e8-50\sqrt2\,t^{2}\sqrt e=\frac18\big(\sqrt e-200\sqrt2\,t^{2}\big)^{2}-10000\,t^{4} .
+\]
+Multiply by $Z^{2}$ and take the infimum over $R$. Lean: \texttt{hf\_square\_completion},
+\texttt{hf\_reference\_lower\_scaled}, \texttt{HeLikeContinuumModel.hf\_reference\_lower}.
+\end{proof}
+
+\begin{remark}[What the formal interface carries]
+\label{rem:fock-interface}
+In \texttt{PowerFunctionalSharpThreshold.lean}, the structure \texttt{FockReferenceData}
+records the conclusions of steps (i)--(v) as fields: \texttt{occupied\_energy}
+($\epsilon_{\mathrm{occ}}\le-49/100$), \texttt{overlap\_bound} ($\sigma\le(4t)^{2}$),
+\texttt{spectral\_form} and \texttt{kinetic\_form} (step (iii)), \texttt{potential\_difference}
+($\norm{(J_{\phi}-J_{a})a}\le17t$), \texttt{response\_norm} ($\norm{fa}\le2$),
+\texttt{response\_potential} ($\norm{J_{\phi}-\frac58}_{\infty}\le4$), \texttt{occupied\_residual},
+\texttt{cross\_bound} and \texttt{off\_diagonal\_bound} (step (iv)), \texttt{exchange\_hardy}
+(step (v)) and \texttt{expansion} (step (ii)). The proof above verifies every field, each with
+a constant at least as good. Lean proves step (vi) from the fields and, separately, the slope
+bound $f'\le\frac58$. It does not connect that lemma to the fields and does not construct $f$,
+and its non-vacuity witness sets all fields to zero. The bound
+$\EHF\ge E_{\mathrm{ref}}-10000/Z^{2}$ is therefore proved analytically here and machine-checked
+only as an implication from the listed fields. No numerical input enters it.
+\end{remark}
+
+\paragraph{P5 (continued): two-determinant upper bound.} Let $U_{\phi}$ be the closed-shell
+determinant of $R_{\phi}$ and $V$ the hydrogenic $2p_z^{2}$ double with one electron of each spin.
 Orthogonal double excitations give zero one-body coupling; at $\phi=a$ the Coulomb coupling
 is \eqref{eq:d}:
 \begin{equation}
@@ -88,7 +242,7 @@ is \eqref{eq:d}:
 d=\tfrac13G^{1}(1s,2p)=\Big[\frac{120}{\tfrac32\cdot3^{6}}+\frac{24}{(\tfrac32)^{2}3^{5}}\Big]\Big/9 .
 \label{eq:d-again}
 \end{equation}
-Translated Hardy gives $\norm{WV}\le1$ and $\norm{U_{\phi}-U_{a}}\le2\norm{\phi-a}\le8t$,
+Translated Hardy gives $\norm{WV}\le1$ and $\norm{U_{\phi}-U_{a}}\le2\norm{\phi-a}\le2.18\,t\le8t$ by step (i) of Lemma~\ref{lem:coherent},
 so the off-diagonal element is at least $td/2$ for $Z\ge16/d=937.3$. The normalized state
 $U_{\phi}-(td/6)V$ has Rayleigh quotient at most $E_{\mathrm{ref}}/Z^{2}-t^{2}d^{2}/24$:
 \begin{equation}
@@ -97,7 +251,7 @@ g=\frac{d^{2}}{24}=\frac{1568}{129140163}=1.2141846\ldots\times10^{-5}.
 \label{eq:g}
 \end{equation}
 
-\paragraph{P6: closing the threshold.} With the HF reference error bound,
+\paragraph{P6: closing the threshold.} With Lemma~\ref{lem:coherent} ($10000/Z^{2}\le g/4$ iff $Z\ge200/\sqrt g$),
 \begin{equation}
 Z_{0}(\alpha)\;=\;\Big\lceil\max\Big(256,\;\frac{16}{d},\;\frac{200}{\sqrt{g}},\;\Big(\frac{4C}{g}\Big)^{1/p}\Big)\Big\rceil .
 \label{eq:Z0-alpha}
@@ -139,9 +293,13 @@ rate only.
 \end{remark}
 
 \subsection{Relation to the main theorem}
-The threshold is at $N=2$ ($K=1$) while the M\"uller disproof is at $N=10$ ($K\ge2$): for
-$\alpha\in(1/2,1)$ the rounded exchange is weaker, but $5\varepsilon^{\alpha}$ in
-\eqref{eq:young} is steeper than $\varepsilon^{1/2}$, so one shell suffices; at
-$\alpha=1/2$ that steepness disappears and the $K\ge2$ mechanism is needed. The power
+The threshold is at $N=2$ ($K=1$), while the conditional M\"uller counterexample is at
+$N=10$ ($K\ge2$). For fixed $\alpha\in(1/2,1)$ the rounding loss $5t\varepsilon^{\alpha}$ in
+\eqref{eq:young} satisfies $\varepsilon^{\alpha}=o(\sqrt\varepsilon)$ as $\varepsilon\to0$; it is
+absorbed by $\varepsilon/16$ up to $O(t^{1/(1-\alpha)})$, so one shell suffices. At
+$\alpha=1/2$ the loss is of order $\sqrt\varepsilon$, Young's bound leaves an $O(1)$ error after
+scaling, and the argument fails. Whether the lower bound itself fails there depends on the
+shells: it holds for $N=2$ \cite[Prop.~12]{FLSS2007}, while the $K\ge2$ mechanism of
+Section~\ref{sec:mechanism} breaks it for the Neon-like atom under the endpoint hypothesis. The power
 threshold shares \eqref{eq:g} and \eqref{eq:d} with Theorem~\ref{thm:he-chf}, not the
 $N=10$ Sturmian Hylleraas bound; no basis set enters Theorem~\ref{thm:power}.

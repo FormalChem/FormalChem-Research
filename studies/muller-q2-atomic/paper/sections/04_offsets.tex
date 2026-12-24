@@ -77,12 +77,26 @@ These are not an orthonormal eigenbasis of $h_l$ in $L^2(\dd r)$: the Laguerre
 orthogonality with the $1/r$ weight is different from the physical Gram matrix.
 For each form operator $B$ and source $g$ above, with trial basis $v_p$, use
 $M_{pq}=\langle v_p,Bv_q\rangle$, $b_p=\langle v_p,g\rangle$ and
-$G_{pq}=\langle v_p,v_q\rangle$. The trial amplitude solves $Mx=b$ for the virtual
-magnitude and $Mx=-b$ for a Hylleraas trial (discard linear dependencies).
-The magnitude is $b^*M^{-1}b$; the signed Hylleraas value is
-$x^*Mx+2\operatorname{Re}(b^*x)$, the cost $x^*Mx$ and the norm $x^*Gx$.
-For M\"uller singles the signed minimum has the additional factor $2$.
-The full residual uses $g-B\sum_p x_pv_p$, not its projection into the trial space.
+$G_{pq}=\langle v_p,v_q\rangle$. Two objects must be kept apart (discard linear dependencies throughout). The
+\emph{exact Galerkin} solutions solve $Mx=b$ (virtual magnitude, value $b^*M^{-1}b$) and
+$Mx=-b$ (Hylleraas minimum); at an exact Hylleraas stationary point the signed value
+$x^*Mx+2\operatorname{Re}(b^*x)$ equals $-x^*Mx$. The interval computation does not use
+these exact solutions. It evaluates fixed finite-precision trial vectors $\tilde x$
+(floating-point approximations of the Galerkin solutions), and the listed endpoints
+enclose the signed value $\tilde x^*M\tilde x+2\operatorname{Re}(b^*\tilde x)$, the cost
+$\tilde x^*M\tilde x$ and the norm $\tilde x^*G\tilde x$ of these vectors. Nothing below
+requires $\tilde x$ to be stationary: the Hylleraas value of any trial is an upper bound
+for the signed exact offset, and Lemma~\ref{lem:region1} holds for any trial. The listed
+endpoints are in fact not those of a stationary point. With $A_{1},A_{2}$ the signed single
+and double values and $d_{1},d_{2}$ their one-body costs (Step~\ref{st:exactupper}), the
+endpoints force
+$-A_{1}-d_{1}\ge-\texttt{singlesTrialUpper}-\texttt{singlesCostUpper}\approx1.104\times10^{-13}>0$
+and $-A_{2}-d_{2}\ge-\texttt{doublesTrialUpper}-\texttt{doublesCostUpper}\approx4.55\times10^{-16}>0$,
+whereas an exact stationary trial would give $A_{i}=-d_{i}$. For M\"uller singles the signed
+minimum has the additional factor $2$. Residuals are taken in the full space, not projected
+into the trial space: for the virtual magnitude ($M\tilde x\approx b$) the residual is
+$g-B\sum_p\tilde x_pv_p$; for a Hylleraas trial ($M\tilde x\approx-b$) it is
+$g+B\sum_p\tilde x_pv_p$.
 
 \begin{lemma}[Region I: a posteriori residual bound]\label{lem:region1}
 For $l\le14$ and a trial $X_l\in\operatorname{Dom}(L_l)$, set

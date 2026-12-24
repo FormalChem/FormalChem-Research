@@ -1,6 +1,6 @@
 """Quantitative parameter curves for muller-q2-atomic.
 
-Panel (a) plots the certified lower bound
+Panel (a) plots the conditional lower bound (assuming the listed Z^0 Sturmian endpoints)
     E_M(10,Z) - E_ex(10,Z) >= (l0 - u0) - (c_M + c_exact)/Z,
 with l0, u0, c_M, c_exact and Z0 from Theorem 4.1 and Section 4.4.
 Panel (b) plots the power-functional threshold Z0(alpha) from Eq. (6.6),
@@ -79,7 +79,7 @@ def main():
     apply_formalchem_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.5, 3.05), layout="constrained")
 
-    # (a) certified gap envelope vs Z
+    # (a) conditional gap envelope vs Z
     Z = np.logspace(10, 13, 600)
     delta = gap - (c_M + c_exact) / Z
     ax1.semilogx(Z, delta, color=NAVY, lw=1.5)
@@ -109,8 +109,8 @@ def main():
     ax1.set_xlim(1e10, 1e13)
     ax1.set_ylim(-0.012, 0.014)
     ax1.set_xlabel(r"nuclear charge $Z$")
-    ax1.set_ylabel(r"certified lower bound on $E_{\rm M}-E_{\rm ex}$ (Ha)")
-    ax1.set_title("(a) Certified Neon gap envelope", loc="left", fontsize=10)
+    ax1.set_ylabel(r"conditional lower bound on $E_{\rm M}-E_{\rm ex}$ (Ha)")
+    ax1.set_title("(a) Conditional Neon gap envelope", loc="left", fontsize=10)
     ax1.grid(visible=True, which="major")
 
     # (b) power-functional threshold Z0(alpha)

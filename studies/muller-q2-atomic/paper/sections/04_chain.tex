@@ -223,7 +223,8 @@ $\norm{\gamma-P}_{\op}\le\norm{\gamma-P}_{\HS}\le\sqrt{2e}<\frac12$. Lean:
 \label{st:rounding}
 Let $R:=\mathbb 1_{(1/2,1]}(\gamma)$, $H:=R(\mathbb 1-\gamma)$, $B:=(\mathbb 1-R)\gamma$,
 $\eta:=\Tr H$, $e_{R}:=\Tr(QRQ)$ and $w:=\Tr(QDQ\cdot QRQ)$. Under Step~\ref{st:loc}, $R$ has
-the core multiplicities in every angular sector (rank $2,1,0$ for $l=0,1,\ge2$), so
+the core multiplicities in every angular sector (radial multiplicity $2,1,0$ for each magnetic quantum number $m$ in the sectors
+$l=0,1,\ge2$; the full $l=1$ subspace has rank $3$), so
 $\Tr R=5$, $\gamma=R-H+B$, $\Tr B=\eta$, and
 \[
 \eta\le e\le15\,\delta,\qquad w\le2\,\delta,\qquad e_{R}\le30\,\delta,\qquad
@@ -302,12 +303,20 @@ $\mu_{k}=\sqrt{\lambda_{k}}$ otherwise, so $0\le\sqrt{\lambda_{k}}\le\mu_{k}$. F
 $G=\sum_{k}a_{k}|\varphi_{k}\rangle\langle\varphi_{k}|$ with real $a_{k}$,
 \[
 \X(G)=\sum_{k,k'}a_{k}a_{k'}\,C_{kk'},\qquad
-C_{kk'}=D\big[\varphi_{k}\overline{\varphi_{k'}}\big]\ge0
+C_{kk'}=J\big[\varphi_{k}\overline{\varphi_{k'}}\big]\ge0
 \]
-by (T5) applied to the complex pair density $\varphi_{k}\overline{\varphi_{k'}}$. Every
-coefficient is nonnegative, so $\X(G)$ increases with each $a_{k}\ge0$. Both series converge
-because $\X(R+b)\le2\norm{R+b}_{\HS}\norm{\nabla(R+b)}_{\HS}<\infty$ by (T3) and
-Step~\ref{st:rnorm}. The identity is bilinearity together with $\X(R,b)=\X(b,R)$ (real
+by (T5), where $J[f]=\iint f(\mathbf r)\overline{f(\mathbf r')}|\mathbf r-\mathbf r'|^{-1}$ is the
+Coulomb form of (T5) evaluated on the complex pair density $f=\varphi_{k}\overline{\varphi_{k'}}$
+(not the real density form $D[\rho]$ of Section~\ref{sec:setting}, nor the one-body operator
+$D$ of this section). For a finite spectral truncation
+$G_{M}=\sum_{k\le M}a_{k}|\varphi_{k}\rangle\langle\varphi_{k}|$ the sum is finite and every
+coefficient is nonnegative, so $\X(G_{M})$ is nondecreasing in each $a_{k}\ge0$; hence
+$\X\big((\gamma^{1/2})_{M}\big)\le\X\big((R+b)_{M}\big)$. Both $G=\gamma^{1/2}$ and $G=R+b$ have
+$\norm{\nabla G}_{\HS}^{2}=\sum_{k}a_{k}^{2}\norm{\nabla\varphi_{k}}^{2}\le2\Tr(T\gamma)<\infty$,
+because $\lambda_{k}\le1\le2\lambda_{k}$ when $\mu_{k}=1$. Thus $G_{M}\to G$ in Hilbert--Schmidt
+norm, $\norm{\nabla G_{M}}_{\HS}\le\norm{\nabla G}_{\HS}$, and by (T3)
+$|\X(G)-\X(G_{M})|\le|\X(G-G_{M},G)|+|\X(G_{M},G-G_{M})|\le4\norm{\nabla G}_{\HS}\norm{G-G_{M}}_{\HS}\to0$,
+so the inequality passes to the limit. The identity is bilinearity together with $\X(R,b)=\X(b,R)$ (real
 values). Since $UP=PU=0$, $\X(P,U)=\langle K_{P},U\rangle_{\HS}=\Tr(K_{P}U)$. Lean:
 \texttt{exchange\_monotonicity} with fields \texttt{pair\_positive}, \texttt{occupation\_order},
 \texttt{rounded\_exchange}.
@@ -395,11 +404,18 @@ $m:=\langle K_{Q},L^{-1}K_{Q}\rangle_{\HS}$ as in Section~\ref{sec:sturmian},
 \]
 \end{step}
 \begin{proof}
-By \eqref{eq:gap}, $L\ge\frac5{36}$, so $L^{-1}$ is bounded and maps self-adjoint operators to
-self-adjoint operators. Since $U=U^{*}=QUQ$,
-$\langle U,LU\rangle_{\HS}=\Tr(UD_{Q}U)+\Tr(U^{2}D_{Q})=2\Tr(DU^{2})$ and
-$\langle L^{-1}K_{Q},LU\rangle_{\HS}=\langle K_{Q},U\rangle_{\HS}=\Tr(K_{P}U)=k_{U}$. Then
-$0\le\big\langle U-tL^{-1}K_{Q},L(U-tL^{-1}K_{Q})\big\rangle_{\HS}=2\Tr(DU^{2})-2tk_{U}+t^{2}m$.
+By \eqref{eq:gap}, $D_{Q}\ge\frac5{72}$ on $\operatorname{ran}Q$. On the real Hilbert space
+$\mathcal S_{Q}$ of self-adjoint Hilbert--Schmidt operators $X=QXQ$, the quadratic form
+$\mathfrak l(X):=2\norm{D_{Q}^{1/2}X}_{\HS}^{2}$ with domain $\{X:D_{Q}^{1/2}X\in\HS\}$ is closed
+and satisfies $\mathfrak l(X)\ge\frac5{36}\norm X_{\HS}^{2}$. $L$ is its self-adjoint operator
+(the form realisation of $X\mapsto D_{Q}X+XD_{Q}$), so $L\ge\frac5{36}$, $L^{-1/2}$ and $L^{-1}$
+are bounded, and $\operatorname{Dom}(L^{1/2})$ is the form domain. Finite kinetic energy only
+places $U$ in the form domain: $\norm{\nabla U}_{\HS}<\infty$ by Step~\ref{st:rnorm} and
+$D\le\frac12T+\frac18$, so $U\in\operatorname{Dom}(L^{1/2})$ (not necessarily
+$U\in\operatorname{Dom}(L)$) and $\norm{L^{1/2}U}_{\HS}^{2}=\mathfrak l(U)=2\Tr(UD_{Q}U)=2\Tr(DU^{2})$.
+Since $K_{Q}\in\mathcal S_{Q}$, $m=\norm{L^{-1/2}K_{Q}}_{\HS}^{2}$, and the polarised form gives
+$\langle L^{-1/2}K_{Q},L^{1/2}U\rangle_{\HS}=\langle K_{Q},U\rangle_{\HS}=\Tr(K_{P}U)=k_{U}$. Then
+$0\le\norm{L^{1/2}U-tL^{-1/2}K_{Q}}_{\HS}^{2}=2\Tr(DU^{2})-2tk_{U}+t^{2}m$.
 This is the only place where the linear term in $t$ is absorbed: completing the square turns
 $-2tk_{U}$ into a $t^{2}$ offset. Lean: \texttt{virtual\_square\_completion} with the
 \texttt{lyapunov} field.
@@ -461,10 +477,15 @@ With $D_{i}:=(h-\varepsilon_{i})|_{Q}$ and $S=-2\sum_{i}\langle f_{i},D_{i}^{-1}
 \]
 \end{step}
 \begin{proof}
-Since $\varepsilon_{i}\le-\frac18$, \eqref{eq:gap} gives $D_{i}\ge\frac5{72}$. On the real
-Hilbert space of five-tuples in $\operatorname{ran}Q$, the form
-$\mathfrak b(u,v)=\sum_{i}\operatorname{Re}\langle u_{i},D_{i}v_{i}\rangle$ is positive.
-With $r_{i}=D_{i}^{-1}f_{i}$,
+Since $\varepsilon_{i}\le-\frac18$, \eqref{eq:gap} gives $D_{i}\ge\frac5{72}$, so $D_{i}^{-1}$ is
+bounded. On the real Hilbert space of five-tuples in $\operatorname{ran}Q$, let
+$\mathfrak b(u,v)=\sum_{i}\operatorname{Re}\langle D_{i}^{1/2}u_{i},D_{i}^{1/2}v_{i}\rangle$ be the
+closed form with form domain $\mathcal Q=\{u:u_{i}\in H^{1}\}$ ($H^{1}$ is the form domain of
+$h$). Each $Y_{i}=QRo_{i}$ lies in $H^{1}$ because $\Tr(TR)<\infty$ and $o_{i}\in H^{1}$, so
+$Y\in\mathcal Q$ and $\mathfrak b(Y,Y)=y$, although in general $Y_{i}\notin\operatorname{Dom}(D_{i})$.
+With $r_{i}=D_{i}^{-1}f_{i}\in\operatorname{Dom}(D_{i})$, the polarised form gives
+$\mathfrak b(r,Y)=\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle$ and
+$\mathfrak b(r,r)=\sum_{i}\langle f_{i},D_{i}^{-1}f_{i}\rangle$. Hence
 $0\le\mathfrak b(Y+tr,Y+tr)=y+2t\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle+t^{2}\sum_{i}\langle f_{i},D_{i}^{-1}f_{i}\rangle$.
 Multiplying by two gives the claim. Lean: \texttt{singles\_square\_completion} with the
 \texttt{resolvent} field ($\mathfrak b(r,r)=-S/2$).
@@ -533,7 +554,7 @@ $\psi_{t}=\Phi_{0}+t\chi$. Because $P$ is a spectral projection of $h$, $H_{0}$ 
 the excitation sectors and $H_{0}\Phi_{0}=E^{(0)}\Phi_{0}$. Hence
 $\norm{\psi_{t}}^{2}=1+t^{2}n$ with $n=\norm{\chi_{1}}^{2}+\norm{\chi_{2}}^{2}$, and
 $\langle\psi_{t},H_{0}\psi_{t}\rangle=-2+t^{2}(d_{\mathrm{1b}}-2n)$ with
-$d_{\mathrm{1b}}=\langle\chi_{1},G_{1}\chi_{1}\rangle+\langle\chi_{2},G_{2}\chi_{2}\rangle$. Also
+$d_{\mathrm{1b}}=\langle\chi_{1},G_{1}\chi_{1}\rangle+\langle\chi_{2},G_{2}\chi_{2}\rangle=:d_{1}+d_{2}$. Also
 $\langle\psi_{t},W\psi_{t}\rangle=E^{(1)}+t\,x+t^{2}W_{\chi}$, where
 $E^{(1)}=\langle\Phi_{0},W\Phi_{0}\rangle=\frac{2455271}{279936}>0$,
 $x=2\operatorname{Re}\langle W\Phi_{0},\chi\rangle=2\operatorname{Re}(\langle g_{1},\chi_{1}\rangle+\langle g_{2},\chi_{2}\rangle)$, and
@@ -546,7 +567,8 @@ $A:=d_{\mathrm{1b}}+x=A_{1}(\chi_{1})+A_{2}(\chi_{2})$,
 (Lean: \texttt{trial\_rayleigh\_identity}). Drop $-tE^{(1)}n\le0$. Use
 $A/(1+t^{2}n)=A-At^{2}n/(1+t^{2}n)\le A+|A|t\,n$ for $t\le1$, and
 $tW_{\chi}/(1+t^{2}n)\le tW_{\chi}$. The numerical hypothesis gives $A\le u_{0}$,
-$|A|\le15.905985924280719\ldots$ (the trial lower and upper endpoints coincide),
+$|A|=-A\le-(\texttt{singlesTrialLower}+\texttt{doublesTrialLower})=15.905985924280718891\ldots$
+(the lower endpoints; each enclosure has width $10^{-55}$),
 \begin{equation}
 n\le179.18206623433665\ldots,\qquad d_{\mathrm{1b}}\le15.905985924280609\ldots,
 \label{eq:trial-constants}
@@ -554,10 +576,12 @@ n\le179.18206623433665\ldots,\qquad d_{\mathrm{1b}}\le15.905985924280609\ldots,
 and Step~\ref{st:exactrem} gives $W_{\chi}\le189n+18d_{\mathrm{1b}}\le34151.718264926676\ldots$.
 Hence the Rayleigh quotient is at most $\mathsf{scaledCore}(t)+t^{2}u_{0}+t^{3}(W_{\chi}+|A|n)$, and
 $W_{\chi}+|A|n\le37001.785688\ldots\le37{,}002$. Multiply by $Z^{2}$ and use the variational
-principle. The difference
-$|A|-d_{\mathrm{1b}}\approx1.1\times10^{-13}$ at the endpoints shows that the finite trial is
-stationary under scaling, $x\approx-2d_{\mathrm{1b}}$; it does not mean that the Coulomb
-overlap vanishes.
+principle. The argument uses only the enclosures of $A$, $n$ and $d_{\mathrm{1b}}$, never
+stationarity. The trial vectors are finite-precision approximations of the Galerkin
+solutions, not exact stationary points: the endpoints force $-A_{i}-d_{i}>0$ for both
+sectors (Section~\ref{sec:sturmian}), whereas exact stationarity would give $A_{i}=-d_{i}$.
+The near-equality $|A|\approx d_{\mathrm{1b}}$ only reflects that the trials are close to
+stationary.
 \end{proof}
 
 \begin{step}[Separation]
