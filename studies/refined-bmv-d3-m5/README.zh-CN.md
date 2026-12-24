@@ -139,6 +139,6 @@ git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/P
 | 核对形式化陈述与两条自证桥接 | 第 2 节（pp. 3–4）：定义 2.1–2.2、定理 2.3、命题 2.4–2.5；附录 A 表 4（p. 16） | `AllN.lean`、`Foundation.lean`、`ArakiLiebThirring.lean`、`ContinuumLimit.lean` |
 | 精读复相位消除与 40 项单纯形归约 | 第 3 节（pp. 5–7）：引理 3.1、式 (3.13)–(3.14)、命题 3.2 | `Walk.lean`、`Comparison.lean`、`Simplex.lean`、`MatrixReduction.lean` |
 | 了解指数谱去分母与 42 图卡构造 | 第 4 节（pp. 7–8）：表 1（p. 8）、引理 4.1 | `Spectrum.lean`、`Source.lean`、`Charts.lean` |
-| 精读 $1\le n\le 50$ 三区间基数打包认证 | 第 5 节（p. 8） | `RadixCore.lean`、`ThroughFifty.lean`、`EnvelopeCore.lean` |
-| 精读 $n\ge 51$ 双轴 Newton 基与供体转移 | 第 6 节（pp. 8–10）：引理 6.1、图 2（p. 11）、表 3（p. 16） | `Newton.lean`、`EqualSpacing.lean`、`Transfers.lean`、`TailRemainder.lean` |
-| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 10–12，表 2 在 p. 12）、第 9 节（p. 14）、附录 A（pp. 14–16，表 4 在 p. 16）、附录 B（pp. 16–17，表 5 在 p. 17） | `verify.py`、`Audit.lean`（36,844 常量审计） |
+| 精读 $1\le n\le 50$ 三区间基数打包认证 | 第 5 节（pp. 8–9） | `RadixCore.lean`、`ThroughFifty.lean`、`EnvelopeCore.lean` |
+| 精读 $n\ge 51$ 双轴 Newton 基与供体转移 | 第 6 节（pp. 9–12）：引理 6.1、图 2（p. 11）、表 3（p. 16） | `Newton.lean`、`EqualSpacing.lean`、`Transfers.lean`、`TailRemainder.lean` |
+| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 12–13，表 2 在 p. 12）、第 9 节（p. 14）、附录 A（pp. 14–16，表 4 在 p. 16）、附录 B（pp. 16–17，表 5 在 p. 17） | `verify.py`、`Audit.lean`（36,844 常量审计） |

@@ -526,6 +526,18 @@ regularity, symmetry, or finite-energy assumptions beyond $L^2$-orthonormality;
 even individual measurability of $\varphi_i$ is omitted, since overlap
 integrability is invariant under arbitrary nonmeasurable unit-modulus phases
 $u(x)$ ($\abs{u(x)} = 1$).
+Ye~Li's preprint~\cite{Li2026NearlyTight} states its main universal theorem
+for Slater determinants and mentions general occupations $0\le n_i\le 1$ only
+in passing.  The underlying positivity step in that proof---positivity of the
+Schur square $P(x,y)=\abs{\gamma(x,y)}^2$ applied to the Fourier--Laguerre--Bochner
+reduction---depends only on $0\le \gamma\le 1$, so it extends verbatim to
+general ensemble 1-RDMs with $0\le n_i\le 1$ and then to the four nested
+operator classes of this section.  Accordingly, the analytic extension from
+Slater determinants to $0\le\gamma\le 1$ is direct; what the present
+formalization adds at the four-class level is interface organization
+(definitional hierarchy, countable-rank and trace-class truncation bridges,
+Fatou/spectral-representation transfers, and the extended-real versus Bochner
+hypotheses), not a new inequality.
 
 \begin{definition}[Countable-rank and trace-class 1-RDMs]
 \label{def:countable-trace}
@@ -1086,8 +1098,15 @@ arithmetic engines proves leaf nonpositivity on progressively harder cells:
 \item \textbf{Outer-cutoff exterior certification:} clear cells above the
   per-band radial threshold and close the remaining cells on bands $0\dots 70$.
 \end{enumerate}
-Merging the five certified band lists in exact strip order closes all $71$
-bands $0\dots 70$ unconditionally.
+These six stages yield five independently certified band lists:
+\code{Factored.completed}, \code{Full.completed}, \code{General.completed},
+\code{Adaptive.completed}, and \code{Sign.completed}, corresponding to
+stages~2--6.  Stage~1 (reflected dyadic screening, \code{Dyadic} and
+\code{Signed.*}) supplies interior leaf bounds (\code{signed\_interior})
+that are reused through the mask coverage inside these lists and does not
+produce a separate band list.  Merging the five certified band lists in
+exact strip order (\code{SignPrefix.lean}, \code{Sign.initial\_complete})
+closes all $71$ bands $0\dots 70$ unconditionally.
 
 \subsection{Closing bands $71\dots 132$ via high-precision signed radial and Lobatto collocation}
 
@@ -1652,7 +1671,7 @@ Li's external verifier.}
 
 Once the Stage~7C closure is restored from tag
 \code{v2.0-pre-cleanup-archive} as described in
-Section~\ref{sec:verification}, every run of
+Section~\ref{subsec:reproduction}, every run of
 \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak verify.\allowbreak py} performs
 three checks:
 \begin{enumerate}
@@ -1687,7 +1706,7 @@ strictly the \LeanV{} kernel, Mathlib~v4.36.0, and human semantic verification
 of Definitions~\ref{def:finite-rank}--\ref{def:spectral-rep} and
 \eqref{eq:exact-C}.
 
-\subsection{Independent reproduction and resource envelope}
+\subsection{Independent reproduction and resource envelope}\label{subsec:reproduction}
 
 The live tree retains only
 \code{workspaces/\allowbreak Stage7CClosure/\allowbreak TraceClass.\allowbreak lean};

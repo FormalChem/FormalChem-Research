@@ -214,10 +214,10 @@ via H\"agele's reciprocal-ratio AM--GM elimination and blown-up Bernstein
 certificates \cite{hagele2026}; and earlier fixed-order or restricted-spectrum
 certificates archived in \cite{formalchemRefinedBMV}.  The repository's own
 companion development also contains two kernel-checked unconditional
-results outside the $(3,5)$ theorem: the case $m=1$ for every $d$ and every
-$m\ge 1$ with $m=1$, and the rank-one case $B=\sigma vv^\ast$ for all $d$ and
-$n$ with $m\ge 2$ and $m$ even or $0\le\sigma$; these are independent of the
-present theorem.
+results outside the $(3,5)$ theorem: the case $n=1$, i.e.\ $(E_{1,m})$, for
+every $d$ and every $m\ge 1$ (declaration \texttt{refinedBMV\_E1m\_psd}), and
+the rank-one case $B=\sigma vv^\ast$ for all $d$ and $n\ge 1$ with $m\ge 2$
+and $m$ even or $0\le\sigma$; these are independent of the present theorem.
 
 At $d=3$ and $m=5$, two obstructions arise simultaneously.  First, $3^5=243$
 closed $5$-walks enter the eigenbasis expansion, and $90$ of them carry the
@@ -624,6 +624,29 @@ $\mathrm{StrictRows}(n)$ holds for all $n\ge 1$, then all four assertions of
 Theorem~\ref{thm:main} hold.
 \end{proposition}
 
+\begin{proof}[Proof sketch]
+For diagonal $A=\operatorname{diag}(a_0,a_1,a_2)$, the spectral expansion
+\eqref{eq:path-expansion} writes the left side of $(E_{n,5})$ as the path sum
+$\sum_p\RePart(w_B(p))\,\delta_{n,5}(a\circ p)$.  Since $\delta_{n,5}$ is a
+symmetric function of its five arguments, simultaneously permuting the
+indices of $a$ and the rows and columns of $B$ leaves this sum invariant
+(\texttt{pathSum\_perm} in \texttt{MatrixReduction.lean}); one may therefore
+assume $a_0\le a_1\le a_2$.  For strictly ordered nonnegative $a$, the rows
+assumption gives nonnegativity of the six boundary forms, hence through
+Lemma~\ref{lem:comparison} and \eqref{eq:interior-identities} nonnegativity of
+the whole orbit sum ($40$-monomial simplex expansion).  Degenerate spectra and
+boundary cases are reached by continuity: for $t>0$ put
+$u_i(t):=a_i+t(i+1)$, which is positive and strictly increasing; then
+$\mathrm{StrictRows}(n)$ gives
+$\sum_p\RePart(w_B(p))\,\delta_{n,5}(u(t)\circ p)\ge0$ for every $t>0$.  This
+finite sum is continuous in $t$, so letting $t\downarrow0$ yields the same
+inequality at $a$ (\texttt{pathSum\_sorted}, \texttt{conjectureE\_of\_strictRows}).
+The passage from diagonal $A$ to general $A\in\PSD_3(\C)$ is by unitary
+conjugation.  Combining with Propositions~\ref{prop:alt-bridge}
+and~\ref{prop:continuum-bridge} gives all four assertions of
+Theorem~\ref{thm:main}.
+\end{proof}
+
 % ===========================================================================
 \section{Exponential Spectral Parametrization and the 42 Boundary Charts}
 \label{sec:charts}
@@ -667,16 +690,16 @@ $X\ge Y\ge Z\ge 0$ along its edge diagonal (Table~\ref{tab:charts}).
 \toprule
 Chart & Cone of $(X,Y,Z)$ & Edge blocks $(L,M,R)$ & $(X,Y,Z)$ parametrization \\
 \midrule
-$q_1$ & $X\ge Y\ge Z$ (half~1) & $L=(b-1)ny(s+v),\ M=b(c-1)nyv,\ R=bcw$ & $(L+M+R,\, M+R,\, R)$ \\
-$q_2$ & $X\ge Y\ge Z$ (half~2) & $L=(b-1)nyv,\ M=b(c-1)ny(s+v),\ R=bcw$ & $(L+M+R,\, M+R,\, R)$ \\
-$q_3$ & $Y\ge X\ge Z$ & $L=b(c-1)ys,\ M=b(c-1)yv,\ R=(bc-1)w$ & $(M+R,\, L+M+R,\, R)$ \\
-$q_4$ & $Y\ge Z\ge X$ & $L=b(c-1)s,\ M=(b-1)v,\ R=(b-1)w$ & $(R,\, L+M+R,\, M+R)$ \\
-$q_5$ & $Z\ge X\ge Y$ & unit simplex edges & $(v+w,\, w,\, s+v+w)$ \\
-$q_6$ & $Z\ge Y\ge X$ & unit simplex edges & $(w,\, v+w,\, s+v+w)$ \\
-$q_7$ & $X\ge Z\ge Y$ & unit simplex edges & $(s+v+w,\, w,\, v+w)$ \\
+$q_1$ & $X\ge Y\ge Z$ (half~1) & $L=(b-1)ny(s+v),\ M=b(c-1)nyv,\ R=bc\omega$ & $(L+M+R,\, M+R,\, R)$ \\
+$q_2$ & $X\ge Y\ge Z$ (half~2) & $L=(b-1)nyv,\ M=b(c-1)ny(s+v),\ R=bc\omega$ & $(L+M+R,\, M+R,\, R)$ \\
+$q_3$ & $Y\ge X\ge Z$ & $L=b(c-1)ys,\ M=b(c-1)yv,\ R=(bc-1)\omega$ & $(M+R,\, L+M+R,\, R)$ \\
+$q_4$ & $Y\ge Z\ge X$ & $L=b(c-1)s,\ M=(b-1)v,\ R=(b-1)\omega$ & $(R,\, L+M+R,\, M+R)$ \\
+$q_5$ & $Z\ge X\ge Y$ & unit simplex edges & $(v+\omega,\, \omega,\, s+v+\omega)$ \\
+$q_6$ & $Z\ge Y\ge X$ & unit simplex edges & $(\omega,\, v+\omega,\, s+v+\omega)$ \\
+$q_7$ & $X\ge Z\ge Y$ & unit simplex edges & $(s+v+\omega,\, \omega,\, v+\omega)$ \\
 \bottomrule
 \end{tabular}
-\caption{Exact parametrization of $(X,Y,Z)$ by $(s,v,w)\in\R_{\ge 0}^3$ in the seven cone charts,
+\caption{Exact parametrization of $(X,Y,Z)$ by $(s,v,\omega)\in\R_{\ge 0}^3$ in the seven cone charts,
 covering $\R_{\ge 0}^3$ for $n>0$, $b>1$, $c>1$, $y>0$.}
 \label{tab:charts}
 \end{table}
@@ -690,9 +713,31 @@ $\mathrm{Rows}(W)$, reducing $\mathrm{StrictRows}(n)$ to $7\times 6=42$
 boundary-chart obligations.
 \end{lemma}
 
+\begin{proof}[Proof sketch]
+Partition $\R_{\ge0}^3$ according to the six strict total orderings of
+$(X,Y,Z)$; in each cone the parameters are recovered from nonnegative
+differences, and every prefactor $(b-1)ny$, $b(c-1)ny$, $bc$, $b-1$ or
+$b(c-1)$ is strictly positive because $n>0$, $b>1$, $c>1$, $y>0$.
+If $X\ge Y\ge Z$, set $\omega:=Z/(bc)\ge0$ and compare
+$a_1:=(Y-Z)/(b(c-1)ny)$ with $a_2:=(X-Y)/((b-1)ny)$: when $a_1\le a_2$, chart
+$q_1$ takes $v=a_1$, $s=a_2-a_1$; when $a_2\le a_1$, chart $q_2$ takes
+$v=a_2$, $s=a_1-a_2$; both give $(L+M+R,M+R,R)=(X,Y,Z)$.  For $Y\ge X\ge Z$,
+chart $q_3$ takes $\omega=Z/(bc-1)$, $v=(X-Z)/(b(c-1)y)$,
+$s=(Y-X)/(b(c-1)y)$; for $Y\ge Z\ge X$, chart $q_4$ takes
+$\omega=X/(b-1)$, $v=(Z-X)/(b-1)$, $s=(Y-Z)/(b(c-1))$.  The remaining cones
+use the unit-simplex charts: $q_5$ inverts
+$(X,Y,Z)=(v+\omega,\omega,s+v+\omega)$ as $\omega=Y$, $v=X-Y$, $s=Z-X$ when
+$Z\ge X\ge Y$; $q_6$ inverts $(X,Y,Z)=(\omega,v+\omega,s+v+\omega)$ as
+$\omega=X$, $v=Y-X$, $s=Z-Y$ when $Z\ge Y\ge X$; and $q_7$ inverts
+$(X,Y,Z)=(s+v+\omega,\omega,v+\omega)$ as $\omega=Y$, $v=Z-Y$, $s=X-Z$ when
+$X\ge Z\ge Y$.  Thus every point of $\R_{\ge0}^3$ lies in the image of at
+least one chart (\texttt{chart\_cover} in \texttt{Charts.lean}), and
+nonnegativity on all seven images implies $\mathrm{Rows}(W)$.
+\end{proof}
+
 On each chart $(q,k)$, $R_k(W^{(X,Y,Z)})$ is a homogeneous quintic in
-$(s,v,w)\in\R_{\ge 0}^3$ (at most $\binom{7}{2}=21$ monomials
-$s^\alpha v^\beta w^\gamma$) whose coefficients are bivariate exponential sums
+$(s,v,\omega)\in\R_{\ge 0}^3$ (at most $\binom{7}{2}=21$ monomials
+$s^\alpha v^\beta \omega^\gamma$) whose coefficients are bivariate exponential sums
 in $(t,u)\in(0,\infty)^2$ with polynomial coefficients in $n$.
 
 % ===========================================================================
@@ -719,17 +764,27 @@ arithmetic.  The three regimes are:
   ($5\le m\le 10$), $a_i^{n/5}=a_i^m$ is an exact integer power in
   $(1+X_0)^5$ and $(1+Y_0)^5$, yielding $6\times 42=252$ exact polynomial
   certificates.
-\item \textbf{Non-multiples of $5$ in $26\le n\le 49$:} write $m=5q+r$ with
-  $1\le r\le 4$ and $q\ge 5$, and on $t\ge0$ factor
+\item \textbf{Non-multiples of $5$ in $26\le n\le 49$:} the enclosure
+  certificates work in the shifted fifth-power variables
+  $U:=e^{5t}-1=(1+X_0)^5-1$ and $V:=e^{5u}-1=(1+Y_0)^5-1$, so that
+  $1+U=a_1=(1+X_0)^5$ and $1+V=c=(1+Y_0)^5$.  Each error term supplied by the
+  majorant carries a power $a_1^{a n/5}=(1+U)^{a n/5}$ for an integer exponent
+  index $a\in\{1,\dots,5\}$ from the monomial; set $m:=a n$.  If $5\mid m$ the
+  power $(1+U)^{m/5}$ is already an exact polynomial; otherwise write
+  $m=5q+r$ with $1\le r\le 4$ and $q=\lfloor m/5\rfloor\ge 5$ (indeed $n\ge26$),
+  and on $U\ge0$ factor
   \[
-    (1+t)^{m/5}=(1+t)^{q-5}\,(1+t)^{5+r/5}.
+    (1+U)^{m/5}=(1+U)^{q-5}\,(1+U)^{5+r/5}.
   \]
-  The polynomial factor $(1+t)^{q-5}$ is extracted exactly; only the residual
-  power $(1+t)^{5+r/5}$, whose exponent satisfies $5<5+r/5\le 5.8<6$, is
+  The polynomial factor $(1+U)^{q-5}$ is extracted exactly; only the residual
+  power $(1+U)^{5+r/5}$, whose exponent satisfies $5<5+r/5\le 5.8<6$, is
   bracketed between exact degree-$5$ lower and degree-$6$ upper generalized
-  binomial polynomials with common denominator $11{,}250{,}000$.  This
-  factorization is essential: a single degree-$6$ polynomial cannot bound
-  $(1+t)^{m/5}$ directly, since for $m=31$ one has $m/5=6.2>6$.  Sign-respecting
+  binomial polynomials with common denominator $11{,}250{,}000$ (the
+  \texttt{bracket} table of \texttt{EnvelopeCore.lean}, verified in
+  \texttt{EnvelopeBounds.lean}).  This factorization is essential: a single
+  degree-$6$ polynomial cannot bound $(1+U)^{m/5}$ directly, since for $m=31$
+  one has $m/5=6.2>6$.  The identical construction applies to $V$ and
+  $1+V=c$.  Sign-respecting
   substitution gives a strict polynomial lower bound for each boundary row:
   for two nonnegative one-dimensional brackets $[a_{\mathrm{lo}},a_{\mathrm{hi}}]$
   and $[b_{\mathrm{lo}},b_{\mathrm{hi}}]$ entering a mixed-sign product
@@ -758,7 +813,7 @@ Write $n=51+M$ with a continuous real parameter $M\ge 0$.  Under
 \end{equation}
 with $0\le r_1\le 10$ and $0\le r_0\le 600$, while every coefficient is a
 polynomial in $51+M$ of degree $\le 10$ times a degree-$5$ monomial in
-$(s,v,w)$.
+$(s,v,\omega)$.
 
 \subsection{Two-axis Newton exponential basis and fourth-order axis vanishing}
 
@@ -824,11 +879,11 @@ Suppose $xs$ begins with an arithmetic progression $x_i=a+id$
   diagonal $(x,y)$-steps at $k=5$.
 \item Let $\alpha_L,\alpha_C,\alpha_R\in\N^3$ be exponent triples satisfying
   $\alpha_L+\alpha_R=2\alpha_C$, and let
-  $m_X(s,v,w):=s^{\alpha_{X,1}}v^{\alpha_{X,2}}w^{\alpha_{X,3}}$
+  $m_X(s,v,\omega):=s^{\alpha_{X,1}}v^{\alpha_{X,2}}\omega^{\alpha_{X,3}}$
   ($X\in\{L,C,R\}$) be the associated degree-$5$ monomials; then, for all
-  $s,v,w\ge0$,
+  $s,v,\omega\ge0$,
   \[
-    m_L(s,v,w)\,m_R(s,v,w)=m_C(s,v,w)^2.
+    m_L(s,v,\omega)\,m_R(s,v,\omega)=m_C(s,v,\omega)^2.
   \]
   Let $d_L,d_C,d_R\in\N$ satisfy $d_L+d_R=2d_C$, so that
   $M^{d_L}M^{d_R}=(M^{d_C})^2$ for $M\ge0$.  Write $L=M^{d_L}L_0$,
@@ -847,9 +902,9 @@ Suppose $xs$ begins with an arithmetic progression $x_i=a+id$
     \;\ge\; c\,Z\,m_C,
   \]
   because $m_Lm_R=m_C^2$, $Z^2\le 2LR$, and $c^2\le 2ab$.  Hence, for all
-  $s,v,w\ge0$,
+  $s,v,\omega\ge0$,
   \begin{equation}
-    a\,L\,m_L(s,v,w) + b\,R\,m_R(s,v,w) - c\,Z\,m_C(s,v,w) \;\ge\; 0.
+    a\,L\,m_L(s,v,\omega) + b\,R\,m_R(s,v,\omega) - c\,Z\,m_C(s,v,\omega) \;\ge\; 0.
     \label{eq:donor-amgm}
   \end{equation}
 \end{enumerate}
@@ -862,7 +917,7 @@ residual
 \begin{equation}
   \operatorname{residual}(i,j)
   \;:=\; \operatorname{pivot}_{xs,ys}(i,j)
-       - \sum_{q\in\mathrm{moves}} q.\mathrm{charge}(M,s,v,w,i,j)
+       - \sum_{q\in\mathrm{moves}} q.\mathrm{charge}(M,s,v,\omega,i,j)
   \label{eq:residual}
 \end{equation}
 for all $i,j$ implies $S(t,u)\ge 0$ for all $t,u\ge 0$.  Every donor across all
@@ -873,7 +928,7 @@ Across the $42$ rate tables there are \textbf{$5{,}303$ donor transfers} in
 total ($5{,}195$ on chart $q_3$, $108$ on chart $q_4$, and $0$ on the remaining
 $30$ charts), with \textbf{$659$ active at stage~$51$} ($551$ on $q_3$, $108$
 on $q_4$).  On $23$ stage-$51$ cells, a positivity-preserving homogeneous
-rescaling $(s,v,w)\mapsto((51+M)^{e_s}s,(51+M)^{e_v}v,(51+M)^{e_w}w)$
+rescaling $(s,v,\omega)\mapsto((51+M)^{e_s}s,(51+M)^{e_v}v,(51+M)^{e_\omega}\omega)$
 equalizes powers of $51+M$ prior to subdivision.
 
 \subsection{Finite certificate closure of all 42 charts}
@@ -885,9 +940,9 @@ are closed by three certified methods:
 \begin{itemize}
 \item \textbf{Direct stripe closure ($18$ charts: $q_5,q_6,q_7$).}  Zero
   donors; every monomial slice at $i,j\ge 4$ is certified nonnegative directly
-  on $\R_{\ge 0}^3$, with no $(s,v,w)$-subdivision.
+  on $\R_{\ge 0}^3$, with no $(s,v,\omega)$-subdivision.
 \item \textbf{Dense endpoint-sweep closure ($12$ charts: $q_1,q_2$).}  Zero
-  donors, with interior $(s,v,w)$ cancellation.  Interior cells ($i,j\ge 4$)
+  donors, with interior $(s,v,\omega)$ cancellation.  Interior cells ($i,j\ge 4$)
   are certified in row batches after splitting the $M$-degree range and
   tiling each slice by $6\times 6$ Bernstein--simplex cells.
 \item \textbf{Hybrid stripe-plus-endpoint closure ($12$ charts: $q_3,q_4$).}
@@ -1216,9 +1271,9 @@ to two comparisons and one bitwise AND with the lane-positive mask
 $M_{B,SH}:=(2^w-1)\frac{B^{SH}-1}{B-1}$:
 $0\le\code{raw}\ \wedge\ (\code{raw.toNat}\ \texttt{\&\&\&}\ M_{B,SH})
 =\code{raw.toNat}$ (\code{Form.check}, \code{Form.check\_sound}).  When a
-homogeneous quintic in $(s,v,w)$ has negative interior coefficients, it is held
+homogeneous quintic in $(s,v,\omega)$ has negative interior coefficients, it is held
 as a $6\times 6$ triangular grid of packed polynomials and certified on
-$\R_{\ge 0}^3$ by recursively splitting $v\ge w$ (\code{high}) and $v\le w$
+$\R_{\ge 0}^3$ by recursively splitting $v\ge\omega$ (\code{high}) and $v\le\omega$
 (\code{low}), applying positive rational rescalings $(a,b)$ (\code{scaled}), or
 homogeneous factor lifts (\code{liftMatrix}, \code{patches}, \code{checkSlot}),
 executed entirely in the Lean kernel via \code{decide +kernel} or reflexivity.
@@ -1238,11 +1293,13 @@ $n/5$:
   modules (\code{fiveRows\_large}).
 \item \textbf{Non-multiples of $5$ in $26\le n\le 49$}
   (\code{EnvelopeCore.lean}, \code{EnvelopeCharts.lean},
-  \code{ThroughFifty.lean}): for $m=5q+r$ ($1\le r\le4$, $q\ge5$),
+  \code{ThroughFifty.lean}): in the shifted variables $U=e^{5t}-1=(1+X_0)^5-1$
+  and $V=e^{5u}-1=(1+Y_0)^5-1$, each bounded power has exponent numerator
+  $m=a n$ with $a\in\{1,\dots,5\}$; for $m=5q+r$ ($1\le r\le4$, $q\ge5$),
   \code{bounds} extracts the exact polynomial factor
-  $(t+1)^{\lfloor m/5\rfloor-5}=(t+1)^{q-5}$ and multiplies it by
+  $(U+1)^{\lfloor m/5\rfloor-5}=(U+1)^{q-5}$ and multiplies it by
   \code{bracket} at $r=m\bmod 5$, which brackets only the
-  residual power $(1+t)^{5+r/5}$ (exponent in $(5,5.8]$) by exact degree-$5$
+  residual power $(1+U)^{5+r/5}$ (exponent in $(5,5.8]$) by exact degree-$5$
   lower and degree-$6$ upper generalized binomial polynomials cleared by
   $\code{den}=11{,}250{,}000$.  The sign correction encoded in \code{majorant}
   (proved in \code{EnvelopeComparison.lean}, archived in
@@ -1288,9 +1345,9 @@ charts via three certified theorems assembled in \code{TailRemainder.lean}
   \code{c201}, \code{c210}, \code{c021}).}  Zero donors ($\code{skip}=0$);
   every monomial slice at $i,j\ge 4$ is certified nonnegative directly by
   bitwise masking of the projected radix integer (\code{Stripe},
-  \code{direct\_nonneg}, \code{regular\_nonneg}), with no $(s,v,w)$-subdivision.
+  \code{direct\_nonneg}, \code{regular\_nonneg}), with no $(s,v,\omega)$-subdivision.
 \item \textbf{Dense endpoint-sweep closure (\code{close\_dense}, $12$ charts:
-  \code{first}, \code{second}).}  Zero donors, with interior $(s,v,w)$
+  \code{first}, \code{second}).}  Zero donors, with interior $(s,v,\omega)$
   cancellation.  Interior cells ($i,j\ge 4$) are verified in row batches
   (\code{batch}, \code{batch\_done}) by \code{verifyAt}: \code{runPlan} splits
   the $M$-degree range by balanced division (\code{Plan.cut}, \code{Poly.split}

@@ -5,7 +5,7 @@
 **英文原题**：*Unbounded Failure of Log-Concavity for Clar Cover Polynomials of Benzenoid Systems, with an Unconditional Kernel-Verified Proof of Catacondensed Unimodality*
 
 **论文与形式化代码**：
-- 完整论文：[main.pdf](paper/main.pdf)（21 页，含全部定理陈述、精确常数、信任边界与声明索引）
+- 完整论文：[main.pdf](paper/main.pdf)（22 页，含全部定理陈述、精确常数、信任边界与声明索引）
 - Lean 4 形式化目录：[`lean/Conjectures/ZZUnimodality/`](../../lean/Conjectures/ZZUnimodality/)（主入口 `lean/Conjectures/ZZUnimodality/Main.lean`，无条件证明子库 `lean/Conjectures/ZZUnimodality/UnconditionalCatacondensed/`）
 
 ---
@@ -109,9 +109,9 @@ Zhang–Zhang（2000）已证明一切六边形系统的右半段系数严格递
 
 本文在数学化学与形式化数学两个层面提供了明确基准：一方面彻底终结了“借道对数凹性证明苯系烃 ZZ 单峰性”的启发式路线，另一方面以零外部预言机的 Lean 内核证明一举解决了全部链状苯系烃的无条件弱单峰性，并示范了如何把万级单元的区间包络证书与高秩一致解析下界完整纳入交互式定理证明器内核。
 
-**快速导读路线（最终版 `main.pdf`，共 21 页）**：
+**快速导读路线（最终版 `main.pdf`，共 22 页）**：
 - **第 1 节（Introduction，p.2–3）**：先读第 1.2 节与 Table 1（p.3），掌握两条主结论、全部关键常数与开放边界 Problem 1.1。
 - **第 2–3 节（晶格模型与块图归约，p.3–7）**：关注 Definition 2.3（三合取项苯系烃定义）、Theorem 3.2（块图恒等式）、Example 3.4（6-六边形森林障碍）与 Theorem 3.5（右半段单调非增性）。
-- **第 4 节（无条件链状弱单峰性，p.7–11）**：Theorem 4.4 为核心正定理；Proposition 4.5 展示双接口结构；Theorems 4.6–4.7 分别说明 18 面板 / 9,727 单元证书与 LVZ 无谷定理的内核证明机制；Proposition 4.9 与 Remark 4.10（p.10–11）给出基础有限数据集与零 `native_decide` 原则。
+- **第 4 节（无条件链状弱单峰性，p.7–11）**：Theorem 4.4 为核心正定理；Proposition 4.5 展示双接口结构；Theorems 4.6–4.7 分别说明 18 面板 / 9,727 单元证书与 LVZ 无谷定理的内核证明机制；Proposition 4.9 与 Remark 4.10（p.11）给出基础有限数据集与零 `native_decide` 原则。
 - **第 5 节（梳状族与对数凹性无界失效，p.11–14）**：从 Definition 5.1 切入，经 Lemma 5.4 与 Theorem 5.5 读出最高三项系数，再看 Theorems 5.6、5.8、5.9 与 Corollary 5.10 的尖锐分离；Figure 1 在 p.13。
-- **第 6–7 节与附录 A（p.14–21）**：第 6 节了解周稠合族 $\mathrm{pinned}_n$（$V_1/\mu_1 \nearrow 1/2$）与偏序集反例边界；第 7 节核对 179 模块统计、公理审计与 `lake build` 复现命令，Figure 2 在 p.17、Table 2（定理—声明对照）在 p.18；附录 A（Table 3，p.19–20）按主题索引全部 Lean 声明与对应模块文件；参考文献在 p.20–21。
+- **第 6–7 节与附录 A（p.14–22）**：第 6 节了解周稠合族 $\mathrm{pinned}_n$（$V_1/\mu_1 \nearrow 1/2$）与偏序集反例边界；第 7 节核对 179 模块统计、公理审计与 `lake build` 复现命令，Figure 2 在 p.17、Table 2（定理—声明对照）在 p.21；附录 A（Table 3，p.18–20）按主题索引全部 Lean 声明与对应模块文件；参考文献在 p.20–22。

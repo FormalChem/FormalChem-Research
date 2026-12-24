@@ -11,7 +11,7 @@ Unconditional resolution of the refined Bessis-Moussa-Villani lower-bound conjec
 
 ## Key result
 
-`ConjectureE 3 n 5`, `ConjectureL 3 n 5`, and `ConjectureL 3 5 n` are proved for every integer $n \ge 1$, together with the continuum limit `0 ≤ continuousDefect 5 H B`. General $(d,m)$ regimes beyond $(3,5)$ remain open. The root-Lake companion modules under `lean/Conjectures/RefinedBMV/` are independent and not imported by `workspaces/Phase7D3M5AllN/`; they contain none of Theorem 2.3 (aside from the $m=1$ unconditional theorem `refinedBMV_E1m_psd` and rank-one `rankOne_E`, they contain conditional/asymptotic results such as `d3_m5_unconditional_of_sigma_ge_prod` conditional on `diagProd ≤ sigma`). The `verify.py` output field `nonstandard=0` is a literal; the actual guarantee is the `throwError` abort.
+`ConjectureE 3 n 5`, `ConjectureL 3 n 5`, and `ConjectureL 3 5 n` are proved for every integer $n \ge 1$, together with the continuum limit `0 ≤ continuousDefect 5 H B`. General $(d,m)$ regimes beyond $(3,5)$ remain open. The root-Lake companion modules under `lean/Conjectures/RefinedBMV/` are independent and not imported by `workspaces/Phase7D3M5AllN/`; they contain none of Theorem 2.3 (aside from the $n=1$ unconditional theorem $(E_{1,m})$ `refinedBMV_E1m_psd` and rank-one `rankOne_E`, they contain conditional/asymptotic results such as `d3_m5_unconditional_of_sigma_ge_prod` conditional on `diagProd ≤ sigma`). The `verify.py` output field `nonstandard=0` is a literal; the actual guarantee is the `throwError` abort.
 
 ## Verify
 
@@ -42,6 +42,6 @@ only the in-tree `lake build` command.
 
 ## See also
 
-Root-Lake companion modules: [`lean/Conjectures/RefinedBMV/`](../../lean/Conjectures/RefinedBMV/). These are **not** imported by `workspaces/Phase7D3M5AllN/`; they contain none of the four statements of Theorem 2.3, and aside from the two unconditional subcases (`refinedBMV_E1m_psd` for $m=1$ and `rankOne_E` for rank-one `B = σ vv*` with `m≥2` and `Even m ∨ 0 ≤ σ`), their remaining results are conditional or asymptotic. In particular `d3_m5_unconditional_of_sigma_ge_prod` is conditional on `diagProd ≤ sigma`, and `conjectureE_eventually_of_leading_pos` is eventual with five premises (`0<M` greatest eigenvalue, `2≤m`, `0<leading`, Hermitian/PSD coupling).
+Root-Lake companion modules: [`lean/Conjectures/RefinedBMV/`](../../lean/Conjectures/RefinedBMV/). These are **not** imported by `workspaces/Phase7D3M5AllN/`; they contain none of the four statements of Theorem 2.3, and aside from the two unconditional subcases (`refinedBMV_E1m_psd` for $n=1$ and `rankOne_E` for rank-one `B = σ vv*` with `m≥2` and `Even m ∨ 0 ≤ σ`), their remaining results are conditional or asymptotic. In particular `d3_m5_unconditional_of_sigma_ge_prod` is conditional on `diagProd ≤ sigma`, and `conjectureE_eventually_of_leading_pos` is eventual with five premises (`0<M` greatest eigenvalue, `2≤m`, `0<leading`, Hermitian/PSD coupling).
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

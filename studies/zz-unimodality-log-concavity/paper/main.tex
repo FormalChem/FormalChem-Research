@@ -124,7 +124,7 @@ products of clique factors $1+m_i(1+X)$, an exact infinite pericondensed family
 $\ZZ(\mathrm{pinned}_n;X)=(3+2X)^{2}(2+X)^{n}$ with $V_1/\mu_1\nearrow 1/2$, and two finite posets
 with non-unimodal cube polynomials. Unimodality for \emph{general pericondensed} benzenoids remains
 open. Everything is kernel-checked in Lean~4.36.0 / Mathlib~v4.36.0 across $179$ root-buildable
-modules ($84$ base modules plus $95$ modules in the unconditional catacondensed closure,
+modules ($84$ modules in the core suite plus $95$ modules in the unconditional catacondensed closure,
 comprising $3\,373$ lines and $1\,713$ non-\emph{unsafe} constants audited by the kernel axiom
 collector), with zero \emph{sorry}, zero custom axioms, zero \emph{native\_decide}, and axioms
 strictly within $\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$.
@@ -133,7 +133,7 @@ strictly within $\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 All results are kernel-checked in Lean~4.36.0 / Mathlib~v4.36.0 across $179$ root-buildable
-modules ($84$ base modules plus $95$ modules in the unconditional catacondensed closure,
+modules ($84$ modules in the core suite plus $95$ modules in the unconditional catacondensed closure,
 comprising $3{,}373$ lines and $1{,}713$ non-unsafe constants audited), with zero \emph{sorry},
 zero custom axioms, zero \emph{native\_decide}, and axioms strictly within
 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$. Unconditional weak
@@ -266,7 +266,7 @@ All three assertions are read off directly from the six directions: the differen
 of distinct cells is one of the six lattice vectors only when the corresponding cells differ by a
 direction vector, in which case the two cells share the two corners of that side. The six
 inequalities expressing $b-a\in\{\mathrm{dir}(0),\dots,\mathrm{dir}(5)\}$ are
-$|b_1-a_1|\le 1$, $|b_2-a_2|\le 1$, and $b_1-a_1$ and $b_2-a_2$ not of opposite sign.
+$|b_1-a_1|\le 1$, $|b_2-a_2|\le 1$, and $b_1-a_1$ and $b_2-a_2$ not of the same strict sign (so the mixed-sign directions $(-1,1)$ and $(1,-1)$ are included, while $(1,1)$ and $(-1,-1)$ are excluded).
 \end{proof}
 
 By Lemma~\ref{lem:geometry}(i), vertex-only contacts between hexagons cannot occur on this lattice,
@@ -735,10 +735,26 @@ $0<\cdots\le 0$.
 \begin{proof}[Proof of Theorem~\ref{thm:cata-unconditional}]
 For $P=I(B(H);X)$, let $m(s)=s\mu_{1+s}(P)/(1+s)$ be the mean after marking and
 $c_k=[X^k]P(X+1)$. It suffices to rule out $c_k\le c_{k-1}$ followed by $c_{k+1}>c_k$.
-When $k\le m(1/3)$, the variance bound $V_t\le\mu_t$ on $[1,4/3]$ yields $c_{k-1}<c_k$
-by the marked prefix bound. At the other end let $h$ be the first mode of the comparison
-polynomial from a minimum-price clique partition. Clique rank comparison gives $c_{k+1}\le c_k$
-for $k\ge h$. The Darroch bound gives $h-1<C_P$, and the tail panel gives $C_P<m(7/3)$.
+When $k\le m(1/3)=\mu_{4/3}(P)/4$, the marked prefix bound applies: in the Lean
+statement \leanm{marked\_prefix\_strict} (verified in
+\leanm{Catacondensed/Prefix.lean} and exported by
+\leanm{ZZCatacondensedUnimod.Statements}), the hypotheses are $P\ne0$ and the
+full-interval variance bound $V_t(P)\le\mu_t(P)$ for every $t\in[1,4/3]$, together
+with the integer boundary $(j+1)\le\mu_{4/3}(P)/4$ at the index $j$; it concludes
+$[X^j]P(X+1)<[X^{j+1}]P(X+1)$. Applied at $j=k-1$ under $k\le\mu_{4/3}(P)/4$ this
+yields $c_{k-1}<c_k$ (while \leanm{marked\_prefix\_upper} is the underlying
+antitone bound $\mu_{4/3}(P)/4\le\mu_1(P)/3$). At the other end let $h$ be the
+first mode of the comparison polynomial $\prod_i(1+m_i(1+X))$ from a minimum-price
+clique partition with block sizes $m_i$ (definition \leanm{linearFactor} and
+\leanm{comparisonPoly} in \leanm{Catacondensed/CliqueTail.lean}). The clique rank
+comparison supplies $c_{k+1}\le c_k$ for $k\ge h$ through two declarations of
+\leanm{ZZCatacondensedUnimod.Statements}: \leanm{clique\_partition\_rank\_ratio}
+gives, for a clique partition of the block graph, $b_j\le v_j$ and
+$b_{j+1}v_j\le b_jv_{j+1}$ for $b_j=[X^j]I(G;X+1)=c_j$ and the comparison
+coefficients $v_j=[X^j]\prod_i(1+m_i(1+X))$; and
+\leanm{clique\_partition\_mode\_tail}, assuming the mode hypothesis
+$v_j\le v_h$ for every $j$ and $h\le k$, deduces $b_{k+1}\le b_k$. The Darroch
+bound gives $h-1<C_P$, and the tail panel gives $C_P<m(7/3)$.
 Thus any remaining $k$ lies between $m(1/3)$ and $m(7/3)$; continuity gives an $s$ with
 $m(s)=k$. At $k=1,2,3$ the rational rank boxes exclude the valley. For $k\ge4$, the
 $55$-row activity table and variance bands supply the row moment bounds (mean, variance
@@ -762,7 +778,7 @@ gives its unimodality without those premises and applies whether or not sides al
 
 \subsection{Base finite datasets and kernel lifting}\label{sec:activity}
 
-Two kernel-decided datasets in the base suite supply the low-rank ($k\le 3$) and activity-band
+Two kernel-decided datasets in the core suite supply the low-rank ($k\le 3$) and activity-band
 estimates consumed by Proposition~\ref{prop:twohyp} and Theorem~\ref{thm:lvz-holds}:
 
 \begin{proposition}[Rational rank boxes for $k\le 3$ and activity table]\label{prop:boxes}
@@ -1184,10 +1200,10 @@ Figure~\ref{fig:zz_architecture} summarizes the two proof pipelines: the uncondi
 
 \subsection{Architecture, axiom audit, and reproduction}
 
-The base library comprises $179$ root-buildable \textbf{Lean~4.36.0} modules ($24\,720$ lines)
+The full library comprises $179$ root-buildable \textbf{Lean~4.36.0} modules ($24\,720$ lines), namely the $84$-module core suite together with the $95$-module unconditional catacondensed closure,
 against \textbf{Mathlib v4.36.0} under the root entry module:
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
-\item \emph{Base suite ($84$ modules, $21\,347$ lines):} $424$ non-private theorem declarations
+\item \emph{Core suite ($84$ modules, $21\,347$ lines):} $424$ non-private theorem declarations
 ($739$ total including $315$ private auxiliary theorems) and $240$ public
 definition/structure/inductive/abbreviation declarations ($207$ definitions, $10$ structures, $6$
 inductives, $17$ abbreviations, plus $11$ public instances). Ten entry modules export the $86$
@@ -1211,7 +1227,7 @@ strictly safe constants covering source declarations, $978$ certificate theorems
 definitions, and $425$ compiler-generated auxiliaries such as equation lemmas, proof abstractions,
 matchers, and projections; out of $1\,745$ total environment constants including $10$ inductives,
 $11$ constructors, $10$ recursors, and one unsafe compiler auxiliary). Across both the $84$-module
-base suite and the $95$-module closure, the axiom union is strictly
+core suite and the $95$-module unconditional closure, the axiom union is strictly
 $\{\le\text{propext},\text{Classical.choice},\text{Quot.sound}\}$ ($\text{nonstandard}=0$), with
 zero \emph{sorry}, zero custom axioms, and zero \emph{native\_decide}.
 
@@ -1230,6 +1246,15 @@ Lean~v4.36.0), both targets compile cleanly under the standard-axiom audit with 
 \texttt{lake build Conjectures.ZZUnimodality.Main}\quad ($179$ modules),\\
 \texttt{lake build Conjectures.ZZUnimodality.UnconditionalCatacondensed.Main}.
 \end{center}
+The local reproduction audit additionally runs
+\texttt{python3 -B scripts/check\_statement\_hashes.py} and
+\texttt{python3 -B scripts/check\_repo.py} (without \texttt{--skip-axioms}, this invokes
+\texttt{scripts/verify\_axioms.sh --all-registered}), whose standard-axiom audit is
+the basis for the counts above. The repository's GitHub Actions workflow
+(\texttt{.github/workflows/ci.yml}) runs only \texttt{check\_statement\_hashes.py},
+\texttt{check\_repo.py --skip-axioms}, and \texttt{scripts/verify.py --list}; it does
+not run \texttt{lake build} or the axiom audit, so the kernel build and axiom
+audit reported here are reproduced locally rather than in CI.
 
 \begin{table}[htbp]
 \centering

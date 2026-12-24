@@ -185,7 +185,7 @@ Lean 内核保证了从形式化定义到 Stage 8 Theorems 2.9–2.10 与 Stage 
 | **理解 Stage 8 双电子尖锐界 $C_2 = C_1$** | Sec. 7.1（pp. 15–16） | `Stage8N2Sharp/VariationalC1.lean`、`ScalarS54.lean`、`Fillmore3D.lean`、`Balance.lean` |
 | **理解 Stage 8 $D=128$ / $D=512$ 通用证书与五次 Bernstein 见证** | Sec. 7.2（pp. 16–18）、Table 4（p. 25） | `Stage8Universal/D512/Main.lean`、`Analytic/QuinticForm.lean`、`Analytic/ProfileReduction.lean`、`D512/Core/Partition.lean` |
 | **查看 Stage 8 与 Ye Li 预印本的对照** | Sec. 7.3（p. 18） | `evidence/Stage8Universal/Verification.D512.txt`（工作区源码 `Stage8Universal/` 归档于 `v3.0-pre-overhaul-archive`） |
-| **理解 Stage 7C 复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 10–11，Table 2 在 p. 12） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
+| **理解 Stage 7C 复 Schur–Bochner 对偶与 37 块证书** | Sec. 3（pp. 10–12，Table 2 在 p. 12） | `S6ComplexGram.lean`、`S6YukawaUniform.lean`、`Certificate.lean`、`Profile.lean` |
 | **查看 Stage 7C 二维区域划分与最慢 Yukawa 尾板** | Sec. 4（pp. 12–13） | `S7Assembly.lean`、`Direct.lean`、`Small.lean`、`TailClosure.lean`、`Cover00`–`13` |
 | **深入了解 Stage 7C 高精度定点与变阶 Lobatto 引擎** | Sec. 5（pp. 13–14） | `SignPrefix.lean`、`Sign80Packed.lean`、`Sign80Interpolation.lean`、`Sign80.lean` |
 | **研读 Fatou 延拓、`toReal` 与谱定理** | Sec. 6（pp. 14–15） | `TraceClass.lean`、`UnconditionalTraceClass.lean` |
