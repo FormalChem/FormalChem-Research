@@ -7,7 +7,7 @@
 \newcommand{\PaperAffiliation}{Oasis Era}
 \newcommand{\PaperEmail}{hkq@lvzhou.tech}
 \newcommand{\RepoURL}{https://github.com/FormalChem/FormalChem-Research}
-\newcommand{\LJnineDOI}{\nolinkurl{10.5281/zenodo.[PENDING_LJ9_DOI]}}
+\newcommand{\LJnineDOI}{\nolinkurl{10.5281/zenodo.25597237}}
 \newcommand{\ReplayCmd}{\code{verify\_lj9.py}}
 
 % ---------------------------------------------------------------------------
@@ -323,7 +323,7 @@ existence statements, stationary-force and virial algebra, the weak-graph
 library with the weak-edge cap $13$ and vertex-deletion caps $(4,8,10)$, and
 the abstract assembly theorem.  The arithmetic of the five numerical layers
 is checked outside Lean by an exact-rational stdlib-only verifier over a
-Zenodo archive whose entry point is \ReplayCmd{} (DOI placeholder
+Zenodo archive whose entry point is \ReplayCmd{} (Zenodo DOI
 \LJnineDOI{}).  The layers certify: (1) stationary separation
 $r_{\min}>4479/5000=0.8958$ and diameter $D_9<623/256=2.43359375$ at weak
 threshold $\tau=1/8$ (111 tasks, 808 branches, 69,519 boxes); (2) a
@@ -362,14 +362,20 @@ Lean~4.36.0 checks six modules and the conditional assembly
 \ReplayCmd{} and is replayed, after \texttt{sha256sum -{}-quiet -c SHA256SUMS.txt},
 by \texttt{env -i CUDA\_VISIBLE\_DEVICES="" /usr/bin/python3 -B -I -S verify\_lj9.py --workers 32}.
 It uses only the Python standard library (no NumPy, SciPy, Clarabel, GPU or
-network access).  The archive contains $27{,}382$ files (about $7.09$~GiB);
+network access).  The archive is published on Zenodo at DOI \LJnineDOI{}
+as \code{lj9\_certificates\_v1.tar.gz} ($7{,}614{,}244{,}977$ bytes, about
+$7.09$~GiB), distributed as 29 parts of 256~MiB
+(\code{lj9\_certificates\_v1.tar.gz.part00}--\code{part28}) plus
+\code{lj9\_certificates\_v1.tar.gz.sha256} (30 files in total); the merged
+archive SHA-256 is
+\code{9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6}.
+The extracted archive contains $27{,}382$ files;
 \code{SHA256SUMS.txt} has $27{,}381$ lines and \code{manifest\_sha256.json}
 locks $27{,}377$ core proof inputs and scripts.  The reference replay
 reported \code{sha256\_verified=true}, \code{clarabel\_imported=false},
 $0$ failures and $0$ open leaves in $1{,}714.798$~s wall clock
-(28 min 34.8 s; $15.049$ CPU hours) with 32 CPU workers.  The Zenodo DOI is
-reserved and shown as \LJnineDOI{}; the minted DOI and outer archive
-SHA-256 will be bound after upload.  The Lean suite does not embed the
+(28 min 34.8 s; $15.049$ CPU hours) with 32 CPU workers.  The Lean suite
+does not embed the
 arithmetic of the five layers: it checks the abstract assembly interface,
 the rational witness, existence/compactness lemmas conditional on
 separation and diameter bounds, and the weak-graph and deletion algebra
@@ -1674,15 +1680,28 @@ modules.
 \subsection{Archival package and replay commands}
 \label{sec:replay}
 
-The 3D $\mathrm{LJ}_9$ release archive \code{lj9\_certificates\_v1} contains
-$27{,}382$ files (about $7.09$~GiB): $27{,}377$ core proof inputs and
-scripts are locked by \code{manifest\_sha256.json}, and the outer
-\code{SHA256SUMS.txt} has $27{,}381$ lines (it covers all files including
-\code{verify\_summary.json}, \code{README.md} and \code{LICENSE}).  Extract
-the archive, change to the directory containing \code{verify\_lj9.py}, and
-run the checksum check and the isolated replay:
+The 3D $\mathrm{LJ}_9$ release archive is published on Zenodo at DOI
+\LJnineDOI{} (\url{https://zenodo.org/records/25597237})
+\citep{lj9dataset} as \code{lj9\_certificates\_v1.tar.gz}
+($7{,}614{,}244{,}977$ bytes, about $7.09$~GiB).  To keep downloads
+reliable it is distributed as 29 parts of 256~MiB,
+\code{lj9\_certificates\_v1.tar.gz.part00}--\code{part28}, together with
+\code{lj9\_certificates\_v1.tar.gz.sha256} (30 files in total); the merged
+archive SHA-256 is
+\code{9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6}.
+The extracted \code{lj9\_certificates\_v1} directory contains
+$27{,}382$ files: $27{,}377$ core proof inputs and scripts are locked by
+\code{manifest\_sha256.json}, and the outer \code{SHA256SUMS.txt} has
+$27{,}381$ lines (it covers all files including
+\code{verify\_summary.json}, \code{README.md} and \code{LICENSE}).
+Merge the parts, verify the archive checksum, extract, and then run the
+inner checksum check and the isolated replay:
 {\small
 \begin{verbatim}
+cat lj9_certificates_v1.tar.gz.part* > lj9_certificates_v1.tar.gz
+sha256sum -c lj9_certificates_v1.tar.gz.sha256
+tar -xzf lj9_certificates_v1.tar.gz
+cd lj9_certificates_v1
 sha256sum --quiet -c SHA256SUMS.txt
 env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
 \end{verbatim}
@@ -1697,9 +1716,10 @@ reports \code{sha256\_verified=true}, \code{files\_verified=27377},
 ($15.049$ CPU hours).  Its per-layer wall times are separation $1.764$~s,
 census $7.269$~s, candidate $3.326$~s, individual-graph rounds 1--9
 $1{,}475.028$~s, and threshold refinement $218.280$~s; the SHA-256 inventory
-check took $9.127$~s.  In this initial draft the Zenodo DOI is the
-placeholder \LJnineDOI{}; after upload the minted DOI and the outer archive
-SHA-256 will be bound here.
+check took $9.127$~s.  The published Zenodo DOI is \LJnineDOI{}
+(\url{https://doi.org/10.5281/zenodo.25597237}); the merged archive
+\code{lj9\_certificates\_v1.tar.gz} has SHA-256
+\code{9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6}.
 
 The Lean suite is built and audited from the repository root separately:
 \begin{verbatim}
@@ -1757,9 +1777,11 @@ combines the mathematical arguments in this paper, machine-checked Lean~4
 implications, and independent, solver-free exact-rational replay.  Project
 supervision and full scholarly responsibility for the accuracy, integrity,
 and claims of this paper rest with Keqin Hu.  Lean sources are available at
-\url{\RepoURL}; the $\mathrm{LJ}_9$ release archive \code{lj9\_certificates\_v1} is being
-uploaded to Zenodo at the placeholder \LJnineDOI{} (final DOI and outer
-archive SHA-256 to be bound after upload).
+\url{\RepoURL}; the $\mathrm{LJ}_9$ release archive \code{lj9\_certificates\_v1} is
+published on Zenodo at DOI \LJnineDOI{}
+(\url{https://zenodo.org/records/25597237}); the merged archive
+\code{lj9\_certificates\_v1.tar.gz} has SHA-256
+\code{9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6}.
 
 % ===========================================================================
 \appendix
@@ -1836,10 +1858,15 @@ archive path & mathematical phase and principal files \\
 \code{prior.py}, \code{models.py}, \code{core/relaxation\_sdp.py}, \code{core/branch\_and\_bound.py}, \code{non\_cand/index.json}, \code{non\_cand/shards/}, \code{non\_cand/stage78/}, \code{non\_cand/stage9/} & individual-graph rounds (L4): 8,790 non-candidate masks and 87,392 certificates \\
 \code{threshold.py}, \code{non\_cand/stage10/shards/}, \code{non\_cand/stage10/parts/} & threshold refinement (L5): 16,793 threshold subproblems, 1,766 continuation parts and 21,784 certificates \\
 \code{manifest\_sha256.json}, \code{verify\_summary.json}, \code{SHA256SUMS.txt}, \code{README.md}, \code{LICENSE} & integrity manifests, reference replay summary and documentation \\
-\code{lean/Conjectures/LJ9GlobalMin} & Lean kernel suite: \code{LJ9UpperAndWitness}, \code{RouteS2Separation}, \code{LJ9WeakGraph}, \code{LJ9AttainmentAndAssembly}, \code{Main}, \code{Audit} \\
-\code{lean/Conjectures/LJ8GlobalMin} & pure Lean $N\le7$ floors: \code{Pure3DSubclusters}, \code{Pure3DLJ6}, \code{Pure3DLJ7}, \code{UnconditionalSubclusters} \\
+\code{lean/Conjectures/LJ9GlobalMin/} (repository-relative) & Lean kernel suite: \code{LJ9UpperAndWitness}, \code{RouteS2Separation}, \code{LJ9WeakGraph}, \code{LJ9AttainmentAndAssembly}, \code{Main}, \code{Audit} \\
+\code{lean/Conjectures/LJ8GlobalMin/} (repository-relative) & pure Lean $N\le7$ floors: \code{Pure3DSubclusters}, \code{Pure3DLJ6}, \code{Pure3DLJ7}, \code{UnconditionalSubclusters} \\
 \bottomrule
 \end{tabularx}
+\par\smallskip
+\noindent\begin{minipage}{\textwidth}\footnotesize
+The two \code{lean/...} entries are source-repository-relative paths, not
+paths inside the \code{lj9\_certificates\_v1/} archive.
+\end{minipage}
 \end{table}
 
 \section{Lean Declaration Inventory}

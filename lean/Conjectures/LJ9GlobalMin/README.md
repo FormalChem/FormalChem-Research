@@ -2,7 +2,7 @@
 
 This directory contains the Lean 4.36.0 formalization suite for the global optimality and uniqueness of the nine-particle three-dimensional Lennard-Jones cluster at the $C_{2v}$-symmetric tricapped trigonal prism, together with the companion manuscript sources under `studies/lj9-global-optimality/paper/`.
 
-> **Verification status (Lean 4.36.0 / Mathlib v4.36.0).** **6 Lean 4 modules**, **782 lines**, **38 public theorem declarations** plus **12 private lemmas**, with **zero `sorry`**, **zero `native_decide`** and no axiom declarations. `Audit.lean` is configured to reject any declaration depending on axioms outside the standard set `{propext, Classical.choice, Quot.sound}`. The assembly is conditional on an explicit `Replay` structure; no `Replay` term is constructed inside the Lean kernel. The three subcluster bounds $L_5,L_6,L_7$ are proved unconditionally in pure Lean in the companion `Conjectures.LJ8GlobalMin` development. The replay archive is being uploaded to Zenodo at the placeholder DOI `10.5281/zenodo.[PENDING_LJ9_DOI]`.
+> **Verification status (Lean 4.36.0 / Mathlib v4.36.0).** **6 Lean 4 modules**, **782 lines**, **38 public theorem declarations** plus **12 private lemmas**, with **zero `sorry`**, **zero `native_decide`** and no axiom declarations. `Audit.lean` is configured to reject any declaration depending on axioms outside the standard set `{propext, Classical.choice, Quot.sound}`. The assembly is conditional on an explicit `Replay` structure; no `Replay` term is constructed inside the Lean kernel. The three subcluster bounds $L_5,L_6,L_7$ are proved unconditionally in pure Lean in the companion `Conjectures.LJ8GlobalMin` development. The replay archive is published on Zenodo at DOI `10.5281/zenodo.25597237` (https://doi.org/10.5281/zenodo.25597237).
 
 ---
 
@@ -53,7 +53,7 @@ Total: 782 lines; 38 public theorem declarations and 12 private lemmas.
 
 ### Not checked by Lean (checked by the independent exact-rational verifier)
 
-The kernel does **not** evaluate the Krawczyk/Hessian interval arithmetic, construct the stationary point, run the weak-graph census, or check the 109,176 exclusion certificates. Those are checked by the independent Python standard-library verifier `verify_lj9.py` in the release archive `lj9_certificates_v1` (placeholder DOI `10.5281/zenodo.[PENDING_LJ9_DOI]`; 27,382 files, about 7.09 GiB; `manifest_sha256.json` covers 27,377 core proof inputs and scripts; reference run 1,714.798 s, 15.049 CPU hours, 32 workers, 0 GPU, `clarabel_imported=false`, `sha256_verified=true`, 0 failures, 0 open leaves, 109,176 certificates). The verifier checks the mathematical certificates that discharge the `Replay` fields.
+The kernel does **not** evaluate the Krawczyk/Hessian interval arithmetic, construct the stationary point, run the weak-graph census, or check the 109,176 exclusion certificates. Those are checked by the independent Python standard-library verifier `verify_lj9.py` in the release archive `lj9_certificates_v1` (Zenodo DOI `10.5281/zenodo.25597237`; archive `lj9_certificates_v1.tar.gz`, 7,614,244,977 bytes, distributed as 29 parts of 256 MiB plus `lj9_certificates_v1.tar.gz.sha256`; merged SHA-256 `9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6`; 27,382 files, about 7.09 GiB; `manifest_sha256.json` covers 27,377 core proof inputs and scripts; reference run 1,714.798 s, 15.049 CPU hours, 32 workers, 0 GPU, `clarabel_imported=false`, `sha256_verified=true`, 0 failures, 0 open leaves, 109,176 certificates). The verifier checks the mathematical certificates that discharge the `Replay` fields.
 
 ### Upstream premises and region lower bounds
 
@@ -72,14 +72,14 @@ The kernel does **not** evaluate the Krawczyk/Hessian interval arithmetic, const
 | `Main.lean` | Import entry point |
 | `Audit.lean` | Standard-axiom audit |
 | `../../../studies/lj9-global-optimality/` | Companion paper, bibliography, English and Chinese guides |
-| Archive `lj9_certificates_v1` (pending upload; placeholder DOI `10.5281/zenodo.[PENDING_LJ9_DOI]`) | `verify_lj9.py`, `verify_summary.json`, `manifest_sha256.json`, `SHA256SUMS.txt`, certificate trees |
+| Archive `lj9_certificates_v1` (published on Zenodo; DOI `10.5281/zenodo.25597237`; `lj9_certificates_v1.tar.gz` in 29 parts plus SHA-256 file) | `verify_lj9.py`, `verify_summary.json`, `manifest_sha256.json`, `SHA256SUMS.txt`, certificate trees |
 
 ## Reproduction and verification
 
 From the repository root:
 
 ```bash
-# Compile the six-module suite and the audit module
+# Compile the five core modules and the audit module (which imports Main)
 lake build Conjectures.LJ9GlobalMin.Main
 lake build Conjectures.LJ9GlobalMin.Audit
 
@@ -89,9 +89,13 @@ bash scripts/verify_axioms.sh --profile standard_only \
   LJ9GlobalMin.lj9_global_optimality_and_uniqueness
 ```
 
-From the extracted release archive directory:
+From the downloaded archive parts:
 
 ```bash
+cat lj9_certificates_v1.tar.gz.part* > lj9_certificates_v1.tar.gz
+sha256sum -c lj9_certificates_v1.tar.gz.sha256
+tar -xzf lj9_certificates_v1.tar.gz
+cd lj9_certificates_v1
 sha256sum --quiet -c SHA256SUMS.txt
 env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
 ```

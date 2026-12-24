@@ -27,11 +27,15 @@ $$
 
 ## 二、五层证书与最终归档实测
 
-最终发布归档 `lj9_certificates_v1` 共 $27{,}382$ 个文件（约 $7.09$ GiB）；`manifest_sha256.json` 锁定 $27{,}377$ 个核心证明输入与脚本，外层 `SHA256SUMS.txt` 共 $27{,}381$ 行。归档正在上传 Zenodo，本初稿统一使用占位符 DOI **10.5281/zenodo.[PENDING_LJ9_DOI]**；上传后将绑定实际铸造的 DOI 与外层归档 SHA-256。
+最终发布归档已公开于 Zenodo，DOI 为 **10.5281/zenodo.25597237**（[https://doi.org/10.5281/zenodo.25597237](https://doi.org/10.5281/zenodo.25597237)；记录页：[https://zenodo.org/records/25597237](https://zenodo.org/records/25597237)）。归档文件 `lj9_certificates_v1.tar.gz` 为 $7{,}614{,}244{,}977$ 字节（约 $7.09$ GiB），为保障可靠下载以 29 份 256 MiB 分片 `lj9_certificates_v1.tar.gz.part00`–`part28` 及 `lj9_certificates_v1.tar.gz.sha256` 共 30 个文件发布；合并归档 SHA-256 为 `9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6`。解压后的 `lj9_certificates_v1` 共 $27{,}382$ 个文件；`manifest_sha256.json` 锁定 $27{,}377$ 个核心证明输入与脚本，外层 `SHA256SUMS.txt` 共 $27{,}381$ 行。
 
-解压后，在 `verify_lj9.py` 所在目录执行：
+合并分片、校验外层归档、解压，然后在 `verify_lj9.py` 所在目录执行：
 
 ```bash
+cat lj9_certificates_v1.tar.gz.part* > lj9_certificates_v1.tar.gz
+sha256sum -c lj9_certificates_v1.tar.gz.sha256
+tar -xzf lj9_certificates_v1.tar.gz
+cd lj9_certificates_v1
 sha256sum --quiet -c SHA256SUMS.txt
 env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
 ```
@@ -64,8 +68,8 @@ env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers
 - `RouteS2Separation.lean`（416 行）：平移导数、驻点力/维里恒等式、维里平移、伸缩与平移子团簇下界、短根/长根不等式、轴向/横向平衡、Schur 距离、块下界与七粒子分解；
 - `LJ9WeakGraph.lean`（136 行）：弱图、重标号、规范代表、`weak_max`（至多 13 条弱边）、`deletionFloor`、`retained_floor`、`deletion_bound`（上界 4/8/10）；
 - `LJ9AttainmentAndAssembly.lean`（103 行）：`sublevel`、`Bounds`、`Replay`、`sublevel_nonempty`、`sublevel_compact`、`attain`、`lj9_global_optimality_and_uniqueness`；
-- `Main.lean`（2 行）：导入入口；
-- `Audit.lean`（41 行）：公理审计。审计命令：`lake build Conjectures.LJ9GlobalMin.Audit`（因 `Main` 不导入 `Audit`），并可另用 `scripts/verify_axioms.sh` 审计单条定理。
+- `Main.lean`（2 行）：导入 5 个核心模块（不含 `Audit`）；
+- `Audit.lean`（41 行）：导入 `Main`，审计全部 6 个模块。审计命令：`lake build Conjectures.LJ9GlobalMin.Audit`，并可另用 `scripts/verify_axioms.sh` 审计单条定理。
 
 **真实驻点 $C_{2v}$ 点群的认证。** 有理见证的坐标反射仅描述见证本身。对真实驻点 $Y$，在掩码 `78223701` 的规范标号下，四个图自同构由 $\sigma_1=(0\,1)(2\,3)(6\,7)$ 与 $\sigma_2=(0\,2)(1\,3)(4\,5)$ 生成；`candidate.py` 的 `geometry()` 调用 `core/localization.py` 的 `_ordered_actions`，对四个作用逐一核验重排后的距离区间经 `chart_enclosure` 后包含于以 160-bit 中心 $c$ 为中心、半宽 $2^{-40}$ 的 Krawczyk 盒 `target`。Krawczyk 收缩保证该盒内驻点唯一，故重标号后的驻点仍为 $Y$，所有成对距离在 $\sigma_1,\sigma_2$ 下不变。固定三元组 $\{4,5,8\}$ 与 $\{6,7,8\}$ 由认证临界盒距离可知不共线，因此两个生成自同构分别由唯一反射实现，其积为 $180^\circ$ 旋转；点群阶至少为 4，而任何固定 $Y$ 的等距必诱导弱图自同构，故阶至多为 $|\operatorname{Aut}(G)|=4$。因此真实驻点的点群恰为 $C_{2v}$（阶 4）。
 

@@ -18,11 +18,15 @@ The rational cutoff is $U_9=-24113360433/10^9=-24.113360433$. The Lean rational 
 
 ## Replay the archive
 
-The completed release archive is `lj9_certificates_v1` (27,382 files, about 7.09 GiB; `manifest_sha256.json` locks 27,377 core proof inputs and scripts; `SHA256SUMS.txt` has 27,381 lines). Its Zenodo upload is pending, so this initial draft uses the placeholder DOI **10.5281/zenodo.[PENDING_LJ9_DOI]**; the minted DOI and outer archive SHA-256 will be bound here after upload.
+The release archive is published on Zenodo at DOI **10.5281/zenodo.25597237** ([https://doi.org/10.5281/zenodo.25597237](https://doi.org/10.5281/zenodo.25597237); record: [https://zenodo.org/records/25597237](https://zenodo.org/records/25597237)) as `lj9_certificates_v1.tar.gz` (7,614,244,977 bytes, about 7.09 GiB). To keep downloads reliable it is distributed as 29 parts of 256 MiB, `lj9_certificates_v1.tar.gz.part00`–`part28`, plus `lj9_certificates_v1.tar.gz.sha256` (30 files in total). The merged archive SHA-256 is `9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6`. The extracted `lj9_certificates_v1` directory contains 27,382 files; `manifest_sha256.json` locks 27,377 core proof inputs and scripts, and `SHA256SUMS.txt` has 27,381 lines.
 
-Extract the archive, change to the directory containing `verify_lj9.py`, and run the checksum check and the isolated replay:
+Merge the parts, verify the archive checksum, extract, and then run the inner checksum check and isolated replay:
 
 ```bash
+cat lj9_certificates_v1.tar.gz.part* > lj9_certificates_v1.tar.gz
+sha256sum -c lj9_certificates_v1.tar.gz.sha256
+tar -xzf lj9_certificates_v1.tar.gz
+cd lj9_certificates_v1
 sha256sum --quiet -c SHA256SUMS.txt
 env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
 ```
@@ -42,7 +46,7 @@ Whole-box checking is used throughout: every split is interior, every terminal b
 
 ## What Lean checks
 
-From the repository root, `lake build Conjectures.LJ9GlobalMin.Main` builds the six-module suite (782 lines, 38 public theorem declarations plus 12 private lemmas). `Audit.lean` is configured to reject any declaration depending on axioms outside `{propext, Classical.choice, Quot.sound}`. The source contains no `sorry`, `native_decide`, or axiom declarations.
+From the repository root, `lake build Conjectures.LJ9GlobalMin.Main` builds the five core modules (all modules except `Audit`); `Audit.lean` imports `Main` and is built with `lake build Conjectures.LJ9GlobalMin.Audit` to audit all six modules (782 lines, 38 public theorem declarations plus 12 private lemmas). `Audit.lean` is configured to reject any declaration depending on axioms outside `{propext, Classical.choice, Quot.sound}`. The source contains no `sorry`, `native_decide`, or axiom declarations.
 
 The kernel checks: the rational witness `c2vConfig` (`c2v_witness`); `lj9_diff`, which proves `DifferentiableAt` of the energy at every collision-free configuration; symmetry invariance (`lj9_invariant`); existence and compactness (`sublevel_nonempty`, `sublevel_compact`, `attain`) conditional on a `Bounds` witness; stationary force/virial, dilation and shifted-floor algebra (`RouteS2Separation.lean`); weak-graph equivariance, canonicalisation, the weak-edge cap 13, and vertex-deletion caps 4/8/10 conditional on the subcluster floors (`LJ9WeakGraph.lean`); and the conditional assembly `lj9_global_optimality_and_uniqueness`.
 
@@ -62,7 +66,7 @@ The three subcluster lower bounds are kernel-verified unconditionally in pure Le
 - `README.md` — this guide.
 - `README.zh-CN.md` — Chinese deep-dive guide.
 - `../../lean/Conjectures/LJ9GlobalMin/` — the six Lean 4 modules: `LJ9UpperAndWitness.lean`, `RouteS2Separation.lean`, `LJ9WeakGraph.lean`, `LJ9AttainmentAndAssembly.lean`, `Main.lean`, `Audit.lean`, plus [module README](../../lean/Conjectures/LJ9GlobalMin/README.md).
-- Archive (pending upload): `lj9_certificates_v1` — `verify_lj9.py`, `verify_summary.json`, `manifest_sha256.json`, `SHA256SUMS.txt`, `README.md`, `LICENSE`, and the certificate trees. Placeholder DOI: `10.5281/zenodo.[PENDING_LJ9_DOI]`.
+- Archive (published): [`lj9_certificates_v1.tar.gz`](https://doi.org/10.5281/zenodo.25597237) — DOI `10.5281/zenodo.25597237`, 29 parts of 256 MiB plus `lj9_certificates_v1.tar.gz.sha256`, merged SHA-256 `9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6`. Extracted contents: `verify_lj9.py`, `verify_summary.json`, `manifest_sha256.json`, `SHA256SUMS.txt`, `README.md`, `LICENSE`, and the certificate trees.
 
 ## Verification commands
 
@@ -74,7 +78,11 @@ bash scripts/verify_axioms.sh --profile standard_only \
   Conjectures.LJ9GlobalMin.LJ9AttainmentAndAssembly \
   LJ9GlobalMin.lj9_global_optimality_and_uniqueness
 
-# Release archive (after extraction)
+# Release archive: merge parts, verify, extract, then replay
+cat lj9_certificates_v1.tar.gz.part* > lj9_certificates_v1.tar.gz
+sha256sum -c lj9_certificates_v1.tar.gz.sha256
+tar -xzf lj9_certificates_v1.tar.gz
+cd lj9_certificates_v1
 sha256sum --quiet -c SHA256SUMS.txt
 env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
 ```
