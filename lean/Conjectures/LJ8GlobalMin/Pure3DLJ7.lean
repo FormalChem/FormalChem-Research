@@ -1,0 +1,1 @@
+import Conjectures.LJ8GlobalMin.Pure3DLJ7.Reduction
