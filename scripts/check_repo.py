@@ -239,8 +239,8 @@ def archive_problems(entry):
 
 def study_registry_problems(studies):
     problems = []
-    if len(studies) != 24:
-        problems.append(f"expected 24 studies in registry/studies.json, found {len(studies)}")
+    if len(studies) != 25:
+        problems.append(f"expected 25 studies in registry/studies.json, found {len(studies)}")
     slugs = [s.get("slug") for s in studies]
     if len(set(slugs)) != len(slugs):
         problems.append("duplicate slug in registry/studies.json")
@@ -381,10 +381,10 @@ def main():
     parser.add_argument("--skip-axioms", action="store_true")
     parser.add_argument("--skip-links", action="store_true")
     parser.add_argument("--require-v3-papers", action="store_true",
-                        help="deprecated compatibility no-op; the 24 v3 paper style copies "
+                        help="deprecated compatibility no-op; the 25 v3 paper style copies "
                              "and PDF metadata are checked by default")
     parser.add_argument("--skip-v3-papers", action="store_true",
-                        help="skip the 24 v3 paper style copies and PDF metadata checks "
+                        help="skip the 25 v3 paper style copies and PDF metadata checks "
                              "(debugging only)")
     args = parser.parse_args()
     errors = []
@@ -424,10 +424,10 @@ def main():
     pdfs = [p for p in papers if (p / "paper" / "main.pdf").is_file()]
     en_readmes = [p for p in study_dirs if (p / "README.md").is_file()]
     zh_readmes = [p for p in study_dirs if (p / "README.zh-CN.md").is_file()]
-    print(f"studies: {len(study_dirs)} directories, {len(pdfs)}/24 PDFs, "
-          f"{len(en_readmes)}/24 English READMEs, {len(zh_readmes)}/24 Chinese READMEs", flush=True)
-    if len(study_dirs) != 24 or len(pdfs) != 24 or len(en_readmes) != 24 or len(zh_readmes) != 24:
-        errors.append(f"expected 24 study directories each with paper/main.pdf, README.md and README.zh-CN.md; "
+    print(f"studies: {len(study_dirs)} directories, {len(pdfs)}/25 PDFs, "
+          f"{len(en_readmes)}/25 English READMEs, {len(zh_readmes)}/25 Chinese READMEs", flush=True)
+    if len(study_dirs) != 25 or len(pdfs) != 25 or len(en_readmes) != 25 or len(zh_readmes) != 25:
+        errors.append(f"expected 25 study directories each with paper/main.pdf, README.md and README.zh-CN.md; "
                       f"found {len(study_dirs)} directories, {len(pdfs)} PDFs, "
                       f"{len(en_readmes)} English READMEs, {len(zh_readmes)} Chinese READMEs")
     for old in ("manuscripts", "workspaces", "evidence", "tools"):
