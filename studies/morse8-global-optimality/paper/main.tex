@@ -364,7 +364,11 @@ formalized and verified inside \LeanV{}:
   by projected-force quadratic certificates over a $57$-axis lifted space
   $\{1\} \cup \{q_e\} \cup \{\gamma_e\}$, verified via exact Gram factorizations,
   shared dyadic radius samples, automorphism-orbit cuts, and cross-branch
-  symmetry reuse.
+  symmetry reuse.  The orbit-tree census contains $56{,}426$ quadratic
+  certificates ($55{,}908$ octamer and $518$ septet); in addition, $33$ octamer
+  root-level certificates, $14$ quadratic cells for $G_{8752}$, and $12$
+  root-level plus $2$ cell septet certificates are checked directly, for
+  $56{,}487$ distinct projected-force quadratic certificates in total.
 \item \emph{Candidate localization, Procrustes gluing, and $32$-slice
   Hessian strictness (Section~\ref{sec:local-rigidity}).}  For $G_{390} \cong
   C_4 \sqcup 4K_1$ ($\abs{\Aut(G_{390})} = 192$), an orbit-cut tree of $741$
@@ -673,7 +677,7 @@ Every $n$-particle configuration in $\R^3$ has a centered Gram matrix of rank
 at most $3$, which implies the Cauchy--Schwarz distance-moment inequality
 \begin{equation}
   \sum_{i<j} q_{ij}^2 \;\ge\;
-  \frac{4}{3 n^2}\Bigl(\sum_{i<j} q_{ij}\Bigr)^2
+  \frac{8}{3 n^2}\Bigl(\sum_{i<j} q_{ij}\Bigr)^2
   \;\ge\;
   2\sum_{i<j} q_{ij} - \frac{3 n^2}{8}.
   \label{eq:rank3-moment}
@@ -930,7 +934,7 @@ high-degree deletion graph identifiers are $\{15, 31, 143, 157, 159, 189, 411, 4
 \label{tab:census-partition}
 \end{table}
 
-We briefly explain the four lightweight root-level families (rows $1$--$4$ and
+We briefly explain the five lightweight root-level families (rows $1$--$4$ and
 $8$ of Table~\ref{tab:census-partition}); the heavy projected-force quadratic
 machinery (rows $5$--$7$ and $9$) is detailed in Sections~\ref{sec:quadratic}
 and~\ref{sec:local-rigidity}.
@@ -1051,8 +1055,18 @@ where $b = \Ueight$ for $N = 8$ and $b = L_7$ for $N = 7$.
 
 \subsection{Gram factorizations and shared dyadic samples}
 
-Checking $56{,}426$ distinct projected-force quadratic certificates ($55{,}908$
-of size $57 \times 57$ for $N = 8$ and $518$ of size $43 \times 43$ for $N = 7$)
+The complete proof uses $56{,}487$ distinct projected-force quadratic
+certificates.  Of these, $56{,}426$ belong to the orbit-tree census
+($55{,}908$ of size $57 \times 57$ for $N = 8$ and $518$ of size $43 \times 43$
+for $N = 7$); the orbit-tree count is the \code{QuadProof} column of
+Table~\ref{tab:orbit-census}.  The remaining $61$ are checked outside that
+tree census: $33$ octamer root-level certificates of size $57 \times 57$ and
+$14$ quadratic cells for $G_{8752}$ of size $57 \times 57$, together with
+$12$ septet root-level certificates and $2$ quadratic cells for septet mask
+$198$, each of size $43 \times 43$
+(\code{projection\_coefficients.json} and
+\code{cell\_coefficients.json}, with $33+12=45$ and $14+2=16$ entries
+respectively).  Checking all of these certificates
 inside a type-theoretic kernel requires exact representation without
 compromising soundness.  For an approximate Cholesky-like factor
 $W \in \Z^{(1+2\binom{N}{2}) \times k}$
@@ -1114,10 +1128,12 @@ half.
 \subsection{Complete verification census of the orbit trees}
 
 Across the $47$ octamer orbit groups, the $11$ septet orbit groups, and the
-core/support modules, the full census contains $111{,}165$ terminals (maximum
-depth $68$), $56{,}426$ quadratic certificates, $54{,}737$ symmetry reuses,
-$22{,}708{,}663$ marginal intervals, and $9{,}280$ kernel modules with
-$2{,}253{,}101$ kernel declarations.  The detailed per-group breakdown, in
+core/support modules, the orbit-tree census contains $111{,}165$ terminals
+(maximum depth $68$), $56{,}426$ orbit-tree quadratic certificates (this count
+excludes the $45$ root-level and $16$ cell certificates discussed in
+Section~\ref{sec:quadratic}), $54{,}737$ symmetry reuses, $22{,}708{,}663$
+marginal intervals, and $9{,}280$ kernel modules with $2{,}253{,}101$ kernel
+declarations.  The detailed per-group breakdown, in
 particular the $12$ largest octamer orbit groups and the septet totals, is
 recorded in Table~\ref{tab:orbit-census} in Appendix~\ref{app:encoding}.
 
@@ -1259,11 +1275,15 @@ $\frob{\mathrm{Gram}(\tilde{X}) - \mathrm{Gram}(Y)}^2 \le \frac{1}{2}\mathrm{Dis
 (ii) compactness of $\Othree$ provides an orthogonal maximizer $Q$ of
 $\tr(Q^\top \tilde{X}^\top Y)$, forcing $Z^\top Y$ to be symmetric positive
 semidefinite and $D = Z - Y$ to lie in $\mathrm{RigidSlice}(Y,\cdot)$;
-(iii) the spectral lower bound $\lambda_0$ on $Y^\top Y$ controls the midpoint
-Gram matrix $(\frac{Z+Y}{2})^\top (\frac{Z+Y}{2}) \ge \frac{1}{2}(\lambda_0 - \varepsilon) I_3$,
-yielding
-$2(\lambda_0 - \varepsilon)\frob{Z - Y}^2 \le \frob{\mathrm{Gram}(Z) - \mathrm{Gram}(Y)}^2 \le \varepsilon^2 \le 2 R^2(\lambda_0 - \varepsilon)$,
-hence $\frob{D} \le R$.
+(iii) write $M = \frac{Z+Y}{2}$ and $D = Z-Y$.  Since $Z^\top Z = \mathrm{Gram}(Z)$ has spectral lower bound $\lambda_0 - \varepsilon$ (from (i) and $\lambda_0 I_3 \preceq Y^\top Y$) and $Z^\top Y \succeq 0$ is symmetric by (ii), the Lean lemma \code{procrustes\_midpoint\_gram\_lower} gives the midpoint bound $M^\top M \succeq (\lambda_0 - \varepsilon) I_3$ (with no factor $\frac12$).  Moreover $M^\top D$ is symmetric, since $Y^\top Z = Z^\top Y$.  The identity $\mathrm{Gram}(Z) - \mathrm{Gram}(Y) = M D^\top + D M^\top$ and \code{sym\_product\_frobenius\_lower} then give
+\[
+\frob{\mathrm{Gram}(Z) - \mathrm{Gram}(Y)}^2
+= 2\operatorname{tr}(M^\top M\, D^\top D) + 2\operatorname{tr}\bigl((M^\top D)^2\bigr)
+\ge 2(\lambda_0 - \varepsilon)\frob{D}^2,
+\]
+where the last trace is nonnegative.  Hence
+$2(\lambda_0 - \varepsilon)\frob{D}^2 \le \frob{\mathrm{Gram}(Z) - \mathrm{Gram}(Y)}^2 \le \varepsilon^2 \le 2 R^2(\lambda_0 - \varepsilon)$,
+and $\frob{D} \le R$ (\code{procrustes\_displacement\_bound}).
 
 \subsection{Exact 32-slice integrated Hessian certificate}
 
@@ -1790,7 +1810,10 @@ $7$ & \textbf{11 groups}$^\ddagger$ & 10 excl., 1 cand. & $519$ & $38$ & $518$ &
 $22$ symmetry reuses ($718 + 22 + 1 = 741$).  $^\ddagger$The $7$-point
 candidate group $2380$ has $38$ quadratic reductions plus $1$ retained
 candidate cell ($518 + 1 = 519$), accounting for
-$56{,}426 + 54{,}737 + 1 + 1 = 111{,}165$ total terminals.}
+$56{,}426 + 54{,}737 + 1 + 1 = 111{,}165$ total terminals.  The
+$56{,}426$ \code{QuadProof} certificates are the orbit-tree count only; the
+$45$ root-level and $16$ cell certificates are checked separately in
+Section~\ref{sec:quadratic}.}
 \label{tab:orbit-census}
 \end{table}
 

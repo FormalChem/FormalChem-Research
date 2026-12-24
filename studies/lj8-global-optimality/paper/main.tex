@@ -60,7 +60,7 @@ Three-Dimensional Lennard--Jones Cluster:\ A Computer-Assisted Proof}}
 \small \PaperAffiliation\\[2pt]
 \small \texttt{\PaperEmail}}
 
-\date{Version 2}
+\date{Version 3}
 \newcommand{\ReplayDOI}{\href{https://zenodo.org/records/25583006}{\nolinkurl{10.5281/zenodo.25583006}}}
 \newcommand{\ReplayCmd}{\texttt{python3 -B -I -S verify\_lj8\_all.py}}
 
@@ -84,7 +84,7 @@ $\En(X)=\sum_{1\le i<j\le 8}\bigl(|x_i-x_j|^{-12}-2|x_i-x_j|^{-6}\bigr)$ on
 $(\R^3)^8$ attains a collision-free global minimum, that every global minimiser
 is congruent to the $\Cs$-symmetric capped pentagonal bipyramid $\YCS$ under the
 full Euclidean group $\Ethree$ (reflections included) and particle relabelling
-$S_8$, and that the minimal energy lies in an exact interval of width less than
+$S_8$, and that the minimal energy lies in an exact closed interval of width
 $9.31\times10^{-46}$ around $-19.8214891921547606\ldots$.
 
 The proof combines a conditional Lean~4 assembly theorem with a public,
@@ -92,12 +92,16 @@ solver-free whole-box replay (Zenodo dataset DOI \ReplayDOI; \ReplayCmd).
 The reference CPU run took $434.69$ seconds with no third-party packages,
 failures, or open leaves. The five layers certify a stationary witness and a
 $160$-bit, $32$-slice rigidity ball of radius $1/25$; prove $r_{\min}>0.9013$
-and independently derive $D_8<2.4827$ (12 tasks, 26 sections, 2,464 boxes);
-reduce 1,501 weak-graph classes of total orbit mass 24,821,333 to 1,056;
-exclude all 1,055 non-candidate graphs; and exclude the entire exterior of
-the candidate's distance cutoff. The two tree layers cover 9,094 nodes and
-5,075 leaves. The only external mathematical premises are Li's three
-subcluster energy bounds $L_5,L_6,L_7$ (arXiv:2611.37098v1).
+(12 tasks, 26 sections, 2,464 boxes) and re-verify in pure standard-library
+Python Li's diameter bound $D_8<24827/10000$ (Theorem~1.3, Eq.~(8)) by the
+same $1{,}024$-subinterval endpoint method; reduce 1,501 weak-graph classes of total orbit mass
+24,821,333 to 1,056; exclude all 1,055 non-candidate graphs; and exclude the
+entire exterior of the candidate's distance cutoff. The two tree layers cover
+9,094 nodes and 5,075 leaves. The imported external premises are Li's three
+subcluster energy bounds $L_5,L_6,L_7$ (arXiv:2611.37098v1, Prop.~B.1
+Eq.~(66), Thm.~1.1 Eq.~(3), Thms.~1.2--1.3); the diameter bound and its
+endpoint method are due to Li (Theorem~1.3, Eq.~(8)) and are re-verified here
+as an independent replay check, not claimed as a new derivation.
 Lean checks the conditional inference, not the arithmetic of the five
 layers; the version-2 parameters are coupled to the Lean argument via the
 parameterised lemmas, not by instantiating the locked theorem at a new radius.
@@ -116,9 +120,11 @@ Lean~4.36.0 checks the conditional assembly (Theorem~\ref{thm:assembly}).
 The complete v2 numerical evidence and verifier are public at Zenodo dataset
 DOI \ReplayDOI. Run \ReplayCmd: the reference CPU run took $434.69$~s,
 with zero failures and zero open leaves, using Python's standard library
-only (no NumPy, SciPy or Clarabel). The only imported mathematical premises
-are $L_5,L_6,L_7$; the diameter bound is derived in this work. The replay's
-arithmetic has not been embedded in Lean.
+only (no NumPy, SciPy or Clarabel). The mathematical premises imported from
+Li (arXiv:2611.37098v1) are $L_5,L_6,L_7$; his diameter bound $D_8<2.4827$
+(Theorem~1.3, Eq.~(8)) and its $1{,}024$-subinterval endpoint method are
+independently re-verified by the replay. The replay's arithmetic has not been
+embedded in Lean.
 
 \end{fcVerificationBox}
 
@@ -154,9 +160,11 @@ competitor. \citet{kuznetsov2025} proved global optimality for $N=5,6$ with
 a general-purpose global optimisation solver. Li's spectral Gram proof for
 $N=6,7$ \citep{xinzeli2026} and an independent graph-geometric proof for
 $N=7$ \citep{lishen2026} followed. Here we settle $N=8$ by combining the
-conditional Lean assembly with the public whole-box replay. Only the three
-smaller-cluster energy bounds in \cref{eq:L57} are imported, not a diameter
-bound or a certificate for the eight-particle stationary point.
+conditional Lean assembly with the public whole-box replay. The
+smaller-cluster energy bounds in \cref{eq:L57} are imported from Li, and the
+replay independently re-checks his diameter bound $D_8<2.4827$ (Theorem~1.3,
+Eq.~(8)) by the same $1{,}024$-subinterval endpoint method; no certificate
+for the eight-particle stationary point is imported.
 
 \begin{theorem}[Global optimality and uniqueness for $\LJ_8$]
 \label{thm:main}
@@ -166,13 +174,13 @@ $g\in \Ethree$ (possibly orientation-reversing) and $\sigma\in S_8$ such that
 $X = g\cdot \YCS\cdot\sigma$, where $\YCS$ is the $\Cs$-symmetric capped
 pentagonal bipyramid of \cref{sec:layer-a}. Moreover,
 \begin{equation}
-  \En(X) = \En(\YCS) = -19.821489192154760636\ldots,
-  \qquad \text{width} < 9.31\times10^{-46},
+  \En(X) = \En(\YCS) = -19.821489192154760636\ldots
   \label{eq:energy-interval}
 \end{equation}
-specifically inside
+holds, and $\En(\YCS)$ lies in the closed interval
 [\code{-19.821489192154760636229140601244399040831505629415},
-\code{-19.821489192154760636229140601244399040831505628484}].
+\code{-19.821489192154760636229140601244399040831505628484}],
+whose width is exactly $9.31\times10^{-46}$.
 \end{theorem}
 
 Existence of a collision-free minimiser is not automatic because $\vLJ$ diverges
@@ -282,8 +290,11 @@ separately; the sections below distinguish these roles:
   \item \emph{Witness and certified stationary point} (\cref{sec:layer-a}): an
         explicit rational witness gives $\En<\Ueight$, and a Krawczyk operator
         certifies the nearby stationary point $\YCS$ and its energy interval.
-  \item \emph{Separation and diameter} (\cref{sec:layer-b}): independently
-        derive both radial bounds using 12 tasks, 26 sections, and 2,464 boxes.
+  \item \emph{Separation and diameter} (\cref{sec:layer-b}): derive
+        $r_{\min}>0.9013$ using 12 tasks, 26 sections, and 2,464 boxes, and
+        independently re-check Li's diameter bound $D_8<2.4827$
+        (Theorem~1.3, Eq.~(8)) by the same $1{,}024$-subinterval endpoint
+        method.
   \item \emph{Combinatorial reduction} (\cref{sec:layer-c}): certify orbit
         mass 24,821,333 over 1,501 classes, then exclude 445 by vertex deletion.
   \item \emph{Non-candidate exclusion} (\cref{sec:layer-d}): exact LP/SDP
@@ -636,19 +647,24 @@ $u_e^2+(S-u_e)^2/(6-L_7)-S\le0$ (the left side is increasing in $S$ for
 $S\ge -U_8$ by $2(-U_8-7)\ge6-L_7$) and checks that it is violated for
 $u_e\ge r_0^{-6}$, where the quadratic left-hand form increases.
 
-\paragraph{Independent diameter exclusion.}
-For endpoints of a pair of length at least $D=2.4827$, every background
-vertex has two distances $a,b$ with $a+b\ge D$. Raising any distance below 1
-to 1 lowers its energy; then one can shorten the two distances to sum $D$,
-while keeping each at least 1 and using monotonicity on $[1,\infty)$. The
-minimum of the resulting two-centre field is bounded below by $F_D$: split
-$[1,D-1]$ into 1,024 equal closed intervals and sum the energies at the left
-endpoints for the oppositely paired intervals of $a$ and $D-a$, taking the
-least sum. Deleting both endpoints gives $L_6+6F_D+\vLJ(D)$; averaging the two
-single-endpoint deletions gives $L_7+3F_D+\vLJ(D)$. \code{radial.preliminary}
-checks that the larger bound exceeds $U_8$ by about $1.311\times10^{-4}$.
-Thus no such diameter occurs, even without stationarity. This calculation
-uses $L_6,L_7$, not an imported eight-particle diameter bound.
+\paragraph{Diameter exclusion (independent replay of Li's bound).}
+Li \citep{xinzeli2026} proves $D_8<2.4827$ (arXiv:2611.37098v1,
+Theorem~1.3, Eq.~(8)) by splitting $[1,D-1]$ into $1{,}024$ equal closed
+intervals and taking the least sum of the energies at the left endpoints for
+the oppositely paired intervals of $a$ and $D-a$. For endpoints of a pair of
+length at least $D=2.4827$, every background vertex has two distances $a,b$
+with $a+b\ge D$. Raising any distance below 1 to 1 lowers its energy; then
+one can shorten the two distances to sum $D$, while keeping each at least 1
+and using monotonicity on $[1,\infty)$. The minimum of the resulting
+two-centre field is bounded below by this endpoint quantity $F_D$. Deleting
+both endpoints gives $L_6+6F_D+\vLJ(D)$; averaging the two single-endpoint
+deletions gives $L_7+3F_D+\vLJ(D)$. As an independent replay check in pure
+standard-library Python, \code{radial.preliminary} recomputes $F_D$ by the
+same $1{,}024$-interval endpoint method from $L_6,L_7$ and checks that the
+larger bound exceeds $U_8$ by about $1.311\times10^{-4}$. Thus no such
+diameter occurs, even without stationarity. Both the bound and the endpoint
+method are due to Li; this computation is a re-verification, not a new
+derivation.
 
 \paragraph{Force-balance cover (Route-S2).}
 For a closest pair at distance $r\in[r_0,0.9013]$, take endpoints $0,re$ and
@@ -882,7 +898,7 @@ checks that all seven Bernstein coefficients of $b$ on $[\ell,h]$ are
 nonnegative. Indeed with $q=\ell+(h-\ell)x$, each basis polynomial
 $\binom{6}{i}x^i(1-x)^{6-i}$ is nonnegative on $[0,1]$ and the basis sums to
 one. The conversion uses
-$x^j=\sum_{i=j}^6\binom{i}{j}\binom{6}{i}^{-1}\binom{6}{i}x^i(1-x)^{6-i}$.
+$x^j=\sum_{i=j}^6\binom{i}{j}\binom{6}{j}^{-1}\binom{6}{i}x^i(1-x)^{6-i}$.
 The identity and positive $q$ imply $p(q)\le V(q)$ everywhere, even at
 $t$ or for an anchor outside the box; a degenerate interval is constant
 under the same substitution. Curvature is selected by taking the least
@@ -1118,7 +1134,8 @@ total & ($+7$ structure-generated lemmas; $85$ audited entries) & 78 & PASS\\
 
 The separation module checks energy-only separation, axial force balance,
 and short-weak elimination given $r_{\min}>0.9013$; the full force cover
-and diameter proof are replayed externally. The sparse-graph module's
+and the diameter replay of Li's bound (Theorem~1.3, Eq.~(8)) are
+replayed externally. The sparse-graph module's
 analytic exclusions are not consumed by the v2 tree verifier. The fourth
 module establishes the conditional assembly: after graph exclusion it
 uses the supplied distance or Gram hypothesis, aligns the configuration
@@ -1148,7 +1165,7 @@ hypothesis & locked Lean interface & v2 evidence and relationship \\
 \code{hY} & $Y$ centred & subtract the centroid of the exact root; distances and energy are unchanged \\
 \code{hgram} & Gram floor \code{lambdaZero} & \code{verify\_rigidity\_ball} verifies the v2 Gram floor $7150837/8388608$ by interval LDL \\
 \code{hRef} & error $\le\code{referenceErrorSq}$ & \code{reference\_error\_squared} is the recomputed v2 bound $\rho$ relative to the v2 reference \\
-\code{hsep} & all minimisers separated & \code{route.verify\_separation} and \code{radial.preliminary}: 12 tasks, 26 sections, 2,464 boxes; $r_{\min}>0.9013$, independently $D_8<2.4827$ \\
+\code{hsep} & all minimisers separated & \code{route.verify\_separation} and \code{radial.preliminary}: 12 tasks, 26 sections, 2,464 boxes; $r_{\min}>0.9013$; independent replay check of Li's $D_8<2.4827$ \\
 \code{hincident} & caps $4,7,9$ & \code{facts.facts} and \code{core/census.py}: 445 deletion exclusions out of 1,501 classes (orbit mass 24,821,333), leaving 1,056 \\
 \code{hexclude} & non-candidate energy $>U_8$ & \code{replay\_trees.replay}: 1,055/1,055, 8,597 nodes, 4,826 leaves, minimum dual gap $1.087\times10^{-5}$ \\
 \code{hleaves} & relabel into a distance or Gram budget & \code{candidate.outside}: mask $153240326$ (canonical $304679$), 497 nodes, 249 exterior leaves, 0 open; any sublevel point in this stationary graph slice has squared distance error $<D_{\max}$ after relabelling \\
@@ -1176,13 +1193,16 @@ unpublished certificate code. Interval and rational arithmetic, with the
 Python interpreter and verifier implementation, remain outside Lean.
 
 \paragraph{(C) External mathematical premises.}
-Only the three bounds in \cref{eq:L57} are imported from Li
+The three energy bounds in \cref{eq:L57} are imported from Li
 \citep{xinzeli2026}, arXiv:2611.37098v1, with exactly the untruncated potential
 of their eq.~(2). The sources are Proposition B.1, eq.~(66) for $L_5$;
 Theorem 1.1, eq.~(3) for $L_6$; and Theorem 1.2 and the explicit lower bound
 at the start of Theorem 1.3 for $L_7$. These inequalities are premises, not
-results of the replay. \Cref{sec:layer-b} independently proves $D_8<2.4827$
-from $L_6,L_7$; it is not an additional imported premise.
+results of the replay. The diameter bound $D_8<2.4827$ and its
+$1{,}024$-subinterval endpoint method are due to Li (Theorem~1.3, Eq.~(8));
+\cref{sec:layer-b} re-verifies that bound independently in the pure
+standard-library replay from $L_6,L_7$, without claiming priority for either
+the bound or the method.
 
 % ===========================================================================
 \section{Reproduction, Archival Package, and Discussion}
@@ -1235,8 +1255,10 @@ enclosure and an exact energy interval, not by closed-form coordinates.
 Second, Lean checks a conditional assembly theorem and general mathematical
 lemmas; the v2 arithmetic remains in the public standard-library Python
 verifier rather than a Lean reflection procedure. Third, the proof takes
-$L_5,L_6,L_7$ from \citet{xinzeli2026} without re-proving them. No diameter
-premise, unpublished certificate, or sampling result is needed.
+$L_5,L_6,L_7$ from \citet{xinzeli2026} without re-proving them, and follows
+\citet{xinzeli2026} (Theorem~1.3, Eq.~(8)) for the diameter bound and its
+endpoint method, which the replay independently re-verifies. No unpublished
+certificate or sampling result is needed.
 
 The same architecture extends in principle to $N=9$ and beyond: while the weak
 graph census grows rapidly, the main bottleneck is local uniqueness, where
@@ -1270,7 +1292,9 @@ The instance in \code{params.py} sets
  \tau_{\rm weak}=1/4,\quad r_*=9013/10000,\quad D=24827/10000.
 \end{gathered}
 \]
-The only imported bounds are the three exact fractions in \cref{eq:L57}.
+The only imported energy bounds are the three exact fractions in
+\cref{eq:L57}; the diameter bound $D=24827/10000$ is Li's (Theorem~1.3,
+Eq.~(8)) and is re-verified in the replay.
 The archive uses $R=1/25$, $K=32$, precision $160$, and
 $\lambda=7150837/8388608$. The exact Gram budget, squared distance cutoff
 and reference error are, respectively,

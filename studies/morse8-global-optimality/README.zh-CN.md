@@ -2,7 +2,7 @@
 
 > **一句话核心结论**：在无截断、无平滑化假设的三维连续空间 $(\mathbb{R}^3)^8$ 中，八粒子 Morse 势能（作用程参数 $\rho = 3$）在精确的 $D_{2d}$ 对称扭棱锲形体（十二面体）构型处取得严格全局极小，且在三维欧氏群 $\mathrm{E}(3) = \mathrm{O}(3) \ltimes \mathbb{R}^3$ 与粒子置换群 $S_8$ 意义下**全局唯一**；从可达性、分离界、全部 436 张弱对图的穷举与排除，到候选构型局部化与 32 切片 Hessian 刚性，全流程均在 **Lean 4.36.0 内核中零假设证毕**，不再保留任何外部数值重放环节。
 >
-> - **英文原题**：*Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at $\rho = 3$*（23 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
+> - **英文原题**：*Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at $\rho = 3$*（24 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
 > - **核心 Lean 4 定理**：`Morse8.unique_unconditional`（依赖公理严格限于 `[propext, Classical.choice, Quot.sound]`，源码位于 [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/)，审计日志位于 [`evidence/logs/`](evidence/logs/)）
 > - **归档轨道数据**：`evidence/morse8_data/orbits/`（385 文件，286 MB）已从工作树剥离并保存在标签 `v3.0-pre-overhaul-archive`，见同级指针 [`evidence/morse8_data/orbits.ARCHIVE.md`](evidence/morse8_data/orbits.ARCHIVE.md)；现地保留 `cell_coefficients.json`、`orbit_coefficients.json`、`projection_coefficients.json`。
 > - **外置证书归档（Zenodo）**：DOI [`10.5281/zenodo.25580820`](https://doi.org/10.5281/zenodo.25580820)，文件 `morse8_certificates_v1.tar.zst`（10,710,694,065 字节，内含 545 份 M8 证书归档与 385 份轨道数据），仅完整重建 `--full-replay` 需要，步骤见下文“验证命令”。
@@ -106,7 +106,7 @@ python3.12 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py \
 
 ## 三、证明架构：四大核心几何与代数思想
 
-这篇 23 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
+这篇 24 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
 
 ```mermaid
 flowchart TD
@@ -131,9 +131,9 @@ flowchart TD
 ### 3. 57 维投影力二次证书、56 位打包 Gram 与自同构轨道复用（Section 4–5）
 强分离成立后，凡是能量不超过 $U_8$ 的构型最多只有 8 条“弱边”（$V_3(r) \ge -3/10$，必然满足 $r \ge 1.60397$）。通过 4,695 次单边扩张校验，内核独立确认 436 张弱对图构成了全部 8 顶点 $\le 8$ 边无标号图的完备普查（无需信任外部图规范化程序）。
 
-这 436 张图被划分为 9 个互不相交的家族：前四类轻量方法与高次顶点删除直接排除了 355 张图，余下 81 张较难的图（包括全强边空图 $G_0$、单弱边图 $G_1$ 和候选图 $G_{390}$）存在非平凡的三维刚性阻碍。论文为此构造了运行在 **$(1 + 2\binom{N}{2})$ 维提升空间**（八粒子为 57 维，七粒子为 43 维）$\{1\} \cup \{q_e\} \cup \{\gamma_e\}$ 上的**投影力二次证书**（`QuadProof`）：
+这 436 张图被划分为 9 个互不相交的家族：前四类轻量方法加上高次顶点删除（共五类，对应 Table 3 的 rows 1–4 和 8）直接排除了 355 张图，余下 81 张较难的图（包括全强边空图 $G_0$、单弱边图 $G_1$ 和候选图 $G_{390}$）存在非平凡的三维刚性阻碍。论文为此构造了运行在 **$(1 + 2\binom{N}{2})$ 维提升空间**（八粒子为 57 维，七粒子为 43 维）$\{1\} \cup \{q_e\} \cup \{\gamma_e\}$ 上的**投影力二次证书**（`QuadProof`）：
 - 将每个驻点满足的投影力平衡 $\sum_j \gamma_{ij}(q_{ij}+q_{ik}-q_{jk}) = 0$ 编码成整数双线性恒等式，并与三维无迹边张量的半正定性叠加；
-- 为了让 Lean 内核能够验证全部 **56,426 枚**投影力二次证书（八粒子 $57\times 57$ 共 55,908 枚、七粒子 $43\times 43$ 共 518 枚），论文把因子矩阵按每项 56 位有偏整数打包进大整数，内核只做精确整数内积比对（`PackedGram.lean`），允许不超过 $5\times 10^{14}$ 的逐项误差并在物理盒 $|q_e|,|\gamma_e|\le 8$ 上统一扣减 $-1.1\times 10^{-4}$；同时把重复出现的二进半径区间抽取为与系数无关的共享样本（`SharedCurve.lean`）；
+- 全文共使用 **56,487 枚**不同的投影力二次证书。其中 **56,426 枚**仅指轨道树（orbit-tree）普查内的二次证书（八粒子 $57\times 57$ 共 55,908 枚、七粒子 $43\times 43$ 共 518 枚，即 Table 5 中的 `QuadProof` 一列）；其余 61 枚在轨道树之外单独检查：33 枚八粒子根级证书与 $G_{8752}$ 的 14 个二次单元（均 $57\times 57$），以及 12 枚七粒子根级证书与图 198 的 2 个二次单元（均 $43\times 43$）。为了让 Lean 内核能够验证这些证书，论文把因子矩阵按每项 56 位有偏整数打包进大整数，内核只做精确整数内积比对（`PackedGram.lean`），允许不超过 $5\times 10^{14}$ 的逐项误差并在物理盒 $|q_e|,|\gamma_e|\le 8$ 上统一扣减 $-1.1\times 10^{-4}$；同时把重复出现的二进半径区间抽取为与系数无关的共享样本（`SharedCurve.lean`）；
 - 在分支定界中，每当某一轨道代表边在右支被排除，利用图自同构群对称性即可在左支**一次性收紧整条稳定子轨道上的所有边**（`OrbitCut.split`）；若不同分支下出现对称同构的子盒，直接通过 `refutes_move` 复用已有反驳——仅对称复用一项就省去了 110,646 个八粒子终端中的 **54,737 个（49.5%）**。
 
 ### 4. 跨越“局部非正定陷阱”的 32 切片积分 Hessian 严格极小（Section 6）
@@ -172,8 +172,8 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 | 你的关注点 | 推荐阅读论文章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–4）、Sec. 7.2（p. 18） | `workspaces/Morse8Lean/Assembly.lean`、`Symmetry.lean` |
+| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–4）、Sec. 7.2（p. 19） | `workspaces/Morse8Lean/Assembly.lean`、`Symmetry.lean` |
 | **关注分析技巧（可达性、七粒子下界与虚拟粒子分离）** | Sec. 2.1（pp. 5–6）、Sec. 3（pp. 8–10） | `Attainment.lean`、`RankFive.lean`、`Seven.lean`、`SevenNewton.lean`、`Virtual.lean`、`Strong.lean` |
-| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 10–13；Table 3 在 p. 11、Table 5 在 p. 21） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
-| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 13–15） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
-| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 16–18，Table 4 在 p. 17）、Appendix A（pp. 20–21，Table 5 在 p. 21）、Appendix B（pp. 21–22，Table 6 在 p. 22） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |
+| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 10–13；Table 3 在 p. 11、Table 5 在 p. 22） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
+| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 14–16） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
+| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 16–18，Table 4 在 p. 18）、Appendix A（pp. 21–22，Table 5 在 p. 22）、Appendix B（pp. 22–24，Table 6 在 p. 23） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |

@@ -2,7 +2,7 @@
 
 **英文原题**：*Shell-Resolved $O(\sqrt{N})$ Surface-Energy Lower Bounds for Finite Triangular-Lattice Patches of the Untruncated Two-Dimensional Lennard–Jones $(12,6)$ Potential*
 
-**论文文件**：[main.pdf](paper/main.pdf)（v2，共 19 页；源文件 [main.tex](paper/main.tex)，参考文献 [refs.bib](paper/refs.bib)）
+**论文文件**：[main.pdf](paper/main.pdf)（v3，共 19 页；源文件 [main.tex](paper/main.tex)，参考文献 [refs.bib](paper/refs.bib)）
 
 **形式化代码目录**：[`lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/`](../../lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/)
 
@@ -86,16 +86,16 @@ flowchart TD
 - `LatticeCut.lean`：补丁映射、键权、键和、补丁能量、切分、精确切分恒等式、交叉数与最近邻切分下界；
 - `SurfaceEnergy.lean`：三条表面能下界的精确形式与有理形式、$|V_{\mathrm{LJ}}(a^{*})|$ 的区间包络、三重和、全壳层下界及其两种显式形式、任意枚举形式；
 - `ExactShells.lean`：原始节点、对偶节点与物理对偶节点陈述、格点特化、成对精确性、傅里叶格点切分恒等式；
-- `Unconditional.lean`：组装命题 1.8（精确壳层结构）的单一声明。
+- `Unconditional.lean`：组装命题 1.8（精确壳层结构）的单一声明；其存在性子句调用伴随开发中的 `FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate`，因此命题 1.8 携带该未审预印本开发的 off-lattice 体积断言 $E_{\mathrm{LJ}}(X)\ge N e_{\mathrm{tri}}$。
 
 信任边界是结果的一部分，而非附加说明：
 
-1. **仅限固定晶格子集。** 全部定理只涉及固定晶格 $a^{*}A_{2}$ 的有限子集。可机读范围记录中对应字段为 `"off_lattice": false`；论文不对 $\mathbb{R}^{2}$ 中任意 $N$ 点构型作任何陈述，也不蕴含这类陈述。
+1. **仅限固定晶格子集（定理 1.1–1.7）。** 定理 1.1–1.7 只涉及固定晶格 $a^{*}A_{2}$ 的有限子集。可机读范围记录中对应字段为 `"off_lattice": false`；这些定理不对 $\mathbb{R}^{2}$ 中任意 $N$ 点构型作任何陈述，也不蕴含这类陈述。单独的命题 1.8 由伴随未审预印本开发中的 `FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate` 提供严格证书；严格证书本身即推出任意有限无碰撞构型的 off-lattice 体积不等式 $E_{\mathrm{LJ}}(X)\ge N e_{\mathrm{tri}}$（见论文 §7），命题 1.8 与定理 1.1–1.7 逻辑独立。
 2. **不是 Wulff 常数。** 定理 1.1 是无条件下界，不是尖锐渐近表面张力，也未声称渐近最优。
 3. **尺度固定。** 全文固定 $a=a^{*}$；尽管论证机制在壳层全吸引的尺度上具有有限的协变性，形式化只覆盖 $a^{*}$。
 4. **公开问题。** 任意非晶格构型的 $O(\sqrt{N})$ 表面能下界；无缺陷有限 $N$ 单晶刚性；尖锐 Wulff 形状收敛与真实表面张力识别；三维对应问题（其体相常数亦未知）。
 
-核审计方面：六个模块共有 43 条公开源定理与 6 条 `private` 定理（合计 49 条源定理），以及 12 个公开定义或缩写；环境审计覆盖 134 条声明，连同 29 个依赖模块共 5061 条声明，所用公理仅为 `propext`、`Classical.choice` 与 `Quot.sound`，不存在 `sorry`、额外公理或原生 oracle。六个模块均从干净目标文件目录独立重建，40/40 次重建成功；论文引用的 56 个不同声明名逐字匹配源文件；独立跨模型盲审结论为通过，P0 与 P1 问题均为 0。命题 1.8（精确壳层结构）记录严格证书在最优尺度上的原始壳层等式、对偶环消失与傅里叶切分恒等式；它在逻辑上独立于定理 1.1–1.7，不参与表面能下界的证明。它另外记录单位余体积坐标和物理坐标中的对偶消失。无条件求和直接使用由 Epstein 级数得到的 `bond_hasSum`、位移重排及旋转得到的 `triple_hasSum`，以及键权非负和统一三出口界，不需要严格 Fourier 证书。
+核审计方面：六个模块共有 43 条公开源定理与 6 条 `private` 定理（合计 49 条源定理），以及 12 个公开定义或缩写；环境审计覆盖 134 条声明，连同 29 个依赖模块共 5061 条声明，所用公理仅为 `propext`、`Classical.choice` 与 `Quot.sound`，不存在 `sorry`、额外公理或原生 oracle。六个模块均从干净目标文件目录独立重建，40/40 次重建成功；论文引用的 56 个不同声明名逐字匹配源文件；独立跨模型盲审结论为通过，P0 与 P1 问题均为 0。命题 1.8（精确壳层结构）记录严格证书在最优尺度上的四条子句：原始壳层等式、单位余体积坐标的对偶环消失（`dual_lattice`）、物理坐标的对偶环消失（`physical_dual_node`）与傅里叶切分恒等式（`spectral_cut`）；它在逻辑上独立于定理 1.1–1.7，不参与表面能下界的证明。严格证书的四条性质（非负可积 $\widehat f$、Fourier 反演、$f(\ell^{-1}x)\le V_{\mathrm{LJ}}(\|x\|)$、$-\tfrac12 f(0)=e_{\mathrm{tri}}$）一步即推出任意有限无碰撞构型满足 $E_{\mathrm{LJ}}(X)\ge N e_{\mathrm{tri}}$；因此命题 1.8 的存在性子句携带了伴随未审预印本开发 `FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate` 的 off-lattice 体积断言。§1.4 的 S1 范围句仅针对定理 1.1–1.7。无条件求和直接使用由 Epstein 级数得到的 `bond_hasSum`、位移重排及旋转得到的 `triple_hasSum`，以及键权非负和统一三出口界，不需要严格 Fourier 证书。
 
 ## 5. 学术意义与快速导读路线
 
@@ -103,7 +103,7 @@ flowchart TD
 
 从方法上看，本文把短程势结晶理论中的离散等周机制与长程势所必需的壳层求和结合起来，并指出长程势的表面常数提升可以完全归因于边界出口所携带的键权：最近邻近似只计算一层键，而按位移重排后的全壳层权重自动包含所有更远壳层的贡献。这一分解也为后续改进提供了清晰入口：当前下界与六边形团簇数值基准之间的差距来自较长位移的实际出口数超过统一下界；若要进一步走向非晶格构型或尖锐 Wulff 极限，则还需要有限 $N$ 刚性、紧性或表面自由能泛函分析等额外工具，这些均在 §9 中逐项说明。
 
-建议的阅读路线（页码为 v2 PDF 中的章节起始页）：
+建议的阅读路线（页码为 v3 PDF 中的章节起始页）：
 
 1. **§1 引言与主要结果（第 2 页；主要结果第 3 页）**：先读定理 1.1–1.7 与 §1.4 范围声明，把握主不等式、精确常数与适用边界。
 2. **§2 设置与精确格点恒等式（第 6 页）**：熟悉键权、切分与三条恒等式（键和、补丁能量、精确切分恒等式）。

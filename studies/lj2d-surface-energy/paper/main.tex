@@ -79,7 +79,7 @@ E_{\Lj}(T)-N\etri\;\ge\;\frac{39053398016173}{10^{13}}\sqrt{N}-\frac{52322}{10^{
 \]
 sharp at $N=1$ to within $3.68\times10^{-6}$, together with the pure-square-root bound $3.834967554736\sqrt{N}$ for $N\ge 2$ and the nearest-neighbour bound $3.451249\sqrt{N}-\tfrac12$. We give a three-projection proof and a Lean~4 formalization of the classical triangular-lattice edge bound of Harborth \cite{Harborth1974}, used by Heitmann and Radin \cite{HeitmannRadin1980} for sticky disks. In directed-exit form it is $\bnd(T)^{2}\ge48N-12$ and gives the small-$N$ minima $\bnd=6,10,12,18$ at $N=1,2,3,7$. The surface estimate uses the exact lattice cut identity, regroups the cut by displacement, and applies a rotated three-exit estimate to every nonzero displacement to sum over all shells. Its constant uses the full-lattice bond weight $-2\etri\approx 6.764$ rather than the nearest-neighbour weight $6|\VLj(\astarr)|\approx 5.977$; their ratio, about $1.1316$, is the improvement factor. Separately, Proposition~\ref{prop:S} records the exact-shell structure at $\astarr$: a single strict certificate realises the primal shell equalities, dual-ring vanishings, physical reciprocal-shell vanishings, and an exact Fourier representation of the lattice cut.
 
-All theorems concern finite subsets of the \emph{fixed} lattice $\astarr\Tri$; the scope record of the audited modules carries \texttt{"off\_lattice": false}, and \emph{no} statement is made for arbitrary $N$-point configurations in $\R^{2}$. The constant $3.9053$ is an unconditional lower bound, not the sharp asymptotic Wulff surface tension; it is about $87.4\%$ of the value $\approx 4.47$ extrapolated from finite hexagonal clusters, a numerical observation only. The off-lattice finite-$N$ problem, defect-free finite-$N$ monocrystalline rigidity, and sharp Wulff-shape convergence remain open. Every cited declaration was re-checked verbatim against the six Lean modules, and the development passed an independent cross-model blind review with no blocking findings and $40/40$ isolated module rebuilds.
+Theorems~\ref{thm:A}--\ref{thm:F} concern finite subsets of the \emph{fixed} lattice $\astarr\Tri$; the scope record of the audited modules carries \texttt{"off\_lattice": false}, and \emph{no} statement is made there for arbitrary $N$-point configurations in $\R^{2}$. The separate Proposition~\ref{prop:S} records exact-shell identities for a strict certificate imported from the unrefereed companion preprint; as noted in Section~\ref{sec:exactshells}, such a certificate implies the off-lattice inequality $E_{\Lj}(X)\ge N\etri$ for every finite collision-free configuration. The constant $3.9053$ is an unconditional lower bound, not the sharp asymptotic Wulff surface tension; it is about $87.4\%$ of the value $\approx 4.47$ extrapolated from finite hexagonal clusters, a numerical observation only. The off-lattice finite-$N$ rate problem, defect-free finite-$N$ monocrystalline rigidity, and sharp Wulff-shape convergence remain open. Every cited declaration was re-checked verbatim against the six Lean modules, and the development passed an independent cross-model blind review with no blocking findings and $40/40$ isolated module rebuilds.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
@@ -88,11 +88,16 @@ Every theorem is checked by the Lean~4.36.0 kernel across six modules
 \texttt{ExactShells}, \texttt{SurfaceEnergy}, \texttt{Unconditional}) with
 \texttt{autoImplicit} disabled and only the axioms \leanm{propext},
 \leanm{Classical.choice}, \leanm{Quot.sound}; no \texttt{sorry} or native
-oracle occurs. All statements concern finite subsets of the fixed lattice
-$\astarr\Tri$ at the fixed scale $\astarr$; the off-lattice problem, defect-free
-finite-$N$ monocrystalline rigidity and sharp Wulff convergence remain open,
-and the constant $3.9053$ is an unconditional lower bound rather than the
-surface tension.
+oracle occurs. Theorems~\ref{thm:A}--\ref{thm:F} concern finite subsets of the fixed
+lattice $\astarr\Tri$ at the fixed scale $\astarr$; the off-lattice rate
+problem, defect-free finite-$N$ monocrystalline rigidity and sharp Wulff
+convergence remain open, and the constant $3.9053$ is an unconditional lower
+bound rather than the surface tension. Proposition~\ref{prop:S} is checked in
+\leanm{Unconditional}, which invokes the companion development's
+\leanm{FinalUnconditionalTheorem.lj2d\_unconditional\_strict\_certificate};
+as explained in Section~\ref{sec:exactshells}, a strict certificate implies
+the off-lattice volume inequality $E_{\Lj}(X)\ge N\etri$ for every finite
+collision-free configuration.
 \end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
@@ -245,6 +250,10 @@ There exists a strict certificate $z$ such that, with $f=f_{\Lj}(z)$ the associa
 \[
 f\bigl(\ell^{-1}x\bigr)=\VLj(\|x\|);
 \]
+\item (\emph{unit-covolume dual-ring vanishing}) for every $d\in\Z^{2}$ and every $\xi\in\R^{2}$ with $\|\xi\|=\|\upsilon(d)\|$, where $\upsilon(d)$ is the reciprocal basis vector attached to $d$,
+\[
+\widehat f(\xi)=0;
+\]
 \item (\emph{physical dual-ring vanishing}) for every admissible $n$ and every $\xi\in\R^{2}$ with $\|\xi\|^{2}=\dfrac{4n}{3\astarrp{2}}$,
 \[
 \widehat f\bigl(\ell\,\xi\bigr)=0 ;
@@ -257,14 +266,14 @@ where $\pth{i}$ enumerates the physical sites of $T$.
 \end{enumerate}
 \end{proposition}
 
-Proposition~\ref{prop:S} is \leanm{lj2d\_proposition\_s}; its clauses are \leanm{primal\_node}, \leanm{physical\_dual\_node} and \leanm{spectral\_cut}, with specialisations \leanm{primal\_lattice}, \leanm{dual\_lattice} and pair exactness \leanm{patch\_pair\_exact}. It gives a separate Fourier representation of the lattice cut and is \emph{not} used in Theorems~\ref{thm:A}--\ref{thm:F} (Remark~\ref{rem:role-S}).
+Proposition~\ref{prop:S} is \leanm{lj2d\_proposition\_s}; its four clauses are \leanm{primal\_node}, \leanm{dual\_lattice}, \leanm{physical\_dual\_node} and \leanm{spectral\_cut}, with specialisations \leanm{primal\_lattice} and pair exactness \leanm{patch\_pair\_exact}. It gives a separate Fourier representation of the lattice cut and is \emph{not} used in Theorems~\ref{thm:A}--\ref{thm:F} (Remark~\ref{rem:role-S}).
 
 \subsection{Scope and non-claims}\label{sec:scope}
 
 The following boundary is part of the results.
 
 \begin{enumerate}[label=\textup{(S\arabic*)},leftmargin=2.0em,itemsep=3pt,topsep=3pt]
-\item \textbf{Lattice subsets only.} Every theorem concerns finite subsets of the \emph{fixed} lattice $\astarr\Tri$. The machine-readable scope record carries \texttt{"off\_lattice": false}. No statement is made about arbitrary $N$-point configurations $X\subset\R^{2}$, and none is implied: the theorems do not give $E_{\Lj}(X)\ge N\etri+c\sqrt{N}$ for general $X$, which would require a compactness or rigidity argument.
+\item \textbf{Lattice subsets only (Theorems~\ref{thm:A}--\ref{thm:F}).} Theorems~\ref{thm:A}--\ref{thm:F} concern finite subsets of the \emph{fixed} lattice $\astarr\Tri$. The machine-readable scope record carries \texttt{"off\_lattice": false}. No statement is made there about arbitrary $N$-point configurations $X\subset\R^{2}$, and none is implied: these theorems do not give $E_{\Lj}(X)\ge N\etri+c\sqrt{N}$ for general $X$, which would require a compactness or rigidity argument. The separate Proposition~\ref{prop:S} assembles shell equalities for a strict certificate imported from the unrefereed companion preprint; as explained in Section~\ref{sec:exactshells}, a strict certificate itself yields the off-lattice inequality $E_{\Lj}(X)\ge N\etri$ for every finite collision-free configuration, and Proposition~\ref{prop:S} is independent of Theorems~\ref{thm:A}--\ref{thm:F}.
 
 \item \textbf{Not the Wulff constant.} Theorem~\ref{thm:A} is an unconditional lower bound, not the sharp asymptotic surface tension and not claimed asymptotically optimal. Hexagonal clusters have excess divided by $\sqrt{N}$ increasing to $\approx 4.47$ (Table~\ref{tab:hex}), so $3.9053$ captures about $87.4\%$ of that benchmark; the figure $4.47$ is a finite-size extrapolation for orientation only, not a theorem, and no assertion is made that hexagonal clusters are asymptotically optimal.
 
@@ -599,7 +608,7 @@ Let $T\subset\Z^{2}$ be finite and let $c\in\R$ satisfy $c\le\Theta_{d}(T)$ for 
 \end{theorem}
 
 \begin{proof}
-\leanm{all\_shell\_lower}. Multiply Theorem~\ref{thm:bondsum} by $c>0$ and compare termwise with \eqref{eq:triple}: $-2c\etri=\sum_{d\neq0}c\,\mathrm{bond}(d)\le\sum_{d\neq0}\Theta_{d}(T)\,\mathrm{bond}(d)=6\,\mathrm{cut}(T)$, using $\mathrm{bond}(d)\ge0$, $\Theta_{d}(T)\ge c$ and $\mathrm{bond}(0)=0$. Since $\etri<0$, this is $-2c\etri\le6\,\mathrm{cut}(T)$, which with \eqref{eq:cut-identity} gives \eqref{eq:allshell-lower}.
+\leanm{all\_shell\_lower}. If $c\le0$, then $-\etri/3>0$ gives $-\frac{\etri}{3}c\le0\le\mathrm{cut}(T)=E_{\Lj}(T)-N\etri$, using $\mathrm{cut}(T)\ge0$ (it is a sum of nonnegative crossing bond weights) and \eqref{eq:cut-identity}. If $c>0$, multiply Theorem~\ref{thm:bondsum} by $c$ and compare termwise with \eqref{eq:triple}: $-2c\etri=\sum_{d\neq0}c\,\mathrm{bond}(d)\le\sum_{d\neq0}\Theta_{d}(T)\,\mathrm{bond}(d)=6\,\mathrm{cut}(T)$, using $\mathrm{bond}(d)\ge0$, $\Theta_{d}(T)\ge c$ and $\mathrm{bond}(0)=0$. Since $\etri<0$, this is $-2c\etri\le6\,\mathrm{cut}(T)$, which with \eqref{eq:cut-identity} gives \eqref{eq:allshell-lower}. The Lean proof \leanm{all\_shell\_lower} covers all real $c$ uniformly by the same termwise comparison.
 \end{proof}
 
 \begin{theorem}[Two explicit choices]\label{thm:two-choices}
@@ -719,6 +728,14 @@ Recall from \cite{HuCompanion} a strict certificate: rational data $z$ such that
 \{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\},
 \end{equation}
 the modulo-$36$ reduction of the quadratic form. In the Lean formalisation, the certificate node predicate (\leanm{Node}) admits every positive integer in these fifteen residue classes modulo $36$ (a superset of actual lattice shell indices, including e.g.\ $40$), and the shell index $n_{d}=q(d)$ of every nonzero $d\in\Z^{2}$ satisfies this predicate.
+
+These properties alone already imply the off-lattice volume inequality. Let $X=\{x_1,\dots,x_N\}\subset\R^{2}$ be any finite collision-free configuration with $N\ge1$, and put $Y_i=\ell^{-1}x_i$. With $\widehat f=\widehat{f_{\Lj}}(z)$, nonnegativity of $\widehat f$, the cosine inversion formula, and the minorant at $x_i-x_j\ne0$ give
+\[
+E_{\Lj}(X)-N\Bigl(-\tfrac12 f(0)\Bigr)
+=\frac12\sum_{i\ne j}\bigl(\VLj(|x_i-x_j|)-f(Y_i-Y_j)\bigr)
++\frac12\int_{\R^{2}}\widehat f(\xi)\sum_{i,j}\cos\bigl(2\pi\langle Y_i-Y_j,\xi\rangle\bigr)\Dd\xi\;\ge\;0
+\]
+(Lean: \leanm{bochner\_lj\_lower\_bound\_rescaled}; the integrand factor $\sum_{i,j}\cos(2\pi\langle Y_i-Y_j,\xi\rangle)=|\sum_i e^{2\pi i\langle Y_i,\xi\rangle}|^2$ is nonnegative). Since $-\tfrac12 f(0)=\etri$, a strict certificate is also an off-lattice volume certificate: every finite collision-free $X\subset\R^{2}$ satisfies $E_{\Lj}(X)\ge N\etri$. The existence clause of Proposition~\ref{prop:S} is supplied by the companion development \cite{HuCompanion} through \leanm{FinalUnconditionalTheorem.lj2d\_unconditional\_strict\_certificate}; it therefore carries that off-lattice volume assertion from the unrefereed companion preprint. Proposition~\ref{prop:S} remains independent of Theorems~\ref{thm:A}--\ref{thm:F}.
 
 \begin{theorem}[Primal shell equality]\label{thm:primal}
 Let $z$ be a strict certificate, let $n$ be an admissible shell index, and let $x\in\R^{2}$ with $\|x\|^{2}=n\,\astarrp{2}$. Then $f_{\Lj}(z)\bigl(\ell^{-1}x\bigr)=\VLj(\|x\|)$.
@@ -870,7 +887,7 @@ The unrefereed companion manuscript \cite{HuCompanion} reports a thermodynamic-l
 
 We have proved, and machine-checked in Lean~4.36.0, that finite patches of the triangular lattice at its energy-minimising spacing under the untruncated two-dimensional Lennard--Jones $(12,6)$ potential carry surface excess at least $3.9053398016173\sqrt{N}-0.52322$, with pure form $3.834967554736\sqrt N$ for $N\ge2$ and nearest-neighbour form $3.451249\sqrt N-\tfrac12$. The proof formalizes and uses Harborth's classical boundary bound and its small-$N$ consequences. The improvement factor from nearest-neighbour to all-shell coefficients is exactly $-2\etri/(6|\VLj(\astarr)|)\approx1.1316$. The proof is discrete throughout: exact cut identity, displacement decomposition of an absolutely convergent lattice sum, order-three rotation making a three-exit estimate available in every direction, and the isoperimetric inequality converting exits into $\sqrt N$.
 
-The restrictions are part of the statement: all results concern finite subsets of one fixed lattice at one fixed scale; the off-lattice problem, defect-free finite-$N$ rigidity and sharp Wulff convergence remain open, and $3.9053$ is a lower bound, not the surface tension. The untruncated potential admits a shell-resolved surface theory with explicit certified constants, the shell summation---unnecessary for finite-range potentials---improving the constant by exactly the ratio of full lattice bond weight to its nearest-neighbour part.
+The restrictions are part of the statement: Theorems~\ref{thm:A}--\ref{thm:F} concern finite subsets of one fixed lattice at one fixed scale; the off-lattice rate problem, defect-free finite-$N$ rigidity and sharp Wulff convergence remain open, and $3.9053$ is a lower bound, not the surface tension. Proposition~\ref{prop:S} is separate: through its imported strict certificate it implies the off-lattice volume bound $E_{\Lj}(X)\ge N\etri$. The untruncated potential admits a shell-resolved surface theory with explicit certified constants, the shell summation---unnecessary for finite-range potentials---improving the constant by exactly the ratio of full lattice bond weight to its nearest-neighbour part.
 
 \subsection*{Acknowledgements}
 
