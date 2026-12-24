@@ -1,5 +1,6 @@
 import Conjectures.CoupledCluster.Stage11CCSD.Strata
 import Conjectures.CoupledCluster.Stage11CCSD.FibreEquation
+import Conjectures.CoupledCluster.Stage11CCSD.LocalGeometryBridge
 import Conjectures.CoupledCluster.Stage11CCSD.Z511X0
 import Conjectures.CoupledCluster.Stage11CCSD.Z511X6
 
