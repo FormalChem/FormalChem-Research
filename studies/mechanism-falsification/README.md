@@ -21,17 +21,27 @@ The paper is framed as a tight-boundary falsification screen rather than a fit: 
 - **Lean granularity (Theorem A):** `unicyclic_logFlux_jointlyConcave` is proved unconditionally from the definition ($\nabla^2 G \preceq 0$). The smooth coupled boundary-layer theorems `unicyclic_coupled_curvature_nonpos_of_smooth` and `unicyclic_coupled_curvature_identity_of_smooth` remove both `hF2` and `hb_nonneg`: they require only `ContDiffAt ℝ 2 j η` and the local coupling identity `∀ᶠ t in 𝓝 η`, with the chain-rule expansion and nonnegative sensitivity proved internally. The abstract signed boundary-layer theorem `product_accumulation_curvature_nonpos` (`logBoundarySigned`, `boundarySlopeSigned`, `coupled_curvature_identity_signed`) proves nonpositive logarithmic curvature under separated reactants (`ε_k = -1`, `b_k ≥ 0`) and products (`ε_k = +1`, `b_k ≤ 0`), where `b_k v_k ≤ 0` and `b_k v_k (1 - v_k) ≤ 0`. This Lean theorem is stated at the abstract `LogFluxKernel` level and retains explicit `hF2`: concrete `ReactantCycleParams` has nonnegative forward stoichiometry only, so nontrivial `b_k < 0` product instantiation requires a product-inhibited kernel outside that structure. Pure-CPU numerical validation found zero positive-curvature counterexamples across 10,956 reactant/product-separated parameter sets (4,602 finite-difference and 6,354 analytic-formula checks), while mixing positive and negative stoichiometry for one species admits positive-curvature counterexamples, indicating that the sign-separation condition is tight.
 - **Lean granularity (Theorem B):** the quasi-equilibrium Frumkin results (B1, B2, B3) call `chemlib`'s `frumkinTheta`/`frumkinResponse` end-to-end and prove curvature statements with `deriv` on the stable single-valued branch ($-4 < g$, i.e. $\Gamma < 4$, no hysteresis). The two-step full-kinetic model (`TwoStepFrumkinParams`) is also formalized end-to-end for the genuine implicit steady-state branch: `twoStepTheta`, `twoStepRate1_eq_twoStepRate2`, `hasDerivAt_twoStepTheta`, `hasDerivAt_log_twoStepFlux`, `deriv2_log_twoStepFlux_eq_twoStepCurvature`, `frumkin_twostep_threshold_iff_deriv`, and `frumkin_twostep_no_positive_curvature_of_eq_deriv` connect the actual second derivative of `log flux` to the threshold and the $\alpha_1 = \alpha_2$ degeneracy.
 - **Theorem C2:** the selectivity box bound is proved for arbitrary nonnegative step electron counts `n_i ≥ 0` (including pure chemical steps `n_i = 0` and multi-electron steps `n_i ≥ 2`) through `alphaApp_envelope_general`, `selectivity_slope_box_bound_general`, and `selectivity_slope_box_bound_general_unit`; at `n_i = 1` with `0 ≤ α_min ≤ α_max ≤ 1` it degenerates exactly to the unit-electron bounds of `selectivity_slope_box_bound`.
+- **Theorem C3 (CTMC bridge):** `CTMCTreeBridge.lean` proves that the row and column stationarity conventions agree (`isStationary_iff_column`), that a finite nonempty strongly connected graph with positive arc rates has a unique normalized stationary law by the Markov chain tree theorem (`markovChainTree`), and that a probability curve stationary near the control point has the exact `HasDerivAt` centered log response, which lies in `responseBox` (`stationary_response`, `differentiable_stationary_response`). `rayScore` multiplies $p_r(t)$ by the total model tree sum $\sum_k Z_k$ before taking the logarithm, so it is the uncentered score: its monotonicity and Popoviciu derivative bound (`rayScore_bounds`) concern that score, not $\mathrm{d}\ln p_r/\mathrm{d}t$. The experimental exclusion `c3_excludes_response` (`Statement.lean:83`) uses the centered `responseBox`: a measured slope outside the box for the specified graph, stationary law, edge sensitivities and root cannot be produced by a local stationary finite-state CTMC with those data. Whether a measured system satisfies the linear-network premises is a modelling question outside the proof.
 - **Mathematical vs statistical layer:** Lean 4.36 certifies exact differential inequalities on noise-free deterministic polarization curves; local-cubic regression on noisy data, data-driven bandwidth selection, and simultaneous sup-$t$ 95% confidence bands belong to the Python statistical diagnostic layer and are not Lean-formalized proof objects.
 
-The formalization comprises eight Lean 4.36 modules under `lean/Conjectures/MechanismFalsification/` (6,376 lines; 564 environment constants is a historical seven-module audit baseline; current source counts: 213 `theorem`/`lemma` declarations [207 `theorem`, 6 `lemma`], 69 `def`, 3 `structure`, 1 `abbrev` = 286 total; `NONSTANDARD=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The nine-file diagnostic `studies/mechanism-falsification/tools/mechanism_falsify/` (4,728 lines) implements premise-gated verdicts with local-cubic regression and simultaneous sup-$t$ 95% confidence bands; the validation suite was executed at pre-merge tool commit `fd882184` and merged into `dac0e55d`. Both the Lean modules and the diagnostic are publicly available at `github.com/FormalChem/FormalChem-Research` (the original seven-module baseline was merged at `cf85a86c` / Lean commit `f735187d`, while `FrumkinEnvelope.lean` and the updated `Statement.lean` reside in the current repository tree).
+The formalization comprises nine Lean 4.36 modules under `lean/Conjectures/MechanismFalsification/` (6,657 lines; 564 environment constants is a historical seven-module audit baseline; current source counts: 232 `theorem`/`lemma` declarations [226 `theorem`, 6 `lemma`], 74 `def`, 3 `structure`, 1 `abbrev` = 310 total; `NONSTANDARD=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The nine-file diagnostic `studies/mechanism-falsification/tools/mechanism_falsify/` (4,728 lines) implements premise-gated verdicts with local-cubic regression and simultaneous sup-$t$ 95% confidence bands; the validation suite was executed at pre-merge tool commit `fd882184` and merged into `dac0e55d`. Both the Lean modules and the diagnostic are publicly available at `github.com/FormalChem/FormalChem-Research` (the original seven-module baseline was merged at `cf85a86c` / Lean commit `f735187d`, while `FrumkinEnvelope.lean`, the C3 bridge `CTMCTreeBridge.lean` (added at `e76747b7`) and the updated `Statement.lean` reside in the current repository tree).
 
-The exact B3 inversion existence and uniqueness is also formalized in Lean 4.36: `Conjectures.MechanismFalsification.FrumkinCurvature.frumkinMmax_existsUnique` (public barrel re-export at `Statement.lean:57`, supported by `FrumkinEnvelope.lean`) proves that for every $m>0$ there is a unique $\Gamma\in(1,4)$ with $M_{\max}(\Gamma)=m$; the endpoint value $M_{\max}(1)=0$ and left limit $\lim_{\Gamma\uparrow4}M_{\max}(\Gamma)=+\infty$ are proved.
+The exact B3 inversion existence and uniqueness is also formalized in Lean 4.36: `Conjectures.MechanismFalsification.FrumkinCurvature.frumkinMmax_existsUnique` (defined at `Statement.lean:62`, supported by `FrumkinEnvelope.lean`) proves that for every $m>0$ there is a unique $\Gamma\in(1,4)$ with $M_{\max}(\Gamma)=m$; the endpoint value $M_{\max}(1)=0$ and left limit $\lim_{\Gamma\uparrow4}M_{\max}(\Gamma)=+\infty$ are proved.
 
 ## Verify
 
 ```bash
 lake build Conjectures.MechanismFalsification.Statement
+./scripts/verify_axioms.sh --profile standard_only Conjectures.MechanismFalsification.CTMCTreeBridge \
+  columnGenerator columnGenerator_sum columnGenerator_offDiag IsStationary isStationary_iff_column \
+  markovChainTree responseBox stationary_response differentiable_stationary_response ray_response \
+  singleEdge_response singleEdge_source_antitone barrierDirection barrier_response rayScore \
+  rayScore_eq_F_vec rayScore_hasDerivAt rayScore_bounds rayScore_dominant_limit
+./scripts/verify_axioms.sh --profile standard_only Conjectures.MechanismFalsification.Statement \
+  Conjectures.MechanismFalsification.CTMCTreeBridge.c3_excludes_response
 ```
+
+The two audits report `19/19` and `1/1` declarations verified with the standard three axioms; each audit takes the module that defines the declaration.
 
 The diagnostic CLI is run from the repository root with the study tools directory on `PYTHONPATH`:
 
@@ -42,14 +52,14 @@ PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify
 
 ## Contents
 
-- `paper/` — 27-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
+- `paper/` — 28-page manuscript source, vector figures, bibliography (`references.bib`) and compiled `main.pdf`.
 
-## Page guide (`main.pdf`, 27 pages)
+## Page guide (`main.pdf`, 28 pages)
 
 - p. 1 Abstract; p. 3 Introduction; p. 6 Models, notation, and theorem inventory.
 - p. 7 Theorem A; p. 10 Theorem B; p. 12 Table 1; p. 13 Figure 1.
 - p. 13 Theorem C; p. 16 Open-source diagnostic and validation; p. 18 Figure 2; p. 20 Figure 3.
-- p. 19 Trust boundaries; p. 21 Discussion and conclusion; p. 22 Formal verification and declaration correspondence (Tables 7–9 on pp. 23, 26–27).
+- p. 20 Trust boundaries; p. 22 Discussion and conclusion; p. 22 Formal verification and declaration correspondence (Tables 7–9 on pp. 23, 27, 28); p. 24 Code and data availability; p. 25 References.
 
 ## See also
 

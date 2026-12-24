@@ -4,10 +4,10 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`main.pdf`](paper/main.pdf)（27 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
-- **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（8 模块，6,376 行；564 环境常量是历史七模块审计值，当前源码统计 **286 条**声明：213 条 `theorem`/`lemma`［207 `theorem` + 6 `lemma`］、69 个 `def`、3 个 `structure`、1 个 `abbrev`，`NONSTANDARD=0`）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（28 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **Lean 4 形式化源码**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（9 模块，6,657 行；564 环境常量是历史七模块审计值，当前源码统计 **310 条**声明：232 条 `theorem`/`lemma`［226 `theorem` + 6 `lemma`］、74 个 `def`、3 个 `structure`、1 个 `abbrev`，`NONSTANDARD=0`）
 - **开源诊断工具**：[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)（9 文件，4,728 行；命令行入口 `PYTHONPATH=studies/mechanism-falsification/tools python3 -B -m mechanism_falsify.falsify`）
-- **公开归档**：早期七模块基线已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`，Lean 基线 `f735187d`）；新增 `FrumkinEnvelope.lean` 及更新后的 `Statement.lean` 位于当前仓库树；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
+- **公开归档**：早期七模块基线已合入 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) 的 `main`（合入提交 `cf85a86c`，Lean 基线 `f735187d`）；新增 `FrumkinEnvelope.lean`、C3 桥接 `CTMCTreeBridge.lean`（`e76747b7`）及更新后的 `Statement.lean` 位于当前仓库树；验证套件运行于合入前的工具提交 `fd882184`，并无冲突并入 `dac0e55d`。
 
 ---
 
@@ -48,7 +48,7 @@
 
 ## 3. Lean 4.36 形式化对照与计数摘要
 
-**代码位置与版本**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（在七模块基线 `cf85a86c` / `f735187d` 上于当前仓库树补齐 `FrumkinEnvelope.lean` 与更新后的 `Statement.lean`）；`lean-toolchain` 为 `leanprover/lean4:v4.36.0`；依赖 `chemlib v0.20.0`（只读导入）。
+**代码位置与版本**：[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（在七模块基线 `cf85a86c` / `f735187d` 上于当前仓库树补齐 `FrumkinEnvelope.lean`、`CTMCTreeBridge.lean` 与更新后的 `Statement.lean`）；`lean-toolchain` 为 `leanprover/lean4:v4.36.0`；依赖 `chemlib v0.20.0`（只读导入）。
 
 **源码声明计数（按 `theorem`/`lemma`/`def`/`structure`/`abbrev` 关键字实数）**：
 
@@ -60,11 +60,12 @@
 | `ReactantOrders.lean` | 842 | 38 | 0 | 16 | 1 | 0 |
 | `Selectivity.lean` | 448 | 19 | 0 | 1 | 0 | 0 |
 | `TreeResponse.lean` | 530 | 20 | 3 | 6 | 0 | 0 |
-| `FrumkinEnvelope.lean` | 145 | 7 | 0 | 0 | 0 | 0 |
-| `Statement.lean` | 70 | 1 | 0 | 0 | 0 | 0 |
-| **合计** | **6,376** | **206** | **3** | **67** | **3** | **1** |
+| `FrumkinEnvelope.lean` | 145 | 7 | 3 | 2 | 0 | 0 |
+| `CTMCTreeBridge.lean` | 256 | 18 | 0 | 5 | 0 | 0 |
+| `Statement.lean` | 95 | 2 | 0 | 0 | 0 | 0 |
+| **合计** | **6,657** | **226** | **6** | **74** | **3** | **1** |
 
-- 源码关键字声明合计 **286** 条（207 条 `theorem`、6 条 `lemma`、69 个 `def`、3 个 `structure`、1 个 `abbrev`）。
+- 源码关键字声明合计 **310** 条（226 条 `theorem`、6 条 `lemma`、74 个 `def`、3 个 `structure`、1 个 `abbrev`）。
 - Lean 精化环境常量数实测 **（历史七模块审计值）564 个**（含结构投影、构造器与方程引理，并非源码关键字计数）。
 - 公理审计：**`NONSTANDARD=0`**；仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`；**0 `sorry`、0 `native_decide`、0 自定义公理**。
 
@@ -117,7 +118,27 @@
 | C3 射线方差恒等式 | `F_vec_ray_hasDerivAt_var` / `F_vec_ray_deriv_eq_variance` | `TreeResponse.lean:315` / `:387` |
 | C3 Popoviciu 上界 | `treeVariance_le_popoviciu` / `F_vec_ray_deriv_le_popoviciu` | `TreeResponse.lean:480` / `:503` |
 | C3 主导族极限桥接 | `dominant_family_limit_bridge` | `TreeResponse.lean:519` |
+| C3 行/列生成元约定 | `isStationary_iff_column` | `CTMCTreeBridge.lean:40` |
+| C3 唯一平稳分布（Markov 链树定理） | `markovChainTree` | `CTMCTreeBridge.lean:48` |
+| C3 实际中心化对数响应（`HasDerivAt`） | `stationary_response` / `differentiable_stationary_response` | `CTMCTreeBridge.lean:71` / `:94` |
+| C3 未中心化射线分数 | `rayScore_hasDerivAt` / `rayScore_bounds` / `rayScore_dominant_limit` | `CTMCTreeBridge.lean:209` / `:224` / `:241` |
+| C3 实验排伪 | `c3_excludes_response` | `Statement.lean:83` |
 | 复用全 $N$ SI-1 定理 | `AllNSI1.all_N_si1` | `lean/Conjectures/FancherHorowitz/FixedWDAndSI1/AllNSI1.lean:67` |
+
+**C3 口径说明**：`CTMCTreeBridge.lean` 从实际有限态 CTMC 生成元出发（行/列平稳约定等价），由 Markov 链树定理得到唯一归一化平稳分布，并对在控制点邻域内保持平稳的概率曲线证明中心化对数响应的 `HasDerivAt` 导数落在 `responseBox` 内。`rayScore` 在取对数前乘以模型树和 $\sum_k Z_k$，即未中心化分数；其单调性与 Popoviciu 导数界只针对该分数，不等同于中心化的 $\mathrm{d}\ln p_r/\mathrm{d}t$。可直接用于实验排伪的 `c3_excludes_response`（`Statement.lean:83`）使用中心化的 `responseBox`：若测得斜率落在给定图、平稳分布、边敏感度与根所对应的盒外，则不存在满足这些数据的局部平稳有限态 CTMC 能同时给出该平稳分布与斜率。被测体系是否满足线性网络前提，仍需在证明之外另行论证。
+
+复核命令（审计须传入声明的实际定义模块，两条命令分别报告 `19/19` 与 `1/1`）：
+
+```bash
+lake build Conjectures.MechanismFalsification.Statement
+./scripts/verify_axioms.sh --profile standard_only Conjectures.MechanismFalsification.CTMCTreeBridge \
+  columnGenerator columnGenerator_sum columnGenerator_offDiag IsStationary isStationary_iff_column \
+  markovChainTree responseBox stationary_response differentiable_stationary_response ray_response \
+  singleEdge_response singleEdge_source_antitone barrierDirection barrier_response rayScore \
+  rayScore_eq_F_vec rayScore_hasDerivAt rayScore_bounds rayScore_dominant_limit
+./scripts/verify_axioms.sh --profile standard_only Conjectures.MechanismFalsification.Statement \
+  Conjectures.MechanismFalsification.CTMCTreeBridge.c3_excludes_response
+```
 
 ---
 
@@ -134,7 +155,7 @@
 
 ---
 
-## 5. 章节与图表页码导读（27 页 `main.pdf`）
+## 5. 章节与图表页码导读（28 页 `main.pdf`）
 
 | 内容 | 页码 |
 |---|---|
@@ -143,7 +164,7 @@
 | 表 1（反演高精度核对）/ 图 1（PDF；`fig2_frumkin_inversion_curve.pdf`） | p. 12 / p. 13 |
 | 定理 C（反应级数–$\alpha$ 锥与线性网络）/ 开源诊断与验证 | p. 13 / p. 16 |
 | 图 2（PDF；`fig1_tafel_curvature_falsification.pdf`）/ 图 3（PDF；`fig3_order_alpha_cone.pdf`） | p. 18 / p. 20 |
-| 信任边界 / 讨论与结论 / 形式化验证与声明对照（表 7–9） | p. 19 / p. 21 / p. 22（表 7–9 为 p. 23、26–27） |
+| 信任边界 / 讨论与结论 / 形式化验证与声明对照（表 7–9） | p. 20 / p. 22 / p. 22（表 7–9 为 p. 23、27、28） |
 
 ## 6. 三张矢量图
 
@@ -155,6 +176,6 @@
 
 ## 7. 归档状态与复现说明
 
-- Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，8 模块、6,376 行、286 条源码声明；564 环境常量为历史七模块审计值，`NONSTANDARD=0`）与诊断工具（[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)，9 文件、4,728 行）位于公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)（早期七模块基线于 `cf85a86c` / `f735187d` 合入，新增 `FrumkinEnvelope.lean` 位于当前仓库树；验证套件运行于合入前的工具提交 `fd882184` 并并入 `dac0e55d`）。
+- Lean 4.36 形式化（[`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)，9 模块、6,657 行、310 条源码声明；564 环境常量为历史七模块审计值，`NONSTANDARD=0`）与诊断工具（[`studies/mechanism-falsification/tools/mechanism_falsify/`](tools/mechanism_falsify/)，9 文件、4,728 行）位于公开仓库 [`github.com/FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)（早期七模块基线于 `cf85a86c` / `f735187d` 合入，新增 `FrumkinEnvelope.lean` 与 `CTMCTreeBridge.lean` 位于当前仓库树；验证套件运行于合入前的工具提交 `fd882184` 并并入 `dac0e55d`）。
 - 持久化验证产物位于项目证据目录 `pract2_runs/exp_validation/` 与 `pract2_runs/`（非仓库内路径，正文已按相对目录列明）；从仓库检出复现时，诊断脚本将输出写入用户指定的 `<outdir>`；`lake build Conjectures.MechanismFalsification.Statement` 可复核形式化声明。
-- 本文未运行 `lake build`，未占用任何 GPU。
+- 本次同步未重新运行 `lake build`；公理审计在与本仓库源码一致的已构建产物上运行 `scripts/verify_axioms.sh`（`CTMCTreeBridge` 19/19、`Statement` 1/1），未占用 GPU。

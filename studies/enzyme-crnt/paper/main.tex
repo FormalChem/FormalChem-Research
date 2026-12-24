@@ -90,7 +90,7 @@ Arbitrary-Length Transformation Cycles and the Unconstrained
 \noindent
 We give complete, unconditional, kernel-checked Lean~4 resolutions of two open
 conjectures in enzymatic chemical reaction network theory (CRNT), verified in
-Lean~4.36.0 / Mathlib~v4.36.0 across $85$ imported modules ($267{,}980$ lines)
+Lean~4.36.0 / Mathlib~v4.36.0 across $87$ proof modules ($268{,}355$ lines)
 with axiom closure exactly the three standard axioms.
 
 \textbf{Part~I (Joshi--Nguyen Conjecture~9.1, \texttt{arXiv:2611.02523v1}).}
@@ -108,11 +108,13 @@ a single-bump Baire backward-flow theorem.
 
 \textbf{Part~II (Vassena Conjecture~3.1, \texttt{arXiv:2608.27081v2}).}
 For the $6\times 6$ reduced Jacobian $\Gred(\mathbf{p})$ of the sequential,
-distributive dual futile cycle under general monotone kinetics (the reduction
-from the reaction network to this sixteen-parameter matrix, including the
-independence of the sixteen parameters, is carried out on paper and is not
-formalized; $\Gred(\mathbf{p})$ is a literal matrix in the Lean development),
-we prove on
+distributive dual futile cycle, we first derive in Lean, from the
+twelve-reaction stoichiometry and the three conservation laws, that the reduced
+Jacobian of any rate law satisfying \texttt{HasResponse} (reactant partials $\mathbf{p}$ and zero non-reactant directional derivatives) equals
+$\Gred(\mathbf{p})$; every $\mathbf{p} \in \RR_{>0}^{16}$ is realized at a
+positive steady state of a monotone power-law rate law, whereas positive
+mass-action steady states realize exactly the $\mathbf{p}$ satisfying two
+algebraic balance relations. We then prove on
 $\mathbf{p} \in \RR_{>0}^{16}$---removing \textup{(MA1)}--\textup{(MA2)}---that
 $\det \Gred(\mathbf{p}) > 0$ implies Hurwitz stability.
 We prove two-branch stability of $g^+(s)$, reduce via $v_6$-homotopy to
@@ -127,12 +129,17 @@ generation script, not asserted in Lean.
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 Both headline theorems (Theorems~\ref{thm:jn91} and~\ref{thm:v31}, together with
 the eigenvalue and upper-root forms of Theorem~\ref{thm:v31}) are kernel-checked in
-Lean~4.36.0 with Mathlib~v4.36.0 across $85$ imported proof modules
-($267{,}980$ lines) with no unfinished proof, no custom axioms, and axiom
-closure exactly the three standard axioms. The passage
-from the sequential distributive dual futile cycle to the literal $6\times 6$
-matrix $\Gred(\mathbf{p})$, including the independence of the sixteen
-parameters, is a paper-level reduction not formalized in Lean. The aggregate
+Lean~4.36.0 with Mathlib~v4.36.0 across $87$ proof modules
+($268{,}355$ lines: the $85$ modules imported by the headline theorems and the
+$2$ network-bridge modules) with no unfinished proof, no custom axioms, and
+axiom closure exactly the three standard axioms. The passage from the
+twelve-reaction network to $\Gred(\mathbf{p})$ is formalized for rate laws
+satisfying \lean{HasResponse} (Section~\ref{sec:v31-network}); the network
+Hurwitz corollaries hold at every admissible state with positive Jacobian
+determinant, and among them only \lean{realized\_conjecture} asserts a steady
+state. Lean proves that positive mass-action steady states realize exactly the
+solutions of \lean{compatible}; their description as a $14$-dimensional smooth
+submanifold is not formalized. The aggregate
 certificate counts ($14{,}590$ keys; $1{,}710{,}855$ monomials) are reported by
 the generation script, whereas the kernel checks per-key coefficient
 nonnegativity across the $64$ shards; one unimported historical generator lies
@@ -173,9 +180,9 @@ Two recent preprints isolate open problems at this boundary:
     the three conservation laws under general monotone kinetics yields a
     $6\times 6$ reduced Jacobian $\Gred(\mathbf{p})$ parameterized by $16$
     independent positive partial derivatives $\mathbf{p} \in \RR_{>0}^{16}$;
-    this network-to-matrix reduction and the independence of the sixteen
-    parameters are carried out on paper and are not formalized (in Lean,
-    $\Gred$ is a literal matrix).
+    we formalize this network-to-matrix reduction and the independence of the
+    sixteen parameters for the explicit rate-law classes of
+    Section~\ref{sec:v31-network}.
     Vassena showed that mass-action steady states lie on a $14$D submanifold
     cut out by two hyperbolic constraints \textup{(MA1)}--\textup{(MA2)}
     precluding Hopf bifurcations, exhibited a parameter-rich Hopf bifurcation
@@ -216,6 +223,8 @@ $\gred(\mathbf{p}; s) = \det(s I_6 - \Gred(\mathbf{p}))$ satisfies
 $\RePart(s) < 0$---equivalently, every eigenvalue $\mu \in \CC$ of
 $\Gred(\mathbf{p})$ satisfies $\RePart(\mu) < 0$.
 \end{theorem}
+Corollary~\ref{cor:network} transfers Theorem~\ref{thm:v31} to the reduced
+Jacobian of the twelve-reaction network.
 
 \paragraph{Proof strategy and verification footprint.}
 In Section~\ref{sec:jn91}, Theorem~\ref{thm:jn91} avoids high-order
@@ -233,9 +242,9 @@ $N_6 \le R(u_+)$, stability on all $1{,}024$ core-positive faces with
 cubic-product base $4N_6 \le R(u_+)$, a symmetric $34$-face / $17$-ray
 affine-pair tree split at $P_6 = 6N_6$, and a Mathlib-free $64$-shard kernel
 certificate for $D_0^+ + W_0(P_6 - 6N_6) \ge 0$. Section~\ref{sec:audit}
-audits all $85$ imported proof modules ($7$ modules, $4{,}340$ lines for
+audits all $87$ proof modules ($7$ modules, $4{,}340$ lines for
 Theorem~\ref{thm:jn91}; $78$ modules, $263{,}640$ lines for
-Theorem~\ref{thm:v31}) under \texttt{leanprover/lean4:v4.36.0} /
+Theorem~\ref{thm:v31}; $2$ modules, $375$ lines for the network bridge) under \texttt{leanprover/lean4:v4.36.0} /
 Mathlib~v4.36.0 with zero custom axioms, exact axiom closure consisting of the
 three standard axioms, and one unimported historical generator ($207$ lines) outside the proof
 closure.
@@ -606,11 +615,11 @@ phosphatase $F$ via complexes $(U,V,X,Y)$:
   A+E \rightleftharpoons U \to B+E \rightleftharpoons V \to C+E, \qquad
   C+F \rightleftharpoons X \to B+F \rightleftharpoons Y \to A+F.
 \]
-Under general monotone kinetics, eliminating $[E]+[U]+[V]$, $[F]+[X]+[Y]$, and
-$[A]+[B]+[C]+[U]+[V]+[X]+[Y]$ via $Q_1 = [A]+[U]$ and $Q_2 = [C]+[X]$ yields
-the $6\times 6$ reduced Jacobian in coordinates $(Q_1, Q_2, U, V, Y, X)$; the elimination and
-the independence of the sixteen parameters are carried out on paper and are not formalized,
-and $\Gred$ is a literal matrix:
+For a rate law satisfying \texttt{HasResponse} with reactant partial derivatives $\mathbf{p}$ (and zero non-reactant directional derivatives), eliminating
+$[E]+[U]+[V]$, $[F]+[X]+[Y]$, and $[A]+[B]+[C]+[U]+[V]+[X]+[Y]$ via
+$Q_1 = [A]+[U]$ and $Q_2 = [C]+[X]$ yields the $6\times 6$ reduced Jacobian in
+coordinates $(Q_1, Q_2, U, V, Y, X)$ (derived in Lean in
+Section~\ref{sec:v31-network}):
 \begin{equation}
   \label{eq:Gred}
   \Gred(\mathbf{p}) =
@@ -653,6 +662,95 @@ Define the positive part
           = s^6 + \cfrak{1} s^5 + \cfrak{2} s^4 + \cfrak{3} s^3
             + \cfrak{4} s^2 + P_5 s + P_6.
 \end{equation}
+
+\subsection{Formal network-to-matrix reduction and realization}
+\label{sec:v31-network}
+
+\lean{DualFutileCycleNetwork.lean} orders the species as $(A,B,C,E,F,U,V,X,Y)$ and the
+twelve reactions as binding, release, and catalysis in each of the four modules above. The
+$9\times 12$ stoichiometric matrix $N$ is checked entry by entry against the reactant and
+product lists (\lean{stoichiometry}). For an arbitrary rate function
+$r : \RR^9 \to \RR^{12}$ the vector field is $\dot x = N\,r(x)$ (\lean{ode}); the three
+totals $[A]+[B]+[C]+[U]+[V]+[X]+[Y]$, $[E]+[U]+[V]$, and $[F]+[X]+[Y]$ are conserved
+(\lean{conservation}); and the map from $x$ to its totals and its coordinates
+$(Q_1,Q_2,U,V,Y,X)$ is a bijection with explicit inverse \lean{liftState}
+(\lean{coordinates}, \lean{inverse\_coordinates}). The matrix \lean{jacobian}~$r$~$x$
+collects the coordinate partial derivatives of the reduced field at fixed totals. The
+kinetic hypotheses are exactly the following two definitions; no broader notion of
+general monotone kinetics enters the formal statements.
+\begin{itemize}
+  \item \lean{HasResponse}~$r$~$x$~$\mathbf{p}$: for every direction $d \in \RR^9$ and
+    every reaction $j$, the map $t \mapsto r_j(x + t d)$ has derivative
+    $\rho_j(\mathbf{p}; d)$ at $t = 0$, where $\rho_j$ (\lean{response}) is a linear
+    combination, with coefficients from $\mathbf{p}$, of the components of $d$ along the
+    reactants of reaction $j$ only. These are directional derivatives along straight
+    lines, and the partial derivatives with respect to non-reactant species vanish.
+  \item \lean{MonotoneRates}~$r$: at every $x$ in the open positive orthant all twelve
+    fluxes are positive and \lean{HasResponse}~$r$~$x$~$\mathbf{p}$ holds for some
+    $\mathbf{p} \in \RR_{>0}^{16}$. Nothing is assumed on the boundary of the orthant (in
+    particular, $r_j$ need not vanish when a reactant concentration is zero) or outside it.
+\end{itemize}
+
+\begin{proposition}[Formal reduction and realization]
+\label{prop:network}
+\leavevmode
+\begin{enumerate}
+  \item \textup{(\lean{jacobian\_eq})} If \lean{HasResponse}~$r$~$x$~$\mathbf{p}$, then
+    \lean{jacobian}~$r$~$x = \Gred(\mathbf{p})$; no positivity or steady-state
+    hypothesis on $x$ is needed.
+  \item \textup{(\lean{mass\_response}, \lean{mass\_jacobian}, \lean{partials\_positive})}
+    Mass-action rates \lean{massAction}~$k$ satisfy \lean{HasResponse} at every $x$ with
+    $\mathbf{p} = {}$\lean{partials}~$k$~$x$, which lies in $\RR_{>0}^{16}$ when $k$ and
+    $x$ are positive.
+  \item \textup{(\lean{monotone\_realization})} For every $\mathbf{p} \in \RR_{>0}^{16}$
+    the power-law rates \lean{powerRates}~$\mathbf{p}$ satisfy \lean{MonotoneRates}, the
+    all-ones state $\mathbf{1}$ is a steady state, and the reactant partials at
+    $\mathbf{1}$ are exactly $\mathbf{p}$. The sixteen parameters are therefore
+    independent within this class, even at steady states.
+  \item \textup{(\lean{steady\_constraints}, \lean{mass\_realization},
+    \lean{mass\_steady\_iff})} Let \lean{compatible}~$\mathbf{p}$ denote the two
+    cleared-denominator balance relations
+    \[
+      u_3 b_4 (y_{11}+y_{12}) e_1 = y_{12} e_4 (u_2+u_3) b_{10}, \qquad
+      v_6 b_4 (x_8+x_9) f_{10} = x_9 f_7 (v_5+v_6) b_{10}.
+    \]
+    Every $\mathbf{p} \in \RR_{>0}^{16}$ equals \lean{partials}~$k$~$x$ for some positive
+    $k$ and $x$, and the parameters arising from positive mass-action steady states are
+    exactly the $\mathbf{p} \in \RR_{>0}^{16}$ satisfying \lean{compatible}~$\mathbf{p}$.
+  \item \textup{(\lean{mass\_steady\_not\_surjective})} The parameter with $u_3 = 2$ and
+    all other entries equal to $1$ violates the first relation, so no positive mass-action
+    steady state realizes it.
+\end{enumerate}
+\end{proposition}
+
+Item~4 is the algebraic content of the restriction \textup{(MA1)}--\textup{(MA2)}; the
+description of this set as a $14$-dimensional smooth submanifold of $\RR_{>0}^{16}$ is
+taken from~\cite{Vassena2026} and is not formalized. Let \lean{Hurwitz}~$J$ mean that every
+complex eigenvalue of $J$ has negative real part.
+
+\begin{corollary}[Hurwitz stability of the network Jacobian]
+\label{cor:network}
+\leavevmode
+\begin{enumerate}
+  \item \textup{(\lean{cycle\_hurwitz})} If \lean{HasResponse}~$r$~$x$~$\mathbf{p}$ with
+    $\mathbf{p} \in \RR_{>0}^{16}$ and $J = {}$\lean{jacobian}~$r$~$x$ has $\det J > 0$,
+    then $J$ is Hurwitz.
+  \item \textup{(\lean{mass\_action\_hurwitz}, \lean{monotone\_cycle\_hurwitz})} The same
+    conclusion holds for mass-action rates with positive $k$ at every positive $x$, and for
+    every $r$ satisfying \lean{MonotoneRates} at every positive $x$.
+  \item \textup{(\lean{realized\_conjecture})} For every $\mathbf{p} \in \RR_{>0}^{16}$ with
+    $\det \Gred(\mathbf{p}) > 0$ there exist $r$ satisfying \lean{MonotoneRates} and a
+    positive $x$ with \lean{ode}~$r$~$x = 0$, \lean{HasResponse}~$r$~$x$~$\mathbf{p}$,
+    and \lean{jacobian}~$r$~$x = \Gred(\mathbf{p})$ Hurwitz.
+\end{enumerate}
+Items~1 and~2 hold at every admissible state $x$, whether or not $x$ is a steady state;
+only item~3 asserts a positive steady state.
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:network} with Theorem~\ref{thm:v31}
+(\lean{DualFutileCycleBridge.lean}).
+\end{proof}
 
 \subsection{Two-branch frequency-domain stability of boundaries and \texorpdfstring{$g^+(s)$}{g+(s)}}
 \label{sec:v31-gplus}
@@ -917,7 +1015,7 @@ three reusable CRNT techniques:
     pattern as conjectured in~\cite[Conjecture~9.1]{JoshiNguyen2026}, proving a
     \emph{stable limit cycle} for all $m \ge 4$ remains open.
   \item \textbf{Algebraic compression of positivity certificates.}
-    The $64$-shard band certificate accounts for $230{,}602$ of $267{,}980$
+    The $64$-shard band certificate accounts for $230{,}602$ of $268{,}355$
     proof lines and $4.98$ CPU-hours. Because $B(\mathbf{p})$ is
     monomial-nonnegative (and mostly nonnegative in the rate-sum basis),
     structured factorizations or sum-of-nonnegative-circuit (SONC)
@@ -957,8 +1055,9 @@ transitive axiom auditing and on Keqin Hu's scholarly decisions.
 
 The suite compiles on CPU only under \texttt{leanprover/lean4:v4.36.0} and
 Mathlib~v4.36.0. From the repository root, the commands below build
-\texttt{Chemlib}, compile all $85$ imported proof modules in topological order,
-and audit transitive axioms for all four top-level theorems
+\texttt{Chemlib}, compile all $87$ proof modules in topological order,
+and audit transitive axioms for the four headline theorems and the $19$
+network-bridge theorems
 (\lean{VassenaBandFastGen.lean}, $207$ lines, is an unimported historical
 formatting reference whose four \lean{partial def} helpers lie strictly outside
 the trusted proof closure):
@@ -972,14 +1071,34 @@ for mod in MatrixLifting LyapunovInstability CycleNetwork LyapunovLifting \textb
 \hspace*{1em}VassenaPolyEngine VassenaRayCerts16D VassenaLeafCerts16D VassenaHalfTree16D \textbackslash\\
 \hspace*{1em}VassenaBandFastCore VassenaBandFastSemantics VassenaBandFastData VassenaBandFastFactorChecks;\\
 \hspace*{1em}do lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; done\\[2pt]
-for n in \$(seq -w 0 63); do lake env lean \$FLAGS -o "\$OUT/VassenaBandShard\$\{n\}.olean" "\$BASE/VassenaBandShard\$\{n\}.lean"; done\\[2pt]
-for mod in VassenaBandCert16D VassenaConj31; do lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; done\\[2pt]
+for n in \$(seq -w 0 63); do \textbackslash\\
+\hspace*{1em}lake env lean \$FLAGS -o "\$OUT/VassenaBandShard\$\{n\}.olean" \textbackslash\\
+\hspace*{2em}"\$BASE/VassenaBandShard\$\{n\}.lean"; \textbackslash\\
+done\\[2pt]
+for mod in VassenaBandCert16D VassenaConj31; do \textbackslash\\
+\hspace*{1em}lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; \textbackslash\\
+done\\[2pt]
+for mod in DualFutileCycleNetwork DualFutileCycleBridge; do \textbackslash\\
+\hspace*{1em}lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; \textbackslash\\
+done\\[2pt]
 ./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.JoshiNguyenConj91Full \textbackslash\\
 \hspace*{1em}Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi\_nguyen\_conjecture\_9\_1\_iff\\[2pt]
 ./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.VassenaConj31 \textbackslash\\
 \hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1 \textbackslash\\
 \hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_eigenvalue \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6
+\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6\\[2pt]
+./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.DualFutileCycleNetwork \textbackslash\\
+\hspace*{1em}stoichiometry coordinates inverse\_coordinates conservation reduced\_derivative \textbackslash\\
+\hspace*{1em}jacobian\_eq mass\_flux mass\_response mass\_jacobian partials\_positive \textbackslash\\
+\hspace*{1em}steady\_constraints mass\_realization mass\_steady\_iff monotone\_realization \textbackslash\\
+\hspace*{1em}mass\_steady\_not\_surjective\\[2pt]
+./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.DualFutileCycleBridge \textbackslash\\
+\hspace*{1em}cycle\_hurwitz mass\_action\_hurwitz monotone\_cycle\_hurwitz realized\_conjecture
+\end{flushleft}
+The two network-bridge audits report $15/15$ and $4/4$ declarations verified.
+Equivalently, all $87$ proof modules and their dependencies build in one step:
+\begin{flushleft}\scriptsize\ttfamily
+lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.DualFutileCycleBridge
 \end{flushleft}
 
 {\small
@@ -987,17 +1106,20 @@ for mod in VassenaBandCert16D VassenaConj31; do lake env lean \$FLAGS -o "\$OUT/
 \label{sec:audit}
 % ===========================================================================
 
+\begin{sloppypar}
 All Lean~4 modules reside under \texttt{lean/Conjectures/EnzymeCRNT/} and build on
 \texttt{Chemlib} without modifying shared libraries or build manifests.
 Tables~\ref{tab:modules}--\ref{tab:axioms} summarize the verified module counts,
 exported declarations (checked verbatim against source files), and transitive
-axiom audit produced by \texttt{./scripts/verify\_axioms.sh}. Among the $85$
-imported proof modules, $84$ declare \lean{set\_option autoImplicit false}
+axiom audit produced by \texttt{./scripts/verify\_axioms.sh}. Among the $87$
+proof modules, $86$ declare \lean{set\_option autoImplicit false}
 in-file (and \lean{VassenaBandFastSemantics.lean} compiles identically under
-\texttt{-DautoImplicit=false -DrelaxedAutoImplicit=false}); $19$ of the $21$
-non-shard imported modules additionally declare
-\lean{set\_option relaxedAutoImplicit false} (the two exceptions being
-\lean{VassenaBandFastSemantics.lean} and \lean{VassenaBandFastFactorChecks.lean}).
+\texttt{-DautoImplicit=false -DrelaxedAutoImplicit=false}); $19$ of the $23$
+non-shard proof modules additionally declare
+\lean{set\_option relaxedAutoImplicit false} (the four exceptions being
+\lean{VassenaBandFastSemantics.lean}, \lean{VassenaBandFastFactorChecks.lean},
+\lean{DualFutileCycleNetwork.lean}, and \lean{DualFutileCycleBridge.lean}).
+\end{sloppypar}
 
 \begin{figure}[t]
 \centering
@@ -1042,8 +1164,9 @@ non-shard imported modules additionally declare
   % audit / trust box
   \node[fcBox, text width=14.3cm] (audit) at (7.4,-5.35)
     {\textbf{Lean 4.36.0 / Mathlib v4.36.0 audit (both branches).}\ \scriptsize
-     $85$ imported proof modules, $267{,}980$ lines; zero \texttt{sorry}, zero custom axioms;
-     axiom closure \texttt{[propext, Classical.choice, Quot.sound]} for all four top-level theorems;
+     $87$ proof modules, $268{,}355$ lines; zero \texttt{sorry}, zero custom axioms;
+     axiom closure \texttt{[propext, Classical.choice, Quot.sound]} for all four top-level theorems
+     and the $19$ network-bridge theorems;
      unimported historical generator \texttt{VassenaBandFastGen.lean} ($207$ lines) lies outside the
      proof closure; aggregate counts $14{,}590$ keys / $1{,}710{,}855$ monomials are script-reported,
      while the kernel checks per-key coefficient nonnegativity.};
@@ -1067,9 +1190,10 @@ branches are audited against the standard three axioms only.}
   \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{0.95}
   \caption{Module and line accounting under \texttt{lean/Conjectures/EnzymeCRNT/}
-  (Lean~4.36.0 / Mathlib~v4.36.0). All $85$ imported proof modules compile to
-  fresh \texttt{.olean} artifacts; the unimported generator lies outside the
-  proof closure.}
+  (Lean~4.36.0 / Mathlib~v4.36.0). All $87$ proof modules ($85$ imported by the
+  headline theorems and the $2$ network-bridge modules) compile to fresh
+  \texttt{.olean} artifacts; the unimported generator lies outside the proof
+  closure.}
   \label{tab:modules}
   \begin{tabular}{@{}l r r >{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
     \toprule
@@ -1081,13 +1205,15 @@ branches are audited against the standard three axioms only.}
       15D/16D stability, reduction, faces, rays, leaves, half-tree, fast core \\
     Vassena band shards (Part~II) & 64 & 230{,}602 &
       \lean{VassenaBandShard00}--\lean{63} ($14{,}590$ keys; $1{,}710{,}855$ monomials; counts reported by the generator, not Lean-asserted) \\
+    Dual futile cycle network bridge & 2 & 375 &
+      Stoichiometry, conservation, network Jacobian $=\Gred(\mathbf{p})$, realizations, Hurwitz corollaries \\
     \midrule
-    \textbf{Imported proof closure} & \textbf{85} & \textbf{267{,}980} &
-      Complete kernel-verified suite ($85/85$ \texttt{.olean} verified) \\
+    \textbf{Proof modules} & \textbf{87} & \textbf{268{,}355} &
+      Complete kernel-verified suite ($87/87$ \texttt{.olean} verified) \\
     Historical offline generator & 1 & 207 &
       \lean{VassenaBandFastGen.lean} (unimported, outside proof closure) \\
     \midrule
-    Total files in directory & 86 & 268{,}187 & \\
+    Total files in directory & 88 & 268{,}562 & \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1139,6 +1265,11 @@ branches are audited against the standard three axioms only.}
       $64$-shard kernel certificate for $D_0^+ + W_0(P_6 - 6N_6) \ge 0$ \\
     \lean{VassenaConj31} & \lean{vassena\_conjecture\_3\_1}, \lean{vassena\_conjecture\_3\_1\_eigenvalue}, \lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6} &
       Unconditional 16D Theorem~\ref{thm:v31} and \lean{CorePositive} bound $N_6 \le R(u_+)$ under $\cfrak{6} \ge 0$ \\
+    \midrule
+    \lean{DualFutileCycleNetwork} & \lean{stoichiometry}, \lean{conservation}, \lean{jacobian\_eq}, \lean{mass\_jacobian}, \lean{monotone\_realization}, \lean{mass\_steady\_iff}, \lean{mass\_steady\_not\_surjective} &
+      Network-to-$\Gred$ reduction; monotone and mass-action realization (Proposition~\ref{prop:network}) \\
+    \lean{DualFutileCycleBridge} & \lean{cycle\_hurwitz}, \lean{mass\_action\_hurwitz}, \lean{monotone\_cycle\_hurwitz}, \lean{realized\_conjecture} &
+      Hurwitz stability of the network Jacobian (Corollary~\ref{cor:network}) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1159,6 +1290,8 @@ branches are audited against the standard three axioms only.}
     \lean{vassena\_conjecture\_3\_1} & Standard~3 & PASS \\
     \lean{vassena\_conjecture\_3\_1\_eigenvalue} & Standard~3 & PASS \\
     \lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6} & Standard~3 & PASS \\
+    \lean{DualFutileCycleNetwork} ($15$ theorems) & Standard~3 & PASS \\
+    \lean{DualFutileCycleBridge} ($4$ theorems) & Standard~3 & PASS \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1277,6 +1410,18 @@ Part~II setup, \eqref{eq:Gred}--\eqref{eq:gplus}
  & \lean{G\_red}, \lean{VassenaParams}, \lean{AllPositive}, \lean{swapParams},
    \lean{charPolyComplex\_swap}, \lean{gPlusComplex},
    \lean{VassenaBoundary15D.lean}, \lean{VassenaGPlus16D.lean} \\
+Section~\ref{sec:v31-network}, Proposition~\ref{prop:network}, Corollary~\ref{cor:network}
+ & \lean{DualFutileCycleNetwork.lean}, \lean{N}, \lean{reactions}, \lean{stoichiometry},
+   \lean{ode}, \lean{totals}, \lean{project}, \lean{liftState}, \lean{coordinates},
+   \lean{inverse\_coordinates}, \lean{conservation}, \lean{reduced}, \lean{response},
+   \lean{HasResponse}, \lean{jacobian}, \lean{reduced\_derivative}, \lean{jacobian\_eq},
+   \lean{massAction}, \lean{mass\_flux}, \lean{partials}, \lean{mass\_response},
+   \lean{mass\_jacobian}, \lean{partials\_positive}, \lean{compatible},
+   \lean{steady\_constraints}, \lean{mass\_realization}, \lean{mass\_steady\_iff},
+   \lean{powerRates}, \lean{MonotoneRates}, \lean{monotone\_realization},
+   \lean{mass\_steady\_not\_surjective}, \lean{DualFutileCycleBridge.lean}, \lean{Hurwitz},
+   \lean{cycle\_hurwitz}, \lean{mass\_action\_hurwitz}, \lean{monotone\_cycle\_hurwitz},
+   \lean{realized\_conjecture} \\
 Proposition~\ref{prop:gplus-stable}, \eqref{eq:two-branch}
  & \lean{gPlusComplex\_eq\_branch}, \lean{PositiveExceptV6},
    \lean{PositiveExceptY12}, \lean{vassena\_v6\_zero\_hurwitz\_stable},

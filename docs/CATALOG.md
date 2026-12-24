@@ -23,7 +23,7 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 Each study bundles a compiled paper (`paper/`, on the unified `templates/formalchem-paper.sty`
 template), an English landing page (`README.md`), a Chinese deep-dive guide (`README.zh-CN.md`),
 and its `workspaces/`, `evidence/`, and study-scoped `tools/` where present. The 24 papers total
-**559 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
+**563 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
 Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 ### `QuantumChemistry` (7)

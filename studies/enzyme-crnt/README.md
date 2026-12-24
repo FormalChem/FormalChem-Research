@@ -11,17 +11,19 @@ Machine-checked resolutions of two open conjectures in enzymatic chemical reacti
 
 ## Key result
 
-Joshi-Nguyen Conjecture 9.1 is proved for every cycle length and enzyme assignment; Vassena Conjecture 3.1 is proved across the full 16-parameter positive orthant with mass-action constraints removed. All top-level theorems depend on the standard three axioms only. The passage from the reaction network to the 16-parameter reduced Jacobian `G_red(p)`, including the independence of the sixteen parameters, is a paper-level step not formalized in Lean (`G_red` is a literal matrix in the Lean development); the aggregate certificate counts (14,590 keys; 1,710,855 monomials) are reported by the generation script, while the kernel checks per-key coefficient nonnegativity.
+Joshi-Nguyen Conjecture 9.1 is proved for every cycle length and enzyme assignment; Vassena Conjecture 3.1 is proved across the full 16-parameter positive orthant with mass-action constraints removed. All top-level theorems depend on the standard three axioms only. The passage from the twelve-reaction network to `G_red(p)` is formalized (`DualFutileCycleNetwork.jacobian_eq`) for rate laws satisfying `HasResponse`; the network Hurwitz corollaries (`DualFutileCycleBridge`) hold at every admissible state with positive Jacobian determinant, and only `realized_conjecture` asserts a positive steady state. Lean proves that positive mass-action steady states realize exactly the parameters satisfying `compatible` (`mass_steady_iff`), but not their 14-dimensional smooth-submanifold description; the aggregate certificate counts (14,590 keys; 1,710,855 monomials) are reported by the generation script, while the kernel checks per-key coefficient nonnegativity.
 
 ## Verify
 
 ```bash
-lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.VassenaConj31
+lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.DualFutileCycleBridge
+./scripts/verify_axioms.sh --profile standard_only Conjectures.EnzymeCRNT.DualFutileCycleBridge \
+  cycle_hurwitz mass_action_hurwitz monotone_cycle_hurwitz realized_conjecture
 ```
 
 ## Contents
 
-- `paper/` — 15-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 17-page manuscript source, bibliography and compiled `main.pdf`.
 - `evidence/` — derivation notes (`DESIGN_VASSENA_REDUCTION.md`, `ENZYME_CRNT_REPORT.md`), `docs/` and source records (`sources/`); superseded `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
