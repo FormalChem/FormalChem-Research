@@ -1,0 +1,93 @@
+import Conjectures.MorseAnd2DLJ.LJ7Complete.Cells4309_0
+
+open GeneralSoundnessKernel LJ2DSeparationAndWitness GeneralRigidityUniqueness
+namespace MorseAnd2DLJ.Seven.Replay
+open Pilot Five.Replay
+noncomputable section
+set_option maxHeartbeats 55000000
+set_option maxRecDepth 32768
+
+theorem exclude2390 (Y : Config 2 7) (hy : GlobalMinimizer (ljEnergy 2 7) Y)
+    (hm : mask Y = 2390) : False := by
+  have p0 : mask (Y ∘ ((Equiv.swap 1 2).trans (Equiv.refl (Fin 7)))) = 4309 := by
+    obtain ⟨e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20⟩ := readMask Y hm
+    change code (edge Y 0 2) (edge Y 0 1) (edge Y 0 3) (edge Y 0 4) (edge Y 0 5) (edge Y 0 6) (edge Y 2 1) (edge Y 2 3) (edge Y 2 4) (edge Y 2 5) (edge Y 2 6) (edge Y 1 3) (edge Y 1 4) (edge Y 1 5) (edge Y 1 6) (edge Y 3 4) (edge Y 3 5) (edge Y 3 6) (edge Y 4 5) (edge Y 4 6) (edge Y 5 6) = 4309
+    rw [symmetry Y 1 2,← e0,← e1,← e2,← e3,← e4,← e5,← e6,← e7,← e8,← e9,← e10,← e11,← e12,← e13,← e14,← e15,← e16,← e17,← e18,← e19,← e20]
+    decide
+  have h0 := permute Y hy ((Equiv.swap 1 2).trans (Equiv.refl (Fin 7)))
+  obtain ⟨X,h,p,_,_,_,_,_⟩ := choose _ h0 4309 p0 0 1 0 1 0 1 0 1 0 1
+  have c := context X h
+  obtain ⟨e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,e19,e20⟩ := readMask X p
+  have w0 : -1/10 ≤ ljPair (sqDist X 0 1) := by
+    have l := e0.symm.trans (show bit 4309 0 = true by decide)
+    simpa [edge] using l
+  have w2 : -1/10 ≤ ljPair (sqDist X 0 3) := by
+    have l := e2.symm.trans (show bit 4309 2 = true by decide)
+    simpa [edge] using l
+  have w4 : -1/10 ≤ ljPair (sqDist X 0 5) := by
+    have l := e4.symm.trans (show bit 4309 4 = true by decide)
+    simpa [edge] using l
+  have w6 : -1/10 ≤ ljPair (sqDist X 1 2) := by
+    have l := e6.symm.trans (show bit 4309 6 = true by decide)
+    simpa [edge] using l
+  have w7 : -1/10 ≤ ljPair (sqDist X 1 3) := by
+    have l := e7.symm.trans (show bit 4309 7 = true by decide)
+    simpa [edge] using l
+  have w12 : -1/10 ≤ ljPair (sqDist X 2 4) := by
+    have l := e12.symm.trans (show bit 4309 12 = true by decide)
+    simpa [edge] using l
+  have b0 := big ⟨(lj7_global_minimizer_bounds X h 0 1 (by decide)).1,
+    diameter_bound X h 0 1 (by decide)⟩ w0
+  have b1 := tight (h.1 0 2 (by decide))
+    (by linarith only [star0 X h,w0,w2,ljPair_ge_neg_one (sqDist X 0 4),w4,ljPair_ge_neg_one (sqDist X 0 6)])
+  have b2 := big ⟨(lj7_global_minimizer_bounds X h 0 3 (by decide)).1,
+    diameter_bound X h 0 3 (by decide)⟩ w2
+  have b3 := tight (h.1 0 4 (by decide))
+    (by linarith only [star0 X h,w0,ljPair_ge_neg_one (sqDist X 0 2),w2,w4,ljPair_ge_neg_one (sqDist X 0 6)])
+  have b4 := big ⟨(lj7_global_minimizer_bounds X h 0 5 (by decide)).1,
+    diameter_bound X h 0 5 (by decide)⟩ w4
+  have b5 := tight (h.1 0 6 (by decide))
+    (by linarith only [star0 X h,w0,ljPair_ge_neg_one (sqDist X 0 2),w2,ljPair_ge_neg_one (sqDist X 0 4),w4])
+  have b6 := big ⟨(lj7_global_minimizer_bounds X h 1 2 (by decide)).1,
+    diameter_bound X h 1 2 (by decide)⟩ w6
+  have b7 := big ⟨(lj7_global_minimizer_bounds X h 1 3 (by decide)).1,
+    diameter_bound X h 1 3 (by decide)⟩ w7
+  have b8 := tight (h.1 1 4 (by decide))
+    (by linarith only [star1 X h,w0,w6,w7,ljPair_ge_neg_one (sqDist X 1 5),ljPair_ge_neg_one (sqDist X 1 6)])
+  have b9 := tight (h.1 1 5 (by decide))
+    (by linarith only [star1 X h,w0,w6,w7,ljPair_ge_neg_one (sqDist X 1 4),ljPair_ge_neg_one (sqDist X 1 6)])
+  have b10 := tight (h.1 1 6 (by decide))
+    (by linarith only [star1 X h,w0,w6,w7,ljPair_ge_neg_one (sqDist X 1 4),ljPair_ge_neg_one (sqDist X 1 5)])
+  have b11 := small (lj7_global_minimizer_bounds X h 2 3 (by decide)).1
+    (by have l := e11.symm.trans (show bit 4309 11 = false by decide)
+        simpa [edge] using l)
+  have b12 := big ⟨(lj7_global_minimizer_bounds X h 2 4 (by decide)).1,
+    diameter_bound X h 2 4 (by decide)⟩ w12
+  have b13 := small (lj7_global_minimizer_bounds X h 2 5 (by decide)).1
+    (by have l := e13.symm.trans (show bit 4309 13 = false by decide)
+        simpa [edge] using l)
+  have b14 := small (lj7_global_minimizer_bounds X h 2 6 (by decide)).1
+    (by have l := e14.symm.trans (show bit 4309 14 = false by decide)
+        simpa [edge] using l)
+  have b15 := small (lj7_global_minimizer_bounds X h 3 4 (by decide)).1
+    (by have l := e15.symm.trans (show bit 4309 15 = false by decide)
+        simpa [edge] using l)
+  have b16 := small (lj7_global_minimizer_bounds X h 3 5 (by decide)).1
+    (by have l := e16.symm.trans (show bit 4309 16 = false by decide)
+        simpa [edge] using l)
+  have b17 := small (lj7_global_minimizer_bounds X h 3 6 (by decide)).1
+    (by have l := e17.symm.trans (show bit 4309 17 = false by decide)
+        simpa [edge] using l)
+  have b18 := small (lj7_global_minimizer_bounds X h 4 5 (by decide)).1
+    (by have l := e18.symm.trans (show bit 4309 18 = false by decide)
+        simpa [edge] using l)
+  have b19 := small (lj7_global_minimizer_bounds X h 4 6 (by decide)).1
+    (by have l := e19.symm.trans (show bit 4309 19 = false by decide)
+        simpa [edge] using l)
+  have b20 := small (lj7_global_minimizer_bounds X h 5 6 (by decide)).1
+    (by have l := e20.symm.trans (show bit 4309 20 = false by decide)
+        simpa [edge] using l)
+  exact leaf4309_0 c b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17 b18 b19 b20
+
+end
+end MorseAnd2DLJ.Seven.Replay
