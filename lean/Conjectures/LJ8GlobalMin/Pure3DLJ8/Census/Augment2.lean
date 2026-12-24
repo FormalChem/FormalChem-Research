@@ -1,0 +1,21 @@
+import Conjectures.LJ8GlobalMin.Pure3DLJ8.Census.Levels
+
+/-! Edge augmentation data derived from the v2 census, CC BY 4.0,
+doi:10.5281/zenodo.25106407. Each 58-bit entry stores a permutation,
+its inverse and an index into the next level. -/
+
+namespace Pure3DLJ8.Census
+noncomputable section
+set_option maxHeartbeats 160000000
+set_option maxRecDepth 32768
+
+private theorem step2_0 : Step level2 level3 0 2 :=
+  verified [
+    0xd1fac62c68fc0035ceb18d1a3e800fa3ac63c68ea0035f1b18d5a3e000fac6c63d68e8003f91b18f9a36000d7d4c63588f6003eb5318f6239800fe54c63e88d6003faa318faa3180097d616358cf4002eb5858f6339000be56163e8cd4002faa858fab31000beb1163eb0b40025f58c8d635c800bad6323d8d62002f958c8fa354800beaa323ead42002fac4c8fac4c8007eb1a23eb1a20007f5888d63e88003bd6223d8f22000f9d888fa3a88003eae223eae22000fac688fac68800000000000000000000000000000,
+    0x11afac22c6be20047d6b08d1af48013b5ac23c6b520047f2b08d5af08013bcac23d6b42004f9ab08f9ab0800e7d422f59c22c03f3508bf6608b00fe9422fe9422c03fac08bfac08b00e7d506759cb0803f35419f662c200fe95067e94b0803fac419fac2c200beb086beb0868039f54c1d674c100fcd5307d9930403fa54c1fa54c100feb1307eb130402fac2c2fac419000000000000000039f5688d6768800fcd5a23d99a2003fa5688fa568800feb1a23eb1a200000000000000000beb1943eb194002fac688fac688] rfl (by decide +kernel)
+
+theorem step2 : Step level2 level3 0 level2.size :=
+  step2_0
+
+end
+end Pure3DLJ8.Census
