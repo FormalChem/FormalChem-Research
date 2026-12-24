@@ -26,7 +26,7 @@ lake build Conjectures.LJCrystallization.Stage5SurfaceEnergy.Unconditional
 ## Contents
 
 - `paper/` — 19-page v3 manuscript source, compiled `main.pdf`, and `figures/` (vector Figure 1 + reproducible generator `make_figures.py`).
-- **Reading guide:** main results start on p. 3, Harborth’s bound on p. 7, rotated frames on p. 10, all-shell summation on p. 11, exact shells on p. 13, and scope and contributions on p. 16. References are on p. 19.
+- **Reading guide:** main results start on p. 3, Harborth’s bound on p. 7, rotated frames on p. 10, all-shell summation on p. 11, exact shells on p. 13, scope and contributions on p. 16, §10 and Appendix A on p. 17, and Appendix B and References on p. 18.
 - `evidence/` — the audit summary `AUDIT_SUMMARY.json` recording toolchain, flags, axiom set and census.
 
 ## See also

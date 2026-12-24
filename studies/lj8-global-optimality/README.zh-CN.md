@@ -2,7 +2,7 @@
 
 **结论。** 三维八粒子 Lennard–Jones 团簇存在无碰撞全局极小构型；在欧氏等距变换（含反射）和粒子置换下，所有全局极小构型都与 $C_s$ 对称的加帽五角双锥全等。最低能量约为 $-19.8214891921547606$，所用闭区间的宽度恰为 $9.31\times10^{-46}$。唯一性针对**全局极小构型**：轻微缩放就能给出能量仍低于截断值、但不与极小点全等的构型。
 
-[论文 PDF](paper/main.pdf) · [TeX 源码](paper/main.tex) · [English guide](README.md) · [Lean 4 源码](../../lean/Conjectures/LJ8GlobalMin/)
+[论文 PDF](paper/main.pdf)（共 17 页） · [TeX 源码](paper/main.tex) · [English guide](README.md) · [Lean 4 源码](../../lean/Conjectures/LJ8GlobalMin/)
 
 ## 一、为什么需要五层证书
 

@@ -95,7 +95,7 @@ flowchart TD
 3. **尺度固定。** 全文固定 $a=a^{*}$；尽管论证机制在壳层全吸引的尺度上具有有限的协变性，形式化只覆盖 $a^{*}$。
 4. **公开问题。** 任意非晶格构型的 $O(\sqrt{N})$ 表面能下界；无缺陷有限 $N$ 单晶刚性；尖锐 Wulff 形状收敛与真实表面张力识别；三维对应问题（其体相常数亦未知）。
 
-核审计方面：六个模块共有 43 条公开源定理与 6 条 `private` 定理（合计 49 条源定理），以及 12 个公开定义或缩写；环境审计覆盖 134 条声明，连同 29 个依赖模块共 5061 条声明，所用公理仅为 `propext`、`Classical.choice` 与 `Quot.sound`，不存在 `sorry`、额外公理或原生 oracle。六个模块均从干净目标文件目录独立重建，40/40 次重建成功；论文引用的 56 个不同声明名逐字匹配源文件；独立跨模型盲审结论为通过，P0 与 P1 问题均为 0。命题 1.8（精确壳层结构）记录严格证书在最优尺度上的四条子句：原始壳层等式、单位余体积坐标的对偶环消失（`dual_lattice`）、物理坐标的对偶环消失（`physical_dual_node`）与傅里叶切分恒等式（`spectral_cut`）；它在逻辑上独立于定理 1.1–1.7，不参与表面能下界的证明。严格证书的四条性质（非负可积 $\widehat f$、Fourier 反演、$f(\ell^{-1}x)\le V_{\mathrm{LJ}}(\|x\|)$、$-\tfrac12 f(0)=e_{\mathrm{tri}}$）一步即推出任意有限无碰撞构型满足 $E_{\mathrm{LJ}}(X)\ge N e_{\mathrm{tri}}$；因此命题 1.8 的存在性子句携带了伴随未审预印本开发 `FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate` 的 off-lattice 体积断言。§1.4 的 S1 范围句仅针对定理 1.1–1.7。无条件求和直接使用由 Epstein 级数得到的 `bond_hasSum`、位移重排及旋转得到的 `triple_hasSum`，以及键权非负和统一三出口界，不需要严格 Fourier 证书。
+核审计方面：六个模块共有 43 条公开源定理与 6 条 `private` 定理（合计 49 条源定理），以及 12 个公开定义或缩写；环境审计覆盖 134 条声明，连同 29 个依赖模块共 5061 条声明，所用公理仅为 `propext`、`Classical.choice` 与 `Quot.sound`，不存在 `sorry`、额外公理或原生 oracle。六个模块均从干净目标文件目录独立重建，40/40 次重建成功；论文从这 6 个 Stage 5 模块引用的 56 条本地声明名逐字匹配源文件；新增引用的 `bochner_lj_lower_bound_rescaled` 与 `FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate` 位于伴随开发的 `lean/Conjectures/LJCrystallization/Lean/` 模块中；独立跨模型盲审结论为通过，P0 与 P1 问题均为 0。命题 1.8（精确壳层结构）记录严格证书在最优尺度上的四条子句：原始壳层等式、单位余体积坐标的对偶环消失（`dual_lattice`）、物理坐标的对偶环消失（`physical_dual_node`）与傅里叶切分恒等式（`spectral_cut`）；它在逻辑上独立于定理 1.1–1.7，不参与表面能下界的证明。严格证书的四条性质（非负可积 $\widehat f$、Fourier 反演、$f(\ell^{-1}x)\le V_{\mathrm{LJ}}(\|x\|)$、$-\tfrac12 f(0)=e_{\mathrm{tri}}$）一步即推出任意有限无碰撞构型满足 $E_{\mathrm{LJ}}(X)\ge N e_{\mathrm{tri}}$；因此命题 1.8 的存在性子句携带了伴随未审预印本开发 `FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate` 的 off-lattice 体积断言。§1.4 的 S1 范围句仅针对定理 1.1–1.7。无条件求和直接使用由 Epstein 级数得到的 `bond_hasSum`、位移重排及旋转得到的 `triple_hasSum`，以及键权非负和统一三出口界，不需要严格 Fourier 证书。
 
 ## 5. 学术意义与快速导读路线
 
@@ -113,7 +113,7 @@ flowchart TD
 6. **§6 全壳层求和（第 11 页）**：三重和、全壳层下界、体相常数下界、有理插值，以及定理 1.1 与 1.2 的证明。
 7. **§7 最优尺度下的精确壳层（第 13 页）**：严格证书、原始等式、对偶环消失与傅里叶切分恒等式。
 8. **§8 形式化验证（第 14 页）**：模块构成、公理审计、声明普查、独立重建与盲审。
-9. **§9–§10 结果边界与结论（第 16 页）**：已确立内容、未解决问题及与体相理论的关系。
-10. **附录 A 与附录 B（均从第 17 页开始；参考文献第 19 页）**：有理常数的算术细节，以及定理到 Lean 声明的逐条索引表。
+9. **§9–§10 结果边界与结论（§9 始于第 16 页，§10 始于第 17 页）**：已确立内容、未解决问题及与体相理论的关系。
+10. **附录 A（第 17 页起）与附录 B（第 18 页起）；参考文献第 18 页起**：有理常数的算术细节，以及定理到 Lean 声明的逐条索引表。
 
 配套源码入口：论文源文件 [`studies/lj2d-surface-energy/paper/main.tex`](paper/main.tex)，Lean 模块位于 [`lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/`](../../lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/)，审计摘要位于 [`studies/lj2d-surface-energy/evidence/AUDIT_SUMMARY.json`](../../studies/lj2d-surface-energy/evidence/AUDIT_SUMMARY.json)，语句哈希核验脚本位于 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)。

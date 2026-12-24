@@ -2,7 +2,7 @@
 
 The collision-free global minimisers are exactly the orbit of the $C_s$-symmetric capped pentagonal bipyramid under Euclidean isometries (including reflections) and particle relabelling. The minimum is near $-19.8214891921547606$ and is enclosed in a closed interval of width exactly $9.31\times10^{-46}$. The claim is about global minimisers, not the entire energy sublevel.
 
-[Paper (PDF)](paper/main.pdf) · [TeX source](paper/main.tex) · [中文导读](README.zh-CN.md) · [Lean sources](../../lean/Conjectures/LJ8GlobalMin/) · [Catalogue](../../docs/CATALOG.md)
+[Paper (PDF)](paper/main.pdf) (17 pages) · [TeX source](paper/main.tex) · [中文导读](README.zh-CN.md) · [Lean sources](../../lean/Conjectures/LJ8GlobalMin/) · [Catalogue](../../docs/CATALOG.md)
 
 ## Replay v2
 
