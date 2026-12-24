@@ -112,8 +112,6 @@ Acharya, Jiang, and Zhang~\cite{AcharyaJiangZhang2026} proved $\lambda_h(G) \le 
   \item \textbf{Conjecture~6.2 of~\cite{AcharyaJiangZhang2026}}: Every graph of maximum degree at most~$4$ that is not a vertex-disjoint union of incidence graphs of $PG(2,3)$ satisfies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{2}$. By~\cite{MoharTayfehRezaie2015}, the remaining open case is connected non-bipartite graphs with $\Delta(G) \le 4$.
   \item \textbf{Conjecture~6.4 of~\cite{AcharyaJiangZhang2026}}: For every real $d \ge 2$, every graph with $\bar{d}(G) \le d$ satisfies $|\lambda_h(G)|, |\lambda_\ell(G)| \le \sqrt{d-1}$.
 \end{itemize}
-In the arXiv version of~\cite{AcharyaJiangZhang2026} (arXiv:2603.27434v1), the display of Conjecture~6.2 is misprinted as ``at most $2\sqrt{2}$''. Read literally, that bound is already an immediate consequence of Mohar's $\sqrt{d}$ theorem at $d = 4$ (since $\sqrt{4} = 2 < 2\sqrt{2}$) and carries no content; the intended and non-trivial statement has constant $\sqrt{2}$, and this paper adopts that reading throughout.
-
 We resolve Mohar's conjecture for all $d \ge 2$, disprove Conjecture~6.4 for disconnected and connected graphs while establishing its sharp positive regimes, prove quantitative strict gaps below $\sqrt{d-1}$, and establish structural theorems and formalized moment obstructions for Conjecture~6.2.
 
 \subsection{Statements of Main Results}
@@ -754,7 +752,7 @@ because $K \ge \frac{2qb}{d(d-3)+2}$, $K \ge \beta$, and $D, S \ge 0$. For the p
   h(x) - F = (x-s)(d-x)(x^2 + b(x) - c(x)), \qquad
   h(x) \ge F - 30d^3\varepsilon,
 \]
-with $b(x) = \frac{(d+s)(d+4s)x + s(3d^2+6ds+2s^2)}{d+2s}$ and $c(x) = \frac{(x-s)(x+s)^2(d+x)}{K}$: for $x \ge s$ both factors $(x-s)$ and $(d-x)$ make the difference nonnegative, while for $x \in [s-\varepsilon, s]$ one has $(s-x)(d-x)(x^2+b-c) \le \varepsilon \cdot d \cdot 30d^2 = 30d^3\varepsilon$. (The coarse Lipschitz constant $L = 36d^3$ recorded in Table~\ref{tab:sixth-vs-p2} satisfies $|h'| \le L$ on $[-d,d]$ and supplies the same linear-in-$\varepsilon$ tail estimate $F - L\varepsilon$; the kernel proof uses the sharper one-sided constant $30d^3$.) Let $T := \{i : \lambda_i \le -s + \varepsilon\}$. For $i \in T$ we have $h(-\lambda_i) = h(\lambda_i) \ge F - 30d^3\varepsilon$, and $h(-\lambda_i) \ge 0$ for every $i$, hence
+with $b(x) = \frac{(d+s)(d+4s)x + s(3d^2+6ds+2s^2)}{d+2s}$ and $c(x) = \frac{(x-s)(x+s)^2(d+x)}{K}$. For $x \in [s,d]$ these satisfy $b(x) \ge xd$ (Lean's \code{hb}) and $c(x) \le x(d+x)$ (Lean's \code{hc}), so $x^2+b(x)-c(x) \ge x^2+xd-x(d+x)=0$; for $x \in [s-\varepsilon, s]$ one has $x^2+b(x)-c(x) \le 30d^2$ (Lean's \code{hu}) and therefore $(s-x)(d-x)(x^2+b-c) \le \varepsilon \cdot d \cdot 30d^2 = 30d^3\varepsilon$ (Lean's \code{hm}). (The coarse Lipschitz constant $L = 36d^3$ recorded in Table~\ref{tab:sixth-vs-p2} satisfies $|h'| \le L$ on $[-d,d]$ and supplies the same linear-in-$\varepsilon$ tail estimate $F - L\varepsilon$; the kernel proof uses the sharper one-sided constant $30d^3$.) Let $T := \{i : \lambda_i \le -s + \varepsilon\}$. For $i \in T$, setting $x:=-\lambda_i$ gives $|x| \le d$ and $x \ge s-\varepsilon$, so Lean's \code{corrected\_tail} yields $h(-\lambda_i)=h(x) \ge F - 30d^3\varepsilon$; Lean's \code{corrected\_nonneg} gives $h(-\lambda_i) \ge 0$ for every $i$, hence
 \[
   |T|\bigl(F - 30d^3\varepsilon\bigr) \le \sum_i h(-\lambda_i) \le n\Bigl(\frac{F}{2} - \frac{2q}{K} + C M_3\Bigr).
 \]
@@ -763,7 +761,7 @@ Consequently $2|T| < n$, i.e.\ $\lambda_\ell(G) > -s + \varepsilon$, whenever
 \label{eq:sixth-gap-condition}
   K C M_3 + 15 K d^3 \varepsilon < 2q;
 \end{equation}
-this is precisely the implication formalized in \code{lower\_gap\_of\_sixth\_combined}. At $d = 7$: $q = 6$, $s = \sqrt6$, $b = 259$, $\beta = 51/2$, $2qb = 3108$, $d(d-3)+2 = 30$, and $K = 104$ (as $3108/30 = 103.6$, $(7+\sqrt6)^2 \approx 89.28$, and $51/2 \le 104$). Rationalizing $q/(KC)$ gives $m_7 := \frac{21}{4472} + \frac{37}{8944}\sqrt6$, which satisfies $K C m_7 = 6$; with $\varepsilon = 1/214032$ one has $15 K d^3 \varepsilon = \frac{15\cdot 104\cdot 343}{214032} = \frac{5}{2}$, so $M_3 \le m_7$ gives $K C M_3 + 15Kd^3\varepsilon \le 6 + \frac52 = \frac{17}{2} < 12 = 2q$, proving $\lambda_\ell(G) > -\sqrt6 + \frac{1}{214032}$. For the strict form, $2m_7 \approx 0.0296584 > \frac{29658}{1000000}$, so $M_3 < \frac{29658}{1000000}$ already gives $K C M_3 < 2q$ with $\varepsilon = 0$. At $d = 11$: $q = 10$, $s = \sqrt{10}$, $b = 1111$, $\beta = 341/2$, $2qb = 22220$, $d(d-3)+2 = 90$, and $K = 247$; rationalizing $q/(KC)$ gives $m_{11} := \frac{55}{27417} + \frac{101}{54834}\sqrt{10}$ with $K C m_{11} = 10$. For $\varepsilon = \frac{5}{5917626}$, $15 K d^3 \varepsilon = \frac{15\cdot 247\cdot 1331\cdot 5}{5917626} = \frac{25}{6}$, so $M_3 \le m_{11}$ yields $10 + \frac{25}{6} = \frac{85}{6} < 20 = 2q$ and hence $\lambda_\ell(G) > -\sqrt{10} + \frac{5}{5917626}$; for the strict form, $2m_{11} \approx 0.015662 > \frac{15661}{1000000}$, so $M_3 < \frac{15661}{1000000}$ gives $\lambda_\ell(G) > -\sqrt{10}$. This proves Theorem~\ref{thm:non-pp-gaps}(b); Table~\ref{tab:sixth-vs-p2} compares the bounds.
+this is precisely the implication formalized in \code{lower\_gap\_of\_sixth\_combined}. At $d = 7$: $q = 6$, $s = \sqrt6$, $b = 259$, $\beta = 51/2$, $2qb = 3108$, $d(d-3)+2 = 30$, and $K = 104$ (as $3108/30 = 103.6$, $(7+\sqrt6)^2 \approx 89.2928564$, and $51/2 \le 104$). Rationalizing $q/(KC)$ gives $m_7 := \frac{21}{4472} + \frac{37}{8944}\sqrt6$, which satisfies $K C m_7 = 6$; with $\varepsilon = 1/214032$ one has $15 K d^3 \varepsilon = \frac{15\cdot 104\cdot 343}{214032} = \frac{5}{2}$, so $M_3 \le m_7$ gives $K C M_3 + 15Kd^3\varepsilon \le 6 + \frac52 = \frac{17}{2} < 12 = 2q$, proving $\lambda_\ell(G) > -\sqrt6 + \frac{1}{214032}$. For the strict form, $2m_7 \approx 0.0296581218 > \frac{29658}{1000000}$, so $M_3 < \frac{29658}{1000000}$ already gives $K C M_3 < 2q$ with $\varepsilon = 0$. At $d = 11$: $q = 10$, $s = \sqrt{10}$, $b = 1111$, $\beta = 341/2$, $2qb = 22220$, $d(d-3)+2 = 90$, and $K = 247$; rationalizing $q/(KC)$ gives $m_{11} := \frac{55}{27417} + \frac{101}{54834}\sqrt{10}$ with $K C m_{11} = 10$. For $\varepsilon = \frac{5}{5917626}$, $15 K d^3 \varepsilon = \frac{15\cdot 247\cdot 1331\cdot 5}{5917626} = \frac{25}{6}$, so $M_3 \le m_{11}$ yields $10 + \frac{25}{6} = \frac{85}{6} < 20 = 2q$ and hence $\lambda_\ell(G) > -\sqrt{10} + \frac{5}{5917626}$; for the strict form, $2m_{11} \approx 0.0156614525 > \frac{15661}{1000000}$, so $M_3 < \frac{15661}{1000000}$ gives $\lambda_\ell(G) > -\sqrt{10}$. This proves Theorem~\ref{thm:non-pp-gaps}(b); Table~\ref{tab:sixth-vs-p2} compares the bounds.
 
 \begin{table}[ht]
 \centering
@@ -806,13 +804,17 @@ verified only against the smaller original pools. The endpoint values are: at $d
 
 The kernel-checked mid-triangle statements are \code{MoharGeneral.Primal.mid\_triangle\_7} and
 \code{MoharGeneral.Primal.mid\_triangle\_11} in \pathcode{lean/Conjectures/Mohar/Extensions/Primal7.lean} and
-\pathcode{lean/Conjectures/Mohar/Extensions/Primal11.lean}, assembled from the endpoint certificates
-\code{interior7\_feasible}, \code{upper7\_feasible}, \code{lower7\_feasible} and their $d = 11$ analogues via
-\code{feasible\_interval} (\pathcode{Extensions/Primal.lean}) and the soundness/merging lemmas
-\code{check\_sound} (\pathcode{Extensions/Primal.lean}), \code{bounded\_sound} and \code{add\_bounded}
-(\pathcode{Extensions/PrimalPool.lean}); the augmented pools are certified by
-\code{bounded7\_properties}, \code{augmented\_interval\_7} (\pathcode{Extensions/BoundedPool7.lean}) and
-\code{bounded11\_properties}, \code{augmented\_interval\_11} (\pathcode{Extensions/BoundedPool11.lean}).
+\pathcode{lean/Conjectures/Mohar/Extensions/Primal11.lean}; each directly combines its two endpoint
+certificates \code{lower7\_feasible} and \code{upper7\_feasible} (respectively \code{lower11\_feasible},
+\code{upper11\_feasible}) through \code{feasible\_interval} (\pathcode{Extensions/Primal.lean}), using the
+soundness checker \code{check\_sound} (\pathcode{Extensions/Primal.lean}). The \code{interior7\_feasible}
+and \code{interior11\_feasible} declarations are independent interior witnesses verified only against the
+smaller original pools (\code{smallPool7}, \code{smallPool11}) and are not inputs to \code{mid\_triangle\_7/11}.
+The full augmented-pool interval theorems \code{augmented\_interval\_7} and \code{augmented\_interval\_11}
+were proved separately in \pathcode{Extensions/BoundedPool7.lean} and \pathcode{Extensions/BoundedPool11.lean},
+using \code{add\_bounded} (\pathcode{Extensions/PrimalPool.lean}) to append the bounded polynomials certified by
+\code{bounded7\_properties} / \code{bounded11\_properties} (via \code{bounded\_sound}); they are distinct from
+the basic-pool statements \code{mid\_triangle\_7/11}.
 Pure-rational dual certificates also give near-boundary spectral-mass bounds: any graph with $\Delta(G) \le 7$ and $\lambda_\ell(G) \le -2.449$ has at least $0.6609\%$ of its eigenvalues at $\pm\sqrt{6}$, and any graph with $\Delta(G) \le 11$ and $\lambda_\ell(G) \le -3.162$ has at least $2.5214\%$ at $\pm\sqrt{10}$. These two percentages are exact-rational consequences of the same dual data, not separately packaged as a Lean declaration in this checkout. Conditional macro-gaps are certified pure-rationally as well (e.g., $M_3 \ge 0.06 \implies \lambda_h < \sqrt{q} - 1/100$ for $d = 7, 11$; triangle-free with $M_5 \ge 0.1 \implies \lambda_\ell > -\sqrt{q} + 1/1000$).
 
 Across $2{,}520{,}426$ evaluations for $d = 7$ and $119{,}665{,}952$ for $d = 11$ (with exact characteristic-polynomial oracle certification), the best known lower bounds remain the bipartite incidence graphs $PG(2,5)$ ($n=62$, $6$-regular, $\pm\sqrt{5}$) and $PG(2,9)$ ($n=182$, $10$-regular, $\pm 3$), giving $R(7) \ge \sqrt{5}$ and $R(11) \ge 3$. Best non-bipartite examples are the Hoffman--Singleton graph ($\lambda_h = \lambda_\ell = 2$) and $K_3 \square K_4$ ($\lambda_\ell = -2$) at $d = 7$, and a single-edge addition to $PG(2,9)$ ($\lambda_h \approx 2.5414$) and a $32$-vertex $11$-regular vertex-transitive graph ($\lambda_\ell = -\sqrt{7} \approx -2.6458$) at $d = 11$.

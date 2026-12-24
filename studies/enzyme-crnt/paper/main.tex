@@ -172,7 +172,8 @@ Two recent preprints isolate open problems at this boundary:
     apart from those two partially shared $m=3$ patterns, every assignment
     converges globally for all positive rates. Their Theorem~1.2 (at most one
     step per enzyme) and Proposition~7.4 (one enzyme on every step) already
-    establish most of the convergent (``only if'') direction, and the
+    cover the entire convergent (``only if'') direction for all $m$ (every
+    no-partial-sharing assignment falls into one of those two cases), and the
     non-convergent side for the two $m=3$ patterns is covered by Theorem~1.3
     and the Hopf analyses of their Propositions~7.1--7.3. For $m=4$ they found numerical
     instability for all $11$ partially shared patterns and conjectured that
@@ -459,11 +460,13 @@ the step is enzymatic.
     Horn--Jackson relative entropy~\cite{HornJackson1972} (see also \cite{Feinberg1987})
     $V_{\mathrm{HJ}}(u) = \sum_{s} (u_s (\ln(u_s/x_s^*) - 1) + x_s^*)$: it verifies that
     $V_{\mathrm{HJ}}$ is nonincreasing along positive trajectories
-    (\lean{energySlope\_nonpos\_and\_eq\_zero}) and that equality at a positive point
-    forces all fluxes to equal the throughput of $x^*$, after which persistence and
-    uniqueness yield global convergence (\lean{tendsto\_of\_cluster\_equilibrium}).
-    The complex-balance remark is thus an explanation of the Lyapunov choice, not a
-    gap in the formalism.
+    (\lean{energySlope\_nonpos\_and\_eq\_zero}). Moreover, zero dissipation at a positive
+    point $u$ forces $u$ itself to be a positive equilibrium, with throughput taken at
+    $u$ (the Lean statement is $(N).\mathrm{IsPosEquilibrium}\;k\;u$); persistence,
+    membership in the same stoichiometric compatibility class, and uniqueness of the
+    positive equilibrium then give $u=x^*$, and geometric convergence follows from
+    \lean{tendsto\_of\_cluster\_equilibrium}. The complex-balance remark is thus an
+    explanation of the Lyapunov choice, not a gap in the formalism.
   \item \emph{At most one step per enzyme}
     ($\forall a,\; \abs{\sigma^{-1}(\mathrm{some}\,a)} \le 1$): no two modules share an
     enzyme, so the maximum flux
@@ -1569,7 +1572,8 @@ $v:=b_4v_6>0$. Three elementary facts complete the sign analysis.
   \item Suppose $\ImPart q>0$ for one of $q\in\{q_1,q_2\}$ and the other
   complex number $q'$ satisfies $\operatorname{cross}(q',q)\ge0$. Then
   $\operatorname{cross}(N,q)=\ImPart q+b_4\operatorname{cross}(r_1,q)
-  +b_{10}\operatorname{cross}(r_2,q)+v\operatorname{cross}(q',q)$
+  +b_{10}\operatorname{cross}(r_2,q)+c_{q'}\operatorname{cross}(q',q)$,
+  where $c_{q'}=v$ if $(q,q')=(q_1,q_2)$ and $c_{q'}=y$ if $(q,q')=(q_2,q_1)$
   (the $q$-term drops because $\operatorname{cross}(q,q)=0$). Moreover
   $\operatorname{cross}(r_j,q)>0$ for both $j$: with $t:=t_1/h_1=q\,d_2$ (the case $q=q_1$)
   and $d:=d_2$, the exact identity
@@ -1594,23 +1598,31 @@ $v:=b_4v_6>0$. Three elementary facts complete the sign analysis.
   $\RePart d\cdot\operatorname{cross}(q_2,q_1)
    =\ImPart q_1\,\RePart(q_2d)-\ImPart q_2\,\RePart(q_1d)$
   has a strictly positive right side; hence case~(ii) applies with $q=q_1$.
-  The case $\ImPart q_1\le0<\ImPart q_2$ is symmetric, and the case where one of
-  $q_1,q_2$ lies in the open upper half-plane with the other cross-product
-  negative is reduced to it by the same identity.
+  The case $\ImPart q_1\le0<\ImPart q_2$ is symmetric. When both
+  $\ImPart q_1>0$ and $\ImPart q_2>0$, the antisymmetry
+  $\operatorname{cross}(q_1,q_2)=-\operatorname{cross}(q_2,q_1)$ lets one choose
+  the $q$ whose cross product with the other is nonnegative; if instead one
+  cross product is negative while one of $q_1,q_2$ lies in the open upper
+  half-plane, the third identity above supplies the required positive cross
+  product and the same choice applies.
 \end{enumerate}
-Thus $N(s)\neq0$ in the open upper half-plane; conjugate symmetry covers the
-lower half-plane, and $\RePart g^+(s)>0$ on the real axis. In Lean these steps are
+Thus $N(s)\neq0$ for every $s$ with $\RePart s\ge0$ and $\ImPart s>0$; conjugate
+symmetry covers $\RePart s\ge0$ and $\ImPart s<0$, and $\RePart g^+(s)>0$ on the
+nonnegative real axis $[0,\infty)$. (The restriction $\RePart s\ge0$ is essential:
+for the all-ones parameter point one has $g^+(-1)=-1$.) In Lean these steps are
 \lean{branch\_ratios}, \lean{cross\_branch\_ratios}, \lean{cross\_of\_opposite\_im},
 \lean{separated\_nonzero}, \lean{upperHalfPlane\_nonzero},
-\lean{realAxis\_re\_pos}, \lean{vassena\_gPlus\_nonzero\_closedRHP} and
+\lean{real\_axis\_re\_pos}, \lean{vassena\_gPlus\_nonzero\_closedRHP} and
 \lean{vassena\_gPlus\_hurwitz\_stable} in
 \lean{VassenaGPlus16D.lean} (with the auxiliary dot/cross lemmas imported from
 \lean{VassenaBoundary15D.lean}).
 
 \paragraph{Affine-pair reduction and recession rays.}
-On a face parametrization $\varphi:\RR_{\ge0}^2\to\RR_{>0}^{16}$ with
-coefficients $\mathfrak{c}_1,\dots,\mathfrak{c}_4,P_5,P_6,N_6$ affine in $(x,y)$
-and positive said slopes for $\mathfrak{c}_1$ (Lean structure
+On a face parametrization $\varphi:\RR_{\ge0}^2\to\RR^{16}$ whose values lie in the
+core-positive cone \lean{CorePositive} of \lean{VassenaFaceCore16D.lean} (the six
+core rates $a,c,u_3,v_6,x_9,y_{12}$ strictly positive and the remaining ten
+parameters nonnegative), with coefficients $\mathfrak{c}_1,\dots,\mathfrak{c}_4,P_5,P_6,N_6$
+affine in $(x,y)$ and strictly positive slopes for $\mathfrak{c}_1$ (Lean structure
 \lean{AffinePairCoefficients}), let $u=u_+(\varphi(x,y))$ and define the
 directional slopes
 \[
@@ -1640,7 +1652,7 @@ $\mathrm{qSlope}=0$ and $\mathrm{d}_0^{\mathrm{lead}}\ge0$ or $\mathrm{h}^{\math
 then $\mathrm{rSlope}(u_+)-\dot N_6\ge0$. Its proof uses the two resultant identities
 (checked in \lean{resultants})
 \[
-  P_5\,\mathrm{d}_0^{\mathrm{lead}}=-\dot{\mathfrak{c}}_1^3
+  \dot P_5\,\mathrm{d}_0^{\mathrm{lead}}=-\dot{\mathfrak{c}}_1^3
     \bigl(E(l)-\dot P_6\bigr)\bigl(E(u_+)-\dot P_6\bigr),\qquad
   \mathrm{h}^{\mathrm{lead}}=-\dot{\mathfrak{c}}_1^3
     \bigl(E(l)-\dot N_6\bigr)\bigl(E(u_+)-\dot N_6\bigr),
@@ -1653,16 +1665,19 @@ $\mathrm{rSlope}(u_+)-\dot N_6<0$, then $\dot N_6>0$ and
 $\dot P_6>0$, and either resultant identity has the wrong sign, contradicting
 nonnegativity of the leading form. For the reduction itself, Lean's
 \lean{affine\_pair\_reduction} picks a nonzero direction with
-$\mathrm{qSlope}=0$ (a linear equation in $(\dd x,\dd y)$), reverses it if
-necessary so that $0\le\dot N_6-\mathrm{rSlope}(u_+)$, and separates two cases.
-If either $\beta:=\mathrm{rSlope}(u_+)-\dot N_6<0$ or one of $\dd x,\dd y$ is negative,
-the ray reaches the first boundary of the cone $x\ge0$, $y\ge0$,
-$P_6-6N_6\ge0$ at distance $t\ge0$ (Lean \lean{line\_first\_boundary}); using
-\lean{upper\_root\_on\_line}, the affine evolution of $R-N_6$ and the boundary
-hypotheses at $x=0$, $y=0$ and $P_6=6N_6$, one transfers $N_6\le R(u_+)$ back to the
-starting point. Otherwise $\dd x,\dd y,\mathrm{bandSlope}\ge0$ and
-$\mathrm{rSlope}(u_+)-\dot N_6<0$, and \lean{ray\_gap\_slope} contradicts the ray
-certificate. The specializations with a $D_0^+$ or $H$ leading certificate are
+$\mathrm{qSlope}=0$ (a linear equation in $(\dd x,\dd y)$) and reverses it if
+necessary so that $0\le\dot N_6-\mathrm{rSlope}(u_+)$; write
+$\beta:=\mathrm{rSlope}(u_+)-\dot N_6\le0$. If
+$\min(\dd x,\dd y,\mathrm{bandSlope})<0$, the ray reaches the first boundary of
+the cone $x\ge0$, $y\ge0$, $P_6-6N_6\ge0$ at distance $t\ge0$ (Lean
+\lean{line\_first\_boundary}); using \lean{upper\_root\_on\_line}, the affine
+evolution of $R-N_6$ and the boundary hypotheses at $x=0$, $y=0$ and
+$P_6=6N_6$, one transfers $N_6\le R(u_+)$ back to the starting point. Otherwise
+$\dd x,\dd y,\mathrm{bandSlope}\ge0$; since the chosen direction is nonzero and
+$\beta\le0$, one then has $\beta<0$ and $\dd x+\dd y>0$, so the ray certificate
+fails: \lean{ray\_gap\_slope} gives $0\le\beta$, a contradiction. (The boundary
+branch is therefore driven by the sign of $\min(\dd x,\dd y,\mathrm{bandSlope})$,
+not by the sign of $\beta$ alone.) The specializations with a $D_0^+$ or $H$ leading certificate are
 \lean{affine\_pair\_reduction\_D0Ray} and \lean{affine\_pair\_reduction\_HRay};
 the direction choice and boundary transfer are in
 \lean{VassenaFaceCore16D.lean} together with \lean{d0Leading},
