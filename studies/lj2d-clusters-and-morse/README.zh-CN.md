@@ -1,10 +1,11 @@
 # 二维未截断 Lennard–Jones 团簇（$N=5,6,7$）的严格全局最优性与唯一性：精确谱 Gram 松弛与 Lean 4 形式化
 
-**一句话核心结论：** 对二维未截断 $(12,6)$ Lennard–Jones 势，$N=5,6,7$ 的全局极小构型在平面等距变换与粒子置换商 $\mathrm{E}(2)\times S_N$ 意义下存在且唯一；其中魔数团簇 $N=7$ 必为 $C_{6v}$ 对称的中心正六边形，其基态能量为精确有理数 $E_7^*=-149827467/11952857$，而 $N=5,6$ 的基态能量被 160-bit 精确有理 Krawczyk 区间分别锁定在宽度 $5.70\times10^{-24}$ 与 $3.65\times10^{-21}$ 之内。该结论的验证层级为 Lean 内核（抽象健全性与装配，且仅对论文表 5 所列行族有核内定理）+ 作者运行的外部精确有理重放（198 份证书，证书本体尚未公开分发）。
+**一句话核心结论：** 对二维未截断 $(12,6)$ Lennard–Jones 势，$N=4,5,6,7$ 的全局极小构型在平面等距变换与粒子置换商 $\mathrm{E}(2)\times S_N$ 意义下存在且唯一，且这一结论已在 Lean 4.36.0 内核中无条件证明：8 条顶层定理 `MorseAnd2DLJ.ljN_global_minimizer_{exists,unique}`（$N=4,5,6,7$）除陈述本身外不带任何假设，只依赖标准公理 `[propext, Classical.choice, Quot.sound]`，无 `sorry`、无 `native_decide`、不调用外部重放。魔数团簇 $N=7$ 的全局极小构型在 Lean 中被证明全等于 $C_{6v}$ 中心正六边形，基态能量为精确有理数 $E_7^*=-149827467/11952857$。原 198 份精确有理重放证书已公开发布为 Zenodo 数据集 [10.5281/zenodo.25580806](https://doi.org/10.5281/zenodo.25580806)（198/198 匹配、0 失败），作为独立对照与证书生成记录保留，不在主定理的信任基内；$N=5,6$ 的 160-bit Krawczyk 区间宽度 $5.70\times10^{-24}$ 与 $3.65\times10^{-21}$ 来自该归档重放。
 
 - **英文原题：** *Rigorous Global Optimality and Uniqueness of Two-Dimensional Untruncated Lennard–Jones Clusters for $N = 5, 6, 7$ via Exact Spectral Gram Relaxations*
 - **论文 PDF：** [main.pdf](paper/main.pdf)（18 页；源文件 [main.tex](paper/main.tex)）
 - **Lean 4 形式化目录：** [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)
+- **证书归档：** Zenodo DOI [10.5281/zenodo.25580806](https://doi.org/10.5281/zenodo.25580806)，`lj2d_certificates_v1.tar.gz`（215 个文件，40,963,937 B；SHA-256 `7cd5e61626ab40ca848be9c693b0005a4722b25c5e2f00c24ef79e19eb101839`）
 
 ## 一、背景与问题难点
 
@@ -22,7 +23,7 @@ $$v_{\mathrm{LJ}}(r)=r^{-12}-2r^{-6}=(r^{-6}-1)^2-1$$
 | 最近邻键数 | $7$ | $9$ | $12$ |
 | 见证上界 $U_N$ | $-7.17802375449$ | $-9.35827434899$ | $-12.53486651767$ |
 | 严格下界 $L_N$ | $-7.178023755$ | $-9.358274350$ | $-12.534866518$ |
-| Krawczyk 区间宽度 | $5.70\times10^{-24}$ | $3.65\times10^{-21}$ | $3.74\times10^{-20}$ |
+| Krawczyk 区间宽度（归档重放） | $5.70\times10^{-24}$ | $3.65\times10^{-21}$ | $3.74\times10^{-20}$ |
 | 精确基态能量 | 无单尺度有理形式 | 无单尺度有理形式 | $-149827467/11952857$ |
 | 分离界 $r_{\min}$ / 直径 $D_N$ | $2237/2500$ / $589/256$ | $2237/2500$ / $1373/512$ | $2237/2500$ / $1225/512$ |
 
@@ -30,7 +31,7 @@ $$v_{\mathrm{LJ}}(r)=r^{-12}-2r^{-6}=(r^{-6}-1)^2-1$$
 $$R^*=\left(\frac{11952857}{12211776}\right)^{1/6}\approx0.9964346372553197,\qquad
 E_7^*=-\frac{\left(12+\frac{6}{3^3}+\frac{3}{4^3}\right)^2}{12+\frac{6}{3^6}+\frac{3}{4^6}}=-\frac{149827467}{11952857}\approx-12.53486651768694.$$
 
-**优先权与自包含范围：** 本文原创优先权严格限定在 $N=5,6,7$。二维四粒子问题 $\mathrm{LJ}_4$ 已由 Luo（arXiv:2611.16990）严格证明；本文仅从初等基 $L_2=-1$、$L_3=-3$（单位等边三角形，已在 Lean 4 中形式化）重新证明 $N=4$（区间宽度 $9.87\times10^{-26}$，$L_4=-5.073420859$），目的只是构造 $L_3\to L_4\to L_5\to L_6\to L_7$ 的自包含归纳下界链，使链条不依赖任何未经验证的外部文献常数。只有 $N=7$ 在认证报告中获得形式化的点群标签 `C6v`，$N=4,5,6$ 的 `point_group` 均为 `null`，表中 $C_s$ 仅描述数值参考构型的对称性。
+**优先权与自包含范围：** 本文原创优先权严格限定在 $N=5,6,7$。二维四粒子问题 $\mathrm{LJ}_4$ 已由 Luo（arXiv:2611.16990）严格证明；本文仅从初等基 $L_2=-1$、$L_3=-3$（单位等边三角形，已在 Lean 4 中形式化）重新证明 $N=4$（区间宽度 $9.87\times10^{-26}$，$L_4=-5.073420859$），目的只是构造 $L_3\to L_4\to L_5\to L_6\to L_7$ 的自包含归纳下界链，使链条不依赖任何未经验证的外部文献常数。只有 $N=7$ 的极小构型在 Lean 中被证明全等于中心正六边形（`lj7_global_minimizer_shape`），认证报告中也只有 $N=7$ 带点群标签 `C6v`；$N=4,5,6$ 的 `point_group` 均为 `null`，表中 $C_s$ 仅描述数值参考构型的对称性。
 
 ## 三、证明主线
 
@@ -42,7 +43,9 @@ E_7^*=-\frac{\left(12+\frac{6}{3^3}+\frac{3}{4^3}\right)^2}{12+\frac{6}{3^6}+\fr
 
 3. **Burnside 弱图普查与二维秩-2 谱 Gram 松弛（3.3–3.4 节）。** 由 $v_{\mathrm{LJ}}\ge-1$ 得弱边数上界 $m_{\max}=1,3,6,9$，用整数位掩码枚举全部非同构弱图并以 Burnside 轨道-稳定子恒等式验证完备性，得 $438$ 个原始类；$k$-顶点删除过滤（$k\le3$）解析排除 $244$ 个，余下 $194$ 个中 $190$ 个非候选图需分支定界排除。二维专用松弛包含三个精确半正定锥：无迹方向张量 Gram $K^{(2)}(W)\succeq0$（公分母 $M_2=4$，三维为 $M_3=12$）、中心化 Gram 与 Shor 提升；以及二维秩-2 距离矩不等式（比三维对应式严格更紧）、三维压缩谱割、势能包络、维里耦合与平面距离投影。离线用 Clarabel 求数值对偶后，把每个对偶半正定块舍入为 44-bit 整数外积因子 $Z_{\mathrm{exact}}=2^{-88}\sum_\ell v_\ell v_\ell^\top$，再用精确 `Fraction` 计算拉格朗日量，给出严格能量下界或 Farkas 不可行证书；$190$ 个非候选图共 $2786$ 个树节点全部排除。
 
-4. **单遍定位、Krawczyk 收缩、Procrustes 刚性与精确重放（3.5 节与 4.1 节）。** 对唯一候选图做单遍定位分支定界，每个叶节点要么被排除，要么经正交 Procrustes 对齐落入刚体运动切片中半径 $R_{\max}=1/32$ 的 Frobenius 球。球内由 160-bit 区间 Krawczyk 算子证明驻点存在唯一并给出精确有理能量区间，再由 32 片 Taylor 积分 Hessian 与 Gershgorin 正性证明严格二次增长；四棵定位树共 $322$ 叶、$12$ 个定位叶、零开叶。重放脚本位于 `studies/morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py`（已随仓库分发），在 `python3 -B -S` 下运行并拦截 Clarabel 导入，仅用标准库精确有理与二进算术重放全部 $198$ 份 SHA-256 锁定证书，作者单次记录运行耗时 $443.15$ 秒、峰值内存 $150580$ KiB、完成 $8718016$ 次盒端点/角点审计；因 198 份证书本体尚未公开分发，无法从本 checkout 端到端执行上述重放。
+4. **单遍定位、Krawczyk 收缩、Procrustes 刚性与精确重放（3.5 节与 4.1 节）。** 对唯一候选图做单遍定位分支定界，每个叶节点要么被排除，要么经正交 Procrustes 对齐落入刚体运动切片中半径 $R_{\max}=1/32$ 的 Frobenius 球。球内由 160-bit 区间 Krawczyk 算子证明驻点存在唯一并给出精确有理能量区间，再由 32 片 Taylor 积分 Hessian 与 Gershgorin 正性证明严格二次增长；四棵定位树共 $322$ 叶、$12$ 个定位叶、零开叶。重放脚本位于 `studies/morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py`（已随仓库分发），在 `python3 -B -S` 下运行并拦截 Clarabel 导入，仅用标准库精确有理与二进算术重放全部 $198$ 份 SHA-256 锁定证书，作者单次记录运行耗时 $443.15$ 秒、峰值内存 $150580$ KiB、完成 $8718016$ 次盒端点/角点审计。198 份证书本体已随 Zenodo 归档公开，解压后可按归档 `README.md` 端到端重放（见第四节命令）。
+
+上述 190 个排除与 4 个定位在 Lean 内核中逐一实例化：Lean 复用归档的排除树与行权重，但自行证明每一行的有效性并重算全部残差（见第四节）。
 
 ```mermaid
 flowchart TD
@@ -51,39 +54,114 @@ flowchart TD
     C --> D["Pillar 3: Burnside 弱图普查 438 -> 194, 删除过滤 244 (3.3 节)"]
     D --> E["Pillar 4: 二维秩-2 谱 Gram SDP, 190 个非候选图, 2786 节点 (3.4 节)"]
     E --> F["Pillar 5: 单遍定位 + Krawczyk + 32 片 Hessian, 322 叶 0 开叶 (3.5 节)"]
-    F --> G["主结果: N = 5, 6, 7 全局最优与唯一性 (Theorem 1)"]
-    H["Pillar 6: 无求解器精确 Fraction 重放, 198 份证书, 0 违例 (4.1 节)"] -. "独立复核" .-> G
-    I["Lean 4.36.0 形式化: 83 条公开定理, 仅标准公理 (4 节)"] -. "框架与基础引理" .-> G
+    F --> I["Lean 4.36.0 内核: 190 个排除 + 4 个定位 + 存在性与装配, 584 模块 (4 节)"]
+    I --> G["主结果: N = 4, 5, 6, 7 存在性与唯一性, 8 条顶层定理, 仅标准公理"]
+    H["Pillar 6: 无求解器精确 Fraction 重放, 198 份证书, Zenodo 10.5281/zenodo.25580806 (4.1 节)"] -. "独立对照, 不在信任基内" .-> G
 ```
 
 ## 四、Lean 4 形式化与信任边界
 
-形式化部分位于 `lean/Conjectures/MorseAnd2DLJ/`，包含三个二维相关模块：`GeneralSoundnessKernel.lean`（867 行，31 条公开定理，覆盖一般 $(d,N)$ 的 $K^{(d)}(W)\succeq0$、中心化 Gram、秩-$d$ 矩、Shor 提升、线性与半定对偶及 Farkas 可靠性、弱边与顶点删除界）、`GeneralRigidityUniqueness.lean`（1183 行，33 条公开定理，覆盖 Procrustes 对齐、Gram 到 Procrustes 位移、32 片 Taylor 积分矫顽性、Gershgorin 正定性、带 `CollisionFree` 限制的 `GlobalMinimizer`、`hexclude` 与抽象唯一性装配）以及 `LJ2DSeparationAndWitness.lean`（559 行，19 条公开定理，覆盖 Lennard–Jones 单调性、短弱分支消除、二维 $\mathrm{LJ}_3$ 的精确最优性与唯一性、$N=4$ 至 $8$ 的有理见证、星形预算 $r_{\min}$、轴向力、维里与四点引理）。三个模块均可独立编译（`exit=0`），并通过 `verify_axioms.sh` 审计：83 条二维相关公开定理（连同伴随 Morse 模块共 106 条）仅依赖标准公理 `[propext, Classical.choice, Quot.sound]`，无 `sorry`、无 `native_decide`、无自定义公理，且编译时启用 `-DautoImplicit=false` 与 `-DrelaxedAutoImplicit=false`。
+**主定理已在 Lean 内核中无条件证明。** 在命名空间 `MorseAnd2DLJ` 中，对每个 $N\in\{4,5,6,7\}$，内核证明：
 
-**信任边界必须明确：** 三个层次在论文第 4 节表 4 中逐项列出。A 层是上述 Lean 4.36.0 框架，它机械核验所有代数与几何基础引理以及抽象全局装配定理，但**不**在 Lean 内核中逐图实例化 $N=5,6,7$ 的证书；B 层是无求解器精确 Python 重放（`python3 -B -S`、`NoClarabel`、`fractions.Fraction` 与 160-bit 二进算术），它信任 CPython 解释器、标准库整数与有理算术以及重放与模型构造代码的正确性，Clarabel 仅离线用于提议对偶，处于可信计算基之外；C 层的外部文献常数依赖为空，全部归纳下界自包含地来自 Lean 验证的 $L_2=-1$、$L_3=-3$。
+- `ljN_global_minimizer_exists`：存在无碰撞构型 $X$ 是 `ljEnergy 2 N` 的全局极小元，且 $E_N(X)\le U_N$；
+- `ljN_global_minimizer_unique`：任意两个全局极小元满足 `congruent`（重排粒子编号后再作一次平面刚体运动即可重合）。
 
-另有两处形式化细节值得注意。其一，Mathlib 中 $0^{-1}=0$，若 `GlobalMinimizer` 对全部 $(\mathbb{R}^2)^N$ 量化，碰撞构型会得到虚假的两体能 $V(0)=0$；因此配置层的全局极小、见证与唯一性装配定理，以及携带 `CollisionFree X` 假设的碰撞敏感能量与分离定理，均严格把量化限制在 `CollisionFree` 构型上，而抽象的矩阵刚性、切片 Hessian 矫顽性以及对碰撞不敏感的两体能量预算引理（如 `lj2d_sublevel_star_budget_rmin`）则无需该假设。其二，`GeneralRigidityUniqueness.lean` 证明的 `isOpen_collisionFree`、`congruent_collisionFree`、`congruent_globalMinimizer`、`global_minimizer_stationary` 以及两条抽象装配定理 `global_optimality_and_uniqueness_assembly` 与 `global_optimality_and_uniqueness_of_stationary_gluing` 都带有 `CollisionFree` 限制。
+两条定理除陈述本身外不带任何假设，不含 `Bounds`、`Replay`、`hmin`、`hstat` 一类附加前提。8 条顶层定理用 `scripts/verify_axioms.sh --profile standard_only` 实测审计，均只依赖 `[propext, Classical.choice, Quot.sound]`，无 `sorry`、无 `native_decide`、无自定义公理，也无 IO 与外部进程；编译时启用 `autoImplicit = false` 与 `relaxedAutoImplicit = false`。对 $N=7$ 另有 `lj7_global_minimizer_shape`（任一全局极小元全等于中心正六边形 `Seven.reference`）、`lj7_hexagon_global_minimizer`、`lj7_hexagon_energy`（六边形能量为 $-149827467/11952857$）与 `lj7_energy_lower_bound`；归纳链所用下界为内核定理 `lj4_subcluster_lower`、`lj5_subcluster_lower` 与 `lj6_subcluster_lower`。
+
+逐 $N$ 统计（论文表 5，数据取自 Lean 源码）：
+
+| 项目 | $N=4$ | $N=5$ | $N=6$ | $N=7$ |
+|---|---|---|---|---|
+| `_exists` / `_unique` 所在模块 | `LJ4Complete` / 同 | `LJ5Complete.Attainment` / `LJ5Unique` | `LJ6Complete.Attainment` / `LJ6Complete` | `LJ7Complete.Attainment` / `LJ7Complete` |
+| 弱图轨道类数 / 删除过滤后 | 2 / 2 | 8 / 7 | 54 / 42 | 374 / 143 |
+| Lean 中证明的排除数 | 1 | 6 | 41 | 142 |
+| 唯一候选弱图 | 边集 $\{(0,1)\}$ | 掩码 21 | 掩码 685 | 掩码 43868 |
+| 刚体切片维数 $2N-3$ | 5 | 7 | 9 | 11（`Seven.slice_dimension`） |
+| $E_N$ 下界 | $-5073420859/10^{9}$ | $-1435604751/(2\cdot10^{8})$ | $-187165487/(2\cdot10^{7})$ | $-149827467/11952857$（精确） |
+| 见证上界 $U_N$ | $-101468417169/(2\cdot10^{10})$ | $-717802375449/10^{11}$ | $-935827434899/10^{11}$ | $-1253486651767/10^{11}$ |
+| 闭包模块数 / 新增 | 27 / 27 | 84 / 57 | 213 / 129 | 584 / 371 |
+| 闭包行数 / 新增 | 11,430 / 11,430 | 16,096 / 4,666 | 62,951 / 46,855 | 125,116 / 62,165 |
+
+下界对一切无碰撞构型成立，上界针对 `ljN_global_minimizer_exists` 给出的极小元。模块与行数统计四个顶层模块 import 闭包内的 `Conjectures.MorseAnd2DLJ` 模块（不含 Mathlib；三个基础模块 `GeneralSoundnessKernel`、`GeneralRigidityUniqueness`、`LJ2DSeparationAndWitness` 计入 $N=4$）；切片维数仅对 $N=7$ 有 Lean 定理。
+
+内核证明复用归档的排除树与行权重，但不信任它们：每个排除模块（如 `Seven.Replay.exclude6576`）把树与权重写成 Lean 字面量，在核内证明所用每一行在物理点处成立，再用 `decide`、`norm_num` 与 `linarith` 关闭每个叶节点；Lean 证明不读取归档文件。存在性由能量在紧致无碰撞区域上的连续性得到（$N=7$ 时坐标位于 $[-3,3]$、两两距离至少 $21/25$），论文 Proposition 6 因此由内核核验，抽象装配定理的 `hattains` 假设也随之消去。
+
+**信任边界（论文第 4 节表 4）：** A 层是 Lean 4.36.0 内核证明，即主定理的信任基，信任 Lean 内核以及 Mathlib 中实数、矩阵与有限类型的定义。B 层是独立 Python 精确重放（`python3 -B -S`、`NoClarabel`、`fractions.Fraction` 与 160-bit 二进算术），主定理不使用它；它信任 CPython 解释器、标准库整数与有理算术以及重放与模型构造代码，Clarabel 仅离线提议对偶。C 层外部文献常数依赖为空，全部归纳下界都是从 $L_2=-1$、$L_3=-3$ 出发的 Lean 定理。表 2 中的 160-bit Krawczyk 宽度不是 Lean 定理，Lean 证明的是上表中较粗的有理区间；论文表 6 的行族有效性矩阵只针对 B 层归档，内核证明自行证明它用到的每一行。
+
+**独立对照归档：** 198 份证书本体（194 个 `.json.gz` 与 4 个 `level.json`，共 40,919,079 B）已发布为 Zenodo 数据集 DOI [10.5281/zenodo.25580806](https://doi.org/10.5281/zenodo.25580806)，文件 `lj2d_certificates_v1.tar.gz`（215 个文件，40,963,937 B，SHA-256 `7cd5e61626ab40ca848be9c693b0005a4722b25c5e2f00c24ef79e19eb101839`）；对该归档的完整重放 198/198 匹配、0 失败。
+
+**Morse 部分边界：** 同目录下的伴随 Morse 模块 `MorseSeparationAndTransition.lean` 不在四个顶层模块的 import 闭包内。本研究的 Lean 结论只涉及二维 $\mathrm{LJ}_4$–$\mathrm{LJ}_7$，不对三维 Morse 团簇作任何陈述；论文仅在展望中提到 Morse 团簇。
+
+**形式化细节：** Mathlib 中 $0^{-1}=0$，若 `GlobalMinimizer` 对全部 $(\mathbb{R}^2)^N$ 量化，碰撞构型会得到虚假的两体能 $V(0)=0$；因此 `GlobalMinimizer`、`congruent_globalMinimizer` 与 8 条顶层定理都只在 `CollisionFree` 构型上量化，而抽象矩阵刚性、切片 Hessian 矫顽性以及对碰撞不敏感的两体能量预算引理（如 `lj2d_sublevel_star_budget_rmin`）无需该假设。
+
+**复现命令（论文第 5 节，在仓库根目录执行）：**
+
+```bash
+lake build Conjectures.MorseAnd2DLJ.LJ4Complete \
+  Conjectures.MorseAnd2DLJ.LJ5Unique \
+  Conjectures.MorseAnd2DLJ.LJ6Complete \
+  Conjectures.MorseAnd2DLJ.LJ7Complete
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MorseAnd2DLJ.LJ4Complete \
+  MorseAnd2DLJ.lj4_global_minimizer_exists \
+  MorseAnd2DLJ.lj4_global_minimizer_unique
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MorseAnd2DLJ.LJ5Complete.Attainment \
+  MorseAnd2DLJ.lj5_global_minimizer_exists
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MorseAnd2DLJ.LJ5Unique \
+  MorseAnd2DLJ.lj5_global_minimizer_unique
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MorseAnd2DLJ.LJ6Complete.Attainment \
+  MorseAnd2DLJ.lj6_global_minimizer_exists
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MorseAnd2DLJ.LJ6Complete \
+  MorseAnd2DLJ.lj6_global_minimizer_unique
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MorseAnd2DLJ.LJ7Complete.Attainment \
+  MorseAnd2DLJ.lj7_global_minimizer_exists
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MorseAnd2DLJ.LJ7Complete \
+  MorseAnd2DLJ.lj7_global_minimizer_unique
+```
+
+每条 `verify_axioms.sh` 命令指定定义所列声明的模块。`lake build Conjectures.MorseAnd2DLJ.Main` 不覆盖这些定理，因为 `Main` 只导入三个基础模块与 Morse 模块。
+
+独立对照（仅需 Python 3.12，无第三方包与数值求解器；命令取自归档 `README.md`）：
+
+```bash
+sha256sum lj2d_certificates_v1.tar.gz
+tar -xzf lj2d_certificates_v1.tar.gz
+cd lj2d_certificates_v1
+sha256sum -c SHA256SUMS.txt
+python3.12 -B -m Conjectures.MorseAnd2DLJ.m8_engine.lj2d.verify_lj2d_4_7 \
+  --through 4 --workers 1
+python3.12 -B -m Conjectures.MorseAnd2DLJ.m8_engine.lj2d.verify_lj2d_4_7 \
+  --workers 4
+```
+
+第一条重放在 $N=4$ 后停止，用于快速检查；第二条以 4 个进程重放 $N=4$–$7$，记录运行耗时 $443.15$ 秒。
 
 ## 五、学术意义与快速导读路线
 
-这项工作给出了二维未截断 Lennard–Jones 势在 $N=5,6,7$ 上完整、可复核的严格基态认证：它补上了从三粒子等边三角形到七粒子魔数中心正六边形的有限团簇成核序列，并把二维谱 Gram 松弛的结构（无迹方向张量锥、秩-2 距离矩、平面高度方向投影）推进到具有实际竞争力的计算规模（$443.15$ 秒、峰值内存 $147.05$ MiB）。其中未启用平面距离投影的 $N=6$ 仅 $41$ 个非候选图就需要 $1841$ 个树节点，而 $N=7$ 借助平面距离投影把 $142$ 个非候选树压缩到 $770$ 个节点（全部 $N=4,5,6,7$ 合计 $190$ 个非候选图共 $2786$ 个树节点），说明维度专用几何约束在规模扩展中的关键作用。同一套 $(d,N)$ 一般化组件也构成把二维认证推进到 $N\ge8$ 以及研究三维变程 Morse 团簇结构相变的直接基础。
+这项工作给出了二维未截断 Lennard–Jones 势在 $N=4,5,6,7$ 上由 Lean 内核完整核验的严格基态认证（原创优先权限于 $N=5,6,7$）：它补上了从三粒子等边三角形到七粒子魔数中心正六边形的有限团簇成核序列，并把二维谱 Gram 松弛的结构（无迹方向张量锥、秩-2 距离矩、平面高度方向投影）推进到具有实际竞争力的计算规模（$443.15$ 秒、峰值内存 $147.05$ MiB）。其中未启用平面距离投影的 $N=6$ 仅 $41$ 个非候选图就需要 $1841$ 个树节点，而 $N=7$ 借助平面距离投影把 $142$ 个非候选树压缩到 $770$ 个节点（全部 $N=4,5,6,7$ 合计 $190$ 个非候选图共 $2786$ 个树节点），说明维度专用几何约束在规模扩展中的关键作用。同一套 $(d,N)$ 一般化组件也构成把二维认证推进到 $N\ge8$ 以及研究三维变程 Morse 团簇结构相变的基础。
 
 快速导读路线（页码对应 18 页版 `main.pdf`）：
 
 | 内容 | 位置（18 页版） | 说明 |
 |---|---|---|
-| 摘要、引言与严格优先权声明 | 摘要与第 1 节（p.1–3） | 研究背景、$N=5,6,7$ 优先权边界与 $N=4$ 自包含说明 |
-| 问题表述与主结果 | 第 2 节（p.3–5） | Theorem 1、Proposition 2；图 1 在 p.5，表 1 与表 2 在 p.6 |
-| 证明架构总览 | 第 3 节（p.5） | 图 2 归纳链与单层流水线（p.5） |
-| 160-bit 见证与 $E_7^*$ 推导 | 3.1 节（p.5–7） | Lemma 3、Theorem 4（p.6）；轮图自同构包含、$C_{6v}$ 对称性、$E_7^*$ 精确有理式 |
-| Tier-3 驻点分离与有限直径 | 3.2 节（p.7–9） | Lemma 5（p.7）、Proposition 6（p.9）；短弱分支消除、轴向力恒等式、$r_{\min}$ 与 $D_N$ |
-| Burnside 普查与顶点删除过滤 | 3.3 节（p.9） | $438\to194$、$190$ 个非候选图 |
-| 二维秩-2 谱 Gram 松弛与精确对偶 | 3.4 节（p.10–11） | $K^{(2)}(W)$、二维距离矩、压缩谱割、44-bit 整数对偶 |
-| 单遍定位、Krawczyk 与 Procrustes 刚性 | 3.5 节（p.11–12） | $322$ 叶、$12$ 定位、$0$ 开叶、$R_{\max}=1/32$；表 3（p.12） |
-| 无求解器精确重放与有限审计 | 4.1 节（p.13–14） | $198$ 份证书、$8718016$ 次端点/角点有限审计；表 5（p.18）行族有效性矩阵 |
-| 形式化框架与三层信任边界 | 第 4 节（p.13–18） | 表 4（p.17）、Lean 模块、`CollisionFree` 细节 |
-| 数据、代码与复现可用性 | 第 5 节（p.14） | 表 6（p.18）清单、重放脚本路径、Lean 编译与公理审计命令、待归档证书说明 |
-| 讨论与展望 | 第 6 节（p.14–15） | 成核路径、算法要点与 $N\ge8$ 展望 |
-| AI 工具声明与参考文献 | p.15–16 | AI 声明与参考文献位于 p.15–16；表 4–6 位于 p.17–18 |
+| 摘要、验证范围框、引言与优先权声明 | 摘要与第 1 节（p.1–3） | 纯 Lean 信任边界、$N=5,6,7$ 优先权边界与 $N=4$ 自包含说明 |
+| 问题表述与主结果 | 第 2 节（p.3–5） | Theorem 1（p.3）、Proposition 2（p.5）；图 1 在 p.5，表 1 与表 2 在 p.6 |
+| 160-bit 见证与 $E_7^*$ 推导 | 3.1 节（p.5–7） | Lemma 3（p.5）、Theorem 4（p.6）；轮图自同构包含、$C_{6v}$ 对称性、$E_7^*$ 精确有理式 |
+| 证明架构图 | 图 2（p.7） | 归纳链、单层流水线、Lean 内核证明与独立归档对照 |
+| Tier-3 驻点分离与有限直径 | 3.2 节（p.7–9） | Lemma 5（p.8）、Proposition 6（p.9）；短弱分支消除、轴向力恒等式、$r_{\min}$ 与 $D_N$ |
+| Burnside 普查与顶点删除过滤 | 3.3 节（p.9–10） | Lemma 7（p.10）；$438\to194$、$190$ 个非候选图 |
+| 二维秩-2 谱 Gram 松弛与精确对偶 | 3.4 节（p.10–11） | Lemma 8（p.10）；$K^{(2)}(W)$、二维距离矩、压缩谱割、44-bit 整数对偶 |
+| 单遍定位、Krawczyk 与 Procrustes 刚性 | 3.5 节（p.11–12） | Lemma 9（p.11）；$322$ 叶、$12$ 定位、$0$ 开叶、$R_{\max}=1/32$；表 3（p.13） |
+| Lean 陈述与三层信任边界 | 第 4 节（p.12–15） | 表 4（p.14）信任边界、表 5（p.15）逐 $N$ 纯 Lean 统计、`CollisionFree` 与形式化细节（p.15） |
+| 独立 Python 重放与有限审计 | 4.1 节（p.13–16） | $198$ 份证书、$8718016$ 次端点/角点有限审计；表 6（p.16）行族有效性矩阵（仅针对归档） |
+| 数据、代码与复现可用性 | 第 5 节（p.15–17） | Zenodo DOI、表 7（p.16）证书清单、Lean 编译与公理审计命令、归档重放命令 |
+| 讨论与展望、AI 工具声明 | 第 6 节（p.17） | 成核路径、算法要点与 $N\ge8$ 展望 |
+| 参考文献 | p.18 | |
 
-**关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)；认证元数据为 [`studies/morse8-global-optimality/evidence/certificates/manifest.json`](../../studies/morse8-global-optimality/evidence/certificates/manifest.json) 与 [`studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json`](../../studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json)。
+**关键文件：** 论文源文件 [`main.tex`](paper/main.tex) 与 [`main.pdf`](paper/main.pdf)；Lean 模块位于 [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)；认证元数据为 [`studies/morse8-global-optimality/evidence/certificates/manifest.json`](../../studies/morse8-global-optimality/evidence/certificates/manifest.json) 与 [`studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json`](../../studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json)；证书本体见 Zenodo DOI [10.5281/zenodo.25580806](https://doi.org/10.5281/zenodo.25580806)。
