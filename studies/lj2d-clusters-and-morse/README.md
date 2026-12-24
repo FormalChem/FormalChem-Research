@@ -35,7 +35,9 @@ The priority claim is restricted to N = 5, 6, 7. N = 4 was proved by Luo (arXiv:
 
 The lower bound holds for every collision-free configuration and the ceiling for the minimizer returned by `ljN_global_minimizer_exists`. Module and line counts cover the `Conjectures.MorseAnd2DLJ` modules in the import closure of the four top-level modules (Mathlib excluded; the three foundation modules are counted under N = 4). The rigid-slice dimension is a Lean theorem only for N = 7.
 
-The exclusion modules state the archived branch-and-bound trees and row weights as Lean literals, prove every row they use valid, and close each leaf with `decide`, `norm_num` and `linarith`. The Lean proof does not read the archive.
+All 190 non-candidate weak graphs are excluded in the kernel. 171 exclusions (N = 4: 1; N = 5: masks 0, 1, 3; N = 6: 25; N = 7: 142) state the archived branch-and-bound trees (and, where used, the archived row weights) as Lean literals, prove every row they use valid, and close each leaf with `decide`, `norm_num` and `linarith`. The other 19 (N = 5: masks 19, 20, 28; N = 6: 16 graphs) are direct inequalities that use no archive data. The Lean proof does not read the archive.
+
+Separation and diameter: the paper's Lemma 5 is stated for every stationary point of the sublevel set and is replayed by the archive. Lean proves r_min ≥ 2237/2500 and diameter ≤ 443/256 for every collision-free X with E_4(X) ≤ U_4 (`lj4_sublevel_bounds`); for N = 5, 6, 7 it proves r_min ≥ 2237/2500 only for global minimizers (`GlobalMinimizer`), with diameter ≤ 589/256, 1373/512 and 12/5 (`lj5_global_minimizer_bounds`, `lj6_global_minimizer_bounds`, `Seven.diameter_bound`; the archive value for N = 7 is 1225/512). The candidate masks 1, 21, 685, 43,868 have 1, 3, 6, 9 weak edges.
 
 The companion Morse module `MorseSeparationAndTransition.lean` in the same directory is not in the import closure of the four top-level modules. None of the Lean results above concerns three-dimensional Morse clusters; the paper mentions them only in its outlook.
 
@@ -74,16 +76,16 @@ bash scripts/verify_axioms.sh --profile standard_only \
 
 Each `verify_axioms.sh` call names the module that defines the listed declarations. `lake build Conjectures.MorseAnd2DLJ.Main` does not cover these theorems: `Main` imports only the three foundation modules and the Morse module.
 
-Independent cross-check from the Zenodo archive (Python 3.12 only, no third-party packages or numerical solver; commands from the archive's `README.md`):
+Independent cross-check from the Zenodo archive (Python 3.12 only, no third-party packages or numerical solver; commands from the archive's `README.md`, with `-S` added so that no third-party `site-packages` can be imported):
 
 ```bash
 sha256sum lj2d_certificates_v1.tar.gz
 tar -xzf lj2d_certificates_v1.tar.gz
 cd lj2d_certificates_v1
 sha256sum -c SHA256SUMS.txt
-python3.12 -B -m Conjectures.MorseAnd2DLJ.m8_engine.lj2d.verify_lj2d_4_7 \
+python3.12 -B -S -m Conjectures.MorseAnd2DLJ.m8_engine.lj2d.verify_lj2d_4_7 \
   --through 4 --workers 1
-python3.12 -B -m Conjectures.MorseAnd2DLJ.m8_engine.lj2d.verify_lj2d_4_7 \
+python3.12 -B -S -m Conjectures.MorseAnd2DLJ.m8_engine.lj2d.verify_lj2d_4_7 \
   --workers 4
 ```
 
@@ -91,22 +93,22 @@ The first replay stops after N = 4; the second replays N = 4–7 and took 443.15
 
 ## Contents
 
-- `paper/` — 18-page manuscript source, bibliography and compiled `main.pdf`.
+- `paper/` — 19-page manuscript source, bibliography and compiled `main.pdf`.
 
-## Page guide (18-page PDF)
+## Page guide (19-page PDF)
 
 | Content | Page |
 |---|---|
-| Abstract and trust-boundary box | 1 |
-| Section 1 (introduction, priority and trust statement) | 2–3 |
+| Abstract | 1 |
+| Trust-boundary box and Section 1 (introduction, priority and trust statement) | 2–3 |
 | Section 2 (Theorem 1, Proposition 2); Figure 1; Tables 1–2 | 3–6 |
 | Section 3.1–3.2 (witness, Lemma 3, Theorem 4; separation and attainment, Lemma 5, Proposition 6); Figure 2 | 5–9 |
-| Section 3.3–3.5 (weak-graph census, spectral Gram relaxations, localization; Lemmas 7–9); Table 3 | 9–13 |
-| Section 4 (Lean statements, trust boundary, formalization details); Table 4 (trust layers), Table 5 (per-N Lean statistics) | 12–15 |
+| Section 3.3–3.5 (weak-graph census, spectral Gram relaxations, localization; Lemmas 7–9); Table 3 | 10–13 |
+| Section 4 (Lean statements, trust boundary, formalization details); Table 4 (trust layers), Table 5 (per-N Lean statistics) | 13–16 |
 | Section 4.1 (independent Python replay, finite audits, row-family validity); Table 6 | 13–16 |
-| Section 5 (Zenodo archive, build and audit commands, archive replay commands); Table 7 | 15–17 |
-| Section 6 (discussion) and AI declaration | 17 |
-| References | 18 |
+| Section 5 (Zenodo archive, build and audit commands, archive replay commands); Table 7 | 16–17 |
+| Section 6 (discussion) and AI declaration | 17–18 |
+| References | 18–19 |
 
 ## See also
 
