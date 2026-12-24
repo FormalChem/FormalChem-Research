@@ -464,7 +464,7 @@ the step is enzymatic.
     point $u$ forces $u$ itself to be a positive equilibrium, with throughput taken at
     $u$ (the Lean statement is $(N).\mathrm{IsPosEquilibrium}\;k\;u$); persistence,
     membership in the same stoichiometric compatibility class, and uniqueness of the
-    positive equilibrium then give $u=x^*$, and geometric convergence follows from
+    positive equilibrium then give $u=x^*$, and global convergence follows from
     \lean{tendsto\_of\_cluster\_equilibrium}. The complex-balance remark is thus an
     explanation of the Lyapunov choice, not a gap in the formalism.
   \item \emph{At most one step per enzyme}
@@ -1637,8 +1637,10 @@ $Q(\varphi,u)$ and $R(\varphi,u)$ are affine in $t$ with these slopes;
 \lean{upper\_root\_on\_line} shows that if $\mathrm{qSlope}=0$ then $u_+$ stays
 constant along the line, because $Q(\varphi,u)=0$ persists and $R(\varphi,u)$ cannot
 change sign (a zero of $R$ at some intermediate $t$ would give a closed
-right-half-plane root $i\sqrt u$ of $g^+$, contradicting
-Proposition~\ref{prop:gplus-stable}). The leading coefficients at infinity are
+right-half-plane root $i\sqrt u$ of $g^+$, contradicting the extension of
+Proposition~\ref{prop:gplus-stable}(2) to the core-positive cone in
+Section~\ref{sec:v31-tree}, formalized as
+\lean{vassena\_gPlus\_hurwitz\_corePositive}). The leading coefficients at infinity are
 \[
   \mathrm{d}_0^{\mathrm{lead}}:=\operatorname{ResD}_0(\dot{\mathfrak{c}}_1,\dot{\mathfrak{c}}_2,\dot{\mathfrak{c}}_3,\dot{\mathfrak{c}}_4,\dot P_5),
   \qquad
@@ -1659,25 +1661,34 @@ then $\mathrm{rSlope}(u_+)-\dot N_6\ge0$. Its proof uses the two resultant ident
 \]
 where $E(z)=\dot P_6-\dot{\mathfrak{c}}_4z+\dot{\mathfrak{c}}_2z^2$ and the
 second root at infinity is $l=\dot{\mathfrak{c}}_3/\dot{\mathfrak{c}}_1-u_+$;
-the bounds $E(l)\le0\le E(u_+)$ follow from the interlacing of the roots of $R$
-along the ray, and $\mathrm{bandSlope}\ge0$ gives $6\dot N_6\le\dot P_6$. If
-$\mathrm{rSlope}(u_+)-\dot N_6<0$, then $\dot N_6>0$ and
-$\dot P_6>0$, and either resultant identity has the wrong sign, contradicting
-nonnegativity of the leading form. For the reduction itself, Lean's
-\lean{affine\_pair\_reduction} picks a nonzero direction with
-$\mathrm{qSlope}=0$ (a linear equation in $(\dd x,\dd y)$) and reverses it if
-necessary so that $0\le\dot N_6-\mathrm{rSlope}(u_+)$; write
-$\beta:=\mathrm{rSlope}(u_+)-\dot N_6\le0$. If
+along the ray one has $\dot P_5\ge0$ (Lean's \lean{hE}) because $P_5>0$ at
+positive parameter values, the bounds $E(l)\le0\le E(u_+)$ follow from the
+interlacing of the roots of $R$ along the ray, and $\mathrm{bandSlope}\ge0$
+gives $6\dot N_6\le\dot P_6$. If $\mathrm{rSlope}(u_+)-\dot N_6<0$, then
+$\dot N_6>0$ and $\dot P_6>0$, and either resultant identity has the wrong
+sign, contradicting nonnegativity of the leading form. For the reduction
+itself, Lean's \lean{affine\_pair\_reduction} selects a nonzero direction with
+$\mathrm{qSlope}=0$ (a linear equation in $(\dd x,\dd y)$) and
+$0\le\dot N_6-\mathrm{rSlope}(u_+)$; writing
+$\beta:=\mathrm{rSlope}(u_+)-\dot N_6\le0$, the selected direction satisfies
+the disjunction
+\[
+  \beta<0 \quad\lor\quad \dd x<0 \quad\lor\quad \dd y<0.
+\]
+Indeed, if $\beta=0$ while $\dd x,\dd y\ge0$, one reverses the direction:
+$\beta$ is linear in $(\dd x,\dd y)$, so reversing preserves $\beta=0$ and
+$\mathrm{qSlope}=0$, while the negated nonlinear direction has at least one
+negative component because $(dx,dy)\ne(0,0)$. If
 $\min(\dd x,\dd y,\mathrm{bandSlope})<0$, the ray reaches the first boundary of
 the cone $x\ge0$, $y\ge0$, $P_6-6N_6\ge0$ at distance $t\ge0$ (Lean
 \lean{line\_first\_boundary}); using \lean{upper\_root\_on\_line}, the affine
 evolution of $R-N_6$ and the boundary hypotheses at $x=0$, $y=0$ and
 $P_6=6N_6$, one transfers $N_6\le R(u_+)$ back to the starting point. Otherwise
-$\dd x,\dd y,\mathrm{bandSlope}\ge0$; since the chosen direction is nonzero and
-$\beta\le0$, one then has $\beta<0$ and $\dd x+\dd y>0$, so the ray certificate
-fails: \lean{ray\_gap\_slope} gives $0\le\beta$, a contradiction. (The boundary
-branch is therefore driven by the sign of $\min(\dd x,\dd y,\mathrm{bandSlope})$,
-not by the sign of $\beta$ alone.) The specializations with a $D_0^+$ or $H$ leading certificate are
+$\dd x,\dd y,\mathrm{bandSlope}\ge0$; then the disjunction forces $\beta<0$
+(and hence $\dd x+\dd y>0$, since $\beta=0$ on $(0,0)$), so the ray certificate
+fails: \lean{ray\_gap\_slope} gives $0\le\beta$, a contradiction. Thus the
+boundary branch is governed by the sign of
+$\min(\dd x,\dd y,\mathrm{bandSlope})$, in agreement with Section~\ref{sec:v31-tree}. The specializations with a $D_0^+$ or $H$ leading certificate are
 \lean{affine\_pair\_reduction\_D0Ray} and \lean{affine\_pair\_reduction\_HRay};
 the direction choice and boundary transfer are in
 \lean{VassenaFaceCore16D.lean} together with \lean{d0Leading},
