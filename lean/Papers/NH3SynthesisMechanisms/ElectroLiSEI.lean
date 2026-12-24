@@ -361,8 +361,9 @@ theorem underpotential_window_width (C : LithiumCell) :
       C.R * C.T / C.F * Real.log (1 / C.activity) ∧
     0 < C.equilibrium C.activity - C.equilibrium 1 := by
   unfold LithiumCell.equilibrium
-  rw [NernstEquation.nernst_at_unit_quotient,
-    NernstEquation.nernst_eq_standard_add_log_inv C.alloy_activity.1, one_mul,
+  rw [NernstEquation.nernst_at_unit_quotient C.R_pos C.T_pos one_pos C.F_pos,
+    NernstEquation.nernst_eq_standard_add_log_inv C.R_pos C.T_pos one_pos C.F_pos
+      C.alloy_activity.1, one_mul,
     add_sub_cancel_left]
   exact ⟨rfl, mul_pos (div_pos (mul_pos C.R_pos C.T_pos) C.F_pos)
     (Real.log_pos ((one_lt_div C.alloy_activity.1).mpr C.alloy_activity.2))⟩
