@@ -1,0 +1,576 @@
+\subsection{The 18-step continuum operator lower bound}
+\label{sec:chain}
+This subsection proves inequality \eqref{eq:lower} and the trial bound for the exact
+energy. The proofs use only the standard operator facts collected in
+Lemma~\ref{lem:tools}, the hydrogen spectrum, and the numerical hypothesis of
+Section~\ref{sec:sturmian}. Each step names the scalar inequalities that the Lean module
+receives as interface fields and then composes (Section~\ref{sec:verification}); every
+numerical constant is derived in the text and can be checked by hand.
+
+\paragraph{Conventions.}
+Scale lengths by $1/Z$ and energies by $Z^{2}$, and put $t=1/Z$. Write $T=-\Delta$ and
+$h=-\tfrac12\Delta-1/|\mathbf r|$ on $L^{2}(\R^{3})$. By the averaging step in
+Step~\ref{st:mullerlower} it suffices to treat a full 1-RDM of the form $\gamma\otimes\mathbb 1_{\C^{2}}$
+with a rotation-invariant \emph{per-spin spatial} density matrix $\gamma$,
+$0\le\gamma\le\mathbb 1$, $\Tr\gamma=5$, $\Tr(T\gamma)<\infty$. For spatial kernels put
+\begin{equation}
+J(f,g)=\iint\frac{\overline{f(\mathbf r)}g(\mathbf r')}{|\mathbf r-\mathbf r'|}\dd\mathbf r\dd\mathbf r',\quad
+J[f]=J(f,f),\quad
+\X(A,B)=\iint\frac{\overline{A(\mathbf r,\mathbf r')}B(\mathbf r,\mathbf r')}{|\mathbf r-\mathbf r'|}\dd\mathbf r\dd\mathbf r',
+\label{eq:chain-notation}
+\end{equation}
+$\X(A)=\X(A,A)$, and $\rho_{G}(\mathbf r)=G(\mathbf r,\mathbf r)$; $J[\rho]$ is the Coulomb energy written $D[\rho]$ in \eqref{eq:muller}, renamed here to avoid a clash with the operator $D$ below. Since the spin
+factor doubles traces and densities, \eqref{eq:muller} becomes, in scaled units,
+\begin{equation}
+\frac{\EM[\gamma\otimes\mathbb 1_{\C^2}]}{Z^{2}}=\mathcal E_{t}(\gamma):=
+2\Tr(h\gamma)+t\big(2J[\rho_{\gamma}]-\X(\gamma^{1/2})\big).
+\label{eq:scaled-muller}
+\end{equation}
+We also use the Hartree--Fock value $\mathcal E^{\mathrm{HF}}_{t}(G)=2\Tr(hG)+t(2J[\rho_G]-\X(G))$
+of a projection $G$. All kernels below are self-adjoint operators, so all values of $\X$ and
+$D$ that occur are real. We write $\norm{X}_{\HS}$ for Hilbert--Schmidt norms and
+$\norm{\nabla X}_{\HS}:=\norm{T^{1/2}X}_{\HS}$, so that
+$\norm{\nabla X}_{\HS}^{2}=\Tr(X^{*}TX)=\iint|\nabla_{\mathbf r}X(\mathbf r,\mathbf r')|^{2}$.
+
+\paragraph{Hydrogenic core.}
+Let $o_{1},\dots,o_{5}$ be the hydrogen orbitals $1s,2s,2p_{x,y,z}$ with eigenvalues
+$\varepsilon_{1}=-\tfrac12$ and $\varepsilon_{2}=\dots=\varepsilon_{5}=-\tfrac18$. Let $P$ be
+their spectral projection and $Q=\mathbb 1-P$, and put $D:=h+\tfrac18$. Then $D$ commutes with $P$,
+and $PDP$ has eigenvalues $-\tfrac38,0,0,0,0$, so $-\tfrac38P\le PDP\le0$. On $Q$, the discrete
+spectrum of $h$ consists of hydrogen levels with principal quantum number at least $3$ in every
+angular sector, and the essential spectrum is $[0,\infty)$. Hence
+\begin{equation}
+QDQ\;\ge\;\Big(\frac18-\frac1{18}\Big)Q=\frac5{72}\,Q .
+\label{eq:gap}
+\end{equation}
+The virial identity $\langle o,To\rangle=-2\varepsilon$ gives
+$\Tr(TP)=1+\tfrac14+3\cdot\tfrac14=2$, and since $PTP\ge0$ has rank five,
+$\norm{PTP}_{\op}\le\Tr(PTP)=2$. The reference value is
+$\mathcal E_{t}(P)=\mathcal E^{\mathrm{HF}}_{t}(P)=\mathsf{scaledCore}(t)=-2+\tfrac{2455271}{279936}\,t$;
+its constant term is $2\sum_{i}\varepsilon_{i}=-2$.
+
+\begin{lemma}[Operator tools]
+\label{lem:tools}
+Let $\mathbf a\in\R^{3}$, $f\in H^{1}(\R^{3})$ and $\alpha>0$.
+\begin{enumerate}[label=(T\arabic*),leftmargin=*]
+\item \emph{Hardy:} $\int|f|^{2}|\mathbf r-\mathbf a|^{-2}\le4\int|\nabla f|^{2}$.
+\item \emph{Hydrogen bound:} $-\alpha\Delta-|\mathbf r-\mathbf a|^{-1}\ge-1/(4\alpha)$. In
+particular $h\ge T/4-1$, hence $D\ge T/4-\tfrac78$. For two particles,
+$|\mathbf r_{1}-\mathbf r_{2}|^{-1}\le\tfrac12(T_{1}+T_{2})+\tfrac14$.
+\item \emph{Coulomb Cauchy--Schwarz:} for Hilbert--Schmidt kernels $A,B$ with
+$\norm{\nabla A}_{\HS}<\infty$,
+$\iint|A|^{2}|\mathbf r-\mathbf r'|^{-2}\le4\norm{\nabla A}_{\HS}^{2}$,
+$|\X(A,B)|\le2\norm{\nabla A}_{\HS}\norm{B}_{\HS}$ and
+$0\le\X(A)\le2\norm{A}_{\HS}\norm{\nabla A}_{\HS}$.
+\item \emph{Potential of a projection:} if $G$ is an orthogonal projection of rank $k$ then
+$0\le V_{G}:=\rho_{G}*|\cdot|^{-1}\le2\sqrt{k\Tr(TG)}$ pointwise.
+\item \emph{Positivity:} $J[f]\ge0$ for complex $f$; if $X\ge0$ then
+$|\Tr(XY)|\le\norm{Y}_{\op}\Tr X$; if $X\ge0$ and $Y\ge Y'$ then $\Tr(XY)\ge\Tr(XY')$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(T1) is the classical Hardy inequality, translated to $\mathbf a$. (T2): the operator
+$-\alpha\Delta-1/|\mathbf r|$ is a hydrogen Hamiltonian with mass $1/(2\alpha)$, whose ground
+energy is $-1/(4\alpha)$; translation does not change the spectrum. With $\alpha=\tfrac14$,
+$h=\tfrac14T+(\tfrac14T-1/|\mathbf r|)\ge T/4-1$, and adding $\tfrac18$ gives the bound for $D$.
+For two particles use $\mathbf s=\mathbf r_{1}-\mathbf r_{2}$ and
+$\mathbf c=(\mathbf r_{1}+\mathbf r_{2})/2$. Then $T_{1}+T_{2}=-\tfrac12\Delta_{\mathbf c}-2\Delta_{\mathbf s}\ge-2\Delta_{\mathbf s}$, and
+(T2) with $\alpha=1$ in $\mathbf s$ gives
+$|\mathbf s|^{-1}\le-\Delta_{\mathbf s}+\tfrac14\le\tfrac12(T_{1}+T_{2})+\tfrac14$.
+(T3): apply (T1) in $\mathbf r$ with $\mathbf a=\mathbf r'$ and integrate over $\mathbf r'$. Then
+Cauchy--Schwarz on
+$\iint(|A|/|\mathbf r-\mathbf r'|)\,|B|$ gives the two remaining bounds; $\X(A)\ge0$ by
+(T5) applied to the pair densities below. (T4): with orthonormal $\varphi_{j}$ spanning
+$\operatorname{ran}G$,
+$V_{G}(\mathbf a)=\sum_{j}\int|\varphi_{j}|^{2}/|\mathbf r-\mathbf a|\le\sum_{j}\norm{\varphi_{j}}\,\norm{\varphi_{j}/|\cdot-\mathbf a|}
+\le2\sum_{j}\norm{\nabla\varphi_{j}}\le2\sqrt{k}\big(\sum_{j}\norm{\nabla\varphi_{j}}^{2}\big)^{1/2}$,
+using (T1) and Cauchy--Schwarz. (T5): $J[f]=4\pi\int|\hat f(\mathbf k)|^{2}|\mathbf k|^{-2}\dd\mathbf k$ in a suitable Fourier normalisation; the
+trace statements follow from $\Tr(XY)=\Tr(X^{1/2}YX^{1/2})$.
+\end{proof}
+
+For the density matrix $\gamma$ put
+\[
+e:=\Tr(Q\gamma Q)=\Tr\big(P(\mathbb 1-\gamma)P\big),\qquad
+\delta:=\Tr\big(D(\gamma-P)\big),\qquad A:=\gamma^{1/2}-P;
+\]
+the two expressions for $e$ agree because $\Tr\gamma=\Tr P=5$. Here $e$ is the
+\emph{virtual occupation defect} and $\delta$ the \emph{shifted one-body excess}; since
+$\Tr(\gamma-P)=0$, $2\Tr\big(h(\gamma-P)\big)=2\delta$.
+
+\begin{step}[Spectral gap]
+\label{st:gap}
+With $\delta_{Q}:=\Tr(QDQ\cdot Q\gamma Q)$ and
+$\delta_{P}:=\Tr\big((-PDP)\cdot P(\mathbb 1-\gamma)P\big)$,
+\[
+\delta=\delta_{Q}+\delta_{P},\qquad \delta_{Q}\ge\tfrac5{72}\,e,\qquad\delta_{P}\ge0,\qquad
+\text{hence}\quad\delta\ge0,\quad e\le\tfrac{72}{5}\,\delta\le15\,\delta .
+\]
+\end{step}
+\begin{proof}
+Because $D$ commutes with $P$, $\Tr(D(\gamma-P))=\Tr(QDQ\,Q\gamma Q)+\Tr(PDP\,P(\gamma-\mathbb 1)P)$,
+which is the split. Since $Q\gamma Q\ge0$ and \eqref{eq:gap} holds, (T5) gives
+$\delta_{Q}\ge\frac5{72}\Tr(Q\gamma Q)$. Since $-PDP\ge0$ and
+$P(\mathbb 1-\gamma)P\ge0$, also $\delta_{P}\ge0$. Lean fields: \texttt{spectral\_cost},
+\texttt{core\_cost}, \texttt{split\_cost}; theorem \texttt{spectral\_gap}.
+\end{proof}
+
+\begin{step}[Localisation norms]
+\label{st:norms}
+\[
+\begin{gathered}
+\norm{\gamma-P}_{1}\le2e+2\sqrt{5e}\le4\sqrt{5e}\le36\sqrt\delta,\qquad
+\norm{\gamma-P}_{\HS}^{2}\le2e,\\
+\norm{A}_{\HS}\le6\sqrt\delta,\qquad
+\norm{\nabla A}_{\HS}\le16\sqrt\delta .
+\end{gathered}
+\]
+\end{step}
+\begin{proof}
+\emph{Trace norm.} Decompose
+$\gamma-P=Q\gamma Q-P(\mathbb 1-\gamma)P+P\gamma Q+Q\gamma P$. The diagonal blocks are
+nonnegative with traces $e$ and $e$. By H\"older's inequality for Schatten norms,
+$\norm{P\gamma Q}_{1}=\norm{(P\gamma^{1/2})(\gamma^{1/2}Q)}_{1}\le\norm{P\gamma^{1/2}}_{\HS}\norm{\gamma^{1/2}Q}_{\HS}
+=\sqrt{\Tr(P\gamma P)}\sqrt{\Tr(Q\gamma Q)}\le\sqrt{5e}$, using $\Tr(P\gamma P)=5-e\le5$; the
+same holds for $Q\gamma P$. Thus $\norm{\gamma-P}_{1}\le2e+2\sqrt{5e}$. Since $0\le e\le5$,
+$e=\sqrt e\sqrt e\le\sqrt{5e}$, giving $4\sqrt{5e}$. Finally
+$(4\sqrt{5e})^{2}=80e\le1200\,\delta\le1296\,\delta=(36\sqrt\delta)^{2}$ by Step~\ref{st:gap}.
+
+\emph{Hilbert--Schmidt norms.} From $\gamma^{2}\le\gamma$,
+$\norm{\gamma-P}_{\HS}^{2}=\Tr\gamma^{2}-2\Tr(P\gamma P)+\Tr P\le5-2(5-e)+5=2e$. From
+$\gamma^{1/2}\ge\gamma$ (as $0\le\gamma\le\mathbb 1$),
+$\norm{A}_{\HS}^{2}=\Tr\gamma-2\Tr(P\gamma^{1/2}P)+\Tr P\le10-2(5-e)=2e\le30\,\delta\le36\,\delta$.
+
+\emph{Gradients.} Since $QA=Q\gamma^{1/2}$,
+$\norm{\nabla QA}_{\HS}^{2}=\Tr(T\,Q\gamma Q)$. Testing $D\ge T/4-\frac78$ (T2) against
+$Q\gamma Q\ge0$ gives
+$\Tr(TQ\gamma Q)\le4\delta_{Q}+\frac72e\le4\delta+\frac72\cdot15\delta=56.5\,\delta\le64\,\delta$.
+Also $\norm{\nabla PA}_{\HS}^{2}=\Tr(A^{*}PTPA)\le\norm{PTP}_{\op}\norm{A}_{\HS}^{2}\le2\cdot30\,\delta\le64\,\delta$.
+Thus $\norm{\nabla A}_{\HS}\le\norm{\nabla QA}_{\HS}+\norm{\nabla PA}_{\HS}\le8\sqrt\delta+8\sqrt\delta$.
+Lean fields: \texttt{trace\_norm}, \texttt{hs\_norm}, \texttt{sqrt\_hs}, \texttt{grad\_virtual},
+\texttt{grad\_core}, \texttt{grad\_split}; theorems \texttt{localization\_norms},
+\texttt{trace\_sqrt\_bound}.
+\end{proof}
+
+\begin{step}[Core Coulomb bounds]
+\label{st:core}
+With $V_{P}=\rho_{P}*|\cdot|^{-1}$ and the exchange operator $K_{P}$ with kernel
+$P(\mathbf r,\mathbf r')/|\mathbf r-\mathbf r'|$,
+\[
+0\le V_{P}\le2\sqrt{10}\le7,\qquad \norm{K_{P}}_{\op}\le\norm{K_{P}}_{\HS}\le2\sqrt2\le3 .
+\]
+\end{step}
+\begin{proof}
+(T4) with $k=5$ and $\Tr(TP)=2$ gives $2\sqrt{10}\approx6.325\le7$, since $10\le(7/2)^{2}$. The first
+bound of (T3) with $A=P$ gives
+$\norm{K_{P}}_{\HS}^{2}=\iint|P|^{2}|\mathbf r-\mathbf r'|^{-2}\le4\Tr(PTP)=8$, and
+$2\sqrt2\le3$ since $8\le9$. The constants $7$ and $3$ are roundings of the derived bounds.
+Lean: \texttt{core\_coulomb}.
+\end{proof}
+
+\begin{step}[Prelocalisation]
+\label{st:preloc}
+If $\mathcal E_{t}(\gamma)\le\mathcal E_{t}(P)$, then
+$2\delta\le t\big(1044\sqrt\delta+192\,\delta\big)$.
+\end{step}
+\begin{proof}
+Insert $\gamma=P+(\gamma-P)$ into the direct term and $\gamma^{1/2}=P+A$ into the exchange
+term of \eqref{eq:scaled-muller}. Bilinearity gives the exact expansion
+\begin{equation}
+\mathcal E_{t}(\gamma)-\mathcal E_{t}(P)=2\delta+t\big(4j_{1}+2j_{2}-2x_{1}-x_{2}\big),
+\label{eq:prelocal-expansion}
+\end{equation}
+with $j_{1}=J(\rho_{P},\rho_{\gamma-P})=\Tr\big(V_{P}(\gamma-P)\big)$,
+$j_{2}=J[\rho_{\gamma-P}]\ge0$, $x_{1}=\X(P,A)=\Tr(K_{P}A)$ and $x_{2}=\X(A)\ge0$. The factors
+$4=2\cdot2$ and $2$ are the spin factors of the direct and exchange cross terms. By (T5) and
+Steps~\ref{st:norms}--\ref{st:core},
+$|j_{1}|\le\norm{V_{P}}_{\infty}\norm{\gamma-P}_{1}\le7\cdot36\sqrt\delta$ and
+$|x_{1}|\le\norm{K_{P}}_{\HS}\norm{A}_{\HS}\le3\cdot6\sqrt\delta$. By (T3),
+$x_{2}\le2\norm{A}_{\HS}\norm{\nabla A}_{\HS}\le2\cdot6\cdot16\,\delta$. Since the left side of
+\eqref{eq:prelocal-expansion} is $\le0$ and $j_{2}\ge0$,
+\[
+2\delta\le t\big(-4j_{1}+2x_{1}+x_{2}\big)\le t\big((4\cdot7\cdot36+2\cdot3\cdot6)\sqrt\delta+2\cdot6\cdot16\,\delta\big)
+=t\big(1044\sqrt\delta+192\,\delta\big).
+\]
+Thus $1044=1008+36$ collects the direct cross term $\norm{V_{P}}_{\infty}\norm{\gamma-P}_{1}$
+and the exchange cross term $\norm{K_{P}}_{\HS}\norm{A}_{\HS}$, and $192$ is the Hardy bound
+$2\norm{A}_{\HS}\norm{\nabla A}_{\HS}$ for $\X(A)$. Lean: field \texttt{expansion};
+\texttt{prelocalization}, \texttt{loss\_constants}.
+\end{proof}
+
+\begin{step}[Localisation]
+\label{st:loc}
+Under Step~\ref{st:preloc} and $0<t\le10^{-6}$,
+\[
+\begin{gathered}
+\sqrt\delta\le1100\,t,\qquad \delta\le1100^{2}t^{2}=1{,}210{,}000\,t^{2},\qquad \delta\le2t,\\
+\delta^{2}\le2t\delta,\qquad e<\tfrac18,\qquad \norm{\gamma-P}_{\op}<\tfrac12 .
+\end{gathered}
+\]
+\end{step}
+\begin{proof}
+Since $192t\le1$, Step~\ref{st:preloc} gives $2\delta\le1044t\sqrt\delta+\delta$, i.e.
+$\delta\le1044t\sqrt\delta$. If $\delta>0$, divide by $\sqrt\delta$:
+$\sqrt\delta\le1044t\le1100t$. (Dividing before absorbing would give the sharper
+$\sqrt\delta\le1044t/(2-192t)$, which is not used.) Then $\delta\le1100^{2}t^{2}$, and
+$1100^{2}t\le1.21\le2$ gives $\delta\le2t$ and $\delta^{2}\le2t\delta$. Next
+$e\le15\delta\le15\cdot1.21\cdot10^{-6}<\frac18$, and
+$\norm{\gamma-P}_{\op}\le\norm{\gamma-P}_{\HS}\le\sqrt{2e}<\frac12$. Lean:
+\texttt{prelocalization\_quadratic}, \texttt{localized\_quadratic\_loss},
+\texttt{localized\_spectral\_cut}.
+\end{proof}
+
+\begin{step}[Rounding]
+\label{st:rounding}
+Let $R:=\mathbb 1_{(1/2,1]}(\gamma)$, $H:=R(\mathbb 1-\gamma)$, $B:=(\mathbb 1-R)\gamma$,
+$\eta:=\Tr H$, $e_{R}:=\Tr(QRQ)$ and $w:=\Tr(QDQ\cdot QRQ)$. Under Step~\ref{st:loc}, $R$ has
+the core multiplicities in every angular sector (rank $2,1,0$ for $l=0,1,\ge2$), so
+$\Tr R=5$, $\gamma=R-H+B$, $\Tr B=\eta$, and
+\[
+\eta\le e\le15\,\delta,\qquad w\le2\,\delta,\qquad e_{R}\le30\,\delta,\qquad
+\Tr(TQRQ)\le113\,\delta .
+\]
+\end{step}
+\begin{proof}
+\emph{Multiplicities.} $\gamma$, $P$ and hence $R$ commute with rotations, so all three
+preserve each angular sector. Let $\epsilon:=\norm{\gamma-P}_{\op}<\frac12$. If
+$x\in\operatorname{ran}P$, $\norm x=1$, then
+$\langle x,\gamma x\rangle\ge1-\epsilon>\frac12$, so $x\notin\operatorname{ran}(\mathbb 1-R)$, on
+which $\gamma\le\frac12$. Hence $R$ is injective on $\operatorname{ran}P$. If
+$y\in\operatorname{ran}R$, $\norm y=1$, then $\langle y,\gamma y\rangle>\frac12$, while
+$\langle y,\gamma y\rangle\le\langle y,Py\rangle+\epsilon$, so $Py\ne0$. Hence $P$ is injective
+on $\operatorname{ran}R$. In each sector the two ranks are therefore equal (Lean:
+\texttt{cut\_forward}, \texttt{cut\_backward}, \texttt{rounding\_angular\_multiplicities}).
+Thus $\Tr R=5$, and $\Tr B=\Tr\gamma-\Tr(R\gamma)=\Tr R-\Tr(R\gamma)=\eta$. Since $\gamma$ commutes
+with $R$, $H$ and $B$ are nonnegative and $\gamma=R-H+B$.
+
+\emph{Ky Fan.} $R$ projects onto the five largest eigenvalues of $\gamma$, counted with
+multiplicity, so by Ky Fan's maximum principle $\Tr(R\gamma)\ge\Tr(P\gamma)=5-e$. Hence $\eta\le e$.
+
+\emph{Occupied lower bound.} The eigenvalues $\lambda_{k}$ of $\gamma$ on $\operatorname{ran}R$
+satisfy $1-\lambda_{k}\le\sum_{k'}(1-\lambda_{k'})=\eta$. Hence $\gamma\ge\gamma R\ge(1-\eta)R$ and
+$Q\gamma Q\ge(1-\eta)QRQ$. With $QDQ\ge0$ and (T5),
+$\delta\ge\delta_{Q}\ge(1-\eta)w$. As $\eta\le e<\frac18$, $w\le\delta/(1-\eta)\le2\delta$.
+
+\emph{Gap and kinetic bounds.} By \eqref{eq:gap}, $\frac5{72}e_{R}\le w$, so
+$e_{R}\le\frac{72}{5}\cdot2\delta=28.8\,\delta\le30\,\delta$. By (T2) tested on $QRQ$,
+$\Tr(TQRQ)\le4w+\frac72e_{R}\le8\delta+105\delta=113\,\delta$. Lean fields: \texttt{ky\_fan},
+\texttt{occupied\_bound}, \texttt{spectral\_bound}, \texttt{kinetic\_bound}; theorem
+\texttt{rounding}.
+\end{proof}
+
+\begin{step}[Rounding norms]
+\label{st:rnorm}
+With $b:=B^{1/2}=(\mathbb 1-R)\gamma^{1/2}$,
+\[
+\norm{R-P}_{\HS}\le8\sqrt\delta,\quad \norm{\nabla R}_{\HS}<3,\quad
+\norm{\nabla(R-P)}_{\HS}\le19\sqrt\delta,\quad \norm{b}_{\HS}\le4\sqrt\delta,\quad
+\norm{\nabla b}_{\HS}\le8\sqrt\delta .
+\]
+\end{step}
+\begin{proof}
+(i) $\norm{R-P}_{\HS}^{2}=\Tr R+\Tr P-2\Tr(RP)=2\Tr(RQR)=2e_{R}\le60\,\delta\le64\,\delta$.
+(ii) $\norm{\nabla QR}_{\HS}^{2}=\Tr(TQRQ)\le113\,\delta\le121\,\delta$, so
+$\norm{\nabla QR}_{\HS}\le11\sqrt\delta$. Also $\norm{\nabla PR}_{\HS}^{2}=\Tr(PTP\,R)\le\Tr(PTP)=2$, by
+(T5) with $R\le\mathbb 1$. Hence
+$\norm{\nabla R}_{\HS}\le\sqrt2+11\sqrt\delta\le\frac32+11\cdot1100\cdot10^{-6}<3$.
+(iii) $P(R-P)=-P(\mathbb 1-R)$ and $\norm{P(\mathbb 1-R)}_{\HS}^{2}=\Tr(P(\mathbb 1-R)P)=e_{R}$. So
+$\norm{\nabla P(R-P)}_{\HS}^{2}\le\norm{PTP}_{\op}e_{R}\le2e_{R}\le64\,\delta$. With
+$Q(R-P)=QR$, $\norm{\nabla(R-P)}_{\HS}\le11\sqrt\delta+8\sqrt\delta$.
+(iv) $\norm b_{\HS}^{2}=\Tr B=\eta\le15\,\delta\le16\,\delta$.
+(v) Since $[D,P]=0$, $PDP\le0$, $B\le\gamma$ and $QDQ\ge0$,
+$\Tr(DB)=\Tr(QDQ\,QBQ)+\Tr(PDP\,PBP)\le\Tr(QDQ\,QBQ)\le\Tr(QDQ\,Q\gamma Q)=\delta_{Q}\le\delta$.
+Then (T2) gives
+$\norm{\nabla b}_{\HS}^{2}=\Tr(TB)\le4\Tr(DB)+\frac72\eta\le4\delta+52.5\,\delta\le64\,\delta$.
+Lean fields: \texttt{r\_diff\_hs}, \texttt{r\_grad\_virtual}, \texttt{r\_grad},
+\texttt{r\_diff\_grad\_core}, \texttt{r\_diff\_grad}, \texttt{b\_hs}, \texttt{b\_grad},
+\texttt{tail\_cost}, \texttt{kinetic\_b}; theorem \texttt{rounding\_norms}.
+\end{proof}
+
+\begin{step}[Exchange monotonicity]
+\label{st:exmono}
+$\X(\gamma^{1/2})\le\X(R+b)$, and with $U:=QbQ$,
+\[
+\X(R+b)=\X(R)+2\big(k_{U}+c_{\times}\big)+\X(b),\qquad
+k_{U}:=\X(P,U)=\Tr(K_{P}U),\quad c_{\times}:=\X(R,b)-\X(P,U).
+\]
+\end{step}
+\begin{proof}
+Let $\gamma=\sum_{k}\lambda_{k}|\varphi_{k}\rangle\langle\varphi_{k}|$ be the natural-orbital
+expansion. Then $\gamma^{1/2}=\sum_{k}\sqrt{\lambda_{k}}|\varphi_{k}\rangle\langle\varphi_{k}|$ and
+$R+b=\sum_{k}\mu_{k}|\varphi_{k}\rangle\langle\varphi_{k}|$ with $\mu_{k}=1$ if $\lambda_{k}>\frac12$ and
+$\mu_{k}=\sqrt{\lambda_{k}}$ otherwise, so $0\le\sqrt{\lambda_{k}}\le\mu_{k}$. For
+$G=\sum_{k}a_{k}|\varphi_{k}\rangle\langle\varphi_{k}|$ with real $a_{k}$,
+\[
+\X(G)=\sum_{k,k'}a_{k}a_{k'}\,C_{kk'},\qquad
+C_{kk'}=D\big[\varphi_{k}\overline{\varphi_{k'}}\big]\ge0
+\]
+by (T5) applied to the complex pair density $\varphi_{k}\overline{\varphi_{k'}}$. Every
+coefficient is nonnegative, so $\X(G)$ increases with each $a_{k}\ge0$. Both series converge
+because $\X(R+b)\le2\norm{R+b}_{\HS}\norm{\nabla(R+b)}_{\HS}<\infty$ by (T3) and
+Step~\ref{st:rnorm}. The identity is bilinearity together with $\X(R,b)=\X(b,R)$ (real
+values). Since $UP=PU=0$, $\X(P,U)=\langle K_{P},U\rangle_{\HS}=\Tr(K_{P}U)$. Lean:
+\texttt{exchange\_monotonicity} with fields \texttt{pair\_positive}, \texttt{occupation\_order},
+\texttt{rounded\_exchange}.
+\end{proof}
+
+\begin{step}[Virtual projection]
+\label{st:virtproj}
+\[
+\begin{gathered}
+QBQ-U^{2}=(QbP)(PbQ)\ge0,\qquad
+2\Tr\big(D(B-H)\big)\ge2\Tr(DU^{2})-400\,\delta^{2},\\
+\norm{b-U}_{\HS}\le2\sqrt{e_{R}\eta}\le43\,\delta .
+\end{gathered}
+\]
+\end{step}
+\begin{proof}
+The identity is $Qb(P+Q)bQ-QbQbQ=QbPbQ$, which uses $B=b^{2}$ and $P+Q=\mathbb 1$ (Lean:
+\texttt{virtual\_projection\_identity}). With $QDQ\ge0$, it gives
+$\Tr(DU^{2})=\Tr(QDQ\,U^{2})\le\Tr(QDQ\,QBQ)$.
+
+\emph{Core leakage of $B$.} Since $B=(\mathbb 1-R)B(\mathbb 1-R)\le\norm B_{\op}(\mathbb 1-R)$ and
+$\norm B_{\op}\le\Tr B=\eta$, we get $\Tr(PBP)\le\eta\Tr(P(\mathbb 1-R)P)=\eta\,e_{R}$. Then
+$PDP\ge-\frac38P$ gives $\Tr(PDP\,PBP)\ge-\frac38e_{R}\eta$, and therefore
+$\Tr(DB)\ge\Tr(DU^{2})-\frac38e_{R}\eta$.
+
+\emph{Hole cost.} $H=RHR\le\norm H_{\op}R\le\eta R$, so $QHQ\le\eta\,QRQ$. With
+$PDP\le0$,
+$\Tr(DH)\le\Tr(QDQ\,QHQ)\le\eta w$.
+Combining, with Step~\ref{st:rounding},
+$2\Tr(D(B-H))\ge2\Tr(DU^{2})-\frac34e_{R}\eta-2w\eta
+\ge2\Tr(DU^{2})-\big(\tfrac34\cdot30\cdot15+2\cdot2\cdot15\big)\delta^{2}$, and
+$337.5+60=397.5\le400$.
+
+\emph{Amplitude defect.} Write $b=Pb+QbQ+QbP$, so $b-U=Pb+QbP$. Here
+$\norm{Pb}_{\HS}^{2}=\Tr(PBP)\le e_{R}\eta$ and
+$\norm{QbP}_{\HS}=\norm{PbQ}_{\HS}\le\norm{Pb}_{\HS}$. Hence
+$\norm{b-U}_{\HS}\le2\sqrt{e_{R}\eta}\le2\sqrt{450}\,\delta<42.5\,\delta$. Lean fields:
+\texttt{compression}, \texttt{core\_leak}, \texttt{trace\_split}, \texttt{hole\_cost},
+\texttt{b\_leak}; theorem \texttt{virtual\_projection}.
+\end{proof}
+
+\begin{step}[Virtual remainder]
+\label{st:virtrem}
+Under Steps~\ref{st:loc}--\ref{st:virtproj},
+\[
+\mathcal E_{t}(\gamma)\;\ge\;\mathcal E^{\mathrm{HF}}_{t}(R)+2\Tr(DU^{2})-2t\,k_{U}-2266\,t\,\delta .
+\]
+\end{step}
+\begin{proof}
+Insert $\gamma=R+(B-H)$ in the one-body and direct terms. Since $\Tr(B-H)=0$, the exact
+expansion is
+\[
+\mathcal E_{t}(\gamma)-\mathcal E^{\mathrm{HF}}_{t}(R)=2\Tr\big(D(B-H)\big)
++t\big(4j_{R}+2j_{R}'+\X(R)-\X(\gamma^{1/2})\big),
+\]
+with $j_{R}=\Tr\big(V_{R}(B-H)\big)$ and $j_{R}'=J[\rho_{B-H}]\ge0$ (Lean field
+\texttt{expansion}). Use Step~\ref{st:exmono} for $-\X(\gamma^{1/2})$ and put
+$\ell_{1}:=2\Tr(DU^{2})-2\Tr(D(B-H))\le400\,\delta^{2}$ (Step~\ref{st:virtproj}). This gives
+\[
+\mathcal E_{t}(\gamma)-\mathcal E^{\mathrm{HF}}_{t}(R)\ge2\Tr(DU^{2})-2tk_{U}
+-\Big[\ell_{1}+t\big(-4j_{R}-2j_{R}'+2c_{\times}+\X(b)\big)\Big].
+\]
+We bound the bracket term by term.
+\emph{Direct:} by (T4) with $k=5$, $0\le V_{R}\le2\sqrt{5\norm{\nabla R}_{\HS}^{2}}<2\sqrt{45}<14$.
+Since $V_{R}\ge0$ and $B,H\ge0$ have trace $\eta$, both $\Tr(V_{R}B)$ and $\Tr(V_{R}H)$ lie in
+$[0,14\eta]$. Hence $|j_{R}|\le14\eta$ and $-4j_{R}-2j_{R}'\le4\cdot14\cdot15\,\delta=840\,\delta$.
+\emph{Exchange cross term:}
+$c_{\times}=\X(R-P,b)+\X(P,b-U)$, so by (T3), Step~\ref{st:core},
+Step~\ref{st:rnorm} and Step~\ref{st:virtproj},
+$|c_{\times}|\le2\norm{\nabla(R-P)}_{\HS}\norm b_{\HS}+\norm{K_{P}}_{\HS}\norm{b-U}_{\HS}
+\le(2\cdot19\cdot4+3\cdot43)\delta=281\,\delta$.
+\emph{Pure virtual exchange:} $\X(b)\le2\norm b_{\HS}\norm{\nabla b}_{\HS}\le2\cdot4\cdot8\,\delta=64\,\delta$.
+\emph{One-body:} $\ell_{1}\le400\,\delta^{2}\le800\,t\delta$ by $\delta^{2}\le2t\delta$.
+The bracket is at most $(800+840+2\cdot281+64)\,t\delta=2266\,t\delta$. Lean:
+\texttt{virtual\_remainder}.
+\end{proof}
+
+\begin{step}[Virtual square completion]
+\label{st:virtsq}
+On self-adjoint Hilbert--Schmidt operators supported in $Q$, let $L(X):=D_{Q}X+XD_{Q}$
+($D_{Q}=QDQ$), and let $K_{Q}:=QK_{P}Q$. With
+$m:=\langle K_{Q},L^{-1}K_{Q}\rangle_{\HS}$ as in Section~\ref{sec:sturmian},
+\[
+2\Tr(DU^{2})-2t\,k_{U}\;\ge\;-t^{2}m .
+\]
+\end{step}
+\begin{proof}
+By \eqref{eq:gap}, $L\ge\frac5{36}$, so $L^{-1}$ is bounded and maps self-adjoint operators to
+self-adjoint operators. Since $U=U^{*}=QUQ$,
+$\langle U,LU\rangle_{\HS}=\Tr(UD_{Q}U)+\Tr(U^{2}D_{Q})=2\Tr(DU^{2})$ and
+$\langle L^{-1}K_{Q},LU\rangle_{\HS}=\langle K_{Q},U\rangle_{\HS}=\Tr(K_{P}U)=k_{U}$. Then
+$0\le\big\langle U-tL^{-1}K_{Q},L(U-tL^{-1}K_{Q})\big\rangle_{\HS}=2\Tr(DU^{2})-2tk_{U}+t^{2}m$.
+This is the only place where the linear term in $t$ is absorbed: completing the square turns
+$-2tk_{U}$ into a $t^{2}$ offset. Lean: \texttt{virtual\_square\_completion} with the
+\texttt{lyapunov} field.
+\end{proof}
+
+\begin{step}[Singles projection]
+\label{st:singproj}
+With $Y:=QRP$ and $Y_{i}:=Yo_{i}=QRo_{i}$,
+\[
+\begin{gathered}
+QRQ-YY^{*}=(QRQ)^{2},\qquad P(\mathbb 1-R)P-Y^{*}Y=\big(P(\mathbb 1-R)P\big)^{2},\\
+\Tr\big(h(R-P)\big)\ge y:=\sum_{i}\big\langle Y_{i},(h-\varepsilon_{i})Y_{i}\big\rangle .
+\end{gathered}
+\]
+\end{step}
+\begin{proof}
+$QRQ-QRPRQ=QR(\mathbb 1-P)RQ=(QRQ)^{2}$. Using $P(\mathbb 1-R)Q=-PRQ$,
+$(P(\mathbb 1-R)P)^{2}=P(\mathbb 1-R)(\mathbb 1-Q)(\mathbb 1-R)P=P(\mathbb 1-R)P-PRQRP$ (Lean:
+\texttt{singles\_projection\_identity}). Since $\Tr R=\Tr P$ and $[D,P]=0$,
+$\Tr(h(R-P))=\Tr(D(R-P))=\Tr(QDQ\,QRQ)+\Tr\big((-PDP)\,P(\mathbb 1-R)P\big)$. Both weights are
+nonnegative, so (T5) and the two identities give
+$\Tr(D(R-P))\ge\Tr(QDQ\,YY^{*})+\Tr((-PDP)\,Y^{*}Y)
+=\sum_{i}\langle Y_{i},DY_{i}\rangle-\sum_{i}(\varepsilon_{i}+\tfrac18)\norm{Y_{i}}^{2}=y$. Lean:
+\texttt{singles\_projection}.
+\end{proof}
+
+\begin{step}[Singles remainder]
+\label{st:singrem}
+With $F_{P}=2V_{P}-K_{P}$ and $f_{i}=QF_{P}o_{i}$,
+\[
+\mathcal E^{\mathrm{HF}}_{t}(R)\;\ge\;\mathsf{scaledCore}(t)+2y+4t\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle-2344\,t\,\delta .
+\]
+\end{step}
+\begin{proof}
+Expand at $P$:
+$2J[\rho_{R}]-2J[\rho_{P}]=4\Tr(V_{P}(R-P))+2J[\rho_{R-P}]$ and
+$\X(R)-\X(P)=2\Tr(K_{P}(R-P))+\X(R-P)$. Split $R-P$ into its diagonal part
+$QRQ-P(\mathbb 1-R)P$ and its off-diagonal part $QRP+PRQ$. The latter contributes
+$\Tr(F_{P}(QRP+PRQ))=2\operatorname{Re}\sum_{i}\langle o_{i},F_{P}QRo_{i}\rangle=2\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle$.
+Hence (Lean field \texttt{expansion})
+\[
+\mathcal E^{\mathrm{HF}}_{t}(R)-\mathsf{scaledCore}(t)=2\Tr(D(R-P))+t\Big(2\phi+4\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle+2J[\rho_{R-P}]-\X(R-P)\Big),
+\]
+with $\phi:=\Tr\big(F_{P}(QRQ-P(\mathbb 1-R)P)\big)$. By (T5) and Step~\ref{st:core},
+$|\phi|\le\norm{F_{P}}_{\op}\big(\Tr QRQ+\Tr P(\mathbb 1-R)P\big)\le(2\cdot7+3)\cdot2e_{R}\le17\cdot60\,\delta$,
+so $-2\phi\le2040\,\delta$. By (T3) and Step~\ref{st:rnorm},
+$\X(R-P)\le2\cdot8\cdot19\,\delta=304\,\delta$. Also $J[\rho_{R-P}]\ge0$ and
+$2\Tr(D(R-P))\ge2y$ by Step~\ref{st:singproj}. The loss is at most
+$(2040+304)\,t\delta=2344\,t\delta$. Lean: \texttt{singles\_remainder}, fields
+\texttt{fock\_bound}, \texttt{hardy\_exchange}.
+\end{proof}
+
+\begin{step}[Singles square completion]
+\label{st:singlesq}
+With $D_{i}:=(h-\varepsilon_{i})|_{Q}$ and $S=-2\sum_{i}\langle f_{i},D_{i}^{-1}f_{i}\rangle\le0$
+(Section~\ref{sec:sturmian}),
+\[
+2y+4t\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle\;\ge\;t^{2}S .
+\]
+\end{step}
+\begin{proof}
+Since $\varepsilon_{i}\le-\frac18$, \eqref{eq:gap} gives $D_{i}\ge\frac5{72}$. On the real
+Hilbert space of five-tuples in $\operatorname{ran}Q$, the form
+$\mathfrak b(u,v)=\sum_{i}\operatorname{Re}\langle u_{i},D_{i}v_{i}\rangle$ is positive.
+With $r_{i}=D_{i}^{-1}f_{i}$,
+$0\le\mathfrak b(Y+tr,Y+tr)=y+2t\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle+t^{2}\sum_{i}\langle f_{i},D_{i}^{-1}f_{i}\rangle$.
+Multiplying by two gives the claim. Lean: \texttt{singles\_square\_completion} with the
+\texttt{resolvent} field ($\mathfrak b(r,r)=-S/2$).
+\end{proof}
+
+\begin{step}[M\"uller lower bound]
+\label{st:mullerlower}
+Assume the numerical hypothesis of Section~\ref{sec:sturmian}. Then, for $Z\ge10^{6}$,
+\[
+\EM(10,Z)\;\ge\;\mathsf{common}(Z)+\ell_{0}-\frac{c_{\mathrm M}}{Z},\qquad
+c_{\mathrm M}=5000\cdot1100^{2}=6{,}050{,}000{,}000 .
+\]
+\end{step}
+\begin{proof}
+Let $\Gamma$ be any admissible full 1-RDM with $\Tr\Gamma=10$. The M\"uller functional is convex
+\cite{FLSS2007} and invariant under rotations and global spin rotations. Hence the average
+$\gamma\otimes\mathbb 1_{\C^{2}}$ of $\Gamma$ over these groups satisfies
+$\mathcal E_{t}(\gamma)\le\EM[\Gamma]/Z^{2}$, with $\gamma$ rotation invariant and
+$\Tr\gamma=5$ (Lean field \texttt{averaging}). If
+$\mathcal E_{t}(\gamma)>\mathsf{scaledCore}(t)$, the claim holds because $\ell_{0}<0$ and
+$c_{\mathrm M}t^{3}\ge0$. Otherwise Steps~\ref{st:gap}--\ref{st:singlesq} apply with
+$t=1/Z\le10^{-6}$, and Steps~\ref{st:virtrem}, \ref{st:virtsq}, \ref{st:singrem} and
+\ref{st:singlesq} give
+\[
+\mathcal E_{t}(\gamma)\ge\mathsf{scaledCore}(t)+t^{2}(S-m)-(2266+2344)\,t\delta .
+\]
+Section~\ref{sec:sturmian} gives $S-m\ge\ell_{0}$. Step~\ref{st:loc} gives
+$4610\,t\delta\le5000\cdot1100^{2}\,t^{3}=c_{\mathrm M}t^{3}$. Multiplying by $Z^{2}$ and taking
+the infimum over $\Gamma$ gives the claim, since $Z^{2}\mathsf{scaledCore}(1/Z)=\mathsf{common}(Z)$.
+Lean: \texttt{muller\_lower\_scaled}, \texttt{muller\_lower}.
+\end{proof}
+
+\begin{step}[Exact trial remainder]
+\label{st:exactrem}
+Let $H_{0}=\sum_{j=1}^{10}h_{j}$, $T_{\mathrm{tot}}=\sum_{j}T_{j}$, $W=\sum_{j<k}|\mathbf r_{j}-\mathbf r_{k}|^{-1}$ and
+$E^{(0)}=-2$. For any $\chi$ in the ten-electron form domain, put $n:=\norm\chi^{2}$ and
+$d_{\mathrm{1b}}:=\langle\chi,(H_{0}-E^{(0)})\chi\rangle$ (the \emph{one-body cost}). Then
+\[
+\tfrac14\langle\chi,T_{\mathrm{tot}}\chi\rangle-8n\le d_{\mathrm{1b}},\qquad
+\langle\chi,W\chi\rangle\le45n+\tfrac92\langle\chi,T_{\mathrm{tot}}\chi\rangle\le189\,n+18\,d_{\mathrm{1b}} .
+\]
+\end{step}
+\begin{proof}
+By (T2), $h_{j}\ge T_{j}/4-1$ for each electron. Summing gives
+$H_{0}\ge T_{\mathrm{tot}}/4-10$, i.e.\ $H_{0}-E^{(0)}\ge T_{\mathrm{tot}}/4-8$ (Lean:
+\texttt{shifted\_ten\_electron\_form}). By the two-particle form of (T2),
+$|\mathbf r_{j}-\mathbf r_{k}|^{-1}\le1+\frac12(T_{j}+T_{k})$. Summing over the $45$ unordered pairs,
+in which each index occurs nine times, gives $W\le45+\frac92T_{\mathrm{tot}}$ (Lean:
+\texttt{ten\_electron\_pair\_bound}, which sums ordered pairs and halves). The first bound gives
+$\frac92T_{\mathrm{tot}}\le18(H_{0}-E^{(0)})+144$, so
+$W\le189+18(H_{0}-E^{(0)})$ as forms. Evaluate on $\chi$ (Lean:
+\texttt{exact\_trial\_interaction\_bound}).
+\end{proof}
+
+\begin{step}[Exact upper bound]
+\label{st:exactupper}
+Assume the numerical hypothesis of Section~\ref{sec:sturmian}. Then, for $Z\ge1$,
+\[
+\Eex(10,Z)\;\le\;\mathsf{common}(Z)+u_{0}+\frac{c_{\mathrm{exact}}}{Z},\qquad c_{\mathrm{exact}}=37{,}002 .
+\]
+\end{step}
+\begin{proof}
+Let $\Phi_{0}$ be the normalised core determinant and $\chi=\chi_{1}+\chi_{2}$ the finite Sturmian
+increments in the single and double excitation sectors ($\chi\perp\Phi_{0}$). Use the trial
+$\psi_{t}=\Phi_{0}+t\chi$. Because $P$ is a spectral projection of $h$, $H_{0}$ preserves
+the excitation sectors and $H_{0}\Phi_{0}=E^{(0)}\Phi_{0}$. Hence
+$\norm{\psi_{t}}^{2}=1+t^{2}n$ with $n=\norm{\chi_{1}}^{2}+\norm{\chi_{2}}^{2}$, and
+$\langle\psi_{t},H_{0}\psi_{t}\rangle=-2+t^{2}(d_{\mathrm{1b}}-2n)$ with
+$d_{\mathrm{1b}}=\langle\chi_{1},G_{1}\chi_{1}\rangle+\langle\chi_{2},G_{2}\chi_{2}\rangle$. Also
+$\langle\psi_{t},W\psi_{t}\rangle=E^{(1)}+t\,x+t^{2}W_{\chi}$, where
+$E^{(1)}=\langle\Phi_{0},W\Phi_{0}\rangle=\frac{2455271}{279936}>0$,
+$x=2\operatorname{Re}\langle W\Phi_{0},\chi\rangle=2\operatorname{Re}(\langle g_{1},\chi_{1}\rangle+\langle g_{2},\chi_{2}\rangle)$, and
+$W_{\chi}=\langle\chi,W\chi\rangle\ge0$. In scaled units the Hamiltonian is $H_{0}+tW$, so, with
+$A:=d_{\mathrm{1b}}+x=A_{1}(\chi_{1})+A_{2}(\chi_{2})$,
+\[
+\frac{\langle\psi_{t},(H_{0}+tW)\psi_{t}\rangle}{\norm{\psi_{t}}^{2}}
+=\mathsf{scaledCore}(t)+t^{2}\,\frac{A+t\,W_{\chi}-t\,E^{(1)}n}{1+t^{2}n}
+\]
+(Lean: \texttt{trial\_rayleigh\_identity}). Drop $-tE^{(1)}n\le0$. Use
+$A/(1+t^{2}n)=A-At^{2}n/(1+t^{2}n)\le A+|A|t\,n$ for $t\le1$, and
+$tW_{\chi}/(1+t^{2}n)\le tW_{\chi}$. The numerical hypothesis gives $A\le u_{0}$,
+$|A|\le15.905985924280719\ldots$ (the trial lower and upper endpoints coincide),
+\begin{equation}
+n\le179.18206623433665\ldots,\qquad d_{\mathrm{1b}}\le15.905985924280609\ldots,
+\label{eq:trial-constants}
+\end{equation}
+and Step~\ref{st:exactrem} gives $W_{\chi}\le189n+18d_{\mathrm{1b}}\le34151.718264926676\ldots$.
+Hence the Rayleigh quotient is at most $\mathsf{scaledCore}(t)+t^{2}u_{0}+t^{3}(W_{\chi}+|A|n)$, and
+$W_{\chi}+|A|n\le37001.785688\ldots\le37{,}002$. Multiply by $Z^{2}$ and use the variational
+principle. The difference
+$|A|-d_{\mathrm{1b}}\approx1.1\times10^{-13}$ at the endpoints shows that the finite trial is
+stationary under scaling, $x\approx-2d_{\mathrm{1b}}$; it does not mean that the Coulomb
+overlap vanishes.
+\end{proof}
+
+\begin{step}[Separation]
+\label{st:separation}
+Assume the numerical hypothesis of Section~\ref{sec:sturmian}, and let $Z\ge Z_{0}$. Then
+\[
+\EM(10,Z)-\Eex(10,Z)\;\ge\;(\ell_{0}-u_{0})-\frac{c_{\mathrm M}+c_{\mathrm{exact}}}{Z}\;\ge\;
+\frac{\ell_{0}-u_{0}}{2}=0.00648425391896808\ldots\ \Ha .
+\]
+\end{step}
+\begin{proof}
+Subtract Step~\ref{st:exactupper} from Step~\ref{st:mullerlower} ($Z_{0}>10^{6}$). Then use
+Lemma~\ref{lem:z0}: $c_{\mathrm M}+c_{\mathrm{exact}}\le\frac12(\ell_{0}-u_{0})Z_{0}\le\frac12(\ell_{0}-u_{0})Z$.
+Lean: \texttt{finite\_charge\_cutoff}, \texttt{muller\_q2\_neon\_continuum\_disproof}.
+\end{proof}
+
