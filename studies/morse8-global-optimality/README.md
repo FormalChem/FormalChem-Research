@@ -8,44 +8,58 @@ Unconditional machine-checked proof of global optimality and uniqueness for the 
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
 - **Lean sources:** [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/) · [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)
 - **Archived data:** `evidence/morse8_data/orbits/` (385 files, 286 MB) is archived in the tag `v3.0-pre-overhaul-archive`; see [`evidence/morse8_data/orbits.ARCHIVE.md`](evidence/morse8_data/orbits.ARCHIVE.md) for restore commands.
+- **Certificate archive (Zenodo):** [doi:10.5281/zenodo.25580820](https://doi.org/10.5281/zenodo.25580820), `morse8_certificates_v1.tar.zst` (10,710,694,065 bytes; 545 M8 certificate archives and 385 orbit files), needed only for `--full-replay`; see [Verify](#verify).
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
 
-The full in-kernel verification spans 9,280 modules (2,253,101 declarations, 336,127 exported theorems) with standard axioms only and zero external replay. Git archives the 86 hand-written core modules, generators, 388 JSON summaries and audit logs; full 9,280-module regeneration requires the external `morse3d` archive.
+The full in-kernel verification spans 9,280 modules (2,253,101 declarations, 336,127 exported theorems) with standard axioms only and zero external replay. Git archives the 86 hand-written core modules, generators, 388 JSON summaries and audit logs; the certificate data for full 9,280-module regeneration are deposited at Zenodo ([doi:10.5281/zenodo.25580820](https://doi.org/10.5281/zenodo.25580820)).
 
 ## Verify
 
-Core-only verification (does not generate `CombinedResult` and does not check `unique_unconditional`; it checks the hand-written core modules and the separation/Gram covers):
+Default core-only verification (does not generate `CombinedResult` and does not check `unique_unconditional`; it checks the hand-written core modules and the separation/Gram covers):
 
 ```bash
 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages
 ```
 
-Full verification of `Morse8.unique_unconditional` requires the orbit data
-`evidence/morse8_data/orbits/` (385 files, 286 MB; archived in tag
-`v3.0-pre-overhaul-archive`, see [`evidence/morse8_data/orbits.ARCHIVE.md`](evidence/morse8_data/orbits.ARCHIVE.md))
-and the external `morse3d` archive directories. Restore the orbit data first:
+Full verification (`--full-replay`) rebuilds `Morse8.unique_unconditional` end to end in the Lean kernel (all 9,194 shards regenerated; 9,280 modules in total). It needs the certificate data deposited as the open-access (CC-BY-4.0) Zenodo dataset [doi:10.5281/zenodo.25580820](https://doi.org/10.5281/zenodo.25580820) (<https://zenodo.org/records/25580820>):
+
+| Item | Value |
+|---|---|
+| File | `morse8_certificates_v1.tar.zst` (single file) |
+| Size | 10,710,694,065 bytes |
+| MD5 | `96781ffd452b1d91c9654d0de53bd26f` |
+| SHA-256 | `da911b217d50b2851963f2eafb29759274853c1891b28d0eb40d7f46dfb80fae` |
+| Contents | 1,093 files: 545 M8 certificate archives (`morse3d/results_m8_rho3/archives/`, 10,492,616,750 bytes); 48 cluster files for the critical boxes and seven-point census (`morse3d/results_base/` 3, `morse3d/results_m7_rho3/` 45); 385 orbit files (byte-identical to tag `v3.0-pre-overhaul-archive`); `Morse8Lean/` sources and generators; 3 shared foundation modules; `m8_engine/` sources; 3 coefficient JSON files; `lean-toolchain` and `lake-manifest.json`; `SHA256SUMS.txt` |
+
+Run from the root of a clean checkout with prebuilt Mathlib in `.lake/packages`:
 
 ```bash
-git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits
+Z=$HOME/morse8-zenodo; F=morse8_certificates_v1.tar.zst; mkdir -p "$Z"
+H=da911b217d50b2851963f2eafb29759274853c1891b28d0eb40d7f46dfb80fae
+curl -fL -o "$Z/$F" \
+  "https://zenodo.org/api/records/25580820/files/$F/content"
+echo "$H  $Z/$F" | sha256sum -c -
+tar --zstd -xf "$Z/$F" -C "$Z"
+(cd "$Z/morse8_certificates_v1" && sha256sum --quiet -c SHA256SUMS.txt)
+O=studies/morse8-global-optimality/evidence/morse8_data/orbits
+git checkout v3.0-pre-overhaul-archive -- "$O" && git restore --staged "$O"
+M=$Z/morse8_certificates_v1/morse3d
+export MORSE3D_ROOT="$M" MORSE8_ARCHIVES="$M/results_m8_rho3/archives"
+python3 -B scripts/verify.py morse8-global-optimality --full-replay
 ```
 
-The archived layout recorded in `evidence/logs/phase15_kernel.log` is `wave49/results_m8_rho3/archives`
-for `--archives` and `frozen_morse3d/results_base,results_m7_rho3` for `--clusters`:
+`scripts/verify.py morse8-global-optimality` without flags runs only the in-tree core command; `--full-replay` first checks the complete 385-file orbit set and the `$MORSE8_ARCHIVES` / `$MORSE3D_ROOT` paths, then runs `verify.py .lake/packages --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT" -j 8`. Without `orbits/`, `Morse8Lean/orbit_data.py` raises a `FileNotFoundError` with the restore command.
+
+The unpacked archive contains all required study sources and certificate/orbit data (only the prebuilt Mathlib `.lake/packages` comes from a local Lean checkout); the command in the Zenodo record runs from the unpacked directory:
 
 ```bash
-python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages \
-  --archives /path/to/results_m8_rho3/archives \
-  --clusters /path/to/morse3d \
-  -j 8
+cd "$HOME/morse8-zenodo/morse8_certificates_v1"
+python3.12 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py \
+  /path/to/FormalChem-Research/.lake/packages \
+  --archives morse3d/results_m8_rho3/archives --clusters morse3d -j 1
 ```
-
-`scripts/verify.py morse8-global-optimality` runs only the in-tree core command;
-`--full-replay` checks the complete 385-file orbit set and the
-`$MORSE8_ARCHIVES` / `$MORSE3D_ROOT` environment paths before running the full
-replay. Without `orbits/`, `Morse8Lean/orbit_data.py` raises a
-`FileNotFoundError` with the restore command.
 
 ## Contents
 

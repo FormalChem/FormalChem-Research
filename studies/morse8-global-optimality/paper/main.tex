@@ -94,10 +94,11 @@ three core summary coefficient JSON files
 modules remain in the working tree.  The $385$ per-orbit JSON files of
 \texttt{evidence/morse8\_data/orbits/} are preserved in the immutable tag
 \texttt{v3.0-pre-overhaul-archive} with sibling pointer
-\texttt{orbits.ARCHIVE.md}; a full orbit replay requires restoring
-\texttt{orbits/} and supplying the external \texttt{MORSE8\_ARCHIVES} and
-\texttt{MORSE3D\_ROOT} archives
-(\texttt{verify.py -{}-archives ... -{}-clusters ...}).}\\[2pt]
+\texttt{orbits.ARCHIVE.md}.  The certificate archives needed for the full
+replay (\texttt{verify.py -{}-archives ... -{}-clusters ...}) are openly
+deposited at Zenodo,
+\href{https://doi.org/10.5281/zenodo.25580820}{doi:10.5281/zenodo.25580820};
+see the Code and Data Availability statement.}\\[2pt]
 \small \ManuscriptAffiliation\\[2pt]
 \small \ManuscriptEmail}
 
@@ -146,6 +147,9 @@ exported theorems; $2{,}300{,}620$ transitive dependencies) under strict
 compiler flags, with no unproved steps, no native evaluation oracle, no
 unsafe or partial definitions, and axioms restricted strictly to
 $\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$.
+The certificate archives and orbit data required for this full replay are
+openly deposited at Zenodo
+(\href{https://doi.org/10.5281/zenodo.25580820}{doi:10.5281/zenodo.25580820}).
 
 \medskip
 \noindent\textbf{Keywords:} Morse clusters $\cdot$ exact global optimization
@@ -1357,12 +1361,17 @@ $385$ per-orbit JSON files of \code{evidence/morse8\_data/orbits/} ($286\,\mathr
 are preserved in the immutable tag \code{v3.0-pre-overhaul-archive} with sibling
 pointer \code{orbits.ARCHIVE.md}; restoring them in place is a single
 \code{git checkout v3.0-pre-overhaul-archive -{}- ...} followed by
-\code{git restore -{}-staged ...}.  The $9{,}194$ generated shard modules and
-external \code{morse3d} certificate archives (\code{*.json.gz}) are omitted from
-git for size, so independent end-to-end regeneration via
-\code{verify.py -{}-archives ... -{}-clusters ...} requires both the restored
-\code{orbits/} directory and the external \code{MORSE8\_ARCHIVES} and
-\code{MORSE3D\_ROOT} archives.  Without \code{orbits/}, \code{Morse8Lean/orbit\_data.py}
+\code{git restore -{}-staged ...}.  The $9{,}194$ generated shard modules are
+re-emitted by \code{verify.py} on every full replay and are not stored in git.  The
+\code{morse3d} certificate archives (\code{*.json.gz}) are omitted from git for
+size and are openly deposited as the Zenodo dataset
+\href{https://doi.org/10.5281/zenodo.25580820}{doi:10.5281/zenodo.25580820}
+\cite{FormalChemMorse8Certs}, which also carries a byte-identical copy of
+\code{orbits/}.  Independent end-to-end regeneration via
+\code{verify.py -{}-archives ... -{}-clusters ...} requires the restored
+\code{orbits/} directory and the \code{MORSE8\_ARCHIVES} and
+\code{MORSE3D\_ROOT} directories extracted from that dataset (commands in the
+Code and Data Availability statement).  Without \code{orbits/}, \code{Morse8Lean/orbit\_data.py}
 raises a \code{FileNotFoundError} with the restore command; running
 \code{verify.py} without both archive options is a core-only verification that
 does not generate \code{CombinedResult} and therefore does not check
@@ -1413,8 +1422,8 @@ audit from \code{phase15\_kernel.log}.
     {Data in tree: $3$ core coefficient JSONs and all $86$ core modules;
      \texttt{evidence/morse8\_data/orbits/} ($385$ files) archived in tag
      \texttt{v3.0-pre-overhaul-archive} (\texttt{orbits.ARCHIVE.md}); full replay
-     needs restored \texttt{orbits/} plus external \texttt{MORSE8\_ARCHIVES} and
-     \texttt{MORSE3D\_ROOT}.};
+     needs restored \texttt{orbits/} plus \texttt{MORSE8\_ARCHIVES} and
+     \texttt{MORSE3D\_ROOT} from Zenodo \texttt{doi:10.5281/zenodo.25580820}.};
 \end{tikzpicture}%
 }
 \caption{Verification architecture and trust boundary of the unconditional
@@ -1547,6 +1556,60 @@ Lennard--Jones cluster \cite{FormalChemLJ8}, eliminating the remaining external
 exact-rational replay layer so that $\mathrm{LJ}_8$ enjoys the same
 zero-hypothesis in-kernel status as $M_8(3.0)$.
 \end{problem}
+
+% ===========================================================================
+\section*{Code and Data Availability}
+% ===========================================================================
+
+\begin{sloppypar}
+\noindent\textbf{Certificate archive.}
+Sources, summaries and audit logs are in the repository
+(Section~\ref{sec:audit}).  The certificate data required for the full replay are openly deposited
+(CC-BY-4.0) as the Zenodo dataset \cite{FormalChemMorse8Certs}, DOI
+\href{https://doi.org/10.5281/zenodo.25580820}{10.5281/zenodo.25580820}
+(\url{https://zenodo.org/records/25580820}).  The record holds a single file,
+\code{morse8\_certificates\_v1.tar.zst}, of $10{,}710{,}694{,}065$ bytes, with
+MD5 \code{96781ffd452b1d91c9654d0de53bd26f} and SHA-256
+\code{da911b217d50b2851963f2eafb29759274853c1891b28d0eb40d7f46dfb80fae}.
+It unpacks to $1{,}093$ files: the $545$ certificate archives for $M_8(3.0)$
+under \code{morse3d/\allowbreak results\_m8\_rho3/\allowbreak archives/}
+($10{,}492{,}616{,}750$ bytes); $48$ cluster files for the small critical
+boxes and the seven-point census, $3$ in
+\code{morse3d/\allowbreak results\_base/} and $45$ in
+\code{morse3d/\allowbreak results\_m7\_rho3/}; the $385$ orbit files,
+byte-identical to those in the tag; the \code{Morse8Lean/} sources and
+generators; the $3$ shared foundation modules; the \code{m8\_engine} sources
+and the three coefficient JSON files; the \LeanV{} toolchain pin and Lake
+manifest; and a \code{SHA256SUMS.txt} manifest of every other file.
+\end{sloppypar}
+
+\begin{sloppypar}
+\noindent\textbf{Verification levels.}
+The default command
+\code{python3 -B studies/\allowbreak morse8-global-optimality/\allowbreak workspaces/\allowbreak Morse8Lean/\allowbreak verify.py .lake/packages}
+is a core-only check: it compiles the hand-written core modules and the
+separation and Gram covers, but does not generate \code{CombinedResult} and
+does not check \code{Morse8.unique\_unconditional}.  The complete in-kernel
+reconstruction of \code{Morse8.unique\_unconditional} is the
+\code{-{}-full-replay} path below, run from the root of a clean repository
+checkout with prebuilt Mathlib under \code{.lake/packages}:
+\end{sloppypar}
+{\small
+\begin{verbatim}
+Z=$HOME/morse8-zenodo; F=morse8_certificates_v1.tar.zst; mkdir -p "$Z"
+H=da911b217d50b2851963f2eafb29759274853c1891b28d0eb40d7f46dfb80fae
+curl -fL -o "$Z/$F" \
+  "https://zenodo.org/api/records/25580820/files/$F/content"
+echo "$H  $Z/$F" | sha256sum -c - && \
+tar --zstd -xf "$Z/$F" -C "$Z"
+(cd "$Z/morse8_certificates_v1" && sha256sum --quiet -c SHA256SUMS.txt)
+O=studies/morse8-global-optimality/evidence/morse8_data/orbits
+git checkout v3.0-pre-overhaul-archive -- "$O" && git restore --staged "$O"
+M=$Z/morse8_certificates_v1/morse3d
+export MORSE3D_ROOT="$M" MORSE8_ARCHIVES="$M/results_m8_rho3/archives"
+python3 -B scripts/verify.py morse8-global-optimality --full-replay
+\end{verbatim}
+}
 
 % ===========================================================================
 \section{AI-Assisted Research Disclosure and Acknowledgements}
