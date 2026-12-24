@@ -1,8 +1,8 @@
 # 通用 $n$ 组分 NRTL 混合吉布斯自由能严格凸性的机器验证充分判据
 
-> **一句话核心结论**：针对交互参数矩阵完全非对称的通用 $n$ 组分 NRTL 模型，仅需由表列参数在 $O(n^2)$ 算术运算内计算两个列振荡标量 $(d,b)$，若满足严格不等式 $2(1+d)b<1$，则混合摩尔吉布斯自由能在开组成单纯形 $\Delta_{\circ}^{n-1}$ 上全局严格凸，从而对任意相数 $k$ 同步排除有限分相与内部公切平衡；该判据配以物理参数（$\alpha=1/5,\ \tau=5\log 2$）下的三元三液相平衡（LLLE）内核证明见证，明确界定其“充分非必要”边界，整套 105 条公开定理已通过 Lean 4.36.0 内核检验；内核直接验证的是逐元谓词 `NRTLConvexityBound` 与 $2(1+d)b<1$ 推出严格凸性，由闭式列振荡 $(d,b)$ 推出该逐元谓词为论文级端点凸性论证，未在 Lean 中一般化形式化（仅在对称参数族上于内核直接实例化）。
+> **一句话核心结论**：针对交互参数矩阵完全非对称的通用 $n$ 组分 NRTL 模型，仅需由表列参数在 $O(n^2)$ 算术运算内计算两个列振荡标量 $(d,b)$，若满足严格不等式 $2(1+d)b<1$，则混合摩尔吉布斯自由能在开组成单纯形 $\Delta_{\circ}^{n-1}$ 上全局严格凸，从而对任意相数 $k$ 同步排除有限分相与内部公切平衡；该判据配以物理参数（$\alpha=1/5,\ \tau=5\log 2$）下的三元三液相平衡（LLLE）内核证明见证，明确界定其“充分非必要”边界，整套 109 条公开定理分布于 6 个模块（包括 `Main.lean`），已通过 Lean 4.36.0 内核检验。对任意 $n\ge1$（Lean 前提 `[Nonempty (Fin n)]`）及任意逐项严格为正的 $G$（`\forall i j, 0<G_{ij}`），无对称假设，列振幅至 `NRTLConvexityBound` 的桥接及严格凸、无有限分相、无内部公切线均已内核证明；化学相平衡正文自然讨论 $n\ge2$。六份 160-bit 区间表是 Lean 之外的独立数值证据。
 
-- **英文原题**：*A Machine-Verified Sufficient Criterion for Strict Convexity of the General $n$-Component NRTL Gibbs Energy of Mixing, with a Paper-Level Closed-Form Reduction to Tabulated Parameters*（FormalChem Collaboration, Preprint, 16 pp.）
+- **英文原题**：*A Machine-Verified Sufficient Criterion for Strict Convexity of the General $n$-Component NRTL Gibbs Energy of Mixing, with a Kernel-Verified Closed-Form Criterion in Tabulated Parameters*（FormalChem Collaboration, Preprint, 16 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（源码入口 [`main.tex`](paper/main.tex)）
 - **Lean 4 形式化目录**：[`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)（核心模块 [`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)、[`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)，伴随模型 [`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)）
 
@@ -45,7 +45,7 @@ $$
 
 | 模块与论文编号 | 核心数学结论 | 关键常数、见证与证据层级 |
 |---|---|---|
-| **通用 $O(n^2)$ 判据**<br>定理 2.11–2.12、3.3–3.4、推论 3.5 | 精确方向二阶导数恒等式；理想项尖锐 $L^1$ 下界 $\sum_i v_i^2/x_i\ge\|v\|_1^2$（内部见证 $(1/2,1/4,1/4)$ 达等号）；超额曲率界 $|\mathcal{E}(x,v)|\le 2(1+d)b\|v\|_1^2$；满足 $(\star)$ 即严格凸且无任意 $k$ 相分裂与内部公切 | `NRTLConvexityBound` 与 $(\star)$ 推出严格凸性为 Lean 内核定理；列振荡到逐元谓词为论文端点凸性桥接；$6912$ 条随机方向（种子 $827011,\ n\in\{3,4,7\}$）浮点评测最大比值 $0.8576745$（违例数为 $0$） |
+| **通用 $O(n^2)$ 判据**<br>定理 2.11–2.12、3.3–3.4、推论 3.5 | 精确方向二阶导数恒等式；理想项尖锐 $L^1$ 下界 $\sum_i v_i^2/x_i\ge\|v\|_1^2$（内部见证 $(1/2,1/4,1/4)$ 达等号）；超额曲率界 $|\mathcal{E}(x,v)|\le 2(1+d)b\|v\|_1^2$；满足 $(\star)$ 即严格凸且无任意 $k$ 相分裂与内部公切 | `NRTLConvexityBound` 与 $(\star)$ 推出严格凸性为 Lean 内核定理；列振荡到逐元谓词的端点凸性桥接已由 `Main.lean` 三条公开定理内核证明；$6912$ 条随机方向（种子 $827011,\ n\in\{3,4,7\}$）浮点评测最大比值 $0.8576745$（违例数为 $0$） |
 | **对称截面标定与 $\alpha\to 0$ 紧致性**<br>定理 4.1、命题 4.3、图 1 | 对称族 $G_{ii}=1,\ G_{ij}=q=e^{-\alpha t},\ \tau_{ij}=t$ 得 $d=(1-q)/(2q)$、$b=t/(2q)$，判据化为 $t(1+q)<2q^2$；$\alpha\to 0$ 时化为 $t<1$，与二元全域正定区精确重合 | $\alpha=1/5$ 时：$t_{\mathrm{suff}}=0.78721122\ldots$、二元中点旋节线 $t_{\mathrm{bin}}=1.14326710\ldots$、三元中心旋节线 $t_{\mathrm{tern}}=1.55042006\ldots$；覆盖比 $68.9\%$ 与 $50.8\%$；$\tau=3/4$ 已在内核端到端完成证明 |
 | **三元三液相平衡（LLLE）非必要见证**<br>命题 5.1、定理 5.2–5.3、表 1 | 物理参数 $\alpha=1/5,\ \tau=5\log 2\approx 3.47$（$G_{ij}=1/2$）下 $2(1+d)b=15\log 2\approx 10.397$，判据失效；自由能精确可分，存在严格内部三相平衡，且等摩尔点 $\mathrm{TPD}<0$、函数非凸 | 存在性为纯解析内核定理（无数值输入）；独立 $160$-bit 区间证书给出对称相 $(0.98788,0.00606,0.00606)$ 循环排列及完全非对称三元 LLLE（Krawczyk 收缩率 $\le 4.61\times 10^{-50}$，未解叶数为 $0$） |
 | **伴随经典模型套件**<br>第 6 节、表 2 | **Wilson**：$\Lambda_{ij}>0$ 下全局严格凸与闭式正定 TPD 恒等式；**Tsuboka–Katayama**：等体积退化至 Wilson，不等体积二元见证存在严格内部两相公切；**三元正规溶液**：三次旋节线恒等式、Meijering 岛、对称阈值链、参数充要界及等腰候选三相临界轨迹 | TK 见证 $\Lambda=(\begin{smallmatrix}1&1/64\\1/64&1\end{smallmatrix}),v=(1,8)$；Meijering 岛 $\omega=(-4,1.9,1.9)$ 在 $(1/4,1/4,1/2)$ 处旋节多项式为 $-9/10$；对称临界点 $\omega\le 2,\ <3,\ 4\log 2$，候选三相临界点 $\omega=18/7$；$\omega=11/4$ 具倾斜支撑平面（4 组 $160$-bit 证书） |
@@ -61,7 +61,7 @@ flowchart TD
     A["NRTL 混合吉布斯自由能 g^NRTL(x)"] --> B["精确方向二阶导数恒等式 (定理 2.11)"]
     B --> C["理想熵曲率: 尖锐 L1 下界 >= ||v||_1^2 (定理 2.12)"]
     B --> D["超额曲率 E(x,v): 线性泛函 D^(v), N^(v)"]
-    E["表列参数列振荡 (d, b) (定义 3.1)"] --> F["端点凸性桥接 -> NRTLConvexityBound (定义 3.2)"]
+    E["表列参数列振荡 (d, b) (定义 3.1)"] --> F["内核桥接 -> NRTLConvexityBound (定义 3.2)"]
     F --> G["加权平均解耦估计: |E(x,v)| <= 2(1+d)b||v||_1^2 (定理 3.3)"]
     C --> H["合成曲率下界: (1 - 2(1+d)b)||v||_1^2 > 0 (定理 3.4)"]
     G --> H
@@ -74,8 +74,8 @@ flowchart TD
 ### 1. 方向二阶导数的线性泛函坍缩与尖锐 $L^1$ 理想下界（第 2.3 节）
 尽管 NRTL 超额自由能是有理函数，沿任意切方向 $v$（满足 $\sum_i v_i=0$）求二阶方向导数后，高阶交叉项精确消去，超额曲率 $\mathcal{E}(x,v)=2\sum_i\bigl(v_i-x_i D_i^{(v)}/D_i\bigr)\bigl(N_i^{(v)}-r_i D_i^{(v)}\bigr)/D_i$ 仅依赖四个关于 $v$ 的线性泛函 $D_i, N_i, D_i^{(v)}, N_i^{(v)}$（定理 2.11）。对理想熵项，由 $\sum_i(|v_i|-Lx_i)^2/x_i\ge 0$ 立即得 $\sum_i v_i^2/x_i\ge \|v\|_1^2$，且在内部点 $x=(1/2,1/4,1/4)$、方向 $v=(1/2,-1/4,-1/4)$ 处精确取等（定理 2.12）。这说明判据中的剩余松弛完全来自超额项上界，而非理想项放缩。
 
-### 2. 端点凸性与解耦列振荡估计（第 3.1–3.2 节）
-固定列 $i$ 时，平移函数 $r\mapsto \operatorname{osc}_k\bigl(G_{ki}(\tau_{ki}-r)\bigr)$ 是仿射函数的最大值与最小值之差，因而关于 $r$ 为凸函数，必在闭区间 $[\min_k\tau_{ki},\max_k\tau_{ki}]$ 的两个端点取最大。由此将所有中间平移量 $\tau_{\ell i}$ 一次性控制为仅检两端点的 $O(n^2)$ 标量 $b$，并推导出全称量化逐元谓词 `NRTLConvexityBound`（定义 3.2）。对组成权重 $x_m$ 与 $G_{mi}x_m$ 分别加权平均后，分母变化率 $|D_i^{(v)}/D_i|\le d\|v\|_1$ 与平移分子变化率 $|(N_i^{(v)}-r_i D_i^{(v)})/D_i|\le b\|v\|_1$ 精确解耦，合并给出 $|\mathcal{E}(x,v)|\le 2(1+d)b\|v\|_1^2$（定理 3.3）。当 $2(1+d)b<1$ 时，总二阶导数在每个非零切方向上严格为正，结合开单纯形凸性与定理 2.6，即对所有相数 $k$ 同步排除分相。
+### 2. 内核桥接与解耦列振荡估计（第 3.1–3.2 节）
+固定列 $i$ 时，平移函数 $r\mapsto \operatorname{osc}_k\bigl(G_{ki}(\tau_{ki}-r)\bigr)$ 是仿射函数的最大值与最小值之差，因而关于 $r$ 为凸函数，必在闭区间 $[\min_k\tau_{ki},\max_k\tau_{ki}]$ 的两个端点取最大。新增的 `Main.lean` 定理已将从显式列振幅到 `NRTLConvexityBound` 的桥接内核化，对任意正 $G$、任意非空 `Fin n` 成立，不要求对称。对组成权重 $x_m$ 与 $G_{mi}x_m$ 分别加权平均后，分母变化率 $|D_i^{(v)}/D_i|\le d\|v\|_1$ 与平移分子变化率 $|(N_i^{(v)}-r_i D_i^{(v)})/D_i|\le b\|v\|_1$ 精确解耦，合并给出 $|\mathcal{E}(x,v)|\le 2(1+d)b\|v\|_1^2$（定理 3.3）。当 $2(1+d)b<1$ 时，总二阶导数在每个非零切方向上严格为正，结合开单纯形凸性与定理 2.6，即对所有相数 $k$ 同步排除分相。
 
 ### 3. 可分退化与纯解析三元 LLLE 构造（第 5.1 节）
 取 $\alpha=1/5,\ \tau=5\log 2$，非对角元 $G_{ij}=e^{-\log 2}=1/2$ 恰好令分母化为 $D_i(x)=(1+x_i)/2$，使 $g^{\mathrm{NRTL}}(x)$ 精确坍缩为三个一维函数之和（命题 5.1）。证明无需任何数值输入：先由紧致性取闭单纯形上的全局极小点；再通过边界微扰下降（`edge_descent`）证明极小点必落于开单纯形内部；借助 $\log 3<\log 4$ 排除等摩尔中心点（`nonconstant_min`）；最后利用内部极小点的拉格朗日驻点条件 $\mu_i=\text{const}$（`contact_at_min`）与三元轮换对称性，得到三个互异相、化学势相等且全域 $\mathrm{TPD}\ge 0$ 的严格三液相平衡（定理 5.2）。
@@ -84,14 +84,14 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全套 Lean 4.36.0 形式化代码位于 [`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)，包含 5 个由仓库主清单 `Conjectures.PhaseEqThermo.+` 构建的模块——[`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)（4 条）、[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)（22 条）、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)（14 条）、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)（40 条）与 [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)（25 条），共计 **105 条公开定理**（核心三模块占 51 条）。全部源文件零 `sorry`、零 `admit`、零自定义 `axiom`、零 `native_decide`，逐条定理针对编译后的 `.olean` 工件审计其传递公理集，均严格落于标准公理集 `{propext, Classical.choice, Quot.sound}` 之内。
+全套 Lean 4.36.0 形式化代码位于 [`lean/Conjectures/PhaseEqThermo/`](../../lean/Conjectures/PhaseEqThermo/)，包含 6 个由仓库主清单 `Conjectures.PhaseEqThermo.+` 构建的模块——[`Defs.lean`](../../lean/Conjectures/PhaseEqThermo/Defs.lean)（4 条）、[`Wilson.lean`](../../lean/Conjectures/PhaseEqThermo/Wilson.lean)（23 条）、[`TsubokaKatayama.lean`](../../lean/Conjectures/PhaseEqThermo/TsubokaKatayama.lean)（14 条）、[`RegularSolution.lean`](../../lean/Conjectures/PhaseEqThermo/RegularSolution.lean)（40 条）与 [`NRTL.lean`](../../lean/Conjectures/PhaseEqThermo/NRTL.lean)（25 条）、[`Main.lean`](../../lean/Conjectures/PhaseEqThermo/Main.lean)（3 条），共计 **109 条公开定理**；其中 Wilson 的 `@[simp] theorem` 计入，private 声明不计。全部源文件零 `sorry`、零 `admit`、零自定义 `axiom`、零 `native_decide`，逐条定理针对编译后的 `.olean` 工件审计其传递公理集，均严格落于标准公理集 `{propext, Classical.choice, Quot.sound}` 之内。
 
 论文严格区分三层证据，并明确披露四项信任与适用边界（备注 3.6、备注 5.4、第 7 节与第 8.2 节）：
 
-1. **内核证明与论文桥接的边界**：Lean 内核直接验证的是“逐元谓词 `NRTLConvexityBound` 且 $2(1+d)b<1\implies$ 严格凸与无分相”（`nrtlGmix_strictConvexOn_of_bound` 等）；对任意非对称矩阵，从定义 3.1 的显式列振荡 $(d,b)$ 推导至 `NRTLConvexityBound` 由正文中的端点凸性短证明完成，未单独写成通用矩阵的内核引理。但在对称参数族上，$d=(1-q)/(2q)$、$b=t/(2q)$ 满足 `NRTLConvexityBound` 已在内核中直接实例化证明（`nrtl_symmetric_curvature_parameters`），且 $\tau=3/4,\ \alpha=1/5$ 案例已在内核端到端完成严格凸与无分相证明。
+1. **内核证明范围**：Lean 4.36.0 已对任意矩阵、无对称假设、任意 $n\ge1$（`[Nonempty (Fin n)]`）内核证明从显式列振幅 $(d,b)$ 到 `NRTLConvexityBound`，并推出严格凸、无有限分相和无内部公切线。导出定理为 `PhaseEqThermo.nrtl_bound_of_column_oscillation`、`PhaseEqThermo.nrtl_no_phase_split_of_column_oscillation`、`PhaseEqThermo.nrtl_no_common_tangent_of_column_oscillation`，仅依赖标准三公理。六份 160-bit 区间数值表仍是 Lean 之外的独立证据。
 2. **“充分非必要”与开单纯形的精确边界**：判据 $(\star)$ 是单侧证书，其失效既不意味非凸也不预示分相。例如在 $\alpha=0,\ t=1$ 处，$d=0,\ b=1/2,\ 2(1+d)b=1$ 使严格不等式 $(\star)$ 失效，但二元体系 $g''(x)=(2x-1)^2/[x(1-x)]\ge 0$ 仅在中点取零而在 $(0,1)$ 上仍严格凸，三元对称情形（$\omega=2t=2$）的开单纯形严格凸性也已由内核定理 `regSym_strictConvex` 直接验证；另一方面，在 $\tau=5\log 2$ 处 $(\star)$ 失效且确实存在三元 LLLE。两者合在一起表明，违背 $(\star)$ 仅代表“缺少证书”。同时，全部定理均限定于所有组分严格为正的开单纯形 $\Delta_{\circ}^{n-1}$，边界痕量极限需单独处理。
 3. **三层证据严格隔离**：第一层是零数值输入的 Lean 内核定理；第二层是独立于 Lean 内核的 $160$-bit 有向舍入区间证书（使用 Python 标准库 `decimal.Decimal` 编写，输出归档于 [`nrtl_llle_cert.json`](../../studies/phase-eq-nrtl/evidence/certificates/nrtl_llle_cert.json) 与 [`regular_llle_analysis.json`](../../studies/phase-eq-nrtl/evidence/certificates/regular_llle_analysis.json)，其可靠性依赖区间算术实现、Krawczyk 包含与分支定界终止，未形式化进 Lean）；第三层是浮点评测诊断（如 $6912$ 条随机方向扫描及对称正规溶液约 $\omega\approx 2.574$ 处的 1D 凸包扫描），仅作诊断参考，不支撑任何定理或证书。
-4. **模型维度与无量纲范围**：严格凸性判据适用于任意组分数 $n\ge 2$，但多液相存在性构造仅针对三元（$n=3$）；全文均以无量纲参数 $(\alpha,\tau,\omega)$ 表述，未将参数映射到具体化学体系数据库或基准化运行加速比。
+4. **模型维度与无量纲范围**：严格凸性判据适用于任意组分数 $n\ge 2$，化学相平衡模型自然讨论 $n\ge2$，而多液相存在性构造仅针对三元（$n=3$）；全文均以无量纲参数 $(\alpha,\tau,\omega)$ 表述，未将参数映射到具体化学体系数据库或基准化运行加速比。
 
 ---
 

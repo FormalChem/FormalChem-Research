@@ -117,13 +117,13 @@ public preprint by Ye~Li (arXiv:2612.19596v2, December 2026, pending
 peer review and independent verification of its computational certificate,
 which uses C++17-assisted integer and rational arithmetic) reports a tighter
 bound $C \le 1.091840$ ($C - C_1 < 2.3\times 10^{-5}$; its eq.~S41 gives
-$1.091839180624$) and sharp attainment at $C_1$ for all two-electron Slater
+$1.091839180624$) and the sharp bound with constant $C_1$ for all two-electron Slater
 determinants.
 
-We present an end-to-end, zero-oracle \LeanV{} kernel proof of the Stage~8
-bounds, which match Ye~Li's six-decimal rounded headline ($\le 1.091840$)
-while strictly strengthening both the trusted computing base and the operator
-class:
+We give \LeanV{} kernel formalizations of Ye~Li's universal upper bound
+$C \le 1.091840$ and two-electron equality $C_2=C_1$
+\cite{Li2026NearlyTight}, and extend the universal result from Slater
+determinants to four classes of positive contractions:
 \begin{enumerate}
 \item \textbf{Universal all-rank and compact-operator bound
   ($D=512$; Theorem~\ref{thm:stage8-universal}).}
@@ -140,20 +140,24 @@ class:
     \Fx &< \frac{1173357712963}{10^{12}} = 1.173357712963 < 1.174.
     \end{aligned}
   \]
-  The certificate is a Fourier--Laguerre--Bochner kernel-checked Gram/Laguerre
-  series reduction combined with a piecewise-quintic Bernstein profile witness;
-  its $3{,}585$-module closure ($3{,}555$ $D=512$ modules plus $30$ shared
-  prerequisites) contains $248{,}610$ kernel-audited declarations; the $D=512$
-  partition has $18{,}624$ root boxes and $39{,}315$ kernel-checked leaves.
+  Stage~8 formalizes Li's construction (Sec.~III and Supplement~SI):
+  the exponential-polynomial basis (Eq.~45) in Laguerre coordinates,
+  $\beta=6$, $D=128,512$, the angular chart (Eq.~S38) and the control
+  inequality (Eq.~39). It re-encodes Li's Gram factors and uses a new
+  piecewise-quintic Bernstein profile witness with a rigorous error budget.
+  The $3{,}585$-module $D=512$ closure was compiled in cached batches,
+  then audited ($248{,}610$ declarations); its $18{,}624$ root boxes
+  have $39{,}315$ kernel-checked leaves.
   An intermediate $D=128$ certificate ($204$ Stage~8 modules, $21{,}498$
   audited declarations, $1{,}200$ root boxes and $4{,}316$ leaves) proves
   $C < 1.091996806736$,
   $C/2^{1/3} < 0.866718439880$, and $\Fx < 1.173526710847$.
 \item \textbf{Exact two-electron sharp constant
   (Theorem~\ref{thm:stage8-n2}).}
-  $C_2 = C_1$ and $C_1 > 1.091817185$ unconditionally in pure \LeanV{},
-  covering arbitrary complex orthonormal orbital pairs satisfying the
-  hypotheses of Theorem~\ref{thm:stage8-n2}, non-radial same-spin
+  \texttt{Stage8N2Sharp} kernel-formalizes Li's two-electron argument
+  (Eqs.~51--56, 62--64) for $C_2=C_1$ and separately proves
+  $C_1 > 1.091817185$ using a Bernstein trial density. The result covers
+  arbitrary complex orthonormal orbital pairs satisfying the hypotheses of Theorem~\ref{thm:stage8-n2}, non-radial same-spin
   determinants, and doubly occupied states ($19$ audited modules, $476$
   declarations).  The development proves equality of the two variational
   suprema and the stated rational lower bound; it does not prove attainment
@@ -194,8 +198,8 @@ in \texttt{evidence/Stage8Universal/Verification.txt} ($D=128$) and
 \texttt{evidence/Stage8Universal/Verification.D512.txt} ($D=512$). The earlier
 Stage~7C framework remains the all-rank and compact-operator formalization of
 the Schur--Bochner duality and is superseded numerically by Stage~8; the
-non-Lean C++17/\texttt{Arb} record and Ye~Li's preprint are comparison only
-and are not in the trusted computing base. The human semantic matching of the
+non-Lean C++17/\texttt{Arb} record is a separate result. Neither its verifier
+nor Li's external verifier is in the trusted computing base. The human semantic matching of the
 formal definitions to the Kohn--Sham exchange functional is not
 machine-checked; sharp attainment at $C_1$ for $N\ge3$ and all compact
 $0\le T\le1$, the remaining $2.24\times10^{-5}$ gap, the pointwise local SCAN
@@ -306,20 +310,22 @@ barrier \cite{Lewin2022}
 Both peer-reviewed general-density bounds---Lewin, Lieb, and Seiringer
 \cite{Lewin2022} ($\Cpol \le 1.2490$, $\Fx \le 1.3423$) and Ye~Li
 \cite{Li2026} (Phys.\ Rev.\ A, 2026; $\Cpol \le 1.2097$,
-$\Fx \approx 1.3000$)---lie strictly above \eqref{eq:barrier}.  Independently
-and contemporaneously, Ye~Li posted a December 2026 preprint
+$\Fx \approx 1.3000$)---lie strictly above \eqref{eq:barrier}.  Ye~Li posted a December 2026 preprint
 \cite{Li2026NearlyTight} (v1 on 12~December 2026 reporting
 $\Cpol \le 1.0935$; v2 on 15~December 2026 reporting $\Cpol \le 1.091840$,
 i.e., $\Cpol - C_1 < 2.3\times 10^{-5}$, and establishing the sharp constant
 $C_1$ for all two-electron Slater determinants, including same-spin two-orbital
 determinants); that public preprint is pending peer review and independent
 verification of its computational certificate (C++17-assisted integer and
-rational arithmetic), and its eq.~S41 gives $1.091839180624$.  Our Stage~8
-kernel development (Section~\ref{sec:stage8}) matches Ye~Li's six-decimal
-rounded headline ($C < 1.091839549855 < 1.091840$) while covering all compact
-positive contractions $0 \le S \le 1$ rather than only finite-rank Slater
-determinants, and it also kernel-formalizes the exact two-electron constant
-$C_2 = C_1$ independently of \cite{Li2026NearlyTight}.  Conversely, P\'alsson
+rational arithmetic), and its Eq.~S41 gives $1.091839180624$. Our Stage~8
+kernel development (Section~\ref{sec:stage8}) formalizes Li's universal and
+two-electron arguments and gives a checked $D=512$ bound
+$C < 1.091839549855 < 1.091840$. The universal statement extends from
+Slater determinants to finite-rank, countable-rank, and trace-class Pauli
+1-RDMs and to compact positive contractions $0 \le S \le 1$ via spectral
+representations. The earlier Stage~7C bound $C < 1.09235112$ and the
+Bernstein trial-density bound $C_1 > 1.091817185$ are separate contributions.
+P\'alsson
 \cite{Palsson2026} recently pushed the many-body constant $C_{\mathrm{LO}}$
 below the ion-sphere value while noting single-determinant exact exchange as an
 open frontier.
@@ -340,7 +346,12 @@ constant:
 \begin{enumerate}
 \item \textbf{Stage~8 universal all-rank and compact-operator bound
   (Theorem~\ref{thm:stage8-universal}, Section~\ref{sec:stage8}).}
-  The $D=512$ certificate proves, with zero certificate hypotheses,
+  We formalize the construction of Li~\cite{Li2026NearlyTight} (Sec.~III
+  and Supplement~SI): the exponential-polynomial basis (Eq.~45), expressed
+  in Laguerre coordinates, with $\beta=6$ and $D=128,512$; the angular
+  chart (Eq.~S38); and the control inequality (Eq.~39). Using Li's Gram
+  factors, our quintic Bernstein profile and certified error budget give
+  the $D=512$ bounds, with zero certificate hypotheses,
   \[
     \begin{aligned}
     C &< \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840,\\
@@ -361,8 +372,8 @@ constant:
   $C/2^{1/3} < 0.866718439880$, and $\Fx < 1.173526710847$.
 \item \textbf{Stage~8 exact two-electron sharp constant
   (Theorem~\ref{thm:stage8-n2}, Section~\ref{sec:stage8}).}
-  The exact two-electron development proves $C_2 = C_1$ and
-  $C_1 > 1.091817185$ unconditionally, covering arbitrary complex orthonormal
+  The development formalizes Li's proof of $C_2=C_1$ and gives a separate
+  Bernstein trial-density lower bound $C_1 > 1.091817185$, covering arbitrary complex orthonormal
   orbital pairs (with the $L^2$, orthonormality, and $\rho^{4/3}\in L^1(\R^3)$
   hypotheses of Theorem~\ref{thm:stage8-n2}), non-radial same-spin
   determinants, and doubly occupied states ($19$ audited modules, $476$
@@ -424,27 +435,26 @@ Earlier Gaussian--Mellin bound & $1.1410331$ & $0.9056386$ & $1.2262241$ & Lean~
 Sub-1.20 bound \cite{FormalChemSub120} & $1.1158556$ & $0.8856552$ & $1.1991668$ & Lean~4 kernel (finite rank) \\
 Global threshold $\Fx = 1.174$ \cite{Perdew2014} & $1.0924372$ & $0.8670680$ & $1.1740000$ & Comparison benchmark \\
 Unpolarized $0.867$ \cite{PerdewSun2022,Crisostomo2023} & $1.0923516$ & $0.8670000$ & $1.1739079$ & Comparison benchmark \\
-\textbf{Stage~8 $D=512$} & $\mathbf{< 1.09183955}$ & $\mathbf{< 0.86659363}$ & $\mathbf{< 1.17335772}$ & \textbf{Lean~4.36.0 (all ranks)} \\
-Stage~8 $D=128$ & $< 1.09199681$ & $< 0.86671844$ & $< 1.17352672$ & Lean~4.36.0 (all ranks) \\
+\textbf{Stage~8 $D=512$} & $\mathbf{< 1.09183955}$ & $\mathbf{< 0.86659363}$ & $\mathbf{< 1.17335772}$ & \textbf{Lean~4 (Li; all ranks)} \\
+Stage~8 $D=128$ & $< 1.09199681$ & $< 0.86671844$ & $< 1.17352672$ & Lean~4 (Li; all ranks) \\
 Stage~7C & $< 1.09235112$ & $< 0.86699966$ & $< 1.17390748$ & Lean~4.36.0 (all ranks) \\
 C++17/\texttt{Arb} (non-Lean record) & $\le 1.0922911$ & $\le 0.8669521$ & $\le 1.1738430$ & Non-Lean SSE2 + \texttt{Arb} \\
 Ye Li (Dec.\ 2026) \cite{Li2026NearlyTight} & $\le 1.091840$ & $\le 0.8665940$ & $\le 1.1733582$ & Preprint (comp.\ cert.) \\
-Stage~8 $N=2$ & $C_2 = C_1$ & $0.8665759$ & $1.1733337$ & Lean~4.36.0 ($N=2$ exact) \\
+Stage~8 $N=2$ & $C_2 = C_1$ & $0.8665759$ & $1.1733337$ & Lean~4 (Li; $N=2$ exact) \\
 Conjectured optimum $C_1$ \cite{PerdewSun2022} & $1.0918172$ & $0.8665759$ & $1.1733337$ & Lane--Emden $n=3$ (open for $N\ge 3$) \\
 \bottomrule
 \end{tabular}
-\caption{Progression of universal exact-exchange upper bounds in all three
-normalizations ($\Cpol$, $\Cunpol = \Cpol/2^{1/3}$, $\Fx = \Cpol/\Cdirac$).
-The \LeanV{} kernel theorem of Stage~8 ($D=512$; source archived in tag
-\texttt{v3.0-pre-overhaul-archive} with sibling pointer
-\texttt{workspaces/Stage8Universal.ARCHIVE.md}) matches Ye~Li's six-decimal
-rounded headline ($\le 1.091840$) while covering all compact $0 \le T \le 1$;
-Stage~7C is the earlier kernel milestone superseded numerically by Stage~8.
-Both are kept strictly distinct from our non-Lean C++17/\texttt{Arb} certificate
-and from Ye~Li's December 2026 preprint \cite{Li2026NearlyTight} (v1: $1.0935$;
-v2: $1.091840$ (eq.~S41: $1.091839180624$), $C - C_1 < 2.3\times 10^{-5}$,
-pending peer review and independent verification of its C++17-assisted integer
-and rational arithmetic verification).}
+\caption{Exact-exchange bounds in three normalizations
+($\Cpol$, $\Cunpol = \Cpol/2^{1/3}$, $\Fx = \Cpol/\Cdirac$).
+Stage~8 kernel-formalizes Li's universal construction and two-electron
+argument \cite{Li2026NearlyTight}, and extends the universal inequality
+from Slater determinants to finite-rank, countable-rank and trace-class
+Pauli 1-RDMs and all compact positive contractions. The displayed bounds
+are those of their respective certificates: Li's Eq.~S41 gives
+$1.091839180624$, while Stage~8 proves $C_{512}<1.091839549855$.
+Stage~7C and the non-Lean C++17/\texttt{Arb} record are separate results.
+The $N=2$ decimals describe the literature value of $C_1$; the kernel
+proves $C_2=C_1$ and the separate lower bound $C_1>1.091817185$.}
 \label{tab:comparison}
 \end{table}
 
@@ -731,21 +741,61 @@ prerequisites.
 
 \begin{theorem}[Stage~8 universal all-rank and compact-operator bounds]
 \label{thm:stage8-universal}
-For $D \in \{128, 512\}$, define a real constant
+Stage~8 formalizes Li's construction \cite{Li2026NearlyTight} at $\beta=6$
+and the two degrees $D\in\{128,512\}$ from Li's Table~I. For each degree,
+define the real constant
 $C_D = \mathrm{cost}\,\alpha_D\,I_D = \alpha_D + 2\pi I_D / \alpha_D^2$
 (not an exact rational; $\alpha_D = 2\,\mathrm{limit}_D/3$, where
 $\mathrm{limit}_D$ is an exact rational).  With zero certificate hypotheses,
 \begin{align}
-  D=128:\quad & C < \frac{1091996806736}{10^{12}} = 1.091996806736 < 1.0920, \notag\\
-  & \frac{C}{2^{1/3}} < \frac{866718439880}{10^{12}} = 0.866718439880 < 0.867, \notag\\
-  & \Fx < \frac{1173526710847}{10^{12}} = 1.173526710847 < 1.174; \notag\\
-  D=512:\quad & C < \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840, \notag\\
-  & \frac{C}{2^{1/3}} < \frac{866593625011}{10^{12}} = 0.866593625011 < 0.867, \notag\\
-  & \Fx < \frac{1173357712963}{10^{12}} = 1.173357712963 < 1.174. \notag
+  D=128:\quad & C_D < \frac{1091996806736}{10^{12}} = 1.091996806736 < 1.0920, \notag\\
+  & \frac{C_D}{2^{1/3}} < \frac{866718439880}{10^{12}} = 0.866718439880 < 0.867, \notag\\
+  & C_D/\Cdirac < \frac{1173526710847}{10^{12}} = 1.173526710847 < 1.174; \notag\\
+  D=512:\quad & C_D < \frac{1091839549855}{10^{12}} = 1.091839549855 < 1.091840, \notag\\
+  & \frac{C_D}{2^{1/3}} < \frac{866593625011}{10^{12}} = 0.866593625011 < 0.867, \notag\\
+  & C_D/\Cdirac < \frac{1173357712963}{10^{12}} = 1.173357712963 < 1.174. \notag
 \end{align}
-In both developments the exchange bound extends to every finite-rank,
-countable-rank, trace-class, and compact positive contraction $0 \le S \le 1$
-on $L^2(\R^3,\C)$.
+For either $D$, write $C=C_D$ and $C^{\mathrm{spin}}=C_D/2^{1/3}$.
+In the extended-real inequalities, real constants are embedded by
+\texttt{ENNReal.ofReal}.
+\begin{enumerate}
+\item For every finite-rank Pauli 1-RDM $\gamma$, without an integrability
+  hypothesis,
+  \begin{align*}
+    \mathcal{E}^\infty[\gamma]&\le C\int^-_{\R^3}\rho^{4/3}, &
+    2\mathcal{E}^\infty[\gamma]&\le C^{\mathrm{spin}}\int^-_{\R^3}(2\rho)^{4/3}.
+  \end{align*}
+  If $\rho^{4/3}\in L^1(\R^3)$, the Bochner exchange integral is finite and
+  \begin{align*}
+    \mathcal{E}[\gamma]&\le C\int_{\R^3}\rho^{4/3}, &
+    2\mathcal{E}[\gamma]&\le C^{\mathrm{spin}}\int_{\R^3}(2\rho)^{4/3}.
+  \end{align*}
+\item For every countable-rank Pauli 1-RDM $\gamma$, without a trace or
+  integrability hypothesis,
+  \begin{align*}
+    \mathcal{E}^\infty_{\mathrm{cnt}}[\gamma]&\le C\int^-_{\R^3}(\rho^\infty)^{4/3}, &
+    2\mathcal{E}^\infty_{\mathrm{cnt}}[\gamma]&\le
+      C^{\mathrm{spin}}\int^-_{\R^3}(2\rho^\infty)^{4/3}.
+  \end{align*}
+  If $\rho^\infty$ is finite a.e.\ and $\rho_{\R}^{4/3}\in L^1(\R^3)$,
+  the corresponding finite Bochner bounds are
+  \begin{align*}
+    \mathcal{E}_{\mathrm{cnt}}[\gamma]&\le C\int_{\R^3}\rho_{\R}^{4/3}, &
+    2\mathcal{E}_{\mathrm{cnt}}[\gamma]&\le C^{\mathrm{spin}}\int_{\R^3}(2\rho_{\R})^{4/3}.
+  \end{align*}
+\item A trace-class Pauli 1-RDM obeys both extended-real inequalities in
+  item~2 and, if $\rho_{\R}^{4/3}\in L^1(\R^3)$, both Bochner inequalities in
+  item~2. Finite trace guarantees a.e.\ finiteness of $\rho^\infty$.
+\item Every compact positive contraction $0\le S\le 1$ on $L^2(\R^3,\C)$
+  has a countable-rank spectral representation with a Hilbert basis as in
+  Theorem~\ref{thm:compact-operator}. Both extended-real inequalities in
+  item~2 hold for that representation without further hypotheses; both
+  Bochner inequalities in item~2 hold under its stated density hypotheses.
+  If $S$ is trace-class, a trace-class spectral representation is available
+  and item~3 applies.
+\end{enumerate}
+The Bochner statements follow from the extended-real ones by the
+integrability and conversion results of Section~\ref{sec:trace-class}.
 \end{theorem}
 
 % ===========================================================================
@@ -1208,8 +1258,9 @@ certificates (the latter archived in the tag
 \texttt{v3.0-pre-overhaul-archive}, cf.\
 \texttt{workspaces/Stage8Universal.ARCHIVE.md}).  Both build against
 \textbf{\LeanV{}} and \textbf{Mathlib~v4.36.0} under the same strict flags and
-are audited by dedicated verification drivers that scan sources, perform a
-clean isolated build, and run the axiom audit over every declaration.
+are audited by dedicated verification drivers that scan sources and run
+the axiom audit over every declaration. The reported $D=512$ build was
+performed in cached batches (Section~\ref{sec:verification}).
 
 \subsection{\texorpdfstring{Exact two-electron sharp constant $C_2 = C_1$}{Exact two-electron sharp constant C2 = C1}}
 
@@ -1249,21 +1300,24 @@ variational upper bound derived from the definition of $C_1$ as a supremum
 yields $C_2 \le C_1$; the lower comparison $C_1 \le C_2$ proceeds via the
 cutoff limit of the two-orbital ratio (integrating over balls and
 normalizing).  The four kernel-checked algebraic and measure-theoretic
-pillars of the upper comparison are:
+steps of Li's upper comparison \cite{Li2026NearlyTight}, formalized in
+\texttt{Stage8N2Sharp}, are:
 \begin{itemize}
-\item on the unit sphere $s \in \R^3$,
+\item \texttt{scalarS54}: on the unit sphere $s \in \R^3$,
   $\sum_{i=1}^3\bigl(\abs{1+\sqrt{3}\,s_i}^{8/3} +
-  \abs{1-\sqrt{3}\,s_i}^{8/3}\bigr) \le 3\cdot 4^{4/3}$, with the matching
-  two-point trial profile;
-\item every real symmetric $3\times 3$ matrix $A$ with $\Tr A = 2$ is
-  orthogonally similar to a real symmetric matrix whose three diagonal entries
-  are all equal to $2/3$ (equal-diagonal reduction);
-\item the Coulomb quadratic form is nonnegative on functions with finite
-  Coulomb energy, and any zero-mean triple field $d$ with $\abs{d(x)} = \rho(x)$
-  rotates into an equal-channel field $g$ with
-  $\int g_i^2/\rho = 2/3$;
-\item the Hartree energy of a unit density decomposes exactly into the
-  $2/3$-balanced channel energy.
+  \abs{1-\sqrt{3}\,s_i}^{8/3}\bigr) \le 3\cdot 4^{4/3}$
+  (Li's Eq.~64), giving the density-moment comparison (Eq.~63);
+\item \texttt{fillmore3D}: the trace-$2$ real symmetric channel matrix $A$
+  of Eq.~56 is orthogonally similar to one whose diagonal entries are all
+  $2/3$, the symmetric $3\times3$ case of the equal-diagonal theorem
+  (Fillmore \cite{Fillmore1969});
+\item \texttt{balance} and \texttt{hartree\_identity}: form the zero-mean
+  field $d$ with $\abs{d(x)}=\rho(x)$, rotate it to $g$ with
+  $\int g_i^2/\rho=2/3$, and use the rotated Hartree decomposition
+  (Eqs.~51--55);
+\item \texttt{signedCoulomb}: nonnegativity of the Coulomb quadratic form
+  on the signed channel charges (Li's argument following Eq.~62),
+  supplying the sign in the energy comparison.
 \end{itemize}
 The quantitative lower bound $C_1 > 1091817185/10^9$ is obtained from an
 explicit Bernstein-polynomial radial trial density whose rational radial
@@ -1278,11 +1332,72 @@ depend only on $\{\mathrm{propext},\mathrm{Classical.choice},
 
 \subsection{\texorpdfstring{Universal $D=128$ and $D=512$ Fourier--Laguerre--Bochner certificates}{Universal D=128 and D=512 Fourier-Laguerre-Bochner certificates}}
 
-The Stage~8 universal certificates replace the Stage~7C piecewise-linear
-profile and high-precision Chebyshev--Lobatto engine with a compact
-Fourier--Laguerre--Bochner reduction whose numerical kernel is a
-piecewise-quintic Bernstein profile witness.  The architecture is shared
-between $D=128$ and $D=512$:
+Stage~8 formalizes the Fourier construction and control inequality of
+Li~\cite{Li2026NearlyTight}, Sec.~III and Supplement~SI. We use Li's
+$\beta=6$ and the $D=128$ and $D=512$ choices of Table~I, for which Li
+reports $1.091960$ and $1.091840$, respectively. The kernel-checked
+bounds for our certificates are those in Theorem~\ref{thm:stage8-universal}.
+
+\paragraph{Correction and analytic reduction.}
+For $x,y>0$, put $a=y/(x+y)$, $b=x/(x+y)$, $w=6xy/(x+y)$. The correction
+\code{Laguerre.G} (Li's Eqs.~41--45 in rescaled coordinates) is
+\begin{equation}
+ G(y,x)=\sum_\ell \omega_\ell \int_0^\infty
+ z\,[a\phi_\ell(az)]\,[b\phi_\ell(bz)]\sin(wz)\dd z,
+ \qquad \omega_\ell\ge0.
+ \label{eq:stage8-G}
+\end{equation}
+Here $\phi_\ell(z)=ze^{-z}\sum_{j=0}^{D-1}(c_{\ell j}/10^{22})L_j^{(3)}(2z)$
+is the rescaled degree-$D$ exponential polynomial of Li's Eq.~45, written
+in the generalized Laguerre basis. The Fourier lift $F_D$ of $G$ is the
+kernel \code{gram} in the archive. It has the symmetry and scaling of
+\eqref{eq:scale-cov}, and on the ordered slice it has value
+$F_D(1,\sigma,u)=G(\alpha_Du,\alpha_D\sigma u)/(2u)$ for $0<\sigma\le1$,
+$u>0$. The Fourier representation and the Schur square ensure that its
+pairing with the exchange hole is nonnegative (Li's Eq.~43).
+
+The profile $g_D\ge0$ must satisfy the following inequality for $0<x\le y$:
+\begin{equation}
+ 2x^3y^3[1+G(y,x)-x-y]\le x^6 g_D(x)+y^6 g_D(y).
+ \label{eq:stage8-control}
+\end{equation}
+By symmetry and nonnegativity this is Li's Eq.~39 (Supplement Eq.~S29)
+with $f(x)=x^6g_D(x)/2$. The proof uses the global bound $1+G(y,x)\le M_D$
+from the weighted row norms and checks the remaining chart inequalities.
+Set $I_D=\int_0^\infty xg_D(x)\dd x$ and
+$h_D(u)=g_D(\alpha_Du)/(2u)$. Substituting
+$x=\alpha_D\sigma u$ and $y=\alpha_Du$ in \eqref{eq:stage8-control} gives
+\begin{equation}
+ 2\sigma^3\!\left[\frac{1}{2u}+F_D(1,\sigma,u)-
+ \frac{\alpha_D}{2}(1+\sigma)\right]
+ \le h_D(u)+\sigma^7h_D(\sigma u).
+ \label{eq:stage8-slice}
+\end{equation}
+The all-density Schur--Bochner bound, applied with price
+$\alpha_D\rho^{1/3}$ and nonnegative majorant $h_D$, then gives
+\[
+ \alpha_D + 4\pi\int_0^\infty u^2h_D(u)\dd u
+   = \alpha_D + 2\pi I_D/\alpha_D^2 = C_D,
+\]
+where the equality uses $x=\alpha_Du$. The conclusion \code{ExchangeBound}
+$C_D$ is $\mathcal E^\infty[\gamma]\le C_D\mathcal I^\infty[\gamma]$ for
+all finite-rank Pauli 1-RDMs. For finite density moment this is precisely
+\eqref{eq:exchange-bound} since $\mathcal E=-E_x$; the spectral transfer
+then gives the other classes in Theorem~\ref{thm:stage8-universal}.
+
+\paragraph{Certificate data and verification.}
+The weights and polynomial factors for both degrees are those of Li's
+public Table~I certificates \cite{Li2026Data}, re-encoded in a Laguerre
+basis. The rational weights and the coefficients after expansion back to
+Li's monomial basis agree exactly (all $85$ factors at $D=128$ and all $186$
+at $D=512$). We recompute and check the integer Gram
+matrix from these factors; we do not re-optimize it. The profile in this
+proof is a new piecewise-quintic Bernstein witness in the reciprocal
+coordinate $t=1/(3x)$, checked against the same kernel; it does not use the
+piecewise-linear profile table in Li's certificates as a proof input. The
+formalization
+checks the full domain, including the tails and a rigorous budget for
+rounding and contraction errors:
 \begin{enumerate}
 \item \textbf{Exact Gram/Laguerre series reduction.}  The certificate is an
   exact integer Gram matrix of a Laguerre basis of dimension $D$.  One proves
@@ -1295,7 +1410,9 @@ between $D=128$ and $D=512$:
     \;:=\; \widetilde{S}_D\bigl(\arccos((y-x)/(x+y)),\,6xy/(x+y);\,C_{\mathrm{tab}}\bigr)
     + \frac{(D+2)(2D+2)}{2^{56}},
   \]
-  where $C_{\mathrm{tab}}=(c_{j,k})\in\Z^{(D+2)\times(2D+2)}$ are the
+  following the chart of Li's Eq.~S38: its Chebyshev argument is
+  $1-8xy/(x+y)^2=\cos(2\varphi)$ and its angle is
+  $2\arctan(6xy/(x+y))$. Here $C_{\mathrm{tab}}=(c_{j,k})\in\Z^{(D+2)\times(2D+2)}$ are the
   $2^{56}$-scaled tabular coefficients and
   \[
     \widetilde{S}_D(\varphi,w;c)
@@ -1351,35 +1468,29 @@ Table~\ref{tab:stage8} in Appendix~\ref{app:encoding} records the exact
 module, declaration, partition, and resource inventory of the Stage~8
 developments.
 
-\subsection{Honest comparison with Ye~Li's December 2026 preprint}
+\subsection{What Stage~8 formalizes and adds}
 \label{sec:stage8-comparison}
 
-Ye~Li's v2 preprint \cite{Li2026NearlyTight} reports the rounded headline
-$C \le 1.091840$ ($C - C_1 < 2.3\times 10^{-5}$; its eq.~S41 gives the more
-precise value $1.091839180624$), obtained by a C++17-assisted integer and
-rational arithmetic verification, and establishes $C_1$ for all two-electron
-Slater determinants.  Our Stage~8 results are deliberately compared on three
-axes:
 \begin{itemize}
-\item \textbf{Numerical bound.}  $D=512$ proves
-  $C < 1.091839549855 < 1.091840$, matching Ye~Li's six-decimal rounded
-  headline ($\le 1.091840$).  The unrounded values are not identical: eq.~S41
-  of \cite{Li2026NearlyTight} reports $1.091839180624$, which is
-  $0.000000369231$ tighter than our $1.091839549855$; our bound leaves a gap
-  of $2.24\times 10^{-5}$ to $C_1$.
-\item \textbf{Trusted computing base.}  The entire proof is checked by the
-  \LeanV{} kernel against Mathlib~v4.36.0 with standard axioms only; no
-  external floating-point oracle, C++17 program, or \texttt{Arb} library sits
-  in the trusted computing base.  In contrast, the preprint's C++17-assisted
-  integer and rational arithmetic verification is pending peer review and
-  independent verification.
-\item \textbf{Operator class.}  The Stage~8 $D=512$ theorem holds for all
-  compact positive contractions $0 \le S \le 1$ on $L^2(\R^3,\C)$, including
-  countable-rank, trace-class, and infinite-rank spectral densities, whereas
-  the preprint's sharp two-electron statement concerns finite-rank Slater
-  determinants.  Our independent two-electron development also
-  kernel-formalizes the exact two-electron constant $C_2 = C_1$ and its
-  quantitative lower bound.
+\item \textbf{Universal bound.} The $D=512$ certificate formalizes Li's
+  construction for $C\le1.091840$ \cite{Li2026NearlyTight} and proves
+  $C<1.091839549855$. Li's Eq.~S41 gives the slightly tighter
+  $1.091839180624$. Our new profile, error budget and kernel verification
+  accompany an extension from Slater determinants to finite-rank,
+  countable-rank and trace-class Pauli 1-RDMs and all compact positive
+  contractions, with the integral hypotheses stated in
+  Theorem~\ref{thm:stage8-universal}.
+\item \textbf{Verification.} The kernel checks the certificate with standard
+  axioms only. Neither the numerical proposal process nor Li's C++17
+  verifier is trusted by the proof. The $D=512$ closure was compiled in
+  cached batches and then audited, not built in a single cold run
+  (Section~\ref{sec:verification}). The earlier Stage~7C bound
+  $C<1.09235112$ uses a separate kernel certificate.
+\item \textbf{Two electrons.} \texttt{Stage8N2Sharp} kernel-formalizes Li's
+  proof of $C_2=C_1$: the field rotation and decomposition (Eqs.~51--55),
+  Fillmore reduction (Eq.~56), signed Coulomb nonnegativity (following
+  Eq.~62), and unit-sphere estimate (Eq.~64). A separate Bernstein trial
+  density gives the kernel-checked lower bound $C_1>1.091817185$.
 \end{itemize}
 What remains open is stated precisely in Section~\ref{sec:open}: sharp
 attainment at $C_1$ for general $N \ge 3$ Slater determinants and all compact
@@ -1509,7 +1620,7 @@ in the transitive dependency closure audited by
    pointer \code{Stage8Universal.ARCHIVE.md}; records in\\
    \code{evidence/Stage8Universal/}$\,$\code{Verification*.txt}};
 \node[ext, text width=7.0cm] (external) at (12.2,1.55)
-  {\textbf{External comparison only (not in TCB)}\\
+  {\textbf{External verification (not in TCB)}\\
    C++17/\codepath{Arb}: $C\le1.0922910773$\\
    Ye~Li preprint: $C\le1.091840$ (eq.~S41 $1.091839180624$)};
 
@@ -1520,7 +1631,7 @@ in the transitive dependency closure audited by
 \draw[arr] (univ.east) -- (9.85,4.4) -- (9.85,8.65) -- ([xshift=-0.8cm]headline.south);
 \draw[arr] (headline.south) -- node[lbl,right] {axiom audit} (trust.north);
 \draw[darr] (archive.north) -- node[lbl,right] {restore source} (univ.south west);
-\draw[darr] (external.north) -- node[lbl,right] {comparison only} (trust.south);
+\draw[darr] (external.north) -- node[lbl,right] {not trusted} (trust.south);
 \end{tikzpicture}}
 \caption{Verification architecture and trusted computing base for the
 Perdew--Sun exact-exchange bounds. Solid navy/teal boxes are Lean~4.36.0
@@ -1530,9 +1641,10 @@ kernel-checked modules; the dashed outer box marks the trusted computing base
 \code{Stage8Universal/} source tree is archived in tag
 \code{v3.0-pre-overhaul-archive} with sibling pointer
 \code{workspaces/Stage8Universal.ARCHIVE.md}; preserved verification records
-remain in \code{evidence/Stage8Universal/}. The C++17/\code{Arb} record and
-Ye~Li's preprint are external comparisons and are never used in the formal
-proof chain.}
+remain in \code{evidence/Stage8Universal/}. The C++17/\code{Arb} record is
+a separate result. Stage~8 uses Li's construction and re-encoded Gram
+factors, but the kernel checks the resulting certificate without trusting
+Li's external verifier.}
 \label{fig:perdew-architecture}
 \end{figure}
 
@@ -1726,12 +1838,11 @@ two-electron Slater determinants (including same-spin two-orbital determinants)
 and reports a general-density upper bound $C \le 1.091840$
 ($C - C_1 < 2.3\times 10^{-5}$; eq.~S41 gives $1.091839180624$), pending peer
 review and independent verification of its C++17-assisted integer and rational
-arithmetic certificate; our \code{Stage8N2Sharp} development independently
-kernel-formalizes the exact two-electron constant $C_2 = C_1 > 1.091817185$,
-and our \code{Stage8Universal} $D=512$ certificate proves
-$C < 1.091839549855 < 1.091840$ for all compact $0 \le S \le 1$, matching
-Ye~Li's six-decimal rounded headline inside the \LeanV{} kernel (the unrounded
-eq.~S41 value is $3.69231\times 10^{-7}$ tighter).  The remaining
+arithmetic certificate. Our \code{Stage8N2Sharp} formalizes Li's equality
+$C_2=C_1$ and proves the Bernstein lower bound $C_1>1.091817185$;
+\code{Stage8Universal} formalizes the universal construction and gives
+$C<1.091839549855<1.091840$ for all compact $0\le S\le1$
+(the unrounded Eq.~S41 value is $3.69231\times10^{-7}$ tighter).  The remaining
 kernel gap to $C_1$ is $1.091839549855 - C_1 \approx 2.24\times 10^{-5}$
 ($1.80\times 10^{-4}$ for $D=128$, $5.339\times 10^{-4}$ for Stage~7C, and
 $4.739\times 10^{-4}$ for the non-Lean C++17/\code{Arb} record).  Both sharp

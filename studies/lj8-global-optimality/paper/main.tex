@@ -14,8 +14,7 @@
 \usepackage{seqsplit}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{formalchem-paper}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.17}
+\numberwithin{equation}{section}
 \usetikzlibrary{fit}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \setlength{\bibsep}{2.5pt}
@@ -55,20 +54,22 @@
 \newcommand{\code}[1]{\texttt{\seqsplit{#1}}}
 
 \title{\textbf{Exact Global Optimality and Uniqueness of the\\ Eight-Particle
-Three-Dimensional Lennard--Jones Cluster}}
+Three-Dimensional Lennard--Jones Cluster:\ A Computer-Assisted Proof}}
 
-\author{\PaperAuthor\thanks{Project supervision and scholarly responsibility: Keqin Hu (\PaperAffiliation, \texttt{\PaperEmail}). This research---including mathematical proof orchestration, exact-rational certificate verification, Lean~4 formalisation, cross-model review, and manuscript preparation---was conducted in collaboration with \textbf{Gemini}, \textbf{Claude}, and \textbf{GPT} under the direction, verification, and editorial oversight of Keqin Hu, who bears full scholarly responsibility for all results and claims. Source code, Lean~4 modules, and archival certificate bundles are distributed via \url{\RepoURL}.}\\[4pt]
+\author{\PaperAuthor\thanks{Project supervision and scholarly responsibility: Keqin Hu (\PaperAffiliation, \texttt{\PaperEmail}). This research---including mathematical proof orchestration, exact-rational certificate verification, Lean~4 formalisation, cross-model review, and manuscript preparation---was conducted in collaboration with \textbf{Gemini}, \textbf{Claude}, and \textbf{GPT} under the direction, verification, and editorial oversight of Keqin Hu, who bears full scholarly responsibility for all results and claims. Lean~4 sources are available via \url{\RepoURL}; replay code and data are archived separately at Zenodo.}\\[4pt]
 \small \PaperAffiliation\\[2pt]
 \small \texttt{\PaperEmail}}
 
-\date{}
+\date{Version 2}
+\newcommand{\ReplayDOI}{\href{https://zenodo.org/records/25583006}{\nolinkurl{10.5281/zenodo.25583006}}}
+\newcommand{\ReplayCmd}{\texttt{python3 -B -I -S verify\_lj8\_all.py}}
 
 \fcPaperMeta{
   slug=lj8-global-optimality,
   domain=Structure and clusters,
   level=Lean kernel + exact-rational replay,
   shorttitle=Exact global optimality of the three-dimensional LJ8 cluster,
-  pdftitle={Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard-Jones Cluster},
+  pdftitle={Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard-Jones Cluster: A Computer-Assisted Proof},
   subject={Lennard-Jones clusters, computer-assisted proof, distance geometry},
   keywords={Lennard-Jones clusters; global optimality; distance geometry; Lean 4}
 }
@@ -83,32 +84,23 @@ $\En(X)=\sum_{1\le i<j\le 8}\bigl(|x_i-x_j|^{-12}-2|x_i-x_j|^{-6}\bigr)$ on
 $(\R^3)^8$ attains a collision-free global minimum, that every global minimiser
 is congruent to the $\Cs$-symmetric capped pentagonal bipyramid $\YCS$ under the
 full Euclidean group $\Ethree$ (reflections included) and particle relabelling
-$S_8$, and that the minimal energy lies in an exact interval of width
+$S_8$, and that the minimal energy lies in an exact interval of width less than
 $9.31\times10^{-46}$ around $-19.8214891921547606\ldots$.
 
-The computer-assisted proof proceeds in five replayable computational layers
-assembled by a machine-checked Lean~4 theorem. First, a rational witness
-establishes $\En<\Ueight=-396429783843/20000000000$ (margin
-$4.7606\times10^{-12}$), and a Krawczyk operator certifies the nearby exact
-stationary point $\YCS$ with its energy enclosure. Second, exact interval
-analysis in squared-distance space shows that every stationary point with
-$\En\le\Ueight$ satisfies $r_{\min}>9013/10000$ and $\diam<24827/10000$,
-reducing the continuum problem to a finite graph census. Third, a Burnside
-enumeration of the $24\,821\,333$ labelled weak graphs with at most ten edges
-yields $1\,501$ unlabelled classes, of which $445$ are eliminated by
-incident-edge and vertex-deletion bounds. Fourth, all $1\,055$ surviving
-non-$\Cs$ graphs are excluded by solver-free exact-rational LP/SDP dual and
-Farkas certificates (tightest bound $-19.821475441$, margin
-$1.375\times10^{-5}$ above $\Ueight$). Fifth, the remaining $\Cs$ graph is
-closed by a $160$-bit, $32$-slice Taylor-integrated Procrustes--Hessian
-rigidity ball and a localisation tree of $5\,927$ nodes with $0$ open leaves.
-The logical assembly is formalised in Lean~4.36.0 across four modules ($78$
-explicit public theorems plus $7$ structure-generated lemmas, $85$ audited
-entries; no \texttt{sorry}, no \texttt{native\_decide}; axioms
-\texttt{[propext, Classical.choice, Quot.sound]}). Lean certifies that the
-abstract hypotheses imply global uniqueness; an independent, solver-free
-exact-rational replay certifies the concrete numerical hypotheses, conditional
-only on four published smaller-cluster constants from \citet{xinzeli2026}.
+The proof combines a conditional Lean~4 assembly theorem with a public,
+solver-free whole-box replay (Zenodo dataset DOI \ReplayDOI; \ReplayCmd).
+The reference CPU run took $434.69$ seconds with no third-party packages,
+failures, or open leaves. The five layers certify a stationary witness and a
+$160$-bit, $32$-slice rigidity ball of radius $1/25$; prove $r_{\min}>0.9013$
+and independently derive $D_8<2.4827$ (12 tasks, 26 sections, 2,464 boxes);
+reduce 1,501 weak-graph classes of total orbit mass 24,821,333 to 1,056;
+exclude all 1,055 non-candidate graphs; and exclude the entire exterior of
+the candidate's distance cutoff. The two tree layers cover 9,094 nodes and
+5,075 leaves. The only external mathematical premises are Li's three
+subcluster energy bounds $L_5,L_6,L_7$ (arXiv:2611.37098v1).
+Lean checks the conditional inference, not the arithmetic of the five
+layers; the version-2 parameters are coupled to the Lean argument via the
+parameterised lemmas, not by instantiating the locked theorem at a new radius.
 
 \smallskip
 \noindent\textbf{Keywords:} Lennard--Jones clusters $\cdot$ exact global
@@ -120,13 +112,14 @@ interactive theorem proving
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-The Lean~4.36.0 layer certifies that the stated abstract hypotheses imply
-global optimality and uniqueness of the $\Cs$ capped pentagonal bipyramid; a
-solver-free exact-rational replay certifies that the numerical hypotheses
-hold. The certificate bodies are not yet publicly deposited, so the main
-theorem additionally requires the external replay against the archive. The
-external inputs $L_5,L_6,L_7$ and the diameter bound are used as hypotheses
-only; the proof does not recompute them.
+Lean~4.36.0 checks the conditional assembly (Theorem~\ref{thm:assembly}).
+The complete v2 numerical evidence and verifier are public at Zenodo dataset
+DOI \ReplayDOI. Run \ReplayCmd: the reference CPU run took $434.69$~s,
+with zero failures and zero open leaves, using Python's standard library
+only (no NumPy, SciPy or Clarabel). The only imported mathematical premises
+are $L_5,L_6,L_7$; the diameter bound is derived in this work. The replay's
+arithmetic has not been embedded in Lean.
+
 \end{fcVerificationBox}
 
 % ===========================================================================
@@ -157,10 +150,13 @@ basin-hopping and genetic heuristics have mapped putative minima up to $N=110$
 \citep{walesdoye1997}---with $E_8\approx-19.821489$ stable for decades---turning
 a putative minimum in a $3N$-dimensional continuum (modulo $\Ethree$) into a
 proof requires ruling out every distorted, asymmetric, or nearly dissociated
-competitor. Exact proofs for $N=6,7$ appeared only recently via spectral Gram
-relaxations and Bernstein lower supports \citep{xinzeli2026}, alongside an
-independent graph-geometric proof for $N=7$ \citep{lishen2026}. Here we settle
-$N=8$.
+competitor. \citet{kuznetsov2025} proved global optimality for $N=5,6$ with
+a general-purpose global optimisation solver. Li's spectral Gram proof for
+$N=6,7$ \citep{xinzeli2026} and an independent graph-geometric proof for
+$N=7$ \citep{lishen2026} followed. Here we settle $N=8$ by combining the
+conditional Lean assembly with the public whole-box replay. Only the three
+smaller-cluster energy bounds in \cref{eq:L57} are imported, not a diameter
+bound or a certificate for the eight-particle stationary point.
 
 \begin{theorem}[Global optimality and uniqueness for $\LJ_8$]
 \label{thm:main}
@@ -198,8 +194,8 @@ Throughout the proof, the rational energy cutoff is
           = -19.82148919215,
   \label{eq:threshold}
 \end{equation}
-which strictly bounds $\En(\YCS)$ from above with exact margin
-$4.760636229140602\times10^{-12}$.
+which strictly bounds $\En(\YCS)$ from above with margin
+$\approx 4.7606362\times10^{-12}$.
 
 \subsection{Why global minimality, and not a sublevel condition}
 \label{sec:why-minimality}
@@ -229,7 +225,7 @@ bisdisphenoid is a strict local minimum at
 $-19.765297850906462628\ldots$ \citep{xinzeli2026}, alongside other constrained
 critical points above $\Ueight$. \Cref{sec:layer-e} establishes the sharp local
 statement needed by the assembly: on a rigidity ball of Frobenius radius
-$R_{\max}=0.0403$ covering the entire sublevel slice over the $\Cs$ graph,
+$R=1/25$ covering the stationary sublevel over the $\Cs$ graph after alignment,
 $\En(\YCS+D)>\En(\YCS)$ for every nonzero admissible displacement $D$, ruling
 out any competing global minimiser there. Local uniqueness of the
 \emph{stationary point} is a distinct, much smaller-scale fact certified by the
@@ -251,13 +247,13 @@ all non-$\Cs$ graphs.
   arr/.style={fcArrow},
   darr/.style={fcArrow, dashed, draw=fcSlate}
 ]
-\node[ext] (L567) at (0,3.15) {$L_5,L_6,L_7$ and $D_8<2.4827$\\ (published, \citealp{xinzeli2026})};
-\node[layer] (L1) at (-5.55,1.8) {\textbf{L1} rational witness\\ + Krawczyk ball};
+\node[ext] (L567) at (0,3.15) {$L_5,L_6,L_7$\\ (published, \citealp{xinzeli2026})};
+\node[layer] (L1) at (-5.55,1.8) {\textbf{L1} Krawczyk witness\\ and rigidity ball};
 \node[layer] (L2) at (-1.85,1.8) {\textbf{L2} separation\\ $r_{\min}>\tfrac{9013}{10^4}$, $D_8<\tfrac{24827}{10^4}$};
-\node[layer] (L3) at (1.85,1.8) {\textbf{L3} Burnside census\\ $1\,501\to1\,056$};
+\node[layer] (L3) at (1.85,1.8) {\textbf{L3} weak-graph census\\ $1\,501\to1\,056$};
 \node[layer] (L4) at (5.55,1.8) {\textbf{L4} exact exclusion\\ of $1\,055$ graphs};
-\node[layer] (L5) at (5.55,0.4) {\textbf{L5} rigidity ball\\ on $G_{\Cs}$, $0$ open leaves};
-\node[lean, text width=4.65cm] (ASM) at (0.35,-0.95) {\textbf{Lean~4 assembly}\\ \code{lj8\_global\_uniqueness\_assembly}};
+\node[layer] (L5) at (5.55,0.4) {\textbf{L5} exterior tree\\ on $G_{\Cs}$, $0$ open leaves};
+\node[lean, text width=4.65cm] (ASM) at (0.35,-0.95) {\textbf{v2 mathematical assembly}\\ using generic Lean lemmas};
 \node[lean, text width=2.55cm] (THM) at (5.55,-0.95) {Main Theorem\\ (Theorem~\ref{thm:main})};
 
 \draw[arr] (L1) -- (L2);
@@ -265,7 +261,7 @@ all non-$\Cs$ graphs.
 \draw[arr] (L3) -- (L4);
 \draw[arr] (L4) -- (L5);
 \draw[darr] (L567.south) -- (L2.north east);
-\draw[darr] (L567.south) -- (L1.north);
+\draw[darr] (L567.south) -- (L3.north west);
 \draw[arr] (L1.south) to[out=-85,in=165] (ASM.west);
 \draw[arr] (L2.south) to[out=-90,in=145] (ASM.north west);
 \draw[arr] (L3.south) to[out=-90,in=75] (ASM.north);
@@ -274,55 +270,35 @@ all non-$\Cs$ graphs.
 \draw[arr] (ASM) -- (THM);
 \end{tikzpicture}
 \caption{Proof architecture. Dashed arrows mark the only non-recomputed
-external inputs (Trust Layer~C, \cref{sec:trust}); every solid arrow carries a
-replayable exact certificate or machine-checked implication.}
+external inputs (Trust Boundary~C, \cref{sec:trust}); the solid arrows show
+how replayed facts enter the v2 mathematical argument.}
 \label{fig:architecture}
 \end{figure}
 
-As shown in \cref{fig:architecture}, the proof consists of five computational
-layers and one machine-checked logical assembly layer, treated in
-\cref{sec:layer-a,sec:layer-b,sec:layer-c,sec:layer-d,sec:layer-e,sec:lean}:
+As shown in \cref{fig:architecture}, five computational layers supply the
+v2 mathematical assembly. The related conditional Lean theorem is checked
+separately; the sections below distinguish these roles:
 \begin{enumerate}[label=\textbf{L\arabic*.},leftmargin=2.9em]
   \item \emph{Witness and certified stationary point} (\cref{sec:layer-a}): an
         explicit rational witness gives $\En<\Ueight$, and a Krawczyk operator
         certifies the nearby stationary point $\YCS$ and its energy interval.
-  \item \emph{Separation at stationary points} (\cref{sec:layer-b}): exact
-        interval arithmetic across $36$ force-profile cases proves
-        $r_{\min}>9013/10000$ and $\diam<24827/10000$ whenever $\En\le\Ueight$
-        and $\nabla\En=0$.
-  \item \emph{Combinatorial reduction} (\cref{sec:layer-c}): pair lower bounds
-        limit weak edges to at most $10$; Burnside enumeration reduces
-        $24\,821\,333$ labelled graphs to $1\,501$ unlabelled ones, and
-        incident-edge/vertex-deletion filters remove $445$, leaving $1\,056$.
-  \item \emph{Exclusion of $1\,055$ non-$\Cs$ graphs} (\cref{sec:layer-d}):
-        ten staged exact-rational LP/SDP dual and Farkas certificates prove
-        $\En>\Ueight$ on every non-$\Cs$ survivor.
-  \item \emph{Uniqueness on $G_{\Cs}$} (\cref{sec:layer-e}): a $32$-slice
-        Taylor-integrated Procrustes--Hessian rigidity ball ($R_{\max}=403/10000$,
-        $\lambda_0=4262231/5000000$) closes all $2\,964$ leaves ($2\,685$
-        excluded, $279$ glued) of the $\Cs$ localisation tree with $0$ open
-        leaves.
-  \item \emph{Logical assembly} (\cref{sec:lean}): a single Lean~4.36.0 theorem
-        combines the computational hypotheses into $\En(X)=\En(\YCS)$ and
-        $X\cong\YCS$.
+  \item \emph{Separation and diameter} (\cref{sec:layer-b}): independently
+        derive both radial bounds using 12 tasks, 26 sections, and 2,464 boxes.
+  \item \emph{Combinatorial reduction} (\cref{sec:layer-c}): certify orbit
+        mass 24,821,333 over 1,501 classes, then exclude 445 by vertex deletion.
+  \item \emph{Non-candidate exclusion} (\cref{sec:layer-d}): exact LP/SDP
+        replay excludes all 1,055 non-candidate survivors.
+  \item \emph{Candidate uniqueness} (\cref{sec:layer-e}): 249 leaves exclude
+        the exterior; the complementary region aligns inside the rigidity ball.
+  \item \emph{Logical assembly} (\cref{sec:lean}): the conditional Lean result
+        records the implication from the abstract hypotheses. The mathematical
+        assembly with the v2 parameters is given in \cref{sec:v2-glue}.
 \end{enumerate}
 
-Relative to $N\le 7$ \citep{xinzeli2026,lishen2026}, two qualitative obstacles
-arise at $N=8$: the survivor count jumps from a few dozen to $1\,055$ with
-tightest exclusion margin only $1.375\times10^{-5}$ above $\Ueight$, requiring
-staged progression from lifted LP and subcluster deletion to binary-partition
-SDP relaxations with spectral lifting $W_{ef}=s_es_f$ and order-RLT cuts
-(\cref{tab:stages}); and the surviving $\Cs$ graph cannot be excluded at all,
-demanding a wide certified rigidity ball coupled to an exhaustive localisation
-tree (\cref{tab:tree}).
-
-Crucially, the Lean assembly and the numerical replay are \emph{logically
-separate}. Lean certifies that the abstract hypotheses imply \cref{thm:main};
-an independent, solver-free exact-rational verifier replays the certificates
-discharging those concrete hypotheses, and the two halves are combined by the
-reader rather than chained inside Lean. \Cref{sec:trust} makes explicit three
-trust layers: (A)~the Lean kernel and Mathlib, (B)~the exact-rational replay
-code, and (C)~four published constants imported from \citet{xinzeli2026}.
+Compared with $N\le7$, the number of surviving competitors and the small
+energy gaps require exhaustive graphwise exclusion. The candidate graph
+cannot itself be excluded: the additional problem is to prove rigidity over
+an entire certified neighbourhood, not just to identify a stationary root.
 
 % ===========================================================================
 \section{Setting, Existence, and Formal Assembly Statement}
@@ -438,19 +414,14 @@ $\En=\sum\bigl((1+s)q^{-6}-(2+s)q^{-3}\bigr)$ for any $s\in\R$
 (\code{ljEnergy\_virial\_shift}).
 \end{proof}
 
-\begin{remark}
-In \cref{sec:layer-d}, setting $s=2$ replaces $\vLJ(\sqrt q)$ by
-$3q^{-6}-4q^{-3}$ without altering the value at stationary points; at $q=1$ this
-multiplies the curvature by $13/3$ in $q$ (equivalently $25/6$ in $r$), sharply
-tightening quadratic relaxations.
-\end{remark}
+
 
 \subsection{Statement used by the formalisation}
 
 The Lean assembly theorem (\code{lj8\_global\_uniqueness\_assembly}) abstracts
 the reference configuration $Y$ so that the certified stationary point enters
-solely through verifiable inequalities; \cref{tab:trust} maps each hypothesis
-to its replay check.
+through abstract inequalities; \cref{tab:trust} distinguishes the locked
+interface from the corresponding v2 evidence.
 
 \begin{theorem}[Assembly theorem]
 \label{thm:assembly}
@@ -472,7 +443,7 @@ to every pair. Assume:
   \item every separated global minimiser with at most ten weak edges passing
         the incident filters and not relabelling-equivalent to $G_{\Cs}$
         satisfies $\En>\Ueight$ (Lean: \code{hexclude});
-  \item every global minimiser whose weak graph equals $G_{\Cs}$ either
+  \item every separated global minimiser in the Lean labelling of $G_{\Cs}$ either
         satisfies $\En>\Ueight$, or admits a relabelling $\tau$ satisfying
         $\mathrm{weakEdges}(\mathrm{relabel}\,\tau\,X)=\code{csWeakEdges}$ with
         either $\mathrm{referenceError}(\tau X)\le\code{distanceMax}$ or
@@ -491,30 +462,18 @@ as (ii).
 
 \begin{remark}[Hypotheses not encoded in the Lean assembly]
 \label{rem:assembly-gaps}
-Two ingredients are used on the replay side but are not hypotheses of
-\cref{thm:assembly}. First, the diameter bound $D_8<24827/10000$ (Layer~C) is needed
-to place every minimiser's squared distances in the box \cref{eq:box} before the
-replay can apply the paragraphs discharging (vi)--(viii); in particular
-\code{lj8\_one\_weak\_a\_minus\_excluded} assumes $\mathrm{sqDist}(X,i_0,j_0)\le
-\code{diameterSq}$ explicitly. The assembly theorem itself carries no diameter
-hypothesis. Second, \cref{thm:assembly} assumes a reference point $Y$ satisfying
-(ii)--(v) and (ix); no Lean theorem in this repository asserts the existence of such
-a $Y$. The existence of $Y$ is supplied by the external Krawczyk certificate, while
-the Lean witness \code{lj8\_Cs\_witness\_upper\_bound} certifies only the distinct
-configuration \code{csConfig} (see \cref{tab:trust}).
+The locked theorem does not make a diameter assumption: the diameter bound
+is used in establishing the exclusion hypotheses. Nor does Lean construct the
+exact stationary $Y$. The locked theorem fixes \code{radiusMax} to
+$403/10000$ and has fixed Gram and distance budgets; \code{cert} is an
+abstract Hessian hypothesis \emph{at that radius}. The v2 certificate at
+$1/25$ does not prove \code{cert} at the larger radius. Its Gram lower bound,
+reference point, and budgets also differ, and its labelled graph mask is not
+Lean's \code{csWeakEdges} ($223711232$), though they are isomorphic. We do
+not claim a literal v2 application of the locked theorem. The generic
+Procrustes, double-centering and Taylor arguments apply with the v2 data,
+and \cref{sec:v2-glue} gives that implication explicitly.
 \end{remark}
-
-The exact rational thresholds in hypothesis~(viii) are
-\begin{equation}
-  \code{distanceMax} = 0.005206344707911\ldots,\qquad
-  \code{gramMax} = 2.6031723540\ldots\times10^{-3},
-  \label{eq:distmax}
-\end{equation}
-explicitly
-\code{118891895548773518859280558688087399473031155/22835963083295358096932575511191922182123945984}
-and
-\code{1390085600079257490743566029862016023445287649482808289812033087326391679230625317931896611561/533996758980227520598755426542388028650676130589163192486760401955554931445160137505740521734144}
-(see also \cref{tab:rigidity}).
 
 % ===========================================================================
 \section{Layer A: Witness, Stationary Point, and Reference Frame}
@@ -531,8 +490,10 @@ denominators of $1,39,40,41$ digits. Exactly nine of its $28$ pairs are weak:
 distances $1.6198115$ (twice), $1.6205583$, $1.6209759$ (twice), $1.6284583$,
 $1.6631361$ (twice), and $1.9707712$, forming edges
 $\{0,1\},\{0,2\},\{0,6\},\{0,7\},\{1,4\},\{1,5\},\{4,7\},\{5,6\},\{6,7\}$.
-In lexicographic edge order, the canonical isomorphism representative has bit
-mask $223711232$; we denote this graph $G_{\Cs}$ ($|\mathrm{Aut}(G_{\Cs})|=2$).
+We denote its weak graph by $G_{\Cs}$ ($|\mathrm{Aut}(G_{\Cs})|=2$).
+The v2 census uses canonical mask $304679$; the stationary witness and
+candidate tree use labelled mask $153240326$. The coordinates below use a
+different display frame and labelling.
 
 \begin{table}[t]
 \centering
@@ -590,87 +551,60 @@ $X_{\mathrm{rat}}$ is \emph{not} stationary: its virial residual is
 $27$ orders of magnitude below \cref{eq:margin} yet strictly nonzero, so the
 exact stationary point must be certified separately.
 
-\subsection{The exact stationary point and canonical reference frame}
+\subsection{The exact stationary point and reference frame}
 \label{sec:ref-point}
 
-Applying the Krawczyk operator \citep{krawczyk1969,neumaier1990} in
-$18$-dimensional gauge-fixed Cartesian coordinates to the stationarity system
-at fixed weak graph yields the upstream certificate from \citet{xinzeli2026}
-recorded in \code{benchmarks.json}: a rational ball of radius
-\begin{equation}
-  \code{criticalPointRadius} = 4.9604478\times10^{-41},
-  \label{eq:krawczyk-radius}
-\end{equation}
-explicitly \code{71464804/1440692591519955116215883414243200479240620250223},
-around $X_{\mathrm{rat}}$ containing a unique stationary point $\YCS$. Exact
-rational interval evaluation on this ball (\code{certified\_energy\_interval},
-endpoint denominators of $135$ and $49$ digits) gives
-\begin{equation}
-  \En(\YCS) \in
-  \bigl[-19.821489192154760636229\ldots,\;
-        -19.821489192154760636229\ldots\bigr],
-  \label{eq:cert-energy}
-\end{equation}
-explicitly
-\code{-19.8214891921547606362291406012443990408315056294149519...} to
-\code{-19.8214891921547606362291406012443990408315056284844021...},
-agreeing to $44$ decimal places with raw rational width
-$9.305497614656988\ldots\times10^{-46}$ (outward-rounded to
-$9.31\times10^{-46}$). Notice that the $49$th decimal of \cref{eq:witness-energy}
-($\ldots628953$) lies strictly between $\ldots629415$ and $\ldots628484$.
+The archived \code{lj8\_rigidity\_cert.json} defines the v2 dyadic reference
+centre $c$ in an 18-dimensional Cartesian gauge. In zero-based indices,
+$x_0=0$, $x_1$ is on the positive first axis, $x_2$ is in the first two
+axes with positive second coordinate, and $x_7$ has positive third coordinate.
+The functions \code{\_krawczyk} and \code{\_replay\_krawczyk} in
+\code{core/localization.py} check the Krawczyk inclusion strictly inside
+the cube of half-width $2^{-28}$, with contraction norm less than
+$1.182\times10^{-5}$, and refine the root enclosure twice. The full gradient
+is zero: it annihilates rigid motions by invariance, and the positive gauge
+pivots make those directions complementary to the chart. Write $y$ for the
+root and $Y$ for its centred configuration. The reference $q^{\mathrm{ref}}$
+is the squared-distance vector of $c$, not that of $X_{\mathrm{rat}}$ or of
+$Y$. Replay checks directly that both $c$ and $Y$ have energy below $U_8$.
 
-\begin{remark}[Three distinct objects]
-\label{rem:three-objects}
-Keep apart (a)~$X_{\mathrm{rat}}$, whose energy \cref{eq:witness-energy} is
-exact but whose virial residual \cref{eq:virial-residual} is nonzero, used
-only for $\En<\Ueight$ and reference distance boxes; (b)~the exact stationary
-point $\YCS$, defined as the unique Krawczyk root in \cref{eq:krawczyk-radius}
-and energetically characterised by \cref{eq:cert-energy}; and (c)~the display
-coordinates $X_{\mathrm{tab}}$ of \cref{tab:cs-coords}.
-\end{remark}
-
-To construct the centred canonical reference point $Y$ consumed by
-\cref{thm:assembly}, let $y=(y_0,\dots,y_7)$ be the Krawczyk root in the
-labelling of \cref{tab:cs-coords} (\code{source\_mask} $=184551011$) and let
+Here is a separate exact sharpening of the energy enclosure using the same
+public root box. Let $z$ be the dyadic coordinatewise midpoint of
+\code{critical\_box}, rounding towards the lower endpoint at 160 bits. Direct
+rational comparison of $z$ with the endpoints gives $\|z-y\|_\infty<8\times10^{-29}$. The interval Hessian
+on that box (\code{\_gradient\_hessian}) has maximum absolute row sum below
+$1000$. Taylor's formula from the stationary point and the symmetry of the
+Hessian give $|\En(z)-\En(Y)|\le 500\,\|z-y\|_2^2<6\times10^{-53}$.
+Evaluating $\En(z)$ as a rational sum of the 28 pair energies and rounding
+outwards with that error yields
 \begin{equation}
-  p = (3,2,4,5,6,7,1,0), \qquad
-  Y_i := y_{p(i)} - \bar y, \qquad
-  \bar y = \tfrac18\textstyle\sum_k y_k = (1.0461849\ldots,\,0.3102963\ldots,\,0),
-  \label{eq:refpoint}
+\begin{split}
+\En(Y) &> -19.821489192154760636229140601244399040831505629415,\\
+\En(Y) &< -19.821489192154760636229140601244399040831505628484 .
+\end{split}
+\label{eq:cert-energy}
 \end{equation}
-where $p$ is \code{vertex\_map} in \code{lj8\_cs\_localize/local\_certificate.json}.
-Exact \code{Fraction} evaluation confirms $\mathrm{weakEdges}(Y)=223711232
-=\code{csWeakEdges}$, reference error $0$ at $X_{\mathrm{rat}}$ against
-\code{reference\_squared\_distances}, and at most
-$\code{referenceErrorSq}=1.9158\times10^{-47}$ over the ball
-\cref{eq:krawczyk-radius} (together with $\lambda_0=4262231/5000000$ in
-\cref{thm:assembly}(iii)--(iv)). The inverse direction $y_{p^{-1}(i)}$ yields
-wrong mask $471333$ and error $O(10^1)$, and applying $p$ twice yields wrong
-mask $38314762\neq223711232$. Since row permutation $Y=\Pi(y-\bar y)$ leaves
-$\En$, the abstract weak graph, the $3\times3$ centred Gram matrix
-$(\Pi y)^{\!\top}(\Pi y)=y^{\!\top}y$, and the rigid-motion space invariant
-(conjugating the Hessian by $\Pi$), every hypothesis of \cref{thm:assembly}
-holds for $Y$ iff it holds for $y$. For any minimiser $W$ already satisfying
-$\mathrm{weakEdges}(W)=\code{csWeakEdges}$, any leaf alignment $\tau$ lies in
-$\mathrm{Aut}(G_{\Cs})$ (preserving \code{csWeakEdges} automatically); at the
-Krawczyk leaf (\cref{sec:layer-e}), the alignment $\tau\in\mathrm{Aut}(G_{\Cs})$
-(or $\tau=\mathrm{id}$) makes $\mathrm{relabel}\,\tau\,W=Y$, so
-$\mathrm{referenceError}(\mathrm{relabel}\,\tau\,W,\code{ref})
-=\mathrm{referenceError}(Y,\code{ref})\le\code{referenceErrorSq}
-<\code{distanceMax}$.
+The displayed endpoints have width $9.31\times10^{-46}$; the midpoint
+Taylor enclosure lies strictly inside them.
+In particular the entire interval \eqref{eq:cert-energy} lies below $U_8$.
+The archive entry point checks its own (coarser) stationary-energy upper
+bound; the sharper interval is the Taylor calculation just described.
 
-As an independent cross-check (not used in the logical chain), our own driver
-\code{local\_krawczyk.py} (versus upstream \code{n8\_candidate.py}) certifies
-an $18$-variable Krawczyk box in \code{lj8\_cs\_localize/local\_certificate.json}
-with contraction factor $0.00699088029\ldots$, Gershgorin margin
-$0.98881669922\ldots$, and radius
-\begin{equation}
-  \code{criticalPointRadius}_{\mathrm{loc}}
-  = 4.9242396820\ldots\times10^{-41},
-  \label{eq:krawczyk-loc}
-\end{equation}
-the rational \code{71464725/1451284454340387093797589306806421792865319903239},
-matching \cref{eq:krawczyk-radius} to within $0.73\%$.
+To identify the symmetry, apply the graph involution $(0\ 1)(2\ 4)$ to the
+root, translate its new first vertex to the origin, form the first two unit
+axes by Gram--Schmidt on the next two vertices, and choose the sign of the
+third axis by the positive seventh-index coordinate. Outward interval
+arithmetic on \code{critical\_box} places the resulting gauge coordinates
+within $7.5\times10^{-10}$ of $c$ in maximum norm. The third axis is the
+negative of the cross product of the first two (the seventh-index projection
+onto that cross product is below $-0.8257$), so this change reverses orientation.
+The transformed point is stationary and in the same Krawczyk cube, and
+hence equals $y$. Its labelled weak graph has only two automorphisms; a
+pointwise isometry of this full-dimensional configuration is the identity.
+The orientation-reversing involution fixes vertices $3,5,6,7$ and exchanges
+the two pairs. It is a plane reflection: the fixed vertices are distinct,
+so it cannot be inversion through a point. Thus the symmetry group is $C_s$.
+The table depicts this capped pentagonal bipyramid in its reflection frame.
 
 % ===========================================================================
 \section{Layer B: Separation at Stationary Points}
@@ -688,81 +622,83 @@ Let $X\in(\R^3)^8$ be stationary with $\En(X)\le\Ueight$. Then
 \end{equation}
 \end{theorem}
 
-Two coarse bounds initiate the proof via distinct mechanisms:
-\begin{equation}
-  r_{\min} > \frac{83647}{100000}=0.83647 \quad\text{(energy only)},
-  \qquad
-  r_{\min} > \frac{42727}{50000}=0.85454 \quad\text{(energy and virial)}.
-  \label{eq:coarse}
-\end{equation}
-The first deletes one partner of the close pair, bounding the $7$-cluster by
-$L_7$ and the six remaining incident pairs by $-6$
-(Lean: \code{lj8\_sublevel\_rmin\_83647}); the second adds the virial identity
-\cref{eq:virial} via a Titu/Cauchy lower bound on $\sum q^{-6}$ in terms of
-$\sum q^{-3}$.
+\paragraph{Preliminary separation.}
+The elementary energy-only bound $r_{\min}>0.83647$ is checked in Lean, by
+deleting one endpoint of a close pair and using $L_7$ and six pair floors.
+In the v2 replay, \code{radial.preliminary} starts at $r_0=0.8545$ using
+\code{proof\_energy\_virial} in \code{core/separation.py}. Write
+$u_e=q_e^{-3}$ and $S=\sum_e u_e^2=\sum_e u_e=-\En$. Dilation and $L_7$
+imply $(\sum_{\rm bg}u_e)^2\le -L_7\sum_{\rm bg}u_e^2$ on the $7$-point
+background. Cauchy on the other six incident pairs then gives
+$(S-u_e)^2\le(6-L_7)(S-u_e^2)$. Cauchy on all 28 pairs gives $S\le28$ and hence $u_e\le7$. The verifier
+substitutes the floor $-U_8$ for $S$ in the necessary inequality written as
+$u_e^2+(S-u_e)^2/(6-L_7)-S\le0$ (the left side is increasing in $S$ for
+$S\ge -U_8$ by $2(-U_8-7)\ge6-L_7$) and checks that it is violated for
+$u_e\ge r_0^{-6}$, where the quadratic left-hand form increases.
 
-\paragraph{Force-profile reduction.}
-Assume for contradiction that some pair has $q_{ij}\le(9013/10000)^2$. Working
-in $\xi=q^{-3}$ where $\vLJ(\sqrt q)=\xi^2-2\xi$, stationarity allows
-replacing $\vLJ$ by the shifted potential $P_\sigma$ ($\sigma=31/20$) paired
-with force multiplier $303/100$. Projecting $\nabla\En=0$ onto the close-pair
-axis reduces the problem to the close distance, distances to the six background
-particles, and axial force balance. Classifying background particles by axial
-depth into front type $A$ ($\mathrm{depth}>0.45$), back type $B$, and residual
-type $R_0$ yields an exact rational interval cover:
-\begin{itemize}[leftmargin=1.4em]
-  \item $36$ force-profile cases: $15$ ordinary $(n_0,n_1)$ partitions of the
-        six particles into $A,B$ ($n_1\le n_0$ by pair symmetry) plus $21$
-        depth-subdivided $(1,1)$ cases ($\binom{7}{2}=21$ unordered pairs from
-        the six adjacent intervals of \code{DEPTHS});
-  \item $273\,236$ upper-band profile boxes, all refuted (smallest slack
-        $742508207651/5140000000000 = 0.1444568\ldots$);
-  \item $27\,509$ lower-band boxes at depth $27$, refuted by the combined
-        energy/virial bound with tail bound $1.9585355$ and shift--force pair
-        $(31/20,\,303/100)$.
-\end{itemize}
+\paragraph{Independent diameter exclusion.}
+For endpoints of a pair of length at least $D=2.4827$, every background
+vertex has two distances $a,b$ with $a+b\ge D$. Raising any distance below 1
+to 1 lowers its energy; then one can shorten the two distances to sum $D$,
+while keeping each at least 1 and using monotonicity on $[1,\infty)$. The
+minimum of the resulting two-centre field is bounded below by $F_D$: split
+$[1,D-1]$ into 1,024 equal closed intervals and sum the energies at the left
+endpoints for the oppositely paired intervals of $a$ and $D-a$, taking the
+least sum. Deleting both endpoints gives $L_6+6F_D+\vLJ(D)$; averaging the two
+single-endpoint deletions gives $L_7+3F_D+\vLJ(D)$. \code{radial.preliminary}
+checks that the larger bound exceeds $U_8$ by about $1.311\times10^{-4}$.
+Thus no such diameter occurs, even without stationarity. This calculation
+uses $L_6,L_7$, not an imported eight-particle diameter bound.
 
-\paragraph{In-run stress test.}
-Independently of the cover, the master driver replays the underlying analytic
-identities on $2\,304$ physical configurations across the $36$ cases ($1.78\,$s):
-$7$ rational translation identities, $2\,304$ exact triangles, $871$ exact tail
-triangles, and $13\,824$ force-profile evaluations, recording minimum profile
-slack $0.0689626379$, minimum background slack $9.6263404$, maximum force
-identity error $7.1054\times10^{-14}$, and $0$ violations.
+\paragraph{Force-balance cover (Route-S2).}
+For a closest pair at distance $r\in[r_0,0.9013]$, take endpoints $0,re$ and
+write background coordinates $zr e+y$ with $y\perp e$. Measure outward
+axial depth from each endpoint in units of $r$. On either side, designate
+contacts with radius at most $24/25$ and depth at least $1/5$, choosing one
+of maximal depth if the side is occupied. If only one side is occupied, use
+endpoint exchange so the other is empty; the broad no-pair task bounds that
+case. Two occupied sides are partitioned by contact counts and, for one
+contact on each side, by maximum-depth intervals cut at $4/5$.
+The finite upper depth $113/100$ and the general distance/depth boxes follow
+from the preliminary radial bounds. The code enumerates the 12 tasks in
+\code{route.tasks}; \code{verify\_separation} checks the exact cutoff and
+continuity, including both ends, of 26 distance sections covering the close
+interval in each task.
 
-\paragraph{Consequences and dyadic box endpoints.}
-\Cref{thm:separation} has three immediate consequences. First, since
-$9013/10000>a_+$, the short branch of \cref{eq:weak-iff} is empty and every
-weak pair lies on the long branch $q\ge q^\ast=(4+2\sqrt3)^{1/3}
-=\bigl(2/(2-\sqrt3)\bigr)^{1/3}=1.9543057706154512\ldots$. In Lean,
-\code{rmin\_9013\_eliminates\_short\_weak} and
-\code{rmin\_9013\_weak\_sqDist\_gt} record the loose rational lower bound
-$q>1954305/1000000$; for the exact-rational relaxations of \cref{sec:layer-d},
-the strong/weak boxes instead use the outward-rounded dyadic endpoints
-\begin{equation}
-  \begin{aligned}
-    \code{weakLo} &= \frac{2200352685077939}{2^{50}} = 1.9543057706154511\ldots,\\
-    \code{strongHi} &= \frac{4400705370155879}{2^{51}} = 1.9543057706154516\ldots,
-  \end{aligned}
-  \label{eq:dyadic}
-\end{equation}
-which straddle $q^\ast$ with deliberate overlap
-$\code{strongHi}-\code{weakLo}=2^{-51}$ so that no pair near $q^\ast$ is missed
-(the crude threshold $1.954305$ would drop strong pairs in $[1.954305,q^\ast)$).
-Second, every squared distance lies in the compact box
-$[\,(9013/10000)^2,\,(24827/10000)^2\,]$. Third, the diameter bound matches the
-arrangement-free bound $D_8<24827/10000$ imported from
-\citet[eq.~(8)]{xinzeli2026}: while \cref{thm:separation} proves the
-stationary-point bound locally (including a $1024$-point grid diameter check
-using $L_6,L_7$), the imported sublevel bound makes the non-dissociation
-argument of \cref{prop:existence} quantitative.
+\code{route.box\_case} adds a virial shift $s\ge0$ and nonnegative multiples
+of the two axial and two transverse force equations. The shift changes a
+pair to $(1+s)u^2-(2+s)u$ without changing the total; the shifted $k$-point
+floor is $(2+s)^2 L_k/[4(1+s)]$ by uniform rescaling. For two occupied sides,
+with distinguished pair $K$ and other background vertices $P$, interpolate
+between the six-point contributions on $K\cup P$ and on $\{0,1\}\cup P$
+with rational weight in $[0,1]$. The first set can also be bounded by deleting
+one or both contacts (using $L_5$ or $L_4=-6$). Remaining terms use projected
+force coefficients, two-centre field bounds, and
+$|x_i-x_j|^2\ge r^2(z_i-z_j)^2+(|y_i|-|y_j|)^2$. Transverse projections range
+from $-|y|$ to $|y|$, with equality $+|y|$ for the chosen contact in its own
+force equation. Interval endpoints bound the coefficients in each bond
+quadratic; \code{bond} splits at $u=1$ to account for the sign of $u(u-1)$,
+then takes the exact minimum of each quadratic. Bisection verifies every
+box against its stored rational target; diameter-infeasible sections use
+strict separation of the distinguished contacts instead. All 2,464 work
+boxes are checked and the minimum energy slack is about $0.177072$.
+
+\paragraph{Outward graph bounds.}
+For weak pairs the short branch is impossible since $9013/10000$ lies
+above the short weak root. The remaining weak threshold in
+squared distance is $q^*=(4+2\sqrt3)^{1/3}$. In v2,
+\code{LJSpec.weak\_edge\_root\_brackets} encloses the long \emph{radial}
+root by monotone bisection with outward interval energy comparisons. If
+$[a,b]$ is that bracket then $a^2\le q^*\le b^2$. The actual box in
+\cref{eq:box} uses those exact squared radial endpoints, not separately
+rounded decimal or historical dyadic squared thresholds.
 
 % ===========================================================================
 \section{Layer C: Combinatorial Reduction}
 \label{sec:layer-c}
 % ===========================================================================
 
-\paragraph{At most ten weak edges and Burnside census.}
+\paragraph{At most ten weak edges and orbit counting.}
 Combining \cref{eq:pair-lower} with $\vLJ\ge-1/4$ on the $w$ weak pairs gives
 \begin{equation}
   \En(X) \ge -(28-w) - \tfrac14 w = -28+\tfrac34 w
@@ -777,11 +713,13 @@ $1429783843/20000000000=0.07148919215$. The
   \sum_{m=0}^{10}\binom{28}{m} = 24\,821\,333
   \label{eq:labeled}
 \end{equation}
-labelled weak graphs partition under $S_8$ via Burnside's lemma
-\citep{burnside1897} into $1\,501$ unlabelled isomorphism classes
-(\code{combinatorial\_completeness}, cross-checked by
-\code{stage2\_census\_match}: $651$ roots before incident filters, $405$
-after).
+labelled weak graphs partition under $S_8$ into $1\,501$ isomorphism classes.
+\code{core/census.py} grows representatives one edge at a time
+(\code{burnside\_census}); deleting an edge shows why every next-level
+class is reached. Equitable partition refinement and individualisation
+canonicalise the children. \code{verify\_census} checks inequivalence and
+that the orbit sizes $8!/|\mathrm{Aut}(G)|$ sum to $\binom{28}{k}$ at each
+edge count $k$.
 
 \paragraph{Incident filters and vertex deletion.}
 Any vertex subset $S$ with $m_S$ incident weak edges must satisfy
@@ -791,7 +729,7 @@ Any vertex subset $S$ with $m_S$ incident weak edges must satisfy
   |S|=3 \Rightarrow m_S\le 9
   \label{eq:incident}
 \end{equation}
-(Lean: \code{passesIncidentFilters}), which eliminates $445=367+60+18$ graphs
+(Lean: \code{passesIncidentFilters}), which eliminates $445$ graphs
 and leaves $1\,056$ survivors. These caps rest on the following bound.
 
 \begin{proposition}[Vertex deletion]
@@ -815,28 +753,11 @@ least $-1$ (or $-1/4$ if weak), summing to $-|\mathrm{rem}|+\tfrac34 m_{\mathrm{
 Lean formalises \cref{eq:deletion} via \code{vertex\_deletion\_lower\_bound},
 \code{vertex\_deletion\_sound}, and \code{ljPair\_ge\_neg\_quarter}; dropping
 the correction $-|\mathrm{rem}|+\tfrac34 m_{\mathrm{rem}}$ would be unsound.
-Across the $445$ records in \code{incident\_filter\_exclusions}, every
-\code{certified\_lower\_bound} value strictly exceeds $\Ueight$: the $367$
-single-vertex deletions split as $303$ at $-19.7553841681$, $55$ at
-$-19.0053841681$, and $9$ at $-18.2553841681$; all $60$ two-vertex deletions
-give $-5066/257 = -19.712062256\ldots$; and all $18$ three-vertex deletions
-give $-153155097/7812500 = -19.603852416$.
-
-\paragraph{Subcluster tables and external compatibility.}
-Global bounds \cref{eq:L57} and $D_8<24827/10000$ are imported from
-\citet{xinzeli2026} (Trust Layer~C). Units match verbatim: their eq.~(2) uses
-the same normalisation $\vLJ(r)=r^{-12}-2r^{-6}$, and their eq.~(8) holds on
-$\{\En\le-19.821489187\}\supset\{\En\le\Ueight\}$. Sharper pattern-specific
-bounds are recomputed via exact-rational LP/SDP relaxations: $525$ table entries
-across Stages~2--4 ($34$ for $L_5$, $113$ for $L_6$, $378$ for $L_7$ in
-Stage~2; $9$/$48$ checkpoints in Stage~3; $89$/$181$ in Stage~4; $4\,761+3\,486$
-duals and $6+32$ Farkas certificates; same-stage $L_7$ queries consume verified
-$L_6$ entries), feeding Stage~5 SDP tables ($328$ checkpoints, $3$ sizes,
-$89+239$ duals). In \code{verify\_all\_non\_cs.py} ($3\,105.85\,$s, exit $0$),
-the flag \code{exact\_agreement} checks entry-by-entry equality against the
-archived snapshots (\code{tables.json}, \code{tables\_sdp.json}) and
-holds---verifying internal consistency \emph{given} the imported constants
-$L_5,L_6,L_7$, without re-proving those theorems.
+\code{filter\_by\_deletion} evaluates the global bounds for all deletions
+of one, two, or three vertices and takes the strongest result. The resulting
+$1\,056$ survivors include the class of the witness; \code{facts.facts}
+checks the witness mask uniformly over the rigidity ball and the entry point
+compares the entire recomputed census with \code{lj8\_census.json}.
 
 % ===========================================================================
 \section{Layer D: Exact Exclusion of the \texorpdfstring{$1\,055$ Non-$\Cs$}{1055 Non-Cs} Graphs}
@@ -845,135 +766,201 @@ $L_5,L_6,L_7$, without re-proving those theorems.
 
 \subsection{Relaxation and exact certificates}
 
-For a fixed weak graph $G$, the squared-distance vector $s=(q_e)_{e\in E}\in\R^{28}$
-lies in the exact box
+Let $[a,b]$ be the radial bracket of \cref{sec:layer-b} and put
+$r_*=9013/10000$, $D=24827/10000$. For a fixed weak graph the root box is
 \begin{equation}
-  s_e\in
-  \begin{cases}
-    [\,\code{weakLo},\ (24827/10000)^2\,], & e\ \text{weak},\\
-    [\,(9013/10000)^2,\ \code{strongHi}\,], & e\ \text{strong},
+  q_e\in\begin{cases}
+  [a^2,D^2],&e\text{ weak},\\
+  [r_*^2,b^2],&e\text{ strong}.
   \end{cases}
   \label{eq:box}
 \end{equation}
-with the outward-rounded dyadic endpoints \cref{eq:dyadic}. (The Lean-side sparse
-exclusion uses the strictly wider strong-edge box
-$[8123/10000,\ 195431/100000]$, which contains the interval in \cref{eq:box}; the
-direction is conservative, but the interval actually checked in the kernel is the
-wider one, see \code{LJ8SparseGraphExclusion.lean}.) The energy is linear
-in the lifted variables $(q_e^{-6},q_e^{-3})$, subject to three constraint
-families:
-\begin{itemize}[leftmargin=1.4em]
-  \item \emph{distance-moment and rank-$3$ Gram constraints}
-        (\code{rank3\_distance\_moment\_ineq}, \code{centered\_gram\_psd});
-  \item \emph{traceless-tensor cuts}: edgewise traceless symmetric $3\times3$
-        tensors whose Gram matrix is PSD (\code{traceless\_tensor\_gram\_psd},
-        \code{traceless\_tensor\_lifted\_cut\_nonneg});
-  \item \emph{order-RLT cuts} \citep{sheraliadams1990}: products $W_{ef}=s_es_f$
-        bounded from $s_e\le s_f$ on the canonical ordering region, paired with
-        spectral lifting of $K(ss^{\top})$ on rank-$\le 3$ PSD matrices
-        \citep{eckartyoung1936,lasserre2001}.
-\end{itemize}
-Virial-shifted rows ($3q^{-6}-4q^{-3}$) require stationarity (\cref{eq:virial}),
-and order-RLT rows require their canonical ordering region. The soundness of the
-certificate \emph{forms} is proved in Lean (\code{lp\_dual\_certificate\_sound},
-\code{DualLowerCertificate.sound}, \code{FarkasCertificate.sound},
-\code{RLTCut.sound}, \code{GramCut.sound}, \code{TracelessCut.sound}), and on the
-$m=0$ and $m\le1$ boards the row-validity hypotheses are discharged row by row
-inside the kernel by \code{checkedRows0} and \code{checkedRows1} (18 rows each;
-\cref{sec:lean}). The concrete row families used by the replay are broader: the
-reported \code{rows\_by\_family} includes \code{secant\_W}, \code{tangent\_W},
-\code{RLT}, \code{Heron}, \code{distance\_moment},
-\code{centered\_distance\_moment}, \code{triangle}, \code{potential},
-\code{subcluster}, \code{graph\_subcluster}, and \code{rank\_three}. Of these,
-\code{Heron}/\code{triangle}, the \code{secant}/\code{tangent} potential envelopes,
-\code{potential}, and \code{subcluster} have no Lean theorem; their box validity is
-carried by the replay's exact-residual checks and random stress tests
-(\cref{sec:layer-d} and \cref{sec:trust}), which are pressure tests rather than
-proofs. Each graph is excluded by either a rational \emph{dual certificate}
-(yielding a lower bound $>\Ueight$) or a rational \emph{Farkas certificate}
-\citep{farkas1902} (exhibiting infeasibility). Both are replayed by
-\code{studies/lj8-global-optimality/evidence/scripts/verify\_all\_non\_cs.py} with exact rational arithmetic and no SDP solver
-(\code{clarabel\_imported} $=$ false).
+Here $r_*<a$ and $b<D$; \code{initial\_box} computes these bounds from
+\code{params.py} and the exact outward root brackets. At any child box
+$\prod_e[\ell_e,h_e]$, lift the physical point to
+\[
+ s_e=q_e,\quad W_{ef}=q_e q_f,\quad \epsilon_e=V(q_e),\quad
+ \tau_e=2(q_e^{-6}-q_e^{-3}),\qquad V(q)=\vLJ(\sqrt q).
+\]
+The objective is $\sum_e\epsilon_e$. We show that every row and cone used in
+v2 is valid on the \emph{whole} box for such lifts of Euclidean configurations
+with the specified weak graph, stationarity, and any prescribed order (and,
+in the candidate tree only, the exterior constraint). Arbitrary vectors in
+the product box need not be Euclidean distances. In the following,
+\code{make\_model}, \code{\_geometry\_rows}, \code{cone\_maps}, and
+\code{replay\_certificate} are in \code{core/relaxation\_sdp.py}.
 
-\subsection{Staged exclusion and soundness gates}
+\paragraph{Products and order.}
+For $x\in[\ell_x,h_x]$ and $y\in[\ell_y,h_y]$, the four McCormick rows are
+exactly the expansions of products of one factor from each of
+$\{x-\ell_x,h_x-x\}$ and $\{y-\ell_y,h_y-y\}$, each nonnegative. This also
+works when the two variables coincide. For a recorded order $q_i\ge q_j$,
+multiply $q_i-q_j\ge0$ by $q_k-\ell_k$ or $h_k-q_k$ to obtain the two order-RLT
+rows. \code{check\_order} verifies that each batch maximises its pivot over
+the remaining automorphism orbit and then fixes the pivot. Successive
+maximisation relabels every physical point into the order region without
+changing graph or energy. The candidate order is checked to be empty, so
+in particular no restriction is imposed on the non-invariant exterior cutoff.
 
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.4pt}
-\caption{Stages of the exact non-$\Cs$ exclusion. Each stage consumes the
-survivors of the previous one; ``min.\ certified bound'' is the tightest exact
-rational lower bound in that stage, always strictly above
-$\Ueight=-19.82148919215$ ($0$ failures, $0$ missing graphs).}
+\paragraph{Triangles.}
+For triangle squared sides $q_i,q_j,q_k$, the Heron row follows from
+$16\,\mathrm{area}^2=2(q_iq_j+q_iq_k+q_jq_k)-q_i^2-q_j^2-q_k^2\ge0$.
+The triangle inequality gives $q_i\le q_j+q_k+2\sqrt{q_jq_k}$, and
+$2\sqrt{q_jq_k}\le t q_j+q_k/t$ for every $t>0$ by squaring the difference of
+the two square roots. In addition to $t=1$, the code uses a positive rational
+lower endpoint of an interval square root of $(\ell_k+h_k)/(\ell_j+h_j)$.
+Choosing this endpoint affects strength, not validity.
+
+\paragraph{Distance and centred moment rows.}
+On any $k$ vertices, centre the coordinates $z_i$, write $A=ZZ^\top$,
+$S=\tr A$, and let $T=\sum_{i<j}q_{ij}=kS$. Expanding squared distances and
+using $\sum_i z_i=0$ gives
+\[
+ \sum_{i<j}q_{ij}^2=k\sum_i A_{ii}^2+S^2+2\tr(A^2),\qquad
+ \sum_{j\ne i}q_{ij}=kA_{ii}+S.
+\]
+Cauchy gives $k\sum A_{ii}^2\ge S^2$ and, since $\rank A\le d=3$,
+$\tr(A^2)\ge S^2/d$. Thus $\sum q_{ij}^2\ge 2(d+1)T^2/(dk^2)$, the
+\code{distance\_moment} row. Also
+$k^{-1}\sum_i(\sum_{j\ne i}q_{ij})^2=k\sum A_{ii}^2+3S^2$.
+Subtracting $2(d-1)T^2/(dk^2)$ from this expression gives a lower bound on
+$\sum q_{ij}^2$ by the same trace inequality. In this expansion the
+coefficient for an ordered pair of edges is
+$|e\cap f|/k-2(d-1)/(dk^2)$, the \code{centered\_moment} coefficient.
+The two rational coefficient formulas are in \code{core/schema.py}.
+
+\paragraph{Global and local PSD cones.}
+Writing $J=I-\one\one^\top/8$ and $Q=(q_{ij})$ with zero diagonal, the
+centred cone is $-JQJ/2+\one\one^\top/8=ZZ^\top+\one\one^\top/8\succeq0$;
+the final projector removes the fixed null direction. The Shor cone is
+$\left[\begin{smallmatrix}1&s^\top\\s&W\end{smallmatrix}\right]
+=(1,s^\top)^\top(1,s^\top)\succeq0$ on the lift. Put $v_e=x_i-x_j$ for
+$e=ij$. The traceless symmetric tensors $v_ev_e^\top-(q_e/d)I$ have Gram
+entries $(v_e^\top v_f)^2-q_e q_f/d$. For $f=kl$, polarization gives
+$2v_e^\top v_f=q_{il}+q_{jk}-q_{ik}-q_{jl}$; expanding the square accounts for
+\code{\_tensor\_entries}, with denominator $\operatorname{lcm}(4,d)$.
+Finally, when SDP is enabled, \code{strength.localized\_gram} adds two
+cones for each weak edge $e$. If $G_{ij}=(x_i-x_7)^\top(x_j-x_7)$,
+$i,j<7$, their physical matrices are $2(q_e-\ell_e)G$ and $2(h_e-q_e)G$.
+The scalars are nonnegative throughout the box and $G\succeq0$;
+$2G_{ij}=q_{i7}+q_{j7}-q_{ij}$ explains the exact lifted entries.
+
+\paragraph{Scalar ranges and envelopes.}
+The energy range is determined by the endpoints and the minimum $-1$ at
+$q=1$, using monotonicity on each side. The graph sharpens the lower bound
+to at least $-1/4$ on weak edges and the upper bound to at most $-1/4$ on
+strong edges. The \code{pair\_minimum} row follows from
+$V(q)+1=(q-1)^2(q^{-1}+q^{-2}+q^{-3})^2$ and monotonic decrease of the
+positive sum in parentheses, evaluated at $h_e$. For the remaining
+energy and virial envelopes, \code{core/potentials.py} uses the identity
+\[
+ q^{-n}-t^{-n}+nt^{-n-1}(q-t)
+  =(q-t)^2\sum_{j=1}^n(n+1-j)t^{j-n-2}q^{-j},
+\]
+which follows by multiplying by $q^n$ and expanding. For each anchor $t$
+(the endpoints and midpoint), apply it linearly to $V$ or $\tau$.
+\code{\_inverse\_power\_bounds} encloses the polynomial in $1/q$ by
+outward interval Horner evaluation on 32 closed subintervals. Multiplying
+its extreme bounds by $(q-t)^2\ge0$ gives lower and upper quadratics.
+\code{\_quadratic\_bounds} also takes the secant of a concave lower quadratic
+or a convex upper one, preserving the bound on the whole interval. The
+residual bounds on $\tau$ itself use outward interval evaluation of
+$2q^{-3}(q^{-3}-1)$.
+
+The equality $\sum_e\tau_e=0$ holds by stationarity. Since
+$\tau_e-2\epsilon_e=2q_e^{-3}$, the convex function $q^{-3}$ lies above its
+tangents and below its secant (with the tangent used on a point interval).
+This proves both \code{LJ\_virial\_tangent} and \code{LJ\_virial\_secant},
+including endpoints. These rows use no more than the displayed physical
+identity; the equality requires stationarity.
+
+\paragraph{Bernstein energy minorants.}
+\code{strength.minorant} builds a quadratic $p$ through $V(t),V'(t)$ with
+curvature coefficient chosen rationally. It checks coefficient-by-coefficient
+that $q^6(V(q)-p(q))=(q-t)^2 b(q)$ with $\deg b\le6$, and independently
+checks that all seven Bernstein coefficients of $b$ on $[\ell,h]$ are
+nonnegative. Indeed with $q=\ell+(h-\ell)x$, each basis polynomial
+$\binom{6}{i}x^i(1-x)^{6-i}$ is nonnegative on $[0,1]$ and the basis sums to
+one. The conversion uses
+$x^j=\sum_{i=j}^6\binom{i}{j}\binom{6}{i}^{-1}\binom{6}{i}x^i(1-x)^{6-i}$.
+The identity and positive $q$ imply $p(q)\le V(q)$ everywhere, even at
+$t$ or for an anchor outside the box; a degenerate interval is constant
+under the same substitution. Curvature is selected by taking the least
+ratio of the undiminished remainder's Bernstein coefficients to those of
+$q^6$, which are positive because $\ell,h>0$. This check is used for all
+anchors, including the extra rational anchors in \code{enrich.enriched}
+and the rounded reference anchors in \code{candidate.outside}.
+
+\paragraph{Candidate exterior row.}
+For the v2 reference $q^{\rm ref}$, the row in \code{candidate.outside} is
+\[
+ \sum_e(2q_e^{\rm ref}s_e-W_{ee})\le\sum_e(q_e^{\rm ref})^2-D_{\max}.
+\]
+This is exactly $\sum_e(q_e-q_e^{\rm ref})^2\ge D_{\max}$ on physical lifts.
+It is a domain constraint, not a claimed inequality on interior points.
+
+\subsection{Whole-tree checks and strict margins}
+\label{sec:tree-replay}
+
+\code{check\_support} checks the stabilizer and orbit metadata against the
+box and order; it is not an empirical test of row validity. The v2 wrapper
+\code{strength.model} passes \code{symmetry=False} (no orbit averaging),
+rejects rank cuts, and introduces no general SDP force rows. For every cone
+$M$ of size $m$, \code{exact\_psd\_rows} requires integer factor vectors
+$v_j\in\Z^m$ and constructs the valid linear inequality
+$-2^{-88}\sum_j v_j^\top M v_j\le0$ with exact rationals. This amounts to a
+sum of squares on a Gram cone and requires no numerical eigenvalue test.
+The code checks the factor block count, dimensions and types, and doubles
+off-diagonal contributions exactly once. For scalar inequalities it checks
+row indices, uniqueness and nonnegative integer weights (signed weights
+are allowed for equalities); these weights are scaled by $2^{-44}$.
+
+For any physical lift $x$, add weighted slacks $w_i(A_ix-b_i)\le0$ and
+weighted equality residuals to the objective, including the PSD rows with
+weight one. The resulting affine function is at most the objective on a
+physical lift. \code{certificate\_bound} lower-bounds it by taking the lower
+or upper interval endpoint of each variable according to the sign of its
+residual coefficient. All these intervals contain the lift (products are
+positive and the scalar ranges were proved above). A dual leaf must give
+strictly more than $U_8$; a Farkas leaf uses objective zero and must give
+strictly more than zero, a contradiction. An order-infeasible leaf checks
+an impossible order directly from the endpoints.
+
+\code{load\_proof\_json} in \code{core/schema.py} rejects every JSON float via
+\code{parse\_float} and every nonfinite constant via \code{parse\_constant}.
+\code{CertNode.from\_json} and \code{assert\_dyadic} require integer or
+rational-string cuts and an exact finite rational--binary64--rational
+round trip. \code{core/branch\_and\_bound.py} validates each tree header,
+instance, mask, and order and checks that every cut is strictly interior.
+It forms two \emph{closed} child boxes with rational endpoints, reconstructs
+the box at every node, and rejects duplicate, missing, trailing or unsupported
+records. Every terminal box is checked, not inferred from a stored count.
+Decimal output summarises exact comparisons; no floating-point rounding is
+used to decide an inequality.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Complete v2 exclusion replay (Zenodo dataset DOI \ReplayDOI).
+The margins are the least strict dual energy gaps over $U_8$, rounded for
+reporting; infeasible leaves need not supply an energy gap.}
 \label{tab:stages}
-\begin{tabular}{@{}l r l r r r@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-stage & graphs & dominant methods & min.\ certified bound & duals\,/\,Farkas & order-RLT\\
+part & trees & nodes & leaves & minimum gap \\
 \midrule
-2  & 483 & root LP 76, deletion 405, cover 2
-   & $-9910728003/500000000$ & 100\,/\,1  & 0\\
-3  & 165 & LP roots 18, deep 6, quick 24, deletion 117
-   & $-4955112651/250000000$ & 219\,/\,0  & 0\\
-4  & 11  & LP roots 9, polish 2
-   & $-19821370289/10^{9}$ & 11\,/\,0   & 0\\
-5  & 182 & SDP roots 68, binary 102, rank 9, deletion 3
-   & $-19821326439/10^{9}$ & 625\,/\,12 & 515\\
-6  & 133 & SDP binary partition
-   & $-9910719137/500000000$ & 5\,286\,/\,16 & 4\,440\\
-7  & 47  & SDP binary partition
-   & $-9910696871/500000000$ & 5\,893\,/\,14 & 5\,179\\
-8  & 13  & SDP binary partition
-   & $-9910702021/500000000$ & 2\,912\,/\,37 & 2\,949\\
-9  & 6   & SDP binary partition
-   & $-1982141183/10^{8}$ & 1\,948\,/\,36 & 1\,307\\
-10 & 12  & SDP binary partition
-   & $-19821475441/10^{9}$ & 5\,784\,/\,69 & 3\,009\\
-11 & 3   & SDP binary partition
-   & $-9910673787/500000000$ & 2\,192\,/\,7  & 2\,125\\
+Non-candidate & 1,055 & 8,597 & 4,826 & $1.087\times10^{-5}$ \\
+Candidate exterior & 1 & 497 & 249 & $1.375\times10^{-5}$ \\
 \midrule
-$\Sigma$ & 1\,055 & & $-19.821475441$ & & \\
+Total & 1,056 & 9,094 & 5,075 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{tab:stages} summarises all ten exclusion stages, accounting exhaustively
-for $483+165+11+182+133+47+13+6+12+3=1\,055$ graphs
-(\code{verified\_non\_cs\_graphs} $=1\,055$; \code{missing\_graphs},
-\code{unverified\_graphs}, and \code{total\_failures} are all $0$), leaving
-only $G_{\Cs}$ out of the $1\,056$ survivors. Stages~2--4 use pure LP and
-subcluster deletion ($0$ order-RLT cuts); Stage~5 introduces spectral lifting
-$K(ss^\top)$ and order-RLT cuts ($515$ leaves); Stages~6--11 rely entirely on
-binary-partition SDP relaxation. The tightest bound across all $1\,055$ graphs
-occurs in Stage~10 at $-19821475441/10^9=-19.821475441$, exceeding $\Ueight$ by
-only $275023/20000000000=1.375115\times10^{-5}$ (relative margin
-$7\times10^{-7}$), underscoring why exact rational arithmetic is indispensable.
-This narrow margin also means any floating-point replay fails; third-party
-replication must use the same exact-rational path, and the replay's explicit
-assertion that \code{clarabel} is not imported is a necessary condition.
-
-Stage~10 opens with $15$ non-$\Cs$ graphs and excludes $12$---including the
-$D_{2d}$ local minimum (mask $126126144$, energy $-19.765297850906462628\ldots$)
-and a four-dimensional ghost representative ($57671680$), both closed at
-Tier~1---leaving three final graphs closed in Stage~11:
-\begin{equation}
-  \begin{aligned}
-    206934016 &: \ -19821227719/10^{9} \approx -19.821228 \quad (673\ \text{leaves},\ 610\ \text{order-RLT}),\\
-    57868288  &: \ -9910673787/500000000 \approx -19.821348 \quad (669\ \text{leaves},\ 658\ \text{order-RLT}),\\
-    189923328 &: \ -1982116627/10^{8} \approx -19.821166 \quad (857\ \text{leaves},\ 857\ \text{order-RLT}),
-  \end{aligned}
-  \label{eq:final-three}
-\end{equation}
-requiring $2\,196$ splits in total.
-
-\paragraph{Run-time soundness gates.}
-Alongside the separation stress test (\cref{sec:layer-b}), a row-family
-soundness check evaluates every cut family on nine physical models ($\Cs$,
-$D_{2d}$, and capped octahedron, with/without symmetry reduction, $n\in\{7,8\}$,
-with/without order-RLT): $119\,888$ exact rows, $106\,144$ virial-normalised
-rows (after exact dilation normalisation, since raw witness rows require
-stationarity), $1\,918\,208$ random rows on $80$ configurations, $54$ exact PSD
-checks, and $864$ random PSD checks, yielding maximum random violation
-$3.038\times10^{-14}$ and $0$ violations.
+\code{verify\_lj8\_all.py} requires the set of tree files to equal the set
+of non-candidate census survivors plus the separate candidate file, checks
+uniqueness of replayed masks, and cross-checks the node and leaf counts.
+All 1,055 non-candidate survivors are excluded (\cref{tab:stages}); the
+least dual bound is about $-19.821478321934087$, at mask $329114$.
 
 % ===========================================================================
 \section{Layer E: Uniqueness on the \texorpdfstring{$\Cs$}{C\_s} Graph}
@@ -982,152 +969,105 @@ $3.038\times10^{-14}$ and $0$ violations.
 
 \subsection{Rigidity ball, Taylor coercivity, and Procrustes alignment}
 
-On $G_{\Cs}$, we prove strict local minimality on a macroscopic Frobenius ball:
-for every nonzero displacement $D$ of the centred configuration orthogonal to
-rigid motions (\code{rigidSlice}) with $\|D\|_F\le R_{\max}=403/10000=0.0403$,
-$\En(\YCS+D)>\En(\YCS)$. This excludes any competing \emph{global minimiser} in
-the $R_{\max}$ ball (while saying nothing about higher-energy stationary points
-outside the Krawczyk box of half-width $10^{-6}$ in $18$D gauge-fixed
-coordinates, which certifies stationary-point uniqueness at scale
-\code{criticalPointRadius}).
+The replayed local certificate proves that every nonzero displacement $H$
+in the centred slice orthogonal to infinitesimal rotations, with
+$\|H\|_F\le R=1/25$, gives $\En(Y+H)>\En(Y)$. This is not an assertion that
+every low-energy point is stationary or congruent to $Y$.
 
-\begin{table}[t]
-\centering
-\small
-\caption{Parameters of the $32$-slice rigidity ball
-(\texttt{rigidity\_certificate\_v4.json}): Frobenius radius $R_{\max}$, centred
-Gram lower bound $\lambda_0$ of $Y^{\!\top}Y$, Gram Frobenius budget
-$\varepsilon_{\max}$ for $\|ZZ^{\top}-YY^{\top}\|_F$, distance budget $D_{\max}$,
-and centred Gram budget \texttt{gramMax} for hypothesis~(viii).}
+\begin{table}[tbp]
+\centering\small
+\caption{Rigidity parameters in \texttt{lj8\_rigidity\_cert.json}. The exact
+rationals for the distance-to-Gram step are given in \cref{app:data}.}
 \label{tab:rigidity}
-\begin{tabular}{@{}l l r@{}}
+\begin{tabular}{@{}ll@{}}
 \toprule
-quantity & exact value & decimal\\
+quantity & verified value \\
 \midrule
-bits / slices & $160$ / $32$ & --\\
-$\lambda_0$ & $4262231/5000000$ & $0.8524462$\\
-$R_{\max}$ & $403/10000$ & $0.0403$\\
-$\varepsilon_{\max}$ & $74567703\ldots/2^{160}$ & $0.0510212931$\\
-$D_{\max}$ & $118891895\ldots/2^{154}$ & $0.0052063447$\\
-$\code{gramMax}$ & $1.3901\ldots\times10^{93}/5.3400\ldots\times10^{95}$ & $2.603172\times10^{-3}$\\
-$\code{referenceErrorSq}$ & $7/365375409332725729550921208179070754913983135744$ & $1.9158\times10^{-47}$\\
-Gershgorin margin & $1-3.2\times10^{-19}$ & $\approx1$\\
-min.\ squared distance & $636516592885974804\ldots/730750818665451459\ldots$ & $0.87104465$\\
+interval precision / Taylor slices & 160 bits / 32 \\
+Frobenius radius $R$ & $1/25=0.0400$ \\
+Gram spectral floor $\lambda$ & $7150837/8388608$ \\
+Gram Frobenius budget $\varepsilon$ & $\approx0.05065311316$ \\
+distance cutoff $D_{\max}$ & $\approx0.005131474350$ \\
+reference error bound $\rho$ & $\approx9.486806\times10^{-17}$ \\
+projected Gershgorin margin & $>0.999999999999999998$ \\
+minimum squared pair distance on the ball & $>0.87183676$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The parameters in \cref{tab:rigidity} satisfy three exact inequalities verified
-symbolically in Lean (\code{certificate\_procrustes\_constants},
-\code{certificate\_reference\_error\_margin},
-\code{certificate\_gram\_error\_margin}):
-\begin{align}
-  &0<\varepsilon_{\max}<\lambda_0,\qquad 0<R_{\max},\qquad
-   \varepsilon_{\max}^2\le 2R_{\max}^2(\lambda_0-\varepsilon_{\max}),
-   \label{eq:cert-constants}\\
-  &\sqrt{D_{\max}}+\sqrt{\code{referenceErrorSq}}
-   \le \varepsilon_{\max}\sqrt2,
-   \label{eq:cert-distance}\\
-  &\sqrt{\code{gramMax}}+\sqrt{\code{referenceErrorSq}/2}
-   \le \varepsilon_{\max},
-   \label{eq:cert-gram}
-\end{align}
-and the $32$ slice weights sum to $1/2$ exactly
-(\code{certificate\_thirty\_two\_slice\_weights}).
+\code{core/localization.py} verifies the centred Gram lower bound by
+positive interval LDL pivots and computes a basis for the rigid slice.
+Its Krawczyk and rigidity receipts are recomputed and compared in full.
+\code{\_integrated\_weights} encloses the radial and transverse pair Hessian
+eigenvalues on each of 32 slices of $t\mapsto Y+tH$. For each edge its
+perturbation has norm at most $\sqrt 2\,tR$; the sine of the angle between
+original and perturbed edges is at most this radius divided by the original
+length, by the tangent cone to that edge ball. The longitudinal/transverse
+cross term is bounded by Young's inequality (with the sign of the eigenvalue
+gap accounted for). Integrating with the nonnegative weights
+$\int_{k/32}^{(k+1)/32}(1-t)\,dt$ gives a lower bound for the Taylor quadratic
+form. \code{\_integrated\_hessian} computes this lower form on an invertibly
+preconditioned slice basis; \code{\_margin} checks a strictly positive
+Gershgorin margin. Since $Y$ is stationary, the first-order term is zero and
+this establishes strict minimality on the slice. See also the generic Lean
+arguments \code{taylor\_second\_order\_integral\_coercivity} and
+\code{sliced\_hessian\_strict\_minimum}.
 
-Along the segment $t\mapsto\En(Y+tD)$, the second-order Taylor integral
-remainder is lower-bounded on each slice $[\frac{k}{32},\frac{k+1}{32}]$ by a
-matrix $H_k$ such that the projected weighted sum $P^{\top}(\sum_k w_k H_k)P$
-(with $P$ spanning \code{rigidSlice}) is strictly diagonally dominant, hence
-positive definite by Gershgorin's theorem \citep{gershgorin1931}. In Lean, this
-chain is \code{taylor\_second\_order\_integral\_remainder} $\to$
-\code{taylor\_second\_order\_integral\_coercivity} $\to$
-\code{gershgorin\_posDef} $\to$ \code{sliced\_hessian\_strict\_minimum}.
+\subsection{The candidate exterior tree}
 
-To remove rotational degeneracy before invoking strict minimality, orthogonal
-Procrustes alignment \citep{schonemann1966} (\code{exists\_orthogonal\_procrustes})
-takes any centred $X$ with $\|XX^{\top}-YY^{\top}\|_F\le\varepsilon_{\max}$ and
-produces $Q\in\mathrm{O}(3)$ ($QQ^{\top}=I$) such that $Z=XQ$ is centred,
-$Z^{\top}Y$ is symmetric (\code{procrustes\_orthogonal\_to\_rigid\_motions}),
-and $\|Z-Y\|_F\le R_{\max}$ (\code{procrustes\_displacement\_bound}). The two
-branches of \cref{thm:assembly}(viii) feed directly into this estimate: either
-a distance error $\le\code{distanceMax}$ converts via
-\code{gram\_frob\_le\_half\_dist\_sq} and \code{frobNorm\_of\_reference\_bounds},
-or a centred Gram error $\le\code{gramMax}$ converts directly via
-\code{frobNorm\_of\_gram\_bounds} using \cref{eq:cert-gram}.
+The surviving canonical class is $304679$. Relabel it using the v2 witness
+mask $153240326$ and use the distance reference from \cref{sec:ref-point}.
+The entry point checks that \code{candidate.context} has that mask, empty
+order and precisely the reference distances and $D_{\max}$ used by
+\code{verify\_rigidity\_ball}. Every terminal box in the 497-node tree is
+checked on the domain $\sum_e(q_e-q_e^{\rm ref})^2\ge D_{\max}$.
 
-\subsection{The localisation tree}
-
-\begin{table}[t]
-\centering
-\small
-\caption{Convergence of the $\Cs$ localisation tree from v1 to v5
-(\texttt{verification\_v1.json}--\texttt{v5.json}). Open leaves are
-non-monotone because v3 re-splits coarse v2 leaves; v5 closes every leaf.}
+\begin{table}[tbp]
+\centering\small
+\caption{v2 candidate tree. Each terminal box excludes its entire exterior
+part; the interior is covered once by the rigidity argument, without a
+separate class of local leaves.}
 \label{tab:tree}
-\begin{tabular}{@{}l l r r r r r@{}}
+\begin{tabular}{@{}rrrrr@{}}
 \toprule
-version & status & nodes & leaves & excluded & glued & open\\
+nodes & splits & exterior leaves & open leaves & minimum dual gap \\
 \midrule
-v1 & partial  & 839   & 420   & 233  & 1    & 186\\
-v2 & partial  & 1\,667 & 834 & 751  & 25   & 58\\
-v3 & partial  & 4\,135 & 2\,068 & 1\,235 & 79 & 754\\
-v4 & partial  & 5\,925 & 2\,963 & 2\,093 & 259 & 611\\
-v5 & verified & 5\,927 & 2\,964 & 2\,685 & 279 & \textbf{0}\\
+497 & 248 & 249 & 0 & $1.375\times10^{-5}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.76\textwidth, height=0.28\textwidth,
-  xlabel={version}, ylabel={count},
-  xtick={1,2,3,4,5}, xticklabels={v1,v2,v3,v4,v5},
-  ymin=0, ymax=6400,
-  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west,
-                draw=fcRule, fill=white, text=fcSlate, cells={anchor=west}},
-  grid=major, grid style={fcRule!70},
-  tick label style={font=\scriptsize, color=fcSlate},
-  label style={font=\small, color=fcNavy},
-  axis line style={fcSlate!70},
-]
-\addplot[thick, fcNavy, mark=*, mark size=2pt] coordinates
-  {(1,839) (2,1667) (3,4135) (4,5925) (5,5927)};
-\addplot[thick, fcTeal, mark=square*, mark size=2pt] coordinates
-  {(1,420) (2,834) (3,2068) (4,2963) (5,2964)};
-\addplot[thick, fcAmber, mark=triangle*, mark size=2.4pt] coordinates
-  {(1,186) (2,58) (3,754) (4,611) (5,0)};
-\legend{nodes, leaves, open leaves}
-\end{axis}
-\end{tikzpicture}
-\caption{Convergence of the $\Cs$ localisation tree: v5 exhausts all $2\,964$
-leaves ($2\,685$ excluded, $279$ uniqueness-glued, $0$ open).}
-\label{fig:convergence}
-\end{figure}
+\subsection{Assembly with the v2 parameters}
+\label{sec:v2-glue}
 
-\Cref{tab:tree} and \cref{fig:convergence} track convergence across versions
-v1--v5. The terminal receipt \code{verification\_v5.json} records $5\,927$
-nodes, $2\,964$ leaves, $2\,963$ splits, and $186$ closed original subtrees
-($0$ open), with search time $655.09\,$s, verification time $1\,067.90\,$s,
-\code{clarabel\_imported} $=$ false, and \code{verification\_failures} $=0$.
-Exhaustive leaf accounting gives $2\,685+279=2\,964$:
-\begin{itemize}[leftmargin=1.4em]
-  \item $2\,685$ excluded leaves: $1\,529$ energy, $1\,043$ distance, $27$
-        distance-Farkas, $25$ distance-nonnegativity, $4$ distance-box, $1$
-        stationarity, and $56$ Gram ($2\,374$ energy, $2\,156$ distance, and
-        $58$ Gram certificates in total);
-  \item $279$ uniqueness-glued leaves: $1$ Krawczyk leaf and $278$
-        rigidity-ball leaves ($276$ distance-branch, $2$ centred-Gram branch).
-\end{itemize}
-Notably, v5 closes v4's $611$ open leaves by stronger per-leaf certification
-rather than deep search: $610$ close in place under Phase~1's distance-first
-scan, and a single split at Node~$3419$ creates Nodes~$5925$
-(\code{gram\_rigidity\_ball}, Gram error $\approx2.388\times10^{-3}$) and
-$5926$ (\code{excluded\_gram}), adding only two nodes and one leaf. Together
-with Node~$3557$ (Gram error $\approx1.339\times10^{-3}$), both centred-Gram
-leaves sit comfortably below $\code{gramMax}\approx2.603\times10^{-3}$.
+Let $X$ be a global minimiser. It is stationary and sublevel by comparison
+with $Y$. Separation and the diameter bound put it in a graph root box;
+counting, deletion, and the non-candidate trees leave only $G_{\Cs}$. Relabel
+$X$ to mask $153240326$. The complete exterior tree forces
+$\|q(X)-q^{\rm ref}\|_2^2<D_{\max}$; equality was included in the exclusion.
+The rigidity receipt gives $\|q(Y)-q^{\rm ref}\|_2^2\le\rho$. Double-centering
+and the Frobenius contraction by $J$ give, after centring $X$,
+\[
+ \|XX^\top-YY^\top\|_F
+ \le 2^{-1/2}\|q(X)-q(Y)\|_2
+ \le 2^{-1/2}(\sqrt{D_{\max}}+\sqrt\rho)<\varepsilon.
+\]
+The last comparison leaves four units of $2^{-160}$ between the outward
+upper endpoint on $\sqrt{D_{\max}}+\sqrt\rho$ and the outward lower endpoint
+on $\sqrt2\,\varepsilon$. The receipt also gives $0<\varepsilon<\lambda$ and
+$\varepsilon^2<2R^2(\lambda-\varepsilon)$ (the code requires the weak
+inequality; the archived rationals give strictness). Exact values are in
+\cref{app:data}.
+
+Orthogonal Procrustes alignment \citep{schonemann1966} gives
+$Q\in\mathrm{O}(3)$ with $Z=XQ$ and $Z^\top Y$ symmetric PSD. The generic
+inequality \code{procrustes\_displacement\_bound} gives
+$\|Z-Y\|_F^2\le\varepsilon^2/[2(\lambda-\varepsilon)]<R^2$;
+\code{procrustes\_orthogonal\_to\_rigid\_motions} places $Z-Y$ in the centred
+slice. Indeed symmetry of $Z^\top Y$ cancels the inner product with every
+skew infinitesimal rotation. Now $\En(Z)=\En(X)\le\En(Y)$, so the local
+strict inequality forces $Z=Y$. This proves \cref{thm:main} with the v2 data.
+No new Lean instance at $R=1/25$ is asserted.
 
 % ===========================================================================
 \section{Formal Verification and the Trust Boundary}
@@ -1176,38 +1116,14 @@ total & ($+7$ structure-generated lemmas; $85$ audited entries) & 78 & PASS\\
 \end{tabular}
 \end{table}
 
-Two module boundaries deserve explicit note. First, \code{LJ8UpperAndSeparation}
-intentionally formalises only the energy-only bound $r_{\min}>0.83647$
-(\code{lj8\_sublevel\_rmin\_83647}), axial force balance
-(\code{stationary\_axial\_force\_balance}), and short-weak elimination given
-$r_{\min}>0.9013$ (\code{rmin\_9013\_eliminates\_short\_weak}); strengthening
-from $0.83647$ to $0.9013$ via the $36$-case interval cover lives in the
-exact-rational Python replay. Second, \code{LJ8SparseGraphExclusion} proves
-analytic exclusions for the $m=0,1$ weak-edge stars
-(\code{lj8\_zero\_weak\_a\_minus\_excluded},
-\code{lj8\_one\_weak\_a\_minus\_excluded}, masks $0$ and $134217728$, which
-Stage~2 also closes by \code{root\_lp}), whereas Stage~2's
-\code{max\_weak\_edge\_cover} closes two distinct $m=2$ graphs (masks
-$50331648$ and $201326592$). These three analytic exclusion theorems
-(\code{lj8\_zero\_weak\_a\_minus\_excluded}, \code{lj8\_one\_weak\_a\_minus\_excluded},
-and \code{lj8\_zero\_long\_stationary\_excluded}) are not consumed by the assembly
-path; their logical contribution to \cref{thm:main} inside Lean is nil, because the
-same masks are closed by the replay's \code{root\_lp} certificates.
-
-Inside \code{LJ8RigidityUniqueness}, \code{lj8\_global\_uniqueness\_assembly}
-(\cref{thm:assembly}) chains the pieces cleanly without inspecting numerical
-certificates: from global minimality of $X$ it obtains
-$\En(X)\le\En(Y)\le\Ueight$; applying the four universally quantified arguments
-\code{hsep}, \code{hincident}, \code{hexclude}, and \code{hleaves} (together
-with \cref{eq:count-bound}) forces a relabelling $\sigma X$ onto $G_{\Cs}$ and
-then a relabelling $\tau$ meeting either the distance or centred-Gram budget;
-Procrustes alignment (\code{csAlignment}) produces $Z\cong X$ in
-\code{rigidSlice} with $\|Z-Y\|_F\le R_{\max}$ and $\En(Z)=\En(X)\le\En(Y)$;
-\code{sliced\_hessian\_strict\_minimum} then forces $Z=Y$, yielding
-$\En(X)=\En(Y)$ and $X\cong Y$. Because \code{hsep}, \code{hincident},
-\code{hexclude}, and \code{hleaves} are abstract universal hypotheses over all
-global minimisers $W$, the computational pipeline is plug-compatible with the
-formal assembly.
+The separation module checks energy-only separation, axial force balance,
+and short-weak elimination given $r_{\min}>0.9013$; the full force cover
+and diameter proof are replayed externally. The sparse-graph module's
+analytic exclusions are not consumed by the v2 tree verifier. The fourth
+module establishes the conditional assembly: after graph exclusion it
+uses the supplied distance or Gram hypothesis, aligns the configuration
+by Procrustes, and applies strict minimality in the slice. The fixed Lean
+parameters are described in \cref{rem:assembly-gaps}.
 
 \subsection{Trust boundary}
 \label{sec:trust}
@@ -1215,106 +1131,58 @@ formal assembly.
 \begin{table}[tbp]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{1.08}
-\caption{Trust boundary mapping each hypothesis of
-\texttt{lj8\_global\_uniqueness\_assembly} (plus external Layer~C constants) to
-the replay fields discharging it.}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{The locked Lean interface and the corresponding v2 evidence. All
+replay references in the last column identify the public Zenodo dataset
+DOI \ReplayDOI (\ReplayCmd). The table distinguishes corresponding facts
+from literal instances when the constants differ.}
 \label{tab:trust}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{4.45cm} >{\raggedright\arraybackslash}p{7.45cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{8.05cm}@{}}
 \toprule
-hypothesis & Lean statement & certificate field(s) and check\\
+hypothesis & locked Lean interface & v2 evidence and relationship \\
 \midrule
-\code{hmin} & $X$ collision-free, globally minimal
-  & theorem assumption; existence by \cref{prop:existence}\\
-\code{hYfree} & \texttt{CollisionFree Y} ($Y$ centred, canonically relabelled
-  Krawczyk root, \cref{eq:refpoint})
-  & positive pair distances on Krawczyk ball \cref{eq:krawczyk-radius};
-    distinct Lean witness \code{lj8\_Cs\_witness\_upper\_bound} (on
-    denom.-$1322949$ \code{csConfig}, not $Y$) separately certifies $\En<\Ueight$\\
-\code{hYupper} & $\En(Y)\le\Ueight$
-  & $\En(Y)\le\En(X_{\mathrm{rat}})<\Ueight$; interval \cref{eq:cert-energy}
-    lies strictly below $\Ueight$ (margin $4.7606362\times10^{-12}$)\\
-\code{hY} & $Y$ centred
-  & $Y_i=y_{p(i)}-\bar y$ via $p=(3,2,4,5,6,7,1,0)$ (\code{vertex\_map},
-    \code{rigidity\_ball.py:60}); raw \code{benchmarks.json} barycentre is
-    $(1.0461849\ldots,0.3102963\ldots,0)\neq0$\\
-\code{hgram} & $\langle v,Y^{\!\top}Yv\rangle\ge\lambda_0|v|^2$, $\lambda_0=\tfrac{4262231}{5000000}$
-  & \code{rigidity\_ball\_v4.py}; \code{rigidity\_certificate\_v4.json:lambda\_0}\\
-\code{hRef} & ref.\ error of $Y$ $\le\code{referenceErrorSq}$
-  & \code{rigidity\_ball\_v4.py};
-    \code{rigidity\_certificate\_v4.json:reference\_error\_squared}
-    $=1.9158\times10^{-47}$\\
-\code{hsep} & every minimiser is separated
-  & \code{separation.strict\_rmin\_bound} $=9013/10000$;
-    \code{separation\_identities.violations} $=0$; $36$ cases,
-    $273\,236+27\,509$ boxes\\
-\code{hincident} & incident filters (\cref{eq:incident})
-  & \code{combinatorial\_completeness.incident\_edge\_caps}
-    $=\{1{:}4,2{:}7,3{:}9\}$; $445$ exclusions in
-    \code{incident\_filter\_exclusions}\\
-\code{hexclude} & non-$\Cs$ graphs have $\En>\Ueight$
-  & \code{stages[2..11].min\_certified\_lower\_bound};
-    \code{min\_margin\_above\_U} $=275023/20000000000$; $1\,055$ verified,
-    $0$ missing\\
-\code{hleaves} & $\exists\tau$ with \texttt{weakEdges(relabel $\tau$ W)}
-  $=$\code{csWeakEdges} and small dist./Gram error
-  & $279$ glued leaves: $276$ distance ($\le\code{distanceMax}$,
-    \cref{eq:distmax}), $2$ centred-Gram (Nodes $3557,5925$;
-    $\le\code{gramMax}$), $1$ Krawczyk leaf where $\tau\in\mathrm{Aut}(G_{\Cs})$
-    (or $\mathrm{id}$) gives $\mathrm{referenceError}(Y)\le\code{referenceErrorSq}
-    <\code{distanceMax}$\\
-\code{cert} & \code{SlicedHessianCertificate} at $Y$ ($R_{\max}$, $K=32$)
-  & bundles \code{H}, \code{P}, \code{span\_slice}, \code{symmetric},
-    \code{diagonal\_dominance}, \code{path\_bounds} ($C^2$ segment derivatives,
-    $f'(0)=0$, slicewise Hessian bounds); scalars \code{bits}$=160$,
-    \code{slices}$=32$, \code{R\_max}$=403/10000$, \code{epsilon\_max}$=0.0510212931$,
-    \code{D\_max}$=0.0052063447$ pin \code{certificate\_*} only\\
-\midrule
-Layer~C & $L_5,L_6,L_7$, $D_8<24827/10000$
-  & \citet{xinzeli2026}, \cref{eq:L57} and eq.~(8); $525$-entry table recomputed
-    against snapshots (\code{tables.json}, \code{tables\_sdp.json})
-    \emph{given} $L_5,L_6,L_7$ (\code{exact\_agreement} $=$ true); external
-    proofs not re-run\\
+\code{hmin} & collision-free global minimiser & theorem assumption; existence by \cref{prop:existence} \\
+\code{hYfree} & $Y$ collision-free & \code{\_replay\_krawczyk} evaluates on positive squared distances; \code{verify\_rigidity\_ball} checks a positive lower bound over the ball \\
+\code{hYupper} & $\En(Y)\le U_8$ & the entire energy interval \eqref{eq:cert-energy} lies strictly below $U_8$; \code{\_replay\_krawczyk} also verifies its own coarser upper bound below $U_8$ \\
+\code{hY} & $Y$ centred & subtract the centroid of the exact root; distances and energy are unchanged \\
+\code{hgram} & Gram floor \code{lambdaZero} & \code{verify\_rigidity\_ball} verifies the v2 Gram floor $7150837/8388608$ by interval LDL \\
+\code{hRef} & error $\le\code{referenceErrorSq}$ & \code{reference\_error\_squared} is the recomputed v2 bound $\rho$ relative to the v2 reference \\
+\code{hsep} & all minimisers separated & \code{route.verify\_separation} and \code{radial.preliminary}: 12 tasks, 26 sections, 2,464 boxes; $r_{\min}>0.9013$, independently $D_8<2.4827$ \\
+\code{hincident} & caps $4,7,9$ & \code{facts.facts} and \code{core/census.py}: 445 deletion exclusions out of 1,501 classes (orbit mass 24,821,333), leaving 1,056 \\
+\code{hexclude} & non-candidate energy $>U_8$ & \code{replay\_trees.replay}: 1,055/1,055, 8,597 nodes, 4,826 leaves, minimum dual gap $1.087\times10^{-5}$ \\
+\code{hleaves} & relabel into a distance or Gram budget & \code{candidate.outside}: mask $153240326$ (canonical $304679$), 497 nodes, 249 exterior leaves, 0 open; any sublevel point in this stationary graph slice has squared distance error $<D_{\max}$ after relabelling \\
+\code{cert} & sliced Hessian at fixed \code{radiusMax} & \code{verify\_rigidity\_ball}: 160 bits, 32 slices, $R=1/25$, with strict distance-to-Gram and Procrustes comparisons; not a certificate at the locked radius \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{tab:trust} states the exact claim of this paper across three trust levels:
-\begin{enumerate}[label=\textbf{(\Alph*)},leftmargin=2.4em]
-  \item \emph{Axiom-clean, conditional Lean kernel.} Lean verifies the logical
-        implication ``hypotheses~(i)--(ix) imply $\En(X)=\En(Y)$ and $X\cong Y$''
-        for arbitrary competing minimisers $X$. It does not execute the Python
-        replay or ingest its JSON receipts; neither half alone proves
-        \cref{thm:main}, whose claim is their conjunction.
-  \item \emph{Solver-free exact-rational replay.} The Python verifier checks
-        hypotheses~(ii)--(ix) from finite certificates using exact
-        \code{Fraction} arithmetic, explicitly asserting that \code{clarabel} is
-        not imported (\code{clarabel\_imported} $=$ false). No floating-point
-        tolerance enters any exclusion bound or comparison with $\Ueight$
-        (display-only receipt fields such as \code{tail\_bound},
-        \code{energy\_lower}, and \code{max\_force\_identity\_error} are
-        illustrative; all decisions use exact fractions). The implementation of
-        the row-validity checks (\code{check\_support}, \code{exact\_psd}) lives
-        in archived modules (\code{lj8\_stage6}, \code{lj8\_stage2},
-        \code{problem}, \code{spectral}) that are not distributed in this
-        repository; whether those checks establish row validity on the whole box
-        or only at sample points cannot be determined from this checkout. In
-        the receipt \code{master\_cs\_localization\_receipt.json},
-        \code{open\_leaves} and \code{graph\_localization\_proved} are derived
-        in \code{verify\_cs\_v5.py} from the unresolved frontier list
-        (\code{open\_count = len(rows)}, \code{open\_leaves = open\_count},
-        \code{graph\_localization\_proved = not rows}) and cross-checked against
-        the tree partition counts:
-        \code{original\_subtrees} $=\{186\text{ closed},0\text{ open}\}$,
-        \code{frontier} $=[]$, and the leaf accounting $2\,685+279=2\,964$.
-  \item \emph{External smaller-cluster constants.} The four constants
-        $L_5,L_6,L_7$ and $D_8<24827/10000$ are imported from
-        \citet{xinzeli2026}. Our replay verifies \code{exact\_agreement} of the
-        recomputed Stage~3--5 subcluster tables conditional on those seeds, but
-        does not re-verify the published proofs of $L_5,L_6,L_7$; this is the
-        irreducible external dependence of \cref{thm:main}.
-\end{enumerate}
+\paragraph{(A) Lean kernel and Mathlib.}
+The kernel checks Theorem~\ref{thm:assembly} and the general lemmas it uses.
+The v2 proof uses the same mathematical implications with the parameters
+shown in \cref{tab:rigidity}, as proved in \cref{sec:v2-glue}. Neither the
+locked theorem nor its constants have been changed. In particular the
+arithmetic in the numerical replay is not part of the Lean kernel.
+
+\paragraph{(B) Public whole-box verifier.}
+The archive distributes the entry point \code{verify\_lj8\_all.py}, the
+instance and certificate loaders, and all code used in the arithmetic,
+including \code{strength.py}, \code{core/relaxation\_sdp.py}, and
+\code{core/schema.py}. Row validity is proved in \cref{sec:layer-d}; the
+program checks exact dual weights and integer PSD factors, rational
+Bernstein identities and signs, complete tree coverage, and strict terminal
+inequalities. There is no reliance on sampled configurations or on
+unpublished certificate code. Interval and rational arithmetic, with the
+Python interpreter and verifier implementation, remain outside Lean.
+
+\paragraph{(C) External mathematical premises.}
+Only the three bounds in \cref{eq:L57} are imported from Li
+\citep{xinzeli2026}, arXiv:2611.37098v1, with exactly the untruncated potential
+of their eq.~(2). The sources are Proposition B.1, eq.~(66) for $L_5$;
+Theorem 1.1, eq.~(3) for $L_6$; and Theorem 1.2 and the explicit lower bound
+at the start of Theorem 1.3 for $L_7$. These inequalities are premises, not
+results of the replay. \Cref{sec:layer-b} independently proves $D_8<2.4827$
+from $L_6,L_7$; it is not an additional imported premise.
 
 % ===========================================================================
 \section{Reproduction, Archival Package, and Discussion}
@@ -1322,60 +1190,37 @@ Layer~C & $L_5,L_6,L_7$, $D_8<24827/10000$
 % ===========================================================================
 
 \subsection{Reproduction commands and archival package}
+\label{sec:replay}
 
-Verification consists of two independent runs---neither invokes the other, and
-no SDP solver, commercial tool, or network access is required. For the
-exact-rational replay (once the external certificate archive is unpacked at
-\code{\$LJ8\_ARCHIVE\_ROOT}), run \code{verify\_all\_non\_cs.py} from the
-repository root under any Python
-$\ge3.11$ (required for \code{hashlib.file\_digest}; recorded on $3.12.14$) with
-NumPy and SciPy, no Clarabel, \code{-B}, assertions enabled, nice $\ge10$, and
-all four thread limits set to $1$:
+Use Zenodo dataset DOI \ReplayDOI, record
+\url{https://zenodo.org/records/25583006}, archive
+\code{lj8\_certificates\_v2.tar.gz} (177,329,224 bytes; 1,080 files including
+\code{SHA256SUMS.txt}, \code{README.md} and \code{LICENSE}). The release
+archive SHA-256 is
+\code{7e1bc530502327071de34ba51d2da3676941ec10b3c13644518374b3c3c8eee4}.
+Extract it and run from the directory containing the entry point:
+
 \begin{verbatim}
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 \
-nice -n 10 python3 -B \
-  studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py \
-  --workers 8 --include-cs "$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5"
+python3 -B -I -S verify_lj8_all.py
 \end{verbatim}
-This replays the census, separation and row-family stress tests, subcluster
-tables, ten exclusion stages, and $\Cs$ tree, writing
-\code{results/master\_full\_lj8\_report.json}. The recorded run exits $0$ in
-$3\,927.85\,$s ($2\,344.72\,$s non-$\Cs$, $1\,579.48\,$s $\Cs$ tree and rigidity
-replay, $2.88\,$s rigidity certificate), with peak RSS $2\,615\,728\,$KiB
-($\approx2.495\,$GiB vs.\ $4\,183\,584\,$KiB bound), \code{status} $=$
-\code{verified}, \code{total\_failures} $=0$, \code{clarabel\_imported} $=$
-false, all five boolean proof flags (\code{all\_non\_cs\_excluded},
-\code{cs\_localization\_proved}, \code{global\_optimality\_proved},
-\code{global\_uniqueness\_proved},
-\code{lj8\_global\_optimality\_and\_uniqueness\_verified}) true, and $459$
-manifest SHA-256 files verified (\code{manifest\_sha256\_files\_verified}: the
-$458$ exclusion-stage files plus \code{benchmarks.json}).
 
-Separately (as bare \texttt{lake build} has no default target for \code{lean/Conjectures/LJ8GlobalMin/}),
-compile the four Lean modules with \texttt{lake build Conjectures.LJ8GlobalMin.Main} and audit axioms via
-\code{scripts/verify\_axioms.sh}. As an illustrative two-declaration spot check:
+Use Python 3.10 or later on a Unix-like system with \code{resource}; leave
+assertions enabled. It needs no NumPy, SciPy, Clarabel, GPU or network access.
+In the clean reference run (Python 3.10.12, 16 CPU exclusion workers) on the
+1,079 code, certificate, and documentation files prior to sealing the 1,080th
+file (\code{SHA256SUMS.txt}, which hash-locks all 1,079 files byte-for-byte),
+the wall time was 434.69 seconds, with exit status 0, zero failures and zero
+open leaves. It replayed 9,094 tree nodes and 5,075 leaves in total, in addition
+to the witness/rigidity, radial and census checks. The per-layer results
+are in \cref{sec:ref-point,sec:layer-b,sec:layer-c,tab:stages,tab:rigidity,tab:tree}.
+The archive is for replay rather than certificate generation.
+
+Separately, the conditional Lean theorem can be built from the repository root:
 \begin{verbatim}
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.LJ8GlobalMin.LJ8RigidityUniqueness \
-  LJ8RigidityUniqueness.lj8_global_uniqueness_assembly \
-  LJ8RigidityUniqueness.certificate_gram_error_margin
+lake build Conjectures.LJ8GlobalMin.Main
 \end{verbatim}
-exits $0$ reporting \texttt{[propext, Classical.choice, Quot.sound]}; the claim
-of \cref{tab:lean} rests on running \code{scripts/verify\_axioms.sh} across all
-$85$ audited entries ($78$ explicit theorems plus $7$ structure-generated
-lemmas).
-
-The archival release at \url{\RepoURL} (with companion Zenodo package) bundles:
-(1)~the $459$ SHA-256-manifested files ($458$ exclusion-stage files and
-\code{lj8\_proto/benchmarks.json}) plus their manifest and digest-check script;
-and (2)~outside the $459$-file manifest, the Stage~3--5 table snapshots
-(\code{tables.json}, \code{tables\_sdp.json}), separation/row-family check
-inputs and receipts, all five $\Cs$ localisation trees
-(\code{localization\_tree*.json.gz}) and local/rigidity certificates, the four
-Lean sources under \code{lean/Conjectures/LJ8GlobalMin/} (built via the repository \code{lakefile.toml} and audited with \code{scripts/verify\_axioms.sh}), all no-Clarabel
-verification scripts (\code{studies/lj8-global-optimality/evidence/scripts/}), and this paper's sources plus
-\code{studies/lj8-global-optimality/evidence/manifest/master\_full\_lj8\_report.json}.
+This build does not run the Python replay. The repository's earlier receipts
+are historical records; the DOI above identifies the v2 numerical inputs.
 
 \subsection{Discussion, limitations, and outlook}
 
@@ -1385,16 +1230,13 @@ bisdisphenoid ($-19.765297850906462628\ldots$) by $0.056$ and capping one face
 of the $N=7$ pentagonal bipyramid. \Cref{thm:main,cor:ground-set} convert
 that long-standing numerical consensus into a single-orbit exact theorem.
 
-Three limitations remain plain. First, as in the $N=7$ proof of
-\citet{xinzeli2026} (where the minimiser solves a degree-$10$ polynomial),
-$\YCS$ is localised to a Krawczyk ball of radius $4.96\times10^{-41}$ and
-energy interval \cref{eq:cert-energy}, with no closed-form algebraic
-coordinates claimed. Second, the short exact-rational replay code is checked by
-run-time soundness gates but not itself formalised inside Lean, giving the
-conditional-assembly trust level of \cref{tab:trust}. Third, the Layer~C
-dependence on \citet{xinzeli2026} for $L_5,L_6,L_7$ and $D_8$ is not eliminated
-here (while $N=6$ is an exact rational theorem amenable to formalisation, $N=7$
-rests on a substantial spectral-Gram computation).
+Three limitations remain. First, we certify $\YCS$ by a stationary-point
+enclosure and an exact energy interval, not by closed-form coordinates.
+Second, Lean checks a conditional assembly theorem and general mathematical
+lemmas; the v2 arithmetic remains in the public standard-library Python
+verifier rather than a Lean reflection procedure. Third, the proof takes
+$L_5,L_6,L_7$ from \citet{xinzeli2026} without re-proving them. No diameter
+premise, unpublished certificate, or sampling result is needed.
 
 The same architecture extends in principle to $N=9$ and beyond: while the weak
 graph census grows rapidly, the main bottleneck is local uniqueness, where
@@ -1409,15 +1251,11 @@ This work was directed, verified, and overseen by Keqin Hu (Oasis Era,
 families---\textbf{Gemini}, \textbf{Claude}, and \textbf{GPT}---serving
 across proof orchestration, semidefinite and interval certificate generation,
 exact-rational verifier engineering, Lean~4 formalisation, independent
-cross-model blind review, and manuscript preparation. Every mathematical claim
-is backed either by machine-checked Lean~4 proofs or by independent,
-solver-free exact-rational certificate replay (Lean: soundness and conditional
-assembly; replay: numerical hypotheses), and all Lean modules and
-computational pipelines underwent cross-family blind verification. Project
+cross-model blind review, and manuscript preparation. The proof combines the mathematical arguments in this paper, machine-checked
+Lean~4 implications, and independent, solver-free exact-rational replay. Project
 supervision and full scholarly responsibility for the accuracy, integrity, and
-claims of this paper rest with Keqin Hu. All Lean~4 sources, verification
-scripts, and archival certificate bundles are released through FormalChem at
-\url{\RepoURL}.
+claims of this paper rest with Keqin Hu. The Lean sources are available at \url{\RepoURL}; the v2 replay data and
+verifier are separately archived at Zenodo dataset DOI \ReplayDOI.
 
 % ===========================================================================
 \appendix
@@ -1425,42 +1263,39 @@ scripts, and archival certificate bundles are released through FormalChem at
 \label{app:data}
 % ===========================================================================
 
-All rational constants below are copied verbatim from the replay receipts:
+The instance in \code{params.py} sets
+\[
+\begin{gathered}
+ (d,n)=(3,8),\quad U_8=-396429783843/20000000000,\\
+ \tau_{\rm weak}=1/4,\quad r_*=9013/10000,\quad D=24827/10000.
+\end{gathered}
+\]
+The only imported bounds are the three exact fractions in \cref{eq:L57}.
+The archive uses $R=1/25$, $K=32$, precision $160$, and
+$\lambda=7150837/8388608$. The exact Gram budget, squared distance cutoff
+and reference error are, respectively,
 \begin{align*}
-  \Ueight &= -\frac{396429783843}{20000000000}
-           = -\frac{1982148919215}{100000000000},
-  & r_{\min}\text{ bound} &= \frac{9013}{10000},\\
-  D_8\text{ bound} &= \frac{24827}{10000},
-  & \text{energy-only }r_{\min} &= \frac{83647}{100000},\\
-  \text{virial }r_{\min} &= \frac{42727}{50000},
-  & \text{Lean weak lb} &= \frac{1954305}{1000000},\\
-  L_5 &= -\frac{71123847}{7812500},
-  & L_6 &= -\frac{3267}{257},\\
-  L_7 &= -\frac{165053841681}{10^{10}},
-  & \lambda_0 &= \frac{4262231}{5000000},\\
-  \code{strongHi} &= \frac{4400705370155879}{2^{51}},
-  & \code{weakLo} &= \frac{2200352685077939}{2^{50}},\\
-  \text{tightest excl.} &= -\frac{19821475441}{10^{9}},
-  & \text{margin above }\Ueight &= \frac{275023}{20000000000},\\
-  R_{\max} &= \frac{403}{10000}.
+ \varepsilon &= 74029607821642304625319170498898065178964134709/2^{160},\\
+ D_{\max} &= 58591079415352784125320566345416410366084261/2^{153},\\
+ \rho &= 138649823196980084814625273646057/2^{160}.
 \end{align*}
-Here $1954305/1000000$ is only Lean's weaker lower bound; the relaxation uses
-the dyadic endpoints \code{strongHi} and \code{weakLo}
-($2200352685077939/1125899906842624$), overlapping by $2^{-51}$ across $q^\ast$
-(\cref{sec:layer-b}). Lean defines \code{strongHi} and \code{weakLo} as constants
-(\code{LJ8SparseGraphExclusion.lean}) but contains no lemma asserting the overlap
-relation $\code{strongHi}-\code{weakLo}=2^{-51}$; that exact rational
-arithmetic identity ($1/2251799813685248 = 2^{-51}$) is not explicitly
-asserted in the distributed replay scripts (if checked programmatically, any
-such assertion resides in the undistributed archived modules). The witness energy \cref{eq:witness-energy} has
-$8561$/$8560$-digit numerator/denominator
-(\code{cs\_upper\_bound\_witness.exact\_energy}), and the margin
-\cref{eq:margin} has $8559$/$8570$ digits (\code{margin\_below\_U\_exact}). The
-stationary energy interval has $135$- and $49$-digit denominators, raw width
-$9.305497614656988\ldots\times10^{-46}$, and outward-rounded width
-$9.31\times10^{-46}$. The exact reduced witness coordinates in
-\code{benchmarks.json} (\code{Cs.coordinates\_rational\_center}) have
-$1,39,40,41$-digit denominators.
+These values are recomputed in \code{core/localization.py} from the v2
+Krawczyk and Hessian data. \code{candidate.context} rebuilds the same
+28 reference distances from the dyadic centre; \code{verify\_lj8\_all.py}
+compares them exactly to the distances of the centre returned by
+\code{verify\_rigidity\_ball}. The distance cutoff itself is compared for
+exact equality as well. The v2 weak radial bracket used in
+\cref{eq:box} is
+\[
+ [N,N+1]/2^{160},\qquad
+ N=2043127942704525731857887061197211914355349658345.
+\]
+Storing a rational cutoff is distinct from storing a tree split: the latter
+must additionally be exactly binary64-representable. The proof JSON reader
+applies to manifests, receipts and every tree line alike. The formulas for
+the geometry rows, scalar envelopes, Bernstein coefficients and Gram
+cones are evaluated from the current box, not read as arbitrary rows from
+the trees (\cref{sec:layer-d,sec:tree-replay}).
 
 \section{Lean Declaration Inventory}
 \label{app:lean}

@@ -95,9 +95,8 @@ global solutions. We also extend uniform persistence to generalized mass-action 
 linkage-class scaling, positive diagonal rescaling, and arbitrary real kinetic shifts
 (Regime~2A), permitting negative inhibitory kinetic orders. All core persistence theorems, the
 structural and non-existence properties of the three-dimensional network, and the Regime~2A
-results (Table~\ref{tab:correspondence}) are formalized in Lean~4 with Mathlib (seven modules,
-$1{,}444$ lines, no \texttt{sorry}; checked with warnings as errors during development, though the repository build configuration does not enforce this flag), with
-the four classical analytical complements explicitly delineated in Section~\ref{sec:lean}.
+results and four analytical complements are formalized in Lean~4 with Mathlib (12 modules,
+$2{,}012$ lines, no \texttt{sorry}; checked with warnings as errors during development, though the repository build configuration does not enforce this flag). The nonlinear Lyapunov indirect theorem and openness of the attraction basin remain outside the formalization.
 \end{abstract}
 
 \medskip
@@ -111,16 +110,13 @@ solutions; measurable rates; generalized mass action; formal verification.
 All core persistence theorems, the structural and non-existence results for
 $N_{3\mathrm{D}}$, and the Regime~2A results marked ``yes'' in
 Table~\ref{tab:correspondence} are verified in Lean~4.36.0 with
-Mathlib~4.36.0 across seven modules ($1{,}444$ lines), with no \texttt{sorry}
-and the $14$ audited declarations depending only on
-\texttt{\{propext, Classical.choice, Quot.sound\}}. Four classical analytical
-complements are deliberately proved on paper and excluded from the kernel: the
-two-dimensional global unbounded counterexample, the linearized stability of
-$p=(1,1,1)$, the uniform basin-compactness bound in
-Corollary~\ref{cor:3dpersist}, and the maximal-solution explosion statement.
-The development was checked with warnings as errors during
-development, although the repository build configuration does not enforce that
-flag.
+Mathlib~4.36.0 across 12 modules ($2{,}012$ lines), with no \texttt{sorry}
+and the 14 registered declarations depending only on
+\texttt{\{propext, Classical.choice, Quot.sound\}}. The four newly formalized analytical
+results are the 2D global escape, the 3D linear Hurwitz spectrum, uniform compact bounds,
+and maximal-solution finite-time explosion. Linear Hurwitz stability is formalized exactly;
+the nonlinear Lyapunov indirect theorem and openness of the attraction basin are not.
+The development was checked with warnings as errors during development, although the repository build configuration does not enforce that flag.
 \end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
@@ -250,9 +246,8 @@ rescaling, and arbitrary real shifts, allowing negative inhibitory kinetic order
 \item \emph{Lean~4 verification and trust boundary} (Section~\ref{sec:lean}). All core
 persistence theorems, the structural classification and non-existence of global solutions from
 $(1,1,4)$ for $N_{3\mathrm{D}}$, and the Regime~2A theorems are verified in Lean~4 with Mathlib
-($7$ modules, $1{,}444$ lines, zero \texttt{sorry}; checked with
-warnings-as-errors during development, though the repository build configuration does not enforce this flag), while four classical analytical complements are explicitly
-separated from the formal kernel.
+($12$ modules, $2{,}012$ lines, zero \texttt{sorry}; checked with
+warnings-as-errors during development, though the repository build configuration does not enforce this flag). The four former paper-only analytical complements are now formalized; the nonlinear Lyapunov indirect theorem and attraction-basin openness remain outside the kernel.
 \end{enumerate}
 
 \emph{Why the one-sided regime is structurally distinct.} Two-sided permanence arguments
@@ -1407,7 +1402,7 @@ every statement, and bears full responsibility for its content. The following la
 model systems assisted as tools: \textbf{Gemini} (Google) for the literature audit in
 Section~\ref{sec:intro} and proof design; \textbf{Claude} (Anthropic) for independent design
 and code auditing of the Lean~4 development and manuscript drafting/revision; and \textbf{GPT}
-(OpenAI) for Lean~4 proof engineering across the seven modules of Section~\ref{sec:lean} and
+(OpenAI) for Lean~4 proof engineering across the 12 modules of Section~\ref{sec:lean} and
 independent mathematical auditing of the formalization and manuscript (including
 Theorem~\ref{thm:main}, Proposition~\ref{prop:counterexample}, and the classical complements in
 \S\ref{sec:blowup-classical}). The Lean~4 development was checked mechanically and the
@@ -1461,57 +1456,77 @@ BitMiracle-AI/detailed-balance-gac at commit \texttt{c0598eb}, Apache-2.0; see
 mathematics, supplying Proposition~\ref{prop:certificate}, the helper estimates of
 Lemma~\ref{lem:margin}, and the vendor declarations behind
 Lemma~\ref{lem:boundary}; Table~\ref{tab:correspondence}). Our
-development spans $7$ modules and $1{,}444$ lines (Table~\ref{tab:modules}), contains no
+development spans $12$ modules and $2{,}012$ lines (Table~\ref{tab:modules}), contains no
 \texttt{sorry}, and compiles under \path{-DautoImplicit=false} and
 \path{-DrelaxedAutoImplicit=false}; it was checked with warnings-as-errors
 during development, although the repository build configuration does not enforce that flag.
-From the repository root, the three targets \texttt{Main},
-\texttt{GMASRegime2A}, and \texttt{Examples/BlowUp3D} under
-\path{Conjectures.LowerEndotacticPersistence} are built explicitly;
-building only \texttt{Main} does not cover \texttt{GMASRegime2A} or \texttt{Examples/BlowUp3D}
-(together $8$ of the $14$ registered declarations).
+From the repository root, build the two independent targets \path{Conjectures.LowerEndotacticPersistence.Main} and \path{Conjectures.LowerEndotacticPersistence.GMASRegime2A} to cover registered declarations. \texttt{Main} directly imports all five \texttt{Examples} modules; \texttt{GMASRegime2A} is not imported by \texttt{Main} and must be built explicitly.
 
-The script \path{scripts/verify_axioms.sh} audits the \texttt{standard\_only} axiom profile on
-the $14$ exported declarations marked ``yes'' in Table~\ref{tab:correspondence}, confirming
-that each depends solely on \texttt{\{propext, Classical.choice, Quot.sound\}}. Helper
-declarations marked $^{\dagger}$ are \texttt{private} and entered only via the audited exports.
+The existing registry entry records $14$ declarations; the new results are audited by
+module-specific invocations of \path{scripts/verify_axioms.sh} (run from the repository root):
+\begin{verbatim}
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Escape2D \
+  LowerEndotacticPersistence.escape2D_massAction \
+  LowerEndotacticPersistence.escape2D_isLowerEndotactic \
+  LowerEndotacticPersistence.escape2D_global
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Stability3D \
+  LowerEndotacticPersistence.blowup3D_linearization \
+  LowerEndotacticPersistence.blowup3D_characteristic \
+  LowerEndotacticPersistence.blowup3D_hurwitz
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Bounds3D \
+  LowerEndotacticPersistence.blowup3D_lower_box \
+  LowerEndotacticPersistence.blowup3D_z_growth \
+  LowerEndotacticPersistence.blowup3D_upper_box \
+  LowerEndotacticPersistence.blowup3D_uniform_compact
+scripts/verify_axioms.sh \
+  Conjectures.LowerEndotacticPersistence.Examples.Explosion3D \
+  LowerEndotacticPersistence.blowup3D_exists_maximal \
+  LowerEndotacticPersistence.blowup3D_explosion
+\end{verbatim}
+Each invocation uses the exact defining module, as required by the script's ownership check.
+Helper declarations marked $^{\dagger}$ are \texttt{private} and entered only via audited exports.
 
 \begin{table}[t]
 \centering
-\caption{The seven Lean~4 modules in \texttt{lean/Conjectures/LowerEndotacticPersistence}.}
+\caption{The twelve Lean~4 modules in \texttt{lean/Conjectures/LowerEndotacticPersistence}.}
 \label{tab:modules}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.6cm} r >{\raggedright\arraybackslash}p{3.0cm}@{}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{3.5cm} >{\raggedright\arraybackslash}p{5.3cm} r >{\raggedright\arraybackslash}p{2.1cm}@{}}
 \toprule
 Module & Role in the paper & Lines & Imports \\
 \midrule
-\texttt{Defs} & Defs.~\ref{def:network}--\ref{def:carath}, Lemma~\ref{lem:scaling}, Lemma~\ref{lem:margin}, Cor.~\ref{cor:classical} embed. & 186 & Mathlib; vendor model \\
-\texttt{LowerEndotactic} & Def.~\ref{def:direndo}, Lemma~\ref{lem:witness} (a)--(c) & 68 & \texttt{Defs} \\
-\texttt{CaratheodoryMono} & Lemma~\ref{lem:monotone} & 135 & Mathlib; vendor \texttt{dot} \\
-\texttt{OneSidedBarrier} & Lemmas~\ref{lem:scaling}, \ref{lem:budget},
-  Prop.~\ref{prop:normalized} & 350 & above + vendor barrier \\
-\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf}
-  & 72 & \texttt{OneSidedBarrier} \\
-\texttt{Examples/BlowUp3D} & Lemma~\ref{lem:3dfield}, Props.~\ref{prop:3dlower},
-  \ref{prop:3dnot}, Thm.~\ref{thm:3dblowup}, Cor.~\ref{cor:3dpersist}
-  & 223 & \texttt{Main} \\
-\texttt{GMASRegime2A} & Lemmas~\ref{lem:fiber}--\ref{lem:preserve}, Thm.~\ref{thm:gmas},
-  Cor.~\ref{cor:gmas-global}, Ex.~\ref{ex:inhibitory} & 410 & \texttt{Main} \\
+\texttt{Defs} & Definitions and basic estimates & 186 & Mathlib; vendor model \\
+\texttt{LowerEndotactic} & Directional endotacticity & 68 & \path{Defs} \\
+\texttt{CaratheodoryMono} & Finite-minimum monotonicity & 135 & Mathlib; vendor \\
+\texttt{OneSidedBarrier} & Barrier and normalized bounds & 350 & above + vendor \\
+\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf} & 66 & All 5 \path{Examples} \\
+\texttt{Persistence} & Persistence interfaces & 36 & \path{OneSidedBarrier} \\
+\path{Examples/BlowUp3D} & 3D network & 223 & Persist. \\
+\path{Examples/Bounds3D} & Uniform compact bounds & 160 & BlowUp3D \\
+\path{Examples/Escape2D} & Global escape & 145 & LE \\
+\path{Examples/Explosion3D} & Maximal solution & 178 & Bounds \\
+\path{Examples/Stability3D} & Linear Hurwitz spectrum & 55 & BlowUp3D \\
+\texttt{GMASRegime2A} & Regime 2A persistence and example & 410 & \path{Main} \\
 \midrule
-\textbf{Total} & & \textbf{1{,}444} & \\
+\textbf{Total} & & \textbf{2{,}012} & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Statement-to-declaration correspondence and trust boundaries}
 
-Four analytical complements are proved conventionally and deliberately excluded from the Lean~4
-kernel: (1) the two-dimensional global unbounded counterexample
-(Proposition~\ref{prop:counterexample}); (2) the linearized stability of $p=(1,1,1)$
-(Proposition~\ref{prop:3deq}); (3) the uniform basin-compactness bound in
-Corollary~\ref{cor:3dpersist}; and (4) the maximal-solution explosion statement
-(Proposition~\ref{prop:explosion}).
+Four analytical complements are now verified in the Lean~4 kernel: (1) the two-dimensional
+unbounded global trajectory (Proposition~\ref{prop:counterexample}); (2) the linearization,
+characteristic polynomial, and strict Hurwitz spectrum at $p=(1,1,1)$ (Proposition~\ref{prop:3deq});
+(3) uniform compact bounds for positive solutions from compact positive initial sets
+(Corollary~\ref{cor:3dpersist}); and (4) existence of a non-extendable maximal positive solution
+and finite-time explosion (Proposition~\ref{prop:explosion}). The formalized stability claim is
+precisely linear Hurwitz stability; the nonlinear Lyapunov indirect theorem and openness of the
+attraction basin are not formalized.
 
 Two fidelity properties deserve note. First, the formalized main theorem carries the exact
 hypotheses of Theorem~\ref{thm:main}, including $d\ge1$ and the a priori upper bound
@@ -1597,11 +1612,11 @@ Prop.~\ref{prop:normalized} (normalized)
 Prop.~\ref{prop:normalized} (unscaled $M$)
   & \texttt{OneSidedBarrier} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory\_\allowbreak{}aux} & 319 & -- \\
 Theorem~\ref{thm:main}
-  & \texttt{Main} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 7 & yes \\
+  & \texttt{Main} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 11 & yes \\
 Cor.~\ref{cor:classical}
-  & \texttt{Main} & \texttt{bounded\_\allowbreak{}persistent\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 58 & yes \\
+  & \texttt{Main} & \texttt{bounded\_\allowbreak{}persistent\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 55 & yes \\
 Cor.~\ref{cor:liminf}
-  & \texttt{Main} & \texttt{liminf\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 39 & yes \\
+  & \texttt{Main} & \texttt{liminf\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 36 & yes \\
 Lemma~\ref{lem:3dfield}
   & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}massAction} & 76 & -- \\
 Prop.~\ref{prop:3dlower}

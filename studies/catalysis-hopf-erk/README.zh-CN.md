@@ -1,10 +1,10 @@
 # 完整 ERK 双位点磷酸化网络中的三稳态与五个正稳态：论文深度导读
 
-> **一句话核心结论**：针对完整 18 反应质量作用 ERK 双位点磷酸化网络，本文给出显式有理速率与守恒总量 $(c_1,c_2,c_3)=(107/25,37/10,1)$，证明其在同一相容类中存在恰 5 个正稳态且其中恰 3 个 Hurwitz 稳定（呈“稳定—鞍点—稳定—鞍点—稳定”交错分布；其中鞍点“恰含 1 个右半平面特征值”的计数依赖未随本仓库分发的向外舍入有理区间 Routh 证书 `certificates.json`，见论文 §6.3），并证明普遍上界为 $(5,3)$，从而全面推翻 Obatake–Shiu–Tang–Torres（2019）猜想 5.10 的前半部分；同时给出 $k_{\mathrm{on}}=0$ 的 17 反应子网络显式 $(3,2)$ 见证与匹配上界，证实该猜想后半部分。全部计数上界、显式见证与指定稳态的 Hurwitz 稳定性均在 Lean 4.36.0 与 Mathlib 中完成机器核验。
+> **一句话核心结论**：针对完整 18 反应质量作用 ERK 双位点磷酸化网络，本文给出显式有理速率与守恒总量 $(c_1,c_2,c_3)=(107/25,37/10,1)$，证明其在同一相容类中存在恰 5 个正稳态且其中恰 3 个 Hurwitz 稳定（呈“稳定—鞍点—稳定—鞍点—稳定”交错分布；三个鞍点的谱指标 `IndexOne`（在对应原稳态根区间及 `poly u = 0` 前提下，恰 1 个正实部、0 个虚轴、8 个负实部特征值，均按代数重数计）已由 Lean 4.36.0 内核证明，见论文 §6.3），并证明普遍上界为 $(5,3)$，从而全面推翻 Obatake–Shiu–Tang–Torres（2019）猜想 5.10 的前半部分；同时给出 $k_{\mathrm{on}}=0$ 的 17 反应子网络显式 $(3,2)$ 见证与匹配上界，证实该猜想后半部分。全部计数上界、显式见证与指定稳态的 Hurwitz 稳定性均在 Lean 4.36.0 与 Mathlib 中完成机器核验。
 
 - **英文原题**：*Tristability and five positive steady states in the full ERK dual-site phosphorylation network: disproof of Conjecture 5.10 and a complete Lean 4 formalization*
 - **论文全文**：[main.pdf](paper/main.pdf)（15 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
-- **Lean 4 形式化目录**：[`lean/Conjectures/CatalysisHopfERK/`](../../lean/Conjectures/CatalysisHopfERK/)（核心 ERK 证明位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，共 32 个模块、8 个导出主定理，零 `sorry`）
+- **Lean 4 形式化目录**：[`lean/Conjectures/CatalysisHopfERK/`](../../lean/Conjectures/CatalysisHopfERK/)（核心 ERK 证明位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，共 37 个 ERK 模块、11 个导出 ERK 主定理，零 `sorry`）
 
 ---
 
@@ -54,7 +54,7 @@ $P_7$ 有 7 个实根（Table 4）：1 个负根（$u \approx -0.1716$）、1 �
 1. **有效参数约简与一维有理参数化（§3.1，Lemmas 1–3）**：18 个速率常数仅通过 13 个无量纲比值 $a_1,\dots,a_{13}$（eq. (3)）进入稳态方程。利用稳态方程的线性组合，特别是由 5 个物种方程联立消去 $m_3 x_8$ 导出的催化通量平衡 $k_{\mathrm{cat}} x_7 = l_{\mathrm{cat}} x_5$（即 $x_7 = a_1 x_5$），全部 12 个物种浓度可显式写成 $(u, z, y) = (x_2/x_3, x_3, x_5)$ 的有理函数（eqs. (7)–(8)），构成正稳态与正三元组 $(u,z,y)$ 的双射。固定 $(c_1,c_2,c_3)$ 后，消去 $z = c_3 - By > 0$ 使 $c_1 = (A+B)y + Hy/(c_3-By)$ 在 $y \in (0, c_3/B)$ 上严格单调递增，故映射 $x \mapsto u = x_2/x_3$ 在相容类内单射。
 2. **单变量消元与两个结构性排除根（§3.2，Lemmas 4–8、Theorem 9）**：消去 $(y,z)$ 并清分母得到多项式 $P(u)$（eq. (12)），其首项系数恒正，且当 $a_8 > 0$ 时 $\deg P = 7$、当 $a_8 = 0$ 时 $\deg P = 5$（Lemma 5），恰好吻合混合体积。关键在于两个结构性根恒不能贡献正稳态：其一，由 $P(0) = (-r)\eta(0)d(0) > 0$ 与奇数次正首项推出必存在负实根 $u_{\mathrm{neg}} < 0$（Lemma 6）；其二，二次方程 (15) 的较大根 $f_-(u) > 1$ 定义了一条 $z < 0$ 的非物理支，其激酶总量 $E_-(u)$ 连续地从 $+\infty$ 降至 $-\infty$，必在某 $u_* > 0$ 处取到 $c_2$ 且满足 $P(u_*) = 0$（Lemma 7）。无除法恒等式 $c_3 d(u) n_r(u) = z d(u)^2$ 表明物理支上 $d n_r \ge 0$ 而非物理支上 $d n_r \le 0$：若 $u_*$ 不落在物理根集中则直接占去第二个根；若重合则必有 $u_* = r$ 且 $(X-r)^2 \mid P$，按重数计仍至少占去两个根。从而 $|S| + 2 \le \deg P$。
 3. **行列式–斜率恒等式与稳定态交错上界（§3.3，Lemmas 10–12、Theorem 13）**：在化学计量空间 $\mathcal{S} = \ker(c_1,c_2,c_3)$ 上考察 $9\times 9$ 约化雅可比 $J_{\mathrm{red}}$。选取由物理支切向量 $\frac{d}{du}x(u)$、偏导 $\partial_z x, \partial_y x$ 及 9 个从属物种基构成的 12 列标架，将雅可比化为上块三角阵，其中 $3\times 3$ 守恒总量块行列式正比于 $E_+'(u)$，而 $9\times 9$ 动力学余子式恒满足 $\det K(u) < 0$，由此得到 $\det J_{\mathrm{red}}(x(u)) = -C(u)E_+'(u)$（$C(u) > 0$）。对 $9$ 维实矩阵而言，Hurwitz 稳定强制 $\det J_{\mathrm{red}} < 0$（Lemma 11），即每个稳定稳态必是连续曲线 $E_+(u)$ 对水平线 $c_2$ 的**向上穿越**（$E_+'(u) > 0$，Figure 2）。任意两次相邻向上穿越之间必然夹有至少一次向下穿越（Lemma 12），故 $2|S_{\mathrm{stab}}| \le m + 1$，立即给出稳定态上限 $3$ 与 $2$。
-4. **精确有理根隔离与整数区间 Gershgorin 稳定性证书（§4–§6.1）**：避免任何浮点特征值假设，论文先用精确有理隔离区间上的端点异号与介值定理锁定各实根（其中送入 Gershgorin 证书的稳定态根——完整网络 3 个、$k_{\mathrm{on}}=0$ 子网络 2 个——取宽为 $q^{-1} = 10^{-12}$ 的有理区间 $[l/q, h/q]$，其余鞍点根采用表 4 所列较宽的精确有理区间），再清分母将 $J_{\mathrm{red}}(x(u))$ 化为次数不超过 7 的整系数多项式矩阵 $M(u)$。通过人工构造的整数矩阵 $T, B$（元素不超过 8 位数）在 Lean 中严格核验精确恒等式 $TB = d\,I_9$（完整网络三个稳定态的缩放整数 $d(u_1), d(u_3), d(u_5)$ 均约 70 位，见 §6.1），从而 $B M(u) T$ 与 $J_{\mathrm{red}}$ 正比相似；最后逐行对 $q^7 B M(u) T$ 做整数区间定界并应用 Gershgorin 圆盘定理，由内核 `decide` 证明全部圆盘严格落入开左半平面。两个鞍点“恰有 1 个右半平面特征值”的精细计数则由外部向外舍入有理区间 Routh 表（`certificates.json`，未随本仓库分发）独立确认。
+4. **精确有理根隔离与整数区间 Gershgorin 稳定性证书（§4–§6.1）**：避免任何浮点特征值假设，论文先用精确有理隔离区间上的端点异号与介值定理锁定各实根（稳定态与鞍点根均采用精确有理区间：送入 Gershgorin 证书的稳定态根取宽为 $q^{-1} = 10^{-12}$ 的区间，鞍点根先由精确区间细化至同样的窄区间），再清分母将 $J_{\mathrm{red}}(x(u))$ 化为次数不超过 7 的整系数多项式矩阵 $M(u)$。通过人工构造的整数矩阵 $T, B$（元素不超过 8 位数）在 Lean 中严格核验精确恒等式 $TB = d\,I_9$（完整网络三个稳定态的缩放整数 $d(u_1), d(u_3), d(u_5)$ 均约 70 位，见 §6.1），从而 $B M(u) T$ 与 $J_{\mathrm{red}}$ 正比相似；最后逐行对 $q^7 B M(u) T$ 做整数区间定界并应用 Gershgorin 圆盘定理，由内核 `decide` 证明全部圆盘严格落入开左半平面。三个鞍点的 `IndexOne` 由 Lean 内核证明：精确区间细化后，经有理相似变换与闭路径 Gershgorin 圆盘分离，并用紧有序分解商空间上的代数重数同伦不变性传回原矩阵。
 
 ```mermaid
 flowchart TD
@@ -75,7 +75,7 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全部主定理已在 **Lean 4.36.0**（`leanprover/lean4:v4.36.0`）与 **Mathlib `v4.36.0`** 中完成自包含形式化（§6，Tables 10–11），位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，分为网络定义、参数约简、分支几何、雅可比与稳定性、见证与证书、组装导出 6 层共 **32 个模块**。
+全部主定理已在 **Lean 4.36.0**（`leanprover/lean4:v4.36.0`）与 **Mathlib `v4.36.0`** 中完成自包含形式化（§6，Tables 10–11），位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，分为网络定义、参数约简、分支几何、雅可比与稳定性、见证与证书、组装导出 6 层共 **37 个 ERK 模块**。
 
 ### 导出主定理清单（`CatalysisHopfERK.ERK.Statement`）
 
@@ -90,12 +90,12 @@ flowchart TD
 | `erkKonZero_atMost_two_stable_posEquilibria` | $k_{\mathrm{on}}=0$ 子网络任一相容类至多 2 个 Hurwitz 稳定正稳态 |
 | `erkKonZero_attains_three_posEquilibria_two_stable` | $k_{\mathrm{on}}=0$ 见证完备刻画该相容类全部正稳态及全部稳定子集（双向等价） |
 
-在完成依赖库 `chemlib`（v0.20.0）编译后，可在本仓库内直接通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 32 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件）；本仓库随附自动化审计脚本 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)（`--profile standard_only`）、[`scripts/check_repo.py`](../../scripts/check_repo.py) 与 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)，也可在 Lean 4 中直接对各声明执行 `#print axioms` 独立复核相同公理集。全部 8 项主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。论文 Table 11 与 §6.2 同时注明：导出的四条计数上界定理在 Lean 中均以 `PosRates k`（18/17 个速率全为正）为前提，`Admissible`（$k_4 \ge 0$）形式仅存在于内部定理 `equilibrium_count`（`UpperBound.lean:59`）与 `stable_count`（`StableCount.lean:8`），不对外导出。
+在完成依赖库 `chemlib`（v0.20.0）编译后，可在本仓库内直接通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 37 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件）；本仓库随附自动化审计脚本 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)（`--profile standard_only`）、[`scripts/check_repo.py`](../../scripts/check_repo.py) 与 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)，也可在 Lean 4 中直接对各声明执行 `#print axioms` 独立复核相同公理集。全部 11 项导出 ERK 主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。论文 Table 11 与 §6.2 同时注明：导出的四条计数上界定理在 Lean 中均以 `PosRates k`（18/17 个速率全为正）为前提，`Admissible`（$k_4 \ge 0$）形式仅存在于内部定理 `equilibrium_count`（`UpperBound.lean:59`）与 `stable_count`（`StableCount.lean:8`），不对外导出。
 
 ### 严格信任边界（§6.3）
 
 论文清晰界定了 Lean 内核已核验与外部辅助计算的边界：
-1. **鞍点精确不稳定维数位于内核之外**：Lean 内核已完整证明所有正稳态数上界、稳定稳态数上界，以及指定稳定态（完整网络 3 个、$k_{\mathrm{on}}=0$ 子网络 2 个）的 Hurwitz 稳定性；但各鞍点（完整网络 $u_2, u_4$ 与 $k_{\mathrm{on}}=0$ 子网络 $u_2$）“恰有 1 个右半平面特征值”的细粒度结论不是 Lean 命题，而是通过有理隔离区间上的向外舍入区间 Routh 表（`certificates.json`，未随本仓库分发）在 Lean 外独立认证。
+1. **鞍点谱指标已在内核内完成**：三个鞍点（完整网络 $u_2,u_4$；$k_{\mathrm{on}}=0$ 子网络 $u_2$）的对应 Lean 定理均在原稳态根区间及 `poly u = 0` 前提下证明 `IndexOne`，即恰 1 个正实部、0 个虚轴、8 个负实部特征值，均按代数重数计。Hurwitz 到非线性局部渐近稳定（LAS）的推论、吸引盆、滞回及其他全局动力学仍未在 Lean 中形式化。
 2. **数值展示与搜索脚本非证明前提**：用于探索见证、生成论文十位展示表、绘图及 100 位 `mpmath` 残差复核（ODE 残差 $\le 6.43\times 10^{-101}$，守恒偏差 $\le 1.19\times 10^{-91}$）的辅助 Python 脚本（`scripts/erk_steady_states/search.py`、`certify.py`、`make_tables.py`、`make_figures.py`）未随 `lean/Conjectures/CatalysisHopfERK/` 打包分发，且不构成任何形式证明的前提；所有有理速率、隔离区间与整数相似矩阵证书均直接编码于可独立复现的 Lean 源码中。
 
 ---
@@ -119,5 +119,5 @@ Theorem 15 与 Corollary 16 表明，单个随机顺序双位点磷酸化循环�
 | 行列式–斜率恒等式与稳定态交错上界 | §3.3（p. 8，Lemmas 10–12，Theorem 13，Remark 14） | `PhysicalBranch`, `CurveDifferentiation`, `Jacobian`, `JacobianEntries`, `Frames`, `KineticMinor`, `Tangents`, `StabilitySign`, `Slope`, `StableCount` |
 | 完整网络 $(5,3)$ 见证、45 特征值与分支曲线 | §4（pp. 9–12，Tables 4–7，Figure 2，Theorem 15，Corollary 16） | `WitnessFull`, `FullPolynomialMatrix`, `FullStability`, `RootIntervals` |
 | $k_{\mathrm{on}}=0$ 子网络 $(3,2)$ 见证与 27 特征值 | §5（pp. 10–13，Tables 8–9，Theorem 17） | `WitnessKonZero`, `KonZeroPolynomialMatrix`, `KonZeroStability` |
-| 32 模块架构、整数区间 Gershgorin 证书与信任边界 | §6（pp. 12–14，Tables 10–11） | `Gershgorin`, `IntervalMatrix`, `StableWitnesses`, `Sharpness`, `Statement` |
+| 37 模块架构、整数区间 Gershgorin 证书与信任边界 | §6（pp. 12–14，Tables 10–11） | `Gershgorin`, `IntervalMatrix`, `StableWitnesses`, `Sharpness`, `Statement` |
 | 生物学解读、混合体积对比与四个开放问题 | §7（pp. 14–15） | — |

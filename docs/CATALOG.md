@@ -23,7 +23,7 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 Each study bundles a compiled paper (`paper/`, on the unified `templates/formalchem-paper.sty`
 template), an English landing page (`README.md`), a Chinese deep-dive guide (`README.zh-CN.md`),
 and its `workspaces/`, `evidence/`, and study-scoped `tools/` where present. The 24 papers total
-**554 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
+**556 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
 Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 ### `QuantumChemistry` (7)
@@ -68,7 +68,7 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 |---|---|---|---|---|
 | [`electrocatalysis-limits/`](../studies/electrocatalysis-limits/) | [PDF](../studies/electrocatalysis-limits/paper/main.pdf) | [中文](../studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic-thermodynamic limits in multi-step electrocatalysis |
 | [`dynamic-electrocatalysis/`](../studies/dynamic-electrocatalysis/) | [PDF](../studies/dynamic-electrocatalysis/paper/main.pdf) | [中文](../studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
-| [`mlip-mechanism-faithfulness/`](../studies/mlip-mechanism-faithfulness/) | [PDF](../studies/mlip-mechanism-faithfulness/paper/main.pdf) | [中文](../studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Lean Cert + Analytic Paper | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
+| [`mlip-mechanism-faithfulness/`](../studies/mlip-mechanism-faithfulness/) | [PDF](../studies/mlip-mechanism-faithfulness/paper/main.pdf) | [中文](../studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Full Lean Kernel | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
 
 ### `StatisticalMechanics` (2)
 
@@ -81,7 +81,7 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
-| [`phase-eq-nrtl/`](../studies/phase-eq-nrtl/) | [PDF](../studies/phase-eq-nrtl/paper/main.pdf) | [中文](../studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a paper-level closed-form reduction to tabulated parameters |
+| [`phase-eq-nrtl/`](../studies/phase-eq-nrtl/) | [PDF](../studies/phase-eq-nrtl/paper/main.pdf) | [中文](../studies/phase-eq-nrtl/README.zh-CN.md) | Full Lean Kernel | Sufficient criterion for strict convexity of the general $n$-component NRTL Gibbs energy, with a kernel-verified closed-form criterion in tabulated parameters |
 
 ### `OrganicAndInorganic` (1)
 

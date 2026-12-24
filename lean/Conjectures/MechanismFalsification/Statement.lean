@@ -1,6 +1,7 @@
 import Conjectures.MechanismFalsification.Defs
 import Conjectures.MechanismFalsification.Transport
 import Conjectures.MechanismFalsification.FrumkinCurvature
+import Conjectures.MechanismFalsification.FrumkinEnvelope
 import Conjectures.MechanismFalsification.ReactantOrders
 import Conjectures.MechanismFalsification.Selectivity
 import Conjectures.MechanismFalsification.TreeResponse
@@ -8,7 +9,7 @@ import Conjectures.MechanismFalsification.TreeResponse
 /-!
 # Mechanism Falsification from Macroscopic Electrocatalytic Curves — Unified Entry
 
-This barrel module re-exports all six Lean 4.36 formalization modules for the
+This barrel module re-exports all seven Lean 4.36 formalization modules for the
 parameter-free experimental mechanism falsification framework:
 
 * `Conjectures.MechanismFalsification.Defs` — Reversible multi-reactant unicyclic
@@ -30,6 +31,9 @@ parameter-free experimental mechanism falsification framework:
   `frumkin_twostep_threshold_iff_deriv`,
   `frumkin_twostep_no_positive_curvature_of_eq_deriv`),
   and peak-curvature cubic lower bound on `|g|` (`frumkin_gamma_lower_bound_of_peak`).
+* `Conjectures.MechanismFalsification.FrumkinEnvelope` — Theorem B3: exact maximum
+  on the open coverage interval (`frumkinMmax_isGreatest`) and endpoint behavior.
+  This entry proves unique inversion for every positive peak (`frumkinMmax_existsUnique`).
 * `Conjectures.MechanismFalsification.ReactantOrders` — Theorem C1: RDS-free
   reaction-order–transfer-coefficient cone coupling (`unicyclic_order_alpha_coupling`).
 * `Conjectures.MechanismFalsification.Selectivity` — Theorem C2: parallel-path
@@ -43,3 +47,24 @@ parameter-free experimental mechanism falsification framework:
   Popoviciu bound (`F_vec_ray_hasDerivAt_var`, `F_vec_ray_deriv_le_popoviciu`), and
   all-`N` dominant-family limit bridge (`dominant_family_limit_bridge`).
 -/
+
+namespace Conjectures.MechanismFalsification.FrumkinCurvature
+
+open Set Filter
+open scoped Topology
+
+/-- The exact B3 equation has a unique solution on the stable physical branch. -/
+theorem frumkinMmax_existsUnique {m : ℝ} (hm : 0 < m) :
+    ∃! Γ : ℝ, Γ ∈ Ioo 1 4 ∧ frumkinMmax Γ = m := by
+  have h4 : ∀ᶠ Γ in 𝓝[<] (4 : ℝ), Γ < 4 := self_mem_nhdsWithin
+  have h1 : ∀ᶠ Γ in 𝓝[<] (4 : ℝ), 1 < Γ := mem_nhdsWithin_of_mem_nhds (lt_mem_nhds (by norm_num))
+  obtain ⟨b, hb, hbl, hbu⟩ :=
+    ((frumkinMmax_tendsto_atTop.eventually (eventually_gt_atTop m)).and (h1.and h4)).exists
+  have hc : ContinuousOn frumkinMmax (Icc 1 b) :=
+    frumkinMmax_continuousOn.mono fun _ h => ⟨h.1, h.2.trans_lt hbu⟩
+  obtain ⟨Γ, hΓ, he⟩ := intermediate_value_Ioo hbl.le hc
+    (show m ∈ Ioo (frumkinMmax 1) (frumkinMmax b) from ⟨frumkinMmax_one ▸ hm, hb⟩)
+  have hg : Γ ∈ Ioo 1 4 := ⟨hΓ.1, hΓ.2.trans hbu⟩
+  exact ⟨Γ, ⟨hg, he⟩, fun _ h => frumkinMmax_strictMonoOn.injOn h.1 hg (h.2.trans he.symm)⟩
+
+end Conjectures.MechanismFalsification.FrumkinCurvature

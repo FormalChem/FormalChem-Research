@@ -14,7 +14,7 @@ theorem matrixEval_apply (a : MatrixCoeffs) (u : ℝ) (i j : Fin 9) :
 
 def simCoeffs (a : MatrixCoeffs) (B T : Mat9 ℤ) : MatrixCoeffs := fun l => B*a l*T
 
-private theorem transform_eval (a : MatrixCoeffs) (B T : Mat9 ℤ) (u : ℝ) :
+theorem transform_eval (a : MatrixCoeffs) (B T : Mat9 ℤ) (u : ℝ) :
     realMatrix B * matrixEval a u * realMatrix T = matrixEval (simCoeffs a B T) u := by
   simp only [matrixEval,simCoeffs,realMatrix,map_mul,Matrix.mul_sum,Matrix.sum_mul,
     Algebra.mul_smul_comm,smul_mul_assoc]
@@ -24,7 +24,7 @@ def bounds (a : MatrixCoeffs) (q l h : ℤ) (i j : Fin 9) : ℤ × ℤ :=
   let v := fun (p : ℤ) (k : Fin 8) => (a k i j)*p^k.val*q^(7-k.val)
   (∑ k, min (v l k) (v h k), ∑ k, max (v l k) (v h k))
 
-private theorem bounds_sound (a : MatrixCoeffs) {q l h : ℤ} {u : ℝ}
+theorem bounds_sound (a : MatrixCoeffs) {q l h : ℤ} {u : ℝ}
     (hq : 0 < q) (hl : 0 ≤ l) (hu : (l : ℝ) ≤ q*u) (hv : (q:ℝ)*u ≤ h) (i j : Fin 9) :
     ((bounds a q l h i j).1 : ℝ) ≤ q^7*matrixEval a u i j ∧
     (q:ℝ)^7*matrixEval a u i j ≤ (bounds a q l h i j).2 := by

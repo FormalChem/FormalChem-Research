@@ -9,6 +9,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{projectionlemma}{Projection lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -39,7 +40,7 @@
 \title{\bfseries Complete Intersection Classification of the\\[2pt]
 CCD Truncated Cluster Variety\\[4pt]
 \large Kernel-Verified Geometry of $Z(d,v)$, the Critical Case $Z(4,11)$,\\
-\large and the Quartic CCSD Bifurcation Boundary}
+\large and the Exact Threshold for the Quartic CCSD Majorant}
 
 \author{FormalChem Collaboration\thanks{%
 Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \texttt{hkq@lvzhou.tech}).
@@ -60,7 +61,7 @@ All Lean~4 modules and verification scripts are archived publicly at
   domain=Quantum chemistry,
   level=Full Lean Kernel,
   shorttitle={CCD truncated cluster variety},
-  pdftitle={Complete Intersection Classification of the CCD Truncated Cluster Variety: Kernel-Verified Geometry of Z(d,v), the Critical Case Z(4,11), and the Quartic CCSD Bifurcation Boundary},
+  pdftitle={Complete Intersection Classification of the CCD Truncated Cluster Variety: Kernel-Verified Geometry of Z(d,v), the Critical Case Z(4,11), and the Exact Threshold for the Quartic CCSD Majorant},
   subject={Coupled-cluster theory; algebraic geometry; Krull dimension; Lean 4},
   keywords={coupled-cluster doubles; complete intersection; Krull dimension; Fulton-Segre class; Lean 4}
 }
@@ -84,31 +85,29 @@ complete-intersection condition if and only if $(d,v)$ belongs to
 $\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$, and every other pair carries an excess component of
 strictly positive dimension. For the critical pair $(4,7)$, i.e.\ four electrons in eleven spin
 orbitals, we prove $\kd_{126}(Z(4,7))=91=126-35$, so $Z(4,11)$ is a complete intersection, and we
-compute its formal Fulton--Segre delta sum
+compute its formal Fulton--Segre sum
 \[
 \FSdeg\bigl(Z(4,11)\bigr)=\sum_{k=0}^{126}\Delta(\sigma_{35})(k)=93\cdot 2^{35}-1
 =3\,195\,455\,668\,223 ,
 \]
-which is a kernel-checked finite power-series sum; its identification with the
-generic-Hamiltonian coupled-cluster root count $\CCdeg$
-(Remark~\ref{rem:ccdeg-distinction}) is a classical graph-degree result rather
-than a Stage~10 kernel theorem. Independently of any orbit classification, and over an
-arbitrary field, we establish a support--rank trichotomy for $\Lambda^{3}V$ with $\dim V=7$: every
+a kernel-checked formal sum. Its interpretation as the generic-Hamiltonian coupled-cluster
+root count $\CCdeg$ is conditional on the graph and CC degree identifications of
+FGN Conjectures~4.2--4.3 (Remark~\ref{rem:ccdeg-distinction}). Over an arbitrary field and
+without using an orbit classification, we establish a support--rank trichotomy for $\Lambda^{3}V$ with $\dim V=7$: every
 nonzero trivector has support dimension $3$, $5$ or at least $6$, with no support $4$, and the wedge
 map $\psi_{\omega}\colon\Lambda^{2}V\to\Lambda^{5}V$ accordingly has rank $6$, $10$ or at least
-$12$; the incidence margin is strict,
-$\sup\bigl(\text{stratum bound}+3(21-\rank\psi_\omega)\bigr)=61<62$.
-For the general quartic-linked CCSD problem, with nonnegative nonlinearity bounds
-$(M_2,M_3,M_4)$ and majorant
-$\varphi(r)=\beta_0+\tfrac{M_2}{2}r^{2}+\tfrac{M_3}{6}r^{3}+\tfrac{M_4}{24}r^{4}-r$, we give the
-sharp bifurcation boundary: $\varphi$ is strictly convex on $r\ge0$, has a unique nonnegative
-critical point $r^\ast$ independent of $\beta_0$, and
+$12$; the corresponding incidence-count bound is $61<62$.
+For nonnegative nonlinearity bounds $(M_2,M_3,M_4)$, not all zero, the CCSD majorant is
+$\varphi(r)=\beta_0+\tfrac{M_2}{2}r^{2}+\tfrac{M_3}{6}r^{3}+\tfrac{M_4}{24}r^{4}-r$. We give the
+exact scalar threshold: $\varphi$ is strictly convex on $r\ge0$, has a unique positive
+minimizer $r^\ast$ independent of $\beta_0$, and
 \[
 \exists r\ge0,\ \varphi(r)<0 \iff \beta_0<\beta_{\mathrm{crit}}
 :=r^\ast-\tfrac{M_2}{2}(r^\ast)^{2}-\tfrac{M_3}{6}(r^\ast)^{3}-\tfrac{M_4}{24}(r^\ast)^{4},
 \]
-with the weak inequality for $\le0$; an explicit counterexample refutes the conjecture that this
-threshold is the classical quartic discriminant of $\varphi$. Finally, at five electrons we delimit
+and $\exists r\ge0,\ \varphi(r)\le0$ exactly when $\beta_0\le\beta_{\mathrm{crit}}$.
+This is a threshold for the scalar majorant condition, not an existence or sharpness theorem
+for the original CCSD amplitude equations. Finally, at five electrons we delimit
 the method: over every field of characteristic zero $Z(5,11)$ is reducible, and over $\C$ it is
 non-equidimensional with components of dimensions $80$ and $79$ and its quadrics
 admit no regular ordering, so the five-electron extension of the complete-intersection premise
@@ -119,21 +118,17 @@ All kernel-anchored algebraic results are formalised and kernel-checked in
 modules containing $620$ non-private theorem declarations, with no unfinished
 proof and no native evaluation, depending only on the three standard
 foundational axioms. Every kernel-anchored statement below is matched to its
-declaration in the final verification section. The identification
-$\FSdeg=\CCdeg$ is not an unconditional kernel theorem: the kernel checks the
-formal Fulton--Segre power-series arithmetic and exact integers, while the
-geometric identification uses graph-degree theory, Sverrisd\'ottir's theorem,
-and explicit interface hypotheses recorded in the verification section.
+declaration in the final verification section. The kernel checks the formal sums, not the
+identification of these sums with the geometric CC degree.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 All kernel-anchored algebraic statements are formalised in Lean~4.36.0 with Mathlib~v4.36.0
 across 33 production modules, with no unfinished proof and no native evaluation, depending
 only on the three standard axioms. The kernel checks the Krull-dimension classification, the
-formal Fulton--Segre power-series arithmetic and the exact integers. The identification
-$\FSdeg=\CCdeg$ is classical (graph-degree theory and Sverrisd\'ottir's theorem, with
-explicit interface hypotheses), not a kernel theorem; classical identifications are marked
-in the text. The complete module and declaration correspondence is collected in the final
+formal Fulton--Segre power-series arithmetic and the exact integers. For the four-electron
+cases the geometric reading $\FSdeg=\CCdeg$ is conditional; Stage~13 spells out the
+intersection-theoretic and CC degree interfaces. The complete module and declaration correspondence is collected in the final
 verification section.
 \end{fcVerificationBox}
 
@@ -144,12 +139,9 @@ coupled-cluster doubles (CCD) amplitude equations, for every pair $(d,v)$ of hol
 orbitals with $4\le d\le v$. The headline results are: the complete-intersection dichotomy exactly
 for the six pairs $(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)$ (Theorem~\ref{thm:classification}); an
 unconditional proof for the critical case $Z(4,11)$, with Krull dimension $91$ and formal
-Fulton--Segre delta sum $93\cdot2^{35}-1$, identified with the generic-Hamiltonian root
-count $\CCdeg$ by a classical argument (Theorems~\ref{thm:critical},~\ref{thm:segre411};
-Remark~\ref{rem:ccdeg-distinction});
-a sharp closed-form bifurcation boundary for the quartic-linked CCSD majorant together with an
-explicit refutation of the quartic-discriminant heuristic (Theorems~\ref{thm:bifurcation},
-\ref{thm:disc}); and the method boundary at five electrons, where $Z(5,11)$ is reducible,
+Fulton--Segre sum $93\cdot2^{35}-1$ (Theorems~\ref{thm:critical},~\ref{thm:segre411});
+the exact threshold for the quartic CCSD majorant condition
+(Theorem~\ref{thm:bifurcation}); and the method boundary at five electrons, where $Z(5,11)$ is reducible,
 non-equidimensional with components of dimensions $80$ and $79$, and has no regular ordering of its
 quadrics (Theorems~\ref{thm:z511-red}--\ref{thm:fgnp}). Every kernel-anchored algebraic
 statement is formalised and checked inside the Lean~4 kernel; classical inputs are marked
@@ -186,10 +178,10 @@ $\kd_N(Z(d,v))$, equivalently the Krull dimension of
 $\C[x_0,\dots,x_{N-1}]/I(Z(d,v))$, and does not assert that the original $M$
 quadrics generate the vanishing ideal $I(Z(d,v))$, that the coordinate ring is
 reduced as a scheme, or that the quadrics form a regular sequence. When the
-condition holds, the formal Fulton--Segre class calculus attaches a delta sum
-$\FSdeg$ to the base Segre series, computable in closed form \cite{Fulton1984}.
-Otherwise an \emph{excess} component appears and the complete-intersection
-Segre-series formula overcounts.
+condition holds, we use a complete-intersection model series to define the formal
+Fulton--Segre sum $\FSdeg$. Its arithmetic does not identify it with an actual graph degree.
+When the dimension exceeds $N-M$, the model series alone does not determine the actual excess
+contribution.
 
 \begin{definition}[CCD truncated cluster variety]\label{def:variety}
 Let $4\le d\le v$. Write $\mathcal{H}=\binom{[d]}{2}$, $\mathcal{P}=\binom{[v]}{2}$ for hole and
@@ -240,16 +232,15 @@ expected-dimension complete-intersection condition with Krull dimension $91=126-
 unconditionally, with no external premise
 (Theorem~\ref{thm:critical}).
 
-\item \emph{Its formal Fulton--Segre delta sum.} The formal Fulton--Segre delta sum attached to the
+\item \emph{Its formal Fulton--Segre sum.} The formal Fulton--Segre sum attached to the
 complete-intersection Segre series of $Z(4,11)$ is the exact integer
 \[
 \FSdeg\bigl(Z(4,11)\bigr)=\sum_{k=0}^{126}\Delta(\sigma_{35})(k)=93\cdot2^{35}-1=3\,195\,455\,668\,223 ,
 \]
-identified with a finite sum of Segre-class deltas and with a closed-form product
-(Theorem~\ref{thm:segre411}). The equality of this
-Segre-series invariant with the generic-Hamiltonian coupled-cluster root count $\CCdeg$ is a
-classical graph-degree identification (Remark~\ref{rem:ccdeg-distinction}), not a Stage~10
-kernel theorem.
+identified with a finite sum of formal coefficient transforms and with a closed-form product
+(Theorem~\ref{thm:segre411}). As a CC degree, this number is the prediction of
+FGN Conjecture~4.3, motivated by the graph-degree formula in Conjecture~4.2;
+see Remark~\ref{rem:ccdeg-distinction} for the conditional geometric interpretation.
 
 \item \emph{The full classification.} For all $4\le d\le v$,
 \[
@@ -258,19 +249,19 @@ kernel theorem.
 &\qquad\iff (d,v)\in\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}.
 \end{aligned}
 \]
-(Theorem~\ref{thm:classification}). The forward implication rests on an
-arithmetic exclusion for every pair outside the six; the backward implication assembles the six
-separate complete-intersection proofs, including the new one at $(4,7)$.
+(Theorem~\ref{thm:classification}). At $d=4$ this settles FGN Conjecture~2.8; the negative
+range $v\ge9$ is FGN Proposition~2.7. The core new step is the dimension bound at $(4,8)$
+(Theorem~\ref{thm:z412}), from which $(4,7)$ follows by projection.
 
 \item \emph{A classification-free support--rank trichotomy.} Over an arbitrary field, every nonzero
 trivector in seven dimensions has support dimension $3$, $5$ or $\ge6$, never $4$, and the wedge
 map has rank $6$, $10$ or $\ge12$; the induced incidence margin is $61<62$
 (Theorem~\ref{thm:trichotomy} and Theorem~\ref{thm:margin}).
 
-\item \emph{The quartic CCSD bifurcation boundary.} The sharp threshold for the general
-quartic-linked CCSD majorant is an explicit closed form linear in $\beta_0$, not a discriminant
-(Theorem~\ref{thm:bifurcation}); the naive quartic discriminant is
-demonstrably wrong on an explicit sample (Theorem~\ref{thm:disc}).
+\item \emph{The quartic CCSD majorant condition.} We give the exact threshold in $\beta_0$
+for $\varphi$ to attain a nonpositive value on $[0,\infty)$
+(Theorem~\ref{thm:bifurcation}) and distinguish it from the quadratic discriminant test and
+the unrestricted quartic discriminant (Proposition~\ref{thm:disc}).
 
 \item \emph{The five-electron boundary.} Over every field of characteristic zero, $Z(5,11)$ is
 Zariski-reducible, non-equidimensional with components of dimensions $80$ and $79$, and admits no
@@ -279,7 +270,7 @@ regular ordering of its quadrics, so the complete-intersection premise fails at 
 \end{enumerate}
 
 Table~\ref{tab:main} collects the six complete-intersection pairs with their dimensions and formal
-Fulton--Segre delta sums.
+Fulton--Segre sums.
 
 \begin{table}[t]
 \centering
@@ -296,12 +287,12 @@ $Z(4,12)$ & $(4,8)$ & $168$ & $70$ & $98$ & $118\,059\,162\,071\,741\,130\,342\,
 $Z(5,10)$ & $(5,5)$ & $100$ & $25$ & $75$ & $2\,583\,691\,263$ \\
 \bottomrule
 \end{tabular}
-\caption{The six complete-intersection pairs. The column $\FSdeg$ lists the formal sum
-$\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$ of Lemma~\ref{lem:segre}(iii), which for
-these complete intersections is identified with the generic-Hamiltonian coupled-cluster root
-count $\CCdeg$ by the classical argument of Remark~\ref{rem:ccdeg-distinction}. The values
-follow from Theorem~\ref{thm:low}, Theorem~\ref{thm:critical} and Theorem~\ref{thm:z412};
-the corresponding kernel declarations are listed in the final verification section.}
+\caption{The six complete-intersection pairs: dimensions and formal Fulton--Segre sums
+$\FSdeg=\sum_{k=0}^{N}\Delta(\sigma_M)(k)=(N-M+2)2^M-1$. In the four-electron rows the
+CC-degree interpretation is conditional (FGN Conjectures~4.2--4.3;
+Remark~\ref{rem:ccdeg-distinction}). FGN report numerical counts for $n_o\le10$;
+the entries for $Z(4,11)$ and $Z(4,12)$ are their Conjecture~4.3 predictions as CC degrees.
+The five-electron entry is only a formal sum, not a prediction of those conjectures.}
 \label{tab:main}
 \end{table}
 
@@ -326,28 +317,25 @@ wedge rank $6$, $10$ or $\ge12$ and incidence margins $57$, $52$, $61$, all at m
 
 Faulstich and Oster initiated the algebraic-geometric study of coupled-cluster
 truncations \cite{FaulstichOster2024}; Faulstich, Galgano, Neuhaus and
-Portakal \cite{FGN2026} developed the programme for the CCD truncation,
-establishing low-electron complete intersections and motivating the
-conjecture that $Z(n_e,n_o)$ is a complete intersection for four electrons at
-every $n_o$. The coupled-cluster degree and graph-degree framework is developed
-in \cite{BorovikSturmfelsSverrisdottir2025,Sverrisdottir2025}. We
-claim no originality for the framing or notation; the contribution is a \emph{complete} answer for
-every $(d,v)$, a self-contained proof at the critical pair, and kernel-checked steps:
+Portakal (FGN) \cite{FGN2026} studied CCD for four electrons. Their Proposition~2.7 already
+excludes $n_o\ge13$ by a linear-subspace argument; Conjecture~2.8 asserts that the quadrics
+have the expected codimension exactly when $n_o\le12$. For the positive range they give the
+single-quadric case $n_o=8$ and report computational support at $n_o=9$ (Example~2.2).
+The cases $n_o=10,11,12$ were not proved there: the $n_o=12$ experiments in their \S2.3
+provide evidence, not a dimension bound. Their conjecture is restricted to four electrons.
+The CC degree and graph-degree framework is developed in
+\cite{BorovikSturmfelsSverrisdottir2025,Sverrisdottir2025}.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.9em,itemsep=2pt,topsep=2pt]
-\item The classification is exhaustive in $(d,v)$ and is an equivalence, not a list of examples:
-Theorem~\ref{thm:classification} decides the property for all pairs $4\le d\le v$ simultaneously.
-\item The critical pair $(4,7)$ is settled unconditionally without enumerating trivector normal
-forms: the proof projects $Z(4,8)$ onto $Z(4,7)$ with an affine-linear fibre of dimension at least
-seven and
-anchors $\dim Z(4,8)=98$ through a zero-premise nilpotent-cone classification of a $70$-dimensional
-representation. Theorem~\ref{thm:trichotomy} certifies the margin separately over any field.
-\item The excess theory is quantitative: for a positive-excess skew toy model of codimension $b$
-and multiplicity $T$, the formal Fulton--Segre delta sum drops below the complete-intersection
-value by exactly $(m-b+1)T$ (Theorem~\ref{thm:drop}).
-\item Two further results complete the picture: the sharp bifurcation boundary for the general
-quartic CCSD problem, refuting the discriminant heuristic (Section~\ref{sec:bifurcation}); and the
-five-electron boundary, where reducibility, non-equidimensionality and failure of the
-regular-sequence premise are proved (Section~\ref{sec:five}).
+\item Theorem~\ref{thm:classification} resolves FGN Conjecture~2.8 at $d=4$, including
+FGN's exclusion for $v\ge9$, and classifies all $4\le d\le v$.
+\item The core new step is Theorem~\ref{thm:z412} at $(4,8)$, using the nullcone of
+$\Lambda^4\C^8$. Theorem~\ref{thm:critical} derives $(4,7)$ from it by projection, without
+classifying trivectors. The support--rank result of Section~\ref{sec:trichotomy} stands separately.
+\item For a formal excess-component model with parameters $b,T$, the formal sum drops below
+the model complete-intersection value by $(m-b+1)T$ (Theorem~\ref{thm:drop}).
+\item The remaining results determine the scalar quartic majorant threshold
+(Section~\ref{sec:bifurcation}) and establish the five-electron boundary for the dimension
+criterion (Section~\ref{sec:five}).
 \end{enumerate}
 
 \subsection{Open problems}
@@ -451,52 +439,107 @@ $\C$-algebra, the Krull dimension is finite, and \eqref{eq:krulldim} loses nothi
 
 \subsection{\texorpdfstring{The anchor at $Z(4,12)$}{The anchor at Z(4,12)}}
 
-The proof of Theorem~\ref{thm:critical} does not classify trivectors; it transports from one
-dimension up. $Z(4,12)$ is proved to have dimension $98$, and $Z(4,11)$ is exhibited as a
-hyperplane-like slice of it with an affine-linear fibre of dimension at least seven.
+Let $E=\C^8$ be the virtual space with ordered basis $e_1,\dots,e_8$, and let
+$W=\Lambda^2E$ and $A=\Lambda^4E$, of dimensions $28$ and $70$, respectively.
+The representation on $A$ is the natural exterior action of $\mathrm{SL}(E)$.
+The amplitude space of $Z(4,12)=Z(4,8)$ is not $A$: each of the six hole pairs
+carries a copy of $W$. Group the complementary hole pairs as
+$(12,34),(13,24),(14,23)$ to write the amplitudes as $(U,V)\in W^3\times W^3$,
+with the minus sign for the middle bisection absorbed in $V_2$. The $70$ quadrics
+are the exterior coordinates of $\sum_{i=1}^{3}U_i\wedge V_i\in A$.
+In particular $A$ indexes the equations by the perfect pairing on $A$ given by
+$\langle a,b\rangle=[a\wedge b]$, where brackets take the coefficient of
+$e_1\wedge\cdots\wedge e_8$. In the ordered pair basis of $W$, put
+\[
+B_\alpha(u,v)=[\alpha\wedge u\wedge v],\qquad
+r(\alpha)=\rank B_\alpha,\qquad R_k=\{\alpha\in A:r(\alpha)\le k\}.
+\]
+We use $B_\alpha$ also for the symmetric $28\times28$ matrix of this pairing.
+The closed locus $R_k$ is cut out by its $(k+1)$-minors; the exact rank-$k$
+stratum is $R_k\setminus R_{k-1}$ (with $R_{-1}=\varnothing$).
+
+Write $e_Q$ for the wedge of the basis vectors indexed by the increasing
+four-subset $Q$, and define $\epsilon_Q=[e_Q\wedge e_{Q^c}]$ and
+$(\alpha^\vee)_Q=\epsilon_Q\alpha_{Q^c}$. The Casimir trace map used here is
+\[
+\pi:A\longrightarrow\C^7,\qquad
+\pi(\alpha)=\bigl(\operatorname{tr}((B_\alpha B_{\alpha^\vee})^j)\bigr)_{j\in(1,3,4,5,6,7,9)}.
+\]
+The Cartan subspace $\mathfrak c$ is spanned by the seven sums $e_Q+e_{Q^c}$
+for $Q=1234,1256,1278,1357,1368,1458,1467$; the rank-bounded Cartan slice
+is $\mathfrak c\cap R_k$. The nullcone is $\pi^{-1}(0)$. Its nonzero strata are
+orbits $\mathrm{SL}(E)\cdot a_i$ through the $94$ representatives $a_i$ of the
+formal enumeration. Finally, define the incidence variety
+\[
+\mathcal I=\{(U,[\alpha])\in W^3\times\PP(A): B_\alpha U_i=0\text{ for }i=1,2,3\}.
+\]
+Here the equations use the pair-basis column of each $U_i$. Lean measures its
+dimension as the dimension of the cone with $\alpha\ne0$ minus one, since the
+map to $\mathcal I$ has one-dimensional scaling fibres.
 
 \begin{theorem}[$Z(4,12)$ is a complete intersection]\label{thm:z412}
 With $N=168$ amplitudes and $M=70$ quadrics,
 \[
-\begin{aligned}
-&\Bigl(\forall k<29,\ \kd_{70}\bigl(\text{rank-$k$ locus}\bigr)\le 3k\Bigr)\\
-&\quad\wedge\ \bigl(\text{incidence dimension}\le 83\bigr)
-\ \wedge\ \kd_{168}\bigl(Z(4,8)\bigr)=98 ,
-\end{aligned}
+\dim R_k\le 3k\quad(0\le k\le28),\qquad
+\dim\mathcal I\le83,\qquad \kd_{168}(Z(4,8))=98.
 \]
-and consequently
+The corresponding formal Fulton--Segre sum is
 \[
-\sum_{k=0}^{168}2^{\min(k,70)}=118\,059\,162\,071\,741\,130\,342\,399
-=100\cdot2^{70}-1 .
+\sum_{k=0}^{168}2^{\min(k,70)}=100\cdot2^{70}-1=118\,059\,162\,071\,741\,130\,342\,399 .
 \]
 \end{theorem}
 
 \begin{proof}
-The proof rests on two premises, where the \emph{rank-$k$ locus} denotes the closed subset of
-points of rank \emph{at most} $k$. The first is the \emph{Chevalley slice} condition: for each
-$k<29$, the image of the rank-$k$ locus under the Casimir invariant map $\pi$ is contained in
-the image of the Cartan slice under $\pi$; equivalently, every Casimir value attained on the
-rank-$k$ locus is attained on a Cartan-slice point of rank at most $k$. The second is the
-\emph{nullcone classification}: every nullcone point of the $70$-dimensional representation is
-either zero or lies in one of $94$ enumerated orbits. This classification reduces to a
-matrix-nilpotency statement together with a finite enumeration of the $94$ orbits under the
-natural $\mathrm{SL}_8$ action, and it supplies the orbit-dimension table
-$17,17,17,17,26,26,33,33,42,42,42,42,48,48,54,54,56,57$ for ranks $6,\dots,23$. For every
-irreducible component $C$ of the rank-$k$ locus ($k<29$), the fiber-dimension bound gives
-$\dim C \le \dim\pi(C) + \dim(C\cap\pi^{-1}(0))$, yielding $\dim(\text{rank-$k$ locus})\le 3k$:
-for $k\le5$ the rank-$k$ locus is $\{0\}$; for $k\ge24$ the ambient bound gives
-$\dim\le70\le3k$; for $k=14$, components containing the unique $42$-dimensional rank-$14$
-orbit representative satisfy $\dim C\le42$ by bordered minors, while all remaining components
-avoid that representative and satisfy $\dim C\le 1+41=42\le 3\cdot 14$ via the fiber bound;
-for the remaining ranks $6\le k\le23$ with $k\ne14$, the Cartan-slice image dimension bound
-plus the nullcone maximum dimension is at most $3k$ (the finite table of $18$ ranks). The
-incidence dimension is then at most
-$\sup_k\bigl(d_k-1+3(28-k)\bigr)\le\sup_k\bigl(3k-1+3(28-k)\bigr)=83$, where $d_k$ is the
-rank-locus dimension. The projection bound gives
-$\dim Z(4,12)\le\max\{98,\,15+\text{incidence dimension}\}\le98$, while the Krull lower bound
-$168-70=98$ closes the equality. Together with the zero locus this yields
-$\kd_{168}(Z(4,8))=98$ and the stated Segre power-series sum. The two premises are discharged
-without remaining hypotheses.
+The two invariant-theoretic inputs checked in Lean are the equality
+$\pi(R_k)=\pi(\mathfrak c\cap R_k)$ and the nullcone classification above.
+For the latter, $\pi(\alpha)=0$ implies that both matrix products
+$B_\alpha B_{\alpha^\vee}$ and $B_{\alpha^\vee}B_\alpha$ have zero $28$th power;
+the $E_7$ reduction and the enumeration then give zero or a point in one of
+the listed orbits. Orbit dimensions are bounded by the certified ranks of the
+infinitesimal $\mathrm{SL}(E)$ action matrices. The resulting nullcone dimension
+bounds on $R_k$, for $k=6,\dots,23$, are
+$17,17,17,17,26,26,33,33,42,42,42,42,48,48,54,54,56,57$.
+
+Every irreducible component $C$ of $R_k$ is an $\mathrm{SL}(E)$-invariant cone. The invariants
+are homogeneous of positive degree, so the zero-fibre bound for cones gives
+$\dim C\le\dim\pi(C)+\dim(C\cap\pi^{-1}(0))$.
+The finite cover of $\mathfrak c\cap R_k$ by linear subspaces bounds
+$\dim\pi(C)$; adding its certified bound to the nullcone bound gives $3k$
+as an upper bound for $6\le k\le23$, except at $k=14$. At $k=14$, the
+components containing the representative of the unique $42$-dimensional orbit in
+$R_{14}\cap\pi^{-1}(0)$ have dimension at most $42$ by the bordered-minor tangent
+bound. All other components have zero-fibre dimension at most $41$ by
+invariance and image dimension at most $1$, again giving $42$. For $k\le5$,
+$R_k=\{0\}$, and for $24\le k\le28$ the ambient bound $70\le3k$ suffices.
+
+For each nonempty positive-rank stratum of rank $k$, its projectivization has dimension
+at most $\dim R_k-1$, and the fibre of $\mathcal I$ over it is
+$(\ker B_\alpha)^3$ of dimension $3(28-k)$. Thus
+$\dim\mathcal I\le\max_{6\le k\le28}(3k-1+3(28-k))=83$.
+The projection lemma below now yields the upper bound $98$, and Krull's
+height bound for the $70$ equations gives the reverse inequality
+$168-70=98$. The formal sum follows by splitting the geometric series at $70$.
+\end{proof}
+
+\begin{projectionlemma}
+For the flattened model above, $\dim Z(4,12)\le\max\{98,\,15+\dim\mathcal I\}$.
+\end{projectionlemma}
+
+\begin{proof}
+For fixed $U\in W^3$, let $L_U:W^3\to A$ send $V$ to
+$\sum_i U_i\wedge V_i$, and write $S_c$ for the stratum where $L_U$ has
+corank $c=70-\rank L_U$. The fibre of the zero locus over $U$ has dimension
+$84-(70-c)=14+c$. For $c=0$, the base has dimension at most $84$, so that
+part has dimension at most $84+14=98$.
+
+If $c>0$, the fibre of $\mathcal I\to W^3$ over $U$ is the projectivization
+of the annihilator of $\operatorname{im} L_U$ under the pairing on $A$:
+$[\alpha\wedge L_U(V)]=0$ for every $V$ is equivalent to $B_\alpha U_i=0$
+for each $i$. Its dimension is $c-1$. Over each nonempty $S_c$, these
+kernels form vector bundles by constant rank (locally trivial on nonvanishing
+minor charts). Therefore $\dim S_c+c-1\le\dim\mathcal I$, and the part of
+the zero locus over $S_c$ has dimension $\dim S_c+14+c\le 15+\dim\mathcal I$.
+Taking the maximum over the finitely many strata proves the bound.
 \end{proof}
 
 \begin{lemma}[Dimension transport]\label{lem:transport}
@@ -508,14 +551,14 @@ by an invertible linear change of coordinates.
 The double excitations of $(4,8)$ form a $168$-element set, and the $70$ quadrics are indexed
 by pairs of four-element hole and virtual subsets. Reindexing coordinates by the lexicographic
 bijection of \eqref{eq:exindex} and reordering the variables according to the flattened
-splitting is a permutation of coordinates, hence an invertible linear automorphism of
-$\Aff^{168}$. Permutations of coordinates carry zero loci to zero loci and preserve Krull
-dimension, so the two descriptions have the same dimension.
+splitting, with the middle bisection sign absorbed as above, gives a signed permutation,
+hence an invertible linear automorphism of $\Aff^{168}$. The exterior pairing identifies
+the transformed equations, and the automorphism preserves Krull dimension.
 \end{proof}
 
 \subsection{The projection bound}
 
-Adjoining a seventh virtual index splits the $168$ double excitations of $(4,8)$ into the $126$
+Adjoining the eighth virtual index splits the $168$ double excitations of $(4,8)$ into the $126$
 whose virtual pair lies inside $\{0,\dots,6\}$ and the $42=6\cdot7$ containing index $7$; the $70$
 quadrics split into the $35$ whose virtual quadruple avoids $7$ and the $35$ containing it.
 
@@ -585,10 +628,11 @@ require proving that each relevant fibre matrix has rank $35$ and is not claimed
 here.
 \end{remark}
 
-\subsection{The exact formal Fulton--Segre delta sum}
+\subsection{The exact formal Fulton--Segre sum}
 
-For a complete intersection of $M$ quadrics in $\Aff^{N}$ with $\dim=N-M$, the formal Fulton--Segre
-class calculus attaches a finite sum of deltas to the base Segre series $\sigma_M$.
+For a CCD zero locus of expected dimension $N-M$, we define the formal Fulton--Segre
+sum by the coefficient calculation below. The series $\sigma_M$ is modeled on the regular-embedding
+Segre class formula \cite{Fulton1984}; the transform $\Delta$ is defined here.
 
 \begin{definition}[Segre delta and base class]\label{def:segre}
 For a sequence $s\colon\N\to\Z$,
@@ -633,14 +677,13 @@ $\sum_{k=0}^{m}\Delta(\sigma_r)(k)=\sum_{k=0}^{r-1}2^k+(m-r+1)2^r=2^r-1+(m-r+1)2
 \end{proof}
 
 Part (iii) defines $\FSdeg\bigl(Z(d,v)\bigr):=\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$,
-which produces Table~\ref{tab:main}. For the complete-intersection pairs this equals the total degree of the
-truncation graph and hence the CC degree (Remark~\ref{rem:ccdeg-distinction}). At $(d,v)=(4,7)$,
+which produces Table~\ref{tab:main}. The geometric interpretation for the four-electron rows is conditional (Remark~\ref{rem:ccdeg-distinction}). At $(d,v)=(4,7)$,
 $m=N=126$, $r=M=35$,
 \[
 \FSdeg\bigl(Z(4,11)\bigr)=93\cdot2^{35}-1=3\,195\,455\,668\,223 .
 \]
 
-\begin{theorem}[Dimension and formal Fulton--Segre delta sum together]\label{thm:segre411}
+\begin{theorem}[Dimension and formal Fulton--Segre sum together]\label{thm:segre411}
 \[
 \kd_{126}\bigl(Z(4,7)\bigr)=91\ \wedge\
 \sum_{k=0}^{126}\Delta(\sigma_{35})(k)=93\cdot2^{35}-1\ \wedge\
@@ -661,41 +704,49 @@ kernel arithmetic; no step involves floating point and the base Segre class is a
 series over $\Z$.
 \end{remark}
 
-\begin{remark}[The formal Fulton--Segre delta sum and the CC degree]\label{rem:ccdeg-distinction}
-The formal Fulton--Segre delta sum
-$\FSdeg(Z(d,v))=\sum_{k=0}^{N}\Delta(\sigma_{M})(k)=(N-M+2)2^{M}-1$
-is, for every expected-dimension
-complete-intersection pair, equal to the generic-Hamiltonian coupled-cluster root
-count $\CCdeg$ in the sense of
-Borovik--Sturmfels--Sverrisd\'ottir \cite{BorovikSturmfelsSverrisdottir2025} and
-Faulstich--Oster \cite{FaulstichOster2024,FGN2026}, i.e.\ the total degree
-$\sum_{i=0}^{N}\delta_i$ of the truncation graph. This equality is a classical
-identification: the formal development proves only the finite
-power-series arithmetic $\sum_{k}\Delta(\sigma_M)(k)=(N-M+2)2^M-1$ and the exact
-integer values. The geometric identification uses graph-degree theory, the
-$\CCdeg$-equals-graph-degree theorem of Sverrisd\'ottir
-\cite[Theorem~28]{Sverrisdottir2025}, and explicit interface hypotheses
-(recorded in the final verification section); those hypotheses are not
-discharged inside the kernel. Indeed, the graph-degree calculation gives
-$\delta_i=2^{\min(i,M)}$ and hence
+\begin{remark}[The formal Fulton--Segre sum and the CC degree]\label{rem:ccdeg-distinction}
+Let $\Gamma$ denote the closure of the graph of the projective truncation map,
+and $\delta_i$ its mixed degree with $N-i$ source hyperplanes and $i$ target
+hyperplanes. Its total degree in the multidegree-sum convention is $\sum_i\delta_i$.
+Sverrisd\'ottir \cite[Theorem~6.1]{Sverrisdottir2025} gives a condition for
+$\CCdeg$ to equal this total degree: no retained excitation level may admit an even
+partition of length greater than one into retained levels. For CCD the retained
+doubles level has no such partition. This theorem does not evaluate the $\delta_i$.
+
+FGN Conjecture~4.2 proposes the total graph degree for a model map with general
+quadrics; it does not state the individual multidegrees or by itself specialize
+that degree to the CCD quadrics. Their Conjecture~4.3 proposes the resulting CC degree
+for four electrons and $n_o\le12$ \cite{FGN2026}. In this range the predicted
+identification is
 \[
-\sum_{i=0}^{N}\delta_i=(N-M+2)2^{M}-1=\FSdeg(Z(d,v)).
+\CCdeg=\sum_{i=0}^{N}\delta_i=\FSdeg=(N-M+2)2^M-1.
 \]
-The quantity that differs from $\CCdeg$ is the \emph{affine slice degree}, i.e.\ the top
-multidegree $\delta_N=2^{\min(N,M)}=2^{M}$ (the number of solutions of a generic affine slice
-system $At+b\,q(t)=c$). At $Z(4,8)$ ($N=36$, $M=1$) this affine slice degree is $2$, while
-$\CCdeg=\FSdeg(Z(4,8))=37\cdot 2^{1}-1=73$; at $Z(4,9)$ ($N=60$, $M=5$) the affine slice degree
-is $32=2^{5}$, while $\CCdeg=\FSdeg(Z(4,9))=57\cdot 2^{5}-1=1\,823$. Throughout, $\CCdeg$
-denotes the generic-Hamiltonian root count / graph total degree, and the affine slice degree is
-not denoted $\CCdeg$.
+In particular the predicted CC degrees at $Z(4,11)$ and $Z(4,12)$ are
+$3\,195\,455\,668\,223$ and $118\,059\,162\,071\,741\,130\,342\,399$,
+respectively (FGN Conjecture~4.3 and the table following it). FGN's Example~4.1
+reports numerical counts through $n_o=10$, not at $n_o=11,12$.
+
+The kernel proves the formal identity $\Delta(\sigma_M)(i)=2^{\min(i,M)}$.
+Stage~13 derives the same formula for mixed intersections \emph{in its abstract
+intersection model}. It reaches the actual degrees only conditionally, through
+\leanm{RegularityBridge}, \leanm{FultonBridge} and \leanm{CCGeometry.cc\_eq\_graph};
+it does not unconditionally compute the actual graph's multidegrees. Under the
+model identification the top multidegree is $2^M$, distinct from the total sum.
+The top multidegree of this graph is the degree of the image, since the
+parametrization is birational onto it. Neither this individual multidegree nor
+a generic affine slice count should be called the total CC degree.
 \end{remark}
 
 \section{The complete classification}\label{sec:classification}
 
 \subsection{The six complete intersections}
 
-Five of the six pairs were known before the present development; the sixth, $(4,7)$, is
-Theorem~\ref{thm:critical}. Each of the five is proved by a different coordinate split.
+FGN treat $n_o=8$ and report a computation at $n_o=9$ for four electrons
+\cite[Example~2.2]{FGN2026}. We include kernel-checked proofs for both. The proof
+at $(4,6)$ ($n_o=10$) is given in Theorem~\ref{thm:low}, not imported from FGN.
+At $(4,8)$ ($n_o=12$), Theorem~\ref{thm:z412} supplies the core new proof, and
+Theorem~\ref{thm:critical} derives $(4,7)$ from it. The five-electron pair $(5,5)$
+is proved in Theorem~\ref{thm:low}; it lies outside FGN's four-electron scope.
 
 \begin{theorem}[The low-lying complete intersections]\label{thm:low}
 \[
@@ -721,23 +772,30 @@ $\kd\le 36-1=35$ by the standard disjoint-leading-term dimension bound.
 $(5,51),(0,58),(9,50),(17,43),(8,55)$ under the weights $z_{49}$ with minimum gap $2$. The
 weighted initial form is a regular sequence of five monomials, giving
 $\kd\leq 60-5=55$.
-\item At $(4,6)$ a coordinate split of $\Aff^{90}$ into two copies of $\Aff^{45}$, indexed by a
-three-element set and a boolean, reduces the system to a mixed linear--quadratic system; the
-dimension bound is obtained term by term from the linear and quadratic blocks and is certified
-by an explicit block matrix with a certified rank minor in the kernel.
-\item At $(5,5)$ a split $\Aff^{100}=\Aff^{60}\times\Aff^{40}$ separates hole pairs meeting the
-last hole from those not meeting it. The mixed terms vanish on the split, and the bound closes
-by the ranks of the certified block matrices, giving $\kd\le75$; these block ranks are
-certified by explicit rank minors in the kernel.
+\item At $(4,6)$ the six hole pairs are grouped into three complementary pairs,
+splitting $\Aff^{90}=\Aff^{45}\times\Aff^{45}$. The equations are bilinear,
+with a $15\times45$ fibre matrix; skew rank on the space of dual equation
+coefficients bounds the punctured incidence cone by $36$. The corank estimate
+then gives $\max\{45+30,36+30\}=75$.
+\item At $(5,5)$ the split $\Aff^{100}=\Aff^{60}\times\Aff^{40}$ separates
+hole pairs that omit the last hole from those containing it. The base satisfies
+the five $(4,5)$ quadrics and has dimension at most $55$. The other twenty
+quadrics are linear in the $40$ new coordinates, with coefficients in the
+base coordinates. Stratifying the dual coefficients by $4\times5$ matrix
+rank bounds the punctured incidence cone by $55$; the bound is
+$\max\{55+20,55+20\}=75$.
 \end{enumerate}
-The reverse inequality is Krull's bound in each case. These four statements and
-Theorem~\ref{thm:critical} are the inputs of Theorem~\ref{thm:classification}.
+The reverse inequality is Krull's bound in each case. Together with
+Theorem~\ref{thm:z412}, Lemma~\ref{lem:transport}, and Theorem~\ref{thm:critical}
+(giving $(4,8)$ and $(4,7)$), these four statements supply the six positive cases of
+Theorem~\ref{thm:classification}.
 \end{proof}
 
 \subsection{Exclusion outside the six pairs}
 
-The negative direction is arithmetic, driven by a subspace always contained in $Z(d,v)$: the
-The \emph{hole-star} subspace on which only hole pairs containing a fixed hole are nonzero.
+The negative direction uses a linear subspace of $Z(d,v)$, extending the argument
+of FGN Proposition~2.7 \cite{FGN2026} for $d=4$ to arbitrary $d$. On this
+\emph{hole-star} subspace only hole pairs containing a fixed hole can be nonzero.
 
 \begin{lemma}[Hole-star subspace]\label{lem:holestar}
 For every $v$ there is a linear subspace $L\subseteq\Aff^{\mathrm{DoubleExc}(4,v)}$ of dimension
@@ -747,19 +805,10 @@ $Z(d,v)$.
 \end{lemma}
 
 \begin{proof}
-Fix a hole $h_0$ and let $L$ be the coordinate subspace in which $x_{hp}=0$ whenever
-$h\cap h_0=\emptyset$. A double excitation with $h\cap h_0\neq\emptyset$ has
-$(d-1)\binom{v}{2}$ free coordinates, which gives the dimension. Now evaluate
-\eqref{eq:quadric} at a point of $L$. In every one of the eighteen product terms, the two hole
-pairs $(h_a,h'_a)$ and $(h'_a,h''_a)$ are disjoint (they arise from a bisection of a
-four-element set), so at most one of them can contain $h_0$ only if both lie in $L$; more
-directly, if either factor of a product is supported on a hole pair disjoint from $h_0$, that
-factor vanishes on $L$. The terms that survive are exactly those in which both factor pairs
-meet $h_0$, but then the remaining two hole pairs in the bisection also meet $h_0$ in the
-paired ordering; the alternating signs over the three bisections cancel these terms pairwise.
-Equivalently, $Q_{H,V}$ is alternating in the four hole indices, and a monomial in which one
-hole is $h_0$ appears in pairs with opposite parity. Hence $Q_{H,V}|_L\equiv0$ for every
-$H,V$, and $L\subseteq Z(d,v)$.
+Fix a hole $h_0$ and set $x_{hp}=0$ on $L$ whenever $h_0\notin h$, leaving
+$(d-1)\binom v2$ free coordinates. In every product of \eqref{eq:quadric}, the
+hole pairs partition the four distinct holes of $H$, so at least one pair omits
+$h_0$ and its factor vanishes on $L$. Thus $Q_{H,V}|_L=0$ for all $H,V$.
 \end{proof}
 
 Hence $\kd_{N}(Z(d,v))\ge(d-1)\binom{v}{2}$ by monotonicity of dimension under inclusion, and
@@ -786,7 +835,9 @@ Multiplying the inequality $(d-1)\binom{v}{2}>N-M$ by $144$ and using the identi
 $12\binom{d}{4}=\binom{d-1}{2}\,d(d-3)$ and
 $12\binom{v}{4}=\binom{v}{2}(v-2)(v-3)$ gives the first equivalence. For the second, if
 $d\ge6$ then $v\ge d\ge6$, so $(v-2)(v-3)\ge4\cdot3=12$ and $d(d-3)\ge6\cdot3=18$, hence the
-product is at least $18\cdot12=216>144$;
+product is at least $18\cdot12=216>144$; if $d\in\{4,5\}$ and $v\ge9$, then
+$d(d-3)\ge4\cdot1=4$ and $(v-2)(v-3)\ge7\cdot6=42$, so the product is at least
+$4\cdot42=168>144$;
 the finitely many pairs with $d\in\{4,5\}$ and $v\le8$ are checked individually and give
 exactly the six complete-intersection pairs together with $(5,6)$. Together these are the
 stated exact criterion.
@@ -802,6 +853,7 @@ Krull dimension is monotone under inclusion, $\kd_{150}(Z(5,6))\ge80$, which exc
 complete-intersection equality $75=N-M$.
 
 \begin{theorem}[Exclusion outside the six]\label{thm:exclusion}
+The four-electron case $v\ge9$ is FGN Proposition~2.7 \cite{FGN2026}.
 For $4\le d\le v$ with $(d,v)\notin\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$,
 \[
 N(d,v)-M(d,v)<\kd_{N(d,v)}\bigl(Z(d,v)\bigr).
@@ -811,8 +863,8 @@ N(d,v)-M(d,v)<\kd_{N(d,v)}\bigl(Z(d,v)\bigr).
 \begin{proof}
 For $(d,v)\neq(5,6)$, Lemma~\ref{lem:star-criterion} gives $d(d-3)(v-2)(v-3)>144$, hence
 $(d-1)\binom{v}{2}>N-M$, and Lemma~\ref{lem:holestar} with monotonicity gives the inequality. For
-$(5,6)$, $\kd_{150}\ge80>75=N-M$. The statement outside the ten
-symmetric pairs follows by transposition and Lemma~\ref{lem:basic}(v).
+$(5,6)$, $\kd_{150}\ge80>75=N-M$. The unrestricted ordering of holes and virtuals is handled by transposition
+(Lemma~\ref{lem:basic}(v)).
 \end{proof}
 
 \subsection{The classification theorem}
@@ -831,7 +883,8 @@ The forward implication is the contrapositive of Theorem~\ref{thm:exclusion}. Ba
 is discharged by its dimension theorem: $(4,4),(4,5),(4,6),(5,5)$ by Theorem~\ref{thm:low},
 $(4,7)$ by Theorem~\ref{thm:critical}, $(4,8)$ by Theorem~\ref{thm:z412} with
 Lemma~\ref{lem:transport}. Nothing is asymptotic or conditional; failure at $(4,9)$ states that an excess component exists
-with a lower bound on its dimension (Remark~\ref{rem:six}).
+with a lower bound on its dimension (Remark~\ref{rem:six}). Since $n_o=4+v$ at
+$d=4$, the equivalence resolves FGN Conjecture~2.8 \cite{FGN2026}.
 \end{proof}
 
 \begin{remark}[Six is exact, not an approximation]\label{rem:six}
@@ -937,7 +990,10 @@ subspace of dimension at least six and exhibits twelve independent columns in th
 matrix $\psi_\omega$, giving~(iii).
 \end{itemize}
 In case~(iii), rank--nullity on the $21\times21$ matrix yields $\dim\ker\psi_\omega\le9$. The
-three cases are mutually exclusive, and support four is therefore impossible.
+three cases are mutually exclusive. One can also exclude support four directly:
+for a four-dimensional space $F$, contraction with a nonzero volume vector
+identifies $F^*$ with $\Lambda^3F$. A nonzero covector can be made a basis
+covector, whose contraction is decomposable and has support three.
 \end{proof}
 
 \subsection{The incidence margin}
@@ -959,30 +1015,33 @@ Over any field and for every nonzero trivector $\omega\in\Lambda^{3}V$ with $\di
 \end{theorem}
 
 \begin{proof}
-By cases on Theorem~\ref{thm:trichotomy}, evaluated arithmetically; the global maximum is
+By cases on Theorem~\ref{thm:trichotomy}, evaluated arithmetically; the maximum of the three case bounds is
 $\max\{57,52,61\}=61<62$.
 \end{proof}
 
-\begin{remark}[Why this route is worth recording]\label{rem:whymargin}
-Theorems~\ref{thm:trichotomy} and~\ref{thm:margin} hold over an arbitrary field, without the
-ninety-four-orbit classification, rank-locus computation, or characteristic-zero hypotheses. They
-certify that the margin at $(4,7)$ is not an artefact of the characteristic-zero reduction, and
-show that a support of size four would break the count nowhere, since it is impossible.
+\begin{remark}[Scope of the incidence count]\label{rem:whymargin}
+Theorems~\ref{thm:trichotomy} and~\ref{thm:margin} are independent support--rank
+and parameter-count statements over an arbitrary field. The strict bound $61<62$
+is on the expression of Definition~\ref{def:margin}; this section does not
+supply a bridge from that bound to the dimension of the CCD zero locus.
+The proof of $\dim Z(4,11)=91$ in this paper is the projection argument in
+Section~\ref{sec:critical}.
 \end{remark}
 
 \section{Excess intersection theory}\label{sec:excess}
 
-When $Z(d,v)$ is not a complete intersection, $\FSdeg$ is not given by
-Lemma~\ref{lem:segre}(iii). A toy model isolates the mechanism.
+A formal model shows how a correction can change the complete-intersection sum;
+it is not a computation of an actual non-complete-intersection scheme.
 
-\begin{definition}[Skew toy model]\label{def:toy}
+\begin{definition}[Formal excess-component model]\label{def:toy}
 For $b,T\in\N$, let $\tau_{b,T}$ be the coefficient sequence of the rational power series
 \[
 \sum_{k\ge0}\tau_{b,T}(k)X^k
 =\frac{X^b\bigl(T+2^bX\bigr)}{(1+X)(1+2X)^b}\in\Z[\![X]\!],
 \]
-the Segre class of the scheme cut out by $b$ quadrics with one positive-excess component of
-multiplicity $T$. Its Fulton delta is $\Delta(\tau_{b,T})(k)=2^k$ for $k<b$ and
+a formal excess-component model with codimension parameter $b$ and
+multiplicity parameter $T$. No identification with the Segre class of an actual
+scheme is asserted. Applying the coefficient transform of Definition~\ref{def:segre} gives $\Delta(\tau_{b,T})(k)=2^k$ for $k<b$ and
 $2^b-T$ for $k\ge b$.
 \end{definition}
 
@@ -1006,29 +1065,22 @@ Since $T\ge1$ and $m-b+1\ge1$, the last term is strictly positive, so the sum is
 smaller than the complete-intersection value.
 \end{proof}
 
-Theorem~\ref{thm:drop} is a toy-model statement: it shows the shape of the strict drop when a
-positive-excess component of multiplicity $T$ replaces the naive complete intersection. At
-$(5,6)$ the components have dimensions $80$ and $79$ against the naive $75$, so the excess
-drops below the complete-intersection value in the toy model; the actual multiplicities and
-codimensions of the five-electron components, and hence the actual five-electron
-Fulton--Segre class, are not computed here, and we do not assert its strict drop below
-$(150-75+2)2^{75}-1=77\cdot2^{75}-1$ (compare $(5,5)$, where
-$\FSdeg(Z(5,10))=77\cdot2^{25}-1=2\,583\,691\,263$). Small instances and the degree
-computations $5\,092\,002\,496\,512$ and $2\,467\,584\,000$ entering Section~\ref{sec:five}
-are recorded in the final verification section.
+At $(5,6)$ there are components of dimensions $80$ and $79$ against
+$N-M=75$ (Section~\ref{sec:five}), but this does not identify their Segre
+contributions with the model series $\tau_{b,T}$.
 
-\begin{remark}[What the drop does and does not give]\label{rem:drop}
-Theorem~\ref{thm:drop} explains \emph{why} the complete-intersection Segre-series formula
-overcounts once an excess component is present. It does not compute the excess-corrected
-Fulton--Segre sum or $\CCdeg(Z(5,11))$, which require the codimension and multiplicity of the
-actual excess components (Problem~\ref{prob:b10}). For a non-complete-intersection pair the naive
-formula $(N-M+2)2^{M}-1$ is not the CC degree.
+\begin{remark}[Scope of the drop]\label{rem:drop}
+The strict drop is a statement about the formal model, not a comparison theorem
+for actual schemes. We do not determine the excess-corrected Segre invariant
+or $\CCdeg(Z(5,11))$, nor assert that either is below the formal
+complete-intersection value (Problem~\ref{prob:b10}).
 \end{remark}
 
-\section{The quartic CCSD bifurcation boundary}\label{sec:bifurcation}
+\section{The exact threshold for the quartic CCSD majorant}\label{sec:bifurcation}
 
-We now turn from the zero locus to the \emph{solutions} of the CCSD equations: when does a
-quartic-linked residual admit a physical root, and is the boundary given by a discriminant?
+We now study a scalar majorant motivated by derivative bounds for CCSD.
+This section determines its exact minimum on the half-line and the threshold
+for that minimum to be nonpositive.
 
 \subsection{Setting}
 
@@ -1040,7 +1092,10 @@ majorant is
 \varphi(r)=\beta_0+\frac{M_2}{2}r^{2}+\frac{M_3}{6}r^{3}+\frac{M_4}{24}r^{4}-r .
 \end{equation}
 The question is whether some $r\ge0$ has $\varphi(r)\le0$, and where the threshold in $\beta_0$
-lies. In the symmetric two-pair case $M_3=M_4=0$ the exact condition is $2M_2\beta_0=1$.
+lies. We analyze this scalar condition only. No Newton--Kantorovich implication
+from this condition to existence of a CCSD solution in a prescribed ball is
+used or proved here, and the threshold is not asserted to be necessary or sharp
+for the amplitude equations.
 
 \begin{definition}[The formal datum]\label{def:bounds}
 A \emph{bounds datum} is a triple $\langle M_2,M_3,M_4\rangle$ of real numbers with
@@ -1075,7 +1130,7 @@ $\beta_{\mathrm{crit}}=r^{\ast}-\frac{M_2}{2}(r^{\ast})^{2}-\frac{M_3}{6}(r^{\as
 -\frac{M_4}{24}(r^{\ast})^{4}$.
 \end{definition}
 
-\begin{theorem}[Sharp bifurcation boundary]\label{thm:bifurcation}
+\begin{theorem}[Exact threshold for the scalar majorant]\label{thm:bifurcation}
 For every bounds datum and every $\beta_0\in\R$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
 \item $\varphi(\beta_0,r^\ast)=\beta_0-\beta_{\mathrm{crit}}$, and
@@ -1100,7 +1155,7 @@ whose second factor is nonnegative. (ii) and (iii) follow by evaluating at $r=r^
 \begin{theorem}[Degenerations]\label{thm:degenerations}
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em,itemsep=1pt,topsep=1pt]
 \item If $M_3=M_4=0$ then $r^\ast=1/M_2$ and $\beta_{\mathrm{crit}}=1/(2M_2)$; hence
-$\beta_0=\beta_{\mathrm{crit}}\iff 2M_2\beta_0=1$, recovering the known symmetric two-pair boundary.
+$\beta_0=\beta_{\mathrm{crit}}\iff 2M_2\beta_0=1$, the boundary for this quadratic majorant.
 \item If $M_3>0$, $M_4=0$ then
 $r^\ast=\frac{-M_2+\sqrt{M_2^{2}+2M_3}}{M_3}$ and
 $\beta_{\mathrm{crit}}=r^\ast-\frac{M_2}{2}(r^\ast)^{2}-\frac{M_3}{6}(r^\ast)^{3}$.
@@ -1113,15 +1168,20 @@ root of $M_2r+\frac{M_3}{2}r^{2}=1$ is the stated expression, positive because
 $\sqrt{M_2^{2}+2M_3}>M_2$, verified using $(\sqrt{M_2^{2}+2M_3})^{2}=M_2^{2}+2M_3$, and unique.
 \end{proof}
 
-\subsection{The naive quartic discriminant is wrong}
+\subsection{Comparison with discriminant tests}
 
 \begin{definition}[Quartic discriminant]\label{def:disc}
 For $a r^{4}+b r^{3}+c r^{2}+d r+e$ with $d=-1$, the invariants $I=12ae-3bd+c^{2}$ and
 $J=72ace+9bcd-27ad^{2}-27b^{2}e-2c^{3}$ give the discriminant $(4I^{3}-J^{2})/27$.
 \end{definition}
 
-\begin{theorem}[Discriminant counterexample]\label{thm:disc}
-There is a bounds datum and a residual for which the quartic discriminant of $\varphi$ is
+\begin{proposition}[Quadratic test versus the quartic threshold]\label{thm:disc}
+If $M_2>0$ and $M_3+M_4>0$, then $\beta_{\mathrm{crit}}<1/(2M_2)$:
+using the quadratic discriminant alone gives a strictly weaker test.
+Also, the sign of the unrestricted quartic discriminant does not give the
+sign of the minimum on $r\ge0$. For example, $r^4-r+1$ has positive discriminant
+$229$ and is positive throughout $[0,\infty)$. In contrast, there is a bounds datum and a residual for
+which the quartic discriminant of $\varphi$ is
 \emph{positive} while $\varphi$ attains a negative value on $r\ge0$ and
 $\beta_0<\beta_{\mathrm{crit}}$. Explicitly, for
 \[
@@ -1131,21 +1191,27 @@ $\beta_0<\beta_{\mathrm{crit}}$. Explicitly, for
 \end{aligned}
 \]
 one has $\Delta_{\mathrm{quartic}}(\varphi)>0$, $\varphi(\beta_0,1)<0$ and
-$\beta_0<\beta_{\mathrm{crit}}(\varphi)$.
-\end{theorem}
+$\beta_0<\beta_{\mathrm{crit}}$.
+\end{proposition}
 
 \begin{proof}
-The decimals are interpreted as exact rationals. Evaluating the quartic discriminant, the value
-$\varphi(\beta_0,1)$ directly, and the defining equation for $r^\ast$ gives the three stated
-inequalities; the last follows equivalently from Theorem~\ref{thm:bifurcation}(ii) at $r=1$.
+The quadratic part of the threshold expression satisfies
+$r-M_2 r^2/2\le1/(2M_2)$ by completing the square. At the positive minimizer
+$r^*$ the cubic and quartic terms subtract a strictly positive amount, so
+$\beta_{\mathrm{crit}}<1/(2M_2)$. For the numerical example, evaluation with
+the printed decimals as exact rationals gives a positive discriminant and
+$\varphi(\beta_0,1)<0$. The last inequality in the statement then follows
+from Theorem~\ref{thm:bifurcation}(ii). For $r^4-r+1$, substitution gives
+$229$; the polynomial is positive because $1-r>0$ for $0\le r<1$ and
+$r^4-r\ge0$ for $r\ge1$.
 \end{proof}
 
-\begin{remark}[Mechanism]\label{rem:disc}
-For nonnegative $M_k$ the unrestricted quartic may have two real critical zeros at negative $r$,
-invisible to the physical branch $r\ge0$; they change the discriminant sign without changing the
-threshold, so the two agree only when $\psi'$ has no negative critical structure, in particular for
-$M_3=M_4=0$ (Theorem~\ref{thm:degenerations}(i)). The correct threshold is the closed form
-$\beta_{\mathrm{crit}}$, linear in $\beta_0$.
+\begin{remark}[Why the domain matters]\label{rem:disc}
+The unrestricted quartic discriminant vanishes at a repeated root anywhere,
+not only at a nonnegative minimizer. At the scalar threshold for $M_4>0$,
+$r^*>0$ is a double root, so the discriminant vanishes; conversely a repeated
+root outside the half-line need not mark this threshold. The condition on
+$r\ge0$ is decided by the sign of $\beta_0-\beta_{\mathrm{crit}}$.
 \end{remark}
 
 \section{\texorpdfstring{The five-electron boundary $Z(5,11)$}{The five-electron boundary Z(5,11)}}\label{sec:five}
@@ -1223,21 +1289,16 @@ particular stratum (Problem~\ref{prob:b10}).
 
 \section{Discussion}\label{sec:discussion}
 
-Complete-intersection behaviour is a small-$d$ phenomenon: for $d=4$ it fails for every $v\ge9$,
-and at $d=5$ already at $v=6$. The cause is the hole-star subspace, whose dimension
-$(d-1)\binom{v}{2}$ grows quadratically in $v$ while $N-M$ grows quartically with a smaller
-constant; the crossover is $d(d-3)(v-2)(v-3)>144$ (Lemma~\ref{lem:star-criterion}). The critical
-case balances projection loss and dimension deficit, $98-91=7=42-35$, and two independent routes
-certify the margin: Section~\ref{sec:critical} uses the ninety-four-orbit nullcone classification
-at $(4,8)$ to prove the dimension equality, while Section~\ref{sec:trichotomy} uses only linear
-algebra over an arbitrary field to prove the strict incidence margin and the absence of support
-four; the two arguments are independent. The formal Fulton--Segre delta sum at $Z(4,11)$ is
-$3\,195\,455\,668\,223$, which equals $\CCdeg$ by the classical
-identification of Remark~\ref{rem:ccdeg-distinction}. For the bifurcation, $\varphi\le0$ is attained exactly when the residual
-norm falls below an explicit threshold linear in $\beta_0$; Theorem~\ref{thm:disc} shows the
-discriminant is not merely more complicated but wrong. Problem~\ref{prob:b10} and
-Problem~\ref{prob:singles} remain open, as does which features of $Z(d,v)$ survive the addition of
-linear and higher-order terms in the full CCSD equations.
+For $d=4$, FGN's negative range $v\ge9$ and the positive cases established
+here settle Conjecture~2.8. At $(4,7)$ the projection from $(4,8)$ balances
+$98-91=7=42-35$. The arbitrary-field trichotomy in Section~\ref{sec:trichotomy}
+is a separate result, not a second dimension proof. The exact formal
+Fulton--Segre sum at $Z(4,11)$ is $3\,195\,455\,668\,223$; its interpretation as
+$\CCdeg$ is FGN's conditional prediction (Remark~\ref{rem:ccdeg-distinction}).
+For the quartic CCSD majorant, the minimum is $\beta_0-\beta_{\mathrm{crit}}$,
+so the scalar nonpositivity condition holds exactly at or below the threshold.
+This does not settle existence or sharpness for the original amplitude equations.
+Problems~\ref{prob:b10} and~\ref{prob:singles} remain open.
 
 \section{Formal Verification and Declaration Correspondence}\label{sec:formal}
 
@@ -1246,11 +1307,13 @@ linear and higher-order terms in the full CCSD equations.
 Every kernel-anchored algebraic statement in this paper is a Lean~4
 \cite{Lean4} declaration built on Mathlib \cite{Mathlib2020}; the Krull-dimension
 classifications, the formal Segre power-series identities and the exact integers
-are kernel-checked. The identification $\FSdeg=\CCdeg$ is not an unconditional
-Lean theorem: Stage~10 formalises only the power-series arithmetic and integer
-values, and the geometric identification relies on graph-degree theory,
-Sverrisd\'ottir's theorem \cite{Sverrisdottir2025}, and the explicit interface
-hypotheses of \leanfile{Stage13CCdegProof.lean}.
+are kernel-checked. Stage~13 computes the formal mixed-degree numbers and finite sum.
+The first inequality of Proposition~\ref{thm:disc} is a direct comparison in the text; the
+printed decimal example is the kernel-checked discriminant certificate. The geometric identification rests on the explicit regularity,
+intersection and root-count inputs of \leanfile{Stage13CCdegProof.lean}
+(Remark~\ref{rem:ccdeg-distinction}). In particular the theorem names
+containing \leanm{ccdeg} in Stage~10 refer to exact formal sums, not to
+unconditional theorems about the geometric CC degree.
 The development comprises $33$ production modules with $620$ non-private theorem declarations
 ($1\,438$ theorem and lemma declarations including private auxiliary lemmas) and $400$ public
 definitions, structures and abbreviations. All modules compile against \textbf{Lean~4.36.0} and
@@ -1305,26 +1368,22 @@ nonstandard axioms.
 \node[out=4.0cm] (o1) at (1.8,2.4) {$Z(4,11)$: $\dim=91=126-35$\\$\FSdeg=93\cdot2^{35}-1$};
 \node[out=4.0cm] (o2) at (6.0,2.4) {Classification:\\CI iff six pairs};
 \node[out=4.0cm] (o3) at (10.2,2.4) {Trichotomy $3/5/\ge6$,\\margin $61<62$};
-\node[out=4.0cm] (o4) at (14.6,2.4) {Bifurcation boundary;\\$Z(5,11)$ reducible};
+\node[out=4.0cm] (o4) at (14.6,2.4) {Scalar threshold;\\$Z(5,11)$ reducible};
 % Edges
-\draw[arr] (p1.south) -- (t2.north west);
 \draw[arr] (p1.south east) -- (t1.north);
-\draw[arr] (p2.south west) -- (t2.north);
-\draw[arr] (p2.south east) -- (t3.north);
 \draw[arr] (p2.south) -- (t4.north);
 \draw[arr] (p3.east) -- ++(0.35,0) |- (o4.east);
 \draw[arr] (t1.south) -- (o1.north);
 \draw[arr] (t2.south) -- (o3.north);
-\draw[arr] (t2.south west) -- (o2.north);
 \draw[arr] (t4.south west) -- (o2.north east);
 \draw[arr] (t3.south) -- (o4.north);
 \end{tikzpicture}}
-\caption{Architecture of the $33$-module \texttt{Stage10Closure} verification pipeline: the
-$23$ prerequisite modules (top) feed the $10$ top-level modules (middle), which export the
-kernel-anchored outputs (bottom). Every module compiles against Lean~4.36.0 and
+\caption{Selected groups and results of the $33$-module \texttt{Stage10Closure} verification pipeline: the
+$23$ prerequisite modules are shown above the $10$ top-level modules and their results.
+The trivector result is separate from the complete-intersection classification. Every module compiles against Lean~4.36.0 and
 Mathlib~v4.36.0 with no \texttt{sorry} and no \texttt{native\_decide}; the trust boundary
-is that the identification $\FSdeg=\CCdeg$ uses the classical graph-degree argument and the
-explicit interface hypotheses of \texttt{Stage13CCdegProof.lean}.}
+is that the identification $\FSdeg=\CCdeg$ is conditional on the geometric inputs of
+\texttt{Stage13CCdegProof.lean}.}
 \label{fig:stage10-pipeline}
 \end{figure}
 
@@ -1412,7 +1471,11 @@ Theorem~\ref{thm:z412}
    \leanm{z412\_complete\_intersection\_of\_two\_git}, \leanm{z412\_two\_git\_premises},
    \leanm{z412\_chevalley\_image\_subset}, \leanm{z412\_nullcone\_classification},
    \leanm{z412\_nullcone\_matrix\_nilpotent}, \leanm{sl8Orbit},
-   \leanm{z412\_complete\_intersection\_krullDim} \\
+   \leanm{z412\_complete\_intersection\_krullDim}, \leanm{wedgeMatrix48},
+   \leanm{z412RankLocus}, \leanm{z412CasimirPoly}, \leanm{z412CartanSlice} \\
+Projection lemma in Section~\ref{sec:critical}
+ & \leanm{z412IncidenceCone}, \leanm{incidenceDim}, \leanm{incidence\_over\_alpha},
+   \leanm{incidence\_over\_base}, \leanm{projection}, \leanm{projection\_bound} \\
 Lemma~\ref{lem:transport}
  & \leanm{z412\_dimension\_transport}, \leanm{flatten412\_image\_z412ZeroLocus} \\
 Lemma~\ref{lem:oldrow}
@@ -1429,7 +1492,9 @@ Theorem~\ref{thm:critical}, Lemma~\ref{lem:segre}
 Theorem~\ref{thm:segre411}, Remark~\ref{rem:ccdeg-distinction}
  & \leanm{z411\_dimension\_and\_segre\_sum}, \leanm{z411\_exact\_ccdeg},
    \leanm{z410\_exact\_ccdeg}, \leanm{z510\_exact\_ccdeg}, \leanm{z412\_ccdeg\_unconditional},
-   \leanm{RegularityBridge}, \leanm{FultonBridge}, \leanm{CCGeometry.cc\_eq\_graph} \\
+   \leanm{RegularityBridge}, \leanm{FultonBridge}, \leanm{CCGeometry.cc\_eq\_graph},
+   \leanm{IntersectionModel.multidegree}, \leanm{ccdSum\_exact},
+   \leanm{conjecture\_4\_2}, \leanm{conjecture\_4\_3} \\
 Theorem~\ref{thm:low}
  & \leanm{z48\_weight\_certificate}, \leanm{z48\_initial\_monomials\_regular},
    \leanm{z48\_complete\_intersection\_krullDim},
@@ -1466,9 +1531,8 @@ Definition~\ref{def:toy}, Theorem~\ref{thm:drop}, Section~\ref{sec:excess}
  & \leanm{skewToySegre}, \leanm{skewToySegre\_rational},
    \leanm{fultonDelta\_skewToy\_eq}, \leanm{fultonDelta\_skewToy\_strict\_drop},
    \leanm{skewToy\_b4\_n4\_sum}, \leanm{skewToy\_b6\_n6\_sum},
-   \leanm{skewToy\_b4\_n3\_sum}, \leanm{skewToy\_b6\_n15\_sum},
-   \leanm{schubert\_deg\_Z\_V5}, \leanm{schubert\_deg\_Z\_H4} \\
-Definitions and Theorems~\ref{def:bounds}--\ref{thm:disc}
+   \leanm{skewToy\_b4\_n3\_sum}, \leanm{skewToy\_b6\_n15\_sum} \\
+Section~\ref{sec:bifurcation} (scalar results and discriminant example)
  & \leanm{Bounds}, \leanm{Bounds.phi}, \leanm{Bounds.psiDeriv},
    \leanm{Bounds.hasDerivAt\_phi}, \leanm{Bounds.psiDeriv\_strictMonoOn},
    \leanm{Bounds.phi\_strictConvexOn}, \leanm{Bounds.existsUnique\_rStar},
@@ -1500,9 +1564,6 @@ Theorem~\ref{thm:projection}, the Segre summing identities of Lemma~\ref{lem:seg
 strict-drop computation of Theorem~\ref{thm:drop}, and the convexity/unique-critical-point
 argument of Theorem~\ref{thm:convex} are written here as direct algebraic arguments; the
 kernel declarations listed above are the formal counterparts and do not change the statements.
-The recorded small instances are: $(b,T,m)=(4,5,8)$ gives sum $70$, $(6,21,12)$ gives $364$,
-$(4,5,7)$ gives $59$, $(4,5,10)$ gives $92$, and $(6,21,21)$ gives $751$; the degree
-computations are $5\,092\,002\,496\,512$ and $2\,467\,584\,000$.
 
 \section*{Acknowledgements}
 

@@ -1,3 +1,4 @@
+import Conjectures.BeIonization.LocalRiccati
 import Conjectures.BeIonization.SpectralFramework
 import Conjectures.BeIonization.RiccatiData
 
@@ -57,5 +58,25 @@ theorem be_ionization_bound_le_six (M : AtomicSpectralModel) :
   intro N hBinding
   by_contra hN
   exact hBinding.ne (be_nonbinding_ge_seven M N (by omega)).1
+
+end BeIonization
+
+namespace BeIonization
+open RadialRiccati Bernstein
+
+/-- Local reduction on each open knot interval, including the positivity
+    needed to divide the certified polynomial inequality. -/
+theorem riccati_segment (s : RiccatiCert) (hs : RiccatiCertValid s)
+    (l h : ℚ × ℚ) (hp : (l,h) ∈ s.knots.zip s.knots.tail)
+    (x : ℝ) (hl : (l.1 : ℝ) < x) (hh : x < (h.1 : ℝ)) :
+    0 < x ∧ Q s x ≠ 0 ∧
+    HasDerivAt (segmentY s l h) (deriv (segmentY s l h) x) x ∧
+    x * radialA x ^ 2 * Q s x ^ 2 *
+      (2 * W s x - deriv (segmentY s l h) x - segmentY s l h x ^ 2) =
+        evalPolyReal (riccatiSegmentPoly s l h) x ∧
+    deriv (segmentY s l h) x + segmentY s l h x ^ 2 ≤ 2 * W s x := by
+  obtain ⟨hx,hq⟩ := interior_regular hs hp hl hh
+  obtain ⟨hd,hi⟩ := segment_supersolution hs hp hl.le hh.le hx hq
+  exact ⟨hx, hq, hd, segment_identity s l h x hx.ne' hq, hi⟩
 
 end BeIonization

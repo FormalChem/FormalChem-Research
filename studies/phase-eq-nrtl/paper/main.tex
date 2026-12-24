@@ -40,8 +40,8 @@
 \newcommand{\DsimplexThree}{\Delta^{2}_{\circ}}
 
 \title{\bfseries A Machine-Verified Sufficient Criterion for Strict Convexity of the
-General \(n\)-Component NRTL Gibbs Energy of Mixing, with a Paper-Level
-Closed-Form Reduction to Tabulated Parameters}
+General \(n\)-Component NRTL Gibbs Energy of Mixing, with a
+Kernel-Verified Closed-Form Criterion in Tabulated Parameters}
 
 \author{%
   \ManuscriptAuthors\thanks{Project supervision and scholarly responsibility: Keqin Hu (\ManuscriptAffiliations, \texttt{\ManuscriptEmail}). AI-assisted research note: this work was carried out with collaborative multi-model AI assistance from \textbf{Gemini, Claude, and GPT} across multi-agent orchestration, Lean~4 formal proof engineering, directed-rounding interval certification, technical drafting, and independent cross-model review. Every formal theorem is independently machine-checked by the Lean~4.36.0 kernel, and Keqin Hu assumes full scientific responsibility for the manuscript (see the AI-Assisted Research and Writing Disclosure and Acknowledgements).}\\
@@ -55,7 +55,7 @@ Closed-Form Reduction to Tabulated Parameters}
   domain=Phase equilibria,
   level=Kernel-verified,
   shorttitle=Strict convexity of the general n-component NRTL model,
-  pdftitle={A Machine-Verified Sufficient Criterion for Strict Convexity of the General n-Component NRTL Gibbs Energy of Mixing, with a Paper-Level Closed-Form Reduction to Tabulated Parameters},
+  pdftitle={A Machine-Verified Sufficient Criterion for Strict Convexity of the General n-Component NRTL Gibbs Energy of Mixing, with a Kernel-Verified Closed-Form Criterion in Tabulated Parameters},
   subject={NRTL phase stability; strict convexity; formal verification in Lean 4},
   keywords={NRTL; phase stability; tangent plane distance; strict convexity; formal verification; Lean 4}
 }
@@ -71,15 +71,7 @@ explicit, closed-form \emph{sufficient} criterion for strict convexity of the
 general \(n\)-component NRTL molar Gibbs energy of mixing with a fully asymmetric
 interaction matrix, computed directly from the tabulated parameters in
 \(O(n^{2})\) arithmetic via a denominator oscillation \(d\) and a
-\(\tau\)-weighted oscillation \(b\). The Lean~4.36.0 kernel verifies that the
-per-entry curvature predicate together with
-\(2(1+d)b<1\) implies strict convexity on the open composition simplex
-\(\Dsimplex\), excluding any finite phase split and any interior common-tangent
-equilibrium for arbitrary \(n\); the kernel-verified step is this implication,
-while the passage from the closed-form column oscillations \((d,b)\) to the
-predicate is a paper-level endpoint-convexity
-argument, not formalized in general (it is instantiated directly inside the
-kernel only for the symmetric family). Throughout, the criterion is \emph{sufficient, not necessary}, requires a
+\(\tau\)-weighted oscillation \(b\). The Lean~4.36.0 kernel verifies the full bridge from the explicit column oscillations \((d,b)\) to the per-entry curvature predicate and then to strict convexity on the open composition simplex \(\Dsimplex\) under \(2(1+d)b<1\), excluding any finite phase split and any interior common-tangent equilibrium for arbitrary \(n\ge1\), without a symmetry assumption. The exported declarations \texttt{nrtl\_bound\_of\_column\_oscillation}, \texttt{nrtl\_no\_phase\_split\_of\_column\_oscillation}, and \texttt{nrtl\_no\_common\_tangent\_of\_column\_oscillation} use only the standard three axioms. Six independent \(160\)-bit numerical interval tables remain separate evidence, not kernel inputs. Throughout, the criterion is \emph{sufficient, not necessary}, requires a
 \emph{strict} inequality, and holds on the \emph{open} simplex \(\Dsimplex\). The
 proof combines an exact directional second-derivative identity for the rational
 NRTL excess term with a sharp \(L^{1}\) lower bound for the ideal entropy
@@ -90,7 +82,7 @@ kernel-checked ternary liquid--liquid--liquid equilibrium witness at physical
 parameters (\(\alpha=1/5,\ \tau=5\log 2\)) where the criterion provably fails,
 alongside companion formalisations of the Wilson, Tsuboka--Katayama, and regular
 ternary solution models and independent \(160\)-bit interval certificates. The
-suite comprises \(105\) public Lean~4.36.0 theorems with zero \texttt{sorry},
+suite comprises \(109\) public Lean~4.36.0 theorems across six modules (including \texttt{Main.lean}) with zero \texttt{sorry},
 zero \texttt{native\_decide}, and only the standard axioms
 \texttt{\{propext, Classical.choice, Quot.sound\}}.
 \end{abstract}
@@ -101,12 +93,7 @@ convexity; formal verification; Lean~4; global optimization; process systems
 engineering.
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-The Lean~4.36.0 kernel certifies the implication from the per-entry curvature
-predicate and the strict inequality
-$2(1+d)b<1$ to strict convexity on the open simplex, together with the
-no-splitting and no-common-tangent corollaries; the passage from the
-closed-form column oscillations $(d,b)$ to that predicate is a paper-level
-argument and is kernel-instantiated only on the symmetric cross-section. The
+The Lean~4.36.0 kernel proves the general bridge from explicit column oscillations $(d,b)$ to the per-entry curvature predicate and, under $2(1+d)b<1$, to strict convexity, no finite phase split, and no interior common-tangent equilibrium for arbitrary $n\ge2$ without symmetry assumptions. Exported declarations are \texttt{PhaseEqThermo.nrtl\_bound\_of\_column\_oscillation}, \texttt{PhaseEqThermo.nrtl\_no\_phase\_split\_of\_column\_oscillation}, and \texttt{PhaseEqThermo.nrtl\_no\_common\_tangent\_of\_column\_oscillation}; only standard axioms are used. The six independent 160-bit interval tables remain outside the kernel. The
 sufficient criterion is deliberately sufficient but not necessary, uses a
 strict inequality, and excludes boundary compositions. The $160$-bit interval
 certificates and all numerical evaluations lie outside the kernel, and the
@@ -171,9 +158,9 @@ of \(\DsimplexThree\).
 ternary-centre spinodals, and prove that as \(\alpha\to 0\) the criterion's open
 supremum coincides with the exact binary demixing threshold \(t=1\).
 \item \textbf{Machine verification and ternary LLLE witness}
-(Sections~\ref{sec:llle}--\ref{sec:verification}): \(105\) public Lean~4.36.0
+(Sections~\ref{sec:llle}--\ref{sec:verification}): \(109\) public Lean~4.36.0
 theorems (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms
-only) verify the criterion, a ternary liquid--liquid--liquid equilibrium
+only) verify the general column-oscillation bridge to the certified predicate and criterion, a ternary liquid--liquid--liquid equilibrium
 existence theorem at physical parameters (\(\alpha=1/5,\ \tau=5\log 2\)) where
 the criterion fails, and companion models, supplemented by \(160\)-bit
 directed-rounding interval certificates.
@@ -185,7 +172,7 @@ sufficient condition \(2(1+d)b<1\) for strict convexity of general \(n\)-compone
 asymmetric NRTL, together with its Lean~4 formalisation (the kernel implication
 from the per-entry curvature predicate and \(2(1+d)b<1\)) on the
 open simplex \(\Dsimplex\) with strict inequality and no converse. The unified
-\(105\)-theorem formalisation suite and reproducible harness are engineering
+\(109\)-theorem formalisation suite across six modules and reproducible harness are engineering
 deliverables; classical results formalised therein are explicitly credited:
 global convexity of the Wilson equation \citep{wilson1964,privat2024}, the
 Tsuboka--Katayama volume correction and its equal-volume degeneracy
@@ -407,13 +394,7 @@ G_{ji}(\tau_{ji}-\tau_{\ell i})-G_{ki}(\tau_{ki}-\tau_{\ell i})\;\le\;2b\,G_{mi}
 \]
 \end{definition}
 
-Universal quantification over \(m\) allows the entrywise bounds to survive
-averaging against composition weights \(x_m\) and \(G_{mi}x_m\). Since
-\(G_{mi}\ge\min_k G_{ki}\) and endpoint convexity covers every intermediate shift
-\(r=\tau_{\ell i}\), the explicit pair \((d,b)\) of Definition~\ref{def:db}
-always satisfies Definition~\ref{def:bound}. That passage is a short paper-level
-argument; the Lean kernel theorems take \(\mathrm{Bound}(\tau,G,d,b)\) directly
-as their hypothesis (Remark~\ref{rem:scope}).
+Universal quantification over $m$ allows the entrywise bounds to survive averaging against composition weights $x_m$ and $G_{mi}x_m$. Since $G_{mi}\ge\min_k G_{ki}$ and endpoint convexity covers every intermediate shift $r=\tau_{\ell i}$, the explicit pair $(d,b)$ satisfies Definition~\ref{def:bound}. This bridge is now kernel-proved for every $n\ge1$ with $[\mathrm{Nonempty}(\mathrm{Fin}\ n)]$ and every entrywise positive matrix $G$; symmetry is not assumed. The declarations are listed in Appendix~\ref{app:index}. The earlier excess-curvature theorem still takes $\mathrm{Bound}(\tau,G,d,b)$ directly as its hypothesis.
 
 \subsection{Excess curvature bound and main theorem}
 
@@ -494,7 +475,7 @@ common-tangent equilibrium exists.
 \end{corollary}
 
 \begin{remark}[Kernel boundary versus paper bridge]\label{rem:scope}
-The kernel checks Theorem~\ref{thm:main} and Corollary~\ref{cor:nosplit} directly from \(\mathrm{Bound}(\tau,G,d,b)\) and \eqref{eq:star}. Passing from the explicit oscillations of Definition~\ref{def:db} to \(\mathrm{Bound}(\tau,G,d,b)\) for arbitrary matrices is the paper-level endpoint-convexity argument above, not a separate general kernel lemma. On the symmetric cross-section of Section~\ref{sec:calibration}, however, the closed forms \(d=(1-q)/(2q)\), \(b=t/(2q)\) are instantiated inside the kernel, and the concrete ternary instance \(\tau=3/4,\ \alpha=1/5\) is discharged end-to-end in the kernel (Appendix~\ref{app:index}).
+For every $n\ge1$ (Lean parameter `[Nonempty (Fin n)]`) and every matrix satisfying $\forall i\,j,\ 0<G_{ij}$, with no symmetry assumption, Lean proves the bridge from explicit column oscillations to \(\mathrm{Bound}(\tau,G,d,b)\), then strict convexity and both no-phase-split/no-common-tangent corollaries. The chemical phase-equilibrium discussion below naturally takes $n\ge2$. On the symmetric cross-section of Section~\ref{sec:calibration}, however, the closed forms \(d=(1-q)/(2q)\), \(b=t/(2q)\) are instantiated inside the kernel, and the concrete ternary instance \(\tau=3/4,\ \alpha=1/5\) is discharged end-to-end in the kernel (Appendix~\ref{app:index}).
 \end{remark}
 
 \paragraph{Three load-bearing qualifiers.}
@@ -985,11 +966,7 @@ interior point lies strictly below the energy at the centre).
 \section{Verification architecture and evidence layers}\label{sec:verification}
 % ===========================================================================
 
-The Lean~4.36.0 formalisation spans five modules---\texttt{Defs} (4 public
-theorems), \texttt{Wilson} (22), \texttt{TsubokaKatayama} (14),
-\texttt{RegularSolution} (40), and \texttt{NRTL} (25)---totalling \(105\) public
-theorems (\(51\) in the core triad \texttt{Defs}, \texttt{Wilson}, \texttt{NRTL}).
-Three verification guarantees hold across all five files:
+The Lean~4.36.0 formalisation spans six modules: \texttt{Defs} (4 public theorems), \texttt{Wilson} (23, including an \texttt{@[simp]} theorem), \texttt{TsubokaKatayama} (14), \texttt{RegularSolution} (40), \texttt{NRTL} (25), and \texttt{Main} (3). Together these contain 109 public theorems; private declarations are excluded. Three verification guarantees hold across all six files:
 (1)~\textbf{no placeholders}: a textual scan finds zero occurrences of
 \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide};
 (2)~\textbf{per-theorem axiom audit}: every public theorem's transitive axiom set
@@ -1068,11 +1045,9 @@ machine-verified algebraic prescreen that discharges phase stability for general
 \(n\)-component asymmetric NRTL models across all phase counts simultaneously,
 subject to its three exact qualifiers (open simplex \(\Dsimplex\), strict
 inequality, sufficient not necessary) and the clear boundary between the
-Lean~4.36.0 kernel implication (from the per-entry curvature predicate) and the
-paper-level endpoint-convexity bridge (instantiated inside the kernel on the
-symmetric cross-section). Paired with exact \(\alpha\to 0\) binary tightness, a
+Lean~4.36.0 kernel-proved general bridge from explicit column oscillations to the per-entry predicate (without symmetry assumptions). Paired with exact \(\alpha\to 0\) binary tightness, a
 kernel-checked ternary LLLE witness at \(\alpha=1/5,\ \tau=5\log 2\), and six
-\(160\)-bit interval certificates, the \(105\)-theorem suite establishes an
+\(160\)-bit interval certificates, the \(109\)-theorem suite establishes an
 auditable mathematical foundation for multicomponent phase-stability screening.
 
 % ===========================================================================
@@ -1083,9 +1058,7 @@ All Lean~4.36.0 sources reside under \path{lean/Conjectures/PhaseEqThermo/}
 and the interval certificates under
 \path{studies/phase-eq-nrtl/evidence/certificates/} at \CodeArchiveURL:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
-\item \textbf{Lean modules:} the five files \texttt{Defs}, \texttt{Wilson},
-\texttt{TsubokaKatayama}, \texttt{RegularSolution}, and \texttt{NRTL}
-(\texttt{.lean}, \(66\)--\(1797\) lines each; \(105\) public theorems), built as
+\item \textbf{Lean modules:} the six files \texttt{Defs}, \texttt{Wilson}, \texttt{TsubokaKatayama}, \texttt{RegularSolution}, \texttt{NRTL}, and \texttt{Main} (3,509 source lines total; 109 public theorems), built as
 root Lake modules under \texttt{Conjectures.PhaseEqThermo} and depending only
 on Mathlib and the three standard axioms.
 \item {\sloppy\textbf{Interval certificates:}
@@ -1095,7 +1068,7 @@ on Mathlib and the three standard axioms.
 standard-library directed-rounding interval arithmetic (\texttt{decimal},
 \texttt{json}, \texttt{fractions}; zero external dependencies).\par}
 \item \textbf{Reproduction:} from the repository root,
-\path{lake build Conjectures.PhaseEqThermo.Main} compiles all five modules, and
+\path{lake build Conjectures.PhaseEqThermo.Main} compiles all six modules, and
 \path{scripts/verify_axioms.sh --all-registered} audits the transitive axioms of
 every registered declaration against the compiled \texttt{.olean} artefacts.
 \end{itemize}
@@ -1148,7 +1121,7 @@ module. All rows are public theorems audited for their transitive axiom set
 \emph{definition} (Definition~\ref{def:bound}). Private helper lemmas cited in
 the text---\Lean{edge\_descent}, \Lean{min\_interior}, \Lean{nonconstant\_min},
 \Lean{contact\_at\_min} (Section~\ref{sec:llle}) and \Lean{entropy\_endpoint}
-(Section~\ref{sec:companion})---are internal and not counted among the \(105\)
+(Section~\ref{sec:companion})---are internal and not counted among the \(109\)
 public theorems; other cited public theorems such as
 \Lean{perspective\_log\_convex} are omitted from the table for brevity.}
 \label{tab:index}
@@ -1170,6 +1143,9 @@ Thm.~\ref{thm:excess} & \Lean{nrtl\_excess\_curvature\_bound} \\
 Def.~\ref{def:bound} & \Lean{NRTLConvexityBound} \\
 Thm.~\ref{thm:main} & \Lean{nrtlGmix\_strictConvexOn\_of\_bound} \\
 Cor.~\ref{cor:nosplit} & \Lean{nrtl\_no\_phase\_split\_of\_bound}, \Lean{nrtl\_no\_common\_tangent\_of\_bound} \\
+General column bridge & \Lean{nrtl\_bound\_of\_column\_oscillation} \\
+Column-oscillation no split & \Lean{nrtl\_no\_phase\_split\_of\_column\_oscillation} \\
+Column-oscillation no common tangent & \Lean{nrtl\_no\_common\_tangent\_of\_column\_oscillation} \\
 Thm.~\ref{thm:symparams} & \Lean{nrtl\_symmetric\_curvature\_parameters} \\
 \S\ref{sec:calibration}, \(\tau=3/4\) & \Lean{nrtl\_ternary\_three\_quarters\_strictConvex} \\
 \S\ref{sec:calibration}, \(\tau=3/4\) no split & \Lean{nrtl\_ternary\_three\_quarters\_no\_phase\_split} \\
@@ -1177,7 +1153,7 @@ Prop.~\ref{prop:separable} & \Lean{nrtl\_LLLE\_simplex\_formula} \\
 Thm.~\ref{thm:llle} & \Lean{nrtl\_symmetric\_strict\_LLLE} \\
 Thm.~\ref{thm:negtpd} & \Lean{nrtl\_LLLE\_negative\_tpd}, \Lean{nrtl\_LLLE\_not\_convex} \\
 \midrule
-\multicolumn{2}{@{}l}{\textit{Wilson (22)}}\\
+\multicolumn{2}{@{}l}{\textit{Wilson (23)}}\\
 \S\ref{sec:companion}, nonnegative \(\Lambda\) & \Lean{wilsonGmix\_convexOn\_posOrthant\_of\_nonneg} \\
 \S\ref{sec:companion}, strict convexity & \Lean{wilsonGmix\_strictConvexOn\_openSimplex}, \Lean{wilsonGmix\_eq\_iff\_ray} \\
 Closed-form TPD & \Lean{wilson\_tpd\_closed}, \Lean{wilson\_tpd\_nonneg}, \Lean{wilson\_tpd\_zero\_iff} \\
@@ -1200,7 +1176,7 @@ Tilted support \& ordering & \Lean{regTilted\_support\_below\_center}, \Lean{reg
 \end{tabular}
 \end{table}
 
-For Theorem~\ref{thm:excess}, the Lean theorem \Lean{nrtl\_excess\_curvature\_bound} (\path{NRTL.lean}) accepts the bundled \Lean{NRTLConvexityBound} hypothesis directly: its private helpers \Lean{pair\_bounds} (\path{NRTL.lean:268}) and \Lean{tangent\_dot} (\path{NRTL.lean:254}) perform the weighted pointwise summation and bound the tangent functional by \(B\sum_j|v_j|\), whereas the paper-level endpoint-affine oscillation derivation that produces the explicit constants \(b\) and \(L\) entering \Lean{NRTLConvexityBound} is proved analytically in the text (consistent with the trust boundary in Section~\ref{sec:verification}).
+For Theorem~\ref{thm:excess}, the Lean theorem \Lean{nrtl\_excess\_curvature\_bound} (\path{NRTL.lean}) still accepts the bundled \Lean{NRTLConvexityBound} hypothesis directly. The explicit column-oscillation bridge to that predicate is kernel-proved by \Lean{nrtl\_bound\_of\_column\_oscillation}; the corresponding no-phase-split and no-common-tangent declarations are listed in Table~\ref{tab:index}.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
