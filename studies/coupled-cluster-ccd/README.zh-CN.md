@@ -114,10 +114,10 @@ grep -cE '^private ' "$F"
 | 问题背景、主结果与开放问题 | §1（pp. 2–5，Table 1 在 p. 4，Problems 1.2–1.3 在 p. 5） | Definition 1.1；Problem 1.2, 1.3 |
 | 组合指标、二次式与 Krull 维数定义 | §2（p. 6） | Definition 2.1–2.2，Lemma 2.3，Remark 2.4 |
 | 临界情形 $Z(4,11)$ 与 delta 和 | §3.1–§3.4（pp. 7–10，Theorems 3.1, 3.4, 3.5, 3.9，Remark 3.11） | `CCZ412NullconeClassification.lean`, `CCDProjection.lean`, `CCGeneralClassificationComplete.lean` |
-| 截断映射与 CC 度接口桥接 | §3.5（pp. 10–11，Theorems 3.12–3.14，Remark 3.15） | `Stage13TruncationBridge.lean`, `Stage13CCdegProof.lean` |
-| 完全交分类与洞星排除 | §4（pp. 12–14，Theorems 4.1, 4.4, 4.5） | `CCGeneralCCDBreakdown.lean` |
+| 截断映射与 CC 度接口桥接 | §3.5（p. 11，Theorems 3.12–3.14，Remark 3.15） | `Stage13TruncationBridge.lean`, `Stage13CCdegProof.lean` |
+| 完全交分类与洞星排除 | §4（pp. 12–13，Theorems 4.1, 4.4, 4.5） | `CCGeneralCCDBreakdown.lean` |
 | 任意域支撑–秩三分与严格边距 | §5（pp. 14–15，Theorems 5.3, 5.5） | `WedgeCoordinates.lean`–`Z411SupportClosure.lean` |
 | 超余交集模型与严格下降 | §6（p. 16，Theorem 6.2） | `CCGlobalCIAndExcess.lean` |
-| 四次 CCSD 优函数阈值与判别式 | §7（pp. 16–18，Theorems 7.2, 7.4，Proposition 7.7） | `QuarticCCSDBifurcation.lean` |
+| 四次 CCSD 优函数阈值与判别式 | §7（pp. 17–18，Theorems 7.2, 7.4，Proposition 7.7） | `QuarticCCSDBifurcation.lean` |
 | 五电子边界 $Z(5,11)$ | §8（pp. 18–19，Theorems 8.1–8.3） | `CCZ511NonEquidimAndPfaffian.lean`, `CCZ511SmoothAndToys.lean` |
 | 讨论、形式化核验与模块索引 | §9–§10（pp. 19–22；图 2 p. 20，表 2 自 p. 21 起） | `Stage10Closure/` 全部 33 个模块与 `Stage13TruncationBridge.lean` |
