@@ -345,7 +345,7 @@ is the conservative eight-particle bound
 $L_8\ge -19821489193/10^9$, obtained from the lower endpoint
 $-19.821489192154760636229140601244399040831505629415\ldots$
 of our published 3D $\mathrm{LJ}_8$ result with conservative margin
-$8.45239\times10^{-10}$.
+$\approx8.45239\times10^{-10}$.
 
 \smallskip
 \noindent\textbf{Keywords:} Lennard--Jones clusters $\cdot$ exact global
@@ -379,7 +379,7 @@ $L_5,L_6,L_7$ are proved unconditionally in pure Lean in
 upstream premise is $L_8\ge -19821489193/10^9$ from the published
 $\mathrm{LJ}_8$ proof \citep{lj8paper,lj8dataset}, whose lower endpoint
 $-19.821489192154760636229140601244399040831505629415$ exceeds $L_8$ by
-$8.45239\times10^{-10}$; no Li~(2026) subcluster or diameter constant is
+$\approx8.45239\times10^{-10}$; no Li~(2026) subcluster or diameter constant is
 assumed.
 \end{fcVerificationBox}
 
@@ -483,7 +483,7 @@ sublevel set $\{\Enine\le\Unine\}$.  The distinction is essential.
 \label{rem:dilation}
 Let $X$ be the rational witness $\code{c2vConfig}$ displayed in
 \cref{tab:witness-coords}.  Its virial residual is nonzero
-($\sum_{i<j}(q_{ij}^{-6}-q_{ij}^{-3})\approx -2.89\times 10^{-7}$ for
+($\sum_{i<j}(q_{ij}^{-6}-q_{ij}^{-3})\approx -2.88677\times 10^{-7}$ for
 squared distances $q_{ij}=|x_i-x_j|^2$), and its dilation $X'=tX$ with
 $t=1+10^{-8}$ has energy $-24.1133604336463\ldots$, still below $\Unine$ by
 about $6.463\times 10^{-10}$, yet $X'\not\cong\YCtwo$.  Every
@@ -612,6 +612,16 @@ pair satisfies
   \vLJ(r)=\bigl(r^{-6}-1\bigr)^2-1\ge -1.
   \label{eq:pair-lower}
 \end{equation}
+
+\paragraph{Translation conventions.}
+The paper's default gauge is \emph{centroid-zero}, $\sum_i x_i=0$.  Lean's
+\code{sublevel} uses the origin-pinned gauge $X_0=0$.  The map
+$X\mapsto (x_i-x_0)_{i=0}^8$ is a bijection between the two gauges and
+leaves every pairwise squared distance $q_{ij}$ and $\Enine$ unchanged.
+The rational witness \code{c2vConfig} itself is origin-pinned ($X_0=0$);
+translating it to centroid zero does not change any distance or energy.
+Thus the two conventions are interchangeable for all distance and energy
+statements below.
 
 \begin{definition}[Global minimiser and weak graph]
 \label{def:minimiser}
@@ -742,12 +752,12 @@ and for every $k$-subcluster of a collision-free configuration,
   \ge \frac{(2+s)^2}{4(1+s)}\,L_k,\qquad s\ge0 ,
   \label{eq:shift-floor}
 \end{equation}
-where $L_k=\inf E_k$.
+where $L_k\le \inf E_k$ are the conservative lower bounds \eqref{eq:L58}.
 \end{proposition}
 
 \begin{proof}
 Because $X^\ast$ is an interior point of $\mathcal A$ where $\Enine$ is
-smooth (\code{lj9\_diff}), $\nabla\Enine(X^\ast)=0$.  Differentiating
+differentiable (\code{lj9\_diff}), $\nabla\Enine(X^\ast)=0$.  Differentiating
 $t\mapsto\Enine(tX^\ast)$ at $t=1$ gives
 $\frac{d}{dt}\big|_{t=1}\Enine(tX^\ast)=-12\sum_{i<j}(q_{ij}^{-6}-q_{ij}^{-3})=0$,
 which is \eqref{eq:virial}.  Differentiating in the direction that translates
@@ -778,10 +788,12 @@ Let $Y\in(\R^3)^9$, $R\in\R$, $K\in\N$ and a basis
 \texttt{Replay Y R K basis}, whose fields are:
 \begin{enumerate}[label=(\roman*),leftmargin=2.4em]
   \item a \code{Bounds} witness $r>0$, $D\in\R$ with
-        $r^2\le |x_i-x_j|^2$ and $|x_i-x_j|^2\le D^2$ for every centred
-        collision-free sublevel configuration $X$ (\code{bounds});\footnote{The
-        \code{Bounds} field quantifies over the centred collision-free
-        \emph{sublevel} set, not only over stationary points.  For compactness
+        $r^2\le |x_i-x_j|^2$ and $|x_i-x_j|^2\le D^2$ for every collision-free
+        sublevel configuration $X$ in the origin-pinned gauge $X_0=0$
+        (equivalently centroid-zero by translation; \code{bounds});\footnote{The
+        \code{Bounds} field quantifies over the origin-pinned (equivalently
+        centred) collision-free \emph{sublevel} set, not only over stationary
+        points.  For compactness
         one may take any positive uniform separation, for example the
         energy-only bound $q_{ij}>1/2$, together with the energy-only diameter
         bound $D_9<623/256$.  The sharper stationary separation
@@ -806,7 +818,7 @@ Then $Y$ is a global minimiser of $\Enine$ and every global minimiser $X$
 satisfies $X\cong Y$.
 \end{theorem}
 
-Cref{thm:assembly} corresponds to the Lean declaration
+\Cref{thm:assembly} corresponds to the Lean declaration
 \code{lj9\_global\_optimality\_and\_uniqueness} in
 \code{LJ9AttainmentAndAssembly.lean}; its proof invokes the shared kernel
 lemma \code{global\_optimality\_and\_uniqueness\_of\_stationary\_gluing}
@@ -818,7 +830,7 @@ constructed inside the Lean kernel.  The independent Python stdlib verifier
 checks the mathematical certificates that discharge these fields; the Lean
 kernel checks the implication.  In particular, \code{lj9\_diff} proves
 \texttt{DifferentiableAt} $\mathbb{R}$ $\Enine$ at every collision-free point,
-not global smoothness.  The concrete comparison with the archived certificates
+not differentiability on the whole space.  The concrete comparison with the archived certificates
 is given in
 \cref{sec:trust,sec:cand-glue,sec:layer-exclude,sec:layer-threshold}.
 
@@ -841,7 +853,7 @@ exact rational arithmetic by the stdlib-only verifier
 \toprule
 Layer & Certified output & Scale / status \\
 \midrule
-L1 & $r_{\min}>4479/5000$, $D_9<623/256$ at $\tau=1/8$; stationary sublevel & $111$ tasks, $808$ branches, $69{,}519$ boxes; minimum energy margin $0.0099999993$ \\
+L1 & $r_{\min}>4479/5000$, $D_9<623/256$ at $\tau=1/8$; stationary sublevel & $111$ tasks, $808$ branches, $69{,}519$ boxes; minimum energy margin $0.0099999993\ldots$ \\
 L2 & Weak-graph reduction $59{,}924\to8{,}864$ classes & $8{,}863$ non-candidate $+$ candidate \texttt{78223701} \\
 L3 & $\Ctwo$ stationary point; 21-dimensional rigid slice; exterior tree & $41$ nodes: $20$ splits, $20$ energy leaves, $1$ glue leaf, $0$ open \\
 L4 & Nine individual-graph exclusion rounds: $8{,}790/8{,}790$ excluded & $87{,}392$ exact rational certificates \\
@@ -884,9 +896,9 @@ upstream premise is $L_8$; all $N\le7$ floors are proved in the pure Lean
 \toprule
 Component & What is checked & Limits and relation to replay \\
 \midrule
-(A) Lean 4.36.0 kernel (six modules, $782$ lines) & Rational witness \code{c2vConfig} collision-free and below $\Unine$; existence/compactness (\code{attain}, \code{sublevel\_compact}) conditional on \code{Bounds}; symmetry invariance; \code{DifferentiableAt} (\code{lj9\_diff}); stationary force/virial algebra; dilation and shifted floors; weak-graph equivariance/canonicalisation; weak-edge cap $13$; vertex-deletion caps $(4,8,10)$ conditional on floors; conditional assembly \code{lj9\_global\_optimality\_and\_uniqueness}, which takes an explicit \code{Replay} hypothesis & Does not construct a \code{Replay} term, the stationary point, Krawczyk/Hessian certificates, or the weak-graph census; does not check the $8{,}863$ exclusion certificates.  Every audited declaration is designed to depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\code{Audit.lean}); source contains no \texttt{sorry}, \texttt{native\_decide}, or axiom declarations. \\
+(A) Lean 4.36.0 kernel (six modules, $782$ lines) & Rational witness \code{c2vConfig} collision-free and below $\Unine$; existence/compactness (\code{attain}, \code{sublevel\_compact}) conditional on \code{Bounds}; symmetry invariance; \code{DifferentiableAt} (\code{lj9\_diff}); stationary force/virial algebra; dilation and shifted floors; weak-graph equivariance/canonicalisation; weak-edge cap $13$; vertex-deletion caps $(4,8,10)$ conditional on floors; conditional assembly \code{lj9\_global\_optimality\_and\_uniqueness}, which takes an explicit \code{Replay} hypothesis & Does not construct a \code{Replay} term, the stationary point, Krawczyk/Hessian certificates, or the weak-graph census; does not check the $8{,}863$ non-candidate weak graphs ($109{,}176$ exclusion certificates in the non-candidate replay layers).  Every audited declaration is designed to depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\code{Audit.lean}); source contains no \texttt{sorry}, \texttt{native\_decide}, or axiom declarations. \\
 (B) Exact rational replay (stdlib Python, \code{verify\_lj9.py}) & Layers L1--L5: separation/diameter boxes, graph census, Krawczyk + rigidity certificates, $109{,}176$ dual/Farkas certificates, whole-tree coverage, strict margins; no floating-point decision; no sampling & Archive \code{lj9\_certificates\_v1}: $27{,}382$ files ($\approx7.09$~GiB), \code{manifest\_sha256.json} covers $27{,}377$ core inputs and scripts; replay does not import Clarabel, NumPy or SciPy (\code{clarabel\_imported=false}), \code{sha256\_verified=true}; reference run: 0 failures, 0 open leaves, 32 workers, $1{,}714.798$~s ($15.049$ CPU h). \\
-(C) Upstream $N=8$ premise & $L_8\ge -19821489193/10^9$, conservative by $8.45239\times10^{-10}$ from the published $\mathrm{LJ}_8$ lower endpoint \code{-19.821489192154760636229140601244399040831505629415} & \citep{lj8paper,lj8dataset}; used for the deletion floor of one-vertex subsets, diameter lower bound, and existence split.  No $\mathrm{LJ}_9$ certificate is imported. \\
+(C) Upstream $N=8$ premise & $L_8\ge -19821489193/10^9$, conservative by $\approx8.45239\times10^{-10}$ from the published $\mathrm{LJ}_8$ lower endpoint \code{-19.821489192154760636229140601244399040831505629415} & \citep{lj8paper,lj8dataset}; used for the deletion floor of one-vertex subsets, diameter lower bound, and existence split.  No $\mathrm{LJ}_9$ certificate is imported. \\
 (D) Pure Lean $N\le7$ floors & $L_5\ge-71123847/7812500$, $L_6=-3267/257$, $L_7\ge-165053841681/10^{10}$ & \code{Conjectures.LJ8GlobalMin.Pure3DSubclusters}, \code{Pure3DLJ6}, \code{Pure3DLJ7}, \code{UnconditionalSubclusters}; no \texttt{sorry}/\texttt{native\_decide}; standard axioms only.  No Li~(2026) premise is used. \\
 \bottomrule
 \end{tabularx}
@@ -925,23 +937,54 @@ potential and the two-centre field, with no stationarity assumption.  The
 separation bound uses the stationary force equations and the virial shift.
 
 \paragraph{Diameter bound.}
-For endpoints at distance $D=623/256$, every remaining vertex has distances
-$a,b$ with $a+b\ge D$.  Since $\vLJ$ increases on $[1,\infty)$, and raising
-distances below $1$ to $1$ lowers the energy, the two-centre field
-$F_D=\min_{a+b\ge D}\bigl(\vLJ(a)+\vLJ(b)\bigr)$ is bounded below by the
-minimum over $1{,}024$ directed cells $a=1+k(D-2)/1024$, paired with
-$b=D-a$.  Deleting both endpoints gives $L_7+6F_D+\vLJ(D)$, while averaging
-the two single-endpoint deletions gives $L_8+3F_D+\vLJ(D)$ (the code uses
-the larger of these and of the six-point bound).  On the diameter-violation
-region (configurations having two endpoints at distance at least $623/256$),
-the exact rational replay \code{sep9\_tau18\_fraction.json} records the
-region energy lower bound
-$\text{diameter\_lower}=-24.11310786046397\ldots$, which exceeds $\Unine$ by
-$0.000252572536\ldots$; this is a lower bound on the energy of any
-configuration in that violated region, not a global lower bound on $\Enine$.
-Hence no stationary sublevel configuration can have diameter $623/256$.  The
-same computation certifies $D_9=623/256$ with $101$ leaves eliminated
-directly by the diameter bound among the separation branches.
+For endpoints at distance $D=623/256$, each of the seven remaining
+background vertices has distances $a,b$ to the two endpoints with $a+b\ge D$.
+Since $\vLJ$ increases on $[1,\infty)$, and raising distances below $1$ to
+$1$ lowers the energy, we may restrict to $a,b\ge1$ and $a+b=D$.  Put
+$\Delta=(D-2)/1024$ and $r_k=1+k\Delta$ for $0\le k\le1023$.  The code
+evaluates outward lower radial values $\underline v(r_k)$ and sets
+\begin{equation}
+  F_D=\min_{0\le k\le511}\bigl(\underline v(r_k)+\underline v(r_{1023-k})\bigr),
+  \qquad r_k+r_{1023-k}=D-\Delta .
+  \label{eq:field}
+\end{equation}
+For any $a,b\ge1$ with $a+b=D$, one of the pairs $\{k,1023-k\}$ has
+$a\in[r_k,r_{k+1}]$ and $b\in[r_{1023-k},r_{1024-k}]$ (or after swapping
+$a,b$); monotonicity gives
+$\vLJ(a)+\vLJ(b)\ge\underline v(r_k)+\underline v(r_{1023-k})\ge F_D$.
+Thus $F_D$ is a lower bound for every background vertex's two-centre
+contribution, with the directed grid endpoints summing to $D-\Delta$ rather
+than $D$.  Let $E_{\mathrm{bg}}$ be the internal energy of the seven
+background vertices and $S=\sum_{i=1}^7(\vLJ(a_i)+\vLJ(b_i))\ge7F_D$.
+Then
+\begin{equation}
+  \Enine(X)=\vLJ(D)+E_{\mathrm{bg}}+S
+  \ge \vLJ(D)+\max\Bigl\{-21,\;L_7\Bigr\}+7F_D,
+  \label{eq:diam-bounds}
+\end{equation}
+where $-21=-\binom{7}{2}$ is the trivial background lower bound and $L_7$
+is the seven-particle floor.  Deleting one endpoint at a time gives two
+eight-particle subclusters with energies
+$E_0=E_{\mathrm{bg}}+\sum_{i=1}^7\vLJ(a_i)\ge L_8$ and
+$E_1=E_{\mathrm{bg}}+\sum_{i=1}^7\vLJ(b_i)\ge L_8$; since
+$(E_0+E_1)/2+S/2=E_{\mathrm{bg}}+S$, we also obtain
+\begin{equation}
+  \Enine(X)\ge L_8+\vLJ(D)+\frac{7}{2}F_D .
+  \label{eq:diam-avg}
+\end{equation}
+The code takes the maximum of the three bounds
+$-21+\vLJ(D)+7F_D\approx-29.5736323898$,
+$L_7+\vLJ(D)+7F_D\approx-25.079016557912$, and
+$L_8+\vLJ(D)+\frac72F_D\approx-24.11310786046397\ldots$; the last is the
+diameter-violation region lower bound recorded in
+\code{verify\_summary.json}:
+$-24.11310786046397\ldots$, exceeding $\Unine$ by
+$0.000252572536\ldots$.  This is a lower bound on the energy of any
+configuration having two endpoints at distance at least $623/256$, not a
+global lower bound on $\Enine$.  Hence no stationary sublevel configuration
+can have diameter $623/256$.  The same computation certifies $D_9=623/256$
+with $101$ leaves eliminated directly by the diameter bound among the
+separation branches.
 
 \paragraph{Force-balance cover.}
 Preliminary energy/virial inequalities exclude $r_{\min}\le0.851$; the
@@ -967,14 +1010,14 @@ over all boxes of the separation-exclusion cover is
 \[
   -24.103360433662242\ldots > \Unine
 \]
-with margin $0.009999999337757979\ldots$, and $0$ leaf mismatches were
+with margin $0.009999999337757978\ldots$, and $0$ leaf mismatches were
 recorded.  This is again a lower bound on the energy of any configuration in
 the excluded region $r_{\min}\le4479/5000$ along the covered stationary
 branches, not a global lower bound on $\Enine$; its strict predominance over
 $\Unine$ is what rules out such a configuration below the cutoff.  The
 preliminary verification bundle \code{sep9\_verified.json} reports the same
 decomposition size ($111$ tasks) and the same diameter $623/256$, with a
-region energy margin $0.1999999993$ for its shorter cutoff.
+region energy margin $0.1999999993\ldots$ for its shorter cutoff.
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -997,8 +1040,8 @@ diameter & $D_9<623/256=2.43359375$ \\
 weak squared-distance bracket & $[W_L,S_H]=[319/128,2553/1024]=[2.4921875,2.4931640625]$ \\
 short/long weak roots (radial) & $0.8957861443\ldots$ / $1.5787401617\ldots$ \\
 tasks / branches / boxes & $111$ / $808$ / $69{,}519$ \\
-separation-exclusion region energy lower bound & $-24.103360433662242\ldots$ (margin $0.0099999993$ above $\Unine$) \\
-diameter-violation region energy lower bound & $-24.11310786046397\ldots$ (margin $0.0002525725$ above $\Unine$) \\
+separation-exclusion region energy lower bound & $-24.103360433662242\ldots$ (margin $0.009999999337\ldots$ above $\Unine$) \\
+diameter-violation region energy lower bound & $-24.11310786046397\ldots$ (margin $0.000252572536\ldots$ above $\Unine$) \\
 diameter-eliminated branches & $101$ \\
 leaf mismatches / Clarabel imported & $0$ / false \\
 \bottomrule
@@ -1030,8 +1073,8 @@ $9!/|\mathrm{Aut}(G)|$) is $13{,}916{,}802{,}008$, matching
 $\sum_{k=0}^{15}\binom{36}{k}$.  Restricting to the weak-edge cap $w\le13$
 leaves $22{,}376$ classes with labelled mass $4{,}552{,}602{,}248$
 ($\sum_{k=0}^{13}\binom{36}{k}$).  Equality-partition canonicalisation and
-orbit-size verification are checked at each edge count; the census ran in
-$19.7$ seconds.
+orbit-size verification are checked at each edge count; the final archive
+replays the census in $7.269$~s.
 
 \paragraph{Vertex-deletion filters.}
 For any vertex subset $S$ of size $k\le3$, deletion of $S$ leaves a
@@ -1099,15 +1142,16 @@ Localisation, Rigidity, and Local Uniqueness}
 The candidate is the $\Ctwo$-symmetric tricapped trigonal prism.  The Lean
 module \code{LJ9UpperAndWitness.lean} fixes the rational coordinates
 \code{c2vConfig} with common denominator $10^7$ displayed in
-\cref{tab:witness-coords}.  The configuration lies in the two mirror planes
-$y=0$ and $z=0$: reflection $z\mapsto-z$ exchanges $1\leftrightarrow2$,
-$3\leftrightarrow4$, $5\leftrightarrow6$ and fixes $0,7,8$; reflection
-$y\mapsto-y$ exchanges $1\leftrightarrow3$, $2\leftrightarrow4$,
-$7\leftrightarrow8$ and fixes $0,5,6$.  Their product is the $180^\circ$
-rotation about the $x$-axis; the point group is $\Ctwo$ of order $4$, which
-matches the weak-graph automorphism order $4$.  The graph
+\cref{tab:witness-coords}.  The rational coordinates display two coordinate reflections: $z\mapsto-z$
+exchanges $1\leftrightarrow2$, $3\leftrightarrow4$, $5\leftrightarrow6$
+and fixes $0,7,8$; $y\mapsto-y$ exchanges $1\leftrightarrow3$,
+$2\leftrightarrow4$, $7\leftrightarrow8$ and fixes $0,5,6$; their product
+is the $180^\circ$ rotation about the $x$-axis.  These coordinate
+symmetries describe the rational witness; the point group of the true
+stationary point $Y$ is established separately below from the certified
+localisation, not inferred from the witness alone.  The graph
 \code{78223701} has $13$ weak and $23$ strong edges in the canonical
-labelling.
+labelling, and its automorphism group has order $4$.
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -1121,10 +1165,10 @@ group is $\Ctwo=\langle\sigma_y,\sigma_z\rangle$ of order $4$.}
 $i$ & $x$ & $y$ & $z$ & $i$ & $x$ & $y$ & $z$ \\
 \midrule
 0 & $0.0000000$ & $0.0000000$ & $0.0000000$ & 5 & $0.8894396$ & $0.0000000$ & $ 0.4917730$ \\
-1 & $1.1093050$ & $0.5039231$ & $0.8413859$ & 6 & $0.8894396$ & $0.0000000$ & $-0.4917730$ \\
-2 & $1.1093050$ & $0.5039231$ & $-0.8413859$ & 7 & $0.5689482$ & $0.8063334$ & $0.0000000$ \\
-3 & $1.1093050$ & $-0.5039231$ & $0.8413859$ & 8 & $0.5689482$ & $-0.8063334$ & $0.0000000$ \\
-4 & $1.1093050$ & $-0.5039231$ & $-0.8413859$ & & & & \\
+1 & $0.1109305$ & $0.5039231$ & $0.8413859$ & 6 & $0.8894396$ & $0.0000000$ & $-0.4917730$ \\
+2 & $0.1109305$ & $0.5039231$ & $-0.8413859$ & 7 & $0.5689482$ & $0.8063334$ & $0.0000000$ \\
+3 & $0.1109305$ & $-0.5039231$ & $0.8413859$ & 8 & $0.5689482$ & $-0.8063334$ & $0.0000000$ \\
+4 & $0.1109305$ & $-0.5039231$ & $-0.8413859$ & & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1144,7 +1188,7 @@ $\mathrm{CollisionFree}(\code{c2vConfig})\wedge
 We keep three objects strictly separate.  (i) The Lean rational witness
 $\code{c2vConfig}$ of \cref{tab:witness-coords} is collision-free and has
 energy \eqref{eq:witness-energy}, but it is \emph{not} stationary: its virial
-sum is $\sum_{i<j}(q_{ij}^{-6}-q_{ij}^{-3})\approx-2.89\times10^{-7}$.  (ii)
+sum is $\sum_{i<j}(q_{ij}^{-6}-q_{ij}^{-3})\approx-2.88677\times10^{-7}$.  (ii)
 The Krawczyk dyadic centre $c$ stored in the localisation certificate is a
 160-bit point in the reduced gauge chart; its energy upper bound is recorded,
 but $c$ is not asserted to be a stationary point.  (iii) The true stationary
@@ -1155,6 +1199,52 @@ uniqueness theorem refers to the true stationary point $Y$ and its
 $\Ethree\times S_9$ orbit, not to $\code{c2vConfig}$ or to the dyadic
 centre $c$.
 \end{remark}
+
+\paragraph{Symmetry of the true stationary point.}
+The coordinate reflections of the witness do not by themselves assert
+symmetry of the true stationary point $Y$.  In the canonical labelling of
+mask \code{78223701}, the four graph automorphisms computed by
+\code{\_graph\_actions(9,78223701)} are the identity and
+\[
+ \sigma_1=(0\,1)(2\,3)(6\,7),\qquad
+ \sigma_2=(0\,2)(1\,3)(4\,5),\qquad
+ \sigma_3=(0\,3)(1\,2)(4\,5)(6\,7)=\sigma_1\sigma_2,
+\]
+the three nonidentity automorphisms having fixed vertex sets
+$\{4,5,8\}$, $\{6,7,8\}$ and $\{8\}$, respectively.  For each of
+the four induced edge actions,
+\code{geometry()} in \code{candidate.py} calls \code{\_ordered\_actions}
+in \code{core/localization.py}, which checks the exact rational interval
+containment
+\[
+ \operatorname{chart\_enclosure}(\mathrm{permuted}(a),\mathrm{gauge})
+ \subseteq \mathrm{target},
+\]
+where \code{target} is the Krawczyk box of half-width
+$2^{-40}=1/1099511627776\approx9.0949\times10^{-13}$ around the 160-bit
+dyadic centre $c$ (the same \code{krawczyk} payload is shared by
+\code{candidate\_rigidity\_cert.json} and \code{interior.json}; see
+\cref{tab:rigidity}).  All four actions pass this containment check, and
+\code{geometry()} records \code{aut=4} and \code{ordered\_reps=1}.  By
+the Krawczyk contraction certificate, \code{target} contains a unique
+stationary point; relabelling preserves stationarity and energy, so the
+relabelled stationary point in the gauge chart lies in \code{target} and
+must equal $Y$.  Therefore the squared-distance vector, and hence every
+pairwise distance, of $Y$ is invariant under $\sigma_1$ and $\sigma_2$.
+The fixed triples $\{4,5,8\}$ and $\{6,7,8\}$ are noncollinear: their
+certified critical-box squared distances are approximately
+$(2.6007,0.9739,0.9739)$ and $(0.9674,1.0329,1.0329)$, with nonzero cross
+product.  Hence each $\sigma_i$ ($i=1,2$) is realized by a unique
+orientation-reversing Euclidean isometry fixing its three noncollinear
+vertices, namely a reflection in their plane; their product $\sigma_3$ is
+the $180^\circ$ rotation about the intersection line of the two planes.
+Thus the point group of $Y$ contains a Klein four subgroup generated by
+two reflections and has order at least $4$.  Conversely every Euclidean
+isometry fixing $Y$ induces an automorphism of its weak graph (the weak
+graph is determined by the squared distances and the threshold
+$\tau=1/8$), so the point group has order at most
+$|\operatorname{Aut}(G)|=4$.  Therefore the point group of $Y$ has order
+exactly $4$ and is $\Ctwo=\{e,\sigma_1,\sigma_2,\sigma_3\}$.
 
 \subsection{Stationary localisation and exact energy interval}
 
@@ -1191,7 +1281,7 @@ inner ball does (\code{interior\_preserves\_mask=true}), and the exterior
 tree uses the inner distance cutoff $D_{\max}$ together with glue radius
 $49/2048$.  The certificate verifies on the inner ball a strictly positive
 projected Gershgorin margin, minimum squared pair distance
-$0.9019487197\ldots$, and coercivity lower bound $1.5715056839\ldots$.
+$\approx0.901948719765196$, and coercivity lower bound $1.5715056839\ldots$.
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -1205,13 +1295,13 @@ The long exact rationals are collected in \cref{app:data}.}
 quantity & outer rigidity (\code{candidate\_rigidity\_cert}) & inner gluing (\code{interior}) \\
 \midrule
 Frobenius radius $R$ & $1/32=0.03125$ & $49/2048\approx0.0239258$ \\
-squared-distance cutoff $D_{\max}$ & $0.0038293116\ldots$ & $0.0022677614\ldots$ \\
+squared-distance cutoff $D_{\max}$ & $0.003829311591\ldots$ & $0.002267761376\ldots$ \\
 Gram spectral floor $\lambda_0$ & $17180885/16777216$ & $17180885/16777216$ \\
-projected Gershgorin margin $1-\cdot$ & $2.26\times10^{-18}$ & $2.53\times10^{-18}$ \\
+projected Gershgorin margin $1-\cdot$ & $\approx2.26\times10^{-18}$ & $\approx2.53\times10^{-18}$ \\
 coercivity lower bound & $1.3134791598\ldots$ & $1.5715056839\ldots$ \\
-$\varepsilon_{\max}$ & $0.0437567800\ldots$ & $0.0336731449\ldots$ \\
-minimum squared pair distance & $0.8823818017\ldots$ & $0.9019487198\ldots$ \\
-reference error squared & $9/2^{158}=2.4632\times10^{-47}$ & $9/2^{158}$ \\
+$\varepsilon_{\max}$ & $0.0437567799\ldots$ & $0.0336731449\ldots$ \\
+minimum squared pair distance & $0.8823818017\ldots$ & $\approx0.901948719765196$ \\
+reference error squared & $9/2^{158}\approx2.4632\times10^{-47}$ & $9/2^{158}$ \\
 Taylor slices / precision & $32$ / $160$ bits & $32$ / $160$ bits \\
 \bottomrule
 \end{tabular}
@@ -1229,8 +1319,8 @@ $\sum_e(q_e-q_e^{\mathrm{ref}})^2\ge D_{\max}$; the terminal ``glue'' leaf
 is the region that enters the inner rigidity ball.  The stored tree has
 $41$ nodes: $20$ splits, $20$ energy leaves and $1$ glue leaf, with $0$ open
 leaves, deepest path $20$, and $3$ shards; the split cut is $195/128$.  The
-minimum leaf energy margin above $\Unine$ is $0.0026926802\ldots$, and the
-minimum exterior dual margin is $0.0001654348\ldots$.  In the final reference replay the candidate layer took $3.326$~s wall
+minimum leaf energy margin above $\Unine$ is $\approx0.0026926802$, and the
+minimum exterior dual margin is $\approx0.0001654348$.  In the final reference replay the candidate layer took $3.326$~s wall
 clock with $0$ failures.
 
 \paragraph{Assembly with the numerical data.}
@@ -1297,9 +1387,8 @@ classes one graph at a time.  \Cref{tab:rounds} lists the newly excluded
 classes and the remaining count after each round; the first six rounds
 produce $13{,}516$ certificates, the next two rounds add $6{,}621$
 (cumulative $20{,}137$), and the ninth round adds $67{,}255$, for a total of
-$87{,}392$ exact rational certificates.  The ninth-round replay checked
-$381$ graphs in $766.6$ seconds with 32 workers, $0$ failures and $0$ open
-leaves.  The surviving $73$ classes after the ninth round are precisely
+$87{,}392$ exact rational certificates.  The ninth round excludes $381$ graphs with $67{,}255$
+certificates and $0$ failures and $0$ open leaves.  The surviving $73$ classes after the ninth round are precisely
 the residual set handled in \cref{sec:layer-threshold}.
 
 \begin{table}[tbp]
@@ -1338,18 +1427,23 @@ $\{0{:}1,1{:}1,2{:}2,3{:}5,4{:}10,5{:}17,6{:}23,7{:}14\}$, so all have at
 most $7$ weak edges.  Instead of continuing graphwise box splitting, the
 final phase uses a common partition of squared-distance space.  For a
 configuration $X$ sort the $36$ squared distances in nonincreasing order,
-$q_{(1)}\ge\cdots\ge q_{(36)}$.  With the ordered thresholds
+$q_{(1)}\ge\cdots\ge q_{(36)}$.  The code stores the 16-entry threshold table
 \begin{equation}
-  T=(7/4,\ldots,7/4,29/16,31/16,33/16,17/8)
+  T=(T_0,\ldots,T_{15})
+  =(7/4,\ldots,7/4,29/16,31/16,33/16,17/8),
   \label{eq:thresholds}
 \end{equation}
-(twelve copies of $7/4$, then $29/16,31/16,33/16,17/8$), let $k$ be the
-largest index with $q_{(k)}\ge T_k$ (with the convention induced by the
-adjacent intervals, $0\le k\le14$) and let $H$ be the graph of the first
-$k$ edges, canonically relabelled.  The common separator
-$\max(T_k,q_{(k+1)})$ lies in $[T_k,T_{k+1}]$; shortening each separator
-interval gives overlapping closed children, so every configuration falls
-into at least one threshold subproblem.
+where $T_0=\cdots=T_{11}=7/4$, $T_{12}=29/16$, $T_{13}=31/16$,
+$T_{14}=33/16$ and $T_{15}=17/8$; $T_0$ is the lower sentinel (and $T_{15}$
+the upper sentinel).  The code uses the 15 adjacent brackets
+$[T_k,T_{k+1}]$, $0\le k\le14$.  For a graph $H$ with $k$ edges the
+threshold box has $q_e\ge T_k$ for $e\in H$ and $q_e\le T_{k+1}$ for
+$e\notin H$; equivalently, let $k$ be the largest index with
+$q_{(k)}\ge T_k$ (with the convention induced by the adjacent brackets)
+and let $H$ be the graph of the first $k$ edges, canonically relabelled.
+The common separator $\max(T_k,q_{(k+1)})$ lies in $[T_k,T_{k+1}]$;
+shortening each separator interval gives overlapping closed children, so
+every configuration falls into at least one threshold subproblem.
 
 \paragraph{At most fourteen long edges.}
 If at least $15$ pairs satisfied $q_{ij}\ge17/8$, then monotonicity of
@@ -1364,6 +1458,28 @@ would give
 a contradiction.  Hence every sublevel configuration has at most $14$
 edges above $17/8$, so $k\le14$; this is the exact inequality
 $15(\vLJ(\sqrt{17/8})+1)>\Unine+36$ checked by the generator.
+
+\paragraph{Deletion-loss filter.}
+For every vertex subset $S$ of size $s\in\{1,2,3,4\}$, the deletion
+inequality \eqref{eq:deletion} gives
+\[
+  \sum_{e\in\mathrm{inc}(S)}\bigl(\vLJ(\sqrt{q_e})+1\bigr)
+  \le \Unine-L_{9-s}+|\mathrm{inc}(S)|,
+\]
+where $\mathrm{inc}(S)$ is the set of pairs meeting $S$.  For a threshold
+graph $H$ with $k$ edges every $e\in H$ has $q_e\ge T_k>1$, so
+$\vLJ(\sqrt{q_e})+1\ge \ell_k:=\vLJ(\sqrt{T_k})+1$; non-$H$ edges
+contribute at least $0$.  Hence any feasible $H$ satisfies
+\[
+  |H\cap\mathrm{inc}(S)|\le
+  \left\lfloor\frac{\Unine-L_{9-s}+|\mathrm{inc}(S)|}{\ell_k}\right\rfloor
+  \qquad\text{for every }S,\quad 1\le s\le4 .
+\]
+The routine \code{discard} in \code{threshold.py} enforces exactly these
+caps (via \code{covers} and \code{limits(k)}).  Filtering the $59{,}924$
+census graphs by $k\le14$ and this deletion-loss test yields the $16{,}793$
+canonical threshold subproblems; their distribution by $k$ is given in
+\cref{tab:thresholds}.
 
 \paragraph{Scale of the threshold refinement.}
 The partition produces $16{,}793$ threshold subproblems; their counts by
@@ -1406,21 +1522,38 @@ $k$ & subproblems & $k$ & subproblems \\
 \end{tabular}
 \end{table}
 
-\paragraph{Isolation of the candidate mask in the threshold tree.}
-The integer \code{78223701} is both the candidate weak-graph mask and one of
-the $k=13$ threshold graphs.  The two roles are strictly separated.  In the
-threshold refinement, every partial weak set is required to be a subgraph
-of one of the $73$ residual weak graphs (the residual downward closure);
-since each residual graph has at most $7$ edges, no terminal box in the
-threshold tree can have more than $7$ weak edges.  In the stored tree for
-$H=\code{78223701}$, the residual filter forces edge $16$ to be strong,
-which tightens its box to $q_{16}\le S_H=2553/1024=2.4931640625$.  The
-candidate witness has squared distance $q_{16}=2.6344825420\ldots>S_H$, so
-it lies outside every terminal box of this threshold tree; the candidate
-weak-graph domain is therefore certified exclusively by Layer L3.  Every
-leaf of the $H=\code{78223701}$ threshold tree still has a strict lower
-bound above $\Unine$ on its smaller box; the exclusion of $73$ residual
-graphs is complete after this phase.
+\paragraph{Coverage invariant and the candidate mask.}
+The threshold refinement is a non-candidate coverage layer; it is not a
+certificate that the candidate weak graph is excluded.  Let $R$ be the set
+of $73$ residual non-candidate weak graphs (each has at most $7$ weak
+edges).  In \code{threshold.py}, \code{downward()} is the canonical
+downward closure of $R$ under edge deletion, and \code{valid\_part(m)}
+accepts a partial weak-edge set only when $|m|\le7$ and
+$\mathrm{canonical}(m)\in\mathrm{downward}$.  In \code{restrict}, any
+partial weak classification must be valid; if adding an unclassified
+$H$-edge to the weak set would violate \code{valid\_part}, that edge is
+forced strong, and if all $H$-edges are classified and
+$\mathrm{canonical}(\mathrm{weak})\notin R$, the node is pruned as empty.
+Hence every terminal leaf box is either empty or carries an exact rational
+certificate valid on the \emph{whole} box; boxes may cover additional
+configurations, which is harmless because the certificate holds on the
+entire box.  The candidate weak graph \code{78223701} has $13$ weak edges,
+is not one of the $73$ residual graphs, and cannot occur as a leaf weak set
+under the cap $|m|\le7$; its domain is therefore not handled by this
+non-candidate coverage path.  Candidate uniqueness is established
+separately by Layer L3, namely the Krawczyk rigidity ball and local
+uniqueness argument of \cref{sec:cand-glue}.
+
+The integer \code{78223701} also labels one of the $k=13$ threshold graphs
+$H$ used to partition squared-distance space.  Its threshold subtree
+contains $109$ certificate leaves, which are part of the $21{,}784$
+certificates of Layer L5 and of the total $109{,}176$ certificates in the
+non-candidate replay layers; of the $109{,}176$, $109{,}067$ belong to pure
+non-candidate-mask trees and the remaining $109$ belong to the
+$H=\code{78223701}$ threshold subtree.  These $109$ threshold certificates
+are counted separately from the Layer L3 rigidity certificates and do not
+assert exclusion of the candidate weak-graph domain.  The exclusion of the
+$73$ residual graphs is complete after this phase.
 
 % ===========================================================================
 \section{Formal Verification in Lean 4}
@@ -1477,11 +1610,11 @@ $|\tau\text{-weak graph}(X)|\le13$ for $\Enine(X)\le\Unine$ (\code{weak\_max}).
 \paragraph{Existence and compactness.}
 \code{sublevel\_nonempty} exhibits the rational witness in the centred
 sublevel set.  Given a \code{Bounds} witness, \code{sublevel\_compact}
-proves compactness of the centred sublevel set by closedness of the safe
+proves compactness of the origin-pinned sublevel set (equivalently centred by translation) by closedness of the safe
 set and the coordinate box, and \code{attain} proves the existence of a
 global minimiser for $\Enine$ by compactness.  The \code{Bounds} fields in
 the Lean interface require a positive uniform separation and a finite
-diameter on the centred collision-free \emph{sublevel} set, not merely on
+diameter on the origin-pinned (equivalently centred) collision-free \emph{sublevel} set, not merely on
 its stationary subset.  As noted in \cref{sec:assembly-interface}, for
 compactness one may take the energy-only uniform separation $q_{ij}>1/2$
 and the energy-only diameter bound $D_9=623/256$; the sharper stationary
@@ -1571,6 +1704,7 @@ SHA-256 will be bound here.
 The Lean suite is built and audited from the repository root separately:
 \begin{verbatim}
 lake build Conjectures.LJ9GlobalMin.Main
+lake build Conjectures.LJ9GlobalMin.Audit
 bash scripts/verify_axioms.sh --profile standard_only \
   Conjectures.LJ9GlobalMin.LJ9AttainmentAndAssembly \
   LJ9GlobalMin.lj9_global_optimality_and_uniqueness
@@ -1669,12 +1803,12 @@ The separation replay lower bound is
  -\frac{1021324384766931313694927639261641022256440733581474089501}
  {42372696851870137458472823150670227514169216650000000000}
 \]
-(margin $0.009999999337757979$), and the diameter lower bound is
+(margin $0.009999999337757978\ldots$), and the diameter lower bound is
 \[
  -\frac{68830755115634294283596735963567040677116121369403890739}
  {2854495385411919762116571938898990272765493248000000000}
 \]
-(margin $0.0002525725360291921$).  The exact candidate compact mask
+(margin $0.0002525725360291921\ldots$).  The exact candidate compact mask
 \code{78223701} has bit positions
 $[0,2,4,6,8,11,12,15,16,19,21,23,26]$ in the lexicographic edge ordering of
 $K_9$.
@@ -1682,25 +1816,26 @@ $K_9$.
 \section{Source-Directory and Replay Mapping}
 \label{app:mapping}
 
-The archival directories retain development names; they are mapped here to
-the mathematical phases used in the text.
+The release archive uses the following relative paths; they are mapped here
+to the mathematical phases used in the text.
 
 \begin{table}[htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Mapping between mathematical phases and the archival directory
-names in the replay package.  The mathematical text uses only the phase
-descriptions of \cref{fig:architecture}.}
+\caption{Mapping between mathematical phases and the relative paths in the
+release archive \code{lj9\_certificates\_v1}.}
 \label{tab:mapping}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-archival location / source & mathematical phase and principal files \\
+archive path & mathematical phase and principal files \\
 \midrule
-\code{lj9\_sep\_probe} + \code{common.py} & separation and diameter (L1) and graph census (L2): \code{sep9\_tau18\_fraction.json}, \code{sep9\_tau18.json}, \code{sep9\_verified.json}, \code{census\_tau18.json}, \code{census9.py}, \code{census\_tau18.py} \\
-\code{lj9\_run/cand} & candidate witness, Krawczyk and rigidity certificates, exterior tree (L3): \code{cand\_summary.json}, \code{geometry\_replay.json}, \code{candidate\_rigidity\_cert.json}, \code{interior.json}, \code{proof.py}, \code{replay\_cand.py} \\
-\code{lj9\_run/non\_cand/stage78}, \code{stage9} & individual-graph rounds (L4): \code{summary.json}, \code{summary\_extended.json}, \code{stage78/summary.json}, \code{stage9/manifest.json}, \code{stage9/replay\_new.json}, \code{stage9/remaining.json} \\
-\code{lj9\_run/non\_cand/stage10} & threshold refinement (L5): \code{summary.json}, \code{final\_replay\_8863.json}, \code{model.py}, \code{cases.json}, \code{replay.py}, \code{shards/}, \code{parts/} \\
-\code{lj9\_certificates\_v1} (release root) & single entry \code{verify\_lj9.py}; \code{verify\_summary.json}, \code{manifest\_sha256.json}, \code{SHA256SUMS.txt}, \code{README.md}, \code{LICENSE}; certificate trees under \code{cand/}, \code{non\_cand/shards/}, \code{non\_cand/stage78/}, \code{non\_cand/stage9/}, \code{non\_cand/stage10/} \\
+\code{verify\_lj9.py}, \code{strict.py}, \code{common.py} & single entry point, isolation checks, strict JSON parser, instance constants and subcluster bounds \\
+\code{separation.py}, \code{core/separation.py}, \code{sep9\_tau18.json} & separation and diameter (L1): rational force-balance cover and directed two-centre field \\
+\code{census9.py}, \code{core/census.py}, \code{census.json}, \code{census\_tau18.json} & weak-graph census (L2): 59,924 classes, edge cap and vertex-deletion filters \\
+\code{candidate.py}, \code{core/localization.py}, \code{cand/} & candidate unique class (L3): \code{cand/candidate\_rigidity\_cert.json}, \code{cand/interior.json}, \code{cand/checkpoint.json}, \code{cand/part\_*.jsonl.gz} \\
+\code{prior.py}, \code{models.py}, \code{core/relaxation\_sdp.py}, \code{core/branch\_and\_bound.py}, \code{non\_cand/index.json}, \code{non\_cand/shards/}, \code{non\_cand/stage78/}, \code{non\_cand/stage9/} & individual-graph rounds (L4): 8,790 non-candidate masks and 87,392 certificates \\
+\code{threshold.py}, \code{non\_cand/stage10/shards/}, \code{non\_cand/stage10/parts/} & threshold refinement (L5): 16,793 threshold subproblems, 1,766 continuation parts and 21,784 certificates \\
+\code{manifest\_sha256.json}, \code{verify\_summary.json}, \code{SHA256SUMS.txt}, \code{README.md}, \code{LICENSE} & integrity manifests, reference replay summary and documentation \\
 \code{lean/Conjectures/LJ9GlobalMin} & Lean kernel suite: \code{LJ9UpperAndWitness}, \code{RouteS2Separation}, \code{LJ9WeakGraph}, \code{LJ9AttainmentAndAssembly}, \code{Main}, \code{Audit} \\
 \code{lean/Conjectures/LJ8GlobalMin} & pure Lean $N\le7$ floors: \code{Pure3DSubclusters}, \code{Pure3DLJ6}, \code{Pure3DLJ7}, \code{UnconditionalSubclusters} \\
 \bottomrule
