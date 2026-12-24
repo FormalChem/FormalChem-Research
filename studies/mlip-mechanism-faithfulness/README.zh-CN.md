@@ -4,7 +4,7 @@
 
 **署名**：FormalChem Collaboration（项目发起与学术监督：Keqin Hu (Oasis Era)，hkq@lvzhou.tech）
 
-- **论文正文**：[`paper/main.pdf`](paper/main.pdf)（34 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
+- **论文正文**：[`paper/main.pdf`](paper/main.pdf)（35 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **矢量图与脚本**：[`paper/figures/`](paper/figures/)（3 张矢量 PDF + [`make_figures.py`](paper/figures/make_figures.py)，直接读取 `evidence/benchmark_results.json`）
 - **Lean 4.36.0 形式化源码**：[`lean/Conjectures/MLIPFaithfulness/`](../../lean/Conjectures/MLIPFaithfulness/)（11 模块，2,171 行，114 条公开定理，201 条公开源码声明，470 条环境声明，`nonstandard=0`）
 - **CPU 基准工具**：[`tools/mlip_faithfulness/`](tools/mlip_faithfulness/)（使用说明见 [`tools/README.md`](tools/README.md)）
@@ -88,14 +88,14 @@
 在 `paper/` 目录使用 `tectonic main.tex` 编译（2026-12-23）：
 
 - **退出码 0**；**0 Error**；**0 Undefined reference/citation**；**0 hyperref 警告**；**0 Overfull `\hbox` > 5 pt**；`pdftotext main.pdf - | grep '??'` 计数为 **0**。
-- **PDF 页数：34**；`pdfinfo`：`Title` 为完整论文标题，`Author` 为 `FormalChem Collaboration`，A4。
+- **PDF 页数：35**；`pdfinfo`：`Title` 为完整论文标题，`Author` 为 `FormalChem Collaboration`，A4。
 - **ASCII 纪律**：`main.tex` 非 ASCII 字节数为 0，全部破折号使用 ASCII `--`/`---`。
 - **arXiv 兼容验证**：本机 TinyTeX 缺少 `xurl.sty`，原生 `pdflatex` 在加载样式包时因 `File 'xurl.sty' not found` 停止（实况记录）。在仓库外临时目录放置仅用于测试的本地 `xurl` shim 后，`pdflatex` → `bibtex` → `pdflatex` ×2 全部退出码 0，无其他报错；仓库内未添加任何 shim 或 TeX 中间文件。
 - **目视核验**：使用 `pdftoppm -png -r 150` 渲染首页、全部含图页（第 5、28、29 页）、关键表格页（第 26、29、30、32、33 页）与末页，逐页确认无重叠、无裁切、无公式溢出，临时 PNG 已删除。
 
 ---
 
-## 5. 逐节页码导读（`main.pdf`，共 34 页，均经 `pdftotext` 逐页核准）
+## 5. 逐节页码导读（`main.pdf`，共 35 页，均经 `pdftotext` 逐页核准）
 
 | 内容 | 页码 |
 |---|---:|
@@ -121,34 +121,34 @@
 | 5.2 OER transfer | 22–23 |
 | 5.3 HER transfer | 23–24 |
 | 5.4 Degree-of-rate-control transfer | 24–25 |
-| 6 CPU benchmark: certification coverage and safety | 25–26 |
-| 6.1 Provenance, protocol, and scope | 25–26 |
-| 6.2 Coverage and accepted-set error | 26 |
-| 7 Discussion: what is and is not certified | 26–27 |
-| 8 Conclusion | 27–28 |
-| 9 Formal Verification and Declaration Correspondence | 28–33 |
-| 10 Code and data availability | 33 |
-| References | 33–34 |
+| 6 CPU benchmark: certification coverage and safety | 26–28 |
+| 6.1 Provenance, protocol, and scope | 26 |
+| 6.2 Coverage and accepted-set error | 26–28 |
+| 7 Discussion: what is and is not certified | 27–28 |
+| 8 Conclusion | 28 |
+| 9 Formal Verification and Declaration Correspondence | 29–34 |
+| 10 Code and data availability | 34 |
+| References | 34–35 |
 
 **图页码**：
 
 | 图 | 内容 | 页码 |
 |---|---|---:|
 | Figure 1 | 端到端 A→B 误差传递架构与理论边界 | 5 |
-| Figure 2 | 17 组 OER 氧化物 + 10 组 HER 金属 131,072 轮覆盖率与安全性对比 | 28 |
-| Figure 3 | 反例与紧性几何（A4.3/A4.1、B3 孤立峰与 OER 平坦线段、B5 排序反转） | 29 |
+| Figure 2 | 17 组 OER 氧化物 + 10 组 HER 金属 131,072 轮覆盖率与安全性对比 | 29 |
+| Figure 3 | 反例与紧性几何（A4.3/A4.1、B3 孤立峰与 OER 平坦线段、B5 排序反转） | 30 |
 
 **表页码**：
 
 | 表 | 内容 | 页码 |
 |---|---|---:|
-| Table 1 | 四档 $\varepsilon$ 下统一 Lipschitz 与各任务的认证覆盖率 | 26 |
-| Table 2 | $\varepsilon=0.10$ eV 下事后 MAE 与各任务的认证错误率/检出率 | 27 |
-| Table 3 | Lean 4.36.0 模块架构、行数与公开定理计数 | 30 |
-| Table 4 | 声明对照第 1 部分：误差盒、稳健排序、孤立峰、局部持久性 | 30–31 |
-| Table 5 | 声明对照第 2 部分：OER 四步认证、物理 DRC、MAE 反例 | 31–32 |
-| Table 6 | 声明对照第 3 部分：HER 两路径 VHT 敏感性与对偶反射 | 32 |
-| Table 7 | 声明对照第 4 部分：自由能分解与端到端传递 | 32–33 |
+| Table 1 | 四档 $\varepsilon$ 下统一 Lipschitz 与各任务的认证覆盖率 | 27 |
+| Table 2 | $\varepsilon=0.10$ eV 下事后 MAE 与各任务的认证错误率/检出率 | 28 |
+| Table 3 | Lean 4.36.0 模块架构、行数与公开定理计数 | 31 |
+| Table 4 | 声明对照第 1 部分：误差盒、稳健排序、孤立峰、局部持久性 | 31 |
+| Table 5 | 声明对照第 2 部分：OER 四步认证、物理 DRC、MAE 反例 | 32 |
+| Table 6 | 声明对照第 3 部分：HER 两路径 VHT 敏感性与对偶反射 | 33 |
+| Table 7 | 声明对照第 4 部分：自由能分解与端到端传递 | 33 |
 
 ---
 

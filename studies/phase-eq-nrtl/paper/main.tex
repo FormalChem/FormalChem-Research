@@ -71,7 +71,7 @@ explicit, closed-form \emph{sufficient} criterion for strict convexity of the
 general \(n\)-component NRTL molar Gibbs energy of mixing with a fully asymmetric
 interaction matrix, computed directly from the tabulated parameters in
 \(O(n^{2})\) arithmetic via a denominator oscillation \(d\) and a
-\(\tau\)-weighted oscillation \(b\). The Lean~4.36.0 kernel verifies the full bridge from the explicit column oscillations \((d,b)\) to the per-entry curvature predicate and then to strict convexity on the open composition simplex \(\Dsimplex\) under \(2(1+d)b<1\), excluding any finite phase split and any interior common-tangent equilibrium for arbitrary \(n\ge1\), without a symmetry assumption. The exported declarations \texttt{nrtl\_bound\_of\_column\_oscillation}, \texttt{nrtl\_no\_phase\_split\_of\_column\_oscillation}, and \texttt{nrtl\_no\_common\_tangent\_of\_column\_oscillation} use only the standard three axioms. Six independent \(160\)-bit numerical interval tables remain separate evidence, not kernel inputs. Throughout, the criterion is \emph{sufficient, not necessary}, requires a
+\(\tau\)-weighted oscillation \(b\). The Lean~4.36.0 kernel verifies the full bridge from the explicit column oscillations \((d,b)\) to the per-entry curvature predicate and then to strict convexity on the open composition simplex \(\Dsimplex\) under \(2(1+d)b<1\), excluding any finite phase split and any interior common-tangent equilibrium for arbitrary \(n\ge1\), without a symmetry assumption. The exported declarations \texttt{nrtl\_bound\_of\_column\_oscillation}, \texttt{nrtl\_no\_phase\_split\_of\_column\_oscillation}, and \texttt{nrtl\_no\_common\_tangent\_of\_column\_oscillation} use only the standard three axioms. Two \(160\)-bit numerical interval tables containing six independent certificates remain separate evidence, not kernel inputs. Throughout, the criterion is \emph{sufficient, not necessary}, requires a
 \emph{strict} inequality, and holds on the \emph{open} simplex \(\Dsimplex\). The
 proof combines an exact directional second-derivative identity for the rational
 NRTL excess term with a sharp \(L^{1}\) lower bound for the ideal entropy
@@ -93,7 +93,7 @@ convexity; formal verification; Lean~4; global optimization; process systems
 engineering.
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-The Lean~4.36.0 kernel proves the general bridge from explicit column oscillations $(d,b)$ to the per-entry curvature predicate and, under $2(1+d)b<1$, to strict convexity, no finite phase split, and no interior common-tangent equilibrium for arbitrary $n\ge2$ without symmetry assumptions. Exported declarations are \texttt{PhaseEqThermo.nrtl\_bound\_of\_column\_oscillation}, \texttt{PhaseEqThermo.nrtl\_no\_phase\_split\_of\_column\_oscillation}, and \texttt{PhaseEqThermo.nrtl\_no\_common\_tangent\_of\_column\_oscillation}; only standard axioms are used. The six independent 160-bit interval tables remain outside the kernel. The
+The Lean~4.36.0 kernel proves the general bridge from explicit column oscillations $(d,b)$ to the per-entry curvature predicate and, under $2(1+d)b<1$, to strict convexity, no finite phase split, and no interior common-tangent equilibrium for arbitrary $n\ge1$ without symmetry assumptions. Exported declarations are \texttt{PhaseEqThermo.nrtl\_bound\_of\_column\_oscillation}, \texttt{PhaseEqThermo.nrtl\_no\_phase\_split\_of\_column\_oscillation}, and \texttt{PhaseEqThermo.nrtl\_no\_common\_tangent\_of\_column\_oscillation}; only standard axioms are used. The two 160-bit interval tables containing six independent certificates remain outside the kernel. The
 sufficient criterion is deliberately sufficient but not necessary, uses a
 strict inequality, and excludes boundary compositions. The $160$-bit interval
 certificates and all numerical evaluations lie outside the kernel, and the
@@ -186,7 +186,7 @@ numerical binary NRTL phase-region maps \citep{labarta2022}.
 \section{Thermodynamic setting and exact NRTL structure}\label{sec:nrtl}
 % ===========================================================================
 
-Throughout, \(n\ge 2\), indices \(i,k\) range over \(\{1,\dots,n\}\), and
+Throughout, \(n\ge 1\), indices \(i,k\) range over \(\{1,\dots,n\}\), and
 the Lean~4 declarations underlying each statement are indexed in
 Appendix~\ref{app:index}.
 
@@ -669,11 +669,14 @@ Set \(q=1\) in \eqref{eq:bincurv}, or differentiate
 \end{proof}
 
 As \(\alpha\) increases from \(0\), \(q\) departs from \(1\) and the denominator
-oscillation \(d\) widens the gap. For the symmetric ternary at \(\alpha=0\), the
-centre spinodal sits at \(\omega_{\mathrm{c}}=2t=3\) (\(t=3/2\)), so
-\eqref{eq:star} covers two thirds of the range: while the \(L^{1}\) bound is
-sharp in the ternary interior (Theorem~\ref{thm:l1-sharp}), the excess estimate
-loses a constant factor in higher dimensions.
+oscillation \(d\) widens the gap. On the symmetric ternary at \(\alpha=0\), where
+\(\omega=2t\), the threshold chain of Section~\ref{sec:companion} shows that
+strict convexity holds for \(\omega\le 2\) and is lost as soon as \(\omega>2\),
+i.e.\ \(t>1\), already near the binary edges; the centre spinodal
+\(\omega_{\mathrm{c}}=2t=3\) (\(t=3/2\)) is therefore not the onset of
+nonconvexity. Consequently, at \(\alpha=0\) the criterion \(t<1\) is tight for the
+symmetric ternary as well, with no loss of a constant factor, and the \(L^{1}\)
+bound is sharp in the ternary interior (Theorem~\ref{thm:l1-sharp}).
 
 To gauge bulk tightness beyond the symmetric section, the excess bound of
 Theorem~\ref{thm:excess} was sampled directly in floating point (seed \(827011\),
@@ -1143,15 +1146,17 @@ Thm.~\ref{thm:excess} & \Lean{nrtl\_excess\_curvature\_bound} \\
 Def.~\ref{def:bound} & \Lean{NRTLConvexityBound} \\
 Thm.~\ref{thm:main} & \Lean{nrtlGmix\_strictConvexOn\_of\_bound} \\
 Cor.~\ref{cor:nosplit} & \Lean{nrtl\_no\_phase\_split\_of\_bound}, \Lean{nrtl\_no\_common\_tangent\_of\_bound} \\
-General column bridge & \Lean{nrtl\_bound\_of\_column\_oscillation} \\
-Column-oscillation no split & \Lean{nrtl\_no\_phase\_split\_of\_column\_oscillation} \\
-Column-oscillation no common tangent & \Lean{nrtl\_no\_common\_tangent\_of\_column\_oscillation} \\
 Thm.~\ref{thm:symparams} & \Lean{nrtl\_symmetric\_curvature\_parameters} \\
 \S\ref{sec:calibration}, \(\tau=3/4\) & \Lean{nrtl\_ternary\_three\_quarters\_strictConvex} \\
 \S\ref{sec:calibration}, \(\tau=3/4\) no split & \Lean{nrtl\_ternary\_three\_quarters\_no\_phase\_split} \\
 Prop.~\ref{prop:separable} & \Lean{nrtl\_LLLE\_simplex\_formula} \\
 Thm.~\ref{thm:llle} & \Lean{nrtl\_symmetric\_strict\_LLLE} \\
 Thm.~\ref{thm:negtpd} & \Lean{nrtl\_LLLE\_negative\_tpd}, \Lean{nrtl\_LLLE\_not\_convex} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Main (3)}}\\
+General column bridge & \Lean{nrtl\_bound\_of\_column\_oscillation} \\
+Column-oscillation no split & \Lean{nrtl\_no\_phase\_split\_of\_column\_oscillation} \\
+Column-oscillation no common tangent & \Lean{nrtl\_no\_common\_tangent\_of\_column\_oscillation} \\
 \midrule
 \multicolumn{2}{@{}l}{\textit{Wilson (23)}}\\
 \S\ref{sec:companion}, nonnegative \(\Lambda\) & \Lean{wilsonGmix\_convexOn\_posOrthant\_of\_nonneg} \\

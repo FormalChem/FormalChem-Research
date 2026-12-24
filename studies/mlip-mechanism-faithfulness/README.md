@@ -4,7 +4,7 @@ Machine-checked transfer bounds from local MLIP potential-surface budgets to sad
 
 - **Domain:** MLIP error transfer / electrocatalysis
 - **Verification:** Lean 4.36.0 kernel-verified (`nonstandard=0`)
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) (34 pages) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) (35 pages) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
 - **Figures:** [`paper/figures/`](paper/figures/) (vector PDFs + [`make_figures.py`](paper/figures/make_figures.py))
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
 - **Lean sources:** [`lean/Conjectures/MLIPFaithfulness/`](../../lean/Conjectures/MLIPFaithfulness/) (11 modules, 2,171 lines, 114 public theorems, 470 environment declarations)
@@ -44,7 +44,7 @@ Compile verification on 2026-12-23: tectonic exit 0, 0 Error, 0 Undefined refere
 
 ## Contents
 
-- `paper/main.tex` — manuscript source (34 pages including complete declaration correspondence).
+- `paper/main.tex` — manuscript source (35 pages including complete declaration correspondence).
 - `paper/main.pdf` — compiled manuscript.
 - `paper/references.bib` — bibliography (10 external references).
 - `paper/figures/fig1_architecture.pdf` — end-to-end error-transfer architecture.
@@ -55,12 +55,12 @@ Compile verification on 2026-12-23: tectonic exit 0, 0 Error, 0 Undefined refere
 - `tools/mlip_faithfulness/` — certifier and benchmark modules with CLI.
 - `paper/formalchem-paper.sty` — byte-identical copy of `templates/formalchem-paper.sty`.
 
-## Page guide (`main.pdf`, 34 pages)
+## Page guide (`main.pdf`, 35 pages)
 
 - p. 1 Title and abstract; p. 2 Trust boundary and contents; pp. 3–4 Introduction; pp. 4–8 Preliminaries.
 - p. 5 Figure 1; p. 8 Pillar A start; p. 13 Pillar B start; p. 21 Transfer start.
-- p. 25 CPU benchmark start; p. 26 Table 1 and Discussion; p. 27 Table 2 and Conclusion; p. 28 Figure 2; p. 29 Figure 3.
-- p. 28 Formal Verification; p. 30 Table 3 and Table 4 start; p. 31 Tables 4 (cont.)–5; p. 32 Tables 6–7; p. 33 Table 7 (cont.), Code and data availability, References; p. 34 References (cont.).
+- p. 26 CPU benchmark start; p. 27 Table 1 and Discussion; p. 28 Table 2 and Conclusion; p. 29 Figure 2 and Formal Verification; p. 30 Figure 3.
+- p. 31 Table 3 and Table 4 start; p. 32 Tables 4 (cont.)–5; p. 33 Tables 6–7; p. 34 Code and data availability and References; p. 35 References (cont.).
 
 ## See also
 

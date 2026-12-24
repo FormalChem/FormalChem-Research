@@ -179,11 +179,15 @@ transition-state errors.
 
 \paragraph{Why post-hoc error heuristics fail.}
 A common practice is to accept a predicted ranking when the mean absolute error
-on sampled coordinates is below a threshold. We prove that no such threshold
-can be sound without coordinate-wise and correlation information. On a pair of
-OER step-energy vectors, two perturbations with the same mean absolute error
-produce opposite rankings; more strongly, a perturbation with mean absolute
-error $0.01$~eV can reverse a ranking that a $0.02$~eV perturbation preserves.
+on sampled coordinates is below a threshold. We prove that no positive
+threshold can be sound without coordinate-wise and correlation information. On
+a pair of OER step-energy vectors, two perturbations with the same mean
+absolute error produce opposite rankings; more strongly, the one-parameter
+scaling family of Proposition~\ref{prop:mae-counter}(v) shows that for every
+$\tau>0$ there are perturbations of mean absolute error $\tau$ that produce
+opposite rankings, and a perturbation of mean absolute error $\tau/2$ can also
+reverse the ranking. Consequently, for any positive MAE threshold $T$, taking
+$\tau\le\min\{T,0.1\}$ yields a reversed ranking that the rule accepts.
 The reason is geometric: the same total error mass can be placed on the
 controlling step or on inactive steps. The box-based certifiers avoid this failure
 because they compute the support function of the box along the decision
@@ -1712,6 +1716,25 @@ $\eta(U_0,A+d_{\mathrm{mixed},A})=0.37>\eta(U_0,B+d_{\mathrm{mixed},B})=0.36$.
 \item $\mathrm{MAE}(d_{\mathrm{small}})=0.01<\mathrm{MAE}(d_{\mathrm{common}})=0.02$,
 yet $d_{\mathrm{small}}$ reverses the ranking:
 $\eta(U_0,A+d_{\mathrm{small},A})=0.39>\eta(U_0,B+d_{\mathrm{small},B})=0.38$.
+\item \emph{(Scaling family.)} For every $0<\tau<37/75$, put
+$B_\tau=(0.86,\,2.46+3\tau/2,\,4.06)$ and
+\begin{equation}
+\begin{aligned}
+d_{\mathrm{common}}(\tau)&=((-\tau,-\tau,-\tau),(-\tau,-\tau,-\tau)),\\
+d_{\mathrm{mixed}}(\tau)&=((-\tau,-\tau,-\tau),(\tau,-\tau,-\tau)),\\
+d_{\mathrm{small}}(\tau)&=((-\tau/2,\tau/2,-\tau/2),(\tau/2,-\tau/2,\tau/2)).
+\end{aligned}
+\label{eq:b5-scaling}
+\end{equation}
+Then $\mathrm{MAE}(d_{\mathrm{common}}(\tau))=\mathrm{MAE}(d_{\mathrm{mixed}}(\tau))=\tau$ and
+$\mathrm{MAE}(d_{\mathrm{small}}(\tau))=\tau/2$; the nominal gap is
+$\eta(U_0,B_\tau)-\eta(U_0,A)=3\tau/2$; $d_{\mathrm{common}}(\tau)$ preserves
+the ranking,
+$\eta(U_0,A+d_{\mathrm{common},A}(\tau))=0.37<\eta(U_0,B_\tau+d_{\mathrm{common},B}(\tau))=0.37+3\tau/2$;
+$d_{\mathrm{mixed}}(\tau)$ reverses it,
+$\eta(U_0,A+d_{\mathrm{mixed},A}(\tau))=0.37>\eta(U_0,B_\tau+d_{\mathrm{mixed},B}(\tau))=0.37-\tau/2$;
+and $d_{\mathrm{small}}(\tau)$ reverses it with a smaller MAE,
+$\eta(U_0,A+d_{\mathrm{small},A}(\tau))=0.37+\tau>\eta(U_0,B_\tau+d_{\mathrm{small},B}(\tau))=0.37+\tau/2$.
 \end{enumerate}
 \end{proposition}
 
@@ -1730,8 +1753,30 @@ $0.37$ and $0.36$. For (iv), $A+d_{\mathrm{small},A}$ has
 $(0.85,1.62,1.58,0.87)$ with maximum $1.62$ and $\eta=0.39$;
 $B+d_{\mathrm{small},B}$ has $(0.87,1.61,1.59,0.85)$ with maximum $1.61$ and
 $\eta=0.38$. The MAE values are immediate sums: $0.02$ for common and mixed,
-$0.01$ for small.
+$0.01$ for small. For (v), subtracting consecutive entries as in
+\eqref{eq:oersteps} gives, for the three perturbations on the corresponding
+vectors, the step tuples
+\[
+\begin{aligned}
+(A+d_{\mathrm{common}}(\tau))&:\ (0.86-\tau,1.60,1.60,0.86+\tau),\\
+(B_\tau+d_{\mathrm{common}}(\tau))&:\ (0.86-\tau,1.60+3\tau/2,1.60-3\tau/2,0.86+\tau),\\
+(B_\tau+d_{\mathrm{mixed}}(\tau))&:\ (0.86+\tau,1.60-\tau/2,1.60-3\tau/2,0.86+\tau),\\
+(A+d_{\mathrm{small}}(\tau))&:\ (0.86-\tau/2,1.60+\tau,1.60,0.86+\tau/2),\\
+(B_\tau+d_{\mathrm{small}}(\tau))&:\ (0.86+\tau/2,1.60+\tau/2,1.60-3\tau/2,0.86-\tau/2).
+\end{aligned}
+\]
+For $0<\tau<37/75$ the inequalities $0.86+\tau<1.60-\tau/2$ and
+$0.86-\tau/2<1.60+\tau$ hold, so the displayed maxima are attained at the
+entries indicated; subtracting $U_0=1.23$ gives the stated overpotentials.
 \end{proof}
+
+Statements (i)--(iv) are the $\tau=0.02$ instance of (v). The Lean
+declarations \texttt{nominal}, \texttt{common\_preserves},
+\texttt{equal\_mae\_reversal}, and \texttt{lower\_mae\_reversal} in
+\texttt{KineticsCounterexamples.lean} formalize that concrete instance; the
+one-parameter family (v) is a paper-level algebraic generalization obtained by
+direct substitution into the step energies and overpotential and is not
+separately formalized in Lean.
 
 \section{End-to-end transfer from local potential surfaces to catalysts}
 \label{sec:transfer}
@@ -1872,9 +1917,10 @@ $G(x)+e(x)=\widetilde G(x)$.
 
 \subsection{OER transfer}
 
-Let $a=\{s_i\}_{i=1}^3$ be three surfaces representing
+Let $a=\{s_i\}_{i=1}^3$ and $b=\{t_i\}_{i=1}^3$ be two families of three
+surfaces each, with the entries in each family representing
 $*\mathrm{OH},*\mathrm{O},*\mathrm{OOH}$ in that order, and let $x$ and $y$
-be sites on $a$ and $b$ respectively.
+be sites on $a$ and $b$, respectively.
 
 \begin{theorem}[OER potential-determining-step preservation]
 \label{thm:oer-pds-transfer}
@@ -2058,9 +2104,11 @@ with the kinetic parameters of $p$ unchanged.
 
 \begin{lemma}[Cycle energetics and shifts]
 \label{lem:cycle-props}
-For every $p,G,Z$ and $i$:
+For every $p,G,Z$ and $i$, write $\Delta G^0_i:=G^0_{i+1}-G^0_i$ for the step
+reaction free energy of a ring tuple with state vector $G^0$; for
+$\mathcal{C}(p,G,Z)$ this is $\Delta G^0_i=G_{i+1}-G_i$. Then:
 \begin{enumerate}[label=(\roman*),leftmargin=1.5em,itemsep=1pt]
-\item $\mathcal{C}(p,G,Z).E_{a,i}+p.\alpha_i\,\dd G^0_i=Z_i-G_i$ and
+\item $\mathcal{C}(p,G,Z).E_{a,i}+p.\alpha_i\,\Delta G^0_i=Z_i-G_i$ and
 \begin{equation}
 \mathcal{C}(p,G,Z).E_{a,i}
 +(1-p.\alpha_i)G_i+p.\alpha_iG_{i+1}=Z_i;
@@ -2114,8 +2162,14 @@ C_k\bigl(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)),\eta\bigr)
 <
 C_i\bigl(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)),\eta\bigr),
 \end{equation}
-and for every $j$ the activation energy error bound
-\eqref{eq:cycle-activation-error} holds.
+and for every $j$,
+\begin{equation}
+\bigl|(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)))_{E_{a,j}}
+-(\mathcal{C}(p,G(x),G(z)))_{E_{a,j}}\bigr|
+\le(\varepsilon_j(z)+\varepsilon_j(x))
++|p.\alpha_j|\bigl(|e_{j+1}(x)|+|e_j(x)|\bigr),
+\end{equation}
+which is \eqref{eq:cycle-activation-error} with the index $i$ replaced by $j$.
 \end{theorem}
 
 \begin{proof}
@@ -2132,8 +2186,10 @@ Lemma~\ref{lem:cycle-props}(ii).
 
 \begin{theorem}[Physical DRC ranking with shared descriptors]
 \label{thm:drc-shared-transfer}
-Let $d$ be a site family on a coefficient family $a$ with descriptor map
-$c_i\in\R^n$, let $\eta>0$, $i\ne k$, and suppose
+Let $p$ be a ring tuple, $s$ a family of surfaces, $x,z$ sites on $s$,
+$a=\{a_r\}_{r=1}^n$ a family of $n$ descriptor surfaces, $d$ a site family on
+$a$, and $c_j\in\R^n$ ($j=1,\dots,m$) coefficient vectors. Let $\eta>0$,
+$i\ne k$, and suppose
 \begin{equation}
 e_j(x)=\lin_{c_j}\bigl(e(d)\bigr)\quad\text{for all }j,
 \qquad
@@ -2144,12 +2200,14 @@ If
 \begin{equation}
 0<\sum_j\mathcal{E}_{p.\beta}\Bigl(\rad(c_j,\varepsilon(d)),\
 t_{ij}\bigl(q,\eta\bigr)
-e^{-p.\beta\rad(z_i-z_k,\varepsilon(d))}
+e^{-p.\beta\rad(\zeta_i-\zeta_k,\varepsilon(d))}
 -
 t_{kj}\bigl(q,\eta\bigr)\Bigr),
 \qquad q=\mathcal{C}(p,G(x),G(z)),
 \end{equation}
-where $z_i=(1-p.\alpha_i)c_i+p.\alpha_i c_{i+1}$, then
+where $\zeta_i=(1-p.\alpha_i)c_i+p.\alpha_i c_{i+1}$ and
+$t_{ij}(q,\eta)$ denotes the terms \eqref{eq:drc-logterm} evaluated at the
+ring tuple $q$, then
 \begin{equation}
 C_k\bigl(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)),\eta\bigr)
 <
@@ -2161,7 +2219,7 @@ C_i\bigl(\mathcal{C}(p,\widetilde G(x),\widetilde G(z)),\eta\bigr).
 If the activation energies are unchanged, then
 $\mathcal{C}(p,\widetilde G(x),\widetilde G(z))$ is obtained from $q$ by
 the state-only shift $G^0_j\mapsto G^0_j+\lin_{c_j}(e(d))$; applying
-Theorem~\ref{thm:drc-shared} with $z_i$ and $c_j$ gives the conclusion from
+Theorem~\ref{thm:drc-shared} with $\zeta_i$ and $c_j$ gives the conclusion from
 the assumed endpoint sum.\end{proof}
 
 \section{CPU benchmark: certification coverage and safety}
@@ -2229,6 +2287,22 @@ and all four radii. Table~\ref{tab:mae} compares the task-specific certifiers wi
 post-hoc MAE heuristic at $\varepsilon=0.10$~eV. Figure~\ref{fig:certification}
 displays the four highlighted tasks and the two summary comparisons at
 $\varepsilon=0.10$~eV.
+
+Certified coverage in Table~\ref{tab:coverage} is a deterministic per-group
+count, not a Monte Carlo estimate: for a given task and radius, each group (an
+oxide surface or a catalyst pair) is either accepted or rejected by the box
+certifier, and the reported percentage is accepted groups divided by the
+total (for example $11/17=64.71\%$ for the OER dominant-step term at
+$\varepsilon=0.10$~eV). The $131{,}072$ trials per group and radius exercise
+the implementation on random perturbations inside the boxes and supply the
+reversal-detection and MAE statistics; they do not estimate coverage.
+Likewise, the observed $0.00\%$ accepted-set error rate is a direct corollary
+of the soundness theorems rather than independent statistical evidence: every
+sampled perturbation lies inside the box used by the certifier, so a certified
+strict ranking cannot be reversed on the sample. The trial computation is
+therefore a consistency check of the implementation against the theorems. Only
+the post-hoc MAE rule, which depends on the sampled error itself, yields
+empirical accepted-error rates.
 
 \begin{table}[t]
 \centering
@@ -2362,9 +2436,12 @@ and equal or smaller post-hoc MAE can silently reverse an OER ranking
 
 \paragraph{Relation to existing work.}
 The stability of minimum energy paths under energy perturbations was analyzed
-by Liu, Chen, and Ortner \cite{liu2022stability}, with complementary analysis
-of equivariant and smooth interatomic potentials in
-\cite{fu2025esen,li2026dpa4}. Our local persistence theorem is deliberately
+by Liu, Chen, and Ortner \cite{liu2022stability}. The works
+\cite{fu2025esen,li2026dpa4} are, respectively, the architecture and benchmark
+papers for the eSEN and DPA4 interatomic potentials; they report smooth and
+expressive energy--force models and accuracy--cost trade-offs, not
+path-stability or ranking-transfer certificates, and are therefore not
+stability analyses complementary to the present one. Our local persistence theorem is deliberately
 coordinated with those perspectives but differs in its certificates: it is a
 finite-dimensional slice result with a Banach contraction and an explicit
 morse-index statement linked to value and barrier bounds, and every inequality

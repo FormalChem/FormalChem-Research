@@ -14,11 +14,11 @@ A machine-checked envelope theory for pulsed electrocatalysis. The paper proves 
 
 Theorem U bounds any periodic occupation measure by the static unicyclic flux at the pointwise rate envelope, for any waveform, frequency, period, and step count. Corollary 1 gives a pure-potential pulsing no-go with Sabatier and heterogeneous harmonic ceilings; Corollary 2 gives a binding-energy-modulation envelope, an exact two-step linear-scaling closed form, and a static-realizability no-go. Averaging limits A1--A3 locate the exact convexity threshold $u_c = 2\ln[(1-\alpha)/\alpha]$; C1 bounds slow-pulse selectivity; D2 and D2b give electrolyzer efficiency and galvanic net-power frequency cutoffs.
 
-The formalization comprises six Lean 4.36 modules under `lean/Conjectures/DynamicElectrocatalysis/` (current total: 2,934 lines, including `SlowModulation.lean` (173 lines) and `Statement.lean` (175 lines, 77 aliases); the earlier 422-environment-constant audit is historical; `nonstandard=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The general-$n$ equal-$\alpha$ Sabatier ceiling requires only equal transfer coefficients $\alpha_i\equiv\alpha$ and $\eta>0$, with $\sum_i n_i>0$ supplied by the parameter structure itself; the general-$n$ heterogeneous harmonic ceiling additionally assumes $n_i\ge0$ explicitly (both specialize exactly to the unit-electron forms at $n_i=1$). The continuous-time period-integration bridge is formalized for closed $C^1$ periodic orbits through the conditional `ContinuousPeriodicOrbit` structure (no periodic ODE existence is assumed). The Lean modules and the eight-file toolkit `studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/` are publicly available at `github.com/FormalChem/FormalChem-Research` (the original five-module baseline was merged at `cf85a86c` / Lean commit `f735187d`, while `SlowModulation.lean` and the updated `Statement.lean` reside in the current repository tree).
+The formalization comprises six Lean 4.36 modules under `lean/Conjectures/DynamicElectrocatalysis/` (total: 2,934 lines, including `SlowModulation.lean` (173 lines) and `Statement.lean` (175 lines, 77 aliases); `nonstandard=0`), with zero `sorry`, zero `native_decide`, and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The general-$n$ equal-$\alpha$ Sabatier ceiling requires only equal transfer coefficients $\alpha_i\equiv\alpha$ and $\eta>0$, with $\sum_i n_i>0$ supplied by the parameter structure itself; the general-$n$ heterogeneous harmonic ceiling additionally assumes $n_i\ge0$ explicitly (both specialize exactly to the unit-electron forms at $n_i=1$). The continuous-time period-integration bridge is formalized for closed $C^1$ periodic orbits through the conditional `ContinuousPeriodicOrbit` structure (no periodic ODE existence is assumed). The Lean modules and the eight-file toolkit `studies/dynamic-electrocatalysis/tools/dynamic_electrocatalysis/` are publicly available at `github.com/FormalChem/FormalChem-Research` (including `SlowModulation.lean` and `Statement.lean`).
 
 ## Data gaps and retained assumptions
 
-Missing public parameters are recorded explicitly rather than filled in: the D7 experimental frequency and potential window, the D3/D4 frequency and potential window, and the D8 cell voltage/TOF require the original SI; D2's $E_{\mathrm{thermo}}=1.15$~V and $J_{\max}=1$~s$^{-1}$ are explicit illustrative assumptions to be replaced and recomputed if measured values are reported; all $C_{\mathrm{dl}}$ values are reported with the $10$--$40~\mu\mathrm{F\,cm^{-2}}$ sensitivity band.
+Missing public parameters are recorded explicitly rather than filled in: the D7 experimental frequency and potential window, the D3/D4 frequency and potential window, and the D8 cell voltage/TOF require the original SI; D2's reported 1.6~V is the working-electrode potential swing $\Delta E$ vs.\ RHE in Jeon et al.; the model cell voltage $E_{\mathrm{cell}}=1.6$~V (numerically equal to $\Delta E$), $E_{\mathrm{thermo}}=1.15$~V, and $J_{\max}=1$~s$^{-1}$ are explicit illustrative assumptions to be replaced and recomputed if measured values are reported; all $C_{\mathrm{dl}}$ values are reported with the $10$--$40~\mu\mathrm{F\,cm^{-2}}$ sensitivity band.
 
 ## Verify
 
@@ -40,9 +40,9 @@ PYTHONPATH=studies/dynamic-electrocatalysis/tools python3 -B -m dynamic_electroc
 
 - p. 1 Abstract; p. 3 Introduction; p. 5 Models and notation.
 - p. 7 Theorem U; p. 8 Corollary 1 (pure-potential No-Go); p. 9 Corollary 2.
-- p. 10 Averaging limits A1–A3; p. 13 C1; p. 14 Theorem D2 (capacitive cutoff) and Table 1.
-- p. 15 Figure 1; p. 16 Figure 2; p. 17 Table 2 and Figure 3.
-- p. 18 Discussion; p. 19 Conclusion and formal verification (Section 9; Tables 3–4 on pp. 21–22).
+- p. 11 Averaging limits A1–A3; p. 13 C1; p. 14 Theorem D2 (capacitive cutoff); p. 15 Table 1.
+- p. 16 Figure 1; p. 17 Figure 2 and Table 2; p. 18 Figure 3.
+- p. 18 Discussion; p. 20 Conclusion and formal verification (Section 9; Tables 3–4 on pp. 21–23).
 
 ## See also
 

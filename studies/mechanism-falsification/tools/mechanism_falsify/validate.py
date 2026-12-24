@@ -581,7 +581,7 @@ def make_fig1(outdir: Path, base_specs: list[tuple[str, dict]], reports: dict,
             inv = rep["diagnostics"]["frumkin_inversion"]
             note = (f"$M_{{\\mathrm{{low}}}}={ap['ci_low']:+.2f}$ V$^{{-1}}$ > 0\n"
                     f"falsifies A3/B1\n"
-                    f"$\\Gamma_{{\\mathrm{{lo}}}}={inv['gamma_min_lower_ci']:.3f}$ "
+                    f"$\\Gamma_{{\\min}}(m_{{\\mathrm{{low}}}})={inv['gamma_min_lower_ci']:.3f}$ "
                     f"($\\Gamma_{{\\mathrm{{pt}}}}={inv['gamma_min_point']:.3f}$)")
             box_x, box_y, box_ha, box_va = 0.03, 0.04, "left", "bottom"
         elif verdict_a3 == "falsified":
@@ -647,7 +647,7 @@ def make_fig2(outdir: Path, reports: dict, seed: int) -> dict:
     ax.scatter([m_low], [g_low], marker="^", s=62, color=C_AQUA, zorder=7,
                label="scenario 3 conservative lower bound ($M_{\\mathrm{low}}$)")
     ax.annotate(
-        f"$\\Gamma_{{\\mathrm{{pt}}}}={g_pt:.3f}$\n$\\Gamma_{{\\mathrm{{lo}}}}={g_low:.3f} \\leq \\Gamma_{{\\mathrm{{true}}}}=2.8$",
+        f"$\\Gamma_{{\\mathrm{{pt}}}}={g_pt:.3f}$\n$\\Gamma_{{\\min}}(m_{{\\mathrm{{low}}}})={g_low:.3f} \\leq \\Gamma_{{\\mathrm{{true}}}}=2.8$",
         xy=(m_pt, g_pt), xytext=(m_pt * 2.2, max(1.6, g_low - 0.65)),
         fontsize=8.2, color=C_INK,
         arrowprops=dict(arrowstyle="->", color=C_INK2, lw=0.8),
@@ -664,7 +664,7 @@ def make_fig2(outdir: Path, reports: dict, seed: int) -> dict:
     fig.text(0.5, 0.008,
              "Synthetic attractive Frumkin ($g=-2.8$, $\\gamma=0$, 2% noise). The guaranteed lower bound\n"
              "uses the one-sided 95% lower CI $M_{\\mathrm{low}}$ and remains conservative: "
-             "$\\Gamma_{\\mathrm{lo}} \\leq \\Gamma_{\\mathrm{true}}$.",
+             "$\\Gamma_{\\min}(m_{\\mathrm{low}}) \\leq \\Gamma_{\\mathrm{true}}$.",
              ha="center", va="bottom", fontsize=7.2, color=C_INK2)
     fig.tight_layout(rect=[0, 0.055, 1, 1])
     fig_dir = outdir / "figures"
