@@ -1,6 +1,7 @@
 module
 
 public import FormalChemResearch.RefinedBMV.Main
+public import FormalChemResearch.RefinedBMV.Tail.Audit
 
 public import FormalChemResearch.RefinedBMV.Finite.Audit0
 public import FormalChemResearch.RefinedBMV.Finite.Audit1
@@ -650,3 +651,4 @@ open FormalChemResearch.RefinedBMV
 #print axioms Newton.allocation_degree
 #print axioms quintic_L_prefix
 #print axioms quintic_L_swap_prefix
+#print axioms quintic_of_inner_bounds
