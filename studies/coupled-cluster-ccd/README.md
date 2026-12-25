@@ -1,25 +1,37 @@
-# Complete Intersection Classification of the CCD Truncated Cluster Variety
+# Complete Intersection Classification of Truncated Coupled-Cluster Varieties: A Unified Kernel-Verified Geometry of CCD and CCSD
 
-Complete intersection classification of the CCD truncated cluster variety: kernel-verified geometry of $Z(d,v)$, the critical case $Z(4,11)$, and the exact threshold for the quartic CCSD majorant. The paper's own 33 production modules sit in `Stage10Closure/` and are built and audited by `studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh`; Stages 11–13 are root Lake modules.
+Unified kernel-verified classification of the CCD and CCSD truncated cluster varieties: complete-intersection dichotomies, the critical CCD case $Z_{\mathrm{CCD}}(4,11)$, rank obstructions and exact certificates. This flagship study consolidates the two FormalChem preprints arXiv:2612.09686 (CCD) and arXiv:2612.09687 (CCSD); the pre-consolidation snapshots are preserved in the tag `v3.1-pre-consolidation-archive`.
 
 - **Domain (chemlib):** `QuantumChemistry`
 - **Verification:** Full Lean Kernel
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) (47 pages) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/) · [`lean/Conjectures/CoupledCluster/`](../../lean/Conjectures/CoupledCluster/)
+- **Lean sources:**
+  - CCD: [`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/) (33 production modules), [`Stage13CCdegProof.lean`](../../lean/Conjectures/CoupledCluster/Stage13CCdegProof.lean), [`Stage13TruncationBridge.lean`](../../lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean)
+  - CCSD: [`lean/Conjectures/CoupledCluster/Stage11CCSD/`](../../lean/Conjectures/CoupledCluster/Stage11CCSD/) (43 modules)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
 
-For all $4 \le d \le v$, the reduced zero locus $Z(d,v)$ is classified by the expected-dimension condition $\operatorname{krullDim} Z(d,v)=N-M$ (this is not a claim that the $M$ quadrics generate the vanishing ideal or that the quadrics form a regular sequence), with the unconditional critical case $Z(4,11)$ and its formal Fulton-Segre delta sum $93\cdot 2^{35}-1$. Stage 10 kernel-checks the Krull dimensions and the exact formal Fulton–Segre sums. For four electrons the classification settles FGN Conjecture 2.8, with the exclusion at $v\ge9$ already proved in FGN Proposition 2.7; Section 4 spells out the equivalence between the affine expected-dimension predicate and the homogeneous complete-intersection (unmixedness) reading of that conjecture. The Sverrisdóttir input is Theorem 28 in the HTML rendition (Theorem 6.1 in the PDF), Section 6, of arXiv:2505.17276v2. For the four-electron cases the identification of the formal sum with $\mathrm{CCdeg}$ is conditional (FGN Conjectures 4.2–4.3); `Stage13CCdegProof.lean` requires explicit geometric inputs. `Stage13TruncationBridge.lean` (1,027 lines; 59 public theorems and 29 public definitions/abbreviations, all 88 passing `standard_only`) realises the actual truncation map $\Psi(t)=e^{T_2(t)}|0\rangle$ on the rank-$\le4$ excitation space with coordinates $(1,t,Q(t))$ (`psi_eq_exp`, `psi_coordinates`), feeds it into the classification (`psi_classification`), and proves the regularity and saturation inputs for regular families (`saturated_of_family`, `graph_saturation_eq_vanishing`, `count_of_regular_family`). At $Z(2,4)$ every input is discharged: on a nonempty Zariski principal open set of $2\times2$ blocks there are exactly two solutions, all four fields of `CCGeometry` are instantiated (`twoFourGeometry`), and the count equals $\Delta_{\mathrm{FS}}=2$ (`two_four_FS`). At $Z(2,5)$ and $Z(3,6)$ the counts $4$ and $10$ hold under spectral separability and reference visibility, both witnessed by an explicit triangular block (`small_counts`). At $Z(4,8)$ regularity, projective saturation and the closure ideal are unconditional (`four_eight_regular`, `four_eight_saturated`, `four_eight_closure`); the 73-solution theorem `four_eight_count` and the general four-electron identification $\mathrm{CCdeg}=\Delta_{\mathrm{FS}}$ for $8\le n_o\le12$ still assume `FultonBridge` and the root-count identification. The quartic CCSD result concerns only the scalar majorant condition, not existence or sharpness for solutions of the amplitude equations. The fibre over each point in the critical projection has dimension at least seven (the proved lower bound), not an exact dimension. The method boundary at five electrons is delimited rather than crossed.
+**Unified framework.** With $d$ occupied (hole) spin orbitals, $n$ total spin orbitals and $v=n-d$ virtual spin orbitals, the paper develops a common Grassmannian/Plücker, cluster-amplitude, truncation-map and weighted-homogenisation framework for both truncations. The CCD variety $Z_{\mathrm{CCD}}(d,n)$ is cut out by $M=\binom{d}{4}\binom{v}{4}$ quadrics in $N=\binom{d}{2}\binom{v}{2}$ variables; the CCSD variety $Z_{\mathrm{CCSD}}(d,n)$ is cut out by $\mathcal E=\sum_{k\ge3}\binom{d}{k}\binom{v}{k}$ weighted-homogeneous equations in $\mathcal V=dv+\binom{d}{2}\binom{v}{2}$ variables. Both complete-intersection predicates are expected-dimension equalities for the reduced zero locus only (no claim that the equations generate the vanishing ideal or form a regular sequence).
+
+**Part I (CCD).** For all $4\le d\le v$, $\operatorname{krullDim} Z_{\mathrm{CCD}}(d,n)=N-M$ iff $(d,v)\in\{(4,4),(4,5),(4,6),(4,7),(4,8),(5,5)\}$, i.e. $(d,n)\in\{(4,8),(4,9),(4,10),(4,11),(4,12),(5,10)\}$; every other pair carries an excess component. The critical case $Z_{\mathrm{CCD}}(4,11)$ has Krull dimension $91=126-35$ unconditionally, with formal Fulton–Segre sum $93\cdot 2^{35}-1=3\,195\,455\,668\,223$. The homogeneous complete-intersection reading of FGN Conjecture 2.8 is proved from FGN's codimension condition: the naive homogeneous graph zero locus is shown to equal the graph closure, not assumed to do so; the affine expected-dimension predicate and the homogeneous codimension condition are kept distinct. Further results: classification-free support–rank trichotomy for $\Lambda^3V$ ($\dim V=7$) over an arbitrary field with margin $61<62$; the exact scalar threshold for the quartic CCSD majorant; the five-electron boundary $Z_{\mathrm{CCD}}(5,11)$ reducible and non-equidimensional with components of dimensions $80$ and $79$ and no regular ordering of its quadrics; and the truncation-bridge results (fully discharged at $Z(2,4)$, conditional at $Z(4,8)$).
+
+**Part II (CCSD).** Over every algebraically closed field of characteristic zero and for all $3\le d\le v$, $Z_{\mathrm{CCSD}}(d,n)$ is an expected-codimension complete intersection iff $(d,v)\in\{(3,3),(3,4),(3,5),(4,4)\}$, i.e. $(d,n)\in\{(3,6),(3,7),(3,8),(4,8)\}$. Positive cases: explicit $\mathrm{GL}(d)\times\mathrm{GL}(v)$ rank stratification with exact stratum/kernel dimensions; at $(4,4)$ the fibre is one affine quadric with uniform Hessian rank $\ge12$, $\dim\ker\mathrm{ins}(S)=36,27,23,20,20$, and every doubles fibre is nonempty of dimension $19+\delta(r)\in\{35,26,22,19,19\}$; local geometry at two smooth witnesses, and two distinct $35$-dimensional minimal primes (at least two components, not exactly two). Negative cases: equation count $\mathcal E>\mathcal V$ or excess on the singles-off slice $\{S=0\}\cap Z_{\mathrm{CCSD}}=Z_{\mathrm{CCD}}$. At five electrons, two exact integral rank certificates for the $60\times60$ fibre matrix have determinant-one minors of sizes $56$ and $54$ and integer null spaces of dimensions $4$ and $6$ (coranks $4$ and $6$ over $\mathbb Q$), and extend immediately to every field of characteristic zero.
+
+**Part III.** A unified comparison table over the common $(d,n)$ grid (Tables 3–4, pp. 36–38) and the full statement-to-declaration correspondence (Tables 5 and 9).
 
 ## Verify
+
+CCD development:
 
 ```bash
 lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete
 bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh
 lake build Conjectures.CoupledCluster.Stage13TruncationBridge
-# Stage13TruncationBridge: lines, public theorems, public definitions/abbreviations, private (expected: 1027, 59, 29, 11)
+lake build Conjectures.CoupledCluster.Stage13CCdegProof
+# Stage13TruncationBridge: lines, public theorems, public definitions/abbreviations, private
+# (expected: 1027, 59, 29, 11)
 F=lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean; \
 wc -l < "$F"; \
 grep -cE '^theorem ' "$F"; \
@@ -27,13 +39,37 @@ grep -cE '^(def|abbrev|structure|instance) ' "$F"; \
 grep -cE '^private ' "$F"
 ```
 
+CCSD development:
+
+```bash
+lake build Conjectures.CoupledCluster.Stage11CCSD.Complete
+# Module, line and declaration counts (expected: 43, 5916, 394, 57, 24)
+D=lean/Conjectures/CoupledCluster/Stage11CCSD; \
+ls "$D"/*.lean | wc -l; \
+cat "$D"/*.lean | wc -l; \
+cat "$D"/*.lean | grep -cE '^(@\[[^]]*\] )?(theorem|lemma|def|abbrev|instance|structure) '; \
+cat "$D"/*.lean | grep -cE '^private (theorem|lemma|def|abbrev|instance|structure) '; \
+grep -cE '^(theorem|lemma|def|abbrev|instance|structure) ' "$D"/LocalGeometryBridge.lean
+```
+
+Paper build (Tectonic; pdflatex-compatible source):
+
+```bash
+cd studies/coupled-cluster-ccd/paper
+/home/hkq/.local/opt/tectonic/tectonic -X compile main.tex
+```
+
+## Trust boundary
+
+All kernel-anchored algebraic statements are formalised in Lean 4.36.0 with Mathlib v4.36.0, with no unfinished proof and no native evaluation, depending only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The CCD development (`Stage10Closure`, 33 modules; 622 public theorem declarations, 1,443 theorem/lemma declarations including private, 375 public definitions/structures/abbreviations; `Stage13TruncationBridge.lean` 1,027 lines, 88 public declarations, all passing `standard_only`) kernel-checks the Krull-dimension classification, formal Fulton–Segre power-series arithmetic and exact integers. For four-electron CCD the identification $\Delta_{\mathrm{FS}}=\mathrm{CCdeg}$ is conditional on the graph/CC-degree interfaces of `Stage13CCdegProof.lean` (FGN Conjectures 4.2–4.3); `Stage13TruncationBridge.lean` discharges them fully only at $Z(2,4)$, proves $Z(2,5)$ and $Z(3,6)$ counts under spectral hypotheses, and proves regularity/saturation/closure at $Z(4,8)$ while the 73-root count remains conditional on `FultonBridge` and the root-count identification. The FGN Conjecture 2.8 homogeneous equivalence is a classical algebraic-geometry argument on top of the kernel-checked affine classification, not a separate Lean declaration. The CCSD development (`Stage11CCSD`, 43 modules, 5,916 lines, 394 non-private declarations, 57 private; `Audit.lean` reports the three standard axioms for 36 declarations; `LocalGeometryBridge.lean` has 24 public declarations) checks the classification under characteristic zero and algebraic closure, the rank strata and fibres, the $(4,4)$ local geometry and separation of two minimal primes (at least two components, not exactly two), and the two integral rank certificates. The base-change extension of the two certificates to every field of characteristic zero is immediate from the kernel-checked integer certificate and is not a separate Lean declaration. The value $\mathrm{CCdeg}=55$ at $(3,3)$ is external and not formalised. Positive characteristic is not treated for CCSD.
+
 ## Contents
 
-- `paper/` — 23-page manuscript source, bibliography and compiled `main.pdf`.
-- `evidence/` — the `Stage10Closure` verifier `scripts/verify_all.sh` and benchmark data; the superseded Stage 1–9 `CC*.lean` modules, `workspaces/stage10_design/`, and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
+- `paper/` — 47-page manuscript source (`main.tex`), merged bibliography (`references.bib`), style file, and compiled `main.pdf`; `paper/figures/` contains both source figures (`fig1_ccd_classification_and_trichotomy.pdf`, `fig2_ccsd_classification_and_strata.pdf`).
+- `evidence/` — unchanged CCD verifier `scripts/verify_all.sh` and benchmark data; superseded Stage 1–9 `CC*.lean` modules and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
 
 ## See also
 
-The CCSD companion study is [`../ccsd-complete-intersection/`](../ccsd-complete-intersection/).
+The archived source study directories remain at [`../ccsd-complete-intersection/`](../ccsd-complete-intersection/) and [`../coupled-cluster-ccd/`](../coupled-cluster-ccd/) (this directory); the consolidated paper is the authoritative version.
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)
