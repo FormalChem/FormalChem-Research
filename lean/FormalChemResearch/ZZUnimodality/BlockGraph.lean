@@ -28,7 +28,7 @@ theorem right_half (p : ℕ[X]) {k : ℕ} (h : p.natDegree ≤ 2*k+1) :
   rw [Nat.choose_succ_right_eq]
   exact Nat.mul_le_mul_left _ (by omega)
 
-variable {V : Type} [Fintype V] [DecidableEq V]
+variable {V : Type*} [Fintype V]
 
 def independentSets (G : SimpleGraph V) :=
   Finset.univ.filter fun S : Finset V => (S : Set V).Pairwise fun a b => ¬G.Adj a b

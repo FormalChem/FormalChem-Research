@@ -8,4 +8,9 @@ public import FormalChemResearch.ZZUnimodality.DualTree
 public import FormalChemResearch.ZZUnimodality.Enumeration
 public import FormalChemResearch.ZZUnimodality.Gap
 public import FormalChemResearch.ZZUnimodality.Pericondensed
-public import FormalChemResearch.ZZUnimodality.Translation
+public import FormalChemResearch.ZZUnimodality.MarkedCovers
+public import FormalChemResearch.ZZUnimodality.Analysis.SmallGraphs
+public import FormalChemResearch.ZZUnimodality.Certificates.Bridge
+public import FormalChemResearch.ZZUnimodality.Examples.Pinned
+public import FormalChemResearch.ZZUnimodality.Examples.Forest
+public import FormalChemResearch.ZZUnimodality.Examples.SellittoCensus

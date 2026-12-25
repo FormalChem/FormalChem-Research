@@ -17,6 +17,7 @@ def indOn (s : Finset V) : ℕ[X] :=
 
 def avoid (v : V) (s : Finset V) := s.filter fun w => ¬ G.Adj v w
 
+omit [DecidableEq V] in
 theorem indOn_univ [Fintype V] : indOn G univ = independencePoly G := by
   simp [indOn, independencePoly, independentSets, sum_filter, free]
   apply Finset.sum_congr rfl
