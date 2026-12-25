@@ -3,6 +3,8 @@ module
 public import FormalChemResearch.EnzymeCRNT.BaseCycle
 public import FormalChemResearch.EnzymeCRNT.BaseTrajectory
 public import FormalChemResearch.EnzymeCRNT.Boundary
+public import FormalChemResearch.EnzymeCRNT.Gap
+public import FormalChemResearch.EnzymeCRNT.Envelope
 public import FormalChemResearch.EnzymeCRNT.Convergence
 public import FormalChemResearch.EnzymeCRNT.Interlacing
 public import FormalChemResearch.EnzymeCRNT.JoshiNguyen
