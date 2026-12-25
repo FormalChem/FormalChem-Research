@@ -405,3 +405,14 @@ open FormalChemResearch.RefinedBMV
 #print axioms PhaseOrder.pencil_trace
 #print axioms PhaseOrder.shifted
 #print axioms PhaseOrder.split_factor
+#print axioms PhaseOrder.shifted_det
+#print axioms PhaseOrder.minor_nonneg
+#print axioms PhaseOrder.psd_from_det
+#print axioms PhaseOrder.triple_abs
+#print axioms PhaseOrder.floor_bound
+#print axioms PhaseOrder.SameData.floor
+#print axioms PhaseOrder.phase_choice
+#print axioms PhaseOrder.hermitian_rep
+#print axioms PhaseOrder.attain
+#print axioms PhaseOrder.defect_min_at_boundary
+#print axioms PhaseOrder.defect_min_at_boundary_inBasis
