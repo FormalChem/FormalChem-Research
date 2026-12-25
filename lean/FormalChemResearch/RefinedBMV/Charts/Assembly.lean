@@ -1,10 +1,9 @@
 module
 
 public import FormalChemResearch.RefinedBMV.TwoLetters
-public import FormalChemResearch.RefinedBMV.Tail.Extension
+public import FormalChemResearch.RefinedBMV.Tail.Boundary
 public import FormalChemResearch.RefinedBMV.Certificates.Batch50
 public import FormalChemResearch.RefinedBMV.SignedALT
-
 public import FormalChemResearch.RefinedBMV.Finite.Prefix
 
 public section
@@ -73,5 +72,13 @@ theorem quintic_of_residuals
     (∀ n : ℕ, 0 < n → ConjectureL 3 5 n) ∧
     (∀ H B : Mat 3, H.IsHermitian → B.PosSemidef → 0 ≤ continuousDefect 5 H B) :=
   quintic_of_prefix_and_residuals Finite.fixed_prefix ht
+
+theorem quintic_of_interior
+    (ht : ∀ q i, Newton.InteriorResiduals q i) :
+    (∀ n : ℕ, 0 < n → ConjectureE 3 n 5) ∧
+    (∀ n : ℕ, 0 < n → ConjectureL 3 n 5) ∧
+    (∀ n : ℕ, 0 < n → ConjectureL 3 5 n) ∧
+    (∀ H B : Mat 3, H.IsHermitian → B.PosSemidef → 0 ≤ continuousDefect 5 H B) :=
+  quintic_of_residuals fun q i => Newton.residuals_of_interior (ht q i)
 
 end FormalChemResearch.RefinedBMV

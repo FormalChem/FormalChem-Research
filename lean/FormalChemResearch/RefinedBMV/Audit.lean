@@ -635,3 +635,15 @@ open FormalChemResearch.RefinedBMV
 #print axioms Finite.wide_sound
 #print axioms quintic_prefix
 #print axioms quintic_of_residuals
+#print axioms Newton.moment_step
+#print axioms Newton.vanish
+#print axioms Newton.mixed_vanish
+#print axioms Newton.discr_divides
+#print axioms Newton.expression_divides
+#print axioms Newton.ordinary
+#print axioms Newton.border_nat
+#print axioms Newton.boundary_cell
+#print axioms Newton.interior_moves
+#print axioms Newton.boundary_change
+#print axioms Newton.residuals_of_interior
+#print axioms quintic_of_interior
