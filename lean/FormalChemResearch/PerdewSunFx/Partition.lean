@@ -67,8 +67,9 @@ structure Box where
 
 @[expose] def inside (b : Box) (x y : ℝ) := b.x₀ ≤ x ∧ x ≤ b.x₁ ∧ b.y₀ ≤ y ∧ y ≤ b.y₁
 
+/-- The high bit of the split tag selects the frequency (second) coordinate. -/
 @[expose] noncomputable def half (b : Box) (axis high : Bool) : Box :=
-  if axis then
+  if !axis then
     let x := (b.x₀ + b.x₁)/2
     if high then {b with x₀ := x} else {b with x₁ := x}
   else

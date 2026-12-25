@@ -10,6 +10,12 @@ public import FormalChemResearch.PerdewSunFx.Leaves.Group4
 public import FormalChemResearch.PerdewSunFx.Leaves.Group5
 public import FormalChemResearch.PerdewSunFx.Leaves.Group6
 public import FormalChemResearch.PerdewSunFx.Leaves.Group7
+public import FormalChemResearch.PerdewSunFx.Leaves.Group8
+public import FormalChemResearch.PerdewSunFx.Leaves.Group9
+public import FormalChemResearch.PerdewSunFx.Leaves.Group10
+public import FormalChemResearch.PerdewSunFx.Leaves.Group11
+public import FormalChemResearch.PerdewSunFx.Leaves.Group12
+public import FormalChemResearch.PerdewSunFx.Leaves.Group13
 
 public section
 namespace FormalChemResearch.PerdewSunFx.D128
@@ -17,12 +23,15 @@ open Minorant Reciprocal
 
 @[expose] def candidates : List ℕ :=
   candidates0 ++ candidates1 ++ candidates2 ++ candidates3 ++
-  candidates4 ++ candidates5 ++ candidates6 ++ candidates7
+  candidates4 ++ candidates5 ++ candidates6 ++ candidates7 ++
+  candidates8 ++ candidates9 ++ candidates10 ++ candidates11 ++ candidates12 ++ candidates13
 
-theorem candidates_checked : candidates.length = 2000 ∧ candidates.all accepted = true := by
+theorem candidates_checked : candidates.length = 3384 ∧ candidates.all accepted = true := by
   simp only [candidates,List.length_append,List.all_append,
     accepted0.1,accepted1.1,accepted2.1,accepted3.1,accepted4.1,accepted5.1,accepted6.1,accepted7.1,
-    accepted0.2,accepted1.2,accepted2.2,accepted3.2,accepted4.2,accepted5.2,accepted6.2,accepted7.2]
+    accepted8.1,accepted9.1,accepted10.1,accepted11.1,accepted12.1,accepted13.1,
+    accepted0.2,accepted1.2,accepted2.2,accepted3.2,accepted4.2,accepted5.2,accepted6.2,accepted7.2,
+    accepted8.2,accepted9.2,accepted10.2,accepted11.2,accepted12.2,accepted13.2]
   decide
 
 theorem candidates_lower (w : ℕ) (hw : w ∈ candidates) (x : ℝ)

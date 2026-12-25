@@ -2,7 +2,7 @@ module
 
 public import FormalChemResearch.PerdewSunFx.Balance
 public import FormalChemResearch.PerdewSunFx.Candidates
-public import FormalChemResearch.PerdewSunFx.LeafMargin
+public import FormalChemResearch.PerdewSunFx.AllProfiles
 public import FormalChemResearch.PerdewSunFx.Sub120.Interior
 public import FormalChemResearch.PerdewSunFx.Gram128
 public import FormalChemResearch.PerdewSunFx.Grid128
