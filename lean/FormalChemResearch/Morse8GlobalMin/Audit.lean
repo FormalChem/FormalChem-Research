@@ -38,3 +38,19 @@ open FormalChemResearch.Morse8GlobalMin
 #print axioms Morse8.witness_sound
 #print axioms Morse8.unique_of_replay
 #print axioms Morse8.QuadProof.root_excluded
+
+#print axioms extend_layer
+#print axioms stationary_iff_loads
+#print axioms morse_stationary_virial_zero
+#print axioms Morse8.local_certificate_exists
+#print axioms Morse8.local_strict
+#print axioms Morse8.seven_reduction
+#print axioms Morse8.seven_candidate
+#print axioms Morse8.projected_form
+
+#print axioms morseU_eq_full
+#print axioms morsePair_eq_full
+#print axioms energy_eq_full
+#print axioms collisionFree_iff_full
+#print axioms globalMinimizer_iff_full
+#print axioms congruent_iff_full

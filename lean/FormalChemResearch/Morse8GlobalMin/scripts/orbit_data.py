@@ -134,6 +134,7 @@ def source(group, subtrees=None):
         imports.append(FULL + "OrbitReuse")
     if candidate:
         imports += [PREFIX + "ParametersLarger", FULL + "LocalizedBox"]
+    base_imports = list(dict.fromkeys(imports))
     if not limit:
         imports += header(rows, batch_size)
     pre = """namespace Morse8
@@ -239,8 +240,9 @@ set_option maxHeartbeats 30000000
 """)
         cut = (tag and sizes[tag] <= limit < sizes[tag[:-1]]) if limit else (len(tag) == group.get("split_depth", 3))
         if subtrees is not None and cut:
+            subtree_imports = list(dict.fromkeys(base_imports + imports[begin:]))
             subtrees[f"Orbit{n}_{m}_{tag}"] = module_source(
-                list(dict.fromkeys(imports[begin:])), pre + "\n".join(defs[first:]))
+                subtree_imports, pre + "\n".join(defs[first:]))
             del defs[first:]
             del imports[begin:]
         return bn, name + "_excluded"
@@ -275,9 +277,9 @@ set_option maxHeartbeats 30000000
 """)
             prev, old = bn, f"({proof} X h)"
     if limit:
-        imports += [mod for mod in dict.fromkeys(imports)]
+        imports = base_imports + [mod for mod in dict.fromkeys(imports)]
     if subtrees:
-        imports += list(subtrees)
+        imports = base_imports + imports + list(subtrees)
     return module_source(list(dict.fromkeys(imports)), pre + "\n".join(defs))
 
 
