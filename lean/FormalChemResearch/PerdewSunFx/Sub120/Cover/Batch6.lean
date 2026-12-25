@@ -1,0 +1,35 @@
+module
+
+public import FormalChemResearch.PerdewSunFx.Sub120.Tiling
+public import FormalChemResearch.PerdewSunFx.Sub120.Axes.Strip24
+public import FormalChemResearch.PerdewSunFx.Sub120.Axes.Strip25
+public import FormalChemResearch.PerdewSunFx.Sub120.Axes.Strip26
+public import FormalChemResearch.PerdewSunFx.Sub120.Axes.Strip27
+
+public section
+namespace FormalChemResearch.PerdewSunFx.Sub120
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+
+@[expose] def tileCode24 : ℕ := 0x104204109000828020220821048020840821040821004140105004241248000104204109004108104241004108120a40020a008210290480041c0181004206204188240104204204109240006140a0524
+
+theorem certified24 : Certified wedge24 :=
+  ⟨x24,y24,tileCode24,secants24,by decide +kernel⟩
+
+@[expose] def tileCode25 : ℕ := 0x104204109000828020a20821048020840821040821004140105041248000185104204044109004108104241004108124a40120a00821029048000828020a40020a00809004108204108104208240104204108204109240004108140a0524
+
+theorem certified25 : Certified wedge25 :=
+  ⟨x25,y25,tileCode25,secants25,by decide +kernel⟩
+
+@[expose] def tileCode26 : ℕ := 0x104204109000828020a00821048020840821040804141004140100829041248000187006144109004108104241004108104240100844821200821029048000828020a40020a00829000108104208240104204108206109240004108140a0524
+
+theorem certified26 : Certified wedge26 :=
+  ⟨x26,y26,tileCode26,secants26,by decide +kernel⟩
+
+@[expose] def tileCode27 : ℕ := 0x104204109000828020a00021048020840821040804141004140105041248000187006140109004108104241004108104240104821200821029048000828020a40020a00829000004208240104204108206109240004108140a0524
+
+theorem certified27 : Certified wedge27 :=
+  ⟨x27,y27,tileCode27,secants27,by decide +kernel⟩
+
+end FormalChemResearch.PerdewSunFx.Sub120

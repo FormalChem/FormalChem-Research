@@ -65,9 +65,9 @@ structure Box where
   y₀ : ℝ
   y₁ : ℝ
 
-def inside (b : Box) (x y : ℝ) := b.x₀ ≤ x ∧ x ≤ b.x₁ ∧ b.y₀ ≤ y ∧ y ≤ b.y₁
+@[expose] def inside (b : Box) (x y : ℝ) := b.x₀ ≤ x ∧ x ≤ b.x₁ ∧ b.y₀ ≤ y ∧ y ≤ b.y₁
 
-noncomputable def half (b : Box) (axis high : Bool) : Box :=
+@[expose] noncomputable def half (b : Box) (axis high : Bool) : Box :=
   if axis then
     let x := (b.x₀ + b.x₁)/2
     if high then {b with x₀ := x} else {b with x₁ := x}
@@ -75,7 +75,7 @@ noncomputable def half (b : Box) (axis high : Bool) : Box :=
     let y := (b.y₀ + b.y₁)/2
     if high then {b with y₀ := y} else {b with y₁ := y}
 
-def check (leaf : ℕ → Box → Prop) : Tree → Box → Prop
+@[expose] def check (leaf : ℕ → Box → Prop) : Tree → Box → Prop
   | .terminal k, b => leaf k b
   | .split axis l r, b => check leaf l (half b axis false) ∧ check leaf r (half b axis true)
 

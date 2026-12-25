@@ -2,8 +2,8 @@ module
 
 public import FormalChemResearch.PerdewSunFx.Balance
 public import FormalChemResearch.PerdewSunFx.Candidates
-public import FormalChemResearch.PerdewSunFx.Laguerre
-public import FormalChemResearch.PerdewSunFx.Sub120.Tail
+public import FormalChemResearch.PerdewSunFx.LeafMargin
+public import FormalChemResearch.PerdewSunFx.Sub120.Interior
 public import FormalChemResearch.PerdewSunFx.Gram128
 public import FormalChemResearch.PerdewSunFx.Grid128
 public import FormalChemResearch.PerdewSunFx.Grid512
@@ -108,5 +108,51 @@ theorem Sub120.enhancement_of_interior
   rw [div_le_iff₀ (mul_pos hd hm), ← mul_assoc]
   exact (fock_of_exchange hc (Sub120.exchange_of_interior h) hp hm).2.trans
     (mul_le_mul_of_nonneg_right Sub120.coefficient_enhancement hm.le)
+
+theorem Sub120.enhancement
+    {n : ℕ} {φ : Fin n → Space → ℂ} {ν : Fin n → ℝ} (hp : Pauli φ ν)
+    (hm : 0 < ∫ x, density φ x ^ (4/3 : ℝ)) :
+    -fockExchange φ / (dirac * ∫ x, density φ x ^ (4/3 : ℝ)) ≤ 2997917 / 2500000 :=
+  Sub120.enhancement_of_interior Sub120.interior hp hm
+
+theorem Sub120.polarized : ExchangeBound (ENNReal.ofReal (2789639 / 2500000)) := by
+  intro n u ν hp
+  exact (Sub120.exchange u ν hp).trans
+    (mul_le_mul_left (ENNReal.ofReal_le_ofReal Sub120.coefficient_polarized) _)
+
+theorem Sub120.coefficient_pos : 0 < Sub120.coefficient := by
+  rw [Sub120.coefficient, Sub120.cost_integral.2]
+  unfold Sub120.price
+  positivity
+
+theorem Sub120.spectral (φ : ℕ → Space → ℂ) (ν : ℕ → ℝ)
+    (hp : ∀ n, Pauli (truncate φ n) (fun i => ν i.val)) :
+    spectralMass φ ≤ ENNReal.ofReal Sub120.coefficient * spectralMoment φ :=
+  countable_of_finite φ (ENNReal.ofReal_pos.mpr Sub120.coefficient_pos).ne'
+    Sub120.exchange ν hp
+
+theorem Sub120.unpolarized (φ : ℕ → Space → ℂ) (ν : ℕ → ℝ)
+    (hp : ∀ n, Pauli (truncate φ n) (fun i => ν i.val)) :
+    2 * spectralMass φ ≤ ENNReal.ofReal (1107069 / 1250000) *
+      (∫⁻ x, (2 * spectralDensity φ x) ^ (4/3 : ℝ)) := by
+  refine (unpolarized_of_finite (ENNReal.ofReal_pos.mpr Sub120.coefficient_pos).ne'
+    Sub120.exchange φ ν hp).trans ?_
+  apply mul_le_mul_left
+  have h := ENNReal.ofReal_le_ofReal Sub120.coefficient_unpolarized
+  rw [ENNReal.ofReal_div_of_pos (by positivity), ← ENNReal.ofReal_rpow_of_nonneg
+    (by norm_num) (by norm_num), ENNReal.ofReal_ofNat] at h
+  exact h
+
+theorem D128.enhancement_of_margins (h : ∀ inv k c, D128.Leaf inv k c → D128.Paid inv c)
+    {n : ℕ} {φ : Fin n → Space → ℂ} {ν : Fin n → ℝ} (hp : Pauli φ ν)
+    (hm : 0 < ∫ x, density φ x ^ (4/3 : ℝ)) :
+    -fockExchange φ / (dirac * ∫ x, density φ x ^ (4/3 : ℝ)) < 1.174 := by
+  have hc : 0 ≤ D128.budget := by
+    unfold D128.budget D128.objective D128.alpha D128.tailCap
+    positivity
+  have hd : 0 < dirac := by unfold dirac; positivity
+  rw [div_lt_iff₀ (mul_pos hd hm), ← mul_assoc]
+  exact (fock_of_exchange hc (D128.exchange_of_margins h) hp hm).2.trans_lt
+    (mul_lt_mul_of_pos_right ((div_lt_iff₀ hd).mp D128.enhancement_budget) hm)
 
 end FormalChemResearch.PerdewSunFx

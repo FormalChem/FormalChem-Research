@@ -19,7 +19,7 @@ abbrev Knot := ℕ × ℕ
 
 noncomputable section
 
-def segment (l r p q : ℝ) : ℝ → ℝ :=
+@[expose] def segment (l r p q : ℝ) : ℝ → ℝ :=
   (Ico l r).indicator fun x => ((r-x)*p + (x-l)*q)/(r-l)
 
 theorem segment_integral {l r p q : ℝ} (hl : 0 ≤ l) (h : l < r) :

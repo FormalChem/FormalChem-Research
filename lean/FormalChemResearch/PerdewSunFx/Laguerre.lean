@@ -12,17 +12,17 @@ open scoped ENNReal
 noncomputable section
 
 /-- Lⱼ⁽³⁾(2z) in the monomial basis. -/
-def basis (j : ℕ) : ℝ[X] :=
+@[expose] def basis (j : ℕ) : ℝ[X] :=
   ∑ k ∈ Finset.range (j+1), C (((j+3).choose (j-k) : ℝ) / k.factorial) * (-2*X)^k
 
 @[expose] def expansion (r : Row) : ℝ[X] :=
   ∑ j : Fin 128, C ((r.coefficients[j.val]?.getD 0 : ℤ) / (10^22:ℝ)) * basis j
 
-def shape (r : Row) : ℝ[X] := X^2 * expansion r
+@[expose] def shape (r : Row) : ℝ[X] := X^2 * expansion r
 
 @[expose] def orbital (r : Row) (z : ℝ) := z * exp (-z) * (expansion r).eval z
 
-private theorem decay (p : ℝ[X]) :
+theorem decay (p : ℝ[X]) :
     IntegrableOn (fun t => p.eval t * exp (-t)) (Ioi 0) ∧
     ∃ B : ℝ, 0 ≤ B ∧ ∀ t : ℝ, 0 ≤ t → |p.eval t * exp (-t)| ≤ B := by
   induction p using Polynomial.induction_on' with
@@ -45,7 +45,7 @@ private theorem decay (p : ℝ[X]) :
     rw [div_le_iff₀ (exp_pos t),mul_comm]
     exact (div_le_iff₀ (by positivity : 0 < (n.factorial:ℝ))).mp (pow_div_factorial_le_exp t ht n)
 
-def spectralWindow (r : Row) : Window :=
+@[expose] def spectralWindow (r : Row) : Window :=
   let p := shape r
   let f := fun z => p.eval z * exp (-z)
   let h := decay p
