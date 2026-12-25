@@ -362,3 +362,17 @@ open FormalChemResearch.RefinedBMV
 #print axioms trace_even_comparison
 #print axioms trace_sandwich_signed
 #print axioms trace_root_mul_pow_signed
+#print axioms PhaseOrder.content_prod
+#print axioms PhaseOrder.content_monomial
+#print axioms PhaseOrder.trace_coeff
+#print axioms PhaseOrder.kernelAt_content
+#print axioms PhaseOrder.grouped_defect
+#print axioms PhaseOrder.defect_of_trace_order
+#print axioms PhaseOrder.tensor_psd
+#print axioms PhaseOrder.diagonalCoeff_row
+#print axioms PhaseOrder.diagonalCoeff_nonneg
+#print axioms PhaseOrder.content_surjective
+#print axioms PhaseOrder.inverse_coeff
+#print axioms PhaseOrder.positive_inverse
+#print axioms PhaseOrder.Positive.add
+#print axioms PhaseOrder.Positive.mul

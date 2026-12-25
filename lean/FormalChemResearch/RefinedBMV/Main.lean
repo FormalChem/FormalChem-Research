@@ -1,5 +1,6 @@
 module
 
+public import FormalChemResearch.RefinedBMV.PhaseOrder.Series
 public import FormalChemResearch.RefinedBMV.Walks
 public import FormalChemResearch.RefinedBMV.Continuum
 public import FormalChemResearch.RefinedBMV.Golden
