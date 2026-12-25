@@ -4,6 +4,7 @@ public import FormalChemResearch.RefinedBMV.Walks
 public import FormalChemResearch.RefinedBMV.Continuum
 public import FormalChemResearch.RefinedBMV.Golden
 public import FormalChemResearch.RefinedBMV.Commutator
+public import FormalChemResearch.RefinedBMV.SpectralReduction
 public import FormalChemResearch.RefinedBMV.Endpoints
 public import FormalChemResearch.RefinedBMV.Spectral
 public import FormalChemResearch.RefinedBMV.Donor
