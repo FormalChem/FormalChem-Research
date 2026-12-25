@@ -40,7 +40,16 @@ def shape (xs ys : Axis) (m : Move) : Bool :=
    (decide (m.left=m.j+1 ∧ m.right=m.j-1 ∧ m.k=5 ∧ 5 ≤ m.j) &&
     starts xs 0 20 5 7 && starts ys 0 0 1 (m.j+2)))
 
-def allocation (m : Move) : Allocation := ⟨m,m.orderField,m.orderField⟩
+/-- Horizontal moves follow the neighboring powers of M. Diagonal moves
+preserve the power since the two changes in the indices cancel. -/
+def allocation (m : Move) : Allocation :=
+  let d := if m.left = m.j then min 1 m.orderField else 0
+  ⟨m,m.orderField-d,m.orderField+d⟩
+
+theorem allocation_degree (m : Move) :
+    (allocation m).leftDegree + (allocation m).rightDegree = 2*m.orderField := by
+  simp only [allocation]
+  split <;> omega
 
 theorem shape_sound {xs ys : Axis} {m : Move} (hv : valid m = true)
     (h : shape xs ys m = true) (M : ℝ) :
@@ -48,7 +57,7 @@ theorem shape_sound {xs ys : Axis} {m : Move} (hv : valid m = true)
   simp only [shape,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨hk,hl,hr,hj⟩,hs⟩ := h
   simp only [Fits,allocation,List.length_map]
-  refine ⟨hv,?_,hk,hl,hr,hj,by omega⟩
+  refine ⟨hv,?_,hk,hl,hr,hj,allocation_degree m⟩
   rcases hs with ⟨⟨el,er,he⟩,hs⟩|⟨⟨⟨el,er,he,hj'⟩,hx⟩,hy⟩
   · refine Or.inl ⟨el,er,?_⟩
     have p := starts_bound hs (by decide) M (m.k-1-m.shiftField) (by omega)
