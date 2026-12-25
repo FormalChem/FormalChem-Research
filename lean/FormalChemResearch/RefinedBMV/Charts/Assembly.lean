@@ -5,6 +5,8 @@ public import FormalChemResearch.RefinedBMV.Tail.Extension
 public import FormalChemResearch.RefinedBMV.Certificates.Batch50
 public import FormalChemResearch.RefinedBMV.SignedALT
 
+public import FormalChemResearch.RefinedBMV.Finite.Prefix
+
 public section
 namespace FormalChemResearch.RefinedBMV
 open Matrix Filter
@@ -48,5 +50,28 @@ theorem quintic_of_prefix_and_residuals
     · exact Radix.fixed_units hn (by omega) hq i
   have l (n : ℕ) (hn : 0 < n) := conjectureL_of_E (by decide : 0 < 5) (e n hn)
   exact ⟨e,l,fun n hn => conjectureL_swap (l n hn),fun _ _ => continuum_of_residuals ht⟩
+
+theorem quintic_prefix (n : ℕ) (hn : 0 < n) (hN : n ≤ 50) :
+    ConjectureE 3 n 5 := by
+  by_cases h : n = 1
+  · subst n
+    exact refinedBMV_E1m_psd _ _ (by decide)
+  by_cases h₂ : n = 2
+  · subst n
+    exact refinedBMV_E2m_psd _ _ (by decide)
+  apply conjectureE_of_strictCharts
+  apply Clearing.charts hn
+  intro q i
+  rcases lt_or_ge q 4 with hq|hq
+  · exact Finite.fixed_prefix n (by omega) hN q hq i
+  · exact Radix.fixed_units hn hN hq i
+
+theorem quintic_of_residuals
+    (ht : ∀ q i, Newton.Residuals q i) :
+    (∀ n : ℕ, 0 < n → ConjectureE 3 n 5) ∧
+    (∀ n : ℕ, 0 < n → ConjectureL 3 n 5) ∧
+    (∀ n : ℕ, 0 < n → ConjectureL 3 5 n) ∧
+    (∀ H B : Mat 3, H.IsHermitian → B.PosSemidef → 0 ≤ continuousDefect 5 H B) :=
+  quintic_of_prefix_and_residuals Finite.fixed_prefix ht
 
 end FormalChemResearch.RefinedBMV

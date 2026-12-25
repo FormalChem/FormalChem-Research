@@ -2,6 +2,11 @@ module
 
 public import FormalChemResearch.RefinedBMV.Main
 
+public import FormalChemResearch.RefinedBMV.Finite.Audit0
+public import FormalChemResearch.RefinedBMV.Finite.Audit1
+public import FormalChemResearch.RefinedBMV.Finite.Audit2
+public import FormalChemResearch.RefinedBMV.Finite.Audit3
+
 public section
 open FormalChemResearch.RefinedBMV
 
@@ -572,3 +577,61 @@ open FormalChemResearch.RefinedBMV
 #print axioms trace_two_blocks
 #print axioms wordSum_one
 #print axioms refinedBMV_E2m_psd
+#print axioms Finite.delta_rep
+#print axioms Finite.adjusted_rep
+#print axioms Finite.reduced_rep
+#print axioms Finite.rules
+#print axioms Finite.combine_rep
+#print axioms Finite.rel_map
+#print axioms Finite.check_sound
+#print axioms Finite.error_bounds
+#print axioms Finite.left_nonneg
+#print axioms Finite.right_nonneg
+#print axioms Finite.corrected_le
+#print axioms Finite.correction_identity
+#print axioms Finite.adjusted_rel
+#print axioms Finite.adjusted_le
+#print axioms Finite.g00_identity
+#print axioms Finite.g01_identity
+#print axioms Finite.g02_identity
+#print axioms Finite.g03_identity
+#print axioms Finite.g04_identity
+#print axioms Finite.g05_identity
+#print axioms Finite.g10_identity
+#print axioms Finite.g11_identity
+#print axioms Finite.g12_identity
+#print axioms Finite.g13_identity
+#print axioms Finite.g14_identity
+#print axioms Finite.g15_identity
+#print axioms Finite.g20_identity
+#print axioms Finite.g21_identity
+#print axioms Finite.g22_identity
+#print axioms Finite.g23_identity
+#print axioms Finite.g24_identity
+#print axioms Finite.g25_identity
+#print axioms Finite.g30_identity
+#print axioms Finite.g31_identity
+#print axioms Finite.g32_identity
+#print axioms Finite.g33_identity
+#print axioms Finite.g34_identity
+#print axioms Finite.g35_identity
+#print axioms Finite.fixed_prefix
+#print axioms Finite.prefix0
+#print axioms Finite.prefix1
+#print axioms Finite.prefix2
+#print axioms Finite.prefix3
+#print axioms Finite.Models.columns_model
+#print axioms Finite.Rel.high_rel
+#print axioms Finite.high_eval
+#print axioms Finite.Rel.low_rel
+#print axioms Finite.low_eval
+#print axioms Finite.split_sound
+#print axioms Finite.unlift
+#print axioms Finite.transport
+#print axioms Finite.args_rep
+#print axioms Finite.certify_sound
+#print axioms Finite.nonnegative_coords
+#print axioms Finite.resize
+#print axioms Finite.wide_sound
+#print axioms quintic_prefix
+#print axioms quintic_of_residuals
