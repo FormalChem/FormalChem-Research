@@ -528,6 +528,6 @@ theorem H_coul_7_groundState :
     rw [hham]
     have hφ' : ∑ i, ‖φ i‖ ^ 2 = 1 := by
       simpa [FormalChem.QuantumChemistry.HohenbergKohnAndHuckel.Hermitian.density] using hφ
-    simpa using star_ground_energy_ge φ hφ' 
+    simpa using star_ground_energy_ge φ hφ'
 
 end FormalChemResearch.CoulombHKVRep.Certificate.Star

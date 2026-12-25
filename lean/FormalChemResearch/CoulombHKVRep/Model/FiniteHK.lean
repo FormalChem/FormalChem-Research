@@ -150,7 +150,7 @@ theorem finite_kato_rellich (H₁ H₂ : Matrix (Fin n) (Fin n) ℂ)
     exact hμpos.ne'
   have hminus : (-(μ * Complex.I)).im ≠ 0 := by
     rw [show (-(μ * Complex.I)).im = -μ by simp [Complex.mul_im]]
-    exact neg_ne_zero.mpr hμpos.ne' 
+    exact neg_ne_zero.mpr hμpos.ne'
   exact Chemlib.QuantumChemistry.Operators.DenselyDefinedSymmetricOp.kato_rellich hrel hμ'
     (denseOp_shift_surjective H₁ h₁ hplus) (denseOp_shift_surjective H₁ h₁ hminus)
 

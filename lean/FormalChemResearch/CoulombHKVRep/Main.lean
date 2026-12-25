@@ -285,7 +285,7 @@ theorem open_space_gap_headline
       (distρ = 0 → 0 ≤ δ₀ → (g * δ₀ ^ 2) / (4 * N ^ 2) ≤ E_excess) :=
   levy_lieb_strict_gap_from_spectral_gap g N δ₀ distρ q E_excess hg hN hq hgap hdist
 
-/-- Monic-polynomial sublevel measure bound (unconditional 3D Coulomb Carleman closure). -/
+/-- Univariate monic-polynomial sublevel measure bound (algebraic measure-bound step supporting the paper's analytic Carleman closure). -/
 theorem carleman_measure_headline (P : Polynomial ℝ) (hm : P.Monic)
     (n : ℕ) (hn : 1 ≤ n) (hdeg : P.natDegree = n) (t : ℝ) (ht : 0 < t)
     (K : Set ℝ) (hK : IsCompact K) (hsub : K ⊆ {x | |P.eval x| ≤ t}) :
