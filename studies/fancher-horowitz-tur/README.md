@@ -1,6 +1,6 @@
 # The Fancher–Horowitz Nonequilibrium Response Conjecture System: Sharp Thresholds, Adjoint Duality, Conjecture C, and Machine-Checked Verification
 
-This consolidated flagship paper unifies the complete Fancher–Horowitz nonequilibrium response conjecture system: the rate-only hierarchy with its two sharp thresholds, the adjoint trilinear duality and binary-cut hierarchy, the fixed-$(W,d)$ Conjecture C theory with its complete five-state solution, and the all-$N$ SI Theorem 1. The unified Lean 4 suite under `lean/Conjectures/FancherHorowitz/` contains **126 `.lean` modules, 40,832 lines, and 1,006 source-level `theorem` declarations** under the standard axioms `{propext, Classical.choice, Quot.sound}`.
+This consolidated flagship paper unifies the complete Fancher–Horowitz nonequilibrium response conjecture system: the rate-only hierarchy with its two sharp thresholds, the adjoint trilinear duality and binary-cut hierarchy, the fixed-$(W,d)$ Conjecture C theory with its complete five-state solution, and the all-$N$ SI Theorem 1. The unified Lean 4 suite under `lean/Conjectures/FancherHorowitz/` contains **126 `.lean` modules, 40,832 lines, and 1,006 line-initial `theorem` declarations (1,023 public `theorem` declarations including attribute-prefixed ones)** under the standard axioms `{propext, Classical.choice, Quot.sound}`.
 
 - **Domain (chemlib):** `StatisticalMechanics`
 - **Verification:** Full Lean Kernel + clearly separated external exact certificates
@@ -30,7 +30,7 @@ This consolidated flagship paper unifies the complete Fancher–Horowitz nonequi
 
 **Part III — external evidence and unified verification (Sections 12–13).**
 - **External six-state exact arithmetic (not Lean kernel):** $7{,}520$ strongly connected $S_6$-classes; $3{,}608$ with a $K_4$ minor; $844$ excluded by the local support bound; $2{,}201/2{,}764$ candidates certified for all positive rates ($21/21$ at $m=8$, $393/393$ at $m=9$, $1{,}787/2{,}350$ at $m=10$); $563$ ten-arc classes remain open. Exact replays ($100{,}768+14{,}136$ tests) find zero negative instances. The nine-arc class $1722$ (underlying $K_{3,3}$, containing a $K_4$ subdivision) exhibits a $7{,}200$-path three-level obstruction ($4{,}320$ dead ends; $2{,}880$ terminals at energy $-66$ or $-10$; $13$ unique families, best $+170$), an obstruction to a direct proof strategy, not a counterexample; the class is covered by a separate nine-arc certificate.
-- **Unified verification appendix:** 126 modules, 40,832 lines, 1,006 source-level `theorem` declarations; the 63 declarations registered in `registry/formalization.yaml` belong to the 20-module base suite; the seven-entry axiom audit covers 125 modules / 7,883 declarations, and adding `FixedWDAndSI1.Audit` raises the module count to 126 while the declaration union remains 7,883 (forbidden hits 0; statement locks 19/19).
+- **Unified verification appendix:** 126 modules, 40,832 lines, 1,006 line-initial `theorem` declarations (1,023 public including attribute-prefixed: 60 pre-existing files with 462 line-initial / 476 public, 66 new modules with 544 line-initial / 547 public); the 63 declarations registered in `registry/formalization.yaml` belong to the 20-module base suite; the seven-entry axiom audit covers 125 modules / 7,883 declarations, and adding `FixedWDAndSI1.Audit` raises the module count to 126 while the declaration union remains 7,883 (forbidden hits 0; statement locks 19/19).
 
 ## Verify
 
@@ -119,11 +119,11 @@ Note: `BipartiteCutAllN.lean` is not imported by `Main.lean` and must be built a
 | Section 8 (bounded-head reduction, Gate 2) | 25–27 |
 | Section 9 (zero-weight sink induction, all-$N$ binary cuts) | 27–29 |
 | Section 10 (five-state solution, dimension separation); Figure 7 | 29–31 (Figure 7 p.30) |
-| Section 11 (cycle-aligned, marginals, one-row, local support) | 31–33 |
+| Section 11 (cycle-aligned, marginals, one-row, local support) | 32–33 |
 | Part III; Section 12 (external six-state evidence); Figure 8 | 33–35 (Figure 8 p.34) |
 | Section 13 (unified verification; Tables 3–8) | 35–42 (Tables 3–8 p.37–42) |
-| Section 14 (discussion, open problems, acknowledgments) | 42–43 |
-| References | 43–44 |
+| Section 14 (discussion, open problems, acknowledgments) | 43–44 |
+| References | 44 |
 
 ## Contents
 
