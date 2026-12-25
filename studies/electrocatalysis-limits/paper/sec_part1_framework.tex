@@ -1,0 +1,115 @@
+% ============================================================================
+\section{The general \texorpdfstring{$m$}{m}-step exponential family}\label{sec:I-framework}
+
+This section establishes the common algebraic core of Part~I: the unique
+positive steady state of any unicyclic mechanism, the representation of the
+Christiansen denominator as a Gibbs exponential family in overpotential, the
+strict Jensen inequality with its equality case, and the exact bridge to the
+four-step OER baseline.
+
+\subsection{Steady state, Christiansen weights, and the exponential representation}
+
+Recall from Sec.~\ref{sec:model-unicyclic} the steady-state equations
+\eqref{eq:models-ss} and the Christiansen weights \eqref{eq:models-term}.
+For arbitrary strictly positive rates, the steady state is explicit:
+
+\begin{thmIC1}[Unique positive steady state]\label{thm:I-c1}
+For any $k_i^+,k_i^->0$, set
+$\theta_j^\star=\mathcal{W}_j/\mathcal{Z}$ and
+$J^\star=\big(1-\prod_r k_r^-/k_r^+\big)/\mathcal{Z}$.
+Then \emph{(i)} $\theta_j^\star>0$ and $\sum_j\theta_j^\star=1$;
+\emph{(ii)} $k_i^+\theta_i^\star-k_i^-\theta_{i+1}^\star=J^\star$ for all $i$;
+and \emph{(iii)} any $(\theta,J)$ satisfying \eqref{eq:models-ss} equals
+$(\theta^\star,J^\star)$. The result holds at equilibrium
+($\prod_rk_r^-/k_r^+=1$) and arbitrarily far from equilibrium.
+\end{thmIC1}
+
+\paragraph{Proof.}
+Positivity and normalization follow from $\mathcal{T}(i,j)>0$ and
+$\mathcal{Z}=\sum_j\mathcal{W}_j$. Splitting each path in $\mathcal{W}_j$ at its
+first step gives the recursion
+$\mathcal{W}_j=\frac{1}{k_j^+}+\frac{k_j^-}{k_j^+}\mathcal{W}_{j+1}
+-\frac{1}{k_j^+}\prod_r\frac{k_r^-}{k_r^+}$
+(the final term subtracts the full-cycle double count), so
+$k_j^+\mathcal{W}_j-k_j^-\mathcal{W}_{j+1}=1-\prod_rk_r^-/k_r^+$, proving (ii)
+upon dividing by $\mathcal{Z}$. For uniqueness, let
+$\delta=\theta-\theta^\star$ and $\Delta=J-J^\star$, so $\sum_i\delta_i=0$ and
+$k_i^+\delta_i-k_i^-\delta_{i+1}=\Delta$. Swapping $\theta$ and $\theta^\star$
+if needed, assume $\Delta\ge0$, whence
+$\delta_{i+1}\le(k_i^+/k_i^-)\delta_i$ for every $i$. Since $\sum_i\delta_i=0$,
+some index satisfies $\delta_j\le0$; induction around the cycle yields
+$\delta_i\le0$ for all $i$, forcing $\delta=0$ and hence $\Delta=0$. \qed
+
+\begin{thmIC2}[Christiansen exponential representation]\label{thm:I-c2}
+For every $i,j$ and every $\eta\in\R$,
+\begin{equation}\label{eq:I-c2term}
+\mathcal{T}(i,j;\eta)=\exp\!\big(L_0(i,j)-X(i,j)\,f\eta\big),
+\end{equation}
+with electrochemical length $X(i,j)=n_{j\to i}+\alpha_in_i$,
+$n_{j\to i}=\sum_{r=0}^{d(j,i)-1}n_{j+r}$, and zero-drive logarithm
+\begin{equation}\label{eq:I-L0}
+L_0(i,j)=-\ln\nu_i+\beta\big(E_{a,i}+(1-\alpha_i)G_i^0+\alpha_iG_{i+1}^0-G_j^0\big).
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:I-c2flux}
+J(\eta)=\frac{1-e^{-n_ef\eta}}{\displaystyle\sum_{i}\sum_{j}
+\exp\!\big(L_0(i,j)-X(i,j)f\eta\big)} .
+\end{equation}
+\end{thmIC2}
+
+\paragraph{Proof.}
+From \eqref{eq:models-bv}--\eqref{eq:models-ratio},
+$1/k_i^+=\nu_i^{-1}\exp(\beta E_{a,i}+\beta\alpha_i\Delta G_i^0-\alpha_in_if\eta)$
+and $k_{j+r}^-/k_{j+r}^+=\exp(\beta\Delta G_{j+r}^0-n_{j+r}f\eta)$. Multiplying
+along $j\to i$ telescopes $\sum_{r=0}^{d-1}\Delta G_{j+r}^0=G_i^0-G_j^0$,
+giving \eqref{eq:I-c2term}--\eqref{eq:I-L0}, while \eqref{eq:models-ratio}
+yields the numerator $1-e^{-n_ef\eta}$ in \eqref{eq:I-c2flux}. \qed
+
+Three structural properties of \eqref{eq:I-c2flux} underpin all three parts of
+the monograph: the numerator is a mechanism-independent Nernst factor; all
+mechanistic content resides in the $m^2$-term partition sum $\mathcal{Z}$; and
+because the exponent is affine in $\eta$, $\mathcal{Z}(\eta)$ is the Laplace
+transform of a discrete measure on $X(i,j)$ (which is gauge-invariant because
+$(1-\alpha_i)+\alpha_i-1=0$). For unit electron counts ($n_i\equiv1$, covering
+OER, HER, and $\mathrm{CO_2}$ hydrogenation steps), $n_{j\to i}=d(j,i)$ and
+\eqref{eq:models-Xbounds} holds.
+
+The equality criterion of Theorem~\ref{thm:I1A} rests on the strict form of
+Jensen's inequality for the exponential:
+
+\begin{thmIC0}[Exponentially weighted Jensen, with equality case]\label{lem:I-c0}
+Let $\iota$ be a finite nonempty index set, $p:\iota\to\R$ satisfy $p_x>0$ and
+$\sum_xp_x=1$, and $a:\iota\to\R$. Then
+$\exp\!\big(\sum_xp_xa_x\big)\le\sum_xp_xe^{a_x}$,
+with equality if and only if $a_x=a_y$ for all $x,y$.
+\end{thmIC0}
+
+\subsection{Exact compatibility with the four-step OER baseline}
+
+Let $\mathcal{D}_{\mathrm{OER}}$, $J_{\mathrm{OER}}$, and
+$J_{\mathrm{OER}}^{\mathrm{BV}}$ denote the explicitly enumerated sixteen-term
+denominator, net flux, and Butler--Volmer flux of the baseline four-step OER
+library \cite{formalchem}.
+
+\begin{thmIC3}[Exact bridge to the OER baseline]\label{thm:I-c3}
+\emph{(i)} For all $k^\pm:\{0,1,2,3\}\to(0,\infty)$,
+\[
+\mathcal{Z}(k^+,k^-)\prod_{i=0}^{3}k_i^+=\mathcal{D}_{\mathrm{OER}}(k^+,k^-),
+\qquad
+J^\star(k^+,k^-)=J_{\mathrm{OER}}(k^+,k^-).
+\]
+\emph{(ii)} For any electrochemical parameter set $p$ with $n_i\equiv1$ and its
+associated Butler--Volmer parameter set
+$p_{\rm OER}=(k_{i,0}^+,k_{i,0}^-,\alpha_i,f)$,
+$J_p(\eta)=J_{\mathrm{OER}}^{\mathrm{BV}}(p_{\rm OER},\eta)$ for every $\eta$.
+\end{thmIC3}
+
+\paragraph{Proof.}
+Multiplying \eqref{eq:models-term} by $\prod_{k=0}^3 k_k^+$ cancels $k_i^+$ and
+the $d(j,i)$ forward factors along $j\to i$, leaving the spanning-tree weight
+$\big(\prod_{r=0}^{d-1}k_{j+r}^-\big)\big(\prod_{k\notin\{i,j,\dots,j+d-1\}}k_k^+\big)$
+of $m-1=3$ edges rooted at $j$ with forward edge $i$ deleted. Summing over
+$(i,j)$ matches $\mathcal{D}_{\mathrm{OER}}$ term by term, and multiplying
+numerator and denominator of $J^\star$ by $\prod_ik_i^+$ gives
+$J^\star=J_{\mathrm{OER}}$. Part (ii) follows directly from \eqref{eq:models-ratio}
+with $n_i\equiv1$. \qed

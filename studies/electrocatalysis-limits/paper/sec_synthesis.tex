@@ -1,0 +1,316 @@
+% ============================================================================
+\section{Synthesis: design rules, surrogates, and verification audit}\label{sec:synthesis}
+
+The three parts of this monograph are not separate applications of one tool;
+they are three projections of a single mathematical structure. For any ideal
+$m$-step unicyclic mechanism the Christiansen denominator
+$\mathcal{Z}(\eta)$ is the Laplace transform of a finite measure on the
+electrochemical lengths $X(i,j)$, and the steady current is the Nernst factor
+$1-e^{-n_ef\eta}$ divided by $\mathcal{Z}(\eta)$. Kinetic response limits
+reflect its variance for arbitrary real step electron counts with $n_e>0$
+(Part~I, Sec.~\ref{sec:I-tafel}; Part~III, Theorems~III.A and III.C), periodic
+driving reflects its support under time-dependent rates and binding energies
+(Part~II), and bimolecular selectivity reflects the competition between linear
+and quadratic sinks in the site balance (Part~I, Sec.~\ref{sec:I-selectivity}).
+In the unit-electron specialization $n_i=1$ used throughout
+Sec.~\ref{sec:I-sabatier} (with $m\ge2$ and $\alpha_i\in(0,1)$ in the
+heterogeneous harmonic bound), thermodynamic limits reflect the support of that
+measure: configuration-free Sabatier and harmonic ceilings, the $1/670$ oxide
+linear-scaling deficit (an external numerical evaluation of the certified
+limit), and the $>2\times$ single-term truncation error.
+
+\subsection{Design rules and diagnostic protocols}
+
+The theorem suites translate directly into operational criteria for screening
+and mechanistic diagnosis.
+
+\paragraph{Oxide OER scaling ceilings (Part~I).}
+\begin{enumerate}[label=\textbf{(D\arabic*)},leftmargin=2.6em,itemsep=1.5pt]
+\item \emph{Benchmark against the constrained ceiling.} Because the oxide
+linear-scaling deficit saturates at $2e^{-\beta\delta/4}=1/670$
+\eqref{eq:I-1b-ratio}, candidates following the standard oxide scaling relation
+should be evaluated against \eqref{eq:I-1b-half}, not the unconstrained Sabatier
+ceiling \eqref{eq:I-1a}.
+\item \emph{Separate thermodynamic alignment from intrinsic kinetics.}
+Theorem~\ref{thm:I1A} fixes the unconstrained ceiling solely by
+$(\bar\nu_G,\bar E_a,\alpha)$; removing the $0.74$~eV excess span recovers that
+ceiling by moving the optimum to the degenerate point \eqref{eq:I-1a-iff},
+whereas surpassing it requires raising $\bar\nu_G$ or lowering $\bar E_a$.
+\item \emph{Use $u_\times$ as a model consistency check.} For $\alpha\ne\tfrac12$
+and $u_\times>0$, the upper-bound intersection \eqref{eq:I-1b-cross} is displaced
+from $D/2$ by the parameter-free shift $-\ln(2c(\alpha))/\alpha$, testing
+whether an observed slope change is compatible with a scaling-constrained
+unicyclic mechanism.
+\end{enumerate}
+
+\paragraph{Tafel-curvature exclusion protocol (Parts I and III).}
+\begin{enumerate}[label=\textbf{(T\arabic*)},leftmargin=2.6em,itemsep=1.5pt]
+\item Evaluate $\dd^2\ln J/\dd\eta^2$ on a dense potential grid; any ideal
+unicyclic mechanism must satisfy \eqref{eq:I-2b-second} and the Popoviciu floor
+\eqref{eq:I-2b-popov}.
+\item A statistically resolved positive curvature rules out \emph{every} single
+ideal unicyclic Langmuir cycle (a strictly one-sided exclusion).
+\item To test a parallel-site explanation, compare the measured curvature
+against the maximum competition term $\varpi_1\varpi_2(a_1-a_2)^2$ in
+\eqref{eq:I-2c-id}; values well above it indicate potential-dependent site
+populations or non-Langmuir thermodynamics.
+\item Positive assignment of lattice-oxygen participation (LOM) still requires
+independent isotopic or spectroscopic evidence such as $^{18}\mathrm{O}$
+labelling \cite{grimaud2017}. The Part~III diagnostic implements the same sign
+test on measured $(E,j)$ data with explicit premise gates and the M7 ohmic rule.
+\end{enumerate}
+
+\paragraph{\texorpdfstring{$\mathrm{C_2}/\mathrm{C_1}$}{C2/C1} selectivity levers (Part~I).}
+\begin{enumerate}[label=\textbf{(S\arabic*)},leftmargin=2.6em,itemsep=1.5pt]
+\item In $\chi=k_2k_A^+/[k_1^2(1+r_H)]$, the inverse-quadratic dependence on
+$k_1$ makes suppressing $\Cone$ hydrogenation twice as effective logarithmically
+as accelerating dimerization $k_2$. At fixed $\chi$, lowering $k_A^-$ or
+accelerating $k_{1d},k_{2d}$ reduces the site-balance slack and pushes $R$
+toward its ceiling \eqref{eq:I-3b-R}.
+\item Because the tight ceiling scales as $\sqrt{\chi/2}$ at large $\chi$,
+raising the attainable ceiling tenfold requires a hundredfold gain in $\chi$;
+optimizing $R$ therefore requires combining $\chi$-enhancement (including
+suppressing $\HER$ via $1+r_H$) with slack reduction.
+\item When extrapolating coverage-sensitive models across potential, the
+compression factor $(1+\gamma_{\rm nl})^{-1}\in(\tfrac12,1)$ in
+\eqref{eq:I-3c-elastic} warns that low-coverage calibrations overpredict coverage
+sensitivity by up to a factor of two once dimerization saturates (while
+$\alpha_2-\alpha_1$ remains uncompressed).
+\end{enumerate}
+
+\paragraph{Pulsed-electrocatalysis protocol (Part~II).}
+The pre-experiment checklist of Sec.~\ref{sec:II-atlas} translates
+Theorem~II.U, Corollaries~II.1--II.2, II.A1--II.A3, II.C1, and II.D2--II.D2b
+into five checks: matched static baselines at both pulse potentials and the mean
+potential; separation of binding-energy modulation from pure-potential control
+via the mixed-sign LSR or nonlinear/multi-site test; the convexity-threshold
+check $u_c=2\ln[(1-\alpha)/\alpha]$ for fast pulsing; an explicit capacitive
+energy budget $f_{\max}(\epsilon_{\rm e,t})$ with a $C_{\mathrm{dl}}$ sensitivity
+band; and full reporting of pulse frequency, duty, waveform, $iR$ correction,
+reference electrode, and cell type.
+
+\paragraph{Macroscopic-curve falsification workflow (Part~III).}
+The four-step decision flow of Table~\ref{tab:workflow} maps a measured
+polarization curve to premise-gated verdicts: prepare $(E,j)$ and metadata;
+check the theorem premises; estimate curvature and inversion with a simultaneous
+sup-$t$ lower band and the M7 default; and test the III.C1 cone and III.C2
+selectivity box where concentration and two-product data are available.
+
+\subsection{Hard constraints for physics-informed surrogates}
+
+Because our theorems constrain model structure rather than specific materials,
+they act as exact regularizers for machine-learned electrocatalysis models:
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt]
+\item \emph{Current and Tafel surrogates:} the envelope \eqref{eq:I-2a-envelope}
+and log-concavity \eqref{eq:I-2b-second} define convex constraints (box bounds
+and linear second-difference inequalities) onto which predicted $\ln J(\eta)$
+curves can be projected without retraining.
+\item \emph{Selectivity surrogates:} equations \eqref{eq:I-3b-R} and
+\eqref{eq:I-3c-env} bound both $R$ and its log-derivative, directly stabilizing
+potential extrapolation where experimental data are sparse. The Part~III
+response box $L_{\mathrm c}(\mathsf{G},W,d,r)$ and the III.C1 cone provide
+analogous structural constraints for linear-network and reaction-order
+surrogates.
+\item \emph{Machine-learned interatomic potentials (MLIPs):} by
+Theorem~\ref{thm:I1A}, certifying global optimality requires resolving the
+kinetic prefactors $\nu_ie^{-\beta E_{a,i}}$ in addition to intermediate free
+energies $G_i^0$.
+\end{itemize}
+
+\subsection{Machine verification and trust boundary across the three suites}
+
+All core theorem statements of this monograph are formalized and kernel-verified
+in Lean~4.36.0 \cite{lean4} on Mathlib, mirroring the paper's modular layout and
+re-exported through a single \texttt{Statement.lean} per suite for single-command
+axiom auditing. Table~\ref{tab:audit-all} summarizes the three developments.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Machine-verification audit across the three Lean~4.36 suites.}
+All modules compile with \texttt{-DwarningAsError=true}, zero \texttt{sorry},
+zero \protect\path{native_decide}, and standard axioms only
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Line counts
+are from the current repository tree; declaration counts are source-keyword
+counts aligned with Appendices~\ref{app:static-lean}--\ref{app:mech-lean}.}
+\label{tab:audit-all}
+\begin{tabularx}{\textwidth}{@{}l r r Y@{}}
+\toprule
+Suite & Modules & Lines & Exported / source declarations \\
+\midrule
+\texttt{ElectrocatalysisGlobalLimits} & 6 & 4{,}826 & 51 top-level declarations exported by \texttt{Statement.lean} \\
+\texttt{DynamicElectrocatalysis} & 6 & 2{,}934 & 77 aliases in \texttt{Statement.lean} \\
+\texttt{MechanismFalsification} & 10 & 6{,}728 & 314 source declarations (229 \texttt{theorem}, 6 \texttt{lemma}, 74 \texttt{def}, 4 \texttt{structure}, 1 \texttt{abbrev}) \\
+\midrule
+Total & 22 & 14{,}488 & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Part I audit.}
+The static suite exports 51 top-level declarations
+(Table~\ref{tab:audit}): \texttt{Core} (5), \texttt{CompatOER} (3),
+\texttt{SabatierLSR} (18), \texttt{TafelNoGo} (16), and
+\texttt{NonlinearCO2RR} (9), summing to $5+3+18+16+9=51$. All quantitative
+inequalities are universally quantified over continuous real parameter spaces
+with explicit sign and interval hypotheses ($n_i\ge0$,
+$\alpha_i\in[0,1]$ where required) and contain no fitted constants.
+
+\paragraph{Part II audit.}
+The dynamic suite consists of six modules totaling 2{,}934 lines
+(\texttt{Defs.lean} 202, \texttt{EnvelopeNoGo.lean} 1{,}472,
+\texttt{MonotonicityAndLimits.lean} 736,
+\texttt{SelectivityAndCapacitive.lean} 176, \texttt{SlowModulation.lean} 173,
+\texttt{Statement.lean} 175 with 77 aliases), built with
+\texttt{leanprover/lean4:v4.36.0}, \texttt{chemlib v0.20.0}, and
+\texttt{mathlib v4.36.0}. The earlier five-module read-only environment audit
+enumerated 422 environment constants and source-keyword counts of 115
+\texttt{theorem}/\texttt{lemma}, 31 \texttt{def}, 4 \texttt{structure}, and 76
+\texttt{alias}; these are historical baseline figures predating the new module;
+the elaborated environment also includes structure projections, constructors,
+equation lemmas, and the private helper \path{christiansenTerm_smul}. There are
+zero \texttt{sorry} occurrences and zero \path{native_decide} uses. The axiom
+audit reports 0 nonstandard dependencies, 0 unsafe or partial declarations, and
+0 new axioms; every theorem depends only on the three standard axioms. The
+locked \path{Conjectures.ElectrocatalysisGlobalLimits} modules are imported
+read-only and are not modified.
+
+The trust boundary is explicit. Lean does not formalize existence or uniqueness
+of periodic solutions of non-autonomous ODEs (nor Floquet theory). Instead,
+continuous-time statements are conditional on the \texttt{ContinuousPeriodicOrbit}
+hypothesis structure---a closed $C^1$ orbit on the simplex satisfying the
+circulation law and integrability of $\theta$ and the edge fluxes---from which
+the period-integral bridge to \texttt{PeriodicOccupation} is formalized
+(\path{ContinuousPeriodicOrbit.toPeriodicOccupation}) and yields
+\path{continuousPeriodicOrbit_envelope_bound} and
+\path{continuous_pure_potential_pulsing_nogo}. The finite-phase objects
+(\texttt{FinitePeriodOrbit}, \texttt{BindingEnergyPulse}) give unconditional Lean
+theorems. The explicit Sabatier and heterogeneous harmonic ceilings are proved
+for arbitrary nonnegative step electron counts $n_i\ge0$ via
+\path{sabatier_global_ceiling_general_n} and
+\path{sabatier_het_global_ceiling_general_n}, and specialize exactly to the
+unit-electron ceilings at $n_i=1$ via
+\path{sabatierCeilingGen_of_n_eq_one} and
+\path{hetCeilingGen_of_n_eq_one}; the earlier unit-electron theorems remain and
+call the locked static development. The explicit rational-function derivative
+calculation of Lemma~\ref{lem:II-M} corresponds to the Lean monotonicity proofs
+\path{unicyclicNetFlux_strictMono_kFwd} and
+\path{unicyclicNetFlux_strictAnti_kRev} at
+\texttt{MonotonicityAndLimits.lean:160}, \texttt{:173}, which prove the same
+strict monotonicity through the Christiansen-denominator decomposition and
+include the $m=1$ boundary check at \texttt{:185}. The slow-pulse CO$_2$RR
+selectivity bound \path{slow_pulse_co2rr_fe_nogo_bv} assumes nonnegative total
+electron flux in every pulse phase, and the II.D2 cutoff assumes the ideal
+no-recovery square-wave capacitance model with
+$\epsilon_{\rm e,t}<E_{\mathrm{thermo}}/E_{\mathrm{cell}}$.
+
+\paragraph{Part III audit.}
+The mechanism-falsification suite consists of ten modules totaling 6{,}728 lines
+and 314 source declarations (229 \texttt{theorem}, 6 \texttt{lemma},
+74 \texttt{def}, 4 \texttt{structure}, 1 \texttt{abbrev}; including
+\texttt{private} and \texttt{noncomputable} declarations): 232
+\texttt{theorem}/\texttt{lemma} in the original nine-module tree plus three
+theorems in \path{ChannelSelectivity.lean}, a single-step local detailed-balance
+module added to the current tree. The axiom audit checks every declaration with
+\texttt{Lean.collectAxioms} and rejects anything outside
+\texttt{\{propext, Classical.choice, Quot.sound\}}; the result recorded for the
+integrated module is \texttt{NONSTANDARD=0}. The barrel \path{Statement.lean}
+imports all eight content modules of the original tree and defines the III.B3
+inversion and III.C3 exclusion statements. No existing development was modified:
+\texttt{ElectrocatalysisGlobalLimits}, \texttt{FrumkinMultistationarity},
+\texttt{FancherHorowitz}, and \texttt{chemlib} are imported read-only.
+
+Three trust-boundary distinctions govern how the audit should be read. First,
+all declarations are universally quantified over continuous model parameters
+with explicit sign and interval hypotheses ($n_i\ge0$,
+$\alpha_i\in[0,1]$ where required) and contain no fitted constants. Second, the
+two-cycle parallel escape (Theorem~I.2C(ii), declaration \#42 in the static
+suite) is kernel-checked as an \emph{existential analytic witness} at the exact
+point $\eta_0=\ln64$ with value $\tfrac1{16}-\tfrac{64}{63^2}$ for two
+non-competing site populations; it is not a claim about any specific catalyst,
+and the curve maximum $+0.053$ at $\eta\simeq5.05$ in Fig.~\ref{fig:I-2}(b) is
+numerical rather than formal. Third, all plots, Monte Carlo parameter scans, and
+double-precision evaluations in Figs.~\ref{fig:I-1}--\ref{fig:III-cone} lie
+outside the Lean kernel, though exact witness values match the formal
+expressions to the last printed digit. The same boundary applies to the decimal
+substitutions of certified closed forms, including $1/670.07$, $0.37$~V,
+$\beta=38.9217~\mathrm{eV}^{-1}$, $D=28.802$, and the truncation peak
+$3.99993$; the Lean declarations contain the exact expressions and their limits,
+not these numerical evaluations.
+
+\subsection{Limitations and outlook}
+
+\paragraph{Limitations.}
+All three parts assume ideal Langmuir thermodynamics: a single active-site type,
+mass action with constant rate prefactors, Butler--Volmer kinetics with
+potential-independent transfer coefficients, and no lateral adsorbate
+interactions. Extensions beyond this baseline must incorporate
+coverage-dependent binding energies $G_i^0(\theta)$, potential-dependent site
+populations, explicit double-layer and local-pH effects, and mass-transport
+depletion---the latter two being particularly acute in operating $\mathrm{CO_2}$
+electrolysis. Moreover, the linear-scaling relation is imposed as an exact
+equality, leaving the geometry of the ``scaling-breaking space'' open. The
+Part~II envelope is safe but not tight: it evaluates each edge at its own
+$\Delta G_i^{\min}$, which need not satisfy $\sum_i\Delta G_i=0$, and the
+continuous-time statements remain conditional on explicit closed periodic orbits
+rather than periodic ODE existence. The Part~III statistical layer (local-cubic
+regression, bandwidth selection, sup-$t$ confidence bands) is calibrated
+empirically on synthetic ground truth and is not a Lean-formalized proof object;
+the dominant-family limit is not asserted to attain a box endpoint for arbitrary
+$d$.
+
+\paragraph{Outlook.}
+Several extensions follow directly. First, for spatially heterogeneous surfaces
+with coupled sites, the variance identity \eqref{eq:I-2b-var} should generalize
+to an intra-site variance plus inter-site covariance decomposition, reducing to
+\eqref{eq:I-2c-id} at zero covariance; adding cycle-conservation constraints to
+the dynamic envelope is the analogous open problem for Part~II. Second,
+extending the competition-number ceiling to $\Ctwo$ products beyond ethylene
+will modify the electron-per-carbon mapping between $S_{\Ctwo}$ and $\fe_{\Ctwo}$
+in \eqref{eq:I-fe}. Third, pairing machine-checked structural no-go theorems with
+descriptor screening enables pre-DFT filtering, focusing electronic-structure
+calculations on mechanisms not already excluded by kinetic structure. Fourth,
+for Part~III, digitized experimental case studies with public provenance, an
+extension of the cone to zero-electron steps via effective-step reduction, and
+nonlinear network generalizations beyond the linear tree expansion remain open.
+
+% ============================================================================
+\section{AI assistance, acknowledgments, and availability}\label{sec:ai}
+
+\paragraph{AI assistance and scholarly responsibility.}
+Project supervision and full scholarly responsibility rest with Keqin Hu (Oasis
+Era, \texttt{hkq@lvzhou.tech}), who verified every mathematical claim, formal
+statement, citation, and numerical value and takes sole responsibility for
+submission. Collaborative large language models---\textbf{Gemini},
+\textbf{Claude}, and \textbf{GPT}---served strictly as working tools in four
+bounded roles: (i)~proposing and critiquing candidate inequalities and
+counterexamples (accepted only after human-reviewed proof or Lean~4 kernel
+verification); (ii)~drafting and debugging Lean~4 proof scripts (certified
+mechanically by the kernel rather than trusted); (iii)~adversarial cross-model
+review of the formalization and numerical checks to expose unproved claims or
+mis-stated hypotheses; and (iv)~assisting with LaTeX drafting, figure layout,
+and bibliographic verification under Keqin Hu's editing. No LLM is credited as
+an author.
+
+\paragraph{Acknowledgments.}
+We thank the Lean~4 and Mathlib communities for the verification infrastructure,
+and gratefully acknowledge the collaborative AI assistance of \textbf{Gemini},
+\textbf{Claude}, and \textbf{GPT} within the bounded roles above.
+
+\paragraph{Data and code availability.}
+The formal Lean~4 developments are archived in
+\path{lean/Conjectures/ElectrocatalysisGlobalLimits/} (static),
+\path{lean/Conjectures/DynamicElectrocatalysis/} (dynamic), and
+\path{lean/Conjectures/MechanismFalsification/} (mechanism falsification). The
+open-source Python toolkits are archived under
+\path{studies/electrocatalysis-limits/tools/dynamic_electrocatalysis/} and
+\path{studies/electrocatalysis-limits/tools/mechanism_falsify/}; both are pure
+CPU packages (standard library plus NumPy/SciPy/Matplotlib) with no network
+access. The accompanying manuscript package contains all LaTeX sources,
+PGFPlots figure sources, and closed-form tabulated datasets. The immutable
+pre-consolidation snapshots of the three original preprints are preserved in the
+repository tag \texttt{v3.1-pre-consolidation-archive}. All numerical values
+reported in the manuscript are taken from persisted evidence artifacts or
+evaluated from certified closed forms; values not publicly reported by the
+original experimental papers are explicitly labelled as assumptions and are never
+presented as measurements.

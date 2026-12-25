@@ -1,113 +1,169 @@
-# 非平衡多步电催化中的严格全局动力学–热力学极限
+# 非平衡多步电催化中的严格全局极限：静态天花板、周期脉冲包络与宏观极化曲线无参排伪
 
-> **一句话核心结论**：任意理想 $m$ 步单环电催化机理的 Christiansen 分母本质上是关于过电位的 Gibbs 指数族；由此可证明三套全局极限——单位电子步（$n_i=1$）下任意步数与线性标度律下的绝对活性上限（非均质调和界另需 $m\ge2$、$\alpha_i\in(0,1)$）、任意实电子数下单环路 Tafel 斜率单调递增的负方差禁行定理，以及七步双分子 $\mathrm{CO_2RR}(\mathrm{C_1}/\mathrm{C_2})/\mathrm{HER}$ 网络的紧致竞争数选择性上限与非线性弹性压缩律，全部 51 条顶层定理声明均在 Lean 4.36.0 中通过内核验证。
+> **一句话核心结论**：对任意理想 $m$ 步单环电催化机理，Christiansen 分母本质上是关于过电位的 Gibbs 指数族；由此可证明三套相互印证的全局极限与诊断理论——静态 Sabatier/线性标度/Tafel 曲率/竞争数选择性极限（Part I）、周期脉冲包络与纯电势 No-Go、结合能调控、平均极限与电容频率截止（Part II）、以及从宏观极化曲线无参排伪机理族的输运耦合 Tafel 曲率、Frumkin 阈值与端到端两步反演、无 RDS 阶数–传递系数锥与生成树响应盒（Part III）。全部核心定理均在 Lean 4.36.0 中通过内核验证。
 
-- **英文原题**：*Strict Global Kinetic–Thermodynamic Limits in Nonequilibrium Multi-Step Electrocatalysis*（FormalChem Collaboration, Preprint, 19 pp.）
-- **论文正文**：[`main.pdf`](paper/main.pdf)（源码入口 [`main.tex`](paper/main.tex)）
-- **Lean 4 形式化源码**：[`lean/Conjectures/ElectrocatalysisGlobalLimits/`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/)（顶层审计入口 [`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean)）
-
----
-
-## 一、背景与三道理论障碍
-
-电催化反应速率同时受两类信息支配：**平衡热力学**决定了催化剂表面能储存多少中间体自由能，而**非平衡动力学**决定了在有限驱动力（过电位 $\eta$）下表面循环能运转多快。长期以来，两者被割裂在两套互不相通的语言中，给析氧反应（OER）和二氧化碳电还原（$\mathrm{CO_2RR}$）留下了三道顽固的理论障碍：
-
-1. **氧化物 OER 的线性标度高墙与单项截断误差**。在经典的四步氧化物 OER 机理（$*\to {}^{*}\mathrm{OH}\to {}^{*}\mathrm{O}\to {}^{*}\mathrm{OOH}\to *$）中，DFT 计算揭示了近乎普适的吸附能线性标度关系 $\Delta G_{*\mathrm{OOH}}-\Delta G_{*\mathrm{OH}}\approx 3.20\ \mathrm{eV}$。扣除平衡电位 $U_{\rm eq}=1.23\ \mathrm{V}$（vs. RHE）下两步质子–电子转移的理想可逆功 $2eU_{\rm eq}=2.46\ \mathrm{eV}$，仍剩余不可消除的超额跨度 $\delta = 0.74\ \mathrm{eV}$，即经典热力学壁垒 $\eta_{\rm TD}=\delta/(2e)=0.37\ \mathrm{V}$。但这只是平衡态（$\eta=0$）的陈述：在 $\eta=0.8\ \mathrm{V}$ 等真实工作过电位下，这道热力学壁垒会造成多大的**动力学电流折损**？此外，微动力学稳态电流由包含 $m^2$ 项的 Christiansen 分母控制，学界常用最大单项截断（如能跨模型启发式）来近似它——这种近似在最关键的标度律构型上究竟会产生多大系统性误差？
-2. **Tafel 斜率弯曲的机理归因争议**。在氧化物 OER 实验中，高过电位下经常观察到 Tafel 斜率 $b(\eta)$ 向下弯曲（变小），研究者常将其解释为晶格氧参与机制（LOM）开启的信号。但逻辑上需要一个严格的边界判断：单凭一条理想单环吸附物演化路径（无论多少步、如何分配每步电子数与能垒），到底有没有可能通过参数调优“凑”出随过电位递减的 Tafel 斜率？
-3. **铜催化 $\mathrm{CO_2}$ 还原的非线性选择性瓶颈**。铜电极上向 $\mathrm{C_2}$ 产物（如乙烯）转化的关键步骤涉及两个吸附 ${}^{*}\mathrm{CO}$ 的质子耦合二聚。由于速率与 ${}^{*}\mathrm{CO}$ 覆盖率呈二次关系，体系脱离了线性 Markov 跳变过程的响应框架：如何给出不依赖参数拟合的 $\mathrm{C_2}/\mathrm{C_1}$ 分支比绝对上限，以及覆盖率竞争对电位敏感度的定量调制规律？
-
-本文证明，热力学标度律与非平衡微动力学之间的落差并非难以估算的经验因子，而是可以直接写成精确闭式定理的数学结构。
+- **英文原题**：*Strict Global Limits in Nonequilibrium Multi-Step Electrocatalysis: Static Ceilings, Periodic Envelopes, and Parameter-Free Mechanism Falsification from Macroscopic Polarization Curves*
+- **整合来源**：本综合长文整合原三篇独立预印本 aiXiv `2612.09682`（静态极限，Part I）、`2612.09695`（周期动态极限，Part II）、`2612.09700`（宏观曲线无参排伪，Part III）；三篇分篇快照完整保留于不可变标签 `v3.1-pre-consolidation-archive`。全部核心定理、精确常数、量词前提与信任边界均予保留，跨篇记号统一见 `paper/sec_models.tex`（PDF 表 1，p. 12）。
+- **论文正文**：[`main.pdf`](paper/main.pdf)（69 页，A4；源码入口 [`main.tex`](paper/main.tex)）
+- **三套 Lean 4 形式化源码**：
+  - [`lean/Conjectures/ElectrocatalysisGlobalLimits/`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/)（Part I，顶层审计入口 [`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean)）
+  - [`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（Part II，[`Statement.lean`](../../lean/Conjectures/DynamicElectrocatalysis/Statement.lean)）
+  - [`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（Part III，[`Statement.lean`](../../lean/Conjectures/MechanismFalsification/Statement.lean)）
+- **工具包**：[`tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)（8 个文件）与 [`tools/mechanism_falsify/`](tools/mechanism_falsify/)（9 个文件），说明见 [`tools/README.md`](tools/README.md)
 
 ---
 
-## 二、核心结论速览
+## 一、统一理论主线
 
-将 Butler–Volmer 速率代入任意 $m$ 步单环稳态解（定理 C1–C2），可将 Christiansen 分母写作关于无量纲过电位 $u=f\eta$（其中 $f=F/(RT)$）的指数和：
+三部分并非三个独立应用，而是同一微动力学结构的三个投影。对理想 $m$ 步单环机理，Christiansen 分母 $\mathcal{Z}(\eta)$ 是电化学长度 $X(i,j)$ 上有限测度的 Laplace 变换，稳态电流为 Nernst 因子 $1-e^{-n_ef\eta}$ 除以 $\mathcal{Z}(\eta)$。由此：
 
-$$
-J(\eta) \;=\; \frac{1 - e^{-n_e f\eta}}{\displaystyle\sum_{i=0}^{m-1}\sum_{j=0}^{m-1}\exp\!\big(L_0(i,j) - X(i,j)\,f\eta\big)},
-\qquad
-\frac{1}{f}\frac{\mathrm{d}\widetilde\alpha_{\rm app}}{\mathrm{d}\eta} \;=\; -V(\eta) \;\le\; 0 .
-$$
+1. **Part I（静态极限）**：在单位电子步 $n_i=1$ 下，热力学极限反映该测度的支撑——无构型依赖的 Sabatier 与双对角调和天花板、氧化物线性标度约束下的精确 $1/670$ 动力学折损，以及单项截断误差严格大于 2 倍的下界；对任意实电子数，负方差恒等式给出单环 Tafel 斜率严格递增的禁行定理；双分子 $\mathrm{CO_2RR}(\mathrm{C_1}/\mathrm{C_2})/\mathrm{HER}$ 网络给出紧致竞争数上限与弹性压缩律。
+2. **Part II（周期动态）**：任意周期占据测度被逐点速率包络处的静态单环通量控制（定理 II.U），与波形、周期、频率和步数无关；纯电势控制下得到含静态 Sabatier/异质调和天花板的 No-Go（推论 II.1）；结合能调控下得到显式包络、精确两步线性标度闭式与静态可实现性 No-Go（推论 II.2）；平均极限 II.A1–II.A3 给出精确凸性阈值 $u_c=2\ln[(1-\alpha)/\alpha]$；慢脉冲选择性由电流加权平均控制（II.C1）；器件能效与自发电池净功率给出频率截止（II.D2、II.D2b）。
+3. **Part III（宏观曲线无参排伪）**：Tafel 曲率符号、吸引 Frumkin 相互作用的反演下界、反应级数–传递系数锥构成三个宏观曲线不变量，无需速率决定步或拟合微观速率常数。定理 III.A 证明任意理想可逆单环耦合一级多物种 Nernst 边界层与串联电阻 $R_u\ge0$ 时 $\dd^2\ln j/\dd\eta^2\le0$（含光滑边界层版本与单向保守的 M7 规则）；定理 III.B 给出准平衡与两步全动力学的精确 Frumkin 阈值、端到端隐式支验证及峰值曲率反演；定理 III.C 给出无 RDS 的阶数–传递系数锥、并联选择性斜率盒与曲率逃逸，以及任意线性网络的生成树响应盒与射线方差恒等式。
 
-这里 $X(i,j)=N(j\to i)+\alpha_i n_i$ 是路径 $j\to i$ 的有效电化学长度，$V(\eta)$ 是 $X(i,j)$ 在归一化 Christiansen 权重 $w_{ij}=\mathcal{T}_{ij}/\mathcal{Z}$ 下的 Gibbs 方差。整篇论文的三大定理族均由此生长出来（与 19 页 `main.pdf` 一一对应）：
+---
 
-| 模块与定理 | 核心数学结论 | 物理化学含义与关键定量常数 |
+## 二、核心结论速览（对应 69 页 `main.pdf`）
+
+| 部分与定理 | 核心数学结论 | 物理化学含义与关键定量常数 |
 |---|---|---|
-| **基础框架**<br>引理 C0、定理 C1–C3 | 稳态存在唯一性；$\mathcal{Z}(\eta)$ 的指数族表示；$m=4$ 时与 16 项 OER 基准严格恒等 | 分子 $1-e^{-n_e f\eta}$ 仅含 Nernst 驱动力，全部机理信息封装于 $m^2$ 项配分函数 $\mathcal{Z}$ |
-| **定理族 1：Sabatier 与线性标度极限**<br>定理 1A、1A-het、1B（单位电子步 $n_i=1$；非均质界需 $m\ge2,\ \alpha_i\in(0,1)$） | 均质 $\alpha$ 下全局上限 $J\le\frac{\bar\nu_G}{m}e^{-\beta\bar E_a}e^{\alpha u}(1-e^{-u})$（$m\ge2$ 等号当且仅当所有 $G_i^0$ 及 $\nu_ie^{-\beta E_{a,i}}$ 简并）；非均质 $\alpha_i\in(0,1)$ 退化为双对角调和上限；四步 OER 标度约束下双区上限在 $u_\times=\frac{D}{2}-\frac{\ln(2c(\alpha))}{\alpha}$ 相交 | $\eta_\times=\eta_{\rm TD}\iff\alpha=\tfrac12$；在 $\delta=0.74\ \mathrm{eV}$、$298.15\ \mathrm{K}$ 时，$\alpha=\tfrac12$ 统一上限在所有过电位下均低于无约束上限，高过电位比值饱和于 $2e^{-\beta\delta/4}\approx 1/670.07$；中心标度族中单项截断在所有 $\eta>0$ 下高估电流 $>2$ 倍（$\ell=2u$ 处峰值 $3.99993$） |
-| **定理族 2：Tafel 曲率禁行与并联逃逸**<br>定理 2A、2B、2C | 全局包络 $\alpha_{\min}\le\widetilde\alpha_{\rm app}\le m-1+\alpha_{\max}$（$n_i\equiv 1$ 时）；精确负方差恒等式 $\frac1f\widetilde\alpha_{\rm app}'=-V$ 与无分支二分法 $V=0\iff m=1$；严格对数凹性 $\frac{1}{f^2}(\ln J)''=-V-\frac{n_e^2 e^{n_e f\eta}}{(e^{n_e f\eta}-1)^2}<0$；双通道并联恒等式 $\frac{1}{f^2}(\ln(J_1+J_2))''=p_1c_1+p_2c_2+p_1p_2(a_1-a_2)^2$ | 只要 $\alpha_{\rm app}>0$（当 $n_i,\alpha_i\ge0$ 时对整个 $(0,\infty)$ 全局成立），任意理想单环 Langmuir 机理的 Tafel 斜率必严格递增，绝不可能向下弯曲；双热中性环路解析见证在 $\eta_0=\ln 64$ 处达到正曲率 $+\frac{1}{16}-\frac{64}{63^2}\approx +0.046375$ |
-| **定理族 3：双分子 $\mathrm{CO_2RR}$ 选择性**<br>定理 3A、3B、3C | 七步 $\mathrm{CO_2RR}(\mathrm{C_1}/\mathrm{C_2})/\mathrm{HER}$ 网络正稳态唯一；竞争数 $\chi=\frac{k_2 k_A^+}{k_1^2(1+r_H)}$ 控制紧致上限 $R=\frac{J_{\mathrm{C_2}}}{J_{\mathrm{C_1}}}<\frac{2\chi}{1+\sqrt{1+8\chi}}$ 且在正速率下 $\varepsilon$-可达；弹性压缩恒等式 $\frac1f(\ln c^\star)'=-\frac{(1-\gamma_{\rm nl})q_1'+\gamma_{\rm nl}q_2'}{1+\gamma_{\rm nl}}$ | 碳选择性满足 $S_{\mathrm{C_2}}<1-\frac{2}{1+\sqrt{1+8\chi}}$（且严格大于同条件下的 $\mathrm{FE}_{\mathrm{C_2}}$）；高 $\chi$ 区上限呈 $\sqrt{\chi/2}$ 亚线性增长；二聚权重 $\gamma_{\rm nl}=Q_2(c^\star)^2\in(0,1)$ 将共同电位敏感度压缩为 $(1+\gamma_{\rm nl})^{-1}\in(\tfrac12,1)$ |
+| **基础框架**<br>Part I：引理 I.C0、定理 I.C1–I.C3（pp. 11–13） | 稳态存在唯一性；$\mathcal{Z}(\eta)$ 的指数族表示；$m=4$ 时与 16 项 OER 基准严格恒等 | 分子 $1-e^{-n_ef\eta}$ 仅含 Nernst 驱动力，全部机理信息封装于 $m^2$ 项配分函数 $\mathcal{Z}$ |
+| **Part I 定理族 1：Sabatier 与线性标度极限**<br>定理 I.1A、I.1A-het、I.1B（pp. 13–17） | 单位电子步 $n_i=1$ 下均质 $\alpha$ 全局上限 $J\le\frac{\bar\nu_G}{m}e^{-\beta\bar E_a}e^{\alpha u}(1-e^{-u})$；非均质 $\alpha_i\in(0,1)$ 双对角调和上限；四步 OER 标度约束 $G_3^0-G_1^0=\delta$ 下双区上限在 $u_\times=\frac D2-\frac{\ln(2c(\alpha))}{\alpha}$ 相交 | $\eta_\times=\eta_{\rm TD}\iff\alpha=\tfrac12$；$\delta=0.74$ eV、$298.15$ K 时 $\alpha=\tfrac12$ 统一上限高过电位比值饱和于 $2e^{-\beta\delta/4}\approx1/670.07$；中心标度族中单项截断在所有 $\eta>0$ 下高估电流 $>2$ 倍（峰值 $3.99993$） |
+| **Part I 定理族 2：Tafel 曲率禁行与并联逃逸**<br>定理 I.2A–I.2C（pp. 16–20） | 全局包络 $\alpha_{\min}\le\widetilde\alpha_{\rm app}\le m-1+\alpha_{\max}$；精确负方差恒等式 $\frac1f\widetilde\alpha_{\rm app}'=-V$ 与 $V=0\iff m=1$；严格对数凹性 $\frac{1}{f^2}(\ln J)''=-V-\frac{n_e^2e^{n_ef\eta}}{(e^{n_ef\eta}-1)^2}<0$；双通道并联恒等式 $\frac{1}{f^2}(\ln(J_1+J_2))''=\varpi_1c_1+\varpi_2c_2+\varpi_1\varpi_2(a_1-a_2)^2$ | 只要 $\alpha_{\rm app}>0$（$n_i,\alpha_i\ge0$ 时对整个 $(0,\infty)$ 成立），任意理想单环 Langmuir 机理的 Tafel 斜率必严格递增；双热中性环路解析见证在 $\eta_0=\ln64$ 处达到正曲率 $+\frac1{16}-\frac{64}{63^2}\approx+0.046375$ |
+| **Part I 定理族 3：双分子 CO$_2$RR 选择性**<br>定理 I.3A–I.3C（pp. 19–22） | 七步网络正稳态唯一；竞争数 $\chi=\frac{k_2k_A^+}{k_1^2(1+r_H)}$ 控制紧致上限 $R<\frac{2\chi}{1+\sqrt{1+8\chi}}$ 且 $\eps$-可达；弹性压缩恒等式 $\frac1f(\ln c^\star)'=-\frac{(1-\gamma_{\rm nl})q_1'+\gamma_{\rm nl}q_2'}{1+\gamma_{\rm nl}}$ | 碳选择性 $S_{\mathrm{C_2}}<1-\frac{2}{1+\sqrt{1+8\chi}}$（严格大于同条件 $\mathrm{FE}_{\mathrm{C_2}}$）；高 $\chi$ 区上限呈 $\sqrt{\chi/2}$ 亚线性增长；二聚权重 $\gamma_{\rm nl}\in(0,1)$ 将共同电位敏感度压缩为 $(1+\gamma_{\rm nl})^{-1}\in(\tfrac12,1)$ |
+| **Part II 定理族 U 与推论 1–2**<br>引理 II.L、定理 II.U、推论 II.1–II.2、命题 II.1（pp. 24–27） | 任意周期占据测度满足 $J\le J_{\rm ss}(K^+,K^-)$（逐点包络速率）；纯电势脉冲满足 $\bar J\le J_{\rm ss}(\eta_{\max})$，并受一般 $n$ Sabatier/异质调和天花板控制；结合能调控包络及两步线性标度闭式 $\frac{q_0}{2}\psi_\alpha(u+\beta A_x)$ | 纯电势脉冲无法超过 $\eta_{\max}$ 处静态电流（单向 No-Go）；静态可实现性 No-Go 表明打破静态顶需要混合符号 LSR 斜率或离开线性单点模型；两步 LSR 示例最大放大界 $\psi_\alpha(2)/\psi_\alpha(1)=2.255$，快极限 $0.5876$（$1.1276\times$ 静态顶） |
+| **Part II 平均极限、选择性与器件截止**<br>定理 II.A1–II.A3、II.A2$'$、II.C1、II.D2、II.D2b（pp. 27–32） | 慢脉冲 No-Go；快极限精确公式与等号条件；凸性阈值 $u_c=2\ln[(1-\alpha)/\alpha]$；异质快脉冲界；慢脉冲 FE 为静态 FE 的电流加权平均；$f_{\rm sw}\le f_{\max}(\epsilon_{\rm e,t})=\frac{n_{\rm tot}eJ_{\max}(E_{\rm thermo}/\epsilon_{\rm e,t}-E_{\rm cell})}{C_{\rm dl}(\Delta E)^2}$ | $\alpha\ge\tfrac12$ 时快脉冲相对平均电势严格 Jensen 增益；$\alpha<\tfrac12$ 且相位位于 $(0,u_c)$ 时严格 Jensen 损失；D2 截止需 $\epsilon_{\rm e,t}<E_{\rm thermo}/E_{\rm cell}$；D1/D2/D7 示例截止分别 $0$ / $26.29$ / $119.20$ Hz（标称 $C_{\rm dl}=20~\mu\mathrm{F\,cm^{-2}}$） |
+| **Part III 定理族 A：输运耦合曲率 No-Go**<br>定理 III.A1–III.A4、III.A3$'$（pp. 37–40） | 对数通量核联合凹性 $\nabla^2\mathcal{G}=-\frac{e^u}{(e^u-1)^2}aa^\top-\mathrm{Cov}_w(M)\preceq0$；耦合一级多物种边界层恒等式；Koutecký–Levich 与常阶数推论；欧姆降恒等式 $\frac{\dd^2M}{\dd E_{\rm meas}^2}=\frac{\kappa'-R_uj\kappa^3}{(1+R_uj\kappa)^3}$ | 任意理想可逆单环 + 一级 Nernst 输运 + $R_u\ge0$ 均有非正 Tafel 曲率；测得正曲率可单向排伪整个机理族；$R_u$ 只具单向保守性（M7：正曲率仍是有效证据，负曲率不能排除被掩盖的真正曲率） |
+| **Part III 定理族 B：Frumkin 阈值与反演**<br>定理 III.B1–III.B3、III.B2$'$（pp. 40–43） | 排斥 $g\ge0$ 严格负曲率；吸引 $g=-\Gamma$ 准平衡正曲率充要条件 $\Gamma>1/\max(\gamma,1-\gamma)\in[1,2]$；两步全动力学 $\Gamma>1/\max(\gamma_1,\gamma_2)$，$\alpha_1=\alpha_2$ 恒为零；峰值曲率反演 $\Gamma\ge\Gamma_{\min}(\mathfrak{m})$ 与三次下界 $\Gamma_{\rm lo}(\mathfrak{m})=4(1-y_*)$，$4\mathfrak{m}y^3+4y-3=0$ | 反演为条件下界：若仍尝试用单环准平衡 Frumkin 模型解释正曲率，则吸引强度至少为 $\Gamma_{\rm lo}(\mathfrak{m})$；若反演值接近或超过稳定支上限 $4$，则排除稳定单值 Frumkin 单环；表 4（p. 42）高精度核验偏差 $\le5.0\times10^{-11}$ |
+| **Part III 定理族 C：阶数–$\alpha$ 锥与线性网络**<br>定理 III.C1–III.C3（pp. 42–45） | 全电化学单环 $r_-^{(k)}\alpha_{\rm app}\le p_k\le r_+^{(k)}\alpha_{\rm app}$，$r_-^{(k)}=\min_i\varsigma_{i,k}/n_i$，$r_+^{(k)}=\max_i\varsigma_{i,k}/(\alpha_i n_i)$；并联曲率恒等式与选择性斜率盒；任意强连通线性网络生成树盒 $\Delta_{\rm tree}(T_{\min})\le F_{\rm vec}\le\Delta_{\rm tree}(T_{\max})$，射线导数 $=\mathrm{Var}(\Delta_{\rm tree})$ 且受 Popoviciu 界控制 | 零电子化学步或 $\alpha_i>1$ 破坏 C1 锥（明确反例）；并联支路以方差项逃逸曲率 No-Go；C3 桥接至主方程平稳律并给出 `responseBox` 外的精确排伪；主优势族极限不断言取到盒端点（$K_3$ 反例） |
 
 ---
 
-## 三、证明主线：三个关键动力学机制
+## 三、证明主线与关键结构
 
-整套理论并不依赖繁复的数值拟合，而是抓住三个简洁的代数与统计物理结构：
+整套理论不依赖数值拟合，而依赖三个代数与统计物理结构：
 
 ```mermaid
 flowchart TD
-    A["多步电催化微动力学方程"] --> B["单环路 m 步网络 (定理 C1-C2)"]
-    A --> C["七步双分子 CO2RR/HER 网络 (定理 3A)"]
+    A["多步电催化微动力学方程"] --> B["单环 m 步网络 (I.C1-C2)"]
+    A --> C["七步双分子 CO2RR/HER 网络 (I.3A)"]
+    A --> D["周期占据测度 / 有限相位轨道 (II.U)"]
+    A --> E["多反应物单环 + 一级 Nernst 层 + Frumkin (III.A-B)"]
 
-    B --> D["Christiansen 分母 Z(eta) = 指数族配分函数"]
-    D --> E["按路径长度 d 分组 + Jensen / 调和权重消元"]
-    E --> F["Sabatier 全局上限与 1/670 标度律折损 (定理 1A, 1A-het, 1B)"]
+    B --> F["Christiansen 分母 Z(eta) = 指数族配分函数"]
+    F --> G["按路径长度 d 分组 + Jensen / 调和权重消元"]
+    G --> H["Sabatier / 调和 / 1/670 标度折损 (I.1A-1B)"]
+    F --> I["-ln Z 二阶导数 = 负方差 -V(eta)"]
+    I --> J["单环严格对数凹性与 Tafel 禁行 (I.2A-2B)"]
+    J --> K["并联方差竞争项 (I.2C, III.C2)"]
 
-    D --> G["负对数配分函数二阶导数 = 负方差 -V(eta)"]
-    G --> H["单环严格对数凹性与 Tafel 禁行定理 (定理 2A-2B)"]
-    H --> I["双通道并联方差竞争项 p1*p2*(a1-a2)^2 > 0 (定理 2C)"]
+    C --> L["二次位点守恒 Q2 c^2 + Q1 c = 1"]
+    L --> M["剥离正松弛项 -> R + 2R^2 < chi (I.3B)"]
+    L --> N["隐函数对数微分 -> (1+gamma_nl)^(-1) 弹性压缩 (I.3C)"]
 
-    C --> J["位点守恒二次方程 Q2*c^2 + Q1*c = 1"]
-    J --> K["剥离正松弛项 -> R + 2*R^2 < chi (定理 3B)"]
-    J --> L["隐函数对数微分 -> (1 + gamma_nl)^(-1) 弹性压缩 (定理 3C)"]
+    D --> O["符号传播引理 + 占据测度包络"]
+    O --> P["纯电势 No-Go / 结合能包络 / 平均极限 / D2 截止 (II.1-2, A1-A3, D2)"]
+
+    E --> Q["联合凹性 + 耦合边界层恒等式 + M7"]
+    Q --> R["Frumkin 阈值与反演 / 阶数-α 锥 / 生成树盒 (III.A-C)"]
 ```
 
-### 1. 路径长度分组与“零自由度”消元（Suite 1）
-本节均在单位电子步 $n_i=1$ 下进行（Suite 2 的 Tafel 代数结论保留任意实 $n_i$；非均质调和界另需 $m\ge2$、$\alpha_i\in(0,1)$）。在均质传递系数 $\alpha$ 下，将 $m^2$ 项分母按循环步距 $d=d(j,i)$ 分成 $m$ 条对角线。由于循环闭合条件 $\sum_i\Delta G_i^0=0$，每条对角线上所有中间体自由能 $G_i^0$ 在求算术平均时**精确抵消**；再对每条对角线施加带严格等号条件的指数加权 Jensen 不等式（引理 C0），立刻得到不依赖任何中间体能量的全局 Sabatier 上限——并明确给出了“破除标度律”的物理边界：改变吸附能只能把催化剂推向简并最优点，无法抬高由 $(\bar\nu_G,\bar E_a,\alpha)$ 决定的天花板。当 $\alpha_i$ 异质时，改用倒数权重 $p_i^{(0)}\propto 1/\alpha_i$ 构造位移指数，同样在 $d=0$ 与 $d=m-1$ 两条不相交对角线上消去所有 $G_i^0$，自然导出调和平均 $\bar\alpha_H$——就像串联电阻由电导的调和平均决定一样。
-
-在四步 OER 施加 $G_3^0-G_1^0=\delta$ 后，仅剩一个自由描述符 $x=\beta(G_2^0-G_1^0)$。选取分母中的三项 $\{\mathcal{T}_{1,1},\mathcal{T}_{2,1},\mathcal{T}_{2,2}\}$ 做加权几何平均，就能将 $x$ 精确消去，分别得到高、低过电位两段上限及其在 $\alpha=\tfrac12$ 处的统一闭式上限；而在中心标度族中，精确恒等式 $\mathcal{T}_{1,1}+\mathcal{T}_{2,1}=\mathcal{T}_{2,2}=B$ 使得仅靠这三项便贡献了 $2B$，从而在 $\ell\le 2u$ 与 $\ell>2u$ 两个区间内严格压制单项截断，保证 $\mathcal{Z}/M>2$ 恒成立。
-
-### 2. 负对数配分函数二阶导数即负方差与并联竞争逃逸（Suite 2）
-从统计力学视角看，$\mathcal{Z}(\eta)=\sum_{i,j}\exp(L_0(i,j)-X(i,j)f\eta)$ 就是以 $u=f\eta$ 为逆温度、以电化学长度 $X(i,j)$ 为“能量”的有限配分函数。因此 $-\ln\mathcal{Z}$ 对 $f\eta$ 的一阶导数给出均值 $\widetilde\alpha_{\rm app}=\langle X\rangle$，而 $\widetilde\alpha_{\rm app}$ 对 $f\eta$ 的导数（即 $-\ln\mathcal{Z}$ 的二阶导数）精确等于**负方差** $-V(\eta)\le 0$（等价地，$\ln\mathcal{Z}$ 的二阶导数为 $+V(\eta)\ge 0$，正如正则系综比热恒非负一样）。更妙的是，只要步数 $m\ge 2$ 且总电子数 $n_e>0$，必存在某个 $n_k\ne 0$，令 $i=k+1\ne k$ 即可直接构造 $X(i,k)-X(i,i)=n_k\ne 0$，无需任何电子数符号假设便证明 $V(\eta)>0\iff m\ge 2$。叠加 Nernst 逆反应极点的严格负二阶导数，单环体系的对数电流必然严格凹。
-
-要打破这一负方差约束，就必须脱离单配分函数结构。当两个独立位点群体并联输出总电流 $I=J_1+J_2$ 时，总对数电流的二阶导数多出一个非负的**通道间方差竞争项** $p_1p_2(a_1-a_2)^2$——在两条通道电流相当的过渡区，快通道权重上升产生正的通道间方差项，从而压过单通道的负曲率，使表观斜率变陡（Tafel 斜率变小）。
-
-### 3. 松弛项剥离与二次覆盖率守恒（Suite 3）
-在七步双分子 $\mathrm{CO_2RR}/\mathrm{HER}$ 网络中，消元将五种表面物种归结为关于 ${}^{*}\mathrm{CO}$ 覆盖率 $c^\star$ 的二次位点守恒方程 $Q_2(c^\star)^2+Q_1c^\star=1$。将该恒等式按 $(k_1,k_2)$ 重组，可精确拆分为 $\chi^{-1}(R+2R^2)+\mathrm{slack}=1$：由于解吸、空位与下游中间体组成的松弛项 $\mathrm{slack}$ 严格为正，立刻得到 $R+2R^2<\chi$ 及平方根上限；进一步令 $k_1=k_{1d}=M$、$k_2=k_{2d}=\chi_0 M^2$（$M\to\infty$），松弛项趋于零而所有速率保持严格为正，证明该上限在物理允许域内紧致可达。
-
-对 $Q_2(c^\star)^2+Q_1c^\star=1$ 两边取电位对数微分时，二次项的导数系数产生额外因子 $2$，使分母由 $1$ 变为 $Q_1c^\star+2Q_2(c^\star)^2=1+\gamma_{\rm nl}$。这相当于一种**自缓冲负反馈**：当二聚占据主导（$\gamma_{\rm nl}\to 1$）时，表面每生成一个 ${}^{*}\mathrm{OCCOH}$ 会同步消耗两个 ${}^{*}\mathrm{CO}$，从而把 ${}^{*}\mathrm{CO}$ 覆盖率对外部电位的弹性响应精确减半。
+- **路径长度分组与零自由度消元（Part I, Suite 1）**：均质 $\alpha$ 下按循环步距 $d=d(j,i)$ 将 $m^2$ 项分母分成 $m$ 条对角线，循环闭合 $\sum_i\Delta G_i^0=0$ 使每条对角线上的中间体自由能算术平均精确抵消，再施加带等号条件的指数加权 Jensen 不等式（引理 I.C0），得到不依赖任何中间体能量的全局 Sabatier 上限。异质 $\alpha_i\in(0,1)$ 时改用倒数权重构造位移指数，在 $d=0$ 与 $d=m-1$ 两条不相交对角线上消去所有 $G_i^0$，自然导出调和平均 $\bar\alpha_H$。四步 OER 施加 $G_3^0-G_1^0=\delta$ 后仅剩一个自由描述符，三项加权几何平均消去 $x$，得到高、低过电位两段上限及其在 $\alpha=\tfrac12$ 的统一闭式；中心标度族中精确加倍恒等式保证 $\mathcal{Z}/\mathcal{M}>2$ 恒成立。
+- **负对数配分函数二阶导数即负方差（Part I, Suite 2；Part III, Theorem III.A）**：$\mathcal{Z}(\eta)=\sum_{i,j}\exp(L_0(i,j)-X(i,j)f\eta)$ 是以 $u=f\eta$ 为逆温度、以电化学长度 $X(i,j)$ 为“能量”的有限配分函数；$-\ln\mathcal{Z}$ 的一阶导数为 Gibbs 均值 $\widetilde\alpha_{\rm app}=\langle X\rangle$，二阶导数精确等于负方差 $-V(\eta)\le0$。多反应物情形进一步给出联合凹性 Hessian 恒等式与边界层耦合曲率恒等式，并证明一级 Nernst 输运与串联电阻只向保守方向推动曲率。
+- **二次位点守恒与松弛项剥离（Part I, Suite 3）**：七步双分子网络消元为关于 ${}^{*}\mathrm{CO}$ 覆盖率 $c^\star$ 的二次位点守恒方程 $Q_2(c^\star)^2+Q_1c^\star=1$，按 $(k_1,k_2)$ 重组为 $\chi^{-1}(R+2R^2)+\mathrm{slack}=1$，由 $\mathrm{slack}>0$ 得紧致上限，并由 $k_1=k_{1d}=M$、$k_2=k_{2d}=\chi_0M^2$ 的 $M\to\infty$ 极限证明 $\eps$-可达。隐函数对数微分产生额外因子 $2$，使分母变为 $1+\gamma_{\rm nl}$，给出自缓冲负反馈与敏感度压缩。
+- **周期占据测度包络与符号传播（Part II）**：若 $J>J^*$ 则 $\delta=\mu-\theta^*$ 满足 $\sum_i\delta_i=0$ 且每条边 $K_i^+\delta_i-K_i^-\delta_{i+1}>0$，符号传播引理 II.L 迫使 $\delta=0$ 矛盾；该论证对任意 $m$、任意波形、周期和频率成立。连续时间版本以显式闭合 $C^1$ 周期轨道假设结构为条件，不假设周期 ODE 解的存在唯一性。
+- **宏观曲线不变量与前提门控（Part III）**：正曲率单向排伪“理想单环 + 一级输运 + 排斥 Frumkin”族；若仍尝试单环准平衡 Frumkin 解释，反演给出吸引强度的条件下界；反应级数轴给出独立的 C1 锥。所有定理前提在 Python 诊断中一一对应为三态前提门（`satisfied`/`unknown`/`violated`），缺失前提绝不输出 `falsified`。
 
 ---
 
 ## 四、Lean 4 形式化与信任边界
 
-本工作在 **Lean 4.36.0 + Mathlib** 中构建了与论文结构严格一一对应的形式化库，共包含 **51 条顶层定理声明**，由 [`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean) 统一导出（本归档仓库通过 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py) 锁定声明摘要；并以 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh) 执行公理审计）：
+全部核心定理在 **Lean 4.36.0 + Mathlib** 中形式化，三套套件均以 `Statement.lean` 统一导出供单命令公理审计；全程开启 `-DwarningAsError=true`，零 `sorry`、零 `native_decide`、零自定义公理，全部声明仅依赖标准三条公理 `propext`、`Classical.choice`、`Quot.sound`。
 
-- **模块分布**：`Core`（5 条）、`CompatOER`（3 条）、`SabatierLSR`（18 条）、`TafelNoGo`（16 条）、`NonlinearCO2RR`（9 条），总计 $5+3+18+16+9=51$ 条。
-- **公理与编译洁净度**：全程开启 `-DwarningAsError=true`，零 `sorry`、零 `admitAx`、零自定义公理，全部声明仅依赖 Lean 标准三条公理（`propext`、`Classical.choice`、`Quot.sound`）。所有定量不等式均在连续实参数空间上全称量化，不含拟合常数，并在需要处将 $n_i\ge 0$、$\alpha_i\in[0,1]$ 等物理前提显式写入定理类型签名（如定理 2A(iii)、3B、3C）。
+| 套件 | 模块数 | 总行数 | 声明数 / 导出方式 |
+|---|---:|---:|---|
+| `ElectrocatalysisGlobalLimits`（Part I） | 6 | 4,826 | `Statement.lean` 导出 51 条顶层声明（Core 5、CompatOER 3、SabatierLSR 18、TafelNoGo 16、NonlinearCO2RR 9） |
+| `DynamicElectrocatalysis`（Part II） | 6 | 2,934 | `Statement.lean` 含 77 个别名（Defs 202、EnvelopeNoGo 1,472、MonotonicityAndLimits 736、SelectivityAndCapacitive 176、SlowModulation 173、Statement 175） |
+| `MechanismFalsification`（Part III） | 10 | 6,728 | 314 条源声明（229 `theorem`、6 `lemma`、74 `def`、4 `structure`、1 `abbrev`；含 `ChannelSelectivity.lean` 的 3 条定理与 1 个结构） |
+
+- **声明–定理对照**：附录 C（pp. 56–57）逐条列出 Part I 的 51 条声明；附录 D（pp. 57–60）列出 Part II 模块与声明对照（表 13–14）；附录 E（pp. 60–62）列出 Part III 模块架构（表 15）与定理清单（表 16–17）。全部标识符与行号已与当前 `.lean` 源码逐条核对。
+- **相对原预印本的源码更新**：Part III 当前树为 **10 个模块 6,728 行 314 条声明**，比原九模块预印本审计（6,657 行、310 条声明）多出 `ChannelSelectivity.lean`（71 行，3 条定理 + 1 个结构），用于单步局域细致平衡与选择性斜率；原九模块内容与标识符不变。
 
 ### 清晰的信任边界（什么已被内核证明，什么在内核之外）
 
-1. **双环路并联逃逸的解析见证边界**：在定理 2C(ii) 中，两个热中性四步环路 $P_1(\alpha_1=\tfrac14,\nu_1=1)$ 与 $P_2(\alpha_2=\tfrac34,\nu_2=\tfrac18)$ 在单点 $\eta_0=\ln 64$ 处各自严格对数凹（曲率 $-64/63^2$），而并联总电流达到精确正曲率 $\frac{1}{16}-\frac{64}{63^2}>0$。该单点恒等式与正号在 `Statement.lean` 中确已作为第 42 号声明（`thm2c_parallel_two_cycle_positive_curvature_witness`）经 Lean 内核检验；但从科学边界看，它是一个针对**两个互不竞争位点的独立通道的存在性解析见证**，不代表特定真实催化剂必然实现该结构，也不适用于共享位点的多路径网络；同时，图 2(b) 中曲线的数值最大值 $+0.053$（$\eta\simeq 5.05$）为双精度数值结果，并非内核证明值。
-2. **数值曲线与随机采样位于内核之外**：图 1–3 中的数值曲线、$2700$ 组（图 2a）与 $2200$ 组（图 3a）随机参数扫描、以及图 3(b) 的铜类示例火山参数均在 Lean 内核之外由认证闭式解用双精度计算得到（并通过线性求解、有限差分及 5 维 Newton–Raphson 独立交叉校验，残差 $\sim 10^{-16}$）。同样，将认证闭式解代入物理常数得到的十进制数值（如 $1/670.07$、$0.37\ \mathrm{V}$、$\beta=38.9217\ \mathrm{eV}^{-1}$、$D=28.802$、截断峰值 $3.99993$）属于核外数值评估；Lean 声明只包含精确表达式及其极限。
-3. **物理模型假设边界**：三套定理均基于理想 Langmuir 热力学（单一活性位点、恒定 Butler–Volmer 传递系数、无侧向相互作用、不含双电层/局部 pH 与传质耗尽）；Tafel 禁行定理是**单向排除**（观测到斜率变小可否定所有理想单环模型，但无法单独证实 LOM，仍须结合 $^{18}\mathrm{O}$ 同位素标记）；$u_\times$ 是两条**理论上限**的交点而非实验 Tafel 拐点预测；定理 3B 约束的是碳选择性 $S_{\mathrm{C_2}}$，而非含 $\mathrm{HER}$ 分流与电子数加权（乙烯 $6e^-$/C 对甲烷 $8e^-$/C）的法拉第效率 $\mathrm{FE}_{\mathrm{C_2}}$。
+1. **连续时间周期动态的条件性**：Lean 不形式化非自治 ODE 周期解的存在唯一性（也不形式化 Floquet 理论）。连续时间陈述以显式 `ContinuousPeriodicOrbit` 假设结构（单纯形上的闭合 $C^1$ 轨道、循环律、$\theta$ 与边通量可积）为条件；慢调制极限还依赖一族周期无界（$T_n\to\infty$）的闭合轨道及准静态占据几乎处处收敛，由 Mathlib 控制收敛定理证明 $\lim\bar J_{i,T}=\int_0^1J_{\rm ss}(\Delta G(s))\,\dd s\le\max J_{\rm ss}$。有限相位轨道（`FinitePeriodOrbit`、`BindingEnergyPulse`）给出无条件定理。
+2. **CO$_2$RR 选择性与 D2 截止的模型前提**：II.C1 慢脉冲选择性 No-Go 要求每个活跃脉冲相的总电子通量非负（$D_{{\rm tot},k}>0$），脉冲跨越阳极氧化/剥离区间时不得调用；II.D2 截止假设理想无能量回收方波电容模型 $P_{\rm cap}=C_{\rm dl}(\Delta E)^2f_{\rm sw}$ 且 $\epsilon_{\rm e,t}<E_{\rm thermo}/E_{\rm cell}$，省略 $R_sC_{\rm dl}$ 滤波与电容能量回收，因而只是该模型下的必要设计参考。
+3. **机制排伪定理的前提边界**：III.A 要求理想可逆单环、产物活度缓冲、$n_i\ge0$、$\varsigma_{i,k}\ge0$、一级 Nernst 层、$j<j_{L,k}$、$u>0$、$\varkappa_k=\partial_\sigma\mathcal{G}\ge0$（排除毒化型负反应级数）；正曲率仅在前提满足且数据位于正电流阳极支时构成排伪。产物累积仅在抽象对数通量核层面以分离的 reactant/product 符号覆盖。III.B 反演以单环准平衡 Frumkin 解释为条件，$\Gamma\to4$ 表示排除该模型而非更大的 $\Gamma$。III.C1 锥要求 $n_i>0$、$0<\alpha_i\le1$、$\varsigma_{i,k}\ge0$、$u>0$；零电子步与 $\alpha_i>1$ 有明确反例。III.C3 仅针对线性网络，主优势族极限不断言取到盒端点（$K_3$ 反例）。
+4. **内核之外的计算与统计层**：图 1–9 的全部数值曲线、$2700$/$2200$ 组随机参数扫描、合成验证场景、Monte Carlo 假阳性率、文献特征级演示以及认证闭式的十进制代入（如 $1/670.07$、$0.37$ V、$\beta=38.9217~\mathrm{eV}^{-1}$、$D=28.802$、截断峰值 $3.99993$）均在 Lean 内核之外计算。Part III 诊断的局部三次回归、数据驱动带宽选择与同时 sup-$t$ 95% 置信带属于 Python 统计层，不是 Lean 证明对象；零曲率边界零模型在 2% 噪声、120 点/浓度下的 200 次 Monte Carlo 经验假阳性率为 4.0%（A3）、4.0%（B1）、4.5%（C1）与 7.0%（任一族），相应 95% Wilson 区间见正文表 7（p. 47）。全部验证曲线均为确定性合成真值，三条文献条目为特征级演示（`raw_curve_digitized=false`），不伪造离散曲线或置信区间。
+5. **物理模型边界**：三部分均基于理想 Langmuir 热力学（单一活性位点、恒定 Butler–Volmer 传递系数、无侧向相互作用、不含双电层/局部 pH 与传质耗尽）；Tafel 禁行与曲率排伪均为**单向排除**（观测到斜率变小或正曲率可否定整个理想单环族，但无法单独证实 LOM，仍须结合 $^{18}\mathrm{O}$ 同位素标记等独立证据）；$u_\times$ 是两条**理论上限**的交点而非实验 Tafel 拐点预测；定理 I.3B 约束的是碳选择性 $S_{\mathrm{C_2}}$，而非含 HER 分流与电子数加权（乙烯 $6e^-$/C 对甲烷 $8e^-$/C）的法拉第效率 $\mathrm{FE}_{\mathrm{C_2}}$。
 
 ---
 
-## 五、科学意义、开放问题与快速导读路线
+## 五、工具包与复现
 
-### 意义与开放问题
-- **定量设计准则与代理模型正则化**：论文第 6 节将三套定理转化为可操作的筛选规则——例如用受限上限而非无约束 Sabatier 上限评估氧化物 OER；在 $\mathrm{CO_2RR}$ 中抑制 $\mathrm{C_1}$ 速率 $k_1$（因 $\chi\propto k_1^{-2}$）的对数杠杆是加速二聚 $k_2$ 的两倍；同时可将全局包络、对数凹性与选择性斜率包络作为凸投影硬约束嵌入机器学习电催化代理模型，并在运行昂贵的 DFT 计算之前用机检禁行定理预筛机理。
-- **三个自然延伸方向**：(1) 将单点方差恒等式推广至空间耦合多活性位点，分解为“位点内方差 + 位点间协方差”；(2) 将竞争数上限推广至乙醇、乙酸等其他 $\mathrm{C_2}$ 产物；(3) 刻画偏离精确线性标度等式后的“破标度空间”几何，并纳入覆盖率依赖吸附能 $G_i^0(\theta)$ 与传质耦合效应。
+工具目录为 [`studies/electrocatalysis-limits/tools/`](tools/)，包含两套仅用标准库 + NumPy/SciPy/Matplotlib、纯 CPU、无网络访问的工具（从原分篇目录原样复制，未含 `__pycache__`/`.pyc`；总说明见 [`tools/README.md`](tools/README.md)）：
 
-### 快速导读路线（对应 19 页 `main.pdf`）
+- **`dynamic_electrocatalysis/`（8 个文件）**：定理 II.U、推论 II.1–II.2、II.A2 凸性阈值、II.D2/II.D2b 截止、五物种 CO$_2$RR/HER 周期打靶与 D1–D8 实验图谱；命令行设计计算器 `pulsed_design_calculator.py` 与全流程 `run_benchmark.py`。
+- **`mechanism_falsify/`（9 个文件）**：定理 III.A–III.C 的前提门控诊断；局部三次回归/同时 sup-$t$ 置信带、Frumkin 反演、合成真值验证与文献特征级演示；CLI `falsify.py` 与验证入口 `validate.py`。
+
+在仓库根目录运行：
+
+```bash
+# Part II 工具：命令行设计计算器与自检
+PYTHONPATH=studies/electrocatalysis-limits/tools \
+python3 -B -m dynamic_electrocatalysis.pulsed_design_calculator --self-test
+
+# Part II 全流程（CO2RR 扫描 + D1-D8 图谱 + 图 + CLI 自检）
+PYTHONPATH=studies/electrocatalysis-limits/tools \
+python3 -B -m dynamic_electrocatalysis.run_benchmark --output-dir /path/to/exp_benchmark
+
+# Part III 诊断 CLI
+PYTHONPATH=studies/electrocatalysis-limits/tools \
+python3 -B -m mechanism_falsify.falsify --help
+
+# Part III 完整验证套件
+PYTHONPATH=studies/electrocatalysis-limits/tools PYTHONDONTWRITEBYTECODE=1 \
+python3 -B -m mechanism_falsify.validate \
+  --outdir /path/to/exp_validation --bootstrap 500 --mc-bootstrap 200 \
+  --mc-trials 30 --zero-curv-trials 200
+```
+
+三大 Lean 套件验证命令：
+
+```bash
+lake build Conjectures.ElectrocatalysisGlobalLimits.Statement
+lake build Conjectures.DynamicElectrocatalysis.Statement
+lake build Conjectures.MechanismFalsification.Statement
+```
+
+---
+
+## 六、科学意义与开放问题
+
+- **定量设计准则与代理模型正则化**：Part I 的三套定理转化为可操作的筛选规则——用受限上限而非无约束 Sabatier 上限评估氧化物 OER；在 CO$_2$RR 中抑制 C$_1$ 速率 $k_1$（因 $\chi\propto k_1^{-2}$）的对数杠杆是加速二聚 $k_2$ 的两倍；将全局包络、对数凹性与选择性斜率包络作为凸投影硬约束嵌入机器学习电催化代理模型，并在昂贵 DFT 之前用机检禁行定理预筛机理。
+- **周期动态设计规则**：Part II 的实验前检查清单（匹配静态基线、分离结合能调控与纯电势控制、快脉冲凸性阈值检验、显式电容能量预算、完整报告脉冲参数）与 D1–D8 图谱表明，最大报道增益（D1 $20\times$、D4 $33\times$、D7 $480\%$、D8 $1.4$–$2.5\times$）超过纯电势静态混合界，必须由固定 $G^0$ 单环模型之外的机制解释；D2 的 C$_2$H$_4$/乙醇增益温和而 CH$_4$ 增益伴随重构与局部 pH 变化；D5 为传质/重构，D6 为非法拉第过程。
+- **无参排伪与开放问题**：Part III 将问题从“哪个机理产生此 Tafel 斜率”转为“哪些机理族与整条曲线的曲率符号和阶数–$\alpha$ 锥不相容”。未来方向包括：将单点方差恒等式推广至空间耦合多活性位点（位点内方差 + 位点间协方差分解）；将竞争数上限推广至乙醇、乙酸等其他 C$_2$ 产物；刻画偏离精确线性标度等式后的“破标度空间”几何；为周期包络加入循环守恒约束以收紧界并给出有限频率内点共振的尖锐判据；以及带公开来源的数字化实验案例、零电子步的锥推广与非线性网络推广。
+
+---
+
+## 七、页码导读（69 页 `main.pdf`）
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键图表 / 对应 Lean 模块 |
 |---|---|---|
-| 10 分钟把握物理动机与全局脉络 | 第 1 节（pp. 1–3）、第 7 节（p. 16） | — |
-| 理解通用 $m$ 步指数族与 OER 基准兼容 | 第 2 节（pp. 3–4）：引理 C0、定理 C1–C3 | [`Core.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Core.lean)、[`CompatOER.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/CompatOER.lean) |
-| 精读 Sabatier 上限、1/670 折损与截断误差 | 第 3 节（pp. 5–8）：定理 1A、1A-het、1B；附录 A（p. 17） | 图 1（p. 8）；[`SabatierLSR.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/SabatierLSR.lean) |
-| 精读 Tafel 负方差禁行定理与并联逃逸 | 第 4 节（pp. 8–11）：定理 2A–2C | 图 2（p. 11）；[`TafelNoGo.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/TafelNoGo.lean) |
-| 精读七步 $\mathrm{CO_2RR}/\mathrm{HER}$ 竞争数与弹性压缩 | 第 5 节（pp. 10–14）：定理 3A–3C | 图 3（p. 14）；[`NonlinearCO2RR.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/NonlinearCO2RR.lean) |
-| 催化剂设计准则、代理模型约束与形式化审计 | 第 6 节（pp. 14–16）、附录 B–C（pp. 17–18） | 表 1（p. 15）、表 2（p. 17）、51 条声明索引（p. 18）；[`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean) |
+| 10 分钟把握统一动机、三部分结构与溯源 | 第 1 节（pp. 4–7） | — |
+| 统一模型与跨篇记号调和 | 第 2 节（pp. 7–12）；表 1（p. 12） | — |
+| Part I：通用指数族与 OER 基准兼容 | 第 3 节（pp. 11–13）：引理 I.C0、定理 I.C1–I.C3 | `ElectrocatalysisGlobalLimits/Core.lean`、`CompatOER.lean` |
+| Part I：Sabatier 上限、1/670 折损与截断误差 | 第 4 节（pp. 13–17）：定理 I.1A、I.1A-het、I.1B；附录 A（p. 55） | 图 1（p. 17）；`SabatierLSR.lean` |
+| Part I：Tafel 负方差禁行与并联逃逸 | 第 5 节（pp. 16–20）：定理 I.2A–I.2C | 图 2（p. 20）；`TafelNoGo.lean` |
+| Part I：七步 CO$_2$RR/HER 竞争数与弹性压缩 | 第 6 节（pp. 19–22）：定理 I.3A–I.3C | 图 3（p. 22）；`NonlinearCO2RR.lean` |
+| Part II：动态设定、No-Go 定位与三问 | 第 7 节（pp. 22–24） | — |
+| Part II：通用包络、纯电势 No-Go 与结合能包络 | 第 8 节（pp. 24–27）：引理 II.L、定理 II.U、推论 II.1–II.2、命题 II.1 | 图 4（p. 32）；`EnvelopeNoGo.lean`、`SlowModulation.lean` |
+| Part II：平均极限、慢脉冲选择性与电容截止 | 第 9–10 节（pp. 27–32）：定理 II.A1–II.A3、II.C1、II.D2–II.D2b | 表 2（p. 31）；`MonotonicityAndLimits.lean`、`SelectivityAndCapacitive.lean` |
+| Part II：D1–D8 图谱与周期打靶 | 第 11 节（pp. 32–36） | 图 5–6（pp. 33–34）；表 3（p. 34） |
+| Part III：模型、记号与定理清单 | 第 12 节（pp. 36–37） | — |
+| Part III：输运耦合曲率 No-Go 与 M7 | 第 13 节（pp. 37–40）：定理 III.A1–III.A4、III.A3$'$ | `Transport.lean` |
+| Part III：Frumkin 阈值与端到端两步反演 | 第 14 节（pp. 40–43）：定理 III.B1–III.B3、III.B2$'$ | 表 4（p. 42）、图 7（p. 43）；`FrumkinCurvature.lean`、`FrumkinEnvelope.lean` |
+| Part III：阶数–$\alpha$ 锥、并联盒与生成树响应 | 第 15 节（pp. 42–45）：定理 III.C1–III.C3 | 图 9（p. 49）；`ReactantOrders.lean`、`Selectivity.lean`、`TreeResponse.lean`、`CTMCTreeBridge.lean`、`ChannelSelectivity.lean` |
+| Part III：诊断架构、合成验证与文献演示 | 第 16 节（pp. 45–49）；第 17 节（pp. 49–51）；第 18 节（p. 51） | 表 5–9（pp. 46–48）、图 8（p. 47） |
+| 综合设计规则、代理约束与三套件审计 | 第 19 节（pp. 51–55）；第 20 节（p. 55） | 表 10（p. 53） |
+| 声明索引与附录 | 附录 A–F（pp. 55–62） | 表 11–12（p. 56）、表 13–14（pp. 59–60）、表 15–17（pp. 61, 68–69） |

@@ -1,18 +1,27 @@
 % ============================================================================
-%  Strict Global Kinetic-Thermodynamic Limits in Nonequilibrium Multi-Step
-%  Electrocatalysis
+%  Strict Global Limits in Nonequilibrium Multi-Step Electrocatalysis:
+%  Static Ceilings, Periodic Envelopes, and Parameter-Free Mechanism
+%  Falsification from Macroscopic Polarization Curves
 %
-%  From figs/, compile fig1.tex, fig2.tex and fig3.tex with Tectonic.
-%  Then run tectonic -X compile main.tex from this directory.
+%  Consolidated monograph integrating the three pre-consolidation preprints
+%  aiXiv 2612.09682 (static limits), 2612.09695 (dynamic limits), and
+%  2612.09700 (mechanism falsification); immutable snapshots are preserved
+%  under the tag v3.1-pre-consolidation-archive.
+%
+%  pdflatex-compatible source.  From figures/, compile the PGFPlots sources
+%  fig1.tex, fig2.tex, fig3.tex with Tectonic if regeneration is needed;
+%  then run tectonic -X compile main.tex (or pdflatex/bibtex/pdflatex x2).
 % ============================================================================
 \documentclass[11pt,a4paper]{article}
 
-\usepackage{amsmath}
-\usepackage{amsthm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{newtxtext,newtxmath}
 \usepackage{graphicx}
 \usepackage{longtable}
 \usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[nofont]{formalchem-paper}
 \usepackage{cleveref}
 
@@ -29,12 +38,14 @@
 % ---------------------------------------------------------------- typography
 \setlength{\parskip}{0pt}
 \setlength{\parindent}{1.2em}
+\tolerance=2000
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ---------------------------------------------------------------- theorems
-% The theorem labels (C0, C1, C2, C3, 1A, 1A-het, 1B, 2A, ...) are carried
-% verbatim so every statement matches one-to-one with its Lean 4 declaration
-% in Appendix~\ref{app:lean}; \@currentlabel is set to the theorem label so
-% \ref{thm:...} resolves to "1A", "2C", etc., rather than the enclosing section.
+% Every displayed theorem label is carried verbatim (I.C0, I.1A, II.U,
+% III.A1, ...) so each statement maps one-to-one to its Lean 4 declaration
+% in the appendices.
 \makeatletter
 \newcommand{\namedthm}[3]{%
   \newtheorem*{#1inner}{#2 #3}%
@@ -50,51 +61,86 @@
 }
 \makeatother
 \theoremstyle{plain}
-\namedthm{thmC0}{Lemma}{C0}
-\namedthm{thmC1}{Theorem}{C1}
-\namedthm{thmC2}{Theorem}{C2}
-\namedthm{thmC3}{Theorem}{C3}
-\namedthm{thm1A}{Theorem}{1A}
-\namedthm{thm1Ahet}{Theorem}{1A-het}
-\namedthm{thm1B}{Theorem}{1B}
-\namedthm{thm2A}{Theorem}{2A}
-\namedthm{thm2B}{Theorem}{2B}
-\namedthm{thm2C}{Theorem}{2C}
-\namedthm{thm3A}{Theorem}{3A}
-\namedthm{thm3B}{Theorem}{3B}
-\namedthm{thm3C}{Theorem}{3C}
+% Part I: static limits (preprint aiXiv 2612.09682)
+\namedthm{thmIC0}{Lemma}{I.C0}
+\namedthm{thmIC1}{Theorem}{I.C1}
+\namedthm{thmIC2}{Theorem}{I.C2}
+\namedthm{thmIC3}{Theorem}{I.C3}
+\namedthm{thmI1A}{Theorem}{I.1A}
+\namedthm{thmI1Ahet}{Theorem}{I.1A-het}
+\namedthm{thmI1B}{Theorem}{I.1B}
+\namedthm{thmI2A}{Theorem}{I.2A}
+\namedthm{thmI2B}{Theorem}{I.2B}
+\namedthm{thmI2C}{Theorem}{I.2C}
+\namedthm{thmI3A}{Theorem}{I.3A}
+\namedthm{thmI3B}{Theorem}{I.3B}
+\namedthm{thmI3C}{Theorem}{I.3C}
+% Part II: periodic dynamic limits (preprint aiXiv 2612.09695)
+\namedthm{lemIIL}{Lemma}{II.L}
+\namedthm{thmIIU}{Theorem}{II.U}
+\namedthm{corII1}{Corollary}{II.1}
+\namedthm{corII2}{Corollary}{II.2}
+\namedthm{propII1}{Proposition}{II.1}
+\namedthm{thmIIA1}{Theorem}{II.A1}
+\namedthm{thmIIA2}{Theorem}{II.A2}
+\namedthm{thmIIA2uc}{Theorem}{II.A2$'$}
+\namedthm{thmIIA3}{Theorem}{II.A3}
+\namedthm{thmIIC1}{Theorem}{II.C1}
+\namedthm{thmIID2}{Theorem}{II.D2}
+\namedthm{thmIID2b}{Theorem}{II.D2b}
+% Part III: parameter-free mechanism falsification (preprint aiXiv 2612.09700)
+\namedthm{thmIIIA1}{Theorem}{III.A1}
+\namedthm{thmIIIA2}{Theorem}{III.A2}
+\namedthm{thmIIIA3}{Theorem}{III.A3}
+\namedthm{thmIIIA3c}{Theorem}{III.A3$'$}
+\namedthm{thmIIIA4}{Theorem}{III.A4}
+\namedthm{corIIIA1}{Corollary}{III.A1}
+\namedthm{corIIIA2}{Corollary}{III.A2}
+\namedthm{thmIIIB1}{Theorem}{III.B1}
+\namedthm{thmIIIB2}{Theorem}{III.B2}
+\namedthm{thmIIIB2p}{Theorem}{III.B2$'$}
+\namedthm{thmIIIB3}{Theorem}{III.B3}
+\namedthm{thmIIIC1}{Theorem}{III.C1}
+\namedthm{thmIIIC2}{Theorem}{III.C2}
+\namedthm{thmIIIC3}{Theorem}{III.C3}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
 \theoremstyle{remark}
 \newtheorem*{rem}{Remark}
 
 \newcommand{\Leanname}[1]{\nolinkurl{#1}}
+\newcommand{\Lean}[1]{\nolinkurl{#1}}
 \newcommand{\fe}{\mathrm{FE}}
 \newcommand{\Ctwo}{\mathrm{C_2}}
 \newcommand{\Cone}{\mathrm{C_1}}
 \newcommand{\HER}{\mathrm{HER}}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\eps}{\varepsilon}
+\newcommand{\Fam}{\mathcal{F}}
+\newcommand{\Tree}{\mathfrak{T}}
+\newcommand{\app}{\mathrm{app}}
+\newcommand{\App}{\mathrm{app}}
+\newcommand{\unicyclic}{\mathcal{U}}
 
 \fcPaperMeta{
   slug=electrocatalysis-limits,
   domain=Electrocatalytic kinetics,
   level=Kernel-verified bounds,
-  shorttitle=Global kinetic-thermodynamic limits in electrocatalysis,
-  pdftitle={Strict Global Kinetic-Thermodynamic Limits in Nonequilibrium Multi-Step Electrocatalysis},
-  subject={Electrocatalysis; Sabatier limits; Tafel curvature; Lean 4},
-  keywords={electrocatalysis; Sabatier limit; Tafel curvature; Lean 4}
+  shorttitle=Global limits and falsification in electrocatalysis,
+  pdftitle={Strict Global Limits in Nonequilibrium Multi-Step Electrocatalysis: Static Ceilings, Periodic Envelopes, and Parameter-Free Mechanism Falsification from Macroscopic Polarization Curves},
+  subject={Electrocatalysis; Sabatier limits; Tafel curvature; pulsed electrocatalysis; mechanism falsification; Lean 4},
+  keywords={electrocatalysis; Sabatier limit; Tafel curvature; pulsed electrocatalysis; mechanism falsification; Lean 4}
 }
 
 % ---------------------------------------------------------------- title
-\title{\texorpdfstring{\bfseries Strict Global Kinetic--Thermodynamic Limits
-in\\[2pt] Nonequilibrium Multi-Step Electrocatalysis}%
-{Strict Global Kinetic-Thermodynamic Limits in Nonequilibrium Multi-Step Electrocatalysis}}
+\title{\texorpdfstring{\bfseries Strict Global Limits in Nonequilibrium Multi-Step Electrocatalysis:\\[3pt]
+\large Static Ceilings, Periodic Envelopes, and Parameter-Free Mechanism Falsification from Macroscopic Polarization Curves}%
+{Strict Global Limits in Nonequilibrium Multi-Step Electrocatalysis: Static Ceilings, Periodic Envelopes, and Parameter-Free Mechanism Falsification from Macroscopic Polarization Curves}}
 
-\author{\texorpdfstring{FormalChem Collaboration\\[2pt]{\normalsize Oasis Era}\thanks{Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \texttt{hkq@lvzhou.tech}). This
-manuscript was prepared with collaborative AI assistance from \textbf{Gemini},
-\textbf{Claude}, and \textbf{GPT}; the scope and division of responsibility are
-stated in Sec.~\ref{sec:ai}.}}{FormalChem Collaboration}}
+\author{\texorpdfstring{FormalChem Collaboration\\[2pt]{\normalsize Oasis Era}\thanks{Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \texttt{hkq@lvzhou.tech}). This consolidated monograph integrates three earlier preprints of the FormalChem Research Series (aiXiv 2612.09682, 2612.09695, and 2612.09700); the manuscript was prepared with collaborative AI assistance from \textbf{Gemini}, \textbf{Claude}, and \textbf{GPT}, and the scope and division of responsibility are stated in Sec.~\ref{sec:ai}.}}{FormalChem Collaboration}}
 \date{Preprint --- December 2026}
 
 \begin{document}
@@ -103,69 +149,82 @@ stated in Sec.~\ref{sec:ai}.}}{FormalChem Collaboration}}
 
 \begin{abstract}
 \noindent
-Electrocatalytic rate limits are ordinarily framed in two separate languages:
-equilibrium thermodynamic scaling relations and nonequilibrium microkinetic
-denominators. We unite them for a general $m$-step unicyclic mechanism and
-establish three suites of global, mechanistically discriminating limits, with
-sharp equality or tightness criteria where stated, proved analytically and
-verified in Lean~4.36.0 with zero \texttt{sorry} (51 top-level declarations,
-standard axioms only).
-\emph{(i)~Sabatier and linear-scaling limits.} For unit-electron steps
-($n_i=1$) and a homogeneous transfer coefficient $\alpha$, the Sabatier
-ceiling extends to arbitrary $m$, attempt frequencies, and intrinsic barriers
-with an exact if-and-only-if attainment criterion; for $m\ge2$ and
-heterogeneous $\alpha_i\in(0,1)$, the same unit-electron hypothesis yields a
-dual-diagonal harmonic ceiling. For four-step OER with $n_i=1$ under the oxide
-scaling constraint $G_3^0-G_1^0=\delta$, the variety acquires a two-regime
-ceiling whose crossover coincides with the thermodynamic threshold
-$\beta\delta/2$ iff $\alpha=\tfrac12$; at $\delta=0.74$~eV and $298.15$~K,
-the unified $\alpha=\tfrac12$ ceiling lies below the unconstrained optimum at
-every overpotential, saturating (by external numerical evaluation of the
-certified closed form) at $2e^{-\beta\delta/4}\approx 1/670$ as
-$\eta\to\infty$. In the centered linear-scaling family with $n_i=1$,
-single-term truncation of the Christiansen denominator overestimates the exact
-current by more than a factor of two for all $\eta>0$. \emph{(ii)~Tafel curvature.} For arbitrary step electron counts $n_i$ with
-$n_e=\sum_i n_i>0$, the Gibbs-mean apparent transfer coefficient obeys
-$\frac1f\frac{\dd\widetilde\alpha_{\rm app}}{\dd\eta}=-V(\eta)$ with
-$V(\eta)=0\iff m=1$, and $\ln J(\eta)$ is strictly concave; hence in any
-positive-$\alpha_{\rm app}$ regime (and globally on $(0,\infty)$ whenever
-$n_i,\alpha_i\ge0$), no ideal unicyclic Langmuir mechanism can exhibit a
-decreasing Tafel slope. Parallel pathways escape this no-go via a positive
-variance-competition term, exemplified by an explicit analytic two-cycle
-witness reaching $+\tfrac1{16}-\tfrac{64}{63^2}>0$ at $\eta_0=\ln 64$.
-\emph{(iii)~Nonlinear selectivity.} For an explicit seven-step bimolecular
-$\mathrm{CO_2RR}(\Cone/\Ctwo)/\HER$ network with proton-coupled
-$\mathrm{C}$--$\mathrm{C}$ dimerization, the positive steady state is unique,
-the branching ratio obeys the $\eps$-tight competition-number ceiling
-$R<\frac{2\chi}{1+\sqrt{1+8\chi}}$, and an exact elasticity identity compresses
-common potential sensitivity by $(1+\gamma_{\rm nl})^{-1}\in(\tfrac12,1)$. All
-numerical curves are evaluated from the certified closed forms with no fitted
-parameters.
+Electrocatalytic turnover is governed simultaneously by equilibrium thermodynamics---the free energy stored in surface intermediates---and by nonequilibrium microkinetics---how rapidly those intermediates cycle under finite driving force. This consolidated monograph develops a single, machine-checked theory of strict global limits for ideal multi-step electrocatalytic kinetics and turns those limits into parameter-free experimental diagnostics. It integrates and unifies three previously separate lines of work: static Sabatier, linear-scaling, Tafel-curvature, and bimolecular selectivity ceilings (Part~I); periodic and pulsed driving, including a universal dynamic envelope bound, a pure-potential pulsing no-go theorem, binding-energy modulation, averaging limits, and capacitive frequency cutoffs (Part~II); and parameter-free falsification of mechanism families from macroscopic polarization curves, covering transport-coupled Tafel curvature, Frumkin interaction thresholds and end-to-end two-step inversion, an RDS-free reaction-order--transfer-coefficient cone, and spanning-tree response boxes for arbitrary linear kinetic networks (Part~III). All core statements are formalized without gaps in Lean~4.36.0 on Mathlib with zero \texttt{sorry}, zero \path{native_decide}, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}: 51 top-level declarations in the static suite, 77 re-exported aliases across six dynamic modules (2{,}934 lines), and 314 source declarations across ten mechanism-falsification modules (6{,}728 lines, including the single-step detailed-balance module). Continuous-time dynamic statements are conditional on an explicit closed $C^1$ periodic-orbit hypothesis structure; existence and uniqueness of periodic ODE solutions is not assumed. All numerical curves, random scans, synthetic validation runs, and literature feature demonstrations are evaluated outside the kernel from certified closed forms or persisted computational artifacts, and every assumption not publicly reported by an experiment is labelled explicitly.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-All 51 top-level theorems in the companion Lean~4.36 development are
-machine-checked with zero \texttt{sorry} and only the standard axioms
-\texttt{[propext, Classical.choice, Quot.sound]}. The Lean kernel certifies the
-exact closed-form ceilings, curvature identities, and competition-number
-bounds; decimal substitutions of certified closed forms and all numerical
-curves and random-sampling checks in Figures~1--3 are double-precision
-evaluations performed outside the kernel. Non-ideal adsorbate interactions and
-mass-transport coupling remain outside the ideal-kinetics framework.
+The Lean~4.36.0 kernel certifies the exact closed-form ceilings, curvature
+identities, competition-number bounds, envelope and no-go theorems, Frumkin
+thresholds and inversions, order--transfer-coefficient cone, and spanning-tree
+response statements listed in Appendices~\ref{app:static-lean}--\ref{app:mech-lean},
+with zero \texttt{sorry}, zero \path{native_decide}, and only the standard
+axioms \texttt{[propext, Classical.choice, Quot.sound]}. Decimal substitutions
+of certified closed forms, all plotted curves, Monte Carlo parameter scans,
+synthetic validation scenarios, and literature feature-level demonstrations are
+evaluated outside the kernel. Continuous-time periodic statements are conditional
+on an explicit closed $C^1$ periodic-orbit hypothesis structure
+(\texttt{ContinuousPeriodicOrbit}) and on a family of such orbits for the
+slow-modulation limit; no periodic ODE existence or uniqueness is formalized.
+The CO$_2$RR selectivity no-go assumes nonnegative total electron flux in every
+active pulse phase; the D2 cutoff assumes the ideal no-recovery square-wave
+capacitance model. Non-ideal adsorbate interactions, mass-transport coupling,
+potential-dependent transfer coefficients, and bimolecular network dynamics
+outside the stated hypotheses remain outside the ideal-kinetics framework.
 \end{fcVerificationBox}
 
+\tableofcontents
+
+\bigskip
+
 \input{sec_intro}
-\input{sec_framework}
-\input{sec_suite1}
-\input{sec_suite2}
-\input{sec_suite3}
-\input{sec_implications}
-\input{sec_conclusion}
-\input{appendix}
+\input{sec_models}
+
+% ============================================================================
+\part{Static global kinetic--thermodynamic limits}
+\label{part:I}
+% ============================================================================
+
+\input{sec_part1_framework}
+\input{sec_part1_sabatier}
+\input{sec_part1_tafel}
+\input{sec_part1_selectivity}
+
+% ============================================================================
+\part{Periodic driving, dynamic envelopes, and device cutoffs}
+\label{part:II}
+% ============================================================================
+
+\input{sec_part2_models}
+\input{sec_part2_envelope}
+\input{sec_part2_averaging}
+\input{sec_part2_atlas}
+
+% ============================================================================
+\part{Parameter-free falsification from macroscopic polarization curves}
+\label{part:III}
+% ============================================================================
+
+\input{sec_part3_models}
+\input{sec_part3_theoremA}
+\input{sec_part3_theoremB}
+\input{sec_part3_theoremC}
+\input{sec_part3_diagnostic}
+
+% ============================================================================
+\part{Synthesis, verification audit, and outlook}
+\label{part:IV}
+% ============================================================================
+
+\input{sec_synthesis}
+
+\appendix
+\input{appendix_static}
+\input{appendix_dynamic}
+\input{appendix_mechanism}
 
 {\small
-\bibliographystyle{unsrt}
-\bibliography{refs}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
 }
 
 \end{document}

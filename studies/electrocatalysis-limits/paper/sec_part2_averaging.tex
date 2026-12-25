@@ -1,0 +1,394 @@
+% ============================================================================
+\section{Averaging limits II.A1--II.A3, selectivity II.C1, and capacitive cutoffs II.D2}\label{sec:II-averaging}
+
+\subsection{Flux monotonicity and the corrected derivative formulas (II.A3)}
+
+\begin{lemIIL}[Flux monotonicity in every rate]\label{lem:II-M}
+For any $m\ge1$ and positive rates $K^\pm>0$, $J=J_{\mathrm{ss}}(K^+,K^-)$ is
+strictly increasing in every $K_s^+$ and strictly decreasing in every $K_s^-$.
+\end{lemIIL}
+
+\begin{proof}
+Let $R=\prod_i K_i^-/K_i^+$ and $\mathcal{Z}=\mathcal{Z}(K^+,K^-)$.
+
+\emph{Forward scaling $K_s^+\mapsto\lambda K_s^+$ ($\lambda>0$).} Then
+$R\mapsto R/\lambda$ and $\mathcal{Z}=\mathcal{Z}_0+\mathcal{Z}_1/\lambda$,
+where $\mathcal{Z}_1>0$ collects terms containing $K_s^+$ and $\mathcal{Z}_0\ge0$
+collects terms without it ($\mathcal{Z}_0=0$ when $m=1$). Hence
+\[
+J(\lambda)=\frac{1-R/\lambda}{\mathcal{Z}_0+\mathcal{Z}_1/\lambda}=\frac{\lambda-R}{\lambda \mathcal{Z}_0+\mathcal{Z}_1},
+\qquad
+J'(\lambda)=\frac{(\lambda \mathcal{Z}_0+\mathcal{Z}_1)-\mathcal{Z}_0(\lambda-R)}{(\lambda \mathcal{Z}_0+\mathcal{Z}_1)^2}
+=\frac{\mathcal{Z}_1+R\mathcal{Z}_0}{(\lambda \mathcal{Z}_0+\mathcal{Z}_1)^2}>0.
+\]
+For $m=1$, $\mathcal{Z}_0=0$, $\mathcal{Z}_1=1/K_0^+$, and
+$J(\lambda)=(\lambda-R)K_0^+$ with $J'(\lambda)=K_0^+>0$, consistent with the
+formula.
+
+\emph{Reverse scaling $K_s^-\mapsto\mu K_s^-$ ($\mu>0$).} Then $R\mapsto\mu R$
+and $\mathcal{Z}=\mathcal{Z}_0+\mu \mathcal{Z}_1$ with $\mathcal{Z}_1\ge0$
+($\mathcal{Z}_1=0$ when $m=1$) and $\mathcal{Z}_0>0$. Hence
+\[
+J(\mu)=\frac{1-\mu R}{\mathcal{Z}_0+\mu \mathcal{Z}_1},
+\qquad
+J'(\mu)=\frac{-R(\mathcal{Z}_0+\mu \mathcal{Z}_1)-\mathcal{Z}_1(1-\mu R)}{(\mathcal{Z}_0+\mu \mathcal{Z}_1)^2}
+=-\frac{R\mathcal{Z}_0+\mathcal{Z}_1}{(\mathcal{Z}_0+\mu \mathcal{Z}_1)^2}<0.
+\]
+For $m=1$, $\mathcal{Z}_1=0$ and $J(\mu)=(1-\mu R)/\mathcal{Z}_0$ with
+$J'(\mu)=-R/\mathcal{Z}_0<0$.
+\end{proof}
+
+Numerical validation over $m=1,\dots,5$ with random positive rates spanning
+$e^{\pm20}$ checked 30{,}000 forward and 30{,}000 reverse scalings with zero
+violations (316 and 399 floating-point saturation equalities were recorded
+separately); the closed form matched direct evaluation to a maximum relative
+error of $1.42\times10^{-13}$, and finite-difference derivatives over 6{,}000
+non-saturated checks agreed to $5.44\times10^{-7}$.
+
+\subsection{II.A1: slow-pulse no-go}
+
+\begin{thmIIA1}[II.A1, slow-pulse no-go]\label{thm:IIA1}
+Let $\eta(t)$ be a periodic waveform that is slow compared with coverage
+relaxation, so that $\theta(t)\approx\theta_{\rm ss}(\eta(t))$. Then for duty
+weights $w_k\ge0$, $\sum_k w_k=1$, on phases $\eta_k$,
+\[
+\bar J_{\rm slow}=\sum_k w_k J_{\mathrm{ss}}(\eta_k)\le\max_k J_{\mathrm{ss}}(\eta_k) .
+\]
+If $n_i=1$, $0\le\alpha_i\le1$, $\eta_{\max}>0$, and $\eta_k\le\eta_{\max}$ for
+all $k$, then $\bar J_{\rm slow}\le J_{\mathrm{ss}}(\eta_{\max})$; with equal
+$\alpha\in(0,1)$ it is further bounded by
+$J_{\mathrm{Sab}}(\alpha,\eta_{\max})$.
+\end{thmIIA1}
+
+\begin{proof}
+The first inequality is the convex-combination bound. The second uses
+monotonicity of $J_{\mathrm{ss}}$ in $\eta$ from Lemma~\ref{lem:II-M} together
+with the rate monotonicities. The third imports the static Sabatier ceiling
+theorem at $\eta_{\max}$.
+\end{proof}
+
+\begin{rem}[Mean potential versus window maximum]\label{rem:II-mean}
+The slow-pulse average can exceed the static flux at the \emph{mean}
+overpotential $\bar\eta$ because $J_{\mathrm{ss}}$ is not necessarily concave
+in $\eta$ on the Tafel branch (the log-flux is concave, but the flux itself need
+not be). For an illustrative equal-$\alpha$ $m=3$ case with $\alpha=0.5$,
+$G^0=(-0.748,0.009,-0.878)$, $\eta_1=0.2$, $\eta_2=2.0$,
+$\mathfrak{d}=0.5$---an analytic example obtained by direct substitution into
+the closed-form expressions, not a persisted scan output---one finds
+$\bar J_{\rm slow}=0.39734>J_{\mathrm{Sab}}(0.5,1.1)=0.38543$, yet
+$\bar J_{\rm slow}<J_{\mathrm{ss}}(2.0)$ and below the static top at $\eta_2$.
+Thus ``slow pulsing beats the fixed mean potential'' is true, while ``slow
+pulsing beats the window maximum or the global static volcano'' is false.
+\end{rem}
+
+\subsection{II.A2: equal-\texorpdfstring{$\alpha$}{alpha} fast-limit exact formula, equality, and convexity}
+
+\begin{thmIIA2}[II.A2, fast-limit ceiling and equality]\label{thm:IIA2}
+Let $n_i=1$, $\alpha_i=\alpha\in(0,1)$, and let the pulse phases satisfy
+$\eta_k>0$ with duty weights $w_k\ge0$, $\sum_k w_k=1$. Define
+\[
+A_+=\sum_k w_k e^{\alpha f\eta_k},\qquad
+A_-=\sum_k w_k e^{-(1-\alpha)f\eta_k},\qquad
+u_{\rm eff}=\ln(A_+/A_-),\qquad
+\Phi=A_+^{1-\alpha}A_-^\alpha .
+\]
+In the fast-pulsing limit (period much shorter than coverage relaxation, so the
+averaged rates are $\bar k_i^\pm=k_{0,i}^\pm A_\pm$), the flux is
+\[
+\bar J_{\rm fast}=\Phi\,J_{\mathrm{ss}}(u_{\rm eff};k_0,G^0)
+\le \Phi\,J_{\mathrm{Sab}}(\alpha,\eta_{\rm eff})
+=C(A_+-A_-),
+\]
+where $C=\bar\nu_G e^{-\beta\bar E_a}/m$ and $\eta_{\rm eff}=u_{\rm eff}/f$.
+For $m\ge2$, equality holds if and only if
+\[
+\forall i,j:\quad G_i^0=G_j^0
+\quad\text{and}\quad
+\nu_i e^{-\beta E_{a,i}}=\nu_j e^{-\beta E_{a,j}} .
+\]
+\end{thmIIA2}
+
+\begin{proof}
+The averaged rates satisfy
+$\bar k_i^+=\Phi k_{0,i}^+e^{\alpha u_{\rm eff}}$ and
+$\bar k_i^-=\Phi k_{0,i}^-e^{-(1-\alpha)u_{\rm eff}}$, so
+$\bar J_{\rm fast}=\Phi J_{\mathrm{ss}}(u_{\rm eff};k_0,G^0)$ by positive
+homogeneity of the unicyclic flux. Since $u_{\rm eff}>0$, the static Sabatier
+ceiling applies at $u_{\rm eff}$. Simplifying
+$\Phi\,J_{\mathrm{Sab}}(\alpha,\eta_{\rm eff})
+=\Phi C e^{\alpha u_{\rm eff}}(1-e^{-u_{\rm eff}})
+=C\Phi e^{\alpha u_{\rm eff}}(1-A_-/A_+)=C(A_+-A_-)$ gives the ceiling. The
+equality clause is the static ceiling equality condition
+(Appendix~\ref{app:dyn-lean}) transported through the positive factor $\Phi$.
+\end{proof}
+
+The domain condition is essential: if $u(t)$ can be negative or cross zero,
+$u_{\rm eff}$ may be negative, and the ceiling identity can fail. For example,
+with $\alpha=1/2$, $u_1=-1$, $u_2=-0.5$, $\mathfrak{d}=1/2$, one has
+$\mathbb{E}[\psi_\alpha(u)]=-0.7737<\psi_\alpha(-0.75)=-0.7677$, so the naive
+``$\alpha\ge1/2$ always gains'' statement is false on the negative half-axis. We
+therefore restrict II.A2 to $u(t)>0$ (or $u(t)\ge0$ with $u_{\rm eff}>0$).
+
+\begin{thmIIA2uc}[II.A2$'$, convexity threshold and Jensen gain/loss]\label{thm:IIA2uc}
+For $0<\alpha<1$ let $\psi_\alpha(u)=e^{\alpha u}-e^{-(1-\alpha)u}$. Then
+\[
+\psi_\alpha''(u)=\alpha^2e^{\alpha u}-(1-\alpha)^2e^{-(1-\alpha)u},\qquad \psi_\alpha''(0)=2\alpha-1,
+\]
+$\psi_\alpha''$ is strictly increasing, and $\psi_\alpha$ has a unique
+inflection point at
+\[
+u_c=2\ln\frac{1-\alpha}{\alpha}.
+\]
+Consequently:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item if $\alpha\ge1/2$, then $\psi_\alpha$ is strictly convex on $(0,\infty)$,
+and for positive weights with $\sum_k w_k=1$ and positive phases $u_k$ that are
+not all equal on the positive-weight support $\{k:w_k>0\}$,
+$\sum_k w_k \psi_\alpha(u_k)>\psi_\alpha(\sum_k w_k u_k)$ (strict Jensen gain),
+with equality if and only if all $u_k$ with $w_k>0$ coincide;
+\item if $0<\alpha<1/2$, then $\psi_\alpha$ is strictly concave on $(0,u_c)$
+and strictly convex on $(u_c,\infty)$; if all phases lie in $(0,u_c)$, then
+$\sum_k w_k \psi_\alpha(u_k)\le\psi_\alpha(\sum_k w_k u_k)$ (Jensen loss), with
+equality if and only if all $u_k$ with $w_k>0$ coincide. Consequently, when the
+potential is nonconstant on the positive-weight support, the fast-pulsing
+Sabatier upper bound $C\sum_k w_k \psi_\alpha(u_k)$ is strictly smaller than the
+static Sabatier top $C\psi_\alpha(\sum_k w_k u_k)$ at the mean potential (and
+hence fast pulsing is strictly worse than an optimal equality-attaining static
+electrode at the mean potential, where all $G_i^0$ and all prefactors
+$\nu_i e^{-\beta E_{a,i}}$ coincide; for an arbitrary non-optimal fixed
+electrode, the static flux at $\bar u$ can lie below $C\psi_\alpha(\bar u)$ and
+the comparison does not hold unconditionally). Equality between the two
+Sabatier ceilings holds if and only if the waveform takes a single overpotential
+value on its positive-weight support.
+\end{enumerate}
+\end{thmIIA2uc}
+
+\begin{proof}
+Differentiating twice gives the displayed $\psi_\alpha''$;
+$\psi_\alpha''(0)=2\alpha-1$, $\psi_\alpha''(u_c)=0$, and
+$\psi_\alpha'''(u)=\alpha^3e^{\alpha u}+(1-\alpha)^3e^{-(1-\alpha)u}>0$ show
+strict monotonicity. The convexity and concavity conclusions follow from the
+sign of $\psi_\alpha''$ on the stated intervals, and the Jensen inequalities
+from the finite-sum Jensen inequality for strictly convex or concave functions.
+\end{proof}
+
+For equal prefactors $\kappa_i=\nu_i e^{-\beta E_{a,i}}$, the equality theorem
+identifies $G_i^0$ all equal as the maximizer, so the comparison with the static
+mean-potential top reduces to $\mathbb{E}[\psi_\alpha(u)]$ versus
+$\psi_\alpha(\mathbb{E}u)$. An illustrative equal-prefactor example with
+$\alpha=0.2$, $u_1=0.1$, $u_2=0.5$, $\mathfrak{d}=0.5$ (an analytic example
+obtained by direct substitution into the closed-form expressions, distinct from
+the persisted scan outputs) gives
+$\max_{G^0}\bar J_{\rm fast}=0.08866<0.09174=\max_{G^0}J_{\rm ss}(\bar u)$, a
+ratio of $0.9664$. The endpoints $\alpha=0$ and $\alpha=1$ are excluded from the
+strict theorem: $\psi_\alpha(u)=1-e^{-u}$ is concave on the whole axis, while
+$\psi_\alpha(u)=e^u-1$ is convex on the whole axis.
+
+\subsection{II.A3: heterogeneous transfer coefficients and finite-period evidence}\label{sec:II-a3-hetero}
+
+\begin{thmIIA3}[II.A3, heterogeneous fast pulse]\label{thm:IIA3}
+Let $n_i=1$, $0<\alpha_i<1$, $\eta_{\max}>0$, and let $\eta(t)$ be a measurable
+periodic waveform with $\eta(t)\le\eta_{\max}$ on the period that is bounded
+below ($-\infty<\eta_{\min}\le\eta(t)\le\eta_{\max}$) or, more generally,
+satisfies $\eta(t)\le\eta_{\max}$ with forward and reverse exponential rates
+$e^{\alpha_i f\eta(t)}$ and $e^{-(1-\alpha_i)f\eta(t)}$ integrable over the
+period. In the fast-pulsing limit,
+\[
+\bar J_{\rm fast}=J_{\mathrm{ss}}(\bar k^+,\bar k^-)\le J_{\mathrm{ss}}(\eta_{\max}),
+\]
+and hence $\bar J_{\rm fast}$ is bounded by the equal-$\alpha$ Sabatier ceiling
+when $\alpha_i\equiv\alpha$, or by the heterogeneous harmonic ceiling
+\eqref{eq:I-1ahet-J} when $m\ge2$.
+\end{thmIIA3}
+
+\begin{proof}
+Because $\eta$ is bounded below (or the exponential rates are integrable), the
+period averages exist and are finite; averaging \eqref{eq:models-rates} over a
+period gives
+$\bar k_i^+=\frac1T\int_0^T k_i^+(\eta(t))\,\dd t\le k_i^+(\eta_{\max})$ and
+$\bar k_i^-=\frac1T\int_0^T k_i^-(\eta(t))\,\dd t\ge k_i^-(\eta_{\max})$
+because $\eta(t)\le\eta_{\max}$, $n_i=1$, and $0<\alpha_i<1$.
+Lemma~\ref{lem:II-M} then yields $\bar J_{\rm fast}\le J_{\mathrm{ss}}(\eta_{\max})$,
+and the two static ceiling theorems finish the proof.
+\end{proof}
+
+At finite period, the theorem above does not apply directly, but
+Theorem~\ref{thm:IIU} does. A numerical scan of 400 random parameter sets
+($m\in\{2,3,4\}$, mixed transfer coefficients, five periods each in
+$[10^{-5},10^5]$) produced 2{,}000 periodic-orbit evaluations with zero
+violations of $\bar J\le J_{\mathrm{ss}}(\eta_{\max})$ and a maximum ratio
+$\bar J/J_{\mathrm{ss}}(\eta_{\max})=0.9994516$. For $m=2$ a scalar first-order
+ODE makes $\bar J(T)$ monotone in $T$ in 100/100 random square-wave scans
+(empirical evidence only, not a formal theorem). For $m\ge3$, heterogeneous
+transfer coefficients can produce a genuine interior finite-frequency
+resonance: a three-step witness
+($\alpha=(0.130269,0.930422,0.122563)$,
+$E_a=(-0.094974,0.274840,0.043811)$,
+$\nu=(1.325683,0.896718,1.200115)$,
+$G^0=(-1.656903,0.768286,0.136645)$, $u_1=0.276489$, $u_2=2.280030$,
+$\mathfrak{d}=0.583020$, $\beta=f=1$, $n_i=1$) has slow limit $0.30467736$,
+fast limit $0.30564995$, and an interior peak $0.31539992$ at $T_{\rm peak}=1.14943$
+($+3.19\%$ over the larger of the two limits). Yet the static flux at
+$\eta_{\max}$ is $0.65948263$, so the resonance peak is only $0.4783$ of the
+no-go ceiling. Independent Radau integration agrees with the matrix-exponential
+propagation to $2.2\times10^{-16}$, with a periodicity residual of
+$6.1\times10^{-16}$. Thus interior resonance exists but does not violate
+Theorem~\ref{thm:IIU} or Corollary~\ref{cor:II1}.
+
+\subsection{II.C1: slow-pulse selectivity no-go}
+
+For the five-species network \eqref{eq:models-vf}, let
+$D_{\rm tot}(t)=8J_{C1}+12J_{C2}+2J_{\rm HER}>0$ be the instantaneous total
+electron flux and $\fe(t)=(8J_{C1}+12J_{C2})/D_{\rm tot}(t)$.
+
+\begin{thmIIC1}[II.C1, slow-pulse FE no-go]\label{thm:IIC1}
+For duty weights $w_k\ge0$ with $\sum_k w_k=1$ and instantaneous total fluxes
+$D_{{\rm tot},k}>0$ in every phase with $w_k>0$ (so that every denominator is
+positive; phases with $w_k=0$ contribute to neither numerator nor denominator),
+the slow-pulse Faradaic efficiency is
+\[
+\fe_{\rm slow}=\frac{\sum_k w_kD_{{\rm tot},k}\,\fe_{\rm ss}(\eta_k)}{\sum_k w_kD_{{\rm tot},k}}
+\le\max_k\fe_{\rm ss}(\eta_k).
+\]
+\end{thmIIC1}
+
+\begin{proof}
+The weights $w_kD_{{\rm tot},k}/\sum_j w_jD_{{\rm tot},j}$ are nonnegative and
+sum to one (their common denominator is positive because at least one active
+phase has $w_k>0$ and $D_{{\rm tot},k}>0$), so the ratio is a convex combination
+of the static efficiencies $\fe_{\rm ss}(\eta_k)$.
+\end{proof}
+
+\paragraph{Premise on phase electron flux.}
+The theorem and its Butler--Volmer specialization require $D_{{\rm tot},k}>0$
+for every phase with $w_k>0$, excluding zero-denominator phases; phases with
+$w_k=0$ may be discarded without changing either the numerator or the
+denominator, and the static efficiency is evaluated only on the active phases.
+This holds on pure cathodic pulse intervals, where every partial current has the
+same sign; if a pulse crosses into an anodic oxidation or stripping interval in
+which the total electron flux can vanish or change sign, the convex-combination
+bound is not applicable and the theorem must not be invoked.
+
+\paragraph{II.C2: fast-limit selectivity.}
+In the fast limit, the averaged rates enter the static network and
+$\fe_{\rm fast}$ is bounded by the static efficiency over the convex hull of
+the rate vectors. Complete-parameter witnesses for the fast limit give
+$\fe_{\rm fast}=0.800827$ versus a static-window maximum of $0.609074$
+($1.3148\times$) for a moderate witness, and $0.721938/0.138492$ ($5.2128\times$)
+and $0.849588/0.008167$ ($104.02\times$) for extreme parameter sets whose rate
+constants span many orders of magnitude. The static branching-ratio bound
+$R<2\bar\chi/(1+\sqrt{1+8\bar\chi})$ is satisfied in all witnesses. The
+multiplicative part of $\chi$ at the fast limit involves
+$E_w[e^{pu}]E_w[e^{qu}]$ with $p=\alpha_2-\alpha_1$, $q=\alpha_A-\alpha_1$; when
+$p$ and $q$ have opposite signs, the bound can exceed the static endpoint value.
+These witnesses are numerical evidence, not formal theorems, and the extreme
+witnesses should be read as illustrations of the mechanism rather than as
+physically calibrated parameter sets.
+
+\section{Electrolyzer efficiency and capacitive frequency cutoffs (II.D2)}\label{sec:II-d2}
+
+\begin{thmIID2}[II.D2, electrolyzer efficiency cutoff]\label{thm:IID2}
+Assume positive parameters
+$e,n_{\mathrm{tot}},J,E_{\mathrm{thermo}},E_{\mathrm{cell}},C_{\mathrm{dl}},\Delta E,f_{\mathrm{sw}}$
+with $E_{\mathrm{thermo}}\le E_{\mathrm{cell}}$, $\bar J\le J_{\max}$, and let
+$\epsilon_{\rm e}$ be given by \eqref{eq:models-eps}. Then
+$\epsilon_{\rm e}\in(0,1)$. For any target $\epsilon_{\rm e,t}>0$ with positive
+margin $E_{\mathrm{thermo}}/\epsilon_{\rm e,t}-E_{\mathrm{cell}}>0$, if
+$\epsilon_{\rm e}\ge\epsilon_{\rm e,t}$ then
+\[
+f_{\mathrm{sw}}\le f_{\max}(\epsilon_{\rm e,t}):=\frac{n_{\mathrm{tot}}\,e\,J_{\max}\big(E_{\mathrm{thermo}}/\epsilon_{\rm e,t}-E_{\mathrm{cell}}\big)}{C_{\mathrm{dl}}(\Delta E)^2}.
+\]
+If $\epsilon_{\rm e,t}\ge E_{\mathrm{thermo}}/E_{\mathrm{cell}}$, the margin is
+nonpositive and no positive capacitive loss can satisfy
+$\epsilon_{\rm e}\ge\epsilon_{\rm e,t}$.
+\end{thmIID2}
+
+\begin{proof}
+From $\epsilon_{\rm e}\ge\epsilon_{\rm e,t}$ we get
+$e n_{\mathrm{tot}}\bar J E_{\mathrm{thermo}}\ge\epsilon_{\rm e,t}(e n_{\mathrm{tot}}\bar J E_{\mathrm{cell}}+C_{\mathrm{dl}}(\Delta E)^2f_{\mathrm{sw}})$,
+hence
+\[
+C_{\mathrm{dl}}(\Delta E)^2f_{\mathrm{sw}}\le e n_{\mathrm{tot}}\bar J(E_{\mathrm{thermo}}/\epsilon_{\rm e,t}-E_{\mathrm{cell}})
+\le e n_{\mathrm{tot}}J_{\max}(E_{\mathrm{thermo}}/\epsilon_{\rm e,t}-E_{\mathrm{cell}}),
+\]
+and dividing by $C_{\mathrm{dl}}(\Delta E)^2>0$ gives the cutoff. The range
+$\epsilon_{\rm e}\in(0,1)$ follows from $E_{\mathrm{thermo}}\le E_{\mathrm{cell}}$
+and $C_{\mathrm{dl}}(\Delta E)^2f_{\mathrm{sw}}>0$.
+\end{proof}
+
+\begin{thmIID2b}[II.D2b, galvanic net-power cutoff]\label{thm:IID2b}
+Assume positive parameters as in Theorem~\ref{thm:IID2}, with $\bar J\le J_{\max}$,
+$E_{\mathrm{thermo}}>\bar\eta$, and galvanic net output power
+\eqref{eq:models-galvanic} satisfying $P_{\rm out}\ge0$. Then
+\[
+f_{\mathrm{sw}}\le\frac{n_{\mathrm{tot}}\,e\,J_{\max}(E_{\mathrm{thermo}}-\bar\eta)}{C_{\mathrm{dl}}(\Delta E)^2}.
+\]
+\end{thmIID2b}
+
+\begin{proof}
+$P_{\rm out}\ge0$ gives
+$C_{\mathrm{dl}}(\Delta E)^2f_{\mathrm{sw}}\le e n_{\mathrm{tot}}\bar J(E_{\mathrm{thermo}}-\bar\eta)$;
+since $\bar J\le J_{\max}$ and $E_{\mathrm{thermo}}-\bar\eta>0$, this is at most
+$e n_{\mathrm{tot}}J_{\max}(E_{\mathrm{thermo}}-\bar\eta)$.
+\end{proof}
+
+\paragraph{Model assumptions and scope.}
+Theorem~\ref{thm:IID2} assumes an ideal step-voltage square wave with no energy
+recovery, so that $P_{\rm cap}=C_{\mathrm{dl}}(\Delta E)^2f_{\mathrm{sw}}$
+exactly. This is a deliberately simplified first-order engineering model: it
+omits the $R_sC_{\mathrm{dl}}$ filtering attenuation of a finite solution
+resistance $R_s$ (which smooths the voltage edge and reduces the charging power
+at high frequency), and it excludes capacitive energy recovery by a
+bidirectional power supply (which would return part of $C_{\mathrm{dl}}(\Delta E)^2$
+per cycle). The theorem also requires the target efficiency to lie strictly
+below the static DC ceiling,
+$\epsilon_{\rm e,t}<E_{\mathrm{thermo}}/E_{\mathrm{cell}}$ (equivalently the
+margin $E_{\mathrm{thermo}}/\epsilon_{\rm e,t}-E_{\mathrm{cell}}>0$); at or
+above that ceiling no positive capacitive loss can satisfy
+$\epsilon_{\rm e}\ge\epsilon_{\rm e,t}$, as stated in the theorem. With series
+resistance, smoothed edges, or energy-recovery circuitry, the per-cycle
+dissipative loss can be smaller; in that case $f_{\max}(\epsilon_{\rm e,t})$ is
+a conservative design reference and a necessary condition under the stated
+model, not a claim that every circuit with $f>f_{\max}$ must fail. The theorem
+also does not include mass-transport, local-pH, or reconstruction losses; those
+are separate mechanisms and are discussed in Sec.~\ref{sec:II-atlas}.
+
+\begin{table}[tbp]
+\centering
+\caption{Worked II.D2 cutoff examples for the three public systems with
+sufficient reported parameters. ``Assumed'' marks illustrative inputs that are
+not publicly reported; every number is a model output from the formula of
+Theorem~\ref{thm:IID2}, not a measurement. Nominal
+$C_{\mathrm{dl}}=20~\mu\mathrm{F\,cm^{-2}}$ with $10^{15}$ sites cm$^{-2}$
+gives $C_{\mathrm{dl}}=2\times10^{-20}$ F site$^{-1}$; the sensitivity band is
+$10$--$40~\mu\mathrm{F\,cm^{-2}}$.}
+\label{tab:d2}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l l L{4.4cm} L{3.0cm} Y@{}}
+\toprule
+Case & Source & Inputs ($n_{\mathrm{tot}}$; $E_{\mathrm{thermo}}$; $E_{\mathrm{cell}}$; $\Delta E$; $J_{\max}$; $f_{\rm exp}$) & $f_{\max}(0.5)$ (Hz) & Status at $f_{\rm exp}$ \\
+\midrule
+D1 & \cite{gopeesingh2020formic} & $2$; $0.199$~V; $0.4$~V (assumed); $0.8$~V; $20$~s$^{-1}$; $100$~Hz & $0$; band [0, 0] & Infeasible at $\epsilon_{\rm e,t}=0.5$ (margin $-0.0020$~V); at $\epsilon_{\rm e,t}=0.3$, $f_{\max}=131.85$~Hz (band [65.92, 263.69]), feasible in part of the $C_{\mathrm{dl}}$ band \\
+D2 & \cite{jeon2021selectivity} & $12$; $1.15$~V (assumed); $1.6$~V (assumed $E_{\mathrm{cell}}$); $\Delta E=1.6$~V (reported sweep); $1$~s$^{-1}$ (assumed); $0.5$~Hz & $26.29$; band [13.14, 52.57] & Feasible throughout the $C_{\mathrm{dl}}$ band; at $\epsilon_{\rm e,t}=0.3$: $83.86$~Hz; at $\epsilon_{\rm e,t}=0.7$: $1.609$~Hz \\
+D7 & \cite{alkemper2026iridium} & $4$; $1.23$~V; $1.53$~V (assumed); $0.5$~V (assumed); $1$~s$^{-1}$ (assumed); pending SI & $119.20$; band [59.60, 238.40] & Pending experimental frequency; at $\epsilon_{\rm e,t}=0.3$: $329.41$~Hz; at $\epsilon_{\rm e,t}=0.7$: $29.11$~Hz \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:d2} applies Theorem~\ref{thm:IID2} to D1, D2, and D7. For D2 (Cu
+CO$_2$RR), Jeon et al.\ report a working-electrode potential swing
+$\Delta E=1.6$~V vs.\ RHE rather than a two-electrode cell voltage; the model
+input $E_{\mathrm{cell}}=1.6$~V is an assumed illustrative cell voltage
+(numerically equal to $\Delta E$) and $E_{\mathrm{thermo}}=1.15$~V is also
+assumed. With these inputs the experimental $0.5$ Hz is far below the
+$\epsilon_{\rm e,t}=0.5$ cutoff of $26.29$ Hz (band $13.14$--$52.57$ Hz), so
+double-layer charging is not the limiting issue for that experiment; anode-phase
+product loss, selectivity, and reconstruction are. For D1, $\epsilon_{\rm e,t}=0.5$
+exceeds $E_{\mathrm{thermo}}/E_{\mathrm{cell}}=0.4975$, so the target is
+impossible even with zero capacitive loss; at $\epsilon_{\rm e,t}=0.3$ the
+$100$ Hz operating point is feasible at nominal $C_{\mathrm{dl}}$ and fails
+above $C_{\mathrm{dl}}\approx26.4~\mu\mathrm{F\,cm^{-2}}$. A galvanic example
+($n_{\mathrm{tot}}=2$, $E_{\mathrm{thermo}}=1.23$ V, $\bar\eta=0.3$ V,
+$\Delta E=0.5$ V, $J_{\max}=1$ s$^{-1}$,
+$C_{\mathrm{dl}}=2\times10^{-20}$ F site$^{-1}$) gives $f_{\max}=59.60$ Hz.

@@ -1,0 +1,264 @@
+% ============================================================================
+\section{Mechanism-falsification Lean~4 modules and theorem inventory}\label{app:mech-lean}
+
+\subsection{Module architecture and declaration counts}
+
+The formalization lives in \path{lean/Conjectures/MechanismFalsification/} and
+consists of ten modules totalling 6{,}728 lines, built with
+\texttt{leanprover/lean4:v4.36.0} and \texttt{chemlib} v0.20.0.
+Table~\ref{tab:modules} reports the exact source declaration counts obtained by
+counting all \texttt{theorem}, \texttt{lemma}, \texttt{def}, \texttt{structure},
+and \texttt{abbrev} declarations (including \texttt{private theorem},
+\texttt{private def}, and \texttt{noncomputable def}). These keyword counts are
+distinct from the elaborated environment size (which also includes structure
+projections, constructors, and equation lemmas). The axiom audit reports
+\texttt{NONSTANDARD=0}: every theorem depends only on the three standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]}, with zero \texttt{sorry},
+zero \path{native_decide}, and zero custom axioms. The ten-module tree contains
+one additional module, \path{ChannelSelectivity.lean}, relative to the original
+nine-module preprint audit; it records the single-step local detailed-balance
+selectivity slope and its three theorems.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Lean~4.36 module architecture, including the III.C3 CTMC bridge and
+the single-step detailed-balance module. The 314 declarations are
+source-keyword counts.}
+\label{tab:modules}
+\begin{tabularx}{\textwidth}{L{3.1cm}rrrrrrY}
+\toprule
+File & Lines & \texttt{theorem} & \texttt{lemma} & \texttt{def} & \texttt{structure} & \texttt{abbrev} & Content \\
+\midrule
+\path{ChannelSelectivity.lean} & 71 & 3 & 0 & 0 & 1 & 0 & Single-step local detailed balance and selectivity slope \\
+\path{Defs.lean} & 173 & 5 & 0 & 19 & 1 & 1 & \texttt{ReactantCycleParams}, flux kernel, derivatives, Hessian \\
+\path{Transport.lean} & 2{,}933 & 69 & 0 & 10 & 0 & 0 & Theorem III.A: KL, constant order, smooth coupled boundary layer, signed product accumulation, ohmic drop \\
+\path{FrumkinCurvature.lean} & 1{,}235 & 48 & 0 & 15 & 1 & 0 & Theorem III.B: repulsive, QE and two-step thresholds (end-to-end deriv), inversion \\
+\path{ReactantOrders.lean} & 842 & 38 & 0 & 16 & 1 & 0 & Theorem III.C1: Gibbs weights, order--$\alpha$ cone \\
+\path{Selectivity.lean} & 448 & 19 & 0 & 1 & 0 & 0 & Theorem III.C2: selectivity slope, general-$n$ box, parallel escape \\
+\path{TreeResponse.lean} & 530 & 20 & 3 & 6 & 0 & 0 & Theorem III.C3: tree box, ray variance, Popoviciu, limit bridge \\
+\path{FrumkinEnvelope.lean} & 145 & 7 & 3 & 2 & 0 & 0 & III.B3 envelope endpoint behavior and strict monotonicity \\
+\path{CTMCTreeBridge.lean} & 256 & 18 & 0 & 5 & 0 & 0 & III.C3 CTMC generator, Markov chain tree uniqueness, and local log-response bridge \\
+\path{Statement.lean} & 95 & 2 & 0 & 0 & 0 & 0 & Barrel re-export including exact III.B3 inversion and III.C3 CTMC exclusion \\
+\midrule
+Total & 6{,}728 & 229 & 6 & 74 & 4 & 1 & 235 theorem/lemma (314 total) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Where the human derivations above merge mechanical steps that are separate
+lemmas in the formal development---explicit Gibbs-weight expectations, the
+smooth chain-rule expansion, the cubic change of variable $y=1-\Gamma/4$, and
+the parallel log-sum second-derivative expansion---the merged steps are
+elementary algebraic identities; the tables below record the corresponding
+formal statements.
+
+\subsection{Core theorem inventory}
+
+Table~\ref{tab:theorems} maps each paper-level result to its Lean declaration,
+file and line, and the key premises in the signature. The Lean signatures are
+richer than the prose statements: differentiability and local derivative
+hypotheses (such as \texttt{HasDerivAt} and local filter differentiability
+$\forall^{\mathrm{f}}\,t \in \mathcal{N}(\eta)$,
+\texttt{DifferentiableAt ...}) are explicit because the development proves
+derivative identities with Mathlib's calculus library rather than assuming
+classical smoothness. These are the formal counterpart of the domain
+restrictions stated in the text.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Core Lean theorem inventory, part 1 (Theorems III.A and III.B;
+file:line refers to the \texttt{MechanismFalsification} module directory). Key
+premises are abbreviated from the exact signatures; see the source for the
+complete list.}
+\label{tab:theorems}
+\begin{tabularx}{\textwidth}{L{1.9cm}L{6.1cm}L{2.9cm}Y}
+\toprule
+Result & Lean declaration & File:line & Key premises \\
+\midrule
+III.A1 KL identity & \Lean{apparentAlpha_kl_curvature} & \path{Transport.lean:34} & $f>0$, $j_L>0$, $j_k>0$, differentiability; $s=j_{\mathrm{KL}}/j_L$ \\
+III.A1 KL no-go & \Lean{kl_curvature_nonpos} & \path{Transport.lean:90} & adds $\alpha_k'\le0$ \\
+III.A2 constant order & \Lean{const_order_transport_curvature_nonpos} & \path{Transport.lean:269} & $p>0$, $j<j_L$, implicit relation, $\dd^2\ln j_k/\dd\eta^2\le0$ \\
+III.A3 joint concavity & \Lean{unicyclic_logFlux_jointlyConcave} & \path{Transport.lean:668} & $u>0$, $n_i\ge0$, $\varsigma_{i,k}\ge0$, $\alpha_i>0$ \\
+III.A3$'$ curvature identity & \Lean{coupled_curvature_identity} & \path{Transport.lean:2006} & $u>0$, $j<j_{L,k}$, $\varkappa_k\ge0$, $\Lambda>0$, Hessian $\le0$ \\
+III.A3$'$ curvature no-go & \Lean{coupled_curvature_nonpos} & \path{Transport.lean:2077} & as above \\
+III.A3$'$ unicyclic instance & \Lean{unicyclic_coupled_curvature_nonpos} & \path{Transport.lean:2117} & adds \path{hb_nonneg} for $\partial_\sigma\mathcal{G}\ge0$ \\
+III.A3$'$ smooth coupling & \Lean{unicyclic_coupled_curvature_nonpos_of_smooth} & \path{Transport.lean:2285} & no explicit \path{hF2}/\path{hb_nonneg}; needs $\texttt{ContDiffAt}\,\mathbb{R}\,2\,j\,\eta$ and local coupling identity \\
+III.A3$'$ smooth identity & \Lean{unicyclic_coupled_curvature_identity_of_smooth} & \path{Transport.lean:2347} & same; exact curvature identity \\
+III.A3$'$ chain-rule supply & \Lean{hasDerivAt_deriv_logFluxKernel_boundary}; \Lean{partialSigma_logFluxKernel_nonneg} & \path{Transport.lean:1981}; :1084 & proves the second-order expansion and $\partial_\sigma\mathcal{G}\ge0$ internally \\
+Product accumulation & \Lean{product_accumulation_curvature_nonpos} & \path{Transport.lean:2705} & abstract \texttt{LogFluxKernel}; explicit \path{hF2}; $\tau_k=\pm1$ sign separation $\varkappa_k v_k\le0$ \\
+Ohmic identity & \Lean{ohmic_curvature_identity} & \path{Transport.lean:2757} & $R_u\ge0$, $j>0$, $1+R_uj\kappa>0$, local chain rule \\
+Ohmic conservatism & \Lean{ohmic_curvature_nonpos} & \path{Transport.lean:2878} & adds $\kappa\ge0$, $\kappa'\le0$ \\
+Ohmic one-sidedness & \Lean{ohmic_positive_curvature_implies_kinetic_positive} & \path{Transport.lean:2904} & $R_u\ge0$, $j>0$, $\kappa\ge0$, measured curvature $>0$ \\
+III.B1 repulsive & \Lean{frumkin_repulsive_curvature_neg} & \path{FrumkinCurvature.lean:160} & QE \texttt{FrumkinParams}, $c>0$, $g>0$ \\
+III.B1 apparent $\alpha$ & \Lean{apparentAlpha_frumkinEC_curvature_neg} & \path{FrumkinCurvature.lean:183} & $k_c>0$, $c>0$, $g>0$ \\
+III.B2 positive iff & \Lean{frumkin_curvature_positive_iff} & \path{FrumkinCurvature.lean:193} & $c>0$, $g<0$, $\Gamma u(\theta,\gamma)>1$ \\
+III.B2 QE threshold & \Lean{frumkin_qe_threshold_iff} & \path{FrumkinCurvature.lean:281} & $\gamma\in[0,1]$, $1<\Gamma<4$; $\Gamma>1/\max(\gamma,1-\gamma)$ \\
+III.B2 QE alias & \Lean{frumkin_threshold_iff} & \path{FrumkinCurvature.lean:342} & alias of the QE threshold \\
+III.B2$'$ two-step & \Lean{frumkin_twostep_threshold_iff} & \path{FrumkinCurvature.lean:485} & $\gamma_1,\gamma_2\ge0$, $\Gamma>0$, $\alpha_1\ne\alpha_2$ \\
+III.B2$'$ degeneracy & \Lean{frumkin_twostep_no_positive_curvature_of_eq} & \path{FrumkinCurvature.lean:550} & $\alpha_1=\alpha_2$ $\Rightarrow$ no positive curvature \\
+III.B2$'$ steady-state branch & \Lean{twoStepTheta}; \Lean{twoStepRate1_eq_twoStepRate2} & \path{FrumkinCurvature.lean:577}; :593 & unique stable implicit branch; equal rates \\
+III.B2$'$ implicit derivs & \Lean{hasDerivAt_twoStepTheta}; \Lean{hasDerivAt_log_twoStepFlux} & \path{FrumkinCurvature.lean:670}; :723 & implicit-function \texttt{deriv} chain rule \\
+III.B2$'$ second derivative & \Lean{deriv2_log_twoStepFlux_eq_twoStepCurvature} & \path{FrumkinCurvature.lean:856} & genuine second \texttt{deriv} equals scalar curvature \\
+III.B2$'$ threshold via deriv & \Lean{frumkin_twostep_threshold_iff_deriv} & \path{FrumkinCurvature.lean:879} & threshold stated on second \texttt{deriv} of $\ln j$ \\
+III.B2$'$ degeneracy via deriv & \Lean{frumkin_twostep_no_positive_curvature_of_eq_deriv} & \path{FrumkinCurvature.lean:959} & $\alpha_1=\alpha_2\Rightarrow\dd^2\ln j/\dd\eta^2=0$ \\
+III.B3 upper bound & \Lean{frumkin_curvature_upper_bound} & \path{FrumkinCurvature.lean:1099} & $g<0$, $1<-g<4$, $c>0$ \\
+III.B3 cubic inequality & \Lean{frumkin_interaction_lower_bound_of_curvature} & \path{FrumkinCurvature.lean:1178} & $M>0$, $M\le$ curvature, $-g<4$ \\
+III.B3 exact envelope unique inversion & \Lean{frumkinMmax_existsUnique} & \path{Statement.lean:62} & $\mathfrak{m}>0$; unique $\Gamma\in(1,4)$; $M_{\max}(1)=0$, $\lim_{\Gamma\uparrow4}M_{\max}(\Gamma)=+\infty$ \\
+III.B3 peak inversion & \Lean{frumkin_gamma_lower_bound_of_peak} & \path{FrumkinCurvature.lean:1209} & same; concludes $\Gamma_{\mathrm{lo}}(M/f)\le-g$ \\
+III.B3 cubic monotone & \Lean{frumkinGammaLo_strictMono} & \path{FrumkinCurvature.lean:1037} & $0<\mathfrak{m}_1<\mathfrak{m}_2$; $\Gamma_{\mathrm{lo}}\in(1,4)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Core Lean theorem inventory, part 2 (Theorem III.C and the imported
+all-$N$ SI-1 theorem).}
+\label{tab:theoremsC}
+\begin{tabularx}{\textwidth}{L{1.9cm}L{6.1cm}L{2.9cm}Y}
+\toprule
+Result & Lean declaration & File:line & Key premises \\
+\midrule
+III.C1 apparent $\alpha$ & \Lean{unicyclic_apparentAlpha_gibbs} & \path{ReactantOrders.lean:543} & $u>0$; Gibbs formula \\
+III.C1 reaction order & \Lean{unicyclic_reactionOrder_gibbs} & \path{ReactantOrders.lean:560} & $u>0$; Gibbs formula \\
+III.C1 cone & \Lean{unicyclic_order_alpha_coupling} & \path{ReactantOrders.lean:746} & $u>0$, $n_i>0$, $0<\alpha_i\le1$, $\varsigma_{i,k}\ge0$ \\
+III.C1 equality & \Lean{unicyclic_order_alpha_eq_of_const_ratio} & \path{ReactantOrders.lean:800} & $\alpha_i\equiv1$, $\varsigma_{i,k}=c n_i$ \\
+III.C2 slope identity & \Lean{selectivity_slope_eq} & \path{Selectivity.lean:64} & positive branch currents, derivatives \\
+III.C2 envelope & \Lean{alphaApp_envelope_unit_n} & \path{Selectivity.lean:80} & $n_i=1$, $\eta>0$, $\alpha_i\in[\alpha_{\min},\alpha_{\max}]$ \\
+III.C2 general envelope & \Lean{alphaApp_envelope_general} & \path{Selectivity.lean:209} & $n_i\ge0$, $\eta>0$, $0\le\alpha_{\min}\le\alpha_{\max}\le1$ \\
+III.C2 box bound & \Lean{selectivity_slope_box_bound} & \path{Selectivity.lean:228} & unit $n_i$ on both branches \\
+III.C2 general box & \Lean{selectivity_slope_box_bound_general} & \path{Selectivity.lean:275} & $n_i\ge0$ (pure chemical and multi-electron steps) \\
+III.C2 general box (unit) & \Lean{selectivity_slope_box_bound_general_unit} & \path{Selectivity.lean:332} & exact degeneration to unit-$n_i$ bounds \\
+III.C2 variance bound & \Lean{parallel_curvature_le_variance_term} & \path{Selectivity.lean:393} & branch curvatures $c_i\le0$ \\
+III.C2 escape witness & \Lean{parallel_paths_escape_unicyclic_nogo} & \path{Selectivity.lean:433} & explicit witness; curvature $1/16-64/63^2>0$ \\
+III.C3 tree box & \Lean{F_vec_mem_tree_box} & \path{TreeResponse.lean:195} & strongly connected, $W>0$ \\
+III.C3 centered box & \Lean{logResponse_mem_box} & \path{TreeResponse.lean:232} & strongly connected, $W>0$ \\
+III.C3 ray variance & \Lean{F_vec_ray_hasDerivAt_var} & \path{TreeResponse.lean:315} & strongly connected, $W>0$ \\
+III.C3 variance equality & \Lean{F_vec_ray_deriv_eq_variance} & \path{TreeResponse.lean:387} & same \\
+III.C3 Popoviciu & \Lean{treeVariance_le_popoviciu} & \path{TreeResponse.lean:480} & same \\
+III.C3 derivative bound & \Lean{F_vec_ray_deriv_le_popoviciu} & \path{TreeResponse.lean:503} & same \\
+III.C3 limit bridge & \Lean{dominant_family_limit_bridge} & \path{TreeResponse.lean:519} & $\mathcal{F}(\mathsf{G},\boldsymbol{\ell})=\{\sigma\}$ \\
+III.C3 generator conventions & \Lean{isStationary_iff_column} & \path{CTMCTreeBridge.lean:40} & row and column stationarity agree \\
+III.C3 unique stationary law & \Lean{markovChainTree} & \path{CTMCTreeBridge.lean:48} & strongly connected, positive rates \\
+III.C3 actual centered response & \Lean{stationary_response}, \Lean{differentiable_stationary_response} & \path{CTMCTreeBridge.lean:71}, :94 & local stationarity, positive differentiable arc rates \\
+III.C3 uncentered ray & \Lean{rayScore_hasDerivAt}, \Lean{rayScore_bounds}, \Lean{rayScore_dominant_limit} & \path{CTMCTreeBridge.lean:209}, :224, :241 & variance, Popoviciu and singleton-face limit \\
+III.C3 exclusion & \Lean{c3_excludes_response} & \path{Statement.lean:83} & slope outside centered \path{responseBox} \\
+III.C3 response definitions & \Lean{treeD}, \Lean{treeWeight}, \Lean{logResponse}, \Lean{faceFamilies} & \path{TreeResponse.lean:44}; \path{Defs.lean:65}, :93; \path{BoundaryLimits.lean:14} & tree path score, tree weight, centered log-response, exposed-face family set (last three imported read-only) \\
+All-$N$ SI-1 & \Lean{AllNSI1.all_N_si1} & \path{AllNSI1.lean:67} & imported read-only; $N$ arbitrary \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Audit and trust boundary of the formalization}
+
+The axiom audit checks every declaration with \texttt{Lean.collectAxioms} and
+rejects anything outside \texttt{\{propext, Classical.choice, Quot.sound\}};
+the result recorded for the integrated module is \texttt{NONSTANDARD=0}. The
+barrel \path{Statement.lean} imports the eight content modules of the original
+nine-module tree and defines the III.B3 inversion and III.C3 exclusion
+statements. No existing development was modified:
+\texttt{ElectrocatalysisGlobalLimits}, \texttt{FrumkinMultistationarity},
+\texttt{FancherHorowitz}, and \texttt{chemlib} are imported read-only. The
+additional \path{ChannelSelectivity.lean} imports the locked static development
+and \path{Selectivity.lean} read-only and records three single-step local
+detailed-balance theorems: \Lean{log_rate_ratio_slope},
+\Lean{fitted_slope_constraint}, and \Lean{rate_difference_response}.
+
+The III.C3 bridge audit takes the module that defines each declaration. From
+the repository root:
+\begin{verbatim}
+lake build Conjectures.MechanismFalsification.Statement
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MechanismFalsification.CTMCTreeBridge \
+  markovChainTree stationary_response rayScore_bounds
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MechanismFalsification.Statement \
+  Conjectures.MechanismFalsification.CTMCTreeBridge.c3_excludes_response
+\end{verbatim}
+
+Two formalization boundaries deserve emphasis. First, several Lean theorems take
+differentiability or local derivative hypotheses explicitly rather than deriving
+them from analyticity; the paper's derivations show that the hypotheses hold
+for the smooth functions at hand, and the formal statements are the exact
+contracts under which the inequalities are proved. In particular,
+\path{unicyclic_logFlux_jointlyConcave} is proved unconditionally from the
+definition; the smooth coupled boundary-layer theorems
+\path{unicyclic_coupled_curvature_nonpos_of_smooth}
+(\path{Transport.lean:2285}) and
+\path{unicyclic_coupled_curvature_identity_of_smooth}
+(\path{Transport.lean:2347}) remove the explicit \path{hF2} and
+\path{hb_nonneg} hypotheses and require only
+$\texttt{ContDiffAt}\,\mathbb{R}\,2\,j\,\eta$ and the local coupling identity
+$\forall^{\mathrm f}\,t\in\mathcal N(\eta)$, with the chain-rule expansion and
+the nonnegative sensitivity proved internally
+(\path{hasDerivAt_deriv_logFluxKernel_boundary},
+\path{partialSigma_logFluxKernel_nonneg}); the abstract
+\path{coupled_curvature_identity}/\path{coupled_curvature_nonpos} interface
+still takes explicit derivative data. The product-accumulation theorem
+\path{product_accumulation_curvature_nonpos} (\path{Transport.lean:2705}) is
+deliberately stated at the abstract \texttt{LogFluxKernel} level with explicit
+\path{hF2} and the sign separation $\tau_k\in\{-1,+1\}$,
+$\varkappa_k v_k\le0$ (concrete \texttt{ReactantCycleParams} has nonnegative
+forward stoichiometry only). The quasi-equilibrium Frumkin results (III.B1--III.B3)
+are formalized end-to-end through \texttt{chemlib}'s
+\texttt{frumkinTheta}/\texttt{frumkinResponse} and \texttt{deriv}, and the
+two-step full-kinetic results (III.B2$'$) are now also proved end-to-end for the
+genuine implicit steady-state branch \texttt{twoStepTheta}:
+\path{hasDerivAt_twoStepTheta}, \path{hasDerivAt_log_twoStepFlux},
+\path{deriv2_log_twoStepFlux_eq_twoStepCurvature},
+\path{frumkin_twostep_threshold_iff_deriv}, and
+\path{frumkin_twostep_no_positive_curvature_of_eq_deriv} connect the second
+derivative of $\ln j(\eta)$ directly to the threshold. For Theorem~III.B3, the
+Lean statements cover the curvature upper bound
+(\path{frumkin_curvature_upper_bound}), the cubic inequality and lower bound
+(\path{frumkin_interaction_lower_bound_of_curvature},
+\path{frumkin_gamma_lower_bound_of_peak}), and the strict monotonicity of the
+cubic inverse (\path{frumkinGammaLo_strictMono}); the public theorem
+\path{frumkinMmax_existsUnique} (defined in \texttt{Statement.lean:62})
+proves for every $\mathfrak{m}>0$ a unique $\Gamma\in(1,4)$ with
+$M_{\max}(\Gamma)=\mathfrak{m}$; supporting lemmas are in
+\texttt{FrumkinEnvelope.lean}. It also proves $M_{\max}(1)=0$ and the left
+limit $\lim_{\Gamma\uparrow4}M_{\max}(\Gamma)=+\infty$. Second, III.C3 is
+formalized from an actual finite-state CTMC generator through local stationary
+log derivatives and \path{c3_excludes_response}. The remaining modelling step is
+to justify that the measured system satisfies those linear-network premises and
+that the specified law and edge sensitivities describe the experiment.
+
+\paragraph{Mathematical layer versus statistical layer.}
+The Lean~4.36 kernel certifies exact differential inequalities on noise-free,
+deterministic polarization curves: $\dd^2\ln j/\dd\eta^2\le0$, the Frumkin
+thresholds, the inversion bound, and the order--$\alpha$ cone are statements
+about the exact function $E\mapsto\ln j(E)$. Everything that touches noisy
+experimental data---the local-cubic regression of $\ln j$ versus $E$, the
+data-driven bandwidth selection, the bootstrap uncertainty, and the simultaneous
+sup-$t$ 95\% confidence bands---belongs to the Python statistical diagnostic
+layer and is \emph{not} a Lean-formalized proof object. The statistical layer is
+calibrated empirically on synthetic ground truth
+(Sec.~\ref{sec:III-diagnostic}); the formal theorems provide the exact
+thresholds that the confidence bounds are tested against.
+
+\section{Code and data availability for the mechanism diagnostic}\label{app:mech-availability}
+
+The Lean~4.36 formalization is in
+\path{lean/Conjectures/MechanismFalsification/} (ten files, 6{,}728 lines:
+\path{Defs.lean}, \path{Transport.lean}, \path{FrumkinCurvature.lean},
+\path{ReactantOrders.lean}, \path{Selectivity.lean}, \path{TreeResponse.lean},
+\path{FrumkinEnvelope.lean}, \path{CTMCTreeBridge.lean},
+\path{ChannelSelectivity.lean}, \path{Statement.lean}) in
+\url{https://github.com/FormalChem/FormalChem-Research} (including
+\path{FrumkinEnvelope.lean} and the III.C3 bridge and exclusion). The diagnostic
+is in \path{studies/electrocatalysis-limits/tools/mechanism_falsify/} (nine
+files: eight Python modules plus README). Persisted validation artifacts are in
+the project evidence directory \path{pract2_runs/exp_validation/}
+(\path{validation_report.md}, \path{validation_results.json},
+\path{literature_feature_cases.json}, \path{figures/}, \path{data/},
+\path{reports/}) and the blueprint numerical checks in \path{pract2_runs/}
+(\path{results_a3_transport.json}, \path{results_b_frumkin.json},
+\path{results_c1_orders.json}, \path{results_c3_tree.json}). The three vector
+figures in this paper are copied from \path{pract2_runs/exp_validation/figures/};
+reproduction from a repository checkout writes outputs to a user-chosen
+directory \texttt{<outdir>}. No GPU was used and no network access was required
+for the validation.

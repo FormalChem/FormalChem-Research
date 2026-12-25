@@ -1,0 +1,422 @@
+% ============================================================================
+\section{Open-source diagnostic, validation, and trust boundaries}\label{sec:III-diagnostic}
+
+\subsection{Premise-gated architecture}
+
+The package \path{studies/electrocatalysis-limits/tools/mechanism_falsify/}
+(nine files: eight Python modules plus README; pure Python with
+numpy/scipy/matplotlib, no GPU, no network) turns each theorem into an executable
+diagnostic. Its modules are \path{theorems.py} (structured theorem registry and
+premise gates), \path{estimator.py} (local-cubic regression or Savitzky--Golay
+smoothing of $\ln j$ vs $E$, bootstrap uncertainty, simultaneous sup-$t$ band),
+\path{frumkin_inversion.py} (exact envelope and cubic lower bound),
+\path{falsify.py} (core \texttt{analyze()} and CLI), \path{models.py}
+(synthetic ground-truth generators), \path{literature_cases.py} (feature-level
+literature demonstrations), and \path{validate.py} (end-to-end validation,
+figures, reports).
+
+Each verdict is gated by a three-state premise check
+(\texttt{satisfied}/\texttt{unknown}/\texttt{violated}). A family is reported
+\texttt{falsified} only if every premise of its theorem is \texttt{satisfied}
+and the one-sided 95\% lower confidence bound crosses the theorem threshold;
+otherwise the verdict is \texttt{consistent} or \texttt{unknown}. The
+attractive-Frumkin family returns \path{requires_interaction_at_least} with
+both a point estimate and a conservative lower bound when positive curvature is
+established. Table~\ref{tab:gates} lists the principal gates.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Principal premise gates implemented in \texttt{theorems.py}. Missing or
+false premises never yield \texttt{falsified}.}
+\label{tab:gates}
+\begin{tabularx}{\textwidth}{L{4.1cm}Y}
+\toprule
+Theorem ID & Mandatory premises \\
+\midrule
+\path{A1_KL}, \path{A2_ConstOrder}, \path{A3_MultiReactant} & unicyclic; $u>0$; products buffered; no Frumkin; $n_i\ge0$; $\varsigma_{i,k}\ge0$; $j>0$; $0<j<j_{L,k}$; first-order boundary layer; ohmic-conservative gate (M7) \\
+\path{Ohmic_Conservative} & $R_u\ge0$; $j>0$; $\kappa\ge0$; $1+R_uj\kappa>0$ \\
+\path{B1_FrumkinRepulsive} & quasi-equilibrium Frumkin single cycle; $g>0$; $\gamma\in[0,1]$; $u>0$; anodic positive-slope branch; ohmic gate \\
+\path{B2_FrumkinQEThreshold} & QE single cycle; $\gamma\in[0,1]$; $1<\Gamma<4$; stable branch $1-\Gamma\theta(1-\theta)>0$; ohmic gate \\
+\path{B3_FrumkinGammaLowerBound} & as B2 plus $c>0$ and the decision must use $M_{\mathrm{low}}$ \\
+\path{C1_OrderAlphaCoupling} & unicyclic; all steps electrochemical ($n_i>0$); $0<\alpha_i\le1$; $\varsigma_{i,k}\ge0$; $u>0$; valid stoichiometric bounds; $\ge3$ concentration levels \\
+\path{C2_SelectivityBox} & linear parallel branches; nonnegative step electron numbers (unit specialization certified); per-branch $\alpha$ bounds; two product columns \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Six synthetic ground-truth scenarios}
+
+All validation curves are deterministic synthetic models generated from fixed
+seeds with relative current noise 1\%--3\%; they are explicitly \emph{not}
+experimental data. The six scenarios are:
+(1) ideal three-step reversible cycle with two reactants, first-order Nernst
+transport, and $R_u=4~\Omega~\mathrm{cm}^2$;
+(2) repulsive Frumkin single cycle $g=+2.5$, $\gamma=0.5$;
+(3) attractive Frumkin single cycle $g=-2.8$, $\gamma=0$;
+(4) parallel two-path with 120 and 40~mV~dec$^{-1}$ branches (cycle rank 2);
+(5) zero-electron chemical step $n=(1,0)$, $\varsigma=(0,1)$,
+$\alpha=(0.5,0.5)$ at five concentration levels, violating the
+all-electrochemical III.C1 cone;
+(6) zero-curvature boundary model $j=c\exp(0.5f(\eta-0.1))$ with true
+$p=1=r_{\max}\alpha_{\app}$ exactly on the III.C1 cone boundary.
+
+Table~\ref{tab:scenarios} reports the base-dataset CLI verdicts (bootstrap
+$B=500$) and the 30-trial Monte Carlo summary (1\%, 2\%, 3\% noise; $B=200$).
+The CLI self-check confirms \texttt{--help} exit code 0 with usage text,
+\texttt{--version} exit code 0 with output
+\texttt{python3 -m} \path{mechanism_falsify.falsify} \texttt{0.1.0}, and missing input exit
+code 2.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Base synthetic scenarios and Monte Carlo results (30 trials for
+scenarios 1--5; 200 trials at 2\% noise for scenario 6). Verdicts are from the
+CLI report; $M_{\mathrm{hat}}$ and $M_{\mathrm{low}}$ are in V$^{-1}$, and
+$\mathfrak{m}_{\mathrm{low}}=M_{\mathrm{low}}/f$.}
+\label{tab:scenarios}
+\begin{tabularx}{\textwidth}{L{2.0cm}L{2.0cm}L{4.0cm}rrY}
+\toprule
+Scenario & Expected & CLI verdict (III.A3 / III.B1 / attractive / III.C1) & $M_{\mathrm{hat}}$ & $M_{\mathrm{low}}$ & MC summary \\
+\midrule
+1 ideal + transport + $R_u$ & consistent & consistent / consistent / consistent / unknown & $-2.449$ & 0.000 & FP A3 0/30, B1 0/30; $M_{\mathrm{low}}\in[0,0]$ \\
+2 repulsive Frumkin & consistent & consistent / consistent / consistent / unknown & $-2.784$ & 0.000 & FP A3 0/30, B1 0/30; $M_{\mathrm{low}}\in[0,0]$ \\
+3 attractive Frumkin & falsified ideal + interaction & falsified / falsified / \path{requires_interaction_at_least} / unknown & 32.321 & 22.437 & recall 30/30; $\Gamma_{\min}(\mathfrak{m}_{\mathrm{low}})\le2.8$ 30/30; $\Gamma_{\min}(\mathfrak{m}_{\mathrm{low}})$ max 2.6599; $M_{\mathrm{low}}\in[15.619,29.820]$ \\
+4 parallel two-path & falsified ideal & falsified / falsified / \path{requires_interaction_at_least} / unknown & 9.178 & 8.631 & recall 30/30; $M_{\mathrm{low}}>0$ 30/30; $M_{\mathrm{low}}\in[7.760,10.208]$ \\
+5 cone violation & falsified C1 & consistent / consistent / unknown / falsified & 1.547 & 0.000 & C1 recall 30/30; FP A3 0/30, B1 0/30; max upper violation 0.770 at 120 grid points \\
+6 zero curvature (noiseless) & consistent & consistent / consistent / consistent / consistent & $1.58\times10^{-10}$ & 0.000 & 2\% noise, 200 trials: see Table~\ref{tab:mc} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For scenario~3 the base dataset gives
+$\Gamma_{\min}(\mathfrak{m}_{\mathrm{pt}})=2.690$ (point) and the conservative
+lower bound
+$\Gamma_{\min}(\mathfrak{m}_{\mathrm{low}})=2.550\le\Gamma_{\mathrm{true}}=2.8$
+(cubic lower bound $\Gamma_{\mathrm{lo}}(\mathfrak{m}_{\mathrm{low}})=1.538$),
+with positive curvature detected conservatively ($M_{\mathrm{low}}=22.437>0$).
+For scenario~5 the III.C1 cone test detects a maximum upper violation
+$p_{\mathrm{low}}-r_+\alpha_{\mathrm{hi}}=+0.770$ over 120 grid points. A
+declared variant of scenario~5 with
+\path{all_steps_electrochemical=false} yields III.C1 gate
+\texttt{violated} and family verdict \texttt{unknown}, confirming that the tool
+never reports \texttt{falsified} when a premise is declared violated.
+
+\subsection{Finite-sample calibration of the null model}
+
+Scenario~6 is the hard case: the true curvature is zero and the true reaction
+order lies exactly on the III.C1 cone boundary. With no noise the CLI returns
+\texttt{consistent} for III.A3, III.B1, attractive Frumkin, and III.C1. With
+2\% relative current noise and 120 points per concentration level, a 200-trial
+Monte Carlo gives the empirical false-positive rates in Table~\ref{tab:mc} with
+95\% Wilson intervals: per-family rates are 4.0\% (III.A3, 95\% CI
+[2.04\%, 7.69\%]), 4.0\% (III.B1, [2.04\%, 7.69\%]), and 4.5\% (III.C1,
+[2.39\%, 8.33\%]), and the any-family rate without cross-family multiplicity
+correction is 7.0\% ([4.22\%, 11.41\%]). Because bandwidth selection is
+data-driven at this finite sample size ($n=120$ per concentration), the nominal
+one-sided 5\% level is only asymptotically calibrated and the upper 95\% Wilson
+bounds reach 7.69\%--8.33\% per family. The tool therefore reports the
+simultaneous one-sided lower band with a numerical zero tolerance of
+$10^{-4}$~V$^{-1}$ and documents that borderline single-family rejections at
+$n=120$ should be interpreted with finite-sample calibration in mind; the
+observed rates remain roughly an order of magnitude below the $\sim65\%$ rate of
+an uncorrected pointwise quantile.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Scenario~6 zero-curvature boundary null model at 2\% relative noise
+(200 trials, $B=200$ bootstrap replicates per trial). Intervals are 95\% Wilson
+confidence intervals.}
+\label{tab:mc}
+\begin{tabular}{lccc}
+\toprule
+Statistic & Count / 200 & Rate & 95\% Wilson CI \\
+\midrule
+False positive A3 & 8 & 4.0\% & [2.04\%, 7.69\%] \\
+False positive B1 & 8 & 4.0\% & [2.04\%, 7.69\%] \\
+False positive C1 & 9 & 4.5\% & [2.39\%, 8.33\%] \\
+Any family (no cross-family correction) & 14 & 7.0\% & [4.22\%, 11.41\%] \\
+\midrule
+Consistent A3 / B1 / C1 & 192 / 192 / 191 & --- & --- \\
+$M_{\mathrm{low}}$ range (V$^{-1}$) & \multicolumn{3}{c}{$[0.000, 0.304]$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Synthetic landmark curves}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_tafel_curvature_falsification.pdf}
+\caption{Synthetic ground-truth landmark curves (2\% relative current noise;
+shaded bands are simultaneous sup-$t$ 95\% bootstrap bounds). Top row:
+$\log_{10}(j/\mathrm{mA\,cm^{-2}})$ vs measured $E$ with the local-cubic fit.
+Bottom row: $d\alpha_{\app}/dE$ vs $E$; the dashed line at zero is the
+falsification threshold for the ideal unicyclic + first-order transport family
+(III.A3). Columns: (1) ideal three-step cycle + Nernst transport + $R_u$:
+$M_{\mathrm{low}}=0.00$~V$^{-1}$, consistent with III.A3; (2) repulsive Frumkin
+$g=+2.5$, $\gamma=0.5$: $M_{\mathrm{low}}=0.00$, consistent; (3) attractive
+Frumkin $g=-2.8$, $\gamma=0$: $M_{\mathrm{low}}=+22.44$~V$^{-1}>0$, falsifies
+III.A3/III.B1, with conservative inversion
+$\Gamma_{\min}(\mathfrak{m}_{\mathrm{low}})=2.550$
+($\Gamma_{\mathrm{pt}}=2.690$); (4) parallel two-path (cycle rank 2,
+120/40~mV~dec$^{-1}$): $M_{\mathrm{low}}=+8.63$~V$^{-1}>0$, falsifies
+III.A3/III.B1. Positive curvature above the dashed line falsifies III.A3 and
+repulsive Frumkin single cycles (III.B1).}
+\label{fig:III-landmark}
+\end{figure}
+
+Figure~\ref{fig:III-landmark} shows why the sign of curvature separates the
+mechanism families. The ideal and repulsive-Frumkin curves have strictly
+negative curvature across the window; the attractive-Frumkin and parallel-path
+curves cross into positive curvature, and the conservative lower band remains
+above zero at the peak. The attractive case is quantitatively inverted
+(Fig.~\ref{fig:III-frumkin}); the parallel case is correctly flagged as
+requiring an alternative outside the ideal single-cycle family.
+
+\subsection{Three literature feature demonstrations}
+
+Table~\ref{tab:literature} summarizes the structured literature
+demonstrations. These entries are \path{literature_feature_demo} with
+\path{raw_curve_digitized=false}: they use only the qualitative features
+and DOIs verified in the project literature review, perform exact unit
+conversions between Tafel slope and $\alpha_{\app}$ at 298.15~K, and set
+quantitative curvature and inversion fields to \texttt{null}. No discrete
+$(E,j)$ points or confidence intervals are fabricated.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Literature feature-level demonstrations (not digitized curves;
+\protect\path{raw_curve_digitized=false}). Quantitative $M$ and $\Gamma_{\min}$ are
+\texttt{null}; premise gates are \texttt{unknown}.}
+\label{tab:literature}
+\begin{tabularx}{\textwidth}{L{1.9cm}L{3.0cm}L{2.7cm}L{2.3cm}Y}
+\toprule
+Case & Reported feature & Derived $\alpha_{\app}$ & Sources (DOI) & Structured conclusion \\
+\midrule
+OER on IrO$_2$/NiFe-LDH & Tafel slope increases $\sim30$--$60\to\sim120$~mV~dec$^{-1}$ with $\eta$ & $\alpha(30)=1.972$, $\alpha(60)=0.986$, $\alpha(120)=0.493$; $\Delta\alpha_{60\to120}=-0.493$ & \path{10.1038/srep13801}; \path{10.1016/j.elecom.2015.09.019}; \path{10.1021/acsenergylett.4c00266} & Negative curvature; consistent with III.A3 and repulsive Frumkin (III.B1); not a falsification signal. Only decreasing Tafel slope (positive curvature) would falsify III.A3/III.B1. \\
+HER classical slopes & Volmer 120, Heyrovsky 40, Tafel 30~mV~dec$^{-1}$ & 0.493, 1.479, 1.972 & \path{10.1007/s10008-008-0670-8}; \path{10.1038/srep13801} & Distinct mechanisms, not one continuous curve. III.C1 cone for assumed $n=1,\varsigma=1$: Volmer gives $p\in[0.493,1.0]$; Heyrovsky/Tafel $\alpha>1$ lie outside the III.C1 premise gate (\path{unknown}). \\
+CO$_2$RR on Cu, hydrodynamics & Rotation/stirring changes Tafel slopes of C$_2$H$_4$ and CH$_4$ & --- & \path{10.1021/acsenergylett.3c00442} & Consistent with III.A1/III.A2: transport contributes strictly negative curvature. M7: transport/$iR$ can mask true positive curvature; public SI not digitized, verdict \path{not_run}/\path{unknown}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The OER entry is the clearest illustration of the framework's restraint: the
+commonly reported slope increase is negative curvature and therefore
+\emph{consistent} with the ideal family, not evidence of a new RDS. The HER
+entry shows why classical slope tables cannot be fed into a curvature test as
+if they were one curve. The CO$_2$RR entry connects the theorem to the
+hydrodynamic experiment of Watkins \emph{et al.}~\cite{watkins2023} and to rule
+M7.
+
+\subsection{Figure: order--\texorpdfstring{$\alpha$}{alpha} cone}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig9_order_alpha_cone.pdf}
+\caption{No-RDS order--$\alpha$ cone phase diagram (Theorem~III.C1). The blue
+region is the consistent cone $r_-\alpha_{\app}\le p_k\le r_+\alpha_{\app}$ with
+$r_-=0$, $r_+=2$; the pink region outside the cone falsifies the
+all-electrochemical single-cycle family. The green dashed line is the exact
+single-step reference ($n=1$, $\varsigma=1$, $\alpha=0.5$):
+$p_k=\alpha_{\app}+0.5$. The orange trajectory is synthetic scenario~5
+(zero-electron chemical step) with one-sided 95\% bounds; it violates the cone
+with maximum $p_{\mathrm{low}}-r_+\alpha_{\mathrm{hi}}=+0.770$.
+Theorem~III.C1 requires $n_i>0$, $0<\alpha_i\le1$, $\varsigma_{i,k}\ge0$,
+$u>0$.}
+\label{fig:III-cone}
+\end{figure}
+
+Figure~\ref{fig:III-cone} displays the cone test. A zero-electron chemical step
+places the apparent reaction order above $r_+\alpha_{\app}$ over the whole
+window; the lower confidence bound of $p_k$ exceeds the upper bound of
+$r_+\alpha_{\app}$ by $0.770$, so the verdict is \texttt{falsified} rather than
+\texttt{unknown}. If the step table instead declares a zero-electron step, the
+premise gate is \texttt{violated} and the verdict is \texttt{unknown}
+(Sec.~\ref{sec:III-diagnostic}).
+
+\subsection{Four-step experimental decision flow}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Experimental decision flow for applying the diagnostic.}
+\label{tab:workflow}
+\begin{tabularx}{\textwidth}{L{1.0cm}L{3.2cm}Y}
+\toprule
+Step & Action & Criterion and output \\
+\midrule
+1 & Prepare $(E,j)$ and metadata & Positive anodic branch; $T$; $R_u$ (or declare unknown); $j_L$ per reactant; optional concentration series, error bars, two product columns. \\
+2 & Check premise gates & Confirm $u>0$, $j<j_{L,k}$, first-order boundary layer, single cycle, buffered products, all-electrochemical steps where III.C1 is tested, $0<\alpha_i\le1$, unit $n_i$ where III.C2 is tested. Any unknown or violated premise yields \texttt{unknown}, never \texttt{falsified}. \\
+3 & Estimate curvature and inversion & Local-cubic regression of $\ln j$ vs $E$; simultaneous sup-$t$ 95\% lower band; M7 default (use measured $E$, do not subtract $R_u j$ unless flagged). Compute $M_{\mathrm{low}}=\max(0,\max_E\mathrm{curv}_{\mathrm{low}}-10^{-4})$. If $M_{\mathrm{low}}>0$, report III.A3/III.B1 \texttt{falsified} and attractive-Frumkin \path{requires_interaction_at_least} with $\Gamma_{\min}(M_{\mathrm{low}}/f)$ and the cubic bound. \\
+4 & Test III.C1/III.C2 where data allow & With $\ge3$ concentration levels and a declared stoichiometric box, test $r_-\alpha_{\app}\le p_k\le r_+\alpha_{\app}$; with two product columns and unit $n_i$, test the selectivity slope box. Otherwise report \texttt{unknown} and state which measurement would enable the test. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reproducibility}
+
+The validation suite is reproduced by
+\begin{verbatim}
+PYTHONPATH=studies/electrocatalysis-limits/tools \
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m mechanism_falsify.validate \
+  --outdir <outdir> --bootstrap 500 --mc-bootstrap 200 \
+  --mc-trials 30 --zero-curv-trials 200
+\end{verbatim}
+from the repository root. The persisted outputs include synthetic CSVs, CLI
+JSON reports, \path{validation_results.json},
+\path{validation_report.md}, \path{literature_feature_cases.json}, and
+three 300~dpi PNG + vector PDF figures.
+
+\section{What is proved, what is not, and trust boundaries}\label{sec:III-bounds}
+
+The framework is deliberately explicit about its limits. The following list is
+the complete trust ledger for the claims of Part~III.
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Theorem III.A domain.} The no-go is proved for ideal reversible
+single cycles with fixed/buffered product activities, nonnegative step electron
+numbers and stoichiometries, first-order Nernst boundary layers with constant
+$j_{L,k}$, $j<j_{L,k}$, positive net driving $u>0$, and intrinsic sensitivity
+$\varkappa_k=\partial_\sigma\mathcal{G}\ge0$ (this excludes poisoning-type
+negative reaction orders). Joint concavity is proved unconditionally from the
+definition. The smooth coupled boundary-layer theorems remove the explicit
+second-order chain-rule and sensitivity hypotheses: they assume only the local
+coupling identity and $C^2$ regularity of $j$, and the chain-rule expansion and
+$\partial_\sigma\mathcal{G}\ge0$ are derived internally. The earlier versions
+and the abstract coupled curvature identity retain explicit derivative data as
+the general interface. Product accumulation is covered only at the abstract
+log-flux-kernel level, with an explicit second-order chain-rule hypothesis and
+separated reactant/product signs ($\tau_k=-1$ with $\varkappa_k\ge0$;
+$\tau_k=+1$ with $\varkappa_k\le0$): the concrete unicyclic structure has
+nonnegative forward stoichiometry, so states with negative stoichiometric
+sensitivity require a product-inhibited kernel outside that structure. Pure-CPU
+numerical checks on reactant/product-separated parameters found zero
+positive-curvature counterexamples across 10{,}956 parameter sets (4{,}602
+finite-difference and 6{,}354 analytic checks), while mixing positive and
+negative stoichiometry for one species produced positive-curvature
+counterexamples; the sign separation is tight in this numerical sense. The
+theorems do not cover non-first-order or potential-dependent transport,
+non-ideal kinetics, or nonlinear (bimolecular) networks. An observed positive
+curvature falsifies the family only if these premises are satisfied and the data
+are on a positive-current anodic branch.
+\item \textbf{Theorem III.B thresholds.} The exact quasi-equilibrium threshold
+$\Gamma>1/\max(\gamma,1-\gamma)$ is strictly limited to the quasi-equilibrium
+Frumkin single-cycle model with $1<\Gamma<4$ and the stable branch
+$1-\Gamma\theta(1-\theta)>0$; III.B1--III.B3 are proved end-to-end using the
+implicit branch of the coverage equation and differentiation, with no
+phase-transition hysteresis. The two-step full-kinetic threshold
+$\Gamma>1/\max(\gamma_1,\gamma_2)$ is a separate result; the two formulas
+coincide when $\max(\gamma,1-\gamma)=\max(\gamma_1,\gamma_2)$ (in particular in
+the complementary case $\gamma_1+\gamma_2=1$ with $\gamma_1=\gamma$ up to
+relabeling). The two-step model is formalized end-to-end for the genuine
+implicit steady-state branch: implicit-function differentiation gives the first
+derivatives of the coverage and of $\ln j$, the actual second derivative of
+$\ln j(\eta)$ is identified with the scalar curvature, and the threshold and the
+$\alpha_1=\alpha_2$ degeneracy are proved directly for that derivative. At
+$\alpha_1=\alpha_2$ the two-step curvature vanishes identically, so attractive
+interaction alone cannot explain positive curvature there. Multi-cycle or
+parallel networks with $g=0$ can already produce positive curvature
+(Theorem~III.C2), so ``repulsive Frumkin is always negative'' is a single-cycle
+statement. The inversion envelope assumes the quasi-equilibrium single-cycle
+model and $\Gamma<4$; the lower bound $\Gamma_{\mathrm{lo}}(\mathfrak{m})$ is
+conditional on a single-cycle quasi-equilibrium Frumkin explanation being
+attempted, and if the inferred $\Gamma$ approaches or exceeds the upper limit
+$4$ the data indicate a mechanism beyond that model, not a larger $\Gamma$.
+\item \textbf{Theorem III.C scope.} The III.C1 cone requires $n_i>0$ for every
+step, $0<\alpha_i\le1$, $\varsigma_{i,k}\ge0$, and $u>0$; zero-electron
+chemical steps and $\alpha_i>1$ are explicit exclusions with counterexamples.
+The III.C2 selectivity box covers arbitrary nonnegative step electron counts
+$n_i\ge0$ (including pure chemical steps $n_i=0$ and concerted multi-electron
+steps $n_i\ge2$) through the general-$n$ envelope and box bound, with
+$0\le\alpha_{\min}\le\alpha_{\max}\le1$, $\eta>0$, and $\sum_i n_i>0$ from the
+structure; at $n_i=1$ it reduces exactly to the unit-electron box. The III.C3
+tree box and ray-variance results concern arbitrary strongly connected
+\emph{linear} networks; the dominant-family limit is a bridge to the
+repository's all-$N$ SI-1 theorem, and it is \emph{not} claimed that a single
+dominant family attains a box endpoint for arbitrary $d$ (the $K_3$
+counterexample in Remark~\ref{rem:III-endpoint-caveat}). The CTMC bridge proves
+the local log derivative and centered-box exclusion from the master equation;
+the ray monotonicity and Popoviciu bound apply to the uncentered score only.
+\item \textbf{Mathematical versus statistical layer.} The Lean~4.36 kernel
+certifies exact differential inequalities on noise-free deterministic
+polarization curves. Local-cubic regression on noisy experimental data,
+data-driven bandwidth selection, and the simultaneous sup-$t$ 95\% confidence
+bands belong to the Python statistical diagnostic layer and are not
+Lean-formalized proof objects; their calibration is empirical
+(Sec.~\ref{sec:III-diagnostic}).
+\item \textbf{Ohmic drop is one-sided only.} For $R_u\ge0$, positive measured
+curvature implies positive kinetic curvature (conservative falsification), but
+negative measured curvature does not exclude a hidden positive curvature masked
+by $R_u$. The diagnostic therefore emits the M7 warning whenever $R_u$ is not
+supplied, and applies $iR$ correction only when explicitly requested or flagged
+because subtracting $R_u j$ from a noisy potential injects errors-in-variables
+noise.
+\item \textbf{Statistical calibration.} The diagnostic uses a simultaneous
+sup-$t$ 95\% one-sided lower band with a $10^{-4}$~V$^{-1}$ zero tolerance. At
+120 points per concentration level with data-driven bandwidth selection, the
+persisted 200-trial Monte Carlo on the null model gives empirical false-positive
+rates of 4.0\% (III.A3, 95\% Wilson CI [2.04\%, 7.69\%]), 4.0\% (III.B1,
+[2.04\%, 7.69\%]), 4.5\% (III.C1, [2.39\%, 8.33\%]), and 7.0\% any-family
+([4.22\%, 11.41\%]). Because bandwidth selection is data-driven in finite
+samples, these are empirical calibration bounds rather than exact finite-sample
+5\% guarantees; users should treat borderline single-family rejections near the
+threshold with caution and should not interpret the uncorrected any-family rate
+as cross-family calibrated.
+\item \textbf{Synthetic versus literature data.} All validation curves are
+deterministic synthetic ground truth (\path{synthetic_ground_truth}), not
+experimental measurements. The three literature entries are feature-level
+demonstrations (\path{literature_feature_demo},
+\path{raw_curve_digitized=false}); no discrete $(E,j)$ points, uncertainty
+intervals, $M$, or $\Gamma_{\mathrm{lo}}$ are fabricated for them. Quantitative
+application to real datasets (such as digitized public SI) remains future work.
+\item \textbf{Formalization boundary.} The formal statements include explicit
+differentiability and local derivative hypotheses; the tree-sum algebra is
+formalized as defined in the repository. The audit covers all ten modules in
+\path{lean/Conjectures/MechanismFalsification/} (6{,}728 lines, 314 source
+declarations), including \path{FrumkinEnvelope.lean},
+\path{CTMCTreeBridge.lean}, \path{ChannelSelectivity.lean}, and
+\path{Statement.lean}. The declaration-level correspondence is given in
+Appendix~\ref{app:mech-lean}.
+\end{enumerate}
+
+\section{Discussion and conclusion of Part III}\label{sec:III-discussion}
+
+The central message is a change of question. Asking ``which mechanism produces
+this Tafel slope?'' invites an unidentifiable fit; asking ``which mechanism
+families are incompatible with the sign of the curvature and with the
+order--$\alpha$ cone?'' yields parameter-free, machine-checked answers.
+Theorem~III.A removes the entire ideal single-cycle plus first-order-transport
+family with one sign test, and the M7 rule makes that test robust to
+uncompensated resistance in the conservative direction. Theorem~III.B converts a
+positive curvature into a quantitative lower bound on an attractive lateral
+interaction, with a sharp threshold and an exact inversion envelope; it also
+warns that the quasi-equilibrium and two-step full-kinetic thresholds differ and
+that equal transfer coefficients remove the two-step positive-curvature channel.
+Theorem~III.C adds a second, independent axis---the reaction order---whose
+coupling to $\alpha_{\app}$ is rigid for all-electrochemical single cycles, and
+extends the response logic to arbitrary linear networks through spanning-tree
+boxes and a ray-variance identity.
+
+Three practical consequences follow for experimental electrochemistry. First,
+the commonly reported OER slope increase is negative curvature and therefore not
+a falsification signal; the informative anomaly is a \emph{decreasing} Tafel
+slope with increasing overpotential. Second, mass transport and uncompensated
+resistance only push curvature in the conservative direction; a positive
+curvature observed on the measured potential is robust evidence, whereas a
+negative curvature without transport or $iR$ control cannot exclude a hidden
+positive curvature. Third, a positive curvature with $g=0$ points to parallel
+pathways, surface reconstruction, or non-ideal transport, and the diagnostic's
+explicit premise gates prevent over-claiming when the required metadata are
+missing.
+
+The Lean formalization and the open-source diagnostic are intended as a reusable
+reference implementation: the theorems are stated under explicit assumptions, the
+premise gates mirror those assumptions one-to-one, and the validation separates
+synthetic ground truth from literature feature demonstrations. Future work
+includes digitized experimental case studies with public provenance, extension of
+the cone to zero-electron steps via effective-step reduction, and nonlinear
+network generalizations beyond the linear tree expansion.

@@ -1,21 +1,69 @@
 % ============================================================================
-\section{Introduction and positioning}\label{sec:intro}
+\section{Introduction, scope, and provenance}\label{sec:intro}
 
-Electrocatalytic turnover is governed by two distinct bodies of information:
-equilibrium thermodynamics sets the free energy stored in surface intermediates,
-while nonequilibrium kinetics sets how rapidly those intermediates cycle under
-finite driving force. Because the two are usually treated in separate languages,
-equilibrium scaling relations are routinely read as activity ceilings while
-microkinetic denominators are treated as an uncontrolled prefactor correction.
-Here we show that the bridge between them is exact: for any ideal $m$-step
-unicyclic mechanism, the Christiansen denominator defines a Gibbs exponential
-family in overpotential, turning thermodynamic constraints, kinetic ceilings,
-and Tafel curvature into universally quantified theorems.
+Electrocatalytic turnover is controlled by two bodies of information that are
+usually written in different languages: equilibrium thermodynamics sets the
+free energy stored in surface intermediates, while nonequilibrium kinetics sets
+how rapidly those intermediates cycle under a finite driving force. Because the
+two are commonly treated separately, equilibrium scaling relations are read as
+activity ceilings while microkinetic denominators are treated as an
+uncontrolled prefactor correction; periodic driving is analysed with
+model-specific simulations; and macroscopic Tafel slopes are assigned to
+mechanisms without a hypothesis-free exclusion rule. This monograph shows that
+for ideal multi-step electrocatalytic kinetics the bridge between these
+descriptions is exact, and that it yields three mutually reinforcing suites of
+global, parameter-free statements:
 
-\subsection{Scaling walls, Christiansen denominators, and nonequilibrium response}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Part~I: static ceilings.} For any ideal $m$-step unicyclic
+mechanism, the Christiansen denominator is a Gibbs exponential family in
+overpotential. This yields configuration-free Sabatier and dual-diagonal
+harmonic ceilings, the exact $1/670$ oxide linear-scaling kinetic deficit, a
+strict lower bound on single-term truncation error, a negative-variance
+no-go theorem that forbids a decreasing Tafel slope for every ideal unicyclic
+Langmuir mechanism, and a tight competition-number ceiling with elastic
+compression for a bimolecular $\mathrm{CO_2RR}(\Cone/\Ctwo)/\HER$ network.
+\item \textbf{Part~II: periodic driving.} A universal dynamic envelope bound
+controls any periodic occupation measure by the static unicyclic flux at the
+pointwise rate envelope, for any waveform, period, frequency, and step count.
+It gives a pure-potential pulsing no-go with static Sabatier and heterogeneous
+harmonic ceilings, a binding-energy-modulation envelope with an exact two-step
+linear-scaling closed form and a static-realizability no-go, averaging limits
+with the sharp convexity threshold $u_c=2\ln[(1-\alpha)/\alpha]$, a slow-pulse
+selectivity bound, and electrolyzer efficiency and galvanic frequency cutoffs.
+\item \textbf{Part~III: parameter-free falsification.} The sign of the Tafel
+curvature, an inversion lower bound on an attractive Frumkin interaction, and
+the reaction-order--transfer-coefficient cone turn a measured macroscopic
+polarization curve into a one-sided exclusion test on mechanism families. The
+theory includes first-order multi-species Nernst boundary layers, uncompensated
+series resistance, smooth boundary-layer curvature theorems, end-to-end
+implicit-branch Frumkin and two-step full-kinetic thresholds, and spanning-tree
+response boxes with a ray-variance identity for arbitrary linear kinetic
+networks.
+\end{itemize}
+
+\paragraph{Provenance and consolidation.}
+This monograph consolidates three preprints of the FormalChem Research Series
+into a single unified manuscript: aiXiv \texttt{2612.09682} (static global
+limits, Part~I), aiXiv \texttt{2612.09695} (strict limits and design rules for
+pulsed electrocatalysis, Part~II), and aiXiv \texttt{2612.09700} (parameter-free
+falsification of electrocatalytic mechanisms from macroscopic polarization
+curves, Part~III). Immutable snapshots of the three separate manuscripts and
+their Lean developments are preserved in the repository tag
+\texttt{v3.1-pre-consolidation-archive}. The consolidation retains every core
+theorem, exact constant, quantifier premise, and trust-boundary statement of
+the three preprints; cross-preprint notation has been reconciled as documented
+in Sec.~\ref{sec:notation}, and the Lean declaration counts and identifiers in
+Appendices~\ref{app:static-lean}--\ref{app:mech-lean} have been aligned
+line-by-line with the current \texttt{.lean} sources (including the
+ten-module mechanism-falsification tree, which contains one additional
+single-step detailed-balance module relative to the original nine-module
+preprint audit).
+
+\subsection{Static scaling walls, Christiansen denominators, and nonequilibrium response}
 
 For the four-step oxygen evolution reaction (OER) on oxide surfaces,
-\begin{equation}\label{eq:oersteps}
+\begin{equation}\label{eq:I-oersteps}
 \begin{aligned}
 * + \mathrm{H_2O} &\to {}^{*}\mathrm{OH} + \mathrm{H^+} + e^-, &
 {}^{*}\mathrm{OH} &\to {}^{*}\mathrm{O} + \mathrm{H^+} + e^-,\\
@@ -27,11 +75,11 @@ density-functional studies established a near-universal linear scaling relation
 $\Delta G_{{}^{*}\mathrm{OOH}}-\Delta G_{{}^{*}\mathrm{OH}}\approx 3.20$~eV
 \cite{man2011}. Subtracting the ideal reversible work $2eU_{\rm eq}=2.46$~eV
 ($U_{\rm eq}=1.23$~V vs.\ RHE) leaves an irreducible equilibrium excess span
-\begin{equation}\label{eq:delta}
+\begin{equation}\label{eq:I-delta}
 \delta \;=\; 3.20\ \mathrm{eV}-2\times1.23\ \mathrm{eV}\;=\;0.74\ \mathrm{eV},
 \end{equation}
 producing the canonical thermodynamic wall $\eta_{\rm TD}=\delta/(2e)=0.37$~V
-\cite{man2011}. Yet \eqref{eq:delta} constrains only equilibrium energetics at
+\cite{man2011}. Yet \eqref{eq:I-delta} constrains only equilibrium energetics at
 $U=U_{\rm eq}$, leaving open how strongly it restricts turnover at operating
 overpotentials (e.g.\ $\eta=0.8$~V) and whether altering kinetic prefactors
 $\nu_ie^{-\beta E_{a,i}}$ can circumvent scaling relations \cite{koper2013}.
@@ -45,10 +93,11 @@ by its single largest term. Although the elementary bounds
 $1\le\mathcal{Z}/\max_{i,j}\mathcal{T}(i,j)\le m^2$ are immediate, two subtleties
 matter. First, reduced descriptor frameworks built on the intermediate energy
 $G_{\max}(\eta)$ \cite{razzaq2023,exner2024} omit transition-state prefactors
-and therefore are not controlled by $\mathcal{Z}/M$. Second, even for the exact
+and therefore are not controlled by $\mathcal{Z}/\mathcal{M}$, where
+$\mathcal{M}:=\max_{i,j}\mathcal{T}(i,j)$. Second, even for the exact
 Christiansen truncation, what is missing is a configuration-explicit lower bound
-on the error across all overpotentials. Theorem~\ref{thm:1a} and
-Theorem~\ref{thm:1b} below close both gaps: breaking a thermodynamic scaling
+on the error across all overpotentials. Theorem~\ref{thm:I1A} and
+Theorem~\ref{thm:I1B} below close both gaps: breaking a thermodynamic scaling
 relation recovers at most the configuration-free Sabatier ceiling (it moves the
 optimum rather than raising the ceiling), while within the centered
 linear-scaling family single-term truncation overestimates the exact current by
@@ -63,53 +112,113 @@ the experimental observable is a \emph{flux ratio} rather than a linear state
 functional, and real reaction networks add parallel pathways and bimolecular
 coupling that break linearity outright.
 
-\subsection{\texorpdfstring{Tafel curvature diagnostics and bimolecular $\mathrm{CO_2}$ selectivity}{Tafel curvature diagnostics and bimolecular CO2 selectivity}}
+\subsection{Tafel curvature diagnostics, bimolecular selectivity, and periodic driving}
 
-Two concrete mechanistic problems motivate our second and third suites. First,
+Two concrete mechanistic problems motivate the static suites. First,
 lattice-oxygen participation (LOM) \cite{grimaud2017} is frequently invoked to
 explain oxide OER Tafel slopes that bend downward at high overpotential.
-Suite~2 establishes the exact one-directional logic of that inference: in any
-positive-$\alpha_{\rm app}$ regime (and globally on $(0,\infty)$ whenever
-$n_i,\alpha_i\ge0$), a decreasing Tafel slope is impossible for \emph{any}
-ideal unicyclic Langmuir cycle, regardless of step count or stoichiometry.
-Observed downward curvature therefore excludes the entire unicyclic class,
-though positive identification of LOM still requires independent evidence such
-as $^{18}\mathrm{O}$ isotope labelling \cite{grimaud2017}.
+Theorem~\ref{thm:I2B} establishes the exact one-directional logic of that
+inference: in any positive-$\alpha_{\rm app}$ regime (and globally on
+$(0,\infty)$ whenever $n_i,\alpha_i\ge0$), a decreasing Tafel slope is
+impossible for \emph{any} ideal unicyclic Langmuir cycle, regardless of step
+count or stoichiometry. Observed downward curvature therefore excludes the
+entire unicyclic class, though positive identification of LOM still requires
+independent evidence such as $^{18}\mathrm{O}$ isotope labelling
+\cite{grimaud2017}. Second, electrochemical $\mathrm{CO_2}$ reduction on copper
+features non-monotonic $\mathrm{C_2}$ Faradaic efficiency that rises with
+overpotential before being overtaken by hydrogen evolution ($\HER$)
+\cite{kuhl2012,nitopi2019}. Modelling $\mathrm{C}$--$\mathrm{C}$ coupling
+through an effective proton-coupled dimerization of two adsorbed $\mathrm{CO}$
+units (motivated by cation-stabilized CO--CO coupling \cite{montoya2015})
+introduces a quadratic coverage term outside linear-response theory
+\cite{owen2020,aslyamov2024}; Theorem~\ref{thm:I3B} derives a tight,
+dimensionless ceiling on the $\Ctwo/\Cone$ branching ratio and
+Theorem~\ref{thm:I3C} quantifies how dimerization compresses its potential
+sensitivity.
 
-Second, electrochemical $\mathrm{CO_2}$ reduction on copper features
-non-monotonic $\mathrm{C_2}$ Faradaic efficiency that rises with overpotential
-before being overtaken by hydrogen evolution ($\HER$) \cite{kuhl2012,nitopi2019}.
-Modelling $\mathrm{C}$--$\mathrm{C}$ coupling through an effective
-proton-coupled dimerization of two adsorbed $\mathrm{CO}$ units (motivated by
-cation-stabilized CO--CO coupling \cite{montoya2015}) introduces a quadratic
-coverage term outside linear-response theory \cite{owen2020,aslyamov2024}.
-Suite~3 derives a tight, dimensionless ceiling on the $\Ctwo/\Cone$ branching
-ratio and quantifies how dimerization compresses its potential sensitivity.
+The same microkinetic model, when driven periodically, poses three further
+questions that Part~II answers. Pulsed-potential electrolysis now spans
+formic-acid oxidation, CO$_2$ reduction, nitrate-to-ammonia conversion, ethylene
+hydrogenation, and acidic water oxidation, with reported rate or selectivity
+gains from a few tens of percent to more than two orders of magnitude
+\cite{gopeesingh2020formic,jeon2021selectivity,didomenico2022symmetry,casebolt2024pulsing,ye2024molecular,lim2021nonfaradaic,alkemper2026iridium,wu2026asymmetric,huang2023lowconc}; yet theory and device analysis question
+when pulsing can genuinely beat the static Sabatier volcano rather than merely
+time-average two static states, when pulsing is strictly worse than a static
+electrode at the same mean overpotential, and when high-frequency double-layer
+charging consumes the Faradaic gain. The Dauenhauer--Ardagh--Shetty programme
+introduced ``catalytic resonance''---periodic modulation of binding energies at
+frequencies matched to surface kinetics---and predicted ``super-volcanoes''
+exceeding static Sabatier limits in linear-scaling microkinetic models
+\cite{ardagh2019resonance,ardagh2019supervolcano,ardagh2020parallel,shetty2020mechanics,gathmann2022negative,wittreich2022ammonia,psarellis2023writing,murphy2024ratchets,foley2024clarifying,gathmann2024oer,canavan2025toe,colombotedesco2025perturbation,gathmann2025uncertainty,canavan2025interpretation,canavan2026photon,monai2026grand,murphy2025forecasting}, with programmable condensers demonstrating the required surface-potential control \cite{onn2022condenser,onn2024iongel,onn2022alumina,dauenhauer2023programmable}.
+Baz, Lyons, and Holewinski numerically observed that pure-potential oscillation
+does not exceed the maximum steady-state turnover frequency within the
+potential window and that exceeding the time-averaged rate requires
+non-symmetric transfer coefficients \cite{baz2022resonant}; Part~II proves the
+first observation as a general theorem and addresses the second through the
+heterogeneous fast-pulse bound and a finite-frequency interior-resonance
+witness. Classical periodic-control theory supplies only local necessary
+conditions such as the $\pi$-test \cite{bailey1974periodic,guardabassi1972what,guardabassi1974status,bernstein1980pitest,silveston2013periodic}, and nonlinear frequency response methods are small-amplitude approximations \cite{petkovska2010fast,nikolic2015nonlinear}; reactor-level forced operation can improve performance through residence-time or bilinear inlet effects even when surface kinetics are linear \cite{kaps2025methanol,leipold2026forced}. In water electrolysis, Puteanus et al.\ proved by Jensen's inequality that for a specific PEM cell model pulsing cannot improve efficiency \cite{puteanus2025unjustified}, whereas Burton and Grant report efficiency increases up to $20\%$ or decreases beyond $40\%$ depending on waveform and conditions \cite{burton2025pulsing}; reviews document the resulting disagreement \cite{rocha2021pulsed,zhang2026pulsed,zhou2026pulsed}, and techno-economic analysis shows that low duty cycles can erase productivity gains \cite{chung2024techno}. Formal proof assistants have entered chemical reaction networks and isothermal reactors \cite{lv2026detailed,liu2026weakly,chen2026ripple,feyzishendi2025formal}; the present development adds periodic driving, catalytic resonance, and pulsed-electrocatalysis bounds.
+
+\subsection{Parameter-free falsification from macroscopic curves}
+
+Part~III begins from a different question. Experimental electrocatalysis
+routinely assigns reaction mechanisms from a single Tafel
+slope---classically $120$, $60$, $40$, or $30$~mV~dec$^{-1}$---or from a single
+apparent reaction order \cite{fletcher2009,shinagawa2015,shinagawa2020erratum}.
+This inference is structurally non-identifiable: different rate-determining
+steps, coverage regimes, lateral interactions, mass transport, and parallel
+pathways can produce the same local slope. Koper emphasized that multiple
+proton--electron transfer networks can share identical Tafel slopes
+\cite{koper2013}; Marshall and Vaisson-B\'ethune showed that abandoning the
+quasi-equilibrium assumption produces slopes outside the classical table
+\cite{marshall2015}; Shinagawa \emph{et al.} mapped the coverage-dependent
+slope landscape by microkinetic enumeration \cite{shinagawa2015}; van der
+Heijden \emph{et al.} separated kinetic from non-kinetic contributions using
+Tafel-slope plots \cite{vanderheijden2024}; and Watkins \emph{et al.}
+demonstrated experimentally that hydrodynamics alone changes the measured Tafel
+slopes of CO$_2$ reduction on copper \cite{watkins2023}. Benchmarking studies
+further show that reported slopes are protocol-sensitive across catalysts
+\cite{mccrory2013,mccrory2015}. The relevant question is therefore not
+``which mechanism gives this slope?'' but ``which mechanism families are
+\emph{incompatible} with the whole measured curve?'' The falsification
+inequalities of Part~III hold for all rate constants, prefactors, and barrier
+heights within an explicit mechanism family, echoing the universal
+nonequilibrium response bounds of \cite{owen2020,aslyamov2024,precisionlimits2024}
+and the emerging Lean formalizations of chemical kinetics
+\cite{leanchemicaltheories2022,ripple2026}. The physical premises---ideal
+single cycle, buffered product activities, nonnegative apparent reaction orders,
+no attractive Frumkin interaction, all-electrochemical steps---are load-bearing
+falsification-family boundaries: dropping any one admits a concrete physical
+counterexample (attractive Frumkin breaks III.A, parallel two-path kinetics
+breaks III.A, a zero-electron chemical step breaks the III.C1 cone, and
+reactant poisoning yields negative reaction order).
 
 \subsection{Organization and formal verification}
 
-Section~\ref{sec:framework} develops the general $m$-step unicyclic exponential
-family and verifies exact equivalence with the four-step OER baseline.
-Section~\ref{sec:suite1} proves, for unit-electron steps ($n_i=1$), the global
-Sabatier and dual-diagonal harmonic ceilings (Theorems~\ref{thm:1a},
-\ref{thm:1ahet}) together with the two-regime OER linear-scaling penalty and
-single-term truncation lower bound (Theorem~\ref{thm:1b}); the heterogeneous
-harmonic bound additionally requires $m\ge2$ and $\alpha_i\in(0,1)$. Section~\ref{sec:suite2} establishes the global Tafel
-envelope, the negative-variance curvature no-go, and the parallel-pathway
-variance-competition escape with an explicit analytic witness
-(Theorems~\ref{thm:2a}--\ref{thm:2c}). Section~\ref{sec:suite3} analyses the
-seven-step bimolecular $\mathrm{CO_2RR}(\Cone/\Ctwo)/\HER$ network, proving
-steady-state uniqueness, the tight competition-number ceiling, and elastic
-compression (Theorems~\ref{thm:3a}--\ref{thm:3c}).
-Section~\ref{sec:implications} translates all three suites into catalyst design
-rules, diagnostic protocols, and surrogate constraints, and documents our
-verification audit; Section~\ref{sec:conclusion} discusses limitations and
-outlook.
+Section~\ref{sec:models} fixes the unified notation and model classes shared by
+all three parts, and Sec.~\ref{sec:notation} records the cross-preprint symbol
+reconciliation. Part~I develops the static exponential family
+(Sec.~\ref{sec:I-framework}), the Sabatier and linear-scaling ceilings
+(Sec.~\ref{sec:I-sabatier}), the Tafel-curvature no-go and parallel escape
+(Sec.~\ref{sec:I-tafel}), and the bimolecular selectivity ceiling
+(Sec.~\ref{sec:I-selectivity}). Part~II develops periodic occupation measures
+and the universal envelope bound (Sec.~\ref{sec:II-envelope}), averaging limits,
+selectivity, and device cutoffs (Sec.~\ref{sec:II-averaging}), and the
+experimental atlas and periodic-shooting maps (Sec.~\ref{sec:II-atlas}).
+Part~III develops transport-coupled curvature no-go (Sec.~\ref{sec:III-A}),
+Frumkin thresholds and inversion (Sec.~\ref{sec:III-B}), the order--$\alpha$
+cone and linear-network response (Sec.~\ref{sec:III-C}), and the premise-gated
+diagnostic with synthetic and literature validation
+(Sec.~\ref{sec:III-diagnostic}). Part~IV synthesizes design rules, surrogate
+constraints, the verification audit, trust boundaries, and outlook.
+Appendices~\ref{app:static-lean}--\ref{app:mech-lean} give the complete
+declaration indices for the three Lean suites.
 
-Because every bound must hold across an uncountable parameter continuum, all 51
-top-level theorem statements in this paper are mechanically verified in
-Lean~4.36.0 \cite{lean4} on Mathlib with zero \texttt{sorry}, depending solely
-on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound} (Appendix~\ref{app:lean}). The numerical curves in
-Figs.~\ref{fig:1}--\ref{fig:3} are evaluated separately in double precision from
-the certified closed forms and lie outside the Lean kernel.
+Because every bound must hold across an uncountable parameter continuum, all
+core theorem statements are mechanically verified in Lean~4.36.0 \cite{lean4}
+on Mathlib with zero \texttt{sorry}, zero \path{native_decide}, and only the
+standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. The numerical curves and random-sampling checks in
+Figs.~\ref{fig:I-1}--\ref{fig:III-cone} are evaluated separately in double
+precision from the certified closed forms or persisted computational artifacts
+and lie outside the Lean kernel.

@@ -1,0 +1,237 @@
+% ============================================================================
+\section{Theorem III.C: order--\texorpdfstring{$\alpha$}{alpha} cone, selectivity, and linear-network response}\label{sec:III-C}
+
+\subsection{RDS-free reaction-order--transfer-coefficient coupling}
+
+\begin{thmIIIC1}[III.C1, reaction-order--transfer-coefficient cone]\label{thm:IIIC1}
+Let $p$ be a unicyclic all-electrochemical parameter tuple with $u>0$, $n_i>0$
+for every step, $0<\alpha_i\le1$ for every step, and $\varsigma_{i,k}\ge0$.
+Then for every reactant $k$,
+\begin{equation}\label{eq:III-C1-cone}
+r_-^{(k)}\,\alpha_{\app}\le p_k\le r_+^{(k)}\,\alpha_{\app},\qquad
+r_-^{(k)}=\min_i\frac{\varsigma_{i,k}}{n_i},\quad r_+^{(k)}=\max_i\frac{\varsigma_{i,k}}{\alpha_i n_i},
+\end{equation}
+where $\alpha_{\app}=(1/f)\partial_\eta\ln j$ and
+$p_k=\partial\ln j/\partial\ln c_k$. If in addition $\alpha_i\equiv1$ and
+$\varsigma_{i,k}/n_i$ is independent of $i$ with value $c$, then
+$p_k=c\,\alpha_{\app}$ exactly.
+\end{thmIIIC1}
+
+\begin{proof}[Derivation]
+With Gibbs weights $w_{ij}=e^{\mathrm{exponent}_{ij}}/\mathcal{Z}$ summing to
+one, the explicit Gibbs formulas are
+\[
+\alpha_{\app}=\frac{n_{\mathrm{tot}}}{e^u-1}+\sum_{i,j}w_{ij}X_{ij},\qquad
+p_k=\frac{N_k}{e^u-1}+\sum_{i,j}w_{ij}Y^{(k)}_{ij}.
+\]
+The path comparison uses the cyclic structure of $X$ and $Y$: for every
+$(i,j)$,
+\[
+r_-^{(k)}X_{ij}\le Y^{(k)}_{ij}\le r_+^{(k)}X_{ij}.
+\]
+Indeed, in the terminal step
+$Y^{(k)}_{ij}\ge\varsigma_{i,k}\ge r_-^{(k)}n_i\ge r_-^{(k)}\alpha_i n_i$
+using $\alpha_i\le1$, while for the upper bound
+$\varsigma_{i,k}=(\varsigma_{i,k}/(\alpha_i n_i))\,\alpha_i n_i\le r_+^{(k)}\alpha_i n_i$
+and, for intermediate steps $j+r$,
+$\varsigma_{j+r,k}\le r_+^{(k)}\alpha_{j+r}n_{j+r}\le r_+^{(k)}n_{j+r}$ (again
+using $\alpha\le1$). Summing the cyclic path terms and using
+$r_-^{(k)}n_{\mathrm{tot}}\le N_k\le r_+^{(k)}n_{\mathrm{tot}}$ yields the same
+inequality after taking the expectation over $w_{ij}$ and adding the
+$1/(e^u-1)$ term. The exact equality follows because $r_-=r_+=c$ when
+$\alpha_i\equiv1$ and $\varsigma_{i,k}/n_i\equiv c$.
+\end{proof}
+
+\paragraph{Boundary counterexamples.}
+The hypotheses $0<\alpha_i\le1$ and $n_i>0$ cannot be omitted. For
+$\alpha_i>1$, the example $m=2,q=1,n=(1,1),\varsigma=(1,1),\alpha=(2,1)$, all
+log rate constants zero, $f=1$, $\eta=0.2$ gives $u=0.4$,
+$\alpha_{\app}=5.9668215688$, $p_k=5.5166555661$, $r_-=1$, so the lower bound
+$r_-\alpha_{\app}=5.9668>p_k$ fails. For a zero-electron chemical step,
+$m=2,q=1,n=(1,0),\varsigma=(0,1),\alpha=(0.5,0.5)$ gives
+$\alpha_{\app}\to0$ and $p_k\to1$ at large $\eta$ (numerically
+$\alpha_{\app}=1.39\times10^{-11}$, $p_k=1.0$ at $\eta=50$), which breaks any
+all-electrochemical cone; the theorem therefore explicitly requires $n_i>0$,
+and the diagnostic returns \texttt{unknown} when a zero-electron step is
+declared. A 20{,}000-sample randomized check with reverse reactions found zero
+bound violations (maximum relative violation $4.43\times10^{-16}$), whereas the
+naive upper bound using $r_+=\max_i\varsigma_{i,k}/n_i$ failed 12{,}439 times,
+confirming that the $\alpha_i$ factor in the denominator is essential.
+
+\subsection{Parallel branches, selectivity slope, and curvature escape}
+
+\begin{thmIIIC2}[III.C2, parallel branches and selectivity slope]\label{thm:IIIC2}
+For two parallel branches $J_A,J_B$ with logarithmic slopes
+$a_A=\dd\ln J_A/\dd\eta$, $a_B=\dd\ln J_B/\dd\eta$ and logarithmic curvatures
+$c_A=\dd^2\ln J_A/\dd\eta^2$, $c_B=\dd^2\ln J_B/\dd\eta^2$,
+\begin{equation}\label{eq:III-C2-curv}
+\frac{\dd}{\dd\eta}\ln\frac{J_A}{J_B}=a_A-a_B,
+\qquad
+\frac{\dd^2}{\dd\eta^2}\ln(J_A+J_B)
+=\varpi_Ac_A+\varpi_Bc_B+\varpi_A\varpi_B(a_A-a_B)^2,
+\end{equation}
+where $\varpi_i=J_i/(J_A+J_B)$. Hence positive curvature can arise solely from
+the variance term $\varpi_A\varpi_B(a_A-a_B)^2$ when $c_A,c_B\le0$. As a
+normalization check, $J_A=e^\eta$, $J_B=1$ at $\eta=0$ (with $f=2$) gives
+$a_A=1$, $a_B=0$, $c_A=c_B=0$, $\varpi_A=\varpi_B=1/2$, so
+\eqref{eq:III-C2-curv} gives $1/4$, matching the direct value
+$\dd^2\ln(e^\eta+1)/\dd\eta^2|_{\eta=0}=1/4$. There is an explicit witness with
+$g=0$: every unicyclic single-cycle flux has negative curvature at the witness
+overpotential, while the parallel two-path total has curvature
+$1/16-64/63^2>0$ (numerically $0.0463750315$).
+
+When both branches are unicyclic with $\eta>0$, unit electron counts ($n_i=1$,
+branch lengths $m_A,m_B$), branch constants $f_A,f_B>0$, and transfer
+coefficients in $[\alpha_{\min,i},\alpha_{\max,i}]\subseteq[0,1]$, the branch
+apparent transfer coefficients obey
+\[
+L_i:=\alpha_{\min,i}+\omega_i\le\alpha_{\mathrm{app},i}\le m_i-1+\alpha_{\max,i}+\omega_i=:U_i,
+\qquad
+\omega_i=\frac{m_i}{e^{m_i f_i\eta}-1},
+\]
+so the selectivity slope lies in the box
+\[
+\frac{\dd}{\dd\eta}\ln\frac{J_A}{J_B}=f_A\alpha_{\mathrm{app},A}-f_B\alpha_{\mathrm{app},B}
+\in\Big[f_A L_A-f_B U_B,\ f_A U_A-f_B L_B\Big];
+\]
+for a common $f_A=f_B=f$ this specializes to $f[L_A-U_B,\,U_A-L_B]$. For
+general nonnegative step electron counts $n_{i,j}\ge0$ (including pure chemical
+steps $n_{i,j}=0$ and multi-electron steps $n_{i,j}\ge2$, with
+$n_{\mathrm{tot},i}=\sum_j n_{i,j}>0$ guaranteed by the parameter structure),
+$\eta>0$, $f_i>0$, and $0\le\alpha_{\min,i}\le\alpha_{\max,i}\le1$, the branch
+bounds are
+\[
+\alpha_{\min,i}n_{\min,i}+\omega_i^{\mathrm{gen}}\le\alpha_{\mathrm{app},i}\le n_{\mathrm{tot},i}-(1-\alpha_{\max,i})n_{\min,i}+\omega_i^{\mathrm{gen}},
+\qquad
+\omega_i^{\mathrm{gen}}=\frac{n_{\mathrm{tot},i}}{e^{n_{\mathrm{tot},i}f_i\eta}-1},
+\]
+with $n_{\min,i}=\min_j n_{i,j}$ and the same box formula with
+$L_i=\alpha_{\min,i}n_{\min,i}+\omega_i^{\mathrm{gen}}$,
+$U_i=n_{\mathrm{tot},i}-(1-\alpha_{\max,i})n_{\min,i}+\omega_i^{\mathrm{gen}}$.
+\end{thmIIIC2}
+
+\begin{proof}[Derivation]
+Since $J_i'=J_i a_i$ and $J_i''=J_i(a_i^2+c_i)$, differentiating
+$\ln(J_A+J_B)$ gives
+\[
+\frac{\dd}{\dd\eta}\ln(J_A+J_B)=\sum_i \varpi_i a_i,
+\qquad
+\begin{aligned}
+\frac{\dd^2}{\dd\eta^2}\ln(J_A+J_B)
+&=\sum_i \varpi_i(a_i^2+c_i)-\Big(\sum_i \varpi_i a_i\Big)^2\\
+&=\sum_i \varpi_i c_i+\varpi_A\varpi_B(a_A-a_B)^2,
+\end{aligned}
+\]
+and $\dd_\eta\ln(J_A/J_B)=a_A-a_B$. On each branch $i\in\{A,B\}$ with branch
+constant $f_i>0$ and $\eta>0$, the branch envelope is the unit-electron form of
+the apparent-transfer-coefficient bound
+$\alpha_{\min,i}+\omega_i\le\alpha_{\mathrm{app},i}\le(m_i-1)+\alpha_{\max,i}+\omega_i$
+obtained by adding the branch Nernst term
+$\omega_i=m_i/(e^{m_if_i\eta}-1)$ to the path-length bound
+$\alpha_{\min,i}\le\tilde\alpha_i\le(m_i-1)+\alpha_{\max,i}$; for general
+$n_{i,j}\ge0$ the same argument with $n_{\min,i}=\min_j n_{i,j}$ and
+$n_{\mathrm{tot},i}=\sum_j n_{i,j}>0$ gives
+$\alpha_{\min,i}n_{\min,i}+\omega_i^{\mathrm{gen}}\le\alpha_{\mathrm{app},i}\le n_{\mathrm{tot},i}-(1-\alpha_{\max,i})n_{\min,i}+\omega_i^{\mathrm{gen}}$.
+In the dimensionless Lean normalization $(\ln J_i)'=fa_i$,
+$(\ln J_i)''=f^2c_i$, substituting $a_i\mapsto a_i/f$ and
+$c_i\mapsto c_i/f^2$ in \eqref{eq:III-C2-curv} recovers the formal parallel
+log-sum second-derivative identity catalogued in Appendix~\ref{app:mech-lean}.
+\end{proof}
+
+Parallel selectivity is therefore covered for arbitrary nonnegative step
+electron counts $n_i\ge0$: the generalized box bound uses the general-$n$
+envelope, requires $n_i\ge0$ (with $\sum_i n_i>0$ from the structure),
+$\eta>0$, and $0\le\alpha_{\min}\le\alpha_{\max}\le1$, and covers pure
+chemical steps ($n_i=0$) and concerted multi-electron steps ($n_i\ge2$). At
+$n_i=1$ and $0\le\alpha_{\min}\le\alpha_{\max}\le1$ it degenerates exactly to
+the bounds of the unit-electron theorem, whose envelope is the specialization
+of the general-$n$ envelope. Parallel pathways are a concrete escape from the
+Theorem~III.A no-go, and the diagnostic reports them as the leading alternative
+whenever positive curvature is found with $g=0$.
+
+\subsection{Arbitrary linear kinetic networks: tree box and variance identity}
+
+\begin{thmIIIC3}[III.C3, spanning-tree response box and ray variance]\label{thm:IIIC3}
+Let $\mathsf{G}$ be a finite strongly connected directed graph with positive
+edge weights $W$ and edge log-sensitivities $d$. For every root $r$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Tree box.} There exist rooted spanning trees
+$T_{\min},T_{\max}\in\Tree_r(\mathsf{G})$ such that for every
+$T\in\Tree_r(\mathsf{G})$,
+\[
+\begin{gathered}
+\Delta_{\mathrm{tree}}(d,T_{\min})\le \Delta_{\mathrm{tree}}(d,T)\le \Delta_{\mathrm{tree}}(d,T_{\max}),\\
+\Delta_{\mathrm{tree}}(d,T_{\min})\le F_{\mathrm{vec}}(W,d,r)\le \Delta_{\mathrm{tree}}(d,T_{\max}).
+\end{gathered}
+\]
+The centered logarithmic response lies in the induced difference box
+\[
+\min_T \Delta_{\mathrm{tree},r}-\sum_k\pi_k\max_T \Delta_{\mathrm{tree},k}
+\le L_{\mathrm c}(\mathsf{G},W,d,r)\le
+\max_T \Delta_{\mathrm{tree},r}-\sum_k\pi_k\min_T \Delta_{\mathrm{tree},k} .
+\]
+\item \textbf{Ray variance identity.} Along $W_t(e)=W(e)e^{td_e}$,
+\[
+\left.\frac{\dd}{\dd t}F_{\mathrm{vec}}(W_t,d,r)\right|_{t=0}
+=\Var_{T\sim P(W,r)}\big(\Delta_{\mathrm{tree}}(d,T)\big)\ge0,
+\]
+and by Popoviciu's inequality
+\[
+\left.\frac{\dd}{\dd t}F_{\mathrm{vec}}(W_t,d,r)\right|_{t=0}
+\le\frac{\big(\max_T \Delta_{\mathrm{tree}}(d,T)-\min_T \Delta_{\mathrm{tree}}(d,T)\big)^2}{4}.
+\]
+\item \textbf{Dominant-family limit bridge.} If a face family $\sigma$ is the
+unique maximizer of $\boldsymbol{\ell}\cdot T$ over $\Tree(\mathsf{G})$, i.e.\
+$\mathcal{F}(\mathsf{G},\boldsymbol{\ell})=\{\sigma\}$, then $\sigma$ is
+uniquely constructable and dominant, and
+\[
+\lim_{t\to+\infty}F_{\mathrm{vec}}\big(\mathsf{G},\,e^{t\boldsymbol{\ell}},\,d\big)=G_{\mathrm{factor}}(d,\sigma),
+\]
+reusing the repository's all-$N$ SI-1 theorem.
+\end{enumerate}
+\end{thmIIIC3}
+
+\begin{rem}[Endpoint caveat]\label{rem:III-endpoint-caveat}
+The dominant-family limit is \emph{not} asserted to attain a box endpoint for
+arbitrary $d$. A $K_3$ counterexample in the blueprint
+($\sigma=((0,0,0),(1,1,0),(1,2,2))$ strictly dominant; $d(2,1)=1$ and all other
+$d=0$) gives $G_{\mathrm{factor}}(d,\sigma,0)=0$ while another tree $(0,0,1)$
+has $\Delta_{\mathrm{tree}}=1$. The theorem therefore stops at the limit
+bridge.
+\end{rem}
+
+\begin{proof}[Derivation of the ray identity]
+By definition, $F_{\mathrm{vec}}$ is a weighted average of
+$\Delta_{\mathrm{tree}}$ with weights proportional to $w(T)>0$. Along the ray,
+$w_t(T)=w(T)e^{t\,\Delta_{\mathrm{tree}}(d,T)}$. Differentiating
+$\ln\sum_T w(T)e^{t\,\Delta_{\mathrm{tree}}(d,T)}$ at $t=0$ gives the mean of
+$\Delta_{\mathrm{tree}}$; differentiating once again gives its variance.
+Popoviciu's bound $\Var(X)\le(\max X-\min X)^2/4$ for $X\in[a,b]$ gives the
+stated upper bound.
+\end{proof}
+
+Numerical checks on 12 random strongly connected graphs ($N=3,4$, 42 roots)
+verified all box bounds, the ray variance identity (maximum error
+$2.69\times10^{-10}$ against finite differences), and the Popoviciu bound
+(maximum spread $8.605$). Lean also proves the correspondence with the master
+equation. For a finite nonempty strongly connected graph,
+\path{CTMCTreeBridge.lean} identifies the row and column stationarity equations
+(the generators are transposes) and proves that positive arc rates give a unique
+normalized stationary law via the Markov chain tree theorem. If $K$ is a rate
+curve with $K_e(x)>0$ and $K'_e(x)=K_e(x)d_e$ on arcs, a probability curve $p$
+stationary in a neighborhood of $x$ has the exact \texttt{HasDerivAt}
+logarithmic response of III.C3 at $x$. Positivity nearby follows from continuity
+of the finitely many rates; differentiability of $p$ is not assumed.
+
+Along an exponential rate ray, \path{rayScore} differentiates
+$\ln(p_r(t)\sum_k \mathcal{Z}_k(W_t))$. Multiplying by the total model tree sum
+removes the normalization before taking the logarithm, so this is the
+\emph{uncentered} score $F_{\mathrm{vec}}$. Its monotonicity and Popoviciu
+derivative bound do not assert the same properties for the centered
+$\dd\ln p_r/\dd t$. For exclusion, \path{c3_excludes_response} in
+\path{Statement.lean} instead uses the centered interval \path{responseBox}: if
+a measured slope lies outside the box for the specified $\mathsf{G}$, stationary
+law $q$, edge sensitivities $d$, and root $r$, no such local stationary CTMC can
+reproduce both $p(x)=q$ and that slope. This is an exact, premise-conditional
+exclusion, not a statistical test or a result for nonlinear bimolecular
+networks.

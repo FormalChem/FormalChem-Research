@@ -1,0 +1,289 @@
+% ============================================================================
+\section{The universal envelope bound and pure-potential no-go}\label{sec:II-envelope}
+
+\subsection{The sign-propagation lemma}
+
+\begin{lemIIL}[Sign propagation on a positive cycle]\label{lem:II-L}
+Let $m\ge1$, $K^+,K^-:\{0,\dots,m-1\}\to\R$ with $K_i^\pm>0$ for all $i$. If
+$\delta:\{0,\dots,m-1\}\to\R$ satisfies $\sum_i\delta_i=0$ and
+\[
+K_i^+\delta_i-K_i^-\delta_{i+1}\ge0\qquad\text{for all }i\in\{0,\dots,m-1\}
+\]
+(indices modulo $m$), then $\delta=0$.
+\end{lemIIL}
+
+\begin{proof}
+Since $\sum_i\delta_i=0$, some $j$ has $\delta_j\le0$. The edge inequality at
+$j$ gives $\delta_{j+1}\le(K_j^+/K_j^-)\delta_j\le0$. Induction around the
+cycle yields $\delta_i\le0$ for all $i$. Since their sum is zero, every
+$\delta_i$ must vanish.
+\end{proof}
+
+The lemma is proved independently of the corresponding private lemma in the
+locked static development, so no locked file is modified.
+
+\subsection{Theorem~\texorpdfstring{II.U}{II.U}: Universal Dynamic Envelope Bound}
+
+\begin{thmIIU}[Universal Dynamic Envelope Bound]\label{thm:IIU}
+Let $m\ge1$ and $K^+,K^-:\{0,\dots,m-1\}\to\R$ with $K_i^\pm>0$. Let
+$\mu:\{0,\dots,m-1\}\to\R$ satisfy $\mu_i\ge0$ and $\sum_i\mu_i=1$, and let
+$J\in\R$ satisfy
+\[
+J\le K_i^+\mu_i-K_i^-\mu_{i+1}\qquad\text{for all }i\in\{0,\dots,m-1\} .
+\]
+Then
+\[
+J\le J_{\mathrm{ss}}(K^+,K^-),
+\]
+where $J_{\mathrm{ss}}(K^+,K^-)=(1-\prod_i K_i^-/K_i^+)/\mathcal{Z}(K^+,K^-)$
+is the static unicyclic flux at the envelope rates.
+\end{thmIIU}
+
+\begin{proof}
+Let $\theta^*$ be the unique static steady state of the cycle with rates
+$K^\pm$ and $J^*=J_{\mathrm{ss}}(K^+,K^-)$, so that
+$K_i^+\theta_i^*-K_i^-\theta_{i+1}^*=J^*$ and $\sum_i\theta_i^*=1$. Suppose
+for contradiction that $J>J^*$, and set $\delta=\mu-\theta^*$. Then
+$\sum_i\delta_i=1-1=0$, and for every edge
+\[
+K_i^+\delta_i-K_i^-\delta_{i+1}
+=(K_i^+\mu_i-K_i^-\mu_{i+1})-J^*\ge J-J^*>0 .
+\]
+Lemma~\ref{lem:II-L} forces $\delta=0$, contradicting the strict positivity.
+Hence $J\le J^*$.
+\end{proof}
+
+The orbit form of Theorem~\ref{thm:IIU} applies it directly to any finite-phase
+periodic orbit without any ODE existence assumption.
+
+\begin{rem}[Bridge from a continuous periodic orbit]\label{rem:II-bridge}
+If $\theta(t)$ is a $T$-periodic solution of \eqref{eq:models-master} and
+$k_i^\pm(t)$ is $T$-periodic with $k_i^+(t)\le K_i^+$ and $k_i^-(t)\ge K_i^-$
+pointwise, then the occupation measure \eqref{eq:models-muJ} satisfies
+\[
+\bar J\le\frac1T\int_0^T\big(K_i^+\theta_i(t)-K_i^-\theta_{i+1}(t)\big)\,\dd t=K_i^+\mu_i-K_i^-\mu_{i+1}
+\]
+for every $i$, so Theorem~\ref{thm:IIU} gives
+$\bar J\le J_{\mathrm{ss}}(K^+,K^-)$.
+
+The continuous-time period-integration bridge is proved conditionally for a
+class of closed orbits: the hypothesis structure packages a period $T>0$, an
+occupation curve $\theta$, rates dominated pointwise by $(K^+,K^-)$, closure
+$\theta(T)=\theta(0)$, the simplex constraints $\theta\ge0$, $\sum_i\theta_i=1$,
+the circulation law $\dot\theta_i=J_{i-1}-J_i$ on $[0,T]$, and explicit
+integrability of $\theta$ and of the edge fluxes. Under these hypotheses
+adjacent edge averages coincide, the average defines a periodic occupation
+measure, and the envelope bound holds. For a unicyclic parameter set with
+arbitrary nonnegative step electron counts $n_i\ge0$, $\sum_i n_i>0$, and
+$0\le\alpha_i\le1$, an overpotential waveform $\eta(t)\in[\eta_{\min},\eta_{\max}]$
+on $[0,T]$ with no additional continuity or periodicity hypothesis, and any
+closed orbit as above, the formal development proves
+$T^{-1}\int_0^T J_0(t)\,\dd t\le J_{\mathrm{ss}}(\eta_{\max})$. The structure
+is conditional: existence and uniqueness of periodic solutions of
+non-autonomous ODEs (nor Floquet theory) is not formalized, and no solution
+existence is assumed beyond the stated closed-orbit hypotheses. For finite-phase
+periodic orbits the bound is unconditional. The exact declarations are listed
+in Appendix~\ref{app:dyn-lean}.
+\end{rem}
+
+\subsection{Corollary~\texorpdfstring{II.1}{II.1}: pure-potential pulsing no-go}\label{sec:II-cor1}
+
+\begin{corII1}[Pure-potential pulsing no-go]\label{cor:II1}
+Let $p$ be a unicyclic $m$-step parameter set with arbitrary nonnegative step
+electron counts $n_i\ge0$ and $\sum_i n_i>0$, $0\le\alpha_i\le1$, and
+$\eta_{\max}>0$. Let $\eta(t)$ be any waveform bounded by $\eta(t)\le\eta_{\max}$
+on $[0,T]$, and let $\theta(t)$ be a corresponding closed $C^1$ periodic orbit on
+the simplex with cycle-averaged flux $\bar J$. Then
+\[
+\bar J\le J_{\mathrm{ss}}(\eta_{\max}) .
+\]
+If in addition $\alpha_i\equiv\alpha\in(0,1)$ for all $i$, then
+\[
+\bar J\le J_{\mathrm{ss}}(\eta_{\max})\le J_{\mathrm{Sab}}^{(n)}(\alpha,\eta_{\max}),
+\]
+which reduces exactly to $J_{\mathrm{Sab}}(\alpha,\eta_{\max})$ when $n_i=1$ for
+all $i$. If $m\ge2$ and $0<\alpha_i<1$ for all $i$, then $\bar J$ is also
+bounded by the general-$n$ heterogeneous harmonic ceiling
+$J_{\mathrm{het}}^{(n)}(\eta_{\max})$ (which reduces to the unit-electron
+harmonic ceiling \eqref{eq:I-1ahet-J} when $n_i=1$).
+\end{corII1}
+
+\begin{proof}
+For $\eta(t)\le\eta_{\max}$, $n_i\ge0$, and $0\le\alpha_i\le1$, the forward
+rate $k_i^+(\eta)=k_{0,i}^+e^{\alpha_i n_i f\eta}$ is nondecreasing in $\eta$
+and the reverse rate $k_i^-(\eta)=k_{0,i}^-e^{-(1-\alpha_i)n_i f\eta}$ is
+nonincreasing in $\eta$. Hence
+\[
+k_i^+(\eta(t))\le k_i^+(\eta_{\max}),\qquad
+k_i^-(\eta(t))\ge k_i^-(\eta_{\max})
+\qquad\text{for all }t,i .
+\]
+Taking $K_i^\pm=k_i^\pm(\eta_{\max})$ in the periodic occupation measure
+\eqref{eq:models-muJ}, Theorem~\ref{thm:IIU} (or its conditional
+continuous-time form, Remark~\ref{rem:II-bridge}) yields
+$\bar J\le J_{\mathrm{ss}}(K^+,K^-)=J_{\mathrm{ss}}(\eta_{\max})$. The two
+ceiling refinements are the general-$n$ static ceiling theorems. The
+equal-$\alpha$ ceiling takes only $\alpha_i\equiv\alpha$ and $\eta>0$ as
+explicit hypotheses, with $\sum_i n_i>0$ guaranteed by the parameter structure;
+the heterogeneous ceiling explicitly assumes $m\ge2$, $n_i\ge0$,
+$0<\alpha_i<1$, and $\eta>0$. At $n_i=1$ they coincide with the unit-electron
+static ceilings.
+\end{proof}
+
+\begin{rem}[Endpoints and negative overpotentials]
+The rate inequalities hold for every $\eta(t)\le\eta_{\max}$, including negative
+overpotentials and waveforms that cross zero; the proof does not require
+$\eta(t)\ge0$. At the endpoints $\alpha_i\in\{0,1\}$ the monotonicity still
+holds (one of the two rates becomes potential-independent), so
+$\bar J\le J_{\mathrm{ss}}(\eta_{\max})$ remains valid, but the heterogeneous
+harmonic theorem requires strict $0<\alpha_i<1$ and cannot be invoked at the
+endpoints.
+\end{rem}
+
+The practical meaning is stark: under fixed reference binding energies and pure
+potential control, a periodic waveform with maximum overpotential $\eta_{\max}$
+can never exceed the static electrode held at $\eta_{\max}$, and therefore can
+never exceed the static volcano top. Any reported gain above the static-mixing
+bound (Sec.~\ref{sec:II-atlas}) therefore requires a mechanism outside this
+model: binding-energy modulation, coverage-dependent barriers, multi-site or
+nonlinear kinetics, mass transport, local-pH swings, or surface reconstruction.
+
+\paragraph{Premise ledger for Corollary~II.1 and its upstream inheritance.}
+The universal envelope theorem (and its orbit form) requires only positive
+envelope rates $K_i^\pm>0$ and holds for any step count $m$ and arbitrary
+positive rates. The pure-potential specialization
+$\bar J\le J_{\mathrm{ss}}(\eta_{\max})$ is stated for arbitrary nonnegative
+step electron counts $n_i\ge0$, $\sum_i n_i>0$, and $0\le\alpha_i\le1$; pure
+chemical steps $n_i=0$ and concerted multi-electron steps $n_i\ge2$ are covered.
+Its ceiling refinements are the general-$n$ equal-$\alpha$ Sabatier ceiling,
+whose explicit hypotheses are equal transfer coefficients $\alpha_i\equiv\alpha$
+and $\eta>0$ with $\sum_i n_i>0$ supplied by the parameter structure, and the
+general-$n$ heterogeneous harmonic ceiling, which explicitly assumes $m\ge2$,
+$n_i\ge0$, $0<\alpha_i<1$, and $\eta>0$. The unit-electron specialization is
+exact: the general-$n$ ceilings reduce to $J_{\mathrm{Sab}}(\alpha,\eta)$ and
+\eqref{eq:I-1ahet-J} when $n_i=1$, and the original unit-electron statements
+remain available and call the locked static theorems. Monotonicity in $\eta$
+holds under $n_i\ge0$ and $0\le\alpha_i\le1$. The declaration-level
+correspondence is given in Appendix~\ref{app:dyn-lean}.
+
+\subsection{Corollary~\texorpdfstring{II.2}{II.2}: binding-energy modulation and the Dauenhauer envelope}\label{sec:II-cor2}
+
+Now allow $\Delta G_i(t)\in[\Delta G_i^{\min},\Delta G_i^{\max}]$ at fixed
+dimensionless potential $u=f\eta$, with rates \eqref{eq:models-bep}. For
+$0\le\alpha_i\le1$ and $n_i\ge0$, $k_i^+$ is nonincreasing and $k_i^-$ is
+nondecreasing in $\Delta G_i$. The pointwise envelope is therefore
+\begin{equation}\label{eq:II-Kenv}
+K_i^+=\nu_i e^{-\beta(E_{a,i}+\alpha_i\Delta G_i^{\min})}e^{\alpha_i n_i u},\qquad
+K_i^-=\nu_i e^{-\beta(E_{a,i}-(1-\alpha_i)\Delta G_i^{\min})}e^{-(1-\alpha_i)n_i u}.
+\end{equation}
+
+\begin{corII2}[Dauenhauer binding-energy envelope]\label{cor:II2}
+For any finite-phase periodic binding-energy modulation
+$\Delta G_i(t)\in[\Delta G_i^{\min},\Delta G_i^{\max}]$ at fixed $u$ with rates
+\eqref{eq:models-bep},
+\[
+\bar J\le J_{\mathrm{ss}}(K^+,K^-)
+\]
+with $K^\pm$ from \eqref{eq:II-Kenv}. In particular, in the slow-modulation limit
+the cycle average is at most the static flux maximized over the allowed set of
+configurations:
+\[
+\bar J_{\rm slow}\le\max_{G\in[\Delta G^{\min},\Delta G^{\max}]}J_{\rm ss}(G).
+\]
+\end{corII2}
+
+\begin{proof}
+The first claim is the orbit form of Theorem~\ref{thm:IIU} applied to the
+pointwise bounds $k_i^+(t)\le K_i^+$ and $k_i^-(t)\ge K_i^-$. For the
+slow-modulation limit, rescale time to the fixed normalized period
+$s=t/T\in[0,1]$; because the energy interval
+$[\Delta G^{\min},\Delta G^{\max}]$ is bounded and $\theta_T(s)$ lies on the
+probability simplex, the instantaneous dynamic edge fluxes satisfy the uniform
+bound
+$|J_{i,T}(s)|=|k_i^+(s)\theta_{i,T}(s)-k_i^-(s)\theta_{i+1,T}(s)|\le K_i^++\sup_s k_i^-(s)<\infty$.
+Hence, whenever the occupation vector converges almost everywhere to the
+quasi-steady branch $\theta_T(s)\to\theta_{\mathrm{ss}}(\Delta G(s))$, dominated
+convergence yields
+$\bar J_{\rm slow}=\int_0^1 J_{\rm ss}(\Delta G(s))\,\dd s\le\max_G J_{\rm ss}(G)$.
+For a finite-phase periodic orbit, provided each phase's occupation converges to
+its static branch as $T\to\infty$, the slow-modulation limit reduces directly to
+the finite weighted sum of the phase static fluxes.
+\end{proof}
+
+\paragraph{Two-step linear-scaling closed form.}
+Take $m=2$, $G_0=G_2=0$, $G_1(t)=x(t)\in[x_{\min},x_{\max}]$, equal
+$\alpha\in(0,1)$, $u>0$, $\nu_i=\nu$, $E_{a,i}=E_a$, $n_i=1$, and
+$q_0:=\nu e^{-\beta E_a}$. Then $\Delta G_0=x$ and $\Delta G_1=-x$, so
+$\Delta G_0^{\min}=x_{\min}$ and $\Delta G_1^{\min}=-x_{\max}$. With
+$s=\beta(x_{\max}-x_{\min})$, $x_c=(x_{\min}+x_{\max})/2$, $P_+=e^{\alpha u}$,
+$P_-=e^{-(1-\alpha)u}$, direct algebra gives the exact envelope flux
+\begin{equation}\label{eq:II-twostep-closed}
+J_{\mathrm{ss}}(K^+,K^-)=
+\frac{q_0\big[P_+^2e^{\alpha s}-P_-^2e^{-(1-\alpha)s}\big]}
+{2\big[P_+\,e^{\alpha s/2}\cosh(\beta\alpha x_c)+P_-\,e^{-(1-\alpha)s/2}\cosh(\beta(1-\alpha)x_c)\big]} .
+\end{equation}
+Since $\cosh\ge1$ with equality at $x_c=0$, the envelope is maximized at
+$x_c=0$, where, with half-width $A_x=(x_{\max}-x_{\min})/2$,
+\begin{equation}\label{eq:II-twostep-ueff}
+J_{\mathrm{ss}}(K^+,K^-)\Big|_{x_c=0}
+=\frac{q_0}{2}\Big[e^{\alpha(u+\beta A_x)}-e^{-(1-\alpha)(u+\beta A_x)}\Big]
+=\frac{q_0}{2}\psi_\alpha(u+\beta A_x),
+\end{equation}
+where $\psi_\alpha(u)=e^{\alpha u}-e^{-(1-\alpha)u}$.
+This is exactly the static Sabatier top evaluated at the effective overpotential
+$u_{\rm eff}=u+\beta A_x$. Because $u>0$ is required for the static top
+$(q_0/2)\psi_\alpha(u)>0$, the relative amplification bound at the same
+overpotential reads
+\begin{equation}\label{eq:II-amp}
+\frac{\bar J}{J_{\rm volcano}(u)}\le\frac{\psi_\alpha(u+\beta A_x)}{\psi_\alpha(u)} .
+\end{equation}
+For the representative parameters $\alpha=0.5$, $\beta=1$, $u=1$, $A_x=1$,
+duty $\mathfrak{d}=0.5$, $q_0=1$, the static top is $0.521095$, the envelope is
+$1.175201$, the amplification bound is $\psi_\alpha(2)/\psi_\alpha(1)=2.2553$,
+the slow limit is $0.462117$, and the fast-limit plateau is $0.587600$
+($1.1276\times$ the static top). Thus binding-energy modulation can indeed beat
+the static top in a two-step linear-scaling model, but the actual periodic
+orbit reaches only about half of the envelope bound.
+
+\paragraph{When can the static top be broken?}
+The envelope bound in Corollary~\ref{cor:II2} is always a safe upper bound, but
+it collapses to a static value whenever the edge minima are thermodynamically
+consistent:
+
+\begin{propII1}[Static-realizability no-go]\label{prop:II1}
+If a single allowed configuration $G^*$ realizes all edge minima,
+$\Delta G_i^{\min}=G^*_{i+1}-G^*_i$ for all $i$, then the envelope bound equals
+the static flux at $G^*$:
+\[
+\bar J\le J_{\mathrm{ss}}(K^+,K^-)=J_{\rm ss}(G^*).
+\]
+\end{propII1}
+
+\begin{proof}
+Substituting $\Delta G_i^{\min}=G^*_{i+1}-G^*_i$ into \eqref{eq:II-Kenv} gives
+exactly the static rates of the configuration $G^*$.
+\end{proof}
+
+For a one-dimensional LSR, the slopes satisfy $\sum_i\lambda_i=0$ identically.
+If all slopes were nonnegative or all nonpositive, they would all vanish. Hence
+any nonconstant one-dimensional LSR modulation has mixed-sign slopes,
+$\exists i,j$ with $\lambda_i<0<\lambda_j$. Therefore, at fixed overpotential,
+a periodic binding-energy modulation can exceed the static top only if at least
+one of the following holds:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item the edge minima $\Delta G_i^{\min}$ cannot be realized by any
+thermodynamically consistent configuration satisfying $\sum_i\Delta G_i=0$ (in a
+one-dimensional LSR this is automatic for nonconstant modulation because the
+slopes must have mixed signs);
+\item the system leaves the linear single-site model: coverage-dependent
+barriers (Frumkin interactions), multi-site cooperativity, or bimolecular steps
+such as ${}^{*}\mathrm{CO}$--${}^{*}\mathrm{CO}$ dimerization.
+\end{enumerate}
+Mixed signs are necessary but not sufficient for an actual periodic orbit to
+exceed the static top; the actual gain also depends on frequency, phase, and
+coverage relaxation. The envelope is safe but not tight: for the three-step
+heterogeneous models in Fig.~\ref{fig:II-1}(b) the interior peaks reach $0.3915$
+and $0.1996$ of their envelopes, respectively, because the envelope
+configuration combines edge minima that need not be jointly realizable.
+Tightening the bound with cycle-conservation constraints is an open theoretical
+problem.

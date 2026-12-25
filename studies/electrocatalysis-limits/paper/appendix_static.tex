@@ -1,0 +1,194 @@
+% ============================================================================
+\section{Centered four-step OER exponent matrix}\label{app:proofs1}
+
+All theorems in the main text are proved inline; here we record the explicit
+$4\times4$ exponent matrix completing Theorem~\ref{thm:I1B}(F). For the centered
+linear-scaling family \eqref{eq:I-centered} at $\alpha=\tfrac12$, writing
+$\mathcal{T}(i,j)=r\exp A_{ij}$ with $r=(\nu e^{-\beta E_a})^{-1}$ gives
+\begin{equation}\label{eq:Aij}
+\big(A_{ij}\big)=
+\begin{pmatrix}
+-\frac D4-\frac u2 & \frac D4-\frac{7u}{2} & -\frac D4+\ell-\frac{5u}{2} & -\frac{3D}4-\frac{3u}{2}\\[2pt]
+-\frac D4-\frac\ell2-\frac{3u}{2} & \frac D4-\frac\ell2-\frac u2 & -\frac D4+\frac\ell2-\frac{7u}{2} & -\frac{3D}4-\frac\ell2-\frac{5u}{2}\\[2pt]
+\frac D4-\frac\ell2-\frac{5u}{2} & \frac{3D}4-\frac\ell2-\frac{3u}{2} & \frac D4+\frac\ell2-\frac u2 & -\frac D4-\frac\ell2-\frac{7u}{2}\\[2pt]
+\frac D4-\frac{7u}{2} & \frac{3D}4-\frac{5u}{2} & \frac D4+\ell-\frac{3u}{2} & -\frac D4-\frac u2
+\end{pmatrix}.
+\end{equation}
+Factoring $e^{D/4-\ell/2-u/2}$ from $e^{A_{11}}+e^{A_{21}}$ gives
+$1+e^{D/2-u}=e^\ell$, confirming the term doubling
+$\mathcal{T}_{1,1}+\mathcal{T}_{2,1}=\mathcal{T}_{2,2}=:B$ of
+\eqref{eq:I-doubling}. Every maximality comparison reduces to linear inequalities
+in $D\ge0$, $u>0$, and $\ell=\ln(1+e^{D/2-u})>\max(0,D/2-u)$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \emph{Regime $\ell\le2u$:} comparing against $A_{22}=\frac D4+\frac\ell2-\frac u2$,
+the non-trivial differences are
+$A_{32}-A_{22}=\frac\ell2-u\le0$,
+$A_{21}-A_{22}=\frac D2-\ell-u\le0$, and
+$A_{00}-A_{22}=-\frac D2-\frac\ell2\le0$;
+all sixteen entries satisfy $A_{ij}\le A_{22}$, so $\mathcal{M}=B$ and
+$\mathcal{Z}=2B+S>2\mathcal{M}$.
+\item \emph{Regime $\ell>2u$:} comparing against $A_{32}=\frac D4+\ell-\frac{3u}{2}$,
+the non-trivial differences are
+$A_{22}-A_{32}=u-\frac\ell2<0$,
+$A_{21}-A_{32}=\frac D2-\frac{3\ell}{2}\le0$ (from $\ell\ge\frac D2-u>\frac D2-\frac\ell2$, hence $\ell\ge\frac D3$), and
+$A_{00}-A_{32}=-\frac D2-\ell+u<0$;
+hence $\mathcal{M}=\mathcal{T}_{3,2}$. Using $1-e^{A_{31}-A_{32}}=1-e^{D/2-\ell-u}=e^{-\ell}$
+gives $\mathcal{T}_{3,2}-\mathcal{T}_{3,1}=re^{A_{32}-\ell}=Be^{-\ell/2-u}<B$,
+whence $\mathcal{Z}>\mathcal{T}_{3,2}+\mathcal{T}_{3,1}+2B>2\mathcal{M}$.
+\end{itemize}
+In Lean~4, all entrywise comparisons are discharged exhaustively via
+\texttt{nlinarith}.
+
+\section{Numerical parameters and reproducibility}\label{app:params}
+
+Closed-form datasets for Figs.~\ref{fig:I-1}--\ref{fig:I-3} are archived as
+plain-text columns in \path{data/} and plotted directly by the PGFPlots sources
+in \path{figures/}. Table~\ref{tab:params} lists all physical constants and
+benchmark quantities; the copper-like parameter set of Fig.~\ref{fig:I-3}(b) is
+given in its caption. Independent verification checked the closed forms against
+a direct linear solve for unicyclic steady states, finite differences for
+curvature identities, and a 5D Newton--Raphson solve of \eqref{eq:models-vf}:
+the Theorem~\ref{thm:I3A} steady state closes the site balance and Faradaic
+efficiencies to $1\pm10^{-15}$, satisfies the ODE residuals to normalized
+accuracy $1.22\times10^{-16}$, and matches independent Newton convergence from a
+uniform seed to $3.51\times10^{-16}$.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Quantity & Value & Used in\\
+\midrule
+$k_B$, $T$, $k_BT$ & $8.617333262\times10^{-5}~\mathrm{eV\,K^{-1}}$, $298.15~\mathrm{K}$, $25.693~\mathrm{meV}$ & all\\
+$\beta=1/(k_BT)$, $f=F/(RT)$ & $38.9217~\mathrm{eV}^{-1}$, $38.9217~\mathrm{V}^{-1}$ & all\\
+$\delta$, $\eta_{\rm TD}=\delta/2$, $D=\beta\delta$ & $0.74~\mathrm{eV}$, $0.37~\mathrm{V}$, $28.802$ & Fig.~\ref{fig:I-1}\\
+$2e^{-\beta\delta/4}$ & $1.4924\times10^{-3}=1/670.07$ & Fig.~\ref{fig:I-1}\\
+$\eta_\times$ ($\alpha=\tfrac12$) & $u_\times=D/2=14.401$ ($\eta=0.370~\mathrm{V}$) & Fig.~\ref{fig:I-1}(a)\\
+$\ell=2u$ regime boundary & $u_{\rm tr}=4.800371$, $\eta_{\rm tr}=0.123334~\mathrm{V}$, $\mathcal{Z}/\mathcal{M}=3.999932$ & Fig.~\ref{fig:I-1}(b)\\
+Centered $\mathcal{Z}/\mathcal{M}$ endpoints & $2.0276$ at $0.05~\mathrm{V}$; grid min.\ $2.000001$ ($\eta\ge0.9~\mathrm{V}$) & Fig.~\ref{fig:I-1}(b)\\
+Parallel witness $\eta_0=\ln64$ & $4.158883$; curvature $\tfrac1{16}-64/63^2=+0.046375031$ & Fig.~\ref{fig:I-2}(b)\\
+\bottomrule
+\end{tabular}
+\captionof{table}{\textbf{Physical constants and exact benchmark evaluations.} All
+values are computed externally from certified closed forms with no fitted
+parameters; the decimal evaluations are outside the Lean kernel.}
+\label{tab:params}
+\end{center}
+
+\section{Static Lean~4 declaration index}\label{app:static-lean}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Module & Content & Declarations & Status\\
+\midrule
+\texttt{Core} & Lemma I.C0, Theorems I.C1--I.C2, parametrization & 5 & verified\\
+\texttt{CompatOER} & Theorem I.C3 and four-step OER bridge & 3 & verified\\
+\texttt{SabatierLSR} & Theorems I.1A, I.1A-het, I.1B & 18 & verified\\
+\texttt{TafelNoGo} & Theorems I.2A, I.2B, I.2C & 16 & verified\\
+\texttt{NonlinearCO2RR} & Theorems I.3A, I.3B, I.3C & 9 & verified\\
+\midrule
+\texttt{Statement} & Top-level index (single audit target) & 51 & verified\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Machine-verification audit of Part~I.} All 51 top-level
+declarations in \texttt{Statement.lean} ($5+3+18+16+9=51$) compile with
+\texttt{-DwarningAsError=true}, zero \texttt{sorry}/\texttt{admitAx}, and
+standard axioms only (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}). ``Verified'' applies to the formal statements and proofs;
+numerical curves in Figs.~\ref{fig:I-1}--\ref{fig:I-3} are computed separately
+in double precision from the certified closed forms.}
+\label{tab:audit}
+\end{table}
+
+The index file \texttt{Statement.lean} (in
+\path{lean/Conjectures/ElectrocatalysisGlobalLimits/}) re-exports all 51
+top-level declarations under namespace
+\path{Conjectures.ElectrocatalysisGlobalLimits.Statement} (prefix omitted below).
+Auditing via \path{scripts/verify_axioms.sh} confirms compilation in
+Lean~4.36.0 on Mathlib with \texttt{-DwarningAsError=true}, zero \texttt{sorry}
+or \texttt{admitAx}, and sole axiom footprint
+\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. The six
+modules of this suite total 4{,}826 lines: \texttt{Core.lean} (337),
+\texttt{CompatOER.lean} (71), \texttt{SabatierLSR.lean} (1{,}014),
+\texttt{TafelNoGo.lean} (1{,}076), \texttt{NonlinearCO2RR.lean} (1{,}946), and
+\texttt{Statement.lean} (382).
+
+{\footnotesize
+\renewcommand{\arraystretch}{0.88}
+\begin{longtable}{@{}r l l@{}}
+\toprule
+\# & Paper statement & Lean 4 declaration (suffix)\\
+\midrule
+\endfirsthead
+\toprule
+\# & Paper statement & Lean 4 declaration (suffix)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Core and compatibility (Lemma I.C0, Theorems I.C1--I.C3)}}\\
+1 & I.C0: exponentially weighted Jensen & \Lean{c0_exp_weighted_jensen}\\
+2 & I.C0: equality iff all exponents equal & \Lean{c0_exp_weighted_jensen_eq_iff}\\
+3 & I.C1: unique positive steady state and flux & \Lean{c1_unicyclic_steady_exists_unique}\\
+4 & I.C2: exponential Christiansen term & \Lean{c2_christiansenTerm_eq_exp}\\
+5 & I.C2: flux as ratio of exponentials & \Lean{c2_flux_eq_exp_ratio}\\
+6 & I.C3: $\mathcal{Z}\prod_ik_i^+=\mathcal{D}_{\mathrm{OER}}$ & \Lean{c3_compat_oer_denom}\\
+7 & I.C3: flux equals $J_{\mathrm{OER}}$ & \Lean{c3_compat_oer_netFlux}\\
+8 & I.C3: Butler--Volmer OER bridge & \Lean{c3_compat_oer_flux}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part I, Suite 1 (Theorems I.1A, I.1A-het, I.1B)}}\\
+9 & I.1A: global Sabatier ceiling & \Lean{thm1a_sabatier_global_ceiling}\\
+10 & I.1A: equality at $m=1$ & \Lean{thm1a_sabatier_ceiling_eq_m1}\\
+11 & I.1A: iff equality ($m\ge2$) & \Lean{thm1a_sabatier_ceiling_eq_iff}\\
+12 & I.1A: single-term ratio at optimum & \Lean{thm1a_sabatier_single_term_ratio}\\
+13 & I.1A: ratio bounds in $(m,m^2)$ & \Lean{thm1a_sabatier_single_term_ratio_bounds}\\
+14 & I.1A-het: dual-diagonal denominator bound & \Lean{thm1a_het_denom_lower}\\
+15 & I.1A-het: global harmonic ceiling & \Lean{thm1a_het_global_ceiling}\\
+16 & I.1A-het: strict forward ceiling & \Lean{thm1a_het_fwd_ceiling_strict}\\
+17 & I.1B(A): high-overpotential ceiling & \Lean{thm1b_oer_lsr_high_ceiling}\\
+18 & I.1B(B): low-overpotential ceiling & \Lean{thm1b_oer_lsr_low_ceiling}\\
+19 & I.1B(C): crossover characterization & \Lean{thm1b_oer_lsr_crossover_iff}\\
+20 & I.1B(C): crossover $=\beta\delta/2$ iff $\alpha=\tfrac12$ & \Lean{thm1b_oer_lsr_crossover_half_iff}\\
+21 & I.1B(D): unified $\alpha=\tfrac12$ ceiling & \Lean{thm1b_oer_lsr_half_ceiling}\\
+22 & I.1B(E): ratio to unconstrained ceiling & \Lean{thm1b_oer_lsr_half_ceiling_ratio}\\
+23 & I.1B(E): $u\to\infty$ ceiling-ratio limit & \Lean{thm1b_oer_lsr_half_ceiling_ratio_tendsto}\\
+24 & I.1B(F): three-term doubling identity & \Lean{thm1b_oer_lsr_three_term_doubling}\\
+25 & I.1B(F): criterion for $J_{\rm single}/J>2$ & \Lean{thm1b_oer_lsr_single_term_gt_two_iff}\\
+26 & I.1B(F): centered family, all $\eta>0$ & \Lean{thm1b_oer_lsr_centered_single_term_gt_two}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part I, Suite 2 (Theorems I.2A, I.2B, I.2C)}}\\
+27 & I.2A(i): derivative of $-\ln\mathcal{Z}$ & \Lean{thm2a_hasDerivAt_neg_log_denom}\\
+28 & I.2A(i): derivative of $\ln J$ & \Lean{thm2a_hasDerivAt_log_flux}\\
+29 & I.2A(ii): envelope from $X$-bounds & \Lean{thm2a_alphaTilde_mem_Icc_of_bounds}\\
+30 & I.2A(ii): unit-$n$ envelope $[\alpha_{\min},m-1+\alpha_{\max}]$ & \Lean{thm2a_alphaTilde_envelope_unit_n}\\
+31 & I.2A(iii): strict anodic monotonicity of $J$ & \Lean{thm2a_log_flux_deriv_pos_of_nonneg}\\
+32 & I.2B(i): $(1/f)\,\dd\widetilde\alpha_{\rm app}/\dd\eta=-V$ & \Lean{thm2b_hasDerivAt_alphaTilde}\\
+33 & I.2B(ii): $V=0\iff m=1$ & \Lean{thm2b_slopeVar_eq_zero_iff}\\
+34 & I.2B(ii): $V>0\iff m\ge2$ & \Lean{thm2b_slopeVar_pos_iff}\\
+35 & I.2B(iii): exact second log-derivative & \Lean{thm2b_log_flux_second_deriv_eq}\\
+36 & I.2B(iii): strict log-concavity & \Lean{thm2b_log_flux_second_deriv_neg}\\
+37 & I.2B(iii): pairwise Tafel slope comparison & \Lean{thm2b_tafelSlope_lt_of_alphaApp_pos}\\
+38 & I.2B(iii): strict monotonicity of $b(\eta)$ & \Lean{thm2b_tafelSlope_strictMonoOn}\\
+39 & I.2B(iv): general Popoviciu bounds & \Lean{thm2b_alphaTilde_deriv_popoviciu_bounds}\\
+40 & I.2B(iv): unit-$n$ Popoviciu bound & \Lean{thm2b_alphaTilde_deriv_popoviciu_unit_n}\\
+41 & I.2C(i): parallel curvature identity & \Lean{thm2c_parallel_log_sum_second_deriv_identity}\\
+42 & I.2C(ii): two-cycle positive-curvature witness & \Lean{thm2c_parallel_two_cycle_positive_curvature_witness}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part I, Suite 3 (Theorems I.3A, I.3B, I.3C)}}\\
+43 & I.3A: site conservation of vector field & \Lean{thm3a_co2rrVF_sum_eq_zero}\\
+44 & I.3A: unique positive steady state & \Lean{thm3a_co2rr_unique_positive_steady_state}\\
+45 & I.3B(i): selectivity upper bound & \Lean{thm3b_co2rr_selectivity_upper_bound}\\
+46 & I.3B(ii): carbon selectivity bound & \Lean{thm3b_co2rr_carbon_selectivity_bound}\\
+47 & I.3B(iii): $\eps$-tightness with positive rates & \Lean{thm3b_co2rr_selectivity_eps_tight}\\
+48 & I.3C(i): $\gamma_{\rm nl}\in(0,1)$ & \Lean{thm3c_co2rr_gammaNL_mem}\\
+49 & I.3C(ii): HER log-derivative bounds & \Lean{thm3c_co2rr_her_log_deriv_bounds}\\
+50 & I.3C(i): elasticity identity & \Lean{thm3c_co2rr_elasticity_identity}\\
+51 & I.3C(iii): sensitivity envelope & \Lean{thm3c_co2rr_selectivity_sensitivity_envelope}\\
+\end{longtable}
+\addtocounter{table}{-1}
+}

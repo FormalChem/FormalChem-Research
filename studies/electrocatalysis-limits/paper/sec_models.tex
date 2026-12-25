@@ -1,0 +1,404 @@
+% ============================================================================
+\section{Unified models and notation}\label{sec:models}
+
+The three parts of this monograph share one microkinetic core. Part~I uses the
+unicyclic $m$-step Langmuir cycle under static overpotential; Part~II lets the
+overpotential or the binding energies vary periodically and adds a device-level
+energy balance; Part~III generalizes the cycle to multiple reactants, first-order
+Nernst boundary layers, lateral Frumkin interactions, and arbitrary linear
+kinetic networks. This section fixes the common notation once and for all.
+
+\subsection{The unicyclic \texorpdfstring{$m$}{m}-step Langmuir cycle}\label{sec:model-unicyclic}
+
+Consider a single active-site type $*$ carrying $m\ge1$ monodentate
+intermediates with coverages $\theta_j$, $j\in\mathbb{Z}/m$, summing to
+$\sum_j\theta_j=1$. Step $i$ converts $\theta_i$ to $\theta_{i+1}$ with strictly
+positive rate constants $k_i^+,k_i^->0$. Under static overpotential $\eta$,
+steady-state mass action with net flux $J$ reads
+\begin{equation}\label{eq:models-ss}
+k_i^+\,\theta_i-k_i^-\,\theta_{i+1}=J,\qquad i\in\mathbb{Z}/m,
+\qquad \sum_{j}\theta_j=1 .
+\end{equation}
+For time-dependent driving $\eta(t)$ the coverages obey the master equation
+\begin{equation}\label{eq:models-master}
+\dot\theta_j=k_{j-1}^+(\eta(t))\theta_{j-1}+k_j^-(\eta(t))\theta_{j+1}
+-\big(k_j^+(\eta(t))+k_{j-1}^-(\eta(t))\big)\theta_j,\qquad j\in\{0,\dots,m-1\},
+\end{equation}
+with indices modulo $m$; \eqref{eq:models-ss} is its stationary form.
+
+Electrochemical driving follows the Butler--Volmer conventions of
+Ref.~\cite{formalchem}:
+\begin{equation}\label{eq:models-bv}
+\mathrm{bvF}(k_0,\alpha,g,\eta)=k_0e^{\alpha g\eta},\qquad
+\mathrm{bvR}(k_0,\alpha,g,\eta)=k_0e^{-(1-\alpha)g\eta},
+\end{equation}
+where $g>0$ is the charge--potential coupling (in $\mathrm{V}^{-1}$). Writing
+$\beta=1/(k_BT)>0$ (in $\mathrm{eV}^{-1}$) and $f=F/(RT)>0$ (in
+$\mathrm{V}^{-1}$), step $i$ with transfer coefficient $\alpha_i$, intrinsic
+barrier $E_{a,i}$, attempt frequency $\nu_i>0$, and electron count $n_i$ has
+\begin{equation}\label{eq:models-rates}
+k_i^+(\eta)=\mathrm{bvF}\big(k_{i,0}^+,\alpha_i,n_if,\eta\big),\qquad
+k_i^-(\eta)=\mathrm{bvR}\big(k_{i,0}^-,\alpha_i,n_if,\eta\big),
+\end{equation}
+\begin{equation}\label{eq:models-k0}
+k_{i,0}^+=\nu_ie^{-\beta(E_{a,i}+\alpha_i\Delta G_i^0)},\qquad
+k_{i,0}^-=\nu_ie^{-\beta(E_{a,i}-(1-\alpha_i)\Delta G_i^0)},\qquad
+\Delta G_i^0=G_{i+1}^0-G_i^0 .
+\end{equation}
+The energies $G_j^0$ are equilibrium excess free energies at $U=U_{\rm eq}$
+($\eta=0$), with reversible electrochemical work subtracted. Shifting every
+$G_j^0$ by a constant leaves all $\Delta G_i^0$ unchanged (gauge invariance,
+with automatic cycle closure $\sum_i\Delta G_i^0=0$). Dividing the two lines of
+\eqref{eq:models-k0} and applying \eqref{eq:models-bv} yields the
+detailed-balance ratios
+\begin{equation}\label{eq:models-ratio}
+\frac{k_i^-(\eta)}{k_i^+(\eta)}
+=\exp\!\big(\beta\Delta G_i^0-n_if\eta\big),
+\qquad
+\prod_{r}\frac{k_r^-(\eta)}{k_r^+(\eta)}=\exp(-n_ef\eta),
+\qquad n_e:=\sum_i n_i>0 .
+\end{equation}
+We write $n_{\rm tot}\equiv n_e$; Part~III uses $n_{\rm tot}$ while Parts~I--II
+use $n_e$. Individual steps may be purely chemical ($n_i=0$). Thermodynamic
+applications restrict to $n_i\ge0$ and $\alpha_i\in[0,1]$, while the algebraic
+identities of Sec.~\ref{sec:I-tafel} require only $n_e>0$ with arbitrary real
+$n_i,\alpha_i$.
+
+Let $d(j,i)=(i-j)\bmod m\in\{0,\dots,m-1\}$ be the forward step distance from
+$j$ to $i$, and define the path weights, site weights, and Christiansen
+denominator
+\begin{equation}\label{eq:models-term}
+\mathcal{T}(i,j)=\frac{1}{k_i^+}\prod_{r=0}^{d(j,i)-1}
+\frac{k_{j+r}^-}{k_{j+r}^+},\qquad
+\mathcal{W}_j=\sum_i\mathcal{T}(i,j),\qquad
+\mathcal{Z}=\sum_j\mathcal{W}_j>0 ,
+\end{equation}
+with the empty product equal to unity. Theorem~\ref{thm:I-c2} below writes every
+term as an exponential affine in $\eta$,
+\begin{equation}\label{eq:models-c2term}
+\mathcal{T}(i,j;\eta)=\exp\!\big(L_0(i,j)-X(i,j)\,f\eta\big),
+\end{equation}
+with electrochemical length $X(i,j)=n_{j\to i}+\alpha_in_i$,
+$n_{j\to i}:=\sum_{r=0}^{d(j,i)-1}n_{j+r}$, and zero-drive logarithm
+\begin{equation}\label{eq:models-L0}
+L_0(i,j)=-\ln\nu_i+\beta\big(E_{a,i}+(1-\alpha_i)G_i^0+\alpha_iG_{i+1}^0-G_j^0\big).
+\end{equation}
+For unit electron counts ($n_i\equiv1$, covering OER, HER, and $\mathrm{CO_2}$
+hydrogenation steps), $n_{j\to i}=d(j,i)$ and
+\begin{equation}\label{eq:models-Xbounds}
+X(i,j)=d(j,i)+\alpha_i\;\in\;[\alpha_{\min},\,m-1+\alpha_{\max}]
+\quad\text{whenever } \alpha_{\min}\le\alpha_i\le\alpha_{\max}.
+\end{equation}
+
+\subsection{Periodic forcing, occupation measures, and finite-phase orbits}\label{sec:model-periodic}
+
+Let $\eta(t)$ be $T$-periodic and bounded above by $\eta_{\max}$. For a
+$T$-periodic solution $\theta(t)$ of \eqref{eq:models-master}, define the
+occupation measure and cycle-averaged flux
+\begin{equation}\label{eq:models-muJ}
+\mu_i=\frac1T\int_0^T\theta_i(t)\,\dd t\ge0,\qquad \sum_i\mu_i=1,
+\qquad
+\bar J=\frac1T\int_0^T\big(k_i^+(t)\theta_i(t)-k_i^-(t)\theta_{i+1}(t)\big)\,\dd t .
+\end{equation}
+Integrating $\dot\theta_j$ over one period gives equality of all edge-averaged
+fluxes, so $\bar J$ is independent of the edge index $i$. The continuous-time
+bridge is stated conditionally on a closed periodic orbit; finite-phase periodic
+orbits are treated as finite-dimensional objects:
+
+\begin{definition}[Periodic occupation measure; finite-phase orbit]\label{def:periodic}
+A \emph{periodic occupation measure} for envelope rates $K^\pm:\{0,\dots,m-1\}\to\R$
+is a pair $(\mu,J)$ with $\mu_i\ge0$, $\sum_i\mu_i=1$, and
+$J\le K_i^+\mu_i-K_i^-\mu_{i+1}$ for every $i$.
+A \emph{finite-phase periodic orbit} over a finite phase type $\iota$ consists
+of duty weights $w_r\ge0$ with $\sum_r w_r=1$, normalized nonnegative occupation
+vectors $\theta^{(r)}\in\Delta^{m-1}$, instantaneous rates $k^{\pm}_{(r)}$ with
+$k^+_{(r),i}\le K_i^+$ and $k^-_{(r),i}\ge K_i^-$, and a common flux
+$J=\sum_r w_r(k^+_{(r),i}\theta^{(r)}_i-k^-_{(r),i}\theta^{(r)}_{i+1})$
+independent of $i$.
+\end{definition}
+
+Two-level square waves are the special case with two phases, duty
+$\mathfrak{d}\in(0,1)$, and averages
+$\mathfrak{d}\,k_1+(1-\mathfrak{d})k_2$. (The duty is written $\mathfrak{d}$
+throughout Part~II to avoid conflict with the equilibrium excess span $\delta$
+of Part~I.)
+
+\subsection{Binding-energy modulation and linear scaling relations}\label{sec:model-binding}
+
+To describe the Dauenhauer mechanism, allow surface binding energies to vary
+periodically: $G_i(t)=G_i^0+\delta_i(t)$,
+$\Delta G_i(t)=G_{i+1}(t)-G_i(t)\in[\Delta G_i^{\min},\Delta G_i^{\max}]$. The
+rates follow the linear free-energy (BEP/LSR) form
+\begin{equation}\label{eq:models-bep}
+\begin{aligned}
+k_i^+(t)&=\nu_i e^{-\beta(E_{a,i}+\alpha_i\Delta G_i(t))}e^{\alpha_i n_i u},\\
+k_i^-(t)&=\nu_i e^{-\beta(E_{a,i}-(1-\alpha_i)\Delta G_i(t))}e^{-(1-\alpha_i)n_i u},
+\end{aligned}
+\end{equation}
+with dimensionless potential $u=f\eta$ held fixed unless stated otherwise. In
+the one-dimensional linear-scaling parameterization
+$G_i(t)=G_i^0+\varrho_i x(t)$ with $x(t)\in[x_{\min},x_{\max}]$, the step
+slopes are $\lambda_i=\varrho_{i+1}-\varrho_i$ and satisfy
+$\sum_i\lambda_i=0$ identically. The two-step model with $G_0=G_2=0$,
+$G_1(t)=x(t)$ therefore has $\Delta G_0=x$, $\Delta G_1=-x$, and
+$\lambda=(1,-1)$.
+
+\subsection{The nonlinear \texorpdfstring{CO$_2$}{CO2}RR/HER network}\label{sec:model-co2rr}
+
+For selectivity and finite-frequency tests we use the five-species, seven-step
+network on species $(s,h,c,y,z)$ (vacancy, ${}^{*}\mathrm H$, ${}^{*}\mathrm{CO}$,
+${}^{*}\mathrm{CHO}$, ${}^{*}\mathrm{OCCOH}$) with $s+h+c+y+z=1$:
+\begin{equation}\label{eq:models-co2net}
+\begin{aligned}
+\text{(V)}&\quad * + \mathrm H^+ + e^- \rightleftharpoons {}^{*}\mathrm H,
+&\text{(H)}&\quad {}^{*}\mathrm H + \mathrm H^+ + e^- \rightleftharpoons * + \mathrm H_2,\\
+\text{(A)}&\quad * + \mathrm{CO_2} + 2\mathrm H^+ + 2e^- \rightleftharpoons {}^{*}\mathrm{CO} + \mathrm{H_2O},
+&\text{(1)}&\quad {}^{*}\mathrm{CO} + \mathrm H^+ + e^- \to {}^{*}\mathrm{CHO},\\
+\text{(1d)}&\quad {}^{*}\mathrm{CHO} + 5\mathrm H^+ + 5e^- \to * + \mathrm{CH_4} + \mathrm{H_2O},
+&\text{(2)}&\quad 2\,{}^{*}\mathrm{CO} + \mathrm H^+ + e^- \to {}^{*}\mathrm{OCCOH} + *,\\
+\text{(2d)}&\quad {}^{*}\mathrm{OCCOH} + 7\mathrm H^+ + 7e^- \to * + \mathrm{C_2H_4} + 2\mathrm{H_2O}. &&
+\end{aligned}
+\end{equation}
+Step~(2) is an effective proton-coupled dimerization motivated by
+cation-stabilized CO--CO coupling \cite{montoya2015} (importing only the
+stoichiometry and second-order coverage dependence, not the explicit solvation
+model). Overall, the pathways consume $8e^-$ per $\mathrm{CH_4}$ ($8e^-$/C),
+$12e^-$ per $\mathrm{C_2H_4}$ ($6e^-$/C), and $2e^-$ per $\mathrm{H_2}$.
+
+With ten strictly positive rate constants
+$(k_V^\pm,k_H^\pm,k_A^\pm,k_1,k_{1d},k_2,k_{2d})$, mass action gives
+\begin{equation}\label{eq:models-vf}
+\begin{aligned}
+F_s&=-(k_V^+ + k_H^- + k_A^+)s + (k_V^- + k_H^+)h + k_A^- c + k_{1d}y + k_2c^2 + k_{2d}z,\\
+F_h&=(k_V^+ + k_H^-)s - (k_V^- + k_H^+)h, \qquad
+F_c=k_A^+ s - (k_A^- + k_1)c - 2k_2c^2,\\
+F_y&=k_1c - k_{1d}y, \qquad\qquad\qquad\qquad\;\;\;
+F_z=k_2c^2 - k_{2d}z,
+\end{aligned}
+\end{equation}
+satisfying site conservation $F_s+F_h+F_c+F_y+F_z\equiv0$ identically, so the
+positive simplex $\Delta_+^4$ is invariant. Define the three lumped combinations
+\begin{equation}\label{eq:models-Q}
+r_H=\frac{k_V^+ + k_H^-}{k_V^- + k_H^+},\qquad
+Q_1=(1+r_H)\frac{k_A^- + k_1}{k_A^+}+1+\frac{k_1}{k_{1d}},\qquad
+Q_2=(1+r_H)\frac{2k_2}{k_A^+}+\frac{k_2}{k_{2d}} ,
+\end{equation}
+collecting the Volmer--Heyrovsky $\mathrm H$ ratio, linear $\mathrm{CO}$ sinks,
+and quadratic $\mathrm{CO}$ sinks, respectively. The steady-state channel fluxes
+are
+\begin{equation}\label{eq:models-fluxes}
+J_{\rm C_1}=k_1c^\star,\qquad J_{\rm C_2}=k_2(c^\star)^2,\qquad
+J_{\rm HER}=k_H^+h^\star-k_H^-s^\star ,
+\end{equation}
+and the total electron flux, Faradaic efficiencies, carbon selectivity, and
+competition number are
+\begin{equation}\label{eq:models-fe}
+\begin{aligned}
+D_{\rm tot}&=8J_{\rm C_1}+12J_{\rm C_2}+2J_{\HER},\\
+\fe_{\Ctwo}&=\frac{12J_{\rm C_2}}{D_{\rm tot}},\quad
+\fe_{\Cone}=\frac{8J_{\rm C_1}}{D_{\rm tot}},\quad
+\fe_{\HER}=\frac{2J_{\HER}}{D_{\rm tot}},\quad
+S_{\Ctwo}=\frac{2J_{\rm C_2}}{J_{\rm C_1}+2J_{\rm C_2}},\\
+\chi&=\frac{k_2}{k_1^2}\cdot\frac{k_A^+}{1+r_H}>0,\qquad
+R=\frac{J_{\rm C_2}}{J_{\rm C_1}}=\frac{k_2c^\star}{k_1}.
+\end{aligned}
+\end{equation}
+In Part~II, the rates follow Butler--Volmer dependencies with single-electron
+exponents for $k_V^\pm,k_H^\pm,k_1,k_{1d},k_2,k_{2d}$ and a two-electron
+effective step for $k_A^\pm$, namely $k_A^+=k_{A0}^+e^{\alpha_Af\eta}$ and
+$k_A^-=k_{A0}^-e^{-(2-\alpha_A)f\eta}$; Part~I writes the same specialization
+with $\alpha_A\in[0,1]$. For the elasticity analysis of Part~I define the
+dimerization weight
+\begin{equation}\label{eq:models-gammanl}
+\gamma_{\rm nl}(\eta)=Q_2(\eta)\,c^\star(\eta)^2\in(0,1),
+\qquad q_k'(\eta)=\frac1f\frac{\dd\ln Q_k}{\dd\eta}\quad(k=1,2).
+\end{equation}
+
+\subsection{Boundary layers, ohmic drop, Frumkin interactions, and linear networks}\label{sec:model-partIII}
+
+\paragraph{Multi-reactant unicyclic kinetics.}
+Part~III considers a single catalytic cycle with $m$ intermediates and $q$
+reactant species. The parameter tuple consists of reference free energies
+$G^0:\{0,\dots,m-1\}\to\R$, barriers $E_a$, transfer coefficients $\alpha$,
+forward prefactors $\nu^{\rm pf}_i>0$ (the attempt frequencies $\nu_i$ of
+Parts~I--II), step electron numbers $n_i\ge0$ with $\sum_i n_i>0$, reactant
+stoichiometries $\varsigma_{i,k}\ge0$, inverse temperature $\beta>0$, and
+inverse thermal voltage $f>0$. We define the total electron count and total
+stoichiometry
+\begin{equation}\label{eq:models-u}
+n_{\mathrm{tot}}=\sum_{i=1}^{m}n_i,\qquad N_k=\sum_{i=1}^{m}\varsigma_{i,k},\qquad
+u(\eta,\sigma)=n_{\mathrm{tot}}f\eta+\sum_{k=1}^{q}N_k\sigma_k .
+\end{equation}
+Here $\sigma_k=\ln(c_{s,k}/c_{\mathrm{ref}})$ is the surface log-concentration
+of reactant $k$, and $u$ is the net dimensionless driving force of the cycle.
+The Christiansen denominator is the positive exponential sum
+\begin{equation}\label{eq:models-Z}
+\mathcal{Z}(\eta,\sigma)=\sum_{i,j=1}^{m}\exp\!\Big(L_0(i,j)-X_{ij}f\eta-\sum_{k}Y^{(k)}_{ij}\sigma_k\Big),
+\end{equation}
+with
+\begin{align}
+X_{ij}&=\alpha_i n_i+\sum_{r<d(i,j)}n_{j+r},\qquad
+Y^{(k)}_{ij}=\varsigma_{i,k}+\sum_{r<d(i,j)}\varsigma_{j+r,k},\label{eq:models-XY}\\
+L_0(i,j)&=-\ln \nu^{\rm pf}_i+\beta\big(E_{a,i}+(1-\alpha_i)G^0_i+\alpha_i G^0_{i+1}-G^0_j\big),\label{eq:models-L0-III}
+\end{align}
+where $d(i,j)$ is the cyclic distance from $j$ to $i$ (indices modulo $m$). The
+steady unicyclic flux and its logarithm are
+\begin{equation}\label{eq:models-fluxIII}
+j_{\mathrm{kin}}(\eta,\sigma)=\frac{1-e^{-u(\eta,\sigma)}}{\mathcal{Z}(\eta,\sigma)},\qquad
+\mathcal{G}(\eta,\sigma)=\ln j_{\mathrm{kin}}(\eta,\sigma),\qquad \text{defined on } u>0.
+\end{equation}
+In Parts~I--II the same object is written $J(\eta)$ or $J_{\rm ss}(\eta)$; in
+Part~III $j_{\rm kin}$ is the current density (equivalently the site-normalized
+flux) and $\mathcal{G}$ is its logarithmic kinetic kernel. This form includes
+all reverse reactions; the factor $1-e^{-u}$ is the thermodynamic affinity
+factor, and the $m^2$ terms in $\mathcal{Z}$ are the cycle path products of the
+Christiansen formula. The reaction-order theorem uses the same construction
+with the same positivity hypotheses.
+
+\paragraph{First-order Nernst boundary layers and ohmic drop.}
+Each reactant $k$ has a first-order Nernst diffusion boundary layer with
+limiting current $j_{L,k}>0$:
+\begin{equation}\label{eq:models-boundary}
+c_{s,k}=c_{b,k}\left(1-\frac{j}{j_{L,k}}\right),\qquad
+\sigma_k=\sigma_{b,k}+\ln\!\left(1-\frac{j}{j_{L,k}}\right),\qquad 0<j<j_{L,k}.
+\end{equation}
+We write $s_k=j/j_{L,k}$, $\rho_k=s_k/(1-s_k)>0$, and
+$\varkappa_k=\partial\mathcal{G}/\partial\sigma_k$. The kinetic flux is coupled
+implicitly to the measured current through
+\begin{equation}\label{eq:models-implicit}
+\ln j = \mathcal{G}\big(\eta,\,\sigma_b+\ln(1-j/j_L)\big).
+\end{equation}
+Uncompensated series resistance $R_u\ge0$ relates the measured electrode
+potential to the kinetic overpotential by
+\begin{equation}\label{eq:models-ohmic}
+E_{\mathrm{meas}}=\eta+R_uj,\qquad \eta=E_{\mathrm{meas}}-R_uj,
+\end{equation}
+and the measured log-response is $M(E_{\mathrm{meas}})=\ln j(\eta(E_{\mathrm{meas}}))$.
+
+\paragraph{Frumkin quasi-equilibrium and two-step models.}
+The quasi-equilibrium Frumkin model (imported read-only from the shared library)
+has lateral interaction parameter $g\in(-4,\infty)$ (repulsive $g>0$,
+attractive $g=-\Gamma<0$) and BEP interaction share $\gamma\in[0,1]$. The
+coverage $\theta\in(0,1)$ solves
+\begin{equation}\label{eq:models-frumkin-theta}
+\ln\frac{\theta}{1-\theta}+g\theta=\ln(cK_0)+f\eta,
+\end{equation}
+and the quasi-equilibrium response is
+$R_g(\theta)=\big((1-\theta)+\gamma g\theta(1-\theta)\big)/(1+g\theta(1-\theta))$.
+Its derivative is
+\begin{equation}\label{eq:models-frumkin-deriv}
+\frac{\dd R_g}{\dd\theta}
+=-\frac{g\,u(\theta,\gamma)+1}{\big(1+g\theta(1-\theta)\big)^2},\qquad
+u(\theta,\gamma)=(1-\gamma)(1-\theta)^2+\gamma\theta^2
+=(\theta-(1-\gamma))^2+\gamma(1-\gamma).
+\end{equation}
+Since $\dd\theta/\dd\eta=f\theta(1-\theta)/(1+g\theta(1-\theta))$, the curvature
+of the apparent transfer coefficient is
+\begin{equation}\label{eq:models-frumkin-curv}
+\frac{\dd\alpha_{\app}}{\dd\eta}
+=\frac{\dd R_g}{\dd\eta}
+=f\,\theta(1-\theta)\,\frac{-(g\,u(\theta,\gamma)+1)}{\big(1+g\theta(1-\theta)\big)^3}.
+\end{equation}
+The two-step full-kinetic model has two irreversible steps with transfer
+coefficients $\alpha_1,\alpha_2$ and interaction shares $\gamma_1,\gamma_2$; its
+curvature scalar vanishes identically when $\alpha_1=\alpha_2$.
+
+\paragraph{Linear kinetic networks and tree response.}
+For a finite strongly connected directed graph $\mathsf{G}$ with edge weights
+$W_e>0$ and edge log-sensitivities $d_e=\partial\ln W_e/\partial\xi$, the
+matrix-tree (Fancher--Horowitz) \cite{fancher2026} response at root $r$ is the
+weighted average over rooted spanning trees $\Tree_r(\mathsf{G})$ of the path
+score
+\begin{equation}\label{eq:models-tree}
+\Delta_{\mathrm{tree}}(d,T)=\sum_{e\in T}d_e=\sum_{v\ne r}d(v,T(v)),
+\qquad
+F_{\mathrm{vec}}(W,d,r)=\frac{\sum_{T\in\Tree_r(\mathsf{G})}w(T)\,\Delta_{\mathrm{tree}}(d,T)}{\mathcal{Z}_r(W)},
+\end{equation}
+where $w(T)>0$ is the tree weight,
+$\mathcal{Z}_r(W)=\sum_{T\in\Tree_r(\mathsf{G})}w(T)>0$ is the tree sum, and all
+tree weights are strictly positive for positive $W$ and strongly connected
+$\mathsf{G}$. The centered logarithmic response is
+$L_{\mathrm c}(\mathsf{G},W,d,r)=F_{\mathrm{vec}}(W,d,r)-\sum_k\pi_k F_{\mathrm{vec}}(W,d,k)$,
+with $\pi$ the stationary distribution, so $F_{\mathrm{vec}}$ is a genuine
+probability average of $\Delta_{\mathrm{tree}}$.
+
+\subsection{Electrolyzer energy efficiency and the capacitive model}\label{sec:model-d2}
+
+Let $\bar J>0$ be the cycle-averaged turnover frequency per active site (cycles
+s$^{-1}$), $n_{\mathrm{tot}}=\sum_i n_i>0$ the electrons transferred per
+turnover, and $J_e=n_{\mathrm{tot}}\bar J$ the electronic flux
+(e s$^{-1}$ site$^{-1}$). Let $E_{\mathrm{thermo}}>0$ be the reversible
+thermodynamic cell voltage per electron and
+$E_{\mathrm{cell}}=E_{\mathrm{thermo}}+\bar\eta$ the total cell voltage per
+electron with mean overpotential $\bar\eta\ge0$, so
+$E_{\mathrm{cell}}\ge E_{\mathrm{thermo}}>0$. For an ideal step-voltage square
+wave of peak-to-peak swing $\Delta E>0$ with no energy recovery, the
+double-layer charging power per active site is
+\begin{equation}\label{eq:models-pcap}
+P_{\mathrm{cap}}=C_{\mathrm{dl}}(\Delta E)^2 f_{\mathrm{sw}},
+\end{equation}
+where $C_{\mathrm{dl}}>0$ is the per-site capacitance and $f_{\mathrm{sw}}=1/T$
+is the switching frequency. The energy efficiency is
+\begin{equation}\label{eq:models-eps}
+\epsilon_{\mathrm e}=\frac{e\,n_{\mathrm{tot}}\bar J\,E_{\mathrm{thermo}}}{e\,n_{\mathrm{tot}}\bar J\,E_{\mathrm{cell}}+C_{\mathrm{dl}}(\Delta E)^2 f_{\mathrm{sw}}}\in(0,1).
+\end{equation}
+Equation~\eqref{eq:models-eps} is the device-level quantity used in
+Sec.~\ref{sec:II-averaging}; it never becomes negative, and we do not use the
+historical ``net power'' proxy $e\bar J E_{\mathrm{thermo}}-P_{\mathrm{cap}}$ as
+an efficiency. (The efficiency is written $\epsilon_{\rm e}$ to avoid conflict
+with the tightness tolerance $\eps$ of Theorem~\ref{thm:I3B}.) In galvanic
+(fuel-cell) mode, the net output power is
+\begin{equation}\label{eq:models-galvanic}
+P_{\mathrm{out}}=e\,n_{\mathrm{tot}}\bar J(E_{\mathrm{thermo}}-\bar\eta)-C_{\mathrm{dl}}(\Delta E)^2 f_{\mathrm{sw}}.
+\end{equation}
+
+\subsection{Notation reconciliation across the three preprints}\label{sec:notation}
+
+Table~\ref{tab:notation} lists the symbols shared across the monograph and
+records every change made to remove cross-preprint collisions. All Lean
+identifiers and theorem labels in the appendices are unchanged.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{\textbf{Unified notation and reconciliation of preprint symbols.}
+``Parts'' indicates where a symbol is used; all three source preprints used
+different conventions for several objects, resolved here as shown in the last
+column.}
+\label{tab:notation}
+\begin{tabularx}{\textwidth}{@{}l L{4.0cm} L{2.4cm} Y@{}}
+\toprule
+Symbol & Meaning & Parts & Preprint reconciliation \\
+\midrule
+$m$ & number of steps in the unicyclic mechanism & I--II & Part~III uses $q$ for reactant species and $\mathfrak{m}$ for dimensionless curvature. \\
+$n_i$, $n_e\equiv n_{\rm tot}$ & step electron count; total electron count & I--III & Part~III writes $n_{\rm tot}$; identical quantity. \\
+$\nu_i$ & attempt frequency & I--III & Part~III writes the forward prefactor as $\nu^{\rm pf}_i$; stoichiometry renamed to $\varsigma_{i,k}$. \\
+$\varsigma_{i,k}$ & reactant stoichiometry of step $i$ for species $k$ & III & renamed from the mechanism-preprint $\nu_{i,k}$. \\
+$\sigma_k$, $\varkappa_k$ & surface log-concentration; $\partial_{\sigma_k}\mathcal{G}$ & III & sensitivity renamed from $b_k$. \\
+$s_k$, $\rho_k$ & $j/j_{L,k}$; $s_k/(1-s_k)$ & III & boundary ratio renamed from $r_k$. \\
+$\Lambda$ & $1+\sum_k\varkappa_k\rho_k$ & III & renamed from the coupled denominator $D$. \\
+$\mathcal{Z}$ & Christiansen denominator & I--III & Part~III writes $Z$, tree sum $Z_r$; both renamed to $\mathcal{Z}$, $\mathcal{Z}_r$. \\
+$\mathcal{T}(i,j)$ & Christiansen path weight & I & mechanism tree family renamed from $\mathcal{T}$ to $\mathfrak{T}$. \\
+$\mathcal{M}$ & $\max_{i,j}\mathcal{T}(i,j)$ & I & renamed from $M$ in Theorem~I.1B(F). \\
+$M$, $\mathfrak{m}$ & peak curvature $\max_E\dd\alpha_{\rm app}/\dd E$; $\mathfrak{m}=M/f$ & III & dimensionless curvature renamed from the mechanism-preprint $m$ to avoid conflict with step count. \\
+$b(\eta)$ & instantaneous Tafel slope & I--II & mechanism sensitivity $b_k$ renamed to $\varkappa_k$. \\
+$\psi_\alpha(u)$ & $e^{\alpha u}-e^{-(1-\alpha)u}$ & II & renamed from $g(u)$ in Theorem~II.A2$'$. \\
+$g$, $\Gamma=-g$ & Frumkin lateral interaction parameter & III & retained; M7 kinetic log-slope renamed from $g$ to $\kappa$. \\
+$\kappa$, $\kappa'$ & $\dd\ln j/\dd\eta$; $\dd^2\ln j/\dd\eta^2$ & III & renamed from $g$, $g'$ in rule M7. \\
+$\varrho_i$, $\lambda_i$ & 1D LSR shares; slopes $\varrho_{i+1}-\varrho_i$ & II & shares renamed from $\gamma_i$. \\
+$q_0$, $P_\pm$ & $\nu e^{-\beta E_a}$; $e^{\pm(\cdot)u}$ in two-step LSR & II & renamed from $A_0$ and $p,q$. \\
+$A_\pm$, $A_0,A_{m-1}$ & fast-limit averages; heterogeneous prefactors & I--II & distinct by context and subscript. \\
+$\mathfrak{d}$ & pulse duty & II & renamed from $\delta$ (equilibrium excess span in Part~I). \\
+$\epsilon_{\rm e}$, $\epsilon_{\rm e,t}$ & electrolyzer energy efficiency; target & II & renamed from $\eps$, $\eps_t$ (tightness tolerance in Part~I). \\
+$D_{\rm tot}$ & total electron flux $8J_{\rm C_1}+12J_{\rm C_2}+2J_{\rm HER}$ & I--II & Part~II writes $D$; unified to $D_{\rm tot}$; $D=\beta\delta$ remains the OER scaling span in Part~I. \\
+$D=\beta\delta$ & dimensionless OER scaling span & I & unique to Part~I. \\
+$\mathcal{G}$ & logarithmic kinetic kernel $\ln j_{\rm kin}$ & III & renamed from $G$ (free energies $G_i^0$, graph $\mathsf{G}$). \\
+$\mathsf{G}$ & strongly connected directed graph & III & renamed from $G$. \\
+$\Delta_{\rm tree}$, $\boldsymbol{\ell}$ & tree path score; exposed-face functional & III & renamed from $D_{\rm tree}$ and $\ell$. \\
+$L_{\rm c}$ & centered logarithmic response & III & renamed from $L$; box endpoints $L_i,U_i$ retained in III.C2. \\
+$\tau_k$ & boundary-layer sign $\tau_k\in\{-1,+1\}$ & III & renamed from $\varepsilon_k$. \\
+$\xi$ & CTMC control parameter & III & renamed from $\lambda$. \\
+$\varpi_1,\varpi_2$ & parallel-channel current shares & I & renamed from $p_1,p_2$ (reaction order $p_k$ in Part~III). \\
+\bottomrule
+\end{tabularx}
+\end{table}

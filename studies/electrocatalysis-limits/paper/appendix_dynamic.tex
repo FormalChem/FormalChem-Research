@@ -1,0 +1,186 @@
+% ============================================================================
+\section{Dynamic Lean~4 modules and declaration correspondence}\label{app:dyn-lean}
+
+\subsection{Modules, declarations, and axiom audit}
+
+The formal development lives in six modules under
+\path{lean/Conjectures/DynamicElectrocatalysis/} (extending the five-module
+baseline \texttt{f735187d}/\texttt{cf85a86c} with \path{SlowModulation.lean} in
+the current repository tree):
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l r Y@{}}
+\toprule
+Module & Lines & Content \\
+\midrule
+\texttt{Defs.lean} & 202 & Occupation/orbit structures, BEP rates, static ceilings and efficiency definitions \\
+\texttt{EnvelopeNoGo.lean} & 1{,}472 & Theorem II.U, pure-potential and binding-energy envelopes, general-$n$ ceilings \\
+\texttt{MonotonicityAndLimits.lean} & 736 & Rate monotonicity, II.A1, II.A2 and convexity threshold \\
+\texttt{SelectivityAndCapacitive.lean} & 176 & II.C1, II.D2 and II.D2b \\
+\texttt{SlowModulation.lean} & 173 & Continuous slow-modulation limit by dominated convergence \\
+\texttt{Statement.lean} & 175 & 77 aliases for single-command verification \\
+\midrule
+Total & 2{,}934 & Six modules \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The development is built with \texttt{leanprover/lean4:v4.36.0},
+\texttt{chemlib v0.20.0}, and \texttt{mathlib v4.36.0}. The earlier five-module
+read-only environment audit enumerated 422 environment constants and
+source-keyword counts of 115 \texttt{theorem}/\texttt{lemma}, 31 \texttt{def}, 4
+\texttt{structure}, and 76 \texttt{alias}; these are historical baseline figures
+predating the new module; the elaborated environment also includes structure
+projections, constructors, equation lemmas, and the private helper
+\path{christiansenTerm_smul}. There are zero \texttt{sorry} occurrences and zero
+\path{native_decide} uses. The axiom audit reports 0 nonstandard dependencies, 0
+unsafe or partial declarations, and 0 new axioms; every theorem depends only on
+the three standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. The
+locked \path{Conjectures.ElectrocatalysisGlobalLimits} modules (including
+\texttt{Core.lean}, \texttt{SabatierLSR.lean}, \texttt{NonlinearCO2RR.lean}, and
+\texttt{Statement.lean}) are imported read-only and are not modified.
+
+The trust boundary is explicit. Lean does not formalize existence or uniqueness
+of periodic solutions of non-autonomous ODEs (nor Floquet theory). Instead,
+continuous-time statements are conditional on the \texttt{ContinuousPeriodicOrbit}
+hypothesis structure---a closed $C^1$ orbit on the simplex satisfying the
+circulation law and integrability of $\theta$ and the edge fluxes---from which
+the period-integral bridge to \texttt{PeriodicOccupation} is formalized
+(\path{ContinuousPeriodicOrbit.toPeriodicOccupation}) and yields
+\path{continuousPeriodicOrbit_envelope_bound} and
+\path{continuous_pure_potential_pulsing_nogo}. The finite-phase objects
+(\texttt{FinitePeriodOrbit}, \texttt{BindingEnergyPulse}) give unconditional Lean
+theorems. The explicit Sabatier and heterogeneous harmonic ceilings are proved
+for arbitrary nonnegative step electron counts $n_i\ge0$ via
+\path{sabatier_global_ceiling_general_n} and
+\path{sabatier_het_global_ceiling_general_n}, and specialize exactly to the
+unit-electron ceilings at $n_i=1$ via \path{sabatierCeilingGen_of_n_eq_one} and
+\path{hetCeilingGen_of_n_eq_one}; the earlier unit-electron theorems remain and
+call the locked static development. The explicit rational-function derivative
+calculation of Lemma~II.M in Sec.~\ref{sec:II-averaging} (the one-variable forms
+of $J(\lambda)$ and $J(\mu)$ and their sign-definite derivatives) corresponds to
+the Lean monotonicity proofs \path{unicyclicNetFlux_strictMono_kFwd} and
+\path{unicyclicNetFlux_strictAnti_kRev} at
+\texttt{MonotonicityAndLimits.lean:160}, \texttt{:173}, which prove the same
+strict monotonicity through the Christiansen-denominator decomposition and
+include the $m=1$ boundary check at \texttt{:185}. The slow-pulse CO$_2$RR
+selectivity bound \path{slow_pulse_co2rr_fe_nogo_bv} assumes nonnegative total
+electron flux in every pulse phase, and the II.D2 cutoff assumes the ideal
+no-recovery square-wave capacitance model with
+$\epsilon_{\rm e,t}<E_{\mathrm{thermo}}/E_{\mathrm{cell}}$.
+
+\begin{table}[tbp]
+\centering
+\caption{Declaration correspondence for the dynamic formal core. Module names
+are relative to \protect\path{lean/Conjectures/DynamicElectrocatalysis/}; line numbers
+refer to the corresponding source modules; the slow-modulation row is from the
+wave extension. Equivalent aliases of the listed declaration names are
+re-exported by \texttt{Statement.lean} (e.g., \protect\path{universal_dynamic_envelope_bound},
+\protect\path{finitePeriodOrbit_envelope_bound}, and
+\protect\path{continuous_pure_potential_pulsing_nogo} at
+\texttt{Statement.lean:36}, \texttt{:40}, and \texttt{:151}). The ``trust
+boundary'' column records the explicit hypotheses of each declaration and
+whether continuous-time ODE existence is assumed (conditional on a closed
+periodic orbit) or a finite-phase orbit is given outright (unconditional).}
+\label{tab:lean}
+\tiny
+\renewcommand{\arraystretch}{0.91}
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabularx}{\textwidth}{@{}p{2cm} p{2.8cm} p{2.9cm} X@{}}
+\toprule
+Result & Lean declaration & Module:line & Trust boundary \\
+\midrule
+Slow-modulation & \Lean{continuous_slow_modulation_limit} & SlowModulation:119; Statement:54--55 & Unbounded periods, exact rate match, closed orbits, a.e. convergence; no ODE existence/uniqueness. \\
+Lemma~II.L (sign propagation) & \Lean{sign_propagation_lemma} & EnvelopeNoGo:34 & Conditional on $K^\pm>0$, $\sum_i\delta_i=0$, and edge fluxes $\ge0$. \\
+Theorem~II.U (occupation form) & \Lean{universal_dynamic_envelope_bound} & EnvelopeNoGo:64 & Conditional on \texttt{PeriodicOccupation}: $\mu\ge0$, $\sum\mu=1$, pointwise edge bound; no ODE existence assumed. \\
+Theorem~II.U (orbit form) & \Lean{finitePeriodOrbit_envelope_bound} & EnvelopeNoGo:103 & No continuous ODE existence assumption (finite phases); retains $K^\pm>0$ and the \texttt{FinitePeriodOrbit} constraints. \\
+Corollary~II.1 (pure-potential No-Go) & \Lean{pure_potential_pulsing_nogo_general_n} (unit-electron: \Lean{pure_potential_pulsing_nogo}) & EnvelopeNoGo:886, :200 & $n_i\ge0$, $\sum_i n_i>0$, $0\le\alpha_i\le1$, $\eta_{\max}>0$ (unit-electron at :200 has $n_i=1$). \\
+Corollary~II.1 (equal-$\alpha$ ceiling) & \Lean{pure_potential_pulsing_nogo_general_n_equal_alpha} (unit-electron: \Lean{pure_potential_pulsing_nogo_equal_alpha}) & EnvelopeNoGo:1144, :220 & Adds $n_i\ge0$, $\sum_i n_i>0$, $\alpha_i\equiv\alpha\in[0,1]$; calls \path{sabatier_global_ceiling_general_n} (unit-electron at :220 has $n_i=1$, $0<\alpha<1$ and calls locked \path{thm1a_sabatier_global_ceiling}). \\
+Corollary~II.1 (heterogeneous ceiling) & \Lean{pure_potential_pulsing_nogo_general_n_het} (unit-electron: \Lean{pure_potential_pulsing_nogo_het}) & EnvelopeNoGo:1426, :234 & $m\ge2$, $n_i\ge0$, $\sum_i n_i>0$, $0<\alpha_i<1$; calls \path{sabatier_het_global_ceiling_general_n} (unit-electron at :234 has $n_i=1$ and calls locked \path{thm1a_het_global_ceiling}). \\
+Corollary~II.2 (binding-energy envelope) & \Lean{bindingEnergy_envelope_bound} & EnvelopeNoGo:296 & $0\le\alpha_i\le1$, $n_i\ge0$, $\Delta G_i\ge\Delta G_i^{\min}$. \\
+Corollary~II.2 (orbit form) & \Lean{dauenhauer_binding_energy_envelope_bound} & EnvelopeNoGo:317 & No continuous ODE existence assumption (finite phases); retains $\beta>0$, $\nu_i>0$, $0\le\alpha_i\le1$, $n_i\ge0$ and the \texttt{BindingEnergyPulse} constraints. \\
+Corollary~II.2 (two-step closed form) & \Lean{dauenhauer_two_step_lsr_closed_form} & EnvelopeNoGo:431 & $m=2$, equal $\alpha,\nu,E_a$, $x\in[x_{\min},x_{\max}]$. \\
+Corollary~II.2 (two-step envelope) & \Lean{dauenhauer_two_step_lsr_envelope_bound} & EnvelopeNoGo:548 & Bound by static top at $u_{\rm eff}=u+\beta A_x$. \\
+Corollary~II.2 (amplification) & \Lean{dauenhauer_two_step_lsr_amplification} & EnvelopeNoGo:617 & Ratio bound $\psi_\alpha(u+\beta A_x)/\psi_\alpha(u)$. \\
+Corollary~II.2 (static-realizability) & \Lean{static_realizable_nogo} & EnvelopeNoGo:680 & If $\Delta G_i^{\min}=G^*_{i+1}-G^*_i$ for one allowed $G^*$. \\
+LSR mixed signs & \Lean{lsr_mixed_sign_of_ne_zero} & EnvelopeNoGo:659 & Nonconstant 1D LSR $\Rightarrow\exists i,j:\lambda_i<0<\lambda_j$. \\
+II.A3 rate monotonicity & \Lean{unicyclicNetFlux_strictMono_kFwd}, \Lean{unicyclicNetFlux_strictAnti_kRev} & MonotonicityAndLimits:160, :173 & Strict in each forward/reverse rate; $m=1$ check at :185. \\
+II.A1 slow-pulse No-Go & \Lean{slow_pulse_sabatier_nogo}, \Lean{slow_pulse_sabatier_nogo_le_etaMax}, \Lean{slow_pulse_sabatier_nogo_ceiling} & MonotonicityAndLimits:235, :243, :256 & Duty-weighted average over finite phases. \\
+II.A2 fast-limit ceiling & \Lean{fast_limit_sabatier_ceiling} & MonotonicityAndLimits:451 & $n_i=1$, $0<\alpha<1$, $\eta_k>0$. \\
+II.A2 equality condition & \Lean{fast_limit_eq_iff} & MonotonicityAndLimits:472 & $m\ge2$; iff all $G_i^0$ equal and all $\nu_i e^{-\beta E_{a,i}}$ equal. \\
+II.A2 convexity threshold & \Lean{fast_limit_convexity_threshold} & MonotonicityAndLimits:661 & $u_c=2\ln[(1-\alpha)/\alpha]$; convex/concave intervals. \\
+II.A2 Jensen gain/loss & \Lean{sabatierG_jensen_gain}, \Lean{sabatierG_jensen_gain_strict}, \Lean{sabatierG_jensen_loss} & MonotonicityAndLimits:697, :708, :722 & Finite-phase weights; sign of Jensen gap. \\
+II.C1 slow-pulse FE No-Go & \Lean{slow_pulse_co2rr_fe_nogo}, \Lean{slow_pulse_co2rr_fe_nogo_bv} & SelectivityAndCapacitive:44, :62 & $D_{\rm tot}$-weighted average $\le\max_k\fe_{\rm ss}(\eta_k)$. \\
+II.D2 efficiency range & \Lean{electrolyzerEfficiency_mem_Ioo} & SelectivityAndCapacitive:81 & Positive parameters, $E_{\mathrm{thermo}}\le E_{\mathrm{cell}}$. \\
+II.D2 efficiency cutoff & \Lean{electrolyzer_efficiency_freq_cutoff} & SelectivityAndCapacitive:103 & $J\le J_{\max}$, $\epsilon_{\rm e,t}>0$, margin $E_{\mathrm{thermo}}/\epsilon_{\rm e,t}-E_{\mathrm{cell}}>0$. \\
+II.D2b galvanic cutoff & \Lean{galvanic_net_power_freq_cutoff} & SelectivityAndCapacitive:154 & $\bar J\le J_{\max}$, $E_{\mathrm{thermo}}>\bar\eta$, $P_{\mathrm{out}}\ge0$. \\
+Continuous orbit structure & \Lean{ContinuousPeriodicOrbit} & Defs:109 & Closed $C^1$ orbit: $\theta(T)=\theta(0)$, simplex, circulation ODE, integrable $\theta$ and edge fluxes; no ODE existence assumed. \\
+Continuous envelope bound & \Lean{continuousPeriodicOrbit_envelope_bound} & EnvelopeNoGo:837 & Via \path{toPeriodicOccupation} (:825); $\eta$ bounded only; no continuity/periodicity of $\eta$ assumed. \\
+Continuous pure-potential No-Go & \Lean{continuous_pure_potential_pulsing_nogo} & EnvelopeNoGo:901 & $n_i\ge0$, $\sum n_i>0$, $0\le\alpha_i\le1$, $\eta_{\max}>0$; $\eta(t)\in[\eta_{\min},\eta_{\max}]$; closed $C^1$ orbit. \\
+General-$n$ Sabatier ceiling & \Lean{sabatier_global_ceiling_general_n} & EnvelopeNoGo:1130 & Equal $\alpha$, $\eta>0$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Declaration correspondence (continuation of Table~\ref{tab:lean}):
+fine-grained auxiliary declarations and unit-electron degeneracies.}
+\label{tab:lean2}
+\tiny
+\renewcommand{\arraystretch}{0.93}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{2.2cm} L{6.4cm} L{3.0cm} Y@{}}
+\toprule
+Result & Lean declaration & Module:line & Trust boundary \\
+\midrule
+Additional fine-grained declarations & \Lean{pure_potential_pulse_finiteOrbit_nogo} & EnvelopeNoGo:211 & Finite-phase orbit form of Corollary~II.1. \\
+ & \Lean{sabatierCeilingGen}, \Lean{hetCeilingGen} & EnvelopeNoGo:947, :1371 & General-$n$ ceiling definitions. \\
+ & \Lean{sabatierCeilingGen_of_n_eq_one}, \Lean{hetCeilingGen_of_n_eq_one} & EnvelopeNoGo:951, :1439 & Exact unit-electron degeneration. \\
+ & \Lean{kFwd_mono_eta}, \Lean{kRev_anti_eta}, \Lean{kFwd_mono_eta_of_nonneg}, \Lean{kRev_anti_eta_of_nonneg} & EnvelopeNoGo:146, :158, :861, :872 & Rate monotonicity in $\eta$. \\
+ & \Lean{lsr_sum_delta_eq_zero}, \Lean{lsr_delta_eq_zero_of_nonneg}, \Lean{lsr_delta_eq_zero_of_nonpos} & EnvelopeNoGo:636, :642, :649 & One-dimensional LSR slope identities. \\
+ & \Lean{unicyclicNetFlux_smul}, \Lean{unicyclicNetFlux_mono_of_pointwise_le}, \Lean{unicyclicNetFlux_fin_one} & EnvelopeNoGo:125; MonotonicityAndLimits:32, :185 & Positive homogeneity, pointwise monotonicity, $m=1$ check. \\
+ & \Lean{fastAplus}, \Lean{fastAminus}, \Lean{fastUEff}, \Lean{fastPhi} & MonotonicityAndLimits:271--:289 & Auxiliary II.A2 definitions. \\
+ & \Lean{sabatierG_strictConvexOn_Ioi}, \Lean{sabatierG_strictConcaveOn_Ioo}, \Lean{sabatierG_strictConvexOn_Ioi_uc} & MonotonicityAndLimits:624, :640, :649 & Convexity/concavity of $\psi_\alpha$. \\
+ & \Lean{thm1a_sabatier_ceiling_eq_iff} & ElectrocatalysisGlobalLimits & Imported static equality condition. \\
+ & \Lean{ContinuousPeriodicOrbit.avgFlux_sub_adjacent} & EnvelopeNoGo:703 & Adjacent edge averages coincide. \\
+ & \Lean{ContinuousPeriodicOrbit.toPeriodicOccupation} & EnvelopeNoGo:825 & Periodic occupation construction. \\
+ & \Lean{christiansenTerm_smul} & EnvelopeNoGo & Private helper for positive homogeneity. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Open-source design calculator}
+
+The repository ships a lightweight Python toolkit under
+\path{studies/electrocatalysis-limits/tools/dynamic_electrocatalysis/}
+(standard library plus NumPy/SciPy/Matplotlib; CPU only). Its command-line entry
+point is \path{pulsed_design_calculator.py}, which outputs four sections for an
+experimentalist: (a) the pure-potential pulse no-go diagnosis and a mechanism
+checklist; (b) the II.A2 equal-$\alpha$ Jensen gain/loss with
+$u_c=2\ln[(1-\alpha)/\alpha]$; (c) the II.D2 cutoff
+$f_{\max}(\epsilon_{\rm e,t})$ with the $C_{\mathrm{dl}}$ sensitivity band,
+capacitive loss share, and galvanic cutoff; and (d) the Theorem~II.U
+binding-energy amplification bound for a given $A_x$. A representative invocation
+is
+\begin{verbatim}
+PYTHONPATH=studies/electrocatalysis-limits/tools \
+python3 -B -m dynamic_electrocatalysis.pulsed_design_calculator \
+  --n-tot 12 --E-thermo 1.15 --E-cell 1.6 --delta-E 1.6 \
+  --J-max 1 --C-dl 20 --eps-t 0.5 --alpha 0.5 \
+  --eta-low 0.1225 --eta-high 0.2708 --duty 0.5822 --f 0.5 --A-x 0.1
+\end{verbatim}
+and \texttt{--self-test} passes. The companion modules \path{bounds.py},
+\path{co2rr_periodic.py}, \path{exp_atlas.py}, \path{figures.py}, and
+\path{run_benchmark.py} reproduce the analytical bounds, the five-species
+periodic shooting, the D1--D8 atlas, and the three figures. All default inputs
+are labelled illustrative where they are not public experimental values; the
+toolkit never fabricates a missing measurement.
+
+\paragraph{Archival status.}
+The Lean modules and the toolkit are publicly available at
+\path{github.com/FormalChem/FormalChem-Research}; the original five-module
+baseline was merged at \texttt{cf85a86c} (\texttt{f735187d}), while the
+six-module tree (including \path{SlowModulation.lean}) and the line numbers in
+Tables~\ref{tab:lean}--\ref{tab:lean2} refer to the current repository tree.

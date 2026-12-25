@@ -1,0 +1,196 @@
+% ============================================================================
+\section{Theorem III.A: curvature no-go for ideal single cycles with transport and ohmic drop}\label{sec:III-A}
+
+\subsection{Joint concavity of the log-flux kernel}
+
+\begin{thmIIIA3}[III.A3, joint concavity]\label{thm:IIIA3}
+Let $p$ be a unicyclic parameter tuple with $n_i\ge0$, $\sum_i n_i>0$,
+$\varsigma_{i,k}\ge0$, prefactors $>0$, and $0<\alpha_i$. On the domain
+$u(\eta,\sigma)>0$,
+\[
+\forall v\in\R^{q+1},\qquad
+\nabla^2(\ln j_{\mathrm{kin}})(\eta,\sigma)[v,v]\le0,
+\]
+i.e.\ the logarithmic kinetic flux kernel $\mathcal{G}=\ln j_{\mathrm{kin}}$ is
+jointly concave in $(\eta,\sigma_1,\dots,\sigma_q)$.
+\end{thmIIIA3}
+
+\begin{proof}[Derivation]
+Write $z=(\eta,\sigma_1,\dots,\sigma_q)\in\R^{q+1}$,
+$a=(n_{\mathrm{tot}}f,N_1,\dots,N_q)^{\top}$, so $u=a^{\top}z$, and let
+$M_{ij}=(fX_{ij},Y^{(1)}_{ij},\dots,Y^{(q)}_{ij})^{\top}\in\R^{q+1}$. Then
+\[
+\mathcal{G}(z)=\underbrace{\ln(1-e^{-a^{\top}z})}_{\mathcal{G}_1(z)}-\underbrace{\ln\sum_{i,j}e^{L_0(i,j)-M_{ij}^{\top}z}}_{\mathcal{G}_2(z)}.
+\]
+For $\mathcal{G}_1$, using $\dd^2/{\dd u^2}\ln(1-e^{-u})=-e^u/(e^u-1)^2<0$ and
+the linearity of $u$,
+\[
+\nabla^2 \mathcal{G}_1(z)=-\frac{e^{u}}{(e^u-1)^2}\,aa^{\top}\preceq0 .
+\]
+For $\mathcal{G}_2$, $\ln\sum_{i,j}e^{L_0(i,j)-M_{ij}^{\top}z}$ is the
+log-partition function of an exponential family with natural parameter $-z$ and
+sufficient statistic $M$; its Hessian is the covariance matrix of $M$ under the
+Gibbs weights $w_{ij}=e^{L_0(i,j)-M_{ij}^{\top}z}/\mathcal{Z}$, hence
+\[
+\nabla^2(-\mathcal{G}_2)(z)=-\Cov_w(M)\preceq0 .
+\]
+Adding the two negative semidefinite terms gives
+\begin{equation}\label{eq:III-hessian-identity}
+\nabla^2 \mathcal{G}(z)=-\frac{e^{u}}{(e^u-1)^2}\,aa^{\top}-\Cov_w(M)\preceq0 .
+\end{equation}
+This identity contains all reverse reactions through the factor $1-e^{-u}$ and
+through the full $m^2$-term Christiansen sum; it uses no RDS assumption and no
+relation among rate constants.
+\end{proof}
+
+\subsection{Coupling to first-order multi-species boundary layers}
+
+\begin{thmIIIA3c}[III.A3$'$, coupled curvature identity]\label{thm:IIIA3c}
+Assume $u>0$, $j_{L,k}>0$, $0<j<j_{L,k}$ for all $k$,
+$\varkappa_k=\partial_\sigma\mathcal{G}\ge0$,
+$\Lambda=1+\sum_k \varkappa_k \rho_k>0$, and
+$\ln j=\mathcal{G}(\eta,\sigma_b+\ln(1-j/j_L))$ locally. Define
+$\kappa=\dd\ln j/\dd\eta$ and the direction
+$v=(1,-\kappa\rho_1,\dots,-\kappa\rho_q)$. Then
+\begin{equation}\label{eq:III-coupled-identity}
+\frac{\dd^2\ln j}{\dd\eta^2}
+=\frac{\nabla^2 \mathcal{G}(\eta,\sigma)[v,v]-\kappa^2\sum_k \varkappa_k \rho_k(1+\rho_k)}{\Lambda}.
+\end{equation}
+If in addition $\nabla^2\mathcal{G}\preceq0$, then
+$\dd^2\ln j/\dd\eta^2\le0$.
+\end{thmIIIA3c}
+
+\begin{proof}[Derivation]
+Differentiating \eqref{eq:models-implicit} with respect to $\eta$ gives
+\[
+\kappa=\mathcal{G}_\eta+\sum_k \varkappa_k\frac{\dd\sigma_k}{\dd\eta}
+=\mathcal{G}_\eta+\sum_k \varkappa_k\frac{-(1/j_L)}{1-j/j_L}\frac{\dd j}{\dd\eta}
+=\mathcal{G}_\eta-\sum_k \varkappa_k\frac{j/j_{L,k}}{1-j/j_{L,k}}\,\kappa
+=\mathcal{G}_\eta-\kappa\sum_k \varkappa_k \rho_k ,
+\]
+hence $\kappa=\mathcal{G}_\eta/\Lambda$ with
+$\Lambda=1+\sum_k \varkappa_k\rho_k$. Differentiating once more along the path
+$z(\eta)=(\eta,\sigma_b+\ln(1-j/j_L))$ gives the identity
+\eqref{eq:III-coupled-identity} with
+$v=\dot z(\eta)=(1,-\kappa\rho_1,\dots,-\kappa\rho_q)$. Since $\varkappa_k\ge0$
+and $\rho_k>0$, every term
+$-\kappa^2\varkappa_k\rho_k(1+\rho_k)\le0$; with
+$\nabla^2\mathcal{G}[v,v]\le0$ the right-hand side is nonpositive. In the
+unicyclic instance the Hessian bound is supplied by Theorem~III.A3, with
+$\varkappa_k\ge0$ as an explicit hypothesis; the smooth version derives both
+the second-order chain-rule term and $\varkappa_k\ge0$ internally from $C^2$
+regularity of $j$ and the local coupling identity.
+\end{proof}
+
+For the unicyclic cycle the derivative
+$\partial_\sigma\mathcal{G}$ is the apparent reaction order $p_k$, which is
+nonnegative under $\varsigma_{i,k}\ge0$ and $n_i\ge0$; the Lean signature keeps
+$\varkappa_k\ge0$ explicit so the curvature identity is reusable for any kernel
+with nonnegative concentration sensitivity.
+
+\paragraph{Granularity of Theorem~III.A.}
+Joint concavity is proved unconditionally from the definition of the log-flux
+kernel: the Hessian quadratic form is nonpositive in every direction without
+extra regularity hypotheses. The coupled curvature identity is stated abstractly
+for a log-flux kernel with explicit derivative data; in the unicyclic case the
+smooth version removes the explicit second-order chain-rule and sensitivity
+hypotheses, requiring only $u>0$, $j_{L,k}>0$, $0<j<j_{L,k}$, the local coupling
+identity, and $C^2$ regularity of $j$, with the chain-rule expansion and the
+intrinsic nonnegative sensitivity $\partial_{\sigma_k}\ln j\ge0$ derived
+internally. For product accumulation, the abstract signed boundary-layer theorem
+covers reactant/product-separated accumulation ($\tau_k=-1$, $\varkappa_k\ge0$
+and $\tau_k=+1$, $\varkappa_k\le0$), for which
+$\varkappa_k v_k\le0$ and $\varkappa_k v_k(1-v_k)\le0$, hence nonpositive
+logarithmic curvature. It is deliberately stated at the abstract log-flux-kernel
+level with an explicit second-order chain-rule hypothesis: the concrete
+unicyclic structure has nonnegative forward stoichiometries only, so nontrivial
+$\varkappa_k<0$ product instantiation requires a product-inhibited kernel outside
+that structure. Pure-CPU numerical validation on reactant/product-separated
+parameters found zero positive-curvature counterexamples across 10{,}956
+parameter sets (4{,}602 finite-difference and 6{,}354 analytic-formula checks),
+whereas allowing a species with both positive and negative stoichiometry produced
+positive-curvature counterexamples; the sign-separation hypothesis is therefore
+tight in this numerical sense. Declaration-level details are collected in
+Appendix~\ref{app:mech-lean}.
+
+\subsection{Two corollaries: Kouteck\'y--Levich and constant reaction order}
+
+\begin{corIIIA1}[III.A1, Kouteck\'y--Levich]\label{cor:IIIA1}
+With $s=j/j_L\in(0,1)$ and $j_{\mathrm{KL}}=j_k j_L/(j_k+j_L)$,
+\[
+\frac{\dd\alpha_{\app}}{\dd\eta}\Big|_{\mathrm{KL}}
+=(1-s)\left(\alpha_k'-f\,s\,\alpha_k^2\right),\qquad
+\alpha_k=\frac{1}{f}\frac{\dd\ln j_k}{\dd\eta}.
+\]
+Hence $\alpha_k'\le0$ implies $\dd\alpha_{\app}/\dd\eta\le0$.
+\end{corIIIA1}
+
+\begin{corIIIA2}[III.A2, constant reaction order $p>0$]\label{cor:IIIA2}
+If $j=j_k(1-j/j_L)^p$ with $p>0$ and $0<j<j_L$, then
+\[
+\frac{\dd\ln j}{\dd\ln j_k}=\frac{1-s}{1-s+ps}=:\phi(s),\qquad
+\frac{\dd^2\ln j}{\dd\eta^2}
+=\phi(s)\frac{\dd^2\ln j_k}{\dd\eta^2}
+-\frac{ps(1-s)}{(1-s+ps)^3}\left(\frac{\dd\ln j_k}{\dd\eta}\right)^2\le0
+\]
+whenever $\dd^2\ln j_k/\dd\eta^2\le0$.
+\end{corIIIA2}
+
+Both corollaries have the same physical content: first-order mass transport
+contributes a strictly negative curvature term proportional to
+$(\dd\ln j_k/\dd\eta)^2$ and can never create positive curvature. This is
+consistent with the experimental observation that hydrodynamics shifts
+CO$_2$RR Tafel slopes \cite{watkins2023}: changing rotation changes $j_L$ and
+therefore the magnitude of the negative transport term, not its sign.
+
+\subsection{Uncompensated ohmic drop is one-sided conservative (rule M7)}\label{sec:III-M7}
+
+\begin{thmIIIA4}[III.A4, ohmic curvature identity and conservatism; rule M7]\label{thm:IIIA4}
+Let $E_{\mathrm{meas}}=\eta+R_uj$ with $R_u\ge0$, $j>0$,
+$\kappa=\dd\ln j/\dd\eta\ge0$, and $1+R_uj\kappa>0$. With
+$\kappa'=\dd^2\ln j/\dd\eta^2$ and $M(E_{\mathrm{meas}})=\ln j$,
+\begin{equation}\label{eq:III-ohmic-identity}
+\frac{\dd^2 M}{\dd E_{\mathrm{meas}}^2}
+=\frac{\kappa'-R_uj\,\kappa^3}{(1+R_uj\kappa)^3}.
+\end{equation}
+Consequently: (i) if $\kappa'\le0$ then
+$\dd^2M/\dd E_{\mathrm{meas}}^2\le0$; (ii) if
+$\dd^2M/\dd E_{\mathrm{meas}}^2>0$ then $\kappa'>0$. In words, an observed
+positive curvature in the measured potential is conservative falsification
+evidence for the ideal single-cycle family, while an observed negative curvature
+does not exclude a hidden true positive curvature.
+\end{thmIIIA4}
+
+Identity \eqref{eq:III-ohmic-identity} follows from
+$M(E_{\mathrm{meas}})=\ln j(\eta(E_{\mathrm{meas}}))$ and
+$\dd\eta/\dd E_{\mathrm{meas}}=1/(1+R_uj\kappa)$. It motivates the diagnostic
+rule \textbf{M7}: analyze the measured potential $E_{\mathrm{meas}}$ directly
+rather than subtracting $R_uj$, because subtracting a noisy current from the
+potential axis injects errors-in-variables noise into the abscissa and can
+create spurious curvature; an $iR$ correction is applied only when explicitly
+requested or when the input is already corrected and flagged. The same identity
+shows why uncorrected resistance can \emph{mask} a genuine positive curvature: a
+true $\kappa'=+0.01$ can be driven to a measured curvature of $-0.00942$ at
+$R_u=0.02$ in the persisted numerical check, whereas a measured $+0.0388$
+necessarily implies $\kappa'>0$ (blueprint numerical verification). The identity
+is proved from explicit differentiability and chain-rule hypotheses; inequality
+(ii) is the direction used by the diagnostic.
+
+\subsection{Experimental meaning of Theorem III.A}
+
+The theorem says that the entire family
+\[
+\begin{gathered}
+\Fam_A=\{\text{ideal reversible single cycle, arbitrary }m,n_i\ge0,\alpha_i>0,\varsigma_{i,k}\ge0,\\
+\text{first-order Nernst transport, }R_u\ge0\}
+\end{gathered}
+\]
+has nonpositive Tafel curvature. Therefore a measured positive curvature---after
+confirming positive current, an anodic branch, and the validity of the
+boundary-layer description---\emph{falsifies} every mechanism in $\Fam_A$,
+regardless of rate constants. The mechanism must then lie outside $\Fam_A$:
+parallel pathways, attractive lateral interactions (quantified in
+Theorem~III.B), surface reconstruction, non-ideal transport, or measurement
+artifacts. Conversely, the usual negative curvature of OER curves does not
+select a unique mechanism within $\Fam_A$; it is merely consistent with the
+family.
