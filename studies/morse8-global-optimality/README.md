@@ -69,6 +69,6 @@ python3.12 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py \
 
 ## See also
 
-Lean sources: [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/) and [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/). The 2D cluster companion study is [`../lj2d-clusters-and-morse/`](../lj2d-clusters-and-morse/).
+Lean sources: [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/) and [`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/). The 2D cluster companion material is integrated into the consolidated [`../lj2d-crystallization/`](../lj2d-crystallization/) study (2D LJ clusters $N = 4..7$ merged into `lj2d-crystallization`; pre-consolidation snapshot in `v3.1-pre-consolidation-archive`).
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

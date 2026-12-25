@@ -144,4 +144,4 @@ lake build Conjectures.MorseAnd2DLJ.LJ4Complete \
 - 论文源：[`paper/main.tex`](paper/main.tex)，编译产物：[`paper/main.pdf`](paper/main.pdf)，参考文献：[`paper/refs.bib`](paper/refs.bib)，样式：[`paper/formalchem-paper.sty`](paper/formalchem-paper.sty)（与 `templates/formalchem-paper.sty` 逐字节一致）。
 - 图件（统一编号 Figure 1–8）：[`paper/figures/`](paper/figures/) — `fig1_potential_and_patch.pdf`；TikZ 源 `fig2_clusters.tex`、`fig3_cluster_pipeline.tex`、`fig4_surface_architecture.tex`；`fig5`–`fig8` PDF/PNG。
 - 证据与审计：[`evidence/`](evidence/)（保留原有内容）；Stage 5 审计汇总已复制为 [`evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json`](evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json)；Part III 审计脚本：[`evidence/scripts/verify_all.sh`](evidence/scripts/verify_all.sh)。
-- 两篇原预印本对应目录作为存档保留：[`../lj2d-surface-energy/`](../lj2d-surface-energy/)、[`../lj2d-clusters-and-morse/`](../lj2d-clusters-and-morse/)。
+- 两篇原预印本对应目录（`lj2d-surface-energy`、`lj2d-clusters-and-morse`）作为存档保存在不可变标签 `v3.1-pre-consolidation-archive` 中，可用 `git checkout v3.1-pre-consolidation-archive -- studies/<slug>` 取回。

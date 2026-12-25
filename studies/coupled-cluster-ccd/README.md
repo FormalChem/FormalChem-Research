@@ -70,6 +70,6 @@ All kernel-anchored algebraic statements are formalised in Lean 4.36.0 with Math
 
 ## See also
 
-The archived source study directories remain at [`../ccsd-complete-intersection/`](../ccsd-complete-intersection/) and [`../coupled-cluster-ccd/`](../coupled-cluster-ccd/) (this directory); the consolidated paper is the authoritative version.
+The consolidated paper is the authoritative version. The pre-consolidation snapshot of the absorbed `ccsd-complete-intersection` study directory is preserved in the immutable tag `v3.1-pre-consolidation-archive`; recover it with `git checkout v3.1-pre-consolidation-archive -- studies/ccsd-complete-intersection`.
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

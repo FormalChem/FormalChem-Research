@@ -249,7 +249,7 @@ Line counts and public `theorem` declaration counts (source-line counts) for the
 
 ## Companion Manuscript
 
-The manuscript for the Conjecture C extension is Study #26: [`studies/fancher-horowitz-conjecture-c/paper/main.pdf`](../../../studies/fancher-horowitz-conjecture-c/paper/main.pdf) (22 pages; source [`main.tex`](../../../studies/fancher-horowitz-conjecture-c/paper/main.tex)). The earlier manuscript incorporating the base suite and `FixedWDAndSI1/` remains Study #20: [`studies/fancher-horowitz-tur/paper/main.pdf`](../../../studies/fancher-horowitz-tur/paper/main.pdf) (24 pages). The Lean namespaces `FancherHorowitz`, `FancherHorowitz.FixedWDAndSI1`, `FancherHorowitz.BipartiteGate2`, and `FancherHorowitz.AllNConjectureC` correspond directly to `lean/Conjectures/FancherHorowitz/`.
+The Conjecture C extension and the base suite (including `FixedWDAndSI1/`) have been merged into the single flagship manuscript [`studies/fancher-horowitz-tur/paper/main.pdf`](../../../studies/fancher-horowitz-tur/paper/main.pdf) (44 pages; source [`main.tex`](../../../studies/fancher-horowitz-tur/paper/main.tex)); the pre-consolidation snapshots of the two separate manuscripts are preserved in the immutable tag `v3.1-pre-consolidation-archive`. The Lean namespaces `FancherHorowitz`, `FancherHorowitz.FixedWDAndSI1`, `FancherHorowitz.BipartiteGate2`, and `FancherHorowitz.AllNConjectureC` correspond directly to `lean/Conjectures/FancherHorowitz/`.
 
 ---
 

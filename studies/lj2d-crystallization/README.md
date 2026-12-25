@@ -54,6 +54,6 @@ bash scripts/verify_axioms.sh --profile standard_only \
 
 ## See also
 
-The two companion pre-consolidation source studies are retained at [`../lj2d-surface-energy/`](../lj2d-surface-energy/) and [`../lj2d-clusters-and-morse/`](../lj2d-clusters-and-morse/) as archives; this directory is the consolidated flagship.
+The two absorbed pre-consolidation source studies (`lj2d-surface-energy` and `lj2d-clusters-and-morse`) are preserved in the immutable tag `v3.1-pre-consolidation-archive`; recover either with `git checkout v3.1-pre-consolidation-archive -- studies/<slug>`. This directory is the consolidated flagship.
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

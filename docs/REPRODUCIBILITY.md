@@ -34,7 +34,7 @@ Exits `0` only when all `19/19` digests match byte-for-byte. Pass `--manifest <p
 
 ### Repository structural integrity check
 
-Verifies the 19 statement hashes, every path in [`registry/studies.json`](../registry/studies.json), [`registry/formalization.yaml`](../registry/formalization.yaml) and [`registry/workspaces.json`](../registry/workspaces.json), the 24 study directories (`paper/main.pdf`, `README.md`, `README.zh-CN.md`), the **default-on v3 paper checks** (24/24 `paper/formalchem-paper.sty` copies byte-identical to [`templates/formalchem-paper.sty`](../templates/formalchem-paper.sty), and 24/24 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` from `pdfinfo`; `paper_pages` in `registry/studies.json` is cross-checked against `pdfinfo` page counts), zero case-insensitive path collisions across `git ls-files`, zero broken relative links in live documentation, zero TeX intermediates, valid `srcDir` entries in [`lakefile.toml`](../lakefile.toml), and (unless `--skip-axioms` is passed) the live `--all-registered` Lean axiom audit:
+Verifies the 19 statement hashes, every path in [`registry/studies.json`](../registry/studies.json), [`registry/formalization.yaml`](../registry/formalization.yaml) and [`registry/workspaces.json`](../registry/workspaces.json), the 19 study directories (`paper/main.pdf`, `README.md`, `README.zh-CN.md`), the **default-on v3 paper checks** (19/19 `paper/formalchem-paper.sty` copies byte-identical to [`templates/formalchem-paper.sty`](../templates/formalchem-paper.sty), and 19/19 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` from `pdfinfo`; `paper_pages` in `registry/studies.json` is cross-checked against `pdfinfo` page counts), zero case-insensitive path collisions across `git ls-files`, zero broken relative links in live documentation, zero TeX intermediates, valid `srcDir` entries in [`lakefile.toml`](../lakefile.toml), and (unless `--skip-axioms` is passed) the live `--all-registered` Lean axiom audit:
 
 ```bash
 # Structural checks only (no Lean invocation; fast; includes v3 paper checks)
@@ -51,7 +51,7 @@ The v3 paper checks require `pdfinfo` (from `poppler-utils`) in `PATH`. `--requi
 [`scripts/verify.py`](../scripts/verify.py) reads [`registry/studies.json`](../registry/studies.json) and exposes every study's verification command(s) uniformly:
 
 ```bash
-python3 -B scripts/verify.py --list                               # all 24 studies grouped by chemlib domain
+python3 -B scripts/verify.py --list                               # all 19 studies grouped by chemlib domain
 python3 -B scripts/verify.py lj2d-crystallization --dry-run       # print the exact command(s)
 python3 -B scripts/verify.py lj2d-crystallization                 # run the verification
 ```
@@ -68,7 +68,7 @@ python3 -B scripts/verify.py lj2d-crystallization                 # run the veri
 bash scripts/build_all.sh
 ```
 
-This builds `GACPersistence`, `Papers`, `ComparatorChallenges`, and `Conjectures` (1,607 root-buildable Lean modules in total), then prints the catalog of non-root `workspaces`, `rooted_verifiers`, and `external_archives` from [`registry/workspaces.json`](../registry/workspaces.json) that are not run by `build_all.sh`.
+This builds `GACPersistence`, `Papers`, `ComparatorChallenges`, and `Conjectures` (2,523 root-buildable Lean modules in total), then prints the catalog of non-root `workspaces`, `rooted_verifiers`, and `external_archives` from [`registry/workspaces.json`](../registry/workspaces.json) that are not run by `build_all.sh`.
 
 ### Build an individual library or module
 
@@ -250,7 +250,7 @@ bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild-stage
 
 ## 7. Rebuilding Manuscript PDFs
 
-Every study's `paper/` directory under [`studies/<slug>/paper/`](../studies/) is a self-contained LaTeX package independent of the Lean toolchain. All 24 papers follow the v3.0 publication standard documented in [`templates/README.md`](../templates/README.md): each carries a byte-identical copy of [`templates/formalchem-paper.sty`](../templates/formalchem-paper.sty), uses `\fcPaperMeta` for PDF `Title`/`Author` metadata, and draws figures with the shared [`templates/formalchem_figstyle.py`](../templates/formalchem_figstyle.py) palette and TikZ styles.
+Every study's `paper/` directory under [`studies/<slug>/paper/`](../studies/) is a self-contained LaTeX package independent of the Lean toolchain. All 19 papers follow the v3.0 publication standard documented in [`templates/README.md`](../templates/README.md): each carries a byte-identical copy of [`templates/formalchem-paper.sty`](../templates/formalchem-paper.sty), uses `\fcPaperMeta` for PDF `Title`/`Author` metadata, and draws figures with the shared [`templates/formalchem_figstyle.py`](../templates/formalchem_figstyle.py) palette and TikZ styles.
 
 ```bash
 cd studies/<slug>/paper
@@ -265,7 +265,7 @@ cmp studies/<slug>/paper/formalchem-paper.sty templates/formalchem-paper.sty
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/check_repo.py --skip-axioms
 ```
 
-The last command verifies by default that all 24 `formalchem-paper.sty` copies are byte-identical to the template and that all 24 PDFs have non-empty `Title` and a `FormalChem Collaboration` `Author`. A new or migrated study copies the template into its own `paper/` directory (`cp templates/formalchem-paper.sty studies/<slug>/paper/formalchem-paper.sty`); never edit `templates/` for a single paper. For the full list of all 24 studies and their Lean mappings, see [`studies/README.md`](../studies/README.md) and [`docs/CATALOG.md`](CATALOG.md).
+The last command verifies by default that all 19 `formalchem-paper.sty` copies are byte-identical to the template and that all 19 PDFs have non-empty `Title` and a `FormalChem Collaboration` `Author`. A new or migrated study copies the template into its own `paper/` directory (`cp templates/formalchem-paper.sty studies/<slug>/paper/formalchem-paper.sty`); never edit `templates/` for a single paper. For the full list of all 19 studies and their Lean mappings, see [`studies/README.md`](../studies/README.md) and [`docs/CATALOG.md`](CATALOG.md).
 
 ---
 
@@ -276,5 +276,5 @@ Three research suites rely on large external certificate archives that exceed Gi
 | Archive | Manuscript | What IS in Git | What is EXTERNAL (not in Git) | Replay Command (once external archive is unpacked) |
 |---|---|---|---|---|
 | **`morse3d`** | [`studies/morse8-global-optimality/paper`](../studies/morse8-global-optimality/paper/) | 86 hand-written core Lean modules (3 shared foundation modules in `lean/Conjectures/MorseAnd2DLJ/` + 83 in `studies/morse8-global-optimality/workspaces/Morse8Lean/`), Python shard generators (`studies/morse8-global-optimality/workspaces/Morse8Lean/`), core coefficient JSON files (`studies/morse8-global-optimality/evidence/morse8_data/`, retained in tree while the 385-file `orbits/` shard directory is archived in `v3.0-pre-overhaul-archive`), and full kernel audit log (`studies/morse8-global-optimality/evidence/logs/phase15_kernel.log`). | Raw `morse3d` cluster and branch-and-bound certificate archives (`MORSE8_ARCHIVES`, `MORSE3D_ROOT`) needed to regenerate all 9,194 generated Lean shard modules (totaling 9,280 modules). | `PYTHONDONTWRITEBYTECODE=1 python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT"` |
-| **`lj2d`** | [`studies/lj2d-clusters-and-morse/paper`](../studies/lj2d-clusters-and-morse/paper/) | Lean soundness, rigidity, separation, and witness modules (`lean/Conjectures/MorseAnd2DLJ/`), SHA-256 certificate manifest (`studies/morse8-global-optimality/evidence/certificates/manifest.json`), and master report (`studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json`). | Raw `.json.gz` certificate bodies (`N4`–`N7`) and the external certifier binary/replay bundle. | External replay against `studies/morse8-global-optimality/evidence/certificates/manifest.json` (requires `certificate_bodies` and `external_certifier`). |
+| **`lj2d`** | [`studies/lj2d-crystallization/paper`](../studies/lj2d-crystallization/paper/) (2D LJ clusters and surface energy were merged into `lj2d-crystallization`; pre-consolidation snapshot in `v3.1-pre-consolidation-archive`) | Lean soundness, rigidity, separation, and witness modules (`lean/Conjectures/MorseAnd2DLJ/`), SHA-256 certificate manifest (`studies/morse8-global-optimality/evidence/certificates/manifest.json`), and master report (`studies/morse8-global-optimality/evidence/certificates/master_lj2d_4_7_report.json`). | Raw `.json.gz` certificate bodies (`N4`–`N7`) and the external certifier binary/replay bundle. | External replay against `studies/morse8-global-optimality/evidence/certificates/manifest.json` (requires `certificate_bodies` and `external_certifier`). |
 | **`lj8`** | [`studies/lj8-global-optimality/paper`](../studies/lj8-global-optimality/paper/) | Lean abstract soundness, separation, sparse-graph exclusion, and global-uniqueness assembly (`lean/Conjectures/LJ8GlobalMin/`), reference manifests (`studies/lj8-global-optimality/evidence/manifest/`), and solver-free exact-rational replay script (`studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py`). | Unpacked certificate archive directory (`LJ8_ARCHIVE_ROOT`, containing `lj8_stage2` … `lj8_stage5` and `lj8_cs_localize_v5`), plus Python ≥ 3.11 with `numpy` and `scipy`. | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 nice -n 10 python3 -B studies/lj8-global-optimality/evidence/scripts/verify_all_non_cs.py --workers 8 --include-cs "$LJ8_ARCHIVE_ROOT/lj8_cs_localize_v5"` |
