@@ -15,9 +15,9 @@ Circulation minimax duality reduces fixed-$(W,d)$ Conjecture C to a single-famil
 This study extends Study #20 with **66 new Lean 4 modules (15,814 lines, 544 public theorem declarations)** in five batches, bringing `lean/Conjectures/FancherHorowitz/` to **126 files, 40,832 lines, and 1,006 source-level theorem declarations** under the standard axioms `{propext, Classical.choice, Quot.sound}` (zero `sorry`, zero `native_decide`, zero custom axioms). The main theorems are:
 
 1. **Fixed-circulation reverse minimax duality and sparse reduction** (`FixedWDAndSI1/QAdaptive.lean` + `QAdaptive/{Cycle,Flow,Reduction,Sparse}.lean`; 5 files, 1,051 lines).
-   - For fixed $(v,d)$, the universal positive-rate adjoint bound is equivalent to the adaptive single-family bound on the normalized circulation polytope, to a single rate-independent mixture $\theta\in\Delta(\mathcal{U}(G))$ with a Bellman–Ford potential $\varphi$ satisfying the arc obstacle inequality, and to an arc-wise mixture condition that eliminates $d$ (Theorem 2.4; its weight $\theta(q,v)$ may depend on the fixed circulation $q$ and potential $v$); nonnegative rates are covered too. Here the rate-independent $\theta,\varphi$ apply to the fixed-$(v,d)$ formulation, and the minimax is over the fixed circulation and potential.
+   - For fixed $(v,d)$, the universal positive-rate adjoint bound is equivalent to the adaptive single-family bound on the normalized circulation polytope and to a single rate-independent mixture $\theta\in\Delta(\mathcal{U}(G))$ with a Bellman–Ford potential $\varphi$ satisfying the arc obstacle inequality; nonnegative rates are covered too. Separately, for fixed $(q,v)$, the bound holding for all $d$ is equivalent to an arc-wise mixture condition that eliminates $d$, with a weight $\theta(q,v)$ that may depend on $(q,v)$ (Theorem 2.4).
    - Every simple directed cycle has one zero-energy family for its entire ray, uniformly in the potential and data.
-   - Every counterexample restricts to a spanning strongly connected support with at most $2N-2$ positive arcs and an independent flow support; combined with the all-$N$ $K_4$-minor theorem of Study #20, any remaining counterexample carries a $K_4$ minor.
+   - If a counterexample exists, then on some spanning strongly connected subgraph there is a new sparse positive circulation $p$ with at most $2N-2$ positive arcs and an independent flow support that is again a counterexample; combined with the all-$N$ $K_4$-minor theorem of Study #20, any such sparse counterexample carries a $K_4$ minor.
 2. **Pure bipartite bounded-head reduction and Gate 2** (`BipartiteCutMin3.lean` + `BipartiteGate2/{Bounded,Certificates,Completion,Dual,Embedding,Localization,Relay,Thin,Transfer,Transport}.lean`; 11 files, 1,953 lines).
    - For arbitrary left side size $k$: `MixedAt k ↔ BoundedHead k (4*k-3)`; in particular `MixedAt 3 ↔ BoundedHead 3 9`.
    - A purely combinatorial obstruction shape and cycle-cover filter for $k=3$; and the unconditional unique-predecessor single-family theorem `bipartite_unique_in_eq8` (arbitrary $N$ and side sizes).
@@ -94,15 +94,15 @@ Live audit line recorded for the final batch: `Lean.collectAxioms modules=126 un
 | Section 1 (introduction and main results) | 2–3 |
 | Section 2 (circulation minimax, cycle rays, sparse reduction) | 3–8 |
 | Figure 1 (state/potential landscape; proof pipeline); Table 1 (master summary) | 4 |
-| Section 3 (bounded-head reduction, Gate 2, unique predecessors) | 8–9 |
-| Section 4 (zero-weight sink induction, all-$N$ binary cuts) | 9–12 |
-| Figure 2 (proof mechanisms) | 12 |
+| Section 3 (bounded-head reduction, Gate 2, unique predecessors) | 8–10 |
+| Section 4 (zero-weight sink induction, all-$N$ binary cuts) | 10–12 |
+| Figure 2 (proof mechanisms) | 13 |
 | Section 5 (complete five-state solution); Theorem 5.1 | 12–14 |
 | Section 6 (all-$N$ cycle-aligned, marginals, local support) | 14–16 |
-| Section 7 (external six-state evidence); Figure 3 | 16–17 |
-| Section 8 (discussion and open problems) | 17–18 |
-| Section 9 (Verification and Artifacts; Tables 2–3) | 18–20 |
-| References | 21–22 |
+| Section 7 (external six-state evidence); Figure 3 | 16–18 |
+| Section 8 (discussion and open problems) | 18 |
+| Section 9 (Verification and Artifacts; Tables 2–3) | 18–21 |
+| References | 22 |
 
 ## Contents
 
