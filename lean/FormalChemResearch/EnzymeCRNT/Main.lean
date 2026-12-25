@@ -12,7 +12,8 @@ public import FormalChemResearch.EnzymeCRNT.Lifting
 public import FormalChemResearch.EnzymeCRNT.Power
 public import FormalChemResearch.EnzymeCRNT.Singular
 public import FormalChemResearch.EnzymeCRNT.Turnover
-
 public import FormalChemResearch.EnzymeCRNT.Cubic
 public import FormalChemResearch.EnzymeCRNT.BandEdge
+public import FormalChemResearch.EnzymeCRNT.Vassena
+
 public section
