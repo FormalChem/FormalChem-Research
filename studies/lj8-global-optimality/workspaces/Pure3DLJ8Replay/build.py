@@ -19,7 +19,7 @@ def file_of(root, module):
     return root.joinpath(*module.split('.')).with_suffix('.lean')
 
 
-def stage_base(root):
+def stage_base(root, *, include_assembly=True):
     for name in ('lakefile.toml', 'lean-toolchain'):
         shutil.copyfile(HERE / name, root / name)
     deps = {}
@@ -35,8 +35,10 @@ def stage_base(root):
         for m in deps[name]:
             visit(m)
 
-    for name in ('Boxes', 'Tensor', 'Check'):
-        visit(PREFIX + name)
+    for name in IMPORT.findall((HERE / 'CompactReplay.lean').read_text()):
+        visit(name)
+    if include_assembly:
+        visit(PREFIX + 'Assembly')
     return deps
 
 

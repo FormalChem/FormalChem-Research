@@ -1,5 +1,6 @@
 import Conjectures.LJ8GlobalMin.Pure3DLJ8.Boxes
 import Conjectures.LJ8GlobalMin.Pure3DLJ8.Check
+import Conjectures.LJ8GlobalMin.Pure3DLJ8.Order398
 import Conjectures.LJ8GlobalMin.Pure3DLJ8.Tensor
 
 open LJ8SoundnessKernel MorseAnd2DLJ.Pilot Finset
@@ -80,10 +81,6 @@ theorem impossible {a b c d : ℤ} {q r : ℝ} (h : r ≤ q)
     (hq : Range a b q) (hr : Range c d r) (lt : b < c) : False := by
   have : (b:ℝ) < c := by exact_mod_cast lt
   linarith only [this, h, hq.2, hr.1]
-
-theorem one (X : Config 8) :
-    0 ≤ eval X ⟨1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩ := by
-  norm_num [eval]
 
 -- Checkpoint large sums in separate kernel reductions to bound peak memory.
 def same : Row → Row → Bool

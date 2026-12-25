@@ -4,8 +4,9 @@ python3 -B verify.py /path/to/lj8_certificates_v2 /fresh/external/path \
     --packages /path/to/checkout/.lake/packages -j 16
 
 Only Mathlib and its upstream packages come from the prebuilt package tree.
-The shared research modules, each tree proof, batches and audit are rebuilt
-from source. The generated directory can also be inspected as a Lake project.
+The shared research modules, each tree proof, batches, final theorem
+and audit are rebuilt from source. Use --sample to stop after the sample
+trees, skipping the final assembly and audit.
 """
 import argparse
 from collections import Counter
@@ -98,8 +99,31 @@ def sample(builder, archive, sizes):
     return trees
 
 
-def finish(builder, archive, sizes, trees, start):
+def audit_final(builder, masks):
     from audit import audit
+
+    root = builder.root
+    shutil.copyfile(HERE/'Unconditional.lean',root/'Unconditional.lean')
+    sources = {'.'.join(path.relative_to(root).with_suffix('').parts)
+               for folder in ('Conjectures','Replay') for path in (root/folder).rglob('*.lean')}
+    sources.update(('AllNonCandidate','Unconditional'))
+    audit(root,sources,masks)
+    sources.add('Audit')
+    lines = scan(root,sources)
+    builder.build({'Unconditional': set(), 'Audit': {'Unconditional'}})
+    msg = (builder.logs / 'Audit.log').read_text()
+    print(msg, flush=True)
+    # Lean may wrap the axiom list after a long theorem name.
+    normalized = ' '.join(msg.split())
+    for target in ('AllNonCandidate.all_1055_non_candidate_excluded',
+                   'Unconditional.lj8_global_optimality_and_uniqueness_unconditional'):
+        if (f'{target} trees=1055 runtime_dependencies=0 nonstandard=0 ' not in normalized or
+                f"'{target}' depends on axioms: [propext, Classical.choice, Quot.sound]" not in normalized):
+            raise RuntimeError(f'missing Lean axiom audit for {target}')
+    return sources, lines, msg
+
+
+def finish(builder, archive, sizes, trees, start):
     from generate import assemble
 
     root = builder.root
@@ -116,22 +140,11 @@ def finish(builder, archive, sizes, trees, start):
     if counts != COUNTS:
         raise ValueError(counts)
     batches = assemble(root,masks)
-    sources = {'.'.join(path.relative_to(root).with_suffix('').parts)
-               for folder in ('Conjectures','Replay') for path in (root/folder).rglob('*.lean')}
-    sources.add('AllNonCandidate')
-    audit(root,sources,masks)
-    sources.add('Audit')
-    lines = scan(root,sources)
     joins = {name:set() for name in batches}
     joins['AllNonCandidate'] = set(batches)
-    joins['Audit'] = {'AllNonCandidate'}
+    scan(root,joins)
     builder.build(joins)
-    msg = (builder.logs / 'Audit.log').read_text()
-    print(msg, flush=True)
-    if ('runtime_dependencies=0' not in msg or 'trees=1055' not in msg or 'nonstandard=0' not in msg or
-            "'AllNonCandidate.all_1055_non_candidate_excluded' depends on axioms: "
-            "[propext, Classical.choice, Quot.sound]" not in msg):
-        raise RuntimeError('missing Lean axiom audit')
+    sources, lines, msg = audit_final(builder,masks)
     rows = list(map(json.loads,(root/'metrics.jsonl').read_text().splitlines()))
     results = {r['module']:r for r in rows}
     if len(results) != len(rows) or results.keys() != sources:
@@ -153,7 +166,7 @@ def finish(builder, archive, sizes, trees, start):
                   generated_lines=scan(root,{m for m in sources if not m.startswith('Conjectures.')}),
                   total_lines=lines, **stats(rows), wall_s=time.time()-start,
                   sample=json.loads((root/'sample_report.json').read_text()),
-                  forbidden_hits=0, nonstandard=0, audit_output=msg)
+                  forbidden_hits=0, nonstandard=0, runtime_dependencies=0, audit_output=msg)
     save(root/'full_build_report.json',report)
     print('verified',report['coverage'],report['cpu_h'],report['wall_s'],flush=True)
 
@@ -170,6 +183,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive',type=Path)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--sample',action='store_true',help='build only the sample and its dependencies')
     parser.add_argument('--packages',type=Path,default=ROOT/'.lake/packages')
     parser.add_argument('-j',type=int,default=16,choices=range(1,17))
     parser.add_argument('--core-jobs',type=int,choices=range(1,17),
@@ -185,14 +199,14 @@ def main():
     start = time.time()
     sizes, orders = inventory(archive)
     builder = Builder(root,args.packages,args.j)
-    base = stage_base(root)
+    base = stage_base(root,include_assembly=not args.sample)
     scan(root,base)
     builder.build(base, priority=lambda n: (not n.startswith('Conjectures.LJ8GlobalMin.LJ8'), n),
                   limit=args.core_jobs)
-    replay(builder,archive,sizes,orders,start)
+    replay(builder,archive,sizes,orders,start,sample_only=args.sample)
 
 
-def replay(builder,archive,sizes,orders,start):
+def replay(builder,archive,sizes,orders,start,*,sample_only=False):
     root = builder.root
     order_rows(root,orders)
     shutil.copyfile(HERE/'CompactReplay.lean',root/'Replay/CompactReplay.lean')
@@ -202,7 +216,8 @@ def replay(builder,archive,sizes,orders,start):
     scan(root,shared)
     builder.build(shared)
     trees = sample(builder,archive,sizes)
-    remaining(builder,archive,sizes,trees,start)
+    if not sample_only:
+        remaining(builder,archive,sizes,trees,start)
 
 
 if __name__=='__main__':

@@ -1,18 +1,25 @@
-"""Check the exact theorem type, census and dependency set in a separate module."""
+"""Check both theorem types, the census and each dependency set in a separate module."""
 
 
 def audit(root, modules, masks):
-    source = '''import AllNonCandidate
+    source = '''import Unconditional
 import Lean
 
-open AllNonCandidate LJ8SoundnessKernel Pure3DLJ8
+open LJ8SoundnessKernel Pure3DLJ8
+open GeneralRigidityUniqueness (GlobalMinimizer)
 set_option maxHeartbeats 80000000
 set_option maxRecDepth 32768
 
-example : nonCandidateMasks = (__MASKS__ : List ℕ) := rfl
-example : ∀ m ∈ nonCandidateMasks, ∀ X : Config 8, CollisionFree X →
-    Stationary X → ljEnergy X ≤ U8 → weakMask X = m → False :=
+example : AllNonCandidate.nonCandidateMasks = (__MASKS__ : List ℕ) := rfl
+example : ∀ m ∈ AllNonCandidate.nonCandidateMasks, ∀ X : Config 8, CollisionFree X →
+    Stationary X → ljEnergy X ≤ U8 → AllNonCandidate.weakMask X = m → False :=
   AllNonCandidate.all___COUNT___non_candidate_excluded
+example : ∃ Y : Config 8, CollisionFree Y ∧
+    GlobalMinimizer (LJ2DSeparationAndWitness.ljEnergy 3 8) Y ∧
+    (∀ X : Config 8, GlobalMinimizer (LJ2DSeparationAndWitness.ljEnergy 3 8) X ↔
+      LJ8RigidityUniqueness.congruent X Y) ∧
+    exactEnergyLower ≤ ljEnergy Y ∧ ljEnergy Y ≤ exactEnergyUpper :=
+  Unconditional.lj8_global_optimality_and_uniqueness_unconditional
 
 open Lean Elab Command in
 run_cmd do
@@ -43,30 +50,34 @@ run_cmd do
   unless found == expected.length do throwError "missing imports: {found}/{expected.length}"
   -- Check the project dependency graph, including the bodies in the imported
   -- research modules. Mathlib precedes this project and cannot depend on it.
-  let mut pending := [``AllNonCandidate.all___COUNT___non_candidate_excluded]
-  let mut seen := NameSet.empty
-  while !pending.isEmpty do
-    let n := pending.head!
-    pending := pending.tail!
-    if seen.contains n then continue
-    seen := seen.insert n
-    if runtime.contains n then throwError "runtime dependency {n}"
-    let some ci := env.find? n | throwError "missing dependency {n}"
-    for dep in ci.getUsedConstantsAsSet do
-      if project.contains dep && !seen.contains dep then pending := dep :: pending
-  IO.println s!"project dependencies={seen.toArray.size} runtime_dependencies=0"
-  for m in nonCandidateMasks do
-    let name := s!"AllNonCandidate.M{m}.tree{m}".toName
-    let some (.thmInfo _) := env.find? name | throwError "missing tree {m}"
-    unless seen.contains name do throwError "tree {m} absent from final proof"
-    unless (← collectAxioms name).qsort Name.lt == allowed.qsort Name.lt do
-      throwError "unexpected dependencies for tree {m}"
-  let axs ← collectAxioms ``AllNonCandidate.all___COUNT___non_candidate_excluded
-  unless axs.qsort Name.lt == allowed.qsort Name.lt do throwError "unexpected dependencies {axs}"
-  IO.println s!"Lean.collectAxioms modules={found} declarations={count} trees={nonCandidateMasks.length} axioms={axs} nonstandard=0"
+  IO.println s!"Lean.collectAxioms modules={found} declarations={count}"
+  for target in [``AllNonCandidate.all___COUNT___non_candidate_excluded,
+                 ``Unconditional.lj8_global_optimality_and_uniqueness_unconditional] do
+    let mut pending := [target]
+    let mut seen := NameSet.empty
+    while !pending.isEmpty do
+      let n := pending.head!
+      pending := pending.tail!
+      if seen.contains n then continue
+      seen := seen.insert n
+      if runtime.contains n then throwError "runtime dependency {n}"
+      let some ci := env.find? n | throwError "missing dependency {n}"
+      for dep in ci.getUsedConstantsAsSet do
+        if project.contains dep && !seen.contains dep then pending := dep :: pending
+    for m in AllNonCandidate.nonCandidateMasks do
+      let name := s!"AllNonCandidate.M{m}.tree{m}".toName
+      let some (.thmInfo _) := env.find? name | throwError "missing tree {m}"
+      unless seen.contains name do throwError "tree {m} absent from {target}"
+      unless (← collectAxioms name).qsort Name.lt == allowed.qsort Name.lt do
+        throwError "unexpected dependencies for tree {m}"
+    let axs ← collectAxioms target
+    unless axs.qsort Name.lt == allowed.qsort Name.lt do throwError "unexpected dependencies {axs}"
+    IO.println s!"{target} trees={AllNonCandidate.nonCandidateMasks.length} runtime_dependencies=0 nonstandard=0 dependencies={seen.toArray.size} axioms={axs}"
 
 #check AllNonCandidate.all___COUNT___non_candidate_excluded
 #print axioms AllNonCandidate.all___COUNT___non_candidate_excluded
+#check Unconditional.lj8_global_optimality_and_uniqueness_unconditional
+#print axioms Unconditional.lj8_global_optimality_and_uniqueness_unconditional
 '''
     source = source.replace('__MODULES__', ' '.join(sorted(modules)))
     source = source.replace('__COUNT__',str(len(masks))).replace('__MASKS__', str(masks))
