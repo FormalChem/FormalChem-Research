@@ -1,5 +1,7 @@
 module
 
+public import FormalChemResearch.CoupledCluster.Complete
+public import FormalChemResearch.CoupledCluster.Boundary.Slice
 public import FormalChemResearch.CoupledCluster.Incidence.FiveTen
 public import FormalChemResearch.CoupledCluster.Incidence.Projection
 public import FormalChemResearch.CoupledCluster.SixVirtual
