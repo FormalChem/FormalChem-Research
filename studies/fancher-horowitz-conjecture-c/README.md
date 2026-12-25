@@ -100,8 +100,8 @@ Live audit line recorded for the final batch: `Lean.collectAxioms modules=126 un
 | Section 5 (complete five-state solution); Theorem 5.1 | 12–14 |
 | Section 6 (all-$N$ cycle-aligned, marginals, local support) | 14–16 |
 | Section 7 (external six-state evidence); Figure 3 | 16–18 |
-| Section 8 (discussion and open problems) | 18 |
-| Section 9 (Verification and Artifacts; Tables 2–3) | 18–21 |
+| Section 8 (discussion and open problems) | 18–19 |
+| Section 9 (Verification and Artifacts; Tables 2–3) | 19–21 |
 | References | 22 |
 
 ## Contents

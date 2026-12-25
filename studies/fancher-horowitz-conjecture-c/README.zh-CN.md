@@ -1,6 +1,6 @@
 # Fancher–Horowitz 猜想 C 的环流极小极大对偶、全 $N$ 二值切割与完整五状态解决
 
-> **一句话核心结论**：围绕 Fancher 与 Horowitz（arXiv:2607.12096）的固定 $(W,d)$ 猜想 C，本文建立了环流极小极大对偶与 $2N-2$ 弧稀疏归约，证明了全 $N$ 任意强连通图的全部 $2^N-2$ 个二值切割（零权子图汇分量归纳，取消全部 $53{,}717$ 个外部枚举模板），并在 Lean 4 内核中完整解决了五状态情形（$34{,}059$ 个带标号图 / $306$ 个 $S_5$ 轨道 / $10$ 个恒奇异轨道 / $62/62$ 个有效轨道证书），从而证明固定 $(W,d)$ 猜想 C 在全部 $N\le5$ 上无条件成立，与纯速率 A/B 在 $N=5$ 处的失效形成严格维度分离。
+> **一句话核心结论**：围绕 Fancher 与 Horowitz（arXiv:2607.12096）的固定 $(W,d)$ 猜想 C，本文建立了环流极小极大对偶与 $2N-2$ 弧稀疏归约，证明了全 $N$ 任意无自环强连通图的全部 $2^N-2$ 个二值切割（零权子图汇分量归纳，取消全部 $53{,}717$ 个外部枚举模板），并在 Lean 4 内核中完整解决了五状态情形（$34{,}059$ 个带标号图 / $306$ 个 $S_5$ 轨道 / $10$ 个恒奇异轨道 / $62/62$ 个有效轨道证书），从而证明固定 $(W,d)$ 猜想 C 在全部 $N\le5$ 上无条件成立，与纯速率 A/B 在 $N=5$ 处的失效形成严格维度分离。
 
 - **英文原题**：*Circulation Minimax Duality, All-$N$ Binary Cuts, and the Complete Five-State Solution of the Fancher–Horowitz Conjecture C*
 - **论文全文（22 页 PDF）**：[`paper/main.pdf`](paper/main.pdf)（源码 [`paper/main.tex`](paper/main.tex)、参考文献 [`paper/references.bib`](paper/references.bib)）
@@ -33,8 +33,8 @@ Study #20（`fancher-horowitz-tur`）解决了 Fancher–Horowitz 猜想体系�
 | **环流极小极大对偶** | 固定 $(v,d)$：全局伴随界 $\iff$ 环流单纯形上的自适应单族界 $\iff$ 存在与速率无关的 $\theta\in\Delta(\mathcal U(G))$ 与 Bellman–Ford 势 $\varphi$ 满足弧障碍不等式；对固定 $(q,v)$，对所有 $d$ 成立等价于存在依赖 $(q,v)$ 的弧级混合权 $\theta(q,v)$ 消除 $d$ | Thm. 2.3、Thm. 2.4 | Lean 4 内核 |
 | **循环射线零能量族** | 每条简单有向圈 $C$ 存在一个 $\alpha\in\mathcal U(G)\cap\mathcal D(G)$，使所有 $t,v,d$ 下 $\mathcal E_\alpha(t\cdot\mathrm{cyc}_C;v,d)=0$ | Thm. 2.5 | Lean 4 内核 |
 | **$2N-2$ 稀疏归约** | 若存在反例，则可在某个强连通生成子图上构造新的稀疏正环流 $p$（正弧数 $\le2N-2$，具独立流支撑）作为反例；结合 Study #20 的 $K_4$ 子式定理，该稀疏反例必含 $K_4$ 子式 | Thm. 2.8、Lem. 2.6–2.7 | Lean 4 内核 |
-| **有界头归约与 Gate 2** | 任意 $k$：$\mathrm{MixedAt}\,k\iff\mathrm{BoundedHead}\,k\,(4k-3)$；$k=3$：$9$ 顶点障碍等价、组合形状与环路覆盖筛选；唯一前驱时单族无条件成立 | Thm. 3.2–3.4、Cor. 3.3 | Lean 4 内核 |
-| **零权子图汇分量归纳** | 对任意强连通图、任意割 $S$、任意 $d$：存在与速率无关的 $(\theta,\psi)$ 满足混合二值切割势；全部 $2^N-2$ 个非平凡二值切割无条件成立；$53{,}717\to0$ 模板 | Thm. 4.4、Cor. 4.5–4.6 | Lean 4 内核 |
+| **有界头归约与 Gate 2** | 任意 $k$：$\mathrm{MixedAt}\,k\iff\mathrm{BoundedHead}\,k\,(4k-3)$；$k=3$：$9$ 顶点障碍等价、组合形状与环路覆盖筛选；唯一前驱时单族无条件成立 | Thm. 3.2、Cor. 3.3、Thm. 3.4 | Lean 4 内核 |
+| **零权子图汇分量归纳** | 对任意无自环强连通图、任意割 $S$、任意 $d$：存在与速率无关的 $(\theta,\psi)$ 满足混合二值切割势；全部 $2^N-2$ 个非平凡二值切割无条件成立；$53{,}717\to0$ 模板 | Thm. 4.4、Cor. 4.5–4.6 | Lean 4 内核 |
 | **五状态完整定理** | 任意 $N\le5$ 无自环强连通图：猜想 C、全局伴随界与 Eq.\,(8) 无条件成立；$34{,}059$ 带标号 / $306$ 轨道 / $10$ 奇异 / $62/62$ 有效轨道（含 $293$、$300$；$305$ 正则） | Thm. 5.1、Prop. 5.2、Cor. 5.3 | Lean 4 内核 |
 | **严格维度分离** | A/B 在 $N=5$ 失效（$G_{5,8}$），但固定 $(W,d)$ C 在全部 $N\le5$ 无条件成立 | Cor. 5.3 | Lean 4 内核 |
 | **全 $N$ 多能级推广** | 循环对齐势（任意 $v$）；单源共同边际；单非常值行数据；局部支撑界 $|s|+2\le|A|+|B|$（$|E|+2\le|V_{\rm endpoints}|+|V_{\rm tails}|$） | Thm. 6.2–6.3、Cor. 6.4、Thm. 6.5、Cor. 6.6 | Lean 4 内核 |
@@ -131,8 +131,8 @@ bash scripts/verify_axioms.sh --profile standard_only \
 | Section 5（五状态完整定理） | 12–14 |
 | Section 6（全 $N$ 循环对齐、单源边际、局部支撑界） | 14–16 |
 | Section 7（六状态外部精确证据与障碍；Figure 3） | 16–18 |
-| Section 8（讨论与开放问题） | 18 |
-| Section 9（形式化验证与制品；Tables 2–3） | 18–21 |
+| Section 8（讨论与开放问题） | 18–19 |
+| Section 9（形式化验证与制品；Tables 2–3） | 19–21 |
 | 参考文献 | 22 |
 
 ---
