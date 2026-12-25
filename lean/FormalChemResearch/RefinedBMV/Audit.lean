@@ -356,3 +356,9 @@ open FormalChemResearch.RefinedBMV
 #print axioms layer_trace
 #print axioms leading_trace
 #print axioms leading_pos_of_coupling
+#print axioms abs_bounds
+#print axioms abs_power
+#print axioms abs_even_power
+#print axioms trace_even_comparison
+#print axioms trace_sandwich_signed
+#print axioms trace_root_mul_pow_signed
