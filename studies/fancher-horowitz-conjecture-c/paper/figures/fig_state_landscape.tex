@@ -1,0 +1,99 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  cell/.style={rectangle, rounded corners=2pt, draw=#1!70!black, fill=#1!9,
+               line width=0.6pt, align=center, inner sep=2.8pt,
+               minimum height=10.4mm, font=\scriptsize},
+  hdr/.style={font=\scriptsize\bfseries, text=fcNavy, align=center},
+  rowlbl/.style={font=\scriptsize\bfseries, text=fcNavy, align=right, anchor=east},
+  stagetag/.style={font=\tiny\sffamily, text=fcSlate, align=center},
+  box/.style={rectangle, rounded corners=3pt, draw=#1!70!black, fill=#1!7,
+              line width=0.7pt, align=center, inner sep=3.5pt, font=\scriptsize}
+]
+
+% ================= PANEL (a): N x class landscape =================
+\node[font=\small\bfseries, text=fcNavy, anchor=west] at (-0.2, 5.35)
+  {(a) State-count vs.\ potential/observable class: kernel-proved, external, and open regions};
+
+\node[hdr] at (2.15, 4.82) {$N \le 4$};
+\node[hdr] at (5.55, 4.82) {$N = 5$};
+\node[hdr] at (9.25, 4.82) {$N = 6,\ m \le 10$};
+\node[hdr] at (12.95, 4.82) {$N \ge 6$ general};
+\node[stagetag, fill=white, inner sep=1pt] at (7.30, 5.05) {kernel-proved $\mid$ external/open};
+
+% Row labels
+\node[rowlbl] at (0.35, 3.90) {Rate-only\\A, B};
+\node[rowlbl] at (0.35, 2.50) {Fixed-$(W,d)$\\C / Eq.\,(8)};
+\node[rowlbl] at (0.35, 1.00) {Restricted\\classes};
+
+% Row 1: Rate-only
+\node[cell=fcTeal, text width=3.15cm] at (2.15, 3.90)
+  {\textbf{Holds (kernel)}\\[-1pt]\scriptsize Study \#20};
+\node[cell=fcCoral, text width=3.15cm] at (5.55, 3.90)
+  {\textbf{Fails}\\[-1pt]\scriptsize $G_{5,8}$, gap $13/7125$};
+\node[cell=fcCoral, text width=3.45cm] at (9.25, 3.90)
+  {\textbf{Fails}\\[-1pt]\scriptsize lifts to $K_N$ ($N\ge5$)};
+\node[cell=fcCoral, text width=3.30cm] at (12.95, 3.90)
+  {\textbf{Fails}\\[-1pt]\scriptsize all $K_N$, $N\ge5$};
+
+% Row 2: Fixed (W,d) C / Eq. (8)
+\node[cell=fcTeal, text width=3.15cm] at (2.15, 2.50)
+  {\textbf{Holds (kernel)}\\[-1pt]\scriptsize Study \#20};
+\node[cell=fcTeal, text width=3.15cm] at (5.55, 2.50)
+  {\textbf{Holds (kernel)}\\[-1pt]\scriptsize $306$ orbits, $62/62$};
+\node[cell=fcAmber, text width=3.45cm] at (9.25, 2.50)
+  {\textbf{External partial}\\[-1pt]\scriptsize $2{,}201/2{,}764$ certified; $563$ open};
+\node[cell=fcSlate, dashed, text width=3.30cm] at (12.95, 2.50)
+  {\textbf{Open}\\[-1pt]\scriptsize beyond restricted classes};
+
+% Row 3: all-N restricted
+\node[cell=fcTeal, text width=13.35cm] at (8.00, 1.00)
+  {\textbf{All $N$ (kernel):} all $2^N-2$ binary cuts $\cdot$ cycle-aligned multi-level potentials
+   $\cdot$ one-row data $\cdot$ single-source marginals\\[-1pt]
+   \scriptsize binary-cut/cycle-aligned: rate-free $\theta,\psi$; single-source: $\theta(W,x)$; witness $\alpha$ may depend on $W$};
+
+% Dimension boundary between N=5 and N=6
+\draw[line width=1.0pt, dashed, color=fcSlate!55] (7.38, 4.50) -- (7.38, 1.62);
+
+% ================= PANEL (b): proof pipeline =================
+\draw[color=fcSlate!35, line width=0.6pt] (-0.35, 0.02) -- (15.55, 0.02);
+\node[font=\small\bfseries, text=fcNavy, anchor=west] at (-0.2, -0.38)
+  {(b) Five-step proving pipeline of this work and its interface to Study \#20};
+
+\node[box=fcNavy, text width=2.72cm] (s1) at (1.28, -1.78)
+  {\textbf{1.\ Circulation}\\[-1pt]\textbf{minimax}\\[-1pt]
+   \scriptsize $\forall W\, \mathrm{C}\iff \forall v\, \mathrm{Adaptive}$\\
+   \scriptsize $\iff \exists\,\theta,\phi$ uniform in $W$};
+\node[box=fcNavy, text width=2.72cm] (s2) at (4.40, -1.78)
+  {\textbf{2.\ Sparse}\\[-1pt]\textbf{reduction}\\[-1pt]
+   \scriptsize $|\mathrm{supp}\,q|\le 2N-2$\\
+   \scriptsize independent support,\ $K_4$ minor};
+\node[box=fcTeal, text width=2.72cm] (s3) at (7.52, -1.78)
+  {\textbf{3.\ Bipartite}\\[-1pt]\textbf{gate}\\[-1pt]
+   \scriptsize $\mathrm{MixedAt}\,k\iff$\\
+   \scriptsize $\mathrm{BoundedHead}\,k(4k-3)$};
+\node[box=fcTeal, text width=2.72cm] (s4) at (10.64, -1.78)
+  {\textbf{4.\ Zero-weight}\\[-1pt]\textbf{sink induction}\\[-1pt]
+   \scriptsize all $2^N-2$ binary cuts\\
+   \scriptsize $0$ enumeration templates};
+\node[box=fcAmber, text width=2.72cm] (s5) at (13.76, -1.78)
+  {\textbf{5.\ Five-state}\\[-1pt]\textbf{kernel census}\\[-1pt]
+   \scriptsize $34{,}059$ labelled / $306$ orbits\\
+   \scriptsize $10$ singular, $62/62$ eligible};
+
+\draw[fcArrow] (s1) -- (s2);
+\draw[fcArrow] (s2) -- (s3);
+\draw[fcArrow] (s3) -- (s4);
+\draw[fcArrow] (s4) -- (s5);
+
+\node[stagetag, text width=2.9cm] at (1.28, -2.95) {Batch 1: 5 files, 1{,}051 lines};
+\node[stagetag, text width=2.9cm] at (4.40, -2.95) {Batch 1 (Sparse, Reduction)};
+\node[stagetag, text width=2.9cm] at (7.52, -2.95) {Batch 2: 11 files, 1{,}953 lines};
+\node[stagetag, text width=2.9cm] at (10.64, -2.95) {Batch 3: 5 files, 600 lines};
+\node[stagetag, text width=2.9cm] at (13.76, -2.95) {Batch 4: 38 files, 11{,}213 lines};
+
+\node[stagetag, text width=15.4cm] at (7.70, -3.62)
+  {\textbf{Study \#20 interface:} no $K_4$ minor $\Rightarrow$ Conjecture~C for all $N$;
+   binary min-side $2$, one-sided and singleton cuts. \quad
+   \textbf{Batch 5} (7 files, 997 lines): all-$N$ cycle-aligned, single-source marginals, local-support refinements.};
+
+\end{tikzpicture}

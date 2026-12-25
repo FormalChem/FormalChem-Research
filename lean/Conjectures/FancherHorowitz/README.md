@@ -1,10 +1,11 @@
 # Fancher–Horowitz Nonequilibrium Response Conjectures: Sharp Thresholds, Refutations, and a \(Q_3\) Erratum
 
-This directory contains a complete, kernel-verified Lean 4 formalization suite (`Conjecture-FancherHorowitz-TUR`, domain `StatisticalMechanics`, status `proved`) analysing the nonequilibrium response conjectures of Fancher and Horowitz (arXiv:2607.12096v1). The suite proves that the uncentered rate-only formulation and the centered perturbation-independent formulation of their Eq. (6) are strictly equivalent, establishes exact state-count and graph-minor thresholds separating the graphs on which those conjectures hold from the graphs on which they fail, constructs the minimal positive-rate counterexamples, proves that fixed-\((W,d)\) Conjecture C is equivalent to the Eq. (8) covariance bound holding for every observable \(Q\), proves that bound unconditionally on the binary-cut families listed in item 6 below, and corrects the source paper's \(3\)-cube minimal-sensitivity statement. Conjecture C itself remains open for general networks with \(N \ge 5\); what is proved for all state counts is the equivalence and the listed cut families, not the conjecture.
+This directory contains a complete, kernel-verified Lean 4 formalization suite (`Conjecture-FancherHorowitz-TUR`, domain `StatisticalMechanics`, status `proved`) analysing the nonequilibrium response conjectures of Fancher and Horowitz (arXiv:2607.12096v1). The suite proves that the uncentered rate-only formulation and the centered perturbation-independent formulation of their Eq. (6) are strictly equivalent, establishes exact state-count and graph-minor thresholds separating the graphs on which those conjectures hold from the graphs on which they fail, constructs the minimal positive-rate counterexamples, proves that fixed-\((W,d)\) Conjecture C is equivalent to the Eq. (8) covariance bound holding for every observable \(Q\), proves that bound unconditionally on the binary-cut families listed in item 6 below, corrects the source paper's \(3\)-cube minimal-sensitivity statement, and (in the 66-module Conjecture C extension consolidated in items 11--15) settles fixed-\((W,d)\) Conjecture C for every loopless strongly connected digraph with \(N \le 5\), proves the all-\(N\) binary-cut mixed potential for every cut of every finite strongly connected digraph, and supplies all-\(N\) cycle-aligned, common single-source marginal, one-row, and local-support theorems. Conjecture C itself remains open for general networks with \(N \ge 6\) outside those all-\(N\) classes.
 
-> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **39 Lean 4 source files (21,315 lines, 318 source-level public theorems)** compiling with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero custom axioms**, and the **`standard_only`** axiom profile (`{propext, Classical.choice, Quot.sound}`):
-> - **Base suite:** **24 files** (23 library modules plus `Main.lean`, 20,052 lines, **224 public theorems** and 775 private helper lemmas in the audited inventory, of which **63 core theorems** are registered in [`formalization.yaml`](../../../registry/formalization.yaml)).
-> - **Fixed-$(W,d)$ and SI-1 extension ([`FixedWDAndSI1.lean`](FixedWDAndSI1.lean) + [`FixedWDAndSI1/`](FixedWDAndSI1/)):** **15 root-buildable files** (barrel entry, 13 library/certificate modules, and [`FixedWDAndSI1/Audit.lean`](FixedWDAndSI1/Audit.lean); 1,263 lines, **94 source-level public theorems**, 17 private helper theorems, 59 public definitions/abbreviations; live `Lean.collectAxioms` sweep confirms `nonstandard=0`).
+> **Verification Status (`Lean 4.36.0` / `Mathlib v4.36.0`):** **126 Lean 4 source files (40,832 lines, 1,006 source-level `theorem` declarations)** compiling with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, **zero custom axioms**, and the **`standard_only`** axiom profile (`{propext, Classical.choice, Quot.sound}`):
+> - **Base suite (60 pre-existing files):** **25,018 lines**, **462 source-level `theorem` declarations** (the published Study #20 inventory reported 476 public theorems for the same 60 files; the source-line count here is 462 `^theorem` declarations plus 828 `private theorem` declarations).
+> - **Conjecture C extension (66 new files, five batches):** **15,814 lines**, **544 public `theorem` declarations** and 80 private helper theorems: Batch 1 `FixedWDAndSI1/QAdaptive` (5 files, 1,051 lines, 31 public theorems); Batch 2 `BipartiteCutMin3` + `BipartiteGate2/*` (11 files, 1,953 lines, 48 public theorems); Batch 3 `BipartiteCutMin3Complete` + `BipartiteGate2/FiniteCover3/*` (5 files, 600 lines, 15 public theorems); Batch 4 `FixedWDAndSI1/N5CompleteC` (38 files, 11,213 lines, 431 public theorems); Batch 5 `AllNConjectureC` (7 files, 997 lines, 19 public theorems).
+> - **Live audit for the final batch:** `Lean.collectAxioms modules=126 unique=7883 AllNConjectureC=62 union=[Quot.sound, Classical.choice, propext] nonstandard=0` (forbidden-hit count 0, statement locks 19/19).
 
 ---
 
@@ -65,7 +66,36 @@ All of these are explicit finite sums over `Fintype` instances, so every stateme
    - **Per-root dominance vs. multiset exposure equivalence:** `strict_family_iff_per_root` and `isDominant_iff_exposed` prove inside the Lean 4 kernel that simultaneous per-root strict dominance \(\mathcal{D}(G)\) is strictly equivalent to multiset-level strict exposure (Newton-polytope vertexhood) with the exact same log-rate normal \(\ell\).
 
 10. **Kernel-checked \(642/642\) per-root SI Theorem 1 certificates** (`FixedWDAndSI1/IntegerDominance.lean`, `PairCoverage.lean`, `G5Certificates.lean`, `H58Certificates.lean`, `K4Certificates.lean`, `Cycle6Certificates.lean`, `K23Certificates.lean`, `PerRootSI1Certificates.lean`)
-    - Using complete kernel rooted-tree enumeration (`Rows.search`, `Rows.tree_surjective`), lower-triangular two-root parent-swap pair exclusions (`unique_pair`, `Rows.cover`), and unit-margin signed integer log-rate matrices (`IntegerDominates.isDominant`), `FancherHorowitz.FixedWDAndSI1.perRootSI1_642` kernel-verifies `CertifiedSI1` (exact \(\mathcal{U}(G) = \mathcal{D}(G)\) plus explicit per-root integer dominance certificates) across five benchmark graphs totaling **\(642/642\) unique families** out of \(319{,}464\) total families via `decide +kernel` (zero `native_decide`): `G_n5` (\(12/12\)), `H58.graph` (\(12/12\)), `completeDigraph 4` (\(346/346\)), `Cycle6.graph` (\(C_6 \cup \{(0,2),(2,4),(4,0)\}\), \(8/8\)), and `K23` (\(264/264\)).
+    - Using complete kernel rooted-tree enumeration (`Rows.search`, `Rows.tree_surjective`), lower-triangular two-root parent-swap pair exclusions (`unique_pair`, `Rows.cover`), and unit-margin signed integer log-rate matrices (`IntegerDominates.isDominant`), `FancherHorowitz.FixedWDAndSI1.perRootSI1_642` kernel-verifies `CertifiedSI1` (exact \(\mathcal{U}(G) = \mathcal{D}(G)\) plus explicit per-root integer dominance certificates) across five benchmark graphs totaling **\(642/642\) uniquely constructable families** out of \(319{,}464\) total families via `decide +kernel` (zero `native_decide`): `G_n5` (\(12/12\)), `H58.graph` (\(12/12\)), `completeDigraph 4` (\(346/346\)), `Cycle6.graph` (\(C_6 \cup \{(0,2),(2,4),(4,0)\}\), \(8/8\)), and `K23` (\(264/264\)).
+    - **SI Theorem 1 is now proved for all \(N\)** (`FixedWDAndSI1/AllNSI1.lean`, `FancherHorowitz.FixedWDAndSI1.all_N_si1`): for every finite directed graph `G : Fin N → Fin N → Prop` and every tree family `σ`, `IsUniquelyConstructable G σ ↔ IsDominant G σ` (equivalently, cyclic-swap-freeness coincides with unique constructability, `all_N_unique_iff_csf`). The earlier statement that SI Theorem 1 remained open for general \(N \ge 6\) is superseded; the 642/642 certificates remain as explicit per-root integer witnesses.
+
+11. **Fixed-circulation minimax duality and all-\(N\) sparse reduction (Batch 1; `FixedWDAndSI1/QAdaptive.lean` + `QAdaptive/{Flow,Cycle,Sparse,Reduction}.lean`; 5 files, 1,051 lines, 31 public theorems)**
+    - `balFlux_eq_of_circulation` identifies every positive circulation with its balanced-flux gauge; `Circulation`, `CirculationSimplex`, `AdaptiveBound`, `GlobalAdjointBound`, and `Circulation.mass_pos/normalize` provide the circulation cone and energy.
+    - `globalAdjointBound_iff_forall_circulation_single_family`, `conjectureC_iff_forall_circulation_single_family`, `minimax_theta_phi_of_forall_circulation`, `adaptiveBound_iff_mixed_potential`, and `nonnegativeRates_iff_forall_circulation_single_family`: the universal adjoint bound is equivalent to the adaptive single-family bound on normalized circulations and to one rate-independent mixture \(\theta\in\Delta(\mathcal{U}(G))\) with a Bellman–Ford potential \(\varphi\); the same holds on nonnegative rates.
+    - `exists_unique_maximizer`, `exists_zero_energy_on_cycle`: each simple directed cycle has one family with zero circulation energy along its entire ray, for all potentials and data.
+    - `forall_data_iff_arcMixture`, `forall_conjectureC_iff_forall_arcMixture`, `forall_conjectureC_iff_sparse_arcMixture`: elimination of \(d\) by an arc-wise mixture condition.
+    - `IndependentFlowSupport.card_le`, `exists_sparse_circulation`, `adaptiveBound_iff_sparse`, `conjectureC_iff_sparse_circulations`, `exists_sparse_strong_counterexample`, `conjectureC_of_sparse_strong_cases`: if a counterexample exists, then on a spanning strongly connected subgraph there is a new sparse positive circulation \(p\) with at most \(2N-2\) positive arcs and an independent flow support that is again a counterexample, and (combining with the Study #20 all-\(N\) \(K_4\)-minor theorem) it must carry a \(K_4\) minor.
+
+12. **Bounded-head reduction for arbitrary side size and Gate 2 (Batch 2; `BipartiteCutMin3.lean` + `BipartiteGate2/{Dual,Certificates,Embedding,Transfer,Localization,Thin,Completion,Transport,Bounded,Relay}.lean`; 11 files, 1,953 lines, 48 public theorems)**
+    - `mixed_iff_bounded_head (k : ℕ) : MixedAt k ↔ BoundedHead k (4*k-3)` and `bipartite_three_mixed_iff_nine : MixedAt 3 ↔ BoundedHead 3 9`; `bipartite_three_obstruction_iff` converts failure into a separating circulation on a graph with at most nine vertices.
+    - `IndependentArcs`, `TransportIndependent`, `independent_completion`, `thin_flow`, `embed_winner`, `transfer`, `TransportIndependent.two_exceptions`, `ThreeSideShape`, and `bipartite_three_of_cycle_covers` provide the combinatorial reduction and the cycle-cover certificate filter; `mixed_iff_flow`, `mixedBinaryCut_eq8`, `single_iff_cycle_hulls`, `headRow_eval`, `cycleRow_eval` link to Eq. (8). The flow statement itself is `mixed_iff_independent` (`Transport.lean`), and the exceptional-arc bound `TransportIndependent.two_exceptions` lives in `Transport.lean`.
+    - `unique_in_potential` and `bipartite_unique_in_eq8`: unconditional single-family theorem when every right vertex has a unique predecessor (arbitrary \(N\) and side sizes).
+
+13. **Unconditional three-vertex side via zero-weight sink-component induction (Batch 3; `BipartiteCutMin3Complete.lean` + `BipartiteGate2/FiniteCover3/{TightExit,Shift,Potential,Relabel}.lean`; 5 files, 600 lines, 15 public theorems)**
+    - `mixed_of_connected`: for every finite strongly connected digraph, every cut \(S\subseteq V\), and every \(d\), there exist \(\theta\in\Delta(\mathcal{U}(G))\) and \(\psi\in\mathbb{R}^V\) satisfying the mixed binary-cut potential; no bipartiteness or cardinality hypothesis. All \(2^N-2\) nontrivial binary cuts are covered.
+    - `bounded_head_three_nine_unconditional : BoundedHead 3 9`, `mixed_at_three_unconditional : MixedAt 3`, `bipartite_three_eq8_unconditional`: the \(k=3\) bounded test is unconditional and the Eq. (8) statement follows with a rate-dependent dominant family; the previous external \(53{,}717\)-class cover is replaced by zero enumeration templates.
+    - Supporting mechanism declarations: `exists_sink`, `leaving_arc`, `exit_lower`, `choose_shift`, `energy_shift` (`BipartiteGate2/FiniteCover3/Shift.lean`), `Sink.preserve`, `Sink.tighten`, `Sink.penalty`, `mixed_exists_relabel_iff` (including equivariance of the mixture).
+
+14. **Complete five-state fixed-\((W,d)\) solution (Batch 4; `FixedWDAndSI1/N5CompleteC.lean` + `N5CompleteC/*.lean`; 38 files, 11,213 lines, 431 public theorems)**
+    - `conjectureC_all_n5_stronglyConnected`, `conjectureC_all_le5_stronglyConnected`, `globalAdjointBound_all_n5_stronglyConnected`, `eq8_all_n5_stronglyConnected`: Conjecture C, the global adjoint bound, and Eq. (8) hold for every loopless strongly connected digraph on \(N\le5\) states.
+    - Exact census: `labelled_count : labelled.card = 34059`, `orbit_counts : catalogue.length = 306 ∧ excluded.length = 10 ∧ eligible.length = 62`, `sum_sizes : (catalogue.map sizeOfOrbit).sum = 34059`, `extracted : census.reps = catalogue`, all by kernel evaluation (`decide +kernel`).
+    - `classify` and `singular` (`Classification.lean`), `four_large` and `large_reindex` (`Degree.lean`), `rank_obstruction` (`Singular.lean`), `all_eligible` (`Assembly.lean`, 62/62 eligible orbits), `Cover.sound` (`Census.lean`), `Witness.check` (`Families.lean`), `certified` (`Cones.lean`), `N5.winning` and `verify` (`Convolution.lean`), `sparse_win` and `sparse_case` (`Assembly.lean`), `Equiv` relabelling invariance (`Relabel.lean`); hard orbits 293 and 300 are covered with `Extra293` and `Extra300` (orbit 305 is regular).
+
+15. **All-\(N\) multilevel potentials, common single-source marginals, and local support bounds (Batch 5; `AllNConjectureC.lean` + `AllNConjectureC/{Paths,Harmonic,Marginals,LevelShift,Aligned,LocalSupport}.lean`; 7 files, 997 lines, 19 public theorems)**
+    - `all_n_all_binary_cuts_eq8`, `all_n_cycle_aligned_potential`, `all_n_cycle_aligned_eq8`: all binary cuts and all cycle-aligned potentials at arbitrary \(N\); the mixture \(\theta\) and potential \(\psi\) of the binary-cut and cycle-aligned theorems are independent of the rates, while the witnessing dominant family in Eq. (8) may depend on the rates (and observed data). The binary-cut Eq. (8) statement `all_n_all_binary_cuts_eq8` is the covariance bound for the single cut observable \(Q_r=\mathrm{adjObs}\,G\,W\,(\mathbf{1}_S)_r / \mathrm{steadyState}\,G\,W\,r\), not the full universal-observable Conjecture C; full Conjecture C at all \(N\) is proved for one-nonconstant-row data (`conjectureC_all_N_one_row`).
+    - `adaptive_of_aligned`, `adaptive_of_cycle_extrema`, `aligned_step`, `translate_energy` (`AllNConjectureC/Aligned.lean`), `shift_identity`, `delta_eq_internal` (`AllNConjectureC/LevelShift.lean`).
+    - `source_marginals`: one mixture \(\theta(W,x)\), which may depend on the rates \(W\) and the source \(x\), reproduces all outgoing edge marginals from that source simultaneously for every root, \(P_{r,(x,b)}=\sum_\alpha\theta_\alpha M^\alpha_{r,(x,b)}\); `harmonic`, `prescribe_paths`, `parent_tree`; `all_n_one_row_mixture`, `conjectureC_all_N_one_row`.
+    - `local_support_bound`: for an independent flow support and the tail-filtered arc set \(s=\{e\in\mathrm{supp}\,q : e_1\in B\}\), \(|s|+2\le|A|+|B|\) with \(A=B\cup\pi_2(s)\); `locally_sparse_of_independent`, `no_positive_loop`, `exists_locally_sparse_strong_counterexample`.
 
 ---
 
@@ -76,15 +106,16 @@ All of these are explicit finite sums over `Fintype` instances, so every stateme
 **What is *not* established, and what is outright refuted.**
 
 - The rate-only conjectures as universally quantified statements are **false**, and the suite says so: for every \(N \ge 5\), the complete bidirected graph \(K_N\) **admits** strictly positive rates at which A and B both fail (`FancherHorowitz.not_conjectureB_completeGraph_all_ge_five`), and there **exist** a five-vertex graph with a \(K_4\) minor together with positive rates at which A and B both fail (`FancherHorowitz.sharp_minor_threshold_AB`). The \(K_4\)-minor side of the threshold is therefore an existence statement, not a universal one: the bidirected \(K_4\) itself carries a \(K_4\) minor, yet the \(N = 4\) theorem shows that A and B hold on it at every positive rate. The positive results are threshold theorems (all \(N \le 4\); all \(K_4\)-minor-free multigraphs of arbitrary size), not a proof of the original claims.
-- Conjecture C at fixed \((W,d)\) remains **open for general networks with \(N \ge 5\)** (outside the \(\mathcal{U} = \mathcal{F}\) classwise gate, the proved cut families in item 6, and the small counterexample graph `G_n5`); the suite proves the structural constraints in item 9 and the equivalence with Eq. (8), not the general conjecture.
-- The source paper's Supplementary Information Theorem 1 (\(\mathcal{U}(G) = \mathcal{D}(G)\)) remains **open for general \(N \ge 6\)**; inside the Lean kernel the suite proves the universal dominance--exposure equivalence (`isDominant_iff_exposed`), all bidirected cycles \(C_N\), and exact per-root integer dominance certificates covering **\(642/642\)** unique families across five benchmark graphs including the \(6\)-state digraph `Cycle6.graph` (`perRootSI1_642`). The exhaustive \(N \le 5\) case is *not* a Lean result: the companion manuscript reports it as a computational certificate result obtained by an exact-arithmetic census of bidirected \(K_5\) (all \(125^5\) families enumerated, every one of the \(21{,}589\) unique families strictly exposed by an exact integer normal vector). The script that replays those certificates (`verify_fraction.py`) is **not included in this repository**, so the \(K_5\) census is reported, is not kernel-checked, and cannot be replayed from the repository alone.
+- Conjecture C at fixed \((W,d)\) is **proved for all \(N \le 5\)** (`conjectureC_all_le5_stronglyConnected`, item 14) and for all-\(N\) binary cuts (`all_n_all_binary_cuts_eq8`), cycle-aligned potentials (`all_n_cycle_aligned_eq8`) and one-nonconstant-row data (`conjectureC_all_N_one_row`), but remains **open for general strongly connected networks with \(N \ge 6\)** outside those classes. Items 11--13 give the sparse reduction (at most \(2N-2\) arcs, independent support, \(K_4\) minor) and the structural constraints.
+- **External six-state evidence (not Lean, not distributed in the repository; summary status `partial`).** A six-state sparse census (\(m\le10\): \(7{,}520\) strongly connected \(S_6\)-classes, \(3{,}608\) with a \(K_4\) minor, \(844\) excluded by the local support bound, \(2{,}764\) candidates) certifies \(2{,}201\) candidates for all positive rates externally (\(21/21\) at \(m=8\), \(393/393\) at \(m=9\), \(1{,}787/2{,}350\) at \(m=10\)), leaving \(563\) ten-arc classes open, with \(100{,}768+14{,}136\) exact replays and zero negative instances. On the nine-arc six-state class \(1722\) (underlying undirected graph \(K_{3,3}\), which contains a \(K_4\) subdivision but is not itself one; it is covered externally by a nine-arc rate-cone certificate), all \(7{,}200\) stepwise nonnegative exit-shift paths dead-end (\(4{,}320\)) or terminate at negative energy (\(-66\) or \(-10\)); this is an external three-level obstruction to a proof strategy, not a counterexample to Conjecture C; all \(563\) remaining open classes are ten-arc. None of these computations is kernel-checked.
+- The source paper's Supplementary Information Theorem 1 (\(\mathcal{U}(G) = \mathcal{D}(G)\)) is now **proved for all \(N\)** in the kernel (`FixedWDAndSI1/AllNSI1.lean`, `FancherHorowitz.FixedWDAndSI1.all_N_si1`), with the universal dominance--exposure equivalence (`isDominant_iff_exposed`), all bidirected cycles \(C_N\), and exact per-root integer dominance certificates covering **\(642/642\)** uniquely constructable families across five benchmark graphs including the \(6\)-state digraph `Cycle6.graph` (`perRootSI1_642`). No exhaustive finite census is needed for the universal statement; the earlier report of an external \(N \le 5\) census is superseded and not kernel-checked.
 - The \(Q_3\) result corrects a numerical claim of the source paper; it is an erratum, not a confirmation.
 
 **Modelling assumptions.** The formal objects are combinatorial and algebraic, not dynamical. `P_mat`, `treeSum`, `F_vec`, and `logResponse` are defined as finite sums over trees; the identification with the physical derivative \(\partial_\lambda \ln \pi_r\) (Eq. (5) of the source paper, the steady-state logarithmic-response tree-family expansion; Eq. (1) of the source paper is the time master equation and plays no role here) is a modelling step that is *not* formalized by differentiation. No continuous-time generator, master-equation semigroup, trajectory ensemble, or thermodynamic limit is formalized. Positivity and connectivity enter only as explicit hypotheses (`G v (parent v)` on tree edges, `0 < treeSum W r`, strong connectivity `∀ u v, ReflTransGen G u v`, `0 < W u v` on edges); rates outside those hypotheses are unconstrained. Statements quantify over all finite loopless (multi)digraphs satisfying the listed hypotheses, not over chemically realizable networks.
 
-**Trust boundary.** Each registered declaration is audited individually by [`scripts/verify_axioms.sh`](https://github.com/FormalChem/FormalChem/blob/main/scripts/verify_axioms.sh) under `--profile standard_only`: the checker confirms that the declaration resolves to a theorem, that it is defined in the registered module, and that its complete axiom set is contained in `{propext, Classical.choice, Quot.sound}`; `sorryAx`, `Lean.ofReduceBool`, and `Lean.trustCompiler` are rejected outright. No custom axiom, `unsafe` declaration, `implemented_by`, `extern`, or `native_decide` appears anywhere in the 39 source files. Finite combinatorial checks use kernel reduction (`decide +kernel`), which is trusted kernel evaluation rather than compiled code. The remaining trust boundary is definitional: the Lean predicates `ConjectureA`, `ConjectureB`, and `ConjectureC` are named after the source paper's equations, and the correspondence between those definitions and the paper's prose statements is a human review step, not itself machine-checked. Every statement is directly inspectable in the module listed against it.
+**Trust boundary.** Each registered declaration is audited individually by [`scripts/verify_axioms.sh`](https://github.com/FormalChem/FormalChem/blob/main/scripts/verify_axioms.sh) under `--profile standard_only`: the checker confirms that the declaration resolves to a theorem, that it is defined in the registered module, and that its complete axiom set is contained in `{propext, Classical.choice, Quot.sound}`; `sorryAx`, `Lean.ofReduceBool`, and `Lean.trustCompiler` are rejected outright. No custom axiom, `unsafe` declaration, `implemented_by`, `extern`, or `native_decide` appears anywhere in the 126 source files. Finite combinatorial checks use kernel reduction (`decide +kernel`), which is trusted kernel evaluation rather than compiled code. The remaining trust boundary is definitional: the Lean predicates `ConjectureA`, `ConjectureB`, and `ConjectureC` are named after the source paper's equations, and the correspondence between those definitions and the paper's prose statements is a human review step, not itself machine-checked. Every statement is directly inspectable in the module listed against it.
 
-**Inventory honesty.** The directory holds **39 `.lean` files** (21,315 lines, 318 source-level public theorems): the 24-file base suite (23 library modules plus `Main.lean`, 20,052 lines, 224 public theorems, of which 63 are registered in [`formalization.yaml`](../../../registry/formalization.yaml) for per-declaration axiom auditing) and the 15-file root-buildable `FixedWDAndSI1` extension (`FixedWDAndSI1.lean`, 13 library/certificate modules, and `FixedWDAndSI1/Audit.lean`, 1,263 lines, 94 public theorems, 17 private helper theorems, 59 public definitions/abbreviations; `Audit.lean` sweeps every constant across the 14 modules imported by `FixedWDAndSI1.lean` via `Lean.collectAxioms` with `nonstandard=0`).
+**Inventory honesty.** The directory now holds **126 `.lean` files** (40,832 lines, 1,006 source-level `theorem` declarations): the 60 pre-existing files (25,018 lines, 462 `^theorem` declarations plus 828 `private theorem` declarations; the Study #20 paper reported 476 public theorems for the same 60 files) and the 66 new files of the Conjecture C extension (15,814 lines, 544 public `theorem` declarations plus 80 private helper theorems). The new modules are itemized in the table below. `FixedWDAndSI1/Audit.lean` imports only the `FixedWDAndSI1` barrel and filters modules with the `FixedWDAndSI1` prefix. The seven top-level entry modules (`Main`, `FixedWDAndSI1`, `BipartiteCutAllN`, `BipartiteCutMin3`, `BipartiteCutMin3Complete`, `FixedWDAndSI1.N5CompleteC`, and `AllNConjectureC`) aggregated alone give **125 modules and 7,883 declarations**; adding `FixedWDAndSI1.Audit` gives the full-directory **126 modules and 7,883 declarations** (`nonstandard=0`). Reproducing this aggregate therefore requires explicitly importing all seven entry modules together with `Audit` and sweeping their union via `Lean.collectAxioms`.
 
 ---
 
@@ -92,7 +123,7 @@ All of these are explicit finite sums over `Fintype` instances, so every stateme
 
 | Dependency Layer | Module | Lines | Public Theorems | Registered Core Declarations | Primary Contents |
 |---|---|---:|---:|---:|---|
-| Root entry | [`Main.lean`](Main.lean) | 23 | 0 | 0 | Barrel importing all 23 library modules |
+| Root entry | [`Main.lean`](Main.lean) | 25 | 0 | 0 | Barrel importing all top-level library modules |
 | 1. Core definitions | [`Defs.lean`](Defs.lean) | 123 | 1 | 0 | Rooted trees, tree families, `ConjectureA/B/C` |
 | | [`GeneralTheorems.lean`](GeneralTheorems.lean) | 173 | 5 | 1 | \(\pi\)-elimination, \(\mathrm{A} \iff \mathrm{B}\) |
 | | [`SubgraphClosure.lean`](SubgraphClosure.lean) | 1,072 | 4 | 1 | Spanning-subgraph closure |
@@ -116,8 +147,8 @@ All of these are explicit finite sums over `Fintype` instances, so every stateme
 | | [`BipartiteCutC.lean`](BipartiteCutC.lean) | 1,855 | 7 | 6 | Bipartite \(\min(\lvert L\rvert,\lvert R\rvert)=2\), Voronoi SC |
 | 5. \(Q_3\) erratum | [`Q3Erratum.lean`](Q3Erratum.lean) | 155 | 10 | 1 | Gray-code \(8\)-cycle family, covariance \(1/4\) |
 | | [`Q3ErratumLimit.lean`](Q3ErratumLimit.lean) | 356 | 4 | 2 | Finite-rate limit \(\partial_\lambda\langle Q\rangle \to 1/4\) |
-| **Base Subtotal** | **24 files (23 modules + entry)** | **20,052** | **224** | **63** | |
-| 6. Fixed-\((W,d)\) & SI-1 (`FixedWDAndSI1/`) | [`FixedWDAndSI1.lean`](FixedWDAndSI1.lean) | 3 | 0 | — | Barrel importing `ClasswiseGate`, `Exposure`, `PerRootSI1Certificates` |
+| **Base suite total (60 pre-existing files)** | | **25,018** | **462** | — | 462 source-level `^theorem` declarations plus 828 `private theorem` declarations; the Study #20 paper reported 476 public theorems for the same 60 files, and the rows above list a 24-file excerpt of that suite |
+| 6. Fixed-\((W,d)\) & SI-1 (`FixedWDAndSI1/`) | [`FixedWDAndSI1.lean`](FixedWDAndSI1.lean) | 16 | 1 | — | Barrel exporting the public all-\(N\) SI Theorem 1 (`all_N_si1`); imports `ClasswiseGate`, `Exposure`, `PerRootSI1Certificates`, `AllNSI1` |
 | | [`FixedWDAndSI1/GibbsClassDecomposition.lean`](FixedWDAndSI1/GibbsClassDecomposition.lean) | 138 | 14 | — | Prop. 1: family Gibbs law and multiset-class decomposition |
 | | [`FixedWDAndSI1/NonUniqueNotVertex.lean`](FixedWDAndSI1/NonUniqueNotVertex.lean) | 113 | 6 | — | Prop. 2: swap midpoint; \(\lvert C\rvert \ge 2\) non-vertexhood |
 | | [`FixedWDAndSI1/BoundaryLimits.lean`](FixedWDAndSI1/BoundaryLimits.lean) | 104 | 6 | — | Prop. 3: log-linear ray convergence to uniform face average |
@@ -132,14 +163,93 @@ All of these are explicit finite sums over `Fintype` instances, so every stateme
 | | [`FixedWDAndSI1/K23Certificates.lean`](FixedWDAndSI1/K23Certificates.lean) | 85 | 10 | — | Bidirected \(K_{2,3}\): \(264/264\) kernel SI-1 certificates (`K23.si1`) |
 | | [`FixedWDAndSI1/PerRootSI1Certificates.lean`](FixedWDAndSI1/PerRootSI1Certificates.lean) | 18 | 1 | — | Combined \(642/642\) theorem `perRootSI1_642` |
 | | [`FixedWDAndSI1/Audit.lean`](FixedWDAndSI1/Audit.lean) | 25 | 0 | — | Live `Lean.collectAxioms` sweep (`nonstandard=0`) |
-| **Extension Subtotal** | **15 files (13 modules + barrel + audit)** | **1,263** | **94** | — | **17 private helper theorems, 59 public defs/abbrevs** |
-| **Combined Total** | **39 files** | **21,315** | **318** | **63** | |
+| **Extension Subtotal (listed rows)** | **15 files (13 modules + barrel + audit)** | **1,263** | **94** | — | **17 private helper theorems, 59 public defs/abbrevs** |
+| **Combined total (whole directory)** | **126 files (60 pre-existing + 66 new)** | **40,832** | **1,006** | — | 462 + 544 source-level `^theorem` declarations; the 66 new modules are itemized in the next table |
+
+## Conjecture C Extension Module Inventory (66 new files, 15,814 lines)
+
+Line counts and public `theorem` declaration counts (source-line counts) for the five batches added by Study #26. All files are root-buildable through the `Conjectures.FancherHorowitz.+` glob.
+
+| Batch | Module | Lines | Public theorems |
+|---|---|---:|---:|
+| **Batch 1 — `FixedWDAndSI1/QAdaptive` (5 files, 1,051 lines, 31 public theorems)** | | | |
+| | [`FixedWDAndSI1/QAdaptive.lean`](FixedWDAndSI1/QAdaptive.lean) | 293 | 11 |
+| | [`FixedWDAndSI1/QAdaptive/Flow.lean`](FixedWDAndSI1/QAdaptive/Flow.lean) | 172 | 9 |
+| | [`FixedWDAndSI1/QAdaptive/Cycle.lean`](FixedWDAndSI1/QAdaptive/Cycle.lean) | 145 | 6 |
+| | [`FixedWDAndSI1/QAdaptive/Sparse.lean`](FixedWDAndSI1/QAdaptive/Sparse.lean) | 243 | 3 |
+| | [`FixedWDAndSI1/QAdaptive/Reduction.lean`](FixedWDAndSI1/QAdaptive/Reduction.lean) | 198 | 2 |
+| **Batch 2 — `BipartiteCutMin3` + `BipartiteGate2/*` (11 files, 1,953 lines, 48 public theorems)** | | | |
+| | [`BipartiteCutMin3.lean`](BipartiteCutMin3.lean) | 129 | 6 |
+| | [`BipartiteGate2/Dual.lean`](BipartiteGate2/Dual.lean) | 258 | 7 |
+| | [`BipartiteGate2/Certificates.lean`](BipartiteGate2/Certificates.lean) | 130 | 4 |
+| | [`BipartiteGate2/Embedding.lean`](BipartiteGate2/Embedding.lean) | 192 | 3 |
+| | [`BipartiteGate2/Transfer.lean`](BipartiteGate2/Transfer.lean) | 100 | 3 |
+| | [`BipartiteGate2/Localization.lean`](BipartiteGate2/Localization.lean) | 246 | 8 |
+| | [`BipartiteGate2/Thin.lean`](BipartiteGate2/Thin.lean) | 242 | 2 |
+| | [`BipartiteGate2/Completion.lean`](BipartiteGate2/Completion.lean) | 164 | 1 |
+| | [`BipartiteGate2/Transport.lean`](BipartiteGate2/Transport.lean) | 220 | 7 |
+| | [`BipartiteGate2/Bounded.lean`](BipartiteGate2/Bounded.lean) | 131 | 3 |
+| | [`BipartiteGate2/Relay.lean`](BipartiteGate2/Relay.lean) | 141 | 4 |
+| **Batch 3 — `BipartiteCutMin3Complete` + `BipartiteGate2/FiniteCover3/*` (5 files, 600 lines, 15 public theorems)** | | | |
+| | [`BipartiteCutMin3Complete.lean`](BipartiteCutMin3Complete.lean) | 39 | 3 |
+| | [`BipartiteGate2/FiniteCover3/TightExit.lean`](BipartiteGate2/FiniteCover3/TightExit.lean) | 173 | 6 |
+| | [`BipartiteGate2/FiniteCover3/Shift.lean`](BipartiteGate2/FiniteCover3/Shift.lean) | 133 | 3 |
+| | [`BipartiteGate2/FiniteCover3/Potential.lean`](BipartiteGate2/FiniteCover3/Potential.lean) | 137 | 1 |
+| | [`BipartiteGate2/FiniteCover3/Relabel.lean`](BipartiteGate2/FiniteCover3/Relabel.lean) | 118 | 2 |
+| **Batch 4 — `FixedWDAndSI1/N5CompleteC` (38 files, 11,213 lines, 431 public theorems)** | | | |
+| | [`FixedWDAndSI1/N5CompleteC.lean`](FixedWDAndSI1/N5CompleteC.lean) | 56 | 4 |
+| | [`FixedWDAndSI1/N5CompleteC/Assembly.lean`](FixedWDAndSI1/N5CompleteC/Assembly.lean) | 149 | 3 |
+| | [`FixedWDAndSI1/N5CompleteC/Case113.lean`](FixedWDAndSI1/N5CompleteC/Case113.lean) | 135 | 6 |
+| | [`FixedWDAndSI1/N5CompleteC/Case135.lean`](FixedWDAndSI1/N5CompleteC/Case135.lean) | 506 | 24 |
+| | [`FixedWDAndSI1/N5CompleteC/Case171.lean`](FixedWDAndSI1/N5CompleteC/Case171.lean) | 605 | 26 |
+| | [`FixedWDAndSI1/N5CompleteC/Case181.lean`](FixedWDAndSI1/N5CompleteC/Case181.lean) | 74 | 3 |
+| | [`FixedWDAndSI1/N5CompleteC/Case231.lean`](FixedWDAndSI1/N5CompleteC/Case231.lean) | 713 | 31 |
+| | [`FixedWDAndSI1/N5CompleteC/Case254.lean`](FixedWDAndSI1/N5CompleteC/Case254.lean) | 513 | 24 |
+| | [`FixedWDAndSI1/N5CompleteC/Case281.lean`](FixedWDAndSI1/N5CompleteC/Case281.lean) | 582 | 26 |
+| | [`FixedWDAndSI1/N5CompleteC/Case291.lean`](FixedWDAndSI1/N5CompleteC/Case291.lean) | 252 | 10 |
+| | [`FixedWDAndSI1/N5CompleteC/Case293.lean`](FixedWDAndSI1/N5CompleteC/Case293.lean) | 661 | 21 |
+| | [`FixedWDAndSI1/N5CompleteC/Case294.lean`](FixedWDAndSI1/N5CompleteC/Case294.lean) | 920 | 37 |
+| | [`FixedWDAndSI1/N5CompleteC/Case300.lean`](FixedWDAndSI1/N5CompleteC/Case300.lean) | 81 | 3 |
+| | [`FixedWDAndSI1/N5CompleteC/Case305.lean`](FixedWDAndSI1/N5CompleteC/Case305.lean) | 160 | 5 |
+| | [`FixedWDAndSI1/N5CompleteC/Case52.lean`](FixedWDAndSI1/N5CompleteC/Case52.lean) | 342 | 18 |
+| | [`FixedWDAndSI1/N5CompleteC/Catalogue.lean`](FixedWDAndSI1/N5CompleteC/Catalogue.lean) | 2442 | 2 |
+| | [`FixedWDAndSI1/N5CompleteC/Census.lean`](FixedWDAndSI1/N5CompleteC/Census.lean) | 158 | 3 |
+| | [`FixedWDAndSI1/N5CompleteC/Classification.lean`](FixedWDAndSI1/N5CompleteC/Classification.lean) | 88 | 3 |
+| | [`FixedWDAndSI1/N5CompleteC/Cones.lean`](FixedWDAndSI1/N5CompleteC/Cones.lean) | 147 | 3 |
+| | [`FixedWDAndSI1/N5CompleteC/Convolution.lean`](FixedWDAndSI1/N5CompleteC/Convolution.lean) | 223 | 10 |
+| | [`FixedWDAndSI1/N5CompleteC/Counting.lean`](FixedWDAndSI1/N5CompleteC/Counting.lean) | 173 | 8 |
+| | [`FixedWDAndSI1/N5CompleteC/Degree.lean`](FixedWDAndSI1/N5CompleteC/Degree.lean) | 85 | 2 |
+| | [`FixedWDAndSI1/N5CompleteC/Enumeration.lean`](FixedWDAndSI1/N5CompleteC/Enumeration.lean) | 81 | 6 |
+| | [`FixedWDAndSI1/N5CompleteC/Extra293.lean`](FixedWDAndSI1/N5CompleteC/Extra293.lean) | 164 | 3 |
+| | [`FixedWDAndSI1/N5CompleteC/Extra300.lean`](FixedWDAndSI1/N5CompleteC/Extra300.lean) | 92 | 2 |
+| | [`FixedWDAndSI1/N5CompleteC/Families.lean`](FixedWDAndSI1/N5CompleteC/Families.lean) | 129 | 2 |
+| | [`FixedWDAndSI1/N5CompleteC/Points.lean`](FixedWDAndSI1/N5CompleteC/Points.lean) | 123 | 6 |
+| | [`FixedWDAndSI1/N5CompleteC/Rates.lean`](FixedWDAndSI1/N5CompleteC/Rates.lean) | 178 | 4 |
+| | [`FixedWDAndSI1/N5CompleteC/Relabel.lean`](FixedWDAndSI1/N5CompleteC/Relabel.lean) | 212 | 11 |
+| | [`FixedWDAndSI1/N5CompleteC/Singular.lean`](FixedWDAndSI1/N5CompleteC/Singular.lean) | 79 | 1 |
+| | [`FixedWDAndSI1/N5CompleteC/Vertices0.lean`](FixedWDAndSI1/N5CompleteC/Vertices0.lean) | 113 | 16 |
+| | [`FixedWDAndSI1/N5CompleteC/Vertices1.lean`](FixedWDAndSI1/N5CompleteC/Vertices1.lean) | 131 | 16 |
+| | [`FixedWDAndSI1/N5CompleteC/Vertices2.lean`](FixedWDAndSI1/N5CompleteC/Vertices2.lean) | 138 | 16 |
+| | [`FixedWDAndSI1/N5CompleteC/Vertices3.lean`](FixedWDAndSI1/N5CompleteC/Vertices3.lean) | 154 | 16 |
+| | [`FixedWDAndSI1/N5CompleteC/Vertices4.lean`](FixedWDAndSI1/N5CompleteC/Vertices4.lean) | 136 | 16 |
+| | [`FixedWDAndSI1/N5CompleteC/Vertices5.lean`](FixedWDAndSI1/N5CompleteC/Vertices5.lean) | 141 | 16 |
+| | [`FixedWDAndSI1/N5CompleteC/Vertices6.lean`](FixedWDAndSI1/N5CompleteC/Vertices6.lean) | 152 | 16 |
+| | [`FixedWDAndSI1/N5CompleteC/Vertices7.lean`](FixedWDAndSI1/N5CompleteC/Vertices7.lean) | 125 | 12 |
+| **Batch 5 — `AllNConjectureC` (7 files, 997 lines, 19 public theorems)** | | | |
+| | [`AllNConjectureC.lean`](AllNConjectureC.lean) | 102 | 5 |
+| | [`AllNConjectureC/Paths.lean`](AllNConjectureC/Paths.lean) | 161 | 2 |
+| | [`AllNConjectureC/Harmonic.lean`](AllNConjectureC/Harmonic.lean) | 144 | 1 |
+| | [`AllNConjectureC/Marginals.lean`](AllNConjectureC/Marginals.lean) | 169 | 1 |
+| | [`AllNConjectureC/LevelShift.lean`](AllNConjectureC/LevelShift.lean) | 154 | 3 |
+| | [`AllNConjectureC/Aligned.lean`](AllNConjectureC/Aligned.lean) | 137 | 3 |
+| | [`AllNConjectureC/LocalSupport.lean`](AllNConjectureC/LocalSupport.lean) | 130 | 4 |
+| **Total** | **66 new modules** | **15,814** | **544** |
 
 ---
 
 ## Companion Manuscript
 
-The updated arXiv-ready manuscript incorporating both the base suite and `FixedWDAndSI1/` is [`studies/fancher-horowitz-tur/paper/main.pdf`](../../../studies/fancher-horowitz-tur/paper/main.pdf) (19 pages; source [`studies/fancher-horowitz-tur/paper/main.tex`](../../../studies/fancher-horowitz-tur/paper/main.tex)). The earlier 23-page base-suite snapshot remains archived in [`paper/main.tex`](../../../studies/fancher-horowitz-tur/paper/main.tex) and [`paper/references.bib`](../../../studies/fancher-horowitz-tur/paper/references.bib). The Lean namespaces `FancherHorowitz` and `FancherHorowitz.FixedWDAndSI1` correspond directly to `lean/Conjectures/FancherHorowitz/` and `lean/Conjectures/FancherHorowitz/FixedWDAndSI1/`.
+The manuscript for the Conjecture C extension is Study #26: [`studies/fancher-horowitz-conjecture-c/paper/main.pdf`](../../../studies/fancher-horowitz-conjecture-c/paper/main.pdf) (22 pages; source [`main.tex`](../../../studies/fancher-horowitz-conjecture-c/paper/main.tex)). The earlier manuscript incorporating the base suite and `FixedWDAndSI1/` remains Study #20: [`studies/fancher-horowitz-tur/paper/main.pdf`](../../../studies/fancher-horowitz-tur/paper/main.pdf) (24 pages). The Lean namespaces `FancherHorowitz`, `FancherHorowitz.FixedWDAndSI1`, `FancherHorowitz.BipartiteGate2`, and `FancherHorowitz.AllNConjectureC` correspond directly to `lean/Conjectures/FancherHorowitz/`.
 
 ---
 
@@ -157,6 +267,51 @@ lake build Conjectures.FancherHorowitz.FixedWDAndSI1.Audit
 bash scripts/verify_axioms.sh --profile standard_only \
   Conjectures.FancherHorowitz.N4Complete FancherHorowitz.sharp_dimension_threshold_AB
 
+# Build the five new Conjecture C batches (CPU only)
+lake build Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive \
+  Conjectures.FancherHorowitz.BipartiteCutMin3 \
+  Conjectures.FancherHorowitz.BipartiteCutMin3Complete \
+  Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC \
+  Conjectures.FancherHorowitz.AllNConjectureC
+
+# Axiom-profile audits for the new batches
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive \
+  FancherHorowitz.FixedWDAndSI1.conjectureC_iff_forall_circulation_single_family \
+  FancherHorowitz.FixedWDAndSI1.minimax_theta_phi_of_forall_circulation
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive.Reduction \
+  FancherHorowitz.FixedWDAndSI1.exists_sparse_strong_counterexample \
+  FancherHorowitz.FixedWDAndSI1.conjectureC_of_sparse_strong_cases
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.BipartiteGate2.Bounded \
+  FancherHorowitz.BipartiteGate2.mixed_iff_bounded_head
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.BipartiteCutMin3 \
+  FancherHorowitz.bipartite_three_mixed_iff_nine \
+  FancherHorowitz.bipartite_unique_in_eq8
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.BipartiteCutMin3Complete \
+  FancherHorowitz.bounded_head_three_nine_unconditional \
+  FancherHorowitz.mixed_at_three_unconditional \
+  FancherHorowitz.bipartite_three_eq8_unconditional
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC \
+  FancherHorowitz.FixedWDAndSI1.conjectureC_all_n5_stronglyConnected \
+  FancherHorowitz.FixedWDAndSI1.conjectureC_all_le5_stronglyConnected \
+  FancherHorowitz.FixedWDAndSI1.globalAdjointBound_all_n5_stronglyConnected \
+  FancherHorowitz.FixedWDAndSI1.eq8_all_n5_stronglyConnected
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.AllNConjectureC \
+  FancherHorowitz.all_n_all_binary_cuts_eq8 \
+  FancherHorowitz.all_n_cycle_aligned_eq8 \
+  FancherHorowitz.conjectureC_all_N_one_row
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.AllNConjectureC.Marginals \
+  FancherHorowitz.AllNConjectureC.source_marginals
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.AllNConjectureC.LocalSupport \
+  FancherHorowitz.AllNConjectureC.local_support_bound
 # Build the whole repository and run the full metadata, hygiene, and kernel audit
 bash scripts/build_all.sh
 python3 -B scripts/check_repo.py

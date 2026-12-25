@@ -1,0 +1,926 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Encoding and Mathematics ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% --- Citations (before the series style) ---
+\usepackage[numbers,sort&compress]{natbib}
+
+% --- FormalChem Research Series style (owns geometry, fonts, colours,
+% captions, tables, hyperref, TikZ, page headers and metadata) ---
+\usepackage{formalchem-paper}
+
+% --- Packages that must load after the series style ---
+\usepackage{subcaption}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+
+% --- Tables, Lists, Graphics ---
+\usepackage{multirow}
+\usepackage{enumitem}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,backgrounds,decorations.pathreplacing}
+
+% --- Standard Float Placement Parameters ---
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+% --- Bibliography spacing ---
+\setlength{\bibsep}{1pt plus 0.5pt}
+
+% Allow clean line breaks inside Lean 4 declaration identifiers and file paths
+\ExplSyntaxOn
+\cs_new_protected:Nn \fh_format_code:nn
+ {
+ {
+ \normalfont\ttfamily #1
+ \str_set:Nn \l_tmpa_str { #2 }
+ \str_map_inline:Nn \l_tmpa_str
+ {
+ \str_case:nnF { ##1 }
+ {
+ { _ } { \textunderscore\allowbreak }
+ { . } { .\allowbreak }
+ { / } { /\allowbreak }
+ { - } { -\allowbreak }
+ { = } { =\allowbreak }
+ }
+ { ##1 }
+ }
+ }
+ }
+\NewDocumentCommand{\lean}{m}{ \fh_format_code:nn { \small } { #1 } }
+\NewDocumentCommand{\leantbl}{m}{ \fh_format_code:nn { \scriptsize } { #1 } }
+\NewDocumentCommand{\modname}{m}{ \fh_format_code:nn { \small } { #1 } }
+\ExplSyntaxOff
+
+% --- Math Operators & Shortcuts ---
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Newt}{Newt}
+\DeclareMathOperator{\Circ}{Circ}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tw}{tw}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\CircSym}{\operatorname{Circ}}
+
+% --- Theorem Environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Table Column Helpers ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Caption style is provided by formalchem-paper.sty.
+
+% --- Title Block ---
+\fcPaperMeta{
+ slug=fancher-horowitz-conjecture-c,
+ domain=Nonequilibrium response,
+ level=Kernel-verified + external exact certificates,
+ shorttitle={Fancher--Horowitz Conjecture C: minimax, cuts, $N=5$},
+ pdftitle={Circulation Minimax Duality, All-N Binary Cuts, and the Complete Five-State Solution of the Fancher-Horowitz Conjecture C},
+ subject={Nonequilibrium statistical mechanics; Markov jump networks; convex response bounds; Lean 4 formal verification},
+ keywords={Markov jump networks; Matrix-Tree Theorem; Conjecture C; circulation minimax; binary cuts; Lean 4}
+}
+
+\title{Circulation Minimax Duality, All-$N$ Binary Cuts, and the Complete Five-State Solution of the Fancher--Horowitz Conjecture~C}
+
+\author{FormalChem Collaboration\thanks{Project supervision and scholarly responsibility: Keqin Hu (Oasis Era, \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}). Developed in collaboration with \textbf{Gemini, Claude, and GPT}; see Acknowledgments for details. Code: \url{https://github.com/FormalChem/FormalChem-Research}.}\\[2pt]
+\small Oasis Era \quad$\cdot$\quad \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite Markov jump network with positive transition rates $W$, the fixed-$(W,d)$ \emph{Conjecture~C} of Fancher and Horowitz~\cite{FancherHorowitz2026} asks whether the centered logarithmic steady-state response lies in the convex hull of the responses of the uniquely constructable spanning-tree families $\calU(G)$, equivalently whether the covariance bound Eq.\,(8) holds for every state observable. Study~\#20~\cite{FormalChemStudy20} established the sharp rate-only thresholds ($N\le4$ versus $N\ge5$; $K_4$-minor-free versus not), proved the adjoint trilinear collapse and the all-$N$ binary-cut hierarchy for two-sided/one-sided/singleton cuts and pure bipartite cuts with $\min(|L|,|R|)\le2$, and proved SI Theorem~1 for all $N$. This work supplies the missing fixed-$(W,d)$ theory through five advances, all machine-checked in Lean~4.36.0 across $66$ new modules ($15{,}814$ lines).
+
+(i)~\emph{Fixed-circulation reverse minimax duality and sparse reduction.} For fixed $(v,d)$ the universal positive-rate adjoint bound is equivalent to an adaptive single-family property on the normalized circulation polytope and to one rate-independent mixture $\theta\in\Delta(\calU(G))$ together with a Bellman--Ford potential $\varphi$ satisfying an arc-wise obstacle inequality; separately, for fixed $(q,v)$ the condition that every data vector $d$ admits a witnessing uniquely constructable family is equivalent to an arc-mixture condition whose weight may depend on $(q,v)$. If a counterexample exists, then one exists on a sparse strongly connected spanning support with at most $2N-2$ positive arcs and an independent flow support, and any such sparse counterexample must carry a $K_4$ minor. (ii)~\emph{Bounded-head reduction for arbitrary side size and Gate~2.} For a pure bipartite cut whose left side has size $k$, the uniform-in-rates mixed potential statement for all orders is equivalent to a bounded test over at most $4k-3$ vertices; for $k=3$ this gives $9$ vertices, a purely combinatorial obstruction shape, and a cycle-cover certificate filter, together with an unconditional single-family theorem when every right vertex has a unique predecessor. (iii)~\emph{All-$N$ binary cuts by zero-weight sink-component induction.} A $600$-line induction on the nonzero arcs of a signed zero-weight subgraph proves the binary-cut mixed potential for \emph{every} finite strongly connected digraph and \emph{every} cut, in particular all $2^N-2$ nontrivial binary cuts, unconditionally for every $N$; this reduces the previously external $53{,}717$-class finite cover to zero enumeration templates and makes the $k=3$ bounded test unconditional. (iv)~\emph{Complete five-state solution.} Fixed-$(W,d)$ Conjecture~C holds unconditionally for every loopless strongly connected digraph on at most $5$ states, including all adjoint, Eq.\,(8), and covariance forms. The proof reduces to canonical sparse supports, certifies the exact census of $34{,}059$ labelled $5$-state strongly connected digraphs with at most $8$ arcs ($306$ $S_5$-orbits), excludes $10$ identically singular orbits by rank obstructions, and certifies all $62/62$ eligible orbits in the kernel, including the hard orbits $293$ and $300$. Together with Study~\#20 this establishes a strict dimensional separation: rate-only Conjectures~A and~B fail at $N=5$, whereas fixed-$(W,d)$ Conjecture~C holds for every $N\le5$. (v)~\emph{All-$N$ multi-level extensions.} We prove all-$N$ cycle-aligned potential bounds for arbitrary vertex potentials, the one-nonconstant-row theorem, the local support bound $|E|+2\le|V_{\mathrm{endpoints}}|+|V_{\mathrm{tails}}|$.
+
+External exact-arithmetic computations (not Lean, not distributed in the repository) are reported separately and clearly labelled: for $N=6$ and $m\le10$ arcs, $844$ of $3{,}608$ $K_4$-minor classes are excluded by the local bound, $2{,}201$ of the remaining $2{,}764$ classes admit external all-positive-rate certificates (all $21/21$ eight-arc and $393/393$ nine-arc classes; $1{,}787/2{,}350$ ten-arc classes), $563$ ten-arc classes remain open, and $100{,}768+14{,}136$ exact replays find no negative instance; a nine-arc six-state graph whose underlying undirected graph is $K_{3,3}$ (containing a $K_4$ subdivision; external class $1722$) exhibits a $7{,}200$-path three-level obstruction to the direct exit-shift strategy, which is not a counterexample to C; the class itself is covered by a separate external nine-arc certificate, and all $563$ open classes are ten-arc.
+\end{abstract}
+
+\noindent\textbf{Keywords:} nonequilibrium steady state, Matrix-Tree Theorem, Markov jump networks, convex response bounds, circulation minimax, binary cuts, Lean~4 formalization.
+
+\begin{fcVerificationBox}[Trust boundary and scope of verification]
+All statements labelled \emph{kernel} are proved in Lean~4.36.0 with Mathlib~4.36.0, with zero \emph{sorry}, zero \emph{native\_decide}, zero custom axioms, and only the standard axioms $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$; the new batches contribute $66$ modules ($15{,}814$ lines, $544$ public theorem declarations) to the directory, which now contains $126$ files and $40{,}832$ lines in total. Statements labelled \emph{external} are exact integer/rational computations performed outside the Lean kernel (a six-state census and obstruction search); they are not part of the kernel proofs and their scripts are not distributed in this repository. In particular, the $N=6$ coverage ($2{,}201/2{,}764$ classes, $563$ open) and the $N=6$ class $1722$ (underlying undirected $K_{3,3}$, containing a $K_4$ subdivision) and its $7{,}200$-path three-level obstruction are external evidence only. General fixed-$(W,d)$ Conjecture~C for arbitrary strongly connected digraphs with $N\ge6$ remains open beyond the all-$N$ restricted classes (all binary cuts, cycle-aligned potentials, one-nonconstant-row data) and the $N\le5$ kernel theorem. Quantifier order is stated explicitly throughout: the mixtures $\theta\in\Delta(\calU(G))$ and potentials $\varphi$ of the all-$N$ binary-cut and cycle-aligned theorems are independent of the rates $W$; the arc-mixture weight in Theorem~\ref{thm:arcmixture} may depend on $(q,v)$; the single-source mixture of Theorem~\ref{thm:marginals} depends on $(W,x)$; and the individually witnessing dominant family $\alpha$ in Eq.\,(8) \emph{may depend on $W$} (and on the observed data). The declaration-to-theorem mapping is collected in \cref{tab:theorem_lean_map}.
+\end{fcVerificationBox}
+
+%==============================================================================
+\section{Introduction, Setting, and Summary of Main Results}
+\label{sec:intro}
+%==============================================================================
+
+Consider an irreducible continuous-time Markov jump process on a finite state space $V=\{1,\dots,N\}$, $N\ge2$, with finite loopless strongly connected digraph $G=(V,E)$ (or parallel-channel directed multigraph), strictly positive rates $W=(W_e)_{e\in E}\in\R_{>0}^E$, and logarithmic sensitivities $d_e=\partial_\lambda\ln W_e\in\R$ \cite{Hill1966,Schnakenberg1976,Owen2020,FancherHorowitz2026}. Let $\calT_r(G)$ be the set of spanning in-arborescences directed toward $r$, with weight $\omega_W(T)=\prod_{e\in T} W_e$. The Matrix-Tree Theorem \cite{Kirchhoff1847,Tutte1948,Chaiken1982} gives the root tree sums $A_r(W)=\sum_{T\in\calT_r(G)}\omega_W(T)>0$, the stationary law $\pi_r(W)=A_r(W)/\sum_k A_k(W)$, and the logarithmic response
+\begin{equation}
+ \partial_\lambda\ln\pi_r(W)=F_r(W,d)-\sum_{k\in V}\pi_k(W)F_k(W,d),
+ \qquad
+ F_r(W,d)=\sum_{e\in E}P_{r,e}(W)\,d_e,
+ \label{eq:log_response}
+\end{equation}
+where $P_{r,e}(W)=A_r(W)^{-1}\sum_{T\ni e}\omega_W(T)$ is the edge-marginal matrix. When rates are allowed to vanish, all definitions are read as the finite sums without division: $A_r(W)=\sum_{T\in\calT_r(G)}\omega_W(T)\ge0$, the unnormalized edge sum $B_{r,e}(W)=\sum_{T\ni e}\omega_W(T)$, and $F_r=B_r/A_r$ only where $A_r(W)>0$; the identities used below are polynomial in $W$ and bilinear in $(v,d)$, so they extend to $A_r(W)=0$ by the positive-rate limit or directly along a strictly positive circulation $W=q$, where $A_r(q)>0$ by \cref{lem:balance_flux}.
+
+\paragraph{Tree families and the conjecture.}
+A \emph{tree family} is a tuple $\sigma=(T_1^\sigma,\dots,T_N^\sigma)\in\calF(G)=\prod_{r\in V}\calT_r(G)$ with edge multiset $m_e(\sigma)=\sum_r\1_{e\in T_r^\sigma}$, weight $\omega_W(\sigma)=\prod_e W_e^{m_e(\sigma)}$, incidence matrix $M^\sigma_{r,e}=\1_{e\in T_r^\sigma}$, and factor vector $G^\sigma(d)=M^\sigma d\in\R^V$. The sets of uniquely constructable and strictly dominant families are
+\begin{align*}
+ \calU(G) &= \big\{\alpha\in\calF(G):\ \forall\sigma\in\calF(G),\ m(\sigma)=m(\alpha)\implies\sigma=\alpha\big\},\\
+ \calD(G) &= \big\{\alpha\in\calF(G):\ \exists W'>0,\ \forall r,\ \forall T\in\calT_r(G)\setminus\{T_r^\alpha\},\ \omega_{W'}(T)<\omega_{W'}(T_r^\alpha)\big\}.
+\end{align*}
+Write $\Pi_\pi=I-\1\pi^\top$ and $\Delta x=x-x_1\1$. For fixed $(W,d)$, Conjecture~C asserts
+\begin{equation}
+\begin{aligned}
+ &\Delta P(W)\,d \;\in\; \conv\{\Delta M^\alpha d:\alpha\in\calU(G)\},\\
+ &\Pi_\pi F(W,d)\in\conv\{\Pi_\pi G^\alpha(d):\alpha\in\calU(G)\},
+\end{aligned}
+ \label{eq:conjC}
+\end{equation}
+and Eq.\,(8) of~\cite{FancherHorowitz2026} is its equivalent observable form: for every $Q\in\R^V$,
+\begin{equation}
+ \partial_\lambda\langle Q\rangle=\sum_{j\in V}\pi_jQ_j\,\partial_\lambda\ln\pi_j
+ \;\le\; \max_{\alpha\in\calU(G)}\Cov_\pi\!\big(Q,G^\alpha(d)\big).
+ \label{eq:eq8}
+\end{equation}
+The adjoint trilinear collapse of Study~\#20~\cite{FormalChemStudy20} turns Eq.\,(8) into an exact \emph{circulation energy} for the balanced flux $q_{a,b}(W)=A_a(W)W_{a,b}$: for $u_r=\sum_b q_{r,b}(W)(v_r-v_b)$ one has
+\begin{equation}
+ \sum_{r\in V} u_r\big(G_r^\alpha(d)-F_r(W,d)\big)
+ =\calE_\alpha\big(q(W);v,d\big),
+ \qquad
+ \calE_\alpha(q;v,d):=\sum_{a,b} q_{a,b}(v_a-v_b)\big(G_a^\alpha(d)+d_{a,b}\big).
+ \label{eq:energy}
+\end{equation}
+The balanced flux obeys Kirchhoff's law $\sum_b q_{a,b}=\sum_b q_{b,a}$ at every vertex, and $P(q(W))=P(W)$.
+
+\paragraph{What Study \#20 left open.}
+Study~\#20 settled the rate-only hierarchy $\mathrm{A}_{\mathrm{dom}}\implies(\mathrm{A}\iff\mathrm{B})\subsetneq\mathrm{C}'\implies(\mathrm{C}\iff\text{Eq.\,(8)})$: it proved the sharp state-count threshold ($N\le4$ holds, $N\ge5$ fails via the explicit $8$-arc witness $G_{5,8}$ with gap $13/7125$), the sharp graph-minor threshold ($K_4$-minor-free graphs obey all conjectures for all $N$), the adjoint collapse and Eq.\,(8) duality, the all-$N$ binary-cut hierarchy for two-sided/one-sided/singleton cuts and pure bipartite cuts with $\min(|L|,|R|)\le2$, the Gibbs class structure, and SI Theorem~1 for all $N$. Fixed-$(W,d)$ Conjecture~C remained open for general networks with $N\ge5$, and the pure bipartite $\min(|L|,|R|)=3$ wall had been attacked only externally by enumerating $53{,}717$ graph classes. The present study breaks both fronts.
+
+\paragraph{Summary of main results.}
+\Cref{tab:main_theorems} lists the principal results and their locations; \cref{fig:landscape} gives the resulting landscape of kernel-proved, external, and open regions, and \cref{fig:mechanisms} explains the two central proof mechanisms.
+
+\begin{figure}[tbp]
+ \centering
+ \resizebox{0.99\textwidth}{!}{\input{figures/fig_state_landscape}}
+ \caption{Landscape of results. (a)~State count versus potential/observable class: rate-only Conjectures~A,~B hold for $N\le4$ (Study~\#20) and fail for all $N\ge5$; fixed-$(W,d)$ Conjecture~C holds in the kernel for $N\le4$ (Study~\#20) and $N=5$ (this work), is certified externally for $2{,}201/2{,}764$ six-state sparse classes, and is open in general beyond all-$N$ restricted classes. (b)~Five-step proving pipeline and its interface to Study~\#20.}
+ \label{fig:landscape}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.04}
+\caption{Master summary of the headline results of this study. All items are kernel-checked unless explicitly labelled \emph{external}. The $66$ new modules add $15{,}814$ lines and $544$ public theorem declarations; see \cref{sec:verification} for module names, the theorem-to-declaration map, and reproduction commands.}
+\label{tab:main_theorems}
+\begin{tabularx}{\textwidth}{@{}L{2.75cm} Y c@{}}
+\toprule
+\textbf{Result} & \textbf{Sharp statement and key constants} & \textbf{Section} \\
+\midrule
+Circulation minimax &
+For fixed $(v,d)$: universal adjoint bound over all $W>0$ $\iff$ adaptive single-family bound on $\Circ_1(G)$ $\iff$ one mix $\theta\in\Delta(\calU(G))$ plus potential $\varphi$ with arc obstacle. Separately, for fixed $(q,v)$: (for all $d$ a witness exists) $\iff$ arc mixture with weight $\theta(q,v)$ &
+\ref{sec:minimax} \\
+\addlinespace[1pt]
+Cycle rays &
+For each simple directed cycle $C$, one family $\alpha\in\calU(G)\cap\calD(G)$ has $\calE_\alpha(t\cdot\mathrm{cyc}_C;v,d)=0$ for all $t,v,d$ &
+\ref{sec:cycle_rays} \\
+\addlinespace[1pt]
+Sparse reduction &
+If a counterexample exists, one exists on a spanning strongly connected support with $\le 2N-2$ arcs and an independent flow support; any such sparse counterexample carries a $K_4$ minor; enough to check sparse strong cases &
+\ref{sec:sparse} \\
+\addlinespace[1pt]
+Bounded-head gate &
+For arbitrary left side $k$: $\mathrm{MixedAt}\,k\iff\mathrm{BoundedHead}\,k\,(4k-3)$; for $k=3$: $9$ vertices, obstruction shape, cycle-cover filter; unconditional unique-predecessor single-family theorem &
+\ref{sec:bipartite} \\
+\addlinespace[1pt]
+All-$N$ binary cuts &
+Zero-weight sink-component induction proves the mixed binary-cut potential for every finite strongly connected digraph, every cut, every $d$, with $\theta,\varphi$ independent of $W$; all $2^N-2$ cuts; $k=3$ unconditional; $53{,}717$ external classes $\to$ $0$ templates &
+\ref{sec:alln_cuts} \\
+\addlinespace[1pt]
+Five-state solution &
+Conjecture~C, the global adjoint bound and Eq.\,(8) hold for every loopless strongly connected graph on $N\le5$; $34{,}059$ labelled / $306$ $S_5$-orbits / $10$ singular / $62/62$ eligible certified in the kernel (orbits $293$, $300$ included) &
+\ref{sec:n5} \\
+\addlinespace[1pt]
+Dimension separation &
+Rate-only A,~B fail at $N=5$ ($G_{5,8}$), while fixed-$(W,d)$ C holds for all $N\le5$; the $\mathrm{A}\iff\mathrm{B}\subsetneq\mathrm{C}'\implies\mathrm{C}$ hierarchy is thereby sharp at its C-level entry &
+\ref{sec:n5} \\
+\addlinespace[1pt]
+All-$N$ multi-level &
+Cycle-aligned potentials for arbitrary $v$; common single-source marginals $P_{r,(x,b)}=\sum_\alpha\theta_\alpha M^\alpha_{r,(x,b)}$ for one $\theta(W,x)$; one-nonconstant-row Conjecture~C; local support bound $|s|+2\le|A|+|B|$ &
+\ref{sec:multilevel} \\
+\addlinespace[1pt]
+Six-state sparse census &
+\emph{External:} $7{,}520$ SC classes, $3{,}608$ $K_4$-minor, $844$ excluded by local bound, $2{,}201/2{,}764$ certified for all positive rates ($21/21$ at $m=8$, $393/393$ at $m=9$, $1{,}787/2{,}350$ at $m=10$), $563$ open; $100{,}768+14{,}136$ exact replays, $0$ negatives &
+\ref{sec:external} \\
+\addlinespace[1pt]
+Nine-arc obstruction &
+\emph{External:} $N=6$ class $1722$ (underlying $K_{3,3}$, containing a $K_4$ subdivision), $7{,}200$ stepwise nonnegative exit-shift paths, $4{,}320$ dead, $2{,}880$ terminal at energy $-66$ or $-10$; $13$ uniquely constructable families, best $+170$; an obstruction to a proof strategy, not a counterexample &
+\ref{sec:external} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%==============================================================================
+\section{Fixed-Circulation Minimax Duality and the All-\texorpdfstring{$N$}{N} Sparse Reduction}
+\label{sec:minimax_duality}
+%==============================================================================
+
+\subsection{The circulation cone, the adaptive bound, and the minimax collapse}
+\label{sec:minimax}
+
+\begin{definition}[Circulation cone, simplex, and energy]
+For a strongly connected loopless digraph $G$ on $V$, let
+\[
+ \Circ_{\ge0}(G)=\Big\{q\in\R_{\ge0}^{V\times V}:\ q_{a,b}=0\text{ if }\neg G(a,b),\ \sum_b q_{a,b}=\sum_b q_{b,a}\ \forall a\Big\},
+\]
+and $\Circ_1(G)=\{q\in\Circ_{\ge0}(G):\sum_{a,b}q_{a,b}=1\}$. For $v\in\R^V$, $d\in\R^{V\times V}$, define the circulation energy by \cref{eq:energy}. The \emph{adaptive bound} holds for $(G,v,d)$ if
+\[
+ \mathrm{Adaptive}(G,v,d):\qquad
+ \forall q\in\Circ_1(G),\ \exists\alpha\in\calU(G),\quad \calE_\alpha(q;v,d)\ge0.
+\]
+The \emph{global adjoint bound} holds if for every $W\in\R_{>0}^E$, there exists $\alpha\in\calU(G)$ such that
+\[
+ \sum_r u_r(W,v)\,G^\alpha_r(d)\ge \sum_r u_r(W,v)\,F_r(W,d),
+ \qquad u_r(W,v)=\sum_b q_{r,b}(W)(v_r-v_b).
+\]
+\end{definition}
+
+The balanced-flux gauge of Study~\#20 gives $P(W)=P(q(W))$, $q(W)\in\Circ_{>0}(G)$, and the trilinear gap identity \cref{eq:energy}. We recall the two elementary facts that make the circulation viewpoint exact.
+
+\begin{lemma}[Positive circulations equal the balanced-flux gauge]
+\label{lem:balance_flux}
+Let $N\ge2$ and let $G$ be strongly connected. If $q\in\Circ_{\ge0}(G)$ satisfies $q_{a,b}>0$ on every arc, then all root tree sums $A_r(q)$ are equal to a common constant $c>0$, and $q(W)$ with $W=q$ equals $c\,q$.
+\end{lemma}
+\begin{proof}
+Put $t_r=A_r(q)$ and $f_{a,b}=t_a q_{a,b}$. Kirchhoff balance of $t$ (the Matrix-Tree stationarity identity $\sum_b t_a q_{a,b}=\sum_b t_b q_{b,a}$, which follows from differentiating $A_r(q)$ or from the determinant-free tree balance) reads $\sum_j (t_b-t_j)q_{j,b}=0$ for every $b$. If $t_b$ is maximal, every summand $(t_b-t_j)q_{j,b}$ is nonnegative, hence vanishes; positivity of $q$ on arcs gives $t_j=t_b$ along every arc into $b$, and strong connectivity propagates $t_j=t_b$ to all vertices. Thus $t$ is constant $c>0$, and $f=cq$.
+\end{proof}
+
+\begin{theorem}[Fixed-circulation reverse minimax duality]
+\label{thm:minimax}
+Let $N\ge2$, let $G$ be loopless strongly connected, $v\in\R^V$, and $d\in\R^{V\times V}$. The following are equivalent:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=1.6em]
+ \item the global adjoint bound holds for $(G,v,d)$;
+ \item the adaptive bound $\mathrm{Adaptive}(G,v,d)$ holds;
+ \item there exist $\theta\in\Delta(\calU(G))$ and $\varphi\in\R^V$ such that for every arc $(a,b)$ of $G$,
+ \begin{equation}
+  \varphi_a-\varphi_b\;\le\;(v_a-v_b)\Big(\sum_{\alpha\in\calU(G)}\theta_\alpha G_a^\alpha(d)+d_{a,b}\Big).
+  \label{eq:potential}
+ \end{equation}
+\end{enumerate}
+The same equivalence holds when the global bound is required only at nonnegative rate vectors $W\ge0$ on the arcs.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+\emph{(iii)$\Rightarrow$(i).} Let $W\ge0$ on arcs (strictly positive in the stated case) and put $q=q(W)$. Multiplying \cref{eq:potential} by the nonnegative balanced weights $q_{a,b}$ and summing over arcs, the left side telescopes to zero by $\sum_b q_{a,b}=\sum_b q_{b,a}$, and the right side is $\sum_\alpha\theta_\alpha\calE_\alpha(q;v,d)\ge0$. Hence at least one $\alpha$ with $\theta_\alpha>0$ satisfies $\calE_\alpha(q;v,d)\ge0$, and every such $\alpha$ lies in $\calU(G)$. The adjoint gap identity
+\[
+ \sum_{r\in V}\mathrm{adjObs}_r(W,v)\,\big(G_r^\alpha(d)-F_r(W,d)\big)=\calE_\alpha(q(W);v,d)
+\]
+is an algebraic identity for all nonnegative rate tables $W$, and is proved without dividing by any root tree sum. Expand $A_r(W)\big(G_r^\alpha(d)-F_r(W,d)\big)=A_r(W)G_r^\alpha(d)-\sum_{e\in E}B_{r,e}(W)\,d_e$ with the unnormalized edge sums $B_{r,e}(W)=\sum_{T\ni e}\omega_W(T)$ defined above; then, using the balance-flux identity $\mathrm{balFlux}_G(W)_{a,b}=A_a(W)W_{a,b}$ and the trilinear collapse of \texttt{BinaryCutConjectureC.lean:169--174, 359--365}, the division-free identity is
+\[
+ \sum_{r\in V}\Big(\sum_{u}W_{r,u}(v_r-v_u)\Big)\Big(A_r(W)\,G_r^\alpha(d)-\sum_{e\in E}B_{r,e}(W)\,d_e\Big)
+ =\sum_{a,b}A_a(W)W_{a,b}(v_a-v_b)\big(G_a^\alpha(d)+d_{a,b}\big).
+\]
+This is a polynomial identity in $W$, valid directly for every $W\ge0$: where a root tree sum vanishes, $A_r(W)=0$ forces every tree weight and hence every $B_{r,e}(W)$ to vanish (all weights are nonnegative), so that side evaluates to $0=A_r(W)W_{r,u}$ term by term; where $A_r(W)>0$, dividing through by $A_r(W)$ recovers the adjoint gap identity with $F_r(W,d)$. It converts $\calE_\alpha\ge0$ into the adjoint inequality. This proves the nonnegative-rates variant and, in particular, (iii)$\Rightarrow$(i).
+
+\emph{(i)$\Rightarrow$(ii).} Let $q\in\Circ_1(G)$ and suppose for contradiction $\calE_\alpha(q;v,d)<0$ for every $\alpha\in\calU(G)$. Because $\calU(G)$ is finite, the strict inequalities persist on a small neighborhood of $q$. Choose a strictly positive circulation $p\in\Circ_1(G)$ (for instance the normalized balanced flux at unit rates, \cref{lem:balance_flux}) and let $z(t)=(1-t)q+tp$ for $t\in[0,1]$. For small $t>0$, $z(t)$ is strictly positive; by \cref{lem:balance_flux} its balanced flux is $c_t z(t)$ with $c_t>0$. Applying (i) at rate vector $W=z(t)$ and using the gap identity yields $\calE_\alpha(z(t);v,d)\ge0$ for some $\alpha\in\calU(G)$, contradicting the persistence of the strict losses.
+
+\emph{(ii)$\Rightarrow$(iii).} Consider the convex set $S=\{\big(\calE_\alpha(q;v,d)\big)_{\alpha\in\calU(G)}:q\in\Circ_{\ge0}(G)\}\subseteq\R^{\calU(G)}$. It is a convex cone containing $0$ (since $\Circ_{\ge0}(G)$ is a convex cone and $\calE_\alpha$ is linear in $q$), and (ii) together with positive homogeneity says that every $x\in S$ has some coordinate $\ge0$. Let $L=\{x:\forall\alpha,\ x_\alpha<0\}$ be the open negative orthant; then $S\cap L=\varnothing$. Geometric Hahn--Banach separation of the open convex set $L$ from $S$ yields a nonzero linear functional $f$ with $f(x)\ge0$ for all $x\in S$ and $f(x)<0$ for all $x\in L$. Since $f(\1)>0$ we normalize $f(\1)=1$; testing the standard basis vectors through the open orthant argument gives $\theta_\alpha:=f(e_\alpha)\ge0$ and $\sum_\alpha\theta_\alpha=1$. Hence, for every $q\in\Circ_{\ge0}(G)$,
+\begin{equation}
+ \sum_{\alpha\in\calU(G)}\theta_\alpha\,\calE_\alpha(q;v,d)\;\ge\;0.
+ \label{eq:weighted_energy}
+\end{equation}
+The coefficients of $q$ on arcs are $c_{a,b}:=(v_a-v_b)\big(\sum_\alpha\theta_\alpha G_a^\alpha(d)+d_{a,b}\big)$. Decomposing any circulation into a nonnegative sum of simple directed cycles (standard flow decomposition, since $q\ge0$ and balanced), \cref{eq:weighted_energy} is equivalent to $\sum_{(a,b)\in C}c_{a,b}\ge0$ for every simple directed cycle $C$ of $G$. The cycle-sum criterion of Bellman--Ford (equivalently, absence of a negative cycle in the arc-cost $c$) is equivalent to the existence of $\varphi\in\R^V$ with $\varphi_a-\varphi_b\le c_{a,b}$ on every arc. This is \cref{eq:potential}.
+\end{proof}
+
+The following structural consequence eliminates the perturbation data $d$ entirely at a fixed circulation.
+
+\begin{theorem}[Arc-wise mixture eliminates $d$]
+\label{thm:arcmixture}
+Fix $q\in\Circ_{\ge0}(G)$ and $v\in\R^V$. The following are equivalent:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=1.6em]
+ \item for every $d\in\R^{V\times V}$ there exists $\alpha\in\calU(G)$ with $\calE_\alpha(q;v,d)\ge0$;
+ \item there exists $\theta\in\Delta(\calU(G))$ such that, for every arc $e=(a,b)$ of $G$,
+ \begin{equation}
+  \sum_{\alpha\in\calU(G)}\theta_\alpha\,\mathrm{Res}_\alpha(q,v;e)=0,
+  \qquad
+  \mathrm{Res}_\alpha(q,v;(a,b))
+  :=\sum_r\Big(\sum_{b'}q_{r,b'}(v_r-v_{b'})\Big)M^\alpha_{r,(a,b)}+q_{a,b}(v_a-v_b).
+  \label{eq:arcResidual}
+ \end{equation}
+\end{enumerate}
+The weight $\theta=\theta(q,v)$ may depend on $(q,v)$ but not on $d$. Consequently, universal Conjecture~C over all $(W,d)$ is equivalent to the arc-mixture condition holding for every $q\in\Circ_1(G)$ and $v$; and it is equivalent to the arc-mixture condition on independent supports with at most $2N-2$ arcs.
+\end{theorem}
+\begin{proof}[Proof sketch]
+By linearity, $\calE_\alpha(q;v,d)=\sum_e\mathrm{Res}_\alpha(q,v;e)\,d_e$. The implication (ii)$\Rightarrow$(i) is immediate by summing \cref{eq:arcResidual} against $d$ and noting that if all $\calE_\alpha(q;v,d)<0$ for every $\alpha$, then any mixture with positive weight has negative average, a contradiction. Conversely, if (i) holds, separate the convex set of vectors $\big(\sum_e\mathrm{Res}_\alpha(q,v;e)d_e\big)_\alpha$ (as $d$ varies) from the open negative orthant as in \cref{thm:minimax}, with the separating functional negative on the orthant and nonnegative on the set; testing it at the coordinate directions $d=\pm\1_e$ yields \cref{eq:arcResidual}. The sparse form combines this with \cref{thm:sparse} below.
+\end{proof}
+
+\subsection{The cycle-ray zero-energy family}
+\label{sec:cycle_rays}
+
+\begin{theorem}[One zero-energy family per cycle ray]
+\label{thm:cycle_ray}
+Let $G$ be strongly connected and let $C$ be a simple directed cycle. There exists a family $\alpha\in\calU(G)\cap\calD(G)$ such that for all $t\in\R$, all $v\in\R^V$, and all $d\in\R^{V\times V}$,
+\[
+ \calE_\alpha\big(t\cdot\mathrm{cyc}_C;v,d\big)=0,
+\]
+where $\mathrm{cyc}_C$ is the circulation assigning weight $1$ to the arcs of $C$ and $0$ elsewhere.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Extend the directed cycle $C$ to a functional digraph $h\colon V\to V$ whose unique directed cycle is $C$ and with every vertex draining into $C$ (a spanning in-forest into $C$; strong connectivity gives the needed arborescences). Give weight $0$ to arcs of $h$ and weight $-1$ to all other arcs of $G$. Maximize the total arc score on tree families, and on the maximizing face maximize the squared norm $\sum_e m_e(\alpha)^2$ of the edge multiset. If $\alpha$ shared its multiset with a distinct family, the swap-midpoint lemma would produce families $\gamma,\delta$ with $m(\gamma)+m(\delta)=2m(\alpha)$ and $m(\gamma)\neq m(\alpha)$, whence strict convexity gives $\|m(\gamma)\|^2+\|m(\delta)\|^2>2\|m(\alpha)\|^2$, contradicting maximality on the face. Therefore $\alpha\in\calU(G)$, and $\alpha\in\calD(G)$ by SI Theorem~1 (proved for all $N$ in Study~\#20). For each cycle vertex $x$, the rooted tree $T_x^\alpha$ has parent map $h$ on all vertices except $x$, so it omits exactly the outgoing arc $x\to\mathrm{next}(x)$ of the root; adding that arc recovers the same functional digraph $h$ on every root. Summing the factor identity gives $G_x^\alpha(d)+d_{x,\mathrm{next}(x)}=\sum_{y\in V}d_{y,h(y)}$, which includes the forest arcs off $C$ and is independent of $x$; the telescoping sum $\sum_{x\in C}(v_x-v_{\mathrm{next}(x)})=0$ then yields $\calE_\alpha(t\cdot\mathrm{cyc}_C;v,d)=t\sum_{x\in C}(v_x-v_{\mathrm{next}(x)})\big(G_x^\alpha(d)+d_{x,\mathrm{next}(x)}\big)=0$.
+\end{proof}
+
+\subsection{Sparse strong reduction: \texorpdfstring{$2N-2$}{2N-2} arcs, independent supports, and the \texorpdfstring{$K_4$}{K4} obstruction}
+\label{sec:sparse}
+
+Let $q\in\Circ_{\ge0}(G)$ and $v\in\R^V$. Define its support $S_q=\{(a,b):q_{a,b}>0\}$ and its tail-observable vector $(\mathrm{Obs}_v\,q)_a=\sum_b q_{a,b}(v_a-v_b)$. Following the Lean development, call $(v,q)$ \emph{independent flow data} if every $z$ supported in $S_q$ with zero divergence and $\mathrm{Obs}_v\,z=0$ vanishes identically.
+
+\begin{lemma}[Rank bound for independent flow supports]
+\label{lem:card_le}
+Let $N\ge2$, $q\in\Circ_{\ge0}(G)$, $v\in\R^V$, and suppose $(v,q)$ is independent. Then $|S_q|\le 2N-2$.
+\end{lemma}
+\begin{proof}
+Consider the linear map $L$ from arc coefficients on $S_q$ to $\R^{V\setminus\{r\}}\times\R^{V\setminus\{r\}}$, given by the divergence and the tail observable, with one row omitted from each constraint (both row sums vanish on circulations with zero observable sum). If $|S_q|>2N-2$, its domain has larger dimension than its codomain of dimension $(N-1)+(N-1)=2N-2$, so there is a nonzero $z$ supported in $S_q$ in the kernel; extending by zero and restoring the omitted equations using the sum identities gives zero divergence and pointwise zero tail observable, contradicting independence.
+\end{proof}
+
+\begin{lemma}[Support descent with monotone family energies]
+\label{lem:descent}
+Let $N\ge2$, $q\in\Circ_{\ge0}(G)$ (not necessarily $G$ strongly connected), $v\in\R^V$, and $d\in\R^{V\times V}$. There exists $p\in\Circ_{\ge0}(G)$ such that:
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=1.6em]
+ \item $\supp p\subseteq\supp q$, $(v,p)$ is independent, and $|\supp p|\le 2N-2$;
+ \item $\mathrm{Obs}_v\,p=\mathrm{Obs}_v\,q$;
+ \item $\calE_\alpha(p;v,d)\le\calE_\alpha(q;v,d)$ for every tree family $\alpha$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[Proof sketch]
+If $(v,q)$ is independent, take $p=q$. Otherwise there is a nonzero $z$ supported in $S_q$ with zero divergence and $\mathrm{Obs}_v z=0$ pointwise. Multiplying by $-1$ if necessary, choose such a $z$ with some positive entry $z_{a,b}>0$, and let $\delta(v,d,z)=\sum_{a,b}z_{a,b}(v_a-v_b)d_{a,b}$. If $\delta(v,d,z)<0$, then $z$ cannot be pointwise nonnegative: for nonnegative $z$ with zero divergence and $\mathrm{Obs}_v z=0$ one has $\sum_{a,b}z_{a,b}(v_a-v_b)^2=2\sum_a v_a(\mathrm{Obs}_v z)_a-\sum_a(\mathrm{Obs}_{v^2}z)_a=0$, so every term in the sum of nonnegative squares vanishes, in particular $\delta=0$. Hence in that case $z$ has a negative entry, and replacing $z$ by $-z$ gives a direction with a positive entry and $\delta(v,d,z)\ge0$; in the remaining case keep $z$. With this choice, let $t>0$ be the largest number such that $p_t=q-tz$ remains nonnegative. By the minimum-ratio argument, $p_t$ vanishes on at least one arc of $S_q$; since $z$ has zero divergence and $\mathrm{Obs}_v z=0$ pointwise, $p_t$ is again a circulation with $\mathrm{Obs}_v p_t=\mathrm{Obs}_v q$; and $\calE_\alpha(p_t;v,d)=\calE_\alpha(q;v,d)-t\delta\le\calE_\alpha(q;v,d)$ for every $\alpha$. Strong induction on $|S_q|$ iterates this reduction to an independent support. The cardinality bound is \cref{lem:card_le}.
+\end{proof}
+
+\begin{theorem}[Sparse strong counterexample reduction]
+\label{thm:sparse}
+Let $N\ge2$, let $G$ be loopless strongly connected, $W>0$ on arcs, $d\in\R^{V\times V}$, and suppose Conjecture~C fails at $(W,d)$. Then there exists a circulation $p\in\Circ_{\ge0}(G)$ such that
+\begin{enumerate}[label=(\alph*),nosep,leftmargin=1.6em]
+ \item $\supp p$ spans $V$, defines a strongly connected digraph $G_p=\{(a,b):p_{a,b}>0\}$, and has $|\supp p|\le 2N-2$;
+ \item there exists $v\in\R^V$ such that $(v,p)$ is independent and $\calE_\alpha(p;v,d)<0$ for every $\alpha\in\calU(G)$;
+ \item Conjecture~C fails for $(G_p,p,d)$.
+\end{enumerate}
+Moreover, if $G_p$ carries no $K_4$ minor, then (c) contradicts the all-$N$ minor theorem of Study~\#20; hence any counterexample reduces to a sparse strongly connected spanning subgraph of at most $2N-2$ arcs that has a $K_4$ minor and admits an independent flow support. Conversely, to prove Conjecture~C for a loopless strongly connected graph it suffices to verify it on all such sparse strong cases.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Failure at $W$ gives, by the equivalence between \cref{eq:conjC} and \cref{eq:eq8} and the adjoint gap identity, a potential $v$ with strict loss $\calE_\alpha(q(W);v,d)<0$ for every $\alpha\in\calU(G)$. Perturb $v$ inside the open set where all strict losses persist, using the surjectivity of the adjoint map onto the zero-sum hyperplane, so that the tail-observable of $q(W)$ has no vanishing sum on any nonempty proper subset of $V$ (a generic no-zero-cut condition). This ensures the support of every descent direction chosen in \cref{lem:descent} cannot disconnect the support graph: if the support of a circulation were disconnected, its observable would vanish on a component, contradicting the no-zero-cut property. Applying \cref{lem:descent} to $q(W)$ yields $p$ with $|\supp p|\le2N-2$, independent support for the perturbed $v$, $\calE_\alpha(p;v,d)<0$ for every uniquely constructable family, and strongly connected support. Restricting to $G_p$ preserves edge multiplicities, hence uniqueness of families, and the balance-flux gauge on $G_p$ produces the failure of Conjecture~C there. Finally, if the underlying undirected graph of $G_p$ were $K_4$-minor-free, the Study~\#20 theorem would give Conjecture~C for $G_p$ at every positive rate, in particular at $p$, a contradiction.
+\end{proof}
+
+This reduces the general fixed-$(W,d)$ conjecture to a genuinely small, canonically structured family of sparse witnesses; Section~\ref{sec:n5} executes this reduction completely at $N=5$.
+
+%==============================================================================
+\section{Pure Bipartite Cuts: Bounded-Head Reduction, Gate~2, and Unique Predecessors}
+\label{sec:bipartite}
+%==============================================================================
+
+For a cut $S$ ($\varnothing\neq S\neq V$) define the cut indicator $1_S$ and the mixed binary-cut potential: a rate-independent $\theta\in\Delta(\calU(G))$ and a potential $\psi\in\R^V$ such that for all arcs $(a,b)$ of $G$,
+\begin{equation}
+ \psi_a-\psi_b\;\le\;\big(1_S(a)-1_S(b)\big)\Big(\sum_\alpha\theta_\alpha G_a^\alpha(d)+d_{a,b}\Big).
+ \label{eq:mixed_cut}
+\end{equation}
+A pure bipartite cut is one in which every arc crosses the cut (no arc has both endpoints inside $S$ or both outside). The external front of Study~\#20 left open the case $\min(|S|,|S^\complement|)\ge3$. This section establishes the reduction of arbitrary left size $k$ to a finite head-cost test and resolves the one-sided structural gate at arbitrary order.
+
+\subsection{The bounded-head gate for arbitrary \texorpdfstring{$k$}{k}}
+\label{sec:bounded_head}
+
+Say that a pure bipartite strongly connected graph $G$ with cut $S$ has \emph{independent arcs} if every arc datum $d\in\R^{V\times V}$ splits on $G$ as $d_{a,b}=t_a+h_b$; equivalently the row--column incidence matrix of the bipartite arc set has full row/column rank in the relevant sense, so no arc is linearly determined by the others. A flow $q$ on a pure bipartite graph is \emph{transport-independent} if every datum splits as $d_{a,b}=t_a+h_b$ on the positive arcs of $q$; this is the flow-level analogue used in the reduction. Call a cost \emph{head cost} if it depends only on the head: $d_{a,b}=h_b$.
+
+\begin{definition}
+For $k\ge1$:
+\begin{itemize}[nosep,leftmargin=1.6em]
+ \item $\mathrm{MixedAt}\,k$: for every finite strongly connected pure bipartite $G$ with cut $S$, $|S|=k$, both sides nonempty, and every $d$, there exist $\theta,\psi$ satisfying \cref{eq:mixed_cut}.
+ \item $\mathrm{BoundedHead}\,k\,n$: for every $K\le n$ and every strongly connected pure bipartite $H$ on $K$ vertices with cut $T$, $|T|=k$, both sides nonempty, independent arcs, and every head cost $h$, there exist $\theta,\psi$ satisfying \cref{eq:mixed_cut}.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Bounded-head reduction for arbitrary side size]
+\label{thm:bounded_head}
+For every $k\ge1$,
+\[
+ \mathrm{MixedAt}\,k\;\iff\;\mathrm{BoundedHead}\,k\,(4k-3).
+\]
+\end{theorem}
+\begin{proof}[Proof sketch]
+The forward implication is immediate: a bounded head cost is a special datum on a graph of at most $4k-3$ vertices.
+
+For the converse, rely on the flow form \texttt{mixed\_iff\_independent} of the duality (\codepath{BipartiteGate2/Transport.lean:143--156}): for a fixed pure bipartite $(G,S)$ and datum $d$, a mixed potential exists if and only if for every \emph{transport-independent flow} $q$ there is a dominant family $\alpha$ with $\mathrm{energy}(S,d,q,\alpha)\ge0$. For an arbitrary flow $q$, sparsification against the signed datum $\mathrm{signedData}(S,d)$ (\texttt{Flow.sparsify}) produces a new flow $p$ with $\mathrm{TransportIndependent}\,p$, the same row sums, and weak inequality of the signed cost; by \texttt{energy\_split} this gives $\mathrm{energy}(S,d,p,\alpha)\le\mathrm{energy}(S,d,q,\alpha)$ for every $\alpha$, so proving the bound for all transport-independent flows proves it for all flows. We reduce a transport-independent flow $q$ to an independent-arc graph on a bounded vertex set in three steps, keeping track of every operation:
+\begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
+ \item \emph{Flow sparsification.} For any flow $q$, sparsifying against the signed datum $\mathrm{signedData}(S,d)$ subtracts along a common row-and-column direction supported on the positive arcs until an arc is lost; this preserves the row sums, yields a transport-independent flow $p$ with weakly smaller dominant energies, and hence reduces every flow to a transport-independent flow. Transport-independent flows are the flow-level analogue of independent arcs below.
+ \item \emph{Independent completion and transfer.} Given a transport-independent flow $q$ on strongly connected $G$, \texttt{independent\_completion} (\texttt{Completion.lean}) produces a pure bipartite strongly connected graph $H$ on the same vertex set with $\mathrm{IndependentArcs}\,H$, with $q$ again a flow, and with every tree family $\beta\in\calF(H)$ respecting the original support ($\mathrm{Respects}\,q\,\beta$). If $\beta$ is dominant on $H$ at the exported head cost $\mathrm{headData}(h)$, then \texttt{transfer} (\texttt{Transfer.lean}) produces a dominant family $\alpha$ of $G$, respecting the same support, with exactly equal energy: $\mathrm{energy}(S,\mathrm{headData}(h),q,\alpha)=\mathrm{energy}(S,\mathrm{headData}(h),q,\beta)$ on the common vertex set. Thus it suffices to treat strongly connected pure bipartite graphs with independent arcs on the same $N$.
+ \item \emph{Relay elimination and embedding.} On a graph with independent arcs and left side $S$ of size $k$, at most $k-1$ exceptional arcs per direction can occur. Let $B$ be the set of exceptional \emph{right} vertices arising from both directions, so $|B|\le 2(k-1)$; every right vertex $c\notin S\cup B$ is a \emph{relay}: it has a unique predecessor and a unique successor in $G$. \texttt{thin\_flow} (\texttt{Thin.lean}) removes the redundant transit weight on relay vertices: one rescaling parameter per active right vertex beyond the relay channels eliminates the extra balance equations without changing the energy of any dominant family. The resulting flow has at most $|B|+(k-1)\le 3k-3$ active right vertices, so the active vertex set $S\cup(\text{active right vertices})$ has cardinality at most $k+(2k-2)+(k-1)=4k-3$, and its costs are head costs $\mathrm{headData}(h)$ because pure bipartite arc costs split into a tail row and a column head, and the tail row telescopes against any flow.
+\end{enumerate}
+Applying $\mathrm{BoundedHead}\,k\,(4k-3)$ on the bounded independent-arc graph with the exported head cost $\mathrm{headData}(h)$ produces a winning dominant family $\beta'$. The cross-vertex-set lifting \texttt{embed\_winner} (\texttt{Embedding.lean:134}, applied in \texttt{Bounded.lean:79}) first promotes $\beta'$ back to a dominant family $\beta$ of the original-order ($N$-vertex) independent-arc graph with the original flow $q$, and then, on this common vertex set, \texttt{transfer} (\texttt{Transfer.lean}, applied in \texttt{Bounded.lean:116--118}) migrates $\beta$ back to a dominant family $\alpha$ of $G$ with the same energy. Finally the $\mathrm{HeadTest}$ interface (\texttt{Localization.lean}) together with \texttt{mixed\_iff\_independent} yields the mixed potential on $(G,S,d)$ for every $d$.
+\end{proof}
+
+\begin{corollary}[The three-vertex side is bounded by nine vertices]
+\label{cor:nine}
+$\mathrm{MixedAt}\,3\iff\mathrm{BoundedHead}\,3\,9$.
+Moreover $\neg\mathrm{MixedAt}\,3$ holds if and only if there exist $K\le9$, a strongly connected pure bipartite digraph $H$ on $K$ vertices with cut $T$, $|T|=3$, both sides nonempty, independent arcs, a flow $q$, and a head cost $h$ such that every dominant family $\beta$ has energy $\sum_e q_e(1_T(e_1)-1_T(e_2))(G^\beta_{e_1}(h)+h_{e_2})<0$.
+\end{corollary}
+
+For the three-vertex side, the exception bound becomes a purely combinatorial shape condition. With $|S|=3$, an independent-arc graph has at most two exceptional arcs in each direction (transporting from sources to $S$ and in the swapped direction); every right vertex outside the exception set is a relay, with a unique predecessor and a unique successor; the exception set accounts for both incoming and outgoing branches; and no pair of distinct sources shares two distinct common destinations. This yields a finite certificate filter: it suffices to exhibit, for each bounded graph, a finite list of dominant families such that for every choice of one simple directed cycle per family, the zero vector lies in the convex hull of the corresponding cycle rows; convex separation of head costs then produces the mixed potential for all head data. In this formulation the three-vertex problem is reduced to a finite set of explicit graph shapes, and the next section eliminates even that enumeration.
+
+\subsection{Gate~2: unique-predecessor pure bipartite cuts are unconditional}
+\label{sec:gate2}
+
+\begin{theorem}[Unique-predecessor single-family theorem]
+\label{thm:unique_in}
+Let $G$ be a strongly connected pure bipartite digraph with cut $S$, both sides nonempty, and suppose every right vertex $r\notin S$ has a unique predecessor in $G$: there is exactly one $a$ with $G(a,r)$. Then for every $d\in\R^{V\times V}$ there exist a single strictly dominant family $\alpha\in\calD(G)$ and a potential $\psi\in\R^V$ satisfying the single-family binary-cut inequality
+\[
+ \psi_a-\psi_b\;\le\;\big(1_S(a)-1_S(b)\big)\big(G^\alpha_a(d)+d_{a,b}\big)
+ \qquad\text{on every arc }(a,b).
+\]
+Consequently, for every $W>0$ the \emph{same} single family $\alpha$ (no mixture needed) satisfies the binary-cut bound and Eq.\,(8) for the designated cut observable $Q=\mathrm{adjObs}(W,1_S)/\pi(W)$, uniformly in the rates and in both cardinalities. This is the covariance inequality for that single cut observable; it does not assert Conjecture~C for arbitrary data.
+\end{theorem}
+\begin{proof}[Sketch]
+Take $\alpha$ to be a lexicographic dominant family (maximizing all tree scores in a common arc weight $d$) and set $\psi(r)=0$ for $r\in S$ and $\psi(r)=-(G^\alpha_{p(r)}(d)+d_{p(r),r})$ for $r\notin S$, where $p(r)$ is the unique predecessor of $r$. For an arc $a\to r$ with $a\in S$, bipartiteness forces $r\notin S$ and uniqueness of the predecessor gives $a=p(r)$; the inequality reduces to an identity. For an arc $a\to b$ with $a\notin S$, bipartiteness forces $b\in S$, so $1_S(a)-1_S(b)=-1$ and the inequality becomes $G^\alpha_a(d)+d_{a,b}\le G^\alpha_{p(a)}(d)+d_{p(a),a}$. To see this, take the rooted tree $T$ of $\alpha$ at root $a$ and use that $p(a)$ is the unique in-neighbor of $a$: every non-root vertex of $T$, in particular the out-neighbor $b$ of $a$, reaches $a$ through $p(a)$, so $T$ contains the arc $p(a)\to a$ and $b$ reaches $p(a)$. Adding the arc $a\to b$ and deleting the arc $p(a)\to a$ reroots $T$ from $a$ to $p(a)$, producing a rooted tree $U$ at $p(a)$ with $\mathrm{score}(U,d)+d_{p(a),a}=\mathrm{score}(T,d)+d_{a,b}$ (the rerooting identity \texttt{change\_root\_unique\_in}, \texttt{Relay.lean:70--85}). Since $\alpha$ is dominant at the root $p(a)$, $\mathrm{score}(U,d)\le G^\alpha_{p(a)}(d)$, which is the desired inequality.
+\end{proof}
+
+%==============================================================================
+\section{All-\texorpdfstring{$N$}{N} Binary Cuts by Zero-Weight Sink-Component Induction}
+\label{sec:alln_cuts}
+%==============================================================================
+
+The preceding finite reduction still leaves a bounded finite check at $k=3$. We now remove it entirely.
+
+\subsection{Signed normalization and the zero-weight subgraph}
+
+Let $G$ be any finite strongly connected loopless digraph, $S\subseteq V$ any cut (not necessarily pure bipartite), and $d\in\R^{V\times V}$. The strategy is to prove the mixed potential of \cref{eq:mixed_cut} by induction on the number of arcs on which the cost is nonzero, after normalizing signs relative to $S$.
+
+\begin{definition}[Signed costs, zero graph, sink component]
+A cost $d$ is \emph{$S$-signed} if for every arc $(a,b)$: $a\in S\Rightarrow d_{a,b}\ge0$ and $a\notin S\Rightarrow d_{a,b}\le0$. Its \emph{zero graph} is $G_0(d)=\{(a,b)\in G:d_{a,b}=0\}$. A \emph{sink} of a digraph $H$ on a vertex set $C$ is a nonempty subset $C$ that is closed under all arcs of $H$, on which $H$ is strongly connected.
+\end{definition}
+
+\begin{lemma}[Row translation telescopes]
+\label{lem:row_translation}
+For any function $t\colon V\to\R$, let $d'_{a,b}=d_{a,b}-t_a$. Then for every tree family $\alpha$ and every arc $(a,b)$ of $G$,
+\[
+ G_a^\alpha(d')+d'_{a,b}=G_a^\alpha(d)+d_{a,b}-\sum_{x\in V}t_x,
+\]
+and consequently for every circulation $q$
+\[
+ \sum_{a,b} q_{a,b}(1_S(a)-1_S(b))\big(G_a^\alpha(d')+d'_{a,b}\big)
+ =\sum_{a,b}q_{a,b}(1_S(a)-1_S(b))\big(G_a^\alpha(d)+d_{a,b}\big).
+\]
+Hence adding a row constant to $d$ changes neither the mixed potential statement nor the circulation energy.
+\end{lemma}
+\begin{proof}
+In an in-arborescence rooted at $r$, each vertex $x\neq r$ occurs exactly once as the tail of its parent arc and $r$ never occurs, so
+$\sum_{(a,b)\in E}M^\alpha_{r,(a,b)}(-t_a)=-\big(\sum_x t_x-t_r\big)$ and therefore $G_r^\alpha(d')=G_r^\alpha(d)-\big(\sum_x t_x-t_r\big)$. Adding $d'_{r,b}=d_{r,b}-t_r$ cancels $t_r$ and gives the first identity. For the second, the difference of the two sums is $-\sum_x t_x\sum_{a,b}q_{a,b}(1_S(a)-1_S(b))$, and $\sum_{a,b}q_{a,b}(1_S(a)-1_S(b))=\sum_a 1_S(a)(\sum_b q_{a,b}-\sum_b q_{b,a})=0$ by Kirchhoff balance.
+\end{proof}
+
+Choosing in each row $t_a$ to be the minimum of $d_{a,x}$ when $a\in S$ and the maximum when $a\notin S$ transforms any cost into an $S$-signed one without changing the circulation energy against any flow. We may therefore assume $d$ is $S$-signed.
+
+\begin{lemma}[Exit shifts preserve the signed structure]
+\label{lem:exit_shift}
+Let $C\subseteq V$ be a sink of $G_0(d)$ with $C\neq V$, and let $\mathrm{exit}_C(a,b)=1$ if $a\in C,b\notin C$ and $0$ otherwise. Fix a flow $q$. There exists $t\in\R$ (depending on $q,C,d$, not necessarily nonnegative) such that $d'=d-t\,\mathrm{exit}_C$ is still $S$-signed, has strictly fewer nonzero arcs than $d$ (at least one exit arc becomes zero, and no old zero becomes nonzero because $C$ is closed in the zero graph), and satisfies $t\cdot\Delta_S(C;q)\ge0$, where
+\[
+ \Delta_S(C;q):=\sum_{a,b}q_{a,b}\big(1_S(a)-1_S(b)\big)\big(\mathrm{floor}_C(a)+\mathrm{exit}_C(a,b)\big),\qquad
+ \mathrm{floor}_C(r)=\1_{r\notin C}.
+\]
+Moreover $\Delta_S(C;q)=\sum_{a,b\in C}q_{a,b}\big(1_S(b)-1_S(a)\big)$.
+\end{lemma}
+\begin{proof}[Proof sketch]
+Every exit arc from $C$ has nonzero $d$ because $C$ is a sink of $G_0(d)$; exits whose tail lies in $S$ have $d\ge0$, and exits whose tail lies outside $S$ have $d\le0$. Shifting by $t$ subtracts $t$ from every exit, so sign preservation requires $t\le\min\{d(e):e\in L\}$ and $t\ge\max\{d(e):e\in R\}$, where $L$ and $R$ are the two classes of exit arcs. If $L$ is nonempty and $\Delta_S(C;q)\ge0$, choose $t$ equal to the smallest value in $L$ (so $t\ge0$); if instead $L$ is empty or $\Delta_S(C;q)<0$, then $R$ is nonempty (strong connectivity supplies an exit) and $\Delta_S(C;q)\le0$, and one chooses $t$ equal to the largest value in $R$ (so $t\le0$). In both cases the sign condition is preserved, at least one exit becomes zero, and $t\cdot\Delta_S(C;q)\ge0$. The telescoping identity follows by applying the divergence identity to the potential $p(x)=0$ on $C$ and $p(x)=1_S(x)$ outside $C$. Note that arcs with both endpoints on the same side of $S$ have zero cut coefficient $1_S(a)-1_S(b)=0$: they do not contribute to the energy, but they remain part of the zero graph and of the tree optimization.
+\end{proof}
+
+\subsection{The induction and the all-\texorpdfstring{$N$}{N} theorem}
+
+\begin{theorem}[All-$N$ binary-cut mixed potential]
+\label{thm:all_n_cuts}
+Let $N\ge1$, let $G$ be any finite strongly connected loopless digraph on $V$, let $S\subseteq V$ be any subset, and let $d\in\R^{V\times V}$. Then there exist $\theta\in\Delta(\calU(G))$ and $\psi\in\R^V$, \emph{independent of the rates}, such that \cref{eq:mixed_cut} holds for every arc of $G$. In particular this holds for all $2^N-2$ nontrivial binary cuts ($S\neq\varnothing,V$) and with no bipartiteness or cardinality hypothesis.
+\end{theorem}
+\begin{proof}
+Fix a finite strongly connected loopless digraph $G$, a subset $S\subseteq V$, and a flow $q$. By \cref{lem:row_translation} we normalize $d$ to be $S$-signed without changing any energy. We prove by strong induction on the number $k$ of arcs with $d_{a,b}\neq0$ the following statement, for every $S$-signed $d$ with $k$ nonzero arcs: there exists an arc weight $w\colon E\to\R_{\le0}$, vanishing on the zero graph $G_0(d)$, such that every tree family $\alpha$ maximizing the $w$-score at every root satisfies $\calE_\alpha(q;1_S,d)\ge0$. The induction is taken with $G,S,q$ fixed and only $d$ allowed to change. Selecting a family by lexicographic dominance for the final weight $w$ then gives a strictly dominant (hence uniquely constructable) family $\alpha$ maximizing $w$, and the mixed potential follows from the flow duality and convex separation of Section~\ref{sec:minimax}. Same-side arcs of $S$ have cut coefficient $1_S(a)-1_S(b)=0$: they do not contribute to the energy but remain in the zero graph and in the tree optimization.
+
+\emph{Base case: $G_0(d)$ is strongly connected.} Take $w=0$ on $G_0(d)$ and $w=-1$ on arcs with $d\neq0$. Every root admits an in-arborescence inside the strongly connected graph $G_0(d)$ with $w$-score $0$, whereas any rooted tree using a nonzero-$d$ arc has $w$-score at most $-1$. Hence every maximizing rooted tree uses only zero arcs, and every maximizing tree family $\alpha$ satisfies $G_r^\alpha(d)=0$ for all roots $r$. For each arc $(a,b)$ with $a\in S$, the coefficient $1_S(a)-1_S(b)\in\{0,1\}$ is nonnegative and $d_{a,b}\ge0$; for $a\notin S$, both $1_S(a)-1_S(b)\in\{-1,0\}$ and $d_{a,b}$ are nonpositive. Thus every summand $q_{a,b}(1_S(a)-1_S(b))(G_a^\alpha(d)+d_{a,b})$ is nonnegative, and $\calE_\alpha(q;1_S,d)\ge0$.
+
+\emph{Inductive step.} If $G_0(d)$ is not strongly connected, it has a proper sink component $C$ ($C\neq V$, nonempty, closed under zero arcs and strongly connected in $G_0(d)$). Since $G$ is strongly connected, some arc of $G$ leaves $C$. Apply \cref{lem:exit_shift} to this $C$, the fixed flow $q$, and the cost $d$, obtaining $t\in\R$ and $d'=d-t\,\mathrm{exit}_C$ that is $S$-signed, has strictly fewer nonzero arcs ($k'<k$), and satisfies $t\,\Delta_S(C;q)\ge0$. Apply the induction hypothesis to $d'$ and obtain $w'\le0$, vanishing on $G_0(d')$, such that every $w'$-maximizing tree family $\alpha$ has $\calE_\alpha(q;1_S,d')\ge0$. Set $w=w'-\mathrm{exit}_C\le0$. Since $C$ is closed under arcs of $G_0(d)$, no zero arc leaves $C$, so $G_0(d)\subseteq G_0(d')$ and $w$ vanishes on $G_0(d)$. Let $\alpha$ be $w$-maximizing (each rooted tree maximizes its $w$-score among all rooted trees at the same root). The exit-penalty lemma then gives both that $\alpha$ is $w'$-maximizing and that $G_r^\alpha(\mathrm{exit}_C)=\mathrm{floor}_C(r)=\1_{r\notin C}$ for every root $r$: any rooted tree has at least $\mathrm{floor}_C(r)$ exit arcs from $C$, and a $w$-maximizer must attain this lower bound. By the induction hypothesis, $\calE_\alpha(q;1_S,d')\ge0$. Since the exit factor is tight and $d=d'+t\,\mathrm{exit}_C$,
+\[
+ \calE_\alpha(q;1_S,d)=\calE_\alpha(q;1_S,d')+t\,\Delta_S(C;q)\ge0.
+\]
+This completes the induction. Note that the bound holds for the fixed flow $q$ and cut $S$; combining with the duality of Theorem~\ref{thm:minimax} yields the rate-independent mixed potential for every $d$.
+\end{proof}
+
+\begin{corollary}[Unconditional three-vertex side and its consequences]
+\label{cor:k3_uncond}
+\[
+ \mathrm{BoundedHead}\,3\,9,\qquad \mathrm{MixedAt}\,3,
+\]
+and for every strongly connected pure bipartite $(G,S,d)$ with $|S|=3$ there exist $\theta,\psi$ satisfying \cref{eq:mixed_cut}.
+For every such graph and every $W>0$ there exists a rate-dependent strictly dominant family $\alpha$ satisfying the covariance bound Eq.\,(8) with $Q=\mathrm{adjObs}(W,1_S)/\pi(W)$. The mixture $\theta$ and potential $\psi$ are independent of $W$.
+\end{corollary}
+
+\begin{corollary}[All-$N$ binary-cut covariance bound]
+\label{cor:all_n_binary_eq8}
+Let $N\ge1$, let $G$ be any loopless strongly connected digraph on $V$, let $S\subseteq V$ be any subset, and let $d\in\R^{V\times V}$. Then there exist $\theta\in\Delta(\calU(G))$ and $\psi\in\R^V$, independent of the rates, such that for every $W\in\R_{>0}^E$ there exists a strictly dominant family $\alpha\in\calD(G)$ (which may depend on $W$) satisfying Eq.\,(8) for the observable $Q_r=\mathrm{adjObs}_r(W,1_S)/\pi_r(W)$:
+\[
+ \sum_{r}\pi_r(W)\,Q_r\,\partial_\lambda\ln\pi_r(W)\;\le\;\Cov_{\pi(W)}\big(Q,G^\alpha(d)\big).
+\]
+Thus all $2^N-2$ nontrivial binary cuts satisfy Eq.\,(8) unconditionally for every state count $N$.
+\end{corollary}
+
+\begin{remark}[Quantifier order and the removed enumeration]
+\Cref{thm:all_n_cuts} supplies one pair $(\theta,\psi)$ per $(G,S,d)$, independent of the rates $W$; then \cref{thm:minimax}(iii)$\Rightarrow$(i) produces a family $\alpha$ that may depend on $W$. It does \emph{not} assert a single family working for all $W$. Before this result, the $k=3$ bounded test had been approached externally by an exhaustive cover of $53{,}717$ bounded graph classes ($\mathrm{BoundedHead}\,3\,9$); the zero-weight sink-component induction proves the statement directly with no enumeration template at all.
+\end{remark}
+
+%==============================================================================
+\section{The Complete Five-State Solution}
+\label{sec:n5}
+%==============================================================================
+
+\begin{figure}[tbp]
+ \centering
+ \resizebox{0.99\textwidth}{!}{\input{figures/fig_proof_mechanisms}}
+ \caption{The two central proof mechanisms. (a)~Zero-weight sink-component induction: after signed row normalization, a proper sink $C$ (closed under zero-cost arcs) of the zero graph receives an exit shift with real parameter $t$ satisfying $t\Delta\ge0$ that creates a new zero arc, preserves old zeros and signs, and changes the energy by a nonnegative term; induction terminates when the zero graph is strongly connected. (b)~Complete five-state kernel census: any counterexample yields a spanning strongly connected support with at most $8$ arcs and an independent flow support; unless it has no $K_4$ minor (already settled in Study~\#20), it is relabelled into one of $306$ $S_5$-orbits; the $K_4$ filter keeps $72$ candidate orbits, split into $10$ excluded by rank obstructions and $62/62$ eligible orbits certified in the kernel.}
+ \label{fig:mechanisms}
+\end{figure}
+
+
+Combining the sparse reduction of Section~\ref{sec:sparse} with a finite kernel-checked census of all remaining sparse supports, we now settle fixed-$(W,d)$ Conjecture~C for $N\le5$ unconditionally.
+
+\begin{theorem}[Five-state Conjecture~C, adjoint, and Eq.\,(8)]
+\label{thm:n5}
+Let $G$ be a loopless strongly connected digraph on $\mathrm{Fin}\,5$, let $W\in\R_{>0}^E$, and let $d\in\R^{5\times5}$. Then:
+\begin{enumerate}[label=(\roman*),nosep,leftmargin=1.6em]
+ \item Conjecture~C holds: $\exists\theta\in\Delta(\calU(G))$ with $\Pi_\pi F(W,d)=\sum_\alpha\theta_\alpha\Pi_\pi G^\alpha(d)$.
+ \item The global adjoint bound holds: for every $v\in\R^5$ and $W>0$, $\exists\alpha\in\calU(G)$ with $u(W,v)^\top F(W,d)\le u(W,v)^\top G^\alpha(d)$.
+ \item Eq.\,(8) holds: for every observable $Q\in\R^5$ there is $\alpha\in\calU(G)$ with
+ \[
+  \sum_{j}\pi_j(W)Q_j\,\partial_\lambda\ln\pi_j(W)\;\le\;\Cov_{\pi(W)}\big(Q,G^\alpha(d)\big).
+ \]
+\end{enumerate}
+The same statements hold for every strongly connected loopless graph on $N\le5$ states (both sides of the bound, and all observables).
+\end{theorem}
+
+\begin{proof}[Proof architecture]
+Apply the sparse strong reduction (\cref{thm:sparse}) to the original rates and data. A counterexample would yield a spanning strongly connected support $G_p$ on $5$ vertices with at most $2N-2=8$ arcs, an independent flow support, a potential $v$, and strict loss for every uniquely constructable family. By the all-$N$ $K_4$-minor theorem of Study~\#20, the support has a $K_4$ minor. We relabel the support (the statements are invariant under conjugation by $S_5$, with uniqueness preserved because edge multiplicities are preserved) and check that every such canonical graph either admits no independent flow support or is covered by finite kernel certificates. The details follow.
+\end{proof}
+
+\subsection{The exact five-state census}
+
+All loopless strongly connected digraphs on $5$ labelled vertices with at most $8$ arcs are enumerated by ordered adjacency bits. The kernel-checked census contains:
+\begin{itemize}[nosep,leftmargin=1.6em]
+ \item exactly $34{,}059$ labelled graphs (the sum of the catalogue orbit sizes);
+ \item exactly $306$ orbits under the symmetric group $S_5$, represented by a catalogue of maximal-score adjacency lists;
+ \item filtering the catalogue by the $K_4$-minor predicate (at least four vertices of undirected degree $\ge3$, i.e.\ $\mathrm{large}$; \texttt{four\_large} in \codepath{N5CompleteC/Degree.lean} proves every five-vertex graph with a $K_4$ minor has at least four such vertices) retains exactly $72$ candidate orbits, all of which lie in the union of $10$ \emph{excluded} orbits and $62$ \emph{eligible} orbits.
+\end{itemize}
+For each of the $10$ excluded orbits, an explicit rank obstruction shows that no positive circulation on the graph can have an independent flow support: after choosing subsets $A,B\subseteq V$ and a root $r$, the divergence-plus-observable linear map has a kernel direction supported on the positive arcs for every flow; we call these orbits identically singular. For the $62$ eligible orbits, the kernel proves that every strictly positive circulation $q$, every potential $v$, and every datum $d$ admit a uniquely constructable family $\alpha$ with $\calE_\alpha(q;v,d)\ge0$.
+
+\paragraph{Certificate scheme for the $62$ eligible orbits.}
+Each eligible graph is handled at the level of its finite support data as follows.
+\begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
+ \item \emph{Charts.} A chart selects, for each vertex, one outgoing datum as the base map and leaves at most three free arc data; every arc of the graph is either a base arc or one of the free arcs. A candidate parent map is encoded in the chart as an integer $5\times3$ matrix recording which free arcs it uses; validity requires the free arcs to be distinct and loopless and every non-free parent to be the base arc. The evaluation of a family in the chart is an integer linear form in the three free coordinates.
+ \item \emph{Integer witness points and losses.} A point consists of a positive integer mass and a $5\times3$ integer matrix; a witness consists of a parent-map code and an integer normal vector in $\mathbb Z^3$. A witness certifies by kernel evaluation that its encoded family is a rooted spanning-tree family and strictly maximizes the integral score among all rooted trees, independently of the polynomial certificates. A loss statement says that every listed witness point has negative value against the relevant circulation observable and bias; any positive integer mixture of loss points then has negative value.
+ \item \emph{Cone certificates and convolution identities.} Cone and convolution certificates are checked in integer arithmetic. For a fixed chart, the circulation cone is generated by nonnegative ray coordinates; a positive-coefficient polynomial identity (verified by product expansion and monomial cancellation) forces a weighted sum of the gap values to vanish. Under a strict loss every term has nonpositive sign and at least one is strictly negative, a contradiction; thus no strict loss exists on that chart and cone. This is a finite identity check, not an appeal to homogeneity or to a finite-ray argument.
+ \item \emph{Hard orbits.} Orbits $293$ and $300$ require additional witness points and loss statements: they are handled with enlarged point lists and extra cone certificates. Orbit $305$ is covered by the regular chart certificate with the same scheme as the other eligible orbits.
+\end{enumerate}
+All arithmetic in these certificates is integer arithmetic evaluated in the Lean kernel (no native evaluation); the census counts, orbit sizes, split, and the orbit-by-orbit coverage are themselves kernel-checked declarations.
+
+\begin{proposition}[No strict counterexample on independent sparse five-vertex supports]
+\label{prop:no_ce_n5}
+Let $G$ be a loopless strongly connected digraph on $\mathrm{Fin}\,5$ with at most $8$ arcs and a $K_4$ minor, and let $p$ be a strictly positive circulation on $G$ that admits an independent flow support (that is, there exists $w\in\R^5$ such that $(w,p)$ is independent). Then for every potential $v\in\R^5$ and every datum $d$ there exists a uniquely constructable family $\alpha$ with $\calE_\alpha(p;v,d)\ge0$; equivalently \emph{winning} means the existence of such a uniquely constructable family (it does not assert uniqueness of the winning family). The $10$ singular orbits admit no independent flow support, so they cannot fall under the hypothesis; full Conjecture~C for all graphs follows by combining this proposition with the sparse reduction, which produces the required independent support.
+\end{proposition}
+
+\begin{corollary}[Sharp dimensional separation at $N=5$]
+\label{cor:separation}
+Rate-only Conjectures~A and~B fail at $N=5$ (the minimal witness $G_{5,8}$ of Study~\#20), whereas fixed-$(W,d)$ Conjecture~C, the global adjoint bound, and Eq.\,(8) hold unconditionally for every loopless strongly connected graph with $N\le5$. The logical implication $\mathrm{A}\iff\mathrm{B}\subsetneq\mathrm{C}'\implies\mathrm{C}$ is therefore realised within the same five-state universe: $G_{5,8}$ refutes A and B at the explicit rate vector in $\{1,2\}^8$ but satisfies C at every rate and every data.
+\end{corollary}
+
+%==============================================================================
+\section{All-\texorpdfstring{$N$}{N} Multilevel Potentials, Single-Source Marginals, and Local Support Bounds}
+\label{sec:multilevel}
+%==============================================================================
+
+\subsection{Cycle-aligned multi-level potentials}
+\label{sec:cycle_aligned}
+
+Let $v\in\R^V$ be an arbitrary vertex potential, not restricted to binary cut indicators. The appropriate all-$N$ generalization requires a cycle-wise sign alignment of the data.
+
+\begin{definition}
+For a strongly connected digraph $G$, potential $v\in\R^V$, and data $d\in\R^{V\times V}$, say that $(v,d)$ is \emph{cycle-aligned} if for every simple directed cycle $C$ and all vertices $i,j$ on $C$,
+\[
+ 0\;\le\;(v_i-v_j)\,d_{i,\mathrm{next}(i)},
+\]
+where $\mathrm{next}(i)$ is the successor of $i$ on $C$. More generally $(v,d)$ is cycle-aligned up to a row shift $t\in\R^V$ if $(v,d-t\circ\mathrm{tail})$ is cycle-aligned.
+\end{definition}
+
+\begin{theorem}[All-$N$ cycle-aligned potentials and Eq.\,(8)]
+\label{thm:cycle_aligned}
+Let $G$ be strongly connected, $v\in\R^V$, $d\in\R^{V\times V}$, and $t\in\R^V$. Suppose $(v,d-t\circ\mathrm{tail})$ is cycle-aligned. Then there exist $\theta\in\Delta(\calU(G))$ and $\varphi\in\R^V$, independent of the rates, satisfying \cref{eq:potential}. Consequently, for every $W>0$ there exists a rate-dependent strictly dominant family $\alpha$ satisfying Eq.\,(8) for $Q=\mathrm{adjObs}(W,v)/\pi(W)$, i.e.
+\[
+ \sum_r\pi_r(W)\frac{\mathrm{adjObs}_r(W,v)}{\pi_r(W)}\,\partial_\lambda\ln\pi_r(W)
+ \;\le\;\Cov_{\pi(W)}\big(Q,G^\alpha(d)\big).
+\]
+\end{theorem}
+\begin{proof}[Sketch]
+Row translations cancel in every circulation energy (\cref{lem:row_translation} adapted to a potential $v$), so we pass to the shifted cycle-aligned data. The proof repeats the zero-graph sink-component induction of \cref{thm:all_n_cuts}: at a sink $C$ of the zero graph, every exit arc from $C$ has a nonzero cost; the cycle-alignment ensures that for every exit arc the product $(v_a-v_b)d_{a,b}$ behaves like a sign relative to the extrema of $v$ on cycles, and one can shift all exits by $t\in\R$ with $t\,\mathrm{delta}\ge0$, preserving cycle alignment and decreasing the nonzero count. A concrete criterion follows: if for every vertex $a$, either $d$ is constant on its outgoing arcs, or $v_a$ is a maximum on every simple cycle through $a$, or $v_a$ is a minimum on every simple cycle through $a$, then the cycle-aligned hypothesis holds and hence the adaptive bound holds for every data with that sign pattern.
+\end{proof}
+
+\subsection{Common single-source marginals}
+\label{sec:marginals}
+
+The binary-cut and cycle theorems prescribe one mixture that works for all rates on a symmetric functional of the perturbation. The next result is stronger in a different direction: it reproduces an entire row of the edge-marginal matrix simultaneously for all roots.
+
+\begin{theorem}[Common single-source marginals]
+\label{thm:marginals}
+Let $G$ be strongly connected, $W>0$, and fix a source $x\in V$. There exists a single mixture $\theta\in\Delta(\calU(G))$, depending on $W$ and $x$ only, such that for all roots $r\in V$ and all destinations $b\in V$,
+\[
+ P_{r,(x,b)}(W)\;=\;\sum_{\alpha\in\calU(G)}\theta_\alpha\,M^\alpha_{r,(x,b)}.
+\]
+\end{theorem}
+\begin{proof}[Sketch]
+Reverse all arcs and look at rooted in-trees toward $x$ in the reversed graph with reversed balanced-flux weights. Decompose each such tree into branches: the children of $x$ split the remaining vertices into disjoint subtrees. For each reversed rooted tree $T$, prescribe the paths from $x$ outward in a dominant family of the original graph (the path-prescription lemma), producing a uniquely constructable family whose factor matrix records the branch structure. A harmonic averaging argument over the branch labels shows that the weighted average of the resulting family incidence matrices equals the $x$-row of the edge marginals for every root, because both sides satisfy the same incoming harmonic equations at every vertex and agree at the boundary $x$; the adjoint identity for the reversed flow supplies the normalization. Summing over the fiber of the branch map gives one probability distribution $\theta$ on $\calU(G)$.
+\end{proof}
+
+\begin{corollary}[One nonconstant outgoing row]
+\label{cor:one_row}
+Let $x\in V$. There exists a mixture $\theta\in\Delta(\calU(G))$ (depending on $W$) such that for every $d\in\R^{V\times V}$ which is constant on the outgoing arcs of every vertex $a\neq x$, one has
+\[
+ F(W,d)=\sum_{\alpha\in\calU(G)}\theta_\alpha G^\alpha(d).
+\]
+Hence Conjecture~C holds for every data $d$ whose restriction to $G$ is of the form $d_{a,b}=k_a$ for all $a$ in at most all but one row (the data are arbitrary on one chosen row and constant on every other row).
+\end{corollary}
+
+\subsection{Local support bounds}
+\label{sec:local_support}
+
+The support cardinality bound $2N-2$ of \cref{lem:card_le} is the global case of a local linear-algebraic bound that is useful in the six-state census.
+
+\begin{theorem}[Local support bound]
+\label{thm:local_support}
+Let $q\in\Circ_{\ge0}(G)$, $v\in\R^V$, and suppose $(v,q)$ is independent. Let $s\subseteq\supp q$ and let $A,B\subseteq V$ be nonempty with
+\[
+ \forall (a,b)\in s:\qquad a\in A,\quad b\in A,\quad a\in B.
+\]
+Then
+\[
+ |s|+2\;\le\;|A|+|B|.
+\]
+In particular, taking $A=B=V$ recovers $|\supp q|\le2N-2$; taking $B$ to be the set of tails and $A$ the set of endpoints of $s$ gives the \emph{local} form $|E|+2\le|V_{\mathrm{endpoints}}|+|V_{\mathrm{tails}}|$. Moreover an independent support has no positive loop.
+\end{theorem}
+\begin{proof}
+Consider the linear map $\Phi$ from arc functions on $s$ to divergence values on $A\setminus\{a_0\}$ times tail-observable values on $B\setminus\{b_0\}$ for fixed $a_0\in A$, $b_0\in B$. If a vector is in the kernel of $\Phi$, extending by zero outside $s$ makes the divergence vanish on $A\setminus\{a_0\}$ and the tail observable on $B\setminus\{b_0\}$. Since every arc in $s$ lies inside $A$ and has tail in $B$, the divergence at $a_0$ equals minus the sum of the remaining divergence entries (which sum to zero), and the tail observable at $b_0$ equals minus the sum of the remaining observable entries (because the sum of all tail observables of a circulation is zero). Hence the extension has zero divergence and zero observable everywhere, and independence forces it to vanish. Therefore $\Phi$ is injective, so
+\[
+ |s|\;\le\;\dim\big(\R^{A\setminus\{a_0\}}\times\R^{B\setminus\{b_0\}}\big)=(|A|-1)+(|B|-1),
+\]
+giving $|s|+2\le|A|+|B|$.
+\end{proof}
+
+\begin{corollary}[Local sparsity of $(v,q)$]
+If $(v,q)$ is independent, then for every nonempty $B\subseteq V$ (the set of tails), writing $s_B=\{(a,b)\in\supp q:a\in B\}$ for the arcs of $\supp q$ whose \emph{tail} lies in $B$, one has
+\[
+ |s_B|+2\;\le\;|B|+\big|B\cup\pi_2(s_B)\big|,
+\]
+where $\pi_2$ is the projection to the head coordinate. Indeed one applies \cref{thm:local_support} with $A=B\cup\pi_2(s_B)$ and this $B$, both nonempty. Every strict counterexample can be chosen locally sparse in this sense; in particular it has no positive loop and satisfies $|\supp q|\le2N-2$.
+\end{corollary}
+
+%==============================================================================
+\section{External Exact Evidence and Obstructions for Six States}
+\label{sec:external}
+%==============================================================================
+
+All statements in this section are \textbf{external exact-arithmetic computations}; they are not Lean kernel theorems, the corresponding scripts are not distributed in the repository, and their status in the project records is \emph{partial}. They are reported because they quantify the frontier and because they exhibit a concrete obstruction to a natural proof strategy.
+
+\begin{figure}[tbp]
+ \centering
+ \resizebox{0.99\textwidth}{!}{\input{figures/fig_external_census}}
+ \caption{External six-state sparse census ($m\le10$ arcs, exact integer/rational replay; not kernel-checked). (a)~Funnel from all $7{,}520$ strongly connected $S_6$-classes to the $2{,}201$ externally certified classes; $563$ ten-arc classes remain open. (b)~Coverage by arc count and the nine-arc $N=6$ class $1722$ (underlying undirected $K_{3,3}$, containing a $K_4$ subdivision) with its $7{,}200$-path three-level obstruction.}
+ \label{fig:external}
+\end{figure}
+
+\subsection{Census of loopless strongly connected six-vertex digraphs with at most ten arcs}
+
+Up to vertex permutations, there are $7{,}520$ loopless strongly connected digraphs on $6$ vertices with at most $10$ arcs: $1$ with $6$ arcs, $10$ with $7$ arcs, $165$ with $8$ arcs, $1{,}281$ with $9$ arcs, and $6{,}063$ with $10$ arcs. Among them, $3{,}608$ carry a $K_4$ minor ($21$ at $m=8$, $410$ at $m=9$, $3{,}177$ at $m=10$). The local support bound of \cref{thm:local_support} rules out $844$ of these ($17$ at $m=9$ and $827$ at $m=10$), because they admit no independent flow support. This leaves $2{,}764$ candidates with independent flow supports ($21$ at $m=8$, $393$ at $m=9$, $2{,}350$ at $m=10$).
+
+External exact-arithmetic certificates establish the adaptive bound for all positive rates on $2{,}201$ of the $2{,}764$ candidates:
+\begin{itemize}[nosep,leftmargin=1.6em]
+ \item every $8$-arc candidate ($21/21$) and every $9$-arc candidate ($393/393$);
+ \item $1{,}787$ of the $2{,}350$ ten-arc candidates;
+ \item $563$ ten-arc candidates remain unresolved.
+\end{itemize}
+The proof methods recorded for the $2{,}201$ classes are: direct rational matrix identities ($1{,}774$), matrix splitting ($401$), rate-cone certificates at $9$ arcs ($18$), two expanded cone decompositions ($1+1$), ordered-ray checks ($1$), facet certificates ($4$), and one squared correction ($1$). The certificate logic is external exact arithmetic: every positive balanced flow decomposes into directed cycles; tree-sum polynomials in nonnegative cycle weights have a common mass at each root; row scaling preserves the marginal matrix; on each indicated cone every homogeneous coefficient either admits a common $\calU$-mixture or satisfies the zero-sum observable bound on every pair of orthants; five separate complete rational facet checks ($22,21,21,21,22$ normals; $4,2,1,2,5$ squares) permit corrections by nonnegative squares.
+
+Exact replay statistics: $2{,}764$ orbits processed, $100{,}768$ tests over all data directions $d$, $185{,}478$ terms, $2{,}175$ polynomial cases, $14{,}136$ tests over all circulation directions $q$; zero negative instances and zero strict losses in a $44{,}224$-sample baseline probe and a $56{,}544$-direction focused probe ($9{,}552$ zero optima). A proposed cycle-shift rule was also tested ($5{,}544$ instances, $10{,}119$ steps, $5{,}741$ family instances) with zero failures.
+
+\subsection{The nine-arc \texorpdfstring{$K_{3,3}$}{K3,3} class and its three-level obstruction}
+
+The graph $H_6$ on vertices $0,\dots,5$ with arcs
+\[
+ (0,1),(1,2),(2,3),(3,4),(4,5),(5,0),(0,3),(1,4),(2,5)
+\]
+has underlying undirected graph $K_{3,3}$ with bipartition $\{0,2,4\}\cup\{1,3,5\}$; it contains a $K_4$ subdivision as a subgraph and hence has a $K_4$ minor, but is not itself a $K_4$ subdivision. It is the external census class indexed $1722$. With flow $q=(7,4,3,4,7,8,1,3,1)$ (total mass $38$), potential $v=(0,2,1,2,1,0)$, and data $d=(11,17,21,15,13,5,9,19,1)$, the flow support is independent and the graph has $13$ uniquely constructable families.
+
+An exact external search over all choices of a proper zero-graph sink and all common exit shifts that add one zero arc, retain old zeros, and have nonnegative shift times slope terminates with the following three-level obstruction: the search has $226$ states and $7{,}200$ stepwise nonnegative exit-shift paths; $4{,}320$ paths reach a dead end (the zero graph is not strongly connected and no admissible shift continues), while the $2{,}880$ terminal paths all end with negative raw residual, distributed as $-66$ ($1{,}152$ paths) and $-10$ ($1{,}728$ paths). The best raw residual among all $13$ uniquely constructable families is $+170$, and the $13$ residual values are $-10,-32,170,44,-44,-72,-72,-28,-28,-42,12,-68,-82$. This shows that the \emph{direct} cycle exit-shift strategy cannot prove the adaptive bound on this particular candidate $(v,q,d)$; it does \emph{not} refute Conjecture~C, and a direct shift failure is not a counterexample. Class $1722$ is itself covered for all positive rates by a separate external nine-arc rate-cone certificate, and the remaining $563$ unresolved external classes are all ten-arc.
+
+%==============================================================================
+\section{Discussion, Relation to Study \#20, and Open Problems}
+\label{sec:discussion}
+%==============================================================================
+
+The two studies together give a complete picture of the Fancher--Horowitz hierarchy in the range where it can be settled by current methods. Study~\#20~\cite{FormalChemStudy20} established the rate-only dimension and minor thresholds, the adjoint collapse, the all-$N$ cut families at $\min\le2$, the Gibbs/exposure theory, and SI Theorem~1. The present work supplies: (a) the exact circulation minimax formulation of fixed-$(W,d)$ Conjecture~C, with a rate-independent mixture/potential dual certificate and an arc-wise elimination of the perturbation data; (b) the sparsification theorem reducing any counterexample to at most $2N-2$ arcs with independent support and a $K_4$ minor; (c) the bounded-head reduction for arbitrary side size, the $k=3$ shape/obstruction equivalence, and the unconditional unique-predecessor theorem; (d) the zero-weight sink-component induction, which proves the mixed binary-cut potential for every strongly connected digraph and every cut, eliminating all $53{,}717$ bounded graph templates; (e) the complete verification of Conjecture~C for all $N\le5$, proving a strict dimensional separation between rate-only and fixed-$(W,d)$ levels; and (f) all-$N$ cycle-aligned, single-source-marginal, one-row, and local-support results.
+
+\paragraph{Open problems.}
+\begin{enumerate}[label=\textbf{\arabic*.},nosep,leftmargin=1.6em]
+ \item \textbf{General fixed-$(W,d)$ Conjecture~C for $N\ge6$.} By \cref{thm:sparse}, if a counterexample exists, then there exists a sparse strongly connected spanning subgraph counterexample with at most $2N-2$ arcs that carries a $K_4$ minor and admits an independent flow support. For $N=6$ and $m\le10$, the external census leaves only $563$ ten-arc classes unresolved and finds no counterexample; no kernel theorem covers these $563$ classes yet. A kernel formalization of the six-state census (or a human uniform proof on the remaining sparse families) is the next step.
+ \item \textbf{All-$N$ multilevel potentials beyond cycle alignment.} The cycle-aligned condition of \cref{thm:cycle_aligned} is sufficient but not necessary. Whether the adaptive bound holds for every $(v,d)$ on every strongly connected digraph is exactly general Conjecture~C by \cref{thm:minimax}. An intermediate goal is to enlarge the class of potentials beyond binary cuts, cycle-aligned, and one-row data.
+ \item \textbf{Sparse support classification at arbitrary $N$.} The local support bound $|s|+2\le|A|+|B|$ is sharp on small graphs; classifying independent flow supports with at most $2N-2$ arcs at arbitrary $N$ could yield a structural proof of the sparse case without enumeration.
+ \item \textbf{Integrality and SI Theorem~1.} SI Theorem~1 for all $N$ is already kernel-proved in Study~\#20; the present arc-mixture and sparse-reduction machinery suggests an alternative route through circulation cone faces, worth comparing for conceptual value.
+\end{enumerate}
+
+%==============================================================================
+\section{Verification and Artifacts}
+\label{sec:verification}
+%==============================================================================
+
+\subsection{Lean~4 module inventory: 66 new modules in five batches}
+\label{sec:inventory}
+
+All results labelled \emph{kernel} are proved in Lean~4.36.0 with Mathlib~4.36.0 under the standard axiom profile. The five new batches comprise $66$ modules, $15{,}814$ lines and $544$ public theorem declarations; the directory \codepath{lean/Conjectures/FancherHorowitz/} now contains $126$ \texttt{.lean} files ($60$ pre-existing + $66$ new), $40{,}832$ lines ($25{,}018 + 15{,}814$), and $1{,}006$ source-level theorem declarations ($462$ pre-existing + $544$ new). The batches were merged into \texttt{origin/main} at commits \texttt{ac4941d2} (batch~1), \texttt{8e9e40c0} (batch~2), \texttt{af216f5b} (batch~3), \texttt{395667f9} (batch~4), and \texttt{4790f187} (batch~5), while the merge commit of the present state is \texttt{e2026c9f}. All modules compile under \lean{autoImplicit=false} and \lean{relaxedAutoImplicit=false}; finite enumerations use kernel evaluation only (no \texttt{native\_decide}); there are zero \texttt{sorry}, \texttt{admit}, custom axioms, or nonstandard axiom dependencies.
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\renewcommand{\arraystretch}{1.03}
+\caption{The five new Lean~4 batches (66 modules, 15{,}814 lines, 544 public theorem declarations). Module paths are relative to \codepath{lean/Conjectures/FancherHorowitz/}.}
+\label{tab:batches}
+\begin{tabularx}{\textwidth}{@{}L{0.85cm} L{4.25cm} r r Y@{}}
+\toprule
+\textbf{Batch} & \textbf{Modules (\texttt{.lean})} & \textbf{Files} & \textbf{Lines} & \textbf{Contents and key declaration lines} \\
+\midrule
+1 &
+\leantbl{FixedWDAndSI1/QAdaptive}, \leantbl{QAdaptive/Flow}, \leantbl{Cycle}, \leantbl{Sparse}, \leantbl{Reduction} &
+5 & 1{,}051 &
+Circulation cone \& simplex; balanced-flux gauge; adaptive vs.\ global adjoint; minimax $\theta,\varphi$; cycle-ray zero family; arc-mixture; sparse $2N-2$ reduction; sparse strong cases \\
+\midrule
+2 &
+\leantbl{BipartiteCutMin3}; \leantbl{BipartiteGate2/}$\{$\leantbl{Dual}, \leantbl{Certificates}, \leantbl{Embedding}, \leantbl{Transfer}, \leantbl{Localization}, \leantbl{Thin}, \leantbl{Completion}, \leantbl{Transport}, \leantbl{Bounded}, \leantbl{Relay}$\}$ &
+11 & 1{,}953 &
+Mixed binary-cut potential duality; independent arcs; thin/relay flows; completion; localization; bounded-head equivalence for all $k$; $k=3$ obstruction; unique-predecessor Gate~2 \\
+\midrule
+3 &
+\leantbl{BipartiteCutMin3Complete}; \leantbl{BipartiteGate2/FiniteCover3/}$\{$\leantbl{TightExit}, \leantbl{Shift}, \leantbl{Potential}, \leantbl{Relabel}$\}$ &
+5 & 600 &
+Zero-weight sink-component induction; signed exit shifts; unconditional $\mathrm{BoundedHead}\,3\,9$, $\mathrm{MixedAt}\,3$; $k=3$ Eq.\,(8) unconditional; zero enumeration templates \\
+\midrule
+4 &
+\leantbl{FixedWDAndSI1/N5CompleteC} + \leantbl{N5CompleteC/}$\{$\leantbl{Assembly}, \leantbl{Catalogue}, \leantbl{Census}, \leantbl{Classification}, \leantbl{Counting}, \leantbl{Enumeration}, \leantbl{Relabel}, \leantbl{Singular}, \leantbl{Degree}, \leantbl{Cones}, \leantbl{Convolution}, \leantbl{Families}, \leantbl{Points}, \leantbl{Rates}, \leantbl{Extra293}, \leantbl{Extra300}, \leantbl{Vertices0}--\leantbl{7}, \leantbl{Case52}, \leantbl{Case113}, \leantbl{Case135}, \leantbl{Case171}, \leantbl{Case181}, \leantbl{Case231}, \leantbl{Case254}, \leantbl{Case281}, \leantbl{Case291}, \leantbl{Case293}, \leantbl{Case294}, \leantbl{Case300}, \leantbl{Case305}$\}$ &
+38 & 11{,}213 &
+Five-state complete solution: $34{,}059$ labelled / $306$ orbits census, $72$ $K_4$ candidates, $10$ singular rank exclusions, $62/62$ eligible orbit certificates, hard orbits $293$, $300$; $N\le5$ Conjecture~C, adjoint, Eq.\,(8) \\
+\midrule
+5 &
+\leantbl{AllNConjectureC}; \leantbl{AllNConjectureC/}$\{$\leantbl{Paths}, \leantbl{Harmonic}, \leantbl{Marginals}, \leantbl{LevelShift}, \leantbl{Aligned}, \leantbl{LocalSupport}$\}$ &
+7 & 997 &
+All-$N$ binary cuts; cycle-aligned potentials; one-row data; common single-source marginals; path prescription and harmonic averaging; local support bound; locally sparse counterexample \\
+\midrule
+\textbf{Total} & \textbf{66 new modules} & \textbf{66} & \textbf{15{,}814} & \textbf{544 public theorems} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\footnotesize\sloppy
+The per-module line counts of the five batches are: Batch~1: \leantbl{QAdaptive} 293, \leantbl{Flow} 172, \leantbl{Cycle} 145, \leantbl{Sparse} 243, \leantbl{Reduction} 198. Batch~2: \leantbl{BipartiteCutMin3} 129; Gate2: \leantbl{Dual} 258, \leantbl{Certificates} 130, \leantbl{Embedding} 192, \leantbl{Transfer} 100, \leantbl{Localization} 246, \leantbl{Thin} 242, \leantbl{Completion} 164, \leantbl{Transport} 220, \leantbl{Bounded} 131, \leantbl{Relay} 141. Batch~3: \leantbl{BipartiteCutMin3Complete} 39; \leantbl{TightExit} 173, \leantbl{Shift} 133, \leantbl{Potential} 137, \leantbl{Relabel} 118. Batch~4: \leantbl{N5CompleteC} 56; \leantbl{Assembly} 149, \leantbl{Catalogue} 2442, \leantbl{Census} 158, \leantbl{Classification} 88, \leantbl{Counting} 173, \leantbl{Enumeration} 81, \leantbl{Relabel} 212, \leantbl{Singular} 79, \leantbl{Degree} 85, \leantbl{Cones} 147, \leantbl{Convolution} 223, \leantbl{Families} 129, \leantbl{Points} 123, \leantbl{Rates} 178, \leantbl{Extra293} 164, \leantbl{Extra300} 92, \leantbl{Vertices0}--\leantbl{7} 113, 131, 138, 154, 136, 141, 152, 125, and \leantbl{Case52} 342, \leantbl{Case113} 135, \leantbl{Case135} 506, \leantbl{Case171} 605, \leantbl{Case181} 74, \leantbl{Case231} 713, \leantbl{Case254} 513, \leantbl{Case281} 582, \leantbl{Case291} 252, \leantbl{Case293} 661, \leantbl{Case294} 920, \leantbl{Case300} 81, \leantbl{Case305} 160. Batch~5: \leantbl{AllNConjectureC} 102; \leantbl{Paths} 161, \leantbl{Harmonic} 144, \leantbl{Marginals} 169, \leantbl{LevelShift} 154, \leantbl{Aligned} 137, \leantbl{LocalSupport} 130.
+\par}
+
+\subsection{Theorem-to-declaration map}
+\label{sec:theorem_map}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.02}
+\caption{Theorem-to-declaration correspondence. Module paths are relative to \codepath{lean/Conjectures/FancherHorowitz/} unless noted. Declarations are in namespace \leantbl{FancherHorowitz}, \leantbl{FancherHorowitz.FixedWDAndSI1}, \leantbl{FancherHorowitz.BipartiteGate2}, or \leantbl{FancherHorowitz.AllNConjectureC} as indicated by the module.}
+\label{tab:theorem_lean_map}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm} Y L{4.65cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Principal Lean~4 declaration(s)} & \textbf{Module(s)} \\
+\midrule
+\Cref{lem:balance_flux} & \leantbl{balFlux_eq_of_circulation} & \leantbl{FixedWDAndSI1/QAdaptive/Flow.lean} \\
+\Cref{thm:minimax} & \leantbl{globalAdjointBound_iff_forall_circulation_single_family}; \leantbl{minimax_theta_phi_of_forall_circulation}; \leantbl{adaptiveBound_iff_mixed_potential}; \leantbl{nonnegativeRates_iff_forall_circulation_single_family}; \leantbl{conjectureC_iff_forall_circulation_single_family} & \leantbl{FixedWDAndSI1/QAdaptive.lean}, \leantbl{FixedWDAndSI1/QAdaptive/Flow.lean} \\
+\Cref{thm:arcmixture} & \leantbl{forall_data_iff_arcMixture}; \leantbl{forall_conjectureC_iff_forall_arcMixture}; \leantbl{forall_conjectureC_iff_sparse_arcMixture}; \leantbl{mixed_energy_of_forall_circulation} & \leantbl{FixedWDAndSI1/QAdaptive.lean} \\
+\Cref{thm:cycle_ray} & \leantbl{exists_zero_energy_on_cycle}; \leantbl{exists_unique_maximizer}; \leantbl{uniqueFamilies_finite_nonempty} & \leantbl{FixedWDAndSI1/QAdaptive/Cycle.lean} \\
+\Cref{lem:card_le} & \leantbl{IndependentFlowSupport.card_le}; \leantbl{exists_sparse_circulation}; \leantbl{adaptiveBound_iff_sparse}; \leantbl{conjectureC_iff_sparse_circulations} & \leantbl{FixedWDAndSI1/QAdaptive/Sparse.lean}, \leantbl{FixedWDAndSI1/QAdaptive.lean} \\
+\Cref{thm:sparse} & \leantbl{exists_sparse_strong_counterexample}; \leantbl{conjectureC_of_sparse_strong_cases} & \leantbl{FixedWDAndSI1/QAdaptive/Reduction.lean} \\
+\Cref{thm:bounded_head} & \leantbl{mixed_iff_bounded_head}; \leantbl{BoundedHead}; \leantbl{MixedAt}; \leantbl{bounded_on_independent}; \leantbl{thin_flow}; \leantbl{independent_completion}; \leantbl{mixed_iff_independent}; \leantbl{transfer}; \leantbl{TransportIndependent.two_exceptions} & \leantbl{BipartiteGate2/Bounded.lean}, \leantbl{Thin.lean}, \leantbl{Completion.lean}, \leantbl{Transport.lean}, \leantbl{Transfer.lean} \\
+\Cref{cor:nine} & \leantbl{bipartite_three_mixed_iff_nine}; \leantbl{bipartite_three_obstruction_iff}; \leantbl{bipartite_three_of_cycle_covers}; \leantbl{mixed_iff_flow}; \leantbl{mixedBinaryCut_eq8}; \leantbl{single_iff_cycle_hulls} & \leantbl{BipartiteCutMin3.lean}, \leantbl{BipartiteGate2/Dual.lean}, \leantbl{BipartiteGate2/Certificates.lean} \\
+\Cref{thm:unique_in} & \leantbl{unique_in_potential}; \leantbl{bipartite_unique_in_eq8}; \leantbl{bipartite_allN_conjectureC_of_exists_dominant_potential} & \leantbl{BipartiteGate2/Relay.lean}, \leantbl{BipartiteCutMin3.lean}, \leantbl{BipartiteCutAllN.lean} \\
+\Cref{lem:row_translation} & \leantbl{translate_energy}; \leantbl{Signed}; \leantbl{energy_shift} & \leantbl{AllNConjectureC/Aligned.lean}, \leantbl{BipartiteGate2/FiniteCover3/Shift.lean} \\
+\Cref{lem:exit_shift} & \leantbl{exists_sink}; \leantbl{leaving_arc}; \leantbl{exit_lower}; \leantbl{choose_shift}; \leantbl{Sink.penalty} & \leantbl{BipartiteGate2/FiniteCover3/TightExit.lean}, \leantbl{BipartiteGate2/FiniteCover3/Shift.lean} \\
+\Cref{thm:all_n_cuts} & \leantbl{mixed_of_connected}; \leantbl{mixed_exists_relabel_iff} & \leantbl{BipartiteGate2/FiniteCover3/Potential.lean}, \leantbl{BipartiteGate2/FiniteCover3/Relabel.lean} \\
+\Cref{cor:k3_uncond} & \leantbl{bounded_head_three_nine_unconditional}; \leantbl{mixed_at_three_unconditional}; \leantbl{bipartite_three_eq8_unconditional} & \leantbl{BipartiteCutMin3Complete.lean} \\
+\Cref{thm:n5} & \leantbl{conjectureC_all_n5_stronglyConnected}; \leantbl{conjectureC_all_le5_stronglyConnected}; \leantbl{globalAdjointBound_all_n5_stronglyConnected}; \leantbl{eq8_all_n5_stronglyConnected} & \leantbl{FixedWDAndSI1/N5CompleteC.lean} \\
+\Cref{prop:no_ce_n5} & \leantbl{all_eligible}; \leantbl{sparse_win}; \leantbl{sparse_case}; \leantbl{classify}; \leantbl{singular}; \leantbl{Cover.sound}; \leantbl{Witness.check}; \leantbl{N5.winning} & \leantbl{N5CompleteC/Assembly.lean}, \leantbl{N5CompleteC/Classification.lean}, \leantbl{N5CompleteC/Census.lean}, \leantbl{N5CompleteC/Families.lean}, \leantbl{N5CompleteC/Convolution.lean} \\
+\Cref{thm:cycle_aligned} & \leantbl{all_n_cycle_aligned_potential}; \leantbl{all_n_cycle_aligned_eq8}; \leantbl{adaptive_of_cycle_extrema}; \leantbl{aligned_step}; \leantbl{shift_identity}; \leantbl{delta_eq_internal} & \leantbl{AllNConjectureC.lean}, \leantbl{AllNConjectureC/Aligned.lean}, \leantbl{AllNConjectureC/LevelShift.lean} \\
+\Cref{thm:marginals} & \leantbl{source_marginals}; \leantbl{harmonic}; \leantbl{prescribe_paths}; \leantbl{parent_tree} & \leantbl{AllNConjectureC/Marginals.lean}, \leantbl{AllNConjectureC/Harmonic.lean}, \leantbl{AllNConjectureC/Paths.lean} \\
+\Cref{cor:one_row} & \leantbl{all_n_one_row_mixture}; \leantbl{conjectureC_all_N_one_row} & \leantbl{AllNConjectureC.lean} \\
+\Cref{thm:local_support} & \leantbl{local_support_bound}; \leantbl{locally_sparse_of_independent}; \leantbl{no_positive_loop}; \leantbl{exists_locally_sparse_strong_counterexample} & \leantbl{AllNConjectureC/LocalSupport.lean} \\
+\Cref{cor:all_n_binary_eq8} & \leantbl{all_n_all_binary_cuts_eq8} & \leantbl{AllNConjectureC.lean} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Axiom audit and reproduction commands}
+\label{sec:repro}
+
+The recorded literal line
+\begin{verbatim}
+Lean.collectAxioms modules=126 unique=7883 AllNConjectureC=62 \
+  union=[Quot.sound, Classical.choice, propext] nonstandard=0
+\end{verbatim}
+with forbidden-hits $0$ and statement locks $19/19$ is a full-suite aggregate obtained by importing all seven top-level entry modules explicitly (\leantbl{Main}, \leantbl{FixedWDAndSI1}, \leantbl{BipartiteCutAllN}, \leantbl{BipartiteCutMin3}, \leantbl{BipartiteCutMin3Complete}, \leantbl{FixedWDAndSI1.N5CompleteC}, and \leantbl{AllNConjectureC}) together with the audit module \leantbl{FixedWDAndSI1.Audit}, and sweeping their union with \texttt{Lean.collectAxioms}. The seven entry modules alone cover $125$ modules and $7{,}883$ declarations; adding \leantbl{FixedWDAndSI1.Audit} raises the module count to $126$ while the declaration union remains $7{,}883$. Importing only \leantbl{AllNConjectureC} covers its own dependency closure of $46$ modules and $3{,}083$ declarations, and the repository's \codepath{FixedWDAndSI1/Audit.lean} imports only the \leantbl{FixedWDAndSI1} barrel and filters declarations in modules with that prefix; hence the full-directory $126$-module, $7{,}883$-declaration total requires the explicit multi-entry import together with \leantbl{FixedWDAndSI1.Audit}. The batch modules were built with CPU-only Lean (zero GPU) using cached dependency artifacts.
+
+\begin{verbatim}
+# Build the five new batches (from the repository root)
+lake build Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive \
+  Conjectures.FancherHorowitz.BipartiteCutMin3 \
+  Conjectures.FancherHorowitz.BipartiteCutMin3Complete \
+  Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC \
+  Conjectures.FancherHorowitz.AllNConjectureC
+
+# Axiom-profile audits, grouped by the module that owns each declaration
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive \
+  FancherHorowitz.FixedWDAndSI1.conjectureC_iff_forall_circulation_single_family \
+  FancherHorowitz.FixedWDAndSI1.minimax_theta_phi_of_forall_circulation
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive.Reduction \
+  FancherHorowitz.FixedWDAndSI1.exists_sparse_strong_counterexample \
+  FancherHorowitz.FixedWDAndSI1.conjectureC_of_sparse_strong_cases
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.BipartiteGate2.Bounded \
+  FancherHorowitz.BipartiteGate2.mixed_iff_bounded_head
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.BipartiteCutMin3 \
+  FancherHorowitz.bipartite_three_mixed_iff_nine \
+  FancherHorowitz.bipartite_unique_in_eq8
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.BipartiteCutMin3Complete \
+  FancherHorowitz.bounded_head_three_nine_unconditional \
+  FancherHorowitz.mixed_at_three_unconditional \
+  FancherHorowitz.bipartite_three_eq8_unconditional
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC \
+  FancherHorowitz.FixedWDAndSI1.conjectureC_all_n5_stronglyConnected \
+  FancherHorowitz.FixedWDAndSI1.conjectureC_all_le5_stronglyConnected \
+  FancherHorowitz.FixedWDAndSI1.globalAdjointBound_all_n5_stronglyConnected \
+  FancherHorowitz.FixedWDAndSI1.eq8_all_n5_stronglyConnected
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.AllNConjectureC \
+  FancherHorowitz.all_n_all_binary_cuts_eq8 \
+  FancherHorowitz.all_n_cycle_aligned_eq8 \
+  FancherHorowitz.conjectureC_all_N_one_row
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.AllNConjectureC.Marginals \
+  FancherHorowitz.AllNConjectureC.source_marginals
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.FancherHorowitz.AllNConjectureC.LocalSupport \
+  FancherHorowitz.AllNConjectureC.local_support_bound
+\end{verbatim}
+
+\paragraph{External artifacts.} The six-state census, replay scripts, and obstruction searches are external exact-arithmetic programs located outside the repository (a private \codepath{phase2_alln} run directory containing \texttt{summary.json}, \texttt{census.json}, \texttt{coefficients.jsonl}, \texttt{replay.py}, \texttt{rates9.py}, \texttt{facets9.py}, \texttt{shift\_search.py}, \texttt{obstacle.py}, and related files). They are documented here for traceability and are \emph{not} Lean-verified or distributed with the repository; their trust status is \emph{partial} with $563$ unresolved ten-arc classes and zero negative replays.
+
+\paragraph{Acknowledgments, AI-Assistance Statement, and Code Availability.}
+This work was conducted through a human--AI collaboration acknowledging \textbf{Gemini, Claude, and GPT} for proof discovery, search, Lean~4 formalization, cross-model verification, and manuscript preparation; \textbf{Keqin Hu} (Oasis Era; \href{mailto:hkq@lvzhou.tech}{\texttt{hkq@lvzhou.tech}}) supervised the program and bears full scholarly responsibility. The $126$-file Lean~4 suite under \codepath{lean/Conjectures/FancherHorowitz/} ($40{,}832$ lines, including the $66$ new modules and $15{,}814$ new lines) is hosted at \url{https://github.com/FormalChem/FormalChem-Research}. This manuscript is Study~\#26 of the FormalChem Research Series and extends Study~\#20~\cite{FormalChemStudy20} without modifying it.
+
+%==============================================================================
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}
