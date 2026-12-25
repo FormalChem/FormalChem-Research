@@ -1,0 +1,108 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  vtx/.style={circle, draw=fcNavy, fill=white, line width=0.85pt,
+              minimum size=5.6mm, inner sep=0pt, font=\scriptsize\bfseries, text=fcNavy},
+  cvtx/.style={circle, draw=fcTeal!85!black, fill=fcTeal!14, line width=0.95pt,
+               minimum size=5.6mm, inner sep=0pt, font=\scriptsize\bfseries, text=fcTeal!85!black},
+  zarc/.style={->, line width=0.8pt, color=fcSlate!75, shorten >=1.5pt, shorten <=1.5pt},
+  earc/.style={->, line width=1.25pt, color=fcCoral, shorten >=1.5pt, shorten <=1.5pt},
+  panel/.style={rounded corners=4pt, draw=fcSlate!40, fill=fcNavy!2, line width=0.6pt},
+  small/.style={font=\scriptsize, align=center},
+  tagbox/.style={rectangle, rounded corners=3pt, draw=#1!65!black, fill=#1!7,
+                 line width=0.65pt, inner sep=3pt, font=\tiny, align=left},
+  stepbox/.style={rectangle, rounded corners=2.5pt, draw=#1!70!black, fill=#1!8,
+                  line width=0.65pt, inner sep=3pt, font=\scriptsize, align=center}
+]
+
+% ================= PANEL (a): Sink-component induction =================
+\draw[panel] (-0.3, -0.35) rectangle (16.0, 5.30);
+\node[font=\small\bfseries, text=fcNavy, anchor=west] at (0.0, 4.95)
+  {(a) Zero-weight subgraph sink-component induction};
+
+% Steps in a horizontal row on the right
+\node[tagbox=fcNavy, text width=2.60cm, anchor=north] at (8.05, 4.45) {
+  \textbf{Step 1: sign rows}\\[1pt]
+  $d\mapsto d-t_a$ so $a\in S\Rightarrow d\ge0$,
+  $a\notin S\Rightarrow d\le0$; $G_a+d_{ab}$ drops $\sum_x t_x$; a row shift telescopes against any flow.
+};
+\node[tagbox=fcTeal, text width=2.60cm, anchor=north] at (11.15, 4.45) {
+  \textbf{Step 2: exit shift}\\[1pt]
+  $d\mapsto d-t\,\mathbf{1}_{\mathrm{exit}(C)}$, $t\in\R$: keeps signs and old zeros, creates a new zero, $t\,\Delta\ge0$.
+};
+\node[tagbox=fcAmber, text width=2.60cm, anchor=north] at (14.25, 4.45) {
+  \textbf{Step 3: objective}\\[1pt]
+  $w\mapsto w-\mathbf{1}_{\mathrm{exit}(C)}$: every $w$-maximizer has tight exit factor, so the energy stays $\ge0$.
+};
+
+% Terminal note under steps
+\node[small, text=fcSlate, text width=8.5cm] at (11.15, 1.75)
+  {terminates when the zero graph is strongly connected: every $G^\alpha$ term is nonnegative
+   against a balanced flow, giving nonnegative energy for a dominant $\alpha$.};
+
+% Graph with subset C on the left
+\draw[rounded corners=5pt, draw=fcTeal!55, fill=fcTeal!5, dashed, line width=0.7pt]
+  (0.55, 0.95) rectangle (3.80, 3.55);
+\node[font=\tiny\bfseries, text=fcTeal!85!black, anchor=north west] at (0.62, 3.50)
+  {$C$: sink of $d=0$ subgraph};
+
+\node[cvtx] (c1) at (1.40, 2.55) {$a$};
+\node[cvtx] (c2) at (3.05, 2.45) {$b$};
+\node[cvtx] (c3) at (2.20, 1.55) {$c$};
+
+\node[vtx] (o1) at (4.80, 2.65) {$x$};
+\node[vtx] (o2) at (5.05, 1.35) {$y$};
+
+\draw[zarc] (c1) -- (c2);
+\draw[zarc] (c2) -- (c3);
+\draw[zarc] (c3) -- (c1);
+\draw[earc] (c2) to[bend left=12] node[above right=-1pt, font=\tiny\bfseries, text=fcCoral] {$d\neq0$} (o1);
+\draw[earc] (c3) to[bend right=14] node[below, font=\tiny\bfseries, text=fcCoral] {$d\neq0$} (o2);
+\draw[zarc] (o1) -- (o2);
+
+\node[small, text=fcSlate, text width=4.6cm] at (2.55, 0.45)
+  {no zero-cost arc leaves $C$; exit arcs have nonzero cost (sign may vary)};
+
+% divider
+\draw[color=fcSlate!35, line width=0.6pt] (-0.3, -0.70) -- (15.95, -0.70);
+
+% ================= PANEL (b): N = 5 sparse census pipeline =================
+\node[font=\small\bfseries, text=fcNavy, anchor=west] at (0.0, -1.12)
+  {(b) Complete five-state kernel census: from any counterexample to one of $62$ certified orbits};
+
+\node[stepbox=fcNavy, text width=2.55cm] (p1) at (1.30, -2.35)
+  {\textbf{Counterexample}\\[-1pt]\scriptsize loopless SC $G$ on $\mathrm{Fin}\,5$\\
+   \scriptsize $W>0$, $d$, $\neg\mathrm{C}$};
+\node[stepbox=fcNavy, text width=2.55cm] (p2) at (4.20, -2.35)
+  {\textbf{Sparse support}\\[-1pt]\scriptsize $p\in\mathrm{Circ}_{\ge0}$\\
+   \scriptsize $|\mathrm{supp}\,p|\le 8$\\ \scriptsize independent support};
+\node[stepbox=fcTeal, text width=2.55cm] (p3) at (7.10, -2.35)
+  {\textbf{Relabel to catalogue}\\[-1pt]\scriptsize $34{,}059$ labelled\\
+   \scriptsize $306$ $S_5$-orbits};
+\node[stepbox=fcAmber, text width=2.55cm] (p4) at (10.00, -2.35)
+  {\textbf{Split catalogue}\\[-1pt]\scriptsize $10$ excluded singular\\
+   \scriptsize $62$ eligible orbits};
+\node[stepbox=fcTeal, text width=2.55cm] (p5) at (13.10, -2.35)
+  {\textbf{Kernel certificates}\\[-1pt]\scriptsize charts + integer points\\
+   \scriptsize cone/convolution};
+
+\draw[fcArrow] (p1) -- (p2);
+\draw[fcArrow] (p2) -- (p3);
+\draw[fcArrow] (p3) -- (p4);
+\draw[fcArrow] (p4) -- (p5);
+
+% Branch: no K4 minor
+\node[stepbox=fcSlate, text width=3.55cm, dashed, anchor=north] (k4) at (4.20, -3.45)
+  {\textbf{No $K_4$ minor: already C (Part I)}};
+\draw[fcArrow, dashed, color=fcSlate] (p2.south) -- (k4.north);
+
+% Notes for excluded and eligible orbits (anchored north, placed below boxes)
+\node[small, text=fcSlate, text width=3.1cm, anchor=north] at (10.05, -3.50)
+  {Excluded ($10$): rank obstruction; no independent support.};
+\node[small, text=fcSlate, text width=3.1cm, anchor=north] at (13.35, -3.50)
+  {Eligible ($62$): charts, integer witnesses, cone certificates; orbits $293$, $300$ included.};
+
+% bottom strip
+\node[small, text=fcNavy!85, text width=13.5cm] at (8.0, -4.85)
+  {All steps are Lean-kernel checked; the census is certified inside the kernel, with no enumeration template assumed.};
+
+\end{tikzpicture}
