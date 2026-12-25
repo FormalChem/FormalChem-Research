@@ -116,20 +116,21 @@ theorem attain (hb : B.PosSemidef) :
 
 theorem defect_min_at_boundary {x : Fin 3 → ℝ} (hx : ∀ i, 0 ≤ x i)
     (hb : B.PosSemidef) :
-    ∃ D : Mat 3, D.PosSemidef ∧ SameData B D ∧ Boundary D ∧
+    ∃ D : Mat 3, D.PosSemidef ∧ SameData B D ∧ Boundary D ∧ triple D = floorValue B ∧
       ∀ C : Mat 3, C.PosSemidef → SameData B C → ∀ n m : ℕ, 1 ≤ m →
       average (diagReal x) D n m -
         ((diagReal (fun i => x i ^ ((n:ℝ)/m)) * D)^m).trace.re ≤
       average (diagReal x) C n m -
         ((diagReal (fun i => x i ^ ((n:ℝ)/m)) * C)^m).trace.re := by
   obtain ⟨D,hd,hs,he,ht⟩ := attain hb
-  refine ⟨D,hd,hs,he,?_⟩
+  refine ⟨D,hd,hs,he,ht,?_⟩
   intro C hc hg n m hm
   exact defect_monotone_reTriple hx hc hd (hg.compare hs)
     ((ht.trans hg.floor).le.trans (floor_bound hc)) n m hm
 
 theorem defect_min_at_boundary_inBasis (ha : A.PosSemidef) (hb : B.PosSemidef) :
     ∃ D : Mat 3, D.PosSemidef ∧ SameData (rotate ha B) (rotate ha D) ∧ Boundary (rotate ha D) ∧
+      triple (rotate ha D) = floorValue (rotate ha B) ∧
       ∀ C : Mat 3, C.PosSemidef → SameData (rotate ha B) (rotate ha C) → ∀ n m : ℕ, 1 ≤ m →
         average A D n m - ((A^((n:ℝ)/m)*D)^m).trace.re ≤
         average A C n m - ((A^((n:ℝ)/m)*C)^m).trace.re := by
@@ -139,7 +140,7 @@ theorem defect_min_at_boundary_inBasis (ha : A.PosSemidef) (hb : B.PosSemidef) :
     rw [← Matrix.nonneg_iff_posSemidef]
     exact map_nonneg (rotate ha).symm he.nonneg
   have ed : rotate ha D = E := (rotate ha).apply_symm_apply E
-  refine ⟨D,hd,by rw [ed]; exact hs,by rw [ed]; exact hbnd,?_⟩
+  refine ⟨D,hd,by rw [ed]; exact hs,by rw [ed]; exact hbnd,by rw [ed]; exact ht,?_⟩
   intro C hc hg n m hm
   apply defect_monotone_inBasis ha hc hd _ _ n m hm
   · rw [ed]
