@@ -5,6 +5,30 @@ public import FormalChemResearch.RefinedBMV.Phase
 public section
 namespace FormalChemResearch.RefinedBMV
 
+theorem orbit_nonnegative_phase {w : Weight} (hw : ∀ i, 0 ≤ w i) {x y z p q r t : ℝ}
+    (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r)
+    (ht : 0 ≤ t) : 0 ≤ orbit w x y z p q r t := by
+  unfold orbit
+  have h014 := hw 014
+  have h023 := hw 023
+  have h032 := hw 032
+  have h041 := hw 041
+  have h104 := hw 104
+  have h113 := hw 113
+  have h122 := hw 122
+  have h131 := hw 131
+  have h140 := hw 140
+  have h203 := hw 203
+  have h212 := hw 212
+  have h221 := hw 221
+  have h230 := hw 230
+  have h302 := hw 302
+  have h311 := hw 311
+  have h320 := hw 320
+  have h401 := hw 401
+  have h410 := hw 410
+  positivity
+
 set_option maxHeartbeats 3000000 in
 theorem orbit_of_charts {w : Weight} (hw : ∀ i, 0 ≤ w i) {g : Gaps}
     (cert : ∀ q i, ChartBound g w q i) {x y z p q r t : ℝ}
@@ -13,26 +37,7 @@ theorem orbit_of_charts {w : Weight} (hw : ∀ i, 0 ≤ w i) {g : Gaps}
     (ht : t^2 ≤ p*q*r) (det : x*p+y*q+z*r ≤ x*y*z+2*t) :
     0 ≤ orbit w x y z p q r t := by
   rcases le_or_gt 0 t with ht0 | ht0
-  · unfold orbit
-    have h014 := hw 014
-    have h023 := hw 023
-    have h032 := hw 032
-    have h041 := hw 041
-    have h104 := hw 104
-    have h113 := hw 113
-    have h122 := hw 122
-    have h131 := hw 131
-    have h140 := hw 140
-    have h203 := hw 203
-    have h212 := hw 212
-    have h221 := hw 221
-    have h230 := hw 230
-    have h302 := hw 302
-    have h311 := hw 311
-    have h320 := hw 320
-    have h401 := hw 401
-    have h410 := hw 410
-    positivity
+  · exact orbit_nonnegative_phase hw hx hy hz hp hq hr ht0
   have ht2 : 0 < t^2 := sq_pos_of_ne_zero ht0.ne
   have hp' : 0 < p := hp.lt_of_ne fun h => by rw [← h,zero_mul,zero_mul] at ht; linarith
   have hq' : 0 < q := hq.lt_of_ne fun h => by rw [← h,mul_zero,zero_mul] at ht; linarith

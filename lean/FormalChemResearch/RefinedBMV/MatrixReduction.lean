@@ -31,7 +31,7 @@ private theorem triple_bound (B : Mat 3) (hb : B.PosSemidef) :
   ring
 
 set_option maxHeartbeats 1000000 in
-private theorem determinant_bound (hb : B.PosSemidef) :
+theorem determinant_bound (hb : B.PosSemidef) :
     (B 0 0).re * normSq (B 1 2) + (B 1 1).re * normSq (B 0 2) +
     (B 2 2).re * normSq (B 0 1) ≤
     (B 0 0).re * (B 1 1).re * (B 2 2).re + 2 * (B 0 1 * B 1 2 * B 2 0).re := by
