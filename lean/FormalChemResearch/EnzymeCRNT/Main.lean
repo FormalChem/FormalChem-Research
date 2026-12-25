@@ -5,6 +5,7 @@ public import FormalChemResearch.EnzymeCRNT.BaseTrajectory
 public import FormalChemResearch.EnzymeCRNT.Boundary
 public import FormalChemResearch.EnzymeCRNT.Convergence
 public import FormalChemResearch.EnzymeCRNT.Interlacing
+public import FormalChemResearch.EnzymeCRNT.JoshiNguyen
 public import FormalChemResearch.EnzymeCRNT.Lifting
 public import FormalChemResearch.EnzymeCRNT.Power
 public import FormalChemResearch.EnzymeCRNT.Singular
