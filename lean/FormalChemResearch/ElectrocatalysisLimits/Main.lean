@@ -23,6 +23,7 @@ public import FormalChemResearch.ElectrocatalysisLimits.Part2EnvelopeGenHet
 public import FormalChemResearch.ElectrocatalysisLimits.Part2Monotonicity
 public import FormalChemResearch.ElectrocatalysisLimits.Part2Selectivity
 public import FormalChemResearch.ElectrocatalysisLimits.Part2SlowModulation
+public import FormalChemResearch.ElectrocatalysisLimits.Part2SlowSelectivity
 public import FormalChemResearch.ElectrocatalysisLimits.Part3Defs
 public import FormalChemResearch.ElectrocatalysisLimits.Part3TransportCore
 public import FormalChemResearch.ElectrocatalysisLimits.Part3TransportCalculus
@@ -409,6 +410,10 @@ theorem thm3c_co2rr_selectivity_sensitivity_envelope (p : CO2RRBVParams) (Î· : â
 
 alias continuous_slow_modulation_limit :=
   BindingEnergyWaveform.Family.continuous_slow_modulation_limit
+alias continuous_slow_pulse_fe_limit :=
+  BindingEnergyWaveform.Family.continuous_slow_pulse_fe_limit
+alias continuous_slow_pulse_fe_nogo :=
+  BindingEnergyWaveform.Family.continuous_slow_pulse_fe_nogo
 
 alias continuousPeriodicOrbit_avgFlux_sub_adjacent :=
   ContinuousPeriodicOrbit.avgFlux_sub_adjacent

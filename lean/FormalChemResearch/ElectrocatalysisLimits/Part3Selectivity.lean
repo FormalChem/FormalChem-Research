@@ -433,12 +433,76 @@ theorem parallel_paths_escape_unicyclic_nogo :
 
 /-! ## Bridge to native multi-point parameter exclusion -/
 
-/-- A measured selectivity-slope interval disjoint from the unicyclic box excludes
-any common slope (`MultiPointFalsification.falsification_of_disjoint_param_intervals`). -/
-theorem selectivity_slope_box_disjoint_falsification {L U y₁ y₂ : ℝ}
-    (hdisj : U < y₁ ∨ y₂ < L) :
-    ¬ ∃ s : ℝ, (L ≤ s ∧ s ≤ U) ∧ (y₁ ≤ s ∧ s ≤ y₂) :=
-  FormalChem.Composition.MultiPointFalsification.falsification_of_disjoint_param_intervals hdisj
+/-- **Experimental falsification of a two-branch unicyclic model from a measured
+selectivity-slope band.** The box endpoints are the actual bounds of
+`selectivity_slope_box_bound_general`: `L = f_A(α_min,A n_min,A + ω_A) -
+f_B(n_tot,B - (1 - α_max,B) n_min,B + ω_B)` and `U = f_A(n_tot,A - (1 - α_max,A)
+n_min,A + ω_A) - f_B(α_min,B n_min,B + ω_B)` with `ω_i = n_tot,i / (exp(n_tot,i
+f_i η) - 1)`. If a measured slope band `[y₁, y₂]` is disjoint from `[L, U]`, then
+the model's selectivity slope cannot lie in the measured band
+(`MultiPointFalsification.falsification_of_disjoint_param_intervals`). -/
+theorem selectivity_slope_box_band_falsification_general
+    {m₁ m₂ : ℕ} [NeZero m₁] [NeZero m₂]
+    (pA : UnicyclicECatParams m₁) (pB : UnicyclicECatParams m₂)
+    (hnA : ∀ i, 0 ≤ pA.n i) (hnB : ∀ i, 0 ≤ pB.n i)
+    {αMinA αMaxA αMinB αMaxB : ℝ}
+    (hαMinA : 0 ≤ αMinA) (hαMaxA : αMaxA ≤ 1)
+    (hαMinB : 0 ≤ αMinB) (hαMaxB : αMaxB ≤ 1)
+    (hαA : ∀ i, αMinA ≤ pA.α i ∧ pA.α i ≤ αMaxA)
+    (hαB : ∀ i, αMinB ≤ pB.α i ∧ pB.α i ≤ αMaxB)
+    {η : ℝ} (hη : 0 < η) {y₁ y₂ : ℝ}
+    (hdisj :
+      pA.f * (pA.nTotal - (1 - αMaxA) * nMin pA +
+          pA.nTotal / (Real.exp (pA.nTotal * pA.f * η) - 1))
+        - pB.f * (αMinB * nMin pB +
+          pB.nTotal / (Real.exp (pB.nTotal * pB.f * η) - 1)) < y₁ ∨
+      y₂ < pA.f * (αMinA * nMin pA +
+          pA.nTotal / (Real.exp (pA.nTotal * pA.f * η) - 1))
+        - pB.f * (pB.nTotal - (1 - αMaxB) * nMin pB +
+          pB.nTotal / (Real.exp (pB.nTotal * pB.f * η) - 1))) :
+    ¬ (y₁ ≤ deriv (fun t => Real.log (pA.flux t / pB.flux t)) η ∧
+       deriv (fun t => Real.log (pA.flux t / pB.flux t)) η ≤ y₂) := by
+  intro hband
+  obtain ⟨_, hlo, hhi⟩ :=
+    selectivity_slope_box_bound_general pA pB hnA hnB hαMinA hαMaxA hαMinB hαMaxB
+      hαA hαB hη
+  exact (FormalChem.Composition.MultiPointFalsification.falsification_of_disjoint_param_intervals
+    hdisj)
+    ⟨deriv (fun t => Real.log (pA.flux t / pB.flux t)) η, ⟨hlo, hhi⟩, hband⟩
+
+/-- The same exclusion stated directly on the measured slope value: a measured
+slope outside the unicyclic box `[L, U]` of
+`selectivity_slope_box_band_falsification_general` cannot equal the model's
+selectivity slope. -/
+theorem selectivity_slope_box_falsification_general
+    {m₁ m₂ : ℕ} [NeZero m₁] [NeZero m₂]
+    (pA : UnicyclicECatParams m₁) (pB : UnicyclicECatParams m₂)
+    (hnA : ∀ i, 0 ≤ pA.n i) (hnB : ∀ i, 0 ≤ pB.n i)
+    {αMinA αMaxA αMinB αMaxB : ℝ}
+    (hαMinA : 0 ≤ αMinA) (hαMaxA : αMaxA ≤ 1)
+    (hαMinB : 0 ≤ αMinB) (hαMaxB : αMaxB ≤ 1)
+    (hαA : ∀ i, αMinA ≤ pA.α i ∧ pA.α i ≤ αMaxA)
+    (hαB : ∀ i, αMinB ≤ pB.α i ∧ pB.α i ≤ αMaxB)
+    {η y : ℝ} (hη : 0 < η)
+    (hout :
+      y < pA.f * (αMinA * nMin pA +
+          pA.nTotal / (Real.exp (pA.nTotal * pA.f * η) - 1))
+        - pB.f * (pB.nTotal - (1 - αMaxB) * nMin pB +
+          pB.nTotal / (Real.exp (pB.nTotal * pB.f * η) - 1)) ∨
+      pA.f * (pA.nTotal - (1 - αMaxA) * nMin pA +
+          pA.nTotal / (Real.exp (pA.nTotal * pA.f * η) - 1))
+        - pB.f * (αMinB * nMin pB +
+          pB.nTotal / (Real.exp (pB.nTotal * pB.f * η) - 1)) < y) :
+    y ≠ deriv (fun t => Real.log (pA.flux t / pB.flux t)) η := by
+  intro hy
+  obtain ⟨_, hlo, hhi⟩ :=
+    selectivity_slope_box_bound_general pA pB hnA hnB hαMinA hαMaxA hαMinB hαMaxB
+      hαA hαB hη
+  rcases hout with hlt | hgt
+  · rw [hy] at hlt
+    linarith
+  · rw [hy] at hgt
+    linarith
 
 
 end
