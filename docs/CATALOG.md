@@ -7,10 +7,10 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 |---|---:|---:|---:|---:|
 | `QuantumChemistry` | 7 | 0 | 1 | 0 |
 | `MaterialsAndSolidState` | 2 | 0 | 0 | 0 |
-| `Structure` | 4 | 0 | 1 | 0 |
+| `Structure` | 5 | 0 | 1 | 0 |
 | `Kinetics` | 3 | 3 | 2 | 0 |
 | `Electrochemistry` | 4 | 2 | 1 | 0 |
-| `StatisticalMechanics` | 2 | 0 | 1 | 0 |
+| `StatisticalMechanics` | 3 | 0 | 1 | 0 |
 | `Thermodynamics` | 1 | 0 | 1 | 0 |
 | `OrganicAndInorganic` | 1 | 0 | 0 | 0 |
 | `SurfaceAndCatalysis` | 0 | 3 | 0 | 0 |
@@ -18,12 +18,12 @@ official [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) domain na
 
 ---
 
-## 1. Frontier research studies (`studies/`, 24)
+## 1. Frontier research studies (`studies/`, 26)
 
 Each study bundles a compiled paper (`paper/`, on the unified `templates/formalchem-paper.sty`
 template), an English landing page (`README.md`), a Chinese deep-dive guide (`README.zh-CN.md`),
-and its `workspaces/`, `evidence/`, and study-scoped `tools/` where present. The 24 papers total
-**565 compiled pages**; the `studies/` tree holds 725 tracked files / 41.4 MB (Git tracked blob size).
+and its `workspaces/`, `evidence/`, and study-scoped `tools/` where present. The 26 papers total
+**633 compiled pages**; the `studies/` tree holds 772 tracked files / 43.7 MB (Git tracked blob size).
 Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 
 ### `QuantumChemistry` (7)
@@ -45,12 +45,13 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 | [`lj2d-crystallization/`](../studies/lj2d-crystallization/) | [PDF](../studies/lj2d-crystallization/paper/main.pdf) | [中文](../studies/lj2d-crystallization/README.zh-CN.md) | Full Lean Kernel | Exact zero-gap crystallization for the 2D untruncated Lennard-Jones (12,6) potential |
 | [`lj2d-surface-energy/`](../studies/lj2d-surface-energy/) | [PDF](../studies/lj2d-surface-energy/paper/main.pdf) | [中文](../studies/lj2d-surface-energy/README.zh-CN.md) | Full Lean Kernel | Shell-resolved $O(\sqrt{N})$ surface-energy lower bounds for triangular-lattice patches |
 
-### `Structure` (4)
+### `Structure` (5)
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
-| [`lj2d-clusters-and-morse/`](../studies/lj2d-clusters-and-morse/) | [PDF](../studies/lj2d-clusters-and-morse/paper/main.pdf) | [中文](../studies/lj2d-clusters-and-morse/README.zh-CN.md) | Lean Kernel + Exact-Rational Replay | Global optimality and uniqueness of 2D Lennard-Jones clusters for $N = 5, 6, 7$ |
-| [`lj8-global-optimality/`](../studies/lj8-global-optimality/) | [PDF](../studies/lj8-global-optimality/paper/main.pdf) | [中文](../studies/lj8-global-optimality/README.zh-CN.md) | Lean Kernel + Exact-Rational Replay | Global optimality and uniqueness of the 3D eight-particle Lennard-Jones cluster |
+| [`lj2d-clusters-and-morse/`](../studies/lj2d-clusters-and-morse/) | [PDF](../studies/lj2d-clusters-and-morse/paper/main.pdf) | [中文](../studies/lj2d-clusters-and-morse/README.zh-CN.md) | Full Lean Kernel | Unconditional 100% pure Lean 4 global optimality and uniqueness of 2D Lennard-Jones clusters for $N = 4, 5, 6, 7$ |
+| [`lj8-global-optimality/`](../studies/lj8-global-optimality/) | [PDF](../studies/lj8-global-optimality/paper/main.pdf) | [中文](../studies/lj8-global-optimality/README.zh-CN.md) | Full Lean Kernel | Unconditional 100% pure Lean 4 global optimality and $E(3) \times S_8$ uniqueness of the 3D eight-particle Lennard-Jones cluster ($C_s$ capped pentagonal bipyramid; energy interval width $2 \times 10^{-48}$; 208 in-tree modules / 140,826 lines; Zenodo `10.5281/zenodo.25583006` retained for independent Python cross-check) |
+| [`lj9-global-optimality/`](../studies/lj9-global-optimality/) | [PDF](../studies/lj9-global-optimality/paper/main.pdf) | [中文](../studies/lj9-global-optimality/README.zh-CN.md) | Lean Kernel + Exact-Rational Replay | Exact global optimality and $E(3) \times S_9$ uniqueness of the 3D nine-particle Lennard-Jones cluster ($C_{2v}$ tricapped trigonal prism; energy width $795/2^{157}$ around $-24.11336043364718\ldots$; Lean 4.36.0 6 modules / 782 lines / 38 public theorems; five-layer Python replay archive Zenodo DOI `10.5281/zenodo.25597237`; $L_5, L_6, L_7$ unconditional in pure Lean, sole upstream premise $L_8 \ge -19821489193/10^9$ from companion 3D LJ8, Zenodo DOI `10.5281/zenodo.25583006`) |
 | [`mohar-median-eigenvalues/`](../studies/mohar-median-eigenvalues/) | [PDF](../studies/mohar-median-eigenvalues/paper/main.pdf) | [中文](../studies/mohar-median-eigenvalues/README.zh-CN.md) | Full Lean Kernel | Resolution of Mohar's median eigenvalue conjecture and quantitative spectral gaps |
 | [`morse8-global-optimality/`](../studies/morse8-global-optimality/) | [PDF](../studies/morse8-global-optimality/paper/main.pdf) | [中文](../studies/morse8-global-optimality/README.zh-CN.md) | Full Lean Kernel | Global optimality and uniqueness of the 3D eight-particle Morse cluster at $\rho = 3$ |
 
@@ -69,11 +70,13 @@ Run `python3 -B scripts/verify.py --list` for per-study verification commands.
 | [`electrocatalysis-limits/`](../studies/electrocatalysis-limits/) | [PDF](../studies/electrocatalysis-limits/paper/main.pdf) | [中文](../studies/electrocatalysis-limits/README.zh-CN.md) | Full Lean Kernel | Strict global kinetic-thermodynamic limits in multi-step electrocatalysis |
 | [`dynamic-electrocatalysis/`](../studies/dynamic-electrocatalysis/) | [PDF](../studies/dynamic-electrocatalysis/paper/main.pdf) | [中文](../studies/dynamic-electrocatalysis/README.zh-CN.md) | Full Lean Kernel | Strict limits and design rules for pulsed electrocatalysis: machine-checked envelope theory from pure-potential no-go to capacitive frequency cutoffs, with a continuous periodic-orbit bridge and general $n_i\ge0$ ceilings |
 | [`mlip-mechanism-faithfulness/`](../studies/mlip-mechanism-faithfulness/) | [PDF](../studies/mlip-mechanism-faithfulness/paper/main.pdf) | [中文](../studies/mlip-mechanism-faithfulness/README.zh-CN.md) | Full Lean Kernel | Machine-checked transfer bounds for MLIP potential-surface errors, saddle persistence, OER/HER ranking, and physical degree of rate control |
+| [`mechanism-falsification/`](../studies/mechanism-falsification/) | [PDF](../studies/mechanism-falsification/paper/main.pdf) | [中文](../studies/mechanism-falsification/README.zh-CN.md) | Full Lean Kernel | Parameter-free falsification of electrocatalytic mechanisms from macroscopic polarization curves: smooth boundary-layer curvature, end-to-end two-step Frumkin deriv, and general-$n$ selectivity boxes |
 
-### `StatisticalMechanics` (2)
+### `StatisticalMechanics` (3)
 
 | Study | Paper | 中文解读 | Verification | Result |
 |---|---|---|---|---|
+| [`fancher-horowitz-conjecture-c/`](../studies/fancher-horowitz-conjecture-c/) | [PDF](../studies/fancher-horowitz-conjecture-c/paper/main.pdf) | [中文](../studies/fancher-horowitz-conjecture-c/README.zh-CN.md) | Full Lean Kernel | Circulation minimax duality, all-$N$ binary cuts, and the complete five-state solution of the Fancher-Horowitz Conjecture C (66 new modules / 15,814 lines / 544 public theorems; external six-state exact-arithmetic evidence reported separately outside the Lean kernel) |
 | [`fancher-horowitz-tur/`](../studies/fancher-horowitz-tur/) | [PDF](../studies/fancher-horowitz-tur/paper/main.pdf) | [中文](../studies/fancher-horowitz-tur/README.zh-CN.md) | Full Lean Kernel | Sharp thresholds and machine-checked verification of the Fancher-Horowitz response conjectures |
 | [`refined-bmv-d3-m5/`](../studies/refined-bmv-d3-m5/) | [PDF](../studies/refined-bmv-d3-m5/paper/main.pdf) | [中文](../studies/refined-bmv-d3-m5/README.zh-CN.md) | Full Lean Kernel | Refined BMV lower-bound conjecture at $d=3, m=5$ for all $n \ge 1$ and the continuum limit |
 
@@ -140,6 +143,6 @@ Minimal-import statement targets; see [`lean/ComparatorChallenges/README.md`](..
 - Formalization catalog (31 entries): [`registry/formalization.yaml`](../registry/formalization.yaml).
 - Workspace and verifier inventory: [`registry/workspaces.json`](../registry/workspaces.json).
 - Statement-lock digests (19 files): [`registry/statement_hashes.json`](../registry/statement_hashes.json).
-- Repository checks: `python3 -B scripts/check_statement_hashes.py` and `python3 -B scripts/check_repo.py --skip-axioms`. The latter runs the v3 paper checks by default (24/24 `paper/formalchem-paper.sty` copies byte-identical to `templates/formalchem-paper.sty`, and 24/24 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` in `pdfinfo` metadata); `--require-v3-papers` is a compatibility no-op and `--skip-v3-papers` skips the check for debugging.
-- Publication standard: [`templates/README.md`](../templates/README.md) documents `templates/formalchem-paper.sty` and `templates/formalchem_figstyle.py`. Supporting Python tools live under `studies/<slug>/tools/` (`dynamic-electrocatalysis`, `mechanism-falsification`, `fancher-horowitz-tur`); there is no top-level `tools/` directory.
+- Repository checks: `python3 -B scripts/check_statement_hashes.py` and `python3 -B scripts/check_repo.py --skip-axioms`. The latter runs the v3 paper checks by default (26/26 `paper/formalchem-paper.sty` copies byte-identical to `templates/formalchem-paper.sty`, and 26/26 `paper/main.pdf` files with non-empty `Title` and a `FormalChem Collaboration` `Author` in `pdfinfo` metadata); `--require-v3-papers` is a compatibility no-op and `--skip-v3-papers` skips the check for debugging.
+- Publication standard: [`templates/README.md`](../templates/README.md) documents `templates/formalchem-paper.sty` and `templates/formalchem_figstyle.py`. Supporting Python tools live under `studies/<slug>/tools/` (`dynamic-electrocatalysis`, `fancher-horowitz-tur`, `mechanism-falsification`, `mlip-mechanism-faithfulness`); there is no top-level `tools/` directory.
 - Immutable archive tags: `v1.0-chemlib-v0.5.0-archive` (historical pre-`chemlib@v0.9.0` snapshot); `v2.0-pre-cleanup-archive` (complete pre-cleanup tree, including superseded exploratory workspaces and `paper_archive/` drafts; recover any path with `git checkout v2.0-pre-cleanup-archive -- <path>`); and `v3.0-pre-overhaul-archive` (`cf85a86c`, pre-slim-down v3.0 tree preserving three archived heavy directories with sibling `.ARCHIVE.md` pointers: `studies/morse8-global-optimality/evidence/morse8_data/orbits/`, `studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/`, and `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`; restore with `git checkout v3.0-pre-overhaul-archive -- <path> && git restore --staged <path>`).
