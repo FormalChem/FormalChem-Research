@@ -2,7 +2,7 @@ module
 
 public import FormalChemResearch.PerdewSunFx.Balance
 public import FormalChemResearch.PerdewSunFx.Candidates
-public import FormalChemResearch.PerdewSunFx.AllProfiles
+public import FormalChemResearch.PerdewSunFx.ResidualTree
 public import FormalChemResearch.PerdewSunFx.Sub120.Interior
 public import FormalChemResearch.PerdewSunFx.Gram128
 public import FormalChemResearch.PerdewSunFx.Grid128
@@ -154,5 +154,12 @@ theorem D128.enhancement_of_margins (h : ∀ inv k c, D128.Leaf inv k c → D128
   rw [div_lt_iff₀ (mul_pos hd hm), ← mul_assoc]
   exact (fock_of_exchange hc (D128.exchange_of_margins h) hp hm).2.trans_lt
     (mul_lt_mul_of_pos_right ((div_lt_iff₀ hd).mp D128.enhancement_budget) hm)
+
+/-- Only the grid signs for the non-tail leaves remain in this reduction. -/
+theorem D128.enhancement_of_residuals (hs : D128.residuals)
+    {n : ℕ} {φ : Fin n → Space → ℂ} {ν : Fin n → ℝ} (hp : Pauli φ ν)
+    (hm : 0 < ∫ x, density φ x ^ (4/3 : ℝ)) :
+    -fockExchange φ / (dirac * ∫ x, density φ x ^ (4/3 : ℝ)) < 1.174 :=
+  D128.enhancement_of_margins (D128.all_paid hs) hp hm
 
 end FormalChemResearch.PerdewSunFx

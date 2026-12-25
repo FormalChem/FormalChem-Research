@@ -92,7 +92,6 @@ theorem credit_bound {r w c : ℝ} (hr : r ∈ Set.Ico 0 1) (hw : 0 < w)
 The ceiling is defined by integer dot products and two exact shifts. -/
 theorem leaf_sign {r w x y c : ℝ} (hr : r ∈ Set.Ico 0 1) (hw : 0 < w)
     (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1)
-    (bounded : ∀ j < 130, ∀ k < 258, |matrix j k| ≤ 10)
     (a b : ℕ → ℕ → ℤ)
     (ha : ∀ (j : ℕ), j < 130 →
       |Real.cos (2*j*Real.arccos r) - panelValue (a j) x| ≤ radialError)
@@ -100,7 +99,7 @@ theorem leaf_sign {r w x y c : ℝ} (hr : r ∈ Set.Ico 0 1) (hw : 0 < w)
     (hc : Credit r w c)
     (sign : (1-r)*(1+r)*(1 + ceilingAt a b x y - c) ≤ 2*w/3) :
     0 ≤ margin r w := by
-  refine le_trans ?_ (score_lower hr hw (direct_ceiling hr hx hy bounded a b ha hb))
+  refine le_trans ?_ (score_lower hr hw (direct_ceiling hr hx hy a b ha hb))
   have h := mul_le_mul_of_nonneg_left (credit_bound hr hw hc)
     (mul_nonneg (sub_nonneg.mpr hr.2.le) (show 0 ≤ 1+r by linarith [hr.1]))
   unfold score

@@ -1,6 +1,6 @@
 module
 
-public import FormalChemResearch.PerdewSunFx.Contraction
+public import FormalChemResearch.PerdewSunFx.MatrixBound
 
 public section
 namespace FormalChemResearch.PerdewSunFx.D128
@@ -56,7 +56,6 @@ theorem blend_nonneg (n : ℕ) {x : ℝ} (hx : x ∈ Set.Icc 0 1)
 evaluating the surface. Both rounding losses survive convex interpolation. -/
 theorem surface_bound {r w x y : ℝ} (hr : r ∈ Set.Ico 0 1)
     (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1)
-    (bounded : ∀ j < 130, ∀ k < 258, |matrix j k| ≤ 10)
     (A B V T : ℕ → ℕ → ℝ)
     (ha : ∀ (j : ℕ), j < 130 →
       |cos (2*j*arccos r) - blendRow 60 x (A j)| ≤ radialError)
@@ -64,7 +63,7 @@ theorem surface_bound {r w x y : ℝ} (hr : r ∈ Set.Ico 0 1)
     (hv : ∀ j < 130, ∀ i ≤ 60, |(∑ k ∈ range 258, matrix j k * B k i) - V j i| ≤ 1/2^48)
     (ht : ∀ i ≤ 60, ∀ l ≤ 60, |(∑ j ∈ range 130, A j i * V j l) - T i l| ≤ 1/2^44) :
     seriesValue r w ≤ blendRow 60 x (fun i => blendRow 60 y (T i)) + 220/2^44 := by
-  apply contraction_bound hr bounded (fun j => blendRow 60 x (A j))
+  apply contraction_bound hr matrix_bound (fun j => blendRow 60 x (A j))
     (fun k => blendRow 60 y (B k)) (fun j => blendRow 60 y (V j)) ha hb
   · intro j hj
     rw [swap_blend 258 60 y (matrix j) B]

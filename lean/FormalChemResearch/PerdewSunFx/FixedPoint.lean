@@ -56,13 +56,12 @@ theorem shift_bound {a b c s : ℕ} (e : a+b = s+c) (n : ℕ) (p q : ℕ → ℤ
 
 theorem direct_ceiling {r w x y : ℝ} (hr : r ∈ Set.Ico 0 1)
     (hx : x ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1)
-    (bounded : ∀ j < 130, ∀ k < 258, |matrix j k| ≤ 10)
     (a b : ℕ → ℕ → ℤ)
     (ha : ∀ (j : ℕ), j < 130 →
       |cos (2*j*arccos r) - panelValue (a j) x| ≤ radialError)
     (hb : ∀ k < 258, |harmonic (k+1) w - panelValue (b k) y| ≤ frequencyError) :
     seriesValue r w ≤ ceilingAt a b x y := by
-  apply surface_bound hr hx hy bounded (fun j i => a j i / (2:ℝ)^58)
+  apply surface_bound hr hx hy (fun j i => a j i / (2:ℝ)^58)
     (fun k i => b k i / (2:ℝ)^58) (fun j l => pre b j l / (2:ℝ)^48)
     (fun i l => surface a b i l / (2:ℝ)^44) ha hb
   · intro j _ i _
