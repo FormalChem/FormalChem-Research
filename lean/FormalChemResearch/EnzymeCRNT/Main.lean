@@ -13,4 +13,6 @@ public import FormalChemResearch.EnzymeCRNT.Power
 public import FormalChemResearch.EnzymeCRNT.Singular
 public import FormalChemResearch.EnzymeCRNT.Turnover
 
+public import FormalChemResearch.EnzymeCRNT.Cubic
+public import FormalChemResearch.EnzymeCRNT.BandEdge
 public section

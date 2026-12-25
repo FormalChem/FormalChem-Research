@@ -6,6 +6,11 @@ public section
 
 #print axioms FormalChemResearch.EnzymeCRNT.baire_tail
 #print axioms FormalChemResearch.EnzymeCRNT.flow_nonconvergence
+#print axioms FormalChemResearch.EnzymeCRNT.Certificate.edge
+#print axioms FormalChemResearch.EnzymeCRNT.Certificate.middle
+#print axioms FormalChemResearch.EnzymeCRNT.Certificate.origin
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.band_value
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.upper_of_tree_check
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.rates_pos
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.reference_pos
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.channels
@@ -50,6 +55,9 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.gPlus_eval
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.constant_term
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.imaginary_eval
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.companion_eval
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.deform_eval
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.deform_imaginary
 #print axioms FormalChemResearch.EnzymeCRNT.source_eq
 #print axioms FormalChemResearch.EnzymeCRNT.target_eq
 #print axioms FormalChemResearch.EnzymeCRNT.endpoint_weight
@@ -66,6 +74,11 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.cycleNetwork_global_convergence_of_not_shared
 #print axioms FormalChemResearch.EnzymeCRNT.cycleNetwork_global_convergence_of_not_shared_closed
 #print axioms FormalChemResearch.EnzymeCRNT.joshi_nguyen_conjecture_9_1_necessity
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.Branch.cubic_estimates
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.product_bound
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.cubic_ordered
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.cubic_root
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.cubic_leaf
 #print axioms FormalChemResearch.EnzymeCRNT.not_shared_iff
 #print axioms FormalChemResearch.EnzymeCRNT.cycle_positive_class
 #print axioms FormalChemResearch.EnzymeCRNT.cycle_stationary
@@ -97,6 +110,10 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.cutoff_stoich
 #print axioms FormalChemResearch.EnzymeCRNT.conservative_solution
 #print axioms FormalChemResearch.EnzymeCRNT.cycle_solution
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.core_positive
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.core_stable
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.core_coefficients
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.zero_leaf
 #print axioms FormalChemResearch.EnzymeCRNT.Triple.choice_positive
 #print axioms FormalChemResearch.EnzymeCRNT.Triple.penalty_nonneg
 #print axioms FormalChemResearch.EnzymeCRNT.Triple.penalty_zero
@@ -256,6 +273,10 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Branch.Signs.d_ne
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Branch.Signs.dot_ratio_pos
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Branch.Signs.normalized
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.deform_nonzero
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.hurwitz_of_pointwise_upper
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.hurwitz_of_nonnegative_D₀
+#print axioms FormalChemResearch.EnzymeCRNT.Dual.hurwitz_of_nonnegative_H
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.combine_upper
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.combine_real
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.combine_nonzero
