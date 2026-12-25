@@ -80,6 +80,9 @@ public section
 #print axioms FormalChemResearch.PerdewSunFx.spin_normalization
 #print axioms FormalChemResearch.PerdewSunFx.unpolarized_of_finite
 #print axioms FormalChemResearch.PerdewSunFx.enhancement_of_dual
+#print axioms FormalChemResearch.PerdewSunFx.fock_of_exchange
+#print axioms FormalChemResearch.PerdewSunFx.D128.enhancement_of_control
+#print axioms FormalChemResearch.PerdewSunFx.Sub120.enhancement_of_interior
 #print axioms FormalChemResearch.PerdewSunFx.Pauli.hole_integrable
 #print axioms FormalChemResearch.PerdewSunFx.Pauli.coulomb_measurable
 #print axioms FormalChemResearch.PerdewSunFx.Pauli.marginal_eq
