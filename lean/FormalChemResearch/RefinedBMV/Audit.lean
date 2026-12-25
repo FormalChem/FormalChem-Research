@@ -648,3 +648,5 @@ open FormalChemResearch.RefinedBMV
 #print axioms Newton.residuals_of_interior
 #print axioms quintic_of_interior
 #print axioms Newton.allocation_degree
+#print axioms quintic_L_prefix
+#print axioms quintic_L_swap_prefix
