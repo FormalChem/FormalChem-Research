@@ -69,6 +69,10 @@ theorem Crossing.pair {r n : ℕ} {N : ReactionNetwork (Fin 3) (Fin n) (Fin r)}
   refine ⟨1,one_pos,?_⟩
   norm_num [IsRoot,mono2,Complex.I_sq]
 
+def AdmitsImaginaryPair {r n : ℕ} (N : ReactionNetwork (Fin 3) (Fin n) (Fin r))
+    (reduce : M3 → ℝ[X]) : Prop :=
+  ∃ k x, PosRates k ∧ N.IsPosEquilibrium k x ∧ Pair (reduce (massActionJac N k x))
+
 def Realizes {r n : ℕ} (N : ReactionNetwork (Fin 3) (Fin n) (Fin r))
     (reduce : M3 → ℝ[X]) (p : ℝ[X]) :=
   ∃ k x, PosRates k ∧ N.IsPosEquilibrium k x ∧ reduce (massActionJac N k x) = p
@@ -88,11 +92,14 @@ theorem no_crossing {r n : ℕ} {N : ReactionNetwork (Fin 3) (Fin n) (Fin r)}
 theorem four_reaction_counterexamples :
     let red := fun J => (leaf J).charpoly
     HasCrossing net4 red ∧ ¬ HasCrossing (truncate net4) red ∧
+    AdmitsImaginaryPair net4 red ∧ ¬ AdmitsImaginaryPair (truncate net4) red ∧
     Realizes net4 red (X^2+1) ∧ ¬ Realizes (truncate net4) red (X^2+1) := by
   obtain ⟨x,a,b,h,_,_⟩ := net4_crossing_family
   have e := net4_branch (s := 1) one_pos (by norm_num) (by norm_num)
   norm_num [rate4] at e
   refine ⟨⟨_,_,_,_,_,h⟩,no_crossing net4Deleted_no_pair,
+    ⟨_,_,e.1,e.2.1,by dsimp only; rw [net4_reduced_charpoly]; exact unit_pair⟩,
+    fun ⟨_,_,hk,hy,hp⟩ => net4Deleted_no_pair hk hy hp,
     ⟨_,_,e.1,e.2.1,net4_reduced_charpoly⟩,?_⟩
   rintro ⟨k,y,hk,hy,eq⟩
   apply net4Deleted_no_pair hk hy
@@ -102,11 +109,16 @@ theorem four_reaction_counterexamples :
 
 theorem five_reaction_counterexamples :
     HasCrossing net5 Matrix.charpoly ∧ ¬ HasCrossing (truncate net5) Matrix.charpoly ∧
+    AdmitsImaginaryPair net5 Matrix.charpoly ∧
+    ¬ AdmitsImaginaryPair (truncate net5) Matrix.charpoly ∧
     Realizes net5 Matrix.charpoly ((X+10)*(X^2+1)) ∧
     ¬ Realizes (truncate net5) Matrix.charpoly ((X+10)*(X^2+1)) := by
   obtain ⟨a,b,h⟩ := net5_crossing_family
   have e := net5_branch one_pos
-  refine ⟨⟨_,_,_,_,_,h⟩,no_crossing net5Deleted_no_pair,⟨_,_,e.1,e.2.1,net5_unit⟩,?_⟩
+  refine ⟨⟨_,_,_,_,_,h⟩,no_crossing net5Deleted_no_pair,
+    ⟨_,_,e.1,e.2.1,by rw [net5_unit,← net5_unit]; exact h.pair⟩,
+    fun ⟨_,_,hk,hy,hp⟩ => net5Deleted_no_pair hk hy hp,
+    ⟨_,_,e.1,e.2.1,net5_unit⟩,?_⟩
   rintro ⟨k,y,hk,hy,eq⟩
   apply net5Deleted_no_pair hk hy
   rw [eq,← net5_unit]
