@@ -1,36 +1,28 @@
 {
   "schema_version": 1,
-  "description": "The 26 self-contained research studies under studies/<slug>/, tagged with official FormalChem/chemlib domain names.",
+  "description": "The 19 self-contained research studies under studies/<slug>/ (consolidated from 26 studies via 5 unified flagship monographs; pre-consolidation 26-study snapshot preserved in git tag v3.1-pre-consolidation-archive), tagged with official FormalChem/chemlib domain names.",
   "studies": [
     {
       "slug": "lj2d-crystallization",
-      "title": "Exact Zero-Gap Crystallization for the Two-Dimensional Untruncated Lennard-Jones (12,6) Potential",
+      "title": "A Complete Variational Theory of the Two-Dimensional Untruncated Lennard-Jones (12,6) Potential: Finite Clusters, O(sqrt(N)) Surface Energy, and Exact Zero-Gap Crystallization in Pure Lean 4",
       "domain": "MaterialsAndSolidState",
       "tier": 1,
       "verification_level": "Full Lean Kernel",
-      "summary": "Periodic global uniqueness at a* A2, finite-N local crystallization, and a zero-oracle pure Lean 4 kernel proof (33 modules, 1,488 theorems).",
+      "summary": "Unified 100% pure Lean 4.36.0 variational theory of the 2D untruncated (12,6) Lennard-Jones potential consolidating three prior preprints (aiXiv:2612.09675, 2612.09684, 2612.09707): unconditional global optimality and E(2) x S_N rigidity uniqueness of finite clusters N = 4, 5, 6, 7 (584 modules, 125,116 lines, E_LJ*(7) = -149,827,467/11,952,857; Zenodo 10.5281/zenodo.25580806 retained as independent cross-check), shell-resolved O(sqrt(N)) surface-energy lower bound E_LJ(T) - N e_tri >= 3.9053398016173 sqrt(N) - 0.52322 (6 modules, 722 lines), and zero-oracle periodic/infinite zero-gap crystallization at a* A2 plus finite-N local crystallization (33 modules, 1,488 public theorems).",
       "paper_pdf": "studies/lj2d-crystallization/paper/main.pdf",
-      "paper_pages": 33,
+      "paper_pages": 70,
       "zh_guide": "studies/lj2d-crystallization/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/LJCrystallization/Lean"
+        "lean/Conjectures/LJCrystallization/Lean",
+        "lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy",
+        "lean/Conjectures/MorseAnd2DLJ"
       ],
-      "workspace_verify_cmd": "bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild"
-    },
-    {
-      "slug": "lj2d-surface-energy",
-      "title": "Shell-Resolved O(sqrt(N)) Surface-Energy Lower Bounds for Finite Triangular-Lattice Patches of the Two-Dimensional Lennard-Jones (12,6) Potential",
-      "domain": "MaterialsAndSolidState",
-      "tier": 4,
-      "verification_level": "Full Lean Kernel",
-      "summary": "E_LJ(T) - N e_LJ >= 3.9053398016173 sqrt(N) - 0.52322 for every finite triangular-lattice patch, sharp at N = 1.",
-      "paper_pdf": "studies/lj2d-surface-energy/paper/main.pdf",
-      "paper_pages": 19,
-      "zh_guide": "studies/lj2d-surface-energy/README.zh-CN.md",
-      "lean_targets": [
-        "lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy"
-      ],
-      "workspace_verify_cmd": "lake build Conjectures.LJCrystallization.Stage5SurfaceEnergy.Unconditional"
+      "workspace_verify_cmd": "bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild",
+      "verify_commands": [
+        "bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild",
+        "lake build Conjectures.LJCrystallization.Stage5SurfaceEnergy.Unconditional",
+        "lake build Conjectures.MorseAnd2DLJ.Main"
+      ]
     },
     {
       "slug": "perdew-sun-exact-exchange",
@@ -136,37 +128,23 @@
     },
     {
       "slug": "coupled-cluster-ccd",
-      "title": "Complete Intersection Classification of the CCD Truncated Cluster Variety: Kernel-Verified Geometry of Z(d,v), the Critical Case Z(4,11), and the Exact Threshold for the Quartic CCSD Majorant",
+      "title": "Complete Intersection Classification of Truncated Coupled-Cluster Varieties: A Unified Kernel-Verified Geometry of CCD and CCSD, Rank Obstructions, and Exact Certificates",
       "domain": "QuantumChemistry",
       "tier": 3,
       "verification_level": "Full Lean Kernel",
-      "summary": "Complete-intersection classification of Z(d,v) for all 4 <= d <= v, the unconditional critical case Z(4,11), and the sharp quartic CCSD bifurcation boundary.",
+      "summary": "Unified pure Lean 4.36.0 algebraic geometry of truncated coupled-cluster varieties consolidating CCD and CCSD (aiXiv:2612.09686, 2612.09687): complete-intersection classification of Z_CCD(d,n) for all 4 <= d <= v (six pairs, critical Z_CCD(4,11) dim 91 and formal Fulton-Segre sum 93*2^35 - 1, support-rank trichotomy, five-electron non-regularity, quartic CCSD threshold; 33 Stage10Closure modules + Stage13 root modules) and Z_CCSD(d,n) over algebraically closed characteristic-zero fields for all 3 <= d <= v (four pairs (3,6),(3,7),(3,8),(4,8), exact GL(d) x GL(v) rank strata, two 35-dim minimal primes at (4,8), and two exact integral fibre-matrix rank certificates at five electrons extending to arbitrary char-0 fields; 43 Stage11CCSD modules).",
       "paper_pdf": "studies/coupled-cluster-ccd/paper/main.pdf",
-      "paper_pages": 23,
+      "paper_pages": 48,
       "zh_guide": "studies/coupled-cluster-ccd/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/CoupledCluster/Stage10Closure"
-      ],
-      "workspace_verify_cmd": "lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete Conjectures.CoupledCluster.Stage10Closure.Z411SupportClosure Conjectures.CoupledCluster.Stage10Closure.QuarticCCSDBifurcation",
-      "verify_commands": [
-        "lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete Conjectures.CoupledCluster.Stage10Closure.Z411SupportClosure Conjectures.CoupledCluster.Stage10Closure.QuarticCCSDBifurcation",
-        "bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh"
-      ]
-    },
-    {
-      "slug": "ccsd-complete-intersection",
-      "title": "Complete Intersection Classification of the CCSD Truncated Cluster Variety: Affine Zero Locus and Two Integral Fibre-Matrix Rank Certificates",
-      "domain": "QuantumChemistry",
-      "tier": 3,
-      "verification_level": "Full Lean Kernel",
-      "summary": "Z_CCSD(d,v) is a complete intersection exactly for (d,v) in {(3,3),(3,4),(3,5),(4,4)}, with two integral rank certificates at five electrons.",
-      "paper_pdf": "studies/ccsd-complete-intersection/paper/main.pdf",
-      "paper_pages": 21,
-      "zh_guide": "studies/ccsd-complete-intersection/README.zh-CN.md",
-      "lean_targets": [
+        "lean/Conjectures/CoupledCluster/Stage10Closure",
         "lean/Conjectures/CoupledCluster/Stage11CCSD"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.CoupledCluster.Stage11CCSD.Complete"
+      "workspace_verify_cmd": "lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete Conjectures.CoupledCluster.Stage10Closure.Z411SupportClosure Conjectures.CoupledCluster.Stage10Closure.QuarticCCSDBifurcation Conjectures.CoupledCluster.Stage11CCSD.Complete",
+      "verify_commands": [
+        "lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete Conjectures.CoupledCluster.Stage10Closure.Z411SupportClosure Conjectures.CoupledCluster.Stage10Closure.QuarticCCSDBifurcation Conjectures.CoupledCluster.Stage11CCSD.Complete",
+        "bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh"
+      ]
     },
     {
       "slug": "morse8-global-optimality",
@@ -210,50 +188,21 @@
       ]
     },
     {
-      "slug": "lj2d-clusters-and-morse",
-      "title": "Rigorous Global Optimality and Uniqueness of Two-Dimensional Untruncated Lennard-Jones Clusters for N = 5, 6, 7 via Exact Spectral Gram Relaxations",
-      "domain": "Structure",
-      "tier": 4,
-      "verification_level": "Full Lean Kernel",
-      "summary": "Unconditional 100% pure Lean 4 global optimality and rigidity uniqueness modulo E(2) x S_N for planar untruncated (12,6) clusters at N = 4, 5, 6, 7 (584 modules, 125,116 lines, standard_only axioms), with independent Zenodo certificate archive 10.5281/zenodo.25580806.",
-      "paper_pdf": "studies/lj2d-clusters-and-morse/paper/main.pdf",
-      "paper_pages": 19,
-      "zh_guide": "studies/lj2d-clusters-and-morse/README.zh-CN.md",
-      "lean_targets": [
-        "lean/Conjectures/MorseAnd2DLJ"
-      ],
-      "workspace_verify_cmd": "lake build Conjectures.MorseAnd2DLJ.Main"
-    },
-    {
       "slug": "lj8-global-optimality",
-      "title": "Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard-Jones Cluster: An Unconditional Lean 4 Proof",
+      "title": "Exact Global Optimality and Uniqueness of the Three-Dimensional Lennard-Jones Clusters LJ8 and LJ9: An Unconditional Lean 4 Kernel Proof and a Certified Whole-Box Replay",
       "domain": "Structure",
       "tier": 4,
-      "verification_level": "Full Lean Kernel",
-      "summary": "Unconditional 100% pure Lean 4.36.0 global optimality and E(3) x S_8 uniqueness of the C_s capped pentagonal bipyramid for 3D LJ8 with zero external mathematical premises and energy interval width 2e-48 ([-19.821489192154760636229140601244399040831505628955, -19.821489192154760636229140601244399040831505628953]). Combines 208 in-tree Lean modules (140,826 lines: 85 unconditional 3D subcluster modules proving L5, L6, L7; 118 Pure3DLJ8 modules proving D8 < 24827/10000, stationary separation r_min > 9013/10000, rigidity, full 1,501->1,056 weak-graph census, and 249/249 candidate exterior leaves) with an untrusted replay generator (Pure3DLJ8Replay/verify.py) whose output for all 1,055/1,055 non-candidate trees (4,826/4,826 leaves) is compiled and audited directly by the Lean 4.36.0 kernel (mainline unconditional-entry audit: 1,854 modules, 165,310 declarations, 163,187 transitive theorem dependencies, standard axioms only, 0 runtime deps; independent Python cross-check archive Zenodo DOI 10.5281/zenodo.25583006).",
+      "verification_level": "Full Lean Kernel (LJ8) + Lean Kernel & Exact-Rational Replay (LJ9)",
+      "summary": "Unified monograph consolidating 3D LJ8 and 3D LJ9 (aiXiv:2612.09670, 2612.10218) with clearly separated trust layers. Part I (LJ8, 100% Full Lean Kernel): unconditional global optimality and E(3) x S_8 uniqueness of the C_s capped pentagonal bipyramid with zero external premises and energy width 2e-48 (208 in-tree modules excluding 5-line Main.lean / 140,826 lines + all 1,055/1,055 non-candidate trees compiled by Lean 4.36.0 via untrusted Pure3DLJ8Replay/verify.py; mainline unconditional-entry audit 1,854 modules / 165,310 declarations / 163,187 deps; independent Zenodo cross-check DOI 10.5281/zenodo.25583006). Part II (LJ9, Lean 4.36 conditional assembly + stdlib exact-rational replay): global optimality and E(3) x S_9 uniqueness of the C_{2v} tricapped trigonal prism (width 795/2^157 ~ 4.3517e-45), combining 6-module LJ9GlobalMin (5 suite modules in Main + Audit, 782 lines, 38 public theorems) with Zenodo DOI 10.5281/zenodo.25597237 (8,863/8,863 graphs, 109,176 certificates, 41-node candidate tree, 28m34.8s / 32 cores / 0 GPU), with the sole upstream constant L8 >= -19821489193/10^9 mathematically discharged by Part I's pure-Lean LJ8 lower bound (no cross-module Lean import).",
       "paper_pdf": "studies/lj8-global-optimality/paper/main.pdf",
-      "paper_pages": 21,
+      "paper_pages": 55,
       "zh_guide": "studies/lj8-global-optimality/README.zh-CN.md",
       "lean_targets": [
         "lean/Conjectures/LJ8GlobalMin",
+        "lean/Conjectures/LJ9GlobalMin",
         "studies/lj8-global-optimality/workspaces/Pure3DLJ8Replay"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.LJ8GlobalMin.Main Conjectures.LJ8GlobalMin.Pure3DLJ8.Assembly"
-    },
-    {
-      "slug": "lj9-global-optimality",
-      "title": "Exact Global Optimality and Uniqueness of the Nine-Particle Three-Dimensional Lennard-Jones Cluster",
-      "domain": "Structure",
-      "tier": 4,
-      "verification_level": "Lean Kernel + Exact-Rational Replay",
-      "summary": "Exact global optimality and E(3) x S_9 uniqueness of the C_{2v} tricapped trigonal prism for 3D LJ9 (energy width 795/2^157 ~ 4.3517e-45 around -24.11336043364718...), combining a conditional Lean 4.36 assembly (6 modules, 782 lines, 38 public theorems, standard axioms only) with a public zero-dependency stdlib whole-box replay archive (Zenodo DOI 10.5281/zenodo.25597237: 8,863/8,863 non-candidate graphs excluded, 109,176 exact rational certificates, 41-node candidate tree, 0 failures, 0 open leaves, 28m34.8s on 32 CPU workers, 0 GPU). Small-cluster lower bounds L5, L6, L7 are unconditionally kernel-proved in Pure Lean 4; the sole upstream premise is L8 >= -19821489193/10^9 from companion 3D LJ8 (Zenodo DOI 10.5281/zenodo.25583006).",
-      "paper_pdf": "studies/lj9-global-optimality/paper/main.pdf",
-      "paper_pages": 22,
-      "zh_guide": "studies/lj9-global-optimality/README.zh-CN.md",
-      "lean_targets": [
-        "lean/Conjectures/LJ9GlobalMin"
-      ],
-      "workspace_verify_cmd": "lake build Conjectures.LJ9GlobalMin.Audit"
+      "workspace_verify_cmd": "lake build Conjectures.LJ8GlobalMin.Main Conjectures.LJ8GlobalMin.Pure3DLJ8.Assembly Conjectures.LJ9GlobalMin.Audit"
     },
     {
       "slug": "mohar-median-eigenvalues",
@@ -317,18 +266,23 @@
     },
     {
       "slug": "electrocatalysis-limits",
-      "title": "Strict Global Kinetic-Thermodynamic Limits in Nonequilibrium Multi-Step Electrocatalysis",
+      "title": "Strict Global Limits in Nonequilibrium Multi-Step Electrocatalysis: Static Ceilings, Periodic Envelopes, and Parameter-Free Mechanism Falsification from Macroscopic Polarization Curves",
       "domain": "Electrochemistry",
-      "tier": 3,
+      "tier": 1,
       "verification_level": "Full Lean Kernel",
-      "summary": "Sabatier and linear-scaling ceilings for general m-step unicyclic mechanisms, a Tafel-curvature no-go theorem, and a competition-number selectivity ceiling.",
+      "summary": "Unified pure Lean 4.36.0 theory of nonequilibrium multi-step electrocatalysis consolidating three prior preprints (aiXiv:2612.09682, 2612.09695, 2612.09700): Part I static Sabatier/linear-scaling ceilings, Tafel-curvature no-go, and competition-number selectivity (6 modules, 4,826 lines, 51 top-level declarations); Part II periodic pulsed-electrocatalysis envelopes, pure-potential no-go against J_ss(eta_max), binding-energy-modulation envelope, slow-pulse selectivity under explicit ContinuousPeriodicOrbit families, and capacitive frequency cutoffs (6 modules, 2,934 lines); Part III parameter-free mechanism falsification from macroscopic polarization curves with smooth boundary-layer curvature no-go, two-step Frumkin thresholds under global stability 0 < Gamma(gamma_1+gamma_2) < 4, exact B3 peak-curvature inversion, RDS-free order-alpha cones, and spanning-tree response boxes (9-module Statement closure, 6,657 lines, plus standalone ChannelSelectivity.lean). Includes migrated Python calculators and diagnostic tools under tools/.",
       "paper_pdf": "studies/electrocatalysis-limits/paper/main.pdf",
-      "paper_pages": 19,
+      "paper_pages": 71,
       "zh_guide": "studies/electrocatalysis-limits/README.zh-CN.md",
-      "lean_targets": [
-        "lean/Conjectures/ElectrocatalysisGlobalLimits"
+      "tools_paths": [
+        "studies/electrocatalysis-limits/tools"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.ElectrocatalysisGlobalLimits.Statement"
+      "lean_targets": [
+        "lean/Conjectures/ElectrocatalysisGlobalLimits",
+        "lean/Conjectures/DynamicElectrocatalysis",
+        "lean/Conjectures/MechanismFalsification"
+      ],
+      "workspace_verify_cmd": "lake build Conjectures.ElectrocatalysisGlobalLimits.Statement Conjectures.DynamicElectrocatalysis.Statement Conjectures.MechanismFalsification.Statement Conjectures.MechanismFalsification.ChannelSelectivity"
     },
     {
       "slug": "refined-bmv-d3-m5",
@@ -367,13 +321,13 @@
     },
     {
       "slug": "fancher-horowitz-tur",
-      "title": "Sharp Dimension and Graph-Minor Thresholds, Adjoint Trilinear Duality, and Machine-Checked Verification of the Fancher-Horowitz Nonequilibrium Response Conjectures",
+      "title": "The Fancher-Horowitz Nonequilibrium Response Conjecture System: Sharp Thresholds, Adjoint Duality, Conjecture C, and Machine-Checked Verification",
       "domain": "StatisticalMechanics",
       "tier": 3,
       "verification_level": "Full Lean Kernel",
-      "summary": "Rate-only Fancher-Horowitz conjectures proved below sharp state-count (N <= 4) and K4-minor thresholds and refuted at N >= 5, with minimal positive-rate counterexamples, adjoint trilinear duality for the fixed-(W,d) sensitivity bound, and a Q3 minimal-sensitivity erratum; the registered 63 declarations cover the 20-module base suite, while the 33-file FixedWDAndSI1 extension (642/642 per-root SI-1 certificates, unconditional all-N SI Theorem 1 with support bound |supp(sigma)| <= 2N-2) and standalone BipartiteCutAllN are kernel-verified but not registered.",
+      "summary": "Unified pure Lean 4.36.0 monograph consolidating rate-only and fixed-(W,d) Fancher-Horowitz response theory (aiXiv:2612.09698, 2612.10254; 126 modules, 40,832 lines, 1,006 line-initial / 1,023 public theorem declarations, standard axioms only; 63 registered base declarations, 125 seven-entry / 126+Audit = 7,883 audited declarations): sharp state-count (N <= 4 vs N >= 5 via G_{5,8}) and K4-minor thresholds, Q3 erratum, all-N SI Theorem 1 (642/642 per-root certificates), adjoint trilinear collapse, fixed-circulation reverse minimax duality and <= 2N-2 sparse reduction, bounded-head reduction MixedAt k <-> BoundedHead k (4k-3), 600-line zero-weight sink-component induction proving all 2^N-2 binary cuts for every N, complete unconditional five-state solution (34,059 labelled / 306 orbits / 62/62 eligible) establishing strict dimensional separation at N = 5, and all-N multilevel bounds; clearly separated external six-state evidence (2,201/2,764 certified, 563 ten-arc open, class 1722 7,200-path obstruction).",
       "paper_pdf": "studies/fancher-horowitz-tur/paper/main.pdf",
-      "paper_pages": 24,
+      "paper_pages": 44,
       "zh_guide": "studies/fancher-horowitz-tur/README.zh-CN.md",
       "tools_paths": [
         "studies/fancher-horowitz-tur/tools"
@@ -381,22 +335,7 @@
       "lean_targets": [
         "lean/Conjectures/FancherHorowitz"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.FancherHorowitz.Main Conjectures.FancherHorowitz.FixedWDAndSI1"
-    },
-    {
-      "slug": "fancher-horowitz-conjecture-c",
-      "title": "Circulation Minimax Duality, All-N Binary Cuts, and the Complete Five-State Solution of the Fancher-Horowitz Conjecture C",
-      "domain": "StatisticalMechanics",
-      "tier": 3,
-      "verification_level": "Full Lean Kernel",
-      "summary": "Fixed-(W,d) Fancher-Horowitz Conjecture C theory in 66 new Lean 4.36.0 modules (15,814 lines, 544 public theorems; directory total 126 modules, 40,832 lines, 1,006 theorems, standard axioms only): fixed-circulation reverse minimax duality and sparse spanning reduction (<= 2N-2 arcs, independent support, K4 minor); arbitrary-side bounded-head reduction MixedAt k <-> BoundedHead k (4k-3) and Gate 2 unique-predecessor theorem; 600-line zero-weight sink-component induction proving all 2^N-2 nontrivial binary cuts for every finite loopless strongly connected digraph (collapsing 53,717 external classes to 0 templates); unconditional proof of Conjecture C, global adjoint bound, and Eq. (8) for all loopless strongly connected digraphs with N <= 5 (34,059 labelled / 306 S5-orbits / 10 rank-singular / 62/62 kernel-certified eligible orbits), establishing strict dimensional separation from rate-only A/B failure at N = 5; plus all-N cycle-aligned, single-source marginal, one-nonconstant-row, and local support bounds. Clearly separated external exact-arithmetic six-state evidence (2,201/2,764 classes certified, 563 ten-arc classes open, 7,200-path three-level obstruction on nine-arc class 1722) is reported outside the Lean kernel.",
-      "paper_pdf": "studies/fancher-horowitz-conjecture-c/paper/main.pdf",
-      "paper_pages": 22,
-      "zh_guide": "studies/fancher-horowitz-conjecture-c/README.zh-CN.md",
-      "lean_targets": [
-        "lean/Conjectures/FancherHorowitz"
-      ],
-      "workspace_verify_cmd": "lake build Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive Conjectures.FancherHorowitz.BipartiteCutMin3 Conjectures.FancherHorowitz.BipartiteCutMin3Complete Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC Conjectures.FancherHorowitz.AllNConjectureC"
+      "workspace_verify_cmd": "lake build Conjectures.FancherHorowitz.Main Conjectures.FancherHorowitz.FixedWDAndSI1 Conjectures.FancherHorowitz.BipartiteCutAllN Conjectures.FancherHorowitz.BipartiteCutMin3 Conjectures.FancherHorowitz.BipartiteCutMin3Complete Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC Conjectures.FancherHorowitz.AllNConjectureC"
     },
     {
       "slug": "phase-eq-nrtl",
@@ -427,42 +366,6 @@
         "lean/Conjectures/ZZUnimodality"
       ],
       "workspace_verify_cmd": "lake build Conjectures.ZZUnimodality.Main Conjectures.ZZUnimodality.UnconditionalCatacondensed.Main"
-    },
-    {
-      "slug": "dynamic-electrocatalysis",
-      "title": "Strict Limits and Design Rules for Pulsed Electrocatalysis: A Machine-Checked Envelope Theory from Pure-Potential No-Go to Capacitive Frequency Cutoffs",
-      "domain": "Electrochemistry",
-      "tier": 1,
-      "verification_level": "Full Lean Kernel",
-      "summary": "Universal dynamic envelope and pure-potential bounds, binding-energy-modulation envelope, slow-pulse selectivity, and capacitive cutoffs. The continuous slow-modulation limit is proved under a family of closed ContinuousPeriodicOrbit objects with unbounded periods T_n -> infinity, exact forward/reverse rate matching to one normalized waveform at T_n s, and almost-everywhere quasi-static occupation convergence; periodic ODE existence and uniqueness are not assumed (6 modules, 2,934 lines; 422 constants is historical five-module audit).",
-      "paper_pdf": "studies/dynamic-electrocatalysis/paper/main.pdf",
-      "paper_pages": 27,
-      "zh_guide": "studies/dynamic-electrocatalysis/README.zh-CN.md",
-      "tools_paths": [
-        "studies/dynamic-electrocatalysis/tools"
-      ],
-      "lean_targets": [
-        "lean/Conjectures/DynamicElectrocatalysis"
-      ],
-      "workspace_verify_cmd": "lake build Conjectures.DynamicElectrocatalysis.Statement"
-    },
-    {
-      "slug": "mechanism-falsification",
-      "title": "Parameter-Free Falsification of Electrocatalytic Mechanisms from Macroscopic Polarization Curves: A Machine-Checked Curvature, Inversion, and Order-Transfer-Coefficient Theory",
-      "domain": "Electrochemistry",
-      "tier": 1,
-      "verification_level": "Full Lean Kernel",
-      "summary": "Tafel curvature no-go, Frumkin thresholds, order-transfer-coefficient and spanning-tree response bounds. The exact B3 envelope inversion has a public Lean theorem re-exported at Statement.lean:57, supported by FrumkinEnvelope.lean: for every m > 0 there is a unique Gamma in (1,4), with Mmax(1)=0 and left limit lim_{Gamma up to 4} Mmax(Gamma)=+infinity (8 modules, 6,376 lines; 564 constants is historical seven-module audit).",
-      "paper_pdf": "studies/mechanism-falsification/paper/main.pdf",
-      "paper_pages": 28,
-      "zh_guide": "studies/mechanism-falsification/README.zh-CN.md",
-      "tools_paths": [
-        "studies/mechanism-falsification/tools"
-      ],
-      "lean_targets": [
-        "lean/Conjectures/MechanismFalsification"
-      ],
-      "workspace_verify_cmd": "lake build Conjectures.MechanismFalsification.Statement"
     },
     {
       "slug": "mlip-mechanism-faithfulness",

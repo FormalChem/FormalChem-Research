@@ -52,8 +52,8 @@ DOMAIN_ORDER = [
 def load_studies() -> list[dict]:
     data = json.loads(REGISTRY.read_text(encoding="utf-8"))
     studies = data["studies"]
-    if len(studies) != 26:
-        raise SystemExit(f"error: expected 26 studies in {REGISTRY}, found {len(studies)}")
+    if len(studies) != 19:
+        raise SystemExit(f"error: expected 19 studies in {REGISTRY}, found {len(studies)}")
     return studies
 
 
