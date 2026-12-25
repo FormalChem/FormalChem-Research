@@ -1,0 +1,42 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=fcRule, rounded corners=1.5pt, align=center, text width=2.72cm,
+              minimum height=0.92cm, inner sep=2.5pt, fill=white, text=fcNavy},
+  layer/.style={box, draw=fcNavy, fill=fcTint},
+  kernel/.style={box, draw=fcTeal, fill=fcTeal!8!white, text=fcNavy},
+  data/.style={box, draw=fcAmber, fill=fcAmber!8!white, text width=3.5cm, text=fcAmber!80!black},
+  arr/.style={fcArrow},
+  darr/.style={fcArrow, dashed, draw=fcSlate}
+]
+\node[data] (Z) at (0,3.35) {Zenodo v2 data + untrusted generator};
+\node[layer] (L1) at (-5.55,1.9) {\textbf{L1} stationary witness,\\ energy interval, rigidity ball};
+\node[layer] (L2) at (-1.85,1.9) {\textbf{L2} separation\\ $r_{\min}>\tfrac{9013}{10^4}$, $D_8<\tfrac{24827}{10^4}$};
+\node[layer] (L3) at (1.85,1.9) {\textbf{L3} weak-graph census\\ $1\,501\to1\,056$};
+\node[layer] (L4) at (5.55,1.9) {\textbf{L4} exclusion of $1\,055$\\ non-candidate graphs};
+\node[layer] (L5) at (5.55,0.45) {\textbf{L5} candidate exterior\\ $249$ leaves, $0$ open};
+\node[layer] (SUB) at (-5.55,0.45) {\textbf{3D subclusters}\\ $L_5,L_6,L_7$ in Lean};
+\node[kernel, text width=4.65cm] (ASM) at (0.2,-1.05) {\textbf{Lean kernel assembly}\\ all five layers checked};
+\node[kernel, text width=2.55cm] (THM) at (5.55,-1.05) {Main Theorem\\ (Theorem~\ref{lj8:thm:main})};
+
+\draw[arr] (L1) -- (L2);
+\draw[arr] (L2) -- (L3);
+\draw[arr] (L3) -- (L4);
+\draw[arr] (L4) -- (L5);
+\draw[darr] (Z) -- (L4);
+\draw[arr] (SUB.east) to[out=10,in=-90] (L2.south);
+\draw[arr] (L1.south east) .. controls (-3.9,1.35) and (-3.0,-0.45) .. (ASM.north west);
+\draw[arr] (L2.south) to[out=-90,in=145] (ASM.north west);
+\draw[arr] (L3.south) to[out=-90,in=75] (ASM.north);
+\draw[arr] (L4.south) .. controls (3.2,1.15) and (2.5,0.25) .. (ASM.north east);
+\draw[arr] (L5.west) to[out=195,in=18] (ASM.east);
+\draw[arr] (ASM) -- (THM);
+\end{tikzpicture}
+\caption{Proof architecture. All five mathematical layers and the three-dimensional
+subcluster bounds are checked by the Lean~4.36.0 kernel. The dashed arrow marks
+the only external input: the public Zenodo v2 certificate data, read by an
+untrusted generator that emits Lean proof terms; the kernel independently
+re-checks every generated term.}
+\label{lj8:fig:architecture}
+\end{figure}
