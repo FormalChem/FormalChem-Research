@@ -196,7 +196,7 @@ def indexedFamily (i : FamilyIndex) : Profile wheel :=
         (Fin.cases (motive := fun j => TreeIndex j.succ.succ.succ) i.2.2.1
           (Fin.cases (motive := fun j => TreeIndex j.succ.succ.succ.succ) i.2.2.2 (fun z => Fin.elim0 z))))) r)
 
-private theorem indexedFamily_bijective : Function.Bijective indexedFamily := by
+theorem indexedFamily_bijective : Function.Bijective indexedFamily := by
   constructor
   · intro i j h
     exact Prod.ext (listedTree_injective 1 (congrFun h 1))

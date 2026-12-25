@@ -1,5 +1,6 @@
 module
 
+public import FormalChemResearch.FancherHorowitz.Uncentered
 public import FormalChemResearch.FancherHorowitz.SparseCases
 public import FormalChemResearch.FancherHorowitz.HullFlow
 public import FormalChemResearch.FancherHorowitz.LiftWinner
@@ -59,8 +60,13 @@ theorem global_adjoint_le_five (hn : n ≤ 5) (hs : Strong G) (hl : ∀ e, G.tai
 theorem five_state_separation :
     HasK4Minor (underlyingUndir wheel) ∧ ¬ Hull wheel Five.W_n5 ∧
     ¬ CenteredHull wheel Five.W_n5 ∧
+    (∀ W : Fin 5 → Fin 5 → ℝ, (∀ i j, wheel i j → 0 < W i j) →
+      ∀ d : Fin 5 × Fin 5 → ℝ, ∃ θ : Profile wheel → ℝ, (∀ σ, 0 ≤ θ σ) ∧
+      (∀ σ, ¬ Identifiable wheel σ → θ σ = 0) ∧ (∑ σ, θ σ = 1) ∧
+      ∀ r, Gibbs.mean wheel W d r = ∑ σ, θ σ * totalData d σ r) ∧
     ∀ W d : Label wheel → ℝ, (∀ e, 0 < W e) → FixedC (network wheel) W d :=
   ⟨G_n5_hasK4Minor,Five.not_conjectureA_G_n5,Five.not_conjectureB_G_n5,
+    Five.conjectureC_prime_G_n5,
     fun W d hp => conjectureC_le_five _ le_rfl (network_strong Five.G_n5_strongly_connected)
       (FiniteGraph.loopless _) W d hp⟩
 

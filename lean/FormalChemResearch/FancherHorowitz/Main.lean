@@ -1,5 +1,12 @@
 module
 
+public import FormalChemResearch.FancherHorowitz.ClassCenter
+public import FormalChemResearch.FancherHorowitz.Uncentered
+public import FormalChemResearch.FancherHorowitz.Cactus
+public import FormalChemResearch.FancherHorowitz.WidthResponse
+public import FormalChemResearch.FancherHorowitz.CycleRay
+public import FormalChemResearch.FancherHorowitz.Relay
+public import FormalChemResearch.FancherHorowitz.Monochrome
 public import FormalChemResearch.FancherHorowitz.Multigraph
 public import FormalChemResearch.FancherHorowitz.Benchmarks
 public import FormalChemResearch.FancherHorowitz.SingleSource
