@@ -93,11 +93,21 @@ theorem profile_mass :
     panels.length = 77 ∧ accumulate 0 0 panels = some (2360574218176639, numerator) := by
   decide +kernel
 
-@[expose] noncomputable def budget : ℝ := cost (1091996806736 / 10^12) numerator
+@[expose] def lastKnot : ℕ := 2360574218176639
+
+@[expose] def weightedNorm : ℕ := 288708594541731191281471210543977077414026718526363206799955823267710173684624
+
+@[expose] noncomputable def tailCap : ℝ := 1 + weightedNorm / (16 * 10^73 : ℝ)
+
+@[expose] noncomputable def objective : ℝ :=
+  numerator / (54 * 10^45 : ℝ) + tailCap / (18 * (lastKnot / (10^9 : ℝ))^2)
+
+@[expose] noncomputable def alpha : ℝ := 2 * (1091996806736 / 10^12) / 3
+
+@[expose] noncomputable def budget : ℝ := alpha + 2 * Real.pi * objective / alpha^2
 
 theorem budget_lt : budget < 1091996806736 / 10^12 := by
-  unfold budget cost numerator
-  dsimp only
+  unfold budget objective tailCap weightedNorm lastKnot alpha numerator
   grw [Real.pi_lt_d20]
   norm_num
 

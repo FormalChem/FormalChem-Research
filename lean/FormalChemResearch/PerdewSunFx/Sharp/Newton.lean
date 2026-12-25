@@ -205,6 +205,23 @@ private theorem ball_polar_deriv (g : Space → ℝ) (hg : Continuous g) {R : �
       ((hg.continuousOn.integrableOn_compact (isCompact_closedBall _ _)).mono_set
         Metric.ball_subset_closedBall)))
 
+theorem sphere_sinc (v : Space) (t : ℝ) :
+    (∫ u : Metric.sphere (0:Space) 1, Real.cos (t * inner ℝ (u:Space) v)
+      ∂(volume : Measure Space).toSphere) = 4 * Real.pi * Real.sinc (t * ‖v‖) := by
+  let g := fun x => Real.cos (t*x)
+  have hg : Continuous g := by unfold g; fun_prop
+  have h := (ball_projection_deriv v 1 zero_lt_one g hg).unique
+    (ball_polar_deriv _ (hg.comp (by fun_prop : Continuous (fun y : Space => inner ℝ y v))) zero_lt_one)
+  simp only [Function.comp_def, sphereIntegral, g, one_smul, one_pow, one_mul, mul_one] at h
+  rw [← h]
+  have e (x : ℝ) : t*(x*‖v‖) = x*(t*‖v‖) := by ring
+  simp_rw [e]
+  by_cases hz : t*‖v‖ = 0
+  · simp [hz]; ring
+  rw [intervalIntegral.integral_comp_mul_right Real.cos hz, integral_cos,
+    neg_one_mul,one_mul,Real.sin_neg,Real.sinc_of_ne_zero hz,smul_eq_mul]
+  ring
+
 @[expose] def radialBall (R : ℝ) : (ℝ → ℝ) → Space → ℝ := fun f =>
   (Metric.ball (0 : Space) R).indicator (fun x => f ‖x‖)
 

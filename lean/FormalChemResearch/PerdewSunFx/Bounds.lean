@@ -10,7 +10,7 @@ namespace FormalChemResearch.PerdewSunFx
 
 open Real
 
-noncomputable def dirac : ℝ := 3 / 4 * (6 / π) ^ (1 / 3 : ℝ)
+@[expose] noncomputable def dirac : ℝ := 3 / 4 * (6 / π) ^ (1 / 3 : ℝ)
 
 private theorem cube_root {x : ℝ} (hx : 0 ≤ x) : (x ^ (1 / 3 : ℝ)) ^ 3 = x := by
   rw [← Real.rpow_mul_natCast hx]

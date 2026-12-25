@@ -15,9 +15,9 @@ noncomputable section
 variable {n : ℕ} (φ : Fin n → Space → ℂ)
   (price : Space → ℝ) (F : Space × Space → ℝ)
 
-def charge (p : Space × Space) : ℝ := price p.1 * hole φ p
+@[expose] def charge (p : Space × Space) : ℝ := price p.1 * hole φ p
 
-def excess (p : Space × Space) : ℝ :=
+@[expose] def excess (p : Space × Space) : ℝ :=
   density φ p.1 * density φ p.2 *
     max (1 / (2 * ‖p.1 - p.2‖) + F p - (price p.1 + price p.2) / 2) 0
 

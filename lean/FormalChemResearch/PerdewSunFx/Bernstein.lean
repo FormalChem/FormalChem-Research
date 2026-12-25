@@ -11,7 +11,7 @@ open Radial
 
 noncomputable section
 
-def quintic (p : Panel) (x : ℝ) : ℝ :=
+@[expose] def quintic (p : Panel) (x : ℝ) : ℝ :=
   (p.c₀ * (1-x)^5 + 5 * p.c₁ * x * (1-x)^4 + 10 * p.c₂ * x^2 * (1-x)^3 +
    10 * p.c₃ * x^3 * (1-x)^2 + 5 * p.c₄ * x^4 * (1-x) + p.c₅ * x^5) / 10^36
 
@@ -49,7 +49,7 @@ theorem quintic_integral (p : Panel) : (∫ x in (0 : ℝ)..1, quintic p x) =
 
 /-- Sum of segment integrals including knot scaling and the reciprocal
 coordinate Jacobian. -/
-def panelIntegral : ℕ → List Panel → ℝ
+@[expose] def panelIntegral : ℕ → List Panel → ℝ
   | _, [] => 0
   | l, p :: ps =>
     ((p.right : ℝ) - l) / (9 * 10^9) * (∫ x in (0 : ℝ)..1, quintic p x) +
