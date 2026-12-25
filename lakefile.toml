@@ -1,104 +1,34 @@
 name = "formalchem_research"
-version = "0.1.0"
-description = "Consolidated research archive of formalized chemistry papers, frontier conjectures, and comparator challenges in Lean 4, built on FormalChem/chemlib."
-keywords = ["chemistry", "formal-verification", "lean4", "conjectures", "open-science", "ai-for-science"]
-homepage = "https://github.com/FormalChem/FormalChem"
+version = "4.0.0"
 license = "Apache-2.0"
-licenseFiles = ["LICENSE"]
-
-# Research archive: heavy libraries are built per-module on demand, so the bare
-# `lake build` has no default target. Build an explicit module, e.g.
-#   lake build Conjectures.CoupledCluster.Stage10Closure.WedgeCoordinates
-defaultTargets = []
-
-# Pure Lean package (no local C extensions, native_decide disabled); .olean
-# artifacts are reusable across platforms.
+defaultTargets = ["FormalChemResearch"]
 platformIndependent = true
-
-# This archive hosts frontier conjecture developments; keep non-module
-# compatibility for archived files alongside native Lean modules.
-allowNonModules = true
 
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# Upstream strictly-reviewed core library, anchored to the immutable tag
-# FormalChem/chemlib@v0.27.0.
 [[require]]
 name = "chemlib"
 git = "https://github.com/FormalChem/chemlib.git"
-rev = "v0.27.0"
+rev = "v0.28.0"
 
-# Mathlib pinned to v4.36.0 (matches lake-manifest.json), kept explicit so the
-# manifest records mathlib with inherited = false and a byte-stable rev.
+[[require]]
+name = "formalchem"
+git = "https://github.com/FormalChem/FormalChem.git"
+rev = "v0.6.2"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.36.0"
 
-# Read-only third-party bounded-persistence proof base (Apache-2.0), used by a
-# subset of the Conjectures.
 [[lean_lib]]
-name = "GACPersistence"
-srcDir = "vendor/openai-math-persistence/lean"
-roots = ["GAC.Persistence.BoundedPersistence"]
-globs = ["GAC.Persistence.+"]
-
-# Companion paper suites (8 sets); no root .lean file, submodules only.
-[[lean_lib]]
-name = "Papers"
+name = "FormalChemResearch"
 srcDir = "lean"
-roots = []
-globs = ["Papers.+"]
+roots = ["FormalChemResearch"]
+globs = ["FormalChemResearch.*"]
 
-# Standalone modules use isolated LEAN_PATHs under studies/<slug>/workspaces/ (registry/workspaces.json).
-[[lean_lib]]
-name = "Conjectures"
-srcDir = "lean"
-roots = []
-globs = [
-  'Conjectures.BeIonization.+',
-  'Conjectures.CatalysisHopfERK.+',
-  'Conjectures.CoulombHKVRep.+',
-  'Conjectures.EnzymeCRNT.+',
-  'Conjectures.ElectrocatalysisGlobalLimits.+',
-  'Conjectures.DynamicElectrocatalysis.+',
-  'Conjectures.FancherHorowitz.+',
-  'Conjectures.MechanismFalsification.+',
-  'Conjectures.LJ8GlobalMin.+',
-  'Conjectures.LJ9GlobalMin.+',
-  'Conjectures.LJCrystallization.+',
-  'Conjectures.LowerEndotacticPersistence.+',
-  'Conjectures.Mohar.+',
-  'Conjectures.MorseAnd2DLJ.+',
-  'Conjectures.MullerQ2Atomic.+',
-  'Conjectures.PerdewSunFx.Main',
-  'Conjectures.PerdewSunFx.ChemlibBridge',
-  'Conjectures.PerdewSunFx.Core.+',
-  'Conjectures.PerdewSunFx.N2.+',
-  'Conjectures.PerdewSunFx.N2Bridge.+',
-  'Conjectures.PerdewSunFx.Sub120.+',
-  'Conjectures.PhaseEqThermo.+',
-  'Conjectures.ZZUnimodality.+',
-  'Conjectures.ComplexBalancedGAC',
-  'Conjectures.SquareLatticeSAW',
-  'Conjectures.CoupledCluster.Stage10Closure.+',
-  'Conjectures.CoupledCluster.Stage11CCSD.+',
-  'Conjectures.CoupledCluster.Stage12CCdeg.+',
-  'Conjectures.CoupledCluster.Stage13CCdegProof',
-  'Conjectures.CoupledCluster.Stage13TruncationBridge',
-  'Conjectures.RefinedBMV.AllMPhaseMonotonicity',
-  'Conjectures.RefinedBMV.Phase6QmALT.+',
-  'Conjectures.RefinedBMV.Phase6R1N1.+',
-  'Conjectures.RefinedBMV.Phase7AsymptoticAndD3M5.+',
-  'Conjectures.UniversalIonization.+',
-  'Conjectures.MLIPFaithfulness.+',
-]
-
-# Classic hard-theorem comparator challenges; no root .lean file, submodules only.
-[[lean_lib]]
-name = "ComparatorChallenges"
-srcDir = "lean"
-roots = []
-globs = ["ComparatorChallenges.+"]
+[lean_lib.leanOptions]
+warningAsError = true
+weak.linter.unusedVariables = true

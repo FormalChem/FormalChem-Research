@@ -1,2 +1,0 @@
-import Conjectures.LJ9GlobalMin.RouteS2Separation
-import Conjectures.LJ9GlobalMin.LJ9AttainmentAndAssembly
