@@ -93,10 +93,10 @@ def coupled (ha : A.PosSemidef) (M : ℝ) (B : Mat d) : Prop :=
   let D := basisChange ha.isHermitian.eigenvectorUnitary B
   (P*D*P) * (P*D*(1-P)) ≠ 0
 
-theorem leading_pos_of_coupling (ha : A.PosSemidef) (hm : 0 < M)
+theorem leading_sign (ha : A.PosSemidef) (hm : 0 < M)
     (hmax : IsGreatest (Set.range ha.isHermitian.eigenvalues) M) (h : 2 ≤ m)
-    (hb : B.PosSemidef ∨ (B.IsHermitian ∧ Even m)) (hc : coupled ha M B) :
-    0 < leading ha M B m := by
+    (hb : B.PosSemidef ∨ (B.IsHermitian ∧ Even m)) :
+    0 ≤ leading ha M B m ∧ (coupled ha M B → 0 < leading ha M B m) := by
   obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le h
   rw [Nat.add_comm] at hk
   subst m
@@ -134,13 +134,28 @@ theorem leading_pos_of_coupling (ha : A.PosSemidef) (hm : 0 < M)
       simpa only [(hx.pow j).eq] using posSemidef_conjTranspose_mul_self ((P*D*P)^j)
   obtain ⟨hl,W,hw⟩ := mask_split a hm (fun i => hmax.2 ⟨i,rfl⟩)
   rw [leading_trace _ _ _ (k+1)]
-  change 0 < ((P*D)^(k+1) * (lowMask a M*D)).trace.re
+  change 0 ≤ ((P*D)^(k+1) * (lowMask a M*D)).trace.re ∧
+    (coupled ha M B → 0 < ((P*D)^(k+1) * (lowMask a M*D)).trace.re)
   rw [← hl,trace_compress hd hp e]
+  refine ⟨(Complex.nonneg_iff.mp (hs.conjTranspose_mul_mul_same _).trace_nonneg).1,?_⟩
+  intro hc
   apply trace_positive hx k hs
   intro hz
   apply hc
   change P*D*P * (P*D*(1-P)) = 0
   rw [← hw,← Matrix.mul_assoc (P*D),← Matrix.mul_assoc,hz,zero_mul]
+
+theorem leading_pos_of_coupling (ha : A.PosSemidef) (hm : 0 < M)
+    (hmax : IsGreatest (Set.range ha.isHermitian.eigenvalues) M) (h : 2 ≤ m)
+    (hb : B.PosSemidef ∨ (B.IsHermitian ∧ Even m)) (hc : coupled ha M B) :
+    0 < leading ha M B m := by
+  exact (leading_sign ha hm hmax h hb).2 hc
+
+theorem conjectureE_eventually_of_coupling (ha : A.PosSemidef) (hm : 0 < M)
+    (hmax : IsGreatest (Set.range ha.isHermitian.eigenvalues) M) (h : 2 ≤ m)
+    (hb : B.PosSemidef ∨ (B.IsHermitian ∧ Even m)) (hc : coupled ha M B) :
+    ∃ N : ℕ, ∀ n ≥ N, ((A^((n:ℝ)/m)*B)^m).trace.re < average A B n m :=
+  conjectureE_eventually_of_leading_pos ha hm hmax h (leading_pos_of_coupling ha hm hmax h hb hc)
 
 end
 end FormalChemResearch.RefinedBMV

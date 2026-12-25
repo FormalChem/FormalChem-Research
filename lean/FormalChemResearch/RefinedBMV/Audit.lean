@@ -484,3 +484,10 @@ open FormalChemResearch.RefinedBMV
 #print axioms tail_of_residuals
 #print axioms continuum_of_residuals
 #print axioms quintic_of_prefix_and_residuals
+#print axioms moment_identity
+#print axioms second_moment
+#print axioms Qm_pairs
+#print axioms Qm_eq_cycles_diagonal
+#print axioms Qm_eq_cycles
+#print axioms leading_sign
+#print axioms conjectureE_eventually_of_coupling
