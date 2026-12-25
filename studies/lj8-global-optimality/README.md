@@ -1,14 +1,32 @@
-# Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard–Jones Cluster: An Unconditional Lean 4 Proof (v4)
+# Exact Global Optimality and Uniqueness of the Three-Dimensional Lennard–Jones Clusters LJ8 and LJ9: An Unconditional Lean 4 Kernel Proof and a Certified Whole-Box Replay (Consolidated Edition, v5)
 
-The collision-free global minimisers are exactly the orbit of the $C_s$-symmetric capped pentagonal bipyramid under Euclidean isometries (including reflections) and particle relabelling. The minimum is near $-19.8214891921547606$ and is enclosed in a closed interval of width exactly $2\times10^{-48}$, namely
-\[
-[-19.821489192154760636229140601244399040831505628955,\;-19.821489192154760636229140601244399040831505628953].
-\]
-The entire theorem is proved unconditionally inside the Lean 4.36.0 kernel, with zero external mathematical premises, zero `sorry`, zero `native_decide`, no custom axioms, and only the standard three axioms. The claim is about global minimisers, not the entire energy sublevel.
+The collision-free global minimisers of the three-dimensional Lennard–Jones energy are characterised exactly for $N=8$ and $N=9$ in one unified five-layer verification architecture:
 
-[Paper (PDF)](paper/main.pdf) (21 pages) · [TeX source](paper/main.tex) · [中文导读](README.zh-CN.md) · [Lean sources](../../lean/Conjectures/LJ8GlobalMin/) · [Catalogue](../../docs/CATALOG.md)
+- **Part I — $\mathrm{LJ}_8$ (100 % Full Lean Kernel).** The global minimisers are exactly the orbit of the $C_s$-symmetric capped pentagonal bipyramid under Euclidean isometries (including reflections) and particle relabelling. The minimum lies in the exact closed interval of width $2\times10^{-48}$, namely
+  \[
+  [-19.821489192154760636229140601244399040831505628955,\;-19.821489192154760636229140601244399040831505628953].
+  \]
+  The entire theorem is proved unconditionally inside the Lean 4.36.0 kernel, with zero external mathematical premises, zero `sorry`, zero `native_decide`, no custom axioms, and only the standard three axioms. The claim is about global minimisers, not the entire energy sublevel.
+- **Part II — $\mathrm{LJ}_9$ (Lean 4.36 soundness assembly + public pure-Python stdlib exact-rational five-layer replay).** The global minimisers are exactly the orbit of the $C_{2v}$-symmetric tricapped trigonal prism under $\mathrm{E}(3)$ (reflections included) and $S_9$. The minimum lies in the exact rational interval of width $795/2^{157}\approx 4.3517\times10^{-45}$,
+  \[
+  \left[-\frac{35241715755325566388987067308714664768102783122191}{2^{160}},\;-\frac{35241715755325566388987067308714664768102783115831}{2^{160}}\right]
+  \]
+  around $-24.113360433647181097\ldots$. The Lean suite is a conditional soundness assembly: its main theorem takes an explicit `Replay Y R K basis` hypothesis and constructs no `Replay` term in the kernel. The five numerical layers are discharged by a public, solver-free, pure-Python standard-library exact-rational whole-box replay (`verify_lj9.py`) over a Zenodo archive.
 
-## What is verified
+**Consolidation highlight.** In the standalone $\mathrm{LJ}_9$ preprint the unique upstream mathematical premise was the conservative bound $L_8\ge -19821489193/10^9$. In this consolidated monograph the 100 % pure-Lean $\mathrm{LJ}_8$ theorem of Part I (energy lower bound $-19.821489192154760636\ldots>-19.821489193$) unconditionally discharges $L_8$ inside the Lean 4 kernel, together with the already pure-Lean bounds $L_5,L_6,L_7$. Both clusters therefore have **zero external mathematical premises**. The two verification tiers remain strictly separated and must not be conflated: Part I is a full kernel proof, whereas Part II is a Lean conditional assembly coupled to an exact-rational replay that is not embedded in the kernel.
+
+[Paper (PDF)](paper/main.pdf) (52 pages) · [TeX source](paper/main.tex) · [中文导读](README.zh-CN.md) · [LJ8 Lean sources](../../lean/Conjectures/LJ8GlobalMin/) · [LJ9 Lean sources](../../lean/Conjectures/LJ9GlobalMin/) · [Catalogue](../../docs/CATALOG.md)
+
+## Provenance
+
+This monograph consolidates, extends, and supersedes two standalone preprints:
+
+1. *Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard–Jones Cluster: An Unconditional Lean 4 Proof*, aiXiv **2612.09670v4** (native Part I).
+2. *Exact Global Optimality and Uniqueness of the Nine-Particle Three-Dimensional Lennard–Jones Cluster: A Computer-Assisted Proof*, aiXiv **2612.10218v1** (native Part II).
+
+The pre-consolidation snapshot of both standalone studies is preserved at git tag `v3.1-pre-consolidation-archive` (commit `e5212f93`). Relative to the standalone papers, the substantive new contribution is the logical closure of $L_8$: Part I's unconditional kernel proof removes the former sole upstream mathematical premise of Part II.
+
+## Part I: $\mathrm{LJ}_8$ — what is verified (100 % Full Lean Kernel)
 
 The in-repository source inventory is 208 modules / 140,826 lines:
 
@@ -49,7 +67,7 @@ Two audit configurations are reported separately and their numbers are not inter
 | End-to-end theorem | `Unconditional.lj8_global_optimality_and_uniqueness_unconditional`; axioms `[propext, Classical.choice, Quot.sound]` |
 | External mathematical premises | **none** |
 
-## Layer-by-layer kernel results
+### Layer-by-layer $\mathrm{LJ}_8$ kernel results
 
 | Layer | v4 kernel result |
 |---|---|
@@ -60,34 +78,104 @@ Two audit configurations are reported separately and their numbers are not inter
 | 5. Candidate exterior | 248 splits and 249/249 exterior leaves closed; 1.27 CPUh including rigidity, census, and the 249 leaves. |
 | Assembly | `Pure3DLJ8.lj8_global_optimality_and_uniqueness_of_non_candidate` + `AllNonCandidate.all_1055_non_candidate_excluded` give the zero-premise theorem. |
 
-## Trust boundary and public archive
+### $\mathrm{LJ}_8$ trust boundary and public archive
 
 The trusted computing base is the Lean 4.36.0 kernel, Mathlib v4.36.0, and the in-repository Lean sources; the generated tree shards are compiled and checked by the same kernel. The certificate generator and the Zenodo archive are outside the trust base. In particular, the generator's filtering, re-quantization, residual absorption, and LP refitting of archived weights are untrusted preprocessing; only the emitted Lean terms checked by the kernel matter. The candidate exterior row is fixed and outward-rounded, with its validity proved directly in Lean.
 
-The public [Zenodo dataset DOI **10.5281/zenodo.25583006**](https://zenodo.org/records/25583006) is retained as the certificate input dataset and as an independent Python cross-check. The archive `lj8_certificates_v2.tar.gz` is 177,329,224 bytes, contains 1,080 files including `README.md`, `LICENSE`, and `SHA256SUMS.txt`, and has SHA-256 `7e1bc530502327071de34ba51d2da3676941ec10b3c13644518374b3c3c8eee4`. Extracting it and running
-
-```bash
-python3 -B -I -S verify_lj8_all.py
-```
-
-took **434.69 seconds** with 16 CPU workers, **0 failures**, and **0 open leaves** (9,094 nodes, 5,075 leaves), using only the Python standard library. This cross-check is independent evidence, not a premise of the Lean proof.
+The public [Zenodo dataset DOI **10.5281/zenodo.25583006**](https://zenodo.org/records/25583006) is retained as the certificate input dataset and as an independent Python cross-check. The archive `lj8_certificates_v2.tar.gz` is 177,329,224 bytes, contains 1,080 files including `README.md`, `LICENSE`, and `SHA256SUMS.txt`, and has SHA-256 `7e1bc530502327071de34ba51d2da3676941ec10b3c13644518374b3c3c8eee4`. Extracting it and running `python3 -B -I -S verify_lj8_all.py` took **434.69 seconds** with 16 CPU workers, **0 failures**, and **0 open leaves** (9,094 nodes, 5,075 leaves), using only the Python standard library. This cross-check is independent evidence, not a premise of the Lean proof.
 
 Prior work of Li (2026, arXiv:2611.37098v1) on the subcluster bounds and the diameter endpoint method is acknowledged as inspiration; in v4 all of $L_5,L_6,L_7$, $D_8<24827/10000$, separation, rigidity, census, and exclusion are proved inside the Lean kernel with no external mathematical premise.
+
+## Part II: $\mathrm{LJ}_9$ — what is verified (Lean 4.36 soundness assembly + pure-Python stdlib exact-rational replay)
+
+The rational cutoff is $U_9=-24113360433/10^9=-24.113360433$. The rational witness `c2vConfig` is collision-free with $E_9(\texttt{c2vConfig})=-24.113360433646457023\ldots<U_9$ (margin about $6.46457\times10^{-10}$). It is **not** stationary (virial sum $\approx-2.88677\times10^{-7}$); the true stationary point $Y$ is the unique stationary point enclosed by the 160-bit Krawczyk ball, and the uniqueness theorem refers to this true stationary minimiser. Translation conventions: the paper uses centroid-zero gauge $\sum_i x_i=0$, while Lean's `sublevel` uses origin-pinned gauge $X_0=0$; the map $X\mapsto(x_i-x_0)_{i=0}^8$ preserves all squared distances and energy.
+
+### Lean 4.36 soundness assembly
+
+`lean/Conjectures/LJ9GlobalMin/` has **6 modules / 782 lines / 38 public theorem declarations** (plus 12 private lemmas): `LJ9UpperAndWitness.lean` (84), `RouteS2Separation.lean` (416), `LJ9WeakGraph.lean` (136), `LJ9AttainmentAndAssembly.lean` (103), `Main.lean` (2), `Audit.lean` (41). The source contains no `sorry`, `native_decide`, or axiom declarations; `Audit.lean` is configured to require every declaration to depend only on `{propext, Classical.choice, Quot.sound}`. Build with `lake build Conjectures.LJ9GlobalMin.Main` (five core modules) and `lake build Conjectures.LJ9GlobalMin.Audit` (all six modules).
+
+**Strict scope boundaries (do not overstate):**
+
+- The main theorem `lj9_global_optimality_and_uniqueness` is of the form `Replay Y R K basis → …`; **no `Replay` term is constructed inside the Lean kernel**. The independent pure-Python stdlib verifier checks the mathematical certificates that discharge its fields; the kernel checks the implication.
+- `Bounds` quantifies over the entire origin-pinned (equivalently centred) collision-free sublevel set, not only over stationary points. For compactness one may use the energy-only uniform separation $q_{ij}>1/2$ and energy-only diameter $D_9=623/256$. The sharper stationary separation $r_{\min}=4479/5000$ is a Layer 1 stationary result used in the exclusion layers, not a sublevel-wide bound.
+- The region energy lower bounds $-24.103360433662242\ldots$ (separation-exclusion branches) and $-24.11310786046397\ldots$ (diameter-violation region) are lower bounds on configurations in the violated regions, not global lower bounds on $E_9$; each exceeds $U_9$ and therefore excludes that region.
+- The point group of the true stationary point $Y$ is certified independently of the witness coordinates: the four graph automorphisms (generated by $\sigma_1=(0\,1)(2\,3)(6\,7)$ and $\sigma_2=(0\,2)(1\,3)(4\,5)$) pass the ordered-action containment check of `core/localization.py` against the Krawczyk box of half-width $2^{-40}$ around the 160-bit centre; their fixed triples $\{4,5,8\}$ and $\{6,7,8\}$ are noncollinear and $|\operatorname{Aut}(G)|=4$, so the point group is exactly $C_{2v}$ of order 4.
+
+### Public pure-Python stdlib five-layer replay
+
+The release archive is published on Zenodo at DOI **10.5281/zenodo.25597237** ([https://doi.org/10.5281/zenodo.25597237](https://doi.org/10.5281/zenodo.25597237); record: [https://zenodo.org/records/25597237](https://zenodo.org/records/25597237)) as `lj9_certificates_v1.tar.gz` (7,614,244,977 bytes, about 7.09 GiB), distributed as 29 parts of 256 MiB `lj9_certificates_v1.tar.gz.part00`–`part28` plus `lj9_certificates_v1.tar.gz.sha256` (30 files in total). The merged archive SHA-256 is `9e10ff9733a9f85c64130da71ba2d68fdbe43eed488fe1d82762ea3d34d751b6`. The extracted `lj9_certificates_v1` directory contains 27,382 files; `manifest_sha256.json` locks 27,377 core proof inputs and scripts, and `SHA256SUMS.txt` has 27,381 lines. Reference `verify_summary.json`: `sha256_verified=true`, `files_verified=27377`, `workers=32`, `excluded=8863`, `certificates=109176`, `failures=0`, `open_leaves=0`, `clarabel_imported=false`, `wall_ms=1714798` (1,714.798 s; 28 min 34.8 s), `cpu_ms=54175670` (15.049 CPU hours).
+
+| Layer | Final reference replay result |
+|---|---|
+| 1. Separation and diameter | $r_{\min}=4479/5000=0.8958$ and $D_9=623/256=2.43359375$ at weak threshold $\tau=1/8$; 111 tasks, 808 branches, 69,519 boxes, 101 diameter leaves; region energy lower bounds $-24.103360433662242\ldots$ and $-24.11310786046397\ldots$, each strictly above $U_9$; 1.764 s. |
+| 2. Weak-graph census | 59,924 nine-vertex graph classes (at most 15 edges) → 22,376 classes at the weak-edge cap 13 → 8,864 orbits = 8,863 non-candidate classes + the unique candidate `78223701` (`aut=4`, 13 weak edges); 7.269 s. |
+| 3. Candidate rigidity and exterior exclusion | Krawczyk stationary enclosure below $U_9$; 160-bit intervals, 32 slices; outer rigidity ball $R=1/32$, inner gluing ball $R=49/2048$; 41-node exterior tree (20 splits, 20 energy leaves, 1 glue leaf, 0 open); 3.326 s. |
+| 4. Individual-graph exclusion rounds 1–9 | 8,790 / 8,863 non-candidate graphs excluded with 87,392 exact rational certificates; per-round certificates 7,126 / 26 / 0 / 3,396 / 263 / 2,705 / 692 / 5,929 / 67,255; 1,475.028 s. |
+| 5. Threshold refinement | Last 73 dense non-candidate graphs closed via 16,793 threshold subproblems, 18,559 packets (16,793 shards + 1,766 parts), 21,784 certificates; 73/73 excluded, 0 failures, 0 open leaves; 218.280 s. |
+| Total | 8,863 / 8,863 non-candidate graphs excluded; 109,176 certificates; 0 failures; 0 open leaves; 32 CPU workers, 0 GPU. |
+
+Whole-box checking is used throughout: every split is interior, every terminal box is checked by exact rational arithmetic, and no sampling or floating-point decision enters the proof inequalities. The threshold table has 16 entries $T_0,\ldots,T_{15}$ ($T_0$ the lower sentinel, $T_{15}=17/8$ the upper sentinel) and uses the 15 adjacent brackets $[T_k,T_{k+1}]$, $0\le k\le14$. Threshold refinement is a non-candidate coverage layer: a partial weak-edge set is accepted only when it has at most 7 edges and is a canonical subgraph of the downward closure of the 73 residual non-candidate weak graphs; leaf boxes may cover extra configurations, and the certificate is valid on the entire box. The candidate weak graph `78223701` (13 weak edges) is not handled by this non-candidate path; its uniqueness is established by Layer 3 (Krawczyk rigidity ball and local uniqueness). The integer `78223701` also labels a $k=13$ threshold graph; its threshold subtree contains 109 certificate leaves, counted within the 21,784 certificates of Layer 5 and within the total 109,176 non-candidate-replay certificates (109,067 pure non-candidate-mask certificates plus the 109 threshold-subtree certificates), separate from the Layer 3 rigidity certificates.
+
+### $\mathrm{LJ}_9$ trust boundary and the $L_8$ closure
+
+The three subcluster lower bounds are kernel-verified unconditionally in pure Lean in `Conjectures.LJ8GlobalMin` (Part I): $L_5\ge-71123847/7812500$ (`Pure3DSubclusters.lj3d_n5_energy_lower_bound`), $L_6=-3267/257$ (`Pure3DLJ6.lj3d_n6_energy_lower_bound`), and $L_7\ge-165053841681/10^{10}$ (`Pure3DLJ7.lj3d_n7_energy_lower_bound`), re-exported by `UnconditionalSubclusters`. No Li (2026) subcluster constant is used. In the standalone $\mathrm{LJ}_9$ paper the sole upstream premise was $L_8\ge-19821489193/10^9$. In this consolidated monograph that premise is **discharged unconditionally inside the Lean kernel by Part I**: the certified $\mathrm{LJ}_8$ lower endpoint $-19.821489192154760636229140601244399040831505628955$ exceeds $L_8=-19.821489193$ by $8.45239\times10^{-10}$ (Theorem 2.1 of the consolidated paper). Hence both clusters have zero external mathematical premises, while the Part II trust boundary remains the Lean 4.36 conditional assembly plus the exact-rational replay.
+
+## Contents
+
+- `paper/main.tex` — consolidated manuscript source (52 pages); `paper/main.pdf` — compiled PDF; `paper/references.bib` — merged, deduplicated bibliography.
+- `paper/formalchem-paper.sty` — byte-identical copy of `templates/formalchem-paper.sty`.
+- `paper/figures/` — all figure sources merged from both papers: `fig_unified_architecture.tex` (unified five-layer architecture), `fig_lj8_architecture.tex` (Part I architecture), `fig_lj9_architecture.tex` (Part II architecture, with $L_8$ now marked as discharged by Part I).
+- `README.md`, `README.zh-CN.md` — this guide and its Chinese deep-dive.
+- `../../lean/Conjectures/LJ8GlobalMin/` — Part I Lean sources (core, 85 subcluster modules, `Pure3DLJ8`, `Assembly`, `UnconditionalSubclusters`).
+- `../../lean/Conjectures/LJ9GlobalMin/` — Part II Lean sources (six modules: `LJ9UpperAndWitness.lean`, `RouteS2Separation.lean`, `LJ9WeakGraph.lean`, `LJ9AttainmentAndAssembly.lean`, `Main.lean`, `Audit.lean`).
+
+## Reading guide by section
+
+Page bounds measured from the final compiled PDF (52 pages).
+
+- §1 Introduction and consolidated results (Theorem 1.1; unified architecture Figure 1, Tables 1–2; $L_8$ closure §1.3): pp. 5–9; provenance and roadmap pp. 8–9.
+- **Part I — $\mathrm{LJ}_8$**: §2 Main theorem and proof architecture (Figure 2): pp. 10–12; §3 Setting, existence, formal assembly: pp. 13–14; §4 Layer 1 witness, rigidity, exact energy (Table 3, p. 15): pp. 14–17; §5 Layer 2 separation and diameter: pp. 18–20; §6 Layer 3 census: p. 21; §7 Layer 4 non-candidate exclusion (Table 4, p. 23): pp. 22–23; §8 Layer 5 candidate exterior and assembly: p. 24; §9 Formal verification, trust boundary, audits, reproduction (Tables 5–7, pp. 25–27): pp. 24–28; §10 Discussion: p. 28.
+- **Part II — $\mathrm{LJ}_9$**: §11 Main theorem and proof architecture (Figure 3, p. 31): pp. 30–31; §12 Setting, existence, Lean assembly interface: pp. 32–34; §13 Verification summary and trust boundary (Tables 8–9, pp. 35–36): pp. 35–36; §14 Layer 1 separation and diameter (Table 10, p. 38): pp. 37–38; §15 Layer 2 weak-graph census (Table 11, p. 39): pp. 38–39; §16 Layer 3 candidate localisation, Krawczyk interval, 21-dimensional rigid slice and gluing (Tables 12–13, pp. 39–41): pp. 39–41; §17 Layers L4–L5 exact exclusion and threshold refinement (Tables 14–15, pp. 42–43): pp. 41–44; §18 Formal verification in Lean 4 (Table 16, p. 44): pp. 44–45; §19 Reproduction, archival package, discussion: pp. 45–46.
+- Appendices: A exact rational data for $\mathrm{LJ}_8$ p. 47; B Lean declaration inventory for $\mathrm{LJ}_8$ p. 47; C exact rational data for $\mathrm{LJ}_9$ p. 49; D source-directory and replay mapping for $\mathrm{LJ}_9$ pp. 49–50 (Table 17, p. 50); E Lean declaration inventory for $\mathrm{LJ}_9$ p. 50; references pp. 51–52.
 
 ## Reproduction
 
 ```bash
-# In-repository Lean build
+# Part I: in-repository Lean build
 lake build Conjectures.LJ8GlobalMin.Main
 lake build Conjectures.LJ8GlobalMin.Pure3DLJ8.Assembly
 
-# Full replay closure (untrusted generator + real Lean 4.36.0 kernel + audit)
+# Part I: full replay closure (untrusted generator + real Lean 4.36.0 kernel + audit)
 python3 -B -u studies/lj8-global-optimality/workspaces/Pure3DLJ8Replay/verify.py \
   /path/to/lj8_certificates_v2 /fresh/external/path \
   --packages /path/to/checkout/.lake/packages --core-jobs 2 -j 16
 
-# Independent Python cross-check from the unpacked Zenodo archive
+# Part I: independent Python cross-check from the unpacked Zenodo archive
 python3 -B -I -S verify_lj8_all.py
+
+# Part II: Lean suite and axiom audit
+lake build Conjectures.LJ9GlobalMin.Main
+lake build Conjectures.LJ9GlobalMin.Audit
+bash scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.LJ9GlobalMin.LJ9AttainmentAndAssembly \
+  LJ9GlobalMin.lj9_global_optimality_and_uniqueness
+
+# Part II: release archive (merge parts, verify, extract, then replay)
+cat lj9_certificates_v1.tar.gz.part* > lj9_certificates_v1.tar.gz
+sha256sum -c lj9_certificates_v1.tar.gz.sha256
+tar -xzf lj9_certificates_v1.tar.gz
+cd lj9_certificates_v1
+sha256sum --quiet -c SHA256SUMS.txt
+env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
 ```
 
-The replay workspace contains only lightweight driver, generator, and audit scripts plus the end-to-end entry module `Unconditional.lean` (eleven files, 1,285 lines at mainline commit `126a6621`); no certificate bodies are committed.
+The Part I replay workspace contains only lightweight driver, generator, and audit scripts plus the end-to-end entry module `Unconditional.lean` (eleven files, 1,285 lines at mainline commit `126a6621`); no certificate bodies are committed. Part II's `verify_lj9.py` requires only Python 3.10+ on a Unix-like system with assertions enabled (no NumPy, SciPy, Clarabel, GPU, or network access).
+
+## Prior work and context
+
+- Lennard-Jones (1924), the pair potential.
+- Hoare & Pal (1971); Northby (1987); Wales & Doye (1997), basin-hopping and the Cambridge Cluster Database, where the nine-particle $C_{2v}$ tricapped trigonal prism appears near $-24.113360$; Wales (2003).
+- Maranas & Floudas (1994); Locatelli & Schoen (2002); Kuznetsov & Sahinidis (2025), deterministic global optimisation bounds and formulations for Lennard-Jones clusters.
+- Li (2026, arXiv:2611.37098v1) and Shen (2026, arXiv:2611.09925v1), exact six- and seven-particle results and graph-geometric methods.
+- FormalChem Collaboration: the two source preprints aiXiv:2612.09670v4 and aiXiv:2612.10218v1 (snapshot tag `v3.1-pre-consolidation-archive`), planar $\mathrm{LJ}_4$–$\mathrm{LJ}_7$ (Zenodo DOI 10.5281/zenodo.25580806), and the three-dimensional eight-particle Morse cluster (Zenodo DOI 10.5281/zenodo.25580820).
+- Blanc & Lewin (2015); Bétermin & Zhang (2015); Bétermin (2023), crystallization and lattice-optimality context for the infinite-volume potential.

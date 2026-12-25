@@ -1,0 +1,48 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=fcRule, rounded corners=1.5pt, align=center, text width=2.72cm,
+              minimum height=0.92cm, inner sep=2.5pt, fill=white, text=fcNavy},
+  layer/.style={box, draw=fcNavy, fill=fcTint},
+  ext/.style={box, draw=fcAmber, fill=fcAmber!8!white, text width=3.5cm, text=fcAmber!80!black},
+  pure/.style={box, draw=fcTeal, fill=fcTeal!8!white, text=fcNavy},
+  lean/.style={box, draw=fcTeal, fill=fcTeal!8!white, text=fcNavy},
+  arr/.style={fcArrow},
+  darr/.style={fcArrow, dashed, draw=fcSlate}
+]
+\node[pure, text width=3.9cm] (PURE) at (-3.55,3.15) {Pure Lean $L_5,L_6,L_7$\\ (kernel-verified)};
+\node[pure, text width=3.9cm] (L8) at (1.55,3.15) {$L_8$ discharged by Part~I\\ (Lean kernel, solid)};
+\node[layer] (L1) at (-5.55,1.75) {\textbf{L1} separation\\ $r_{\min}>\tfrac{4479}{5000}$, $D_9<\tfrac{623}{256}$};
+\node[layer] (L2) at (-1.85,1.75) {\textbf{L2} weak-graph census\\ $59{,}924\to8{,}864$};
+\node[layer] (L3) at (1.85,1.75) {\textbf{L3} candidate $\Ctwo$\\ tree and rigidity ball};
+\node[layer] (L4) at (5.55,1.75) {\textbf{L4} individual-graph\\ exclusion of $8{,}790$};
+\node[layer] (L5) at (5.55,0.35) {\textbf{L5} threshold refinement\\ for the last $73$};
+\node[lean, text width=4.85cm] (ASM) at (0.35,-0.95) {\textbf{Lean assembly interface}\\ (\code{Replay}, theorem \ref{lj9:thm:assembly})};
+\node[lean, text width=2.55cm] (THM) at (5.55,-0.95) {Main Theorem\\ (Theorem~\ref{lj9:thm:main})};
+
+\draw[arr] (L1) -- (L2);
+\draw[arr] (L2) -- (L3);
+\draw[arr] (L3) -- (L4);
+\draw[arr] (L4) -- (L5);
+\draw[arr] (L8.south) -- (L1.north east);
+\draw[arr] (L8.south) -- (L2.north east);
+\draw[arr] (L8.south east) -- (L4.north west);
+\draw[arr] (PURE.south) -- (L1.north west);
+\draw[arr] (PURE.south) -- (L2.north);
+\draw[arr] (L1.south) to[out=-85,in=165] (ASM.west);
+\draw[arr] (L2.south) to[out=-90,in=145] (ASM.north west);
+\draw[arr] (L3.south) to[out=-90,in=75] (ASM.north);
+\draw[arr] (L4.south) .. controls (3.2,1.1) and (2.5,0.25) .. (ASM.north east);
+\draw[arr] (L5.west) to[out=195,in=18] (ASM.east);
+\draw[arr] (ASM) -- (THM);
+\end{tikzpicture}
+\caption{Proof architecture of Part~II.  Solid teal boxes are
+kernel-verified in pure Lean; in this consolidated edition the conservative
+eight-particle lower bound $L_8$ is discharged unconditionally inside the
+Lean kernel by Part~I (\cref{lj8:thm:main}), so no dashed external-premise
+box remains.  Layers L1--L5 are replayed by the exact rational stdlib
+verifier; their numerical conclusions enter the Lean assembly interface as
+abstract hypotheses, as detailed in \cref{lj9:sec:trust,lj9:sec:lean}.}
+\label{lj9:fig:architecture}
+\end{figure}
