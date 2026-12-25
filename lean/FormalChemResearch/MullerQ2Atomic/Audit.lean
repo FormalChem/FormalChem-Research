@@ -66,6 +66,7 @@ namespace FormalChemResearch.MullerQ2Atomic
 #print axioms cutoff_one
 #print axioms power_gap_nat
 #print axioms neon_continuum_model_nonvacuous
+#print axioms heLike_nonvacuous
 #print axioms gain_values
 #print axioms young_minimum
 #print axioms cutoff_base

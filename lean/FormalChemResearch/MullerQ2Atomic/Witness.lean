@@ -1,6 +1,7 @@
 module
 
 public import FormalChemResearch.MullerQ2Atomic.Reduction
+public import FormalChemResearch.MullerQ2Atomic.Helium
 
 @[expose] public section
 noncomputable section
@@ -62,5 +63,48 @@ theorem neon_continuum_model_nonvacuous (Z : ℝ) :
     constructor <;> norm_num [zeroModes]
   · change Hylleraas sample
     constructor <;> norm_num [sample]
+
+private def zeroCoherent (Z : ℝ) : Coherent Z 0 0 where
+  x := 0
+  k := 0
+  kinetic := le_rfl
+  diag := 0
+  off := 0
+  exchange := 0
+  block := by norm_num
+  residual := by simp
+  hardy := by norm_num
+  expansion := by norm_num
+
+private def syntheticHeLike (Z : ℝ) : HeLike Z where
+  hf := pairSpectrum 0 0
+  exactStates := pairSpectrum
+    ((-(2 * (dipole / 6) * dipole)) / (1 + (dipole / 6 / Z) ^ 2)) 0
+  chf := pairSpectrum 0 0
+  power _ := pairSpectrum 0 0
+  reference := 0
+  coherent _ x := by
+    cases x <;> exact zeroCoherent Z
+  trial := true
+  pair hz :=
+    { coupling := dipole
+      excitation := 0
+      distance := by
+        have hZ : 0 < Z := by linarith
+        linarith [div_pos (by norm_num : (0 : ℝ) < 8) hZ]
+      diagonal := by norm_num
+      rayleigh := by simp [pairSpectrum] }
+  chfDet x := ⟨x, rfl⟩
+  chfTail _ x hx := by
+    exfalso
+    cases x <;> simp [pairSpectrum] at hx
+  powerTail _ _ _ _ x hx := by
+    exfalso
+    cases x <;> simp [pairSpectrum] at hx
+
+/-- Consistency only: synthetic `HeLike` witness proving non-vacuity of the power-functional
+and CHF lower-bound hypotheses for every `Z : ℝ`. -/
+theorem heLike_nonvacuous (Z : ℝ) : Nonempty (HeLike Z) :=
+  ⟨syntheticHeLike Z⟩
 
 end FormalChemResearch.MullerQ2Atomic
