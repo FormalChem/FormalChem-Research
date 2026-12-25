@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "The 24 self-contained research studies under studies/<slug>/, tagged with official FormalChem/chemlib domain names.",
+  "description": "The 26 self-contained research studies under studies/<slug>/, tagged with official FormalChem/chemlib domain names.",
   "studies": [
     {
       "slug": "lj2d-crystallization",
@@ -226,18 +226,19 @@
     },
     {
       "slug": "lj8-global-optimality",
-      "title": "Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard-Jones Cluster",
+      "title": "Exact Global Optimality and Uniqueness of the Eight-Particle Three-Dimensional Lennard-Jones Cluster: An Unconditional Lean 4 Proof",
       "domain": "Structure",
       "tier": 4,
-      "verification_level": "Lean Kernel + Exact-Rational Replay",
-      "summary": "Exact global optimality and E(3) x S_8 uniqueness of the C_s capped pentagonal bipyramid for 3D LJ8 (energy width < 9.31e-46), combining a conditional Lean 4 assembly with a public zero-dependency stdlib whole-box replay archive (Zenodo DOI 10.5281/zenodo.25583006: 9,094 nodes, 5,075 leaves, 0 failures, 0 open leaves), conditional only on Li's three subcluster lower bounds L5, L6, L7.",
+      "verification_level": "Full Lean Kernel",
+      "summary": "Unconditional 100% pure Lean 4.36.0 global optimality and E(3) x S_8 uniqueness of the C_s capped pentagonal bipyramid for 3D LJ8 with zero external mathematical premises and energy interval width 2e-48 ([-19.821489192154760636229140601244399040831505628955, -19.821489192154760636229140601244399040831505628953]). Combines 208 in-tree Lean modules (140,826 lines: 85 unconditional 3D subcluster modules proving L5, L6, L7; 118 Pure3DLJ8 modules proving D8 < 24827/10000, stationary separation r_min > 9013/10000, rigidity, full 1,501->1,056 weak-graph census, and 249/249 candidate exterior leaves) with an untrusted replay generator (Pure3DLJ8Replay/verify.py) whose output for all 1,055/1,055 non-candidate trees (4,826/4,826 leaves) is compiled and audited directly by the Lean 4.36.0 kernel (mainline unconditional-entry audit: 1,854 modules, 165,310 declarations, 163,187 transitive theorem dependencies, standard axioms only, 0 runtime deps; independent Python cross-check archive Zenodo DOI 10.5281/zenodo.25583006).",
       "paper_pdf": "studies/lj8-global-optimality/paper/main.pdf",
-      "paper_pages": 17,
+      "paper_pages": 21,
       "zh_guide": "studies/lj8-global-optimality/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/LJ8GlobalMin"
+        "lean/Conjectures/LJ8GlobalMin",
+        "studies/lj8-global-optimality/workspaces/Pure3DLJ8Replay"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.LJ8GlobalMin.Main"
+      "workspace_verify_cmd": "lake build Conjectures.LJ8GlobalMin.Main Conjectures.LJ8GlobalMin.Pure3DLJ8.Assembly"
     },
     {
       "slug": "lj9-global-optimality",
@@ -381,6 +382,21 @@
         "lean/Conjectures/FancherHorowitz"
       ],
       "workspace_verify_cmd": "lake build Conjectures.FancherHorowitz.Main Conjectures.FancherHorowitz.FixedWDAndSI1"
+    },
+    {
+      "slug": "fancher-horowitz-conjecture-c",
+      "title": "Circulation Minimax Duality, All-N Binary Cuts, and the Complete Five-State Solution of the Fancher-Horowitz Conjecture C",
+      "domain": "StatisticalMechanics",
+      "tier": 3,
+      "verification_level": "Full Lean Kernel",
+      "summary": "Fixed-(W,d) Fancher-Horowitz Conjecture C theory in 66 new Lean 4.36.0 modules (15,814 lines, 544 public theorems; directory total 126 modules, 40,832 lines, 1,006 theorems, standard axioms only): fixed-circulation reverse minimax duality and sparse spanning reduction (<= 2N-2 arcs, independent support, K4 minor); arbitrary-side bounded-head reduction MixedAt k <-> BoundedHead k (4k-3) and Gate 2 unique-predecessor theorem; 600-line zero-weight sink-component induction proving all 2^N-2 nontrivial binary cuts for every finite loopless strongly connected digraph (collapsing 53,717 external classes to 0 templates); unconditional proof of Conjecture C, global adjoint bound, and Eq. (8) for all loopless strongly connected digraphs with N <= 5 (34,059 labelled / 306 S5-orbits / 10 rank-singular / 62/62 kernel-certified eligible orbits), establishing strict dimensional separation from rate-only A/B failure at N = 5; plus all-N cycle-aligned, single-source marginal, one-nonconstant-row, and local support bounds. Clearly separated external exact-arithmetic six-state evidence (2,201/2,764 classes certified, 563 ten-arc classes open, 7,200-path three-level obstruction on nine-arc class 1722) is reported outside the Lean kernel.",
+      "paper_pdf": "studies/fancher-horowitz-conjecture-c/paper/main.pdf",
+      "paper_pages": 22,
+      "zh_guide": "studies/fancher-horowitz-conjecture-c/README.zh-CN.md",
+      "lean_targets": [
+        "lean/Conjectures/FancherHorowitz"
+      ],
+      "workspace_verify_cmd": "lake build Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive Conjectures.FancherHorowitz.BipartiteCutMin3 Conjectures.FancherHorowitz.BipartiteCutMin3Complete Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC Conjectures.FancherHorowitz.AllNConjectureC"
     },
     {
       "slug": "phase-eq-nrtl",
