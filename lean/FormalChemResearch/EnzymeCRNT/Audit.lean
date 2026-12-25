@@ -4,8 +4,24 @@ public import FormalChemResearch.EnzymeCRNT.Main
 
 public section
 
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.rates_pos
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.reference_pos
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.channels
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.velocity_eq
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.reference_steady
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.embed_left_inverse
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.embed_conserves
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.reduced_expansion
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.reduced_derivative
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.jacobian_identity
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.base_cycle_witness
 #print axioms FormalChemResearch.EnzymeCRNT.boundary_positive
 #print axioms FormalChemResearch.EnzymeCRNT.global_convergence_of_uniform_closed
+#print axioms FormalChemResearch.EnzymeCRNT.conservation_weights
+#print axioms FormalChemResearch.EnzymeCRNT.weight_dot
+#print axioms FormalChemResearch.EnzymeCRNT.stoich_of_totals
+#print axioms FormalChemResearch.EnzymeCRNT.cluster_max_derivative
+#print axioms FormalChemResearch.EnzymeCRNT.cluster_positive
 #print axioms FormalChemResearch.EnzymeCRNT.source_eq
 #print axioms FormalChemResearch.EnzymeCRNT.target_eq
 #print axioms FormalChemResearch.EnzymeCRNT.endpoint_weight
@@ -15,6 +31,11 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.siphon_bind
 #print axioms FormalChemResearch.EnzymeCRNT.siphon_catalysis
 #print axioms FormalChemResearch.EnzymeCRNT.cycle_noCriticalSiphons
+#print axioms FormalChemResearch.EnzymeCRNT.signed_cluster_bound
+#print axioms FormalChemResearch.EnzymeCRNT.global_convergence_of_at_most_one_per_enzyme
+#print axioms FormalChemResearch.EnzymeCRNT.cycleNetwork_global_convergence_of_not_shared
+#print axioms FormalChemResearch.EnzymeCRNT.cycleNetwork_global_convergence_of_not_shared_closed
+#print axioms FormalChemResearch.EnzymeCRNT.joshi_nguyen_conjecture_9_1_necessity
 #print axioms FormalChemResearch.EnzymeCRNT.not_shared_iff
 #print axioms FormalChemResearch.EnzymeCRNT.cycle_positive_class
 #print axioms FormalChemResearch.EnzymeCRNT.cycle_stationary
@@ -34,6 +55,26 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.inverse_coordinates
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.mass_field
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.mass_flux
+#print axioms FormalChemResearch.EnzymeCRNT.trial_exact
+#print axioms FormalChemResearch.EnzymeCRNT.trial_positive
+#print axioms FormalChemResearch.EnzymeCRNT.trial_class
+#print axioms FormalChemResearch.EnzymeCRNT.steady_of_common_throughput
+#print axioms FormalChemResearch.EnzymeCRNT.trial_steady
+#print axioms FormalChemResearch.EnzymeCRNT.positive_equilibrium_exists_unique
+#print axioms FormalChemResearch.EnzymeCRNT.monomial_pair
+#print axioms FormalChemResearch.EnzymeCRNT.velocity_sum
+#print axioms FormalChemResearch.EnzymeCRNT.complex_velocity
+#print axioms FormalChemResearch.EnzymeCRNT.substrate_velocity
+#print axioms FormalChemResearch.EnzymeCRNT.common_throughput
+#print axioms FormalChemResearch.EnzymeCRNT.enzyme_total
+#print axioms FormalChemResearch.EnzymeCRNT.substrate_total
+#print axioms FormalChemResearch.EnzymeCRNT.enzyme_pos
+#print axioms FormalChemResearch.EnzymeCRNT.equilibrium_ordered
+#print axioms FormalChemResearch.EnzymeCRNT.cycle_equilibrium_unique
+#print axioms FormalChemResearch.EnzymeCRNT.enzyme_derivative
+#print axioms FormalChemResearch.EnzymeCRNT.binding_derivative
+#print axioms FormalChemResearch.EnzymeCRNT.catalytic_derivative
+#print axioms FormalChemResearch.EnzymeCRNT.propagate_max
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Sextic.vieta
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Sextic.product_identity
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Sextic.upper_bound
@@ -70,6 +111,13 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.mass_steady
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.mass_steady_iff
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.mass_steady_not_surjective
+#print axioms FormalChemResearch.EnzymeCRNT.total_positive
+#print axioms FormalChemResearch.EnzymeCRNT.inventory_positive
+#print axioms FormalChemResearch.EnzymeCRNT.demand_pos
+#print axioms FormalChemResearch.EnzymeCRNT.divisor_pos
+#print axioms FormalChemResearch.EnzymeCRNT.trial_continuous
+#print axioms FormalChemResearch.EnzymeCRNT.trial_nonneg
+#print axioms FormalChemResearch.EnzymeCRNT.exists_throughput
 #print axioms FormalChemResearch.EnzymeCRNT.stationary_turnover
 #print axioms FormalChemResearch.EnzymeCRNT.turnover_excludes_balance
 #print axioms FormalChemResearch.EnzymeCRNT.uniform_shape
