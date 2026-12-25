@@ -4,6 +4,12 @@ public import FormalChem.QuantumChemistry.CoordinateScaling.Dilation
 public import FormalChem.QuantumChemistry.VirialTheorem
 public import Mathlib
 
+/-!
+`exponential_integral` applies `VirialTheorem.radial_moment` directly and is used by the
+main 1s/2s orthogonality proof. `density_scale_mass` is a standalone compatibility check of
+`CoordinateScaling.scale_mass`; it is not used by the ionization headlines.
+-/
+
 @[expose] public section
 
 set_option autoImplicit false

@@ -42,6 +42,10 @@ set_option warningAsError true
 #print axioms BeIonization.be_nonbinding_seven
 #print axioms BeIonization.be_nonbinding_eight
 #print axioms BeIonization.be_ionization_bound_le_six
+#print axioms BeIonization.be_nonbinding_ge_seven_of_quantum
+#print axioms BeIonization.be_nonbinding_seven_of_quantum
+#print axioms BeIonization.be_nonbinding_eight_of_quantum
+#print axioms BeIonization.be_ionization_bound_le_six_of_quantum
 #print axioms BeIonization.riccati_segment
 #print axioms BeIonization.be_energy_plateau
 #print axioms BeIonization.occupation_margin

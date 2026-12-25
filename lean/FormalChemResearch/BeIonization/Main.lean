@@ -4,6 +4,12 @@ public import FormalChemResearch.BeIonization.Analysis.Junction
 public import FormalChemResearch.BeIonization.Model.Spectral
 public import FormalChemResearch.BeIonization.Certificate.RiccatiData
 
+/-!
+The four primary ionization theorems use the exact five-field `AtomicSpectralModel`.
+The `_of_quantum` corollaries are compatibility specializations through the fixed-Hilbert-space
+`QuantumHamiltonianSpectralModel`; they add no hypotheses to the primary statements.
+-/
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -15,15 +21,13 @@ open RiccatiData
 
 section SpectralConsequences
 
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-
-private theorem energy_le_neutral (M : AtomicSpectralModel H) (n : ℕ) (hn : 4 ≤ n) :
+private theorem energy_le_neutral (M : AtomicSpectralModel) (n : ℕ) (hn : 4 ≤ n) :
     M.E n ≤ M.E 4 := by
   induction n, hn using Nat.le_induction with
   | base => exact le_rfl
   | succ n hn ih => exact (M.hvz_mono (n + 1) (by omega)).trans ih
 
-theorem be_nonbinding_ge_seven (M : AtomicSpectralModel H) :
+theorem be_nonbinding_ge_seven (M : AtomicSpectralModel) :
     ∀ N : ℕ, 7 ≤ N → M.E N = M.E (N - 1) ∧ ¬M.HasEigenLeThreshold N := by
   intro N hN
   have hEnergy : M.E (N - 1) ≤ -(289 / 20 : ℝ) := calc
@@ -53,21 +57,44 @@ theorem be_nonbinding_ge_seven (M : AtomicSpectralModel H) :
   have hReal : (7 : ℝ) ≤ N := by exact_mod_cast hN
   linarith only [hReal]
 
-theorem be_nonbinding_seven (M : AtomicSpectralModel H) :
+theorem be_nonbinding_seven (M : AtomicSpectralModel) :
     M.E 7 = M.E 6 ∧ ¬M.HasEigenLeThreshold 7 :=
   be_nonbinding_ge_seven M 7 (by omega)
 
-theorem be_nonbinding_eight (M : AtomicSpectralModel H) :
+theorem be_nonbinding_eight (M : AtomicSpectralModel) :
     M.E 8 = M.E 7 ∧ ¬M.HasEigenLeThreshold 8 :=
   be_nonbinding_ge_seven M 8 (by omega)
 
-theorem be_ionization_bound_le_six (M : AtomicSpectralModel H) :
+theorem be_ionization_bound_le_six (M : AtomicSpectralModel) :
     ∀ N : ℕ, M.E N < M.E (N - 1) → N ≤ 6 := by
   intro N hBinding
   by_contra hN
   exact hBinding.ne (be_nonbinding_ge_seven M N (by omega)).1
 
-theorem be_energy_plateau (M : AtomicSpectralModel H) :
+section QuantumSpecialization
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+theorem be_nonbinding_ge_seven_of_quantum (M : QuantumHamiltonianSpectralModel H) :
+    ∀ N : ℕ, 7 ≤ N →
+      M.groundEnergy N = M.groundEnergy (N - 1) ∧ ¬M.HasEigenLeThreshold N :=
+  be_nonbinding_ge_seven M.toAtomicSpectralModel
+
+theorem be_nonbinding_seven_of_quantum (M : QuantumHamiltonianSpectralModel H) :
+    M.groundEnergy 7 = M.groundEnergy 6 ∧ ¬M.HasEigenLeThreshold 7 :=
+  be_nonbinding_seven M.toAtomicSpectralModel
+
+theorem be_nonbinding_eight_of_quantum (M : QuantumHamiltonianSpectralModel H) :
+    M.groundEnergy 8 = M.groundEnergy 7 ∧ ¬M.HasEigenLeThreshold 8 :=
+  be_nonbinding_eight M.toAtomicSpectralModel
+
+theorem be_ionization_bound_le_six_of_quantum (M : QuantumHamiltonianSpectralModel H) :
+    ∀ N : ℕ, M.groundEnergy N < M.groundEnergy (N - 1) → N ≤ 6 :=
+  be_ionization_bound_le_six M.toAtomicSpectralModel
+
+end QuantumSpecialization
+
+theorem be_energy_plateau (M : AtomicSpectralModel) :
     ∀ N : ℕ, 6 ≤ N → M.E N = M.E 6 := by
   intro N hN
   induction N, hN using Nat.le_induction with

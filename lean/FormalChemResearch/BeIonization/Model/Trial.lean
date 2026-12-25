@@ -5,6 +5,12 @@ public import Chemlib.QuantumChemistry.HydrogenSpectrum
 public import Chemlib.QuantumChemistry.VariationalPrinciple
 public import Mathlib
 
+/-!
+The main orthogonality proof consumes `VirialTheorem.radial_moment` through
+`Moments.exponential_integral`. The hydrogenic declarations and `finite_variational_upper_bound`
+are standalone upstream compatibility checks, not premises of the ionization theorems.
+-/
+
 @[expose] public section
 
 set_option autoImplicit false
