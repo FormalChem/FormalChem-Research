@@ -416,3 +416,14 @@ open FormalChemResearch.RefinedBMV
 #print axioms PhaseOrder.attain
 #print axioms PhaseOrder.defect_min_at_boundary
 #print axioms PhaseOrder.defect_min_at_boundary_inBasis
+#print axioms Clearing.scaled_row
+#print axioms Clearing.charts
+#print axioms Clearing.difference
+#print axioms Clearing.rising_choose
+#print axioms Clearing.endpoint_value
+#print axioms Clearing.divided_value
+#print axioms Clearing.factor_pos
+#print axioms Clearing.scale_geom
+#print axioms Clearing.scale_poles
+#print axioms Clearing.scale_root
+#print axioms Clearing.scaled_weight

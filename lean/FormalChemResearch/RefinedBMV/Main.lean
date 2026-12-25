@@ -1,5 +1,6 @@
 module
 
+public import FormalChemResearch.RefinedBMV.Charts.Bridge
 public import FormalChemResearch.RefinedBMV.PhaseOrder.Boundary
 public import FormalChemResearch.RefinedBMV.Walks
 public import FormalChemResearch.RefinedBMV.Continuum
