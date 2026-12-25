@@ -1,0 +1,11 @@
+module
+
+public import FormalChemResearch.UniversalIonization.LithiumDianion.Li5RiccatiDataS0
+public import FormalChemResearch.UniversalIonization.LithiumDianion.Li5RiccatiDataS1
+public import FormalChemResearch.UniversalIonization.LithiumDianion.Li5RiccatiDataS2
+public import FormalChemResearch.UniversalIonization.LithiumDianion.Li5RiccatiDataP0
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option warningAsError true

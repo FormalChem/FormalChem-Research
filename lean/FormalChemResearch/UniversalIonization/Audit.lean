@@ -166,3 +166,106 @@ set_option warningAsError true
 #print axioms UniversalIonization.Certificate.shifted
 #print axioms UniversalIonization.Certificate.check_end
 #print axioms UniversalIonization.Certificate.check_sound
+
+-- The concrete Hamiltonian, strict binding and the spectral threshold.
+open AtomicIonization.RealHamiltonian
+#print axioms H_selfAdjoint
+#print axioms H_graph
+#print axioms E_eq_variational
+#print axioms atomicSystem
+#print axioms eigenvalue_ge_E
+#print axioms strict_binding_ground_state
+#print axioms real_eigen_of_lt_threshold
+#print axioms real_hvz_mono
+#print axioms real_lieb_bound
+#print axioms real_hydrogenic_energy_eq
+
+open AtomicIonization.Unconditional
+#print axioms hydrogenEnergy_eq
+#print axioms HydrogenRadial.rate_eq
+#print axioms real_ionization_s445_nonbinding
+#print axioms beta3D_s445_v2_ge_toReal
+#print axioms li5_geometry_pure_kernel
+#print axioms lithium_ionization_bound_le_four_pure_kernel
+#print axioms Screening.Coherent.kineticTF_eq
+#print axioms Screening.Coherent.attractionTF_eq
+#print axioms Screening.Coherent.tf_virial
+#print axioms normalized_threshold_ground_state
+#print axioms energy_eq_threshold_of_not_hasEigen
+#print axioms real_hydrogen_shell_filling
+#print axioms ground_state_virial
+#print axioms ground_state_virial_filling
+#print axioms AtomicIonization.Universal.check_s445
+#print axioms AtomicIonization.Universal.beta3D_s445_ge
+#print axioms HPS7Wave.certificate_ok
+#print axioms beta3D_s445_v2_ge
+#print axioms real_fermion_ionization_s445_Z1
+#print axioms real_fermion_ionization_s445_v2
+#print axioms real_fermion_ionization_s445_virial
+#print axioms real_ionization_bound_finite_table
+#print axioms real_ionization_bound_Z73_le_97
+#print axioms real_ionization_bound_Z118_le_148
+
+-- Radial comparison, exterior estimate and trial construction.
+#print axioms Screening.ground
+#print axioms Screening.state_of_ground
+#print axioms Screening.State.exterior
+#print axioms Screening.layer_cake_difference
+#print axioms Screening.graph_radial_hartree
+#print axioms Screening.localized_radial_hartree_extra
+#print axioms Screening.Refined.Box.family
+#print axioms Screening.Refined.removed_mass
+#print axioms Screening.Refined.layer_loss
+#print axioms Screening.Refined.transition_cost
+#print axioms Screening.Refined.near_estimate
+#print axioms Screening.Refined.near_cost
+#print axioms Screening.Refined.fill_estimate
+#print axioms Screening.Refined.far_cost
+#print axioms Screening.Refined.inward
+#print axioms Screening.Refined.far_tail
+#print axioms Screening.Refined.far_estimate
+#print axioms Screening.Refined.small_scale
+#print axioms Screening.Refined.state_bound
+#print axioms Screening.Refined.eigen_bound
+#print axioms Screening.Refined.critical_of_eigen
+#print axioms Screening.Coherent.critical_via_tf
+#print axioms AtomicIonization.Unconditional.universal_ionization_67_refined
+#print axioms AtomicIonization.Unconditional.universal_ionization_67_from_stage7_interface
+#print axioms AtomicIonization.Unconditional.real_asymptotic_neutrality_67_from_stage7
+
+-- Nuclear charges one through ten.
+#print axioms Hydride.binds
+#print axioms real_he3_not_hasEigenLeThreshold
+#print axioms real_he4_not_hasEigenLeThreshold
+#print axioms real_li_anion_upper
+#print axioms real_li_three_lower
+#print axioms real_li_ionization_bound_le_four
+#print axioms real_constant_screen_nonbinding
+#print axioms real_boron_ionization_bound_le_8
+#print axioms real_carbon_ionization_bound_le_9
+#print axioms real_nitrogen_ionization_bound_le_10
+#print axioms real_oxygen_ionization_bound_le_11
+#print axioms real_fluorine_ionization_bound_le_12
+#print axioms real_neon_ionization_bound_le_14
+#print axioms Hydride.exact_two
+#print axioms real_he_exact_Nc_eq_two
+#print axioms real_li_exact_Nc_eq_four
+#print axioms real_beryllium_ionization_bound_le_6
+#print axioms UniversalIonization.hydrogen
+#print axioms UniversalIonization.helium
+#print axioms UniversalIonization.lithium
+#print axioms UniversalIonization.beryllium
+#print axioms UniversalIonization.boron
+#print axioms UniversalIonization.carbon
+#print axioms UniversalIonization.nitrogen
+#print axioms UniversalIonization.oxygen
+#print axioms UniversalIonization.fluorine
+#print axioms UniversalIonization.neon
+#print axioms UniversalIonization.tabulated_bound
+#print axioms UniversalIonization.tantalum
+#print axioms UniversalIonization.oganesson
+
+#print axioms UniversalIonization.universal_ionization_67_refined
+#print axioms UniversalIonization.universal_ionization_67
+#print axioms UniversalIonization.threshold_bound
+#print axioms UniversalIonization.nonbinding

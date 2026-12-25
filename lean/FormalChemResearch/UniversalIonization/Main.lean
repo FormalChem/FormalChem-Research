@@ -1,5 +1,8 @@
 module
 
+public import FormalChemResearch.UniversalIonization.Neutrality.Main
+public import FormalChemResearch.UniversalIonization.Neutrality.Radial
+public import FormalChemResearch.UniversalIonization.Finite
 public import FormalChemResearch.UniversalIonization.Certificates
 public import FormalChemResearch.UniversalIonization.Fermion
 public import FormalChemResearch.UniversalIonization.Filling
@@ -67,5 +70,24 @@ theorem neutrality_of_bounds (C : ℕ → ℕ) (lower : ∀ z, 1 ≤ z → z ≤
     rw [add_mul, one_mul, mul_assoc, ← Real.rpow_add_one hp.ne',
       show -(1/7 : ℝ)+1 = 6/7 by norm_num]
     exact upper z hz
+
+open AtomicIonization.RealHamiltonian
+
+/-- Theorem 1 for the spectral bottom of the self-adjoint Coulomb Hamiltonian. -/
+theorem universal_ionization_67_refined (Z : ℕ) (hz : 1 ≤ Z) :
+    (ionizationNumber Z : ℝ) ≤ Z + 160*(Z : ℝ)^(6/7 : ℝ) :=
+  AtomicIonization.Unconditional.universal_ionization_67_refined Z hz
+
+theorem universal_ionization_67 (Z : ℕ) (hz : 1 ≤ Z) :
+    (ionizationNumber Z : ℝ) ≤ Z + (16077/100)*(Z : ℝ)^(6/7 : ℝ) :=
+  (universal_ionization_67_refined Z hz).trans (strict_gain (by exact_mod_cast hz)).1.le
+
+theorem threshold_bound (Z N : ℕ) (hz : 1 ≤ Z) (he : HasEigenLeThreshold Z N) :
+    (N : ℝ) ≤ Z + 160*(Z : ℝ)^(6/7 : ℝ) :=
+  AtomicIonization.Unconditional.Screening.Refined.eigen_bound Z N hz he
+
+theorem nonbinding (Z N : ℕ) (hz : 1 ≤ Z) (hn : Z + 160*(Z : ℝ)^(6/7 : ℝ) < N) :
+    E Z N = E Z (N-1) ∧ ¬ HasEigenLeThreshold Z N :=
+  AtomicIonization.Unconditional.real_asymptotic_neutrality_67_from_stage7 Z N hz hn
 
 end UniversalIonization
