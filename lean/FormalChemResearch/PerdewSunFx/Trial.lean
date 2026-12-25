@@ -18,8 +18,8 @@ def enclosed := primitive (0 :: 0 :: cube)
 def moment := primitive (0 :: 0 :: product cube trial)
 def interaction := primitive (product (0 :: cube) enclosed)
 
-def massValue : ℚ := 2467727290507617374344033 / 401120980260
-def momentValue : ℚ := 2355279223502420823810751832659513 / 6541380665835015
+@[expose] def massValue : ℚ := 2467727290507617374344033 / 401120980260
+@[expose] def momentValue : ℚ := 2355279223502420823810751832659513 / 6541380665835015
 def pairValue : ℚ :=
   598291081604774588800215884649723218677799477379288299587496669 /
   5269245016447331984185703507548022400
@@ -28,7 +28,7 @@ set_option maxRecDepth 8192 in
 theorem exact_coefficients : enclosed.sum = massValue ∧ moment.sum = momentValue ∧
     2 * interaction.sum = pairValue := by decide +kernel
 
-noncomputable def amplitude (r : ℝ) := eval r trial
+@[expose] noncomputable def amplitude (r : ℝ) := eval r trial
 
 theorem enclosed_eq (x : ℝ) : eval x enclosed =
     ∫ r in (0 : ℝ)..x, r^2 * amplitude r^3 := by

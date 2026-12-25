@@ -9,6 +9,7 @@ public import FormalChemResearch.PerdewSunFx.Operators
 public import FormalChemResearch.PerdewSunFx.Reduction
 public import FormalChemResearch.PerdewSunFx.Scalar
 public import FormalChemResearch.PerdewSunFx.SchurPSD
+public import FormalChemResearch.PerdewSunFx.Sharp.Results
 public import FormalChemResearch.PerdewSunFx.Slice
 public import FormalChemResearch.PerdewSunFx.Trial
 
