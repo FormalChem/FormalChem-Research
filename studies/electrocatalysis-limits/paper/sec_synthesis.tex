@@ -15,7 +15,8 @@ and quadratic sinks in the site balance (Part~I, Sec.~\ref{sec:I-selectivity}).
 In the unit-electron specialization $n_i=1$ used throughout
 Sec.~\ref{sec:I-sabatier} (with $m\ge2$ and $\alpha_i\in(0,1)$ in the
 heterogeneous harmonic bound), thermodynamic limits reflect the support of that
-measure: configuration-free Sabatier and harmonic ceilings, the $1/670$ oxide
+measure: configuration-free Sabatier and harmonic ceilings, the
+$2e^{-\beta\delta/4}\approx1/670$ oxide
 linear-scaling deficit (an external numerical evaluation of the certified
 limit), and the $>2\times$ single-term truncation error.
 
@@ -27,7 +28,7 @@ and mechanistic diagnosis.
 \paragraph{Oxide OER scaling ceilings (Part~I).}
 \begin{enumerate}[label=\textbf{(D\arabic*)},leftmargin=2.6em,itemsep=1.5pt]
 \item \emph{Benchmark against the constrained ceiling.} Because the oxide
-linear-scaling deficit saturates at $2e^{-\beta\delta/4}=1/670$
+linear-scaling deficit saturates at $2e^{-\beta\delta/4}\approx1/670$
 \eqref{eq:I-1b-ratio}, candidates following the standard oxide scaling relation
 should be evaluated against \eqref{eq:I-1b-half}, not the unconstrained Sabatier
 ceiling \eqref{eq:I-1a}.
@@ -140,7 +141,7 @@ Suite & Modules & Lines & Exported / source declarations \\
 \midrule
 \texttt{ElectrocatalysisGlobalLimits} & 6 & 4{,}826 & 51 top-level declarations exported by \texttt{Statement.lean} \\
 \texttt{DynamicElectrocatalysis} & 6 & 2{,}934 & 77 aliases in \texttt{Statement.lean} \\
-\texttt{MechanismFalsification} & 10 & 6{,}728 & 314 source declarations (229 \texttt{theorem}, 6 \texttt{lemma}, 74 \texttt{def}, 4 \texttt{structure}, 1 \texttt{abbrev}) \\
+\texttt{MechanismFalsification} & 10 (9 closure + 1 separate) & 6{,}728 & 314 source declarations (229 \texttt{theorem}, 6 \texttt{lemma}, 74 \texttt{def}, 4 \texttt{structure}, 1 \texttt{abbrev}); \texttt{Statement.lean} closure: 9 modules, 6{,}657 lines, 310 declarations \\
 \midrule
 Total & 22 & 14{,}488 & --- \\
 \bottomrule
@@ -205,20 +206,25 @@ no-recovery square-wave capacitance model with
 $\epsilon_{\rm e,t}<E_{\mathrm{thermo}}/E_{\mathrm{cell}}$.
 
 \paragraph{Part III audit.}
-The mechanism-falsification suite consists of ten modules totaling 6{,}728 lines
-and 314 source declarations (229 \texttt{theorem}, 6 \texttt{lemma},
+The mechanism-falsification directory contains ten modules totaling 6{,}728
+lines and 314 source declarations (229 \texttt{theorem}, 6 \texttt{lemma},
 74 \texttt{def}, 4 \texttt{structure}, 1 \texttt{abbrev}; including
-\texttt{private} and \texttt{noncomputable} declarations): 232
-\texttt{theorem}/\texttt{lemma} in the original nine-module tree plus three
-theorems in \path{ChannelSelectivity.lean}, a single-step local detailed-balance
-module added to the current tree. The axiom audit checks every declaration with
-\texttt{Lean.collectAxioms} and rejects anything outside
-\texttt{\{propext, Classical.choice, Quot.sound\}}; the result recorded for the
-integrated module is \texttt{NONSTANDARD=0}. The barrel \path{Statement.lean}
-imports all eight content modules of the original tree and defines the III.B3
-inversion and III.C3 exclusion statements. No existing development was modified:
-\texttt{ElectrocatalysisGlobalLimits}, \texttt{FrumkinMultistationarity},
-\texttt{FancherHorowitz}, and \texttt{chemlib} are imported read-only.
+\texttt{private} and \texttt{noncomputable} declarations). The
+\path{Statement.lean} barrel imports the eight content modules of the original
+nine-module tree and defines the III.B3 inversion and III.C3 exclusion
+statements, so the \path{Statement.lean} closure covers nine modules, 6{,}657
+lines and 310 source declarations (226 \texttt{theorem}, 6 \texttt{lemma},
+74 \texttt{def}, 3 \texttt{structure}, 1 \texttt{abbrev}; 232
+\texttt{theorem}/\texttt{lemma}). The remaining module,
+\path{ChannelSelectivity.lean} (71 lines; 3 \texttt{theorem} and 1
+\texttt{structure}), is a single-step local detailed-balance module that
+\path{Statement.lean} does not import; it is built and audited separately. The
+axiom audit checks every declaration with \texttt{Lean.collectAxioms} and
+rejects anything outside \texttt{\{propext, Classical.choice, Quot.sound\}};
+the result recorded for the integrated module is \texttt{NONSTANDARD=0}. No
+existing development was modified: \texttt{ElectrocatalysisGlobalLimits},
+\texttt{FrumkinMultistationarity}, \texttt{FancherHorowitz}, and
+\texttt{chemlib} are imported read-only.
 
 Three trust-boundary distinctions govern how the audit should be read. First,
 all declarations are universally quantified over continuous model parameters

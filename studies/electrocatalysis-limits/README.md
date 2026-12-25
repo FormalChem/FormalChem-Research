@@ -23,7 +23,7 @@ preprints is retained; cross-preprint notation is reconciled in
 
 - **Domain (chemlib):** `Electrochemistry`
 - **Verification:** Full Lean Kernel
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) (69 pages) · [`paper/main.tex`](paper/main.tex)
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) (71 pages) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
 - **Lean sources:** [`lean/Conjectures/ElectrocatalysisGlobalLimits/`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/) · [`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/) · [`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)
 - **Tools:** [`tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/) · [`tools/mechanism_falsify/`](tools/mechanism_falsify/)
@@ -38,8 +38,8 @@ Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
 - **Part I — static limits (51 top-level declarations).** For any ideal $m$-step
   unicyclic mechanism, the Christiansen denominator is a Gibbs exponential
   family in overpotential. This yields configuration-free Sabatier and
-  dual-diagonal harmonic ceilings, the exact $1/670$ oxide linear-scaling
-  kinetic deficit, a strict lower bound on single-term truncation error, a
+  dual-diagonal harmonic ceilings, the limit $2e^{-\beta\delta/4}\approx1/670$
+  for the oxide linear-scaling kinetic deficit, a strict lower bound on single-term truncation error, a
   negative-variance no-go theorem forbidding a decreasing Tafel slope for every
   ideal unicyclic Langmuir mechanism, and a tight competition-number ceiling
   $R<2\chi/(1+\sqrt{1+8\chi})$ with elastic compression
@@ -57,8 +57,9 @@ Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
   II.D2/II.D2b give electrolyzer efficiency and galvanic net-power frequency
   cutoffs. The five-species CO$_2$RR/HER periodic-shooting map and the D1–D8
   experimental atlas are numerical evidence outside the kernel.
-- **Part III — parameter-free falsification (10 modules, 6,728 lines, 314
-  source declarations).** Theorem III.A proves
+- **Part III — parameter-free falsification (ten-module directory, 6,728 lines,
+  314 source declarations; `Statement.lean` closure: nine modules, 6,657 lines,
+  310 declarations).** Theorem III.A proves
   $\mathrm{d}^2\ln j/\mathrm{d}\eta^2\le0$ for every ideal reversible single
   cycle coupled to first-order multi-species Nernst boundary layers and
   $R_u\ge0$, with the smooth boundary-layer theorem and the one-sided M7 ohmic
@@ -70,8 +71,10 @@ Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
   RDS-free cone $r_-\alpha_{\rm app}\le p_k\le r_+\alpha_{\rm app}$, the
   parallel selectivity box and curvature escape, and spanning-tree response
   boxes with a ray-variance identity for arbitrary linear networks. The
-  ten-module tree contains `ChannelSelectivity.lean` in addition to the original
-  nine-module preprint audit.
+  `Statement.lean` barrel imports the eight content modules of the original
+  nine-module tree (plus itself), while `ChannelSelectivity.lean` (71 lines,
+  3 theorems + 1 structure) is a separate tenth module that `Statement.lean`
+  does not import and is built/audited separately.
 
 ## Verify
 
@@ -79,17 +82,26 @@ Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
 lake build Conjectures.ElectrocatalysisGlobalLimits.Statement
 lake build Conjectures.DynamicElectrocatalysis.Statement
 lake build Conjectures.MechanismFalsification.Statement
+lake build Conjectures.MechanismFalsification.ChannelSelectivity
 ```
 
-Optional axiom audits (standard axiom profile only):
+Optional axiom audits (standard axiom profile only; each invocation supplies a
+module and at least one declaration, as required by `scripts/verify_axioms.sh`):
 
 ```bash
-./scripts/verify_axioms.sh --profile standard_only Conjectures.ElectrocatalysisGlobalLimits.Statement
-./scripts/verify_axioms.sh --profile standard_only Conjectures.DynamicElectrocatalysis.Statement
-./scripts/verify_axioms.sh --profile standard_only Conjectures.MechanismFalsification.CTMCTreeBridge \
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.ElectrocatalysisGlobalLimits.Statement thm1a_sabatier_global_ceiling
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.DynamicElectrocatalysis.Statement universal_dynamic_envelope_bound
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MechanismFalsification.CTMCTreeBridge \
   markovChainTree stationary_response rayScore_bounds
-./scripts/verify_axioms.sh --profile standard_only Conjectures.MechanismFalsification.Statement \
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MechanismFalsification.Statement \
   Conjectures.MechanismFalsification.CTMCTreeBridge.c3_excludes_response
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MechanismFalsification.ChannelSelectivity \
+  log_rate_ratio_slope fitted_slope_constraint rate_difference_response
 ```
 
 ## Trust boundaries
@@ -106,6 +118,20 @@ Optional axiom audits (standard axiom profile only):
   nonnegative total electron flux in every active pulse phase; the II.D2 cutoff
   assumes the ideal no-recovery square-wave capacitance model with
   $\epsilon_{\rm e,t}<E_{\mathrm{thermo}}/E_{\mathrm{cell}}$.
+- **Static mixing versus the arbitrary-frequency ceiling.** Exceeding the
+  slow-limit duty-weighted static-mixing value $\sum_k w_kJ_{\mathrm{ss}}(\eta_k)$
+  is possible at finite frequency within the ideal pure-potential unicyclic
+  model (the three-step witness has mixing value 0.304677, finite-period peak
+  0.315400, and $J_{\mathrm{ss}}(\eta_{\max})=0.659483$). Only a gain above
+  the matched static maximum-potential ceiling $J_{\mathrm{ss}}(\eta_{\max})$
+  strictly falsifies that model. Because the D1–D8 atlas lacks matched
+  $J_{\mathrm{ss}}(\eta_{\max})$ baselines, its above-mixing entries are
+  phenomenological demonstrations, not strict no-go falsifications.
+- **Averaging limits.** Lean proves finite weighted-average inequalities, the
+  finite-phase averaged-rate flux `fastLimitFlux`, and its upper bounds. It does
+  not formalize trajectory convergence of periodic ODE solutions to the
+  averaged-rate model as $T\to0$ (nor Floquet theory); identifying a finite-period
+  orbit with that model is a modelling/analytic step outside the kernel.
 - **Mechanism-falsification scope.** The III.A no-go assumes ideal reversible
   single cycles, buffered products, nonnegative step electron counts and
   stoichiometries, first-order Nernst layers, $j<j_{L,k}$, $u>0$, and
@@ -114,10 +140,18 @@ Optional axiom audits (standard axiom profile only):
   positive-current anodic branch. Product accumulation is covered only at the
   abstract log-flux-kernel level with separated reactant/product signs. The
   III.B inversion is conditional on a single-cycle quasi-equilibrium Frumkin
-  explanation; $\Gamma\to4$ excludes that model rather than implying a larger
-  $\Gamma$. The III.C1 cone requires $n_i>0$, $0<\alpha_i\le1$,
+  explanation. Since every finite positive peak $\mathfrak{m}>0$ has a unique
+  inversion value $\Gamma\in(1,4)$ with strictly positive stability
+  denominator, an inverted $\Gamma$ near $4$ only means the required interaction
+  is near the critical regime; it does not by itself exclude the Frumkin model.
+  Exclusion requires an independent physical/experimental upper bound
+  $|\Gamma|\le\Gamma_{\max}<4$ or other incompatible observations. The
+  III.C1 cone requires $n_i>0$, $0<\alpha_i\le1$,
   $\varsigma_{i,k}\ge0$, $u>0$; the III.C3 box concerns linear networks and the
-  dominant-family limit is not asserted to attain a box endpoint.
+  dominant-family limit is not asserted to attain a box endpoint. The
+  `Statement.lean` closure audits the original nine-module tree (6,657 lines,
+  310 declarations); `ChannelSelectivity.lean` is a separate tenth module and
+  is not part of that closure.
 - **Kernel versus numerical/statistical layer.** Decimal substitutions of
   certified closed forms, all plotted curves, Monte Carlo scans, synthetic
   validation scenarios, and literature feature demonstrations lie outside the
@@ -129,7 +163,7 @@ Optional axiom audits (standard axiom profile only):
   labelled explicitly, and the three literature entries are feature-level
   demonstrations (`raw_curve_digitized=false`).
 
-## Page guide (`paper/main.pdf`, 69 pages)
+## Page guide (`paper/main.pdf`, 71 pages)
 
 - p. 1 Title, abstract, verification box; p. 4 Introduction (provenance and
   organization); p. 7 Unified models and notation (Table 1, notation
@@ -141,28 +175,29 @@ Optional axiom audits (standard axiom profile only):
   CO$_2$RR/HER selectivity (Theorems I.3A–I.3C; Fig. 3, p. 22).
 - **Part II:** p. 22 Dynamic setting and positioning; p. 24 Universal envelope
   bound and pure-potential no-go (Lemma II.L, Theorem II.U, Corollaries
-  II.1–II.2, Proposition II.1; Fig. 4, p. 32); p. 27 Averaging limits
+  II.1–II.2, Proposition II.1; Fig. 4, p. 33); p. 28 Averaging limits
   II.A1–II.A3, selectivity II.C1, and capacitive cutoffs II.D2 (Table 2,
-  p. 31); p. 32 Experimental guidance and D1–D8 atlas (Figs. 5–6, pp. 33–34;
-  Table 3, p. 34).
-- **Part III:** p. 36 Models and theorem inventory; p. 37 Theorem III.A
+  p. 32); p. 32 Experimental guidance and D1–D8 atlas (Fig. 5, p. 33;
+  Table 3, p. 34; Fig. 6, p. 35).
+- **Part III:** p. 37 Models and theorem inventory; p. 38 Theorem III.A
   (curvature no-go, boundary layers, corollaries III.A1–III.A2, rule M7);
-  p. 40 Theorem III.B (Frumkin thresholds, III.B2′, inversion; Table 4, p. 42;
-  Fig. 7, p. 43); p. 42 Theorem III.C (cone, parallel box, tree response;
-  Fig. 9, p. 49); p. 45 Open-source diagnostic and validation (Tables 5–9,
-  pp. 46–48; Fig. 8, p. 47); p. 49 Trust boundaries; p. 51 Discussion.
-- **Part IV:** p. 51 Synthesis, design rules, surrogates, and three-suite
-  verification audit (Table 10, p. 53); p. 54 Limitations and outlook; p. 55
+  p. 41 Theorem III.B (Frumkin thresholds, III.B2′, inversion; Table 4, p. 43;
+  Fig. 7, p. 44); p. 43 Theorem III.C (cone, parallel box, tree response;
+  Fig. 9, p. 51); p. 47 Open-source diagnostic and validation (Tables 5–9,
+  pp. 47–50; Fig. 8, p. 49); p. 49 Trust boundaries; p. 52 Discussion.
+- **Part IV:** p. 53 Synthesis, design rules, surrogates, and three-suite
+  verification audit (Table 10, p. 55); p. 56 Limitations and outlook; p. 56
   AI assistance and availability.
-- **Appendices:** p. 55 Centered OER exponent matrix; p. 56 Numerical
-  parameters and static audit (Tables 11–12); p. 56 Static Lean 4 declaration
-  index (51 declarations); p. 57 Dynamic Lean 4 modules and correspondence
-  (Tables 13–14); p. 60 Mechanism-falsification modules and theorem inventory
-  (Tables 15–17); p. 62 Code/data availability.
+- **Appendices:** p. 57 Centered OER exponent matrix; p. 57 Numerical
+  parameters and static audit (Tables 11–12, p. 58); p. 58 Static Lean 4
+  declaration index (51 declarations); p. 59 Dynamic Lean 4 modules and
+  correspondence (Tables 13–14, pp. 61–62); p. 60 Mechanism-falsification
+  modules and theorem inventory (Tables 15–17, pp. 64–66); p. 63 Code/data
+  availability; References p. 67.
 
 ## Contents
 
-- `paper/` — 69-page consolidated manuscript source (`main.tex` and section
+- `paper/` — 71-page consolidated manuscript source (`main.tex` and section
   files), unified `figures/` (9 PDFs plus the three PGFPlots sources), `data/`,
   merged `references.bib`, byte-identical `formalchem-paper.sty`, and compiled
   `main.pdf`.

@@ -8,9 +8,12 @@
 %  2612.09700 (mechanism falsification); immutable snapshots are preserved
 %  under the tag v3.1-pre-consolidation-archive.
 %
-%  pdflatex-compatible source.  From figures/, compile the PGFPlots sources
-%  fig1.tex, fig2.tex, fig3.tex with Tectonic if regeneration is needed;
-%  then run tectonic -X compile main.tex (or pdflatex/bibtex/pdflatex x2).
+%  pdflatex-compatible source.  To regenerate the three PGFPlots figures,
+%  run from figures/: tectonic fig1.tex, fig2.tex, fig3.tex (producing
+%  fig1.pdf, fig2.pdf, fig3.pdf), then copy/rename them to the unified names
+%  fig1_sabatier_oer_ceilings.pdf, fig2_tafel_variance_trap.pdf, and
+%  fig3_co2rr_selectivity_ceiling.pdf.  Then from paper/ run
+%  tectonic -X compile main.tex (or pdflatex/bibtex/pdflatex x2).
 % ============================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -77,6 +80,7 @@
 \namedthm{thmI3C}{Theorem}{I.3C}
 % Part II: periodic dynamic limits (preprint aiXiv 2612.09695)
 \namedthm{lemIIL}{Lemma}{II.L}
+\namedthm{lemIIM}{Lemma}{II.M}
 \namedthm{thmIIU}{Theorem}{II.U}
 \namedthm{corII1}{Corollary}{II.1}
 \namedthm{corII2}{Corollary}{II.2}
@@ -104,9 +108,9 @@
 \namedthm{thmIIIC2}{Theorem}{III.C2}
 \namedthm{thmIIIC3}{Theorem}{III.C3}
 \theoremstyle{definition}
-\newtheorem*{definition}{Definition}
+\newtheorem{definition}{Definition}[section]
 \theoremstyle{remark}
-\newtheorem*{rem}{Remark}
+\newtheorem{rem}{Remark}[section]
 
 \newcommand{\Leanname}[1]{\nolinkurl{#1}}
 \newcommand{\Lean}[1]{\nolinkurl{#1}}
@@ -149,7 +153,7 @@
 
 \begin{abstract}
 \noindent
-Electrocatalytic turnover is governed simultaneously by equilibrium thermodynamics---the free energy stored in surface intermediates---and by nonequilibrium microkinetics---how rapidly those intermediates cycle under finite driving force. This consolidated monograph develops a single, machine-checked theory of strict global limits for ideal multi-step electrocatalytic kinetics and turns those limits into parameter-free experimental diagnostics. It integrates and unifies three previously separate lines of work: static Sabatier, linear-scaling, Tafel-curvature, and bimolecular selectivity ceilings (Part~I); periodic and pulsed driving, including a universal dynamic envelope bound, a pure-potential pulsing no-go theorem, binding-energy modulation, averaging limits, and capacitive frequency cutoffs (Part~II); and parameter-free falsification of mechanism families from macroscopic polarization curves, covering transport-coupled Tafel curvature, Frumkin interaction thresholds and end-to-end two-step inversion, an RDS-free reaction-order--transfer-coefficient cone, and spanning-tree response boxes for arbitrary linear kinetic networks (Part~III). All core statements are formalized without gaps in Lean~4.36.0 on Mathlib with zero \texttt{sorry}, zero \path{native_decide}, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}: 51 top-level declarations in the static suite, 77 re-exported aliases across six dynamic modules (2{,}934 lines), and 314 source declarations across ten mechanism-falsification modules (6{,}728 lines, including the single-step detailed-balance module). Continuous-time dynamic statements are conditional on an explicit closed $C^1$ periodic-orbit hypothesis structure; existence and uniqueness of periodic ODE solutions is not assumed. All numerical curves, random scans, synthetic validation runs, and literature feature demonstrations are evaluated outside the kernel from certified closed forms or persisted computational artifacts, and every assumption not publicly reported by an experiment is labelled explicitly.
+Electrocatalytic turnover is governed simultaneously by equilibrium thermodynamics---the free energy stored in surface intermediates---and by nonequilibrium microkinetics---how rapidly those intermediates cycle under finite driving force. This consolidated monograph develops a single, machine-checked theory of strict global limits for ideal multi-step electrocatalytic kinetics and turns those limits into parameter-free experimental diagnostics. It integrates and unifies three previously separate lines of work: static Sabatier, linear-scaling, Tafel-curvature, and bimolecular selectivity ceilings (Part~I); periodic and pulsed driving, including a universal dynamic envelope bound, a pure-potential pulsing no-go theorem, binding-energy modulation, averaging limits, and capacitive frequency cutoffs (Part~II); and parameter-free falsification of mechanism families from macroscopic polarization curves, covering transport-coupled Tafel curvature, Frumkin interaction thresholds and end-to-end two-step inversion, an RDS-free reaction-order--transfer-coefficient cone, and spanning-tree response boxes for arbitrary linear kinetic networks (Part~III). All core statements are formalized without gaps in Lean~4.36.0 on Mathlib with zero \texttt{sorry}, zero \path{native_decide}, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}: 51 top-level declarations in the static suite, 77 re-exported aliases across six dynamic modules (2{,}934 lines), and 314 source declarations across the ten-module mechanism-falsification directory (6{,}728 lines; its \texttt{Statement.lean} closure covers nine modules, 6{,}657 lines and 310 declarations, while \path{ChannelSelectivity.lean} is a separate single-step detailed-balance module of 71 lines and 4 declarations). Continuous-time dynamic statements are conditional on an explicit closed $C^1$ periodic-orbit hypothesis structure; existence and uniqueness of periodic ODE solutions is not assumed. All numerical curves, random scans, synthetic validation runs, and literature feature demonstrations are evaluated outside the kernel from certified closed forms or persisted computational artifacts, and every assumption not publicly reported by an experiment is labelled explicitly.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
@@ -221,6 +225,8 @@ outside the stated hypotheses remain outside the ideal-kinetics framework.
 \input{appendix_static}
 \input{appendix_dynamic}
 \input{appendix_mechanism}
+
+\clearpage
 
 {\small
 \bibliographystyle{unsrtnat}

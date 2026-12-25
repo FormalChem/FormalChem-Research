@@ -14,10 +14,19 @@ distinct from the elaborated environment size (which also includes structure
 projections, constructors, and equation lemmas). The axiom audit reports
 \texttt{NONSTANDARD=0}: every theorem depends only on the three standard axioms
 \texttt{[propext, Classical.choice, Quot.sound]}, with zero \texttt{sorry},
-zero \path{native_decide}, and zero custom axioms. The ten-module tree contains
-one additional module, \path{ChannelSelectivity.lean}, relative to the original
-nine-module preprint audit; it records the single-step local detailed-balance
-selectivity slope and its three theorems.
+zero \path{native_decide}, and zero custom axioms. The \path{Statement.lean}
+barrel imports the eight content modules of the original nine-module tree and
+defines the III.B3 inversion and III.C3 exclusion statements; its closure
+therefore covers nine modules, 6{,}657 lines, and 310 source declarations (226
+\texttt{theorem}, 6 \texttt{lemma}, 74 \texttt{def}, 3 \texttt{structure}, 1
+\texttt{abbrev}; 232 \texttt{theorem}/\texttt{lemma}). The tenth module,
+\path{ChannelSelectivity.lean} (71 lines; 3 \texttt{theorem} and 1
+\texttt{structure}), is not imported by \path{Statement.lean}; it records the
+single-step local detailed-balance selectivity slope and is built and audited
+separately. An earlier seven-module read-only environment audit recorded 564
+environment constants; that figure is a historical baseline predating later
+module additions and is distinct from both the nine-module \path{Statement}
+closure and the current ten-module directory counts.
 
 \begin{table}[t]
 \centering
@@ -30,7 +39,7 @@ source-keyword counts.}
 \toprule
 File & Lines & \texttt{theorem} & \texttt{lemma} & \texttt{def} & \texttt{structure} & \texttt{abbrev} & Content \\
 \midrule
-\path{ChannelSelectivity.lean} & 71 & 3 & 0 & 0 & 1 & 0 & Single-step local detailed balance and selectivity slope \\
+\path{ChannelSelectivity.lean} & 71 & 3 & 0 & 0 & 1 & 0 & Single-step local detailed balance and selectivity slope (separate; not imported by \texttt{Statement.lean}) \\
 \path{Defs.lean} & 173 & 5 & 0 & 19 & 1 & 1 & \texttt{ReactantCycleParams}, flux kernel, derivatives, Hessian \\
 \path{Transport.lean} & 2{,}933 & 69 & 0 & 10 & 0 & 0 & Theorem III.A: KL, constant order, smooth coupled boundary layer, signed product accumulation, ohmic drop \\
 \path{FrumkinCurvature.lean} & 1{,}235 & 48 & 0 & 15 & 1 & 0 & Theorem III.B: repulsive, QE and two-step thresholds (end-to-end deriv), inversion \\
@@ -96,12 +105,12 @@ III.B1 apparent $\alpha$ & \Lean{apparentAlpha_frumkinEC_curvature_neg} & \path{
 III.B2 positive iff & \Lean{frumkin_curvature_positive_iff} & \path{FrumkinCurvature.lean:193} & $c>0$, $g<0$, $\Gamma u(\theta,\gamma)>1$ \\
 III.B2 QE threshold & \Lean{frumkin_qe_threshold_iff} & \path{FrumkinCurvature.lean:281} & $\gamma\in[0,1]$, $1<\Gamma<4$; $\Gamma>1/\max(\gamma,1-\gamma)$ \\
 III.B2 QE alias & \Lean{frumkin_threshold_iff} & \path{FrumkinCurvature.lean:342} & alias of the QE threshold \\
-III.B2$'$ two-step & \Lean{frumkin_twostep_threshold_iff} & \path{FrumkinCurvature.lean:485} & $\gamma_1,\gamma_2\ge0$, $\Gamma>0$, $\alpha_1\ne\alpha_2$ \\
+III.B2$'$ two-step scalar & \Lean{frumkin_twostep_threshold_iff} & \path{FrumkinCurvature.lean:485} & scalar curvature; $\gamma_1,\gamma_2\ge0$, $\Gamma>0$, $\alpha_1\ne\alpha_2$; existence of $\theta$ with positive stability denominator \\
 III.B2$'$ degeneracy & \Lean{frumkin_twostep_no_positive_curvature_of_eq} & \path{FrumkinCurvature.lean:550} & $\alpha_1=\alpha_2$ $\Rightarrow$ no positive curvature \\
 III.B2$'$ steady-state branch & \Lean{twoStepTheta}; \Lean{twoStepRate1_eq_twoStepRate2} & \path{FrumkinCurvature.lean:577}; :593 & unique stable implicit branch; equal rates \\
 III.B2$'$ implicit derivs & \Lean{hasDerivAt_twoStepTheta}; \Lean{hasDerivAt_log_twoStepFlux} & \path{FrumkinCurvature.lean:670}; :723 & implicit-function \texttt{deriv} chain rule \\
 III.B2$'$ second derivative & \Lean{deriv2_log_twoStepFlux_eq_twoStepCurvature} & \path{FrumkinCurvature.lean:856} & genuine second \texttt{deriv} equals scalar curvature \\
-III.B2$'$ threshold via deriv & \Lean{frumkin_twostep_threshold_iff_deriv} & \path{FrumkinCurvature.lean:879} & threshold stated on second \texttt{deriv} of $\ln j$ \\
+III.B2$'$ threshold via deriv & \Lean{frumkin_twostep_threshold_iff_deriv} & \path{FrumkinCurvature.lean:879} & global stability premise $0<\Gamma(\gamma_1+\gamma_2)<4$, $\alpha_1\ne\alpha_2$; threshold stated on second \texttt{deriv} of $\ln j$ \\
 III.B2$'$ degeneracy via deriv & \Lean{frumkin_twostep_no_positive_curvature_of_eq_deriv} & \path{FrumkinCurvature.lean:959} & $\alpha_1=\alpha_2\Rightarrow\dd^2\ln j/\dd\eta^2=0$ \\
 III.B3 upper bound & \Lean{frumkin_curvature_upper_bound} & \path{FrumkinCurvature.lean:1099} & $g<0$, $1<-g<4$, $c>0$ \\
 III.B3 cubic inequality & \Lean{frumkin_interaction_lower_bound_of_curvature} & \path{FrumkinCurvature.lean:1178} & $M>0$, $M\le$ curvature, $-g<4$ \\
@@ -159,11 +168,13 @@ rejects anything outside \texttt{\{propext, Classical.choice, Quot.sound\}};
 the result recorded for the integrated module is \texttt{NONSTANDARD=0}. The
 barrel \path{Statement.lean} imports the eight content modules of the original
 nine-module tree and defines the III.B3 inversion and III.C3 exclusion
-statements. No existing development was modified:
+statements; its closure is nine modules (6{,}657 lines, 310 source declarations),
+not the full ten-module directory. No existing development was modified:
 \texttt{ElectrocatalysisGlobalLimits}, \texttt{FrumkinMultistationarity},
 \texttt{FancherHorowitz}, and \texttt{chemlib} are imported read-only. The
-additional \path{ChannelSelectivity.lean} imports the locked static development
-and \path{Selectivity.lean} read-only and records three single-step local
+separate tenth module \path{ChannelSelectivity.lean} (not imported by
+\path{Statement.lean}) imports the locked static development and
+\path{Selectivity.lean} read-only and records three single-step local
 detailed-balance theorems: \Lean{log_rate_ratio_slope},
 \Lean{fitted_slope_constraint}, and \Lean{rate_difference_response}.
 
@@ -171,12 +182,16 @@ The III.C3 bridge audit takes the module that defines each declaration. From
 the repository root:
 \begin{verbatim}
 lake build Conjectures.MechanismFalsification.Statement
+lake build Conjectures.MechanismFalsification.ChannelSelectivity
 ./scripts/verify_axioms.sh --profile standard_only \
   Conjectures.MechanismFalsification.CTMCTreeBridge \
   markovChainTree stationary_response rayScore_bounds
 ./scripts/verify_axioms.sh --profile standard_only \
   Conjectures.MechanismFalsification.Statement \
   Conjectures.MechanismFalsification.CTMCTreeBridge.c3_excludes_response
+./scripts/verify_axioms.sh --profile standard_only \
+  Conjectures.MechanismFalsification.ChannelSelectivity \
+  log_rate_ratio_slope fitted_slope_constraint rate_difference_response
 \end{verbatim}
 
 Two formalization boundaries deserve emphasis. First, several Lean theorems take
