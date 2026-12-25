@@ -25,3 +25,16 @@ open FormalChemResearch.Morse8GlobalMin
 #print axioms pilot_root_check
 #print axioms pilot_tree_sound
 #print axioms unique_of_replay
+
+#print axioms MorseSeparationAndTransition.morse8_witnesses_collisionFree
+#print axioms MorseSeparationAndTransition.morse8_rho3_D2d_upper_bound
+#print axioms MorseSeparationAndTransition.morse8_rho6_Cs_upper_bound
+#print axioms MorseSeparationAndTransition.morse8_rho3_D2d_lt_Cs
+#print axioms MorseSeparationAndTransition.morse8_rho6_Cs_lt_D2d
+#print axioms MorseSeparationAndTransition.morse8_D2d_not_equiv_Cs
+#print axioms MorseSeparationAndTransition.morse8_structural_phase_transition
+#print axioms Morse8.separation_from_covers
+#print axioms Morse8.gram_excluded
+#print axioms Morse8.witness_sound
+#print axioms Morse8.unique_of_replay
+#print axioms Morse8.QuadProof.root_excluded

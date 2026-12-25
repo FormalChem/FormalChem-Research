@@ -1,6 +1,7 @@
 module
 
 public import FormalChemResearch.Morse8GlobalMin.Assembly
+public import FormalChemResearch.Morse8GlobalMin.Full.Main
 public import FormalChemResearch.Morse8GlobalMin.Certificates.Pilot
 
 public section
