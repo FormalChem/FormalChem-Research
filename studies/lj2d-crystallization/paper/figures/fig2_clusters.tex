@@ -1,0 +1,78 @@
+\begin{tikzpicture}[
+  scale=1.0,
+  bond/.style={draw=fcSlate, line width=1.05pt, opacity=0.9},
+  symaxis/.style={draw=fcTeal!75, dashed, line width=0.7pt},
+  atom/.style={circle, draw=fcNavy, line width=0.8pt, fill=fcTint, inner sep=0pt, minimum size=10pt},
+  centeratom/.style={circle, draw=fcNavy, line width=0.9pt, fill=fcAmber!30, inner sep=0pt, minimum size=11pt},
+  paneltitle/.style={font=\small\bfseries\sffamily, text=fcNavy},
+  panelmeta/.style={font=\scriptsize\sffamily, text=fcSlate, align=center}
+]
+
+% ---------------- Panel (a): LJ5 (Cs two-row trapezoid) ----------------
+\begin{scope}[shift={(-5.8,0)}]
+  \draw[symaxis] (0,-1.05) -- (0,1.05);
+  \node[font=\tiny, text=fcTeal, right] at (0.02,0.95) {$\sigma_v$};
+  \coordinate (a0) at ( 0.00000,-0.34794);
+  \coordinate (a1) at ( 0.99678,-0.34524);
+  \coordinate (a2) at (-0.49805, 0.51922);
+  \coordinate (a3) at (-0.99678,-0.34524);
+  \coordinate (a4) at ( 0.49805, 0.51922);
+  \draw[bond] (a0)--(a1) (a0)--(a2) (a0)--(a3) (a0)--(a4) (a1)--(a4) (a2)--(a3) (a2)--(a4);
+  \node[centeratom] at (a0) {};
+  \foreach \k in {1,2,3,4} \node[atom] at (a\k) {};
+  \node[paneltitle] at (0, 1.38) {(a) $\LJ_5$ (two-row trapezoid)};
+  \node[panelmeta] at (0,-1.38) {
+    $E_5^* \approx -7.178023754508$\\
+    $7$ strong / $3$ weak edges \;(ref.\ $C_s$)
+  };
+\end{scope}
+
+% ---------------- Panel (b): LJ6 (Cs hexagonal patch, 1 vacancy) ----------------
+\begin{scope}[shift={(0.0,0)}]
+  \draw[symaxis] (0,-1.10) -- (0,1.10);
+  \node[font=\tiny, text=fcTeal, right] at (0.02,1.00) {$\sigma_v$};
+  \coordinate (b0) at ( 0.00000, 0.16349);
+  \coordinate (b1) at ( 0.85557, 0.66730);
+  \coordinate (b2) at (-0.86421,-0.33284);
+  \coordinate (b3) at ( 0.00000,-0.83242);
+  \coordinate (b4) at (-0.85557, 0.66730);
+  \coordinate (b5) at ( 0.86421,-0.33284);
+  \coordinate (vac) at (0.00000, 1.15);
+  \draw[draw=fcSlate!65, densely dotted, line width=0.7pt] (b1)--(vac)--(b4) (b0)--(vac);
+  \node[circle, draw=fcSlate!65, densely dotted, fill=white, inner sep=0pt, minimum size=7pt] at (vac) {};
+  \draw[bond] (b0)--(b1) (b0)--(b2) (b0)--(b3) (b0)--(b4) (b0)--(b5)
+              (b1)--(b5) (b2)--(b3) (b2)--(b4) (b3)--(b5);
+  \node[centeratom] at (b0) {};
+  \foreach \k in {1,2,3,4,5} \node[atom] at (b\k) {};
+  \node[paneltitle] at (0, 1.38) {(b) $\LJ_6$ (hexagonal patch)};
+  \node[panelmeta] at (0,-1.38) {
+    $E_6^* \approx -9.358274349005$\\
+    $9$ strong / $6$ weak edges \;(ref.\ $C_s$)
+  };
+\end{scope}
+
+% ---------------- Panel (c): LJ7 (C6v centered regular hexagon, magic) ----------------
+\begin{scope}[shift={(5.8,0)}]
+  \foreach \ang in {0,30,60,90,120,150} {
+    \draw[symaxis, opacity=0.45] (\ang:1.12) -- (\ang+180:1.12);
+  }
+  \coordinate (c0) at ( 0.00000, 0.00000);
+  \coordinate (c1) at ( 0.99643, 0.00000);
+  \coordinate (c2) at (-0.99643, 0.00000);
+  \coordinate (c3) at ( 0.49822,-0.86294);
+  \coordinate (c4) at ( 0.49822, 0.86294);
+  \coordinate (c5) at (-0.49822,-0.86294);
+  \coordinate (c6) at (-0.49822, 0.86294);
+  \draw[bond] (c0)--(c1) (c0)--(c2) (c0)--(c3) (c0)--(c4) (c0)--(c5) (c0)--(c6)
+              (c1)--(c3) (c1)--(c4) (c2)--(c5) (c2)--(c6) (c3)--(c5) (c4)--(c6);
+  \node[font=\tiny, text=fcNavy, above] at (0.50, 0.02) {$R^*$};
+  \node[centeratom] at (c0) {};
+  \foreach \k in {1,2,3,4,5,6} \node[atom] at (c\k) {};
+  \node[paneltitle] at (0, 1.38) {(c) $\LJ_7$ (centered hexagon, magic)};
+  \node[panelmeta] at (0,-1.38) {
+    $E_7^* = -149{,}827{,}467 / 11{,}952{,}857$\\
+    $12$ strong / $9$ weak edges \;(\textbf{certified $C_{6v}$})
+  };
+\end{scope}
+
+\end{tikzpicture}%

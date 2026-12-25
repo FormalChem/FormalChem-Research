@@ -1,0 +1,45 @@
+\begin{tikzpicture}[
+  font=\scriptsize,
+  node distance=3.2mm and 3mm,
+  stage/.style={fcNode, font=\scriptsize\sffamily, draw=fcNavy, fill=fcTint, line width=0.65pt, rounded corners=2pt, inner sep=2.5pt, minimum height=9.5mm},
+  ladder/.style={fcNode, font=\scriptsize\sffamily, draw=fcTeal, fill=softteal, line width=0.7pt, rounded corners=2pt, inner sep=2.5pt, minimum width=25.5mm, minimum height=8.5mm},
+  verify/.style={fcBox, font=\scriptsize\sffamily, draw=fcAmber, fill=softamber, line width=0.7pt, inner sep=3pt},
+  arr/.style={fcArrow, draw=fcSlate},
+  darr/.style={fcArrow, draw=fcTeal, line width=0.75pt}
+]
+
+% Top row: Inductive ladder
+\node[ladder] (L3) {\textbf{Base (Lean 4)}\\$L_2 = -1,\; L_3 = -3$};
+\node[ladder, right=4mm of L3] (L4) {\textbf{$N = 4$ (re-proof)}\\raw $2 \to$ filt.\ $2$\\$1$ excl., $1$ loc.};
+\node[ladder, right=4mm of L4] (L5) {\textbf{$N = 5$ (original)}\\raw $8 \to$ filt.\ $7$\\$6$ excl., $1$ loc.};
+\node[ladder, right=4mm of L5] (L6) {\textbf{$N = 6$ (original)}\\raw $54 \to$ filt.\ $42$\\$41$ excl., $1$ loc.};
+\node[ladder, right=4mm of L6] (L7) {\textbf{$N = 7$ (magic)}\\raw $374 \to$ filt.\ $143$\\$142$ excl., $1$ loc.};
+
+\draw[darr] (L3) -- (L4);
+\draw[darr] (L4) -- (L5);
+\draw[darr] (L5) -- (L6);
+\draw[darr] (L6) -- (L7);
+
+% Middle row: Per-N 4-stage pipeline
+\node[stage, below=5.5mm of L3.south west, anchor=north west, text width=33.5mm] (P1) {\textbf{Pillar 1--2: Witness \& Sep.}\\160-bit $E_N(X^{(N)}) < U_N$\\Tier-3 $r_{\min} = 2237/2500$\\Finite diameter $D_N$};
+\node[stage, right=3.2mm of P1, text width=34mm] (P3) {\textbf{Pillar 3: Weak Census}\\Burnside orbit-stabilizer\\$k$-vertex deletion ($k \le 3$)\\$438 \to 194$ ($190$ non-cand.)};
+\node[stage, right=3.2mm of P3, text width=34.5mm] (P4) {\textbf{Pillar 4: 2D Spectral SDP}\\$K^{(2)}(W), G(s), \text{Shor} \succeq 0$\\Rank-2 moments, 3D cuts\\$190$ trees ($2{,}786$ nodes)};
+\node[stage, right=3.2mm of P4, text width=34.5mm] (P5) {\textbf{Pillar 5: Localization}\\Curved force + Krawczyk\\32-slice Hessian ($R_{\max}=\tfrac{1}{32}$)\\$322$ leaves, $12$ hit, $0$ open};
+
+\draw[arr] (P1) -- (P3);
+\draw[arr] (P3) -- (P4);
+\draw[arr] (P4) -- (P5);
+
+% Connecting top to middle
+\draw[arr, dashed, draw=fcSlate!65] (L5.south) -- ++(0,-2.8mm) -| (P1.north);
+\draw[arr, dashed, draw=fcSlate!65] (P5.north) -- ++(0,2.8mm) -| (L7.south);
+
+% Bottom row: Independent verification & Lean 4
+\node[verify, below=5.2mm of P1.south west, anchor=north west, text width=82mm] (V1) {\textbf{Pillar 6: Solver-Free Exact \texttt{Fraction} Replay (\texttt{NoClarabel})}\\$198$ SHA-256 certificates ($40.92\,\mathrm{MB}$): $4$ \texttt{level.json} + $4$ \texttt{localization.json.gz} + $190$ \texttt{exclusion}\\44-bit integer PSD factors $\cdot$ $443.15\,\mathrm{s}$ (4 workers) $\cdot$ $150{,}580\,\mathrm{KiB}$ RSS $\cdot$ $8{,}718{,}016$ box audits $\cdot$ $0$ fail};
+\node[verify, right=3.5mm of V1, text width=64mm] (V2) {\textbf{Lean 4.36.0 Kernel Proof (unconditional)}\\$8$ top-level theorems \leanm{ljN_global_minimizer_exists}, \leanm{ljN_global_minimizer_unique}\\$584$ modules, $125{,}116$ lines; $190$ exclusions $+$ $4$ localizations\\Standard axioms only $\cdot$ $0$ \texttt{sorry} $\cdot$ $0$ \leanm{native_decide}\\No external replay $\cdot$ no extra hypotheses};
+
+\draw[arr] (P4.south) -- ++(0,-2.5mm) -| ($(V1.north)+(18mm,0)$);
+\draw[arr] (P5.south) -- ++(0,-2.5mm) -| (V2.north);
+\draw[arr, <->, draw=fcAmber] (V1) -- (V2);
+
+\end{tikzpicture}%

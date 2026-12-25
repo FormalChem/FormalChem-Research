@@ -1,0 +1,42 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={fcNode, text width=34mm, minimum height=13mm, align=center},
+  wide/.style={fcNode, text width=41mm, minimum height=13mm, align=center},
+  res/.style={fcAccent, text width=39mm, minimum height=13mm, align=center},
+  mod/.style={fcBox, text width=35mm, minimum height=10.5mm, align=center},
+  arr/.style={fcArrow},
+  lbl/.style={font=\footnotesize\sffamily, text=fcSlate, inner sep=2pt}
+]
+% ---------------- (a) analytic implication chain ----------------
+\node[box] (iso) at (0,5.2) {\textbf{Isoperimetry}\\ $\bnd(T)^{2}\ge 48N-12$\\ minima $6,10,12,18$};
+\node[box] (rot) at (4.2,5.2) {\textbf{RotatedProjections}\\ $\Theta_{d}^{2}\ge 12N-3$ ($d\neq 0$)\\ $81N\le 7\Theta_{d}^{2}$ ($N\ge 2$)};
+\node[wide] (se) at (8.9,5.2) {\textbf{SurfaceEnergy}\\ $\sum_{d}\Theta_{d}\,\mathrm{bond}(d)=6\,\mathrm{cut}$\\ $E_{\Lj}-N\etri\ge-\tfrac{\etri}{3}\sqrt{12N-3}$};
+\node[res] (thmA) at (13.7,5.2) {\textbf{Theorem~\ref{thm:p2-A}}\\ $E_{\Lj}(T)-N\etri$\\ $\ge 3.9053398\sqrt{N}-0.52322$};
+\node[box] (cut) at (0,2.5) {\textbf{LatticeCut}\\ $E_{\Lj}(T)-N\etri=\mathrm{cut}(T)$\\ $\sum_{d}\mathrm{crossing}=2\,\mathrm{cut}$};
+
+\draw[arr] (iso) -- (rot);
+\draw[arr] (iso) -- (cut);
+\draw[arr] (rot) -- (se);
+\draw[arr] (cut) to[out=10,in=195] (se.south west);
+\draw[arr] (se) -- (thmA);
+
+% ---------------- (b) Lean module dependency graph ----------------
+\node[lbl, anchor=west] at (-1.8,0.75) {\textbf{Lean~4.36.0 module dependencies}};
+\node[mod] (mis) at (2.8,0) {\texttt{Isoperimetry}\\ Theorems~\ref{thm:p2-D}--\ref{thm:p2-E}};
+\node[mod] (mrot) at (0.3,-1.75) {\texttt{RotatedProjections}\\ Theorem~\ref{thm:p2-F}};
+\node[mod] (mcut) at (5.3,-1.75) {\texttt{LatticeCut}\\ exact cut identity};
+\node[mod] (mse) at (0.3,-3.55) {\texttt{SurfaceEnergy}\\ Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum}};
+\node[mod] (mex) at (5.3,-3.55) {\texttt{ExactShells}\\ 4 shell clauses};
+\node[mod] (mun) at (2.8,-5.30) {\texttt{Unconditional}\\ Proposition~\ref{prop:p2-S}};
+
+\draw[arr] (mis) -- (mrot);
+\draw[arr] (mis) -- (mcut);
+\draw[arr] (mrot) -- (mse);
+\draw[arr] (mrot) -- (mex);
+\draw[arr] (mcut) -- (mse);
+\draw[arr] (mcut) -- (mex);
+\draw[arr] (mse) -- (mun);
+\draw[arr] (mex) -- (mun);
+
+\node[lbl, anchor=west, text width=72mm] at (8.2,-2.65) {six modules, $43$ public theorems,\\ $134$ audited declarations,\\ axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound};\\ Proposition~\ref{prop:p2-S} is independent of Theorems~\ref{thm:p2-A}--\ref{thm:p2-F} (Remark~\ref{rem:p2-role-S})};
+\end{tikzpicture}%
