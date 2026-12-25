@@ -8,18 +8,19 @@
   ext/.style={box, draw=fcAmber, fill=fcAmber!8!white, text width=3.5cm, text=fcAmber!80!black},
   pure/.style={box, draw=fcTeal, fill=fcTeal!8!white, text=fcNavy},
   lean/.style={box, draw=fcTeal, fill=fcTeal!8!white, text=fcNavy},
+  combined/.style={box, draw=fcAmber, fill=fcAmber!8!white, text=fcNavy},
   arr/.style={fcArrow},
   darr/.style={fcArrow, dashed, draw=fcSlate}
 ]
 \node[pure, text width=3.9cm] (PURE) at (-3.55,3.15) {Pure Lean $L_5,L_6,L_7$\\ (kernel-verified)};
-\node[pure, text width=3.9cm] (L8) at (1.55,3.15) {$L_8$ discharged by Part~I\\ (Lean kernel, solid)};
-\node[layer] (L1) at (-5.55,1.75) {\textbf{L1} separation\\ $r_{\min}>\tfrac{4479}{5000}$, $D_9<\tfrac{623}{256}$};
+\node[pure, text width=3.9cm] (L8) at (1.55,3.15) {$L_8$ floor proved in Part~I\\ (Lean kernel; used by replay)};
+\node[layer] (L1) at (-5.55,1.75) {\textbf{L1} separation\\ $r_{\min}>\tfrac{4479}{5000}$\\ $D_9<\tfrac{623}{256}$};
 \node[layer] (L2) at (-1.85,1.75) {\textbf{L2} weak-graph census\\ $59{,}924\to8{,}864$};
 \node[layer] (L3) at (1.85,1.75) {\textbf{L3} candidate $\Ctwo$\\ tree and rigidity ball};
 \node[layer] (L4) at (5.55,1.75) {\textbf{L4} individual-graph\\ exclusion of $8{,}790$};
 \node[layer] (L5) at (5.55,0.35) {\textbf{L5} threshold refinement\\ for the last $73$};
-\node[lean, text width=4.85cm] (ASM) at (0.35,-0.95) {\textbf{Lean assembly interface}\\ (\code{Replay}, theorem \ref{lj9:thm:assembly})};
-\node[lean, text width=2.55cm] (THM) at (5.55,-0.95) {Main Theorem\\ (Theorem~\ref{lj9:thm:main})};
+\node[lean, text width=4.85cm] (ASM) at (0.35,-0.95) {\textbf{Lean assembly interface}\\ (conditional on \texttt{Replay}; theorem \ref{lj9:thm:assembly})};
+\node[combined, text width=4.2cm] (THM) at (5.35,-0.95) {\textbf{Main Theorem} (Theorem~\ref{lj9:thm:main})\\ Lean~4 conditional assembly\\ $+$ Python exact-rational replay};
 
 \draw[arr] (L1) -- (L2);
 \draw[arr] (L2) -- (L3);
@@ -37,11 +38,17 @@
 \draw[arr] (L5.west) to[out=195,in=18] (ASM.east);
 \draw[arr] (ASM) -- (THM);
 \end{tikzpicture}
-\caption{Proof architecture of Part~II.  Solid teal boxes are
-kernel-verified in pure Lean; in this consolidated edition the conservative
-eight-particle lower bound $L_8$ is discharged unconditionally inside the
-Lean kernel by Part~I (\cref{lj8:thm:main}), so no dashed external-premise
-box remains.  Layers L1--L5 are replayed by the exact rational stdlib
+\caption{Proof architecture of Part~II.  Teal boxes denote pure-Lean
+statements: the $L_5,L_6,L_7$ bounds, the $L_8$ floor proved in Part~I, and
+the conditional assembly interface (theorem~\ref{lj9:thm:assembly}, taking an
+explicit \texttt{Replay} hypothesis).  The main theorem (theorem~\ref{lj9:thm:main})
+is shown in amber because it combines the Lean~4 conditional assembly with the
+public pure-Python exact-rational replay; it is not a pure kernel theorem.
+In this consolidated edition the conservative floor $L_8$ is eliminated as an
+external premise at the mathematical-proof and replay-constant level by Part~I
+(\cref{lj8:thm:main}); the \texttt{LJ9GlobalMin} Lean modules do not import or
+instantiate the Part~I development, and no \texttt{Replay} term is constructed
+in the kernel.  Layers L1--L5 are replayed by the exact rational stdlib
 verifier; their numerical conclusions enter the Lean assembly interface as
 abstract hypotheses, as detailed in \cref{lj9:sec:trust,lj9:sec:lean}.}
 \label{lj9:fig:architecture}

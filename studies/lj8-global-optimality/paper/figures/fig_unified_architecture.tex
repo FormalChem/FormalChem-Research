@@ -21,7 +21,7 @@
 \node[replay, text width=14.2cm, minimum height=0.9cm] (P2) at (0,-0.75)
  {\textbf{Part~II --- $\mathrm{LJ}_9$: Lean~4.36 soundness assembly}\\[1pt]
   \textbf{+ public pure-Python stdlib exact-rational five-layer replay}\\[1pt]
-  conditional \code{Replay} hypothesis; 8{,}863/8{,}863 graphs, 109{,}176 certificates, 41-node candidate tree};
+  conditional \texttt{Replay} hypothesis; 8{,}863/8{,}863 graphs, 109{,}176 certificates, 41-node candidate tree};
 \draw[arr] (L1) -- (L2);
 \draw[arr] (L2) -- (L3);
 \draw[arr] (L3) -- (L4);
@@ -33,18 +33,20 @@
 \draw[arr] (L3.south) -- (P2.north);
 \draw[arr] (L5.south) -- (P2.north);
 \node[fill=white, inner sep=1.5pt, font=\tiny, text=fcTeal, align=center] at (0,2.1)
- {$L_8\ge-\tfrac{19821489193}{10^9}$ discharged unconditionally in the Lean kernel by Part~I\\
-  ($E_8$ lower endpoint $-19.821489192154760636\ldots>-19.821489193$)};
+ {$L_8\ge-\tfrac{19821489193}{10^9}$ eliminated as an external premise by Part~I's pure-Lean theorem\\
+  (math/replay-constant level; $E_8$ lower endpoint $-19.821489192154760636\ldots>-19.821489193$; no cross-module Lean import)};
 \end{tikzpicture}
 \caption{Unified five-layer verification architecture.  Both clusters follow the
 same five mathematical layers (L1--L5).  In Part~I every layer and the
 subcluster floors $L_5,L_6,L_7$ are discharged by the Lean~4.36.0 kernel; the
 Zenodo v2 archive is only untrusted generated-term input.  In Part~II the Lean
-kernel verifies the soundness assembly with an explicit \code{Replay}
-hypothesis (no \code{Replay} term is constructed in the kernel), and the public
+kernel verifies the soundness assembly with an explicit \texttt{Replay}
+hypothesis (no \texttt{Replay} term is constructed in the kernel), and the public
 pure-Python standard-library exact-rational replay discharges the five layers.
-The kernel-proved $\mathrm{LJ}_8$ theorem of Part~I unconditionally discharges
-the conservative floor $L_8$ used by Part~II, so neither part has an external
-mathematical premise; the two verification tiers remain distinct.}
+The kernel-proved $\mathrm{LJ}_8$ theorem of Part~I eliminates the conservative
+floor $L_8$ of Part~II at the mathematical-proof and replay-constant level, so
+neither part has an external mathematical premise; the two verification tiers
+remain distinct (the \texttt{LJ9GlobalMin} modules do not import Part~I and no
+\texttt{Replay} term is constructed in the kernel).}
 \label{fig:unified-architecture}
 \end{figure}
