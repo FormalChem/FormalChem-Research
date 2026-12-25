@@ -1,0 +1,658 @@
+module
+
+public import FormalChemResearch.UniversalIonization.Screening.LegendreSphere
+
+@[expose] public section
+
+set_option autoImplicit false
+set_option warningAsError true
+
+namespace AtomicIonization.Universal
+
+open MeasureTheory
+open scoped InnerProductSpace ENNReal
+
+def dirToPos' (x : Direction) : Position := WithLp.toLp 2 x
+
+private theorem dirToPos'_inner (x y : Direction) :
+    ⟪dirToPos' x, dirToPos' y⟫_ℝ = directionDot x y := by
+  rw [EuclideanSpace.inner_eq_star_dotProduct]
+  simp [dirToPos', directionDot, dotProduct, mul_comm]
+
+private theorem dirToPos'_norm (x : Direction) (hx : directionDot x x = 1) :
+    ‖dirToPos' x‖ = 1 := by
+  apply (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp
+  rw [EuclideanSpace.real_norm_sq_eq, one_pow]
+  simpa [dirToPos', directionDot, sq] using hx
+
+/-- Every higher multipole (l ≥ 3) radial-angular Coulomb kernel is PSD for 3 ≤ s ≤ 5. -/
+theorem higher_multipole_3d_psd {ι : Type*} [Fintype ι] (u : ι → ℝ) (x : ι → Direction)
+    (hx : ∀ i, directionDot (x i) (x i) = 1) {s : ℝ} {l : ℕ}
+    (hs3 : 3 ≤ s) (hs5 : s ≤ 5) (hl : 3 ≤ l) :
+    FinitePSD (fun i j => Real.exp (-(2 * (l:ℝ) + 1) * |u i - u j|) *
+      Real.cosh (s * |u i - u j|) * legendre l (directionDot (x i) (x j))) := by
+  intro w
+  let R (i j : ι) : ℝ := Real.exp (-(2 * (l:ℝ) + 1) * |u i - u j|) * Real.cosh (s * |u i - u j|)
+  have hR : FinitePSD R := higher_multipole_radial_psd u hs3 hs5 hl
+  have hpos : (0 : ℝ) < 2 * (l:ℝ) + 1 := by positivity
+  have hrep (i j : ι) : legendre l (directionDot (x i) (x j)) =
+      (2 * (l:ℝ) + 1) * ∫ z, legendre l ⟪dirToPos' (x i), z⟫_ℝ *
+        legendre l ⟪dirToPos' (x j), z⟫_ℝ ∂sphereLaw := by
+    rw [← dirToPos'_inner,
+      sphereLaw_legendre_reproducing l (dirToPos'_norm (x i) (hx i)) (dirToPos'_norm (x j) (hx j))]
+    field_simp
+  have hint (i j : ι) : Integrable (fun z : Position =>
+      w i * w j * (R i j * (legendre l ⟪dirToPos' (x i), z⟫_ℝ *
+        legendre l ⟪dirToPos' (x j), z⟫_ℝ))) sphereLaw := by
+    have hcont : Continuous (fun z : Position =>
+        w i * w j * (R i j * (legendre l ⟪dirToPos' (x i), z⟫_ℝ *
+          legendre l ⟪dirToPos' (x j), z⟫_ℝ))) :=
+      continuous_const.mul (continuous_const.mul
+        (((legendrePoly l).continuous.comp (continuous_const.inner continuous_id)).mul
+          ((legendrePoly l).continuous.comp (continuous_const.inner continuous_id))))
+    obtain ⟨M, hM⟩ := (isCompact_sphere (0:Position) 1).exists_bound_of_continuousOn hcont.continuousOn
+    refine (integrable_const M).mono' hcont.aestronglyMeasurable ?_
+    filter_upwards [sphereLaw_unit] with z hz
+    exact hM z (by simpa [Metric.mem_sphere] using hz)
+  have hterm (i j : ι) :
+      w i * w j * (R i j * legendre l (directionDot (x i) (x j))) =
+      (2 * (l:ℝ) + 1) * ∫ z, w i * w j * (R i j * (legendre l ⟪dirToPos' (x i), z⟫_ℝ *
+        legendre l ⟪dirToPos' (x j), z⟫_ℝ)) ∂sphereLaw := by
+    rw [hrep i j]
+    have hpull : (fun z : Position => w i * w j * (R i j * (legendre l ⟪dirToPos' (x i), z⟫_ℝ *
+        legendre l ⟪dirToPos' (x j), z⟫_ℝ))) =
+        fun z => (w i * w j * R i j) * (legendre l ⟪dirToPos' (x i), z⟫_ℝ *
+          legendre l ⟪dirToPos' (x j), z⟫_ℝ) := by funext z; ring
+    rw [hpull, integral_const_mul]
+    ring
+  change 0 ≤ ∑ i, ∑ j, w i * w j * (R i j * legendre l (directionDot (x i) (x j)))
+  simp_rw [hterm, ← Finset.mul_sum]
+  apply mul_nonneg hpos.le
+  simp_rw [← integral_finsetSum _ (fun j _ => hint _ j)]
+  rw [← integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hint i j))]
+  apply integral_nonneg
+  intro z
+  change (0 : ℝ) ≤ ∑ i, ∑ j, w i * w j * (R i j * (legendre l ⟪dirToPos' (x i), z⟫_ℝ *
+    legendre l ⟪dirToPos' (x j), z⟫_ℝ))
+  exact scale_psd hR (fun i => legendre l ⟪dirToPos' (x i), z⟫_ℝ) w
+
+noncomputable def unitDir (x : Position) : Direction :=
+  if x = 0 then (fun i => if i = 0 then 1 else 0) else fun i => (‖x‖⁻¹ • x) i
+
+private theorem unitDir_norm (x : Position) : directionDot (unitDir x) (unitDir x) = 1 := by
+  by_cases hx : x = 0
+  · simp [unitDir, hx, directionDot]
+  · simp only [unitDir, ite_eq_right hx, directionDot]
+    have hsq := EuclideanSpace.real_norm_sq_eq x
+    have hne : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+    simp only [PiLp.smul_apply, smul_eq_mul, Fin.sum_univ_three] at hsq ⊢
+    have : (‖x‖⁻¹ * x 0) * (‖x‖⁻¹ * x 0) + (‖x‖⁻¹ * x 1) * (‖x‖⁻¹ * x 1) +
+        (‖x‖⁻¹ * x 2) * (‖x‖⁻¹ * x 2) = (‖x‖⁻¹)^2 * ((x 0)^2 + (x 1)^2 + (x 2)^2) := by ring
+    rw [this, ← hsq]
+    field_simp
+
+private theorem unitDir_dot_abs_le_one (x y : Position) :
+    |directionDot (unitDir x) (unitDir y)| ≤ 1 := by
+  have hx := unitDir_norm x
+  have hy := unitDir_norm y
+  have h1 := Finset.sum_nonneg (s := (Finset.univ : Finset (Fin 3)))
+    (fun a _ => sq_nonneg (unitDir x a - unitDir y a))
+  have h2 := Finset.sum_nonneg (s := (Finset.univ : Finset (Fin 3)))
+    (fun a _ => sq_nonneg (unitDir x a + unitDir y a))
+  simp only [directionDot, Fin.sum_univ_three] at *
+  rw [abs_le]
+  constructor <;> linarith only [h1, h2, hx, hy]
+
+private theorem unitDir_dot_eq {x y : Position} (hx : x ≠ 0) (hy : y ≠ 0) :
+    directionDot (unitDir x) (unitDir y) = ⟪x, y⟫_ℝ / (‖x‖ * ‖y‖) := by
+  simp only [unitDir, ite_eq_right hx, ite_eq_right hy, directionDot, PiLp.smul_apply, smul_eq_mul]
+  rw [EuclideanSpace.inner_eq_star_dotProduct]
+  simp only [dotProduct, star_trivial, Fin.sum_univ_three]
+  have hx0 : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
+  have hy0 : ‖y‖ ≠ 0 := norm_ne_zero_iff.mpr hy
+  field_simp
+
+private theorem unitDir_measurable (i : Fin 3) : Measurable (fun x : Position => unitDir x i) := by
+  have hite : (fun x : Position => unitDir x i) =
+      Set.piecewise ({(0 : Position)} : Set Position) (fun _ => if i = 0 then (1:ℝ) else 0)
+        (fun x => ‖x‖⁻¹ * x i) := by
+    funext x
+    by_cases hx : x = 0 <;> simp [unitDir, Set.piecewise, hx]
+  rw [hite]
+  apply Measurable.piecewise (measurableSet_singleton 0) measurable_const
+  exact (measurable_norm.inv).mul ((continuous_apply i).comp (PiLp.continuous_ofLp 2 _)).measurable
+
+private theorem unitDir_dot_measurable :
+    Measurable (fun p : Position × Position => directionDot (unitDir p.1) (unitDir p.2)) := by
+  unfold directionDot
+  apply Finset.measurable_sum
+  intro i _
+  exact ((unitDir_measurable i).comp measurable_fst).mul ((unitDir_measurable i).comp measurable_snd)
+
+private theorem dist_eq_max_mul_sqrt {x y : Position} (hx : x ≠ 0) (hy : y ≠ 0) :
+    let q := min ‖x‖ ‖y‖ / max ‖x‖ ‖y‖
+    let t := directionDot (unitDir x) (unitDir y)
+    dist x y = max ‖x‖ ‖y‖ * Real.sqrt (1 - 2 * q * t + q^2) := by
+  intro q t
+  have hrx : 0 < ‖x‖ := norm_pos_iff.mpr hx
+  have hry : 0 < ‖y‖ := norm_pos_iff.mpr hy
+  have hmax : 0 < max ‖x‖ ‖y‖ := lt_of_lt_of_le hrx (le_max_left _ _)
+  have hdot : ⟪x, y⟫_ℝ = ‖x‖ * ‖y‖ * t := by
+    dsimp [t]; rw [unitDir_dot_eq hx hy]; field_simp
+  have hsq_eq : (dist x y)^2 = (max ‖x‖ ‖y‖)^2 * (1 - 2 * q * t + q^2) := by
+    rw [dist_eq_norm, norm_sub_sq_real, hdot]
+    dsimp [q]
+    have hprod : min ‖x‖ ‖y‖ * max ‖x‖ ‖y‖ = ‖x‖ * ‖y‖ := min_mul_max ‖x‖ ‖y‖
+    have hsum : (min ‖x‖ ‖y‖)^2 + (max ‖x‖ ‖y‖)^2 = ‖x‖^2 + ‖y‖^2 := by
+      rcases le_total ‖x‖ ‖y‖ with h | h
+      · rw [min_eq_left h, max_eq_right h]
+      · rw [min_eq_right h, max_eq_left h]; ring
+    field_simp
+    linear_combination 2 * t * hprod - hsum
+  have hquad_nonneg : 0 ≤ 1 - 2 * q * t + q^2 := by
+    have : 0 ≤ (max ‖x‖ ‖y‖)^2 * (1 - 2 * q * t + q^2) := by rw [← hsq_eq]; exact sq_nonneg _
+    exact nonneg_of_mul_nonneg_right this (sq_pos_of_pos hmax)
+  apply (sq_eq_sq₀ dist_nonneg (mul_nonneg hmax.le (Real.sqrt_nonneg _))).mp
+  rw [mul_pow, Real.sq_sqrt hquad_nonneg, hsq_eq]
+
+private theorem exp_neg_two_abs_log_div_two {r ρ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) :
+    Real.exp (-2 * |Real.log r / 2 - Real.log ρ / 2|) = min r ρ / max r ρ := by
+  rcases le_total r ρ with h | h
+  · rw [min_eq_left h, max_eq_right h]
+    have hlog : Real.log r ≤ Real.log ρ := Real.log_le_log hr h
+    rw [abs_of_nonpos (by linarith), show -2 * -(Real.log r / 2 - Real.log ρ / 2) =
+        Real.log r - Real.log ρ by ring, Real.exp_sub, Real.exp_log hr, Real.exp_log hρ]
+  · rw [min_eq_right h, max_eq_left h]
+    have hlog : Real.log ρ ≤ Real.log r := Real.log_le_log hρ h
+    rw [abs_of_nonneg (by linarith), show -2 * (Real.log r / 2 - Real.log ρ / 2) =
+        Real.log ρ - Real.log r by ring, Real.exp_sub, Real.exp_log hr, Real.exp_log hρ]
+
+private theorem monopole_factor_eq {s r ρ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) :
+    let u1 := Real.log r / 2
+    let u2 := Real.log ρ / 2
+    let w1 := r ^ ((s - 1) / 2)
+    let w2 := ρ ^ ((s - 1) / 2)
+    w1 * w2 * Real.cosh (s * |u1 - u2|) * Real.exp (-|u1 - u2|) =
+      (r^s + ρ^s) / (2 * max r ρ) := by
+  intro u1 u2 w1 w2
+  have hw1 : w1 = Real.exp ((s - 1) * u1) := by
+    dsimp [w1, u1]; rw [Real.rpow_def_of_pos hr]; congr 1; ring
+  have hw2 : w2 = Real.exp ((s - 1) * u2) := by
+    dsimp [w2, u2]; rw [Real.rpow_def_of_pos hρ]; congr 1; ring
+  have hrpow (a : ℝ) (ha : 0 < a) (p : ℝ) : Real.exp (2 * p * (Real.log a / 2)) = a ^ p := by
+    rw [Real.rpow_def_of_pos ha]; congr 1; ring
+  have heq (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (hab : a ≤ b) :
+      Real.exp ((s - 1) * (Real.log a / 2)) * Real.exp ((s - 1) * (Real.log b / 2)) *
+        Real.cosh (s * (Real.log b / 2 - Real.log a / 2)) *
+        Real.exp (-(Real.log b / 2 - Real.log a / 2)) =
+      (a^s + b^s) / (2 * b) := by
+    have h2b : Real.exp (2 * (Real.log b / 2)) = b := by
+      rw [show 2 * (Real.log b / 2) = Real.log b by ring, Real.exp_log hb]
+    apply (eq_div_iff (by positivity)).mpr
+    rw [Real.cosh_eq]
+    have h1 : Real.exp ((s - 1) * (Real.log a / 2)) * Real.exp ((s - 1) * (Real.log b / 2)) *
+        Real.exp (s * (Real.log b / 2 - Real.log a / 2)) *
+        Real.exp (-(Real.log b / 2 - Real.log a / 2)) * b = b^s := by
+      conv_lhs => rhs; rw [← h2b]
+      simp only [← Real.exp_add]
+      rw [← hrpow b hb s]; congr 1; ring
+    have h2 : Real.exp ((s - 1) * (Real.log a / 2)) * Real.exp ((s - 1) * (Real.log b / 2)) *
+        Real.exp (-(s * (Real.log b / 2 - Real.log a / 2))) *
+        Real.exp (-(Real.log b / 2 - Real.log a / 2)) * b = a^s := by
+      conv_lhs => rhs; rw [← h2b]
+      simp only [← Real.exp_add]
+      rw [← hrpow a ha s]; congr 1; ring
+    linarith only [h1, h2]
+  rw [hw1, hw2]
+  rcases le_total r ρ with h | h
+  · rw [max_eq_right h, abs_of_nonpos (by dsimp [u1, u2]; linarith [Real.log_le_log hr h]), neg_sub]
+    exact heq r ρ hr hρ h
+  · rw [max_eq_left h, abs_of_nonneg (by dsimp [u1, u2]; linarith [Real.log_le_log hρ h])]
+    have h' := heq ρ r hρ hr h
+    have hswap : Real.exp ((s - 1) * u1) * Real.exp ((s - 1) * u2) =
+        Real.exp ((s - 1) * u2) * Real.exp ((s - 1) * u1) := mul_comm _ _
+    dsimp only [u1, u2] at hswap ⊢
+    rw [hswap, h']
+    ring
+
+set_option maxHeartbeats 800000 in
+/-- Annulus lower bound: for any probability measure supported on a compact annulus
+    {r0 ≤ ‖x‖ ≤ R0} with 0 < r0 ≤ R0, the three-channel residual implies the full 3D Coulomb bound. -/
+theorem annulus_lower_bound {s κ : ℚ} (hs3 : (3:ℚ) ≤ s) (hs5 : s ≤ 5)
+    (hκ0 : 0 ≤ κ) (dict : List DampedTerm)
+    (hres : ∀ u t : ℝ, 0 ≤ u → |t| ≤ 1 → 0 ≤ scaledResidual s κ dict u t)
+    (hds : ∀ d ∈ dict, 0 ≤ d.rate ∧ 0 ≤ d.coefficient)
+    {r0 R0 : ℝ} (hr0 : 0 < r0) (hR0 : r0 ≤ R0)
+    (μ : Measure Position) [IsProbabilityMeasure μ]
+    (hsupp : ∀ᵐ x ∂μ, r0 ≤ ‖x‖ ∧ ‖x‖ ≤ R0) :
+    ENNReal.ofReal (κ:ℝ) * ∫⁻ x, radialMomentWeight (s:ℝ) x ∂μ ≤
+      ∫⁻ p, coulombWeight (s:ℝ) p ∂(μ.prod μ) := by
+  by_cases htop : ∫⁻ p, coulombWeight (s:ℝ) p ∂(μ.prod μ) = ∞
+  · rw [htop]; exact le_top
+  have hR0_pos : 0 < R0 := lt_of_lt_of_le hr0 hR0
+  have hs3R : (3:ℝ) ≤ (s:ℝ) := by exact_mod_cast hs3
+  have hs5R : (s:ℝ) ≤ 5 := by exact_mod_cast hs5
+  have hκ0R : (0:ℝ) ≤ (κ:ℝ) := by exact_mod_cast hκ0
+  let clamp (x : Position) : ℝ := max r0 (min R0 ‖x‖)
+  have hclamp_lo (x : Position) : r0 ≤ clamp x := le_max_left _ _
+  have hclamp_hi (x : Position) : clamp x ≤ R0 := max_le hR0 (min_le_left _ _)
+  have hclamp_pos (x : Position) : 0 < clamp x := lt_of_lt_of_le hr0 (hclamp_lo x)
+  have hclamp_ae : ∀ᵐ x ∂μ, clamp x = ‖x‖ := by
+    filter_upwards [hsupp] with x ⟨hlo, hhi⟩
+    dsimp [clamp]
+    rw [min_eq_right hhi, max_eq_right hlo]
+  let u (x : Position) : ℝ := Real.log (clamp x) / 2
+  let w (x : Position) : ℝ := (clamp x) ^ (((s:ℝ) - 1) / 2)
+  have hw_nonneg (x : Position) : 0 ≤ w x := Real.rpow_nonneg (hclamp_pos x).le _
+  have hw_bound (x : Position) : w x ≤ R0 ^ (((s:ℝ) - 1) / 2) :=
+    Real.rpow_le_rpow (hclamp_pos x).le (hclamp_hi x) (by linarith)
+  have hu_bound (x y : Position) : |u x - u y| ≤ Real.log (R0 / r0) / 2 := by
+    have hlo (a : Position) : Real.log r0 / 2 ≤ u a := by
+      dsimp [u]; gcongr; exact hclamp_lo a
+    have hhi (a : Position) : u a ≤ Real.log R0 / 2 := by
+      dsimp [u]; gcongr; exact hclamp_hi a
+    rw [Real.log_div (lt_of_lt_of_le hr0 hR0).ne' hr0.ne', abs_le]
+    constructor <;> linarith [hlo x, hhi x, hlo y, hhi y]
+  have hclamp_cont : Continuous clamp :=
+    continuous_const.max (continuous_const.min continuous_norm)
+  have hu_cont : Continuous u :=
+    (Real.continuousOn_log.comp_continuous hclamp_cont (fun x => (hclamp_pos x).ne')).div_const 2
+  have hw_cont : Continuous w :=
+    hclamp_cont.rpow_const (fun x => Or.inl (hclamp_pos x).ne')
+  -- Bound for every multipole kernel K_l
+  let Mbound : ℝ := (R0 ^ (((s:ℝ) - 1) / 2))^2 * Real.cosh ((s:ℝ) * (Real.log (R0 / r0) / 2))
+  have hMbound_nonneg : 0 ≤ Mbound := by
+    dsimp [Mbound]; exact mul_nonneg (sq_nonneg _) (Real.cosh_pos _).le
+  let K (l : ℕ) (p : Position × Position) : ℝ :=
+    w p.1 * w p.2 * Real.exp (-(2 * (l:ℝ) + 1) * |u p.1 - u p.2|) *
+      Real.cosh ((s:ℝ) * |u p.1 - u p.2|) * legendre l (directionDot (unitDir p.1) (unitDir p.2))
+  have hK_meas (l : ℕ) : Measurable (K l) := by
+    have h1 : Measurable (fun p : Position × Position => w p.1 * w p.2) :=
+      (hw_cont.measurable.comp measurable_fst).mul (hw_cont.measurable.comp measurable_snd)
+    have habs : Measurable (fun p : Position × Position => |u p.1 - u p.2|) :=
+      ((hu_cont.measurable.comp measurable_fst).sub (hu_cont.measurable.comp measurable_snd)).abs
+    have h2 : Measurable (fun p : Position × Position =>
+        Real.exp (-(2 * (l:ℝ) + 1) * |u p.1 - u p.2|)) :=
+      Real.continuous_exp.measurable.comp (measurable_const.mul habs)
+    have h3 : Measurable (fun p : Position × Position => Real.cosh ((s:ℝ) * |u p.1 - u p.2|)) :=
+      Real.continuous_cosh.measurable.comp (measurable_const.mul habs)
+    have h4 : Measurable (fun p : Position × Position =>
+        legendre l (directionDot (unitDir p.1) (unitDir p.2))) :=
+      (legendrePoly l).continuous.measurable.comp unitDir_dot_measurable
+    exact (((h1.mul h2).mul h3).mul h4)
+  have hK_bound (l : ℕ) (p : Position × Position) : |K l p| ≤ Mbound := by
+    dsimp [K, Mbound]
+    rw [abs_mul, abs_mul, abs_mul, abs_mul,
+      abs_of_nonneg (hw_nonneg p.1), abs_of_nonneg (hw_nonneg p.2),
+      abs_of_pos (Real.exp_pos _), abs_of_pos (Real.cosh_pos _)]
+    have he1 : Real.exp (-(2 * (l:ℝ) + 1) * |u p.1 - u p.2|) ≤ 1 :=
+      Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by linarith [show (0:ℝ) ≤ 2 * (l:ℝ) + 1 by positivity]) (abs_nonneg _))
+    have hc : Real.cosh ((s:ℝ) * |u p.1 - u p.2|) ≤ Real.cosh ((s:ℝ) * (Real.log (R0 / r0) / 2)) := by
+      have harg : (s:ℝ) * |u p.1 - u p.2| ≤ (s:ℝ) * (Real.log (R0 / r0) / 2) :=
+        mul_le_mul_of_nonneg_left (hu_bound p.1 p.2) (by linarith)
+      exact Real.cosh_le_cosh.mpr (by
+        rw [abs_of_nonneg (mul_nonneg (by linarith) (abs_nonneg _)),
+          abs_of_nonneg (mul_nonneg (by linarith) (div_nonneg (Real.log_nonneg ((one_le_div hr0).mpr hR0)) (by norm_num)))]
+        exact harg)
+    have hp : |legendre l (directionDot (unitDir p.1) (unitDir p.2))| ≤ 1 :=
+      abs_legendre_le_one l (unitDir_dot_abs_le_one p.1 p.2)
+    have hww : w p.1 * w p.2 ≤ (R0 ^ (((s:ℝ) - 1) / 2))^2 := by
+      rw [sq]
+      exact mul_le_mul (hw_bound p.1) (hw_bound p.2) (hw_nonneg p.2) (Real.rpow_nonneg hR0_pos.le _)
+    calc w p.1 * w p.2 * Real.exp (-(2 * (l:ℝ) + 1) * |u p.1 - u p.2|) *
+          Real.cosh ((s:ℝ) * |u p.1 - u p.2|) * |legendre l (directionDot (unitDir p.1) (unitDir p.2))|
+        ≤ w p.1 * w p.2 * 1 * Real.cosh ((s:ℝ) * |u p.1 - u p.2|) * 1 := by
+          gcongr
+      _ = w p.1 * w p.2 * Real.cosh ((s:ℝ) * |u p.1 - u p.2|) := by ring
+      _ ≤ (R0 ^ (((s:ℝ) - 1) / 2))^2 * Real.cosh ((s:ℝ) * (Real.log (R0 / r0) / 2)) := by
+          gcongr
+  have hK_int (l : ℕ) : Integrable (K l) (μ.prod μ) :=
+    (integrable_const Mbound).mono' (hK_meas l).aestronglyMeasurable
+      (ae_of_all _ fun p => by rw [Real.norm_eq_abs]; exact hK_bound l p)
+  have hK_diag_int (l : ℕ) : Integrable (fun x => K l (x, x)) μ := by
+    have hm : Measurable (fun x : Position => K l (x, x)) :=
+      (hK_meas l).comp (measurable_id.prodMk measurable_id)
+    exact (integrable_const Mbound).mono' hm.aestronglyMeasurable
+      (ae_of_all _ fun x => by rw [Real.norm_eq_abs]; exact hK_bound l (x, x))
+  -- Every higher multipole l ≥ 3 has nonnegative pair integral
+  have hK_nonneg (l : ℕ) (hl : 3 ≤ l) : 0 ≤ ∫ p, K l p ∂(μ.prod μ) := by
+    apply pair_integral_nonneg μ (K l) (hK_int l) (hK_diag_int l)
+    intro n a
+    have hpsd := higher_multipole_3d_psd (fun i => u (a i)) (fun i => unitDir (a i))
+      (fun i => unitDir_norm (a i)) hs3R hs5R hl (fun i => w (a i))
+    convert hpsd using 1
+    apply Finset.sum_congr rfl; intro i _
+    apply Finset.sum_congr rfl; intro j _
+    dsimp [K]; ring
+  -- Three-channel bound on μ.prod μ
+  have h3ch_int : Integrable (truncatedDifference s κ u w unitDir) (μ.prod μ) := by
+    have hm : Measurable (truncatedDifference s κ u w unitDir) := by
+      unfold truncatedDifference threeChannelKernel
+      have h1 : Measurable (fun p : Position × Position => w p.1 * w p.2) :=
+        (hw_cont.measurable.comp measurable_fst).mul (hw_cont.measurable.comp measurable_snd)
+      have habs : Measurable (fun p : Position × Position => |u p.1 - u p.2|) :=
+        ((hu_cont.measurable.comp measurable_fst).sub (hu_cont.measurable.comp measurable_snd)).abs
+      have hdot := unitDir_dot_measurable
+      exact h1.mul (((Real.continuous_cosh.measurable.comp (measurable_const.mul habs)).mul
+        (((Real.continuous_exp.measurable.comp habs.neg).add
+          ((Real.continuous_exp.measurable.comp (measurable_const.mul habs)).mul hdot)).add
+          ((Real.continuous_exp.measurable.comp (measurable_const.mul habs)).mul
+            (((measurable_const.mul (hdot.pow_const 2)).sub measurable_const).div_const 2)))).sub
+        (measurable_const.mul (Real.continuous_cosh.measurable.comp (measurable_const.mul habs))))
+    let B : ℝ := 3 * Mbound + (κ:ℝ) * Mbound
+    refine (integrable_const B).mono' hm.aestronglyMeasurable (ae_of_all _ fun p => ?_)
+    have hsplit : truncatedDifference s κ u w unitDir p =
+        K 0 p + K 1 p + K 2 p - (κ:ℝ) * (w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|)) := by
+      dsimp [truncatedDifference, threeChannelKernel, K]
+      rw [legendre_zero, legendre_one, legendre_two]
+      norm_num
+      ring
+    rw [Real.norm_eq_abs, hsplit]
+    have hcosh_le : w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|) ≤ Mbound := by
+      have harg : ((s:ℝ) - 1) * |u p.1 - u p.2| ≤ (s:ℝ) * (Real.log (R0 / r0) / 2) := by
+        have h1 : ((s:ℝ) - 1) * |u p.1 - u p.2| ≤ (s:ℝ) * |u p.1 - u p.2| := by
+          nlinarith [abs_nonneg (u p.1 - u p.2)]
+        exact h1.trans (mul_le_mul_of_nonneg_left (hu_bound p.1 p.2) (by linarith))
+      have hc : Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|) ≤ Real.cosh ((s:ℝ) * (Real.log (R0 / r0) / 2)) :=
+        Real.cosh_le_cosh.mpr (by
+          rw [abs_of_nonneg (mul_nonneg (by linarith) (abs_nonneg _)),
+            abs_of_nonneg (mul_nonneg (by linarith) (div_nonneg (Real.log_nonneg ((one_le_div hr0).mpr hR0)) (by norm_num)))]
+          exact harg)
+      have hww : w p.1 * w p.2 ≤ (R0 ^ (((s:ℝ) - 1) / 2))^2 := by
+        rw [sq]; exact mul_le_mul (hw_bound p.1) (hw_bound p.2) (hw_nonneg p.2) (Real.rpow_nonneg hR0_pos.le _)
+      dsimp [Mbound]; gcongr
+    have h4 : |(κ:ℝ) * (w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|))| ≤ (κ:ℝ) * Mbound := by
+      rw [abs_of_nonneg (mul_nonneg hκ0R (mul_nonneg (mul_nonneg (hw_nonneg p.1) (hw_nonneg p.2))
+        (Real.cosh_pos _).le))]
+      exact mul_le_mul_of_nonneg_left hcosh_le hκ0R
+    have htri := abs_sub (K 0 p + K 1 p + K 2 p) ((κ:ℝ) * (w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|)))
+    have htri2 := abs_add_le (K 0 p + K 1 p) (K 2 p)
+    have htri3 := abs_add_le (K 0 p) (K 1 p)
+    linarith [hK_bound 0 p, hK_bound 1 p, hK_bound 2 p, h4, htri, htri2, htri3]
+  have h3ch_diag_int : Integrable (fun x => truncatedDifference s κ u w unitDir (x, x)) μ := by
+    have hdiag (x : Position) : truncatedDifference s κ u w unitDir (x, x) =
+        (3 - (κ:ℝ)) * (w x)^2 := by
+      simp [truncatedDifference, threeChannelKernel, unitDir_norm]
+      ring
+    simp_rw [hdiag]
+    have hcont : Continuous (fun x : Position => (3 - (κ:ℝ)) * (w x)^2) :=
+      continuous_const.mul (hw_cont.pow 2)
+    refine (integrable_const (|3 - (κ:ℝ)| * (R0 ^ (((s:ℝ) - 1) / 2))^2)).mono'
+      hcont.aestronglyMeasurable (ae_of_all _ fun x => ?_)
+    rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_nonneg (hw_nonneg x)]
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hw_nonneg x) (hw_bound x) 2) (abs_nonneg _)
+  have h3ch_nonneg : 0 ≤ ∫ p, truncatedDifference s κ u w unitDir p ∂(μ.prod μ) :=
+    measure_three_channel_of_residual μ s κ dict hres hds u w hw_nonneg unitDir unitDir_norm
+      h3ch_int h3ch_diag_int
+  -- Express ∫ w(x) w(y) cosh((s-1)|u x - u y|) = ∫ ‖x‖^(s-1) ∂μ
+  let M0 : ℝ := ∫ x, (clamp x) ^ ((s:ℝ) - 1) ∂μ
+  have hM0_int : Integrable (fun x : Position => (clamp x) ^ ((s:ℝ) - 1)) μ := by
+    have hc : Continuous (fun x : Position => (clamp x) ^ ((s:ℝ) - 1)) :=
+      hclamp_cont.rpow_const (fun x => Or.inl (hclamp_pos x).ne')
+    refine (integrable_const (R0 ^ ((s:ℝ) - 1))).mono' hc.aestronglyMeasurable (ae_of_all _ fun x => ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (hclamp_pos x).le _)]
+    exact Real.rpow_le_rpow (hclamp_pos x).le (hclamp_hi x) (by linarith)
+  have hM0_lintegral : ENNReal.ofReal M0 = ∫⁻ x, radialMomentWeight (s:ℝ) x ∂μ := by
+    rw [ofReal_integral_eq_lintegral_ofReal hM0_int
+      (ae_of_all _ fun x => Real.rpow_nonneg (hclamp_pos x).le _)]
+    apply lintegral_congr_ae
+    filter_upwards [hclamp_ae] with x hx
+    simp [radialMomentWeight, hx]
+  have hcosh_int_eq :
+      ∫ p, w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|) ∂(μ.prod μ) = M0 := by
+    have hpt (p : Position × Position) :
+        w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|) =
+          ((clamp p.1) ^ ((s:ℝ) - 1) + (clamp p.2) ^ ((s:ℝ) - 1)) / 2 := by
+      have hw1 : w p.1 = Real.exp (((s:ℝ) - 1) * u p.1) := by
+        dsimp [w, u]; rw [Real.rpow_def_of_pos (hclamp_pos p.1)]; congr 1; ring
+      have hw2 : w p.2 = Real.exp (((s:ℝ) - 1) * u p.2) := by
+        dsimp [w, u]; rw [Real.rpow_def_of_pos (hclamp_pos p.2)]; congr 1; ring
+      have he1 : Real.exp (2 * ((s:ℝ) - 1) * u p.1) = (clamp p.1) ^ ((s:ℝ) - 1) := by
+        dsimp [u]; rw [Real.rpow_def_of_pos (hclamp_pos p.1)]; congr 1; ring
+      have he2 : Real.exp (2 * ((s:ℝ) - 1) * u p.2) = (clamp p.2) ^ ((s:ℝ) - 1) := by
+        dsimp [u]; rw [Real.rpow_def_of_pos (hclamp_pos p.2)]; congr 1; ring
+      rw [hw1, hw2, weighted_cosh_moment, he1, he2]
+    simp_rw [hpt, integral_div]
+    have h1 : Integrable (fun p : Position × Position => (clamp p.1) ^ ((s:ℝ) - 1)) (μ.prod μ) :=
+      hM0_int.comp_fst μ
+    have h2 : Integrable (fun p : Position × Position => (clamp p.2) ^ ((s:ℝ) - 1)) (μ.prod μ) :=
+      hM0_int.comp_snd μ
+    rw [integral_add h1 h2]
+    have hi1 : ∫ p : Position × Position, (clamp p.1) ^ ((s:ℝ) - 1) ∂(μ.prod μ) = M0 := by
+      rw [integral_prod _ h1]; simp [M0]
+    have hi2 : ∫ p : Position × Position, (clamp p.2) ^ ((s:ℝ) - 1) ∂(μ.prod μ) = M0 := by
+      rw [integral_prod_symm _ h2]; simp [M0]
+    rw [hi1, hi2]; ring
+  have hK012_lower : (κ:ℝ) * M0 ≤ ∫ p, (K 0 p + K 1 p + K 2 p) ∂(μ.prod μ) := by
+    have hsplit (p : Position × Position) : truncatedDifference s κ u w unitDir p =
+        (K 0 p + K 1 p + K 2 p) - (κ:ℝ) * (w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|)) := by
+      dsimp [truncatedDifference, threeChannelKernel, K]
+      rw [legendre_zero, legendre_one, legendre_two]
+      norm_num; ring
+    have hsum_int : Integrable (fun p => K 0 p + K 1 p + K 2 p) (μ.prod μ) :=
+      ((hK_int 0).add (hK_int 1)).add (hK_int 2)
+    have hcosh_int : Integrable (fun p => (κ:ℝ) * (w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|))) (μ.prod μ) := by
+      have : (fun p : Position × Position => (κ:ℝ) * (w p.1 * w p.2 * Real.cosh (((s:ℝ) - 1) * |u p.1 - u p.2|))) =
+          fun p => (K 0 p + K 1 p + K 2 p) - truncatedDifference s κ u w unitDir p := by
+        funext p; linarith [hsplit p]
+      rw [this]
+      exact hsum_int.sub h3ch_int
+    simp_rw [hsplit] at h3ch_nonneg
+    rw [integral_sub hsum_int hcosh_int, integral_const_mul, hcosh_int_eq] at h3ch_nonneg
+    linarith
+  -- Now compare with the Abel-damped Coulomb kernel for every z ∈ (0, 1)
+  let E : ℝ := (∫⁻ p, coulombWeight (s:ℝ) p ∂(μ.prod μ)).toReal
+  have hE_eq : ENNReal.ofReal E = ∫⁻ p, coulombWeight (s:ℝ) p ∂(μ.prod μ) :=
+    ENNReal.ofReal_toReal htop
+  have hAbel (z : ℝ) (hz0 : 0 < z) (hz1 : z < 1) :
+      (κ:ℝ) * M0 - 3 * (1 - z) * Mbound ≤ (1 / Real.sqrt z) * E := by
+    let Fz (p : Position × Position) : ℝ := ∑' l : ℕ, z^l * K l p
+    have hFz_sum : HasSum (fun l : ℕ => ∫ p, z^l * K l p ∂(μ.prod μ)) (∫ p, Fz p ∂(μ.prod μ)) := by
+      apply hasSum_integral_of_dominated_convergence (bound := fun l _ => z^l * Mbound)
+      · intro l; exact ((hK_int l).const_mul (z^l)).aestronglyMeasurable
+      · intro l; refine ae_of_all _ fun p => ?_
+        rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_pos hz0]
+        exact mul_le_mul_of_nonneg_left (hK_bound l p) (pow_nonneg hz0.le l)
+      · refine ae_of_all _ fun _ => (summable_geometric_of_lt_one hz0.le hz1).mul_right Mbound
+      · exact integrable_const _
+      · refine ae_of_all _ fun p => ?_
+        have hs : Summable (fun l : ℕ => z^l * K l p) := by
+          refine Summable.of_norm_bounded ((summable_geometric_of_lt_one hz0.le hz1).mul_right Mbound) ?_
+          intro l
+          rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_pos hz0]
+          exact mul_le_mul_of_nonneg_left (hK_bound l p) (pow_nonneg hz0.le l)
+        exact hs.hasSum
+    -- Lower bound on ∫ Fz by splitting l = 0, 1, 2 and l ≥ 3
+    have hFz_lower : (κ:ℝ) * M0 - 3 * (1 - z) * Mbound ≤ ∫ p, Fz p ∂(μ.prod μ) := by
+      have htail_sum : HasSum (fun l : ℕ => ∫ p, z^(l + 3) * K (l + 3) p ∂(μ.prod μ))
+          ((∫ p, Fz p ∂(μ.prod μ)) - ∑ l ∈ Finset.range 3, ∫ p, z^l * K l p ∂(μ.prod μ)) :=
+        (hasSum_nat_add_iff' 3).mpr hFz_sum
+      have htail_nonneg : 0 ≤ (∫ p, Fz p ∂(μ.prod μ)) -
+          ∑ l ∈ Finset.range 3, ∫ p, z^l * K l p ∂(μ.prod μ) := by
+        apply htail_sum.nonneg
+        intro l
+        rw [integral_const_mul]
+        exact mul_nonneg (pow_nonneg hz0.le _) (hK_nonneg (l + 3) (by omega))
+      have h3sum : ∑ l ∈ Finset.range 3, ∫ p, z^l * K l p ∂(μ.prod μ) =
+          (∫ p, K 0 p ∂(μ.prod μ)) + z * (∫ p, K 1 p ∂(μ.prod μ)) + z^2 * (∫ p, K 2 p ∂(μ.prod μ)) := by
+        simp [Finset.sum_range_succ, integral_const_mul]
+      have h012_eq : ∫ p, (K 0 p + K 1 p + K 2 p) ∂(μ.prod μ) =
+          (∫ p, K 0 p ∂(μ.prod μ)) + (∫ p, K 1 p ∂(μ.prod μ)) + (∫ p, K 2 p ∂(μ.prod μ)) := by
+        have h01 : Integrable (fun p => K 0 p + K 1 p) (μ.prod μ) := (hK_int 0).add (hK_int 1)
+        rw [integral_add h01 (hK_int 2), integral_add (hK_int 0) (hK_int 1)]
+      have hI1 : |∫ p, K 1 p ∂(μ.prod μ)| ≤ Mbound := by
+        calc |∫ p, K 1 p ∂(μ.prod μ)| ≤ ∫ p, |K 1 p| ∂(μ.prod μ) := abs_integral_le_integral_abs
+          _ ≤ ∫ _ : Position × Position, Mbound ∂(μ.prod μ) :=
+              integral_mono (hK_int 1).abs (integrable_const _) (fun p => hK_bound 1 p)
+          _ = Mbound := by simp
+      have hI2 : |∫ p, K 2 p ∂(μ.prod μ)| ≤ Mbound := by
+        calc |∫ p, K 2 p ∂(μ.prod μ)| ≤ ∫ p, |K 2 p| ∂(μ.prod μ) := abs_integral_le_integral_abs
+          _ ≤ ∫ _ : Position × Position, Mbound ∂(μ.prod μ) :=
+              integral_mono (hK_int 2).abs (integrable_const _) (fun p => hK_bound 2 p)
+          _ = Mbound := by simp
+      have h1z : 0 ≤ 1 - z := by linarith
+      have h1z2 : 1 - z^2 ≤ 2 * (1 - z) := by nlinarith
+      have hdiff1 : -(1 - z) * Mbound ≤ (z - 1) * (∫ p, K 1 p ∂(μ.prod μ)) := by
+        have := (abs_le.mp hI1).2; nlinarith
+      have hdiff2 : -2 * (1 - z) * Mbound ≤ (z^2 - 1) * (∫ p, K 2 p ∂(μ.prod μ)) := by
+        have := (abs_le.mp hI2).2
+        have hpos2 : 0 ≤ 1 - z^2 := by nlinarith
+        nlinarith [mul_le_mul_of_nonneg_left this hpos2, mul_le_mul_of_nonneg_right h1z2 hMbound_nonneg]
+      linarith
+    -- Upper bound: Fz p ≤ (1/√z) * coulombWeight s p a.e. in ℝ≥0∞
+    have hFz_int : Integrable Fz (μ.prod μ) := by
+      have hm : Measurable Fz := by
+        unfold Fz
+        exact Measurable.tsum (fun l => measurable_const.mul (hK_meas l))
+      refine (integrable_const (∑' l : ℕ, z^l * Mbound)).mono' hm.aestronglyMeasurable
+        (ae_of_all _ fun p => ?_)
+      rw [Real.norm_eq_abs]
+      dsimp [Fz]
+      have hs : Summable (fun l : ℕ => z^l * Mbound) :=
+        (summable_geometric_of_lt_one hz0.le hz1).mul_right Mbound
+      have hterm_le (l : ℕ) : ‖z^l * K l p‖ ≤ z^l * Mbound := by
+        rw [Real.norm_eq_abs, abs_mul, abs_pow, abs_of_pos hz0]
+        exact mul_le_mul_of_nonneg_left (hK_bound l p) (pow_nonneg hz0.le l)
+      have hsn : Summable (fun l : ℕ => ‖z^l * K l p‖) :=
+        hs.of_nonneg_of_le (fun _ => norm_nonneg _) hterm_le
+      exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_tsum hterm_le hs)
+    have hFz_ae_both : ∀ᵐ p ∂(μ.prod μ),
+        0 ≤ Fz p ∧ ENNReal.ofReal (Fz p) ≤ ENNReal.ofReal (1 / Real.sqrt z) * coulombWeight (s:ℝ) p := by
+      have hae1 : ∀ᵐ p ∂(μ.prod μ), r0 ≤ ‖p.1‖ ∧ ‖p.1‖ ≤ R0 :=
+        Measure.quasiMeasurePreserving_fst.ae hsupp
+      have hae2 : ∀ᵐ p ∂(μ.prod μ), r0 ≤ ‖p.2‖ ∧ ‖p.2‖ ≤ R0 :=
+        Measure.quasiMeasurePreserving_snd.ae hsupp
+      filter_upwards [hae1, hae2] with ⟨x, y⟩ ⟨hxlo, hxhi⟩ ⟨hylo, hyhi⟩
+      have hx0 : x ≠ 0 := norm_pos_iff.mp (lt_of_lt_of_le hr0 hxlo)
+      have hy0 : y ≠ 0 := norm_pos_iff.mp (lt_of_lt_of_le hr0 hylo)
+      have hrx : 0 < ‖x‖ := norm_pos_iff.mpr hx0
+      have hry : 0 < ‖y‖ := norm_pos_iff.mpr hy0
+      have hcx : clamp x = ‖x‖ := by dsimp [clamp]; rw [min_eq_right hxhi, max_eq_right hxlo]
+      have hcy : clamp y = ‖y‖ := by dsimp [clamp]; rw [min_eq_right hyhi, max_eq_right hylo]
+      let q := min ‖x‖ ‖y‖ / max ‖x‖ ‖y‖
+      let t := directionDot (unitDir x) (unitDir y)
+      have hq0 : 0 ≤ q := div_nonneg (le_min hrx.le hry.le) (le_trans hrx.le (le_max_left _ _))
+      have hq1 : q ≤ 1 := (div_le_one (lt_of_lt_of_le hrx (le_max_left _ _))).mpr (min_le_max)
+      have hzq : |z * q| < 1 := by
+        rw [abs_of_nonneg (mul_nonneg hz0.le hq0)]
+        exact (mul_le_of_le_one_right hz0.le hq1).trans_lt hz1
+      have ht : |t| ≤ 1 := unitDir_dot_abs_le_one x y
+      have hgen := hasSum_legendre_generating hzq ht
+      have hterm_eq (l : ℕ) : z^l * K l (x, y) =
+          ((‖x‖^(s:ℝ) + ‖y‖^(s:ℝ)) / (2 * max ‖x‖ ‖y‖)) * ((z * q)^l * legendre l t) := by
+        dsimp [K, q, t]
+        have hu1 : u x = Real.log ‖x‖ / 2 := by simp [u, hcx]
+        have hu2 : u y = Real.log ‖y‖ / 2 := by simp [u, hcy]
+        have hw1 : w x = ‖x‖ ^ (((s:ℝ) - 1) / 2) := by simp [w, hcx]
+        have hw2 : w y = ‖y‖ ^ (((s:ℝ) - 1) / 2) := by simp [w, hcy]
+        rw [hu1, hu2, hw1, hw2]
+        have hexp_split : Real.exp (-(2 * (l:ℝ) + 1) * |Real.log ‖x‖ / 2 - Real.log ‖y‖ / 2|) =
+            Real.exp (-|Real.log ‖x‖ / 2 - Real.log ‖y‖ / 2|) *
+              (Real.exp (-2 * |Real.log ‖x‖ / 2 - Real.log ‖y‖ / 2|))^l := by
+          rw [← Real.exp_nat_mul, ← Real.exp_add]; congr 1; ring
+        rw [hexp_split, exp_neg_two_abs_log_div_two hrx hry, mul_pow]
+        have hm := monopole_factor_eq (s := (s:ℝ)) hrx hry
+        dsimp only at hm
+        calc z^l * (‖x‖^(((s:ℝ) - 1)/2) * ‖y‖^(((s:ℝ) - 1)/2) *
+              (Real.exp (-|Real.log ‖x‖ / 2 - Real.log ‖y‖ / 2|) * (min ‖x‖ ‖y‖ / max ‖x‖ ‖y‖)^l) *
+              Real.cosh ((s:ℝ) * |Real.log ‖x‖ / 2 - Real.log ‖y‖ / 2|) * legendre l t)
+            = (‖x‖^(((s:ℝ) - 1)/2) * ‖y‖^(((s:ℝ) - 1)/2) *
+              Real.cosh ((s:ℝ) * |Real.log ‖x‖ / 2 - Real.log ‖y‖ / 2|) *
+              Real.exp (-|Real.log ‖x‖ / 2 - Real.log ‖y‖ / 2|)) *
+              (z^l * (min ‖x‖ ‖y‖ / max ‖x‖ ‖y‖)^l * legendre l t) := by ring
+          _ = _ := by rw [hm]
+      have hFz_val : Fz (x, y) =
+          ((‖x‖^(s:ℝ) + ‖y‖^(s:ℝ)) / (2 * max ‖x‖ ‖y‖)) *
+            (1 / Real.sqrt (1 - 2 * (z * q) * t + (z * q)^2)) := by
+        dsimp [Fz]
+        simp_rw [hterm_eq]
+        rw [tsum_mul_left, hgen.tsum_eq]
+      rw [hFz_val]
+      have hmax_pos : 0 < max ‖x‖ ‖y‖ := lt_of_lt_of_le hrx (le_max_left _ _)
+      have hfactor_nonneg : 0 ≤ (‖x‖^(s:ℝ) + ‖y‖^(s:ℝ)) / (2 * max ‖x‖ ‖y‖) := by positivity
+      refine ⟨mul_nonneg hfactor_nonneg (div_nonneg zero_le_one (Real.sqrt_nonneg _)), ?_⟩
+      by_cases hxy : x = y
+      · subst y
+        have hv : ENNReal.ofReal ((‖x‖^(s:ℝ) + ‖x‖^(s:ℝ)) / 2) ≠ 0 :=
+          (ENNReal.ofReal_pos.mpr (by positivity)).ne'
+        unfold coulombWeight
+        rw [dist_self, ENNReal.ofReal_zero, ENNReal.div_zero hv,
+          ENNReal.mul_top (ENNReal.ofReal_pos.mpr (by positivity)).ne']
+        exact le_top
+      · have hdist_pos : 0 < dist x y := dist_pos.mpr hxy
+        have hdist_eq : dist x y = max ‖x‖ ‖y‖ * Real.sqrt (1 - 2 * q * t + q^2) :=
+          dist_eq_max_mul_sqrt hx0 hy0
+        have hquad_pos : 0 < 1 - 2 * q * t + q^2 := by
+          have hsq : Real.sqrt (1 - 2 * q * t + q^2) > 0 := by
+            have : 0 < max ‖x‖ ‖y‖ * Real.sqrt (1 - 2 * q * t + q^2) := by rwa [← hdist_eq]
+            exact pos_of_mul_pos_right this hmax_pos.le
+          exact Real.sqrt_pos.mp hsq
+        have hdom := abel_coulomb_domination hq0 hq1 hz0 hz1.le hquad_pos
+        have hreal : ((‖x‖^(s:ℝ) + ‖y‖^(s:ℝ)) / (2 * max ‖x‖ ‖y‖)) *
+            (1 / Real.sqrt (1 - 2 * (z * q) * t + (z * q)^2)) ≤
+            (1 / Real.sqrt z) * (((‖x‖^(s:ℝ) + ‖y‖^(s:ℝ)) / 2) / dist x y) := by
+          have h1 := mul_le_mul_of_nonneg_left hdom hfactor_nonneg
+          refine h1.trans_eq ?_
+          rw [hdist_eq]
+          have hs_pos : 0 < Real.sqrt z := Real.sqrt_pos.mpr hz0
+          have hq_pos : 0 < Real.sqrt (1 - 2 * q * t + q^2) := Real.sqrt_pos.mpr hquad_pos
+          field_simp
+        rw [coulombWeight, ← ENNReal.ofReal_div_of_pos hdist_pos,
+          ← ENNReal.ofReal_mul (by positivity)]
+        exact ENNReal.ofReal_le_ofReal hreal
+    have hFz_nn : ∀ᵐ p ∂(μ.prod μ), 0 ≤ Fz p := hFz_ae_both.mono (fun _ h => h.1)
+    have hFz_ae_le : ∀ᵐ p ∂(μ.prod μ),
+        ENNReal.ofReal (Fz p) ≤ ENNReal.ofReal (1 / Real.sqrt z) * coulombWeight (s:ℝ) p :=
+      hFz_ae_both.mono (fun _ h => h.2)
+    have hFz_upper : ∫ p, Fz p ∂(μ.prod μ) ≤ (1 / Real.sqrt z) * E := by
+      have hle_enn : ENNReal.ofReal (∫ p, Fz p ∂(μ.prod μ)) ≤
+          ENNReal.ofReal ((1 / Real.sqrt z) * E) := by
+        calc ENNReal.ofReal (∫ p, Fz p ∂(μ.prod μ))
+            = ∫⁻ p, ENNReal.ofReal (Fz p) ∂(μ.prod μ) :=
+              ofReal_integral_eq_lintegral_ofReal hFz_int hFz_nn
+          _ ≤ ∫⁻ p, ENNReal.ofReal (1 / Real.sqrt z) * coulombWeight (s:ℝ) p ∂(μ.prod μ) :=
+              lintegral_mono_ae hFz_ae_le
+          _ = ENNReal.ofReal (1 / Real.sqrt z) * ∫⁻ p, coulombWeight (s:ℝ) p ∂(μ.prod μ) :=
+              lintegral_const_mul' _ _ (ENNReal.ofReal_ne_top)
+          _ = ENNReal.ofReal (1 / Real.sqrt z) * ENNReal.ofReal E := by rw [hE_eq]
+          _ = ENNReal.ofReal ((1 / Real.sqrt z) * E) := (ENNReal.ofReal_mul (by positivity)).symm
+      exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (by positivity) ENNReal.toReal_nonneg)).mp hle_enn
+    linarith
+  -- Take z → 1⁻ to deduce (κ:ℝ) * M0 ≤ E
+  have hreal_bound : (κ:ℝ) * M0 ≤ E := by
+    have hseq : ∀ n : ℕ, (κ:ℝ) * M0 - 3 * (1 - (1 - 1 / ((n:ℝ) + 2))) * Mbound ≤
+        (1 / Real.sqrt (1 - 1 / ((n:ℝ) + 2))) * E := by
+      intro n
+      have hn : (2:ℝ) ≤ (n:ℝ) + 2 := by linarith
+      have hpos : 0 < 1 - 1 / ((n:ℝ) + 2) := by
+        have : 1 / ((n:ℝ) + 2) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) hn
+        linarith
+      have hlt : 1 - 1 / ((n:ℝ) + 2) < 1 := by
+        have : 0 < 1 / ((n:ℝ) + 2) := by positivity
+        linarith
+      exact hAbel _ hpos hlt
+    have hztend : Filter.Tendsto (fun n : ℕ => (1:ℝ) - 1 / ((n:ℝ) + 2)) Filter.atTop (nhds 1) := by
+      have h0 : Filter.Tendsto (fun n : ℕ => 1 / ((n:ℝ) + 2)) Filter.atTop (nhds 0) := by
+        have hc := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (Filter.tendsto_add_atTop_nat 1)
+        refine hc.congr fun n => ?_
+        simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]
+        ring_nf
+      simpa using tendsto_const_nhds.sub h0
+    have hlhs : Filter.Tendsto (fun n : ℕ => (κ:ℝ) * M0 - 3 * (1 - (1 - 1 / ((n:ℝ) + 2))) * Mbound)
+        Filter.atTop (nhds ((κ:ℝ) * M0)) := by
+      have := (tendsto_const_nhds (x := (κ:ℝ) * M0)).sub
+        (((tendsto_const_nhds (x := (3:ℝ))).mul ((tendsto_const_nhds (x := (1:ℝ))).sub hztend)).mul
+          (tendsto_const_nhds (x := Mbound)))
+      simpa using this
+    have hrhs : Filter.Tendsto (fun n : ℕ => (1 / Real.sqrt (1 - 1 / ((n:ℝ) + 2))) * E)
+        Filter.atTop (nhds E) := by
+      have hsq : Filter.Tendsto (fun n : ℕ => Real.sqrt (1 - 1 / ((n:ℝ) + 2))) Filter.atTop (nhds 1) := by
+        have hc := (Real.continuous_sqrt.tendsto 1).comp hztend
+        simpa [Function.comp_def] using hc
+      have := ((tendsto_const_nhds (x := (1:ℝ))).div hsq (by norm_num)).mul (tendsto_const_nhds (x := E))
+      simpa using this
+    exact le_of_tendsto_of_tendsto hlhs hrhs (Filter.Eventually.of_forall hseq)
+  rw [← hM0_lintegral, ← hE_eq, ← ENNReal.ofReal_mul hκ0R]
+  exact ENNReal.ofReal_le_ofReal hreal_bound
+
+end AtomicIonization.Universal
