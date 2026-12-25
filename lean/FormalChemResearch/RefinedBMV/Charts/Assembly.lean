@@ -1,0 +1,42 @@
+module
+
+public import FormalChemResearch.RefinedBMV.Tail.Extension
+public import FormalChemResearch.RefinedBMV.SignedALT
+
+public section
+namespace FormalChemResearch.RefinedBMV
+open Matrix Filter
+open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator
+
+theorem refinedBMV_E1m_even_hermitian {d m : ℕ} (hm : 0 < m) (he : Even m)
+    {A B : Mat d} (ha : A.PosSemidef) (hb : B.IsHermitian) :
+    ((A^(1/(m:ℝ))*B)^m).trace.re ≤ average A B 1 m := by
+  rw [average_swap,average_single,trace_mul_comm (B^m)]
+  exact trace_root_mul_pow_signed ha hb (Or.inl he) hm
+
+theorem tail_of_residuals (ht : ∀ q i, Newton.Residuals q i) (n : ℕ) (hn : 51 ≤ n) :
+    ConjectureE 3 n 5 :=
+  conjectureE_of_strictCharts (Clearing.charts (by omega) fun q i => Newton.tail_chart (ht q i) hn)
+
+theorem continuum_of_residuals (ht : ∀ q i, Newton.Residuals q i)
+    {H B : Mat 3} (hh : H.IsHermitian) (hb : B.PosSemidef) : 0 ≤ continuousDefect 5 H B :=
+  continuum_of_E (by decide) ((eventually_ge_atTop 51).mono (tail_of_residuals ht)) hh hb
+
+theorem quintic_of_prefix_and_residuals
+    (hp : ∀ n : ℕ, 2 ≤ n → n ≤ 50 → ∀ q i, Clearing.ClearedBound n q i)
+    (ht : ∀ q i, Newton.Residuals q i) :
+    (∀ n : ℕ, 0 < n → ConjectureE 3 n 5) ∧
+    (∀ n : ℕ, 0 < n → ConjectureL 3 n 5) ∧
+    (∀ n : ℕ, 0 < n → ConjectureL 3 5 n) ∧
+    (∀ H B : Mat 3, H.IsHermitian → B.PosSemidef → 0 ≤ continuousDefect 5 H B) := by
+  have e (n : ℕ) (hn : 0 < n) : ConjectureE 3 n 5 := by
+    by_cases h : n = 1
+    · subst n
+      exact refinedBMV_E1m_psd _ _ (by decide)
+    by_cases h' : 51 ≤ n
+    · exact tail_of_residuals ht n h'
+    exact conjectureE_of_strictCharts (Clearing.charts hn (hp n (by omega) (by omega)))
+  have l (n : ℕ) (hn : 0 < n) := conjectureL_of_E (by decide : 0 < 5) (e n hn)
+  exact ⟨e,l,fun n hn => conjectureL_swap (l n hn),fun _ _ => continuum_of_residuals ht⟩
+
+end FormalChemResearch.RefinedBMV

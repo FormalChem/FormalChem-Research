@@ -32,7 +32,7 @@ set_option maxRecDepth 4096 in
 theorem unit7Row1_identity (w : Weight) (g : Gaps) (s v z : ℝ) :
     let t := chart g 6 s v z
     row (scale w t.1 t.2.1 t.2.2) 0 = homogeneous w s v z unit7Row1 := by
-  norm_num [chart,row,scale,unit7Row1,homogeneous,form]
+  norm_num [chart,coordinates,row,scale,unit7Row1,homogeneous,form]
   ring
 
 set_option maxRecDepth 4096 in
@@ -67,7 +67,7 @@ set_option maxRecDepth 4096 in
 theorem unit7Row2_identity (w : Weight) (g : Gaps) (s v z : ℝ) :
     let t := chart g 6 s v z
     row (scale w t.1 t.2.1 t.2.2) 1 = homogeneous w s v z unit7Row2 := by
-  norm_num [chart,row,scale,unit7Row2,homogeneous,form]
+  norm_num [chart,coordinates,row,scale,unit7Row2,homogeneous,form]
   ring
 
 set_option maxRecDepth 4096 in
@@ -102,7 +102,7 @@ set_option maxRecDepth 4096 in
 theorem unit7Row3_identity (w : Weight) (g : Gaps) (s v z : ℝ) :
     let t := chart g 6 s v z
     row (scale w t.1 t.2.1 t.2.2) 2 = homogeneous w s v z unit7Row3 := by
-  norm_num [chart,row,scale,unit7Row3,homogeneous,form]
+  norm_num [chart,coordinates,row,scale,unit7Row3,homogeneous,form]
   ring
 
 set_option maxRecDepth 4096 in
@@ -135,7 +135,7 @@ set_option maxRecDepth 4096 in
 theorem unit7Row4_identity (w : Weight) (g : Gaps) (s v z : ℝ) :
     let t := chart g 6 s v z
     row (scale w t.1 t.2.1 t.2.2) 3 = homogeneous w s v z unit7Row4 := by
-  norm_num [chart,row,scale,unit7Row4,homogeneous,form]
+  norm_num [chart,coordinates,row,scale,unit7Row4,homogeneous,form]
   ring
 
 set_option maxRecDepth 4096 in
@@ -168,7 +168,7 @@ set_option maxRecDepth 4096 in
 theorem unit7Row5_identity (w : Weight) (g : Gaps) (s v z : ℝ) :
     let t := chart g 6 s v z
     row (scale w t.1 t.2.1 t.2.2) 4 = homogeneous w s v z unit7Row5 := by
-  norm_num [chart,row,scale,unit7Row5,homogeneous,form]
+  norm_num [chart,coordinates,row,scale,unit7Row5,homogeneous,form]
   ring
 
 set_option maxRecDepth 4096 in
@@ -198,7 +198,7 @@ set_option maxRecDepth 4096 in
 theorem unit7Row6_identity (w : Weight) (g : Gaps) (s v z : ℝ) :
     let t := chart g 6 s v z
     row (scale w t.1 t.2.1 t.2.2) 5 = homogeneous w s v z unit7Row6 := by
-  norm_num [chart,row,scale,unit7Row6,homogeneous,form]
+  norm_num [chart,coordinates,row,scale,unit7Row6,homogeneous,form]
   ring
 
 set_option maxRecDepth 4096 in

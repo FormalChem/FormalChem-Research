@@ -29,10 +29,10 @@ def orbit (w : Weight) (x y z p q r t : ℝ) : ℝ :=
   w 401 * x^3*q +
   w 410 * x^3*r
 
-def scale (w : Weight) (X Y Z : ℝ) : Weight :=
+def scale {R : Type} [CommRing R] (w : ℕ → R) (X Y Z : R) : ℕ → R :=
   fun i => w i * X^(i/100) * Y^(i/10%10) * Z^(i%10)
 
-def row (w : Weight) : Fin 6 → ℝ
+def row {R : Type} [CommRing R] (w : ℕ → R) : Fin 6 → R
   | 0 => w 032 + 3*w 041 + w 122 - 2*w 131 + w 140 + w 212 - 2*w 221 + w 230 + w 302 - 2*w 311 + w 320 + 3*w 401 + w 410
   | 1 => 3*w 023 + 3*w 032 + 2*w 113 - 4*w 122 + 2*w 131 + w 203 - w 212 - w 221 + w 230 + 2*w 302 - 4*w 311 + 2*w 320 + 3*w 401 + 3*w 410
   | 2 => 3*w 014 + w 023 + w 104 - 2*w 113 + w 122 + w 203 - 2*w 212 + w 221 + w 302 - 2*w 311 + w 320 + w 401 + 3*w 410

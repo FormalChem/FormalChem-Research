@@ -18,20 +18,23 @@ structure Gaps where
   hc : 1 < c
   hy : 0 < y
 
-def stair (l m r : ℝ) : ℝ × ℝ × ℝ := (l + m + r, m + r, r)
+def stair {R : Type} [CommRing R] (l m r : R) : R × R × R := (l + m + r, m + r, r)
 
-def chart (g : Gaps) (i : Fin 7) (s v w : ℝ) : ℝ × ℝ × ℝ :=
-  let a := g.b - 1
-  let d := g.b * (g.c - 1)
-  let e := g.b * g.c
+def coordinates {R : Type} [CommRing R] (N b c y : R) (i : Fin 7) (s v w : R) : R × R × R :=
+  let a := b - 1
+  let d := b * (c - 1)
+  let e := b * c
   match i with
-  | 0 => stair (a * g.n * g.y * (s+v)) (d * g.n * g.y * v) (e*w)
-  | 1 => stair (a * g.n * g.y * v) (d * g.n * g.y * (s+v)) (e*w)
-  | 2 => (d*g.y*v + (e-1)*w, d*g.y*s + d*g.y*v + (e-1)*w, (e-1)*w)
+  | 0 => stair (a * N * y * (s+v)) (d * N * y * v) (e*w)
+  | 1 => stair (a * N * y * v) (d * N * y * (s+v)) (e*w)
+  | 2 => (d*y*v + (e-1)*w, d*y*s + d*y*v + (e-1)*w, (e-1)*w)
   | 3 => (a*w, d*s + a*v + a*w, a*v + a*w)
   | 4 => (v+w, w, s+v+w)
   | 5 => (w, v+w, s+v+w)
   | 6 => (s+v+w, w, v+w)
+
+def chart (g : Gaps) (i : Fin 7) (s v w : ℝ) :=
+  coordinates g.n g.b g.c g.y i s v w
 
 theorem chart_cover (g : Gaps) {X Y Z : ℝ} (hx : 0 ≤ X) (hy : 0 ≤ Y) (hz : 0 ≤ Z) :
     ∃ (i : Fin 7) (s v w : ℝ), 0 ≤ s ∧ 0 ≤ v ∧ 0 ≤ w ∧ chart g i s v w = (X,Y,Z) := by
@@ -65,9 +68,9 @@ theorem chart_cover (g : Gaps) {X Y Z : ℝ} (hx : 0 ≤ X) (hy : 0 ≤ Y) (hz :
         simp [stair]
     · rcases le_total X Z with l | l
       · exact ⟨4,Z-X,X-Y,Y,sub_nonneg.mpr l,sub_nonneg.mpr h,hy,by
-          simp [chart]⟩
+          simp [chart,coordinates]⟩
       · exact ⟨6,X-Z,Z-Y,Y,sub_nonneg.mpr l,sub_nonneg.mpr k,hy,by
-          simp [chart]⟩
+          simp [chart,coordinates]⟩
   · rcases le_total Z X with k | k
     · refine ⟨2,(Y-X)/(d*g.y),(X-Z)/(d*g.y),Z/(e-1),
         div_nonneg (sub_nonneg.mpr h) hf.le,div_nonneg (sub_nonneg.mpr k) hf.le,
@@ -85,7 +88,7 @@ theorem chart_cover (g : Gaps) {X Y Z : ℝ} (hx : 0 ≤ X) (hy : 0 ≤ Y) (hz :
         rw [mul_div_cancel₀ _ ha.ne',mul_div_cancel₀ _ hd.ne',mul_div_cancel₀ _ ha.ne']
         simp
       · exact ⟨5,Z-Y,Y-X,X,sub_nonneg.mpr l,sub_nonneg.mpr h,hx,by
-          simp [chart]⟩
+          simp [chart,coordinates]⟩
 
 end
 end FormalChemResearch.RefinedBMV

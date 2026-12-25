@@ -1,5 +1,6 @@
 module
 
+public import FormalChemResearch.RefinedBMV.Charts.Assembly
 public import FormalChemResearch.RefinedBMV.Tail.Axes
 public import FormalChemResearch.RefinedBMV.Charts.Bridge
 public import FormalChemResearch.RefinedBMV.PhaseOrder.Boundary
