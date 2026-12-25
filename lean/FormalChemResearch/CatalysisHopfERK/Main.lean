@@ -1,5 +1,7 @@
 module
 
+public import FormalChemResearch.CatalysisHopfERK.Companion
+public import FormalChemResearch.CatalysisHopfERK.Coordinates
 public import FormalChemResearch.CatalysisHopfERK.StableCount
 public import FormalChemResearch.CatalysisHopfERK.CertFull1
 public import FormalChemResearch.CatalysisHopfERK.CertFull2
@@ -114,5 +116,32 @@ theorem erkKonZero_attains_three_posEquilibria_two_stable :
   · rintro (rfl | rfl)
     · exact ⟨((all _).mpr ⟨0,rfl⟩).1,(facts 0).1,spectrum_at (hu 0) (hp 0)⟩
     · exact ⟨((all _).mpr ⟨2,rfl⟩).1,(facts 2).1,spectrum_at (hu 2) (hp 2)⟩
+
+open FullWitness in
+theorem full_exact :
+    ∃ (c : State) (x : Fin 5 → State), IsPos c ∧ totals c = (107/25,37/10,1) ∧
+      Function.Injective x ∧
+      (∀ y, erkFullNet.PosCompatClass c y ∧ erkFullNet.IsPosEquilibrium rates y ↔
+        ∃ i, y = x i) ∧
+      (∀ y, erkFullNet.PosCompatClass c y ∧ IsHurwitzStable erkFullNet rates y ↔
+        y = x 0 ∨ y = x 2 ∨ y = x 4) := by
+  choose u hu hp using isolated
+  have facts := fun i => physical (hu i) (hp i)
+  obtain ⟨inj,all⟩ := family u hu hp
+  refine ⟨point (u 0), point ∘ u, (facts 0).1.1, (facts 0).2.1,inj,all,?_⟩
+  intro y
+  constructor
+  · rintro ⟨hc,he,hs⟩
+    obtain ⟨i,rfl⟩ := (all y).mp ⟨hc,he⟩
+    fin_cases i
+    · exact .inl rfl
+    · exact False.elim ((full_saddle2_index_one (hu 1) (hp 1)).not_left hs)
+    · exact .inr (.inl rfl)
+    · exact False.elim ((full_saddle4_index_one (hu 3) (hp 3)).not_left hs)
+    · exact .inr (.inr rfl)
+  · rintro (rfl | rfl | rfl)
+    · exact ⟨((all _).mpr ⟨0,rfl⟩).1,(facts 0).1,spectrum_at (hu 0) (hp 0)⟩
+    · exact ⟨((all _).mpr ⟨2,rfl⟩).1,(facts 2).1,spectrum_at (hu 2) (hp 2)⟩
+    · exact ⟨((all _).mpr ⟨4,rfl⟩).1,(facts 4).1,spectrum_at (hu 4) (hp 4)⟩
 
 end CatalysisHopfERK.ERK
