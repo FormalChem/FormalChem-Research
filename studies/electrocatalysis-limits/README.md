@@ -64,7 +64,9 @@ Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
   cycle coupled to first-order multi-species Nernst boundary layers and
   $R_u\ge0$, with the smooth boundary-layer theorem and the one-sided M7 ohmic
   rule. Theorem III.B gives the exact Frumkin thresholds
-  $\Gamma>1/\max(\gamma,1-\gamma)$ and $\Gamma>1/\max(\gamma_1,\gamma_2)$,
+  $\Gamma>1/\max(\gamma,1-\gamma)$ and (under the global-stability condition
+  $0<\Gamma(\gamma_1+\gamma_2)<4$ and $\alpha_1\ne\alpha_2$)
+  $\Gamma>1/\max(\gamma_1,\gamma_2)$,
   end-to-end implicit-branch two-step verification, and the peak-curvature
   inversion $\Gamma_{\min}(\mathfrak{m})$ with cubic lower bound
   $\Gamma_{\mathrm{lo}}(\mathfrak{m})=4(1-y_*)$. Theorem III.C gives the
