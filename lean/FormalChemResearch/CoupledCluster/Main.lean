@@ -1,5 +1,12 @@
 module
 
+public import FormalChemResearch.CoupledCluster.Incidence.FiveTen
+public import FormalChemResearch.CoupledCluster.Incidence.Projection
+public import FormalChemResearch.CoupledCluster.SixVirtual
+public import FormalChemResearch.CoupledCluster.Small
+public import FormalChemResearch.CoupledCluster.Classification
+public import FormalChemResearch.CoupledCluster.Support.Z411SupportClosure
+public import FormalChemResearch.CoupledCluster.Ordered
 public import FormalChemResearch.CoupledCluster.Graph
 public import FormalChemResearch.CoupledCluster.Component
 public import FormalChemResearch.CoupledCluster.Occupation
