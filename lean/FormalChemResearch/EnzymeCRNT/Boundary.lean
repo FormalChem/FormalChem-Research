@@ -8,27 +8,23 @@ namespace FormalChemResearch.EnzymeCRNT
 open Chemlib.Kinetics Chemlib.Dynamics Filter Topology Set
 open FormalChem.Dynamics.GlobalAttractor.Persistence
 
-theorem boundary_positive {S C R : Type} [Fintype S] [Fintype C] [Fintype R]
+theorem no_outward_face {S C R : Type} [Fintype S] [Fintype C] [Fintype R]
     [DecidableEq S] [DecidableEq C] [DecidableEq R] {N : ReactionNetwork S C R}
-    {b a : S → ℝ} {k : Rates R} {u : ℝ → S → ℝ} (hk : PosRates k)
-    (hb : IsPos b) (hn : NoCriticalSiphons N) (sol : IsGlobalForwardSolution (N.massActionVF k) a u)
-    (hc : ∀ t ≥ 0, N.ClosedCompatClass b (u t)) {t : ℝ} (ht : 0 < t) :
-    N.PosCompatClass b (u t) := by
+    {b y : S → ℝ} {k : Rates R} (hk : PosRates k) (hb : IsPos b)
+    (hn : NoCriticalSiphons N) (hc : N.ClosedCompatClass b y)
+    (hout : ∀ i, y i = 0 → N.massActionVF k y i ≤ 0) : N.PosCompatClass b y := by
   classical
-  have hy := (hc t ht.le).1
-  let Z := Finset.univ.filter fun i => u t i = 0
-  have hz (i) : i ∈ Z ↔ u t i = 0 := by simp [Z]
+  have hy := hc.1
+  let Z := Finset.univ.filter fun i => y i = 0
+  have hz (i) : i ∈ Z ↔ y i = 0 := by simp [Z]
   have hs : N.IsSiphon Z := by
     intro j hj
     obtain ⟨i,hi,htarget⟩ := hj
     have hu := (hz i).mp hi
-    have hmin : IsLocalMin (fun s => u s i) t := by
-      filter_upwards [Ici_mem_nhds ht] with s h
-      exact hu.trans_le ((hc s h).1 i)
-    have hv := hmin.hasDerivAt_eq_zero (hasDerivAt_pi.mp (sol.2 t ht) i)
+    have hv := hout i hu
     rw [ReactionNetwork.massActionVF_apply] at hv
     by_contra! h
-    have hm : 0 < monomial (N.complexVec (N.source j)) (u t) := by
+    have hm : 0 < monomial (N.complexVec (N.source j)) y := by
       apply Finset.prod_pos
       intro l _
       rcases (hy l).eq_or_lt with e | e
@@ -36,7 +32,7 @@ theorem boundary_positive {S C R : Type} [Fintype S] [Fintype C] [Fintype R]
         exact zero_lt_one
       · exact pow_pos e _
     have vanish (r : R) (hr : N.complexVec (N.source r) i ≠ 0) :
-        monomial (N.complexVec (N.source r)) (u t) = 0 :=
+        monomial (N.complexVec (N.source r)) y = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ i) (by rw [hu, zero_pow hr])
     apply hv.not_gt
     apply Finset.sum_pos'
@@ -48,8 +44,21 @@ theorem boundary_positive {S C R : Type} [Fintype S] [Fintype C] [Fintype R]
       · simp [vanish r e]
     · refine ⟨j,Finset.mem_univ _,mul_pos (mul_pos (hk j) hm) ?_⟩
       simpa [ReactionNetwork.rxnVec, Nat.eq_zero_of_le_zero (h i hi)] using htarget
-  refine ⟨fun i => lt_of_le_of_ne (hy i) fun e => ?_, (hc t ht.le).2⟩
-  exact siphon_exclusion hn hb ⟨i,(hz i).mpr e.symm⟩ hs (hc t ht.le) fun j => (hz j).mp
+  refine ⟨fun i => lt_of_le_of_ne (hy i) fun e => ?_, hc.2⟩
+  exact siphon_exclusion hn hb ⟨i,(hz i).mpr e.symm⟩ hs hc fun j => (hz j).mp
+
+theorem boundary_positive {S C R : Type} [Fintype S] [Fintype C] [Fintype R]
+    [DecidableEq S] [DecidableEq C] [DecidableEq R] {N : ReactionNetwork S C R}
+    {b a : S → ℝ} {k : Rates R} {u : ℝ → S → ℝ} (hk : PosRates k)
+    (hb : IsPos b) (hn : NoCriticalSiphons N) (sol : IsGlobalForwardSolution (N.massActionVF k) a u)
+    (hc : ∀ t ≥ 0, N.ClosedCompatClass b (u t)) {t : ℝ} (ht : 0 < t) :
+    N.PosCompatClass b (u t) := by
+  apply no_outward_face hk hb hn (hc t ht.le)
+  intro i hu
+  have hmin : IsLocalMin (fun s => u s i) t := by
+    filter_upwards [Ici_mem_nhds ht] with s h
+    exact hu.trans_le ((hc s h).1 i)
+  exact (hmin.hasDerivAt_eq_zero (hasDerivAt_pi.mp (sol.2 t ht) i)).le
 
 theorem global_convergence_of_uniform_closed {m r : ℕ} [NeZero m] {σ : Assignment m r}
     {a : Option (Fin r)} (h : ∀ i, σ i = a)

@@ -4,6 +4,8 @@ public import FormalChemResearch.EnzymeCRNT.Main
 
 public section
 
+#print axioms FormalChemResearch.EnzymeCRNT.baire_tail
+#print axioms FormalChemResearch.EnzymeCRNT.flow_nonconvergence
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.rates_pos
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.reference_pos
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.channels
@@ -15,6 +17,9 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.reduced_derivative
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.jacobian_identity
 #print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.base_cycle_witness
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.derivative_eq
+#print axioms FormalChemResearch.EnzymeCRNT.BaseCycle.base_nonconvergence
+#print axioms FormalChemResearch.EnzymeCRNT.no_outward_face
 #print axioms FormalChemResearch.EnzymeCRNT.boundary_positive
 #print axioms FormalChemResearch.EnzymeCRNT.global_convergence_of_uniform_closed
 #print axioms FormalChemResearch.EnzymeCRNT.conservation_weights
@@ -61,6 +66,12 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.steady_of_common_throughput
 #print axioms FormalChemResearch.EnzymeCRNT.trial_steady
 #print axioms FormalChemResearch.EnzymeCRNT.positive_equilibrium_exists_unique
+#print axioms FormalChemResearch.EnzymeCRNT.class_bounded
+#print axioms FormalChemResearch.EnzymeCRNT.cutoff_stoich
+#print axioms FormalChemResearch.EnzymeCRNT.conservative_solution
+#print axioms FormalChemResearch.EnzymeCRNT.cycle_solution
+#print axioms FormalChemResearch.EnzymeCRNT.compact_support_flow
+#print axioms FormalChemResearch.EnzymeCRNT.exists_nonconvergent_of_lyapunov_clm
 #print axioms FormalChemResearch.EnzymeCRNT.monomial_pair
 #print axioms FormalChemResearch.EnzymeCRNT.velocity_sum
 #print axioms FormalChemResearch.EnzymeCRNT.complex_velocity
@@ -75,6 +86,12 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.binding_derivative
 #print axioms FormalChemResearch.EnzymeCRNT.catalytic_derivative
 #print axioms FormalChemResearch.EnzymeCRNT.propagate_max
+#print axioms FormalChemResearch.EnzymeCRNT.dot_deriv
+#print axioms FormalChemResearch.EnzymeCRNT.quadratic_deriv
+#print axioms FormalChemResearch.EnzymeCRNT.pairing_deriv
+#print axioms FormalChemResearch.EnzymeCRNT.positive_near
+#print axioms FormalChemResearch.EnzymeCRNT.pairing_difference
+#print axioms FormalChemResearch.EnzymeCRNT.exists_nonconvergent_of_lyapunov_flow
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Sextic.vieta
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Sextic.product_identity
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.Sextic.upper_bound
@@ -97,6 +114,12 @@ public section
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.pair_deriv
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.power_response
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.monotone_realization
+#print axioms FormalChemResearch.EnzymeCRNT.Coordinates.smooth
+#print axioms FormalChemResearch.EnzymeCRNT.Coordinates.domain_open
+#print axioms FormalChemResearch.EnzymeCRNT.Coordinates.domain_bounded
+#print axioms FormalChemResearch.EnzymeCRNT.Coordinates.reduced_solution
+#print axioms FormalChemResearch.EnzymeCRNT.Coordinates.nonconvergent
+#print axioms FormalChemResearch.EnzymeCRNT.Coordinates.witness_implies_trajectory
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.partials_positive
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.line_deriv
 #print axioms FormalChemResearch.EnzymeCRNT.Dual.mass_response
