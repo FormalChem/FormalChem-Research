@@ -2,14 +2,14 @@
 """Generate Figure 1 of studies/lj2d-surface-energy.
 
 Strictly tied to the paper's definitions:
-  * V_LJ(r) = r^{-12} - 2 r^{-6}, minimum at r = 1 with V_LJ(1) = -1;
+  * v_LJ(r) = r^{-12} - 2 r^{-6}, minimum at r = 1 with v_LJ(1) = -1;
   * optimal scale a* = (Z(12)/Z(6))^{1/6} = 0.9901936363...,
-    |V_LJ(a*)| = 0.996289772065...;
+    |v_LJ(a*)| = 0.996289772063...;
   * triangular lattice A_2 with u1 = (1,0), u2 = (1/2, sqrt3/2);
   * hexagonal patch H_k = {|m|<=k, |n|<=k, |m+n|<=k}, |H_2| = 19,
     bnd(H_2) = 30, bnd^2 = 900 = 48*19 - 12;
   * certified lower bounds and hexagonal excess calibration from
-    Tables 2 and 3 of the paper.
+    Tables 12 and 13 of the paper.
 """
 from __future__ import annotations
 
@@ -66,11 +66,11 @@ def pos(site):
 
 def panel_potential(ax):
     r = np.linspace(0.82, 2.25, 800)
-    ax.plot(r, v_lj(r), color=NAVY, lw=1.3, label=r"$V_{\mathrm{LJ}}(r)$")
+    ax.plot(r, v_lj(r), color=NAVY, lw=1.3, label=r"$v_{\mathrm{LJ}}(r)$")
     ax.axhline(-1.0, color=RULE, lw=0.7, ls="--", zorder=0)
     ax.plot([1.0], [-1.0], "o", ms=5.4, color="white", markeredgecolor=TEAL, markeredgewidth=1.2, zorder=5)
     ax.annotate(
-        r"$V_{\mathrm{LJ}}(1)=-1$",
+        r"$v_{\mathrm{LJ}}(1)=-1$",
         xy=(1.0, -1.0),
         xytext=(1.22, -1.20),
         fontsize=6.8,
@@ -94,7 +94,7 @@ def panel_potential(ax):
     ax.set_xlim(0.82, 2.25)
     ax.set_ylim(-1.35, 1.58)
     ax.set_xlabel(r"pair distance $r$")
-    ax.set_ylabel(r"$V_{\mathrm{LJ}}(r)$")
+    ax.set_ylabel(r"$v_{\mathrm{LJ}}(r)$")
     ax.set_title(r"(a) $(12,6)$ potential", fontsize=8.8)
     ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.42), fontsize=6.8, handlelength=1.2)
 
@@ -206,7 +206,7 @@ def panel_bounds(ax):
         color=AMBER,
         markeredgecolor="white",
         markeredgewidth=0.4,
-        label=r"hexagons $H_k$ (Table 3)",
+        label=r"hexagons $H_k$ (Table 13)",
     )
     ax.set_xscale("log")
     ax.set_xlim(1, 1300)

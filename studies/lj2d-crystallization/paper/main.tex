@@ -79,6 +79,7 @@
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\bD}{\mathsf{D}}
 \DeclareRobustCommand{\leanm}[1]{\texttt{\expandafter\seqsplit\expandafter{\detokenize{#1}}}}
+\DeclareRobustCommand{\leanex}[1]{\texttt{\detokenize{#1}}}
 
 \title{\bfseries A Complete Variational Theory of the Two-Dimensional\\[2pt]
 Untruncated Lennard--Jones $(12,6)$ Potential\\[2pt]
@@ -91,8 +92,8 @@ This work was carried out with substantial AI collaboration.
 The mathematical exploration, the symbolic and interval-certification code, the Lean~4 formalizations, and the independent cross-model verification were developed jointly under the direction of Keqin Hu together with large language models.
 Keqin Hu directs the research programme and bears full scholarly responsibility for every mathematical claim, every proof, and every error it contains.
 This monograph consolidates and substantially rewrites three preprints of the same project---aiXiv:2612.09675 (bulk zero-gap crystallization), aiXiv:2612.09684 (surface energy), and aiXiv:2612.09707 (finite clusters)---whose pre-consolidation state is preserved in the repository tag \texttt{v3.1-pre-consolidation-archive}.
-All Lean~4 modules, interval-verification scripts, and exact-rational replay certificates are archived publicly at
-\url{https://github.com/FormalChem/FormalChem-Research}.}\\[6pt]
+All Lean~4 modules, interval-verification scripts, the solver-free replay verifier, and the manifest and report metadata are archived publicly at
+\url{https://github.com/FormalChem/FormalChem-Research}; the $198$ exact-rational replay certificate bodies are archived separately on Zenodo (DOI \texttt{10.5281/zenodo.25580806}).}\\[6pt]
 \normalsize Oasis Era\\
 \normalsize\texttt{hkq@lvzhou.tech}}
 
@@ -139,7 +140,7 @@ Three pure Lean~4.36.0 developments carry the theorems of this monograph, all wi
 (i)~\texttt{Conjectures.LJCrystallization.Lean}, $33$ modules ($26\,728$ lines, $1\,488$ public theorems, $224$ public data definitions), for Part~III and the one-dimensional theorem;
 (ii)~\texttt{Conjectures.LJCrystallization.Stage5SurfaceEnergy}, $6$ modules ($43$ public theorems, $134$ audited declarations; $29$ dependency modules audit to $5\,061$ declarations), for Part~II; and
 (iii)~\texttt{Conjectures.MorseAnd2DLJ}, $584$ modules in the import closure ($125{,}116$ lines), for Part~I, whose eight top-level theorems \leanm{ljN_global_minimizer_exists} and \leanm{ljN_global_minimizer_unique} take no hypotheses beyond their statements.
-The trusted computing base of the main theorems is the Lean kernel, those three axioms, and the faithfulness of the definitions. Independently, two zero-oracle interval verifiers (55-digit/$186$-bit and $200$-bit dyadic) sit outside the trusted computing base for Part~III; the solver-free exact rational replay of the $198$ SHA-256-locked certificates archived at Zenodo DOI \texttt{10.5281/zenodo.25580806} is an independent cross-check for Part~I and is not a premise of any Lean theorem; and the Part~II modules passed an independent cross-model blind review with $40/40$ isolated module rebuilds. The Part~II surface bounds concern finite subsets of the fixed lattice $\astarr\Tri$ (\leanm{"off_lattice": false}); Proposition~\ref{prop:p2-S} records exact-shell identities for the strict certificate of Part~III and is independent of those bounds. Finite-$N$ local and Palm results permit macroscopic polycrystals and $o(N)$ defects; aperiodic ground-state uniqueness, defect-free finite-$N$ monocrystalline rigidity, off-lattice surface bounds, sharp Wulff asymptotics, positive temperature and three dimensions remain open.
+The trusted computing base of the main theorems is the Lean kernel, those three axioms, and the faithfulness of the definitions. Independently, two zero-oracle interval verifiers (55-digit/$186$-bit and $200$-bit dyadic) sit outside the trusted computing base for Part~III; the solver-free exact rational replay of the $198$ SHA-256-locked certificates archived at Zenodo DOI \texttt{10.5281/zenodo.25580806} is an independent cross-check for Part~I and is not a premise of any Lean theorem; and the Part~II modules passed an independent cross-model blind review with $40/40$ isolated module rebuilds. The Part~II surface bounds concern finite subsets of the fixed lattice $\astarr\Tri$ (\leanex{"off_lattice": false}); Proposition~\ref{prop:p2-S} records exact-shell identities for the strict certificate of Part~III and is independent of those bounds. Finite-$N$ local and Palm results permit macroscopic polycrystals and $o(N)$ defects; aperiodic ground-state uniqueness, defect-free finite-$N$ monocrystalline rigidity, off-lattice surface bounds, sharp Wulff asymptotics, positive temperature and three dimensions remain open.
 \end{fcVerificationBox}
 
 \section{Introduction and unified formulation}\label{sec:intro}
@@ -176,7 +177,7 @@ q(m,n):=\|mu_{1}+nu_{2}\|^{2}=m^{2}+mn+n^{2}\qquad\bigl((m,n)\in\Z^{2}\bigr),
 whose shell set is the set of values of $q$. We write $b=\sqrt3/2=\operatorname{covol}(\Tri)$. For the $a$-scaled lattice $a\Tri$ the energy per particle is the quadratic in $t=a^{-6}$
 \begin{equation}\label{eq:elat}
 e(a):=\frac12\bigl(Z_{A_2}(12)\,a^{-12}-2Z_{A_2}(6)\,a^{-6}\bigr),\qquad
-Z_{A_2}(k):=\sum_{u\in\Tri\setminus\{0\}}\|u\|^{-k}\quad(k=3,6),
+Z_{A_2}(k):=\sum_{u\in\Tri\setminus\{0\}}\|u\|^{-k}\quad(k=6,12),
 \end{equation}
 with the Epstein closed forms $Z_{A_2}(6)=6\zeta(3)L(3,\chi_{-3})$ and $Z_{A_2}(12)=6\zeta(6)L(6,\chi_{-3})$, where $\chi_{-3}$ is the non-trivial character modulo $3$. The optimal scale is
 \begin{equation}\label{eq:astar}
@@ -195,7 +196,7 @@ with equality if and only if $a=\astarr=(\Ztwelve/\Zsix)^{1/6}=0.990193636287355
 \end{proposition}
 
 \begin{proof}
-With $t=a^{-6}$, $\tfrac12(\Ztwelve t^{2}-2\Zsix t)=-\Zsix^{2}/(2\Ztwelve)+\tfrac{1}{2\Ztwelve}(\Ztwelve t-\Zsix)^{2}$, vanishing precisely at $t=\Zsix/\Ztwelve$ and positive otherwise.
+With $t=a^{-6}$, $e(a)-\etri=\tfrac{1}{2\Ztwelve}(\Ztwelve t-\Zsix)^{2}$, vanishing precisely at $t=\Zsix/\Ztwelve$ and positive otherwise.
 \end{proof}
 
 Proposition~\ref{prop:latmin} is elementary; the crystallization conjecture is that no non-lattice configuration does better and that asymptotically optimal finite configurations must locally crystallize into $\astarr\Tri$. In two dimensions this has remained open for \eqref{eq:lj} in the free-density setting of \cite{BlancLewin2015,BeterminZhang2015}; Part~III proves the free-density lower bound, thermodynamic limit, strict periodic global uniqueness, and finite-$N$ statistical, local configuration and empirical Palm crystallization inside the pure Lean~4.36.0 kernel with zero external numerical oracles in the trusted computing base (Section~\ref{sec:verification}).
@@ -203,7 +204,7 @@ Proposition~\ref{prop:latmin} is elementary; the crystallization conjecture is t
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_potential_and_patch.pdf}
-\caption{Geometry and certified bounds of the unified problem. (a) The untruncated $(12,6)$ potential $\VLj(r)=r^{-12}-2r^{-6}$ with its minimum $\VLj(1)=-1$ and the optimal lattice scale $\astarr=0.9901936363\ldots$, where $\VLj(\astarr)=-0.9962897721\ldots$; dotted lines mark the lattice shells $r=\astarr\sqrt{q}$ for $q=1,3,4$. (b) The hexagonal patch $H_{2}\subset\astarr\Tri$ ($N=19$) with nearest-neighbour bonds; red arrows are the directed nearest-neighbour exits $\partial_{d}H_{2}$ ($d\in\bD$), giving $\bnd(H_{2})=30$ and saturating $\bnd^{2}=48N-12=900$. (c) The three certified lower bounds of Table~\ref{tab:p2-constants} against the exact hexagonal excess divided by $\sqrt{N}$ from Table~\ref{tab:p2-hex} (calibration data, not a theorem).}\label{fig:geometry}
+\caption{Geometry and certified bounds of the unified problem. (a) The untruncated $(12,6)$ potential $\VLj(r)=r^{-12}-2r^{-6}$ with its minimum $\VLj(1)=-1$ and the optimal lattice scale $\astarr=0.9901936363\ldots$, where $\VLj(\astarr)=-0.9962897720635\ldots$; dotted lines mark the lattice shells $r=\astarr\sqrt{q}$ for $q=1,3,4$. (b) The hexagonal patch $H_{2}\subset\astarr\Tri$ ($N=19$) with nearest-neighbour bonds; red arrows are the directed nearest-neighbour exits $\partial_{d}H_{2}$ ($d\in\bD$), giving $\bnd(H_{2})=30$ and saturating $\bnd^{2}=48N-12=900$. (c) The three certified lower bounds of Table~\ref{tab:p2-constants} against the exact hexagonal excess divided by $\sqrt{N}$ from Table~\ref{tab:p2-hex} (calibration data, not a theorem).}\label{fig:geometry}
 \end{figure}
 
 \subsection{The three-tier variational programme}\label{sec:programme}
@@ -216,7 +217,7 @@ The results of this monograph form a single variational hierarchy for one potent
 \item \textbf{Part~III (bulk, periodic and infinite lattice).} Over all collision-free configurations in $\R^{2}$ at free density, we prove $E_{\Lj}(X)/N\ge\etri$, the limit $\lim_{N\to\infty}E_{\Lj}^{*}(N)/N=\etri$, unconditional strict periodic global uniqueness, and unconditional quantitative finite-$N$ statistical, local configuration and empirical Palm crystallization along every asymptotically optimal sequence. The central object is a Laplace-split modulo-36 atomic certificate whose primal and dual slacks have exact double zeros at every admissible shell; strict off-shell positivity converts the zero-gap bound into rigidity and crystallization. A closed-form one-dimensional companion gives $\etri^{(1)}=-715/691$.
 \end{itemize}
 
-The three parts use distinct, independent Lean developments (Section~\ref{sec:verification}); none of the theorems of one part depends on an unproved constant from another. Where Part~III supplies the strict certificate whose shell equalities are assembled in Proposition~\ref{prop:p2-S}, that dependence is stated explicitly; Proposition~\ref{prop:p2-S} is in turn independent of the surface bounds of Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum}.
+The three parts use three pure-kernel Lean developments with separate top-level theorem sets (Section~\ref{sec:verification}); no theorem depends on an unproved constant from another. The Part~II surface bounds Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} do not depend on the Part~III crystallization theorems or on the strict Fourier certificate, but they reuse Part~III's lattice-series and certified-constant lemmas (Section~\ref{sec:verification-developments}); Proposition~\ref{prop:p2-S} separately imports the strict certificate, and this dependence is isolated in Proposition~\ref{prop:p2-S} and Remark~\ref{rem:p2-role-S}.
 
 \subsection{Summary of main results}\label{sec:summary}
 
@@ -242,7 +243,7 @@ Part~III, Theorems~\ref{thm:p3-pair}--\ref{thm:p3-palm} & quantitative off-shell
 Part~III, Theorem~\ref{thm:p3-1d} & one-dimensional exact bound $-715/691$ & \leanm{LJ1DExactZeroGap} & pure kernel \\
 \bottomrule
 \end{tabular}
-\caption{Unified map of the main results. The three Lean developments are independent; the exact-rational Zenodo replay ($198$ certificates, DOI \texttt{10.5281/zenodo.25580806}) is an independent cross-check for Part~I, never a premise of a Lean theorem. Part~II Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} concern finite subsets of the fixed lattice $\astarr\Tri$; Proposition~\ref{prop:p2-S} is the exact-shell interface to Part~III.}\label{tab:overview}
+\caption{Unified map of the main results. The three pure-kernel developments have separate top-level theorem sets; the exact-rational Zenodo replay ($198$ certificates, DOI \texttt{10.5281/zenodo.25580806}) is an independent cross-check for Part~I, never a premise of a Lean theorem. Part~II Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} concern finite subsets of the fixed lattice $\astarr\Tri$ and do not depend on the Part~III crystallization theorems or strict Fourier certificate, though they reuse Part~III's lattice-series and certified-constant lemmas (Section~\ref{sec:verification}); Proposition~\ref{prop:p2-S} separately imports the Part~III strict certificate.}\label{tab:overview}
 \end{table}
 
 \subsection{Context and prior results}\label{sec:context}
@@ -382,8 +383,8 @@ with $V(s)=s^{-6}-2s^{-3}$ of \eqref{eq:squared-potential}. A configuration $X^{
 \begin{theorem}[Global optimality and uniqueness for $N=4,5,6,7$]\label{thm:p1-main}
 For each $N\in\{4,5,6,7\}$, the energy $E_{\Lj}$ on $\mathcal{C}_{N}$ attains its global minimum $E_{\Lj}^{*}(N)=\inf_{\mathcal{C}_{N}}E_{\Lj}$, and the global minimizer $X^{(N)*}$ is unique modulo $\E(2)\times S_{N}$. Specifically:
 \begin{enumerate}[label=(\roman*),leftmargin=2em]
-\item For $N=5$, $E_{\Lj}(X^{(5)*})$ lies strictly inside the $160$-bit exact rational Krawczyk stationary energy interval of Table~\ref{tab:p1-krawczyk} (width $5.70\times10^{-24}$, rounded decimal $-7.17802375450776616355$), satisfying the certified lower bound $L_{5}=-1{,}435{,}604{,}751/200{,}000{,}000=-7.178023755$. Its canonical weak-edge complement has $7$ nearest-neighbour bonds (two-row trapezoid geometry).
-\item For $N=6$, $E_{\Lj}(X^{(6)*})$ lies strictly inside the $160$-bit exact rational Krawczyk stationary energy interval of Table~\ref{tab:p1-krawczyk} (width $3.65\times10^{-21}$, rounded decimal $-9.35827434900505826316$), satisfying $L_{6}=-187{,}165{,}487/20{,}000{,}000=-9.358274350$. Its canonical weak-edge complement has $9$ nearest-neighbour bonds (centred hexagon with one ring vacancy).
+\item For $N=5$, the global minimum energy satisfies the kernel-proved rational lower bound $E_{\Lj}^{*}(5)\ge L_{5}=-1{,}435{,}604{,}751/200{,}000{,}000=-7.178023755$. Its canonical weak-edge complement has $7$ nearest-neighbour bonds (two-row trapezoid geometry).
+\item For $N=6$, the global minimum energy satisfies the kernel-proved rational lower bound $E_{\Lj}^{*}(6)\ge L_{6}=-187{,}165{,}487/20{,}000{,}000=-9.358274350$. Its canonical weak-edge complement has $9$ nearest-neighbour bonds (centred hexagon with one ring vacancy).
 \item For $N=7$, the unique global minimizer $X^{(7)*}$ is rigorously certified to possess exact $C_{6v}$ point-group symmetry: one central particle surrounded by six outer particles at the vertices of a regular hexagon of radius
 \[
 R^{*}=\left(\frac{11{,}952{,}857}{12{,}211{,}776}\right)^{1/6}\approx 0.9964346372553197,
@@ -392,14 +393,18 @@ yielding the exact closed-form rational global minimum energy
 \begin{equation}\label{eq:p1-E7}
 E_{\Lj}^{*}(7)=-\frac{\left(12+\dfrac{6}{3^{3}}+\dfrac{3}{4^{3}}\right)^{2}}{12+\dfrac{6}{3^{6}}+\dfrac{3}{4^{6}}}=-\frac{149{,}827{,}467}{11{,}952{,}857}\approx -12.53486651768694296267,
 \end{equation}
-which lies strictly inside the certified $160$-bit Krawczyk interval of width $3.74\times10^{-20}$ and satisfies $L_{7}=-6{,}267{,}433{,}259/500{,}000{,}000=-12.534866518$.
+which also gives the rational lower bound $L_{7}=-6{,}267{,}433{,}259/500{,}000{,}000=-12.534866518$.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof of Theorem~\ref{thm:p1-main}]
-The proof is by induction on $N=4,5,6,7$ from the exact base $L_{2}=-1$, $L_{3}=-3$ of Proposition~\ref{prop:p1-base}. Put $L_{1}:=0$ and fix $N$; assume the lower bounds $L_{k}\le\inf_{\mathcal{C}_{k}}E_{\Lj}$ are known for $2\le k<N$. The existence of a minimizer is proved first, without using the stationary separation lemma (so that there is no circularity).
+\begin{remark}[External $160$-bit Krawczyk enclosures]\label{rem:p1-krawczyk-replay}
+The $160$-bit exact rational Krawczyk stationary energy intervals of Table~\ref{tab:p1-krawczyk}, of widths $9.87\times10^{-26}$ ($N=4$), $5.70\times10^{-24}$ ($N=5$), $3.65\times10^{-21}$ ($N=6$) and $3.74\times10^{-20}$ ($N=7$), together with the rounded decimal values quoted there, are conclusions of the independent solver-free exact-rational replay archived at Zenodo DOI \texttt{10.5281/zenodo.25580806}. They are not Lean theorem conclusions and enter no Lean proof. The Lean kernel proves the coarser rational lower bounds $L_N$ named in Theorem~\ref{thm:p1-main} and, for $N=7$, the exact closed-form energy \eqref{eq:p1-E7}.
+\end{remark}
 
-By Lemma~\ref{lem:p1-witness}, there is a rational witness $X^{(N)}\in\mathcal{C}_{N}$ with $E_{\Lj}(X^{(N)})<U_{N}$, so $\inf_{\mathcal{C}_{N}}E_{\Lj}\le E_{\Lj}(X^{(N)})<U_{N}$. The certified bounds satisfy $U_{N}<L_{N-1}$ for $N=4,5,6,7$ (for instance $U_{4}=-5.07342085845<-3=L_{3}$, $U_{5}=-7.17802375449<-5.073420859=L_{4}$, $U_{6}=-9.35827434899<-7.178023755=L_{5}$, $U_{7}=-12.53486651767<-9.358274350=L_{6}$), and the finitely many partitions of $N\le7$ into at least two parts have $\sum_{j}L_{|I_{j}|}\ge L_{N-1}>U_{N}$ for $L_{1}=0$.
+\begin{proof}[Proof of Theorem~\ref{thm:p1-main}]
+The proof is by induction on $N=4,5,6,7$ from the exact base $L_{2}=-1$, $L_{3}=-3$ of Proposition~\ref{prop:p1-base}. Fix $N$ and assume the lower bounds $L_{k}\le\inf_{\mathcal{C}_{k}}E_{\Lj}$ are known for $2\le k<N$. The existence of a minimizer is proved first, without using the stationary separation lemma (so that there is no circularity).
+
+By Lemma~\ref{lem:p1-witness}, there is a rational witness $X^{(N)}\in\mathcal{C}_{N}$ with $E_{\Lj}(X^{(N)})<U_{N}$, so $\inf_{\mathcal{C}_{N}}E_{\Lj}\le E_{\Lj}(X^{(N)})<U_{N}$. The inductive lower bounds used here are kernel theorems: $L_{2}=-1$ (unit dimer), $L_{3}=-3$ (\leanm{lj2d_3_global_min_and_unique}), $L_{4}=-5073420859/10^{9}$ (\leanm{lj4_subcluster_lower}), $L_{5}=-1435604751/(2\cdot10^{8})$ (\leanm{lj5_subcluster_lower}), and $L_{6}=-187165487/(2\cdot10^{7})$ (\leanm{lj6_subcluster_lower}). Together with the witness ceilings of Lemma~\ref{lem:p1-witness} they satisfy $U_{N}<L_{N-1}$ for $N=4,5,6,7$ (for instance $U_{4}=-5.07342085845<-3=L_{3}$, $U_{5}=-7.17802375449<-5.073420859=L_{4}$, $U_{6}=-9.35827434899<-7.178023755=L_{5}$, $U_{7}=-12.53486651767<-9.358274350=L_{6}$); hence, with $L_{1}:=0$, the finitely many partitions of $N\le7$ into at least two parts have $\sum_{j}L_{|I_{j}|}\ge L_{N-1}>U_{N}$.
 
 Let $(X^{(m)})$ be a minimizing sequence in $\mathcal{C}_{N}$; discarding finitely many terms we may assume $E_{\Lj}(X^{(m)})\le U_{N}$. Translate each configuration so that its first particle is at the origin; translation leaves $E_{\Lj}$ unchanged. If the translated sequence were unbounded, then after passing to a subsequence we could partition the indices into nonempty clusters $I_{1},\dots,I_{s}$, $s\ge2$, such that intra-cluster distances stay bounded while every inter-cluster distance tends to $+\infty$. Within each cluster the energy is bounded below by $L_{|I_{j}|}$, and all cross-cluster pair energies tend to $0$ because $\VLj(r)\to0$ as $r\to\infty$. Hence
 \[
@@ -407,7 +412,7 @@ Let $(X^{(m)})$ be a minimizing sequence in $\mathcal{C}_{N}$; discarding finite
 \]
 contradicting $E_{\Lj}(X^{(m)})\le U_{N}$. Thus the translated minimizing sequence is bounded; by Bolzano--Weierstrass it has a convergent subsequence with limit $X^{*}$. If $X^{*}$ were not collision-free, some pair distance would tend to $0$, and $\VLj(r)=r^{-12}-2r^{-6}\to+\infty$ while every other pair energy is at least $-1$, forcing the subsequence energy to $+\infty$ and contradicting $E_{\Lj}\le U_{N}$. Hence $X^{*}\in\mathcal{C}_{N}$ and continuity gives $E_{\Lj}(X^{*})=\inf_{\mathcal{C}_{N}}E_{\Lj}$: a global minimizer exists. Since $\mathcal{C}_{N}$ is open and $E_{\Lj}$ is smooth there, every global minimizer is stationary (\leanm{global_minimizer_stationary} in Lean), and every global minimizer lies in the nonempty sublevel set $\mathcal{S}_{N}=\{X\in\mathcal{C}_{N}:E_{\Lj}(X)\le U_{N}\}$ because $\inf_{\mathcal{C}_{N}}E_{\Lj}\le E_{\Lj}(X^{(N)})<U_{N}$.
 
-Now invoke the stationary separation lemma (Lemma~\ref{lem:p1-separation}): every stationary point $X\in\mathcal{S}_{N}$ has all pairwise distances at least $r_{\min}=2237/2500$ and satisfies $\operatorname{diam}(X)\le D_{N}$ (a bound on each configuration; since $E_{\Lj}$ is translation invariant, $\mathcal{S}_{N}$ itself is unbounded and becomes bounded only after the translation is fixed, e.g.\ by $x_{1}=0$ as above); hence the weak graph $G(X)$ of any stationary point has at most $m_{\max}$ edges. The weak-graph census (Lemma~\ref{lem:p1-census}) leaves only the candidate weak graph $G_{\mathrm{cand}}^{(N)}$ after $k$-vertex deletion and exact semidefinite exclusion. On the candidate weak graph, the localization argument of Lemma~\ref{lem:p1-localization} shows that every stationary point of $E_{\Lj}$ in $\mathcal{S}_{N}$ with weak graph $G_{\mathrm{cand}}^{(N)}$ is congruent to a point $Y^{*}+D$ of the rigidity ball, on which $E_{\Lj}(Y^{*}+D)>E_{\Lj}(Y^{*})$ for $D\ne0$. A global minimizer is such a stationary point and satisfies $E_{\Lj}(Y^{*}+D)\le E_{\Lj}(Y^{*})$, so $D=0$: every global minimizer is congruent to $Y^{*}$, whence the global minimizer is unique modulo $\E(2)\times S_{N}$. For $N=7$, the wheel-automorphism containment of Theorem~\ref{thm:p1-hexagon} identifies it as the $C_{6v}$ centred regular hexagon and yields the closed form~\eqref{eq:p1-E7}; rounding the certified stationary energy intervals down gives the bounds $L_{N}$ and completes the induction.
+Now invoke the stationary separation lemma (Lemma~\ref{lem:p1-separation}): every stationary point $X\in\mathcal{S}_{N}$ has all pairwise distances at least $r_{\min}=2237/2500$ and satisfies $\operatorname{diam}(X)\le D_{N}$ (a bound on each configuration; since $E_{\Lj}$ is translation invariant, $\mathcal{S}_{N}$ itself is unbounded and becomes bounded only after the translation is fixed, e.g.\ by $x_{1}=0$ as above); hence the weak graph $G(X)$ of any stationary point has at most $m_{\max}$ edges. The weak-graph census (Lemma~\ref{lem:p1-census}) leaves only the candidate weak graph $G_{\mathrm{cand}}^{(N)}$ after $k$-vertex deletion and exact semidefinite exclusion. On the candidate weak graph, the localization argument of Lemma~\ref{lem:p1-localization} shows that every stationary point of $E_{\Lj}$ in $\mathcal{S}_{N}$ with weak graph $G_{\mathrm{cand}}^{(N)}$ is congruent to a point $Y^{*}+D$ of the rigidity ball, on which $E_{\Lj}(Y^{*}+D)>E_{\Lj}(Y^{*})$ for $D\ne0$. A global minimizer is such a stationary point and satisfies $E_{\Lj}(Y^{*}+D)\le E_{\Lj}(Y^{*})$, so $D=0$: every global minimizer is congruent to $Y^{*}$, whence the global minimizer is unique modulo $\E(2)\times S_{N}$. For $N=7$, the wheel-automorphism containment of Theorem~\ref{thm:p1-hexagon} identifies it as the $C_{6v}$ centred regular hexagon and yields the closed form~\eqref{eq:p1-E7}; together with the kernel lower bounds named above, this completes the induction.
 \end{proof}
 
 \begin{proposition}[Self-contained inductive base and re-proof of $N=4$]\label{prop:p1-base}
@@ -462,7 +467,7 @@ $^{\ddagger}$Only $N=7$ is assigned a formally verified point group ($C_{6v}$); 
 
 \begin{table}[t]
 \centering
-\caption{Verbatim $160$-bit exact rational Krawczyk stationary energy endpoints (lower and upper). For $N=7$, $E_{\Lj}^{*}(7)=-149{,}827{,}467/11{,}952{,}857$ is verified in exact rational arithmetic to lie strictly between the endpoints.}
+\caption{Verbatim $160$-bit exact rational Krawczyk stationary energy endpoints (lower and upper), produced by the independent solver-free replay (not Lean theorems). For $N=7$, $E_{\Lj}^{*}(7)=-149{,}827{,}467/11{,}952{,}857$ is verified in exact rational arithmetic to lie strictly between the endpoints.}
 \label{tab:p1-krawczyk}
 \tiny
 \setlength{\tabcolsep}{4pt}
@@ -688,7 +693,7 @@ which is strict quadratic growth around $Y^{*}$ on the ball. The certificate bou
 For the global closure, the localization branch-and-bound partitions the entire ordered gauge sublevel set into finitely many leaves. Every non-localized leaf is excluded by one of the certified pruning tests above---an exact dual energy lower bound exceeding $U_{N}$, a strict Farkas infeasibility certificate, or analytic planar/order infeasibility---while every surviving leaf is mapped by orthogonal Procrustes alignment to the unique ordered reference orbit of $Y^{*}$ and lies, after alignment, in the Frobenius ball of radius $R_{\max}$ around $Y^{*}$. Thus every stationary point of $E_{\Lj}$ in $\mathcal{S}_{N}$ with weak graph $G_{\mathrm{cand}}^{(N)}$ is congruent to a point $Y^{*}+D$ of that ball. A global minimizer $X$ is such a stationary point and satisfies $E_{\Lj}(X)\le E_{\Lj}(Y^{*})$; the growth inequality forces $D=0$, so every global minimizer is congruent to $Y^{*}$ and the global minimizer is unique modulo $\E(2)\times S_{N}$. All $322$ leaves are accounted for with zero open leaves.
 \end{proof}
 
-Rounding each certified stationary energy lower endpoint downward to nine decimal places yields $L_{N}$ for the next inductive step. The solver-free replay and finite audits of the certificate layer are collected in Section~\ref{sec:p1-verification}.
+The solver-free replay rounds each certified stationary energy lower endpoint downward to nine decimal places to propose the $L_{N}$ values; inside the kernel these lower bounds are established independently by \leanm{lj4_subcluster_lower}, \leanm{lj5_subcluster_lower}, and \leanm{lj6_subcluster_lower}. The replay and finite audits of the certificate layer are collected in Section~\ref{sec:p1-verification}.
 
 \begin{table}[t]
 \centering
@@ -729,10 +734,10 @@ An explicit, auditable delineation of the trusted computing base (TCB) is centra
 
 \subsection{Lean statements and copy-free formalization details}\label{sec:p1-lean}
 
-All statements live in the namespace \leanm{MorseAnd2DLJ}. The type \leanm{Config 2 N} consists of planar $N$-point configurations and \leanm{ljEnergy 2 N} is the untruncated energy~\eqref{eq:p1-energy}. \leanm{GlobalMinimizer E X} means that $X$ is collision-free and $E(X)\le E(Z)$ for every collision-free $Z$; \leanm{congruent X Y} means that $Y$ is obtained from $X$ by a relabeling of the particles followed by a rigid motion of the plane. For each $N\in\{4,5,6,7\}$ the kernel proves:
+All statements live in the namespace \leanm{MorseAnd2DLJ}. The type \leanex{Config 2 N} consists of planar $N$-point configurations and \leanex{ljEnergy 2 N} is the untruncated energy~\eqref{eq:p1-energy}. \leanex{GlobalMinimizer E X} means that $X$ is collision-free and $E(X)\le E(Z)$ for every collision-free $Z$; \leanex{congruent X Y} means that $Y$ is obtained from $X$ by a relabeling of the particles followed by a rigid motion of the plane. For each $N\in\{4,5,6,7\}$ the kernel proves:
 \begin{itemize}[leftmargin=1.6em]
-\item \leanm{lj4_global_minimizer_exists}, \leanm{lj5_global_minimizer_exists}, \leanm{lj6_global_minimizer_exists}, \leanm{lj7_global_minimizer_exists}: some $X$ satisfies \leanm{GlobalMinimizer (ljEnergy 2 N) X} and $E_{\Lj}(X)\le U_{N}$, with the witness ceiling $U_{N}$ of Table~\ref{tab:p1-leanstats};
-\item \leanm{lj4_global_minimizer_unique}, \leanm{lj5_global_minimizer_unique}, \leanm{lj6_global_minimizer_unique}, \leanm{lj7_global_minimizer_unique}: any two global minimizers $X$ and $Y$ satisfy \leanm{congruent X Y}.
+\item \leanm{lj4_global_minimizer_exists}, \leanm{lj5_global_minimizer_exists}, \leanm{lj6_global_minimizer_exists}, \leanm{lj7_global_minimizer_exists}: some $X$ satisfies \leanex{GlobalMinimizer (ljEnergy 2 N) X} and $E_{\Lj}(X)\le U_{N}$, with the witness ceiling $U_{N}$ of Table~\ref{tab:p1-leanstats};
+\item \leanm{lj4_global_minimizer_unique}, \leanm{lj5_global_minimizer_unique}, \leanm{lj6_global_minimizer_unique}, \leanm{lj7_global_minimizer_unique}: any two global minimizers $X$ and $Y$ satisfy \leanex{congruent X Y}.
 \end{itemize}
 Neither theorem has a hypothesis beyond its statement. For $N=7$ the kernel also proves \leanm{lj7_global_minimizer_shape} (every global minimizer is congruent to the centred regular hexagon \leanm{Seven.reference}), \leanm{lj7_hexagon_global_minimizer}, \leanm{lj7_hexagon_energy} ($E_{\Lj}=-149{,}827{,}467/11{,}952{,}857$ at the hexagon), and \leanm{lj7_energy_lower_bound} ($E_{\Lj}^{*}(7)\le E_{\Lj}(X)$ for every collision-free $X$). The lower bounds that drive the induction are the kernel theorems \leanm{lj4_subcluster_lower}, \leanm{lj5_subcluster_lower}, and \leanm{lj6_subcluster_lower}.
 
@@ -747,16 +752,16 @@ Neither theorem has a hypothesis beyond its statement. For $N=7$ the kernel also
 Trust Layer & Scope and Core Artifacts & Verified Evidence & Explicit Boundary \& Limitations \\
 \midrule
 \textbf{Layer A: Lean~4.36.0 kernel proof (trusted base)}\newline
-{\tiny\leanm{autoImplicit = false}, \leanm{relaxedAutoImplicit = false}} &
+{\tiny\leanex{autoImplicit = false}, \leanex{relaxedAutoImplicit = false}} &
 Import closure of the four top-level modules \leanm{LJ4Complete}, \leanm{LJ5Unique}, \leanm{LJ6Complete}, \leanm{LJ7Complete}: $584$ modules, $125{,}116$ lines. The foundation modules \leanm{GeneralSoundnessKernel}, \leanm{GeneralRigidityUniqueness}, and \leanm{LJ2DSeparationAndWitness} supply the general soundness, rigidity, and separation lemmas; the per-$N$ modules instantiate them with the concrete data: witnesses, separation and diameter bounds, weak-graph census, $190$ exclusions ($171$ along archived trees, $19$ direct), $4$ localizations, attainment, and assembly. &
-Eight top-level theorems \leanm{ljN_global_minimizer_exists} and \leanm{ljN_global_minimizer_unique}; \path{scripts/verify_axioms.sh} reports only \leanm{[propext, Classical.choice, Quot.sound]}; \textbf{0 \leanm{sorry}}, \textbf{0 \leanm{native_decide}}, \textbf{0 custom axioms}, no IO and no external process. Archive data enter only as Lean literals, for the $171$ tree-based exclusions; the other $19$ exclusions are direct inequalities. No file is read. &
+Eight top-level theorems \leanm{ljN_global_minimizer_exists} and \leanm{ljN_global_minimizer_unique}; \path{scripts/verify_axioms.sh} reports only \leanex{[propext, Classical.choice, Quot.sound]}; \textbf{0 \leanm{sorry}}, \textbf{0 \leanm{native_decide}}, \textbf{0 custom axioms}, no IO and no external process. Archive data enter only as Lean literals, for the $171$ tree-based exclusions; the other $19$ exclusions are direct inequalities. No file is read. &
 Trusts the Lean kernel and the Mathlib definitions of $\R$, matrices, and finite types. Minimality is quantified over \leanm{CollisionFree} configurations because Mathlib sets $0^{-1}=0$. The $160$-bit Krawczyk widths of Table~\ref{tab:p1-krawczyk} are not Lean theorems; Lean proves the coarser enclosures of Table~\ref{tab:p1-leanstats}. \\
 \addlinespace[3pt]
 \textbf{Layer B: Independent exact Python replay (outside TCB)}\newline
 (\path{verify_lj2d_4_7.py}; Zenodo DOI 10.5281/zenodo.25580806) &
 Executed under \texttt{python3.12 -B -S} with \leanm{NoClarabel} at \leanm{sys.meta_path[0]}; pure standard-library \leanm{fractions.Fraction} plus $160$-bit outward-rounded dyadic arithmetic replaying all $N=4$--$7$ witnesses, Tier-3 separation, Burnside census, $190$ exclusion trees, $4$ localization trees, and $N=7$ $C_{6v}$ symmetry. &
-\leanm{status = "verified"}, \leanm{clarabel_imported = false}, \leanm{total_failures = 0}; $443.15\,\mathrm{s}$ (4 workers), $150{,}580\,\mathrm{KiB}$ peak RSS; $198/198$ SHA-256 matches; $0$ violations across the finite \leanm{row_family_soundness} sampling, \leanm{separation_identities}, and $8{,}718{,}016$ endpoint/corner \leanm{archive_box_audit} checks (finite checks, not a proof of row-family validity; see Table~\ref{tab:p1-rowfamily}). &
-Not used by the main theorems. Trusts the CPython interpreter, standard-library integer/\leanm{Fraction} arithmetic, and correctness of the replay and model-construction code. Clarabel is used solely offline to propose duals. The report flags \leanm{open_leaves = 0}, \leanm{graph_localization_proved = true}, \leanm{uniqueness_proved = true} are literals written by \leanm{verify_lj2d_4_7.py}, not derived quantities; the substantive checks preceding them are structural (each leaf closure in the allowed set, localized leaves $>0$, \leanm{reference_orbits_ordered = 1}). \\
+\leanex{status = "verified"}, \leanex{clarabel_imported = false}, \leanex{total_failures = 0}; $443.15\,\mathrm{s}$ (4 workers), $150{,}580\,\mathrm{KiB}$ peak RSS; $198/198$ SHA-256 matches; $0$ violations across the finite \leanm{row_family_soundness} sampling, \leanm{separation_identities}, and $8{,}718{,}016$ endpoint/corner \leanm{archive_box_audit} checks (finite checks, not a proof of row-family validity; see Table~\ref{tab:p1-rowfamily}). &
+Not used by the main theorems. Trusts the CPython interpreter, standard-library integer/\leanm{Fraction} arithmetic, and correctness of the replay and model-construction code. Clarabel is used solely offline to propose duals. The report flags \leanex{open_leaves = 0}, \leanex{graph_localization_proved = true}, \leanex{uniqueness_proved = true} are literals written by \leanm{verify_lj2d_4_7.py}, not derived quantities; the substantive checks preceding them are structural (each leaf closure in the allowed set, localized leaves $>0$, \leanex{reference_orbits_ordered = 1}). \\
 \addlinespace[3pt]
 \textbf{Layer C: External paper constants} &
 \textbf{None} (zero external paper constant dependencies). &
@@ -811,7 +816,7 @@ Fourth, the companion Morse module that shares the \leanm{MorseAnd2DLJ} director
 
 \subsection{Solver-free exact rational replay and finite audit checks}\label{sec:p1-replay}
 
-This subsection describes the independent Python cross-check of Part~I. The main theorems do not depend on it: they are proved in the Lean kernel (Section~\ref{sec:p1-verification}). The certificates it replays are public as Zenodo DOI \href{https://doi.org/10.5281/zenodo.25580806}{10.5281/zenodo.25580806}~\cite{LJ2DCertArchive}. To decouple the replay from Clarabel, NumPy, and all floating-point libraries, the standalone verifier \path{verify_lj2d_4_7.py} (distributed at \path{studies/morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py}) executes under \texttt{python3.12 -B -S} (disabling bytecode caches and blocking third-party \texttt{site-packages}), installs a \leanm{NoClarabel} import interceptor at \leanm{sys.meta_path[0]}, enforces a per-process virtual memory cap (\leanm{RLIMIT_AS = 1.1875 GiB}), and pins all numerical thread variables to~$1$. Using only standard-library exact \leanm{fractions.Fraction} and self-contained $160$-bit integer dyadic arithmetic, a single offline author-run completes with \leanm{status = "verified"}, \leanm{clarabel_imported = false}, \leanm{total_failures = 0}, wall-clock time $443.15\,\mathrm{s}$ (4 processes), and peak RSS $150{,}580\,\mathrm{KiB}$ ($147.05\,\mathrm{MiB}$ / $154.19\,\mathrm{MB}$). Alongside full replay of all $198$ SHA-256-verified certificate files, the verifier runs three finite audit checks (each reported with zero violations):
+This subsection describes the independent Python cross-check of Part~I. The main theorems do not depend on it: they are proved in the Lean kernel (Section~\ref{sec:p1-verification}). The certificates it replays are public as Zenodo DOI \href{https://doi.org/10.5281/zenodo.25580806}{10.5281/zenodo.25580806}~\cite{LJ2DCertArchive}. To decouple the replay from Clarabel, NumPy, and all floating-point libraries, the standalone verifier \path{verify_lj2d_4_7.py} (distributed at \path{studies/morse8-global-optimality/evidence/m8_engine/lj2d/verify_lj2d_4_7.py}) executes under \texttt{python3.12 -B -S} (disabling bytecode caches and blocking third-party \texttt{site-packages}), installs a \leanm{NoClarabel} import interceptor at \leanm{sys.meta_path[0]}, enforces a per-process virtual memory cap (\leanex{RLIMIT_AS = 1.1875 GiB}), and pins all numerical thread variables to~$1$. Using only standard-library exact \leanm{fractions.Fraction} and self-contained $160$-bit integer dyadic arithmetic, a single offline author-run completes with \leanex{status = "verified"}, \leanex{clarabel_imported = false}, \leanex{total_failures = 0}, wall-clock time $443.15\,\mathrm{s}$ (4 processes), and peak RSS $150{,}580\,\mathrm{KiB}$ ($147.05\,\mathrm{MiB}$ / $154.19\,\mathrm{MB}$). Alongside full replay of all $198$ SHA-256-verified certificate files, the verifier runs three finite audit checks (each reported with zero violations):
 \begin{itemize}[leftmargin=1.6em]
 \item \leanm{row_family_soundness} ($7.74\,\mathrm{s}$): evaluates every inequality family, PSD cone, virial identity, force-projection identity, and orbit-averaged lift across $1{,}024$ physical planar configurations ($0$ violations);
 \item \leanm{separation_identities} ($0.69\,\mathrm{s}$): audits axial-force ($1{,}536$ checks), axial-geometry ($3{,}072$), field-slack ($512$), profile-slack ($256$), and background-slack ($256$) identities across $128$ configurations ($0$ violations);
@@ -938,12 +943,12 @@ Parts~I and III treat the potential \eqref{eq:lj} at fixed particle number witho
 
 \subsection{The question}\label{sec:p2-question}
 
-Let $\Tri=\Z u_{1}+\Z u_{2}$ with $u_{1}=(1,0)$ and $u_{2}=(\tfrac12,\tfrac{\sqrt3}{2})$, and $q(m,n)=\|mu_{1}+nu_{2}\|^{2}=m^{2}+mn+n^{2}$ as in \eqref{eq:qform}. With the normalisation \eqref{eq:lj}, the unordered-pair energy \eqref{eq:energy} of a finite collision-free configuration is $E_{\Lj}(X)=\sum_{i<j}\VLj(|x_{i}-x_{j}|)$. On the $a$-scaled lattice $a\Tri$ the energy per particle is \eqref{eq:elat}; its unique minimiser is $\astarr=(Z_{A_2}(12)/Z_{A_2}(6))^{1/6}$ with value $\etri=e(\astarr)$ of \eqref{eq:astar}. Numerically $Z_{A_2}(6)=6.3758815527\ldots$, $Z_{A_2}(12)=6.0098139279\ldots$, $\astarr=0.9901936363\ldots$, and
+Let $\Tri=\Z u_{1}+\Z u_{2}$ with $u_{1}=(1,0)$ and $u_{2}=(\tfrac12,\tfrac{\sqrt3}{2})$, and $q(m,n)=\|mu_{1}+nu_{2}\|^{2}=m^{2}+mn+n^{2}$ as in \eqref{eq:qform}. With the normalisation \eqref{eq:lj}, the unordered-pair energy \eqref{eq:energy} of a finite collision-free configuration is $E_{\Lj}(X)=\sum_{i<j}\VLj(|x_{i}-x_{j}|)$. On the $a$-scaled lattice $a\Tri$ the energy per particle is \eqref{eq:elat}; its unique minimiser is $\astarr=(Z_{A_2}(12)/Z_{A_2}(6))^{1/6}$ with value $\etri=e(\astarr)$ of \eqref{eq:astar}. Numerically $Z_{A_2}(6)=6.3758815528298469\ldots$, $Z_{A_2}(12)=6.0098139279\ldots$, $\astarr=0.9901936363\ldots$, and
 \begin{equation}\label{eq:p2-etri-value}
-\etri=-3.382123478611066\ldots,\qquad |\VLj(\astarr)|=0.996289772065\ldots .
+\etri=-3.382123478611066\ldots,\qquad |\VLj(\astarr)|=0.9962897720635265\ldots .
 \end{equation}
 
-The exponent $\tfrac12$ is the standard surface-versus-volume scaling: an $N$-particle patch in two dimensions has $O(\sqrt{N})$ boundary particles, so a surface energy proportional to unsatisfied bonds grows like $\sqrt{N}$. For short-range potentials this heuristic is a theorem, most completely by Theil \cite{Theil2006} in two dimensions and Flatley--Theil \cite{FlatleyTheil2015} in three; see \cite{AuYeungFrieseckeSchmidt2012} for the Wulff formulation and \cite{BlancLewin2015} for the general landscape. For the untruncated $(12,6)$ potential no such bound was available before Part~II; we supply one on the lattice, with explicit constants. The published literature treats free-density crystallization for the untruncated two-dimensional Lennard--Jones potential as open \cite{BlancLewin2015,BeterminZhang2015}; Part~III of this monograph resolves the bulk and periodic parts of that problem, but Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} do not depend on that bulk result. The bound of Theorem~\ref{thm:p2-A} is sharp at $N=1$ to within $3.68\times10^{-6}$; it is not the sharp asymptotic Wulff surface tension.
+The exponent $\tfrac12$ is the standard surface-versus-volume scaling: an $N$-particle patch in two dimensions has $O(\sqrt{N})$ boundary particles, so a surface energy proportional to unsatisfied bonds grows like $\sqrt{N}$. For short-range potentials this heuristic is a theorem, most completely by Theil \cite{Theil2006} in two dimensions and Flatley--Theil \cite{FlatleyTheil2015} in three; see \cite{AuYeungFrieseckeSchmidt2012} for the Wulff formulation and \cite{BlancLewin2015} for the general landscape. For the untruncated $(12,6)$ potential no such bound was available before Part~II; we supply one on the lattice, with explicit constants. The published literature treats free-density crystallization for the untruncated two-dimensional Lennard--Jones potential as open \cite{BlancLewin2015,BeterminZhang2015}; Part~III of this monograph resolves the bulk and periodic parts of that problem; Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} do not depend on those crystallization theorems or on the strict Fourier certificate, although they reuse the lattice-series and certified-constant lemmas of Part~III (Section~\ref{sec:verification-developments}). The bound of Theorem~\ref{thm:p2-A} is sharp at $N=1$ to within $3.68\times10^{-6}$; it is not the sharp asymptotic Wulff surface tension.
 
 \subsection{Main results}\label{sec:p2-main-results}
 
@@ -1071,7 +1076,7 @@ Proposition~\ref{prop:p2-S} is \leanm{lj2d_proposition_s}; its four clauses are 
 The following boundary is part of the results.
 
 \begin{enumerate}[label=\textup{(S\arabic*)},leftmargin=2.0em,itemsep=3pt,topsep=3pt]
-\item \textbf{Lattice subsets only (Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum}).} Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} concern finite subsets of the \emph{fixed} lattice $\astarr\Tri$. The machine-readable scope record in \path{studies/lj2d-crystallization/evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json} carries \leanm{"off_lattice": false}. No statement is made there about arbitrary $N$-point configurations $X\subset\R^{2}$, and none is implied: these theorems do not give $E_{\Lj}(X)\ge N\etri+c\sqrt{N}$ for general $X$, which would require a compactness or rigidity argument. The separate Proposition~\ref{prop:p2-S} assembles shell equalities for the strict certificate constructed in Part~III; as explained in Section~\ref{sec:p2-exactshells}, a strict certificate itself yields the off-lattice inequality $E_{\Lj}(X)\ge N\etri$ for every finite collision-free configuration, and Proposition~\ref{prop:p2-S} is independent of Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum}.
+\item \textbf{Lattice subsets only (Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum}).} Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} concern finite subsets of the \emph{fixed} lattice $\astarr\Tri$. The machine-readable scope record in \path{studies/lj2d-crystallization/evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json} carries \leanex{"off_lattice": false}. No statement is made there about arbitrary $N$-point configurations $X\subset\R^{2}$, and none is implied: these theorems do not give $E_{\Lj}(X)\ge N\etri+c\sqrt{N}$ for general $X$, which would require a compactness or rigidity argument. The separate Proposition~\ref{prop:p2-S} assembles shell equalities for the strict certificate constructed in Part~III; as explained in Section~\ref{sec:p2-exactshells}, a strict certificate itself yields the off-lattice inequality $E_{\Lj}(X)\ge N\etri$ for every finite collision-free configuration, and Proposition~\ref{prop:p2-S} is independent of Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum}.
 \item \textbf{Not the Wulff constant.} Theorem~\ref{thm:p2-A} is an unconditional lower bound, not the sharp asymptotic surface tension and not claimed asymptotically optimal. Hexagonal clusters have excess divided by $\sqrt{N}$ increasing to $\approx4.47$ (Table~\ref{tab:p2-hex}), so $3.9053$ captures about $87.4\%$ of that benchmark; the figure $4.47$ is a finite-size extrapolation for orientation only, not a theorem, and no assertion is made that hexagonal clusters are asymptotically optimal.
 \item \textbf{Scale.} Figure~\ref{fig:geometry} summarises the potential, the lattice scale and the certified bounds. The scale $\astarr$ is fixed. For any $a>0$ with every shell of $a\Tri$ attractive (e.g.\ $a\ge1$), the same argument gives $E_{\Lj}(aT)-Ne(a)\ge\tfrac13(-e(a))\sqrt{12N-3}$, and $-e(a)$ is maximised at $a=\astarr$; only $a=\astarr$ is formalized.
 \item \textbf{What remains open.} (i) An $O(\sqrt{N})$ surface-energy lower bound for arbitrary off-lattice $X\subset\R^{2}$. (ii) Defect-free finite-$N$ monocrystalline rigidity, i.e.\ that an individual finite-$N$ ground state is a rigid patch rather than a polycrystal with $o(N)$ defects. (iii) Sharp Wulff-shape convergence and the true surface tension. (iv) The three-dimensional problem, where even the bulk constant is unknown.
@@ -1091,10 +1096,14 @@ A \emph{site} is $p=(m,n)\in\Z^{2}$ (\leanm{Site}) with physical position $\iota
 \end{equation}
 
 \begin{definition}[Bond weights]\label{def:p2-bond}
-For $d\in\Z^{2}$, the \emph{bond weight} is $\bond(d)=-\VLj(\|\iota(d)\|)$ (\leanm{bond}). If $d\neq0$ then $\bond(d)>0$ (\leanm{bond_pos}), and $\bond(0)=0$.
+For $d\in\Z^{2}$, the \emph{bond weight} is the piecewise function
+\[
+\bond(d):=\begin{cases}0,&d=0,\\ -\VLj(\|\iota(d)\|),&d\neq0,\end{cases}
+\]
+(\leanm{bond}); in particular $\bond(0)=0$ (\leanm{bond_zero}), and if $d\neq0$ then $\bond(d)>0$ (\leanm{bond_pos}).
 \end{definition}
 
-For $q=q(d)\ge1$ and $t=\astarrp{-6}=Z_{A_2}(6)/Z_{A_2}(12)\in(1,2)$, the bond weight is $2t/q^{3}-t^{2}/q^{6}=t(2q^{3}-t)/q^{6}$. It is strictly positive exactly when $t<2q^{3}$, so every nonzero shell is attractive at $\astarr$.
+For $d\neq0$, write $q=q(d)\ge1$ and $t=\astarrp{-6}=Z_{A_2}(6)/Z_{A_2}(12)\in(1,2)$; the bond weight is $2t/q^{3}-t^{2}/q^{6}=t(2q^{3}-t)/q^{6}$. It is strictly positive exactly when $t<2q^{3}$, so every nonzero shell is attractive at $\astarr$.
 
 \begin{definition}[Cut]\label{def:p2-cut}
 For finite $T\subset\Z^{2}$ the \emph{cut} is
@@ -1321,7 +1330,7 @@ E_{\Lj}(T)-N\etri=\cut(T)\;\ge\;\tfrac12|\VLj(\astarr)|\,\bnd(T)\;\ge\;\tfrac12|
 \]
 which is \eqref{eq:p2-thmC-prime}. For \eqref{eq:p2-thmC}, \leanm{nearest_bond_bounds} supplies $0.996289772\le|\VLj(\astarr)|\le1$ and $\sqrt3\ge1.7320508075$, whence
 \[
-\tfrac12|\VLj(\astarr)|\cdot4\sqrt3\;\ge\;2\cdot0.996289772\cdot1.7320508075=3.4512490083\ldots\;\ge\;\frac{3451249}{10^{6}},
+\tfrac12|\VLj(\astarr)|\cdot4\sqrt3\;\ge\;2\cdot0.996289772\cdot1.7320508075=3.45124900819\ldots\;\ge\;\frac{3451249}{10^{6}},
 \]
 and the offset $-\tfrac12$ follows from $|\VLj(\astarr)|\le1$. The kernel closes the chain \leanm{nearest_surface_rational} by linear arithmetic.
 \end{proof}
@@ -1522,7 +1531,7 @@ The comparison in Theorem~\ref{thm:p2-allshell-lower} uses termwise domination o
 
 This section records the shell equalities of a strict certificate and a Fourier representation of the cut. Those results are separate from the lattice-series argument used for the surface bounds and connect Part~II to the certificate of Part~III.
 
-Recall from Part~III (Theorem~\ref{thm:p3-certificate}) a strict certificate: rational data $z$ such that $f_{\Lj}(z)$ has a nonnegative integrable Fourier transform, is recovered by Fourier inversion, minorises $\VLj$ at $\ellJ^{-1}x$ strictly off admissible shells, and satisfies $-\tfrac12f_{\Lj}(z)(0)=\etri$; here $\ellJ=\sqrt{\sqrt3/2}\,\astarr=\astarr\sqrt b$ is the unit-covolume length. Here and in Proposition~\ref{prop:p2-S}, \emph{admissible} means accepted by the certificate node predicate \leanm{Node}: every positive integer in the fifteen residue classes
+Recall from Part~III (Theorem~\ref{thm:p3-certificate}) a strict certificate: data $z$ consisting of a finite-dimensional block in $\R^{21}$ and an $\ell^{1}$ tail block, with fixed rational origin values $c_{1,0}=c_{2,0}=12471189/10^{6}$ and rational verification bounds $C_{\mathrm{abs}}=116604/10^{6}$ (the remaining tail coefficients are real, determined by the contraction), such that $f_{\Lj}(z)$ has a nonnegative integrable Fourier transform, is recovered by Fourier inversion, minorises $\VLj$ at $\ellJ^{-1}x$ strictly off admissible shells, and satisfies $-\tfrac12f_{\Lj}(z)(0)=\etri$; here $\ellJ=\sqrt{\sqrt3/2}\,\astarr=\astarr\sqrt b$ is the unit-covolume length. Here and in Proposition~\ref{prop:p2-S}, \emph{admissible} means accepted by the certificate node predicate \leanm{Node}: every positive integer in the fifteen residue classes
 \begin{equation}\label{eq:p2-residues}
 \{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\},
 \end{equation}
@@ -1557,7 +1566,7 @@ Let $z$ be a strict certificate. If $n$ is an admissible shell index and $\xi\in
 \end{theorem}
 
 \begin{proof}
-\leanm{dual_node} and \leanm{physical_dual_node}. In certificate coordinates the dual slack vanishes at every node; the physical radius of a dual node of index $n$ is $4n/(3\astarrp{2})$ because the reciprocal lattice of $\astarr\Tri$ has shortest squared length $4/(3\astarrp{2})$ (the unit triangular lattice has covolume $\sqrt3/2$). The two scalings act oppositely on spatial and Fourier arguments, giving the statement at $\ellJ\xi$; the lattice-indexed form is \leanm{dual_lattice}.
+\leanm{dual_node} and \leanm{physical_dual_node}. In certificate coordinates the dual slack vanishes at every node; the physical squared radius of a dual node of index $n$ is $4n/(3\astarrp{2})$ because the reciprocal lattice of $\astarr\Tri$ has shortest squared length $4/(3\astarrp{2})$ (the unit triangular lattice has covolume $\sqrt3/2$). The two scalings act oppositely on spatial and Fourier arguments, giving the statement at $\ellJ\xi$; the lattice-indexed form is \leanm{dual_lattice}.
 \end{proof}
 
 \begin{theorem}[Fourier lattice-cut identity]\label{thm:p2-spectral}
@@ -1577,7 +1586,7 @@ The four clauses are assembled in \leanm{lj2d_proposition_s} from a single certi
 \end{proof}
 
 \begin{remark}[Logical role of Proposition~\ref{prop:p2-S}]\label{rem:p2-role-S}
-Proposition~\ref{prop:p2-S} assembles primal shell equality, dual vanishing (in unit-covolume and physical coordinates), and the Fourier cut identity for one strict certificate. Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} do not use this certificate or the bulk theorem of Part~III. In the all-shell proof \leanm{crossing_hasSum} restricts the summable bond series to the exits of each site and sums over the finite patch. Rotation invariance of the bond weights and reindexing give \leanm{triple_hasSum}. The comparison \leanm{all_shell_lower} uses \leanm{bond_hasSum}, \leanm{triple_hasSum}, nonnegativity of the bond weights, and the uniform three-exit bounds to obtain the explicit choices of $c$. It is this absolute convergence, not shell equality for the certificate, that justifies the summation.
+Proposition~\ref{prop:p2-S} assembles primal shell equality, dual vanishing (in unit-covolume and physical coordinates), and the Fourier cut identity for one strict certificate. Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} do not use this strict certificate or the Part~III crystallization theorems; they do reuse the lattice-series and certified-constant lemmas of Part~III (Section~\ref{sec:verification-developments}). In the all-shell proof \leanm{crossing_hasSum} restricts the summable bond series to the exits of each site and sums over the finite patch. Rotation invariance of the bond weights and reindexing give \leanm{triple_hasSum}. The comparison \leanm{all_shell_lower} uses \leanm{bond_hasSum}, \leanm{triple_hasSum}, nonnegativity of the bond weights, and the uniform three-exit bounds to obtain the explicit choices of $c$. It is this absolute convergence, not shell equality for the certificate, that justifies the summation.
 \end{remark}
 
 \subsection{Formal verification of Part II}\label{sec:p2-formal}
@@ -1598,7 +1607,7 @@ The development is checked by the Lean~4 kernel at \texttt{leanprover/lean4:v4.3
 \item \leanm{Unconditional.lean}: the declaration assembling Proposition~\ref{prop:p2-S}.
 \end{itemize}
 
-Every theorem here is a Lean theorem with no hypotheses beyond those displayed, checked with \leanm{autoImplicit} disabled. The axiom audit applies \leanm{Lean.collectAxioms} to each module's declarations; the only axioms occurring are \leanm{propext}, \leanm{Classical.choice} and \leanm{Quot.sound}. No \leanm{sorry}, additional axiom or native oracle occurs. Table~\ref{tab:p2-census} gives the census: the six modules contain $43$ public source theorems, $6$ \leanm{private} theorems ($49$ source theorems in total), and $12$ public definitions and abbreviations; the audit covers $134$ declarations, the excess being inherited and generated declarations. The $29$ companion dependency modules, audited too, contribute to a total of $5\,061$ declarations with the same three-axiom base.
+Every theorem here is a Lean theorem with no hypotheses beyond those displayed, checked with \leanm{autoImplicit} disabled. The axiom audit applies \leanm{Lean.collectAxioms} to each module's declarations; the only axioms occurring are \leanm{propext}, \leanm{Classical.choice} and \leanm{Quot.sound}. No \leanm{sorry}, additional axiom or native oracle occurs. Table~\ref{tab:p2-census} gives the census: the six modules contain $43$ public source theorems, $6$ \leanm{private} theorems ($49$ source theorems in total), and $12$ public definitions and abbreviations; the audit covers $134$ declarations, the excess being inherited and generated declarations. The $29$ dependency modules, audited separately, contribute $5\,061$ audited declarations (distinct from the $134$ declarations of the six Stage~5 modules), with the same three-axiom base.
 
 \begin{table}[t]
 \centering
@@ -1617,11 +1626,11 @@ Module & public thms & private thms & public defs & \leanm{thmInfo} & audited de
 total                      & $43$ & $6$ & $12$& $121$ & $134$ \\
 \bottomrule
 \end{tabular}
-\caption{Declaration census of the six audited Part~II modules. ``public thms'' counts source theorems; ``\leanm{thmInfo}'' counts entries of the Lean theorem table, including generated and inherited entries; ``audited decls'' counts every declaration reached by the axiom enumeration. The $29$ dependency modules contribute $1\,378$ public theorems, $995$ public definitions and $3\,652$ environment theorems, for $5\,061$ audited declarations.}
+\caption{Declaration census of the six audited Part~II modules. ``public thms'' counts source theorems; ``\leanm{thmInfo}'' counts entries of the Lean theorem table, including generated and inherited entries; ``audited decls'' counts every declaration reached by the axiom enumeration. Separately, the $29$ dependency modules contribute $1\,378$ public theorems, $995$ public definitions and $3\,652$ environment theorems, auditing to $5\,061$ declarations.}
 \label{tab:p2-census}
 \end{table}
 
-Three external checks bear on trust. \emph{Isolated rebuild:} each module was rebuilt from a clean object-file directory with dependencies compiled from source first; $40$ of $40$ rebuild invocations succeeded, and the audit was repeated against rebuilt objects. \emph{Declaration audit:} the $56$ local declaration names cited from these six Part~II modules were matched verbatim against the six files; all occur as a declared \leanm{theorem}, \leanm{def} or \leanm{abbrev}; the further identifier \leanm{interval_cases} names a tactic. The two additional declarations cited in Section~\ref{sec:p2-exactshells}, \leanm{bochner_lj_lower_bound_rescaled} and \leanm{FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate}, are outside these six modules and lie in the Part~III development \path{lean/Conjectures/LJCrystallization/Lean/}. \emph{Blind review:} an independent cross-model blind review returned a pass with $0$ P0 and $0$ P1 findings and no major findings; its substantive reservation concerned scope---that the lattice restriction must be stated in the paper---which is why Section~\ref{sec:p2-scope} is part of the results. The scope record carries \leanm{"off_lattice": false}, alongside entries identifying sites as finite subsets of $\astarr\Tri$, the energy as the patch energy, and the bulk constant as $\etri$.
+Three external checks bear on trust. \emph{Isolated rebuild:} each module was rebuilt from a clean object-file directory with dependencies compiled from source first; $40$ of $40$ rebuild invocations succeeded, and the audit was repeated against rebuilt objects. \emph{Declaration audit:} the $56$ local declaration names cited from these six Part~II modules were matched verbatim against the six files; all occur as a declared \leanm{theorem}, \leanm{def} or \leanm{abbrev}; the further identifier \leanm{interval_cases} names a tactic. The two additional declarations cited in Section~\ref{sec:p2-exactshells}, \leanm{bochner_lj_lower_bound_rescaled} and \leanm{FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate}, are outside these six modules and lie in the Part~III development \path{lean/Conjectures/LJCrystallization/Lean/}. \emph{Blind review:} an independent cross-model blind review returned a pass with $0$ P0 and $0$ P1 findings and no major findings; its substantive reservation concerned scope---that the lattice restriction must be stated in the paper---which is why Section~\ref{sec:p2-scope} is part of the results. The scope record carries \leanex{"off_lattice": false}, alongside entries identifying sites as finite subsets of $\astarr\Tri$, the energy as the patch energy, and the bulk constant as $\etri$.
 
 The six modules are archived at \url{https://github.com/FormalChem/FormalChem-Research}, directory \path{lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/}, with the audit summary \path{studies/lj2d-crystallization/evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json} recording toolchain, flags, axiom set and Table~\ref{tab:p2-census}; names used here are declared there without namespace prefix.
 
@@ -2298,7 +2307,7 @@ Let $a>0$, $p_{0},p_{1},p_{2}\in\R^{2}$ with $|p_{1}-p_{0}|=|p_{2}-p_{0}|=|p_{1}
 \end{lemma}
 
 \begin{proof}
-Translate and scale to $p_{0}=0$, $a=1$, $p_{1}=e_{1}$, $p_{2}=e_{2}$ unit vectors with $\langle e_{1},e_{2}\rangle=\tfrac12$. For $w=\alpha e_{1}+\beta e_{2}\in P$, integrality of $|w|^{2}$, $|w-e_{1}|^{2}$, $|w-e_{2}|^{2}$ gives $2\alpha+\beta\in\Z$, $\alpha+2\beta\in\Z$, hence $\alpha-\beta\in\Z$. With $\beta=\alpha-m$ we get $3\alpha\in\Z$, so $\alpha=A/3$, $\beta=B/3$, $B=A-3m$; then $|w|^{2}=(A^{2}+AB+B^{2})/9=A^{2}/3-Am+m^{2}\in\Z$, so $3\mid A^{2}$, hence $\alpha,\beta\in\Z$ (\leanm{equilateral_triangle_rigidity}).
+Translate and scale to $p_{0}=0$, $a=1$, $p_{1}=e_{1}$, $p_{2}=e_{2}$ unit vectors with $\langle e_{1},e_{2}\rangle=\tfrac12$. For $w=\alpha e_{1}+\beta e_{2}\in P$, integrality of $|w|^{2}$, $|w-e_{1}|^{2}$, $|w-e_{2}|^{2}$ gives $2\alpha+\beta\in\Z$, $\alpha+2\beta\in\Z$, hence $\alpha-\beta\in\Z$. With $\beta=\alpha-m$ we get $3\alpha\in\Z$, so $\alpha=A/3$, $\beta=B/3$, $B=A-3m$; then $|w|^{2}=(A^{2}+AB+B^{2})/9=A^{2}/3-Am+m^{2}\in\Z$, so $3\mid A^{2}$, hence $\alpha,\beta\in\Z$ (\leanm{equilateral_triangle_forces_a2_sublattice}).
 \end{proof}
 
 \begin{lemma}[Strictness]\label{lem:p3-strict}
@@ -2692,12 +2701,12 @@ For $m=6$ the table is backed by Section~\ref{sec:p3-sign} and Theorem~\ref{thm:
 
 \section{Unified verification, trust boundary, and reproducibility}\label{sec:verification}
 
-This section is the verification annex of the whole monograph. It maps the three developments to their theorem sets, records the external cross-checks that sit outside the trusted computing base, states the exact trusted computing base and claim boundary, and gives the reproducible build commands. The three developments are independent: no theorem of one part is a Lean premise of a theorem of another part, except that the exact-shell proposition of Part~II explicitly imports the strict certificate of Part~III, and this dependence is isolated in Proposition~\ref{prop:p2-S} and Remark~\ref{rem:p2-role-S}.
+This section is the verification annex of the whole monograph. It maps the three developments to their theorem sets, records the external cross-checks that sit outside the trusted computing base, states the exact trusted computing base and claim boundary, and gives the reproducible build commands. The three developments have separate top-level theorem sets. The main surface-energy bounds of Part~II (Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum}) do not depend on the Part~III crystallization theorems or on the strict Fourier certificate; they do reuse Part~III's lattice-series and certified-constant lemmas: specifically \leanm{LatticeCut.lean} uses \leanm{a2Pt_potential_neg} and \leanm{a2_potential_hasSum}, and \leanm{SurfaceEnergy.lean} uses the enclosure lemmas \leanm{aStarBox_mem} and \leanm{eTriBox_mem}. Proposition~\ref{prop:p2-S} is the one place where Part~II imports the Part~III strict certificate \leanm{lj2d_unconditional_strict_certificate}; this dependence is isolated in Proposition~\ref{prop:p2-S} and Remark~\ref{rem:p2-role-S}.
 
 \subsection{The three pure-kernel Lean~4.36.0 developments}\label{sec:verification-developments}
 
 \paragraph{Part~III: \leanm{Conjectures.LJCrystallization.Lean} ($33$ modules, $1\,488$ theorems).}
-The proof of Theorems~\ref{thm:p3-lb}--\ref{thm:p3-palm} and Theorem~\ref{thm:p3-1d} is verified inside the pure Lean~4.36.0 kernel on top of Mathlib across $33$ modules totalling $26\,728$ lines, $1\,488$ non-internal public theorems, and $224$ public data definitions (Table~\ref{tab:p3-lean}), compiled under strict checking with zero \leanm{ofReduceBool}, \leanm{implemented_by}, \leanm{extern}, \leanm{unsafe}, or \leanm{opaque}, and zero benchmark imports. A mechanical transitive axiom audit confirms all $1\,488$ theorems depend only on \leanm{propext}, \leanm{Classical.choice}, and \leanm{Quot.sound}, with \leanm{dep_skews = 0}, $10/10$ exact signature checks passing, and zero external numerical oracles in the trusted computing base.
+The proof of Theorems~\ref{thm:p3-lb}--\ref{thm:p3-palm} and Theorem~\ref{thm:p3-1d} is verified inside the pure Lean~4.36.0 kernel on top of Mathlib across $33$ modules totalling $26\,728$ lines, $1\,488$ non-internal public theorems, and $224$ public data definitions (Table~\ref{tab:p3-lean}), compiled under strict checking with zero \leanm{ofReduceBool}, \leanm{implemented_by}, \leanm{extern}, \leanm{unsafe}, or \leanm{opaque}, and zero benchmark imports. A mechanical transitive axiom audit confirms all $1\,488$ theorems depend only on \leanm{propext}, \leanm{Classical.choice}, and \leanm{Quot.sound}, with \leanex{dep_skews = 0}, $10/10$ exact signature checks passing, and zero external numerical oracles in the trusted computing base.
 
 \begin{table}[t]
 \centering
@@ -2717,7 +2726,7 @@ Kernel box certificates, sine barriers \& bulk/periodic assembly & $12$ & $150$ 
 \addlinespace[2pt]
 Finite-$N$ statistical, local configuration \& empirical Palm & $5$ & $112$ & $2\,061$ & \leanm{LJStage4Defs} ($33$), \leanm{LJFiniteExcessAndPacking} ($43$), \leanm{LJLocalRigidityAndVacancy} ($16$), \leanm{LJEmpiricalPalmConvergence} ($11$), \leanm{FinalStage4CrystallizationTheorem} ($9$) \\
 \midrule
-total (all PASS, $3$ std.\ axioms) & $33$ & $1\,488$ & $26\,728$ & $+224$ public data defs; \leanm{dep_skews = 0}; $10/10$ exact signatures PASS \\
+total (all PASS, $3$ std.\ axioms) & $33$ & $1\,488$ & $26\,728$ & $+224$ public data defs; \leanex{dep_skews = 0}; $10/10$ exact signatures PASS \\
 \bottomrule
 \end{tabular}
 \caption{Pure Lean~4.36.0 architecture of Part~III across all $33$ production modules. Theorem counts enumerate non-internal public declarations from the compiled environment (\texttt{.thmInfo}) via the audit driver \leanm{verify_all.sh}; every theorem passes a transitive axiom audit against $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$ only, with $10/10$ exact zero-extra-hypothesis signatures.}\label{tab:p3-lean}
@@ -2726,7 +2735,7 @@ total (all PASS, $3$ std.\ axioms) & $33$ & $1\,488$ & $26\,728$ & $+224$ public
 The discharge rests on six components: (1) the $160$-bit dyadic engine \leanm{LJKernelIV} (intervals scaled by $2^{160}$, kernel-verified arithmetic, elementary functions, matrix inverses, $F_n=e^xE_n$ by order-$K=94$ expansion for $x\ge100$, error $\le778\times10^{-39}$ at $n=6$); (2) Ewald splitting and constants \leanm{LJA2ThetaPoisson}, \leanm{LJEwaldConstants}, proving theta Poisson summation and evaluating all constants in $2^{-160}$ intervals of width below $1.5\times10^{-39}$, including \leanm{a_star_ge_98_100}; (3) the $21$D+tail contraction and $L^1$ Poisson bridge \leanm{LJMod36Spectral}--\leanm{LJMod36RawPoissonBridge}, certifying norms, inverses and envelopes and proving $L^1$ inversion, Poisson summation, $\widehat{f_{\Lj}}(0)=0$, $-\tfrac12f_{\Lj}(0)=\etri$; (4) box certificates on $(0,14.5]$: \leanm{Shard0} and \leanm{Shard1}--\leanm{Shard6} in $257$ boxes; (5) factored sine barriers \leanm{LJSineBarrier} giving $\bar b=3$ and $54/1000$; (6) flagship assembly \leanm{FinalUnconditionalTheorem} and \leanm{FinalStage4CrystallizationTheorem}.
 
 \paragraph{Part~II: \leanm{Conjectures.LJCrystallization.Stage5SurfaceEnergy} ($6$ modules, $43$ public theorems).}
-The surface-energy development is audited in Section~\ref{sec:p2-formal} and Table~\ref{tab:p2-census}: six modules, $43$ public source theorems, $6$ private theorems, $12$ public definitions, $134$ audited declarations, and $5\,061$ declarations in total including the $29$ dependency modules. Its audit summary is \path{studies/lj2d-crystallization/evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json}. The scope record carries \leanm{"off_lattice": false} and restricts Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} to finite subsets of the fixed lattice $\astarr\Tri$; Proposition~\ref{prop:p2-S} imports the Part~III strict certificate \leanm{FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate}.
+The surface-energy development is audited in Section~\ref{sec:p2-formal} and Table~\ref{tab:p2-census}: six modules, $43$ public source theorems, $6$ private theorems, $12$ public definitions, and $134$ audited declarations in the six Stage~5 modules; the $29$ dependency modules separately audit to $5\,061$ declarations (the audit summary records the two counts separately). Its audit summary is \path{studies/lj2d-crystallization/evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json}. The scope record carries \leanex{"off_lattice": false} and restricts Theorems~\ref{thm:p2-A}--\ref{thm:p2-enum} to finite subsets of the fixed lattice $\astarr\Tri$; Proposition~\ref{prop:p2-S} imports the Part~III strict certificate \leanm{FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate}.
 
 \paragraph{Part~I: \leanm{Conjectures.MorseAnd2DLJ} ($584$ modules, $125{,}116$ lines).}
 The finite-cluster development is audited in Section~\ref{sec:p1-verification} and Tables~\ref{tab:p1-trust}--\ref{tab:p1-leanstats}: the import closure of the four top-level modules \leanm{LJ4Complete}, \leanm{LJ5Unique}, \leanm{LJ6Complete}, \leanm{LJ7Complete} contains $584$ modules and $125{,}116$ lines (Mathlib excluded), and the eight top-level theorems \leanm{ljN_global_minimizer_exists} and \leanm{ljN_global_minimizer_unique} have no hypotheses beyond their statements and depend only on \leanm{propext}, \leanm{Classical.choice}, \leanm{Quot.sound}. The $160$-bit Krawczyk widths of Table~\ref{tab:p1-krawczyk} for $N=5,6$ come from the solver-free replay archived at Zenodo DOI \texttt{10.5281/zenodo.25580806}; Lean proves the coarser rational enclosures of Table~\ref{tab:p1-leanstats}.
@@ -2774,7 +2783,7 @@ We state the trusted computing base and claim boundary of the whole monograph:
 
 All pure-kernel modules and audit scripts live in the public repository \url{https://github.com/FormalChem/FormalChem-Research}.
 
-\paragraph{Part~III.} The $33$ modules are under \path{lean/Conjectures/LJCrystallization/Lean/}; the audit driver is \path{studies/lj2d-crystallization/evidence/scripts/verify_all.sh} (zero-forgery hygiene and zero benchmark imports across all $33$ modules, dependency consistency with \leanm{dep_skews = 0}, $1\,488$ non-internal public theorems---$1\,376$ core/certificate plus $112$ finite-$N$---$224$ public data definitions, batched axiom audits, and $10/10$ exact signature checks). After the flagged rebuild it audits every compiled module:
+\paragraph{Part~III.} The $33$ modules are under \path{lean/Conjectures/LJCrystallization/Lean/}; the audit driver is \path{studies/lj2d-crystallization/evidence/scripts/verify_all.sh} (zero-forgery hygiene and zero benchmark imports across all $33$ modules, dependency consistency with \leanex{dep_skews = 0}, $1\,488$ non-internal public theorems---$1\,376$ core/certificate plus $112$ finite-$N$---$224$ public data definitions, batched axiom audits, and $10/10$ exact signature checks). After the flagged rebuild it audits every compiled module:
 \begin{verbatim}
 bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild
 \end{verbatim}
@@ -2876,7 +2885,7 @@ Every $s>0$ lies in one of the four regimes (interior or shared closed seam). (a
 
 This appendix records the arithmetic behind the rational constants of Theorems~\ref{thm:p2-A} and~\ref{thm:p2-B}; all of it is what the kernel checks.
 
-\paragraph{The bulk constant.} Lemma~\ref{lem:p2-bulk} supplies $e_{0}=3.382123478611066$ as a certified lower bound for $-\etri$. From $Z_{A_2}(6)=6\zeta(3)L(3,\chi_{-3})=6.3758815527\ldots$ and $Z_{A_2}(12)=6\zeta(6)L(6,\chi_{-3})=6.0098139279\ldots$, one gets $t=\astarrp{-6}=Z_{A_2}(6)/Z_{A_2}(12)=1.0609116404\ldots$ and $-\etri=Z_{A_2}(6)t/2=3.3821234786\ldots$.
+\paragraph{The bulk constant.} Lemma~\ref{lem:p2-bulk} supplies $e_{0}=3.382123478611066$ as a certified lower bound for $-\etri$. From $Z_{A_2}(6)=6\zeta(3)L(3,\chi_{-3})=6.3758815528298469\ldots$ and $Z_{A_2}(12)=6\zeta(6)L(6,\chi_{-3})=6.0098139279\ldots$, one gets $t=\astarrp{-6}=Z_{A_2}(6)/Z_{A_2}(12)=1.0609116404\ldots$ and $-\etri=Z_{A_2}(6)t/2=3.3821234786\ldots$.
 
 \paragraph{The all-shell constant.} The algebraic constant behind Theorem~\ref{thm:p2-A} is $2e_{0}/\sqrt3$, namely $3.9053398016173049\ldots$; the rational $c_{1}=39053398016173/10^{13}=3.9053398016173$ lies below it by $4.9\times10^{-15}$. Up to rounding, the offset is the interpolation constant $c_{1}-e_{0}$:
 \begin{gather*}
@@ -2889,7 +2898,7 @@ Thus $c_{0}$ is the \emph{upward} rounding of the difference; rounding $c_{0}$ u
 
 \paragraph{The nearest-neighbour constants.} The algebraic constant is $2\sqrt3\,|\VLj(\astarr)|$, and the kernel certifies $|\VLj(\astarr)|\ge0.996289772$ and $\sqrt3\ge1.7320508075$; twice their product exceeds $3.451249$ by $8.3\times10^{-9}$. The offset $\tfrac12$ comes from $|\VLj(\astarr)|\le1$ and $\bnd(T)\ge1$ for nonempty $T$.
 
-\paragraph{Consistency of the enclosure.} The enclosure $|\VLj(\astarr)|\in[0.996289772,\,1]$ and $e_{0}$ derive from the same certified interval $0.99019363628\le\astarr\le1$: since $\VLj(\astarr)=\astarrp{-12}-2\astarrp{-6}$, it gives $\astarrp{-6}\in[1,1.0609116405]$, and the range of $|\VLj|=\astarrp{-6}(2-\astarrp{-6})$ contains $[0.996289772,1]$.
+\paragraph{Consistency of the enclosure.} The enclosure $|\VLj(\astarr)|\in[0.996289772,\,1]$ follows from the certified interval $0.99019363628\le\astarr\le1$: since $\VLj(\astarr)=\astarrp{-12}-2\astarrp{-6}$, it gives $\astarrp{-6}\in[1,1.0609116405]$, and because $t\mapsto t(2-t)$ is decreasing on $[1,\infty)$, the range of $|\VLj|=\astarrp{-6}(2-\astarrp{-6})$ is contained in $[0.996289772,1]$. Independently, $e_{0}$ comes from the separate certified box \leanm{eTriBox_mem} (used in the Lean proof of \leanm{bulk_lower}), not from this enclosure.
 
 \subsection*{Statement-to-declaration index for Part II}\label{app:p2-index}
 
@@ -2925,7 +2934,7 @@ Theorem~\ref{thm:p2-two-choices} (two choices) & \leanm{all_shell_sqrt_lower}, \
 Lemma~\ref{lem:p2-bulk} (bulk constant) & \leanm{bulk_lower} \\
 Theorem~\ref{thm:p2-A} (all-shell bound) & \leanm{lj2d_exact_a2_patch_surface_energy_lower} \\
 Theorem~\ref{thm:p2-B} (pure root bound) & \leanm{lj2d_exact_a2_patch_pure_sqrt_lower} \\
-Theorem~\ref{thm:p2-C} (nearest neighbour) & \leanm{nearest_surface_lower}, \leanm{nearest_bond_bounds} \\
+Theorem~\ref{thm:p2-C} (nearest neighbour) & \begin{tabular}[t]{@{}l@{}}\leanm{nearest_surface_lower}, \leanm{nearest_surface_rational},\\ \leanm{nearest_bond_bounds}\end{tabular} \\
 Theorem~\ref{thm:p2-enum} (arbitrary enumeration) & \leanm{lj2d_lattice_sites_surface_energy_lower} \\
 Theorem~\ref{thm:p2-primal} (primal equality) & \leanm{primal_node} \\
 Corollary~\ref{cor:p2-primal-lattice} (lattice form) & \leanm{primal_lattice}, \leanm{patch_pair_exact} \\
@@ -2939,7 +2948,7 @@ Proposition~\ref{prop:p2-S} (exact shells) & \leanm{lj2d_proposition_s} \\
 \end{table}
 
 \FloatBarrier
-\begingroup\footnotesize\setlength{\bibsep}{0pt}
+\begingroup\fontsize{7.8}{8.9}\selectfont\setlength{\bibsep}{0pt}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}
 \bibliographystyle{plainnat}
 \bibliography{refs}
 \endgroup

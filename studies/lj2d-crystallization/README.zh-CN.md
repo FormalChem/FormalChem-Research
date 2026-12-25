@@ -22,8 +22,8 @@ $v_{\mathrm{LJ}}(r)=r^{-12}-2r^{-6}$、同一距离平方变量、同一对称�
 | 记号 | 统一含义 |
 |---|---|
 | 势能 | $v_{\mathrm{LJ}}(r)=r^{-12}-2r^{-6}$，$v_{\mathrm{LJ}}(1)=-1$ |
-| 距离平方变量 | $s=|x-y|^{2}$，$V(s)=s^{-6}-2s^{-3}$；Part III 使用尺度化坐标 $s=b|x|^{2}$（$b=\sqrt3/2$） |
-| 总能量 | $E_{\mathrm{LJ}}(X)=\sum_{i<j}v_{\mathrm{LJ}}(|x_i-x_j|)$；固定 $N$ 下确界为 $E_{\mathrm{LJ}}^{*}(N)$（不再用 $E_N$） |
+| 距离平方变量 | $s=\lvert x-y\rvert^{2}$，$V(s)=s^{-6}-2s^{-3}$；Part III 使用尺度化坐标 $s=b|x|^{2}$（$b=\sqrt3/2$） |
+| 总能量 | $E_{\mathrm{LJ}}(X)=\sum_{i<j}v_{\mathrm{LJ}}(\lvert x_i-x_j\rvert)$；固定 $N$ 下确界为 $E_{\mathrm{LJ}}^{*}(N)$（不再用 $E_N$） |
 | 晶格与常数 | $A_2=\mathbb{Z}(1,0)\oplus\mathbb{Z}(\tfrac12,\tfrac{\sqrt3}{2})$，$q(m,n)=m^{2}+mn+n^{2}$，$Z_{A_2}(k)$，$a^{*}=(Z_{A_2}(12)/Z_{A_2}(6))^{1/6}$，$e_{\mathrm{tri}}=-Z_{A_2}(6)^{2}/(2Z_{A_2}(12))$ |
 | 对称群 | $E(2)\times S_N$（平面欧氏等距与粒子置换） |
 
@@ -78,12 +78,12 @@ E_{\mathrm{LJ}}(T)-N e_{\mathrm{tri}}\ \ge\ \frac{39053398016173}{10^{13}}\sqrt{
 $$
 在 $N=1$ 处精确到 $3.68\times10^{-6}$。证明由四步组成：
 
-- **精确格点恒等式**：定义键权重 $\operatorname{bond}(d)=-v_{\mathrm{LJ}}(|\iota(d)|)$ 与割 $\operatorname{cut}(T)=\frac12\sum_{p\in T}\sum_{q\notin T}\operatorname{bond}(q-p)$，证明 $E_{\mathrm{LJ}}(T)-N e_{\mathrm{tri}}=\operatorname{cut}(T)$。
+- **精确格点恒等式**：定义分段键权重 $\operatorname{bond}(d)=0$（$d=0$）、$\operatorname{bond}(d)=-v_{\mathrm{LJ}}(\lvert\iota(d)\rvert)$（$d\neq0$）与割 $\operatorname{cut}(T)=\frac12\sum_{p\in T}\sum_{q\notin T}\operatorname{bond}(q-p)$，证明 $E_{\mathrm{LJ}}(T)-N e_{\mathrm{tri}}=\operatorname{cut}(T)$。
 - **离散等周不等式**：先用三个投影（$n_1,n_2,n_\Delta$）证明 $12|T|\le(n_1+n_2+n_\Delta)^{2}+3$，再用投影-出口引理得到 $2(n_1+n_2+n_\Delta)\le\operatorname{bnd}(T)$，从而得到 Harborth 边界不等式 $\operatorname{bnd}(T)^{2}\ge48|T|-12$ 并导出小 $N$ 最小值 $\operatorname{bnd}=6,10,12,18$（$N=1,2,3,7$）。
 - **旋转坐标系三出口估计**：用三阶旋转 $\tau(m,n)=(-m-n,m)$ 构造方向一致的三出口和 $\Theta_d(T)$，证明与方向 $d$ 无关的常数界 $12|T|\le\Theta_d(T)^2+3$ 以及 $N\ge2$ 时的 $81|T|\le7\Theta_d(T)^2$。
 - **全壳求和**：由绝对收敛的格点键级数得到 $\sum_d\Theta_d(T)\operatorname{bond}(d)=6\operatorname{cut}(T)$，结合 $\sum_{d\neq0}\operatorname{bond}(d)=-2e_{\mathrm{tri}}$ 与 $c\le\Theta_d(T)$ 得到 $-\frac{e_{\mathrm{tri}}}{3}c\le E_{\mathrm{LJ}}(T)-N e_{\mathrm{tri}}$，取 $c=\sqrt{12N-3}$ 或 $\sqrt{81N/7}$ 并用有理数插值得到最终显式常数。
 
-与最近邻常数 $3.451249$ 相比，改进因子恰为全格点键权重与最近邻键权重之比 $(-2e_{\mathrm{tri}})/(6|v_{\mathrm{LJ}}(a^{*})|)=1.13157\ldots$。此外，Proposition 4.8（`lj2d_proposition_s`）把 Part III 严格证书的壳层等式（原空间节点等式、两种对偶环消失、Fourier 割恒等式）汇编为独立接口；它不用于上述表面能界的证明，但通过严格证书蕴含离晶格体能量下界 $E_{\mathrm{LJ}}(X)\ge N e_{\mathrm{tri}}$。
+与最近邻常数 $3.451249$ 相比，改进因子恰为全格点键权重与最近邻键权重之比 $(-2e_{\mathrm{tri}})/(6|v_{\mathrm{LJ}}(a^{*})|)=1.13157\ldots$。上述表面能界不依赖 Part III 的结晶主定理与严格 Fourier 证书，但复用 Part III 的格点级数与常数引理（论文 Section 11）。此外，Proposition 4.8（`lj2d_proposition_s`）是唯一引入 Part III 严格证书的独立接口，把该证书的壳层等式（原空间节点等式、两种对偶环消失、Fourier 割恒等式）汇编起来，并蕴含离晶格体能量下界 $E_{\mathrm{LJ}}(X)\ge N e_{\mathrm{tri}}$。
 
 **范围边界（重要）**：Theorems 4.1–4.7 仅对固定晶格 $a^{*}A_2$ 的有限子集成立；Proposition 4.8 是独立的精确壳层接口；机器可读的范围记录位于 `evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json`，其中 `off_lattice` 为 `false`。该常数是无条件下界，不是尖锐 Wulff 表面张力（六角团簇标定值约 $4.47$，本下界约覆盖其 $87.4\%$）。
 
@@ -93,7 +93,7 @@ Part III 在自由密度下对全部碰撞自由构型给出完整理论，核�
 
 - **Laplace 分裂与变号权重**：把 $v_{\mathrm{LJ}}(\ell|x|)$ 写成高斯叠加，权重 $\tilde w(\alpha)=C_{\mathrm{pos}}\alpha^{5}-C_{\mathrm{neg}}\alpha^{2}$ 在 $\alpha_0=1.3331574\ldots$ 变号；在 $\alpha=1$ 处分裂为 $V_{\mathrm{long}}$ 与 $V_{\mathrm{short}}$，对偶轮廓为 $W_{\mathrm{short}}$。
 - **模 36 插值问题**：取 $I=\{0,1,3,4,7,9,12,13,16,19,21,25,27,28,31\}$ 模 36 的 15 个容许留数，构造非负屏障 $\Pi(s)=\prod_{a\in I}(2\sin\frac{\pi}{36}(s-a))^{2}$；在全部容许壳层处做二阶 Hermite 匹配，使用统一阻尼 $H=27/50$（原子部分）与 $h=17/50$（屏障与尾部）。
-- **有限原子系统与 Schur–Neumann 压缩**：把未知量分为 $20$ 维有限节点与 $\ell^{1}(\mathcal T;\mathbb{R}^{2})$ 尾部；用精确有理原点数据 $c_{1,0}=c_{2,0}=12471189/10^{6}$、$C_1=-C_2=-116604/10^{6}$，证明压缩因子 $\rho_+<14/10^{7}$、$\rho_-<4/10^{7}$ 与误差界 $a_{\mathrm{tail}}<38/10^{9}$、$\delta_{\mathrm{af}}<96/10^{6}$。
+- **有限原子系统与 Schur–Neumann 压缩**：把未知量分为 $21$ 维有限节点与 $\ell^{1}(\mathcal T;\mathbb{R}^{2})$ 尾部；用精确有理原点数据 $c_{1,0}=c_{2,0}=12471189/10^{6}$、$C_1=-C_2=-116604/10^{6}$，证明压缩因子 $\rho_+<14/10^{7}$、$\rho_-<4/10^{7}$ 与误差界 $a_{\mathrm{tail}}<38/10^{9}$、$\delta_{\mathrm{af}}<96/10^{6}$。
 - **证书 (C1)–(C6)**：插值、结构、自对偶、原空间符号 $J_R>0$（模 36 容许壳层外）、对偶符号 $J_H\ge0$ 与原点斜率 $\widetilde J_H'\ge44$。
 - **符号认证**：覆盖 $(0,0.04]$ 原点区、14 个半胞 $[0.04,14.5]$（1,122 个盒子，最小安全因子 1.658）以及无界尾部 $[14.5,23)$、$[23,\infty)$（因子化正弦屏障，安全因子 $\ge1.5927$、$\ge5.739$）。
 - **精确零间隙**：一维 $L^{1}$ Poisson 求和加平衡恒等式给出 $\widehat f_{\mathrm{LJ}}(0)=0$ 与 $-\tfrac12 f_{\mathrm{LJ}}(0)=e_{\mathrm{tri}}$；Bochner 恒等式给出 $E_{\mathrm{LJ}}(X)/N\ge e_{\mathrm{tri}}$（Theorem 7.1），显式有限簇序列给出热力学极限（Theorem 7.2）。
@@ -104,9 +104,9 @@ Part III 在自由密度下对全部碰撞自由构型给出完整理论，核�
 
 ## 6. 统一验证、信任边界与复现
 
-- **三套相互独立的纯 Lean 4.36.0 开发**：
+- **三套顶层定理集互不重叠的纯 Lean 4.36.0 开发**（Part II 复用 Part III 的级数与常数引理，论文 Section 11）：
   1. Part III：`Conjectures.LJCrystallization.Lean`，33 个生产模块，26,728 行，1,488 个公开定理，224 个公开数据定义，10/10 精确签名检查；仅依赖 `propext`、`Classical.choice`、`Quot.sound`，零 `ofReduceBool`、零 `sorry`。
-  2. Part II：`Conjectures.LJCrystallization.Stage5SurfaceEnergy`，6 个模块，43 个公开定理，6 个私有定理，12 个公开定义，134 个审计声明（含 29 个依赖模块共 5,061 个声明）；40/40 隔离重建通过，独立跨模型盲审 0 阻断发现。
+  2. Part II：`Conjectures.LJCrystallization.Stage5SurfaceEnergy`，6 个模块，43 个公开定理，6 个私有定理，12 个公开定义，134 个审计声明（6 个 Stage 5 模块）；29 个依赖模块另行审计共 5,061 个声明；40/40 隔离重建通过，独立跨模型盲审 0 阻断发现。
   3. Part I：`Conjectures.MorseAnd2DLJ`，584 个模块，125,116 行；八个顶层定理无条件、零 `sorry`、零 `native_decide`，无外部重放。
 - **可信计算基之外的外部交叉检查**：Part III 的两个零神谕区间验证器（55 位/186 比特 `mpmath` 与 200 比特整数二进制）；Part I 的 198 个证书精确有理数重放（Zenodo DOI 10.5281/zenodo.25580806）；Part II 的隔离重建、声明逐字核对与盲审。它们都不构成任何 Lean 定理的前提，论文 Section 11 对每项逐条说明。
 - **范围边界**：有限 $N$ 局部/Palm 结论允许宏观多晶与 $o(N)$ 边界/晶界缺陷；不声称任意非周期无穷零温基态唯一性、单个有限 $N$ 基态全局无缺陷单晶刚性、离晶格 $O(\sqrt{N})$ 表面能、尖锐 Wulff 渐近、正温度相变或三维基态。三维 `float64` 两点 Fourier 规划仅作为数值诊断记录在 Remark 7.11。
@@ -119,7 +119,7 @@ bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild
 # Part II
 lake build Conjectures.LJCrystallization.Stage5SurfaceEnergy.Unconditional
 
-# Part I（详见论文 Section 3.4 与 README.md）
+# Part I（详见论文 Section 3.3 与 README.md）
 lake build Conjectures.MorseAnd2DLJ.LJ4Complete \
   Conjectures.MorseAnd2DLJ.LJ5Unique \
   Conjectures.MorseAnd2DLJ.LJ6Complete \
@@ -131,13 +131,13 @@ lake build Conjectures.MorseAnd2DLJ.LJ4Complete \
 页码对应重编译后的 70 页 `main.pdf`：
 
 - **§1 Introduction and unified formulation（pp. 3–10）**：统一势能、距离平方变量、对称群与晶格记号；三层变分结构；主结果总表（Table 1，p. 5）；与 Colbrook (2026) 的逐定理差异（Table 3，p. 9）；局部 Delaunay 反例（Table 2，p. 8）；三维对比；高斯叠加失败。
-- **Part I（pp. 10–25）**：§2 主定理（Theorem 2.1，$N=4,5,6,7$ 全局最优性与唯一性）、自包含归纳基（Proposition 2.2）、$\mathrm{LJ}_7$ 精确能量（Theorem 2.4）、平稳分离与有限直径、弱图普查、二维谱 Gram 松弛、Krawczyk 定位与刚性（Figure 2–3，pp. 12）；Table 4–5（pp. 13）、Table 6（p. 19）。§3 验证架构：三层信任边界（Table 7，p. 20）、逐 $N$ 统计（Table 8，p. 21）、独立重放与行族有效矩阵（Table 9–10，pp. 23）、复现命令。
-- **Part II（pp. 25–39）**：§4 精确格点恒等式与主定理（Theorem 4.1 全壳下界，Theorems 4.2–4.7，Proposition 4.8，范围边界）。§5 离散等周（Theorem 4.5、Theorem 4.6 的证明，Table 11，p. 31）与割分解（Theorems 5.8–5.10）。§6 旋转坐标系三出口界、全壳求和（Tables 12–13，pp. 34–35）、精确壳层等式、形式化验证（Figure 4，p. 37；Table 14，p. 38）。
-- **Part III（pp. 39–61）**：§7 Laplace 分裂与模 36 原子证书（主结果定理 7.1–7.5、7.7、7.9 与 Remarks 7.6、7.8、7.10–7.11；常数表 Table 15–16，p. 46；半胞表 Table 17，p. 48；Figure 5–6，pp. 50–51）。§8 严格周期全局唯一性与有限簇可达性（Table 18，p. 54；Figure 7，p. 55）。§9 有限 $N$ 离壳对控制、几何清洗、Markov 分割与经验 Palm 收敛。§10 一维精确定理与 $(2m,m)$ 族（Table 19，p. 61；Figure 8，p. 61）。
-- **§11 Unified verification, trust boundary, and reproducibility（pp. 61–64）**：三套 Lean 开发清单（Table 20，p. 62）、外部区间交叉检查（Table 21，p. 63）、精确可信计算基边界、复现命令。
-- **§12 Conclusion, open problems, and acknowledgements（pp. 64–66）**：结果总结、五个开放问题、AI 辅助方法说明。
-- **Appendix A Auxiliary analytic lemmas（pp. 66–67）**：正弦因子对数凹性、商对数凹性、原点斜率转移与符号认证并集引理。
-- **Appendix B Certified surface-energy constants and statement-to-declaration index（pp. 67–68）**：Part II 常数推导与 22 项陈述-声明对照表（Table 22，p. 68）；References（pp. 69–70）。
+- **Part I（pp. 10–25）**：§2 主定理（Theorem 2.1，$N=4,5,6,7$ 全局最优性与唯一性）、自包含归纳基（Proposition 2.2）、$\mathrm{LJ}_7$ 精确能量（Theorem 2.4）、平稳分离与有限直径、弱图普查、二维谱 Gram 松弛、Krawczyk 定位与刚性（Figure 2–3，pp. 12, 14）；Table 4–5（pp. 13）、Table 6（p. 20）。§3 验证架构：三层信任边界（Table 7，p. 21）、逐 $N$ 统计（Table 8，p. 22）、独立重放与行族有效矩阵（Table 9–10，pp. 23–24）、复现命令。
+- **Part II（pp. 25–39）**：§4 精确格点恒等式与主定理（Theorem 4.1 全壳下界，Theorems 4.2–4.7，Proposition 4.8，范围边界）。§5 离散等周（Theorem 4.5、Theorem 4.6 的证明，Table 11，p. 31）与割分解（Theorems 5.8–5.10）。§6 旋转坐标系三出口界、全壳求和（Tables 12–13，p. 35）、精确壳层等式、形式化验证（Figure 4，p. 37；Table 14，p. 38）。
+- **Part III（pp. 39–61）**：§7 Laplace 分裂与模 36 原子证书（主结果定理 7.1–7.5、7.7、7.9 与 Remarks 7.6、7.8、7.10–7.11；常数表 Table 15–16，pp. 46–47；半胞表 Table 17，p. 49；Figure 5–6，p. 51）。§8 严格周期全局唯一性与有限簇可达性（Table 18，p. 55；Figure 7，p. 56）。§9 有限 $N$ 离壳对控制、几何清洗、Markov 分割与经验 Palm 收敛。§10 一维精确定理与 $(2m,m)$ 族（Table 19，p. 62；Figure 8，p. 62）。
+- **§11 Unified verification, trust boundary, and reproducibility（pp. 62–64）**：三套 Lean 开发清单（Table 20，p. 63）、外部区间交叉检查（Table 21，p. 64）、精确可信计算基边界、复现命令。
+- **§12 Conclusion, open problems, and acknowledgements（pp. 65–67）**：结果总结、五个开放问题、AI 辅助方法说明。
+- **Appendix A Auxiliary analytic lemmas（p. 67）**：正弦因子对数凹性、商对数凹性、原点斜率转移与符号认证并集引理。
+- **Appendix B Certified surface-energy constants and statement-to-declaration index（pp. 68–69）**：Part II 常数推导与 29 行 / 39 个声明名的陈述-声明对照表（Table 22，p. 69）；References（p. 70）。
 
 ## 8. 文件索引
 
