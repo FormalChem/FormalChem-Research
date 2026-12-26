@@ -12,7 +12,9 @@ rational tree certificates.  Each configuration `X` is represented by the
 A *dual* (or *Farkas*) leaf carries:
 * per-edge integer scalars `(c, x, y)` together with a common virial multiplier `v`
   and cut lists `cuts` for the Bernstein substitution;
-* a list of nonnegative quadratic terms (`pos`, `square`, `tensor`).
+* a list of nonnegative quadratic terms (`pos`, `square`, `tensor`, `gram`,
+  `loc`), each carrying an integer refit weight `w`; `gram` and `loc`
+  cover the archived centred-Gram factors (`gram_ok`).
 
 The checker `checkDual` verifies, using integer arithmetic only, that the
 scalar intervals cover the leaf box and that the residual quadratic row has a
@@ -238,28 +240,187 @@ theorem evalForm_factForm_one (B : Box 28) (q : Fin 28 → ℝ) :
   rw [Fin.sum_univ_succ]
   simp [zOfQ]
 
+
+/-- Integer centred Gram weights: seven free coefficients and the negative sum. -/
+def gramWeightInt (v : Fin 7 → ℤ) : Fin 8 → ℤ :=
+  fun i => if h : i.val < 7 then v ⟨i.val, h⟩ else -∑ k : Fin 7, v k
+
+/-- The always-nonnegative Gram form in `z = (1, q₀, …, q₂₇)`. -/
+def gramForm (v : Fin 7 → ℤ) : Form :=
+  fun k => Fin.cases 0 (fun e =>
+    (-2 : ℤ) * gramWeightInt v (edgeAt e).1 * gramWeightInt v (edgeAt e).2) k
+
+/-- The constant form `1`. -/
+def oneForm : Form := fun k => Fin.cases 1 (fun _ => 0) k
+
+theorem evalForm_oneForm (X : Config 3 8) : evalForm oneForm (zOf X) = 1 := by
+  unfold evalForm oneForm
+  rw [Fin.sum_univ_succ]
+  simp [zOf]
+
+theorem gramWeight_sum (v : Fin 7 → ℤ) : (∑ i : Fin 8, gramWeightInt v i) = 0 := by
+  rw [Fin.sum_univ_castSucc]
+  have h (i : Fin 7) : gramWeightInt v i.castSucc = v i := by
+    simp [gramWeightInt]
+  have hlast : gramWeightInt v (Fin.last 7) = -∑ k : Fin 7, v k := by
+    simp [gramWeightInt]
+  simp only [h]
+  rw [hlast]
+  ring
+
+theorem sum_edges8 (F : Fin 8 → Fin 8 → ℝ) :
+    (∑ e : Fin 28, F (edgeAt e).1 (edgeAt e).2) =
+      ∑ p ∈ unorderedPairs 8, F p.1 p.2 := by
+  have h1 : (∑ e : Fin 28, F (edgeAt e).1 (edgeAt e).2) =
+      ∑ p : Edge8, F p.val.1 p.val.2 := by
+    rw [← Equiv.sum_comp edgeEquiv (fun p : Edge8 => F p.val.1 p.val.2)]
+    rfl
+  rw [h1]
+  refine Finset.sum_bij (fun (p : Edge8) _ => p.val) ?_ ?_ ?_ ?_
+  · intro p _
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, p.property⟩
+  · intro a _ b _ hab
+    exact Subtype.ext hab
+  · intro q hq
+    exact ⟨⟨q, (Finset.mem_filter.mp hq).2⟩, Finset.mem_univ _, rfl⟩
+  · intro p _
+    rfl
+
+theorem evalForm_gramForm (X : Config 3 8) (v : Fin 7 → ℤ) :
+    evalForm (gramForm v) (zOf X) =
+      ∑ p ∈ unorderedPairs 8,
+        (-2 : ℝ) * (gramWeightInt v p.1 : ℝ) * (gramWeightInt v p.2 : ℝ) *
+          sqDist X p.1 p.2 := by
+  unfold evalForm gramForm zOf
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.cases_zero, Int.cast_zero, zero_mul, zero_add, Fin.cases_succ]
+  push_cast
+  rw [sum_edges8 (fun i j => (-2 : ℝ) * (gramWeightInt v i : ℝ) *
+    (gramWeightInt v j : ℝ) * sqDist X i j)]
+
+theorem sum_unordered_two {N : ℕ} {F : Fin N → Fin N → ℝ}
+    (hsymm : ∀ i j, F i j = F j i) (hdiag : ∀ i, F i i = 0) :
+    2 * (∑ p ∈ unorderedPairs N, F p.1 p.2) = ∑ i, ∑ j, F i j := by
+  classical
+  rw [unorderedPairs, Finset.sum_filter, ← Fintype.sum_prod_type' F]
+  let lower (p : Fin N × Fin N) := if p.1 < p.2 then F p.1 p.2 else 0
+  have hpoint (p : Fin N × Fin N) : F p.1 p.2 = lower p + lower p.swap := by
+    obtain ⟨i, j⟩ := p
+    rcases lt_trichotomy i j with h | rfl | h
+    · simp [lower, h, not_lt_of_gt h]
+    · simp [lower, hdiag]
+    · simp [lower, h, not_lt_of_gt h, hsymm j i]
+  change 2 * (∑ p, lower p) = _
+  rw [show (∑ p : Fin N × Fin N, F p.1 p.2) = ∑ p, (lower p + lower p.swap) from
+    Finset.sum_congr rfl fun p _ => hpoint p]
+  rw [Finset.sum_add_distrib, show (∑ p : Fin N × Fin N, lower p.swap) = ∑ p, lower p from
+    Equiv.sum_comp (Equiv.prodComm (Fin N) (Fin N)) lower]
+  ring
+
+theorem gramForm_nonneg (X : Config 3 8) (v : Fin 7 → ℤ) :
+    0 ≤ evalForm (gramForm v) (zOf X) := by
+  let w : Fin 8 → ℝ := fun i => (gramWeightInt v i : ℝ)
+  have hwsum : (∑ i : Fin 8, w i) = 0 := by
+    have h := gramWeight_sum v
+    have h' : (∑ i : Fin 8, w i) = ((∑ i : Fin 8, gramWeightInt v i : ℤ) : ℝ) := by
+      simp [w]
+    rw [h', h]
+    norm_num
+  have hF (i j : Fin 8) :
+      (-2 : ℝ) * w i * w j * sqDist X i j =
+        (-2 : ℝ) * w i * w j * centeredGram X i i +
+        (-2 : ℝ) * w i * w j * centeredGram X j j +
+        4 * w i * w j * centeredGram X i j := by
+    rw [centered_gram_sqDist]; ring
+  have hsumF : (∑ i : Fin 8, ∑ j : Fin 8,
+      (-2 : ℝ) * w i * w j * sqDist X i j) =
+      4 * ∑ i : Fin 8, ∑ j : Fin 8, w i * w j * centeredGram X i j := by
+    have hsplit :
+        (∑ i : Fin 8, ∑ j : Fin 8, (-2 : ℝ) * w i * w j * sqDist X i j) =
+        (∑ i : Fin 8, ∑ j : Fin 8, (-2 : ℝ) * w i * w j * centeredGram X i i) +
+        (∑ i : Fin 8, ∑ j : Fin 8, (-2 : ℝ) * w i * w j * centeredGram X j j) +
+        (∑ i : Fin 8, ∑ j : Fin 8, 4 * w i * w j * centeredGram X i j) := by
+      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro i _
+      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl; intro j _
+      rw [hF i j]
+    have hA : (∑ i : Fin 8, ∑ j : Fin 8, (-2 : ℝ) * w i * w j * centeredGram X i i) = 0 := by
+      have h : (∑ i : Fin 8, ∑ j : Fin 8, (-2 : ℝ) * w i * w j * centeredGram X i i) =
+          ∑ i : Fin 8, (-2 : ℝ) * w i * centeredGram X i i * (∑ j : Fin 8, w j) := by
+        apply Finset.sum_congr rfl; intro i _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl; intro j _; ring
+      rw [h, hwsum]
+      simp
+    have hB : (∑ i : Fin 8, ∑ j : Fin 8, (-2 : ℝ) * w i * w j * centeredGram X j j) = 0 := by
+      rw [Finset.sum_comm]
+      have h : (∑ j : Fin 8, ∑ i : Fin 8, (-2 : ℝ) * w i * w j * centeredGram X j j) =
+          ∑ j : Fin 8, (-2 : ℝ) * w j * centeredGram X j j * (∑ i : Fin 8, w i) := by
+        apply Finset.sum_congr rfl; intro j _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl; intro i _; ring
+      rw [h, hwsum]
+      simp
+    have hC : (∑ i : Fin 8, ∑ j : Fin 8, (4 : ℝ) * w i * w j * centeredGram X i j) =
+        4 * ∑ i : Fin 8, ∑ j : Fin 8, w i * w j * centeredGram X i j := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro i _
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl; intro j _; ring
+    rw [hsplit, hA, hB, hC]
+    ring
+  have hsymm (i j : Fin 8) :
+      (-2 : ℝ) * w i * w j * sqDist X i j = (-2 : ℝ) * w j * w i * sqDist X j i := by
+    rw [sqDist_comm X j i]; ring
+  have hdiag (i : Fin 8) : (-2 : ℝ) * w i * w i * sqDist X i i = 0 := by
+    rw [sqDist_self]; ring
+  have h2 := sum_unordered_two (N := 8)
+    (F := fun i j => (-2 : ℝ) * w i * w j * sqDist X i j) hsymm hdiag
+  rw [evalForm_gramForm]
+  have hcast : (∑ p ∈ unorderedPairs 8,
+        (-2 : ℝ) * (gramWeightInt v p.1 : ℝ) * (gramWeightInt v p.2 : ℝ) *
+          sqDist X p.1 p.2) =
+      ∑ p ∈ unorderedPairs 8, (-2 : ℝ) * w p.1 * w p.2 * sqDist X p.1 p.2 := rfl
+  rw [hcast]
+  have hG := centered_gram_psd X w
+  have h4 : 2 * (∑ p ∈ unorderedPairs 8, (-2 : ℝ) * w p.1 * w p.2 * sqDist X p.1 p.2) =
+      4 * ∑ i : Fin 8, ∑ j : Fin 8, w i * w j * centeredGram X i j := by
+    rw [h2, hsumF]
+  linarith only [h4, hG]
+
 /-- Facts that are allowed by the order list. -/
 def FactOk (ord : List (Fin 28 × Fin 28)) : Fact → Prop
   | .ord i j => (i, j) ∈ ord
   | _ => True
 
-/-- A nonnegative quadratic term of a leaf certificate. -/
+/-- A nonnegative quadratic term of a leaf certificate.
+
+`gram` is an always-nonnegative centred Gram form (the archived `gram_ok`
+factor); `loc` is the product of a box fact with such a Gram form.  The
+natural number `w` is the integer refit weight of the term. -/
 inductive Term where
   | pos (f g : Fact) (w : ℕ)
   | square (u : Form) (w : ℕ)
   | tensor (v : Fin 28 → ℤ) (w : ℕ)
+  | gram (v : Fin 7 → ℤ) (w : ℕ)
+  | loc (f : Fact) (v : Fin 7 → ℤ) (w : ℕ)
 
 /-- Each term is allowed if all of its elementary facts are allowed. -/
 def TermOk (ord : List (Fin 28 × Fin 28)) : Term → Prop
   | .pos f g _ => FactOk ord f ∧ FactOk ord g
   | .square _ _ => True
   | .tensor _ _ => True
+  | .gram _ _ => True
+  | .loc f _ _ => FactOk ord f
 
 /-- Matrix row of a term. -/
 def termRow (B : Box 28) : Term → Row
   | .pos f g w => fun a b => (w : ℤ) * (factForm B f a * factForm B g b)
   | .square u w => fun a b => (w : ℤ) * (u a * u b)
   | .tensor v w => fun a b => (w : ℤ) * tensorMatrix v a b
+  | .gram v w => fun a b => (w : ℤ) * outer (gramForm v) oneForm a b
+  | .loc f v w => fun a b => (w : ℤ) * outer (factForm B f) (gramForm v) a b
 
 theorem factForm_nonneg (B : Box 28) (ord : List (Fin 28 × Fin 28)) (q : Fin 28 → ℝ)
     (hbox : ∀ e, (B e).mem (q e)) (hord : ∀ (i j : Fin 28), (i, j) ∈ ord → q j ≤ q i)
@@ -306,6 +467,21 @@ theorem termRow_nonneg (B : Box 28) (ord : List (Fin 28 × Fin 28)) (X : Config 
     rw [hrow, qeval_scale]
     have hw : (0 : ℝ) ≤ (w : ℝ) := Nat.cast_nonneg w
     exact mul_nonneg hw (tensorMatrix_nonneg X v)
+  | gram v w =>
+    have hrow : termRow B (.gram v w) =
+        fun a b => (w : ℤ) * outer (gramForm v) oneForm a b := rfl
+    rw [hrow, qeval_scale, qeval_outer, evalForm_oneForm, mul_one]
+    have hw : (0 : ℝ) ≤ (w : ℝ) := Nat.cast_nonneg w
+    exact mul_nonneg hw (gramForm_nonneg X v)
+  | loc f v w =>
+    have hf : FactOk ord f := ht
+    have hrow : termRow B (.loc f v w) =
+        fun a b => (w : ℤ) * outer (factForm B f) (gramForm v) a b := rfl
+    rw [hrow, qeval_scale, qeval_outer]
+    have hw : (0 : ℝ) ≤ (w : ℝ) := Nat.cast_nonneg w
+    have h1 := factForm_nonneg B ord (qOf X) hbox hord f hf
+    have h2 := gramForm_nonneg X v
+    exact mul_nonneg hw (mul_nonneg h1 h2)
 
 /-- Row sum of a list of terms. -/
 def termsRow (B : Box 28) (ts : List Term) : Row :=
@@ -367,6 +543,8 @@ def termOkBool (ord : List (Fin 28 × Fin 28)) : Term → Bool
   | .pos f g _ => factOkBool ord f && factOkBool ord g
   | .square _ _ => true
   | .tensor _ _ => true
+  | .gram _ _ => true
+  | .loc f _ _ => factOkBool ord f
 
 theorem termOk_of_bool {ord : List (Fin 28 × Fin 28)} {t : Term}
     (h : termOkBool ord t = true) : TermOk ord t := by
@@ -376,6 +554,8 @@ theorem termOk_of_bool {ord : List (Fin 28 × Fin 28)} {t : Term}
     exact ⟨factOk_of_bool h.1, factOk_of_bool h.2⟩
   | square u w => trivial
   | tensor v w => trivial
+  | gram v w => trivial
+  | loc f v w => exact factOk_of_bool h
 
 /-- Boolean checker for a dual / Farkas leaf. -/
 def checkDual (ord : List (Fin 28 × Fin 28)) (B : Box 28) (d : DualCert) : Bool :=

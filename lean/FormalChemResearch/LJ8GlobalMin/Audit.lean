@@ -64,3 +64,55 @@ open FormalChemResearch.LJ8GlobalMin
 #print axioms FormalChemResearch.LJ9GlobalMin.deletion_bound
 #print axioms FormalChemResearch.LJ9GlobalMin.lj9_l8_floor
 #print axioms FormalChemResearch.LJ9GlobalMin.deletion_bound_with_lj8
+
+/-! ### Part I — unconditional migrated layer (L5/L6/L7/LJ8) -/
+
+#print axioms FormalChemResearch.LJ8GlobalMin.lj5_energy_lower_bound
+#print axioms FormalChemResearch.LJ8GlobalMin.lj6_energy_lower_bound
+#print axioms FormalChemResearch.LJ8GlobalMin.lj7_energy_lower_bound
+#print axioms FormalChemResearch.LJ8GlobalMin.legacy_collisionFree_iff
+#print axioms FormalChemResearch.LJ8GlobalMin.legacy_ljEnergy_eq_energy
+#print axioms FormalChemResearch.LJ8GlobalMin.legacy_globalMinimizer_iff
+#print axioms FormalChemResearch.LJ8GlobalMin.legacy_congruent_iff
+#print axioms FormalChemResearch.LJ8GlobalMin.lj8_global_optimality_and_uniqueness_unconditional
+#print axioms FormalChemResearch.LJ8GlobalMin.lj8_global_optimality_and_uniqueness_v4_of_nonCandidate
+#print axioms UnconditionalSubclusters.lj3d_n5_energy_lower_bound
+#print axioms UnconditionalSubclusters.lj3d_n6_energy_lower_bound
+#print axioms UnconditionalSubclusters.lj3d_n7_energy_lower_bound
+#print axioms Pure3DLJ6.lj3d_n6_main
+#print axioms Pure3DLJ7.lj3d_n7_energy_lower_bound
+#print axioms Pure3DLJ8.lj8_candidate_exterior
+#print axioms Pure3DLJ8.lj8_candidate_unique
+#print axioms Pure3DLJ8.lj8_candidate_minimizer
+#print axioms Pure3DLJ8.nonCandidate_of_hasMask
+#print axioms Pure3DLJ8.lj8_global_optimality_and_uniqueness_of_non_candidate
+
+/-! ### Part I — checker `gram` factors and integer refit weights -/
+
+#print axioms FormalChemResearch.LJ8GlobalMin.gramForm_nonneg
+#print axioms FormalChemResearch.LJ8GlobalMin.termRow_nonneg
+#print axioms FormalChemResearch.LJ8GlobalMin.termsRow_nonneg
+#print axioms FormalChemResearch.LJ8GlobalMin.dualCert_sound
+
+/-! ### Part I — in-tree replay core -/
+
+#print axioms AllNonCandidate.has_weakMask
+#print axioms AllNonCandidate.chooseBest
+#print axioms AllNonCandidate.compare
+#print axioms AllNonCandidate.weighted
+#print axioms AllNonCandidate.weightedSquare
+
+/-! ### Part II — migrated legacy `LJ9GlobalMin` layer -/
+
+#print axioms LJ9GlobalMin.c2v_witness
+#print axioms LJ9GlobalMin.attain
+#print axioms LJ9GlobalMin.weak_max
+#print axioms LJ9GlobalMin.deletion_bound
+#print axioms LJ9GlobalMin.lj9_global_optimality_and_uniqueness
+#print axioms LJ9GlobalMin.stationary_force
+#print axioms LJ9GlobalMin.stationary_virial_zero
+#print axioms LJ9GlobalMin.shifted_floor
+#print axioms LJ9GlobalMin.block_floor
+#print axioms LJ9GlobalMin.seven_bounds
+#print axioms LJ9GlobalMin.lj9_invariant
+#print axioms LJ9GlobalMin.energy_half_sum

@@ -1,6 +1,7 @@
 module
 
 public import FormalChemResearch.LJ8GlobalMin.Assembly
+public import FormalChemResearch.LJ8GlobalMin.SubclusterFloors
 
 /-!
 # Part II — LJ9 conditional assembly and discharge of the L8 floor
@@ -303,15 +304,13 @@ theorem lj9_l8_floor
     ∀ Z : Config 3 8, CollisionFree Z → -(19821489193 : ℝ) / 10 ^ 9 ≤ energy 8 Z :=
   lj8_floor_of_assembly hLJ8
 
-/-- Deletion filter bound with the L8 floor discharged from Part I and the L6/L7
-floors supplied as explicit hypotheses. -/
+/-- Deletion filter bound with the L8, L7 and L6 floors all discharged from
+Part I (the unconditional LJ8 assembly and the migrated unconditional
+subcluster lower bounds). -/
 theorem deletion_bound_with_lj8
     (hLJ8 : ∃ Y : Config 3 8, CollisionFree Y ∧ GlobalMinimizer 8 Y ∧
       (∀ X : Config 3 8, GlobalMinimizer 8 X ↔ congruent X Y) ∧
       exactEnergyLower ≤ energy 8 Y ∧ energy 8 Y ≤ exactEnergyUpper)
-    (hL7 : ∀ Z : Config 3 7, CollisionFree Z →
-      -(165053841681 : ℝ) / 10 ^ 10 ≤ energy 7 Z)
-    (hL6 : ∀ Z : Config 3 6, CollisionFree Z → -(3267 : ℝ) / 257 ≤ energy 6 Z)
     {X : Config 3 9} (hf : CollisionFree X) (hu : energy 9 X ≤ U9)
     (S : Finset (Fin 9)) (hk : S.card = 1 ∨ S.card = 2 ∨ S.card = 3) :
     ((incidentPairs Sᶜ).filter fun p => -(1 / 8 : ℝ) ≤ ljPair (sqDist X p.1 p.2)).card ≤
@@ -328,14 +327,14 @@ theorem deletion_bound_with_lj8
     rw [hfloor]; exact h
   · have hc : 7 = 9 - S.card := by rw [h2]
     have hZ' : CollisionFree (hc ▸ Z) := (collisionFree_cast hc Z).mpr hZ
-    have h := hL7 (hc ▸ Z) hZ'
+    have h := lj7_energy_lower_bound (hc ▸ Z) hZ'
     rw [energy_cast hc Z] at h
     have hfloor : deletionFloor S.card = -(165053841681 : ℝ) / 10 ^ 10 := by
       simp [deletionFloor, h2]
     rw [hfloor]; exact h
   · have hc : 6 = 9 - S.card := by rw [h3]
     have hZ' : CollisionFree (hc ▸ Z) := (collisionFree_cast hc Z).mpr hZ
-    have h := hL6 (hc ▸ Z) hZ'
+    have h := lj6_energy_lower_bound (hc ▸ Z) hZ'
     rw [energy_cast hc Z] at h
     have hfloor : deletionFloor S.card = -(3267 : ℝ) / 257 := by
       simp [deletionFloor, h3]
