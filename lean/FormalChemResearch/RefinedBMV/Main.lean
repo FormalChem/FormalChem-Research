@@ -1,5 +1,7 @@
 module
 
+public import FormalChemResearch.RefinedBMV.Dagger4Refutation
+public import FormalChemResearch.RefinedBMV.Discrete.Words
 public import FormalChemResearch.RefinedBMV.QuadraticCycles
 public import FormalChemResearch.RefinedBMV.Charts.Assembly
 public import FormalChemResearch.RefinedBMV.Tail.Axes

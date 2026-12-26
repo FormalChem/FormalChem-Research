@@ -662,3 +662,12 @@ open FormalChemResearch.RefinedBMV
 #print axioms refinedBMV_L_d3_m5
 #print axioms refinedBMV_L_d3_swap
 #print axioms refinedBMV_continuum_d3_m5
+#print axioms Witness.corner
+#print axioms Witness.center
+#print axioms Witness.strict_trace
+#print axioms Witness.quarter_step
+#print axioms dagger4_discrete_false
+#print axioms dagger4_continuous_false
+#print axioms not_discrete_minimum
+#print axioms not_continuous_minimum
+#print axioms wordSum_eq_powersetCard_sum
