@@ -1,6 +1,6 @@
 module
 
-public import FormalChemResearch.PerdewSunFx.Main
+public import FormalChemResearch.PerdewSunFx.AuditBlocks
 
 public section
 

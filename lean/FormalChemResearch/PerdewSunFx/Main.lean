@@ -16,6 +16,12 @@ public import FormalChemResearch.PerdewSunFx.Sharp.Results
 public import FormalChemResearch.PerdewSunFx.Slice
 public import FormalChemResearch.PerdewSunFx.Trial
 
+public import FormalChemResearch.PerdewSunFx.FirstRoot
+public import FormalChemResearch.PerdewSunFx.SimpleRoots
+public import FormalChemResearch.PerdewSunFx.CoarseRoots
+public import FormalChemResearch.PerdewSunFx.LeafCounts
+public import FormalChemResearch.PerdewSunFx.ProfileLeaf
+
 public section
 
 namespace FormalChemResearch.PerdewSunFx
@@ -161,5 +167,56 @@ theorem D128.enhancement_of_residuals (hs : D128.residuals)
     (hm : 0 < ∫ x, density φ x ^ (4/3 : ℝ)) :
     -fockExchange φ / (dirac * ∫ x, density φ x ^ (4/3 : ℝ)) < 1.174 :=
   D128.enhancement_of_margins (D128.all_paid hs) hp hm
+
+open scoped InnerProductSpace
+
+namespace D128
+
+theorem thresholds : budget < 1.091996806736 ∧
+    budget / (2 : ℝ)^(1/3 : ℝ) < 0.867 ∧ budget / dirac < 1.174 :=
+  ⟨budget_lt.trans_le (by norm_num),normalizations.1.trans (by norm_num),enhancement_budget⟩
+
+theorem positive_budget : 0 < budget := by
+  unfold budget objective alpha tailCap
+  positivity
+
+theorem exchange_of_packets (h : Blocks.Pending Blocks.packets) :
+    ExchangeBound (ENNReal.ofReal budget) :=
+  exchange_of_margins (all_paid (Blocks.reduce (Blocks.remaining_of_packets
+    (Blocks.include_coarse Blocks.coarse_all Blocks.packets_valid h))))
+
+theorem spectral_of_packets (h : Blocks.Pending Blocks.packets)
+    (φ : ℕ → Space → ℂ) (ν : ℕ → ℝ)
+    (hp : ∀ n, Pauli (truncate φ n) (fun i => ν i.val)) :
+    spectralMass φ ≤ ENNReal.ofReal budget * spectralMoment φ :=
+  countable_of_finite φ (ENNReal.ofReal_pos.mpr positive_budget).ne'
+    (exchange_of_packets h) ν hp
+
+theorem unpolarized_of_packets (h : Blocks.Pending Blocks.packets)
+    (φ : ℕ → Space → ℂ) (ν : ℕ → ℝ)
+    (hp : ∀ n, Pauli (truncate φ n) (fun i => ν i.val)) :
+    2 * spectralMass φ ≤ ENNReal.ofReal (budget / (2:ℝ)^(1/3:ℝ)) *
+      (∫⁻ x, (2 * spectralDensity φ x) ^ (4/3 : ℝ)) := by
+  rw [ENNReal.ofReal_div_of_pos (by positivity), ← ENNReal.ofReal_rpow_of_nonneg
+    (by norm_num) (by norm_num), ENNReal.ofReal_ofNat]
+  exact unpolarized_of_finite (ENNReal.ofReal_pos.mpr positive_budget).ne'
+    (exchange_of_packets h) φ ν hp
+
+theorem compact_of_packets (h : Blocks.Pending Blocks.packets)
+    (T : Orbital →L[ℂ] Orbital) (ht : IsCompactOperator T) (hs : T.IsSymmetric)
+    (hp : ∀ x, (⟪x, T x⟫_ℂ).re ∈ Set.Icc 0 (‖x‖^2)) :
+    ∃ (κ : Type) (_ : Encodable κ) (e : HilbertBasis κ ℂ Orbital) (v : κ → ℝ),
+      (∀ i, v i ∈ Set.Icc (0 : ℝ) 1 ∧ T (e i) = (v i : ℂ) • e i) ∧
+      spectralMass (weighted e v) ≤ ENNReal.ofReal budget * spectralMoment (weighted e v) :=
+  compact_of_finite (ENNReal.ofReal_pos.mpr positive_budget).ne' (exchange_of_packets h) T ht hs hp
+
+theorem enhancement_of_packets (h : Blocks.Pending Blocks.packets)
+    {n : ℕ} {φ : Fin n → Space → ℂ} {ν : Fin n → ℝ} (hp : Pauli φ ν)
+    (hm : 0 < ∫ x, density φ x ^ (4/3 : ℝ)) :
+    -fockExchange φ / (dirac * ∫ x, density φ x ^ (4/3 : ℝ)) < 1.174 :=
+  enhancement_of_residuals (Blocks.reduce (Blocks.remaining_of_packets
+    (Blocks.include_coarse Blocks.coarse_all Blocks.packets_valid h))) hp hm
+
+end D128
 
 end FormalChemResearch.PerdewSunFx
