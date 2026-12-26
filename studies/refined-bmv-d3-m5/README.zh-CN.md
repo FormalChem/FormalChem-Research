@@ -89,7 +89,7 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 
 在 `c102` 与 `c120` 图卡上，部分内部枢轴自身并非逐点非负。**引理 6.1**证明：当率列表前段为等差数列时，Newton 基满足精确对数凹关系 $(k+1)\phi_{k+1}^2=(k+2)\phi_k\phi_{k+2}$，且二次不等式 $\phi_{\mathrm{mid}}^2\le 2\phi_{\mathrm{left}}\phi_{\mathrm{right}}$ 可通过 $J_r$ 向任意前缀与对角步长传播；由此构造出合法的 AM–GM **供体转移（donor transfer）**，从左右相邻格点借出正质量吸收中心负枢轴。全部 42 张率表共包含 **5,303 条**经内核核验的供体转移（`c102` 占 5,195 条、`c120` 占 108 条，其余 30 张图卡为 0 条），其中 stage 51 活跃 **659 条**（`c102` 551 条、`c120` 108 条），并在 23 个特定格点上执行保正齐次缩放 `rescale` 以齐平 $(51+M)$ 幂次。
 
-随后在最大 $83\times 154$ 的网格上执行双向基数打包 Newton 投影扫描（总质量界 $\mathrm{weight}(t)<2^{39}$，正式预算 $2^{39}\cdot 52^{10}\cdot 1024^i\cdot 1024^j$），以三种互补策略全部关闭 **42/42 张图卡**（表 3）：18 张直接条带掩码关闭（`Tail/Closed0`–`Closed5` 的 `chart_sound` 与 `Tail/Packet.lean` 的 `direct`，`c201`/`c210`/`c021`）、12 张稠密行批端点扫描加次数劈分 Bernstein 单纯形分块关闭（`panel_sound`、`pass_sound`、`area_sound`，`first`/`second`）、12 张混合条带加供体端点关闭（`remove_funded`、`sparse_area`、`interior_box`，`c102`/`c120`）。最后将 $n\le 50$ 与 $n=51+M$ 拼接得到对一切 $n\ge 1$ 成立的 $(E_{n,5})$，再由命题 2.4–2.5 自动导出 $(L_{n,5})$、$(L_{5,n})$ 与五次连续极限 $(\mathcal{C}_5)$。
+随后在最大 $83\times 154$ 的网格上执行双向基数打包 Newton 投影扫描（总质量界 $\mathrm{weight}(t)<2^{39}$，正式预算 $2^{39}\cdot 52^{10}\cdot 1024^i\cdot 1024^j$），以三种互补策略全部关闭 **42/42 张图卡**（表 3）：18 张直接条带掩码关闭（`Tail/Closed0`–`Closed5` 调用 `Tail/Closure.lean` 的 `chart_sound` 与 `Tail/Packet.lean` 的 `direct`，`c201`/`c210`/`c021`）、12 张稠密行批端点扫描加次数劈分 Bernstein 单纯形分块关闭（`panel_sound`、`pass_sound`、`area_sound`，`first`/`second`）、12 张混合条带加供体端点关闭（`remove_funded`、`sparse_area`、`interior_box`，`c102`/`c120`）。最后将 $n\le 50$ 与 $n=51+M$ 拼接得到对一切 $n\ge 1$ 成立的 $(E_{n,5})$，再由命题 2.4–2.5 自动导出 $(L_{n,5})$、$(L_{5,n})$ 与五次连续极限 $(\mathcal{C}_5)$。
 
 ---
 
