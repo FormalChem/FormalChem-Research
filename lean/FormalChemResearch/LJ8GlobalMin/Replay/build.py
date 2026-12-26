@@ -32,7 +32,8 @@ def stage_base(root, *, include_assembly=True):
         path = file_of(root, name)
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, path)
-        deps[name] = {m for m in IMPORT.findall(path.read_text()) if m.startswith('FormalChemResearch.LJ8GlobalMin.')}
+        deps[name] = {m for m in IMPORT.findall(path.read_text())
+                      if m.startswith(('FormalChemResearch.LJ8GlobalMin.', 'FormalChemResearch.Common.'))}
         for m in deps[name]:
             visit(m)
 
@@ -40,6 +41,10 @@ def stage_base(root, *, include_assembly=True):
         visit(name)
     if include_assembly:
         visit(PREFIX + 'Assembly')
+        # Stage the v4 Bridge/LJ9 layer used by the combined unconditional entry
+        # in Replay/Unconditional.lean.in.
+        visit('FormalChemResearch.LJ8GlobalMin.Bridge')
+        visit('FormalChemResearch.LJ8GlobalMin.LJ9')
     return deps
 
 

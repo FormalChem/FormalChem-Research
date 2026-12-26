@@ -38,7 +38,11 @@ run_cmd do
         let some ci := env.find? n | throwError "missing declaration {n}"
         project := project.insert n
         if ci.isUnsafe || (Compiler.getImplementedBy? env n).isSome || isExtern env n then
-          unless m.toString.startsWith "FormalChemResearch.LJ8GlobalMin.Unconditional." do
+          let ms := m.toString
+          unless ms.startsWith "FormalChemResearch.LJ8GlobalMin.Unconditional." ||
+              ms.startsWith "FormalChemResearch.Common." ||
+              (ms.startsWith "FormalChemResearch.LJ8GlobalMin." &&
+                !ms.startsWith "FormalChemResearch.LJ8GlobalMin.Replay.") do
             throwError "runtime declaration {n} in replay"
           runtime := runtime.insert n
           IO.println s!"upstream runtime declaration {n}"
@@ -51,7 +55,9 @@ run_cmd do
   -- research modules. Mathlib precedes this project and cannot depend on it.
   IO.println s!"Lean.collectAxioms modules={found} declarations={count}"
   for target in [``AllNonCandidate.all___COUNT___non_candidate_excluded,
-                 ``Unconditional.lj8_global_optimality_and_uniqueness_unconditional] do
+                 ``Unconditional.lj8_global_optimality_and_uniqueness_unconditional,
+                 ``Unconditional.lj8_global_optimality_and_uniqueness_v4_unconditional,
+                 ``Unconditional.lj9_deletion_bound_v4_unconditional] do
     let mut pending := [target]
     let mut seen := NameSet.empty
     while !pending.isEmpty do
@@ -77,6 +83,10 @@ run_cmd do
 #print axioms AllNonCandidate.all___COUNT___non_candidate_excluded
 #check Unconditional.lj8_global_optimality_and_uniqueness_unconditional
 #print axioms Unconditional.lj8_global_optimality_and_uniqueness_unconditional
+#check Unconditional.lj8_global_optimality_and_uniqueness_v4_unconditional
+#print axioms Unconditional.lj8_global_optimality_and_uniqueness_v4_unconditional
+#check Unconditional.lj9_deletion_bound_v4_unconditional
+#print axioms Unconditional.lj9_deletion_bound_v4_unconditional
 '''
     source = source.replace('__MODULES__', ' '.join(sorted(modules)))
     source = source.replace('__COUNT__',str(len(masks))).replace('__MASKS_LEN__',str(len(masks))).replace('__MASKS__', str(masks))

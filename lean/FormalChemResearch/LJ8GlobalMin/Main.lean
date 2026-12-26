@@ -48,19 +48,28 @@ This package is the v4 rewrite of the 3D Lennard–Jones LJ8/LJ9 monograph on
   `2 · 10⁻⁴⁸`, and the `L8 ≥ -19821489193/10⁹` floor.
 * `SubclusterFloors`, `Bridge`, `Unconditional.*`: the migrated v3.2
   unconditional proof chain (`Pure3DSubclusters`, `Pure3DLJ6`, `Pure3DLJ7`,
-  `Pure3DLJ8`, `UnconditionalSubclusters`) with unconditional `L5`, `L6`, `L7`
-  and `LJ8` theorems, transported to the v4 model.
+  `Pure3DLJ8`, `UnconditionalSubclusters`).  `SubclusterFloors` transports the
+  unconditional `L5`, `L6`, `L7` lower bounds to the v4 model; `Bridge`
+  provides the transport lemma `lj8_global_optimality_and_uniqueness_of_legacy`
+  from the legacy unconditional LJ8 theorem to the v4 model (the unconditional
+  v4 LJ8 entry is assembled in the external replay root from the replay-proved
+  legacy theorem).
 * `Replay`: the in-tree `Pure3DLJ8Replay` framework (`CompactReplay`,
   `Weights`, `OrderRows`, generator scripts and the external 1,055-tree
-  replay driver).
+  replay driver; the template `Unconditional.lean.in` is instantiated by
+  `verify.py` in the external replay root).
 
-## Part II — LJ9 (conditional soundness assembly)
+## Part II — LJ9 (explicit `Replay` conditional interface)
 
 * `LJ9`: the `Replay` interface, the conditional theorem
   `lj9_global_optimality_and_uniqueness`, the `C_{2v}` witness, and the
-  deletion filter with the `L8`/`L7`/`L6` floors discharged from Part I.
+  deletion filter.  `deletion_bound_with_lj8` discharges `L7`/`L6` from the
+  migrated unconditional subcluster bounds and takes the Part I assembly
+  conclusion `hLJ8` as an explicit argument; the global LJ9 theorem remains
+  conditional on the explicit `Replay` interface.
 * `Unconditional.LJ9.*`: the migrated legacy `LJ9GlobalMin` layer
-  (`RouteS2Separation`, `LJ9WeakGraph`, `LJ9AttainmentAndAssembly`).
+  (`RouteS2Separation`, `LJ9WeakGraph`, `LJ9AttainmentAndAssembly`), whose
+  main theorem is likewise conditional on its explicit `Replay` interface.
 -/
 
 @[expose] public section

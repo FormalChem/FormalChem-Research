@@ -23,8 +23,9 @@ from generate import COUNTS, census, generate_tree, inventory, order_rows
 
 _FORBIDDEN = ['so' + 'rry', 'so' + 'rryAx', 'ad' + 'mit', 'ax' + 'iom', 'un' + 'safe',
               'implemented' + '_by', 'ex' + 'tern', 'native' + '_decide',
-              'ofReduce' + 'Bool', 'trust' + 'Compiler', 'par' + 'tial']
-BAD = re.compile(r'\b(' + '|'.join(_FORBIDDEN) + r')\b')
+              'ofReduce' + 'Bool', 'trust' + 'Compiler', 'par' + 'tial',
+              'C' + 'Simp', 'c' + 'simp', 'allowNon' + 'Modules']
+BAD = re.compile(r'\b(' + '|'.join(_FORBIDDEN) + r')\b|' + 'Conjec' + 'tures' + r'\.')
 
 
 def configure(jobs):
@@ -105,7 +106,7 @@ def audit_final(builder, masks):
     from audit import audit
 
     root = builder.root
-    shutil.copyfile(HERE/'Unconditional.lean', file_of(root, REPLAY + 'Unconditional'))
+    shutil.copyfile(HERE/'Unconditional.lean.in', file_of(root, REPLAY + 'Unconditional'))
     sources = {'.'.join(path.relative_to(root).with_suffix('').parts)
                for path in (root/'FormalChemResearch').rglob('*.lean')}
     # The audit process imports every tree module at once.  On hosts with the
@@ -125,7 +126,9 @@ def audit_final(builder, masks):
     # Lean may wrap the dependency list after a long theorem name.
     normalized = ' '.join(msg.split())
     for target in ('AllNonCandidate.all_1055_non_candidate_excluded',
-                   'Unconditional.lj8_global_optimality_and_uniqueness_unconditional'):
+                   'Unconditional.lj8_global_optimality_and_uniqueness_unconditional',
+                   'Unconditional.lj8_global_optimality_and_uniqueness_v4_unconditional',
+                   'Unconditional.lj9_deletion_bound_v4_unconditional'):
         if (f'{target} trees=1055 runtime_dependencies=0 nonstandard=0 ' not in normalized or
                 f"'{target}' depends on axioms: [propext, Classical.choice, Quot.sound]" not in normalized):
             raise RuntimeError(f'missing Lean dependency audit for {target}')
@@ -172,7 +175,7 @@ def finish(builder, archive, sizes, trees, start):
                   nodes=sum(counts.values()), leaves=sum(sizes.values()), counts=dict(counts),
                   tree_shards=len(deps), tree_roots=len(trees), batches=len(batches),
                   tree_lines=scan(root,deps), tree_compile=stats([results[m] for m in deps]),
-                  generated_lines=scan(root,{m for m in sources if not m.startswith('FormalChemResearch.LJ8GlobalMin.Unconditional.')}),
+                  generated_lines=scan(root,{m for m in sources if m.startswith(REPLAY) or m == 'Audit'}),
                   total_lines=lines, **stats(rows), wall_s=time.time()-start,
                   sample=json.loads((root/'sample_report.json').read_text()),
                   forbidden_hits=0, nonstandard=0, runtime_dependencies=0, audit_output=msg)

@@ -74,7 +74,7 @@ open FormalChemResearch.LJ8GlobalMin
 #print axioms FormalChemResearch.LJ8GlobalMin.legacy_ljEnergy_eq_energy
 #print axioms FormalChemResearch.LJ8GlobalMin.legacy_globalMinimizer_iff
 #print axioms FormalChemResearch.LJ8GlobalMin.legacy_congruent_iff
-#print axioms FormalChemResearch.LJ8GlobalMin.lj8_global_optimality_and_uniqueness_unconditional
+#print axioms FormalChemResearch.LJ8GlobalMin.lj8_global_optimality_and_uniqueness_of_legacy
 #print axioms FormalChemResearch.LJ8GlobalMin.lj8_global_optimality_and_uniqueness_v4_of_nonCandidate
 #print axioms UnconditionalSubclusters.lj3d_n5_energy_lower_bound
 #print axioms UnconditionalSubclusters.lj3d_n6_energy_lower_bound
@@ -92,7 +92,6 @@ open FormalChemResearch.LJ8GlobalMin
 #print axioms FormalChemResearch.LJ8GlobalMin.gramForm_nonneg
 #print axioms FormalChemResearch.LJ8GlobalMin.termRow_nonneg
 #print axioms FormalChemResearch.LJ8GlobalMin.termsRow_nonneg
-#print axioms FormalChemResearch.LJ8GlobalMin.dualCert_sound
 
 /-! ### Part I — in-tree replay core -/
 

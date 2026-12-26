@@ -6,12 +6,15 @@ public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.Assembly
 public import FormalChemResearch.LJ8GlobalMin.Unconditional.LJ9.Main
 
 /-!
-# Bridge between the migrated v3.2 unconditional layer and the v4 statements
+# Bridge between the migrated v3.2 layer and the v4 statements
 
 The migrated `Unconditional.*` modules preserve the v3.2 namespaces and prove
-the unconditional 3D LJ8 and LJ9 theorems.  This module transports those
-statements to the v4 `FormalChemResearch.Common` model and records the
-unconditional LJ8 theorem in v4 form.
+the legacy unconditional 3D LJ8 theorem, together with the legacy LJ9 layer
+whose main theorem is conditional on an explicit `Replay` interface (the
+migrated `Unconditional/LJ9/` modules retain the full
+`SlicedHessianCertificate`).  This module only transports the legacy
+unconditional LJ8 statement to the v4 `FormalChemResearch.Common` model; it
+does not assert an unconditional LJ9 theorem.
 -/
 
 @[expose] public section
@@ -101,8 +104,11 @@ theorem legacy_congruent_iff {N : ℕ} {X Y : Config 3 N} :
                   exact absurd (Finset.mem_univ k) hk
       rw [h1, h2]
 
-/-- The legacy unconditional LJ8 theorem transported to the v4 model. -/
-theorem lj8_global_optimality_and_uniqueness_unconditional
+/-- Transport lemma: the legacy unconditional LJ8 theorem (as a conclusion
+hypothesis `h`) transported to the v4 model.  This is not itself an
+unconditional theorem; the unconditional v4 entry is obtained by applying this
+lemma to the replay-proved legacy theorem in `Replay/Unconditional.lean.in`. -/
+theorem lj8_global_optimality_and_uniqueness_of_legacy
     (h : ∃ Y : Config 3 8, LJ8SoundnessKernel.CollisionFree Y ∧
       GeneralRigidityUniqueness.GlobalMinimizer (LJ2DSeparationAndWitness.ljEnergy 3 8) Y ∧
       (∀ X : Config 3 8,
@@ -131,7 +137,7 @@ theorem lj8_global_optimality_and_uniqueness_v4_of_nonCandidate
     ∃ Y : Config 3 8, CollisionFree Y ∧ GlobalMinimizer 8 Y ∧
       (∀ X : Config 3 8, GlobalMinimizer 8 X ↔ congruent X Y) ∧
       exactEnergyLower ≤ energy 8 Y ∧ energy 8 Y ≤ exactEnergyUpper :=
-  lj8_global_optimality_and_uniqueness_unconditional
+  lj8_global_optimality_and_uniqueness_of_legacy
     (Pure3DLJ8.lj8_global_optimality_and_uniqueness_of_non_candidate
       (Pure3DLJ8.nonCandidate_of_hasMask hNonCand))
 

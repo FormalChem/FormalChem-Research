@@ -14,6 +14,10 @@ candidate gluing) and constructs no `Replay` term in the kernel.  The dense
 
 The upstream `L8` floor `L8 ≥ -19821489193 / 10⁹` is discharged directly from
 Part I's LJ8 assembly theorem via `lj8_floor_of_assembly`.
+
+The v4 `Replay` interface accepts the `StrictGrowth` conclusion directly; the
+migrated legacy layer `Unconditional/LJ9/` retains the full
+`SlicedHessianCertificate` interface (`Replay.cert`).
 -/
 
 @[expose] public section
@@ -304,9 +308,12 @@ theorem lj9_l8_floor
     ∀ Z : Config 3 8, CollisionFree Z → -(19821489193 : ℝ) / 10 ^ 9 ≤ energy 8 Z :=
   lj8_floor_of_assembly hLJ8
 
-/-- Deletion filter bound with the L8, L7 and L6 floors all discharged from
-Part I (the unconditional LJ8 assembly and the migrated unconditional
-subcluster lower bounds). -/
+/-- Deletion filter bound: `L7` and `L6` are discharged unconditionally from
+the migrated Part I subcluster bounds (`lj7_energy_lower_bound`,
+`lj6_energy_lower_bound`); `L8` is supplied by the caller as the Part I
+assembly conclusion `hLJ8` (proved unconditionally in the external replay
+root).  The global LJ9 theorem itself remains conditional on the explicit
+`Replay` interface. -/
 theorem deletion_bound_with_lj8
     (hLJ8 : ∃ Y : Config 3 8, CollisionFree Y ∧ GlobalMinimizer 8 Y ∧
       (∀ X : Config 3 8, GlobalMinimizer 8 X ↔ congruent X Y) ∧
