@@ -6,17 +6,19 @@ Quantitative Hohenberg-Kohn inversion for three-dimensional Coulomb systems: an 
 - **Verification:** Lean Cert + Analytic Paper
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/CoulombHKVRep/`](../../lean/Conjectures/CoulombHKVRep/)
+- **Lean sources:** [`lean/FormalChemResearch/CoulombHKVRep/`](../../lean/FormalChemResearch/CoulombHKVRep/)
+- **Toolchain and upstream libraries:** Lean 4.36.0 · Mathlib v4.36.0 · `chemlib@v0.29.0` · `FormalChem@v0.6.3`
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
 
-A kernel-verified Lean 4 certificate suite (114 public declarations across 9 core modules, standard axioms only) accompanies the analytic continuum PDE development. The continuum PDE pillars are proved in the paper; the representability regimes left open are classified in `evidence/docs/DERIVATION.md` §4.5 and Sections 9--11 of the paper.
+A kernel-verified Lean 4 certificate suite (233 audited declarations across 17 modules: 6 axiom-free and 227 on the standard axioms; 239 theorem and lemma declarations in total (including 46 private helper declarations; 193 public), 4,928 lines) accompanies the analytic continuum PDE development. The continuum PDE pillars are proved in the paper; the representability regimes left open are classified in `evidence/docs/DERIVATION.md` §4.5 and Sections 9--11 of the paper.
 
 ## Verify
 
 ```bash
-lake build Conjectures.CoulombHKVRep.W4_5_3DCoulombCertificates Conjectures.CoulombHKVRep.W4_5_AlgebraicWitnesses Conjectures.CoulombHKVRep.W4_5_BanachFredholmHK Conjectures.CoulombHKVRep.W4_5_BregmanCarlemanOT Conjectures.CoulombHKVRep.W4_5_SpectralBandAndBlowup Conjectures.CoulombHKVRep.W4_5_Stage3GlobalAndOpenR3 Conjectures.CoulombHKVRep.W4_5_Stage4InteractingGlobal Conjectures.CoulombHKVRep.W4_5_Stage5InteractingPureVsEnsemble Conjectures.CoulombHKVRep.W4_5_Stage6OpenR3GlobalVRep Conjectures.CoulombHKVRep.W4_5_Stage7UnconditionalCarlemanAndOpenVRep
+lake build FormalChemResearch.CoulombHKVRep.Main FormalChemResearch.CoulombHKVRep.Audit
+python3 -B scripts/verify.py coulomb-hk-vrep --in-tree-only
 ```
 
 ## Contents
@@ -26,6 +28,6 @@ lake build Conjectures.CoulombHKVRep.W4_5_3DCoulombCertificates Conjectures.Coul
 
 ## See also
 
-Lean sources: [`lean/Conjectures/CoulombHKVRep/`](../../lean/Conjectures/CoulombHKVRep/).
+Lean sources: [`lean/FormalChemResearch/CoulombHKVRep/`](../../lean/FormalChemResearch/CoulombHKVRep/).
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

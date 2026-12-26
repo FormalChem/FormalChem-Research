@@ -110,8 +110,9 @@ $\delta_{P}:=\Tr\big((-PDP)\cdot P(\mathbb 1-\gamma)P\big)$,
 Because $D$ commutes with $P$, $\Tr(D(\gamma-P))=\Tr(QDQ\,Q\gamma Q)+\Tr(PDP\,P(\gamma-\mathbb 1)P)$,
 which is the split. Since $Q\gamma Q\ge0$ and \eqref{eq:gap} holds, (T5) gives
 $\delta_{Q}\ge\frac5{72}\Tr(Q\gamma Q)$. Since $-PDP\ge0$ and
-$P(\mathbb 1-\gamma)P\ge0$, also $\delta_{P}\ge0$. Lean fields: \texttt{spectral\_cost},
-\texttt{core\_cost}, \texttt{split\_cost}; theorem \texttt{spectral\_gap}.
+$P(\mathbb 1-\gamma)P\ge0$, also $\delta_{P}\ge0$. Lean fields: \texttt{Defect.spectral},
+\texttt{Defect.kinetic}, \texttt{Defect.core}, \texttt{Defect.split}, \texttt{Defect.occupied};
+theorem \texttt{Defect.spectral\_gap}.
 \end{proof}
 
 \begin{step}[Localisation norms]
@@ -146,9 +147,9 @@ $Q\gamma Q\ge0$ gives
 $\Tr(TQ\gamma Q)\le4\delta_{Q}+\frac72e\le4\delta+\frac72\cdot15\delta=56.5\,\delta\le64\,\delta$.
 Also $\norm{\nabla PA}_{\HS}^{2}=\Tr(A^{*}PTPA)\le\norm{PTP}_{\op}\norm{A}_{\HS}^{2}\le2\cdot30\,\delta\le64\,\delta$.
 Thus $\norm{\nabla A}_{\HS}\le\norm{\nabla QA}_{\HS}+\norm{\nabla PA}_{\HS}\le8\sqrt\delta+8\sqrt\delta$.
-Lean fields: \texttt{trace\_norm}, \texttt{hs\_norm}, \texttt{sqrt\_hs}, \texttt{grad\_virtual},
-\texttt{grad\_core}, \texttt{grad\_split}; theorems \texttt{localization\_norms},
-\texttt{trace\_sqrt\_bound}.
+Lean fields: \texttt{Defect.traceNorm}, \texttt{Defect.hs}, \texttt{Defect.sqrtHS},
+\texttt{Defect.gradQ}, \texttt{Defect.gradP}, \texttt{Defect.triangle}; theorem
+\texttt{Defect.norms}.
 \end{proof}
 
 \begin{step}[Core Coulomb bounds]
@@ -164,7 +165,7 @@ $P(\mathbf r,\mathbf r')/|\mathbf r-\mathbf r'|$,
 bound of (T3) with $A=P$ gives
 $\norm{K_{P}}_{\HS}^{2}=\iint|P|^{2}|\mathbf r-\mathbf r'|^{-2}\le4\Tr(PTP)=8$, and
 $2\sqrt2\le3$ since $8\le9$. The constants $7$ and $3$ are roundings of the derived bounds.
-Lean: \texttt{core\_coulomb}.
+Lean field: \texttt{Defect.coulomb}.
 \end{proof}
 
 \begin{step}[Prelocalisation]
@@ -193,8 +194,8 @@ $x_{2}\le2\norm{A}_{\HS}\norm{\nabla A}_{\HS}\le2\cdot6\cdot16\,\delta$. Since t
 \]
 Thus $1044=1008+36$ collects the direct cross term $\norm{V_{P}}_{\infty}\norm{\gamma-P}_{1}$
 and the exchange cross term $\norm{K_{P}}_{\HS}\norm{A}_{\HS}$, and $192$ is the Hardy bound
-$2\norm{A}_{\HS}\norm{\nabla A}_{\HS}$ for $\X(A)$. Lean: field \texttt{expansion};
-\texttt{prelocalization}, \texttt{loss\_constants}.
+$2\norm{A}_{\HS}\norm{\nabla A}_{\HS}$ for $\X(A)$. Lean fields: \texttt{Defect.expansion}, \texttt{Defect.coulomb}, \texttt{Defect.cross},
+\texttt{Defect.hardy}; theorem \texttt{Defect.pre}.
 \end{proof}
 
 \begin{step}[Localisation]
@@ -214,9 +215,7 @@ $\sqrt\delta\le1044t\le1100t$. (Dividing before absorbing would give the sharper
 $\sqrt\delta\le1044t/(2-192t)$, which is not used.) Then $\delta\le1100^{2}t^{2}$, and
 $1100^{2}t\le1.21\le2$ gives $\delta\le2t$ and $\delta^{2}\le2t\delta$. Next
 $e\le15\delta\le15\cdot1.21\cdot10^{-6}<\frac18$, and
-$\norm{\gamma-P}_{\op}\le\norm{\gamma-P}_{\HS}\le\sqrt{2e}<\frac12$. Lean:
-\texttt{prelocalization\_quadratic}, \texttt{localized\_quadratic\_loss},
-\texttt{localized\_spectral\_cut}.
+$\norm{\gamma-P}_{\op}\le\norm{\gamma-P}_{\HS}\le\sqrt{2e}<\frac12$. Lean: \texttt{Localized.small}, \texttt{Defect.spectral\_gap}.
 \end{proof}
 
 \begin{step}[Rounding]
@@ -239,8 +238,8 @@ $\langle x,\gamma x\rangle\ge1-\epsilon>\frac12$, so $x\notin\operatorname{ran}(
 which $\gamma\le\frac12$. Hence $R$ is injective on $\operatorname{ran}P$. If
 $y\in\operatorname{ran}R$, $\norm y=1$, then $\langle y,\gamma y\rangle>\frac12$, while
 $\langle y,\gamma y\rangle\le\langle y,Py\rangle+\epsilon$, so $Py\ne0$. Hence $P$ is injective
-on $\operatorname{ran}R$. In each sector the two ranks are therefore equal (Lean:
-\texttt{cut\_forward}, \texttt{cut\_backward}, \texttt{rounding\_angular\_multiplicities}).
+on $\operatorname{ran}R$. In each sector the two ranks are therefore equal (Lean: \texttt{Defect.split},
+\texttt{Localized.projection\_le}).
 Thus $\Tr R=5$, and $\Tr B=\Tr\gamma-\Tr(R\gamma)=\Tr R-\Tr(R\gamma)=\eta$. Since $\gamma$ commutes
 with $R$, $H$ and $B$ are nonnegative and $\gamma=R-H+B$.
 
@@ -254,9 +253,8 @@ $\delta\ge\delta_{Q}\ge(1-\eta)w$. As $\eta\le e<\frac18$, $w\le\delta/(1-\eta)\
 
 \emph{Gap and kinetic bounds.} By \eqref{eq:gap}, $\frac5{72}e_{R}\le w$, so
 $e_{R}\le\frac{72}{5}\cdot2\delta=28.8\,\delta\le30\,\delta$. By (T2) tested on $QRQ$,
-$\Tr(TQRQ)\le4w+\frac72e_{R}\le8\delta+105\delta=113\,\delta$. Lean fields: \texttt{ky\_fan},
-\texttt{occupied\_bound}, \texttt{spectral\_bound}, \texttt{kinetic\_bound}; theorem
-\texttt{rounding}.
+$\Tr(TQRQ)\le4w+\frac72e_{R}\le8\delta+105\delta=113\,\delta$. Lean fields: \texttt{Defect.occupied},
+\texttt{Defect.spectral}, \texttt{Defect.kinetic}; theorem \texttt{Defect.spectral\_gap}.
 \end{proof}
 
 \begin{step}[Rounding norms]
@@ -282,9 +280,9 @@ $Q(R-P)=QR$, $\norm{\nabla(R-P)}_{\HS}\le11\sqrt\delta+8\sqrt\delta$.
 $\Tr(DB)=\Tr(QDQ\,QBQ)+\Tr(PDP\,PBP)\le\Tr(QDQ\,QBQ)\le\Tr(QDQ\,Q\gamma Q)=\delta_{Q}\le\delta$.
 Then (T2) gives
 $\norm{\nabla b}_{\HS}^{2}=\Tr(TB)\le4\Tr(DB)+\frac72\eta\le4\delta+52.5\,\delta\le64\,\delta$.
-Lean fields: \texttt{r\_diff\_hs}, \texttt{r\_grad\_virtual}, \texttt{r\_grad},
-\texttt{r\_diff\_grad\_core}, \texttt{r\_diff\_grad}, \texttt{b\_hs}, \texttt{b\_grad},
-\texttt{tail\_cost}, \texttt{kinetic\_b}; theorem \texttt{rounding\_norms}.
+Lean fields: \texttt{Localized.direct\_le}, \texttt{Localized.mixed\_le},
+\texttt{Localized.pure\_le}, \texttt{Localized.diagonal\_le},
+\texttt{Localized.exchange\_le}, \texttt{Localized.projection\_le}.
 \end{proof}
 
 \begin{step}[Exchange monotonicity]
@@ -317,9 +315,7 @@ because $\lambda_{k}\le1\le2\lambda_{k}$ when $\mu_{k}=1$. Thus $G_{M}\to G$ in 
 norm, $\norm{\nabla G_{M}}_{\HS}\le\norm{\nabla G}_{\HS}$, and by (T3)
 $|\X(G)-\X(G_{M})|\le|\X(G-G_{M},G)|+|\X(G_{M},G-G_{M})|\le4\norm{\nabla G}_{\HS}\norm{G-G_{M}}_{\HS}\to0$,
 so the inequality passes to the limit. The identity is bilinearity together with $\X(R,b)=\X(b,R)$ (real
-values). Since $UP=PU=0$, $\X(P,U)=\langle K_{P},U\rangle_{\HS}=\Tr(K_{P}U)$. Lean:
-\texttt{exchange\_monotonicity} with fields \texttt{pair\_positive}, \texttt{occupation\_order},
-\texttt{rounded\_exchange}.
+values). Since $UP=PU=0$, $\X(P,U)=\langle K_{P},U\rangle_{\HS}=\Tr(K_{P}U)$. Lean field: \texttt{Defect.cross} (with \texttt{Defect.hardy}).
 \end{proof}
 
 \begin{step}[Virtual projection]
@@ -333,8 +329,7 @@ QBQ-U^{2}=(QbP)(PbQ)\ge0,\qquad
 \]
 \end{step}
 \begin{proof}
-The identity is $Qb(P+Q)bQ-QbQbQ=QbPbQ$, which uses $B=b^{2}$ and $P+Q=\mathbb 1$ (Lean:
-\texttt{virtual\_projection\_identity}). With $QDQ\ge0$, it gives
+The identity is $Qb(P+Q)bQ-QbQbQ=QbPbQ$, which uses $B=b^{2}$ and $P+Q=\mathbb 1$ (Lean fields: \texttt{Localized.virtualForm}, \texttt{Localized.projection}). With $QDQ\ge0$, it gives
 $\Tr(DU^{2})=\Tr(QDQ\,U^{2})\le\Tr(QDQ\,QBQ)$.
 
 \emph{Core leakage of $B$.} Since $B=(\mathbb 1-R)B(\mathbb 1-R)\le\norm B_{\op}(\mathbb 1-R)$ and
@@ -353,9 +348,8 @@ $337.5+60=397.5\le400$.
 \emph{Amplitude defect.} Write $b=Pb+QbQ+QbP$, so $b-U=Pb+QbP$. Here
 $\norm{Pb}_{\HS}^{2}=\Tr(PBP)\le e_{R}\eta$ and
 $\norm{QbP}_{\HS}=\norm{PbQ}_{\HS}\le\norm{Pb}_{\HS}$. Hence
-$\norm{b-U}_{\HS}\le2\sqrt{e_{R}\eta}\le2\sqrt{450}\,\delta<42.5\,\delta$. Lean fields:
-\texttt{compression}, \texttt{core\_leak}, \texttt{trace\_split}, \texttt{hole\_cost},
-\texttt{b\_leak}; theorem \texttt{virtual\_projection}.
+$\norm{b-U}_{\HS}\le2\sqrt{e_{R}\eta}\le2\sqrt{450}\,\delta<42.5\,\delta$. Lean fields: \texttt{Localized.projection}, \texttt{Localized.projection\_le},
+\texttt{Localized.virtualForm}.
 \end{proof}
 
 \begin{step}[Virtual remainder]
@@ -372,8 +366,7 @@ expansion is
 \mathcal E_{t}(\gamma)-\mathcal E^{\mathrm{HF}}_{t}(R)=2\Tr\big(D(B-H)\big)
 +t\big(4j_{R}+2j_{R}'+\X(R)-\X(\gamma^{1/2})\big),
 \]
-with $j_{R}=\Tr\big(V_{R}(B-H)\big)$ and $j_{R}'=J[\rho_{B-H}]\ge0$ (Lean field
-\texttt{expansion}). Use Step~\ref{st:exmono} for $-\X(\gamma^{1/2})$ and put
+with $j_{R}=\Tr\big(V_{R}(B-H)\big)$ and $j_{R}'=J[\rho_{B-H}]\ge0$ (Lean field \texttt{Localized.rounding}). Use Step~\ref{st:exmono} for $-\X(\gamma^{1/2})$ and put
 $\ell_{1}:=2\Tr(DU^{2})-2\Tr(D(B-H))\le400\,\delta^{2}$ (Step~\ref{st:virtproj}). This gives
 \[
 \mathcal E_{t}(\gamma)-\mathcal E^{\mathrm{HF}}_{t}(R)\ge2\Tr(DU^{2})-2tk_{U}
@@ -390,8 +383,8 @@ $|c_{\times}|\le2\norm{\nabla(R-P)}_{\HS}\norm b_{\HS}+\norm{K_{P}}_{\HS}\norm{b
 \le(2\cdot19\cdot4+3\cdot43)\delta=281\,\delta$.
 \emph{Pure virtual exchange:} $\X(b)\le2\norm b_{\HS}\norm{\nabla b}_{\HS}\le2\cdot4\cdot8\,\delta=64\,\delta$.
 \emph{One-body:} $\ell_{1}\le400\,\delta^{2}\le800\,t\delta$ by $\delta^{2}\le2t\delta$.
-The bracket is at most $(800+840+2\cdot281+64)\,t\delta=2266\,t\delta$. Lean:
-\texttt{virtual\_remainder}.
+The bracket is at most $(800+840+2\cdot281+64)\,t\delta=2266\,t\delta$. Lean fields: \texttt{Localized.virtualCost}, \texttt{Localized.virtualForm},
+\texttt{Localized.rounding}.
 \end{proof}
 
 \begin{step}[Virtual square completion]
@@ -417,8 +410,7 @@ Since $K_{Q}\in\mathcal S_{Q}$, $m=\norm{L^{-1/2}K_{Q}}_{\HS}^{2}$, and the pola
 $\langle L^{-1/2}K_{Q},L^{1/2}U\rangle_{\HS}=\langle K_{Q},U\rangle_{\HS}=\Tr(K_{P}U)=k_{U}$. Then
 $0\le\norm{L^{1/2}U-tL^{-1/2}K_{Q}}_{\HS}^{2}=2\Tr(DU^{2})-2tk_{U}+t^{2}m$.
 This is the only place where the linear term in $t$ is absorbed: completing the square turns
-$-2tk_{U}$ into a $t^{2}$ offset. Lean: \texttt{virtual\_square\_completion} with the
-\texttt{lyapunov} field.
+$-2tk_{U}$ into a $t^{2}$ offset. Lean field: \texttt{Localized.virtualForm} (tested at every real scale $s$).
 \end{proof}
 
 \begin{step}[Singles projection]
@@ -433,13 +425,11 @@ QRQ-YY^{*}=(QRQ)^{2},\qquad P(\mathbb 1-R)P-Y^{*}Y=\big(P(\mathbb 1-R)P\big)^{2}
 \end{step}
 \begin{proof}
 $QRQ-QRPRQ=QR(\mathbb 1-P)RQ=(QRQ)^{2}$. Using $P(\mathbb 1-R)Q=-PRQ$,
-$(P(\mathbb 1-R)P)^{2}=P(\mathbb 1-R)(\mathbb 1-Q)(\mathbb 1-R)P=P(\mathbb 1-R)P-PRQRP$ (Lean:
-\texttt{singles\_projection\_identity}). Since $\Tr R=\Tr P$ and $[D,P]=0$,
+$(P(\mathbb 1-R)P)^{2}=P(\mathbb 1-R)(\mathbb 1-Q)(\mathbb 1-R)P=P(\mathbb 1-R)P-PRQRP$ (Lean field: \texttt{Localized.singlesForm}). Since $\Tr R=\Tr P$ and $[D,P]=0$,
 $\Tr(h(R-P))=\Tr(D(R-P))=\Tr(QDQ\,QRQ)+\Tr\big((-PDP)\,P(\mathbb 1-R)P\big)$. Both weights are
 nonnegative, so (T5) and the two identities give
 $\Tr(D(R-P))\ge\Tr(QDQ\,YY^{*})+\Tr((-PDP)\,Y^{*}Y)
-=\sum_{i}\langle Y_{i},DY_{i}\rangle-\sum_{i}(\varepsilon_{i}+\tfrac18)\norm{Y_{i}}^{2}=y$. Lean:
-\texttt{singles\_projection}.
+=\sum_{i}\langle Y_{i},DY_{i}\rangle-\sum_{i}(\varepsilon_{i}+\tfrac18)\norm{Y_{i}}^{2}=y$. Lean fields: \texttt{Localized.singlesCost}, \texttt{Localized.singlesForm}.
 \end{proof}
 
 \begin{step}[Singles remainder]
@@ -455,7 +445,7 @@ $2J[\rho_{R}]-2J[\rho_{P}]=4\Tr(V_{P}(R-P))+2J[\rho_{R-P}]$ and
 $\X(R)-\X(P)=2\Tr(K_{P}(R-P))+\X(R-P)$. Split $R-P$ into its diagonal part
 $QRQ-P(\mathbb 1-R)P$ and its off-diagonal part $QRP+PRQ$. The latter contributes
 $\Tr(F_{P}(QRP+PRQ))=2\operatorname{Re}\sum_{i}\langle o_{i},F_{P}QRo_{i}\rangle=2\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle$.
-Hence (Lean field \texttt{expansion})
+Hence (Lean field \texttt{Localized.expansion})
 \[
 \mathcal E^{\mathrm{HF}}_{t}(R)-\mathsf{scaledCore}(t)=2\Tr(D(R-P))+t\Big(2\phi+4\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle+2J[\rho_{R-P}]-\X(R-P)\Big),
 \]
@@ -464,8 +454,8 @@ $|\phi|\le\norm{F_{P}}_{\op}\big(\Tr QRQ+\Tr P(\mathbb 1-R)P\big)\le(2\cdot7+3)\
 so $-2\phi\le2040\,\delta$. By (T3) and Step~\ref{st:rnorm},
 $\X(R-P)\le2\cdot8\cdot19\,\delta=304\,\delta$. Also $J[\rho_{R-P}]\ge0$ and
 $2\Tr(D(R-P))\ge2y$ by Step~\ref{st:singproj}. The loss is at most
-$(2040+304)\,t\delta=2344\,t\delta$. Lean: \texttt{singles\_remainder}, fields
-\texttt{fock\_bound}, \texttt{hardy\_exchange}.
+$(2040+304)\,t\delta=2344\,t\delta$. Lean fields: \texttt{Localized.expansion}, \texttt{Localized.diagonal\_le},
+\texttt{Localized.exchange\_le}.
 \end{proof}
 
 \begin{step}[Singles square completion]
@@ -487,8 +477,7 @@ With $r_{i}=D_{i}^{-1}f_{i}\in\operatorname{Dom}(D_{i})$, the polarised form giv
 $\mathfrak b(r,Y)=\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle$ and
 $\mathfrak b(r,r)=\sum_{i}\langle f_{i},D_{i}^{-1}f_{i}\rangle$. Hence
 $0\le\mathfrak b(Y+tr,Y+tr)=y+2t\operatorname{Re}\sum_{i}\langle f_{i},Y_{i}\rangle+t^{2}\sum_{i}\langle f_{i},D_{i}^{-1}f_{i}\rangle$.
-Multiplying by two gives the claim. Lean: \texttt{singles\_square\_completion} with the
-\texttt{resolvent} field ($\mathfrak b(r,r)=-S/2$).
+Multiplying by two gives the claim. Lean field: \texttt{Localized.singlesForm} (tested at every real scale $s$).
 \end{proof}
 
 \begin{step}[M\"uller lower bound]
@@ -504,7 +493,7 @@ Let $\Gamma$ be any admissible full 1-RDM with $\Tr\Gamma=10$. The M\"uller func
 \cite{FLSS2007} and invariant under rotations and global spin rotations. Hence the average
 $\gamma\otimes\mathbb 1_{\C^{2}}$ of $\Gamma$ over these groups satisfies
 $\mathcal E_{t}(\gamma)\le\EM[\Gamma]/Z^{2}$, with $\gamma$ rotation invariant and
-$\Tr\gamma=5$ (Lean field \texttt{averaging}). If
+$\Tr\gamma=5$ (Lean field \texttt{NeonContinuumModel.averaging}). If
 $\mathcal E_{t}(\gamma)>\mathsf{scaledCore}(t)$, the claim holds because $\ell_{0}<0$ and
 $c_{\mathrm M}t^{3}\ge0$. Otherwise Steps~\ref{st:gap}--\ref{st:singlesq} apply with
 $t=1/Z\le10^{-6}$, and Steps~\ref{st:virtrem}, \ref{st:virtsq}, \ref{st:singrem} and
@@ -515,7 +504,7 @@ $t=1/Z\le10^{-6}$, and Steps~\ref{st:virtrem}, \ref{st:virtsq}, \ref{st:singrem}
 Section~\ref{sec:sturmian} gives $S-m\ge\ell_{0}$. Step~\ref{st:loc} gives
 $4610\,t\delta\le5000\cdot1100^{2}\,t^{3}=c_{\mathrm M}t^{3}$. Multiplying by $Z^{2}$ and taking
 the infimum over $\Gamma$ gives the claim, since $Z^{2}\mathsf{scaledCore}(1/Z)=\mathsf{common}(Z)$.
-Lean: \texttt{muller\_lower\_scaled}, \texttt{muller\_lower}.
+Lean: \texttt{Localized.lower}.
 \end{proof}
 
 \begin{step}[Exact trial remainder]
@@ -530,14 +519,13 @@ $d_{\mathrm{1b}}:=\langle\chi,(H_{0}-E^{(0)})\chi\rangle$ (the \emph{one-body co
 \end{step}
 \begin{proof}
 By (T2), $h_{j}\ge T_{j}/4-1$ for each electron. Summing gives
-$H_{0}\ge T_{\mathrm{tot}}/4-10$, i.e.\ $H_{0}-E^{(0)}\ge T_{\mathrm{tot}}/4-8$ (Lean:
-\texttt{shifted\_ten\_electron\_form}). By the two-particle form of (T2),
+$H_{0}\ge T_{\mathrm{tot}}/4-10$, i.e.\ $H_{0}-E^{(0)}\ge T_{\mathrm{tot}}/4-8$ (Lean field \texttt{NeonContinuumModel.shifted}). By the two-particle form of (T2),
 $|\mathbf r_{j}-\mathbf r_{k}|^{-1}\le1+\frac12(T_{j}+T_{k})$. Summing over the $45$ unordered pairs,
-in which each index occurs nine times, gives $W\le45+\frac92T_{\mathrm{tot}}$ (Lean:
-\texttt{ten\_electron\_pair\_bound}, which sums ordered pairs and halves). The first bound gives
+in which each index occurs nine times, gives $W\le45+\frac92T_{\mathrm{tot}}$ (Lean: \texttt{ten\_electron\_pair\_bound}, which sums ordered pairs and halves; with
+\texttt{NeonContinuumModel.diagonal} and \texttt{NeonContinuumModel.coulomb}). The first bound gives
 $\frac92T_{\mathrm{tot}}\le18(H_{0}-E^{(0)})+144$, so
-$W\le189+18(H_{0}-E^{(0)})$ as forms. Evaluate on $\chi$ (Lean:
-\texttt{exact\_trial\_interaction\_bound}).
+$W\le189+18(H_{0}-E^{(0)})$ as forms. Evaluate on $\chi$ (Lean fields: \texttt{NeonContinuumModel.W},
+\texttt{NeonContinuumModel.pair}).
 \end{proof}
 
 \begin{step}[Exact upper bound]
@@ -564,7 +552,8 @@ $A:=d_{\mathrm{1b}}+x=A_{1}(\chi_{1})+A_{2}(\chi_{2})$,
 \frac{\langle\psi_{t},(H_{0}+tW)\psi_{t}\rangle}{\norm{\psi_{t}}^{2}}
 =\mathsf{scaledCore}(t)+t^{2}\,\frac{A+t\,W_{\chi}-t\,E^{(1)}n}{1+t^{2}n}
 \]
-(Lean: \texttt{trial\_rayleigh\_identity}). Drop $-tE^{(1)}n\le0$. Use
+(Lean fields: \texttt{NeonContinuumModel.trial}, \texttt{NeonContinuumModel.rayleigh},
+\texttt{exact\_remainder}). Drop $-tE^{(1)}n\le0$. Use
 $A/(1+t^{2}n)=A-At^{2}n/(1+t^{2}n)\le A+|A|t\,n$ for $t\le1$, and
 $tW_{\chi}/(1+t^{2}n)\le tW_{\chi}$. The numerical hypothesis gives $A\le u_{0}$,
 $|A|=-A\le-(\texttt{singlesTrialLower}+\texttt{doublesTrialLower})=15.905985924280719455\ldots$
@@ -595,5 +584,6 @@ Assume the numerical hypothesis of Section~\ref{sec:sturmian}, and let $Z\ge Z_{
 \begin{proof}
 Subtract Step~\ref{st:exactupper} from Step~\ref{st:mullerlower} ($Z_{0}>10^{6}$). Then use
 Lemma~\ref{lem:z0}: $c_{\mathrm M}+c_{\mathrm{exact}}\le\frac12(\ell_{0}-u_{0})Z_{0}\le\frac12(\ell_{0}-u_{0})Z$.
-Lean: \texttt{finite\_charge\_cutoff}, \texttt{muller\_q2\_neon\_continuum\_disproof}.
+Lean: \texttt{neon\_envelope}, \texttt{muller\_q2\_neon\_continuum\_asymptotic},
+\texttt{muller\_q2\_neon\_continuum\_disproof\_nat}.
 \end{proof}

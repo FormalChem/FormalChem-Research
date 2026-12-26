@@ -10,7 +10,7 @@ responsibility for the entire work.
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
 \item \textbf{Exploration and formalisation.} Gemini, Claude, and GPT helped design, write,
 and iterate the Sturmian pipeline, finite-$Z$ generator, operator-chain replay, molecular
-and CHF/power scans, and the four Lean~4 modules. All released scripts were reviewed, run,
+and CHF/power scans, and the thirteen Lean~4 modules. All released scripts were reviewed, run,
 and re-run under human oversight; certified outputs regenerate byte-for-byte. The modules
 underwent independent blind review by reviewers from a different model family, read-only on
 isolated copies; they contain no \texttt{sorry}, no custom axioms, and pass the axiom audit
@@ -37,26 +37,26 @@ The Lean~4.36.0 modules and repository verification scripts are available at
 \RepositoryURL{} under an open licence; the external Sturmian / finite-$Z$ generators, the
 105-digit interval certificate, and exploratory JSON receipts (Tiers~B--D) are not
 distributed here (rational Sturmian endpoints used by Lean are embedded in
-\texttt{lean/Conjectures/MullerQ2Atomic/MullerQ2NeonContinuum.lean}).
+\texttt{lean/FormalChemResearch/MullerQ2Atomic/Endpoints.lean}).
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Artefact index: files distributed under \texttt{lean/Conjectures/MullerQ2Atomic/} versus
+\caption{Artefact index: files distributed under \texttt{lean/FormalChemResearch/MullerQ2Atomic/} versus
 external author-side artefacts not distributed in this repository.}
 \label{tab:artefacts}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
 \toprule
 Artefact & Content \\
 \midrule
-\multicolumn{2}{@{}l}{\emph{Distributed in this repository (\texttt{lean/Conjectures/MullerQ2Atomic/})}} \\
-\texttt{MullerQ2ShellMechanism.lean}, \newline
-\texttt{CHFContinuumDisproof.lean}, \newline
-\texttt{PowerFunctionalSharpThreshold.lean}, \newline
-\texttt{MullerQ2NeonContinuum.lean}
-  & four Lean~4.36.0 proof modules, 3{,}607 lines, 149 theorems (rational Sturmian endpoints embedded in \texttt{MullerQ2NeonContinuum.lean}) \\
-\texttt{Main.lean}; \texttt{README.md}, \texttt{DERIVATION.md}, \texttt{studies/\allowbreak muller-q2-atomic/\allowbreak paper/}
-  & barrel entry importing the four modules; documentation, trust-boundary ledger, companion manuscript sources \\
+\multicolumn{2}{@{}l}{\emph{Distributed in this repository (\texttt{lean/FormalChemResearch/MullerQ2Atomic/})}} \\
+\texttt{Angular}, \texttt{Endpoints}, \texttt{Orbitals}, \texttt{Shell}, \newline
+\texttt{Localization}, \texttt{Reduction}, \texttt{Main}, \newline
+\texttt{Hydrogen}, \texttt{Helium}, \texttt{Young}, \texttt{Thresholds}, \newline
+\texttt{Witness}, \texttt{Audit} (\texttt{.lean})
+  & thirteen Lean~4.36.0 modules, 1{,}214 lines, 68 theorems, 66 audited declarations (rational Sturmian endpoints embedded in \texttt{Endpoints.lean}) \\
+\texttt{studies/\allowbreak muller-q2-atomic/\allowbreak paper/}
+  & documentation, trust-boundary ledger, companion manuscript sources \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{External author-side artefacts (not distributed)}} \\
 \texttt{ne\_continuum\_cert/}: \texttt{ne\_finite\_z\_continuum\_proof.json},
@@ -74,14 +74,8 @@ Artefact & Content \\
 \paragraph{In-repository Lean~4 verification.} From the repository root (CPU-only):
 {\scriptsize
 \begin{verbatim}
-lake build Conjectures.MullerQ2Atomic.Main
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.MullerQ2Atomic.MullerQ2NeonContinuum \
-  MullerQ2NeonContinuum.muller_q2_neon_continuum_disproof \
-  MullerQ2NeonContinuum.NeonContinuumModel.muller_lower \
-  MullerQ2NeonContinuum.NeonContinuumModel.exact_upper \
-  MullerQ2NeonContinuum.finite_charge_cutoff \
-  MullerQ2NeonContinuum.neon_continuum_model_nonvacuous
+lake build FormalChemResearch.MullerQ2Atomic.Main FormalChemResearch.MullerQ2Atomic.Audit
+python3 -B scripts/verify.py muller-q2-atomic --in-tree-only
 python3 -B scripts/check_repo.py
 \end{verbatim}
 }
