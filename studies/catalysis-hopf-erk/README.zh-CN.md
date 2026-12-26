@@ -3,8 +3,8 @@
 > **一句话核心结论**：针对完整 18 反应质量作用 ERK 双位点磷酸化网络，本文给出显式有理速率与守恒总量 $(c_1,c_2,c_3)=(107/25,37/10,1)$，证明其在同一相容类中存在恰 5 个正稳态且其中恰 3 个 Hurwitz 稳定（呈“稳定—鞍点—稳定—鞍点—稳定”交错分布；三个鞍点的谱指标 `IndexOne`（在对应原稳态根区间及 `poly u = 0` 前提下，恰 1 个正实部、0 个虚轴、8 个负实部特征值，均按代数重数计）已由 Lean 4.36.0 内核证明，见论文 §6.3），并证明普遍上界为 $(5,3)$，从而全面推翻 Obatake–Shiu–Tang–Torres（2019）猜想 5.10 的前半部分；同时给出 $k_{\mathrm{on}}=0$ 的 17 反应子网络显式 $(3,2)$ 见证与匹配上界，证实该猜想后半部分。全部计数上界、显式见证与指定稳态的 Hurwitz 稳定性均在 Lean 4.36.0 与 Mathlib 中完成机器核验。
 
 - **英文原题**：*Tristability and five positive steady states in the full ERK dual-site phosphorylation network: disproof of Conjecture 5.10 and a complete Lean 4 formalization*
-- **论文全文**：[main.pdf](paper/main.pdf)（15 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
-- **Lean 4 形式化目录**：[`lean/Conjectures/CatalysisHopfERK/`](../../lean/Conjectures/CatalysisHopfERK/)（核心 ERK 证明位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，共 37 个 ERK 模块、11 个导出 ERK 主定理，零 `sorry`）
+- **论文全文**：[main.pdf](paper/main.pdf)（16 页） · [main.tex](paper/main.tex) · [refs.bib](paper/refs.bib)
+- **Lean 4 形式化目录**：[`lean/FormalChemResearch/CatalysisHopfERK/`](../../lean/FormalChemResearch/CatalysisHopfERK/)（入口 [`Main.lean`](../../lean/FormalChemResearch/CatalysisHopfERK/Main.lean) 与审计 [`Audit.lean`](../../lean/FormalChemResearch/CatalysisHopfERK/Audit.lean)；共 69 个 ERK 模块、5,258 行、239 条定理/引理声明（其中 237 条公开定理经 `#print axioms` 审计，2 条私有辅助引理）、11 个导出 ERK 主定理，零 `sorry`，基于 `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0` / Mathlib `v4.36.0` 原生构建）
 
 ---
 
@@ -75,9 +75,9 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全部主定理已在 **Lean 4.36.0**（`leanprover/lean4:v4.36.0`）与 **Mathlib `v4.36.0`** 中完成自包含形式化（§6，Tables 10–11），位于 [`lean/Conjectures/CatalysisHopfERK/ERK/`](../../lean/Conjectures/CatalysisHopfERK/ERK/)，分为网络定义、参数约简、分支几何、雅可比与稳定性、见证与证书、组装导出 6 层共 **37 个 ERK 模块**。
+全部主定理已在 **Lean 4.36.0**（`leanprover/lean4:v4.36.0`）与 **Mathlib `v4.36.0`** 中完成自包含形式化（§6，Tables 10–11），位于 [`lean/FormalChemResearch/CatalysisHopfERK/`](../../lean/FormalChemResearch/CatalysisHopfERK/)，基于 `chemlib@v0.29.0` + `FormalChem@v0.6.3` 原生构建，分为网络定义与动力学、参数约简与计数、分支几何与见证提升、雅可比与稳定性证书、伴随套件、组装与审计 6 层共 **69 个 ERK 模块**（5,258 行；239 条定理/引理声明，其中 237 条公开定理经 `#print axioms` 审计，2 条私有辅助引理）。
 
-### 导出主定理清单（`CatalysisHopfERK.ERK.Statement`）
+### 导出主定理清单（命名空间 `CatalysisHopfERK.ERK`，分布于 `RootsFull`、`RootsKonZero`、`Counts`、`StableCount` 与 `Main`）
 
 | Lean 声明名称 | 对应数学命题 |
 | :--- | :--- |
@@ -90,13 +90,13 @@ flowchart TD
 | `erkKonZero_atMost_two_stable_posEquilibria` | $k_{\mathrm{on}}=0$ 子网络任一相容类至多 2 个 Hurwitz 稳定正稳态 |
 | `erkKonZero_attains_three_posEquilibria_two_stable` | $k_{\mathrm{on}}=0$ 见证完备刻画该相容类全部正稳态及全部稳定子集（双向等价） |
 
-在完成依赖库 `chemlib`（v0.20.0）编译后，可在本仓库内直接通过 `lake build Conjectures.CatalysisHopfERK.Main` 构建全部 37 个 ERK 模块（及伴随 `FeliuKaihnsa` 套件）；本仓库随附自动化审计脚本 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)（`--profile standard_only`）、[`scripts/check_repo.py`](../../scripts/check_repo.py) 与 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)，也可在 Lean 4 中直接对各声明执行 `#print axioms` 独立复核相同公理集。全部 11 项导出 ERK 主定理仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。论文 Table 11 与 §6.2 同时注明：导出的四条计数上界定理在 Lean 中均以 `PosRates k`（18/17 个速率全为正）为前提，`Admissible`（$k_4 \ge 0$）形式仅存在于内部定理 `equilibrium_count`（`UpperBound.lean:59`）与 `stable_count`（`StableCount.lean:8`），不对外导出。
+在完成依赖库 `chemlib@v0.29.0` 与 `FormalChem@v0.6.3` 编译后，可在本仓库内直接通过 `lake build FormalChemResearch.CatalysisHopfERK.Main FormalChemResearch.CatalysisHopfERK.Audit` 构建全部 69 个 ERK 模块（含命名空间 `CatalysisHopfERK.FeliuKaihnsa` 的伴随套件，共 20 个模块），并可用 `python3 -B scripts/verify.py catalysis-hopf-erk --in-tree-only` 复核；本仓库同时随附自动化审计脚本 [`scripts/verify_axioms.sh`](../../scripts/verify_axioms.sh)（`--profile standard_only`）、[`scripts/check_repo.py`](../../scripts/check_repo.py) 与 [`scripts/check_statement_hashes.py`](../../scripts/check_statement_hashes.py)，也可在 Lean 4 中直接对各声明执行 `#print axioms` 独立复核相同公理集。`Audit.lean` 对全部 237 条公开定理输出 `#print axioms`，均仅依赖标准基础公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无任何 `sorry`、`admit`、`native_decide` 或自定义 `axiom`。论文 Table 11 与 §6.2 同时注明：导出的八条计数与见证定理在 Lean 中均以 `PosRates k`（18/17 个速率全为正）为前提，`Active`（$k_4 \ge 0$）形式仅存在于内部定理 `class_count`（`Bound.lean:34`）与 `stable_count`（`StableCount.lean:16`），不对外导出。
 
 ### 严格信任边界（§6.3）
 
 论文清晰界定了 Lean 内核已核验与外部辅助计算的边界：
 1. **鞍点谱指标已在内核内完成**：三个鞍点（完整网络 $u_2,u_4$；$k_{\mathrm{on}}=0$ 子网络 $u_2$）的对应 Lean 定理均在原稳态根区间及 `poly u = 0` 前提下证明 `IndexOne`，即恰 1 个正实部、0 个虚轴、8 个负实部特征值，均按代数重数计。Hurwitz 到非线性局部渐近稳定（LAS）的推论、吸引盆、滞回及其他全局动力学仍未在 Lean 中形式化。
-2. **数值展示与搜索脚本非证明前提**：用于探索见证、生成论文十位展示表、绘图及 100 位 `mpmath` 残差复核（ODE 残差 $\le 6.43\times 10^{-101}$，守恒偏差 $\le 1.19\times 10^{-91}$）的辅助 Python 脚本（`scripts/erk_steady_states/search.py`、`certify.py`、`make_tables.py`、`make_figures.py`）未随 `lean/Conjectures/CatalysisHopfERK/` 打包分发，且不构成任何形式证明的前提；所有有理速率、隔离区间与整数相似矩阵证书均直接编码于可独立复现的 Lean 源码中。
+2. **数值展示与搜索脚本非证明前提**：用于探索见证、生成论文十位展示表、绘图及 100 位 `mpmath` 残差复核（ODE 残差 $\le 6.43\times 10^{-101}$，守恒偏差 $\le 1.19\times 10^{-91}$）的辅助 Python 脚本（`scripts/erk_steady_states/search.py`、`certify.py`、`make_tables.py`、`make_figures.py`）未随 `lean/FormalChemResearch/CatalysisHopfERK/` 打包分发，且不构成任何形式证明的前提；所有有理速率、隔离区间与整数相似矩阵证书均直接编码于可独立复现的 Lean 源码中。
 
 ---
 
@@ -108,16 +108,16 @@ Theorem 15 与 Corollary 16 表明，单个随机顺序双位点磷酸化循环�
 
 本文在 §7 指出若干局限（见证速率旨在证明网络容量而非拟合实测动力学；稳定性限于局部 Hurwitz 意义，全局吸引域与滞回路径仍属动力学猜想）并提出四个开放问题：（1）确定混合体积低于 7 的部分不可逆 ERK 子网络的精确极大值对；（2）刻画完整网络中支持 5 个稳态的参数区域规模与几何形态；（3）判定三个稳定稳态能否在同一相容类中与 Hopf 分岔共存；（4）将解析族穿越引理形式化，使该计数架构推广至一般多位点修饰循环。
 
-### 快速导读路线（对应 15 页 `main.pdf` 与 Lean 模块）
+### 快速导读路线（对应 16 页 `main.pdf` 与 Lean 模块）
 
-| 阅读目标 | 论文对应章节与页码（[main.pdf](paper/main.pdf)） | 对应 Lean 4 模块（`ERK/`） |
+| 阅读目标 | 论文对应章节与页码（[main.pdf](paper/main.pdf)） | 对应 Lean 4 模块（`FormalChemResearch/CatalysisHopfERK/`） |
 | :--- | :--- | :--- |
 | 问题背景、Conjecture 5.10 与结论总览 | §1（pp. 1–2，Table 1） | — |
-| 12 物种、14 复合物、18 反应与 ODE / 守恒律 | §2（pp. 3–5，Figure 1，Tables 2–3，eqs. (1)–(2)） | `Defs`, `ODE`, `Stoichiometry` |
-| 有效参数、1D 参数化与相容类单射 | §3.1（pp. 5–6，Lemmas 1–3，eqs. (3)–(10)） | `Reduction`, `Quadratic` |
-| 消元多项式、两个排除根与正稳态上界 | §3.2（pp. 6–7，Lemmas 4–8，Theorem 9，eqs. (11)–(15)） | `Elimination`, `Degree`, `NegativeBranch`, `Nonphysical`, `UpperBound` |
-| 行列式–斜率恒等式与稳定态交错上界 | §3.3（p. 8，Lemmas 10–12，Theorem 13，Remark 14） | `PhysicalBranch`, `CurveDifferentiation`, `Jacobian`, `JacobianEntries`, `Frames`, `KineticMinor`, `Tangents`, `StabilitySign`, `Slope`, `StableCount` |
-| 完整网络 $(5,3)$ 见证、45 特征值与分支曲线 | §4（pp. 9–12，Tables 4–7，Figure 2，Theorem 15，Corollary 16） | `WitnessFull`, `FullPolynomialMatrix`, `FullStability`, `RootIntervals` |
-| $k_{\mathrm{on}}=0$ 子网络 $(3,2)$ 见证与 27 特征值 | §5（pp. 10–13，Tables 8–9，Theorem 17） | `WitnessKonZero`, `KonZeroPolynomialMatrix`, `KonZeroStability` |
-| 37 模块架构、整数区间 Gershgorin 证书与信任边界 | §6（pp. 12–14，Tables 10–11） | `Gershgorin`, `IntervalMatrix`, `StableWitnesses`, `Sharpness`, `Statement` |
+| 12 物种、14 复合物、18 反应与 ODE / 守恒律 | §2（pp. 3–4，Figure 1，Tables 2–3，eqs. (1)–(2)） | `Network`, `Channels`, `VelocityFull`, `VelocityKonZero`, `CompatFull`, `CompatKonZero`, `Conservation`, `Kinetics` |
+| 有效参数、1D 参数化与相容类单射 | §3.1（pp. 4–5，Lemmas 1–3，eqs. (3)–(10)） | `Reduction`, `Parameters`, `Coordinates` |
+| 消元多项式、两个排除根与正稳态上界 | §3.2（pp. 6–7，Lemmas 4–8，Theorem 9，eqs. (11)–(15)） | `Elimination`, `Counting`, `Ghost`, `Injective`, `Upper`, `Bound`, `Profile` |
+| 行列式–斜率恒等式与稳定态交错上界 | §3.3（p. 7，Lemmas 10–12，Theorem 13，Remark 14） | `Branch`, `Continuity`, `Jacobian`, `Spectrum`, `Secant`, `Orientation`, `Border`, `Signs`, `Cross`, `Interlace`, `Counts`, `StableCount` |
+| 完整网络 $(5,3)$ 见证、45 特征值与分支曲线 | §4（pp. 8–10，Tables 4–7，Figure 2，Theorem 15，Corollary 16） | `LiftFull`, `RootsFull`, `MatrixFull`, `CertFull1`–`CertFull5`, `Intervals`, `Transform`, `Verify` |
+| $k_{\mathrm{on}}=0$ 子网络 $(3,2)$ 见证与 27 特征值 | §5（pp. 10–11，Tables 8–9，Theorem 17） | `LiftKonZero`, `RootsKonZero`, `MatrixKonZero`, `CertKonZero1`–`CertKonZero3` |
+| 69 模块架构、整数区间 Gershgorin 证书与信任边界 | §6（pp. 12–14，Tables 10–11） | `Spectrum`, `Intervals`, `Transform`, `Verify`, `Main`, `Audit` |
 | 生物学解读、混合体积对比与四个开放问题 | §7（pp. 14–15） | — |

@@ -90,8 +90,10 @@ Arbitrary-Length Transformation Cycles and the Unconstrained
 \noindent
 We give complete, unconditional, kernel-checked Lean~4 resolutions of two open
 conjectures in enzymatic chemical reaction network theory (CRNT), verified in
-Lean~4.36.0 / Mathlib~v4.36.0 across $87$ proof modules ($268{,}355$ lines)
-with axiom closure exactly the three standard axioms.
+Lean~4.36.0 / Mathlib~v4.36.0 across $480$ proof modules ($22{,}664$ lines;
+$810$ audited public theorems and $6{,}599$ private helper theorems), built
+natively on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3}, with axiom
+closure exactly the three standard axioms.
 
 \textbf{Part~I (Joshi--Nguyen Conjecture~9.1, \texttt{arXiv:2611.02523v1}).}
 For every $m \ge 1$, $r \ge 0$, and arbitrary
@@ -120,18 +122,20 @@ $\det \Gred(\mathbf{p}) > 0$ implies Hurwitz stability.
 We prove two-branch stability of $g^+(s)$, reduce via $v_6$-homotopy to
 $N_6 \le R(u_+)$ on $\cfrak{6} \ge 0$, decompose the $16$D cone via a symmetric
 $34$-face / $17$-ray tree ($9$ ray and $4$ leaf certificates), and certify
-$D_0^+ + W_0(P_6 - 6N_6) \ge 0$ in the kernel across $64$ shards; the
-certificate is a per-key coefficient check, and the aggregate counts
-($14{,}590$ keys; $1{,}710{,}855$ monomials, $0$ negative) are reported by the
-generation script, not asserted in Lean.
+$D_0^+ + W_0(P_6 - 6N_6) \ge 0$ in the kernel via a binary
+\texttt{Tree.join} decomposition of kernel-checked Horner subtrees
+(\texttt{RegionCheck.lean}, \texttt{envChecked}) spanning $160$ region shards,
+$218$ ray shards, $8$ envelope shards, $4$ gap slices, $2$ leaf modules, and
+$8$ plane modules.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 Both headline theorems (Theorems~\ref{thm:jn91} and~\ref{thm:v31}, together with
 the eigenvalue and upper-root forms of Theorem~\ref{thm:v31}) are kernel-checked in
-Lean~4.36.0 with Mathlib~v4.36.0 across $87$ proof modules
-($268{,}355$ lines: the $85$ modules imported by the headline theorems and the
-$2$ network-bridge modules) with no unfinished proof, no custom axioms, and
+Lean~4.36.0 with Mathlib~v4.36.0 across $480$ proof modules
+($22{,}664$ lines; $810$ audited public theorems and $6{,}599$ private helper
+theorems), built natively on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3},
+with no unfinished proof, no custom axioms, and
 axiom closure exactly the three standard axioms. The passage from the
 twelve-reaction network to $\Gred(\mathbf{p})$ is formalized for rate laws
 satisfying \lean{HasResponse} (Section~\ref{sec:v31-network}); the network
@@ -139,11 +143,12 @@ Hurwitz corollaries hold at every admissible state with positive Jacobian
 determinant, and among them only \lean{realized\_conjecture} asserts a steady
 state. Lean proves that positive mass-action steady states realize exactly the
 solutions of \lean{compatible}; their description as a $14$-dimensional smooth
-submanifold is not formalized. The aggregate
-certificate counts ($14{,}590$ keys; $1{,}710{,}855$ monomials) are reported by
-the generation script, whereas the kernel checks per-key coefficient
-nonnegativity across the $64$ shards; one unimported historical generator lies
-outside the proof closure.
+submanifold is not formalized. The band certificate is checked in the kernel
+by the binary \texttt{Tree.join} decomposition \texttt{envChecked}
+(\texttt{RegionCheck.lean}) of kernel-checked Horner subtrees over $160$ region
+shards, $218$ ray shards, $8$ envelope shards, $4$ gap slices, $2$ leaf modules,
+and $8$ plane modules; \texttt{Audit.lean} audits $810$ public theorems and
+\texttt{ShardAudit.lean} audits the shard-level certificates.
 \end{fcVerificationBox}
 
 % ===========================================================================
@@ -254,14 +259,16 @@ monomials) by combining two-branch stability of $g^+(s) = \gred(s)+N_5s+N_6$
 and the $15$D faces $v_6=0$, $y_{12}=0$, $v_6$-homotopy reduction to
 $N_6 \le R(u_+)$, stability on all $1{,}024$ core-positive faces with
 cubic-product base $4N_6 \le R(u_+)$, a symmetric $34$-face / $17$-ray
-affine-pair tree split at $P_6 = 6N_6$, and a Mathlib-free $64$-shard kernel
-certificate for $D_0^+ + W_0(P_6 - 6N_6) \ge 0$. Section~\ref{sec:audit}
-audits all $87$ proof modules ($7$ modules, $4{,}340$ lines for
-Theorem~\ref{thm:jn91}; $78$ modules, $263{,}640$ lines for
-Theorem~\ref{thm:v31}; $2$ modules, $375$ lines for the network bridge) under \texttt{leanprover/lean4:v4.36.0} /
-Mathlib~v4.36.0 with zero custom axioms, exact axiom closure consisting of the
-three standard axioms, and one unimported historical generator ($207$ lines) outside the proof
-closure.
+affine-pair tree split at $P_6 = 6N_6$, and a kernel-checked binary
+\texttt{Tree.join} certificate for $D_0^+ + W_0(P_6 - 6N_6) \ge 0$ built from
+Horner subtrees over $160$ region shards, $218$ ray shards, $8$ envelope shards,
+$4$ gap slices, $2$ leaf modules, and $8$ plane modules. Section~\ref{sec:audit}
+audits all $480$ proof modules ($22{,}664$ lines: $30$ modules and $2{,}987$
+lines in the closure of Theorem~\ref{thm:jn91}; $445$ modules and $18{,}822$
+lines in the closure of Theorem~\ref{thm:v31}, including the $19$-module
+network bridge) under \texttt{leanprover/lean4:v4.36.0} / Mathlib~v4.36.0 with
+zero custom axioms and exact axiom closure consisting of the three standard
+axioms.
 
 % ===========================================================================
 \begin{figure}[t]
@@ -454,19 +461,21 @@ the step is enzymatic.
     ($\exists a,\; \forall i,\; \sigma(i) = \mathrm{some}\,a$): the network is weakly
     reversible and complex balanced; these two structural properties are used as
     motivation and are not separately formalized as Lean predicates. The convergence
-    conclusion itself is kernel-checked: in \lean{CycleConvergence.lean},
-    \lean{global\_convergence\_of\_all\_same\_enzyme} proves
-    $\mathrm{Tendsto}\;x\;\mathrm{atTop}\;(\mathcal{N}\,x^*)$ directly from the
-    Horn--Jackson relative entropy~\cite{HornJackson1972} (see also \cite{Feinberg1987})
-    $V_{\mathrm{HJ}}(u) = \sum_{s} (u_s (\ln(u_s/x_s^*) - 1) + x_s^*)$: it verifies that
-    $V_{\mathrm{HJ}}$ is nonincreasing along positive trajectories
-    (\lean{energySlope\_nonpos\_and\_eq\_zero}). Moreover, zero dissipation at a positive
-    point $u$ forces $u$ itself to be a positive equilibrium, with throughput taken at
-    $u$ (the Lean statement is $(N).\mathrm{IsPosEquilibrium}\;k\;u$); persistence,
-    membership in the same stoichiometric compatibility class, and uniqueness of the
-    positive equilibrium then give $u=x^*$, and global convergence follows from
-    \lean{tendsto\_of\_cluster\_equilibrium}. The complex-balance remark is thus an
-    explanation of the Lyapunov choice, not a gap in the formalism.
+    conclusion itself is kernel-checked: in \lean{Uniform.lean},
+    \lean{global\_convergence\_of\_uniform} proves
+    $\mathrm{Tendsto}\;x\;\mathrm{atTop}\;(\mathcal{N}\,x^*)$ from
+    \lean{uniform\_deficiency} (deficiency zero), the deficiency-zero theorem
+    \lean{complexBalanced\_of\_deficiency\_zero} (so the positive equilibrium is complex
+    balanced), and \lean{conservative\_convergence} (\texttt{Descent.lean}), which
+    applies \lean{compact\_descent} to the Horn--Jackson relative entropy~\cite{HornJackson1972}
+    (see also \cite{Feinberg1987})
+    $V_{\mathrm{HJ}}(u) = \sum_{s} (u_s (\ln(u_s/x_s^*) - 1) + x_s^*)$: the entropy is
+    nonincreasing along positive trajectories and vanishes only at $x^*$, and the
+    trajectory is bounded by the conservation weights
+    (\lean{weight\_conserved}, \lean{weight\_positive}) with no critical siphons
+    (\lean{cycle\_noCriticalSiphons}). Weak reversibility and complex balance are thus
+    used as motivation and as the hypothesis of \lean{conservative\_convergence}; no
+    separate Lean predicate names weak reversibility.
   \item \emph{At most one step per enzyme}
     ($\forall a,\; \abs{\sigma^{-1}(\mathrm{some}\,a)} \le 1$): no two modules share an
     enzyme, so the maximum flux
@@ -689,7 +698,7 @@ Define the positive part
 \subsection{Formal network-to-matrix reduction and realization}
 \label{sec:v31-network}
 
-\lean{DualFutileCycleNetwork.lean} orders the species as $(A,B,C,E,F,U,V,X,Y)$ and the
+\lean{Dual.lean} (module \lean{FormalChemResearch.EnzymeCRNT.Dual}) orders the species as $(A,B,C,E,F,U,V,X,Y)$ and the
 twelve reactions as binding, release, and catalysis in each of the four modules above. The
 $9\times 12$ stoichiometric matrix $N$ is checked entry by entry against the reactant and
 product lists (\lean{stoichiometry}). For an arbitrary rate function
@@ -772,7 +781,7 @@ only item~3 asserts a positive steady state.
 
 \begin{proof}
 Combine Proposition~\ref{prop:network} with Theorem~\ref{thm:v31}
-(\lean{DualFutileCycleBridge.lean}).
+(\lean{NetworkStability.lean}, namespace \lean{FormalChemResearch.EnzymeCRNT.Dual}).
 \end{proof}
 
 \subsection{Two-branch frequency-domain stability of boundaries and \texorpdfstring{$g^+(s)$}{g+(s)}}
@@ -1041,8 +1050,9 @@ three reusable CRNT techniques:
     pattern as conjectured in~\cite[Conjecture~9.1]{JoshiNguyen2026}, proving a
     \emph{stable limit cycle} for all $m \ge 4$ remains open.
   \item \textbf{Algebraic compression of positivity certificates.}
-    The $64$-shard band certificate accounts for $230{,}602$ of $268{,}355$
-    proof lines and $4.98$ CPU-hours. Because $B(\mathbf{p})$ is
+    The band-certificate shards ($400$ shard modules, $15{,}071$ lines: $160$
+    region, $218$ ray, $8$ envelope, $4$ gap-slice, $2$ leaf, and $8$ plane
+    modules) account for a large share of the $22{,}664$ proof lines. Because $B(\mathbf{p})$ is
     monomial-nonnegative (and mostly nonnegative in the rate-sum basis),
     structured factorizations or sum-of-nonnegative-circuit (SONC)
     decompositions in $(L_1, L_2, U, V, X, Y)$ could compress certificate size
@@ -1080,51 +1090,49 @@ transitive axiom auditing and on Keqin Hu's scholarly decisions.
 % ===========================================================================
 
 The suite compiles on CPU only under \texttt{leanprover/lean4:v4.36.0} and
-Mathlib~v4.36.0. From the repository root, the commands below build
-\texttt{Chemlib}, compile all $87$ proof modules in topological order,
-and audit transitive axioms for the four headline theorems and the $19$
-network-bridge theorems
-(\lean{VassenaBandFastGen.lean}, $207$ lines, is an unimported historical
-formatting reference whose four \lean{partial def} helpers lie strictly outside
-the trusted proof closure):
+Mathlib~v4.36.0. The development is native to this repository and builds on
+\texttt{chemlib@v0.29.0} and \texttt{FormalChem@v0.6.3} with no third-party
+library dependency. From the repository root, the commands below build all
+$480$ proof modules ($22{,}664$ lines) and audit transitive axioms for all
+$810$ public theorems:
 \begin{flushleft}\scriptsize\ttfamily
-BASE="lean/Conjectures/EnzymeCRNT"; OUT=".lake/build/lib/lean/Conjectures/EnzymeCRNT"\\
-FLAGS="-j 2 -DautoImplicit=false -DrelaxedAutoImplicit=false"\\
-export LEAN\_NUM\_THREADS=2; lake build +Chemlib.Dynamics.Flow \&\& mkdir -p "\$OUT"\\[2pt]
-for mod in MatrixLifting LyapunovInstability CycleNetwork LyapunovLifting \textbackslash\\
-\hspace*{1em}JoshiNguyenConj91 CycleConvergence JoshiNguyenConj91Full \textbackslash\\
-\hspace*{1em}VassenaBoundary15D VassenaGPlus16D VassenaReduction16D VassenaFaceCore16D \textbackslash\\
-\hspace*{1em}VassenaPolyEngine VassenaRayCerts16D VassenaLeafCerts16D VassenaHalfTree16D \textbackslash\\
-\hspace*{1em}VassenaBandFastCore VassenaBandFastSemantics VassenaBandFastData VassenaBandFastFactorChecks;\\
-\hspace*{1em}do lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; done\\[2pt]
-for n in \$(seq -w 0 63); do \textbackslash\\
-\hspace*{1em}lake env lean \$FLAGS -o "\$OUT/VassenaBandShard\$\{n\}.olean" \textbackslash\\
-\hspace*{2em}"\$BASE/VassenaBandShard\$\{n\}.lean"; \textbackslash\\
-done\\[2pt]
-for mod in VassenaBandCert16D VassenaConj31; do \textbackslash\\
-\hspace*{1em}lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; \textbackslash\\
-done\\[2pt]
-for mod in DualFutileCycleNetwork DualFutileCycleBridge; do \textbackslash\\
-\hspace*{1em}lake env lean \$FLAGS -o "\$OUT/\$\{mod\}.olean" "\$BASE/\$\{mod\}.lean"; \textbackslash\\
-done\\[2pt]
-./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.JoshiNguyenConj91Full \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.JoshiNguyenConj91Full.joshi\_nguyen\_conjecture\_9\_1\_iff\\[2pt]
-./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.VassenaConj31 \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1 \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_eigenvalue \textbackslash\\
-\hspace*{1em}Conjectures.EnzymeCRNT.VassenaConj31.vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6\\[2pt]
-./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.DualFutileCycleNetwork \textbackslash\\
-\hspace*{1em}stoichiometry coordinates inverse\_coordinates conservation reduced\_derivative \textbackslash\\
-\hspace*{1em}jacobian\_eq mass\_flux mass\_response mass\_jacobian partials\_positive \textbackslash\\
-\hspace*{1em}steady\_constraints mass\_realization mass\_steady\_iff monotone\_realization \textbackslash\\
-\hspace*{1em}mass\_steady\_not\_surjective\\[2pt]
-./scripts/verify\_axioms.sh {-}{-}profile standard\_only Conjectures.EnzymeCRNT.DualFutileCycleBridge \textbackslash\\
-\hspace*{1em}cycle\_hurwitz mass\_action\_hurwitz monotone\_cycle\_hurwitz realized\_conjecture
+lake build FormalChemResearch.EnzymeCRNT.Main FormalChemResearch.EnzymeCRNT.Audit \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.ShardAudit\\[2pt]
+python3 -B scripts/verify.py enzyme-crnt {-}{-}in-tree-only\\[2pt]
+./scripts/verify\_axioms.sh {-}{-}profile standard\_only FormalChemResearch.EnzymeCRNT.Main \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.joshi\_nguyen\_conjecture\_9\_1\_iff \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.vassena\_conjecture\_3\_1 \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.vassena\_conjecture\_3\_1\_eigenvalue \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6\\[2pt]
+./scripts/verify\_axioms.sh {-}{-}profile standard\_only FormalChemResearch.EnzymeCRNT.Main \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.stoichiometry \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.coordinates \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.inverse\_coordinates \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.conservation \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.reduced\_derivative \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.jacobian\_eq \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.mass\_flux \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.mass\_response \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.mass\_jacobian \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.partials\_positive \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.steady\_constraints \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.mass\_realization \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.mass\_steady\_iff \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.monotone\_realization \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.mass\_steady\_not\_surjective\\[2pt]
+./scripts/verify\_axioms.sh {-}{-}profile standard\_only FormalChemResearch.EnzymeCRNT.Main \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.cycle\_hurwitz \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.mass\_action\_hurwitz \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.monotone\_cycle\_hurwitz \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.realized\_conjecture
 \end{flushleft}
-The two network-bridge audits report $15/15$ and $4/4$ declarations verified.
-Equivalently, all $87$ proof modules and their dependencies build in one step:
+\texttt{Audit.lean} prints \texttt{\#print axioms} for all $810$ public theorems
+and \texttt{ShardAudit.lean} audits the shard-level certificates; every
+declaration depends only on \texttt{\{propext, Classical.choice, Quot.sound\}}.
+Equivalently, all $480$ proof modules and their dependencies build in one step:
 \begin{flushleft}\scriptsize\ttfamily
-lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.DualFutileCycleBridge
+lake build FormalChemResearch.EnzymeCRNT.Main FormalChemResearch.EnzymeCRNT.Audit \textbackslash\\
+\hspace*{1em}FormalChemResearch.EnzymeCRNT.ShardAudit
 \end{flushleft}
 
 {\small
@@ -1133,18 +1141,20 @@ lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.D
 % ===========================================================================
 
 \begin{sloppypar}
-All Lean~4 modules reside under \texttt{lean/Conjectures/EnzymeCRNT/} and build on
-\texttt{Chemlib} without modifying shared libraries or build manifests.
-Tables~\ref{tab:modules}--\ref{tab:axioms} summarize the verified module counts,
-exported declarations (checked verbatim against source files), and transitive
-axiom audit produced by \texttt{./scripts/verify\_axioms.sh}. Among the $87$
-proof modules, $86$ declare \lean{set\_option autoImplicit false}
-in-file (and \lean{VassenaBandFastSemantics.lean} compiles identically under
-\texttt{-DautoImplicit=false -DrelaxedAutoImplicit=false}); $19$ of the $23$
-non-shard proof modules additionally declare
-\lean{set\_option relaxedAutoImplicit false} (the four exceptions being
-\lean{VassenaBandFastSemantics.lean}, \lean{VassenaBandFastFactorChecks.lean},
-\lean{DualFutileCycleNetwork.lean}, and \lean{DualFutileCycleBridge.lean}).
+All Lean~4 modules reside under \texttt{lean/FormalChemResearch/EnzymeCRNT/} and
+build natively on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} without
+modifying shared libraries or build manifests; the repository Lake manifest sets
+\texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, and
+\texttt{warningAsError = true} for all modules. Tables~\ref{tab:modules}--\ref{tab:axioms}
+summarize the verified module counts, exported declarations (checked verbatim
+against source files), and the transitive axiom audit produced by
+\texttt{Audit.lean} ($810$ public theorems) and \texttt{ShardAudit.lean} (shard-level
+certificates). The development comprises $480$ proof modules and $22{,}664$ lines:
+$30$ modules and $2{,}987$ lines in the closure of the Joshi--Nguyen headline
+theorem, $445$ modules and $18{,}822$ lines in the closure of the Vassena headline
+theorem (including the $19$-module network bridge), and the entry and audit modules
+\texttt{Main} ($19$ lines), \texttt{Audit} ($448$ lines), and \texttt{ShardAudit}
+($374$ lines).
 \end{sloppypar}
 
 \begin{figure}[t]
@@ -1154,59 +1164,60 @@ non-shard proof modules additionally declare
   % Part I branch
   \node[fcBox, text width=4.7cm] (partI) at (2.6,2.45)
     {\textbf{Part I: Joshi--Nguyen}\\[1pt]\scriptsize
-     \texttt{CycleNetwork}: mass-action model\\
-     \texttt{CycleConvergence}: persistence\\
-     \texttt{MatrixLifting}, \texttt{LyapunovLifting}\\
-     \texttt{LyapunovInstability}: Baire flow};
+     \texttt{Cycle}, \texttt{Networks}: mass-action model\\
+     \texttt{Convergence}, \texttt{Boundary}: persistence\\
+     \texttt{Lyapunov}, \texttt{Lifting}, \texttt{Triple}\\
+     \texttt{Flow}, \texttt{Baire}: Baire flow};
   \node[fcAccent, text width=4.2cm] (thmI) at (8.8,2.45)
     {\textbf{Part I export}\\[1pt]\scriptsize
-     \texttt{JoshiNguyenConj91Full}\\
+     \texttt{JoshiNguyen}\\
      \lean{joshi\_nguyen\_conjecture\_9\_1\_iff}\\
-     $7$ modules, $4{,}340$ lines};
+     $30$ modules, $2{,}987$ lines};
   \draw[fcArrow] (partI) -- (thmI);
 
   % Part II branch
   \node[fcBox, text width=4.7cm] (partII) at (2.6,-1.85)
     {\textbf{Part II: Vassena}\\[1pt]\scriptsize
-     \texttt{VassenaBoundary15D}, \texttt{VassenaGPlus16D}\\
-     \texttt{VassenaReduction16D}: $v_6$-homotopy\\
-     \texttt{VassenaFaceCore16D}, \texttt{VassenaRayCerts16D}\\
-     \texttt{VassenaLeafCerts16D}: $34$-face / $17$-ray tree};
+     \texttt{Spectrum}, \texttt{Interlacing}, \texttt{Determinant}\\
+     \texttt{Reduction}, \texttt{Homotopy}, \texttt{Faces}\\
+     \texttt{HalfTree}, \texttt{Recession}, \texttt{Slope}\\
+     $34$-face / $17$-ray tree};
   \node[fcNode, text width=3.5cm] (band) at (7.5,-1.85)
     {\textbf{Band certificate}\\[1pt]\scriptsize
-     \texttt{VassenaBandFastCore}\\
-     \texttt{VassenaBandShard00--63}\\
-     $64$ shards, $230{,}602$ lines\\
+     \texttt{RegionCheck}: \texttt{envChecked}\\
+     \texttt{Region} ($160$), \texttt{Rays} ($218$)\\
+     \texttt{Envelope}, \texttt{GapSlice}, \texttt{Leaf}, \texttt{Plane}\\
+     $400$ shards, $15{,}071$ lines\\
      \texttt{band\_poly\_nonneg}};
   \node[fcAccent, text width=4.2cm] (thmII) at (12.5,-1.85)
     {\textbf{Part II export}\\[1pt]\scriptsize
-     \texttt{VassenaConj31}\\
+     \texttt{Vassena}\\
      \lean{vassena\_conjecture\_3\_1}\\
      \lean{\_eigenvalue}, \lean{\_R\_uPlus\_ge\_N6}\\
-     $78$ modules, $263{,}640$ lines};
+     $445$ modules, $18{,}822$ lines};
   \draw[fcArrow] (partII) -- (band);
   \draw[fcArrow] (band) -- (thmII);
 
   % audit / trust box
   \node[fcBox, text width=14.3cm] (audit) at (7.4,-5.35)
     {\textbf{Lean 4.36.0 / Mathlib v4.36.0 audit (both branches).}\ \scriptsize
-     $87$ proof modules, $268{,}355$ lines; zero \texttt{sorry}, zero custom axioms;
-     axiom closure \texttt{[propext, Classical.choice, Quot.sound]} for all four top-level theorems
-     and the $19$ network-bridge theorems;
-     unimported historical generator \texttt{VassenaBandFastGen.lean} ($207$ lines) lies outside the
-     proof closure; aggregate counts $14{,}590$ keys / $1{,}710{,}855$ monomials are script-reported,
-     while the kernel checks per-key coefficient nonnegativity.};
+     $480$ proof modules, $22{,}664$ lines; zero \texttt{sorry}, zero custom axioms;
+     axiom closure \texttt{[propext, Classical.choice, Quot.sound]} for all $810$
+     audited public theorems (plus $6{,}599$ private helper theorems);
+     native build on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3};
+     no third-party library dependency.};
 \end{tikzpicture}%
 }
 \caption{Lean~4 verification pipeline of the \texttt{EnzymeCRNT} development.
 Part~I proceeds from the first-principles mass-action model
-(\texttt{CycleNetwork}) through the $5\times 5$ Lyapunov witness, block-shear
-lifting, and single-bump Baire backward-flow argument to the full equivalence
-\lean{joshi\_nguyen\_conjecture\_9\_1\_iff}. Part~II proceeds through
-two-branch stability of $g^+(s)$, the $v_6$-homotopy reduction, the symmetric
-$34$-face / $17$-ray tree, and the $64$-shard kernel certificate
-(\texttt{band\_poly\_nonneg}) to \lean{vassena\_conjecture\_3\_1}. Both
-branches are audited against the standard three axioms only.}
+(\texttt{Cycle}, \texttt{Networks}) through the $5\times 5$ Lyapunov witness,
+block-shear lifting, and single-bump Baire backward-flow argument to the full equivalence
+\lean{joshi\_nguyen\_conjecture\_9\_1\_iff} in \texttt{JoshiNguyen}.
+Part~II proceeds through two-branch stability of $g^+(s)$, the $v_6$-homotopy
+reduction, the symmetric $34$-face / $17$-ray tree, and the kernel-checked
+binary \texttt{Tree.join} certificate (\texttt{envChecked},
+\texttt{band\_poly\_nonneg}) to \lean{vassena\_conjecture\_3\_1} in
+\texttt{Vassena}. Both branches are audited against the standard three axioms only.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -1215,31 +1226,34 @@ branches are audited against the standard three axioms only.}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{0.95}
-  \caption{Module and line accounting under \texttt{lean/Conjectures/EnzymeCRNT/}
-  (Lean~4.36.0 / Mathlib~v4.36.0). All $87$ proof modules ($85$ imported by the
-  headline theorems and the $2$ network-bridge modules) compile to fresh
-  \texttt{.olean} artifacts; the unimported generator lies outside the proof
-  closure.}
+  \caption{Module and line accounting under \texttt{lean/FormalChemResearch/EnzymeCRNT/}
+  (Lean~4.36.0 / Mathlib~v4.36.0; native build on \texttt{chemlib@v0.29.0} +
+  \texttt{FormalChem@v0.6.3}). All $480$ proof modules compile in-tree; the
+  closure of the Joshi--Nguyen headline theorem has $30$ modules ($2{,}987$ lines),
+  the closure of the Vassena headline theorem has $445$ modules ($18{,}822$ lines),
+  and $4$ entry modules (\texttt{BandEdge}, \texttt{BandOrigin}, \texttt{Main},
+  \texttt{Turnover}; $90$ lines) plus \texttt{Audit} ($448$ lines) and
+  \texttt{ShardAudit} ($374$ lines) complete the directory.}
   \label{tab:modules}
   \begin{tabular}{@{}l r r >{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
     \toprule
     Component & Modules & Lines & Primary contents \\
     \midrule
-    Joshi--Nguyen Conj.\ 9.1 (Part~I) & 7 & 4{,}340 &
+    Joshi--Nguyen Conj.\ 9.1 (Part~I) & 30 & 2{,}987 &
       Network model, lifting, Baire flow, convergence, full \lean{iff} \\
-    Vassena Conj.\ 3.1 core (Part~II) & 14 & 33{,}038 &
-      15D/16D stability, reduction, faces, rays, leaves, half-tree, fast core \\
-    Vassena band shards (Part~II) & 64 & 230{,}602 &
-      \lean{VassenaBandShard00}--\lean{63} ($14{,}590$ keys; $1{,}710{,}855$ monomials; counts reported by the generator, not Lean-asserted) \\
-    Dual futile cycle network bridge & 2 & 375 &
-      Stoichiometry, conservation, network Jacobian $=\Gred(\mathbf{p})$, realizations, Hurwitz corollaries \\
+    Vassena Conj.\ 3.1 (Part~II, incl.\ bridge and shards) & 445 & 18{,}822 &
+      $15$D/$16$D stability, reduction, faces, rays, leaves, half-tree, band certificate, network bridge \\
+    \quad of which band-certificate shards & 400 & 15{,}071 &
+      \texttt{Region} ($160$), \texttt{Rays} ($218$), \texttt{Envelope} ($8$), \texttt{GapSlice} ($4$), \texttt{Leaf} ($2$), \texttt{Plane} ($8$) \\
+    \quad of which network bridge & 19 & 1{,}577 &
+      \texttt{Response}, \texttt{Steady}, \texttt{NetworkStability}, \texttt{Dual}, \texttt{Power}, \ldots \\
+    Entry modules outside both closures & 4 & 90 &
+      \texttt{BandEdge}, \texttt{BandOrigin}, \texttt{Main}, \texttt{Turnover} \\
+    Audit modules & 2 & 822 &
+      \texttt{Audit} ($810$ public theorems), \texttt{ShardAudit} (shard certificates) \\
     \midrule
-    \textbf{Proof modules} & \textbf{87} & \textbf{268{,}355} &
-      Complete kernel-verified suite ($87/87$ \texttt{.olean} verified) \\
-    Historical offline generator & 1 & 207 &
-      \lean{VassenaBandFastGen.lean} (unimported, outside proof closure) \\
-    \midrule
-    Total files in directory & 88 & 268{,}562 & \\
+    \textbf{Proof modules} & \textbf{480} & \textbf{22{,}664} &
+      Complete kernel-verified suite (zero \texttt{sorry}, zero custom axioms) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1250,7 +1264,7 @@ branches are audited against the standard three axioms only.}
   \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{0.95}
   \caption{Verified Lean~4 declaration index across both conjectures (module
-  names relative to \lean{Conjectures.EnzymeCRNT.}).}
+  names relative to \lean{FormalChemResearch.EnzymeCRNT.}).}
   \label{tab:decls}
   \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth}
                       >{\raggedright\arraybackslash}p{0.44\textwidth}
@@ -1258,43 +1272,43 @@ branches are audited against the standard three axioms only.}
     \toprule
     Module & Declaration(s) & Mathematical content \\
     \midrule
-    \lean{CycleNetwork} & \lean{cycleNetwork\_existsUnique\_posEquilibrium}, \lean{exists\_global\_pos\_solution} &
-      Unique positive equilibrium; global positive invariance \\
-    \lean{MatrixLifting} & \lean{base\_m3\_isLyapunovWitness}, \lean{isLyapunovWitness\_block\_shear} &
+    \lean{Cycle}, \lean{Existence}, \lean{Equilibrium} & \lean{positive\_equilibrium\_exists\_unique}, \lean{cycle\_solution}, \lean{cycle\_noCriticalSiphons} &
+      Unique positive equilibrium; global positive solutions; siphon exclusion \\
+    \lean{Lyapunov}, \lean{Triple} & \lean{base\_m3\_isLyapunovWitness}, \lean{Triple.finite\_rates} &
       $5\times 5$ witness ($m{=}3$, $\sigma{=}(1,1,0)$); block-shear lifting via $P_F(\lambda)$ \\
-    \lean{LyapunovLifting} & \lean{hasCycleLyapunovWitness\_of\_shared} &
+    \lean{JoshiNguyen} & \lean{hasCycleLyapunovWitness\_of\_shared} &
       Lyapunov witness for all $m \ge 1$ and arbitrary shared $\sigma$ \\
-    \lean{LyapunovInstability} & \lean{exists\_nonconvergent\_of\_lyapunov\_clm} &
+    \lean{Flow}, \lean{Baire} & \lean{exists\_nonconvergent\_of\_lyapunov\_clm} &
       Single-bump Baire backward-flow non-convergence theorem \\
-    \lean{JoshiNguyenConj91} & \lean{joshi\_nguyen\_conjecture\_9\_1\_sufficiency} &
+    \lean{JoshiNguyen} & \lean{joshi\_nguyen\_conjecture\_9\_1\_sufficiency} &
       Sufficiency with strictly positive witnessing trajectory \\
-    \lean{CycleConvergence} & \lean{solution\_pos\_of\_closedCompatClass}, \lean{cycleNetwork\_clusterPoint\_isPos}, \lean{cycleNetwork\_global\_convergence\_of\_not\_shared\_closed} &
+    \lean{Convergence}, \lean{Uniform}, \lean{Boundary} & \lean{cycleNetwork\_global\_convergence\_of\_not\_shared\_closed}, \lean{global\_convergence\_of\_uniform}, \lean{global\_convergence\_of\_at\_most\_one\_per\_enzyme} &
       Lemma~5.11 ($t>0$ positivity), persistence, and global convergence on closed classes absent sharing \\
-    \lean{JoshiNguyenConj91Full} & \lean{joshi\_nguyen\_conjecture\_9\_1\_iff} &
+    \lean{JoshiNguyen} & \lean{joshi\_nguyen\_conjecture\_9\_1\_iff} &
       Full equivalence (Theorem~\ref{thm:jn91}) on \lean{ClosedCompatClass} \\
     \midrule
-    \lean{VassenaBoundary15D} & \lean{vassena\_v6\_zero\_hurwitz\_stable}, \lean{vassena\_y12\_zero\_hurwitz\_stable} &
-      15D boundary Hurwitz stability ($v_6{=}0$, $y_{12}{=}0$) \\
-    \lean{VassenaGPlus16D} & \lean{vassena\_gPlus\_hurwitz\_stable} &
-      Unconditional 16D Hurwitz stability of $g^+(s)$ \\
-    \lean{VassenaReduction16D} & \lean{p5\_mul\_n6\_gt\_p6\_mul\_n5}, \lean{c3\_mul\_delta2\_gt\_c1\_sq\_mul\_c4}, \lean{imag\_root\_freq\_bounds} &
-      Global 16D slope/gap inequalities; root localization $u_+ < \omega^2 < \cfrak{3}/\cfrak{1}$ \\
-    \lean{VassenaFaceCore16D} & \lean{hurwitz\_of\_hybrid\_ge\_along\_v6\_homotopy}, \lean{cubic\_product\_R\_uPlus\_ge\_four\_N6}, \lean{affine\_pair\_reduction\_D0Ray}, \lean{affine\_pair\_reduction\_HRay} &
-      $v_6$-homotopy; cubic leaf $4N_6 \le R(u_+)$; affine-pair ray induction ($6N_6 \le P_6$) \\
-    \lean{VassenaRayCerts16D} & \lean{d0Leading\_65535}--\lean{d0Leading\_48765}, \lean{hLeading\_47981}, \lean{hLeading\_47725}, \lean{hLeading\_47741} &
+    \lean{Spectrum} & \lean{vassena\_v6\_zero\_hurwitz\_stable}, \lean{vassena\_y12\_zero\_hurwitz\_stable} &
+      $15$D boundary Hurwitz stability ($v_6{=}0$, $y_{12}{=}0$) \\
+    \lean{Spectrum} & \lean{vassena\_gPlus\_hurwitz\_stable} &
+      Unconditional $16$D Hurwitz stability of $g^+(s)$ \\
+    \lean{StabilityReduction}, \lean{Pointwise}, \lean{Interlacing} & \lean{stability\_reduction}, \lean{imaginary\_exclusion}, \lean{no\_imaginary\_frequency}, \lean{cubic\_sign} &
+      Global $16$D slope/gap inequalities; root localization $u_+ < \omega^2 < \cfrak{3}/\cfrak{1}$; divided-difference sign argument on the cubic \\
+    \lean{Homotopy}, \lean{Determinant}, \lean{Cubic} & \lean{hurwitz\_of\_no\_imaginary}, \lean{homotopy\_det\_pos}, \lean{cubic\_product\_R\_uPlus\_ge\_four\_N6} &
+      $v_6$-homotopy; cubic leaf $4N_6 \le R(u_+)$ \\
+    \lean{Certified}, \lean{HalfTree}, \lean{RayData}, \lean{Recession} & \lean{certified65535}--\lean{certified47741}, \lean{band47981}, \lean{ray\_bound}, \lean{ray\_sign} &
       $9$ half-tree ray certificates (incl.\ exceptional \lean{face47741}) \\
-    \lean{VassenaLeafCerts16D} & \lean{leaf47917\_R\_uPlus\_ge\_N6}, \lean{leaf47661\_R\_uPlus\_ge\_N6}, \lean{leaf43885\_R\_uPlus\_ge\_N6}, \lean{leaf43629\_R\_uPlus\_ge\_N6} &
+    \lean{RayData}, \lean{RayValue}, \lean{Leaf43885}, \lean{Leaf47917} & \lean{tuple43885}, \lean{tuple47917}, \lean{leaf43885}, \lean{leaf47917} &
       $4$ sparse-polynomial leaf certificates \\
-    \lean{VassenaHalfTree16D} & \lean{vassena\_conjecture\_3\_1\_of\_band\_poly} &
+    \lean{HalfTree}, \lean{Faces}, \lean{Domain} & \lean{ConditionalLeaf}, \lean{CorePositive}, \lean{upper\_on\_domain}, \lean{stability\_on\_domain} &
       Symmetric $34$-face / $17$-ray reduction to $B(\mathbf{p}) \ge 0$ \\
-    \lean{VassenaBandCert16D} & \lean{band\_poly\_nonneg} &
-      $64$-shard kernel certificate for $D_0^+ + W_0(P_6 - 6N_6) \ge 0$ \\
-    \lean{VassenaConj31} & \lean{vassena\_conjecture\_3\_1}, \lean{vassena\_conjecture\_3\_1\_eigenvalue}, \lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6} &
-      Unconditional 16D Theorem~\ref{thm:v31} and \lean{CorePositive} bound $N_6 \le R(u_+)$ under $\cfrak{6} \ge 0$ \\
+    \lean{RegionCheck}, \lean{ProductValue}, \lean{Product}, \lean{Vassena} & \lean{envChecked}, \lean{envelope\_nonneg}, \lean{band\_poly\_nonneg} &
+      Binary \texttt{Tree.join} kernel certificate for $D_0^+ + W_0(P_6 - 6N_6) \ge 0$ \\
+    \lean{Vassena} & \lean{vassena\_conjecture\_3\_1}, \lean{vassena\_conjecture\_3\_1\_eigenvalue}, \lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6} &
+      Unconditional $16$D Theorem~\ref{thm:v31} and \lean{CorePositive} bound $N_6 \le R(u_+)$ under $\cfrak{6} \ge 0$ \\
     \midrule
-    \lean{DualFutileCycleNetwork} & \lean{stoichiometry}, \lean{conservation}, \lean{jacobian\_eq}, \lean{mass\_jacobian}, \lean{monotone\_realization}, \lean{mass\_steady\_iff}, \lean{mass\_steady\_not\_surjective} &
+    \lean{Dual}, \lean{Response}, \lean{Steady}, \lean{Power} & \lean{stoichiometry}, \lean{conservation}, \lean{jacobian\_eq}, \lean{mass\_jacobian}, \lean{monotone\_realization}, \lean{mass\_steady\_iff}, \lean{mass\_steady\_not\_surjective} &
       Network-to-$\Gred$ reduction; monotone and mass-action realization (Proposition~\ref{prop:network}) \\
-    \lean{DualFutileCycleBridge} & \lean{cycle\_hurwitz}, \lean{mass\_action\_hurwitz}, \lean{monotone\_cycle\_hurwitz}, \lean{realized\_conjecture} &
+    \lean{NetworkStability} & \lean{cycle\_hurwitz}, \lean{mass\_action\_hurwitz}, \lean{monotone\_cycle\_hurwitz}, \lean{realized\_conjecture} &
       Hurwitz stability of the network Jacobian (Corollary~\ref{cor:network}) \\
     \bottomrule
   \end{tabular}
@@ -1304,8 +1318,9 @@ branches are audited against the standard three axioms only.}
   \centering
   \footnotesize
   \renewcommand{\arraystretch}{0.95}
-  \caption{Kernel axiom audit of top-level theorems via
-  \texttt{./scripts/verify\_axioms.sh}. ``Standard~3'' denotes exactly
+  \caption{Kernel axiom audit of top-level theorems via \texttt{Audit.lean}
+  ($810$ public theorems) and \texttt{ShardAudit.lean} (shard certificates).
+  ``Standard~3'' denotes exactly
   \lean{[propext, Classical.choice, Quot.sound]} with zero custom assumptions.}
   \label{tab:axioms}
   \begin{tabular}{@{}l l l@{}}
@@ -1316,61 +1331,64 @@ branches are audited against the standard three axioms only.}
     \lean{vassena\_conjecture\_3\_1} & Standard~3 & PASS \\
     \lean{vassena\_conjecture\_3\_1\_eigenvalue} & Standard~3 & PASS \\
     \lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6} & Standard~3 & PASS \\
-    \lean{DualFutileCycleNetwork} ($15$ theorems) & Standard~3 & PASS \\
-    \lean{DualFutileCycleBridge} ($4$ theorems) & Standard~3 & PASS \\
+    \lean{Dual.stoichiometry}, \lean{Dual.jacobian\_eq}, \lean{Dual.mass\_steady\_iff} (bridge) & Standard~3 & PASS \\
+    \lean{Dual.cycle\_hurwitz}, \lean{Dual.realized\_conjecture} (bridge) & Standard~3 & PASS \\
+    \lean{Audit.lean}: all $810$ public theorems & Standard~3 & PASS \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 
-\subsection{The 64-shard band-polynomial certificate}
+\subsection{The kernel-checked band-polynomial certificate}
 \label{sec:band-cert}
 
-The formal certificate for \eqref{eq:band-poly} is isolated here. In
-\lean{VassenaBandFastSemantics.lean} (\lean{eval\_band\_expression}), \eqref{eq:band-poly} is
-rewritten as the four bilinear products of \eqref{eq:four-products}. Expanded in the $16$
-parameters it has $1{,}710{,}855$ monomials with strictly nonnegative integer coefficients
-($0$ negative terms); these aggregate counts are reported by the generation script and are not
-asserted in Lean, whereas the kernel checks per-key coefficient nonnegativity on Cauchy slices
-via \lean{evalPoly8\_nonneg\_of\_coefficientCheck8}. \lean{VassenaBandFastCore.lean} (zero
-Mathlib imports, pure \texttt{Init}) and \lean{VassenaBandFastSemantics.lean}
-verify \eqref{eq:band-poly} in the Lean kernel via four optimizations:
+The formal certificate for \eqref{eq:band-poly} is isolated here. In the
+current development, \eqref{eq:band-poly} is represented by a binary tree of
+integer Horner subtrees over the $16$ raw parameters (\texttt{Horner.lean},
+\texttt{HornerSound.lean}); \texttt{Product.lean} and
+\texttt{ProductValue.lean} prove \texttt{product\_value} and
+\texttt{envelope\_nonneg}, which identifies the value of the tree with
+$B(\mathbf{p}) = D_0^+(\mathbf{p}) + W_0(\mathbf{p})(P_6(\mathbf{p}) - 6N_6(\mathbf{p}))$
+on the core-positive cone (\texttt{core\_inputs} gives nonnegativity of all
+$16$ inputs from \texttt{CorePositive}). The certificate is verified in the
+Lean kernel by a binary \texttt{Tree.join} decomposition:
 \begin{enumerate}
-  \item \textbf{Carry-free 4-bit base-16 packed keys.} Split the $16$ variables
-    into an $8$-variable outer key $(a, b_4, b_{10}, c, e_4, f_{10}, e_1, f_7)$
-    and an $8$-variable inner rate-sum key $(U, u_3, V, v_6, X, x_9, Y, y_{12})$
-    with $U = u_2 + u_3$, $V = v_5 + v_6$, $X = x_8 + x_9$, $Y = y_{11} + y_{12}$,
-    each packed as eight $4$-bit nibbles into one natural number $< 2^{32}$.
-    Every variable and rate-sum pair has degree $\le 4 < 16$
-    in \eqref{eq:four-products}, so monomial multiplication is carry-free GMP
-    \lean{Nat} addition (\lean{evalPack8\_add}).
-  \item \textbf{Subtree-split balanced BST (\lean{BlockMap}).} Factor maps
-    (\lean{d2c3Map}, \lean{negD2c2Map}, \lean{negL5Map}, \lean{W0Map}) are
-    strictly ordered balanced BSTs indexed by outer keys
-    (\lean{BlockMap.bstOrdered}); subtrees lifted into
-    \lean{VassenaBandFastData.lean} give $O(\log N)$ kernel
-    \lean{BlockMap.lookup} per Cauchy slice.
-  \item \textbf{Staged rate-sum re-expansion (\lean{coefficientCheck8}).} At
-    each outer key $k$, the kernel merges the four Cauchy slices into
-    $p \in \lean{Poly8}$ in $(U, u_3, V, v_6, X, x_9, Y, y_{12})$; only slices
-    with a negative inner term expand $(U, X)$ and, if needed, $(V, Y)$
-    binomially back to $(u_2, u_3, v_5, v_6,\allowbreak x_8, x_9, y_{11}, y_{12})$
-    (\lean{evalPoly8\_nonneg\_of\_coefficientCheck8}).
-  \item \textbf{64 balanced shards.} All $14{,}590$ strictly increasing outer
-    keys (a generation-script count, not a Lean assertion) are split across
-    \lean{VassenaBandShard00.lean}--\lean{VassenaBandShard63.lean}
-    ($227$--$228$ keys and $1{,}746$--$5{,}812$ lines per shard; $230{,}602$
-    lines total), compiling in $4.98$ CPU-hours with peak RSS $\le 2.03$~GiB
-    per shard.
+  \item \textbf{Horner subtrees and soundness.} \texttt{Horner.lean} defines
+    the integer tree operations (\texttt{scale}, \texttt{shift}, \texttt{add},
+    \texttt{mul}, \texttt{join}) and \texttt{HornerSound.lean} proves
+    \texttt{Tree.sound}: if every leaf is nonnegative and the tree's Boolean
+    \texttt{nonneg} check returns \texttt{true}, then the tree's real value is
+    nonnegative. \texttt{Tree.join} proves that joining two checked subtrees
+    yields a checked parent (\texttt{join}).
+  \item \textbf{Plane, leaf, and ray certificates.} The exceptional ray
+    \texttt{47741} and the leaves \texttt{43885} and \texttt{47917} are
+    certified in \texttt{Plane47741.lean}, \texttt{Leaf43885.lean}, and
+    \texttt{Leaf47917.lean}; \texttt{RayData.lean} and \texttt{RayValue.lean}
+    assemble the tuple data and the evaluation lemmas
+    (\texttt{ray\_of\_check}, \texttt{ray\_of\_difference}, \texttt{ray\_of\_H}),
+    and \texttt{Certified.lean} collects the eight core certificates
+    (\texttt{certified65535}--\texttt{certified47741}).
+  \item \textbf{Envelope and gap slices.} The $8$ envelope modules
+    (\texttt{Envelope0007}--\texttt{Envelope0992}) and the $4$ gap slices
+    (\texttt{GapSlice00}--\texttt{GapSlice11}) supply the boundary data for the
+    core-positive cone; \texttt{GapCheck.lean} proves \texttt{gap\_check},
+    \texttt{gap\_strict}, and the per-slice checks.
+  \item \textbf{Region shards and \texttt{envChecked}.} The full band
+    certificate is split across $160$ region modules
+    (\texttt{Region0000000}--\texttt{Region111111}) and $218$ ray shards
+    (\texttt{Rays43885P*}, \texttt{Rays47741P*}, \texttt{Rays47917P*},
+    \texttt{Rays47981P*}, \texttt{Rays49021P*}, \texttt{Rays65405P*},
+    \texttt{Rays65533P*}, \texttt{Rays65535P*}); \texttt{RegionCheck.lean}
+    joins all of them into \texttt{envChecked : envelope.nonneg = true}.
 \end{enumerate}
-In \lean{VassenaBandFastFactorChecks.lean}, the literal factor tables are
-certified against \lean{VassenaBandFastCore}; then
-\lean{VassenaBandCert16D.lean} merges all $64$ shards into
-\lean{band\_poly\_nonneg}, and \lean{VassenaConj31.lean} combines this result
-with \lean{VassenaHalfTree16D} to establish
-\lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6},
-\lean{vassena\_conjecture\_3\_1}, and
-\lean{vassena\_conjecture\_3\_1\_eigenvalue}.
+\texttt{Vassena.lean} then derives \texttt{band\_poly\_nonneg} from
+\texttt{envelope\_nonneg envChecked} and combines it with the ray and leaf
+certificates to establish \texttt{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6},
+\texttt{vassena\_conjecture\_3\_1}, and
+\texttt{vassena\_conjecture\_3\_1\_eigenvalue}. \texttt{Audit.lean} prints
+\texttt{\#print axioms} for all $810$ public theorems and
+\texttt{ShardAudit.lean} audits the shard-level certificates; every declaration
+depends only on the three standard axioms.
 
 \subsection{Statement-to-declaration correspondence}
 \label{sec:decl-corr}
@@ -1378,7 +1396,7 @@ with \lean{VassenaHalfTree16D} to establish
 Table~\ref{tab:corr} complements Table~\ref{tab:decls} by mapping every body statement and
 construction to its kernel declarations, including the types, instances, and certificate data
 that support the analytic proofs of Sections~\ref{sec:jn91} and~\ref{sec:v31}. Module names
-are relative to \texttt{lean/Conjectures/EnzymeCRNT/}.
+are relative to \texttt{lean/FormalChemResearch/EnzymeCRNT/}.
 
 {\footnotesize\raggedright
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{10.2cm}@{}}
@@ -1394,108 +1412,132 @@ Statement & Kernel declarations (continued) \\
 \bottomrule
 \endfoot
 Part~I model, \eqref{eq:cycle-ode}--\eqref{eq:cycle-ss}
- & \lean{CycleNetwork.lean}, \lean{Chemlib.Kinetics.ReactionNetwork},
-   \lean{Chemlib.Kinetics.ReactionNetwork.massActionVF}, \lean{CycleSpecies},
-   \lean{CycleRxn}, \lean{nextIdx}, \lean{prevIdx},
-   \lean{cycleNetwork}, \lean{enzymeFactor},
-   \lean{massActionVF\_sub}, \lean{massActionVF\_cmp}, \lean{massActionVF\_enz},
-   \lean{netBinding}, \lean{bindingFlux}, \lean{catalytic}, \lean{complexFlux},
-   \lean{massActionVF}, \lean{substrateTotal}, \lean{enzymeTotal},
-   \lean{cycleStoichBasis}, \lean{PosCompatClass},
-   \lean{posCompatClass\_iff}, \lean{ClosedCompatClass},
-   \lean{exists\_global\_pos\_solution},
-   \lean{cycleNetwork\_existsUnique\_posEquilibrium} \\
+ & \lean{Cycle.lean}, \lean{Networks.lean}, \lean{Flux.lean},
+   \lean{Chemlib.Kinetics.ReactionNetwork},
+   \lean{Chemlib.Kinetics.ReactionNetwork.massActionVF},
+   \lean{Species}, \lean{Assignment}, \lean{Shared}, \lean{Complexes},
+   \lean{cycleNetwork}, \lean{ratedCycle}, \lean{enzyme}, \lean{binding},
+   \lean{catalytic}, \lean{monomial\_pair}, \lean{velocity\_sum},
+   \lean{complex\_velocity}, \lean{substrate\_velocity}, \lean{enzymeLoad},
+   \lean{enzyme\_total}, \lean{substrate\_total}, \lean{enzyme\_pos},
+   \lean{cycle\_equilibrium\_unique}, \lean{Conservation.lean},
+   \lean{weight\_conserved}, \lean{weight\_positive}, \lean{cycle\_noCriticalSiphons},
+   \lean{Existence.lean}, \lean{class\_bounded}, \lean{cutoff\_stoich},
+   \lean{conservative\_solution}, \lean{cycle\_solution},
+   \lean{Equilibrium.lean}, \lean{positive\_equilibrium\_exists\_unique},
+   \lean{Class.lean}, \lean{stoich\_of\_totals} \\
 Necessity in Theorem~\ref{thm:jn91} (Section~\ref{sec:jn91-nec})
- & \lean{CycleConvergence.lean}, \lean{closedCompatClass\_compact},
-   \lean{solution\_closedCompatClass\_boundedSpeed},
-   \lean{solution\_pos\_of\_closedCompatClass},
-   \lean{solution\_posCompatClass\_of\_closedCompatClass},
-   \lean{deriv\_eq\_zero\_at\_limsup\_cluster},
-   \lean{deriv\_eq\_zero\_at\_liminf\_cluster},
-   \lean{cycleNetwork\_clusterPoint\_isPos},
+ & \lean{Convergence.lean}, \lean{signed\_cluster\_bound},
+   \lean{global\_convergence\_of\_at\_most\_one\_per\_enzyme},
    \lean{cycleNetwork\_global\_convergence\_of\_not\_shared},
    \lean{cycleNetwork\_global\_convergence\_of\_not\_shared\_closed},
-   \lean{global\_convergence\_of\_all\_same\_enzyme}, \lean{maxFlux},
-   \lean{antitoneOn\_maxFlux}, \lean{fluxVal\_eq\_max\_of\_zero},
-   \lean{global\_convergence\_of\_at\_most\_one\_per\_enzyme} \\
+   \lean{joshi\_nguyen\_conjecture\_9\_1\_necessity},
+   \lean{Uniform.lean}, \lean{uniform\_deficiency},
+   \lean{global\_convergence\_of\_uniform}, \lean{Boundary.lean},
+   \lean{boundary\_positive}, \lean{global\_convergence\_of\_uniform\_closed},
+   \lean{Descent.lean}, \lean{compact\_descent}, \lean{balanced\_convergence},
+   \lean{persistent\_convergence}, \lean{conservative\_convergence},
+   \lean{Independent.lean}, \lean{enzyme\_derivative}, \lean{binding\_derivative},
+   \lean{catalytic\_derivative}, \lean{propagate\_max}, \lean{Cluster.lean},
+   \lean{cluster\_max\_derivative}, \lean{cluster\_positive},
+   \lean{Turnover.lean}, \lean{stationary\_turnover}, \lean{turnover\_excludes\_balance},
+   \lean{Cycle.lean}, \lean{not\_shared\_iff} \\
 Sufficiency in Theorem~\ref{thm:jn91} (Section~\ref{sec:jn91-suf})
- & \lean{ReducedState}, \lean{reducedDomain}, \lean{reducedVF},
-   \lean{reducedJacobian}, \lean{IsLyapunovWitness}, \lean{isLyapunovWitness\_conj},
-   \lean{isLyapunovWitness\_affine\_perturbation}, \lean{fromEquilibriumRates},
-   \lean{base\_m3\_isLyapunovWitness},
-   \lean{hasCycleLyapunovWitness\_base}, \lean{hasCycleLyapunovWitness\_rotate},
-   \lean{fastBlockPF}, \lean{fastBlock\_lyapunov\_eq},
-   \lean{isLyapunovWitness\_block\_shear},
-   \lean{hasCycleLyapunovWitness\_of\_shared}, \lean{LyapunovLifting.lean},
-   \lean{MatrixLifting.lean}, \lean{exists\_nonconvergent\_of\_lyapunov\_clm},
-   \lean{liftState\_globalForwardSolution},
+ & \lean{Lyapunov.lean}, \lean{Witness}, \lean{base\_m3\_isLyapunovWitness},
+   \lean{base\_identity}, \lean{fast\_identity}, \lean{pullback\_identity},
+   \lean{Lifting.lean}, \lean{quadratic\_bound}, \lean{witness\_pullback},
+   \lean{fast\_dissipation}, \lean{witness\_open}, \lean{witness\_affine},
+   \lean{Linearization.lean}, \lean{KineticChoice}, \lean{rates\_positive},
+   \lean{steady}, \lean{jac\_apply}, \lean{linearization},
+   \lean{Triple.lean}, \lean{triple\_of\_shared}, \lean{coordinates\_exist},
+   \lean{Blocks.lean}, \lean{BlockEnergy.lean}, \lean{FastChain.lean},
+   \lean{Continuity.lean}, \lean{BaseCycle.lean}, \lean{base\_cycle\_witness},
+   \lean{BaseTrajectory.lean}, \lean{base\_nonconvergence},
+   \lean{Singular.lean}, \lean{singular\_lifting},
+   \lean{Instability.lean}, \lean{exists\_nonconvergent\_of\_lyapunov\_flow},
+   \lean{Flow.lean}, \lean{exists\_nonconvergent\_of\_lyapunov\_clm},
+   \lean{Baire.lean}, \lean{baire\_tail}, \lean{flow\_nonconvergence},
+   \lean{Reduction.lean}, \lean{Coordinates}, \lean{nonconvergent},
+   \lean{witness\_implies\_trajectory},
+   \lean{JoshiNguyen.lean}, \lean{finite\_perturbation},
+   \lean{Triple.finite\_rates}, \lean{hasCycleLyapunovWitness\_of\_shared},
    \lean{joshi\_nguyen\_conjecture\_9\_1\_sufficiency},
-   \lean{JoshiNguyenConj91.lean}, \lean{JoshiNguyenConj91Full.lean},
    \lean{joshi\_nguyen\_conjecture\_9\_1\_iff} \\
 Part~II setup, \eqref{eq:Gred}--\eqref{eq:gplus}
- & \lean{G\_red}, \lean{VassenaParams}, \lean{AllPositive}, \lean{swapParams},
-   \lean{charPolyComplex\_swap}, \lean{gPlusComplex},
-   \lean{VassenaBoundary15D.lean}, \lean{VassenaGPlus16D.lean} \\
+ & \lean{Response.lean}, \lean{Params}, \lean{Params.Positive},
+   \lean{HasResponse}, \lean{MonotoneRates}, \lean{G\_red}, \lean{response},
+   \lean{Spectrum.lean}, \lean{complexify}, \lean{characteristic}, \lean{Hurwitz},
+   \lean{leftBranch}, \lean{rightBranch}, \lean{gPlus}, \lean{pencil},
+   \lean{characteristic\_split}, \lean{Coefficients.lean}, \lean{coeff\_pos},
+   \lean{Determinant.lean}, \lean{sparse\_det}, \lean{determinant\_split},
+   \lean{scaleV6}, \lean{Branch.lean}, \lean{HermiteBiehler.lean}, \lean{interlace},
+   \lean{Normalize.lean}, \lean{Signs.normalized} \\
 Section~\ref{sec:v31-network}, Proposition~\ref{prop:network}, Corollary~\ref{cor:network}
- & \lean{DualFutileCycleNetwork.lean}, \lean{N}, \lean{reactions}, \lean{stoichiometry},
+ & \lean{Dual.lean}, \lean{DualFutileCycleNetwork}, \lean{stoichiometry},
    \lean{ode}, \lean{totals}, \lean{project}, \lean{liftState}, \lean{coordinates},
-   \lean{inverse\_coordinates}, \lean{conservation}, \lean{reduced}, \lean{response},
-   \lean{HasResponse}, \lean{jacobian}, \lean{reduced\_derivative}, \lean{jacobian\_eq},
-   \lean{massAction}, \lean{mass\_flux}, \lean{partials}, \lean{mass\_response},
-   \lean{mass\_jacobian}, \lean{partials\_positive}, \lean{compatible},
+   \lean{inverse\_coordinates}, \lean{conservation}, \lean{massAction},
+   \lean{mass\_field}, \lean{mass\_flux}, \lean{Response.lean}, \lean{response},
+   \lean{HasResponse}, \lean{partials}, \lean{partials\_positive}, \lean{line\_deriv},
+   \lean{mass\_response}, \lean{jacobian}, \lean{reduced\_response},
+   \lean{jacobian\_eq}, \lean{mass\_jacobian},
+   \lean{Steady.lean}, \lean{compatible}, \lean{steady\_flux},
    \lean{steady\_constraints}, \lean{mass\_realization}, \lean{mass\_steady\_iff},
-   \lean{powerRates}, \lean{MonotoneRates}, \lean{monotone\_realization},
-   \lean{mass\_steady\_not\_surjective}, \lean{DualFutileCycleBridge.lean}, \lean{Hurwitz},
-   \lean{cycle\_hurwitz}, \lean{mass\_action\_hurwitz}, \lean{monotone\_cycle\_hurwitz},
-   \lean{realized\_conjecture} \\
+   \lean{mass\_steady\_not\_surjective},
+   \lean{Power.lean}, \lean{powerRates}, \lean{power\_response},
+   \lean{monotone\_realization}, \lean{Trial.lean}, \lean{exists\_throughput},
+   \lean{NetworkStability.lean}, \lean{cycle\_hurwitz}, \lean{mass\_action\_hurwitz},
+   \lean{monotone\_cycle\_hurwitz}, \lean{realized\_conjecture} \\
 Proposition~\ref{prop:gplus-stable}, \eqref{eq:two-branch}
- & \lean{gPlusComplex\_eq\_branch}, \lean{PositiveExceptV6},
-   \lean{PositiveExceptY12}, \lean{vassena\_v6\_zero\_hurwitz\_stable},
-   \lean{vassena\_y12\_zero\_hurwitz\_stable}, \lean{vassena\_v6\_zero\_det\_pos},
-   \lean{vassena\_y12\_zero\_det\_pos}, \lean{cross\_of\_opposite\_im},
-   \lean{separated\_nonzero}, \lean{vassena\_gPlus\_nonzero\_closedRHP},
-   \lean{vassena\_gPlus\_hurwitz\_stable} \\
+ & \lean{Spectrum.lean}, \lean{vassena\_v6\_zero\_hurwitz\_stable},
+   \lean{vassena\_y12\_zero\_hurwitz\_stable}, \lean{vassena\_gPlus\_hurwitz\_stable},
+   \lean{Determinant.lean}, \lean{vassena\_v6\_zero\_det\_pos},
+   \lean{vassena\_y12\_zero\_det\_pos}, \lean{Separation.lean}, \lean{cross\_of\_opposite\_im},
+   \lean{Dual.Separated.nonzero}, \lean{PositivePart.lean}, \lean{combine},
+   \lean{combine\_nonzero}, \lean{Normalize.lean}, \lean{dot\_ratio}, \lean{cross\_ratio} \\
 Section~\ref{sec:v31-reduction}, Proposition~\ref{prop:homotopy}
- & \lean{gPlusComplex\_imaginary}, \lean{charPolyComplex\_imaginary},
-   \lean{gPlus\_interlacing\_roots}, \lean{VassenaReduction16D.lean},
-   \lean{p5\_mul\_n6\_gt\_p6\_mul\_n5},
-   \lean{c3\_mul\_delta2\_gt\_c1\_sq\_mul\_c4}, \lean{log\_R\_ge},
-   \lean{imag\_root\_strict\_bounds}, \lean{imag\_root\_freq\_bounds},
-   \lean{no\_imag\_root\_of\_R\_uPlus\_ge\_N6\_aux},
-   \lean{no\_imag\_root\_of\_R\_uPlus\_gt\_N6}, \lean{scaleV6},
-   \lean{hurwitz\_of\_hybrid\_ge\_along\_v6\_homotopy},
-   \lean{VassenaFaceCore16D.lean}, \lean{D0Plus},
-   \lean{R\_uPlus\_ge\_of\_D0Plus\_nonneg} \\
+ & \lean{StabilityReduction.lean}, \lean{stable\_coeff}, \lean{coeff\_pos},
+   \lean{imaginary\_exclusion}, \lean{stability\_reduction},
+   \lean{Interlacing.lean}, \lean{Sextic.vieta}, \lean{Sextic.product\_identity},
+   \lean{Sextic.upper\_bound}, \lean{Sextic.upper\_bound\_conditional},
+   \lean{Sextic.upper\_bound\_D\textsubscript{0}}, \lean{Sextic.cubic\_sign},
+   \lean{Sextic.no\_imaginary\_frequency}, \lean{Slope.lean}, \lean{slope\_inequality},
+   \lean{Gap.lean}, \lean{coefficient\_gap}, \lean{inputs\_positive},
+   \lean{hurwitz\_of\_upper\_bound}, \lean{Homotopy.lean},
+   \lean{hurwitz\_of\_no\_imaginary}, \lean{hurwitz\_path}, \lean{eigenvalue\_iff},
+   \lean{Determinant.lean}, \lean{homotopy\_det\_pos}, \lean{scaleV6},
+   \lean{Cubic.lean}, \lean{cubic\_leaf}, \lean{cubic\_product\_R\_uPlus\_ge\_four\_N6},
+   \lean{Companion.lean}, \lean{deform\_eval}, \lean{deform\_imaginary},
+   \lean{Pointwise.lean}, \lean{hurwitz\_of\_pointwise\_upper},
+   \lean{hurwitz\_of\_nonnegative\_D\textsubscript{0}}, \lean{hurwitz\_of\_nonnegative\_H} \\
 Section~\ref{sec:v31-tree} (faces, rays, leaves)
- & \lean{CorePositive}, \lean{vassena\_gPlus\_hurwitz\_corePositive},
-   \lean{gPlus\_interlacing\_corePositive}, \lean{H}, \lean{conditionalH},
-   \lean{R\_uPlus\_ge\_N6\_of\_H\_nonneg\_corePositive},
-   \lean{R\_uPlus\_ge\_N6\_of\_conditionalH\_nonneg\_corePositive},
-   \lean{W0Formula}, \lean{VassenaPolyEngine.lean},
-   \lean{AffinePairCoefficients},
-   \lean{qSlope}, \lean{line\_first\_boundary}, \lean{d0Leading},
-   \lean{hLeading}, \lean{ray\_gap\_slope},
-   \lean{affine\_pair\_reduction\_D0Ray},
-   \lean{affine\_pair\_reduction\_HRay}, \lean{face65535}, \lean{face65533},
-   \lean{cubic\_product\_R\_uPlus\_ge\_four\_N6}, \lean{VassenaLeafCerts16D.lean},
-   \lean{leaf47917\_R\_uPlus\_ge\_N6}, \lean{leaf47661\_R\_uPlus\_ge\_N6},
-   \lean{leaf43885\_R\_uPlus\_ge\_N6}, \lean{leaf43629\_R\_uPlus\_ge\_N6},
-   \lean{VassenaRayCerts16D.lean}, \lean{face65405}, \lean{face49021},
-   \lean{face49005}, \lean{face48765}, \lean{face47981}, \lean{face47725},
-   \lean{face47741}, \lean{exceptionalBase\_nonneg},
-   \lean{exceptionalConditionalLeading\_sub\_base\_nonneg},
-   \lean{VassenaHalfTree16D.lean}, \lean{R\_uPlus\_ge\_N6\_of\_band\_poly},
-   \lean{vassena\_conjecture\_3\_1\_of\_band\_poly} \\
+ & \lean{Faces.lean}, \lean{CorePositive}, \lean{core\_positive}, \lean{core\_stable},
+   \lean{core\_coefficients}, \lean{zero\_leaf}, \lean{Envelope.lean}, \lean{bandPolynomial},
+   \lean{upper\_of\_band\_polynomial}, \lean{upper\_of\_ray\_certificate},
+   \lean{HalfTree.lean}, \lean{ConditionalLeaf}, \lean{checked\_leaf},
+   \lean{band65535}, \lean{band47981}, \lean{band47741},
+   \lean{Recession.lean}, \lean{ray\_sign}, \lean{ray\_bound}, \lean{fixed\_upper},
+   \lean{Reflected.lean}, \lean{mirror\_core}, \lean{mirror\_N}, \lean{cubic\_upper},
+   \lean{Reflection.lean}, \lean{factorization}, \lean{discriminant\_nonneg},
+   \lean{Domain.lean}, \lean{upper\_on\_domain}, \lean{stability\_on\_domain},
+   \lean{Certified.lean}, \lean{certified65535}--\lean{certified47741},
+   \lean{RayData.lean}, \lean{RayValue.lean}, \lean{ray\_of\_check},
+   \lean{ray\_of\_difference}, \lean{ray\_of\_H}, \lean{Plane47741.lean},
+   \lean{Leaf43885.lean}, \lean{Leaf47917.lean}, \lean{Exceptional.lean},
+   \lean{quadratic\_resultant}, \lean{base\_check} \\
 Section~\ref{sec:v31-band} and Section~\ref{sec:band-cert}
- & \lean{VassenaBandFastSemantics.lean}, \lean{eval\_band\_expression},
-   \lean{evalPoly8\_nonneg\_of\_coefficientCheck8},
-   \lean{VassenaBandFastCore.lean}, \lean{evalPack8\_add},
-   \lean{BlockMap}, \lean{BlockMap.bstOrdered}, \lean{BlockMap.lookup},
-   \lean{d2c3Map}, \lean{negD2c2Map}, \lean{negL5Map}, \lean{W0Map},
-   \lean{VassenaBandFastData.lean}, \lean{coefficientCheck8}, \lean{Poly8},
-   \lean{VassenaBandShard00.lean}, \lean{VassenaBandShard63.lean},
-   \lean{VassenaBandFastFactorChecks.lean}, \lean{VassenaBandCert16D.lean},
-   \lean{band\_poly\_nonneg}, \lean{VassenaConj31.lean},
+ & \lean{Horner.lean}, \lean{Tree.join}, \lean{Tree.add}, \lean{Tree.mul},
+   \lean{HornerSound.lean}, \lean{Tree.sound}, \lean{Product.lean}, \lean{product},
+   \lean{ProductValue.lean}, \lean{product\_value}, \lean{envelope\_nonneg},
+   \lean{core\_inputs}, \lean{BandData.lean}, \lean{BandEdge.lean},
+   \lean{BandOrigin.lean}, \lean{BandValue.lean}, \lean{band\_value},
+   \lean{upper\_of\_tree\_check}, \lean{GapData.lean}, \lean{GapCheck.lean},
+   \lean{gap\_check}, \lean{gap\_strict}, \lean{Envelope0007}--\lean{Envelope0992},
+   \lean{GapSlice00}--\lean{GapSlice11}, \lean{Region0000000}--\lean{Region111111},
+   \lean{Rays43885P*}, \lean{Rays47741P*}, \lean{Rays47917P*}, \lean{Rays47981P*},
+   \lean{Rays49021P*}, \lean{Rays65405P*}, \lean{Rays65533P*}, \lean{Rays65535P*},
+   \lean{RegionCheck.lean}, \lean{envChecked}, \lean{Vassena.lean},
+   \lean{band\_poly\_nonneg}, \lean{band\_boundary\_D\textsubscript{0}\_nonneg},
+   \lean{conditional\_leaf\_nonneg},
    \lean{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6},
    \lean{vassena\_conjecture\_3\_1}, \lean{vassena\_conjecture\_3\_1\_eigenvalue} \\
 \end{longtable}}
@@ -1509,27 +1551,26 @@ The axiom audit above covers logical dependencies; the following elaboration
 mechanisms are part of the trusted proof-script base and are recorded here for
 completeness:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
-\item Five \lean{private partial def} \lean{MetaM} functions in
-  \lean{VassenaReduction16D.lean}: \lean{gapSummands} (line~1003),
-  \lean{gapGrade} (line~1013), \lean{reifyGapRing} (line~1079),
-  \lean{reifyGapAddition} (line~1151), and \lean{proveIndexPermutation}
-  (line~1159).
-\item A custom tactic syntax \lean{positive\_gap\_blocks} declared at
-  \lean{VassenaReduction16D.lean:1198}.
-\item Elaboration limits set in \lean{VassenaReduction16D.lean:1290--1292}:
-  \texttt{set\_option Elab.async false}, \texttt{maxHeartbeats 30000000}, and
-  \texttt{maxRecDepth 24000}.
-\item Per-shard \texttt{set\_option maxHeartbeats 0} in all $64$ shard files
-  (line~7 each) and in \lean{VassenaBandFastFactorChecks.lean} (line~5), which
-  removes the heartbeat limit during the band-polynomial checks.
-\item Cross-module private aliases created through \lean{addAlias} in
-  \lean{VassenaGPlus16D.lean:56--67}.
+\item The repository Lake manifest sets \texttt{autoImplicit = false},
+  \texttt{relaxedAutoImplicit = false}, and \texttt{warningAsError = true} for
+  all modules; no module in the development overrides these flags.
+\item Elaboration limits set in the certificate and stability modules, e.g.\
+  \lean{BandEdge.lean:8--10}, \lean{Envelope*.lean:8--10}, and
+  \lean{GapSlice*.lean:8--10}: \texttt{set\_option Elab.async false},
+  \texttt{maxRecDepth 32768} (or $8192$), and \texttt{maxHeartbeats 30000000};
+  the region and ray shards (e.g.\ \lean{Region0000000.lean:11},
+  \lean{Rays43885P000000.lean:10}) also set \texttt{maxHeartbeats 30000000}.
+  \lean{BandEdge.lean} and \lean{Envelope*.lean} use these limits for the
+  kernel \texttt{decide +kernel} leaf checks.
+\item The certificate data are plain integer Horner subtrees
+  (\lean{Horner.lean}, \lean{HornerSound.lean}) joined by \lean{Tree.join};
+  no custom metaprogram, tactic syntax, or \lean{addAlias} alias is used in the
+  proof closure.
 \end{itemize}
-These are metaprogramming and elaboration conveniences; they add no axioms and
-do not change the kernel-checked statements, but they do affect elaboration
-time limits (in particular, the shards run with unbounded heartbeats). The
-unimported historical generator \lean{VassenaBandFastGen.lean} lies outside the
-proof closure as noted in Appendix~\ref{app:repro}.
+These are elaboration conveniences; they add no axioms and do not change the
+kernel-checked statements, but they do affect elaboration time limits. The
+development has no unimported historical generator; every module under
+\path{lean/FormalChemResearch/EnzymeCRNT/} is part of the build.
 \end{sloppypar}
 
 % ===========================================================================
@@ -1540,7 +1581,7 @@ proof closure as noted in Appendix~\ref{app:repro}.
 This appendix expands the two steps that are compressed in
 Section~\ref{sec:v31-gplus} (Proposition~\ref{prop:gplus-stable}(2)) and
 Section~\ref{sec:v31-tree} (the affine-pair reduction), and records the exact
-Lean declarations in \lean{lean/Conjectures/EnzymeCRNT/} that check them.
+Lean declarations in \lean{lean/FormalChemResearch/EnzymeCRNT/} that check them.
 
 \paragraph{Sign argument for $1+b_4r_1+b_{10}r_2+(b_{10}y_{12})q_1+(b_4v_6)q_2$.}
 Fix $s\in\CC$ with $\RePart s\ge0$ and $\ImPart s>0$. For $j\in\{1,2\}$
@@ -1610,20 +1651,22 @@ Thus $N(s)\neq0$ for every $s$ with $\RePart s\ge0$ and $\ImPart s>0$; conjugate
 symmetry covers $\RePart s\ge0$ and $\ImPart s<0$, and $\RePart g^+(s)>0$ on the
 nonnegative real axis $[0,\infty)$. (The restriction $\RePart s\ge0$ is essential:
 for the all-ones parameter point one has $g^+(-1)=-1$.) In Lean these steps are
-\lean{branch\_ratios}, \lean{cross\_branch\_ratios}, \lean{cross\_of\_opposite\_im},
-\lean{separated\_nonzero}, \lean{upperHalfPlane\_nonzero},
-\lean{real\_axis\_re\_pos}, \lean{vassena\_gPlus\_nonzero\_closedRHP} and
+\lean{Dual.dot\_ratio}, \lean{Dual.cross\_ratio},
+\lean{Dual.Branch.Signs.dot\_ratio\_pos}, \lean{Dual.Branch.Signs.normalized},
+\lean{Dual.cross\_of\_opposite\_im}, \lean{Dual.Separated.nonzero},
+\lean{PositivePart.combine\_nonzero} and
 \lean{vassena\_gPlus\_hurwitz\_stable} in
-\lean{VassenaGPlus16D.lean} (with the auxiliary dot/cross lemmas imported from
-\lean{VassenaBoundary15D.lean}).
+\lean{Spectrum.lean} (with the auxiliary dot/cross lemmas in
+\lean{Normalize.lean} and \lean{Separation.lean}).
 
 \paragraph{Affine-pair reduction and recession rays.}
 On a face parametrization $\varphi:\RR_{\ge0}^2\to\RR^{16}$ whose values lie in the
-core-positive cone \lean{CorePositive} of \lean{VassenaFaceCore16D.lean} (the six
+core-positive cone \lean{CorePositive} of \lean{Faces.lean} (the six
 core rates $a,c,u_3,v_6,x_9,y_{12}$ strictly positive and the remaining ten
 parameters nonnegative), with coefficients $\mathfrak{c}_1,\dots,\mathfrak{c}_4,P_5,P_6,N_6$
 affine in $(x,y)$ and strictly positive slopes for $\mathfrak{c}_1$ (Lean structure
-\lean{AffinePairCoefficients}), let $u=u_+(\varphi(x,y))$ and define the
+\lean{Plane} in \lean{Affine.lean}, with fields \lean{v}, \lean{n}, \lean{first},
+\lean{travel}, \lean{changeN}), let $u=u_+(\varphi(x,y))$ and define the
 directional slopes
 \[
   \mathrm{qSlope}(u;\dd x,\dd y):=\dot{\mathfrak{c}}_1u^2-\dot{\mathfrak{c}}_3u+\dot P_5,
@@ -1632,27 +1675,30 @@ directional slopes
 \quad
   \mathrm{bandSlope}:=\dot P_6-6\dot N_6.
 \]
-Along the line $(x+t\dd x,y+t\dd y)$ Lean's \lean{along\_QR} proves that
-$Q(\varphi,u)$ and $R(\varphi,u)$ are affine in $t$ with these slopes;
-\lean{upper\_root\_on\_line} shows that if $\mathrm{qSlope}=0$ then $u_+$ stays
+Along the line $(x+t\dd x,y+t\dd y)$ Lean's \lean{Plane.linear} proves that
+$Q(\varphi,u)$ and $R(\varphi,u)-N_6$ are affine in $t$ with these slopes;
+\lean{Sextic.fixed\_upper} shows that if $\mathrm{qSlope}=0$ then $u_+$ stays
 constant along the line, because $Q(\varphi,u)=0$ persists and $R(\varphi,u)$ cannot
 change sign (a zero of $R$ at some intermediate $t$ would give a closed
 right-half-plane root $i\sqrt u$ of $g^+$, contradicting the extension of
 Proposition~\ref{prop:gplus-stable}(2) to the core-positive cone in
-Section~\ref{sec:v31-tree}, formalized as
-\lean{vassena\_gPlus\_hurwitz\_corePositive}). The leading coefficients at infinity are
+Section~\ref{sec:v31-tree}, formalized as \lean{core\_stable} in
+\lean{Faces.lean}). The leading coefficients at infinity are
 \[
   \mathrm{d}_0^{\mathrm{lead}}:=\operatorname{ResD}_0(\dot{\mathfrak{c}}_1,\dot{\mathfrak{c}}_2,\dot{\mathfrak{c}}_3,\dot{\mathfrak{c}}_4,\dot P_5),
   \qquad
   \mathrm{h}^{\mathrm{lead}}:=\operatorname{ResH}_0(\dot{\mathfrak{c}}_1,\dots,\dot N_6),
 \]
 the degree-$4$ and degree-$5$ leading forms of $D_0^+$ and $H$ along the ray;
-Lean's \lean{affine\_pair\_leading\_limits} identifies them as the limits of
-$D_0^+/t^4$ and $H/t^5$. The key implication \lean{ray\_gap\_slope} says: in the
-core-positive cone, if $\dd x,\dd y\ge0$, $\dd x+\dd y>0$, $\mathrm{bandSlope}\ge0$,
-$\mathrm{qSlope}=0$ and $\mathrm{d}_0^{\mathrm{lead}}\ge0$ or $\mathrm{h}^{\mathrm{lead}}\ge0$,
-then $\mathrm{rSlope}(u_+)-\dot N_6\ge0$. Its proof uses the two resultant identities
-(checked in \lean{resultants})
+in the Lean development they are \lean{Recession.rayD} and
+\lean{Recession.rayH} (in \lean{Recession.lean}), and \lean{Sextic.ray\_sign}
+identifies the limits of $D_0^+/t^4$ and $H/t^5$. The key implication
+\lean{Sextic.ray\_bound} says: in the core-positive cone, if $\dd x,\dd y\ge0$,
+$\dd x+\dd y>0$, $\mathrm{bandSlope}\ge0$, $\mathrm{qSlope}=0$ and
+$\mathrm{d}_0^{\mathrm{lead}}\ge0$ or $\mathrm{h}^{\mathrm{lead}}\ge0$,
+then $\mathrm{rSlope}(u_+)-\dot N_6\ge0$. Its proof uses the quadratic
+resultant identity (checked in \lean{Exceptional.quadratic\_resultant} and
+\lean{Exceptional.base\_check})
 \[
   \dot P_5\,\mathrm{d}_0^{\mathrm{lead}}=-\dot{\mathfrak{c}}_1^3
     \bigl(E(l)-\dot P_6\bigr)\bigl(E(u_+)-\dot P_6\bigr),\qquad
@@ -1661,13 +1707,13 @@ then $\mathrm{rSlope}(u_+)-\dot N_6\ge0$. Its proof uses the two resultant ident
 \]
 where $E(z)=\dot P_6-\dot{\mathfrak{c}}_4z+\dot{\mathfrak{c}}_2z^2$ and the
 second root at infinity is $l=\dot{\mathfrak{c}}_3/\dot{\mathfrak{c}}_1-u_+$;
-along the ray one has $\dot P_5\ge0$ (Lean's \lean{hE}) because $P_5>0$ at
+along the ray one has $\dot P_5\ge0$ (from \lean{Sextic.ray\_sign}) because $P_5>0$ at
 positive parameter values, the bounds $E(l)\le0\le E(u_+)$ follow from the
 interlacing of the roots of $R$ along the ray, and $\mathrm{bandSlope}\ge0$
 gives $6\dot N_6\le\dot P_6$. If $\mathrm{rSlope}(u_+)-\dot N_6<0$, then
-$\dot N_6>0$ and $\dot P_6>0$, and either resultant identity has the wrong
+$\dot N_6>0$ and $\dot P_6>0$, and the resultant identity has the wrong
 sign, contradicting nonnegativity of the leading form. For the reduction
-itself, Lean's \lean{affine\_pair\_reduction} selects a nonzero direction with
+itself, Lean's \lean{Plane.tangent} selects a nonzero direction with
 $\mathrm{qSlope}=0$ (a linear equation in $(\dd x,\dd y)$) and
 $0\le\dot N_6-\mathrm{rSlope}(u_+)$; writing
 $\beta:=\mathrm{rSlope}(u_+)-\dot N_6\le0$, the selected direction satisfies
@@ -1681,18 +1727,18 @@ $\mathrm{qSlope}=0$, while the negated nonlinear direction has at least one
 negative component because $(dx,dy)\ne(0,0)$. If
 $\min(\dd x,\dd y,\mathrm{bandSlope})<0$, the ray reaches the first boundary of
 the cone $x\ge0$, $y\ge0$, $P_6-6N_6\ge0$ at distance $t\ge0$ (Lean
-\lean{line\_first\_boundary}); using \lean{upper\_root\_on\_line}, the affine
+\lean{Affine.first\_hit}); using \lean{Sextic.fixed\_upper}, the affine
 evolution of $R-N_6$ and the boundary hypotheses at $x=0$, $y=0$ and
 $P_6=6N_6$, one transfers $N_6\le R(u_+)$ back to the starting point. Otherwise
 $\dd x,\dd y,\mathrm{bandSlope}\ge0$; then the disjunction forces $\beta<0$
 (and hence $\dd x+\dd y>0$, since $\beta=0$ on $(0,0)$), so the ray certificate
-fails: \lean{ray\_gap\_slope} gives $0\le\beta$, a contradiction. Thus the
+fails: \lean{Sextic.ray\_bound} gives $0\le\beta$, a contradiction. Thus the
 boundary branch is governed by the sign of
 $\min(\dd x,\dd y,\mathrm{bandSlope})$, in agreement with Section~\ref{sec:v31-tree}. The specializations with a $D_0^+$ or $H$ leading certificate are
-\lean{affine\_pair\_reduction\_D0Ray} and \lean{affine\_pair\_reduction\_HRay};
-the direction choice and boundary transfer are in
-\lean{VassenaFaceCore16D.lean} together with \lean{d0Leading},
-\lean{hLeading}, \lean{qSlope}, \lean{rSlope} and \lean{bandSlope}.
+the two disjuncts of \lean{Plane.Certified} (\lean{rayD} and \lean{rayH}),
+consumed by \lean{Plane.reduce}; the direction choice and boundary transfer are
+in \lean{Affine.lean} together with \lean{Recession.rayD},
+\lean{Recession.rayH}, \lean{Plane.linear} and \lean{Plane.changeN}.
 
 % ===========================================================================
 
