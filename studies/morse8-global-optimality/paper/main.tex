@@ -80,23 +80,24 @@ verification review: Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
 Prepared with AI-assisted proof exploration, \textsf{Lean}~4 formalization,
 manuscript drafting, and independent cross-model technical auditing by
 \textbf{Claude, Gemini, and GPT}; Keqin~Hu assumes full scientific and academic
-responsibility for all claims and proofs.  The $86$ hand-written core
-\textsf{Lean}~4 modules consist of $3$ shared foundation modules under
-\texttt{lean/Conjectures/MorseAnd2DLJ/} plus $83$ \texttt{Morse8Lean/}
-modules and shard generators (\texttt{verify.py}) under
-\texttt{studies/morse8-global-optimality/workspaces/Morse8Lean/} at \RepoURL{};
-the $388$ per-graph JSON summaries, kernel audit logs, and \texttt{m8\_engine} sources
-are archived under \texttt{studies/morse8-global-optimality/evidence/}
-(\texttt{morse8\_data/}, \texttt{logs/}, and \texttt{m8\_engine/}), where the
-three core summary coefficient JSON files
-(\texttt{cell\_coefficients.json}, \texttt{orbit\_coefficients.json},
-\texttt{projection\_coefficients.json}) and the $83$ \texttt{Morse8Lean/}
-modules remain in the working tree.  The $385$ per-orbit JSON files of
+responsibility for all claims and proofs.  The v4 \textsf{Lean}~4
+development consists of $111$ modules ($13{,}768$ lines, $695$ theorems) under
+\texttt{lean/FormalChemResearch/Morse8GlobalMin/} at \RepoURL{}, built against
+\texttt{chemlib@v0.29.0} and \texttt{FormalChem@v0.6.3} on Lean~4.36.0, with
+$45$ \texttt{\#print axioms} entries in \texttt{Audit.lean}; twelve Python
+scripts under \texttt{scripts/} provide the v4 verification driver
+(\texttt{verify.py}).  The $388$ per-graph JSON summaries, kernel audit logs,
+and \texttt{m8\_engine} sources are archived under
+\texttt{studies/morse8-global-optimality/evidence/} (\texttt{morse8\_data/},
+\texttt{logs/}, and \texttt{m8\_engine/}), where the three core summary
+coefficient JSON files (\texttt{cell\_coefficients.json},
+\texttt{orbit\_coefficients.json}, \texttt{projection\_coefficients.json})
+remain in the working tree.  The $385$ per-orbit JSON files of
 \texttt{evidence/morse8\_data/orbits/} are preserved in the immutable tag
 \texttt{v3.0-pre-overhaul-archive} with sibling pointer
 \texttt{orbits.ARCHIVE.md}.  The certificate archives needed for the full
-replay (\texttt{verify.py -{}-archives ... -{}-clusters ...}) are openly
-deposited at Zenodo,
+replay (\texttt{verify.py -{}-full-replay -{}-archives ... -{}-clusters ...})
+are openly deposited at Zenodo,
 \href{https://doi.org/10.5281/zenodo.25580820}{doi:10.5281/zenodo.25580820};
 see the Code and Data Availability statement.}\\[2pt]
 \small \ManuscriptAffiliation\\[2pt]
@@ -141,14 +142,21 @@ unique candidate graph $G_{390} \cong C_4 \sqcup 4K_1$ into a single
 squared-distance box of certified error
 $\le 0.002124 < 0.004106$, quantitative Procrustes gluing, and a $32$-slice
 integrated Hessian strict-minimum certificate on radius $R = 15/512$---is
-checked directly by the \LeanV{} kernel.  The headline theorem is verified
-across $9{,}280$ modules ($2{,}253{,}101$ kernel declarations; $336{,}127$
-exported theorems; $2{,}300{,}620$ transitive dependencies) under strict
-compiler flags, with no unproved steps, no native evaluation oracle, no
-unsafe or partial definitions, and axioms restricted strictly to
-$\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$.
-The certificate archives and orbit data required for this full replay are
-openly deposited at Zenodo
+checked directly by the \LeanV{} kernel.  The v4 in-tree package contains
+$111$ modules ($13{,}768$ lines, $695$ theorems) with $45$
+\texttt{\#print axioms} entries under strict compiler flags, and its
+\texttt{scripts/verify.py} compiled $113$ in-tree generated shards and a
+$19$-shard semantic exclusion of the archived sample \texttt{7\_0.json}
+(\texttt{Morse8.septet\_0}) in v4; the full $385$-orbit / $9{,}194$-shard
+replay that constructs \texttt{Morse8.unique\_unconditional} runs through
+\texttt{verify.py -{}-full-replay -{}-archives ... -{}-clusters ...} from the
+Zenodo dataset and was not rerun in v4 (the Phase~15 full-replay record spans
+$9{,}280$ modules, $2{,}253{,}101$ kernel declarations, $336{,}127$ exported
+theorems, and $2{,}300{,}620$ transitive dependencies).  No unproved steps,
+no native evaluation oracle, no unsafe or partial definitions, and axioms
+restricted strictly to $\{\mathrm{propext},\mathrm{Classical.choice},
+\mathrm{Quot.sound}\}$ occur.  The certificate archives and orbit data
+required for the full replay are openly deposited at Zenodo
 (\href{https://doi.org/10.5281/zenodo.25580820}{doi:10.5281/zenodo.25580820}).
 
 \medskip
@@ -1351,51 +1359,73 @@ The human-readable proof of Sections~\ref{sec:attainment-critical}--\ref{sec:loc
 
 \subsection{Complete kernel audit and independent process replay}
 
-The entire formal development is compiled and audited on CPU only under
-\LeanV{} (\code{x86\_64-unknown-linux-gnu}, release commit
-\code{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}) with strict single-threaded
-per-module compiler flags:
+The v4 formal development lives in
+\code{lean/FormalChemResearch/Morse8GlobalMin/} and consists of $111$
+\textsf{Lean}~4.36.0 modules ($13{,}768$ lines, $695$ theorem/lemma
+declarations): $21$ Stage~1 modules at the package root, $89$ modules under
+\code{Full/} (the clean port of the archived $83$-module core together with
+split shared kernels), and \code{Certificates/Pilot.lean}; twelve Python
+scripts under \code{scripts/} provide the v4 verification driver.  The package
+is built against \code{chemlib@v0.29.0}, \code{FormalChem@v0.6.3},
+\code{mathlib@v4.36.0} and \LeanV{} with strict per-module compiler flags:
 \begin{center}
 \code{lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true}
 \end{center}
-and environment \code{LEAN\_NUM\_THREADS=1}, \code{OMP\_NUM\_THREADS=1},
-\code{OPENBLAS\_NUM\_THREADS=1}, \code{PYTHONDONTWRITEBYTECODE=1}.  Source
-generation from the frozen certificate data (\code{verify.py},
-\code{generate\_shards.py}, \code{seven\_shards.py}, \code{orbit\_data.py},
-\code{cell\_data.py}, \code{projection\_data.py}, \code{separation\_cover.py},
-\code{cluster\_charts.py}) emits $9{,}194$ generated modules alongside the
-$86$ hand-written core Lean files ($3$ shared foundation modules in
-\code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/} plus $83$ files in \code{Morse8Lean/}),
-totaling exactly $9{,}280$ Lean modules.  The git repository retains all $86$
-hand-written core Lean files ($3$ shared foundation modules under
-\code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/} plus $83$
-\code{Morse8Lean/} modules and generator scripts under
-\code{studies/\allowbreak morse8-global-optimality/\allowbreak workspaces/\allowbreak Morse8Lean/}),
-and the $388$ per-graph JSON summaries, \code{m8\_engine} sources, and complete kernel audit
-logs under \code{studies/\allowbreak morse8-global-optimality/\allowbreak evidence/} (\code{morse8\_data/},
-\code{m8\_engine/}, \code{logs/}).  Of the data files under
-\code{evidence/morse8\_data/}, the three core summary coefficient JSON files
-(\code{cell\_coefficients.json}, \code{orbit\_coefficients.json},
+Its \code{Audit.lean} contains $45$ \code{\#print axioms} entries covering the
+Stage~1 headlines, the \code{Full/} headlines, the shared foundation theorems,
+the \code{Bridge} equivalences and the pilot certificate; every entry reports
+\code{[propext, Classical.choice, Quot.sound]}.
+
+The v4 driver \code{scripts/verify.py} was executed in-tree in v4.  Its default
+mode emitted and compiled $113$ generated shards (the dynamic separation cover
+and the $45$ in-tree projection coefficient groups;
+\code{Lean.collectAxioms modules=113 declarations=932}, standard axioms only),
+and \code{-{}-sample-orbit} on the archived \code{7\_0.json} emitted and
+compiled $19$ shards (\code{Orbit7\_0} plus $18$ cell modules) proving the
+semantic exclusion theorem
+\code{Morse8.septet\_0 : (X : Morse8.Septet) $\to$ Morse8.SevenCase 0 X $\to$ False}
+(standard axioms).  The full $385$-orbit / $9{,}194$-shard replay that
+constructs \code{Morse8.unique\_unconditional} is the
+\code{-{}-full-replay -{}-archives ... -{}-clusters ...} path driven by the
+Zenodo dataset \cite{FormalChemMorse8Certs}; it was not rerun in v4.  The
+Phase~15 audit of the earlier full replay remains recorded in
+\code{studies/\allowbreak morse8-global-optimality/\allowbreak evidence/\allowbreak logs/\allowbreak phase15\_kernel.log}
+and is summarized in Table~\ref{tab:audit}: $9{,}280$ modules ($86$
+hand-written core modules plus $9{,}194$ generated shards), $2{,}253{,}101$
+kernel declarations, $336{,}127$ exported theorems, and $2{,}300{,}620$
+transitive dependencies of \code{unique\_unconditional}.  In the v4 package
+the in-tree conditional assembly theorem is \code{Morse8.unique\_of\_replay},
+whose \code{Replay} premise is discharged by the full replay.
+
+The git repository retains the $111$ v4 modules under
+\path{lean/FormalChemResearch/Morse8GlobalMin/}, the
+shared foundation modules under
+\path{lean/FormalChemResearch/Common/Clusters/},
+and the $388$ per-graph JSON summaries, \code{m8\_engine} sources, and complete
+kernel audit logs under
+\code{studies/\allowbreak morse8-global-optimality/\allowbreak evidence/}
+(\code{morse8\_data/}, \code{m8\_engine/}, \code{logs/}).  Of the data files
+under \code{evidence/morse8\_data/}, the three core summary coefficient JSON
+files (\code{cell\_coefficients.json}, \code{orbit\_coefficients.json},
 \code{projection\_coefficients.json}) remain in the working tree, whereas the
-$385$ per-orbit JSON files of \code{evidence/morse8\_data/orbits/} ($286\,\mathrm{MB}$)
-are preserved in the immutable tag \code{v3.0-pre-overhaul-archive} with sibling
-pointer \code{orbits.ARCHIVE.md}; restoring them in place is a single
+$385$ per-orbit JSON files of \code{evidence/morse8\_data/orbits/}
+($286\,\mathrm{MB}$) are preserved in the immutable tag
+\code{v3.0-pre-overhaul-archive} with sibling pointer \code{orbits.ARCHIVE.md};
+restoring them in place is a single
 \code{git checkout v3.0-pre-overhaul-archive -{}- ...} followed by
 \code{git restore -{}-staged ...}.  The $9{,}194$ generated shard modules are
-re-emitted by \code{verify.py} on every full replay and are not stored in git.  The
-\code{morse3d} certificate archives (\code{*.json.gz}) are omitted from git for
-size and are openly deposited as the Zenodo dataset
+re-emitted by \code{verify.py} on every full replay and are not stored in git.
+The \code{morse3d} certificate archives (\code{*.json.gz}) are omitted from
+git for size and are openly deposited as the Zenodo dataset
 \href{https://doi.org/10.5281/zenodo.25580820}{doi:10.5281/zenodo.25580820}
 \cite{FormalChemMorse8Certs}, which also carries a byte-identical copy of
 \code{orbits/}.  Independent end-to-end regeneration via
-\code{verify.py -{}-archives ... -{}-clusters ...} requires the restored
-\code{orbits/} directory and the \code{MORSE8\_ARCHIVES} and
+\code{verify.py -{}-full-replay}\allowbreak\code{ -{}-archives ... -{}-clusters ...} requires
+the restored \code{orbits/} directory and the \code{MORSE8\_ARCHIVES} and
 \code{MORSE3D\_ROOT} directories extracted from that dataset (commands in the
-Code and Data Availability statement).  Without \code{orbits/}, \code{Morse8Lean/orbit\_data.py}
-raises a \code{FileNotFoundError} with the restore command; running
-\code{verify.py} without both archive options is a core-only verification that
-does not generate \code{CombinedResult} and therefore does not check
-\code{unique\_unconditional}.  Table~\ref{tab:audit} summarizes the verified kernel
+Code and Data Availability statement).  Without \code{orbits/},
+\code{scripts/orbit\_data.py} raises a \code{FileNotFoundError} with the
+restore command.  Table~\ref{tab:audit} summarizes the verified kernel
 audit from \code{phase15\_kernel.log}.
 
 \begin{figure}[!htbp]
@@ -1406,21 +1436,20 @@ audit from \code{phase15\_kernel.log}.
     {\textbf{Definitions}\\[1pt]\scriptsize\ttfamily morsePair 3\\
      Morse8.E\\ GlobalMinimizer\\ congruent};
   \node[fcNode, text width=3.5cm] (core) at (5.0,1.05)
-    {\textbf{Hand-written core}\\[1pt]\small $86$ modules\\
-     \scriptsize $3$ shared foundation\\ $+\ 83$ \texttt{Morse8Lean/}};
+    {\textbf{v4 in-tree package}\\[1pt]\small $111$ modules\\
+     \scriptsize $13{,}768$ lines, $695$ theorems\\ $45$ axiom-audit entries};
   \node[fcNode, text width=3.5cm] (gen) at (5.0,-1.05)
     {\textbf{Generated shards}\\[1pt]\small $9{,}194$ modules\\
-     \scriptsize emitted from frozen\\ certificate archives};
+     \scriptsize full replay (not rerun in v4);\\ $113$ in-tree + $19$ sample in v4};
   \node[fcAccent, text width=2.8cm] (mods) at (8.9,0)
-    {\textbf{Total}\\[1pt]\small $9{,}280$ modules\\
-     \scriptsize $2{,}203$ fresh\\ $+\ 7{,}077$ reused};
+    {\textbf{Full replay}\\[1pt]\small $9{,}280$ modules\\
+     \scriptsize Phase~15 record\\ ($86$ core $+\ 9{,}194$ shards)};
   \node[fcNode, text width=2.7cm] (kernel) at (12.1,0)
     {\textbf{Lean 4.36.0 kernel}\\[1pt]\scriptsize $0$ errors, $0$ warnings\\
      $0$ \texttt{sorry}/\texttt{admit}\\ $0$ \texttt{native\_decide}};
   \node[fcAccent, text width=3.3cm] (thm) at (15.5,0)
     {\textbf{\scriptsize\ttfamily Morse8.\\ unique\_unconditional}\\[1pt]\scriptsize
-     $2{,}253{,}101$ declarations\\ $336{,}127$ exported theorems\\
-     $2{,}300{,}620$ transitive deps};
+     Phase~15 record:\\ $2{,}253{,}101$ declarations\\ $336{,}127$ exported theorems};
   \draw[fcArrow] (defs.east) -- ++(0.55,0) |- (core.west);
   \draw[fcArrow] (defs.east) -- ++(0.55,0) |- (gen.west);
   \draw[fcArrow] (core.east) -- (mods.west);
@@ -1428,8 +1457,8 @@ audit from \code{phase15\_kernel.log}.
   \draw[fcArrow] (mods.east) -- (kernel.west);
   \draw[fcArrow] (kernel.east) -- (thm.west);
   \node[fcNode, text width=4.8cm] (audit) at (12.1,-2.25)
-    {\textbf{Independent audit}\\[1pt]\scriptsize $2$ process replays, identical
-     SHA-256 \texttt{14a42860...e6b25f}\\ $19/19$ statement-hash lock};
+    {\textbf{Independent audit}\\[1pt]\scriptsize v4: $45$ audit entries, standard axioms;
+     Phase~15: $2$ replays, identical\\ SHA-256 \texttt{14a42860...e6b25f}, $19/19$ lock};
   \draw[fcArrow] (kernel.south) -- (audit.north);
   \node[fcBox, text width=15.6cm] (tcb) at (8.4,-4.30)
     {\textbf{Trust boundary.}\ \scriptsize Trusted base: the Lean~4.36.0 kernel,
@@ -1439,7 +1468,7 @@ audit from \code{phase15\_kernel.log}.
      conic solvers, Python generators, floating-point routines, and any unverified
      certificate replayer.};
   \node[fcLabel, text width=15.6cm] (data) at (8.4,-5.75)
-    {Data in tree: $3$ core coefficient JSONs and all $86$ core modules;
+    {Data in tree: $3$ core coefficient JSONs and all $111$ v4 modules;
      \texttt{evidence/morse8\_data/orbits/} ($385$ files) archived in tag
      \texttt{v3.0-pre-overhaul-archive} (\texttt{orbits.ARCHIVE.md}); full replay
      needs restored \texttt{orbits/} plus \texttt{MORSE8\_ARCHIVES} and
@@ -1447,11 +1476,13 @@ audit from \code{phase15\_kernel.log}.
 \end{tikzpicture}%
 }
 \caption{Verification architecture and trust boundary of the unconditional
-proof. Hand-written core modules ($86=3+83$) and generated shards ($9{,}194$)
-total $9{,}280$ Lean modules ($2{,}203$ freshly compiled plus $7{,}077$
-SHA-256 reused in the Phase~15 build); the kernel checks every deduction down
+proof. The v4 in-tree package has $111$ modules ($13{,}768$ lines, $695$
+theorems); the full replay (Phase~15 record: $86$ hand-written core modules
+plus $9{,}194$ generated shards, $9{,}280$ modules, $2{,}253{,}101$
+declarations) is reconstructed by \texttt{verify.py -{}-full-replay} from the
+Zenodo dataset and was not rerun in v4. The kernel checks every deduction down
 to \texttt{Morse8.unique\_unconditional} with standard axioms only, and two
-independent audit replays produce identical output hashes.}
+independent Phase~15 audit replays produce identical output hashes.}
 \label{fig:architecture}
 \end{figure}
 
@@ -1463,8 +1494,11 @@ independent audit replays produce identical output hashes.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}
                   >{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
 \toprule
-Audit item & Verified result (\code{phase15\_kernel.log}) \\
+Audit item & Verified result \\
 \midrule
+v4 in-tree package (\code{lean/FormalChemResearch/Morse8GlobalMin/}) & $111$ modules, $13{,}768$ lines, $695$ theorems; $45$ \code{\#print axioms} entries, all \code{[propext, Classical.choice, Quot.sound]}; \code{scripts/verify.py} compiled $113$ in-tree shards and the $19$-shard sample \code{7\_0.json} (\code{Morse8.septet\_0}) \\
+\midrule
+Phase~15 full replay (\code{phase15\_kernel.log}) & \\
 Toolchain & \LeanV{} (\code{611c117b...e9}), prebuilt Mathlib \code{v4.36.0} \\
 Total Lean modules & $9{,}280$ ($86$ core source + $9{,}194$ generated; $2{,}203$ fresh + $7{,}077$ SHA-256-checked reused, $0$ mismatches) \\
 Total kernel declarations & $2{,}253{,}101$ ($1{,}125{,}111$ theorem declarations; $336{,}127$ exported named theorems) \\
@@ -1479,8 +1513,10 @@ Compiled \code{.olean} footprint & $70{,}688{,}515{,}056\,\mathrm{B}$ ($65.83\,\
 Repository statement-hash lock & $19/19$ matched (\code{check\_statement\_hashes.py}) \\
 \bottomrule
 \end{tabular}
-\caption{End-to-end \LeanV{} kernel verification and independent audit summary
-recorded in \code{studies/\allowbreak morse8-global-optimality/\allowbreak evidence/\allowbreak logs/\allowbreak phase15\_kernel.log}.}
+\caption{v4 in-tree audit summary and the Phase~15 end-to-end \LeanV{} kernel
+verification and independent audit summary recorded in
+\code{studies/\allowbreak morse8-global-optimality/\allowbreak evidence/\allowbreak logs/\allowbreak phase15\_kernel.log}
+(the Phase~15 full replay was not rerun in v4).}
 \label{tab:audit}
 \end{table}
 
@@ -1514,9 +1550,13 @@ Morse8.unique\_unconditional :\\
 \hspace*{3em}GeneralRigidityUniqueness.GlobalMinimizer Morse8.E X $\leftrightarrow$\\
 \hspace*{4em}GeneralRigidityUniqueness.congruent X Morse8.criticalPoint
 \end{quote}
-Every one of \code{Morse8.unique\_unconditional}, \code{Morse8.graph\_390},
+In the Phase~15 full-replay record every one of
+\code{Morse8.unique\_unconditional}, \code{Morse8.graph\_390},
 \code{Morse8.seven\_floor}, and \code{Morse8.candidate\_closed} prints
-\code{[propext, Classical.choice, Quot.sound]} under \code{\#print axioms}.
+\code{[propext, Classical.choice, Quot.sound]} under \code{\#print axioms}; in
+the v4 package \code{Audit.lean} audits the in-tree conditional assembly
+theorem \code{Morse8.unique\_of\_replay} and the other $44$ entries with the
+same axiom footprint.
 
 \subsection{Trust boundary, relation to the \texorpdfstring{$\rho = 3 \to \rho = 6$}{rho = 3 to rho = 6} transition, and open problems}
 
@@ -1571,7 +1611,7 @@ degenerate.
 \begin{problem}[Fully in-kernel global optimality for three-dimensional $\mathrm{LJ}_8$]
 \label{prob:lj8-inkernel}
 Port the packed-$56$-bit Gram check, shared dyadic sample, and orbit-reuse
-machinery of \code{Morse8Lean/} to the three-dimensional eight-particle
+machinery of the Morse8 development to the three-dimensional eight-particle
 Lennard--Jones cluster \cite{FormalChemLJ8}, eliminating the remaining external
 exact-rational replay layer so that $\mathrm{LJ}_8$ enjoys the same
 zero-hypothesis in-kernel status as $M_8(3.0)$.
@@ -1598,21 +1638,32 @@ boxes and the seven-point census, $3$ in
 \code{morse3d/\allowbreak results\_base/} and $45$ in
 \code{morse3d/\allowbreak results\_m7\_rho3/}; the $385$ orbit files,
 byte-identical to those in the tag; the \code{Morse8Lean/} sources and
-generators; the $3$ shared foundation modules; the \code{m8\_engine} sources
+generators (the v3 layout); the $3$ shared foundation modules; the \code{m8\_engine} sources
 and the three coefficient JSON files; the \LeanV{} toolchain pin and Lake
 manifest; and a \code{SHA256SUMS.txt} manifest of every other file.
 \end{sloppypar}
 
 \begin{sloppypar}
 \noindent\textbf{Verification levels.}
-The default command
-\code{python3 -B studies/\allowbreak morse8-global-optimality/\allowbreak workspaces/\allowbreak Morse8Lean/\allowbreak verify.py .lake/packages}
-is a core-only check: it compiles the hand-written core modules and the
-separation and Gram covers, but does not generate \code{CombinedResult} and
-does not check \code{Morse8.unique\_unconditional}.  The complete in-kernel
+The v4 in-tree commands are
+\begin{verbatim}
+lake build FormalChemResearch.Morse8GlobalMin.Main \
+  FormalChemResearch.Morse8GlobalMin.Audit
+python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py --jobs 8
+\end{verbatim}
+(the second emits and compiles the $113$ in-tree shards;
+\code{python3 -B scripts/verify.py morse8-global-optimality -{}-in-tree-only}
+runs both).  The archived sample \code{7\_0.json} is checked by
+\begin{verbatim}
+O=studies/morse8-global-optimality/evidence/morse8_data/orbits
+python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py \
+  --sample-orbit "$O/7_0.json" --jobs 8
+\end{verbatim}
+after restoring \code{orbits/} from the tag.  The complete in-kernel
 reconstruction of \code{Morse8.unique\_unconditional} is the
-\code{-{}-full-replay} path below, run from the root of a clean repository
-checkout with prebuilt Mathlib under \code{.lake/packages}:
+\code{-{}-full-replay} path below, which was not rerun in v4, run from the
+root of a clean repository checkout with prebuilt Mathlib under
+\code{.lake/packages}:
 \end{sloppypar}
 {\small
 \begin{verbatim}
@@ -1628,6 +1679,8 @@ git checkout v3.0-pre-overhaul-archive -- "$O" && git restore --staged "$O"
 M=$Z/morse8_certificates_v1/morse3d
 export MORSE3D_ROOT="$M" MORSE8_ARCHIVES="$M/results_m8_rho3/archives"
 python3 -B scripts/verify.py morse8-global-optimality --full-replay
+python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py \
+  --full-replay --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT" --jobs 8
 \end{verbatim}
 }
 
@@ -1660,8 +1713,10 @@ The \LeanV{} kernel verifies every logical inference from the definitions of
 \code{morsePair}, \code{Morse8.E}, \code{GlobalMinimizer}, \code{congruent},
 and \code{Morse8.criticalPoint} to the conclusions of Theorem~\ref{thm:main},
 and the independent audit harness confirms that the axiom footprint over all
-$2{,}253{,}101$ declarations across all $9{,}280$ modules is strictly
-\code{[propext, Classical.choice, Quot.sound]}.  That these formal definitions
+$2{,}253{,}101$ declarations across all $9{,}280$ modules of the Phase~15
+full-replay record is strictly
+\code{[propext, Classical.choice, Quot.sound]}; in v4 the in-tree package
+independently audits its $45$ headline entries over $111$ modules.  That these formal definitions
 faithfully capture the intended physical Morse cluster problem, and that the
 literature comparisons in Section~\ref{sec:intro} accurately reflect prior
 work, are human judgements reviewed across models rather than machine-checked
@@ -1836,7 +1891,10 @@ and localization/rigidity (\code{boxError\_sound}, \code{transfer},
 
 Table~\ref{tab:decl-index} indexes the principal \LeanV{} declarations cited in
 this manuscript.  Module paths are relative to
-\code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/}.
+\code{lean/\allowbreak FormalChemResearch/\allowbreak Morse8GlobalMin/} (the
+\code{Full/} prefix denotes the migrated full-core layer); the shared
+foundation declarations live in
+\code{lean/\allowbreak FormalChemResearch/\allowbreak Common/\allowbreak Clusters/}.
 
 \begin{table}[!htbp]
 \centering
@@ -1849,35 +1907,35 @@ this manuscript.  Module paths are relative to
 \toprule
 Declaration & Module & Role \\
 \midrule
-\code{Morse8.unique\_unconditional} & \code{CombinedResult} (generated) & Zero-hypothesis global min \& uniqueness \\
-\code{Morse8.graph\_390}, \code{candidate\_closed}, \code{candidate\_only} & \code{CombinedResult}, \code{Orbit8\_390} & Candidate $G_{390}$ localization \& $436$-graph closure \\
-\code{Morse8.unique\_of\_replay}, \code{weak\_budget}, \code{long\_weak}, \code{Separated} & \code{Morse8Lean/Assembly.lean} & Master assembly, weak budget, separation pred. \\
-\code{compress\_axis}, \code{compact\_cluster}, \code{cluster\_minimum}, \code{attained} & \code{Morse8Lean/Attainment.lean} & Unconditional attainment \& collision-freeness \\
-\code{expRange\_sound}, \code{pairRange\_sound}, \code{dyadic\_sound} & \code{Morse8Lean/Potential.lean} & Certified rational exponential/Morse enclosures \\
-\code{witness\_sound}, \code{archived\_upper} & \code{Morse8Lean/Witness.lean}, \code{ArchivedWitness} & Rational witness $\Eeight < \Ueight = -22.04290079$ \\
-\code{model}, \code{model\_distance}, \code{model\_gram}, \code{contraction\_root} & \code{Morse8Lean/Orbit.lean}, \code{Contraction.lean} & $4$-parameter $\Dtwod$ model \& Banach contraction \\
-\code{criticalPoint}, \code{critical\_free}, \code{critical\_stationary}, \code{critical\_gram} & \code{Morse8Lean/Critical.lean} & Exact critical point $\Ycrit$ \& $\lambda_0 = 5205831/4194304$ \\
-\code{critical\_symmetry}, \code{generator\_relations} & \code{Morse8Lean/Symmetry.lean} & Explicit $\Dtwod$ generators $S_4$ and $\sigma_d$ \\
-\code{five\_rank\_floor}, \code{six\_rank\_floor}, \code{seven\_rank\_floor}, \code{rank\_delete}, \code{high\_degree\_excluded} & \code{Morse8Lean/RankFive.lean} & Rank-$3$ moment floors \& degree-deletion bounds \\
-\code{diameter\_five}, \code{diameter\_six}, \code{diameter\_seven}, \code{diameter\_eight} & \code{Morse8Lean/Diameter.lean} & Field-free pair-sum diameter ceilings \\
-\code{seven\_floor}, \code{seven\_reduction}, \code{seven\_excluded}, \code{candidate\_floor7} & \code{Morse8Lean/Seven.lean}, \code{SeptetCatalogue} & Complete $40$-graph $7$-point floor $E_7 \ge L_7$ \\
-\code{NewtonData.localize}, \code{anchor\_valid}, \code{into\_chart}, \code{routed} & \code{Morse8Lean/SevenNewton.lean}, \code{SevenAnchor.lean}, \code{SevenChart.lean} & $21$-distance Newton tube ($10^{-23}$) \& chart map \\
-\code{virtual\_seven}, \code{radial\_all}, \code{triangle\_all}, \code{separation\_of\_seven} & \code{Morse8Lean/Virtual.lean}, \code{SeparationTails.lean}, \code{Strong.lean} & Virtual-particle virial separation $r_{\min} \ge 0.7974$ \\
-\code{CoversGraphs}, \code{extend\_layer}, \code{census\_complete} & \code{Morse8Lean/Census.lean}, \code{Catalogue} & Inductive $436$-graph census ($4{,}695$ extensions) \\
-\code{stress\_identity}, \code{graph\_excluded}, \code{stress\_checked} & \code{Morse8Lean/Stress.lean}, \code{StressRoots} & $255$ rank-one integral PSD multipliers \\
-\code{gram\_excluded}, \code{envelope\_excluded} & \code{Morse8Lean/GramRoots.lean}, \code{FineRoots.lean} & $73$ Gram-stress \& $3$ fine-curve roots \\
-\code{projected\_force}, \code{projected\_form}, \code{QuadProof.sound} & \code{Morse8Lean/Physical.lean}, \code{ProjectedForm.lean}, \code{QuadraticProof.lean} & $57$-axis projected-force quadratic certificates \\
-\code{gramApprox}, \code{gram\_approx\_bound}, \code{QuadProof.of\_sampled} & \code{Morse8Lean/PackedGram.lean}, \code{SharedCurve.lean} & Packed $56$-bit Gram check \& shared dyadic samples \\
-\code{OrbitCut.split}, \code{refutes\_move}, \code{retained\_box8}, \code{star\_window} & \code{Morse8Lean/OrbitCells.lean}, \code{OrbitReuse.lean}, \code{OrbitRoot.lean}, \code{StarBox.lean} & Automorphism-orbit cuts, reuse, star contraction \\
-\code{boxError\_sound}, \code{localizedBox\_sound}, \code{Outside} & \code{Morse8Lean/LocalizedBox.lean} & Candidate $G_{390}$ box-error localization \\
-\code{chart\_fits}, \code{reference\_sound}, \code{transfer}, \code{move\_reference} & \code{Morse8Lean/Gauge.lean}, \code{Rigidity.lean}, \code{Assembly.lean} & Reference-point transfer from \code{centreLarger} \\
-\code{procrustes\_glue\_of\_distance\_bound}, \code{sliced\_hessian\_strict\_minimum} & \code{GeneralRigidityUniqueness.lean} & Quantitative Procrustes gluing \& Taylor coercivity \\
-\code{slices\_valid}, \code{checkedStart}, \code{checkedEnd}, \code{local\_certificate}, \code{local\_strict} & \code{Morse8Lean/SliceBounds.lean}, \code{FactorStart.lean}, \code{FactorEnd.lean}, \code{Local.lean} & $32$-slice integrated Hessian certificate ($R=15/512$) \\
-\code{morse4\_global\_min\_and\_unique}, \code{morse8\_structural\_phase\_transition} & \code{MorseSeparationAndTransition.lean} & Exact $N=4$ tetrahedron \& $\rho=3$/$6$ transition \\
+\code{Morse8.unique\_unconditional} & \code{CombinedResult} (generated by full replay) & Zero-hypothesis global min \& uniqueness \\
+\code{Morse8.graph\_390}, \code{candidate\_closed}, \code{candidate\_only} & \code{CombinedResult}, \code{Orbit8\_390} (full replay) & Candidate $G_{390}$ localization \& $436$-graph closure \\
+\code{Morse8.unique\_of\_replay}, \code{weak\_budget}, \code{long\_weak}, \code{Separated} & \code{Assembly.lean}, \code{Separation.lean} & Master assembly, weak budget, separation pred. \\
+\code{compress\_axis}, \code{compact\_cluster}, \code{cluster\_minimum}, \code{attained} & \code{Attainment.lean}, \code{Full/Attainment.lean} & Unconditional attainment \& collision-freeness \\
+\code{expRange\_sound}, \code{pairRange\_sound}, \code{dyadic\_sound} & \code{Full/Potential.lean} & Certified rational exponential/Morse enclosures \\
+\code{witness\_sound}, \code{witness\_upper} & \code{Full/Witness.lean}, \code{Attainment.lean} & Rational witness $\Eeight < \Ueight = -22.04290079$ \\
+\code{model}, \code{model\_distance}, \code{model\_gram}, \code{contraction\_root} & \code{Orbit.lean}, \code{Contraction.lean} & $4$-parameter $\Dtwod$ model \& Banach contraction \\
+\code{criticalPoint}, \code{critical\_free}, \code{critical\_stationary}, \code{critical\_gram} & \code{Critical.lean} & Exact critical point $\Ycrit$ \& $\lambda_0 = 5205831/4194304$ \\
+\code{critical\_symmetry}, \code{generator\_relations} & \code{Full/Symmetry.lean} & Explicit $\Dtwod$ generators $S_4$ and $\sigma_d$ \\
+\code{five\_rank\_floor}, \code{six\_rank\_floor}, \code{seven\_rank\_floor}, \code{rank\_delete}, \code{high\_degree\_excluded} & \code{Full/RankFive.lean} & Rank-$3$ moment floors \& degree-deletion bounds \\
+\code{diameter\_five}, \code{diameter\_six}, \code{diameter\_seven}, \code{diameter\_eight} & \code{Full/Diameter.lean}, \code{Separation.lean} & Field-free pair-sum diameter ceilings \\
+\code{seven\_restrict}, \code{seven\_reduction}, \code{seven\_excluded}, \code{seven\_candidate} & \code{Full/Seven.lean}, \code{Full/SevenTree.lean}, \code{Full/Retained.lean} & Complete $40$-graph $7$-point floor $E_7 \ge L_7$ \\
+\code{NewtonData.localize}, \code{anchor\_valid}, \code{into\_chart}, \code{routed} & \code{Full/SevenNewton.lean}, \code{Full/SevenAnchor.lean}, \code{Full/SevenChart.lean} & $21$-distance Newton tube ($10^{-23}$) \& chart map \\
+\code{virtual\_seven}, \code{radial\_all}, \code{triangle\_all}, \code{separation\_from\_covers} & \code{Full/Virtual.lean}, \code{Full/SeparationTails.lean}, \code{Full/Strong.lean} & Virtual-particle virial separation $r_{\min} \ge 0.7974$ \\
+\code{CoversGraphs}, \code{extend\_layer}, \code{start\_layer}, \code{extend\_graphs} & \code{Census.lean}, \code{Full/Census.lean} & Inductive $436$-graph census ($4{,}695$ extensions) \\
+\code{stress\_identity}, \code{graph\_excluded}, \code{stress\_sound} & \code{Full/Stress.lean}, \code{Full/GramStress.lean} & $255$ rank-one integral PSD multipliers \\
+\code{gram\_excluded}, \code{envelope\_excluded} & \code{Full/GramRoots.lean}, \code{Full/FineRoots.lean} & $73$ Gram-stress \& $3$ fine-curve roots \\
+\code{projected\_force}, \code{projected\_form}, \code{QuadProof.sound} & \code{Full/Physical.lean}, \code{Full/ProjectedForm.lean}, \code{Full/QuadraticProof.lean} & $57$-axis projected-force quadratic certificates \\
+\code{gramApprox}, \code{gram\_approx\_bound}, \code{QuadProof.of\_sampled} & \code{Full/PackedGram.lean}, \code{Full/SharedCurve.lean} & Packed $56$-bit Gram check \& shared dyadic samples \\
+\code{OrbitCut.split}, \code{refutes\_move}, \code{retained\_box8}, \code{star\_window} & \code{Full/OrbitCells.lean}, \code{Full/OrbitReuse.lean}, \code{Full/OrbitRoot.lean}, \code{Full/StarBox.lean} & Automorphism-orbit cuts, reuse, star contraction \\
+\code{boxError\_sound}, \code{localizedBox\_sound}, \code{Outside} & \code{Full/LocalizedBox.lean} & Candidate $G_{390}$ box-error localization \\
+\code{chart\_fits}, \code{reference\_sound}, \code{transfer}, \code{move\_reference} & \code{Full/Gauge.lean}, \code{Rigidity.lean}, \code{Full/Assembly.lean} & Reference-point transfer from \code{centreLarger} \\
+\code{procrustes\_glue\_of\_distance\_bound}, \code{sliced\_hessian\_strict\_minimum} & \code{Procrustes.lean}, \code{SlicedHessian.lean} & Quantitative Procrustes gluing \& Taylor coercivity \\
+\code{slices\_valid}, \code{checkedStart}, \code{checkedEnd}, \newline \code{local\_certificate\_exists}, \code{local\_strict} & \code{Full/SliceBounds.lean}, \code{Full/FactorStart.lean}, \newline \code{Full/FactorEnd.lean}, \code{Full/Local.lean} & $32$-slice integrated Hessian certificate ($R=15/512$) \\
+\code{morse4\_global\_min\_and\_unique}, \code{morse8\_structural\_phase\_transition} & \code{Common/Clusters/}\newline\code{MorseSeparation}\allowbreak\code{AndTransition.lean} (shared) & Exact $N=4$ tetrahedron \& $\rho=3$/$6$ transition \\
 \bottomrule
 \end{tabular}
 \caption{Principal kernel declarations verified across
-\code{lean/\allowbreak Conjectures/\allowbreak MorseAnd2DLJ/} and \code{Morse8Lean/}.}
+\code{lean/\allowbreak FormalChemResearch/\allowbreak Morse8GlobalMin/} (Stage~1 modules at the root and \code{Full/} for the migrated full core) and the shared foundation module \code{Common/Clusters/MorseSeparationAndTransition.lean}.}
 \label{tab:decl-index}
 \end{table}
 

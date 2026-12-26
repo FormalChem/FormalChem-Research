@@ -7,7 +7,7 @@ Machine-checked transfer bounds from local MLIP potential-surface budgets to sad
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) (35 pages) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
 - **Figures:** [`paper/figures/`](paper/figures/) (vector PDFs + [`make_figures.py`](paper/figures/make_figures.py))
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/MLIPFaithfulness/`](../../lean/Conjectures/MLIPFaithfulness/) (11 modules, 2,171 lines, 114 public theorems, 470 environment declarations)
+- **Lean sources:** [`lean/FormalChemResearch/MLIPFaithfulness/`](../../lean/FormalChemResearch/MLIPFaithfulness/) (12 modules, 2,059 lines, 133 public theorems, 217 public source declarations; `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0`)
 - **CPU benchmark tools:** [`tools/mlip_faithfulness/`](tools/mlip_faithfulness/) · [`tools/README.md`](tools/README.md)
 - **Evidence:** [`evidence/benchmark_results.json`](evidence/benchmark_results.json) (`literature_dft_with_synthetic_error_box`)
 
@@ -17,18 +17,21 @@ The paper builds an explicit two-block transfer theory. Pillar A turns local pot
 
 ## Trust boundaries
 
-- The 114 public theorems in `lean/Conjectures/MLIPFaithfulness/` (201 public source declarations, 470 environment declarations) are kernel-checked with zero `sorry`, zero `native_decide`, and only `[propext, Classical.choice, Quot.sound]`; the audit reports `nonstandard=0`.
+- The 133 public theorems in `lean/FormalChemResearch/MLIPFaithfulness/` (217 public source declarations; 9 private helper theorems) are kernel-checked with zero `sorry`, zero `native_decide`, and only `[propext, Classical.choice, Quot.sound]`; `Audit.lean` carries 133 `#print axioms` entries and the audit reports `nonstandard=0`.
 - The benchmark reads literature DFT adsorption free energies (17 OER oxides; 10 HER metals), applies synthetic uniform error boxes, and uses assumed kinetic parameters. It runs no MLIP inference and makes no wet-lab rate claim.
 - Molecular-dynamics collapse and collision-free long-time stability are outside scope and are listed as an independent follow-up.
 
 ## Verify
 
 ```bash
-# Lean development (when Lake is available)
-lake build Conjectures.MLIPFaithfulness.Main
+# Lean development and axiom audit (chemlib@v0.29.0 + FormalChem@v0.6.3 + Lean 4.36.0)
+lake build FormalChemResearch.MLIPFaithfulness.Main FormalChemResearch.MLIPFaithfulness.Audit
+
+# Repository verification driver (rebuilds Main + Audit and checks every axiom report)
+python3 -B scripts/verify.py mlip-mechanism-faithfulness --in-tree-only
 
 # Reproduce the paper PDF (tectonic)
-(cd studies/mlip-mechanism-faithfulness/paper && "${TECTONIC:-tectonic}" main.tex)
+(cd studies/mlip-mechanism-faithfulness/paper && "${TECTONIC:-tectonic}" -X compile main.tex)
 
 # Regenerate the three vector figures from the persisted JSON evidence
 python3 -B studies/mlip-mechanism-faithfulness/paper/figures/make_figures.py
@@ -40,7 +43,7 @@ python3 -B -m mlip_faithfulness.cli benchmark \
   --out studies/mlip-mechanism-faithfulness/evidence/benchmark_results.json
 ```
 
-Compile verification on 2026-12-23: tectonic exit 0, 0 Error, 0 Undefined reference/citation, 0 hyperref warnings, 0 Overfull `\hbox` > 5 pt, 0 `??` in `pdftotext`. The local TinyTeX installation lacks `xurl.sty`, so stock `pdflatex` stops at that package; a temporary local shim outside the repository lets `pdflatex` + `bibtex` complete with 0 errors.
+Compile verification on 2026-12-26: `tectonic -X compile main.tex` exit 0, 0 errors, 0 undefined references/citations, 0 `??` in `pdftotext`; the only warnings are two Underfull `\hbox` notices and a `main.bbl` rerun notice. The local TinyTeX installation lacks `xurl.sty`, so stock `pdflatex` stops at that package; a temporary local shim outside the repository lets `pdflatex` + `bibtex` complete with 0 errors.
 
 ## Contents
 
@@ -65,5 +68,5 @@ Compile verification on 2026-12-23: tectonic exit 0, 0 Error, 0 Undefined refere
 ## See also
 
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
-- Lean sources: [`lean/Conjectures/MLIPFaithfulness/`](../../lean/Conjectures/MLIPFaithfulness/)
+- Lean sources: [`lean/FormalChemResearch/MLIPFaithfulness/`](../../lean/FormalChemResearch/MLIPFaithfulness/)
 - Publication templates: [`templates/README.md`](../../templates/README.md)
