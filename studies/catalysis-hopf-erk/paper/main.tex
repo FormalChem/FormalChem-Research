@@ -405,7 +405,7 @@ where $x(u)$ is the point \eqref{eq:lift} on the physical branch. Explicitly, $C
 \end{lemma}
 
 \begin{proof}
-Take the $12$-column frame on $\R^{12}$ formed by the three tangent columns---$\frac{d}{du}x(u)$ along the physical branch at fixed $(c_1,c_3)$, together with $\partial_z x$ and $\partial_y x$ from \eqref{eq:lift}---and the $9$ standard coordinate-basis columns for the dependent species. Evaluating the $3$ conservation functionals $(c_1,c_2,c_3)$ first and the $9$ kinetic ODE components next renders the matrix upper block triangular, with a $3\times 3$ total block $T(u)$ and the $9\times 9$ kinetic minor $K(u)$. Because $(c_1,c_3)$ are constant along $\frac{d}{du}x(u)$, the first column of $T(u)$ is $(0,E_+'(u),0)^\top$, yielding $\Det T(u)=E_+'(u)\,\big[\tfrac{Hy}{z^2}B+A+B+\tfrac{H}{z}\big]$. Direct evaluation of the mass-action Jacobian of the nine non-conserved species gives $\Det K(u)<0$; dividing by the frame determinant $z>0$ gives \eqref{eq:slope}. (Formalized through the secant identity \texttt{Slope.secant} and the determinant sign theorem \texttt{Slope.hurwitz\_det}.)
+Take the $12$-column frame on $\R^{12}$ formed by the three tangent columns---$\frac{d}{du}x(u)$ along the physical branch at fixed $(c_1,c_3)$, together with $\partial_z x$ and $\partial_y x$ from \eqref{eq:lift}---and the $9$ standard coordinate-basis columns for the dependent species. Evaluating the $3$ conservation functionals $(c_1,c_2,c_3)$ first and the $9$ kinetic ODE components next renders the matrix upper block triangular, with a $3\times 3$ total block $T(u)$ and the $9\times 9$ kinetic minor $K(u)$. Because $(c_1,c_3)$ are constant along $\frac{d}{du}x(u)$, the first column of $T(u)$ is $(0,E_+'(u),0)^\top$, yielding $\Det T(u)=E_+'(u)\,\big[\tfrac{Hy}{z^2}B+A+B+\tfrac{H}{z}\big]$. Direct evaluation of the mass-action Jacobian of the nine non-conserved species gives $\Det K(u)<0$; dividing by the frame determinant $z>0$ gives \eqref{eq:slope}. (In Lean, the stability crossing bound avoids differentiating the branch by instead formalizing the finite-difference secant identity \texttt{Slope.secant} in \texttt{Secant.lean} and the resulting local crossing direction \texttt{Slope.Path.cross} in \texttt{Cross.lean}.)
 \end{proof}
 
 \begin{lemma}[Hurwitz stability forces negative determinant]\label{lem:hurwitzdet}
@@ -413,7 +413,7 @@ If $x$ is Hurwitz stable, then $\Det J_{\mathrm{red}}(x)<0$.
 \end{lemma}
 
 \begin{proof}
-The characteristic polynomial $\chi(\lambda)=\prod_{i=1}^9(\lambda-\lambda_i)$ of the real $9\times 9$ matrix $J_{\mathrm{red}}(x)$ satisfies $\chi(0)=\prod_i(-\lambda_i)>0$ (real eigenvalues are negative and non-real ones occur in conjugate pairs). Since $\chi(0)=\Det(-J_{\mathrm{red}})=(-1)^9\Det J_{\mathrm{red}}$, we obtain $\Det J_{\mathrm{red}}<0$.
+The characteristic polynomial $\chi(\lambda)=\prod_{i=1}^9(\lambda-\lambda_i)$ of the real $9\times 9$ matrix $J_{\mathrm{red}}(x)$ satisfies $\chi(0)=\prod_i(-\lambda_i)>0$ (real eigenvalues are negative and non-real ones occur in conjugate pairs). Since $\chi(0)=\Det(-J_{\mathrm{red}})=(-1)^9\Det J_{\mathrm{red}}$, we obtain $\Det J_{\mathrm{red}}<0$. (Formalized as \texttt{Slope.hurwitz\_det} in \texttt{Signs.lean}.)
 \end{proof}
 
 \begin{lemma}[crossing count]\label{lem:cross}
