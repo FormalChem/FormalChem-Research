@@ -6,7 +6,7 @@ A five-minute path from opening the repository to verifying a result.
 
 Each directory under [`studies/`](../studies/) is one self-contained research study:
 
-- `paper/main.pdf` — the compiled manuscript (647 pages across all 19 studies; each paper uses the unified `templates/formalchem-paper.sty` template).
+- `paper/main.pdf` — the compiled manuscript (648 pages across all 19 studies; each paper uses the unified `templates/formalchem-paper.sty` template).
 - `README.md` — a one-page English landing page with the key result and verification command.
 - `README.zh-CN.md` — a Chinese deep-dive guide.
 - `evidence/` and `tools/` — verification artifacts and study-scoped Python tools, where present.
