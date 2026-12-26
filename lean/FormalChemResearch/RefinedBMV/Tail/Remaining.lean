@@ -1,5 +1,6 @@
 module
 
+public import FormalChemResearch.RefinedBMV.Tail.Special32.Conclusion
 public import FormalChemResearch.RefinedBMV.Tail.Special35.Conclusion
 
 public section
@@ -27,7 +28,6 @@ structure Remaining : Prop where
   bound25 : Inside rates11 panel25Y panel25 (tailMoves (moves 2 5))
   bound30 : Inside rates6 panel30Y panel30 (tailMoves (moves 3 0))
   bound31 : Inside rates6 panel31Y panel31 (tailMoves (moves 3 1))
-  bound32 : Inside rates6 panel32Y panel32 (tailMoves (moves 3 2))
   bound33 : Inside rates10 panel33Y panel33 (tailMoves (moves 3 3))
   bound34 : Inside rates10 panel34Y panel34 (tailMoves (moves 3 4))
 
@@ -52,7 +52,7 @@ theorem Remaining.assemble (h : Remaining) : InnerBounds where
   bound25 := h.bound25
   bound30 := h.bound30
   bound31 := h.bound31
-  bound32 := h.bound32
+  bound32 := fun i hi li j hj lj => Special32.verified i li hi j lj hj
   bound33 := h.bound33
   bound34 := h.bound34
   bound35 := fun i hi li j hj lj => Special35.verified i li hi j lj hj
