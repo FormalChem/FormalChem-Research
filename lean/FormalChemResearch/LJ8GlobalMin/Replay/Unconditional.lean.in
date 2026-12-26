@@ -1,0 +1,62 @@
+module
+
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.Assembly
+public import FormalChemResearch.LJ8GlobalMin.Replay.AllNonCandidate
+public import FormalChemResearch.LJ8GlobalMin.Bridge
+public import FormalChemResearch.LJ8GlobalMin.LJ9
+
+@[expose] public section
+
+open LJ8SoundnessKernel Pure3DLJ8
+open GeneralRigidityUniqueness (GlobalMinimizer)
+
+namespace Unconditional
+
+set_option maxRecDepth 32768 in
+theorem lj8_global_optimality_and_uniqueness_unconditional :
+    ∃ Y : Config 8, CollisionFree Y ∧
+      GlobalMinimizer (LJ2DSeparationAndWitness.ljEnergy 3 8) Y ∧
+      (∀ X : Config 8, GlobalMinimizer (LJ2DSeparationAndWitness.ljEnergy 3 8) X ↔
+        LJ8RigidityUniqueness.congruent X Y) ∧
+      exactEnergyLower ≤ ljEnergy Y ∧ ljEnergy Y ≤ exactEnergyUpper := by
+  have hList : AllNonCandidate.nonCandidateMasks = Pure3DLJ8.nonCandidateMasks := rfl
+  refine Pure3DLJ8.lj8_global_optimality_and_uniqueness_of_non_candidate ?_
+  refine Pure3DLJ8.nonCandidate_of_hasMask ?_
+  intro m hm X hf hs he
+  exact AllNonCandidate.excluded_of_hasMask m (hList.symm ▸ hm) X hf hs he
+
+/-- v4 `Common`-model unconditional LJ8 entry, assembled from the replay-proved
+legacy theorem through the transport lemma
+`Bridge.lj8_global_optimality_and_uniqueness_of_legacy`. -/
+theorem lj8_global_optimality_and_uniqueness_v4_unconditional :
+    ∃ Y : FormalChemResearch.Common.Config 3 8,
+      FormalChemResearch.Common.CollisionFree Y ∧
+      FormalChemResearch.LJ8GlobalMin.GlobalMinimizer 8 Y ∧
+      (∀ X : FormalChemResearch.Common.Config 3 8,
+        FormalChemResearch.LJ8GlobalMin.GlobalMinimizer 8 X ↔
+          FormalChemResearch.LJ8GlobalMin.congruent X Y) ∧
+      FormalChemResearch.LJ8GlobalMin.exactEnergyLower ≤
+          FormalChemResearch.LJ8GlobalMin.energy 8 Y ∧
+      FormalChemResearch.LJ8GlobalMin.energy 8 Y ≤
+          FormalChemResearch.LJ8GlobalMin.exactEnergyUpper :=
+  FormalChemResearch.LJ8GlobalMin.lj8_global_optimality_and_uniqueness_of_legacy
+    lj8_global_optimality_and_uniqueness_unconditional
+
+/-- v4 `Common`-model LJ9 deletion filter with `hLJ8` eliminated: the L8 floor
+is taken from the v4 unconditional LJ8 entry above, while L7/L6 are discharged
+from the migrated unconditional subcluster bounds. -/
+theorem lj9_deletion_bound_v4_unconditional
+    {X : FormalChemResearch.Common.Config 3 9}
+    (hf : FormalChemResearch.Common.CollisionFree X)
+    (hu : FormalChemResearch.LJ8GlobalMin.energy 9 X ≤
+      FormalChemResearch.LJ9GlobalMin.U9)
+    (S : Finset (Fin 9)) (hk : S.card = 1 ∨ S.card = 2 ∨ S.card = 3) :
+    ((FormalChemResearch.LJ8GlobalMin.incidentPairs Sᶜ).filter
+        fun p => -(1 / 8 : ℝ) ≤
+          FormalChemResearch.LJ8GlobalMin.ljPair
+            (FormalChemResearch.Common.sqDist X p.1 p.2)).card ≤
+      if S.card = 1 then 4 else if S.card = 2 then 8 else 10 :=
+  FormalChemResearch.LJ9GlobalMin.deletion_bound_with_lj8
+    lj8_global_optimality_and_uniqueness_v4_unconditional hf hu S hk
+
+end Unconditional
