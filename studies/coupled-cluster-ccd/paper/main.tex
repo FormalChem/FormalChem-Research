@@ -137,42 +137,42 @@ verbatim to every field of characteristic zero.
 grid, together with the complete statement-to-declaration correspondence.
 
 Every kernel-anchored algebraic statement is formalised and kernel-checked in
-\textbf{Lean~4.36.0} with \textbf{Mathlib v4.36.0}: the CCD development comprises $33$
-production modules in \texttt{Stage10Closure} with $622$ public theorem declarations
-($1\,443$ theorem and lemma declarations including private auxiliary lemmas) and $399$ public
-definitions, structures and abbreviations (364 definitions, 24 abbreviations and 11 structures,
-including 26 \texttt{noncomputable} declarations; two public instances are counted separately),
-together with the root interface
-\texttt{Stage13CCdegProof.lean} and the truncation-bridge module
-\texttt{Stage13TruncationBridge.lean} ($1\,027$ lines, $88$ public declarations); the CCSD
-development comprises $43$ modules in \texttt{Stage11CCSD} with $394$ non-private top-level
-declarations ($5\,916$ lines). All modules compile with no unfinished proof and no native
-evaluation, depending only on the three standard foundational axioms. Every kernel-anchored
-statement below is matched to its declaration in the final verification sections; the kernel
-checks the formal sums and dimension statements, not the geometric identifications marked
-conditional. The only external numerical value is $\CCdeg=55$ at $(3,6)$.
+\textbf{Lean~4.36.0} with \textbf{Mathlib v4.36.0}, \textbf{\texttt{chemlib@v0.29.0}} and
+\textbf{\texttt{FormalChem@v0.6.3}}: the unified development lives in
+\texttt{lean/FormalChemResearch/CoupledCluster/} and comprises $135$ modules ($35\,745$ lines;
+$28$ top-level modules, $41$ \texttt{Exterior} modules, $39$ \texttt{SD} modules, $12$
+\texttt{Boundary} modules, $8$ \texttt{Incidence} modules and $7$ \texttt{Support} modules),
+$1\,467$ theorem and lemma declarations ($240$ private auxiliary declarations) and $135$
+\texttt{\#print axioms} audited declarations in \texttt{Audit.lean}, all on the three standard
+foundational axioms. All modules compile with no unfinished proof and no native evaluation.
+Every kernel-anchored statement below is matched to its declaration in the final verification
+sections; the kernel checks the formal sums and dimension statements, not the geometric
+identifications marked conditional. The only external numerical value is $\CCdeg=55$ at
+$(3,6)$.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 All kernel-anchored algebraic statements are formalised in Lean~4.36.0 with Mathlib~v4.36.0,
-with no unfinished proof and no native evaluation, depending only on the three standard
-axioms. The CCD development (\texttt{Stage10Closure}, $33$ modules) checks the Krull-dimension
+\texttt{chemlib@v0.29.0} and \texttt{FormalChem@v0.6.3}, with no unfinished proof and no native
+evaluation, depending only on the three standard axioms. The unified development
+(\texttt{lean/FormalChemResearch/CoupledCluster/}, $135$ modules, $35\,745$ lines, $1\,467$
+theorem and lemma declarations, $135$ audited declarations) checks the Krull-dimension
 classification, the formal Fulton--Segre power-series arithmetic and the exact integers; the
 geometric reading $\FSdeg=\CCdeg$ for four electrons is conditional on the graph and
-CC-degree interfaces of \texttt{Stage13CCdegProof.lean}. The module
-\texttt{Stage13TruncationBridge.lean} discharges these interfaces at $Z(2,4)$, proves the
-counts at $Z(2,5)$ and $Z(3,6)$ under explicit spectral hypotheses, and proves regularity,
-saturation and the closure ideal at $Z(4,8)$, where the $73$-root count still assumes
-\leanm{FultonBridge} and the root-count identification. The CCSD development
-(\texttt{Stage11CCSD}, $43$ modules) checks the classification and its negative direction
-under characteristic zero and algebraic closure, the exact rank strata and fibres, the local
-geometry at the two $(4,4)$ witnesses, the separation of two $35$-dimensional minimal primes,
-and the two integral rank certificates at five electrons; the value $\CCdeg=55$ at $(3,3)$ is
-external and not formalised. The base-change extension of the two integral certificates to
-every field of characteristic zero is an immediate algebraic consequence of the kernel-checked
-integer determinant-one minor and integer null space, stated as a proposition in the text.
-The complete module and declaration correspondence is collected in the final verification
-sections.
+CC-degree interfaces of \texttt{Graph.lean}, \texttt{Intersection.lean} and
+\texttt{Projective.lean}. The modules \texttt{Small.lean} and \texttt{Projective.lean}
+discharge these interfaces at $Z(2,4)$, prove the counts at $Z(2,5)$ and $Z(3,6)$ under
+explicit spectral hypotheses, and prove regularity, saturation and the closure ideal at
+$Z(4,8)$, where the $73$-root count still assumes \leanm{FultonBridge} and the root-count
+identification. The CCSD part (\texttt{SD/} modules) checks the classification and its
+negative direction under characteristic zero and algebraic closure, the exact rank strata and
+fibres, the local geometry at the two $(4,4)$ witnesses, the separation of two $35$-dimensional
+minimal primes, and the two integral rank certificates at five electrons; the value
+$\CCdeg=55$ at $(3,3)$ is external and not formalised. The base-change extension of the two
+integral certificates to every field of characteristic zero is an immediate algebraic
+consequence of the kernel-checked integer determinant-one minor and integer null space, stated
+as a proposition in the text. The complete module and declaration correspondence is collected
+in the final verification sections.
 \end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
@@ -408,7 +408,8 @@ apply directly; the four complete-intersection pairs are certified by dimension 
 \begin{problem}[Homogeneous graph degrees beyond the formal sum]\label{prob:fulton}
 For CCD complete intersections, the identification of the formal sum $\FSdeg$ with the
 graph total degree and with $\CCdeg$ is conditional on the interfaces of
-\texttt{Stage13CCdegProof.lean} and the identifications of FGN Conjectures~4.2--4.3. An
+\texttt{Graph.lean}, \texttt{Intersection.lean} and \texttt{Projective.lean} and the
+identifications of FGN Conjectures~4.2--4.3. An
 unconditional computation of the individual multidegrees and the actual graph degree remains
 open; the kernel proves the formal identities, not their geometric identification.
 \end{problem}
@@ -1060,9 +1061,9 @@ respectively (FGN Conjecture~4.3 and the table following it). FGN's Example~4.1
 reports numerical counts through $n_o=10$, not at $n_o=11,12$.
 
 The kernel proves the formal identity $\Delta(\sigma_M)(i)=2^{\min(i,M)}$.
-Stage~13 derives the same formula for mixed intersections \emph{in its abstract
-intersection model}. It reaches the actual degrees only conditionally, through
-\leanm{RegularityBridge}, \leanm{FultonBridge} and \leanm{CCGeometry.cc\_eq\_graph};
+\leanfile{Intersection.lean} derives the same formula for mixed intersections \emph{in its
+abstract intersection model}. It reaches the actual degrees only conditionally, through
+\leanm{RegularityBridge}, \leanm{FultonBridge} and \leanm{IntersectionModel.mixed};
 it does not unconditionally compute the actual graph's multidegrees;
 Section~\ref{sec:ccd-truncation} discharges these inputs at $Z(2,4)$ and the regularity and
 saturation inputs at $Z(4,8)$. Under the
@@ -1075,9 +1076,9 @@ a generic affine slice count should be called the total CC degree.
 \subsection{The truncation map and the geometric interfaces}\label{sec:ccd-truncation}
 
 The formal sums above are attached to the quadrics. This subsection connects them to the actual
-truncated cluster map and records which inputs of the CC-degree interface of Stage~13
-(\leanm{CCGeometry}, with fields \texttt{regularity}, \texttt{graphDegree}, \texttt{fulton} and
-\texttt{cc\_eq\_graph}) are discharged. Write $N=N_{\mathrm{CCD}}(d,n)$, $M=M_{\mathrm{CCD}}(d,n)$
+truncated cluster map and records which inputs of the CC-degree interface
+(\leanm{RegularityBridge}, \leanm{FultonBridge} in \leanfile{Projective.lean},
+\leanfile{Intersection.lean}) are discharged. Write $N=N_{\mathrm{CCD}}(d,n)$, $M=M_{\mathrm{CCD}}(d,n)$
 and let $\mathcal{S}=\C\times\C^{N}\times\C^{M}$ be the rank-$\le4$ quotient of the excitation
 space (reference, doubles, quadruples), with reference vector $|0\rangle=(1,0,0)$. A
 \emph{projected Hamiltonian} is a linear map $H\colon\mathcal{S}\to\C\times\C^{N}$ (the rows
@@ -1117,7 +1118,8 @@ Let $H$ be a projected Hamiltonian.
 \item \emph{$Z(2,4)$, i.e.\ $(d,n)=(2,4)$ with $v=2$, $N=1$, $M=0$.} The reference and the unique double
 select a $2\times2$ block $B$ of $H$. On the principal open set
 $B_{01}\neq0$, $\mathrm{disc}(B_{01},B_{00}-B_{11},-B_{10})\neq0$, which is nonempty, there are
-exactly two distinct solutions. All four fields of \leanm{CCGeometry} are instantiated, and
+exactly two distinct solutions. The regularity and Fulton inputs are instantiated
+(\leanm{two\_four\_FS}, \leanm{generic\_nonempty}, \leanm{projective\_bridge}), and
 the graph is projectively saturated with
 $|\mathrm{Sol}(H)|=\sum_{i<2}\Delta(\sigma_0)(i)=\FSdeg=2$, with no further geometric hypothesis.
 \item \emph{$d<4$ or $v<4$.} If no eigenvector of the retained block
@@ -1136,8 +1138,8 @@ lifted quadric and the identification of $|\mathrm{Sol}(H)|$ with the graph degr
 Theorem~\ref{thm:ccd-small}\,(iii) is not an unconditional root count: the $73$-solution statement
 carries the Fulton input and the root-count identification as explicit hypotheses. The general
 identification $\CCdeg=\FSdeg$ for four electrons and $8\le n_o\le12$ likewise remains
-conditional on the interface structure \leanm{CCGeometry} for each $n_o$ (FGN
-Conjecture~4.3). The only system for which every input is discharged is $Z(2,4)$.
+conditional on the interface structures \leanm{RegularityBridge}, \leanm{FultonBridge} and
+\leanm{ProjectivelySaturated} for each $n_o$ (FGN Conjecture~4.3). The only system for which every input is discharged is $Z(2,4)$.
 \end{remark}
 
 \subsection{The complete classification}\label{sec:ccd-classification}
@@ -1805,7 +1807,7 @@ In Part~II we use the same orbital pair $(d,n)$, with $v=n-d$ virtual spin orbit
 \V(d,n)=d(n-d)+\binom{d}{2}\binom{n-d}{2},\qquad
 \E(d,n)=\sum_{k=3}^{\min(d,n-d)}\binom{d}{k}\binom{n-d}{k}.
 \]
-The Lean declarations in \texttt{Stage11CCSD} use the parameter pair $(d,n)$ with $v=n-d$; when
+The Lean declarations in the \texttt{SD/} modules use the parameter pair $(d,n)$ with $v=n-d$; when
 quoting Lean names or parameters we translate explicitly. Unless stated otherwise $K$ is an
 algebraically closed field of characteristic zero and $3\le d\le v$.
 
@@ -2297,8 +2299,8 @@ realising the identity on them, and twelve pairs whose mutual pairing couplings 
 identity matrix; the certificate sizes
 are $36,27,23,20,20$ at $r=0,1,2,3,4$, matching the upper
 bound in every case (the explicit lists are recorded in
-\leanfile{lean/Conjectures/CoupledCluster/Stage11CCSD/Rank0.lean}--\leanfile{Rank4.lean},
-one module per rank, and assembled in \leanfile{FibreRanks.lean}). The Hessian
+\leanfile{SD/Rank0.lean}--\leanfile{SD/Rank4.lean},
+one module per rank, and assembled in \leanfile{SD/FibreRanks.lean}). The Hessian
 bound $12$ comes from the twelve coupled pairs and is uniform in $r$. The rank-$r$ fibre
 dimensions are thus independent of the orbit representative, pinned from both sides by data of
 the same size.
@@ -2492,9 +2494,9 @@ The points are explicit and the rank computation uses an abstract surjectivity c
 the Jacobian map: the rank-$4$ point has $S=3\cdot1$, $D=D_4$, and the rank-$0$ point has $S=0$,
 $D=D_0$; the corroborating small integer identities (\leanm{S4\_square}, \leanm{zeroD0},
 \leanm{zeroT4}, \leanm{zeroQ4}, \leanm{ker4}, \leanm{dQ4}, \leanm{dQ0}) are in
-\leanfile{lean/Conjectures/CoupledCluster/Stage11CCSD/WitnessData.lean}, and the tangent
+\leanfile{SD/WitnessData.lean}, and the tangent
 surjectivity matrices and rank assertions (\leanm{tangent0\_surjective}, \leanm{S4\_rank},
-\leanm{tangent4\_surjective}) are in \leanfile{WitnessMatrix.lean} in the same directory.
+\leanm{tangent4\_surjective}) are in \leanfile{SD/WitnessMatrix.lean} in the same directory.
 For the second part, a $17\times17$ pivot minor of the Jacobian at $x$ is a unit away from
 some $g\notin\mathfrak q_x$, which yields a submersive presentation of the localization and hence
 a standard smooth chart of relative dimension $52-17=35$ around $\mathfrak q_x$ (the Jacobian
@@ -2515,9 +2517,9 @@ would require proving that $\overline{\mathrm{Stratum}_4}$ is irreducible; we th
 component count and do not claim that $\overline{\mathrm{Stratum}_4}$ is irreducible.
 (As noted after Corollary~\ref{cor:ccsd-two}, $\Zccd(4,8)$ itself is an irreducible nondegenerate
 quadric, classically; this is not a kernel statement and is not used in the kernel proof.)
-A separate development, \texttt{Stage12CCdeg/Irreducible.lean}, contains a declaration with the
-same short name \leanm{ccsd\_44\_two\_components} but a different statement; it is not part of
-\texttt{Stage11CCSD} and is not used here. The same caution applies at
+A separate development archived in the pre-v4 tree (\texttt{Stage12CCdeg/Irreducible.lean})
+contains a declaration with the same short name \leanm{ccsd\_44\_two\_components} but a
+different statement; it is not part of the v4 root library and is not used here. The same caution applies at
 $(3,7)$ and $(3,8)$, where the maximal-rank stratum is dense (Theorem~\ref{thm:ccsd-strata3}) but
 irreducibility is not claimed; the only kernel-level irreducibility statement is at $(3,6)$, where
 the defining ideal is prime (Theorem~\ref{thm:ccsd-33}).
@@ -2771,10 +2773,10 @@ CCSD singles-off slice (Section~\ref{sec:ccsd-five}).
 Table~\ref{tab:unified-decls} lists, for each main statement of both parts, the principal Lean
 declarations and their modules. The full statement-to-declaration correspondence, including all
 secondary declarations, is given in Section~\ref{sec:formal}. All module names are relative to
-\texttt{lean/Conjectures/CoupledCluster/}; the CCD declarations in
-\texttt{Stage10Closure/} and \texttt{Stage10Closure/Prerequisites/} use the parameter pair
-$(d,v)$ with $v$ the virtual count, while the CCSD declarations in \texttt{Stage11CCSD/} use the
-same $(d,v)$ convention.
+\texttt{lean/FormalChemResearch/CoupledCluster/}; the CCD declarations (top-level modules,
+\texttt{Boundary/}, \texttt{Exterior/}, \texttt{Incidence/}, \texttt{Support/}) use the parameter
+pair $(d,v)$ with $v$ the virtual count, while the CCSD declarations in \texttt{SD/} use the same
+$(d,v)$ convention.
 
 {\footnotesize\raggedright
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
@@ -2790,48 +2792,48 @@ Statement & Lean declarations & Modules (continued) \\
 \bottomrule
 \endfoot
 CCD definition and basic properties
- & \leanm{ccdQuad}, \leanm{ccdPoly}, \leanm{ccdZeroLocus}, \leanm{ccdQuad\_isHomogeneous\_two}, \leanm{ccdPoly\_eval\_zero}, \leanm{ccdZeroLocus\_krullDim\_symm}, \leanm{excIndexEquiv}, \leanm{card\_doubleExc}, \leanm{card\_quadExc}
- & \leanfile{CCResolventDegree.lean}, \leanfile{CCGeneralCCDBreakdown.lean} \\
+ & \leanm{ccdVars}, \leanm{ccdQuads}, \leanm{ccdQuad}, \leanm{ccdPoly}, \leanm{ccdZeroLocus}, \leanm{ccdQuad\_isHomogeneous\_two}, \leanm{ccdPoly\_eval\_zero}, \leanm{card\_pair}, \leanm{card\_quad4}, \leanm{card\_doubleExc}, \leanm{card\_quadExc}, \leanm{card\_exc}
+ & \leanfile{Ordered.lean}, \leanfile{Numbering.lean}, \leanfile{Chart.lean}, \leanfile{CCD.lean} \\
 CCD critical case $Z_{\mathrm{CCD}}(4,11)$
- & \leanm{z411\_complete\_intersection\_fully\_unconditional}, \leanm{z411\_projection\_bound}, \leanm{z412\_dimension\_transport}, \leanm{z412\_complete\_intersection\_unconditional}, \leanm{z412\_complete\_intersection\_krullDim}
- & \leanfile{CCGeneralClassificationComplete.lean}, \leanfile{CCDProjection.lean}, \leanfile{CCZ412NullconeClassification.lean} \\
+ & \leanm{z411\_dimension\_and\_segre\_sum}, \leanm{z411\_projection\_bound}, \leanm{z411\_of\_z412}, \leanm{z412\_dimension\_transport}, \leanm{z412\_complete\_intersection\_unconditional}
+ & \leanfile{Complete.lean}, \leanfile{Incidence/Projection.lean}, \leanfile{Exterior/Chart.lean} \\
 CCD formal Fulton--Segre sum
- & \leanm{fultonDelta\_complete\_intersection}, \leanm{fultonDelta\_complete\_intersection\_sum}, \leanm{z411\_dimension\_and\_segre\_sum}, \leanm{z411\_exact\_ccdeg}
- & \leanfile{CCGlobalCIAndExcess.lean}, \leanfile{CCGeneralClassificationComplete.lean} \\
+ & \leanm{Segre.delta}, \leanm{Segre.total}, \leanm{Segre.z411\_sum}, \leanm{Segre.z412\_sum}, \leanm{z411\_dimension\_and\_segre\_sum}
+ & \leanfile{Segre.lean}, \leanfile{Complete.lean} \\
 CCD low-lying complete intersections
- & \leanm{z48\_complete\_intersection\_krullDim}, \leanm{z49\_complete\_intersection\_krullDim}, \leanm{z410\_complete\_intersection\_krullDim}, \leanm{z510\_complete\_intersection\_krullDim}, \leanm{z48\_weight\_certificate}, \leanm{z49\_weight\_certificate}
- & \leanfile{CCGeneralCCDBreakdown.lean}, \leanfile{CCGlobalCIAndExcess.lean} \\
+ & \leanm{z48\_complete\_intersection\_krullDim}, \leanm{z49\_complete\_intersection\_krullDim}, \leanm{z410\_complete\_intersection\_krullDim}, \leanm{z510\_complete\_intersection\_krullDim}, \leanm{orderedQuad\_order}, \leanm{krullDim\_zeroLocus\_le\_of\_disjoint\_leading}
+ & \leanfile{FiveVirtual.lean}, \leanfile{SixVirtual.lean}, \leanfile{Incidence/FiveTen.lean}, \leanfile{Leading.lean} \\
 CCD classification and exclusion
- & \leanm{ccd\_complete\_intersection\_iff\_in\_six}, \leanm{ccd\_not\_complete\_intersection\_outside\_six}, \leanm{holeStarSubmodule\_finrank}, \leanm{holeStar\_gt\_expected\_iff\_prod}, \leanm{holeStar\_prod\_gt\_144\_iff}, \leanm{star\_obstruction\_exact\_ordered}
- & \leanfile{CCGeneralClassificationComplete.lean}, \leanfile{CCGeneralCCDBreakdown.lean} \\
+ & \leanm{ccd\_complete\_intersection\_iff\_in\_six}, \leanm{ccd\_strict\_excess\_outside\_six}, \leanm{ccd\_necessary}, \leanm{hole\_star}, \leanm{star\_bound}, \leanm{star\_count}, \leanm{expected\_lower}, \leanm{d4\_holeFixed\_subspace}, \leanm{ccdQuad\_eval\_holeFixed\_eq\_zero}
+ & \leanfile{Complete.lean}, \leanfile{Boundary/Components.lean}, \leanfile{CCD.lean}, \leanfile{Ordered.lean} \\
 CCD truncation map and small systems
- & \leanm{psi\_eq\_exp}, \leanm{psi\_coordinates}, \leanm{psi\_classification}, \leanm{four\_eight\_regular}, \leanm{four\_eight\_saturated}, \leanm{four\_eight\_closure}, \leanm{four\_eight\_count}, \leanm{two\_four\_count}, \leanm{two\_four\_FS}, \leanm{two\_five\_count}, \leanm{three\_six\_count}
- & \leanfile{Stage13TruncationBridge.lean}, \leanfile{Stage13CCdegProof.lean} \\
+ & \leanm{psi\_eq\_exp}, \leanm{psi\_coordinates}, \leanm{cube\_zero}, \leanm{two\_four\_FS}, \leanm{generic\_nonempty}, \leanm{four\_eight\_saturated}, \leanm{four\_eight\_closure}, \leanm{four\_eight\_count}, \leanm{lineCut\_card}, \leanm{line\_fulton}, \leanm{pair\_chart}, \leanm{family\_locus}, \leanm{projective\_bridge}, \leanm{graph\_saturation\_eq\_vanishing}, \leanm{regularity\_of\_family}, \leanm{saturated\_of\_family}, \leanm{count\_of\_graph}, \leanm{cone\_chart\_dense}
+ & \leanfile{Small.lean}, \leanfile{Truncation.lean}, \leanfile{Projective.lean}, \leanfile{Graph.lean}, \leanfile{Intersection.lean} \\
 CCD support--rank trichotomy
- & \leanm{exists\_reduced}, \leanm{support\_cases}, \leanm{no\_support\_four}, \leanm{simple\_ranks}, \leanm{five\_ranks}, \leanm{wedge\_rank\_ge\_twelve}, \leanm{three\_parameter\_counts}, \leanm{z411\_all\_nonzero\_trivectors\_ci\_margin}
- & \leanfile{WedgeCoordinates.lean}, \leanfile{WedgeLowRank.lean}, \leanfile{TrivectorReduction.lean}, \leanfile{Z411SupportClosure.lean} \\
+ & \leanm{exists\_reduced}, \leanm{support\_cases}, \leanm{no\_support\_four}, \leanm{simple\_ranks}, \leanm{five\_ranks}, \leanm{wedge\_rank\_ge\_twelve}, \leanm{three\_parameter\_counts}, \leanm{z411\_all\_nonzero\_trivectors\_ci\_margin}, \leanm{supportDim\_eq\_contraction\_rank}, \leanm{support\_three\_normal\_form}, \leanm{support\_five\_normal\_form}
+ & \leanfile{Support/TrivectorReduction.lean}, \leanfile{Support/Z411SupportClosure.lean}, \leanfile{Support/WedgeLowRank.lean}, \leanfile{Support/WedgeCoordinates.lean} \\
 CCD excess model
- & \leanm{skewToySegre}, \leanm{fultonDelta\_skewToy\_eq}, \leanm{fultonDelta\_skewToy\_strict\_drop}, \leanm{skewToy\_b4\_n4\_sum}, \leanm{skewToy\_b6\_n6\_sum}
- & \leanfile{CCZ511SmoothAndToys.lean}, \leanfile{CCGeneralCCDBreakdown.lean} \\
+ & \leanm{excess\_component}, \leanm{star\_dimension}, \leanm{excess\_of\_star}, \leanm{hypersurface\_upper}, \leanm{eval\_wedge}
+ & \leanfile{Component.lean}, \leanfile{Boundary/Star.lean}, \leanfile{Hypersurface.lean} \\
 CCD five-electron boundary
- & \leanm{z511\_reducible\_over\_charZero\_field}, \leanm{z511\_non\_equidimensional\_over\_complex}, \leanm{fgnp\_boundary\_z511\_falsifies\_ci\_premise}, \leanm{z511\_krullDim\_ge\_80}, \leanm{d5\_ccd\_not\_regularSeq}
- & \leanfile{CCGlobalCIAndExcess.lean}, \leanfile{CCGeneralCCDBreakdown.lean}, \leanfile{CCResolventDegree.lean} \\
+ & \leanm{z511\_non\_equidimensional}, \leanm{z511\_krullDim\_ge\_80}, \leanm{d\_ge\_5\_ccd\_not\_regularSeq}, \leanm{d5\_ccd\_not\_regularSeq}, \leanm{d5\_exterior\_contraction\_syzygy}, \leanm{z511\_singles\_off\_fibres}
+ & \leanfile{Boundary/Components.lean}, \leanfile{Ordered.lean}, \leanfile{Boundary/Slice.lean} \\
 CCD quartic majorant threshold
- & \leanm{Bounds}, \leanm{Bounds.phi}, \leanm{Bounds.existsUnique\_rStar}, \leanm{Bounds.betaCrit}, \leanm{Bounds.exists\_phi\_neg\_iff}, \leanm{Bounds.exists\_phi\_nonpos\_iff}, \leanm{Bounds.quadratic\_boundary}, \leanm{Bounds.cubic}, \leanm{naive\_quartic\_discriminant\_disagrees}
- & \leanfile{QuarticCCSDBifurcation.lean} \\
+ & \leanm{increasing}, \leanm{critical}, \leanm{minimum}, \leanm{quartic\_threshold}
+ & \leanfile{Majorant.lean} \\
 \midrule
 CCSD definition and weighted homogeneity
- & \leanm{ccsdVars}, \leanm{ccsdEqs}, \leanm{ccsdEquations}, \leanm{ccsdIdeal}, \leanm{ccsdZeroLocus}, \leanm{wedge}, \leanm{exterior}, \leanm{ccsd\_weighted\_homogeneous}, \leanm{card\_var}, \leanm{card\_eqIndex}
- & \leanfile{Equations.lean} \\
+ & \leanm{ccsdVars}, \leanm{ccsdEqs}, \leanm{ccsdEquations}, \leanm{ccsdIdeal}, \leanm{ccsdZeroLocus}, \leanm{wedge}, \leanm{mem\_iff\_exterior}, \leanm{ccsd\_weighted\_homogeneous}, \leanm{card\_var}, \leanm{card\_eqIndex}, \leanm{card\_exc}
+ & \leanfile{SD/Equations.lean} \\
 CCSD classification and negative direction
  & \leanm{ccsd\_complete\_intersection\_iff\_in\_four}, \leanm{ccsd\_krullDim\_iff\_in\_four}, \leanm{ccsd\_strict\_excess\_outside\_four}, \leanm{ccsd\_not\_ci\_outside\_four}, \leanm{ccsd\_singles\_off\_eq\_ccd}, \leanm{ccsd\_excess\_of\_singles\_off}, \leanm{triples\_dominate}, \leanm{triples\_quads\_le}, \leanm{ccsd\_krull\_lower}
- & \leanfile{Classification.lean}, \leanfile{Complete.lean}, \leanfile{Negative.lean}, \leanfile{Singles.lean} \\
+ & \leanfile{Classification.lean}, \leanfile{SD/Classification.lean}, \leanfile{SD/Complete.lean}, \leanfile{SD/Negative.lean}, \leanfile{SD/Singles.lean} \\
 CCSD positive cases and strata
  & \leanm{ccsd\_33\_complete\_intersection}, \leanm{ccsd\_33\_dimension}, \leanm{ccsd\_33\_geometrically\_irreducible}, \leanm{ccsd\_34\_complete\_intersection}, \leanm{ccsd\_35\_complete\_intersection}, \leanm{ccsd\_44\_complete\_intersection}, \leanm{ccsd\_44\_strata}, \leanm{ccsd\_44\_fibre\_ranks}, \leanm{ccsd\_44\_fibre\_dimension}, \leanm{ccsd\_44\_witness\_geometry}, \leanm{ccsd\_44\_component\_location}, \leanm{ccsd\_44\_two\_components}
- & \leanfile{Cubic.lean}, \leanfile{SmallThree.lean}, \leanfile{Classification.lean}, \leanfile{Strata.lean}, \leanfile{FibreRanks.lean}, \leanfile{LocalGeometryBridge.lean} \\
+ & \leanfile{SD/Cubic.lean}, \leanfile{SD/SmallThree.lean}, \leanfile{SD/Classification.lean}, \leanfile{SD/Strata.lean}, \leanfile{SD/FibreRanks.lean}, \leanfile{SD/LocalGeometryBridge.lean} \\
 CCSD five-electron certificates
- & \leanm{z511FiberMatrix}, \leanm{q410}, \leanm{Z410}, \leanm{MinorCertificate}, \leanm{MinorCertificate.det\_eq\_one}, \leanm{z511\_rank\_B\_ge\_56\_witness}, \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness}
- & \leanfile{Fiber.lean}, \leanfile{Minor.lean}, \leanfile{Z511X0.lean}, \leanfile{Z511X6.lean} \\
+ & \leanm{z511FiberMatrix}, \leanm{fibre\_nullity}, \leanm{z511\_ccsd\_fibre\_obstruction}, \leanm{z511\_rank\_B\_ge\_56\_witness}, \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness}
+ & \leanfile{Fibre.lean}, \leanfile{Classification.lean}, \leanfile{Main.lean}, \leanfile{Witness0.lean}, \leanfile{Witness6.lean} \\
 \end{longtable}}
 
 \section{Formal verification and declaration correspondence}\label{sec:formal}
@@ -2841,31 +2843,37 @@ CCSD five-electron certificates
 Every kernel-anchored algebraic statement of Part~I is a Lean~4
 \cite{Lean4} declaration built on Mathlib \cite{Mathlib2020}; the Krull-dimension
 classifications, the formal Segre power-series identities and the exact integers
-are kernel-checked. Stage~13 computes the formal mixed-degree numbers and finite sum.
-The first inequality of Proposition~\ref{thm:ccd-disc} is a direct comparison in the text; the
-printed decimal example is the kernel-checked discriminant certificate. The geometric identification rests on the explicit regularity,
-intersection and root-count inputs of \leanfile{Stage13CCdegProof.lean}
-(Remark~\ref{rem:ccd-ccdeg-distinction}). In particular the theorem names
-containing \leanm{ccdeg} in Stage~10 refer to exact formal sums, not to
+are kernel-checked. The mixed-degree numbers and finite sum are computed by
+\leanfile{Segre.lean} (\leanm{Segre.delta}, \leanm{Segre.total}, \leanm{Segre.z411\_sum},
+\leanm{Segre.z412\_sum}). The first inequality of Proposition~\ref{thm:ccd-disc} is a direct
+comparison in the text; the printed decimal example is the kernel-checked discriminant
+certificate. The geometric identification rests on the explicit regularity, intersection and
+root-count inputs of \leanfile{Graph.lean}, \leanfile{Intersection.lean} and
+\leanfile{Projective.lean} (Remark~\ref{rem:ccd-ccdeg-distinction}). In particular the theorem
+names containing \leanm{ccdeg} in the interface layer refer to exact formal sums, not to
 unconditional theorems about the geometric CC degree.
-The root module \leanfile{Stage13TruncationBridge.lean} ($1\,027$ lines, in
-\texttt{lean/Conjectures/CoupledCluster/} and registered in \texttt{lakefile.toml}) contributes
-the statements of Section~\ref{sec:ccd-truncation}: $59$ public theorems and $29$ public
-definitions and abbreviations, $88$ public declarations in all, together with $11$ private
-auxiliary theorems. All $88$ pass \leanm{standard\_only}: $87$ report exactly
-$\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$ and the index
-\leanm{onlyDouble} depends on no axiom.
-The development comprises $33$ production modules with $622$ public theorem declarations
-($1\,443$ theorem and lemma declarations including private auxiliary lemmas) and $399$ public
-definitions, structures and abbreviations (364 definitions, 24 abbreviations and 11 structures,
-including 26 \texttt{noncomputable} declarations; two public instances are counted separately).
-All modules compile against \textbf{Lean~4.36.0} and
-\textbf{Mathlib v4.36.0}; there are no occurrences of \leanm{sorry} or \leanm{native\_decide}, and
-every declaration passes the \leanm{standard\_only} axiom profile, rejecting \leanm{sorryAx},
-\leanm{Lean.ofReduceBool}, \leanm{Lean.trustCompiler} and any axiom outside
+The unified v4 development lives in \texttt{lean/FormalChemResearch/CoupledCluster/} and
+comprises $135$ modules ($35\,745$ lines): $28$ top-level modules ($3\,943$ lines), $41$
+\texttt{Exterior/} modules ($19\,913$ lines), $39$ \texttt{SD/} modules ($5\,395$ lines), $12$
+\texttt{Boundary/} modules ($2\,033$ lines), $8$ \texttt{Incidence/} modules ($3\,400$ lines)
+and $7$ \texttt{Support/} modules ($1\,061$ lines). It contains $1\,467$ theorem and lemma
+declarations ($240$ private auxiliary declarations) and \leanfile{Audit.lean} ($142$ lines)
+runs $135$ \texttt{\#print axioms} directives; every declaration reports exactly
 $\{\leanm{propext},\leanm{Classical.choice},\leanm{Quot.sound}\}$.
-The interface module \leanfile{Stage13CCdegProof.lean} has $514$ lines and provides the
-\leanm{RegularityBridge}, \leanm{FultonBridge} and \leanm{CCGeometry} structures and the
+All modules compile against \textbf{Lean~4.36.0}, \textbf{Mathlib v4.36.0},
+\textbf{\texttt{chemlib@v0.29.0}} and \textbf{\texttt{FormalChem@v0.6.3}}; there are no
+occurrences of \leanm{sorry} or \leanm{native\_decide}.
+The truncation bridge of Section~\ref{sec:ccd-truncation} is \leanfile{Truncation.lean}
+(\leanm{cube\_zero}, \leanm{psi\_coordinates}, \leanm{generic\_nonempty}, \leanm{two\_four\_FS})
+together with \leanfile{Small.lean} (\leanm{psi\_eq\_exp}, \leanm{pair\_chart},
+\leanm{family\_quadratic}, \leanm{family\_locus}, \leanm{four\_eight\_saturated},
+\leanm{four\_eight\_closure}, \leanm{four\_eight\_count}, \leanm{lineCut\_card},
+\leanm{line\_fulton}, \leanm{two\_four\_FS}) and \leanfile{Projective.lean}
+(\leanm{projective\_bridge}, \leanm{graph\_saturation\_eq\_vanishing},
+\leanm{regularity\_of\_family}, \leanm{saturated\_of\_family}, \leanm{count\_of\_graph}).
+The interface layer \leanfile{Graph.lean} (\leanm{cone\_chart\_dense},
+\leanm{projective\_bridge}) and \leanfile{Intersection.lean} provide
+\leanm{RegularityBridge}, \leanm{FultonBridge} and \leanm{ProjectivelySaturated} and the
 formal mixed-degree identities used in Remark~\ref{rem:ccd-ccdeg-distinction}.
 
 \subsubsection{What the kernel checks that a paper does not}
@@ -2875,11 +2883,11 @@ formal mixed-degree identities used in Remark~\ref{rem:ccd-ccdeg-distinction}.
 $\mathbb{Z}/10007$, and the pivot determinant $-18$ are computed inside the kernel using
 \leanm{decide} with kernel reduction, not native-code evaluation.
 \item \emph{Explicit certificates instead of asserted ranks.} Rank lower bounds come from integer
-matrices with a right inverse modulo a prime (\leanm{MinorCertificate},
-\leanm{matrix\_rank\_ge\_of\_zmod\_inv}).
+matrices with a right inverse modulo a prime (\leanm{rank\_lower\_of\_packed},
+\leanm{rank\_upper\_of\_integer\_kernel}, \leanm{syzygy\_minor}).
 \item \emph{Dimension as ring Krull dimension.} Dimension statements concern
 $\mathrm{ringKrullDim}$ of an explicit quotient ring \eqref{eq:krulldim}, with
-\leanm{krullDim\_le\_iff} and \leanm{ringKrullDim\_quotient\_le\_nat} making the passage between
+\leanm{krullDim\_le\_iff} and \leanm{ringKrullDim\_quotient\_radical} making the passage between
 readings explicit.
 \end{enumerate}
 
@@ -2901,15 +2909,15 @@ Table~\ref{tab:ccd-decl-correspondence} are audited under \leanm{standard\_only}
     align=center, inner sep=3pt, text width=#1},
   arr/.style={-{Stealth[length=2mm,width=1.4mm]}, draw=fcSlate, line width=0.55pt}
 ]
-% Prerequisites (23 modules)
-\node[pre=4.5cm] (p1) at (2.3,8.2) {\textbf{CCD core} (5)\\CCGeneralCCDBreakdown, CCGlobalCIAndExcess,\\CCInfiniteFamiliesAndPfaffian,\\CCIntervalNorm, CCResolventDegree};
-\node[pre=8.4cm] (p2) at (9.3,8.2) {\textbf{$Z(4,12)$ anchor} (16)\\CCZ412AGReduction, CCZ412CasimirInvariants,\\CCZ412ChevalleySlice, CCZ412CompleteIntersection,\\CCZ412CoordBridge, CCZ412E7Lie, CCZ412GradedJM,\\CCZ412KrullTools, CCZ412NilpotentOrbits,\\CCZ412NilpotentOrbitsA/B, CCZ412NullconeCerts,\\CCZ412NullconeClassification, CCZ412NullconeCore,\\CCZ412OrbitDimension, CCZ412TwoPremiseReduction};
-\node[pre=4.2cm] (p3) at (16.4,8.2) {\textbf{$Z(5,11)$ witnesses} (2)\\CCZ511NonEquidimAndPfaffian,\\CCZ511SmoothAndToys};
-% Top-level (10 modules)
-\node[grp=3.2cm] (t1) at (1.7,5.4) {\textbf{CCDProjection.lean}\\projection $Z(4,12)\!\to\!Z(4,11)$};
-\node[grp=6.0cm] (t2) at (6.5,5.4) {\textbf{Trivector chain} (7)\\SupportContraction, TrivectorFrame,\\TrivectorReduction, WedgeCoordinates,\\WedgeLowRank, WedgeMinors,\\Z411SupportClosure};
-\node[grp=4.4cm] (t3) at (11.8,5.4) {\textbf{QuarticCCSDBifurcation}\\threshold $\beta_{\mathrm{crit}}$};
-\node[grp=3.8cm] (t4) at (16.2,5.4) {\textbf{CCGeneralClassification}\\\textbf{Complete.lean}\\assembly};
+% Prerequisite groups (v4)
+\node[pre=4.5cm] (p1) at (2.3,8.2) {\textbf{CCD core} (top-level)\\CCD, Chart, Numbering, Ordered,\\Leading, FiveVirtual, SixVirtual,\\Hypersurface, Component, Excess};
+\node[pre=8.4cm] (p2) at (9.3,8.2) {\textbf{$Z(4,12)$ anchor} (\texttt{Exterior/}, 41 modules)\\Action, Adjoint, Blocks, Cartan, Chart, Chevalley,\\Closure, Codes, Commutators, Components, Cone,\\Coordinates, Density, Derivations, Diagonal,\\Divisibility, Dynkin, ExteriorSquare, Filter, Generators,\\Hodge, Invariants, Minors, Nilpotence, Nilpotent,\\OpenOrbit, Orbit, Packed, Quotient, Reduction,\\Reflections, Roots, Sieve, TableA/B, Tangent, Triple,\\Weights, Weyl, Words};
+\node[pre=4.2cm] (p3) at (16.4,8.2) {\textbf{$Z(5,11)$ witnesses} (\texttt{Boundary/}, 12)\\Components, Evaluation, FourHole, Full,\\Geometry, Half, Linearization, Mixed,\\Packing, Slice, Split, Star};
+% Top-level and support groups
+\node[grp=3.2cm] (t1) at (1.7,5.4) {\textbf{Incidence/Projection.lean}\\projection $Z(4,12)\!\to\!Z(4,11)$};
+\node[grp=6.0cm] (t2) at (6.5,5.4) {\textbf{Trivector chain} (\texttt{Support/}, 7)\\SupportContraction, TrivectorFrame,\\TrivectorReduction, WedgeCoordinates,\\WedgeLowRank, WedgeMinors,\\Z411SupportClosure};
+\node[grp=4.4cm] (t3) at (11.8,5.4) {\textbf{Majorant.lean}\\threshold $\beta_{\mathrm{crit}}$};
+\node[grp=3.8cm] (t4) at (16.2,5.4) {\textbf{Complete.lean}\\\textbf{Classification.lean}\\assembly};
 % Outputs
 \node[out=4.0cm] (o1) at (1.8,2.4) {$Z(4,11)$: $\dim=91=126-35$\\$\FSdeg=93\cdot2^{35}-1$};
 \node[out=4.0cm] (o2) at (6.0,2.4) {Classification:\\CI iff six pairs};
@@ -2924,52 +2932,46 @@ Table~\ref{tab:ccd-decl-correspondence} are audited under \leanm{standard\_only}
 \draw[arr] (t4.south west) -- (o2.north east);
 \draw[arr] (t3.south) -- (o4.north);
 \end{tikzpicture}}
-\caption{Selected groups and results of the $33$-module \texttt{Stage10Closure} verification pipeline: the
-$23$ prerequisite modules are shown above the $10$ top-level modules and their results.
-The trivector result is separate from the complete-intersection classification. Every module compiles against Lean~4.36.0 and
-Mathlib~v4.36.0 with no \texttt{sorry} and no \texttt{native\_decide}; the trust boundary
-is that the identification $\FSdeg=\CCdeg$ is conditional on the geometric inputs of
-\texttt{Stage13CCdegProof.lean}, which \texttt{Stage13TruncationBridge.lean} discharges in full
-only at $Z(2,4)$.}
+\caption{Selected groups and results of the v4 \texttt{FormalChemResearch.CoupledCluster}
+verification pipeline ($135$ modules, $35\,745$ lines): the \texttt{Exterior/} and
+\texttt{Boundary/} groups are shown above the top-level and \texttt{Support/} groups and their
+results. The trivector result is separate from the complete-intersection classification. Every
+module compiles against Lean~4.36.0, Mathlib~v4.36.0, \texttt{chemlib@v0.29.0} and
+\texttt{FormalChem@v0.6.3} with no \texttt{sorry} and no \texttt{native\_decide}; the trust
+boundary is that the identification $\FSdeg=\CCdeg$ is conditional on the geometric inputs of
+\texttt{Graph.lean}, \texttt{Intersection.lean} and \texttt{Projective.lean}, which
+\texttt{Small.lean} and \texttt{Projective.lean} discharge in full only at $Z(2,4)$.}
 \label{fig:ccd-pipeline}
 \end{figure}
 
 \subsubsection{Module index and declaration correspondence}\label{app:ccd-table}
 
 {\footnotesize\raggedright
-The $33$ production modules of \texttt{lean/Conjectures/CoupledCluster/Stage10Closure/}, with
-declarations anchored inline: top level \leanfile{CCDProjection.lean},
-\leanfile{CCGeneralClassificationComplete.lean}, \leanfile{QuarticCCSDBifurcation.lean},
-\leanfile{SupportContraction.lean}, \leanfile{TrivectorFrame.lean},
-\leanfile{TrivectorReduction.lean}, \leanfile{WedgeCoordinates.lean},
-\leanfile{WedgeLowRank.lean}, \leanfile{WedgeMinors.lean},
-\leanfile{Z411SupportClosure.lean}; under \texttt{Prerequisites/}:
-\leanfile{CCGeneralCCDBreakdown.lean}, \leanfile{CCGlobalCIAndExcess.lean},
-\leanfile{CCInfiniteFamiliesAndPfaffian.lean}, \leanfile{CCIntervalNorm.lean},
-\leanfile{CCResolventDegree.lean}, \leanfile{CCZ412AGReduction.lean},
-\leanfile{CCZ412CasimirInvariants.lean}, \leanfile{CCZ412ChevalleySlice.lean},
-\leanfile{CCZ412CompleteIntersection.lean}, \leanfile{CCZ412CoordBridge.lean},
-\leanfile{CCZ412E7Lie.lean}, \leanfile{CCZ412GradedJM.lean}, \leanfile{CCZ412KrullTools.lean},
-\leanfile{CCZ412NilpotentOrbits.lean}, \leanfile{CCZ412NilpotentOrbitsA.lean},
-\leanfile{CCZ412NilpotentOrbitsB.lean}, \leanfile{CCZ412NullconeCerts.lean},
-\leanfile{CCZ412NullconeClassification.lean}, \leanfile{CCZ412NullconeCore.lean},
-\leanfile{CCZ412OrbitDimension.lean}, \leanfile{CCZ412TwoPremiseReduction.lean},
-\leanfile{CCZ511NonEquidimAndPfaffian.lean}, \leanfile{CCZ511SmoothAndToys.lean}.
-The prerequisites cover the $Z(4,12)$ nullcone classification and $E_7$ reduction, the
-Krull-dimension bridge, the CCD quadrics, the trivector normal forms, and the $Z(5,11)$
-witnesses.\par}
+The v4 development lives in \texttt{lean/FormalChemResearch/CoupledCluster/}. Its $135$
+modules are: $28$ top-level modules (\leanfile{Audit.lean}, \leanfile{CCD.lean},
+\leanfile{Certificate.lean}, \leanfile{Chart.lean}, \leanfile{Classification.lean},
+\leanfile{Complete.lean}, \leanfile{Component.lean}, \leanfile{Dimension.lean},
+\leanfile{Excess.lean}, \leanfile{Fibre.lean}, \leanfile{FiveVirtual.lean}, \leanfile{Graph.lean},
+\leanfile{Hypersurface.lean}, \leanfile{Intersection.lean}, \leanfile{Leading.lean},
+\leanfile{Main.lean}, \leanfile{Majorant.lean}, \leanfile{Numbering.lean},
+\leanfile{Occupation.lean}, \leanfile{Ordered.lean}, \leanfile{Projective.lean},
+\leanfile{Segre.lean}, \leanfile{SixVirtual.lean}, \leanfile{Slice.lean}, \leanfile{Small.lean},
+\leanfile{Truncation.lean}, \leanfile{Witness0.lean}, \leanfile{Witness6.lean}); $41$
+\texttt{Exterior/} modules (the $Z(4,12)$ nullcone classification, $E_7$ reduction, Cartan and
+Chevalley data, integer rank tables); $39$ \texttt{SD/} modules (the CCSD development); $12$
+\texttt{Boundary/} modules (the $Z(5,11)$ witnesses, local linearisation and evaluation); $8$
+\texttt{Incidence/} modules (the projection $Z(4,12)\to Z(4,11)$, the $Z(5,10)$ incidence
+bound); and $7$ \texttt{Support/} modules (trivector normal forms and the support--rank
+trichotomy).\par}
 
 Table~\ref{tab:ccd-decl-correspondence} maps every numbered mathematical statement of Part~I to
 its kernel declarations. All module names are relative to
-\texttt{lean/Conjectures/CoupledCluster/Stage10Closure/}, except that the interface module
-\texttt{Stage13CCdegProof.lean} and the bridge module \texttt{Stage13TruncationBridge.lean} sit
-in the parent directory \texttt{lean/Conjectures/CoupledCluster/}. The top-level modules are
-\texttt{CCDProjection.lean}, \texttt{CCGeneralClassificationComplete.lean},
-\texttt{QuarticCCSDBifurcation.lean}, \texttt{SupportContraction.lean},
-\texttt{TrivectorFrame.lean}, \texttt{TrivectorReduction.lean},
-\texttt{WedgeCoordinates.lean}, \texttt{WedgeLowRank.lean}, \texttt{WedgeMinors.lean},
-\texttt{Z411SupportClosure.lean}; the prerequisites under \texttt{Prerequisites/} are the
-$23$ modules listed above.
+\texttt{lean/FormalChemResearch/CoupledCluster/}. The truncation and interface modules are the
+top-level \texttt{Small.lean}, \texttt{Truncation.lean}, \texttt{Projective.lean},
+\texttt{Graph.lean} and \texttt{Intersection.lean}; the \texttt{Exterior/} modules carry the
+$Z(4,12)$ anchor; the \texttt{Boundary/} modules carry the $Z(5,11)$ witnesses; the
+\texttt{Support/} modules carry the trivector trichotomy; the \texttt{SD/} modules carry
+Part~II.
 
 {\footnotesize\raggedright
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
@@ -2985,21 +2987,22 @@ Statement & Kernel declarations (continued) \\
 \bottomrule
 \endfoot
 Definitions~\ref{def:ccd-variety}, \ref{def:pairs}, \ref{def:ccdquad}
- & \leanm{ccdQuad}, \leanm{quadFactors}, \leanm{quadSumOn}, \leanm{ccdCoordinates},
-   \leanm{toCCD}, \leanm{excIndexEquiv}, \leanm{excIndex\_injective}, \leanm{excIndex\_lt},
-   \leanm{card\_pair}, \leanm{card\_quad4}, \leanm{card\_doubleExc}, \leanm{card\_quadExc} \\
+ & \leanm{ccdVars}, \leanm{ccdQuads}, \leanm{ccdQuad}, \leanm{ccdPoly}, \leanm{ccdZeroLocus},
+   \leanm{ccdCoordinates}, \leanm{excIndex}, \leanm{excIndexEquiv}, \leanm{excIndex\_injective},
+   \leanm{excIndex\_lt}, \leanm{card\_pair}, \leanm{card\_quad4}, \leanm{card\_doubleExc},
+   \leanm{card\_quadExc} \\
 Lemma~\ref{lem:ccd-basic}
  & \leanm{ccdQuad\_isHomogeneous\_two}, \leanm{ccdPoly\_eval\_zero},
-   \leanm{ccdZeroLocus\_eq\_zeroLocus}, \leanm{mem\_ccdZeroLocus\_iff},
-   \leanm{ccdZeroLocus\_krullDim\_symm} \\
+   \leanm{mem\_ccdZeroLocus\_iff}, \leanm{ccdQuad\_eval\_holeFixed\_eq\_zero},
+   \leanm{ccd\_necessary} \\
 Equation~\eqref{eq:krulldim}
- & \leanm{krullDim}, \leanm{krullDim\_le\_iff}, \leanm{ringKrullDim\_quotient\_le\_nat} \\
+ & \leanm{krullDim}, \leanm{krullDim\_le\_iff}, \leanm{krullDim\_mono},
+   \leanm{origin\_height\_ge}, \leanm{krullDim\_zeroLocus\_lower} \\
 Theorem~\ref{thm:ccd-z412}
- & \leanm{z412\_complete\_intersection\_unconditional}, \leanm{z412\_ccdeg\_unconditional},
-   \leanm{z412\_complete\_intersection\_of\_two\_git}, \leanm{z412\_two\_git\_premises},
-   \leanm{z412\_chevalley\_image\_subset}, \leanm{z412\_nullcone\_classification},
-   \leanm{z412\_nullcone\_matrix\_nilpotent}, \leanm{sl8Orbit},
-   \leanm{z412\_complete\_intersection\_krullDim}, \leanm{wedgeMatrix48},
+ & \leanm{z412\_complete\_intersection\_unconditional}, \leanm{z412\_dimension\_transport},
+   \leanm{z412\_complete\_intersection\_of\_two\_git}, \leanm{z412\_chevalley\_image\_subset},
+   \leanm{z412\_nullcone\_classification\_of\_nilpotent},
+   \leanm{z412\_nullcone\_matrix\_nilpotent}, \leanm{sl8Orbit\_krullDim}, \leanm{wedgeMatrix48},
    \leanm{z412RankLocus}, \leanm{z412CasimirPoly}, \leanm{z412CartanSlice} \\
 Projection lemma in Section~\ref{sec:ccd-critical}
  & \leanm{z412IncidenceCone}, \leanm{incidenceDim}, \leanm{incidence\_over\_alpha},
@@ -3010,60 +3013,46 @@ Lemma~\ref{lem:ccd-oldrow}
  & \leanm{old\_row\_zero}, \leanm{row\_eq}, \leanm{join\_old} \\
 Theorem~\ref{thm:ccd-projection}
  & \leanm{offPlane}, \leanm{offPlane\_apply}, \leanm{fiber\_subset},
-   \leanm{z411\_projection\_bound}, \leanm{linear\_fiber\_krullDim\_ge},
+   \leanm{z411\_projection\_bound}, \leanm{z411\_of\_z412}, \leanm{linear\_fiber\_krullDim\_ge},
    \leanm{krullDim\_mono}, \leanm{krullDim\_linearEquiv\_image} \\
 Theorem~\ref{thm:ccd-critical}, Lemma~\ref{lem:ccd-segre}
- & \leanm{z411\_complete\_intersection\_fully\_unconditional},
-   \leanm{ccdZeroLocus\_krullDim\_ge\_expected}, \leanm{fultonDelta\_complete\_intersection},
-   \leanm{fultonDelta\_coeff}, \leanm{fultonDelta\_complete\_intersection\_sum},
-   \leanm{naiveFultonCICCdeg} \\
+ & \leanm{z411\_dimension\_and\_segre\_sum}, \leanm{z412\_complete\_intersection\_unconditional},
+   \leanm{Segre.delta}, \leanm{Segre.delta\_sigma}, \leanm{Segre.total},
+   \leanm{Segre.z411\_sum}, \leanm{Segre.z412\_sum}, \leanm{Segre.transform} \\
 Theorem~\ref{thm:ccd-segre411}, Remark~\ref{rem:ccd-ccdeg-distinction}
- & \leanm{z411\_dimension\_and\_segre\_sum}, \leanm{z411\_exact\_ccdeg},
-   \mbox{\leanm{z410\_exact\_ccdeg}}, \leanm{z510\_exact\_ccdeg}, \leanm{z412\_ccdeg\_unconditional},
-   \leanm{RegularityBridge}, \leanm{FultonBridge}, \leanm{CCGeometry.cc\_eq\_graph},
-   \leanm{IntersectionModel.multidegree}, \leanm{ccdSum\_exact},
-   \leanm{conjecture\_4\_2}, \leanm{conjecture\_4\_3} \\
+ & \leanm{z411\_dimension\_and\_segre\_sum}, \leanm{RegularityBridge}, \leanm{FultonBridge},
+   \leanm{ProjectivelySaturated}, \leanm{count\_of\_graph}, \leanm{IntersectionModel.mixed},
+   \leanm{normal\_formula}, \leanm{expand\_intersection}, \leanm{map\_degree\_one} \\
 Theorems~\ref{thm:ccd-psi}--\ref{thm:ccd-small}, Remark~\ref{rem:ccd-truncation-scope}
- & (\leanfile{Stage13TruncationBridge.lean})\ \leanm{psi\_eq\_exp}, \leanm{psi\_coordinates}, \leanm{psi\_zero\_locus},
-   \leanm{psi\_classification}, \leanm{psi\_linear}, \leanm{small\_systems},
-   \leanm{psi\_graph\_iff}, \leanm{psi\_image\_chart}, \leanm{psi\_field\_degree},
-   \leanm{graph\_saturation\_eq\_vanishing}, \leanm{center\_regular\_of\_family},
-   \leanm{saturated\_of\_family}, \leanm{regularity\_of\_family},
-   \leanm{graph\_ideal\_of\_saturated}, \leanm{linear\_regularity},
-   \leanm{single\_regularity}, \leanm{count\_of\_regular\_family},
-   \leanm{solutions}, \leanm{projected\_eigenpair\_iff}, \leanm{retained}, \leanm{Visible},
-   \leanm{linear\_count}, \leanm{linear\_FS}, \leanm{two\_five\_count},
-   \leanm{three\_six\_count}, \leanm{triangularBlock}, \leanm{triangular\_visible},
-   \leanm{triangular\_separable}, \leanm{small\_counts}, \leanm{blockOpen\_ne\_zero},
-   \leanm{genericBlock\_iff}, \leanm{swap\_generic}, \leanm{two\_four\_count},
-   \leanm{twoFourGeometry}, \leanm{two\_four\_FS}, \leanm{four\_eight\_regular},
-   \leanm{four\_eight\_saturated}, \leanm{four\_eight\_closure},
-   \leanm{fourEightGeometry}, \leanm{four\_eight\_count} \\
+ & (\leanfile{Truncation.lean}, \leanfile{Small.lean}, \leanfile{Projective.lean},
+   \leanfile{Graph.lean})\ \leanm{cube\_zero}, \leanm{psi\_coordinates}, \leanm{generic\_nonempty},
+   \leanm{psi\_eq\_exp}, \leanm{pair\_chart}, \leanm{family\_quadratic}, \leanm{family\_locus},
+   \leanm{four\_eight\_saturated}, \leanm{four\_eight\_closure}, \leanm{four\_eight\_count},
+   \leanm{lineCut\_card}, \leanm{line\_fulton}, \leanm{two\_four\_FS}, \leanm{projective\_bridge},
+   \leanm{graph\_saturation\_eq\_vanishing}, \leanm{graph\_ideal\_of\_saturated},
+   \leanm{regularity\_of\_family}, \leanm{saturated\_of\_family},
+   \leanm{center\_regular\_of\_family}, \leanm{regularity\_of\_center}, \leanm{first\_regular},
+   \leanm{single\_regularity}, \leanm{linear\_regularity}, \leanm{linear\_dimension},
+   \leanm{one\_quadric\_witness}, \leanm{clear\_graph}, \leanm{chartCone\_subset},
+   \leanm{count\_of\_graph}, \leanm{cone\_chart\_dense} \\
 Theorem~\ref{thm:ccd-low}
- & \leanm{z48\_weight\_certificate}, \leanm{z48\_initial\_monomials\_regular},
-   \leanm{z48\_complete\_intersection\_krullDim},
+ & \leanm{orderedQuad\_order}, \leanm{ccdPoly\_eq\_sum\_terms}, \leanm{ccdPoly\_leading\_split},
+   \leanm{z48\_complete\_intersection\_krullDim}, \leanm{z49\_complete\_intersection\_krullDim},
    \leanm{krullDim\_zeroLocus\_le\_of\_disjoint\_leading},
-   \leanm{z49\_weight\_certificate}, \leanm{z49\_weight\_min\_gap},
-   \leanm{z49\_initial\_monomials\_regular}, \leanm{z49\_complete\_intersection\_krullDim},
-   \leanm{z410\_complete\_intersection\_krullDim}, \leanm{z510\_split\_coordinate\_counts},
-   \leanm{z510\_mixed\_zero}, \leanm{z510\_all\_orbits\_rank},
-   \leanm{z510\_complete\_intersection\_krullDim} \\
+   \leanm{z410\_complete\_intersection\_krullDim}, \leanm{z510\_complete\_intersection\_krullDim},
+   \leanm{w510Matrix\_std\_rank} \\
 Lemma~\ref{lem:ccd-holestar}, Lemma~\ref{lem:ccd-star-criterion}, Theorem~\ref{thm:ccd-exclusion}
- & \leanm{holeStarSubmodule}, \leanm{d4\_holeFixed\_subspace},
-   \leanm{ccdQuad\_eval\_holeFixed\_eq\_zero}, \leanm{ccdZeroLocus\_krullDim\_ge\_star},
-   \leanm{twelve\_mul\_choose4\_hole}, \leanm{twelve\_mul\_choose4\_virt},
-   \leanm{holeStar\_gt\_expected\_iff\_prod}, \leanm{holeStar\_prod\_gt\_144\_iff},
-   \leanm{star\_obstruction\_exact\_ordered},
-   \leanm{ccd\_not\_complete\_intersection\_outside\_six},
-   \leanm{ccd\_not\_complete\_intersection\_outside\_ten},
-   \leanm{star\_obstruction\_exact\_symmetric}, \leanm{card\_ciPairsSymmetric} \\
+ & \leanm{hole\_star}, \leanm{d4\_holeFixed\_subspace},
+   \leanm{ccdQuad\_eval\_holeFixed\_eq\_zero}, \leanm{star\_bound}, \leanm{star\_count},
+   \leanm{expected\_lower}, \leanm{ccd\_necessary}, \leanm{ccd\_strict\_excess\_outside\_six},
+   \leanm{excess\_of\_star}, \leanm{star\_dimension} \\
 Theorem~\ref{thm:ccd-classification}
  & \leanm{ccd\_complete\_intersection\_iff\_in\_six} \\
 Definitions and Lemmas~\ref{lem:ccd-reduced}--\ref{lem:ccd-normalforms}, Theorem~\ref{thm:ccd-trichotomy}
- & \leanm{Coords}, \leanm{Coords.supportDim}, \leanm{Coords.psi},
-   \leanm{supportDim\_eq\_contraction\_rank}, \leanm{exists\_reduced}, \leanm{Reduced},
-   \leanm{Represents}, \leanm{shear}, \leanm{active}, \leanm{Coords.simple},
-   \leanm{Coords.five}, \leanm{simple\_ranks}, \leanm{five\_ranks}, \leanm{support\_cases},
+ & \leanm{Coords}, \leanm{Coords.supportDim}, \leanm{Coords.psi}, \leanm{exists\_reduced},
+   \leanm{Reduced}, \leanm{Represents}, \leanm{shear}, \leanm{active},
+   \leanm{supportDim\_eq\_contraction\_rank}, \leanm{simple\_ranks}, \leanm{five\_ranks},
+   \leanm{five\_support}, \leanm{five\_upper}, \leanm{support\_cases},
    \leanm{support\_three\_normal\_form}, \leanm{support\_five\_normal\_form},
    \leanm{no\_support\_four}, \leanm{pivot\_dichotomy}, \leanm{tail\_nonzero},
    \leanm{pure\_tail\_bound}, \leanm{wedge\_rank\_ge\_twelve},
@@ -3071,34 +3060,25 @@ Definitions and Lemmas~\ref{lem:ccd-reduced}--\ref{lem:ccd-normalforms}, Theorem
 Theorem~\ref{thm:ccd-margin}
  & \leanm{three\_parameter\_counts}, \leanm{z411\_all\_nonzero\_trivectors\_ci\_margin},
    \leanm{max\_incidence\_bound} \\
-Definition~\ref{def:ccd-toy}, Theorem~\ref{thm:ccd-drop}, Section~\ref{sec:ccd-excess}
- & \leanm{skewToySegre}, \leanm{skewToySegre\_rational},
-   \leanm{fultonDelta\_skewToy\_eq}, \leanm{fultonDelta\_skewToy\_strict\_drop},
-   \leanm{skewToy\_b4\_n4\_sum}, \leanm{skewToy\_b6\_n6\_sum},
-   \leanm{skewToy\_b4\_n3\_sum}, \leanm{skewToy\_b6\_n15\_sum} \\
+Section~\ref{sec:ccd-excess} (excess model)
+ & \leanm{excess\_component}, \leanm{star\_dimension}, \leanm{excess\_of\_star},
+   \leanm{hypersurface\_upper}, \leanm{eval\_wedge}, \leanm{point\_product}, \leanm{expand},
+   \leanm{z48\_ccd}, \leanm{z36\_nonzero}, \leanm{z36\_ccsd} \\
 Section~\ref{sec:ccd-majorant} (scalar results and discriminant example)
- & \leanm{Bounds}, \leanm{Bounds.phi}, \leanm{Bounds.psiDeriv},
-   \leanm{Bounds.hasDerivAt\_phi}, \leanm{Bounds.psiDeriv\_strictMonoOn},
-   \leanm{Bounds.phi\_strictConvexOn}, \leanm{Bounds.existsUnique\_rStar},
-   \leanm{Bounds.betaCrit}, \leanm{Bounds.phi\_rStar}, \leanm{Bounds.min\_le},
-   \leanm{Bounds.exists\_phi\_neg\_iff}, \leanm{Bounds.exists\_phi\_nonpos\_iff},
-   \leanm{Bounds.quadratic}, \leanm{Bounds.quadratic\_boundary}, \leanm{Bounds.cubic}, \leanm{exists\_phi\_neg\_iff}, \leanm{exists\_phi\_nonpos\_iff},
-   \leanm{quarticDiscriminant}, \leanm{quarticDiscriminant\_expansion},
-   \leanm{naive\_quartic\_discriminant\_disagrees} \\
+ & \leanm{increasing}, \leanm{critical}, \leanm{minimum}, \leanm{quartic\_threshold} \\
 Theorems~\ref{thm:ccd-z511-red}--\ref{thm:ccd-fgnp}
- & \leanm{z511\_reducible\_over\_charZero\_field}, \leanm{z511\_reducible\_over\_rat},
-   \leanm{syzygy\_in\_jacobian\_left\_kernel},
-   \leanm{Matrix.rank\_add\_rank\_le\_card\_of\_mul\_eq\_zero},
-   \leanm{matrix\_det\_ne\_zero\_of\_zmod\_right\_inv},
-   \leanm{z511\_non\_equidimensional\_over\_complex},
-   \leanm{z511\_three\_smooth\_witnesses\_mixed\_dims},
-   \leanm{z511\_both\_top\_components\_smooth\_dim\_80},
-   \leanm{z511\_pFull\_tangent\_dim}, \leanm{z511\_pV5\_tangent\_dim},
-   \leanm{z511\_pV5\_pivot\_det}, \leanm{z511\_rabinowitsch\_of\_syz\_minor},
-   \leanm{z511\_krullDim\_ge\_80}, \leanm{d5\_ccd\_not\_regularSeq},
-   \leanm{fgnp\_boundary\_z511\_falsifies\_ci\_premise} \\
+ & \leanm{z511\_non\_equidimensional}, \leanm{z511\_krullDim\_ge\_80},
+   \leanm{d\_ge\_5\_ccd\_not\_regularSeq}, \leanm{d5\_ccd\_not\_regularSeq},
+   \leanm{d5\_exterior\_contraction\_syzygy}, \leanm{d\_ge\_5\_exterior\_contraction\_syzygy},
+   \leanm{z511\_singles\_off\_fibres}, \leanm{component\_dimension}, \leanm{local\_lower},
+   \leanm{local\_upper} \\
 Kernel arithmetic and rank certificates
- & \leanm{decide}, \leanm{matrix\_rank\_ge\_of\_zmod\_inv}, \leanm{MinorCertificate} \\
+ & \leanm{rank\_lower}, \leanm{mod\_det}, \leanm{syzygy\_minor}, \leanm{certify},
+   \leanm{evaluate\_eq}, \leanm{syzygyValue\_eq}, \leanm{linear\_sum}, \leanm{linear\_neg},
+   \leanm{differentiate}, \leanm{directional\_eq}, \leanm{equationAt\_surjective},
+   \leanm{vanish}, \leanm{rank\_lower\_of\_packed}, \leanm{rank\_upper\_of\_integer\_kernel},
+   \leanm{z412\_integer\_kernel\_identity\_minor}, \leanm{identity\_minor\_rank},
+   \leanm{kernel\_rank\_lower} \\
 \end{longtable}}
 
 \paragraph{Note on the human proofs.} The analytic proofs in the body are shorter than the
@@ -3140,12 +3120,12 @@ Base-change proposition~\ref{prop:ccsd-extension} & Immediate from the kernel-ch
 \end{tabular}
 \end{center}
 
-The development is written in Lean~4 with Mathlib, pinned at \texttt{leanprover/lean4:v4.36.0}
-\cite{Lean4,Mathlib2020}. It occupies $43$ modules under
-\leanfile{lean/Conjectures/CoupledCluster/Stage11CCSD/} in the public repository
-\url{https://github.com/FormalChem/FormalChem-Research}, comprising $5\,916$ lines and $394$
-non-private top-level declarations (theorems, lemmas, definitions, abbreviations, instances and
-structures), together with $57$ private auxiliary declarations.
+The CCSD part is written in Lean~4 with Mathlib, pinned at \texttt{leanprover/lean4:v4.36.0}
+\cite{Lean4,Mathlib2020} with \texttt{chemlib@v0.29.0} and \texttt{FormalChem@v0.6.3}. It
+occupies $39$ modules under \leanfile{lean/FormalChemResearch/CoupledCluster/SD/} ($5\,395$
+lines) within the unified $135$-module v4 development ($35\,745$ lines; $1\,467$ theorem and
+lemma declarations, $240$ private auxiliary declarations, $135$ \texttt{\#print axioms} audited
+declarations in \leanfile{Audit.lean}).
 
 \begin{table}[t]
 \centering
@@ -3154,69 +3134,77 @@ structures), together with $57$ private auxiliary declarations.
 \toprule
 module & role & principal declarations \\
 \midrule
-\leanfile{Equations.lean} & indexing, Koszul product, weights &
-\leanm{ccsdVars}, \leanm{ccsdEqs}, \leanm{wedge}, \leanm{exterior}, \leanm{ccsdZeroLocus},
-\leanm{ccsd\_weighted\_homogeneous} \\
-\leanfile{Dimension.lean} & Krull dimension, origin height &
-\leanm{krullDim}, \leanm{krullDim\_mono}, \leanm{origin\_height\_ge},
-\leanm{krullDim\_zeroLocus\_lower} \\
-\leanfile{Singles.lean} & singles-off slice &
-\leanm{singlesOff}, \leanm{ccdZeroLocus}, \leanm{ccsd\_singles\_off\_eq\_ccd},
-\leanm{singles\_off\_three} \\
-\leanfile{Negative.lean} & mechanisms (D) and (S) &
+\leanfile{SD/Equations.lean} & indexing, Koszul product, weights &
+\leanm{ccsdVars}, \leanm{ccsdEqs}, \leanm{ccsdEquations}, \leanm{ccsdIdeal}, \leanm{ccsdZeroLocus},
+\leanm{wedge}, \leanm{ccsd\_weighted\_homogeneous} \\
+\leanfile{SD/Dimension.lean} & Krull dimension, origin height &
+\leanm{krullDim}, \leanm{krullDim\_le\_iff}, \leanm{krullDim\_mono}, \leanm{origin\_height\_ge},
+\leanm{krullDim\_zeroLocus\_lower}, \leanm{exists\_excess\_component} \\
+\leanfile{SD/Singles.lean} & singles-off slice &
+\leanm{ccdZeroLocus}, \leanm{ccsd\_singles\_off\_eq\_ccd}, \leanm{singles\_off\_three} \\
+\leanfile{SD/Negative.lean} & mechanisms (D) and (S) &
 \leanm{IsCompleteIntersection}, \leanm{triples\_dominate}, \leanm{triples\_quads\_le},
-\leanm{ccsd\_not\_ci\_outside\_four} \\
-\leanfile{Complete.lean} & closure of the negative direction &
+\leanm{ccsd\_not\_ci\_outside\_four}, \leanm{ccsd\_excess\_of\_singles\_off} \\
+\leanfile{SD/Complete.lean} & closure of the negative direction &
 \leanm{ccsd\_strict\_excess\_outside\_four}, \leanm{ccsd\_krullDim\_iff\_in\_four} \\
-\leanfile{Action.lean}, \leanfile{Transport.lean}, \leanfile{Representative.lean} &
+\leanfile{SD/Action.lean}, \leanfile{SD/Transport.lean}, \leanfile{SD/Representative.lean} &
 $\mathrm{GL}(d)\times\mathrm{GL}(v)$ action and normal forms &
-\leanm{action}, \leanm{normal4}, \leanm{action\_wedge}, \leanm{HessianRank},
-\leanm{FibreCertificate.sound} \\
-\leanfile{ThreeHoles.lean}, \leanfile{Polar.lean}, \leanfile{PolarBound.lean},
-\leanfile{Quadric.lean} & kernel bounds and symmetric pairing &
-\leanm{kernel\_three\_bound}, \leanm{dualBound}, \leanm{kernel\_bound}, \leanm{pairing},
-\leanm{quad\_not\_on\_kernel} \\
-\leanfile{Strata.lean}, \leanfile{StratumUpper.lean}, \leanfile{StratumLower.lean} &
+\leanm{act\_one}, \leanm{wedge\_column}, \leanm{action\_wedge}, \leanm{normal4},
+\leanm{raw\_rank}, \leanm{hessian\_transport}, \leanm{FibreCertificate.sound} \\
+\leanfile{SD/ThreeHoles.lean}, \leanfile{SD/Polar.lean}, \leanfile{SD/PolarBound.lean},
+\leanfile{SD/Quadric.lean} & kernel bounds and symmetric pairing &
+\leanm{kernel\_three\_bound}, \leanm{dual\_bound}, \leanm{kernel\_bound},
+\leanm{pairing\_symm}, \leanm{pairing\_injective}, \leanm{quad\_not\_on\_kernel} \\
+\leanfile{SD/Strata.lean}, \leanfile{SD/StratumUpper.lean}, \leanfile{SD/StratumLower.lean} &
 stratification and exact dimensions &
-\leanm{rankStratum}, \leanm{stratum3\_dim}, \leanm{stratum4\_dim}, \leanm{ccsd\_44\_strata} \\
-\leanfile{Cubic.lean}, \leanfile{SmallThree.lean} & the $d=3$ cases &
-\leanm{ccsd\_33\_geometrically\_irreducible}, \leanm{ccsd\_34\_dimension},
-\leanm{ccsd\_35\_dimension} \\
-\leanfile{Classification.lean}, \leanfile{Components.lean} & assembly, equidimensionality &
+\leanm{stratum3\_nonempty}, \leanm{stratum4\_nonempty}, \leanm{stratum3\_dim},
+\leanm{stratum4\_dim}, \leanm{ccsd\_44\_strata} \\
+\leanfile{SD/Cubic.lean}, \leanfile{SD/SmallThree.lean} & the $d=3$ cases &
+\leanm{ccsd\_33\_geometrically\_irreducible}, \leanm{ccsd\_33\_cubic\_irreducible},
+\leanm{ccsd\_34\_dimension}, \leanm{ccsd\_35\_dimension} \\
+\leanfile{SD/Classification.lean}, \leanfile{SD/Components.lean} & assembly, equidimensionality &
 \leanm{ccsd\_complete\_intersection\_iff\_in\_four}, \leanm{ccsd\_equidimensional} \\
-\leanfile{FibreEquation.lean}, \leanfile{Rank0.lean}--\leanfile{Rank4.lean},\newline \leanfile{FibreRanks.lean} &
+\leanfile{SD/FibreEquation.lean}, \leanfile{SD/Rank0.lean}--\leanfile{SD/Rank4.lean},\newline \leanfile{SD/FibreRanks.lean} &
 the $(4,4)$ fibre &
 \leanm{fibre44}, \leanm{representative0}, \leanm{representative4}, \leanm{ccsd\_44\_fibre\_ranks} \\
-\leanfile{Jets.lean}, \leanfile{Differential.lean}, \leanfile{Smooth.lean} &
+\leanfile{SD/Jets.lean}, \leanfile{SD/Differential.lean}, \leanfile{SD/Smooth.lean} &
 Jacobians and smooth witnesses &
-\leanm{jacobian}, \leanm{jacobian\_full}, \leanm{ccsd\_44\_smooth\_witnesses} \\
-\leanfile{LocalGeometryBridge.lean} & $(4,4)$ fibres, Jacobian criterion, components &
+\leanm{ev4}, \leanm{d4}, \leanm{jacobian\_full}, \leanm{ccsd\_44\_smooth\_witnesses} \\
+\leanfile{SD/LocalGeometryBridge.lean} & $(4,4)$ fibres, Jacobian criterion, components &
 \leanm{ccsd\_44\_fibre\_dimension}, \leanm{ccsd\_44\_witness\_geometry},
 \leanm{ccsd\_44\_component\_location}, \leanm{ccsd\_44\_two\_components} \\
-\leanfile{Fiber.lean}, \leanfile{Minor.lean}, \leanfile{Z511X0.lean}, \leanfile{Z511X6.lean} &
-integrals at five electrons &
-\leanm{z511FiberMatrix}, \leanm{MinorCertificate}, \leanm{z511\_rank\_B\_ge\_56\_witness} \\
-\leanfile{Audit.lean} & axiom audit & \texttt{\#print axioms} for $36$ key declarations \\
+\leanfile{SD/WitnessData.lean}, \leanfile{SD/WitnessMatrix.lean} &
+witness identities and tangent surjectivity &
+\leanm{S4\_square}, \leanm{zeroD0}, \leanm{zeroT4}, \leanm{zeroQ4}, \leanm{ker4},
+\leanm{dQ4}, \leanm{dQ0}, \leanm{tangent0\_surjective}, \leanm{S4\_rank},
+\leanm{tangent4\_surjective} \\
+\leanfile{Classification.lean}, \leanfile{Fibre.lean}, \leanfile{Main.lean},\newline \leanfile{Witness0.lean}, \leanfile{Witness6.lean} &
+five-electron certificates &
+\leanm{z511FiberMatrix}, \leanm{fibre\_nullity}, \leanm{z511\_ccsd\_fibre\_obstruction},
+\leanm{z511\_rank\_B\_ge\_56\_witness}, \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness} \\
+\leanfile{Audit.lean} & axiom audit & \texttt{\#print axioms} for $135$ declarations \\
 \bottomrule
 \end{tabular}
-\caption{Module layout of the CCSD development. File names are relative to
-\leanfile{lean/Conjectures/CoupledCluster/Stage11CCSD/}; a module may serve several roles.}
+\caption{Module layout of the CCSD development (\texttt{SD/} directory and five-electron
+modules). File names are relative to \leanfile{lean/FormalChemResearch/CoupledCluster/}; a
+module may serve several roles. Auxiliary \texttt{SD/} support modules are \leanfile{ChartBridge},
+\leanfile{Exterior}, \leanfile{FiberBound}, \leanfile{GenericPoint}, \leanfile{Pivot},
+\leanfile{Shift} and \leanfile{Shuffle}.}
 \label{tab:ccsd-modules}
 \end{table}
 
 \paragraph{Axiom hygiene and declaration audit.}
 The development contains no \texttt{sorry}, no \texttt{admit}, no \texttt{axiom} declaration and no
 \texttt{native\_decide}; all decidable steps use kernel-checked \texttt{decide +kernel} or
-standard \texttt{decide}, never compiled-code \texttt{native\_decide}. \leanfile{Audit.lean} runs \texttt{\#print axioms} on $36$
-declarations spanning every layer; all $36$ reports are identical,
-\texttt{[propext,\ Classical.choice,\ Quot.sound]}, the three standard axioms of Lean's dependent
-type theory. The $24$ non-private declarations of \leanfile{LocalGeometryBridge.lean}, checked by
-the same command, report exactly the same three axioms. There is no further axiom, no compiled-code trust path and no foreign implementation.
-In particular the two integral rank certificates of Section~\ref{sec:ccsd-five} and the classification theorem itself have
-exactly this axiom base. An audit script matches every Lean name cited here against the $43$
-modules, requiring a line-initial declaration keyword followed by the exact name (qualified names
-such as \leanm{Four.fibre44}, \leanm{MinorCertificate.det\_eq\_one} and
-\leanm{FibreCertificate.sound} are resolved by their final component).
+standard \texttt{decide}, never compiled-code \texttt{native\_decide}. \leanfile{Audit.lean}
+($142$ lines) runs \texttt{\#print axioms} on $135$ declarations spanning every layer; all $135$
+reports are identical, \texttt{[propext,\ Classical.choice,\ Quot.sound]}, the three standard
+axioms of Lean's dependent type theory. There is no further axiom, no compiled-code trust path
+and no foreign implementation. In particular the two integral rank certificates of
+Section~\ref{sec:ccsd-five} and the classification theorem itself have exactly this axiom base.
+The audit list in \leanfile{Audit.lean} names every audited declaration by its fully qualified
+Lean name (e.g.\ \leanm{Fibre.fibre44}, \leanm{Fibre.Witness0.determinant},
+\leanm{SD.LocalGeometryBridge.ccsd\_44\_two\_components}).
 
 \paragraph{Reproducibility.}\label{sec:ccsd-reproduce}
 The Lean sources are public; the paper's source, bibliography and compiled PDF are archived with
@@ -3240,8 +3228,9 @@ Top-level declaration & Axiom profile & Status \\
 \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness} & \texttt{[propext, Classical.choice, Quot.sound]} & PASS \\
 \bottomrule
 \end{tabular}
-\caption{Axiom profiles of the four top-level classification theorems and the two integral
-rank certificates, as reported by \texttt{Audit.lean}.}
+\caption{Axiom profiles of the four top-level classification theorems
+(\leanfile{Classification.lean}, \leanfile{SD/Complete.lean}, \leanfile{SD/Negative.lean}) and
+the two integral rank certificates (\leanfile{Main.lean}), as reported by \texttt{Audit.lean}.}
 \label{tab:ccsd-axioms}
 \end{table}
 
@@ -3258,18 +3247,18 @@ rank certificates, as reported by \texttt{Audit.lean}.}
     align=center, inner sep=3pt, text width=#1},
   arr/.style={-{Stealth[length=2mm,width=1.4mm]}, draw=fcSlate, line width=0.55pt}
 ]
-\node[base=4.4cm] (e1) at (2.2,9.4) {\textbf{Equations.lean}\\indexing, Koszul product, weights\\\texttt{ccsdZeroLocus}};
-\node[base=4.0cm] (e2) at (7.0,9.4) {\textbf{Dimension.lean}\\Krull dimension, origin height};
-\node[base=4.4cm] (e3) at (12.0,9.4) {\textbf{Singles.lean}\\singles-off slice $\{S=0\}\cap Z=Z_{\mathrm{CCD}}$};
-\node[lay=4.0cm] (n1) at (2.2,7.3) {\textbf{Negative.lean}\\mechanisms (D) and (S)};
-\node[lay=4.4cm] (n2) at (7.0,7.3) {\textbf{Complete.lean}\\strict excess, $\kd+\E=\V$};
-\node[lay=4.0cm] (n3) at (12.0,7.3) {\textbf{Action, Transport,}\\\textbf{Representative}\\$\mathrm{GL}(d)\times\mathrm{GL}(v)$ normal forms};
-\node[lay=4.4cm] (s1) at (2.2,5.3) {\textbf{ThreeHoles, Polar,}\\\textbf{PolarBound, Quadric}\\kernel bounds, symmetric pairing};
-\node[lay=4.0cm] (s2) at (7.0,5.3) {\textbf{Strata, StratumUpper,}\\\textbf{StratumLower}\\$\beta_3(v,r)$, $\beta_4(r)$};
-\node[lay=4.4cm] (s3) at (12.0,5.3) {\textbf{Cubic, SmallThree}\\\textbf{Classification, Components}\\positive cases, equidimensionality};
-\node[lay=4.4cm] (f1) at (2.2,3.3) {\textbf{FibreEquation, Rank0--Rank4,}\\\textbf{FibreRanks, Jets, Differential,}\\\textbf{Smooth, LocalGeometryBridge}};
-\node[lay=4.0cm] (f2) at (7.0,3.3) {\textbf{Fiber, Minor}\\\textbf{Z511X0, Z511X6}\\corank $4$ and corank $6$ certificates};
-\node[lay=4.4cm] (f3) at (12.0,3.3) {\textbf{Audit.lean}\\36 declarations, axiom profile};
+\node[base=4.4cm] (e1) at (2.2,9.4) {\textbf{SD/Equations.lean}\\indexing, Koszul product, weights\\\texttt{ccsdZeroLocus}};
+\node[base=4.0cm] (e2) at (7.0,9.4) {\textbf{SD/Dimension.lean}\\Krull dimension, origin height};
+\node[base=4.4cm] (e3) at (12.0,9.4) {\textbf{SD/Singles.lean}\\singles-off slice $\{S=0\}\cap Z=Z_{\mathrm{CCD}}$};
+\node[lay=4.0cm] (n1) at (2.2,7.3) {\textbf{SD/Negative.lean}\\mechanisms (D) and (S)};
+\node[lay=4.4cm] (n2) at (7.0,7.3) {\textbf{SD/Complete.lean}\\strict excess, $\kd+\E=\V$};
+\node[lay=4.0cm] (n3) at (12.0,7.3) {\textbf{SD/Action, SD/Transport,}\\\textbf{SD/Representative}\\$\mathrm{GL}(d)\times\mathrm{GL}(v)$ normal forms};
+\node[lay=4.4cm] (s1) at (2.2,5.3) {\textbf{SD/ThreeHoles, SD/Polar,}\\\textbf{SD/PolarBound, SD/Quadric}\\kernel bounds, symmetric pairing};
+\node[lay=4.0cm] (s2) at (7.0,5.3) {\textbf{SD/Strata, SD/StratumUpper,}\\\textbf{SD/StratumLower}\\$\beta_3(v,r)$, $\beta_4(r)$};
+\node[lay=4.4cm] (s3) at (12.0,5.3) {\textbf{SD/Cubic, SD/SmallThree}\\\textbf{SD/Classification, SD/Components}\\positive cases, equidimensionality};
+\node[lay=4.4cm] (f1) at (2.2,3.3) {\textbf{SD/FibreEquation, SD/Rank0--4,}\\\textbf{SD/FibreRanks, SD/Jets,}\\\textbf{SD/Differential, SD/Smooth,}\\\textbf{SD/LocalGeometryBridge}};
+\node[lay=4.0cm] (f2) at (7.0,3.3) {\textbf{Fibre, Main}\\\textbf{Witness0, Witness6}\\corank $4$ and corank $6$ certificates};
+\node[lay=4.4cm] (f3) at (12.0,3.3) {\textbf{Audit.lean}\\135 declarations, axiom profile};
 \node[out=4.6cm] (o1) at (2.2,1.0) {\texttt{ccsd\_complete\_intersection\_}\\\texttt{iff\_in\_four}\\classification $\iff$ four pairs};
 \node[out=4.4cm] (o2) at (7.0,1.0) {Exact strata lists;\\$\dim\ker\mathrm{ins}(S)=36,27,23,20,20$};
 \node[out=4.4cm] (o3) at (12.0,1.0) {Rank $56$ (corank $4$), rank $54$ (corank $6$)\\determinant-$1$ minors, null spaces};
@@ -3291,16 +3280,18 @@ rank certificates, as reported by \texttt{Audit.lean}.}
 \draw[arr] (f2.south east) -- ++(0,-0.35) -| (o3.north west);
 \draw[arr] (f3.south) -- (o3.north);
 \end{tikzpicture}}
-\caption{Architecture of the $43$-module \texttt{Stage11CCSD} formalisation ($35$ principal
-modules shown across the four layers; $8$ auxiliary support modules---\texttt{Exterior},
-\texttt{FiberBound}, \texttt{GenericPoint}, \texttt{Pivot}, \texttt{Shift},
-\texttt{Shuffle}, \texttt{WitnessData}, \texttt{WitnessMatrix}---support these layers). The
-base layer fixes indexing, weights and the singles-off slice; the negative and positive layers
-export the classification $\kd+\E=\V$; the fibre layer records the exact $(4,4)$ kernel and
-fibre dimensions, the Jacobian criterion at the two witnesses, the separation of two
-$35$-dimensional minimal primes, and the two five-electron integral rank certificates. All modules compile against
-Lean~4.36.0 with no \texttt{sorry} and no \texttt{native\_decide}; \texttt{Audit.lean}
-reports the axiom base \texttt{[propext, Classical.choice, Quot.sound]} for $36$ declarations.}
+\caption{Architecture of the $39$-module \texttt{SD/} CCSD formalisation within the unified
+$135$-module v4 development ($35$ principal modules shown across the four layers; auxiliary
+support modules---\texttt{SD/ChartBridge}, \texttt{SD/Exterior}, \texttt{SD/FiberBound},
+\texttt{SD/GenericPoint}, \texttt{SD/Pivot}, \texttt{SD/Shift}, \texttt{SD/Shuffle},
+\texttt{SD/WitnessData}, \texttt{SD/WitnessMatrix}---support these layers). The base layer
+fixes indexing, weights and the singles-off slice; the negative and positive layers export the
+classification $\kd+\E=\V$; the fibre layer records the exact $(4,4)$ kernel and fibre
+dimensions, the Jacobian criterion at the two witnesses, the separation of two $35$-dimensional
+minimal primes, and the two five-electron integral rank certificates. All modules compile
+against Lean~4.36.0, Mathlib~v4.36.0, \texttt{chemlib@v0.29.0} and \texttt{FormalChem@v0.6.3}
+with no \texttt{sorry} and no \texttt{native\_decide}; \texttt{Audit.lean} reports the axiom
+base \texttt{[propext, Classical.choice, Quot.sound]} for $135$ declarations.}
 \label{fig:ccsd-pipeline}
 \end{figure}
 
@@ -3330,7 +3321,7 @@ follows from $\beta_3$ and the same declaration \leanm{stratum3\_dim} ($v$ any, 
 
 Table~\ref{tab:ccsd-corr} maps every numbered statement of Part~II to its kernel
 declarations. Module names are relative to
-\texttt{lean/Conjectures/CoupledCluster/Stage11CCSD/}.
+\texttt{lean/FormalChemResearch/CoupledCluster/}.
 
 {\footnotesize\raggedright
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
@@ -3346,17 +3337,16 @@ Statement & Kernel declarations (continued) \\
 \bottomrule
 \endfoot
 Definitions~\ref{def:ccsd-variety}--\ref{def:ccsd-ci}
- & \leanm{ccsdEquations}, \leanm{mem\_iff\_exterior}, \leanm{weight},
+ & \leanm{ccsdEquations}, \leanm{ccsdIdeal}, \leanm{mem\_iff\_exterior}, \leanm{weight},
    \leanm{ccsd\_weighted\_homogeneous}, \leanm{wedge\_weighted},
-   \leanm{exterior\_weighted}, \leanm{ccsd\_33\_totalDegree},
-   \leanm{IsCompleteIntersection}, \leanm{ccsd\_33\_ideal} \\
+   \leanm{exterior\_weighted}, \leanm{IsCompleteIntersection}, \leanm{ccsd\_33\_ideal} \\
 Corollary~\ref{cor:ccsd-equidim}
  & \leanm{isolate\_component}, \leanm{local\_height\_bound},
    \leanm{component\_dim\_lower}, \leanm{ccsd\_equidimensional} \\
 Section~\ref{sec:ccsd-negative}, Example~\ref{ex:ccsd-55}
- & \leanm{ccsd\_not\_ci\_of\_eqs\_gt\_vars}, \leanm{restrictedEquations},
-   \leanm{restricted\_eq}, \leanm{singles\_off\_lower},
-   \leanm{ccsd\_excess\_of\_singles\_off}, \leanm{exists\_excess\_component} \\
+ & \leanm{ccsd\_not\_ci\_of\_eqs\_gt\_vars}, \leanm{restricted\_eq},
+   \leanm{singles\_off\_lower}, \leanm{singles\_off\_dim},
+   \leanm{ccsd\_excess\_of\_singles\_off}, \leanm{ccsd\_excess\_component} \\
 Proposition~\ref{prop:ccsd-singles-off}
  & \leanm{ccsd\_singles\_off\_eq\_ccd}, \leanm{singles\_off\_triple},
    \leanm{singles\_off\_quad}, \leanm{singles\_off\_step} \\
@@ -3369,26 +3359,25 @@ Theorems~\ref{thm:ccsd-classification}--\ref{thm:ccsd-excess}
    \leanm{ccsd\_not\_ci\_outside\_four} \\
 Section~\ref{sec:ccsd-setup}, Proposition~\ref{prop:ccsd-singles-off}
  & \leanm{card\_var}, \leanm{card\_eqIndex}, \leanm{card\_exc},
-   \leanm{singlesSubspace}, \leanm{singlesSubspace\_finrank} \\
+   \leanm{singles\_off\_three}, \leanm{singles\_off\_dim} \\
 Definitions~\ref{def:ccsd-stratum} and the action
- & \leanm{action}, \leanm{action\_wedge}, \leanm{action\_left\_kernel},
-   \leanm{singleMatrix}, \leanm{normal4}, \leanm{diag\_rank},
+ & \leanm{action\_wedge}, \leanm{action\_left\_kernel}, \leanm{action\_raw},
+   \leanm{raw\_rank}, \leanm{raw\_injective}, \leanm{normal4}, \leanm{diag\_rank},
    \leanm{stratum3\_nonempty}, \leanm{stratum4\_nonempty},
-   \leanm{multiplySingle}, \leanm{rank\_inc}, \leanm{incMatrix},
-   \leanm{inc\_entry}, \leanm{pairing}, \leanm{pairing\_symm},
-   \leanm{pairing\_injective}, \leanm{restrictedHessian},
-   \leanm{HessianRank} \\
+   \leanm{rank\_inc}, \leanm{inc\_entry}, \leanm{pairing\_symm},
+   \leanm{pairing\_injective}, \leanm{hessian\_transport}, \leanm{hessian\_bound},
+   \leanm{form\_rank}, \leanm{sound} \\
 Section~\ref{sec:ccsd-d3}, Theorem~\ref{thm:ccsd-strata3}
- & \leanm{recenter}, \leanm{recenterEquiv}, \leanm{recenter\_S},
-   \leanm{recenter\_D}, \leanm{recenter\_centered}, \leanm{exterior\_three},
+ & \leanm{recenter\_S}, \leanm{recenter\_D}, \leanm{recenter\_centered},
    \leanm{ccsd\_three\_fibre\_ranks}, \leanm{rank\_inc},
-   \leanm{stratumBound3}, \leanm{stratum3\_dim}, \leanm{three\_stratum\_upper},
+   \leanm{stratum3\_dim}, \leanm{three\_stratum\_upper},
    \leanm{rank\_patch\_lower}, \leanm{ccsd\_34\_strata},
-   \leanm{ccsd\_35\_strata}, \leanm{ranks34}, \leanm{ranks35} \\
+   \leanm{ccsd\_35\_strata}, \leanm{ranks34}, \leanm{ranks35},
+   \leanm{stratum4\_dim} \\
 Theorems~\ref{thm:ccsd-fibre44}, \ref{thm:ccsd-44-fibre}, \ref{thm:ccsd-44-strata}
- & \leanm{fibre44}, \leanm{ev\_inc}, \leanm{ev3}, \leanm{ev4},
-   \leanm{orthogonal}, \leanm{associate44}, \leanm{exists\_pair},
-   \leanm{quad\_not\_on\_kernel}, \leanm{ccsd\_44\_fibre\_ranks},
+ & \leanm{fibre44}, \leanm{ev\_inc}, \leanm{orthogonal}, \leanm{associate44},
+   \leanm{exists\_pair}, \leanm{quad\_not\_on\_kernel}, \leanm{pairing\_symm},
+   \leanm{kernel\_lower}, \leanm{eval\_quadratic}, \leanm{ccsd\_44\_fibre\_ranks},
    \leanm{dual\_bound}, \leanm{bound\_one}, \leanm{bound\_two},
    \leanm{contraction\_three}, \leanm{kernel\_bound},
    \leanm{FibreCertificate}, \leanm{FibreCertificate.sound},
@@ -3400,12 +3389,12 @@ Lemma~\ref{lem:krull-lower}, equation~\eqref{eq:ccsd-trdeg}
  & \leanm{ccsd\_krull\_lower}, \leanm{zero\_mem}, \leanm{origin\_height\_ge},
    \leanm{trunc\_lt}, \leanm{krullDim\_zeroLocus\_lower},
    \leanm{krull\_upper\_of\_generic}, \leanm{trdeg\_ccsd},
-   \leanm{trdeg\_matrix}, \leanm{trdeg\_linear\_bound} \\
+   \leanm{trdeg\_matrix}, \leanm{trdeg\_linear\_bound}, \leanm{linear\_extend} \\
 Theorems~\ref{thm:ccsd-33}, \ref{thm:ccsd-34-35}, \ref{thm:ccsd-44}
  & \leanm{ccsd\_33\_cubic\_irreducible}, \leanm{ccsd\_33\_geometrically\_irreducible},
-   \leanm{ccsd\_33\_totalDegree}, \leanm{ccsd\_33\_dimension},
+   \leanm{ccsd\_33\_dimension},
    \leanm{ccsd\_33\_complete\_intersection}, \leanm{irreducible\_wedge33},
-   \leanm{eq\_full33}, \leanm{opposite33}, \leanm{ccsd\_33\_ideal},
+   \leanm{eq\_full33}, \leanm{ccsd\_33\_ideal},
    \leanm{ccsd\_34\_dimension}, \leanm{ccsd\_35\_dimension},
    \leanm{ccsd\_34\_complete\_intersection}, \leanm{ccsd\_35\_complete\_intersection},
    \leanm{ccsd\_three\_upper}, \leanm{kernel\_three\_bound},
@@ -3414,43 +3403,45 @@ Theorems~\ref{thm:ccsd-33}, \ref{thm:ccsd-34-35}, \ref{thm:ccsd-44}
    \leanm{ccsd\_44\_upper}, \leanm{generic\_44\_bound}, \leanm{top\_ranks44},
    \leanm{quad\_not\_on\_kernel}, \leanm{stratum4\_nonempty} \\
 Corollary~\ref{cor:ccsd-two}, Theorem~\ref{thm:ccsd-smooth}
- & \leanm{ccsd\_44\_smooth\_witnesses}, \leanm{point0}, \leanm{point4},
+ & \leanm{ccsd\_44\_smooth\_witnesses}, \leanm{zero\_smooth}, \leanm{full\_smooth},
    \leanm{jacobian\_full}, \leanm{S4\_square}, \leanm{zeroD0}, \leanm{zeroT4},
    \leanm{zeroQ4}, \leanm{ker4}, \leanm{dQ4}, \leanm{dQ0},
-   \leanm{ccsd\_44\_tangent\_dim}, \leanm{Four.equationPoint}, \leanm{Four.reducedPoint},
+   \leanm{ccsd\_44\_tangent\_dim},
    \leanm{ccsd\_44\_local\_dimension}, \leanm{ccsd\_44\_jacobian\_criterion},
    \leanm{ccsd\_44\_reduced\_local\_dimension}, \leanm{ccsd\_44\_reduced\_jacobian\_criterion},
    \leanm{ccsd\_44\_mem\_reduced\_tangent}, \leanm{ccsd\_44\_witness\_geometry},
-   \leanm{Four.fullClosure}, \leanm{ccsd\_44\_full\_stratum}, \leanm{ccsd\_44\_zero\_stratum},
+   \leanm{ccsd\_44\_full\_stratum}, \leanm{ccsd\_44\_zero\_stratum},
    \leanm{ccsd\_44\_dense\_stratum}, \leanm{ccsd\_44\_component\_location},
    \leanm{cubicDet}, \leanm{cubicDet\_forces\_singles\_off}, \leanm{cubicDet\_point0},
    \leanm{cubicDet\_fullClosure}, \leanm{ccsd\_44\_separate\_witnesses},
    \leanm{ccsd\_44\_two\_components} \\
 Theorem~\ref{thm:ccsd-44-fibredim}
- & \leanm{Four.doublesFibre}, \leanm{ccsd\_44\_fibre\_nonempty},
+ & \leanm{ccsd\_44\_fibre\_nonempty}, \leanm{fibre\_upper}, \leanm{fibre\_lower},
    \leanm{ccsd\_44\_fibre\_codimension}, \leanm{ccsd\_44\_fibre\_dimension} \\
 Theorems~\ref{thm:ccsd-X0}--\ref{thm:ccsd-X6}, Proposition~\ref{prop:ccsd-extension}
  & \leanm{z511\_rank\_B\_ge\_56\_witness},
-   \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness}, \leanm{coord},
-   \leanm{z511FiberMatrix}, \leanm{q410}, \leanm{Z410},
-   \leanm{MinorCertificate}, \leanm{MinorCertificate.rank\_lower},
-   \leanm{MinorCertificate.det\_eq\_one}, \leanm{det\_symplectic},
-   \leanm{determinant}, \leanm{rank\_upper}, \leanm{X0.rank}, \leanm{X6.rank},
-   \leanm{rank} \\
+   \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness},
+   \leanm{z511FiberMatrix}, \leanm{fibre\_nullity}, \leanm{z511\_ccsd\_fibre\_obstruction},
+   \leanm{Witness0.on\_base}, \leanm{Witness0.entries\_eq}, \leanm{Witness0.determinant},
+   \leanm{Witness0.rank}, \leanm{Witness6.on\_base}, \leanm{Witness6.entries\_eq},
+   \leanm{Witness6.determinant}, \leanm{Witness6.rank}, \leanm{on\_base},
+   \leanm{entries\_eq}, \leanm{determinant}, \leanm{rank} \\
 \end{longtable}}
 
 \paragraph{Recorded small identities.} All paths in this paragraph are relative to
-\leanfile{lean/Conjectures/CoupledCluster/Stage11CCSD/} (full repository paths). The two
-integral principal minors at $(5,6)$ have determinant $1$ (\leanfile{Minor.lean},
-\leanm{MinorCertificate.det\_eq\_one}); the witnesses $X_0$, $X_6$ and their null-space
-columns are in \leanfile{Z511X0.lean} and \leanfile{Z511X6.lean}, on the base locus
-\leanfile{Fiber.lean} (\leanm{Z410} and \leanm{z511FiberMatrix}); the null-space certificates
-have $4$ and $6$ columns respectively, and the rank squeezing gives coranks $4$ and $6$. The
-small integer identities for the witnesses at $(4,4)$ are in \leanfile{WitnessData.lean} and
-\leanfile{WitnessMatrix.lean}; the fibre data for ranks $0$--$4$ are in
-\leanfile{Rank0.lean}--\leanfile{Rank4.lean} with \leanfile{FibreRanks.lean}; the values
-\leanm{ranks34}, \leanm{ranks35} are in \leanfile{SmallThree.lean} and \leanm{ranks44} is in
-\leanfile{Classification.lean}.
+\leanfile{lean/FormalChemResearch/CoupledCluster/}. The two integral principal minors at
+$(5,6)$ have determinant $1$ (\leanfile{Witness0.lean}, \leanfile{Witness6.lean}:
+\leanm{Witness0.determinant}, \leanm{Witness6.determinant}); the witnesses $X_0$, $X_6$ and
+their entries are in \leanfile{Witness0.lean} and \leanfile{Witness6.lean}, on the base locus
+\leanfile{Fibre.lean} (\leanm{z511FiberMatrix}, \leanm{OnBase}); the rank statements
+(\leanm{Witness0.rank}, \leanm{Witness6.rank}) and the public theorems
+\leanm{z511\_rank\_B\_ge\_56\_witness}, \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness} are in
+\leanfile{Main.lean}; the null-space dimensions follow from \leanm{fibre\_nullity} in
+\leanfile{Classification.lean}. The small integer identities for the witnesses at $(4,4)$ are
+in \leanfile{SD/WitnessData.lean} and \leanfile{SD/WitnessMatrix.lean}; the fibre data for
+ranks $0$--$4$ are in \leanfile{SD/Rank0.lean}--\leanfile{SD/Rank4.lean} with
+\leanfile{SD/FibreRanks.lean}; the values \leanm{ranks34}, \leanm{ranks35} are in
+\leanfile{SD/SmallThree.lean} and \leanm{ranks44} is in \leanfile{SD/Classification.lean}.
 
 \subsection{Declaration index}\label{app:decls}
 
@@ -3459,52 +3450,51 @@ small integer identities for the witnesses at $(4,4)$ are in \leanfile{WitnessDa
 \begin{minipage}[t]{8.0cm}
 \raggedright
 \leanm{ccsd\_complete\_intersection\_iff\_in\_four} (\leanfile{Classification.lean})\\
-\leanm{ccsd\_krullDim\_iff\_in\_four} (\leanfile{Complete.lean})\\
-\leanm{ccsd\_strict\_excess\_outside\_four} (\leanfile{Complete.lean})\\
-\leanm{ccsd\_not\_ci\_outside\_four} (\leanfile{Negative.lean})\\
-\leanm{ccsd\_not\_ci\_of\_eqs\_gt\_vars} (\leanfile{Negative.lean})\\
-\leanm{ccsd\_excess\_of\_singles\_off} (\leanfile{Negative.lean})\\
-\leanm{triples\_dominate} (\leanfile{Negative.lean})\\
-\leanm{triples\_quads\_le} (\leanfile{Negative.lean})\\
-\leanm{ccsd\_krull\_lower} (\leanfile{Negative.lean})\\
-\leanm{singles\_off\_lower} (\leanfile{Negative.lean})\\
-\leanm{ccsd\_singles\_off\_eq\_ccd} (\leanfile{Singles.lean})\\
-\leanm{singles\_off\_three} (\leanfile{Singles.lean})\\
-\leanm{IsCompleteIntersection} (\leanfile{Negative.lean})\\
-\leanm{ccsd\_weighted\_homogeneous} (\leanfile{Equations.lean})\\
-\leanm{ccsd\_equidimensional} (\leanfile{Components.lean})\\
-\leanm{ccsd\_44\_equidimensional} (\leanfile{Components.lean})\\
-\leanm{ccsd\_33\_geometrically\_irreducible} (\leanfile{Cubic.lean})\\
-\leanm{ccsd\_33\_cubic\_irreducible} (\leanfile{Cubic.lean})\\
-\leanm{ccsd\_33\_totalDegree} (\leanfile{Complete.lean})\\
+\leanm{ccsd\_krullDim\_iff\_in\_four} (\leanfile{Classification.lean})\\
+\leanm{ccsd\_strict\_excess\_outside\_four} (\leanfile{SD/Complete.lean})\\
+\leanm{ccsd\_not\_ci\_outside\_four} (\leanfile{SD/Negative.lean})\\
+\leanm{ccsd\_not\_ci\_of\_eqs\_gt\_vars} (\leanfile{SD/Negative.lean})\\
+\leanm{ccsd\_excess\_of\_singles\_off} (\leanfile{SD/Negative.lean})\\
+\leanm{triples\_dominate} (\leanfile{SD/Negative.lean})\\
+\leanm{triples\_quads\_le} (\leanfile{SD/Negative.lean})\\
+\leanm{ccsd\_krull\_lower} (\leanfile{SD/Negative.lean})\\
+\leanm{singles\_off\_lower} (\leanfile{SD/Negative.lean})\\
+\leanm{ccsd\_singles\_off\_eq\_ccd} (\leanfile{SD/Singles.lean})\\
+\leanm{singles\_off\_three} (\leanfile{SD/Singles.lean})\\
+\leanm{IsCompleteIntersection} (\leanfile{SD/Negative.lean})\\
+\leanm{ccsd\_weighted\_homogeneous} (\leanfile{SD/Equations.lean})\\
+\leanm{ccsd\_equidimensional} (\leanfile{SD/Components.lean})\\
+\leanm{ccsd\_44\_equidimensional} (\leanfile{SD/Components.lean})\\
+\leanm{ccsd\_33\_geometrically\_irreducible} (\leanfile{SD/Cubic.lean})\\
+\leanm{ccsd\_33\_cubic\_irreducible} (\leanfile{SD/Cubic.lean})\\
+\leanm{ccsd\_33\_complete\_intersection} (\leanfile{SD/Cubic.lean})\\
 \end{minipage}\hspace{0.6em}%
 \begin{minipage}[t]{8.0cm}
 \raggedright
-\leanm{ccsd\_33\_dimension} (\leanfile{Cubic.lean})\\
-\leanm{ccsd\_34\_dimension} (\leanfile{SmallThree.lean})\\
-\leanm{ccsd\_35\_dimension} (\leanfile{SmallThree.lean})\\
-\leanm{ccsd\_44\_dimension} (\leanfile{Classification.lean})\\
-\leanm{ccsd\_44\_upper} (\leanfile{Classification.lean})\\
-\leanm{ccsd\_44\_smooth\_witnesses} (\leanfile{Smooth.lean})\\
-\leanm{ccsd\_44\_fibre\_ranks} (\leanfile{FibreRanks.lean})\\
-\leanm{ccsd\_44\_fibre\_dimension}, \leanm{ccsd\_44\_jacobian\_criterion} (\leanfile{LocalGeometryBridge.lean})\\
-\leanm{ccsd\_44\_component\_location}, \leanm{ccsd\_44\_two\_components} (\leanfile{LocalGeometryBridge.lean})\\
-\leanm{ccsd\_three\_fibre\_ranks} (\leanfile{FibreRanks.lean})\\
-\leanm{stratum3\_dim}, \leanm{stratum4\_dim} (\leanfile{StratumLower.lean})\\
-\leanm{ccsd\_34\_strata}, \leanm{ccsd\_35\_strata}, \leanm{ccsd\_44\_strata} (\leanfile{Strata.lean})\\
-\leanm{ccsd\_44\_top\_strata} (\leanfile{Strata.lean})\\
-\leanm{fibre44} (\leanfile{FibreEquation.lean})\\
-\leanm{quad\_not\_on\_kernel} (\leanfile{Quadric.lean})\\
-\leanm{kernel\_bound}, \leanm{dualBound} (\leanfile{PolarBound.lean})\\
-\leanm{kernel\_three\_bound} (\leanfile{ThreeHoles.lean})\\
-\leanm{z511\_rank\_B\_ge\_56\_witness} (\leanfile{Z511X0.lean})\\
-\leanm{z511\_corank6\_rank\_B\_ge\_54\_witness} (\leanfile{Z511X6.lean})\\
-\leanm{z511FiberMatrix} (\leanfile{Fiber.lean})\\
-\leanm{MinorCertificate.det\_eq\_one} (\leanfile{Minor.lean})\\
+\leanm{ccsd\_33\_dimension} (\leanfile{SD/Cubic.lean})\\
+\leanm{ccsd\_34\_dimension} (\leanfile{SD/SmallThree.lean})\\
+\leanm{ccsd\_35\_dimension} (\leanfile{SD/SmallThree.lean})\\
+\leanm{ccsd\_44\_dimension} (\leanfile{SD/Classification.lean})\\
+\leanm{ccsd\_44\_upper} (\leanfile{SD/Classification.lean})\\
+\leanm{ccsd\_44\_smooth\_witnesses} (\leanfile{SD/Smooth.lean})\\
+\leanm{ccsd\_44\_fibre\_ranks} (\leanfile{SD/FibreRanks.lean})\\
+\leanm{ccsd\_44\_fibre\_dimension}, \leanm{ccsd\_44\_jacobian\_criterion} (\leanfile{SD/LocalGeometryBridge.lean})\\
+\leanm{ccsd\_44\_component\_location}, \leanm{ccsd\_44\_two\_components} (\leanfile{SD/LocalGeometryBridge.lean})\\
+\leanm{ccsd\_three\_fibre\_ranks} (\leanfile{SD/FibreRanks.lean})\\
+\leanm{stratum3\_dim}, \leanm{stratum4\_dim} (\leanfile{SD/StratumLower.lean})\\
+\leanm{ccsd\_34\_strata}, \leanm{ccsd\_35\_strata}, \leanm{ccsd\_44\_strata} (\leanfile{SD/Strata.lean})\\
+\leanm{ccsd\_44\_top\_strata} (\leanfile{SD/Strata.lean})\\
+\leanm{fibre44} (\leanfile{SD/FibreEquation.lean})\\
+\leanm{quad\_not\_on\_kernel} (\leanfile{SD/Quadric.lean})\\
+\leanm{kernel\_bound}, \leanm{dual\_bound} (\leanfile{SD/PolarBound.lean})\\
+\leanm{kernel\_three\_bound} (\leanfile{SD/ThreeHoles.lean})\\
+\leanm{z511\_rank\_B\_ge\_56\_witness}, \leanm{z511\_corank6\_rank\_B\_ge\_54\_witness} (\leanfile{Main.lean})\\
+\leanm{z511FiberMatrix}, \leanm{OnBase} (\leanfile{Fibre.lean})\\
+\leanm{Witness0.determinant}, \leanm{Witness6.determinant} (\leanfile{Witness0.lean}, \leanfile{Witness6.lean})\\
 \end{minipage}
 \par\smallskip
 \captionof{table}{Declaration index for the CCSD development: short names, unique within the
-development; modules are relative to \leanfile{lean/Conjectures/CoupledCluster/Stage11CCSD/}.}
+development; modules are relative to \leanfile{lean/FormalChemResearch/CoupledCluster/}.}
 \label{tab:decls}
 \end{center}
 
@@ -3574,9 +3564,9 @@ condition and is not assumed.
 Project supervision and scholarly responsibility rest with Keqin Hu (Oasis Era,
 \texttt{hkq@lvzhou.tech}). We thank the large language models that participated in the exploration
 and formalisation, and the Mathlib maintainers for the algebraic-geometry and Krull-dimension
-infrastructure on which the dimension layer rests. The two source developments and their Lean
-modules are archived publicly at \url{https://github.com/FormalChem/FormalChem-Research}; the
-pre-consolidation snapshots of the two source preprints are preserved in the tag
+infrastructure on which the dimension layer rests. The unified v4 development lives at
+\texttt{lean/FormalChemResearch/CoupledCluster/} in \url{https://github.com/FormalChem/FormalChem-Research};
+the pre-consolidation snapshots of the two source preprints are preserved in the tag
 \texttt{v3.1-pre-consolidation-archive}.
 
 {\small

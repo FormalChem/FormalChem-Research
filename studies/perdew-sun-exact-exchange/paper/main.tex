@@ -83,14 +83,16 @@ verification review: Keqin~Hu (\ManuscriptAffiliation, \ManuscriptEmail).
 Prepared with AI-assisted proof exploration, \textsf{Lean}~4 formalization,
 manuscript drafting, and independent cross-model technical auditing by
 \textbf{Claude, Gemini, and GPT}; Keqin~Hu assumes full scientific and academic
-responsibility for all claims and proofs.  The self-contained formal
-developments are publicly archived at \RepoURL{} under
-\texttt{studies/perdew-sun-exact-exchange/workspaces/}:
-\texttt{Stage8Universal/} ($D=128$ and $D=512$ universal certificates;
-archived in the tag \texttt{v3.0-pre-overhaul-archive}, with sibling pointer
-\texttt{workspaces/Stage8Universal.ARCHIVE.md}),
-\texttt{Stage8N2Sharp/} (exact two-electron constant), and
-\texttt{Stage7CClosure/} (all-rank and compact-operator framework).}\\[2pt]
+responsibility for all claims and proofs.  The v4 root library lives at
+\texttt{lean/FormalChemResearch/PerdewSunFx/} in \RepoURL{} ($1{,}235$ modules,
+$87{,}134$ lines, $6{,}781$ audited declarations) and unconditionally closes the
+$D=128$ universal certificate, the sub-120 companion and the exact two-electron
+constant; the higher-resolution $D=512$ companion
+(\texttt{studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/},
+$3{,}585$-module closure) and the Stage~7C framework are preserved in the
+immutable tags \texttt{v3.0-pre-overhaul-archive} / \texttt{v3.2-legacy-archive}
+and \texttt{v2.0-pre-cleanup-archive}, respectively, and were not re-run in the
+v4 root library.}\\[2pt]
 \small \ManuscriptAffiliation \quad$\cdot$\quad \ManuscriptEmail}
 
 \date{\today}
@@ -145,21 +147,25 @@ determinants to four classes of positive contractions:
   $\beta=6$, $D=128,512$, the angular chart (Eq.~S38) and the control
   inequality (Eq.~39). It re-encodes Li's Gram factors and uses a new
   piecewise-quintic Bernstein profile witness with a rigorous error budget.
-  The $3{,}585$-module $D=512$ closure was compiled in cached batches,
-  then audited ($248{,}610$ declarations); its $18{,}624$ root boxes
-  have $39{,}315$ kernel-checked leaves.
-  An intermediate $D=128$ certificate ($204$ Stage~8 modules, $21{,}498$
-  audited declarations, $1{,}200$ root boxes and $4{,}316$ leaves) proves
+  In the v4 root library \texttt{FormalChemResearch.PerdewSunFx}
+  ($1{,}235$ modules, $87{,}134$ lines, $6{,}781$ audited declarations:
+  $9$ axiom-free and $6{,}772$ standard-only), the $D=128$ certificate is
+  unconditionally closed ($1{,}200$ root boxes and $4{,}316$ leaves): it proves
   $C < 1.091996806736$,
-  $C/2^{1/3} < 0.866718439880$, and $\Fx < 1.173526710847$.
+  $C/2^{1/3} < 0.866718439880$, and $\Fx < 1.173526710847$. The tighter
+  $D=512$ companion ($3{,}585$-module closure, $248{,}610$ audited declarations,
+  $18{,}624$ root boxes and $39{,}315$ kernel-checked leaves) is preserved in
+  the immutable archive tags \texttt{v3.0-pre-overhaul-archive} /
+  \texttt{v3.2-legacy-archive} and was not re-run in the v4 root library.
 \item \textbf{Exact two-electron sharp constant
   (Theorem~\ref{thm:stage8-n2}).}
-  \texttt{Stage8N2Sharp} kernel-formalizes Li's two-electron argument
-  (Eqs.~51--56, 62--64) for $C_2=C_1$ and separately proves
-  $C_1 > 1.091817185$ using a Bernstein trial density. The result covers
+  \texttt{Sharp.sharp\_constant} in the v4 root library kernel-formalizes
+  Li's two-electron argument (Eqs.~51--56, 62--64) for $C_2=C_1$ and separately
+  proves $C_1 > 1.091817185$ using a Bernstein trial density (the same
+  development as the archived \texttt{Stage8N2Sharp} companion: $19$ audited
+  modules, $476$ declarations). The result covers
   arbitrary complex orthonormal orbital pairs satisfying the hypotheses of Theorem~\ref{thm:stage8-n2}, non-radial same-spin
-  determinants, and doubly occupied states ($19$ audited modules, $476$
-  declarations).  The development proves equality of the two variational
+  determinants, and doubly occupied states.  The development proves equality of the two variational
   suprema and the stated rational lower bound; it does not prove attainment
   or a closed-form numerical identification of $C_1$.
 \end{enumerate}
@@ -172,8 +178,12 @@ formalization of the scale-covariant complex Hermitian Schur--Bochner duality
 framework ($37$ PSD spectral blocks, $1{,}997$-knot piecewise-linear profile,
 high-precision signed fixed-point interval arithmetic with exact polynomial evaluation
 and variable-order Chebyshev--Lobatto collocation, $133/133$ temporal bands
-and $18{,}057/18{,}057$ leaves) and is now superseded numerically by Stage~8.
-All Stage~8 and Stage~7C developments depend only on
+and $18{,}057/18{,}057$ leaves); it is preserved in the immutable tag
+\texttt{v2.0-pre-cleanup-archive}, was not re-run in the v4 root library, and
+is superseded numerically by Stage~8.  The v4 root library also keeps the
+sub-120 companion \texttt{Sub120.exchange\_of\_interior} (unconditional;
+$\Cpol \le 1.1158556$, $\Fx < 1.20$). All Stage~8, sub-120 and Stage~7C
+developments depend only on
 $\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$, with no
 unproved steps, custom axioms, or computational-reflection axioms.
 
@@ -185,19 +195,22 @@ many-body Lieb--Oxford constant $C_{\mathrm{LO}}$.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-The Stage~8 bounds are unconditional kernel theorems in Lean~4.36.0:
-the universal $D=128,512$ certificate proves the all-rank and compact-operator
-bounds, and the two-electron development proves $C_2=C_1>1.091817185$. Both
-use only the standard axioms
+In the v4 root library \texttt{lean/FormalChemResearch/PerdewSunFx}
+($1{,}235$ modules, $87{,}134$ lines, $6{,}781$ audited declarations), the
+$D=128$ universal certificate unconditionally proves the all-rank and
+compact-operator bounds $C < 1.091996806736$, $C/2^{1/3} < 0.866718439880 <
+0.867$ and $\Fx < 1.173526710847 < 1.174$; \texttt{Sharp.sharp\_constant} proves
+$C_2=C_1>1.091817185$; and \texttt{Sub120.exchange\_of\_interior} proves the
+sub-120 bound. All use only the standard axioms
 $\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$ with no
-unproved steps, custom axioms, or computational-reflection axioms. The Stage~8
-universal source tree is archived in the tag
-\texttt{v3.0-pre-overhaul-archive} with sibling pointer
-\texttt{workspaces/Stage8Universal.ARCHIVE.md}; the verification records remain
-in \texttt{evidence/Stage8Universal/Verification.txt} ($D=128$) and
-\texttt{evidence/Stage8Universal/Verification.D512.txt} ($D=512$). The earlier
-Stage~7C framework remains the all-rank and compact-operator formalization of
-the Schur--Bochner duality and is superseded numerically by Stage~8; the
+unproved steps, custom axioms, or computational-reflection axioms. The tighter
+$D=512$ companion ($3{,}585$-module closure, $C < 1.091839549855$) is archived
+in the tags \texttt{v3.0-pre-overhaul-archive} / \texttt{v3.2-legacy-archive}
+(sibling pointer \texttt{workspaces/Stage8Universal.ARCHIVE.md}; records in
+\texttt{evidence/Stage8Universal/Verification.txt} ($D=128$) and
+\texttt{Verification.D512.txt} ($D=512$)) and was not re-run in the v4 root
+library. The earlier Stage~7C framework is archived in the tag
+\texttt{v2.0-pre-cleanup-archive} and is superseded numerically by Stage~8; the
 non-Lean C++17/\texttt{Arb} record is a separate result. Neither its verifier
 nor Li's external verifier is in the trusted computing base. The human semantic matching of the
 formal definitions to the Kohn--Sham exchange functional is not
@@ -366,18 +379,24 @@ constant:
   $3{,}585$-module closure ($3{,}555$ $D=512$ modules plus $30$ shared
   prerequisites) contains $248{,}610$ kernel-audited declarations; the $D=512$
   partition has $18{,}624$ root boxes and $39{,}315$ kernel-checked leaves.
-  The intermediate $D=128$ certificate ($204$ Stage~8 modules, $21{,}498$
-  audited declarations, $1{,}200$ root boxes and $4{,}316$ leaves) proves
+  In the v4 root library (\texttt{lean/FormalChemResearch/PerdewSunFx/},
+  $1{,}235$ modules, $87{,}134$ lines, $6{,}781$ audited declarations) the
+  $D=128$ certificate is unconditionally closed ($1{,}200$ root boxes and
+  $4{,}316$ leaves): it proves
   $C < 1.091996806736$,
-  $C/2^{1/3} < 0.866718439880$, and $\Fx < 1.173526710847$.
+  $C/2^{1/3} < 0.866718439880$, and $\Fx < 1.173526710847$. The $D=512$
+  companion is preserved in the immutable tags
+  \texttt{v3.0-pre-overhaul-archive} / \texttt{v3.2-legacy-archive} and was
+  not re-run in the v4 root library.
 \item \textbf{Stage~8 exact two-electron sharp constant
   (Theorem~\ref{thm:stage8-n2}, Section~\ref{sec:stage8}).}
   The development formalizes Li's proof of $C_2=C_1$ and gives a separate
   Bernstein trial-density lower bound $C_1 > 1.091817185$, covering arbitrary complex orthonormal
   orbital pairs (with the $L^2$, orthonormality, and $\rho^{4/3}\in L^1(\R^3)$
   hypotheses of Theorem~\ref{thm:stage8-n2}), non-radial same-spin
-  determinants, and doubly occupied states ($19$ audited modules, $476$
-  declarations).
+  determinants, and doubly occupied states (\texttt{Sharp.sharp\_constant} in
+  the v4 root library; archived \texttt{Stage8N2Sharp} companion: $19$ audited
+  modules, $476$ declarations).
 \item \textbf{Stage~7C end-to-end pure \LeanV{} kernel certification and
   continuous-operator formalization
   (Theorems~\ref{thm:targets}--\ref{thm:compact-operator},
@@ -397,7 +416,8 @@ constant:
   monotone-convergence/Fatou bridge---is checked strictly inside the \LeanV{}
   kernel across $5{,}237$ modules ($227{,}270$ lines) and $122{,}460$ audited
   declarations under $\{\mathrm{propext},\mathrm{Classical.choice},
-  \mathrm{Quot.sound}\}$.  The bound extends from finite-rank Pauli 1-RDMs
+  \mathrm{Quot.sound}\}$ (archived in the immutable tag
+  \texttt{v2.0-pre-cleanup-archive}; not re-run in the v4 root library).  The bound extends from finite-rank Pauli 1-RDMs
   (arbitrary finite $N$) to countable-rank Pauli 1-RDMs, trace-class 1-RDMs
   (automatically discharging a.e.\ finiteness), and compact or trace-class
   positive self-adjoint operators $0 \le T \le 1$ on $L^2(\R^3,\C)$ via a
@@ -813,6 +833,19 @@ In the extended-real inequalities, real constants are embedded by
 The Bochner statements follow from the extended-real ones by the
 integrability and conversion results of Section~\ref{sec:trace-class}.
 \end{theorem}
+
+\begin{remark}[Verification status in the v4 root library]
+\label{rem:stage8-v4-status}
+In the v4 root library \code{FormalChemResearch.PerdewSunFx}, the $D=128$ case
+of Theorem~\ref{thm:stage8-universal} is unconditionally kernel-checked
+(\code{D128.global\_bound}, \code{D128.certified\_constants},
+\code{D128.fx\_lt\_1174\_unconditional}, \code{D128.exchange},
+\code{D128.spectral}, \code{D128.trace\_class}, \code{D128.compact} in
+\code{Main.lean}); the $D=512$ case is the archived companion
+(\code{Stage8Universal/D512/Main.lean} in the immutable tags
+\code{v3.0-pre-overhaul-archive} / \code{v3.2-legacy-archive}) and was not
+re-run in the v4 root library.
+\end{remark}
 
 % ===========================================================================
 \section{The Scale-Covariant Complex Schur--Bochner Duality Framework}
@@ -1275,21 +1308,26 @@ Theorem~\ref{thm:compact-operator}.
 % ===========================================================================
 
 Stage~8 supersedes Stage~7C numerically while retaining the same zero-oracle
-kernel discipline.  It consists of two developments: one for the exact
-two-electron constant and one for the universal $D=128$ and $D=512$
-certificates (the latter archived in the tag
-\texttt{v3.0-pre-overhaul-archive}, cf.\
-\texttt{workspaces/Stage8Universal.ARCHIVE.md}).  Both build against
-\textbf{\LeanV{}} and \textbf{Mathlib~v4.36.0} under the same strict flags and
-are audited by dedicated verification drivers that scan sources and run
-the axiom audit over every declaration. The reported $D=512$ build was
-performed in cached batches (Section~\ref{sec:verification}).
+kernel discipline.  It consists of the exact two-electron constant and the
+universal $D=128$ and $D=512$ certificates.  In the v4 root library
+(\code{lean/FormalChemResearch/PerdewSunFx/}) the $D=128$ certificate
+(\code{Main.lean}) and the two-electron constant (\code{Sharp/}) are
+unconditionally kernel-checked, together with the sub-120 companion
+(\code{Sub120/}); the $D=512$ companion is preserved in the immutable tags
+\texttt{v3.0-pre-overhaul-archive} / \texttt{v3.2-legacy-archive} (cf.\
+\texttt{workspaces/Stage8Universal.ARCHIVE.md}) and was not re-run in the v4
+root library.  All build against \textbf{\LeanV{}}, \textbf{Mathlib~v4.36.0},
+\textbf{\code{chemlib@v0.29.0}} and \textbf{\code{FormalChem@v0.6.3}} under
+the same strict flags and are audited by \code{Audit.lean} and
+\code{scripts/verify.py perdew-sun-exact-exchange --in-tree-only}. The reported
+$D=512$ build was performed in cached batches (Section~\ref{sec:verification}).
 
 \subsection{\texorpdfstring{Exact two-electron sharp constant $C_2 = C_1$}{Exact two-electron sharp constant C2 = C1}}
 
-The two-electron sharp result is established in $19$ audited modules ($476$
-declarations, $4$ prerequisites; $23$ Lean files scanned including
-prerequisites) and proves
+The two-electron sharp result is established in the v4 root library
+(\code{Sharp.sharp\_constant}, \code{Sharp/Cutoff.lean}, \code{Sharp/Lower.lean};
+the archived \code{Stage8N2Sharp} companion comprises $19$ audited modules,
+$476$ declarations and $4$ prerequisites) and proves
 \[
   C_2 = C_1 \;\land\; \frac{1091817185}{10^9} < C_1.
 \]
@@ -1505,11 +1543,15 @@ developments.
   Theorem~\ref{thm:stage8-universal}.
 \item \textbf{Verification.} The kernel checks the certificate with standard
   axioms only. Neither the numerical proposal process nor Li's C++17
-  verifier is trusted by the proof. The $D=512$ closure was compiled in
-  cached batches and then audited, not built in a single cold run
-  (Section~\ref{sec:verification}). The earlier Stage~7C bound
-  $C<1.09235112$ uses a separate kernel certificate.
-\item \textbf{Two electrons.} \texttt{Stage8N2Sharp} kernel-formalizes Li's
+  verifier is trusted by the proof. In the v4 root library the $D=128$
+  certificate is unconditionally closed ($1{,}235$ modules, $87{,}134$ lines,
+  $6{,}781$ audited declarations); the $D=512$ closure was compiled in cached
+  batches and then audited in the archived companion, not re-run in the v4 root
+  library (Section~\ref{sec:verification}). The earlier Stage~7C bound
+  $C<1.09235112$ uses a separate kernel certificate, archived in
+  \texttt{v2.0-pre-cleanup-archive}.
+\item \textbf{Two electrons.} \texttt{Sharp.sharp\_constant} (the archived
+  \texttt{Stage8N2Sharp} companion) kernel-formalizes Li's
   proof of $C_2=C_1$: the field rotation and decomposition (Eqs.~51--55),
   Fillmore reduction (Eq.~56), signed Coulomb nonnegativity (following
   Eq.~62), and unit-sphere estimate (Eq.~64). A separate Bernstein trial
@@ -1529,27 +1571,36 @@ The human-readable reductions of Sections~\ref{sec:statements}--\ref{sec:stage8}
 
 \subsection{Toolchain, compiler discipline, and module inventory}
 
-The self-contained formalization resides in
-\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }
-under \RepoURL{}.  The Stage~7C framework lives in
-\code{Stage7CClosure/\allowbreak } (with its $25$ prerequisite modules under
-\code{SchurPSD/\allowbreak lean/\allowbreak } and
-\code{Stage7BridgeRepair/\allowbreak }), while Stage~8 adds
-\code{Stage8N2Sharp/\allowbreak } and \code{Stage8Universal/\allowbreak }
-(including the $D=512$ closure under
-\code{Stage8Universal/\allowbreak D512/\allowbreak }).  The \code{Stage8Universal/\allowbreak }
-source tree (including \code{D512/\allowbreak }, 3{,}768 files, 92\,MB) is archived in
-the tag \code{v3.0-pre-overhaul-archive}, with sibling pointer
-\code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md}; its verification records
-remain at \code{evidence/\allowbreak Stage8Universal/\allowbreak Verification.txt}
-($D=128$) and \code{Verification.D512.txt} ($D=512$).  All developments build
-against \textbf{\LeanV{}} and \textbf{Mathlib~v4.36.0}
-(\code{leanprover/\allowbreak lean4:v4.36.0}) under strict flags enforced by
-the workspace \code{verify.\allowbreak py} drivers (\code{-j1},
-\code{-DautoImplicit=false}, \code{-DrelaxedAutoImplicit=false},
-\code{-DwarningAsError=true}).  Table~\ref{tab:modules} inventories the
-$5{,}237$ modules ($227{,}270$ lines of Lean source) of the Stage~7C
-framework; Table~\ref{tab:stage8} inventories the Stage~8 developments.
+The v4 root library resides in
+\code{lean/\allowbreak FormalChemResearch/\allowbreak PerdewSunFx/\allowbreak }
+under \RepoURL{}.  It comprises $1{,}235$ modules and $87{,}134$ lines of Lean
+source: $204$ top-level modules ($21{,}918$ lines), $371$ \code{Blocks} modules
+($12{,}284$ lines), $374$ \code{Replay} modules ($20{,}048$ lines), $14$
+\code{Leaves} modules ($3{,}608$ lines), $260$ \code{Sub120} modules ($27{,}412$
+lines) and $12$ \code{Sharp} modules ($1{,}864$ lines).  \code{Main.lean}
+unconditionally assembles the $D=128$ certificate; \code{Sharp/Lower.lean}
+proves \code{Sharp.sharp\_constant}; \code{Sub120/Tail.lean} proves
+\code{Sub120.exchange\_of\_interior}; and \code{Audit.lean} ($743$ lines) runs
+$6{,}781$ \code{\#print axioms} directives ($9$ axiom-free, $6{,}772$ standard
+only).  The library builds against \textbf{\LeanV{}}, \textbf{Mathlib~v4.36.0}
+(\code{leanprover/\allowbreak lean4:v4.36.0}), \textbf{\code{chemlib@v0.29.0}}
+and \textbf{\code{FormalChem@v0.6.3}} under strict flags enforced by the root
+\code{lakefile.\allowbreak toml} (\code{-DautoImplicit=false},
+\code{-DwarningAsError=true}).  The archived companions are: the Stage~7C
+framework in \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak }
+(with its $25$ prerequisite modules under \code{SchurPSD/\allowbreak lean/\allowbreak }
+and \code{Stage7BridgeRepair/\allowbreak }), preserved in the immutable tag
+\code{v2.0-pre-cleanup-archive} and inventoried in Table~\ref{tab:modules}; and
+the $D=512$ high-resolution companion in \code{workspaces/\allowbreak Stage8Universal/\allowbreak }
+(3{,}768 files, 92\,MB), preserved in the immutable tags
+\code{v3.0-pre-overhaul-archive} / \code{v3.2-legacy-archive} with sibling
+pointer \code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md} and inventoried
+in Table~\ref{tab:stage8}.  Neither archived companion was re-run in the v4 root
+library; their verification records remain at
+\code{evidence/\allowbreak Stage8Universal/\allowbreak Verification.txt} ($D=128$)
+and \code{Verification.D512.txt} ($D=512$).  Table~\ref{tab:v4root} inventories
+the v4 root library; Table~\ref{tab:modules} the archived Stage~7C framework;
+Table~\ref{tab:stage8} the archived Stage~8 companion.
 
 \begin{table}[htbp]
 \centering
@@ -1557,7 +1608,35 @@ framework; Table~\ref{tab:stage8} inventories the Stage~8 developments.
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}rr>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
 \toprule
-Module group & Modules & Lines & Key representatives \\
+Module group (v4 root library) & Modules & Lines & Key representatives \\
+\midrule
+Top-level (\code{PerdewSunFx/*.lean}) & $204$ & $21{,}918$ & \code{Main}, \code{Audit}, \code{Laguerre}, \code{Addresses}, \code{Packets} \\
+\code{Blocks/} & $371$ & $12{,}284$ & \code{Blocks/First}, \code{Blocks/CoarseRoots}, \code{Blocks/LeafCounts} \\
+\code{Replay/} & $374$ & $20{,}048$ & \code{FullReplay}, \code{Resolved}, \code{PlanSound} \\
+\code{Leaves/} & $14$ & $3{,}608$ & \code{Leaves/Group0}--\code{Group13} \\
+\code{Sub120/} & $260$ & $27{,}412$ & \code{Sub120/Interior}, \code{Sub120/Tail}, \code{Sub120/Tiling} \\
+\code{Sharp/} & $12$ & $1{,}864$ & \code{Sharp/Lower}, \code{Sharp/Cutoff}, \code{Sharp/Results} \\
+\midrule
+\textbf{Total: v4 root library} & \textbf{1,235} & \textbf{87,134} & $6{,}781$ audited declarations ($9$ axiom-free) \\
+\bottomrule
+\end{tabular}
+\caption{Exact breakdown of the $1{,}235$ \LeanV{} modules ($87{,}134$ lines) of
+the v4 root library \code{lean/FormalChemResearch/PerdewSunFx/}, audited by
+\code{lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit}
+and \code{python3 -B scripts/verify.py perdew-sun-exact-exchange --in-tree-only}.
+\code{Main.lean} unconditionally closes the $D=128$ certificate;
+\code{Sharp.sharp\_constant} and \code{Sub120.exchange\_of\_interior} are
+unconditional.}
+\label{tab:v4root}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}rr>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Module group (archived Stage~7C) & Modules & Lines & Key representatives \\
 \midrule
 Analytic prerequisites: \code{PerdewSunSchurPSD} & $8$ & $4{,}554$ & \code{SchurPSDDuality}, \code{M1AllDensityMaster}, \code{M1ContactBridge}, \code{M1MellinCertData*} \\
 Analytic prerequisites: \code{PerdewSunSchurPSD6} & $14$ & $15{,}401$ & \code{S6Laguerre}, \code{S6ComplexGram}, \code{S6YukawaUniform}, \code{S6ChebyshevLobatto}, \code{S6Assembly} \\
@@ -1575,9 +1654,11 @@ Unconditional assembly \& operator extensions & $3$ & $859$ & \code{Unconditiona
 \textbf{Grand total} & \textbf{5,237} & \textbf{227,270} & $122{,}460$ audited declarations \\
 \bottomrule
 \end{tabular}
-\caption{Exact breakdown of all $5{,}237$ \LeanV{} modules ($227{,}270$ lines)
-in the transitive dependency closure audited by
-\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak verify.\allowbreak py}.}
+\caption{Archived Stage~7C inventory: exact breakdown of all $5{,}237$ \LeanV{}
+modules ($227{,}270$ lines) in the transitive dependency closure audited by
+\code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak Stage7CClosure/\allowbreak verify.\allowbreak py}.
+Preserved in the immutable tag \code{v2.0-pre-cleanup-archive}; not re-run in
+the v4 root library.}
 \label{tab:modules}
 \end{table}
 
@@ -1606,26 +1687,29 @@ in the transitive dependency closure audited by
    \codepath{TraceClassRDM},\\
    compact $0\le T\le1$ on $L^2(\R^3,\C)$};
 \node[tbox, text width=3.6cm] (root) at (2.0,7.3)
-  {\textbf{Root library} \codepath{PerdewSunFx/}\\
-   \codepath{Sub120}: $\Cpol\le1.1158556$\\
-   \codepath{N2Bridge}; \codepath{ChemlibBridge}\\
-   \emph{earlier Lean lines}};
+  {\textbf{v4 root library} \codepath{PerdewSunFx/}\\
+   1,235 modules; 87,134 lines;\\
+   6,781 audited declarations\\
+   \codepath{Main}: $D=128$ unconditional\\
+   \codepath{Sharp}: $C_2=C_1>1.091817185$\\
+   \codepath{Sub120}: $\Cpol\le1.1158556$};
 \node[acc, text width=4.6cm] (schur) at (7.1,10.3)
   {\textbf{\codepath{SchurPSD} / Stage 7C}\\
-   duality, M1/Mellin, S6 Laguerre--Yukawa\\
-   all-rank Schur--Bochner framework\\
+   \emph{archived} (\code{v2.0-pre-cleanup-archive});\\
+   not re-run in v4\\
    $C<1.09235112$ (superseded numerically)};
 \node[acc, text width=4.6cm] (n2) at (7.1,7.3)
-  {\textbf{\codepath{Stage8N2Sharp}}\\
-   19 modules; 476 declarations\\
-   $C_2=C_1>1.091817185$\\
-   variational pillars + trial ratio};
+  {\textbf{\codepath{Sharp.sharp\_constant}}\\
+   v4 root library; $C_2=C_1>1.091817185$\\
+   (archived \codepath{Stage8N2Sharp}: 19 modules,\\
+   476 declarations)};
 \node[box, text width=4.6cm] (univ) at (7.1,4.4)
-  {\textbf{\codepath{Stage8Universal} ($D=128,512$)}\\
+  {\textbf{$D=128$ unconditional in v4; $D=512$ archived}\\
+   v4: $C<1.091996806736$; $C/2^{1/3}<0.866718439880$;\\
+   $\Fx<1.173526710847$\\
+   archived $D=512$: $C<1.091839549855$\\
    3,585-module closure; 248,610 declarations\\
-   18,624 boxes; 39,315 leaves\\
-   $C<1.091839549855$\\
-   $C/2^{1/3}<0.866593625011$; $\Fx<1.173357712963$};
+   not re-run in v4};
 \node[acc, text width=4.5cm] (headline) at (12.6,10.3)
   {\textbf{Headline theorems (all ranks)}\\
    finite-rank, countable, trace-class,\\
@@ -1638,9 +1722,9 @@ in the transitive dependency closure audited by
    zero external numeric oracle;\\
    human semantic check of definitions};
 \node[ext, text width=7.0cm] (archive) at (3.9,1.55)
-  {\textbf{Archived source and records}\\
-   \code{Stage8Universal/} in tag \code{v3.0-pre-overhaul-archive}\\
-   pointer \code{Stage8Universal.ARCHIVE.md}; records in\\
+  {\textbf{Archived companions (not re-run in v4)}\\
+   \code{Stage8Universal/} in tags \code{v3.0-pre-overhaul-archive} / \code{v3.2-legacy-archive}\\
+   \code{Stage7CClosure/} in tag \code{v2.0-pre-cleanup-archive}; records in\\
    \code{evidence/Stage8Universal/}$\,$\code{Verification*.txt}};
 \node[ext, text width=7.0cm] (external) at (12.2,1.55)
   {\textbf{External verification (not in TCB)}\\
@@ -1659,20 +1743,43 @@ in the transitive dependency closure audited by
 \caption{Verification architecture and trusted computing base for the
 Perdew--Sun exact-exchange bounds. Solid navy/teal boxes are Lean~4.36.0
 kernel-checked modules; the dashed outer box marks the trusted computing base
-(Lean kernel, Mathlib v4.36.0, and the three standard axioms). The root
-\code{PerdewSunFx/} library records earlier Lean lines separately. The
-\code{Stage8Universal/} source tree is archived in tag
-\code{v3.0-pre-overhaul-archive} with sibling pointer
-\code{workspaces/Stage8Universal.ARCHIVE.md}; preserved verification records
-remain in \code{evidence/Stage8Universal/}. The C++17/\code{Arb} record is
-a separate result. Stage~8 uses Li's construction and re-encoded Gram
-factors, but the kernel checks the resulting certificate without trusting
-Li's external verifier.}
+(Lean kernel, Mathlib v4.36.0, and the three standard axioms). In the v4 root
+library \code{lean/FormalChemResearch/PerdewSunFx/} the $D=128$ certificate,
+\code{Sharp.sharp\_constant} and \code{Sub120.exchange\_of\_interior} are
+unconditional. The tighter $D=512$ companion (\code{Stage8Universal/}) and the
+Stage~7C framework are archived in the immutable tags
+\code{v3.0-pre-overhaul-archive} / \code{v3.2-legacy-archive} and
+\code{v2.0-pre-cleanup-archive}, respectively, and were not re-run in the v4
+root library; preserved verification records remain in
+\code{evidence/Stage8Universal/}. The C++17/\code{Arb} record is a separate
+result. Stage~8 uses Li's construction and re-encoded Gram factors, but the
+kernel checks the resulting certificate without trusting Li's external
+verifier.}
 \label{fig:perdew-architecture}
 \end{figure}
 
 \subsection{Automated \code{Lean.\allowbreak collectAxioms} audit and trusted computing base}
 
+\paragraph{In-tree v4 audit.}
+The v4 root library is built and audited in-tree from the repository root:
+\begin{small}
+\begin{verbatim}
+lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit
+python3 -B scripts/verify.py perdew-sun-exact-exchange --in-tree-only
+\end{verbatim}
+\end{small}
+\code{Audit.lean} ($743$ lines) issues $6{,}781$ \code{\#print axioms}
+directives over the $1{,}235$ modules: $9$ declarations are axiom-free and
+$6{,}772$ depend only on
+$\{\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.\allowbreak sound}\}$.
+\code{scripts/verify.py} matches every \code{\#print axioms} report to its
+directive and rejects any nonstandard axiom; the same script scans the sources
+for forbidden tokens.  The trusted computing base is strictly the \LeanV{}
+kernel, Mathlib~v4.36.0, \code{chemlib@v0.29.0}, \code{FormalChem@v0.6.3}, and
+human semantic verification of Definitions~\ref{def:finite-rank}--\ref{def:spectral-rep}
+and \eqref{eq:exact-C}.
+
+\paragraph{Archived Stage~7C audit (historical).}
 Once the Stage~7C closure is restored from tag
 \code{v2.0-pre-cleanup-archive} as described in
 Section~\ref{subsec:reproduction}, every run of
@@ -1712,9 +1819,24 @@ of Definitions~\ref{def:finite-rank}--\ref{def:spectral-rep} and
 
 \subsection{Independent reproduction and resource envelope}\label{subsec:reproduction}
 
-The live tree retains only
-\code{workspaces/\allowbreak Stage7CClosure/\allowbreak TraceClass.\allowbreak lean};
-the bulk Stage~7C closure, its verifier \code{verify.\allowbreak py}, and the
+\paragraph{In-tree v4 reproduction.}
+From the repository root:
+\begin{small}
+\begin{verbatim}
+lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit
+python3 -B scripts/verify.py perdew-sun-exact-exchange --in-tree-only
+\end{verbatim}
+\end{small}
+The v4 root library ($1{,}235$ modules, $87{,}134$ lines) builds against
+Mathlib~v4.36.0, \code{chemlib@v0.29.0} and \code{FormalChem@v0.6.3} with
+\code{-DwarningAsError=true}; the first command compiles \code{Main} and
+\code{Audit}, the second checks all $6{,}781$ axiom reports.
+
+\paragraph{Archived companions (historical; not re-run in v4).}
+The live \code{workspaces/\allowbreak } tree retains only
+\code{workspaces/\allowbreak Stage7CClosure/\allowbreak TraceClass.\allowbreak lean}
+and \code{SchurPSD/\allowbreak lean/\allowbreak }; the bulk Stage~7C closure, its
+verifier \code{verify.\allowbreak py}, and the
 \code{Stage7BridgeRepair/\allowbreak } analytic bridge are archived in the
 immutable tag \code{v2.0-pre-cleanup-archive} (matching the English and Chinese
 READMEs).  From the repository root, restore them before reproducing:
@@ -1743,11 +1865,12 @@ per-process RSS \textbf{$10.81\;\mathrm{GiB}$}; incrementally compiling
 \code{TraceClass.\allowbreak lean} and \code{UnconditionalTraceClass.\allowbreak lean} and re-running
 the full axiom audit takes \textbf{$\approx 42\;\mathrm{s}$} on one core.
 
-The Stage~8 developments have their own isolated drivers.  The
-\code{Stage8Universal/\allowbreak } source tree is archived in the tag
-\code{v3.0-pre-overhaul-archive} with sibling pointer
-\code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md}; restore it from the
-repository root before running its drivers from their workspace directory:
+The archived Stage~8 companions have their own isolated drivers.  The
+\code{Stage8Universal/\allowbreak } source tree is archived in the tags
+\code{v3.0-pre-overhaul-archive} / \code{v3.2-legacy-archive} with sibling
+pointer \code{workspaces/\allowbreak Stage8Universal.ARCHIVE.md}; restore it
+from the repository root before running its drivers from their workspace
+directory (these companions were not re-run in the v4 root library):
 \begin{small}
 \begin{verbatim}
 git checkout v3.0-pre-overhaul-archive -- \
@@ -1782,35 +1905,38 @@ $21.55\;\mathrm{s}$, $\code{nonstandard}=0$); it is not a single end-to-end
 cold build.  Peak worker RSS was $15.98\;\mathrm{GiB}$.  All three report
 \code{errors=0}, \code{warnings=0}, \code{nonstandard=0}.
 
-\subsection{Companion developments in \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak } and \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }}
+\subsection{Companion developments in the v4 root library and the archived workspaces}
 
-We keep four distinct lines of work across \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak }
-and \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }, explicitly separated by verification footing:
+We keep four distinct lines of work, explicitly separated by verification footing:
 \begin{enumerate}
-\item \textbf{Stage~8 universal and two-electron kernel proofs
-  (\code{Stage8Universal/\allowbreak } and \code{Stage8N2Sharp/\allowbreak },
-  \LeanV{} kernel):} unconditional all-rank and compact-operator bounds
-  $C < 1.091839549855 < 1.091840$ ($D=512$; $C/2^{1/3} < 0.866593625011 < 0.867$,
-  $\Fx < 1.173357712963 < 1.174$), $C < 1.091996806736$ ($D=128$), and the exact
-  two-electron constant $C_2 = C_1 > 1.091817185$; $3{,}585$-module $D=512$
-  closure with $248{,}610$ audited declarations.
-\item \textbf{Stage~7C framework (\code{Stage7CClosure/\allowbreak } +
+\item \textbf{v4 root library (\code{lean/\allowbreak FormalChemResearch/\allowbreak PerdewSunFx/\allowbreak }, \LeanV{} kernel, in-tree):}
+  $1{,}235$ modules, $87{,}134$ lines, $6{,}781$ audited declarations ($9$
+  axiom-free, $6{,}772$ standard-only).  \code{Main.lean} unconditionally closes
+  the $D=128$ universal certificate: all-rank and compact-operator bounds
+  $C < 1.091996806736$, $C/2^{1/3} < 0.866718439880 < 0.867$,
+  $\Fx < 1.173526710847 < 1.174$.  \code{Sharp.sharp\_constant} proves the exact
+  two-electron constant $C_2 = C_1 > 1.091817185$, and
+  \code{Sub120.exchange\_of\_interior} the sub-120 bound $\Cpol \le 1.1158556$
+  ($\Fx < 1.20$).
+\item \textbf{Archived $D=512$ companion (\code{Stage8Universal/\allowbreak }
+  and \code{Stage8N2Sharp/\allowbreak } in \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak },
+  \LeanV{} kernel, \emph{not re-run in v4}):} the tighter high-resolution
+  bounds $C < 1.091839549855 < 1.091840$ ($D=512$;
+  $C/2^{1/3} < 0.866593625011 < 0.867$, $\Fx < 1.173357712963 < 1.174$;
+  $3{,}585$-module closure with $248{,}610$ audited declarations) and the
+  two-electron development $C_2 = C_1 > 1.091817185$; preserved in the immutable
+  tags \code{v3.0-pre-overhaul-archive} / \code{v3.2-legacy-archive}.
+\item \textbf{Archived Stage~7C framework (\code{Stage7CClosure/\allowbreak } +
   \code{Stage7BridgeRepair/\allowbreak } +
-  \code{SchurPSD/\allowbreak lean/\allowbreak }, \LeanV{} kernel):} the
+  \code{SchurPSD/\allowbreak lean/\allowbreak }, \LeanV{} kernel, \emph{not re-run in v4}):} the
   earlier all-rank and compact-operator proof of $C < 1.09235112$,
   $C/2^{1/3} < 0.86699966 < 0.867$, and $\Fx < 1.17390748 < 1.174$ across
   $5{,}237$ modules ($122{,}460$ declarations), together with the complex
-  Hermitian Schur--Bochner duality and $80$-bit Lobatto engine.
-\item \textbf{Earlier Lean formalizations:} \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak Sub120/\allowbreak } ($234$ modules,
-  companion manuscript \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak evidence/\allowbreak paper\_archive/\allowbreak main.\allowbreak tex}
-  \cite{FormalChemSub120}) proves $\Cpol \le 1.1158556$ ($\Fx < 1.20$) for
-  finite-rank Slater determinants, alongside \code{lean/\allowbreak Conjectures/\allowbreak PerdewSunFx/\allowbreak N2Bridge/\allowbreak } ($18$ modules,
-  $54$ theorems) giving the exact 3D $N=2$ Bloch-sphere identity and
-  conditional radial transfer ($\kappa_{\mathrm{Lean}} = 1/1000$);
-  \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD/} ($34$-module
-  frozen baseline) records the earlier real Gaussian--Mellin bound
-  $C \le 1.141033081649$, uniform M2 bound $C \le 1.038715$, low-contrast
-  theorem, and method obstructions.
+  Hermitian Schur--Bochner duality and $80$-bit Lobatto engine; preserved in the
+  immutable tag \code{v2.0-pre-cleanup-archive}.  The earlier real
+  Gaussian--Mellin baseline (\code{SchurPSD/\allowbreak lean/\allowbreak PerdewSunSchurPSD/},
+  $34$-module frozen baseline) records $C \le 1.141033081649$, the uniform M2
+  bound $C \le 1.038715$, the low-contrast theorem, and method obstructions.
 \item \textbf{Separate non-Lean C++17/\code{Arb} record and variational
   searches:} \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak evidence/\allowbreak SchurPSD/\allowbreak stage6\_track\_6a\_break\_0867/\allowbreak } is a
   $66$-block, $222$-row certificate verified outside Lean by x86-64 SSE2
@@ -1830,22 +1956,28 @@ and \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\
 % ===========================================================================
 
 \noindent\textbf{Proved unconditionally in \LeanV{}.}
-Every finite-rank Pauli 1-RDM, countable-rank Pauli 1-RDM, trace-class 1-RDM,
-and compact or trace-class positive self-adjoint operator $0 \le T \le 1$ on
+In the v4 root library (\code{lean/\allowbreak FormalChemResearch/\allowbreak PerdewSunFx/\allowbreak },
+$1{,}235$ modules, $87{,}134$ lines, $6{,}781$ audited declarations), every
+finite-rank Pauli 1-RDM, countable-rank Pauli 1-RDM, trace-class 1-RDM, and
+compact or trace-class positive self-adjoint operator $0 \le T \le 1$ on
 $L^2(\R^3,\C)$ (formulated via its spectral representation and spectral
-density) obeys \eqref{eq:exchange-bound} with the Stage~8 $D=512$ real constant
-$C = \code{Stage8Universal.\allowbreak D512.\allowbreak C} <
-1.091839549855 < 1.091840$ (an exact rational upper bound), yielding
-$C/2^{1/3} < 0.866593625011 < 0.867$ and
-consequently $\Fx = C/\Cdirac < 1.173357712963 < 1.174$ (in extended-real
-$\ENN$ form without integrability hypotheses, and in finite Bochner form
-whenever $\rho^{4/3} \in L^1(\R^3)$, together with a.e.\ finiteness of
-$\rho^\infty$ in the non-trace-class countable case).  The intermediate
-$D=128$ certificate proves $C < 1.091996806736$; Stage~7C proves the same
-all-rank and compact-operator statement with $C < 1.09235112$.  In addition,
-\code{Stage8N2Sharp} proves the exact two-electron constant $C_2 = C_1$ and
-$C_1 > 1.091817185$ unconditionally, including complex orbital pairs,
-non-radial same-spin determinants, and doubly occupied states.
+density) obeys \eqref{eq:exchange-bound} with the $D=128$ real constant
+$C = \code{budget} < 1.091996806736$ (an exact rational upper bound), yielding
+$C/2^{1/3} < 0.866718439880 < 0.867$ and consequently
+$\Fx = C/\Cdirac < 1.173526710847 < 1.174$ (in extended-real $\ENN$ form without
+integrability hypotheses, and in finite Bochner form whenever
+$\rho^{4/3} \in L^1(\R^3)$, together with a.e.\ finiteness of $\rho^\infty$ in
+the non-trace-class countable case).  In addition, \code{Sharp.sharp\_constant}
+proves the exact two-electron constant $C_2 = C_1$ and $C_1 > 1.091817185$
+unconditionally, including complex orbital pairs, non-radial same-spin
+determinants, and doubly occupied states; and
+\code{Sub120.exchange\_of\_interior} proves the sub-120 bound
+$\Cpol \le 1.1158556$ ($\Fx < 1.20$).  The tighter $D=512$ companion
+($C < 1.091839549855 < 1.091840$, $C/2^{1/3} < 0.866593625011 < 0.867$,
+$\Fx < 1.173357712963 < 1.174$) and the Stage~7C bound $C < 1.09235112$ are
+archived kernel theorems (tags \code{v3.0-pre-overhaul-archive} /
+\code{v3.2-legacy-archive} and \code{v2.0-pre-cleanup-archive}); they were not
+re-run in the v4 root library.
 
 \medskip
 \noindent\textbf{Open problems not claimed here.}
@@ -1913,14 +2045,16 @@ manuscript drafting.
 \paragraph{Machine verification versus human assertion.}
 The \LeanV{} kernel checks every logical inference from
 \code{FiniteRankRDM}, \code{CountableRankRDM}, \code{TraceClassRDM},
-\code{SpectralRepresentation}, and the Stage~8 constants and exact rational bounds to
+\code{SpectralRepresentation}, and the constants and exact rational bounds to
 Theorems~\ref{thm:stage8-n2}--\ref{thm:stage8-universal} and
-Theorems~\ref{thm:targets}--\ref{thm:compact-operator}, and the workspace
-\code{verify.\allowbreak py} drivers check that all $122{,}460$ Stage~7C
-declarations ($5{,}237$ modules), all $21{,}498$ $D=128$ declarations ($204$
-modules), all $248{,}610$ $D=512$ declarations ($3{,}582$ modules), and all
-$476$ \code{Stage8N2Sharp} declarations ($19$ modules) depend only on
-\code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}.  Faithfulness of the
+Theorems~\ref{thm:targets}--\ref{thm:compact-operator}.  In the v4 root library,
+\code{Audit.lean} checks that all $6{,}781$ audited declarations ($1{,}235$
+modules; $9$ axiom-free) depend only on
+\code{\{propext, Classical.\allowbreak choice, Quot.\allowbreak sound\}}; the
+archived companions report $122{,}460$ Stage~7C declarations ($5{,}237$ modules),
+$21{,}498$ $D=128$ declarations ($204$ modules), $248{,}610$ $D=512$ declarations
+($3{,}582$ modules), and $476$ \code{Stage8N2Sharp} declarations ($19$ modules)
+on the same axiom base.  Faithfulness of the
 formal definitions to physical DFT functionals and accuracy of literature
 comparisons in Section~\ref{sec:intro} are human judgements reviewed across
 models rather than machine-checked assertions.
@@ -2035,7 +2169,7 @@ integer entries bounded by $2^{60}+1$ (intermediate products $2^{61}$), and
 each leaf is discharged by a \code{CheckedTree}; \code{all\_certified\_boxes}
 and \code{exchange} assemble the root evidence into \code{ExchangeBound C}.
 For the piecewise-quintic Bernstein profile witness (normalized by $V=10^{36}$,
-defined in \code{Stage8Universal/\allowbreak Core/\allowbreak IntegerDefs.lean}),
+defined in the archived \code{Stage8Universal/\allowbreak Core/\allowbreak IntegerDefs.lean}),
 \code{quintic\_floor} proves $\underline{c}_p/V \le Q_p(x)$ on $[0,1]$, and
 \code{segment\_integral}, \code{H\_integral}, and \code{g\_integral} prove the
 exact profile integrals.
@@ -2074,13 +2208,20 @@ upper bounds proved by \code{C\_lt}.}
 \end{table}
 
 \paragraph{Declaration correspondence.}
-The analytic chain of Sections~\ref{sec:duality}--\ref{sec:stage8} corresponds
-to the kernel declarations indexed in Appendix~\ref{app:decls}: the duality
-and slice bridge (\code{schur\_psd\_exchange\_dual},
-\code{mellin\_majorant\_lift}, \code{s7\_reduced\_slice}), the 37-block
-certificate (\code{certificate}, \code{profile},
-\code{tail\_unconditional}, \code{Sign80.\allowbreak certified}), the
-countable/trace-class transfer (\code{countable\_moment\_ne\_top\_iff},
+In the v4 root library the analytic chain of Sections~\ref{sec:duality}--\ref{sec:stage8}
+corresponds to the declarations indexed in Appendix~\ref{app:decls}:
+\code{D128.global\_bound}, \code{D128.certified\_constants},
+\code{D128.exchange}, \code{D128.fx\_lt\_1174\_unconditional},
+\code{D128.spectral}, \code{D128.trace\_class}, \code{D128.compact}
+(\code{Main.lean}), \code{Sharp.sharp\_constant}, \code{Sharp.C2\_eq\_C1},
+\code{Sharp.C1\_gt\_1091817185} (\code{Sharp/}), and
+\code{Sub120.exchange\_of\_interior}, \code{Sub120.exchange},
+\code{Sub120.enhancement} (\code{Sub120/}).  In the archived companions the
+same chain corresponds to the duality and slice bridge
+(\code{schur\_psd\_exchange\_dual}, \code{mellin\_majorant\_lift},
+\code{s7\_reduced\_slice}), the 37-block certificate (\code{certificate},
+\code{profile}, \code{tail\_unconditional}, \code{Sign80.\allowbreak certified}),
+the countable/trace-class transfer (\code{countable\_moment\_ne\_top\_iff},
 \code{countableExtendedExchangeMagnitude\_le\_liminf},
 \code{SpectralRepresentation}), and the Stage~8 bounds
 (\code{sharp\_constants}, \code{D512.C\_lt}, \code{enhancement\_factor}).
@@ -2091,11 +2232,18 @@ countable/trace-class transfer (\code{countable\_moment\_ne\_top\_iff},
 % ===========================================================================
 
 Table~\ref{tab:decl-index} indexes the principal \LeanV{} declarations cited in
-this manuscript; module paths are relative to \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }.
+this manuscript.  The first rows are the in-tree v4 root library, with module
+paths relative to \code{lean/\allowbreak FormalChemResearch/\allowbreak PerdewSunFx/\allowbreak };
+the remaining rows are the archived Stage~7C and Stage~8 companions, with module
+paths relative to \code{studies/\allowbreak perdew-sun-exact-exchange/\allowbreak workspaces/\allowbreak }.
 
 \paragraph{In-tree and archived modules.}
-At the current revision, the live \code{workspaces/\allowbreak } directory
-contains \code{Stage8N2Sharp/\allowbreak }, \code{SchurPSD/\allowbreak lean/\allowbreak },
+The in-tree v4 root library \code{lean/\allowbreak FormalChemResearch/\allowbreak PerdewSunFx/\allowbreak }
+($1{,}235$ modules, $87{,}134$ lines) is built and audited with
+\code{lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit}
+and \code{python3 -B scripts/verify.py perdew-sun-exact-exchange --in-tree-only}.
+In \code{workspaces/\allowbreak }, the live directory contains
+\code{Stage8N2Sharp/\allowbreak }, \code{SchurPSD/\allowbreak lean/\allowbreak },
 and \code{Stage7CClosure/\allowbreak TraceClass.\allowbreak lean}.  The remaining
 \code{Stage7CClosure/\allowbreak } modules (including
 \code{Objective.\allowbreak lean}, \code{Unconditional.\allowbreak lean},
@@ -2136,6 +2284,13 @@ before running their drivers.
 \toprule
 Declaration & Module & Role \\
 \midrule
+\multicolumn{3}{@{}l}{\emph{v4 root library (\code{lean/FormalChemResearch/PerdewSunFx/}, in-tree)}} \\
+\code{D128.certified\_residuals}, \code{D128.margins}, \code{D128.exchange}, \code{D128.global\_bound}, \code{D128.certified\_constants}, \code{D128.fx\_lt\_1174\_unconditional} & \code{Main.\allowbreak lean} & Unconditional $D=128$ bounds: $C<1.091996806736$, $C/2^{1/3}<0.866718439880$, $\Fx<1.173526710847$ \\
+\code{D128.finite\_unpolarized}, \code{D128.spectral}, \code{D128.unpolarized}, \code{D128.trace\_class}, \code{D128.spectral\_ratio}, \code{D128.spectral\_fx\_lt\_1174}, \code{D128.compact} & \code{Main.\allowbreak lean} & All-rank and compact-operator $D=128$ bounds (extended-real and Bochner forms) \\
+\code{Sharp.sharp\_constant}, \code{Sharp.C2\_eq\_C1}, \code{Sharp.C1\_gt\_1091817185}, \code{Sharp.complex\_pair\_sharp}, \code{Sharp.spin\_exchange} & \code{Sharp/\allowbreak Lower.\allowbreak lean}, \code{Sharp/\allowbreak Cutoff.\allowbreak lean}, \code{Sharp/\allowbreak Variation.\allowbreak lean}, \code{Sharp/\allowbreak Results.\allowbreak lean} & Exact two-electron constant $C_2=C_1>1.091817185$ \\
+\code{Sub120.exchange\_of\_interior}, \code{Sub120.exchange}, \code{Sub120.enhancement}, \code{Sub120.polarized}, \code{Sub120.unpolarized}, \code{Sub120.spectral} & \code{Sub120/\allowbreak Tail.\allowbreak lean}, \code{Sub120/\allowbreak Interior.\allowbreak lean}, \code{Sub120/\allowbreak Windows.\allowbreak lean} & Sub-120 bound $\Cpol\le1.1158556$ ($\Fx<1.20$), unconditional \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Archived companions (not re-run in v4): Stage~7C (\code{v2.0-pre-cleanup-archive}) and Stage~8 (\code{v3.0-pre-overhaul-archive} / \code{v3.2-legacy-archive})}} \\
 \code{Stage7C.\allowbreak C}, \code{pi\_upper}, \code{budget}, \code{C\_lt}, \code{targets} & \code{Stage7CClosure/\allowbreak Objective.\allowbreak lean} & Exact rational $C$, budget, $C/2^{1/3}<0.867$, $\Fx<1.174$ \\
 \code{remaining\_sign\_unconditional}, \code{bridge\_unconditional}, \code{reduced\_slice\_unconditional} & \code{Stage7CClosure/\allowbreak Unconditional.\allowbreak lean} & Zero-hypothesis closure of all $133/133$ bands \& slice \\
 \code{extended\_exchange\_unconditional}, \code{extended\_unpolarized\_unconditional} & \code{Stage7CClosure/\allowbreak Unconditional.\allowbreak lean} & Unconditional $\ENN$ bounds for \code{FiniteRankRDM N} \\

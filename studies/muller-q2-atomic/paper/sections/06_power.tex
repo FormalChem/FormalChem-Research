@@ -218,19 +218,18 @@ Multiply by $Z^{2}$ and take the infimum over $R$. Lean: \texttt{hf\_square\_com
 
 \begin{remark}[What the formal interface carries]
 \label{rem:fock-interface}
-In \texttt{PowerFunctionalSharpThreshold.lean}, the structure \texttt{FockReferenceData}
-records the conclusions of steps (i)--(v) as fields: \texttt{occupied\_energy}
-($\epsilon_{\mathrm{occ}}\le-49/100$), \texttt{overlap\_bound} ($\sigma\le(4t)^{2}$),
-\texttt{spectral\_form} and \texttt{kinetic\_form} (step (iii)), \texttt{potential\_difference}
-($\norm{(J_{\phi}-J_{a})a}\le17t$), \texttt{response\_norm} ($\norm{fa}\le2$),
-\texttt{response\_potential} ($\norm{J_{\phi}-\frac58}_{\infty}\le4$), \texttt{occupied\_residual},
-\texttt{cross\_bound} and \texttt{off\_diagonal\_bound} (step (iv)), \texttt{exchange\_hardy}
-(step (v)) and \texttt{expansion} (step (ii)). The proof above verifies every field, each with
-a constant at least as good. Lean proves step (vi) from the fields and, separately, the slope
-bound $f'\le\frac58$. It does not connect that lemma to the fields and does not construct $f$,
-and its non-vacuity witness sets \texttt{occupiedEnergy := -1/2} and all remaining numeric fields to zero. The bound
-$\EHF\ge E_{\mathrm{ref}}-10000/Z^{2}$ is therefore proved analytically here and machine-checked
-only as an implication from the listed fields. No numerical input enters it.
+In \texttt{Helium.lean}, the structure \texttt{Coherent} records the conclusions of
+steps (i)--(v) as fields: \texttt{kinetic} ($k\ge0$), \texttt{block}
+($x^{2}/6+k/32\le\texttt{diag}$), \texttt{residual} ($-50\sqrt2\,x/Z\le\texttt{off}$),
+\texttt{hardy} ($\texttt{exchange}\le k+4x^{2}$) and \texttt{expansion}
+($\texttt{diag}+\texttt{off}-\texttt{exchange}/Z\le E-\mathrm{ref}$), with $x=Z\sqrt e$ and
+$k=Z^{2}\kappa$; the theorem \texttt{hf\_square\_completion} proves the step (vi) bound
+$\EHF\ge E_{\mathrm{ref}}-10000/Z^{2}$ from these fields. The proof above verifies every
+field, each with a constant at least as good. The non-vacuity witness
+\texttt{syntheticHeLike} in \texttt{Witness.lean} sets all numeric fields to zero. The bound
+$\EHF\ge E_{\mathrm{ref}}-10000/Z^{2}$ is therefore proved analytically here and
+machine-checked only as an implication from the listed fields. No numerical input enters
+it.
 \end{remark}
 
 \paragraph{P5 (continued): two-determinant upper bound.} Let $U_{\phi}$ be the closed-shell
@@ -272,15 +271,16 @@ correspondence.
 endpoint alpha=1/2 and the meaning of sharp}}
 At $\alpha=1/2$ the exponent $p$ vanishes and \eqref{eq:power-lower} degenerates. This is
 intrinsic: \cite[Prop.~12]{FLSS2007} proves $\EM(2,Z)\le\Eex(2,Z)$, so the bound holds at
-$\alpha=1/2$. That endpoint is an \emph{external} Tier~C input. The formal power-functional
-module records $P^{\alpha}=P$ for projections, boundedness, and monotonicity on $[1/2,1]$ as
-the interface assumption fields \texttt{power\_projection}, \texttt{power\_bounded}, and
-\texttt{power\_mono}; from these fields it \emph{derives} the energy-level monotonicity
-$\EP(1/2)\le\EP(\alpha)\le\EHF$ (\texttt{power\_inf\_mono}, \texttt{power\_le\_hf},
-\texttt{muller\_le\_power\_and\_hf}).  It also provides a degenerate non-vacuity witness, the
-exact constants $d=112/6561$ and $g=1568/129140163$, and the four thresholds of
-Table~\ref{tab:power}. The declaration names are collected in
-Section~\ref{sec:verification}.
+$\alpha=1/2$. That endpoint is an \emph{external} Tier~C input. The formal development
+(\texttt{Helium.lean}, \texttt{Young.lean}, \texttt{Thresholds.lean}) proves the general
+threshold theorem \texttt{power\_functional\_sharp\_threshold\_general} and the sharpness
+statement \texttt{sharp\_half} ($\forall\alpha\in[1/2,1]$, the bound holds for all $n$ iff
+$\alpha=1/2$, given the FLSS endpoint as an explicit hypothesis), together with
+\texttt{gain\_values}, the exact constants $d=112/6561$ and $g=1568/129140163$, and the four
+thresholds of Table~\ref{tab:power} (\texttt{cutoff\_three\_quarters},
+\texttt{cutoff\_two\_thirds}, \texttt{cutoff\_three\_fifths}, \texttt{cutoff\_one}). It also
+provides the degenerate non-vacuity witness \texttt{heLike\_nonvacuous}. The declaration
+names are collected in Section~\ref{sec:verification}.
 
 \begin{remark}[Monotonicity and $\alpha_{c}$]
 \label{rem:alpha-c}

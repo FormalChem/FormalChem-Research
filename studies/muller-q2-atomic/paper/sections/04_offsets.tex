@@ -184,23 +184,23 @@ sum to $1/(3\cdot100^3)$. This proves the pointwise premise and the sum used in
 \end{proof}
 
 \paragraph{Numerical hypothesis.}\label{par:numerical-input}
-Assume the following bounds, with exact endpoints named as in
-\texttt{MullerQ2NeonContinuum.lean} (definitions of the same names):
+Assume the following bounds, with exact endpoints recorded as the fields of
+\texttt{Regions} and \texttt{Hylleraas} in \texttt{Endpoints.lean}:
 \begin{itemize}[leftmargin=*]
-\item $S\ge\texttt{singlesLower}$. For Region I, the endpoint
-\texttt{mullerVariationalLower} bounds the signed trial value
-$-\sum_{l\le14}(2l+1)V_l$ from below, and the endpoint
-\texttt{mullerResidualUpper} bounds the sum of the residual corrections from above.
-\item For Region II, $\sum_{l=15}^{100}c_l\le\texttt{finiteAngularUpper}$.
+\item $S\ge\texttt{single}$ (\texttt{Regions.single}). For Region I, the field
+\texttt{Regions.first} bounds the signed trial value
+$-\sum_{l\le14}(2l+1)V_l$ from below, and \texttt{Regions.correction} bounds the
+sum of the residual corrections from above.
+\item For Region II, $\sum_{l=15}^{100}c_l\le\texttt{second}$ (\texttt{Regions.second}).
 For the combined high-angular magnitude assume the recorded endpoint
-$\sum_{l>14}c_l\le\texttt{mullerHighAngularUpper}$. The latter is taken directly
-from the joint enclosure: adding the separately rounded Region II and III
+$\sum_{l>14}c_l\le\texttt{joint}$ (\texttt{Regions.joint}). The latter is taken
+directly from the joint enclosure: adding the separately rounded Region II and III
 bounds does not give that exact rational endpoint.
 \item There exist finite Sturmian increments $\chi_j$ in the exact excitation
-sectors with $A_j(\chi_j)$ between the corresponding \texttt{TrialLower} and
-\texttt{TrialUpper} constants (prefixes \texttt{singles} and \texttt{doubles}), and norm
-squares and one-body costs at most the corresponding \texttt{NormUpper} and
-\texttt{CostUpper} constants.
+sectors with $A_j(\chi_j)$ between the corresponding \texttt{single} and
+\texttt{double} intervals (\texttt{Hylleraas.single}, \texttt{Hylleraas.double}), and norm
+squares and one-body costs at most the corresponding \texttt{norm\_1}, \texttt{norm\_2}
+and \texttt{cost\_1}, \texttt{cost\_2} bounds (\texttt{Hylleraas}).
 \end{itemize}
 These are external numerical inputs reported from directed interval calculations
 at $105$ digits; the exact rationals are embedded in Lean, but the generator and
