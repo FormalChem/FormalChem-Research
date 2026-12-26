@@ -6,7 +6,7 @@
 
 **论文与形式化代码**：
 - 完整论文：[main.pdf](paper/main.pdf)（22 页，含全部定理陈述、精确常数、信任边界与声明索引）
-- Lean 4 形式化目录：[`lean/Conjectures/ZZUnimodality/`](../../lean/Conjectures/ZZUnimodality/)（主入口 `lean/Conjectures/ZZUnimodality/Main.lean`，无条件证明子库 `lean/Conjectures/ZZUnimodality/UnconditionalCatacondensed/`）
+- Lean 4 形式化目录：[`lean/FormalChemResearch/ZZUnimodality/`](../../lean/FormalChemResearch/ZZUnimodality/)（入口 [`Main.lean`](../../lean/FormalChemResearch/ZZUnimodality/Main.lean) 与 [`Audit.lean`](../../lean/FormalChemResearch/ZZUnimodality/Audit.lean)）
 
 ---
 
@@ -28,10 +28,10 @@ $$
 
 | 研究对象与结论 | 精确数学陈述与关键常数 | 对应正文位置与 Lean 声明 |
 |---|---|---|
-| 梳状族对数凹性无界失效 | $\mathrm{comb}_k$ 含 $18k+4$ 个六边形、次数 $9k+3$；$c_{9k+1}c_{9k+3}/c_{9k+2}^2 \ge 2^k/2025$，对任意 $M$ 存在 $H, m>0$ 使 $c_{m-1}c_{m+1} > M c_m^2$ | 第 5 节（Thms. 5.5, 5.6, 5.8, Cor. 5.7）；`zz_log_concavity_unbounded_failure` |
+| 梳状族对数凹性无界失效 | $\mathrm{comb}_k$ 含 $18k+4$ 个六边形、次数 $9k+3$；$c_{9k+1}c_{9k+3}/c_{9k+2}^2 \ge 2^k/2025$，对任意 $M$ 存在 $H, m>0$ 使 $c_{m-1}c_{m+1} > M c_m^2$ | 第 5 节（Thms. 5.5, 5.6, 5.8, Cor. 5.7）；`unbounded_log_concavity_failure` |
 | 任意链状苯系烃无条件弱单峰 | 对一切链状苯系烃 $H$（无规模上限、零外部假设），$\mathrm{ZZ}(H;X)$ 弱单峰；在内核完整证明 18 面板 / 9,727 单元块包络证书与零偏移 LVZ 定理 5.6 | 第 4.2 节（Thms. 4.4, 4.6, 4.7）；`catacondensed_zzPoly_unimodal_unconditional` |
 | 链状块图恒等式与右半段单调非增 | 任意链状 $H$ 满足 $\mathrm{ZZ}(H;X)=I(B;X+1)$（$|V(B)|=|H|$）；对一切 $\deg \mathrm{ZZ}(H;\cdot) \le 2k+1$ 有 $c_{k+1} \le c_k$ | 第 3 节（Thm. 3.2, Thm. 3.5, Cor. 3.6）；`catacondensed_zzPoly_eq_blockGraph_indepPoly_shift` |
-| 小阶图、并苯族与 Darroch 众数界 | 任意 $|V(G)|\le 24$ 的简单图 $I(G;X+1)$ 弱单峰（含一切 $\le 24$ 六边形链状系统）；全部线性并苯 $\mathrm{ZZ}(\mathrm{acene}_n;X)=(n+1)+nX$ 单峰；单侧 Darroch 众数界（团因子 $1+m_i(1+X)$ 之积）内核成立 | 第 4.1 节（Thms. 4.1–4.3）；`small_graph_unimodal`、`acene_zzPoly_unimodal`、`darrochModeBound_holds` |
+| 小阶图、并苯族与 Darroch 众数界 | 任意 $|V(G)|\le 24$ 的简单图 $I(G;X+1)$ 弱单峰（含一切 $\le 24$ 六边形链状系统）；全部线性并苯 $\mathrm{ZZ}(\mathrm{acene}_n;X)=(n+1)+nX$ 单峰；单侧 Darroch 众数界（团因子 $1+m_i(1+X)$ 之积）内核成立 | 第 4.1 节（Thms. 4.1–4.3）；`small_graph_unimodal`、`acene_unimodal`、`darroch_list` |
 | 周稠合钉扎族与偏序集边界 | 周稠合族 $\mathrm{pinned}_n$（$2n+6$ 个六边形）满足 $\mathrm{ZZ}=(3+2X)^2(2+X)^n$ 且 $V_1/\mu_1 \nearrow 1/2$；两个显式有限偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）的立方体多项式非单峰 | 第 6 节（Thms. 6.1–6.4, Remark 6.5）；`pinnedSystem_zzPoly`、`not_weaklyUnimodal_cubePoly_C2305A9` |
 
 主反例的精确解析表达为（第 5.2 节 Theorem 5.5）：
@@ -64,10 +64,10 @@ $$
 
 链状无条件弱单峰性的主干由双接口归约（Proposition 4.5）给出：在内核已证 Darroch 众数界（Theorem 4.3）、42 个低阶秩盒（$k\le 3$）及 55 行活度表（Proposition 4.9）的基础上，只需在内核中彻底消除两条解析输入：
 
-- **块包络证书（Theorem 4.6，`blockEnclosureCertificateHolds`）**：先在内核中将公开 JSON 载荷解码为显式 18 面板列表（17 个方差面板共 8,737 单元 + 1 个尾部面板 990 单元，合计 9,727 单元），以 `decide +kernel` 核验数量与全单元严格正下界 $0 < r.\mathrm{fLo}$，并演绎证明七段方差带与尾点 $t=10/3$ 的无缝覆盖；随后将每个面板按直延伸长度分 5 桶（`0..0`, `1..1`, `2..3`, `4..7`, `8..16`），以自适应区间二分分支定界证明树把每个叶节点归约为核内转换等式 `Eq.refl`（零 `native_decide`），再由 `Local.local_step` 提升为实数域上的储备与占据不等式。
-- **零偏移 Li–Vallier–Zhang 无谷定理（Theorem 4.7，`lvzGeneralTheorem56_holds`）**：在标定秩 $i+1=14$ 处分流。低秩段 $4 \le i+1 < 14$ 将 55 行活度表覆盖为 8 个有理活度区，并为每个 $k\in\{4,\dots,13\}$ 提供经 `decide +kernel` 验证的有限有理秩盒覆盖（`Rank4.lean`–`Rank13.lean`）；高秩段 $i+1 \ge 14$ 通过 8 区 34 项有理大盒表驱动一致逐点二次下界（`Quadratic.quadratic_bound`）与精确代数恒等式 `NoValley.gap_identity`，对 Boltzmann 正权求和直接导出与局部极小谷 $c_{i+1}\le\min(c_i,c_{i+2})$ 的严格矛盾。
+- **块包络证书（Theorem 4.6，`blockEnclosureCertificateHolds`）**：先在内核中将公开 JSON 载荷解码为显式 18 面板列表（17 个方差面板共 8,737 单元 + 1 个尾部面板 990 单元，合计 9,727 单元），以 `decide +kernel` 核验数量与全单元严格正下界 $0 < r.\mathrm{fLo}$，并演绎证明七段方差带与尾点 $t=10/3$ 的无缝覆盖；随后将每个面板按直延伸长度分 5 桶（`0..0`, `1..1`, `2..3`, `4..7`, `8..16`），以自适应区间二分分支定界证明树把每个叶节点归约为核内转换等式 `Eq.refl`（零 `native_decide`），再由 `Certificates/Rules.lean` 的 `local_step` 提升为实数域上的储备与占据不等式。
+- **零偏移 Li–Vallier–Zhang 无谷定理（Theorem 4.7，`lvzGeneralTheorem56_holds`）**：在标定秩 $i+1=14$ 处分流。低秩段 $4 \le i+1 < 14$ 将 55 行活度表覆盖为 8 个有理活度区，并为每个 $k\in\{4,\dots,13\}$ 提供经 `decide +kernel` 验证的有限有理秩盒覆盖（`Analysis/Ranks4To8.lean`–`Analysis/Ranks9To13.lean`）；高秩段 $i+1 \ge 14$ 通过 8 区 34 项有理大盒表驱动一致逐点二次下界（`Analysis/UpperRanks.lean` 的 `quadratic_bound`）与精确代数恒等式 `Gap.gap_identity`，对 Boltzmann 正权求和直接导出与局部极小谷 $c_{i+1}\le\min(c_i,c_{i+2})$ 的严格矛盾。
 
-将这两条内核定理代入双接口归约，即在 `UnconditionalCatacondensed/Main.lean` 中以四行证明完成 Theorem 4.4。
+将这两条内核定理代入双接口归约（`Certificates/Bridge.lean` 的 `unimodal_of_two_interfaces`），即在 `Unconditional.lean` 中以四行证明完成 Theorem 4.4。
 
 ```mermaid
 flowchart TD
@@ -90,16 +90,15 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-整个形式化库位于 `lean/Conjectures/ZZUnimodality/`，基于 **Lean 4.36.0** 与 **Mathlib v4.36.0**，共 **179 个根可构建模块**（24,720 行代码）：
+整个形式化库位于 [`lean/FormalChemResearch/ZZUnimodality/`](../../lean/FormalChemResearch/ZZUnimodality/)，基于 **Lean 4.36.0**、**Mathlib v4.36.0**、**`chemlib@v0.29.0`** 与 **`FormalChem@v0.6.3`**，共 **130 个原生模块**（16,047 行代码、718 条定理/引理声明）：
 
-- **核心套件（84 个模块，21,347 行）**：含 424 条非私有定理（含私有共 739 条）、240 条公开定义/结构/归纳/缩写及 11 个公开实例；其中 10 个入口模块导出 `registry/formalization.yaml` 锁定的 86 项注册目录声明。
-- **无条件链状收束子库 `UnconditionalCatacondensed/`（95 个模块，3,373 行）**：源码层含 157 条定理（109 公开、48 私有）与 114 条定义/类型；此外通过 91 次 `run_cmd` 调用 `addDecl`（`Data.lean` 与 50 个 `Verify*.lean` 模块）程序化生成 978 条内核验证的证书定理（18 面板 × 5 长度桶共 90 条顶层桶定理，加 888 条中间剖分定理）与 40 条解码数据定义。
-- **零外部预言机的公理审计**：在统一根入口 `Conjectures.ZZUnimodality.Main` 下，`Lean.collectAxioms` 对归属 `UnconditionalCatacondensed/` 的全部 1,713 个非 `unsafe` 定理与定义环境常量（1,364 条定理、345 条 `safe` 定义、4 条编译器生成的 `partial` `._unsafe_rec` 辅助项；总计 1,745 个环境常量中其余为 10 个归纳类型、11 个构造子、10 个递归子与 1 个 `unsafe` 编译器实现辅助项 `Tree.ctorIdx._impl`）以及核心套件进行了全量审查。传递公理并集严格为 `{propext, Classical.choice, Quot.sound}`，**零 `sorry`、零自定义 `axiom`、零 `native_decide`**。所有有限检查均由内核归约（`decide +kernel` 或 `Eq.refl`）直接完成。
+- **模块分组**：根目录 31 个模块（3,134 行）；`Analysis/` 13 个模块（3,686 行）；`Blocks/` 6 个模块（2,210 行）；`Certificates/` 71 个模块（4,942 行）；`Examples/` 9 个模块（2,075 行）。库直接消费上游 `Chemlib.Structure.SachsTheorem`、`Chemlib.Structure.MatchingPolynomial`、`Chemlib.Structure.AutomorphismActions`、`FormalChem.Structure.CanonicalLabelling` 与 `FormalChem.Structure.HosoyaIndex`。
+- **无条件链状收束**：`Unconditional.lean` 导出 `blockEnclosureCertificateHolds`、`all_sheets_closed`、`panel_closed`、`exact_enclosure` 与零假设主定理 `catacondensed_zzPoly_unimodal_unconditional`；18 面板数据位于 `Certificates/Data0.lean`–`Data8.lean`，由 `Certificates/Assembly.lean`（`panels`、`counts`、`allChecked`、`floors`）、`Certificates/Bridge.lean`、`Certificates/Closure.lean` 与 `Certificates/Check*L*.lean` 核验（9,727 单元）。
+- **零外部预言机的公理审计**：从仓库根目录执行 `lake build FormalChemResearch.ZZUnimodality.Main FormalChemResearch.ZZUnimodality.Audit` 与 `python3 -B scripts/verify.py zz-unimodality-log-concavity --in-tree-only`；[`Audit.lean`](../../lean/FormalChemResearch/ZZUnimodality/Audit.lean) 记录 **615 条 `#print axioms` 指令**，全部声明仅依赖 `{propext, Classical.choice, Quot.sound}` 的子集（23 条不依赖公理，592 条使用标准公理），非标准公理数为 0，**零 `sorry`、零自定义 `axiom`、零 `native_decide`**。所有有限检查均由内核归约（`decide +kernel` 或 `Eq.refl`）直接完成。
 
 **清晰的信任与结论边界**：
 1. **无条件完全解决的范围**：全部链状苯系烃的 ZZ 弱单峰性（`catacondensed_zzPoly_unimodal_unconditional`）、梳状族对数凹性无界失效、任意 $\le 24$ 顶点图平移独立多项式弱单峰性、全部线性并苯与无限周稠合族 $\mathrm{pinned}_n$ 的精确计算。
-2. **存档伴随路径**：核心套件仍保留需要显式 `LVZBridgeHypotheses` 与 `BoxCertificateHolds` 且限交替边的森林路径（`forest_shift_unimodal`、`catacondensed_unimodal`，Remark 4.8），在链状类上已被零假设的 Theorem 4.4 完全取代。
-3. **明确未解决的开放边界**：**一般周稠合（pericondensed）苯系烃的 ZZ 单峰性猜想（Problem 1.1）仍然开放**。本文既未证明一般周稠合单峰性，也未推翻它（$\mathrm{comb}_k$ 反驳的是对数凹性，其自身完全弱单峰）；第 6.2 节的两个非单峰偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）不宣称源自苯系烃，仅说明若从偏序集立方体多项式进攻 Problem 1.1，必须实质利用诸如 $\mathbb{N}^3$ 主滤子（Remark 6.6）之类的几何结构条件。
+2. **明确未解决的开放边界**：**一般周稠合（pericondensed）苯系烃的 ZZ 单峰性猜想（Problem 1.1）仍然开放**。本文既未证明一般周稠合单峰性，也未推翻它（$\mathrm{comb}_k$ 反驳的是对数凹性，其自身完全弱单峰）；第 6.2 节的两个非单峰偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）不宣称源自苯系烃，仅说明若从偏序集立方体多项式进攻 Problem 1.1，必须实质利用诸如 $\mathbb{N}^3$ 主滤子（Remark 6.6）之类的几何结构条件。
 
 ---
 
@@ -114,4 +113,4 @@ Zhang–Zhang（2000）已证明一切六边形系统的右半段系数严格递
 - **第 2–3 节（晶格模型与块图归约，p.3–7）**：关注 Definition 2.3（三合取项苯系烃定义）、Theorem 3.2（块图恒等式）、Example 3.4（6-六边形森林障碍）与 Theorem 3.5（右半段单调非增性）。
 - **第 4 节（无条件链状弱单峰性，p.7–11）**：Theorem 4.4 为核心正定理；Proposition 4.5 展示双接口结构；Theorems 4.6–4.7 分别说明 18 面板 / 9,727 单元证书与 LVZ 无谷定理的内核证明机制；Proposition 4.9 与 Remark 4.10（p.11）给出基础有限数据集与零 `native_decide` 原则。
 - **第 5 节（梳状族与对数凹性无界失效，p.11–14）**：从 Definition 5.1 切入，经 Lemma 5.4 与 Theorem 5.5 读出最高三项系数，再看 Theorems 5.6、5.8、5.9 与 Corollary 5.10 的尖锐分离；Figure 1 在 p.13。
-- **第 6–7 节与附录 A（p.14–22）**：第 6 节了解周稠合族 $\mathrm{pinned}_n$（$V_1/\mu_1 \nearrow 1/2$）与偏序集反例边界；第 7 节核对 179 模块统计、公理审计与 `lake build` 复现命令，Figure 2 在 p.17、Table 2（定理—声明对照）在 p.21；附录 A（Table 3，p.18–20）按主题索引全部 Lean 声明与对应模块文件；参考文献在 p.20–22。
+- **第 6–7 节与附录 A（p.14–22）**：第 6 节了解周稠合族 $\mathrm{pinned}_n$（$V_1/\mu_1 \nearrow 1/2$）与偏序集反例边界；第 7 节核对 130 模块统计、公理审计与 `lake build` 复现命令，Figure 2 在 p.17、Table 2（定理—声明对照）在 p.21；附录 A（Table 3，p.18–20）按主题索引全部 Lean 声明与对应模块文件；参考文献在 p.20–22。

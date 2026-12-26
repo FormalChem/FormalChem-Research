@@ -6,7 +6,7 @@ Unbounded failure of log-concavity for Clar cover polynomials of benzenoid syste
 - **Verification:** Full Lean Kernel
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/ZZUnimodality/`](../../lean/Conjectures/ZZUnimodality/)
+- **Lean sources:** [`lean/FormalChemResearch/ZZUnimodality/`](../../lean/FormalChemResearch/ZZUnimodality/) (entry points [`Main.lean`](../../lean/FormalChemResearch/ZZUnimodality/Main.lean) and [`Audit.lean`](../../lean/FormalChemResearch/ZZUnimodality/Audit.lean))
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
@@ -15,12 +15,13 @@ Unbounded failure of log-concavity for Clar cover polynomials of benzenoid syste
 
 Zhang–Zhang (2000) proved strict right-half decrease for all hexagonal systems; this paper gives a Lean 4 block-graph reproof of the nonincreasing catacondensed case. Sellitto (2026) disproved the Li–Liu–Wang log-concavity conjecture with a single system, $C_{52}$. The new comb family rules out any uniform log-concavity constant.
 
-The 179 root-buildable Lean modules split as **84 core-suite modules** (21,347 lines; 10 registered entry modules exporting 86 catalog declarations) plus the **95-module unconditional catacondensed closure** (3,373 lines).
+The native v4 library under `lean/FormalChemResearch/ZZUnimodality/` comprises **130 modules, 16,047 lines, and 718 theorem/lemma declarations** on Lean 4.36.0, Mathlib v4.36.0, `chemlib@v0.29.0`, and `FormalChem@v0.6.3` (root 31 modules / 3,134 lines; `Analysis/` 13 / 3,686; `Blocks/` 6 / 2,210; `Certificates/` 71 / 4,942; `Examples/` 9 / 2,075). `Audit.lean` records **615 audited public declarations** (23 axiom-free, 592 using only `{propext, Classical.choice, Quot.sound}`).
 
 ## Verify
 
 ```bash
-lake build Conjectures.ZZUnimodality.Main Conjectures.ZZUnimodality.UnconditionalCatacondensed.Main
+lake build FormalChemResearch.ZZUnimodality.Main FormalChemResearch.ZZUnimodality.Audit
+python3 -B scripts/verify.py zz-unimodality-log-concavity --in-tree-only
 ```
 
 ## Contents
@@ -44,6 +45,6 @@ lake build Conjectures.ZZUnimodality.Main Conjectures.ZZUnimodality.Unconditiona
 
 ## See also
 
-Lean sources: [`lean/Conjectures/ZZUnimodality/`](../../lean/Conjectures/ZZUnimodality/).
+- Lean sources: [`lean/FormalChemResearch/ZZUnimodality/`](../../lean/FormalChemResearch/ZZUnimodality/)
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)
