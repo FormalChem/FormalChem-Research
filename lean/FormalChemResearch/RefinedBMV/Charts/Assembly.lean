@@ -1,7 +1,7 @@
 module
 
 public import FormalChemResearch.RefinedBMV.TwoLetters
-public import FormalChemResearch.RefinedBMV.Tail.Completion
+public import FormalChemResearch.RefinedBMV.Tail.Remaining
 public import FormalChemResearch.RefinedBMV.Certificates.Batch50
 public import FormalChemResearch.RefinedBMV.SignedALT
 public import FormalChemResearch.RefinedBMV.Finite.Prefix
@@ -84,7 +84,7 @@ theorem quintic_of_interior
     (∀ H B : Mat 3, H.IsHermitian → B.PosSemidef → 0 ≤ continuousDefect 5 H B) :=
   quintic_of_residuals fun q i => Newton.residuals_of_interior (ht q i)
 
-theorem quintic_of_inner_bounds (h : Sweep.InnerBounds) :
+theorem quintic_of_inner_bounds (h : Sweep.Remaining) :
     (∀ n : ℕ, 0 < n → ConjectureE 3 n 5) ∧
     (∀ n : ℕ, 0 < n → ConjectureL 3 n 5) ∧
     (∀ n : ℕ, 0 < n → ConjectureL 3 5 n) ∧
@@ -92,7 +92,7 @@ theorem quintic_of_inner_bounds (h : Sweep.InnerBounds) :
   have he (n : ℕ) (hn : 0 < n) : ConjectureE 3 n 5 := by
     rcases le_or_gt n 50 with hN|hN
     · exact quintic_prefix n hn hN
-    · exact conjectureE_of_strictCharts (Clearing.charts hn (Sweep.charts h hN))
+    · exact conjectureE_of_strictCharts (Clearing.charts hn (Sweep.charts h.assemble hN))
   have hl (n : ℕ) (hn : 0 < n) := conjectureL_of_E (by decide : 0 < 5) (he n hn)
   exact ⟨he,hl,fun n hn => conjectureL_swap (hl n hn),
     fun _ _ => continuum_of_E (by decide) ((eventually_gt_atTop 0).mono he)⟩
