@@ -2,8 +2,8 @@
 
 > **一句话核心结论**：在无截断、无平滑化假设的三维连续空间 $(\mathbb{R}^3)^8$ 中，八粒子 Morse 势能（作用程参数 $\rho = 3$）在精确的 $D_{2d}$ 对称扭棱锲形体（十二面体）构型处取得严格全局极小，且在三维欧氏群 $\mathrm{E}(3) = \mathrm{O}(3) \ltimes \mathbb{R}^3$ 与粒子置换群 $S_8$ 意义下**全局唯一**；从可达性、分离界、全部 436 张弱对图的穷举与排除，到候选构型局部化与 32 切片 Hessian 刚性，全流程均在 **Lean 4.36.0 内核中零假设证毕**，不再保留任何外部数值重放环节。
 >
-> - **英文原题**：*Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at $\rho = 3$*（24 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
-> - **核心 Lean 4 定理**：`Morse8.unique_unconditional`（依赖公理严格限于 `[propext, Classical.choice, Quot.sound]`，源码位于 [`workspaces/Morse8Lean/`](workspaces/Morse8Lean/)，审计日志位于 [`evidence/logs/`](evidence/logs/)）
+> - **英文原题**：*Unconditional Machine-Checked Proof of Global Optimality and Uniqueness for the Eight-Particle Three-Dimensional Morse Cluster at $\rho = 3$*（25 页，[阅读全文 `main.pdf`](paper/main.pdf) | [LaTeX 源码 `main.tex`](paper/main.tex)）
+> - **核心 Lean 4 定理**：`Morse8.unique_unconditional`（完整重放生成的定理；依赖公理严格限于 `[propext, Classical.choice, Quot.sound]`）。v4 仓内包 [`lean/FormalChemResearch/Morse8GlobalMin/`](../../lean/FormalChemResearch/Morse8GlobalMin/) 共 111 模块 / 13,768 行 / 695 定理，`Audit.lean` 含 45 条 `#print axioms` 条目；现地条件总装定理为 `Morse8.unique_of_replay`，审计日志位于 [`evidence/logs/`](evidence/logs/)
 > - **归档轨道数据**：`evidence/morse8_data/orbits/`（385 文件，286 MB）已从工作树剥离并保存在标签 `v3.0-pre-overhaul-archive`，见同级指针 [`evidence/morse8_data/orbits.ARCHIVE.md`](evidence/morse8_data/orbits.ARCHIVE.md)；现地保留 `cell_coefficients.json`、`orbit_coefficients.json`、`projection_coefficients.json`。
 > - **外置证书归档（Zenodo）**：DOI [`10.5281/zenodo.25580820`](https://doi.org/10.5281/zenodo.25580820)，文件 `morse8_certificates_v1.tar.zst`（10,710,694,065 字节，内含 545 份 M8 证书归档与 385 份轨道数据），仅完整重建 `--full-replay` 需要，步骤见下文“验证命令”。
 
@@ -58,13 +58,23 @@ $$\texttt{GlobalMinimizer}\; E_8\; Y^\star \;\wedge\; \forall X \in (\mathbb{R}^
 
 ## 验证命令
 
-默认命令仅做核心模块验证（`core-only`），不生成 `CombinedResult`，也不检查主定理 `unique_unconditional`：
+v4 仓内构建、公理审计与动态验证（`chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0`）：
 
 ```bash
-python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages
+lake build FormalChemResearch.Morse8GlobalMin.Main FormalChemResearch.Morse8GlobalMin.Audit
+python3 -B scripts/verify.py morse8-global-optimality --in-tree-only
+
+# 现地 113 个分片（动态分离覆盖 + 45 个投影系数分组）
+python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py --jobs 8
+
+# 归档样本 7_0.json：19 个分片，语义排除定理 Morse8.septet_0
+python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py \
+  --sample-orbit studies/morse8-global-optimality/evidence/morse8_data/orbits/7_0.json --jobs 8
 ```
 
-完整主定理验证（`--full-replay`）在 Lean 内核中端到端重建 `Morse8.unique_unconditional`（重新生成全部 9,194 个分片模块，共 9,280 个模块），需要外置证书数据。该数据已作为开放获取（CC-BY-4.0）数据集公开发布于 Zenodo：DOI [`10.5281/zenodo.25580820`](https://doi.org/10.5281/zenodo.25580820)（<https://zenodo.org/records/25580820>）。
+默认现地模式不生成 `CombinedResult`，也不检查主定理 `unique_unconditional`；它编译 Stage 1 与 `Full/` 模块以及分离/Gram 覆盖和 45 个投影系数分组。
+
+完整主定理验证（`--full-replay`）在 Lean 内核中端到端重建 `Morse8.unique_unconditional`（重新生成全部 9,194 个分片模块，共 9,280 个模块），v4 未重跑该 10.7 GB 全量重放。它需要外置证书数据，该数据已作为开放获取（CC-BY-4.0）数据集公开发布于 Zenodo：DOI [`10.5281/zenodo.25580820`](https://doi.org/10.5281/zenodo.25580820)（<https://zenodo.org/records/25580820>）。
 
 | 项目 | 内容 |
 |---|---|
@@ -89,11 +99,13 @@ git checkout v3.0-pre-overhaul-archive -- "$O" && git restore --staged "$O"
 M=$Z/morse8_certificates_v1/morse3d
 export MORSE3D_ROOT="$M" MORSE8_ARCHIVES="$M/results_m8_rho3/archives"
 python3 -B scripts/verify.py morse8-global-optimality --full-replay
+python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py \
+  --full-replay --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT" --jobs 8
 ```
 
-`scripts/verify.py morse8-global-optimality` 不加参数时仅执行现地核心命令；`--full-replay` 会先校验完整 385 文件轨道集合与 `$MORSE8_ARCHIVES` / `$MORSE3D_ROOT` 路径，再运行 `verify.py .lake/packages --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT" -j 8`。缺少 `orbits/` 时 `Morse8Lean/orbit_data.py` 会抛出带恢复命令的 `FileNotFoundError`，不会静默返回空集。
+`scripts/verify.py morse8-global-optimality` 不加参数时仅执行现地命令；`--full-replay` 会先校验完整 385 文件轨道集合与 `$MORSE8_ARCHIVES` / `$MORSE3D_ROOT` 路径，再运行 `lake build` 与 `lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py --full-replay --archives "$MORSE8_ARCHIVES" --clusters "$MORSE3D_ROOT" --jobs 8`。缺少 `orbits/` 时 `scripts/orbit_data.py` 会抛出带恢复命令的 `FileNotFoundError`，不会静默返回空集。
 
-解包后的归档包含全部所需研究源码、证书与轨道数据（仅需由本地 Lean 环境提供预编译 Mathlib 的 `.lake/packages`），可使用 Zenodo 记录中给出的命令在解包目录内执行：
+解包后的归档（v3 目录布局）包含全部所需研究源码、证书与轨道数据（仅需由本地 Lean 环境提供预编译 Mathlib 的 `.lake/packages`），可使用 Zenodo 记录中给出的命令在解包目录内执行：
 
 ```bash
 cd "$HOME/morse8-zenodo/morse8_certificates_v1"
@@ -106,7 +118,7 @@ python3.12 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py \
 
 ## 三、证明架构：四大核心几何与代数思想
 
-这篇 24 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
+这篇 25 页论文的核心在于通过四个相互衔接的数学构造，把 24 维非凸连续优化问题逐步化约为机器内核可以高效核验的有限代数结构。
 
 ```mermaid
 flowchart TD
@@ -117,7 +129,7 @@ flowchart TD
     D --> F["6. 候选图 G_390 局部化<br/>(Orbit8_390 / LocalizedBox)<br/>741 叶 = 718 二次证书 + 22 对称复用 + 1 局部盒"]
     E --> G["7. 定量 Procrustes 粘合与 32 切片 Hessian<br/>(Rigidity / GeneralRigidityUniqueness / Local)<br/>进入 18 维刚性切片球 R=15/512 -> 严格局部极小"]
     F --> G
-    G --> H["主定理: Morse8.unique_unconditional<br/>(9,280 模块 / 2,253,101 声明 / 仅标准三公理)"]
+    G --> H["主定理（完整重放，Phase 15 记录）: Morse8.unique_unconditional<br/>(9,280 模块 / 2,253,101 声明 / 仅标准三公理)"]
 ```
 
 ### 1. 坐标间隙压缩：不靠归纳下界直接证全局可达（Section 2.1）
@@ -149,11 +161,10 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 ## 四、Lean 4.36.0 形式化规模与诚实的信任边界
 
-这项工作核心的工程与方法论特征是**“全链路零外部重放”**：Python 脚本与锥优化求解器（Clarabel / CVXOPT）只负责在前置探索阶段寻找证书数据；一旦进入验证环节，**全部 9,280 个 Lean 模块**（86 个手写核心模块 + 9,194 个生成的证书与图普查模块）均在 Lean 4.36.0 严格模式（`-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`）下纳入同一环境编译与审计（2,203 个全新编译 + 7,077 个经 SHA-256 一致性校验复用）：
+v4 仓内包 `lean/FormalChemResearch/Morse8GlobalMin/` 共 **111 个 Lean 模块**（13,768 行、695 条定理与引理：根目录 21 个 Stage 1 模块、`Full/` 89 个模块、`Certificates/Pilot.lean`），`Audit.lean` 含 **45 条 `#print axioms` 条目**，全部仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`、零 `native_decide`、零 `ofReduceBool`、零 `unsafe`、零 `partial`。v4 驱动 `scripts/verify.py` 已在 v4 实际运行：默认模式生成并编译 **113 个分片**（动态分离覆盖与 45 个现地投影系数分组；`Lean.collectAxioms modules=113 declarations=932`，仅标准公理）；`--sample-orbit` 对归档样本 `7_0.json` 生成并编译 **19 个分片**（`Orbit7_0` 加 18 个 cell 模块），证明语义排除定理 `Morse8.septet_0`（仅标准公理）。完整 385-orbit / 9,194-shard 重放（构建 `Morse8.unique_unconditional`）通过 `scripts/verify.py --full-replay --archives ... --clusters ...` 从 Zenodo 10.7 GB 数据集端到端重建；**v4 未重跑该 10.7 GB 全量重放**。下表 Phase 15 记录来自 v3 全量重放（`logs/phase15_kernel.log`）：9,280 个模块（86 个手写核心模块 + 9,194 个生成分片）、2,253,101 条内核声明、336,127 条导出命名定理，主定理传递依赖 2,300,620 个常量，两次独立审计输出一致的 SHA-256 摘要（`14a42860...e6b25f`），19/19 声明锁哈希校验通过。
 
-- **规模与公理基**：共审核 **2,253,101 条**内核声明（含 1,125,111 条定理声明、336,127 条导出命名定理），主定理 `Morse8.unique_unconditional` 的传递依赖共 2,300,620 个常量；全局 `Lean.collectAxioms` 确认公理足迹严格为标准三公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`、零 `native_decide`、零 `ofReduceBool`、零 `unsafe`、零 `partial`、零编译警告；两次独立审计进程输出完全一致的 SHA-256 摘要（`14a42860...e6b25f`），仓库全部 19/19 声明锁哈希校验通过。
 - **关于 `Projected.support` 的透明说明**：在依赖图中，直接证明根集合（`eightCells_excluded`、`graph_390`、`seven_floor`）对 `Projected.support` 的引用数严格为 `0`；主定理 `unique_unconditional` 的传递依赖中出现 `1` 次 `Projected.support`，纯粹是因为它经由通用析取接口 `Remaining` / `Excluded` 装配，该分支在全部 435 张图已被直接排除后属于数学上不可达的死分支，且 `Projected.support` 本身是零公理的普通归纳谓词（详见论文 Section 7.1）。
-- **仓库归档范围与信任边界**：本 git 仓库完整归档了 `studies/morse8-global-optimality/workspaces/Morse8Lean/` 下的 83 个手写核心 `.lean` 文件与分片生成脚本（`verify.py` 等），连同 `lean/Conjectures/MorseAnd2DLJ/` 下的 3 个共享基础模块共 86 个手写核心模块，以及 `studies/morse8-global-optimality/evidence/` 下的单图 JSON 汇总（`morse8_data/`：现地保留 `cell_coefficients.json`、`orbit_coefficients.json`、`projection_coefficients.json` 三个系数文件；385 份轨道分片 `orbits/`（286 MB）已归档至标签 `v3.0-pre-overhaul-archive`，同级指针 `evidence/morse8_data/orbits.ARCHIVE.md`，恢复命令 `git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits`）、`m8_engine/` 源码与完整内核审计日志（`logs/phase15_kernel.log`、`logs/phase15_octamer_counts.tsv`）；9,194 个生成的分片模块由 `verify.py` 在每次完整重建时重新生成，不纳入 git；545 份 M8 证书归档（`*.json.gz`）与 48 份团簇文件因体量未纳入 git，已作为 Zenodo 开放数据集公开发布（DOI `10.5281/zenodo.25580820`，文件 `morse8_certificates_v1.tar.zst`），端到端重跑完整 9,280 模块生成（`verify.py --archives ... --clusters ...`）的命令见上文“验证命令”。在数学层面，机器内核保证从 `morsePair 3`、`Morse8.E`、`GlobalMinimizer`、`congruent` 的形式化定义到 Theorem 1.1 的每一步推理与数值不等式无误；“这些形式化定义是否忠实对应物理化学中的三维 Morse 团簇问题”以及文献综述判断，则属于经跨模型审查的人类学术判断。
+- **仓库归档范围与信任边界**：v4 git 仓库包含 `lean/FormalChemResearch/Morse8GlobalMin/` 下的 111 个模块与 12 个验证脚本（`scripts/verify.py` 等），共享底座 `lean/FormalChemResearch/Common/Clusters/`（9 模块 / 3,593 行 / 243 定理，与 LJ2D、LJ8 共用），以及 `studies/morse8-global-optimality/evidence/` 下的单图 JSON 汇总（`morse8_data/`：现地保留 `cell_coefficients.json`、`orbit_coefficients.json`、`projection_coefficients.json` 三个系数文件；385 份轨道分片 `orbits/`（286 MB）已归档至标签 `v3.0-pre-overhaul-archive`，同级指针 `evidence/morse8_data/orbits.ARCHIVE.md`，恢复命令 `git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits`）、`m8_engine/` 源码与 v3 Phase 15 审计日志（`logs/phase15_kernel.log`、`logs/phase15_octamer_counts.tsv`）；9,194 个生成的分片模块由 `verify.py --full-replay` 在每次完整重建时重新生成，不纳入 git；545 份 M8 证书归档（`*.json.gz`）与 48 份团簇文件因体量未纳入 git，已作为 Zenodo 开放数据集公开发布（DOI `10.5281/zenodo.25580820`，文件 `morse8_certificates_v1.tar.zst`），端到端重跑完整 9,280 模块生成（`verify.py --full-replay --archives ... --clusters ...`）的命令见上文“验证命令”。在数学层面，机器内核保证从 `morsePair 3`、`Morse8.E`、`GlobalMinimizer`、`congruent` 的形式化定义到 Theorem 1.1 的每一步推理与数值不等式无误；“这些形式化定义是否忠实对应物理化学中的三维 Morse 团簇问题”以及文献综述判断，则属于经跨模型审查的人类学术判断。
 
 ---
 
@@ -172,8 +183,8 @@ $$E_8(Y^\star + D) - E_8(Y^\star) = \int_0^1 (1-t)\,D^2 E_8(Y^\star + tD)[D,D]\,
 
 | 你的关注点 | 推荐阅读论文章节（`main.pdf`） | 关键 Lean 4 源码文件 |
 | :--- | :--- | :--- |
-| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–4）、Sec. 7.2（p. 19） | `workspaces/Morse8Lean/Assembly.lean`、`Symmetry.lean` |
-| **关注分析技巧（可达性、七粒子下界与虚拟粒子分离）** | Sec. 2.1（pp. 5–6）、Sec. 3（pp. 8–10） | `Attainment.lean`、`RankFive.lean`、`Seven.lean`、`SevenNewton.lean`、`Virtual.lean`、`Strong.lean` |
-| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 10–13；Table 3 在 p. 11、Table 5 在 p. 22） | `Census.lean`、`Stress.lean`、`ProjectedForm.lean`、`PackedGram.lean`、`SharedCurve.lean`、`OrbitCells.lean`、`OrbitReuse.lean` |
-| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 14–16） | `Critical.lean`、`LocalizedBox.lean`、`Rigidity.lean`、`GeneralRigidityUniqueness.lean`、`Local.lean` |
-| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 16–18，Table 4 在 p. 18）、Appendix A（pp. 21–22，Table 5 在 p. 22）、Appendix B（pp. 22–23，Table 6 在 p. 23；p. 24 仅参考文献） | `verify.py`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |
+| **只想快速看懂结论与物理意义** | Sec. 1（pp. 2–4）、Sec. 7.2（p. 19） | `Assembly.lean`、`Full/Symmetry.lean` |
+| **关注分析技巧（可达性、七粒子下界与虚拟粒子分离）** | Sec. 2.1（pp. 5–6）、Sec. 3（pp. 8–10） | `Attainment.lean`、`Full/RankFive.lean`、`Full/Seven.lean`、`Full/SevenNewton.lean`、`Full/Virtual.lean`、`Full/Strong.lean` |
+| **关注半正定松弛、投影力证书与组合图普查** | Sec. 4–5（pp. 10–13；Table 3 在 p. 11、Table 5 在 p. 23） | `Census.lean`、`Full/Stress.lean`、`Full/ProjectedForm.lean`、`Full/PackedGram.lean`、`Full/SharedCurve.lean`、`Full/OrbitCells.lean`、`Full/OrbitReuse.lean` |
+| **关注局部刚性、Procrustes 粘合与 32 切片 Hessian** | Sec. 2.2（pp. 6–7）、Sec. 6（pp. 14–16） | `Critical.lean`、`Full/LocalizedBox.lean`、`Rigidity.lean`、`Procrustes.lean`、`SlicedHessian.lean`、`Full/Local.lean` |
+| **关注形式化审计、复现与声明索引** | Sec. 7.1（pp. 16–18，Table 4 在 p. 18）、Appendix A（pp. 22–23，Table 5 在 p. 23）、Appendix B（pp. 23–24，Table 6 在 p. 24；pp. 24–25 参考文献） | `scripts/verify.py`、`Audit.lean`、`phase15_kernel.log`、`phase15_octamer_counts.tsv` |

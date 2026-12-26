@@ -9,10 +9,10 @@ $v_{\mathrm{LJ}}(r)=r^{-12}-2r^{-6}$、同一距离平方变量、同一对称�
   - aiXiv:2612.09675（体能量零间隙结晶、有限 $N$ 局部/Palm 结晶与一维伴随定理）
   - aiXiv:2612.09684（有限三角晶格补丁的壳层分解 $O(\sqrt{N})$ 表面能下界）
   - aiXiv:2612.09707（二维团簇 $\mathrm{LJ}_4$–$\mathrm{LJ}_7$ 的全局最优性与唯一性）
-- Lean 4 形式化目录：
-  - Part I：[`lean/Conjectures/MorseAnd2DLJ/`](../../lean/Conjectures/MorseAnd2DLJ/)（584 模块 / 125,116 行）
-  - Part II：[`lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/`](../../lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy/)（6 模块）
-  - Part III：[`lean/Conjectures/LJCrystallization/Lean/`](../../lean/Conjectures/LJCrystallization/Lean/)（33 模块）
+- Lean 4 形式化目录：[`lean/FormalChemResearch/LJ2DCrystallization/`](../../lean/FormalChemResearch/LJ2DCrystallization/)（整包 760 模块 / 157,545 行 / 4,090 条定理与引理 / 59 条公理审计条目；`chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0`；共享底座 `FormalChemResearch.Common.Clusters`，9 模块 / 3,593 行 / 243 定理）
+  - Part I：[`FiniteClusters/`](../../lean/FormalChemResearch/LJ2DCrystallization/FiniteClusters/)（617 模块 / 127,254 行）
+  - Part II：[`SurfaceEnergy/`](../../lean/FormalChemResearch/LJ2DCrystallization/SurfaceEnergy/)（6 模块 / 745 行）
+  - Part III：[`Crystallization/`](../../lean/FormalChemResearch/LJ2DCrystallization/Crystallization/)（132 模块 / 28,958 行）
 - 独立精确有理数重放归档（仅作交叉核验，不是 Lean 前提）：Zenodo DOI [10.5281/zenodo.25580806](https://doi.org/10.5281/zenodo.25580806)
 
 ## 1. 统一记号与三层变分结构
@@ -46,7 +46,7 @@ $v_{\mathrm{LJ}}(r)=r^{-12}-2r^{-6}$、同一距离平方变量、同一对称�
 | Part III：周期全局唯一性 | 任意周期构型若每粒子能量为 $e_{\mathrm{tri}}$，必为 $a^{*}A_2$ 的欧氏等距像（无先验间距限制） |
 | Part III：有限 $N$ 结晶 | 离壳有序对数 $O_{R_0,\delta}(N\eta_N)=o(N)$；$1-o(1)$ 粒子局部双射到旋转 $a^{*}A_2$；经验 Palm 泛函弱收敛 |
 | 一维伴随定理 | $e_{\mathrm{tri}}^{(1)}=-\zeta(6)^{2}/\zeta(12)=-715/691$ |
-| 验证规模 | Part I：584 模块 / 125,116 行 / 8 个顶层定理；Part II：6 模块 / 43 个公开定理 / 134 个审计声明；Part III：33 模块 / 1,488 个公开定理 / 224 个公开数据定义 |
+| 验证规模 | 整包：760 模块 / 157,545 行 / 4,090 条定理与引理 / 59 条 `#print axioms` 审计条目（共享 `Common.Clusters` 9 模块 / 3,593 行 / 243 定理）；Part I：617 模块 / 127,254 行 / 2,197 条（导入闭包 605 模块 / 126,068 行 + 8 个共享 `Common.Clusters` 模块）；Part II：6 模块 / 745 行 / 49 条；Part III：132 模块 / 28,958 行 / 1,807 条 |
 | 三维诊断 | $e_{\mathrm{HCP}}=-8.61107118$，$e_{\mathrm{FCC}}=-8.61020023$；有限基 `float64` 线性规划停在 $-9.13157219$，尚差 $0.52050$（数值诊断，非定理） |
 
 ## 3. Part I：有限团簇的全局最优性与刚性唯一性
@@ -104,26 +104,24 @@ Part III 在自由密度下对全部碰撞自由构型给出完整理论，核�
 
 ## 6. 统一验证、信任边界与复现
 
-- **三套顶层定理集互不重叠的纯 Lean 4.36.0 开发**（Part II 复用 Part III 的级数与常数引理，论文 Section 11）：
-  1. Part III：`Conjectures.LJCrystallization.Lean`，33 个生产模块，26,728 行，1,488 个公开定理，224 个公开数据定义，10/10 精确签名检查；仅依赖 `propext`、`Classical.choice`、`Quot.sound`，零 `ofReduceBool`、零 `sorry`。
-  2. Part II：`Conjectures.LJCrystallization.Stage5SurfaceEnergy`，6 个模块，43 个公开定理，6 个私有定理，12 个公开定义，134 个审计声明（6 个 Stage 5 模块）；29 个依赖模块另行审计共 5,061 个声明；40/40 隔离重建通过，独立跨模型盲审 0 阻断发现。
-  3. Part I：`Conjectures.MorseAnd2DLJ`，584 个模块，125,116 行；八个顶层定理无条件、零 `sorry`、零 `native_decide`，无外部重放。
+- **单一纯 Lean 4.36.0 包 `FormalChemResearch.LJ2DCrystallization` 中的三层定理集**（Part II 复用 Part III 的级数与常数引理，论文 Section 11；整包 760 模块、157,545 行、4,090 条定理与引理、`Audit.lean` 中 59 条 `#print axioms` 条目；共享底座 `FormalChemResearch.Common.Clusters` 9 模块 / 3,593 行 / 243 定理由本项研究与 LJ8、Morse8 共用）：
+  1. Part III：`FormalChemResearch.LJ2DCrystallization.Crystallization`，132 个模块，28,958 行，1,807 条定理与引理；仅依赖 `propext`、`Classical.choice`、`Quot.sound`，零 `ofReduceBool`、零 `sorry`。
+  2. Part II：`FormalChemResearch.LJ2DCrystallization.SurfaceEnergy`，6 个模块，745 行，49 条定理，13 个公开定义与缩写；`Audit.lean` 含 5 条 Part II 主定理审计条目；改写前审计（40/40 隔离重建、声明逐字核对、独立跨模型盲审 0 阻断发现）记录于 `evidence/STAGE5_SURFACE_ENERGY_AUDIT_SUMMARY.json`。
+  3. Part I：`FormalChemResearch.LJ2DCrystallization.FiniteClusters`，617 个模块，127,254 行（四个顶层模块的导入闭包为 605 模块 / 126,068 行 + 8 个共享 `Common.Clusters` 模块 / 2,843 行）；八个顶层定理无条件、零 `sorry`、零 `native_decide`，无外部重放。
 - **可信计算基之外的外部交叉检查**：Part III 的两个零神谕区间验证器（55 位/186 比特 `mpmath` 与 200 比特整数二进制）；Part I 的 198 个证书精确有理数重放（Zenodo DOI 10.5281/zenodo.25580806）；Part II 的隔离重建、声明逐字核对与盲审。它们都不构成任何 Lean 定理的前提，论文 Section 11 对每项逐条说明。
 - **范围边界**：有限 $N$ 局部/Palm 结论允许宏观多晶与 $o(N)$ 边界/晶界缺陷；不声称任意非周期无穷零温基态唯一性、单个有限 $N$ 基态全局无缺陷单晶刚性、离晶格 $O(\sqrt{N})$ 表面能、尖锐 Wulff 渐近、正温度相变或三维基态。三维 `float64` 两点 Fourier 规划仅作为数值诊断记录在 Remark 7.11。
 
 **复现命令：**
 ```bash
-# Part III
-bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild
-
-# Part II
-lake build Conjectures.LJCrystallization.Stage5SurfaceEnergy.Unconditional
+# 整包构建与公理审计（chemlib@v0.29.0 + FormalChem@v0.6.3 + Lean 4.36.0）
+lake build FormalChemResearch.LJ2DCrystallization.Main FormalChemResearch.LJ2DCrystallization.Audit
+python3 -B scripts/verify.py lj2d-crystallization --in-tree-only
 
 # Part I（详见论文 Section 3.3 与 README.md）
-lake build Conjectures.MorseAnd2DLJ.LJ4Complete \
-  Conjectures.MorseAnd2DLJ.LJ5Unique \
-  Conjectures.MorseAnd2DLJ.LJ6Complete \
-  Conjectures.MorseAnd2DLJ.LJ7Complete
+lake build FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ4Complete \
+  FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ5Unique \
+  FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ6Complete \
+  FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ7Complete
 ```
 
 ## 7. 快速导读路线
@@ -133,11 +131,11 @@ lake build Conjectures.MorseAnd2DLJ.LJ4Complete \
 - **§1 Introduction and unified formulation（pp. 3–10）**：统一势能、距离平方变量、对称群与晶格记号；三层变分结构；主结果总表（Table 1，p. 5）；与 Colbrook (2026) 的逐定理差异（Table 3，p. 9）；局部 Delaunay 反例（Table 2，p. 8）；三维对比；高斯叠加失败。
 - **Part I（pp. 10–25）**：§2 主定理（Theorem 2.1，$N=4,5,6,7$ 全局最优性与唯一性）、自包含归纳基（Proposition 2.2）、$\mathrm{LJ}_7$ 精确能量（Theorem 2.4）、平稳分离与有限直径、弱图普查、二维谱 Gram 松弛、Krawczyk 定位与刚性（Figure 2–3，pp. 12, 14）；Table 4–5（pp. 13）、Table 6（p. 20）。§3 验证架构：三层信任边界（Table 7，p. 21）、逐 $N$ 统计（Table 8，p. 22）、独立重放与行族有效矩阵（Table 9–10，pp. 23–24）、复现命令。
 - **Part II（pp. 25–39）**：§4 精确格点恒等式与主定理（Theorem 4.1 全壳下界，Theorems 4.2–4.7，Proposition 4.8，范围边界）。§5 离散等周（Theorem 4.5、Theorem 4.6 的证明，Table 11，p. 31）与割分解（Theorems 5.8–5.10）。§6 旋转坐标系三出口界、全壳求和（Tables 12–13，p. 35）、精确壳层等式、形式化验证（Figure 4，p. 37；Table 14，p. 38）。
-- **Part III（pp. 39–61）**：§7 Laplace 分裂与模 36 原子证书（主结果定理 7.1–7.5、7.7、7.9 与 Remarks 7.6、7.8、7.10–7.11；常数表 Table 15–16，pp. 46–47；半胞表 Table 17，p. 49；Figure 5–6，p. 51）。§8 严格周期全局唯一性与有限簇可达性（Table 18，p. 55；Figure 7，p. 56）。§9 有限 $N$ 离壳对控制、几何清洗、Markov 分割与经验 Palm 收敛。§10 一维精确定理与 $(2m,m)$ 族（Table 19，p. 62；Figure 8，p. 62）。
-- **§11 Unified verification, trust boundary, and reproducibility（pp. 62–64）**：三套 Lean 开发清单（Table 20，p. 63）、外部区间交叉检查（Table 21，p. 64）、精确可信计算基边界、复现命令。
-- **§12 Conclusion, open problems, and acknowledgements（pp. 65–67）**：结果总结、五个开放问题、AI 辅助方法说明。
-- **Appendix A Auxiliary analytic lemmas（p. 67）**：正弦因子对数凹性、商对数凹性、原点斜率转移与符号认证并集引理。
-- **Appendix B Certified surface-energy constants and statement-to-declaration index（pp. 68–69）**：Part II 常数推导与 29 行 / 39 个声明名的陈述-声明对照表（Table 22，p. 69）；References（p. 70）。
+- **Part III（pp. 40–61）**：§7 Laplace 分裂与模 36 原子证书（主结果定理 7.1–7.5、7.7、7.9 与 Remarks 7.6、7.8、7.10–7.11；常数表 Table 15–16，pp. 46–47；半胞表 Table 17，p. 49；Figure 5–6，p. 51）。§8 严格周期全局唯一性与有限簇可达性（Table 18，p. 55；Figure 7，p. 56）。§9 有限 $N$ 离壳对控制、几何清洗、Markov 分割与经验 Palm 收敛。§10 一维精确定理与 $(2m,m)$ 族（Table 19，p. 62；Figure 8，p. 62）。
+- **§11 Unified verification, trust boundary, and reproducibility（pp. 62–65）**：三层 Lean 开发清单（Table 20，p. 63）、外部区间交叉检查（Table 21，p. 64）、精确可信计算基边界、复现命令（p. 65）。
+- **§12 Conclusion, open problems, and acknowledgements（pp. 66–67）**：结果总结、五个开放问题、AI 辅助方法说明。
+- **Appendix A Auxiliary analytic lemmas（pp. 67–68）**：正弦因子对数凹性、商对数凹性、原点斜率转移与符号认证并集引理。
+- **Appendix B Certified surface-energy constants and statement-to-declaration index（pp. 68–69）**：Part II 常数推导与 29 行 / 39 个声明名的陈述-声明对照表（Table 22，p. 69）；References（pp. 69–70）。
 
 ## 8. 文件索引
 

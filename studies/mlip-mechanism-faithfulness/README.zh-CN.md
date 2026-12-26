@@ -6,7 +6,7 @@
 
 - **论文正文**：[`paper/main.pdf`](paper/main.pdf)（35 页，A4；源码 [`main.tex`](paper/main.tex)、参考文献 [`references.bib`](paper/references.bib)）
 - **矢量图与脚本**：[`paper/figures/`](paper/figures/)（3 张矢量 PDF + [`make_figures.py`](paper/figures/make_figures.py)，直接读取 `evidence/benchmark_results.json`）
-- **Lean 4.36.0 形式化源码**：[`lean/Conjectures/MLIPFaithfulness/`](../../lean/Conjectures/MLIPFaithfulness/)（11 模块，2,171 行，114 条公开定理，201 条公开源码声明，470 条环境声明，`nonstandard=0`）
+- **Lean 4.36.0 形式化源码**：[`lean/FormalChemResearch/MLIPFaithfulness/`](../../lean/FormalChemResearch/MLIPFaithfulness/)（12 模块，2,059 行，133 条公开定理，217 条公开源码声明，`chemlib@v0.29.0` + `FormalChem@v0.6.3`，`nonstandard=0`）
 - **CPU 基准工具**：[`tools/mlip_faithfulness/`](tools/mlip_faithfulness/)（使用说明见 [`tools/README.md`](tools/README.md)）
 - **数值证据**：[`evidence/benchmark_results.json`](evidence/benchmark_results.json)（provenance 为 `literature_dft_with_synthetic_error_box`）
 
@@ -64,30 +64,31 @@
 
 ## 3. 形式化与信任边界
 
-- **代码位置**：[`lean/Conjectures/MLIPFaithfulness/`](../../lean/Conjectures/MLIPFaithfulness/)，11 模块，2,171 行。
-- **声明计数**：114 条公开 `theorem`（0 `lemma`）、74 个公开 `def`、8 个 `structure`、5 个 `abbrev`，共 201 条公开源码声明；精化环境声明 470 条。
-- **公理审计**：0 `sorry`，0 `native_decide`，仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`，`nonstandard=0`。
+- **代码位置**：[`lean/FormalChemResearch/MLIPFaithfulness/`](../../lean/FormalChemResearch/MLIPFaithfulness/)，12 模块，2,059 行；上游锁为 `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `mathlib@v4.36.0` + `Lean 4.36.0`。
+- **声明计数**：133 条公开 `theorem`（另有 9 条私有辅助 `theorem`，共 142 条）、71 个公开 `def`、10 个 `structure`、3 个 `abbrev`，共 217 条公开源码声明。
+- **公理审计**：`Audit.lean` 含 133 条 `#print axioms` 指令（每条公开定理一条）；0 `sorry`，0 `native_decide`，仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`，`nonstandard=0`。
 - **模块分布**（详表见论文第 31 页 Table 3）：
-  - `Defs.lean`（51 行，3 条定理）：误差盒、线性分数、加权半径、逆角。
-  - `SaddlePersistence.lean`（331 行，11 条）：局部持久性、惯性、值与势垒界。
-  - `SaddleCounterexamples.lean`（251 行，6 条）：指标翻转、Hessian 阈值、三次分岔、相对势垒反例。
-  - `LinearRanking.lean`（178 行，15 条）：精确稳健排序、范围分离、孤立峰定位。
-  - `OERFaithfulness.lean`（150 行，12 条）：仿射步能、过电位界、PDS margin、平坦最优线段。
-  - `PhysicalDRC.lean`（250 行，12 条）：行导数、独立/共享误差 DRC 认证。
-  - `HERFaithfulness.lean`（470 行，27 条）：VHT 稳态、对数导数界、对称闭式、对偶反射。
-  - `KineticsCounterexamples.lean`（77 行，4 条）：等/更小 MAE 的 OER 排序反例。
-  - `Transfer.lean`（351 行，24 条）：自由能界与 OER/HER/DRC 端到端传递。
-  - `Main.lean`（20 行，0 条）：局部持久性声明 barrel 重导出。
-  - `Audit.lean`（42 行，0 条）：公理与声明计数审计。
-- **正文与形式化对应**：论文第 9 节给出全部 114 条公开定理与正文结果的逐条对照（Table 4–7，第 31–33 页），每条给出完整限定声明名与 `文件:行号`；正文数学区（第 9 节之前）不含任何 Lean 声明名、`.lean` 文件名或 `\codepath` 等代码宏。
+  - `ErrorBudget.lean`（126 行，12 条）：误差盒、逆角、线性界、精确稳健胜者、半径代数、序分离。
+  - `SaddleContinuation.lean`（143 行，6 条）：切片数据、压缩映射、局部持久性、半间隙与力半径推论。
+  - `Inertia.lean`（161 行，9 条）：谱分裂、Rayleigh 比较、Morse 惯性保持、一阶鞍点、矩阵转移。
+  - `Counterexamples.lean`（205 行，16 条）：解析指标翻转、Hessian 阈值、三次分岔、力阈值、相对势垒反例。
+  - `OER.lean`（181 行，21 条）：仿射步能、过电位界、PDS margin、平坦最优线段、OER 传递。
+  - `PhysicalDRC.lean`（283 行，20 条）：行导数、精确独立 DRC、共享认证、物理 DRC 传递。
+  - `HER.lean`（456 行，24 条）：VHT 稳态、对数导数界、对称闭式、对偶反射、HER 传递。
+  - `FreeEnergy.lean`（203 行，16 条）：剖面界、自由能分解、minimax 与 Eyring 传递。
+  - `RankingExamples.lean`（124 行，8 条）：孤立峰定位、等/更小 MAE 的 OER 排序反例。
+  - `Benchmark.lean`（17 行，0 条）：基准元数据记录（不含证明内容）。
+  - `Main.lean`（21 行，1 条）：重导出与观测余量排序推论。
+  - `Audit.lean`（139 行，0 条）：公理审计（133 条条目）。
+- **正文与形式化对应**：论文第 9 节给出全部 133 条公开定理与正文结果的逐条对照（Table 4–7，第 31–33 页），每条给出完整限定声明名与 `文件:行号`；正文数学区（第 9 节之前）不含任何 Lean 声明名、`.lean` 文件名或 `\codepath` 等代码宏。
 
 ---
 
 ## 4. 编译与核验记录
 
-在 `paper/` 目录使用 `tectonic main.tex` 编译（2026-12-23）：
+在 `paper/` 目录使用 `/home/hkq/.local/opt/tectonic/tectonic -X compile main.tex` 编译（2026-12-26）：
 
-- **退出码 0**；**0 Error**；**0 Undefined reference/citation**；**0 hyperref 警告**；**0 Overfull `\hbox` > 5 pt**；`pdftotext main.pdf - | grep '??'` 计数为 **0**。
+- **退出码 0**；**0 Error**；**0 Undefined reference/citation**；`pdftotext main.pdf - | grep '??'` 计数为 **0**；仅出现两处 Underfull `\hbox` 警告与 `main.bbl` 重跑提示。
 - **PDF 页数：35**；`pdfinfo`：`Title` 为完整论文标题，`Author` 为 `FormalChem Collaboration`，A4。
 - **ASCII 纪律**：`main.tex` 非 ASCII 字节数为 0，全部破折号使用 ASCII `--`/`---`。
 - **arXiv 兼容验证**：本机 TinyTeX 缺少 `xurl.sty`，原生 `pdflatex` 在加载样式包时因 `File 'xurl.sty' not found` 停止（实况记录）。在仓库外临时目录放置仅用于测试的本地 `xurl` shim 后，`pdflatex` → `bibtex` → `pdflatex` ×2 全部退出码 0，无其他报错；仓库内未添加任何 shim 或 TeX 中间文件。
@@ -155,8 +156,14 @@
 ## 6. 复现命令
 
 ```bash
+# Lean 构建与公理审计（chemlib@v0.29.0 + FormalChem@v0.6.3 + Lean 4.36.0）
+lake build FormalChemResearch.MLIPFaithfulness.Main FormalChemResearch.MLIPFaithfulness.Audit
+
+# 仓库验证驱动（重建 Main + Audit 并核对全部 133 条公理报告）
+python3 -B scripts/verify.py mlip-mechanism-faithfulness --in-tree-only
+
 # 生成论文 PDF
-(cd studies/mlip-mechanism-faithfulness/paper && "${TECTONIC:-tectonic}" main.tex)
+(cd studies/mlip-mechanism-faithfulness/paper && "${TECTONIC:-tectonic}" -X compile main.tex)
 
 # 从 JSON 证据重绘三张矢量图
 python3 -B studies/mlip-mechanism-faithfulness/paper/figures/make_figures.py
@@ -172,5 +179,5 @@ python3 -B -m mlip_faithfulness.cli benchmark \
 
 - 英文说明：[`README.md`](README.md)
 - 工具说明：[`tools/README.md`](tools/README.md)
-- Lean 源码：[`lean/Conjectures/MLIPFaithfulness/`](../../lean/Conjectures/MLIPFaithfulness/)
+- Lean 源码：[`lean/FormalChemResearch/MLIPFaithfulness/`](../../lean/FormalChemResearch/MLIPFaithfulness/)
 - 仓内出版物规范：[`templates/README.md`](../../templates/README.md)
