@@ -5,7 +5,7 @@
 - **英文原题**：*Complete Intersection Classification of Truncated Coupled-Cluster Varieties: A Unified Kernel-Verified Geometry of CCD and CCSD, Rank Obstructions, and Exact Certificates*
 - **论文全文**：[`main.pdf`](paper/main.pdf)（48 页）· [`main.tex`](paper/main.tex) · [`references.bib`](paper/references.bib)
 - **合并说明**：本文由两篇 FormalChem 预印本 **aiXiv:2612.09686（CCD）** 与 **aiXiv:2612.09687（CCSD）** 深度合并重写而成；合并前快照保存在标签 `v3.1-pre-consolidation-archive`。原 `studies/ccsd-complete-intersection/` 目录保留为只读源研究快照，本目录为权威版本。
-- **Lean 4 形式化源码**：[`lean/FormalChemResearch/CoupledCluster/`](../../lean/FormalChemResearch/CoupledCluster/)（v4 统一开发：135 个模块、35,745 行、1,467 条定理与引理声明、135 条公理审计声明）——CCD 部分：顶层模块与 `Boundary/`、`Exterior/`、`Incidence/`、`Support/`；CCSD 部分：`SD/`（39 个模块）；截断桥接：`Small.lean`、`Truncation.lean`、`Projective.lean`、`Graph.lean`、`Intersection.lean`；审计：`Audit.lean`
+- **Lean 4 形式化源码**：[`lean/FormalChemResearch/CoupledCluster/`](../../lean/FormalChemResearch/CoupledCluster/)（v4 统一开发：135 个模块、35,745 行、1,467 条定理与引理声明（含 240 条私有辅助声明，其中 1,227 条公开）、135 条公理审计声明）——CCD 部分：顶层模块与 `Boundary/`、`Exterior/`、`Incidence/`、`Support/`；CCSD 部分：`SD/`（39 个模块）；截断桥接：`Small.lean`、`Truncation.lean`、`Projective.lean`、`Graph.lean`、`Intersection.lean`；审计：`Audit.lean`
 - **工具链与上游库：** Lean 4.36.0 · Mathlib v4.36.0 · `chemlib@v0.29.0` · `FormalChem@v0.6.3`
 
 ---
@@ -78,25 +78,25 @@ $$\beta_4(r)=4r+(4-r)r+(19+\delta(r)),\quad \delta(0)=16,\ \delta(1)=7,\ \delta(
 
 ### 4.1 统一 v4 开发（`lean/FormalChemResearch/CoupledCluster/`）
 
-- **位置与规模**：统一 v4 根库共 **135 个模块、35,745 行、1,467 条定理与引理声明**（另有 240 条私有辅助声明）与 **135 条 `#print axioms` 审计声明**。按目录：顶层 28 个模块（3,943 行）、`Exterior/` 41 个（19,913 行）、`SD/` 39 个（5,395 行）、`Boundary/` 12 个（2,033 行）、`Incidence/` 8 个（3,400 行）、`Support/` 7 个（1,061 行）。
+- **位置与规模**：统一 v4 根库共 **135 个模块、35,745 行、1,467 条定理与引理声明**（含 240 条私有辅助声明，其中 1,227 条公开）与 **135 条 `#print axioms` 审计声明**。按目录：顶层 28 个模块（3,943 行）、`Exterior/` 41 个（19,913 行）、`SD/` 39 个（5,395 行）、`Boundary/` 12 个（2,033 行）、`Incidence/` 8 个（3,400 行）、`Support/` 7 个（1,061 行）。
 - **接口与截断桥接**：`Graph.lean` 与 `Intersection.lean` 定义 `RegularityBridge`、`FultonBridge`、`ProjectivelySaturated` 等接口；`Truncation.lean`（`cube_zero`、`psi_coordinates`、`generic_nonempty`、`two_four_FS`）与 `Small.lean`（`psi_eq_exp`、`pair_chart`、`family_quadratic`、`family_locus`、`four_eight_saturated`、`four_eight_closure`、`four_eight_count`、`lineCut_card`、`line_fulton`）实现真实截断映射 $\Psi(t)=e^{T_2(t)}|0\rangle$、正则族饱和与计数（`Projective.lean` 的 `projective_bridge`、`graph_saturation_eq_vanishing`、`regularity_of_family`、`saturated_of_family`、`count_of_graph`）；在 $Z(2,4)$ 上解数等于 $\Delta_{\mathrm{FS}}=2$（`two_four_FS`）；$Z(4,8)$ 正则性、射影饱和与闭包理想无条件成立，但 $73$ 解 `four_eight_count` 仍显式假设 `FultonBridge` 与解数–图度数识别。
 - **公理审计**：无 `sorry`、无 `native_decide`、无自定义公理；`Audit.lean`（142 行）对 135 条声明执行 `#print axioms`，全部恰为 `[propext, Classical.choice, Quot.sound]`；精确整数运算使用内核归约 `decide +kernel`，秩下界由整数矩阵连同打包右逆证书（`rank_lower_of_packed`、`rank_upper_of_integer_kernel`）给出。
 
 ### 4.2 CCSD 部分（`SD/`，39 个模块）
 
-- **位置与规模**：`lean/FormalChemResearch/CoupledCluster/SD/` 共 **39 个模块、5,395 行**，属统一 135-模块开发（35,745 行；1,467 条定理与引理声明，240 条私有辅助声明）。`Audit.lean` 对覆盖各论证层的 135 条声明执行 `#print axioms`，全部恰为 `[propext, Classical.choice, Quot.sound]`。
+- **位置与规模**：`lean/FormalChemResearch/CoupledCluster/SD/` 共 **39 个模块、5,395 行**，属统一 135-模块开发（35,745 行；1,467 条定理与引理声明，含 240 条私有辅助声明）。`Audit.lean` 对覆盖各论证层的 135 条声明执行 `#print axioms`，全部恰为 `[propext, Classical.choice, Quot.sound]`。
 - **内核化内容**：分类定理与正反方向（`ccsd_complete_intersection_iff_in_four`、`ccsd_krullDim_iff_in_four`、`ccsd_strict_excess_outside_four`、`ccsd_not_ci_outside_four`）；精确层维数（`ccsd_34_strata`、`ccsd_35_strata`、`ccsd_44_strata`）；$(d,v)=(4,4)$ 即 $(d,n)=(4,8)$ 纤维（`ccsd_44_fibre_nonempty`、`ccsd_44_fibre_codimension`、`ccsd_44_fibre_dimension`）；两见证点 Jacobian 判据、光滑性与局部维数（`ccsd_44_witness_geometry`、`ccsd_44_jacobian_criterion`、`ccsd_44_reduced_jacobian_criterion`、`ccsd_44_local_dimension`）；极小素理想定位与两枚互异 $35$ 维极小素理想的分离（`ccsd_44_component_location`、`ccsd_44_two_components`、`cubicDet`）；五电子两枚整数秩证书（`Main.lean` 的 `z511_rank_B_ge_56_witness`、`z511_corank6_rank_B_ge_54_witness`，`Witness0.lean` / `Witness6.lean` 的 `determinant`、`rank`，以及 `Classification.lean` 的 `fibre_nullity`、`z511_ccsd_fibre_obstruction`）。
 
 ### 4.3 信任边界
 
 - 内核检查的是 Krull 维数等式、形式 Fulton–Segre 幂级数算术、精确整数等式、显式整数矩阵证书与局部几何/极小素理想陈述；**不检查** $\Delta_{\mathrm{FS}}=\mathrm{CCdeg}$ 的几何识别（对四电子 CCD 为 FGN Conjectures 4.2–4.3 的条件性识别，依赖 `Graph.lean`、`Intersection.lean`、`Projective.lean` 的显式接口）、不检查 FGN Conjecture 2.8 的齐次图闭包等价（经典论证，非独立 Lean 声明）。
 - 截断桥接**只在 $Z(2,4)$ 上全部前提均已证明**；$Z(2,5)$、$Z(3,6)$ 的计数带谱可分与参考可见假设；$Z(4,8)$ 的 $73$ 解仍条件于 `FultonBridge` 与根数识别。
-- CCSD 的 $(4,8)$ 局部几何只证明**至少两个** $35$ 维极小素理想，不断言恰好两个或全秩层闭包不可约；v4 之前的归档目录 `Stage12CCdeg/Irreducible.lean` 中同名声明 `ccsd_44_two_components` 是另一陈述，不属于 v4 根库，本文不使用。
+- CCSD 的 $(4,8)$ 局部几何只证明**至少两个** $35$ 维极小素理想，不断言恰好两个或全秩层闭包不可约；v4 之前的归档（标签 `v2.0-pre-cleanup-archive` / `v3.2-legacy-archive`）中 `Stage12CCdeg/Irreducible.lean` 的同名声明 `ccsd_44_two_components` 是另一陈述，不属于 v4 根库，本文不使用。
 - 唯一外部数值是 $(3,6)$ 的 $\mathrm{CCdeg}=55$（外部预解式计算报告，未形式化）。Proposition 4.31 的特征零域推广是整数证书的直接推论，不是单独 Lean 声明。正特征未处理。
 
 ### 4.4 复核命令
 
-统一 v4 开发（135 个模块、35,745 行、1,467 条定理与引理声明、135 条公理审计声明）：
+统一 v4 开发（135 个模块、35,745 行、1,467 条定理与引理声明（含 240 条私有辅助声明，其中 1,227 条公开）、135 条公理审计声明）：
 
 ```bash
 lake build FormalChemResearch.CoupledCluster.Main FormalChemResearch.CoupledCluster.Audit
@@ -128,17 +128,17 @@ cd studies/coupled-cluster-ccd/paper
 | :--- | :--- | :--- |
 | 摘要与总览 | 摘要 p. 1；§1 Introduction pp. 2–5（主结果 §1.2 p. 3、§1.3 p. 4、合并说明 §1.4 p. 4、开放问题 §1.6 p. 5） | `main.tex`；Problems 1.1–1.6 |
 | 统一框架与记号 | §2 pp. 6–9（2.1 轨道/Plücker p. 6；2.2 截断映射 p. 7；2.3 加权齐次/齐次化 p. 7；2.4 谓词/Krull p. 8；2.5 组合指标 p. 9） | Lemma 2.1、Lemma 2.5、Lemma 2.6 |
-| CCD 临界情形 $Z_{\mathrm{CCD}}(4,11)$ | §3.2 pp. 10–14（锚点 p. 10、投影界 p. 11、装配 p. 12、形式 Fulton–Segre p. 12） | Theorems 3.5, 3.8, 3.9, 3.13；`CCZ412NullconeClassification.lean`、`CCDProjection.lean`、`CCGeneralClassificationComplete.lean` |
+| CCD 临界情形 $Z_{\mathrm{CCD}}(4,11)$ | §3.2 pp. 10–14（锚点 p. 10、投影界 p. 11、装配 p. 12、形式 Fulton–Segre p. 12） | Theorems 3.5, 3.8, 3.9, 3.13；`Complete.lean`、`Incidence/Projection.lean`、`Exterior/Chart.lean`、`Segre.lean` |
 | CCD 截断映射与 CC 度接口 | §3.3 pp. 14–15 | Theorems 3.16–3.18；`Small.lean`、`Truncation.lean`、`Projective.lean`、`Graph.lean`、`Intersection.lean` |
-| CCD 完全交分类与 FGN 2.8 | §3.4 pp. 15–18（六对 p. 15、排除 p. 17、FGN 2.8 p. 18） | Table 1 p. 17；Figure 1 p. 18；Theorems 3.20–3.24；`CCGeneralCCDBreakdown.lean` |
-| CCD 支撑–秩三分与超额模型 | §3.5 pp. 18–20；§3.6 p. 20 | Theorems 3.28, 3.30；`WedgeCoordinates.lean`–`Z411SupportClosure.lean`；`CCZ511SmoothAndToys.lean` |
-| CCD 五电子边界 | §3.7 pp. 21–22 | Theorems 3.35–3.37；`CCZ511NonEquidimAndPfaffian.lean`、`CCZ511SmoothAndToys.lean` |
-| CCD 四次 CCSD 优函数阈值 | §3.8 pp. 22–23 | Theorems 3.40, 3.42, Prop. 3.45；`QuarticCCSDBifurcation.lean` |
-| CCSD 定义与主结果 | §4.1–4.3 pp. 24–27（4.2 主结果 p. 25） | Table 2 p. 26；Figure 2 p. 26；Theorems 4.5–4.7；`Equations.lean`、`Classification.lean` |
+| CCD 完全交分类与 FGN 2.8 | §3.4 pp. 15–18（六对 p. 15、排除 p. 17、FGN 2.8 p. 18） | Table 1 p. 17；Figure 1 p. 18；Theorems 3.20–3.24；`Complete.lean`、`Boundary/Components.lean`、`FiveVirtual.lean`、`SixVirtual.lean`、`Leading.lean` |
+| CCD 支撑–秩三分与超额模型 | §3.5 pp. 18–20；§3.6 p. 20 | Theorems 3.28, 3.30；`Support/WedgeCoordinates.lean`–`Support/Z411SupportClosure.lean`；`Component.lean`、`Boundary/Star.lean`、`Hypersurface.lean` |
+| CCD 五电子边界 | §3.7 pp. 21–22 | Theorems 3.35–3.37；`Boundary/Components.lean`、`Ordered.lean`、`Boundary/Slice.lean` |
+| CCD 四次 CCSD 优函数阈值 | §3.8 pp. 22–23 | Theorems 3.40, 3.42, Prop. 3.45；`Majorant.lean` |
+| CCSD 定义与主结果 | §4.1–4.3 pp. 24–27（4.2 主结果 p. 25） | Table 2 p. 26；Figure 2 p. 26；Theorems 4.5–4.7；`SD/Equations.lean`、`SD/Classification.lean` |
 | CCSD 反方向双机制 | §4.4 pp. 27–28 | Proposition 4.9；Theorem 4.11；Corollary 4.14；`SD/Singles.lean`、`SD/Negative.lean`、`SD/Complete.lean` |
-| CCSD 秩分层与 $(4,8)$ 纤维 | §4.5 pp. 28–31（$d=3$ p. 29；$d=v=4$ p. 30） | Theorems 4.17, 4.18–4.21；`Strata.lean`、`FibreRanks.lean`、`LocalGeometryBridge.lean` |
-| CCSD 正方向、光滑见证与双分支 | §4.6 pp. 31–33（证明 p. 33） | Theorems 4.22–4.24, 4.26；Corollary 4.25；`Smooth.lean`、`LocalGeometryBridge.lean` |
-| CCSD 五电子整数秩证书与推广 | §4.7 pp. 33–35 | Theorems 4.29–4.30；Prop. 4.31；Problem 4.32；`Fiber.lean`、`Minor.lean`、`Z511X0.lean`、`Z511X6.lean` |
+| CCSD 秩分层与 $(4,8)$ 纤维 | §4.5 pp. 28–31（$d=3$ p. 29；$d=v=4$ p. 30） | Theorems 4.17, 4.18–4.21；`SD/Strata.lean`、`SD/FibreRanks.lean`、`SD/LocalGeometryBridge.lean`、`SD/Rank0.lean`–`SD/Rank4.lean` |
+| CCSD 正方向、光滑见证与双分支 | §4.6 pp. 31–33（证明 p. 33） | Theorems 4.22–4.24, 4.26；Corollary 4.25；`SD/Smooth.lean`、`SD/LocalGeometryBridge.lean`、`SD/WitnessData.lean`、`SD/WitnessMatrix.lean`、`SD/Components.lean` |
+| CCSD 五电子整数秩证书与推广 | §4.7 pp. 33–35 | Theorems 4.29–4.30；Prop. 4.31；Problem 4.32；`Fibre.lean`、`Classification.lean`、`Main.lean`、`Witness0.lean`、`Witness6.lean`、`SD/Classification.lean` |
 | 统一对比表与声明锚点 | §5 pp. 35–38（5.1 对比 p. 35；5.2 声明锚点 p. 36） | Table 3 p. 36；Table 4 p. 37 |
 | 形式化核验、模块索引与声明对照 | §6 pp. 38–46（CCD §6.1 pp. 38–41；CCSD §6.2 pp. 41–44；声明对照 pp. 44–46） | Figure 3 p. 39；Table 5 p. 40；Table 6 p. 42；Table 7 p. 43；Figure 4 p. 43；Table 8 p. 44；Table 9 p. 44；Table 10 p. 46 |
 | 讨论与未声称事项 | §7 pp. 46–48 | 开放问题 §1.6 p. 5；Problem 4.32、Problems 1.1–1.6 |

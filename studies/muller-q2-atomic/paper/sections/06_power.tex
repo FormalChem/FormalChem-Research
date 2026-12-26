@@ -98,8 +98,8 @@ $\EHF/Z^{2}$ is at least
 \]
 again by $\varepsilon\le4u$. Candidates above the $1s$ determinant energy are discarded as in
 P1, and every rank-two projection is CHF-admissible with $C=0$, so $\EC(2,Z)=\EHF(2,Z)$ for
-$Z\ge256$. Lean: \texttt{chf\_natural\_orbital\_rounding}, \texttt{chf\_rounding\_nonneg},
-\texttt{HeLikeContinuumModel.chf\_eq\_hf}.
+$Z\ge256$. Lean (\texttt{Helium.lean}): \texttt{chf\_natural\_orbital\_rounding}
+(with $a=1$ and $C\le16u$) and \texttt{chf\_eq\_hf}.
 
 \paragraph{P5: the coherent reference.} Write $a(\mathbf r)=\pi^{-1/2}e^{-r}$ for the scaled
 $1s$ orbital, so $h_{1}a=-\frac12a$, $\norm{\nabla a}=1$ and $\langle a,r^{2}a\rangle=3$. For
@@ -138,8 +138,7 @@ $\EHF(2,Z)\ge E_{\mathrm{ref}}-10000/Z^{2}$ for $Z\ge256$.
 \emph{(i) Orbital bounds.} Since $J_{a}-\frac58$ changes sign once, from positive to negative,
 $I$ first increases and then decreases. As $I(0)=0$ and
 $I(\infty)=\frac12\langle a,(J_{a}-\frac58)a\rangle=0$, we get $I\ge0$, hence $f'\ge0$. Also
-$f'\le\frac58$, because the last three terms of \eqref{eq:fprime} have a nonpositive sum (Lean:
-\texttt{radial\_response\_slope\_upper}). Hence $0\le f(r)-f(0)\le\frac58r$. Since $fa\perp a$,
+$f'\le\frac58$, because the last three terms of \eqref{eq:fprime} have a nonpositive sum. Hence $0\le f(r)-f(0)\le\frac58r$. Since $fa\perp a$,
 \[
 \norm{fa}\le\norm{(f-f(0))a}\le\tfrac58\norm{ra}=\tfrac58\sqrt3<1.09,\qquad
 \norm{\nabla(fa)}=\norm{(f'-f)a}\le\tfrac58+1.09<\tfrac74 .
@@ -212,8 +211,10 @@ the last step because $(\kappa+4e)^{2}-2e(2\kappa+4e)=\kappa^{2}+4e\kappa+8e^{2}
 \mathcal E_{t}(R)-\mathcal E_{t}(R_{\phi})\ge\frac e6+\frac\kappa{32}-50\sqrt2\,t^{2}\sqrt e-\frac{\kappa+4e}{256}
 \ge\frac e8-50\sqrt2\,t^{2}\sqrt e=\frac18\big(\sqrt e-200\sqrt2\,t^{2}\big)^{2}-10000\,t^{4} .
 \]
-Multiply by $Z^{2}$ and take the infimum over $R$. Lean: \texttt{hf\_square\_completion},
-\texttt{hf\_reference\_lower\_scaled}, \texttt{HeLikeContinuumModel.hf\_reference\_lower}.
+Multiply by $Z^{2}$ and take the infimum over $R$. Lean (\texttt{Helium.lean}):
+\texttt{hf\_square\_completion} proves the step (vi) bound from the \texttt{Coherent}
+fields, and \texttt{hf\_separation} combines it with \texttt{pair\_gain} to give
+$\tfrac34 g\le\EHF-\Eex$ for \texttt{HeLike} models.
 \end{proof}
 
 \begin{remark}[What the formal interface carries]

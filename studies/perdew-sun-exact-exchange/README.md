@@ -2,7 +2,7 @@
 
 Unconditional machine-checked proof of the global Perdew-Sun exact-exchange bounds $F_x < 1.174$ and $C/2^{1/3} < 0.867$ for all finite-rank, trace-class, and compact positive contractions (via spectral representations, in extended-real form; no finite-trace or finite Bochner functional is asserted without the stated integrability hypotheses).
 
-In the v4 root library `lean/FormalChemResearch/PerdewSunFx/` (1,235 modules, 87,134 lines, 6,781 audited declarations: 9 axiom-free, 6,772 standard-only), the $D=128$ universal certificate is unconditionally closed: $C < 1.091996806736$, unpolarized $C/2^{1/3} < 0.866718439880 < 0.867$, enhancement $F_x < 1.173526710847 < 1.174$. The same library unconditionally proves the sub-120 companion `Sub120.exchange_of_interior` ($C_{\mathrm{pol}} \le 1.1158556$, $F_x < 1.20$) and the exact two-electron constant $C_2 = C_1 > 1.091817185$ (`Sharp.sharp_constant`). The tighter high-resolution $D=512$ companion ($C < 1.091839549855 < 1.091840$, unpolarized $C/2^{1/3} < 0.866593625011$, enhancement $F_x < 1.173357712963$; 3,585-module closure, 3,555 $D=512$ modules plus 30 shared prerequisites, 248,610 audited declarations) is preserved in the immutable archive tags `v3.0-pre-overhaul-archive` / `v3.2-legacy-archive` and was **not re-run in the v4 root library**. The superseded Stage 7C closure ($C < 1.09235112$, 5,237 modules, 122,460 declarations) is preserved in the immutable tag `v2.0-pre-cleanup-archive`.
+In the v4 root library `lean/FormalChemResearch/PerdewSunFx/` (1,235 modules, 87,134 lines, 6,905 theorem declarations including 124 private, 6,781 audited declarations: 9 axiom-free, 6,772 standard-only), the $D=128$ universal certificate is unconditionally closed: $C < 1.091996806736$, unpolarized $C/2^{1/3} < 0.866718439880 < 0.867$, enhancement $F_x < 1.173526710847 < 1.174$. The same library unconditionally proves the sub-120 companion `Sub120.exchange_of_interior` ($C_{\mathrm{pol}} \le 1.1158556$, $F_x < 1.20$) and the exact two-electron constant $C_2 = C_1 > 1.091817185$ (`Sharp.sharp_constant`). The tighter high-resolution $D=512$ companion ($C < 1.091839549855 < 1.091840$, unpolarized $C/2^{1/3} < 0.866593625011$, enhancement $F_x < 1.173357712963$; 3,585-module closure, 3,555 $D=512$ modules plus 30 shared prerequisites, 248,610 audited declarations) is preserved in the immutable archive tags `v3.0-pre-overhaul-archive` / `v3.2-legacy-archive` and was **not re-run in the v4 root library**. The superseded Stage 7C closure ($C < 1.09235112$, 5,237 modules, 122,460 declarations) is preserved in the immutable tag `v2.0-pre-cleanup-archive`.
 
 - **Domain (chemlib):** `QuantumChemistry`
 - **Verification:** Full Lean Kernel
@@ -18,7 +18,7 @@ The v4 root library formalizes [Ye Li’s universal construction and two-electro
 
 ## Verify
 
-In-tree (v4 root library, 1,235 modules, 6,781 audited declarations):
+In-tree (v4 root library, 1,235 modules, 6,905 theorem declarations including 124 private, 6,781 audited declarations):
 
 ```bash
 lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit
