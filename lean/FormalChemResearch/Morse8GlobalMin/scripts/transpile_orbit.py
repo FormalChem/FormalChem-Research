@@ -161,18 +161,21 @@ def main() -> int:
 
     groups: list[dict[str, Any]] = []
     projection_groups = 0
-    orbit_groups = 0
+    coeff_orbit_groups = 0
+    archive_orbit_groups = 0
     top_files = chunk_files = 0
     if args.coefficients:
         coeff, proj_count = load_coefficients(args.coefficients)
         projection_groups += proj_count
+        coeff_orbit_groups += len(coeff)
         groups.extend(coeff)
     if args.orbits_dir:
         loaded, top_files, chunk_files = load_orbit_dir(args.orbits_dir)
-        orbit_groups = len(loaded)
+        archive_orbit_groups = len(loaded)
         if args.expect_files is not None and top_files + chunk_files != args.expect_files:
             raise SystemExit(f"orbit file count {top_files}+{chunk_files} != expected {args.expect_files}")
         groups.extend(loaded)
+    orbit_groups = coeff_orbit_groups + archive_orbit_groups
 
     if not groups and projection_groups == 0:
         raise SystemExit("no orbit or projection groups supplied")
@@ -222,6 +225,8 @@ def main() -> int:
         "groups": len(summaries),
         "projection_groups": projection_groups,
         "orbit_groups": orbit_groups,
+        "coeff_orbit_groups": coeff_orbit_groups,
+        "archive_orbit_groups": archive_orbit_groups,
         "orbit_top_files": top_files,
         "orbit_chunk_files": chunk_files,
         "orbit_total_files": top_files + chunk_files,

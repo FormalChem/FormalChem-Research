@@ -20,6 +20,8 @@ from v4_common import PREFIX, finalize_lean
 def run(archives: Path, out: Path | None = None, jobs: int = 8,
         clusters: Path | None = None, partial_m8_only: bool = False):
     archives = Path(archives)
+    if clusters is not None and partial_m8_only:
+        raise SystemExit("full replay cannot combine --clusters and --partial-m8-only")
     if clusters is None and not partial_m8_only:
         raise SystemExit("full replay requires --clusters (or explicit --partial-m8-only)")
     if (archives / "orbits").is_dir():
