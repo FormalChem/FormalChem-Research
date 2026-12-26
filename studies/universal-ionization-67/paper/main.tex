@@ -69,7 +69,7 @@ Gemini, and GPT}; Keqin~Hu assumes full scientific and academic responsibility
 for all claims and proofs.  The formal development, including the exact
 rational certificates referred to below, is available at
 \url{https://github.com/FormalChem/FormalChem-Research} under
-\texttt{lean/Conjectures/UniversalIonization/}.}\\[2pt]
+\texttt{lean/FormalChemResearch/UniversalIonization/}.}\\[2pt]
 \small \ManuscriptAffiliation\\[2pt]
 \small \ManuscriptEmail}
 
@@ -107,8 +107,9 @@ $2\cdot 50+56+\tfrac12=156.5$ units of $x^{36}$.  This strictly improves the
 previously formalized bound $Z+180\,Z^{8/9}$ \cite{HuStage7Repr} for all
 $Z\ge 1$ and bypasses the $8/9$ floor of the uniform shell-smearing template
 (which would degrade to $25/28>8/9$ at $R$).  The new formalization comprises
-$15$ modules and $1{,}655$ lines ($244$ modules and $9{,}872$ declarations in
-its transitive closure), using only the standard axioms
+$727$ modules and $229{,}326$ lines
+($9{,}133$ theorem and lemma declarations; $238$ audited public declarations),
+using only the standard axioms
 \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero
 occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom},
 \texttt{native\_decide}, or \texttt{ofReduceBool}.  Scope limits are explicit:
@@ -123,9 +124,9 @@ $N_c(Z)\le Z+1$ remains open.
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 The main theorem is unconditional in \LeanV: its sole parameters are
 $Z:\mathbb{N}$ and $1\le Z$, covering every integer $Z\ge1$ with zero analytic
-hypotheses. The six unconditional modules (15 modules in total, 1,655 lines,
-182 declarations; transitive closure 244 modules and 9,872 declarations) use
-only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+hypotheses. The 15 unconditional modules (now in \texttt{Neutrality/}, 1,687
+lines, 93 declarations) sit inside the 727-module, 229,326-line study, whose
+238 audited public declarations use only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and
 \texttt{Quot.sound}, with zero \texttt{sorry}, \texttt{admit},
 \texttt{axiom}, \texttt{native\_decide}, or \texttt{ofReduceBool}. The
 conditional Thomas--Fermi route (the remaining nine modules, with nine
@@ -1032,10 +1033,18 @@ The formalization is compiled in \LeanV{} \cite{demoura2021} against Mathlib
 \cite{mathlib2020} using the flags \codepath{-DwarningAsError=true},
 \codepath{-DautoImplicit=false}, and
 \codepath{-DrelaxedAutoImplicit=false}, with no linter disabled.
-The $15$ modules ($1{,}655$ lines, $182$ declarations) reside in directory
-\codepath{lean/Conjectures/UniversalIonization/Stage9Unconditional67/}
-of \RepoURL{} and import the repository's existing spectral library unchanged
-(Table~\ref{tab:modules}).  Table~\ref{tab:headline} lists the headline
+The $15$ modules ($1{,}687$ lines, $93$ declarations) now reside in directory
+\codepath{lean/FormalChemResearch/UniversalIonization/Neutrality/}
+of \RepoURL{}, inside the native $727$-module, $229{,}326$-line development
+(\codepath{lean/FormalChemResearch/UniversalIonization/}, entry points
+\codepath{Main.lean} and \codepath{Audit.lean}), and import the repository's
+spectral library unchanged (Table~\ref{tab:modules}).  The study directly
+consumes \codepath{Chemlib.QuantumChemistry.Operators.HamiltonianClass},
+\codepath{Chemlib.QuantumChemistry.HydrogenSpectrum}, and
+\codepath{FormalChem.QuantumChemistry.VirialTheorem} (together with
+\codepath{Chemlib.QuantumChemistry.VariationalPrinciple} and
+\codepath{FormalChem.QuantumChemistry.CoordinateScaling.Dilation},
+\codepath{FormalChem.QuantumChemistry.ThomasFermi.Energy}).  Table~\ref{tab:headline} lists the headline
 declarations of the unconditional proof, and Table~\ref{tab:correspondence}
 maps each mathematical statement of Sections~\ref{sec:intro}--\ref{sec:assembly}
 to its Lean declaration.
@@ -1047,24 +1056,24 @@ to its Lean declaration.
 \toprule
 module & lines & content \\
 \midrule
-\code{Scales} & $171$ & scale dictionary, field/near/far cost algebra, tower lemma, far tail \\
-\code{Near} & $121$ & removed mass, layer loss, transition cost, near estimate \\
-\code{Far} & $132$ & occupation-weighted fill, layer tests, far estimate \\
-\code{Box} & $164$ & rectangular shell modes: regularity, orthonormality, support, kinetic bound, mode count \\
-\code{Critical} & $74$ & scale change, small/large charge split, supremum passage, strict gain \\
-\code{Main} & $103$ & state bound, eigenvalue bound, headline theorems \\
+\code{Scales} & $126$ & scale dictionary, field/near/far cost algebra, tower lemma, far tail \\
+\code{Near} & $128$ & removed mass, layer loss, transition cost, near estimate \\
+\code{Far} & $137$ & occupation-weighted fill, layer tests, far estimate \\
+\code{Box} & $169$ & rectangular shell modes: regularity, orthonormality, support, kinetic bound, mode count \\
+\code{Critical} & $62$ & scale change, small/large charge split, supremum passage, strict gain \\
+\code{Main} & $108$ & state bound, eigenvalue bound, headline theorems \\
 \midrule
-\code{Trace} & $76$ & signed trace frame condition \\
-\code{ShellKernel} & $91$ & exact shell loss integral and density cap \\
-\code{Cloud} & $137$ & variable-radius Newton shells and their energy \\
-\code{Exterior} & $106$ & removal with constant $25/8$, shell mass via Coulomb duality, pair balance \\
-\code{Field} & $121$ & screening from field and tail bounds \\
-\code{Configuration} & $75$ & configuration measure and its moments \\
-\code{Bridge} & $83$ & conditional screening record \\
-\code{ThomasFermi} & $108$ & Thomas--Fermi functional and virial identity \\
-\code{Radial} & $93$ & radial comparison and reduction \\
+\code{Trace} & $83$ & signed trace frame condition \\
+\code{ShellKernel} & $98$ & exact shell loss integral and density cap \\
+\code{Cloud} & $144$ & variable-radius Newton shells and their energy \\
+\code{Exterior} & $109$ & removal with constant $25/8$, shell mass via Coulomb duality, pair balance \\
+\code{Field} & $126$ & screening from field and tail bounds \\
+\code{Configuration} & $82$ & configuration measure and its moments \\
+\code{Bridge} & $88$ & conditional screening record \\
+\code{ThomasFermi} & $127$ & Thomas--Fermi functional and virial identity \\
+\code{Radial} & $100$ & radial comparison and reduction \\
 \midrule
-total & $1{,}655$ & $182$ declarations ($86$ in the six unconditional-proof modules) \\
+total & $1{,}687$ & $93$ declarations ($45$ in the six unconditional-proof modules) \\
 \bottomrule
 \end{tabular}
 \caption{The fifteen modules: the first six establish Theorem~\ref{thm:main}
@@ -1083,15 +1092,15 @@ declaration & type \\
 \code{universal\_ionization\_67\_refined} &
   $(\code{criticalNumber}\ E\ Z:\R)\le Z+160\,Z^{6/7}$; parameters
   \texttt{Z : ${\mathbb{N}}$}, \texttt{$1\le Z$} \\
-\code{real\_asymptotic\_neutrality\_67\_from\_stage7} &
+\code{nonbinding} &
   $Z+160Z^{6/7}<N\Rightarrow E\,Z\,N=E\,Z\,(N-1)\wedge
   \neg\code{HasEigenLeThreshold}\ Z\ N$ \\
-\code{eigen\_bound} &
+\code{threshold\_bound} &
   $\code{HasEigenLeThreshold}\ Z\ N\Rightarrow N\le Z+160Z^{6/7}$ \\
 \code{state\_bound} &
   $\code{State}\ Z\ (m+1)\ t\ F\Rightarrow (m+1)\le Z+160Z^{6/7}$,
   given $50\le\code{scale}\ Z^{3}$ \\
-\code{universal\_ionization\_67\_from\_stage7\_interface} &
+\code{universal\_ionization\_67} &
   $(\code{criticalNumber}\ E\ Z:\R)\le Z+\tfrac{16077}{100}Z^{6/7}$ \\
 \code{strict\_gain} &
   $Z+160Z^{6/7}<Z+\tfrac{16077}{100}Z^{6/7}<Z+180Z^{8/9}$ \\
@@ -1115,7 +1124,7 @@ mathematical statement & Lean declaration(s) \\
 Theorem~\ref{thm:main}, \eqref{eq:main} &
 \code{universal\_ionization\_67\_refined} \\
 Theorem~\ref{thm:main}, nonbinding form &
-\code{real\_asymptotic\_neutrality\_67\_from\_stage7} \\
+\code{nonbinding} \\
 Definition~\ref{def:threshold} &
 \code{HasEigenLeThreshold}, \code{criticalNumber} \\
 Definition~\ref{def:state} &
@@ -1124,8 +1133,8 @@ Lemma~\ref{lem:exterior}, \eqref{eq:exterior} &
 \code{State.exterior} \\
 Eq.~\eqref{eq:layercake} &
 \code{layer\_cake\_difference}, \code{layerDifference} \\
-Eq.~\eqref{eq:uniform} and minimum $8/9$ &
-\code{uniformExponent}, \code{uniform\_floor}, \code{uniform\_minimizers}, \code{uniform\_floor\_attained} \\
+Eq.~\eqref{eq:uniform} and threshold $8/9$ &
+\code{gain\_over\_uniform}, \code{chargeExponent}, \code{nuclear\_bound} \\
 Lemma~\ref{lem:removed} &
 \code{removed\_mass} \\
 Lemma~\ref{lem:layerloss} &
@@ -1182,45 +1191,45 @@ Sections~\ref{sec:intro}--\ref{sec:assembly}.}
    $H_{N,Z}$, $E(Z,N)$;\\
    $N_c(Z)=\code{criticalNumber}\ E\ Z$};
 \node[tbox, text width=3.4cm] (stage7) at (2.2,6.8)
-  {\textbf{Stage 7 library}\\
-   224 earlier + 5 interface modules\\
+  {\textbf{In-tree library}\\
+   727 modules; 229,326 lines; 9,133 theorems\\
    kinetic bound $(100000/94807)Z$\\
    $+(34/5)Z^{1/3}$; uniform $Z+180Z^{8/9}$\\
    small-charge branch $Z^{1/14}\le50$};
 \node[acc, text width=4.7cm] (scales) at (6.9,10.8)
-  {\textbf{\code{Scales} (171 lines)}\\
+  {\textbf{\code{Scales} (126 lines)}\\
    $x=Z^{1/42}$, $R=2x^{-5}$, $\beta=2x^{31}$;\\
    $w=a/(12x^6)$; $KR=16Z^{12/7}$;\\
    $14\sqrt{RK}=56x^{36}$; uniform floor $8/9$;\\
    smearing at $R$ gives $25/28$};
 \node[acc, text width=4.7cm] (near) at (6.9,8.2)
-  {\textbf{\code{Near} (121 lines)}\\
+  {\textbf{\code{Near} (128 lines)}\\
    hollow annulus, remove only $\Delta=N-Z$;\\
    transition $(5/3)x^{36}\Delta$; quadratic\\
    $y^2-(253+\frac23)y+14992\le0$;\\
    $y\le159.9195\ldots<160$};
 \node[acc, text width=4.7cm] (far) at (6.9,5.6)
-  {\textbf{\code{Far} (132) + \code{Box} (164)}\\
+  {\textbf{\code{Far} (137) + \code{Box} (169)}\\
    occupation $\alpha=(Z-M)/Z\le\Delta_r/Z$;\\
    $Z$ orthogonal modes; $\mathrm{kin}/2\le154x^{28}/r^2$;\\
    tower ratio $19/20$; $Z-m_F(R)\le50x^{36}$;\\
    total $2\cdot50+56+\frac12=156.5<160$};
 \node[acc, text width=4.7cm] (critical) at (6.9,3.1)
-  {\textbf{\code{Critical} (74 lines)}\\
+  {\textbf{\code{Critical} (62 lines)}\\
    split $Z^{1/14}\le50$ vs.\ large charges;\\
    supremum passage \code{critical\_of\_eigen}};
 \node[tbox, text width=4.1cm] (audit) at (12.0,11.2)
   {\textbf{Axiom audit}\\
-   15 modules; 1,655 lines; 182 declarations\\
-   244-module closure; 9,872 declarations\\
+   727 modules; 229,326 lines; 9,133 theorems\\
+   238 audited public declarations\\
    standard axioms; zero sorry/admit/axiom;\\
    residual: semantic fidelity of definitions};
 \node[acc, text width=4.1cm] (main) at (12.0,7.3)
-  {\textbf{\code{Main} (103 lines)}\\
-   \code{state\_bound}, \code{eigen\_bound};\\
+  {\textbf{\code{Main} (108 lines)}\\
+   \code{state\_bound}, \code{threshold\_bound};\\
    \code{universal\_ionization\_67\_refined}:\\
    $N_c(Z)\le Z+160Z^{6/7}$ for all $Z\ge1$;\\
-   \code{real\_asymptotic\_neutrality\_67\_from\_stage7}:\\
+   \code{nonbinding}:\\
    $N>Z+160Z^{6/7}\Rightarrow E(Z,N)=E(Z,N-1)$};
 \node[ext, text width=4.1cm] (tf) at (12.0,2.9)
   {\textbf{Conditional Thomas--Fermi route}\\
@@ -1251,19 +1260,24 @@ to the Hartree Coulomb Hamiltonian.}
 
 \subsection{Axiom audit and trust boundary}
 
-The repository verifier \code{verify.py} in
-\codepath{lean/Conjectures/UniversalIonization/Stage9Unconditional67/} replays the build from pinned
-read-only sources and inspects every constant in the transitive import closure:
+The native library is built and audited from the repository root with
+\begin{verbatim}
+lake build FormalChemResearch.UniversalIonization.Main \
+  FormalChemResearch.UniversalIonization.Audit
+python3 -B scripts/verify.py universal-ionization-67 --in-tree-only
+\end{verbatim}
+and \codepath{Audit.lean} records $238$ \texttt{\#print axioms} directives across the study:
 \begin{itemize}
-\item \code{Lean.collectAxioms} across $244$ modules and $9{,}872$ distinct
-  declarations reports union
-  $[\code{Quot.sound},\ \code{Classical.choice},\ \code{propext}]$ and $0$
-  nonstandard axioms;
-\item full replay of the $15$ modules on $6$ jobs finishes in $144.3$~s with
-  exit code $0$ and $0$ warnings (reusing $224$ earlier library modules and
-  $5$ interface modules from the pinned tree);
-\item source scan finds $0$ occurrences of \code{sorry}, \code{admit},
-  \code{axiom}, \code{native\_decide}, or \code{ofReduceBool}.
+\item the audited declarations report only the standard axioms
+  \code{Quot.sound}, \code{Classical.choice}, and \code{propext}, with $0$
+  nonstandard axioms; the source scan finds $0$ occurrences of \code{sorry},
+  \code{admit}, \code{axiom}, \code{native\_decide}, or \code{ofReduceBool};
+\item the build completes with exit code $0$, $0$ warnings, and $0$ errors
+  over the $727$ modules ($229{,}326$ lines, $9{,}133$ theorem and lemma
+  declarations);
+\item \codepath{scripts/verify.py} with arguments
+  \codepath{universal-ionization-67 --in-tree-only} rebuilds the two entry
+  modules and checks every axiom report in \codepath{Audit.lean}.
 \end{itemize}
 
 The six unconditional modules directly certify the scale algebra and cost
@@ -1274,9 +1288,9 @@ split, eigenvalue bound, and supremum passage (\code{Critical}, \code{Main}).
 Foundational spectral machinery---the HVZ theorem, many-body min--max principle,
 Coulomb form-domain theory, and IMS localization---is not re-formalized here,
 because it is already proved in the imported library inside the same audited
-$244$-module closure (and thus introduces no axioms).  The residual human
+$727$-module study (and thus introduces no axioms).  The residual human
 trust boundary is semantic fidelity: verifying that the formal definitions of
-\code{W4Ionization.\allowbreak RealHamiltonian.\allowbreak E}, \code{HasEigenLeThreshold}, and
+\code{AtomicIonization.\allowbreak RealHamiltonian.\allowbreak E}, \code{HasEigenLeThreshold}, and
 \code{criticalNumber} match the physical Coulomb Hamiltonian in Hartree units.
 
 \subsection{The conditional Thomas--Fermi route}
@@ -1367,7 +1381,7 @@ as companion manuscripts of the programme:
   programme, had no role in this result.)
 \end{itemize}
 The \Lean{} kernel verifies every deductive step of Theorem~\ref{thm:main} and
-its three-axiom footprint across the $244$-module closure.  It does not verify
+its three-axiom footprint across the $727$-module study.  It does not verify
 that the formal definitions of $E$, the threshold eigenfunction predicate, and
 the ionization number match their intended physical definitions, nor does it
 verify the literature attributions in Table~\ref{tab:prior} (such as

@@ -49,8 +49,8 @@
 \newcommand{\LeanV}{\textsf{Lean}~4.36.0}
 \newcommand{\codeus}{\textunderscore\allowbreak}
 \newcommand{\code}[1]{\texttt{\let\_\codeus #1}}
-\newcommand{\bmvdir}{\texttt{studies/\allowbreak refined-\allowbreak bmv-\allowbreak d3-\allowbreak m5/\allowbreak workspaces/\allowbreak Phase7D3M5AllN/}}
-\newcommand{\bmvalln}{\texttt{studies/\allowbreak refined-\allowbreak bmv-\allowbreak d3-\allowbreak m5/\allowbreak workspaces/\allowbreak Phase7D3M5AllN/\allowbreak AllN.lean}}
+\newcommand{\bmvdir}{\texttt{lean/\allowbreak FormalChemResearch/\allowbreak RefinedBMV/}}
+\newcommand{\bmvalln}{\texttt{lean/\allowbreak FormalChemResearch/\allowbreak RefinedBMV/\allowbreak Main.lean}}
 
 \fcPaperMeta{
   slug=refined-bmv-d3-m5,
@@ -76,8 +76,8 @@ Prepared with AI-assisted proof exploration, \textsf{Lean}~4 formalization,
 manuscript drafting, and independent cross-model technical auditing by
 \textbf{Claude, Gemini, and GPT}; Keqin~Hu assumes full scientific and academic
 responsibility for all claims and proofs.  The self-contained formal development
-is publicly archived at \RepoURL{} under
-\texttt{studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/}.}\\[2pt]
+is part of the native root library at \RepoURL{} under
+\texttt{lean/FormalChemResearch/RefinedBMV/}.}\\[2pt]
 \small \ManuscriptAffiliation\quad$\cdot$\quad\ManuscriptEmail}
 
 \date{December 2026}
@@ -119,24 +119,27 @@ transfers ($659$ at stage~$51$), and certified finite sweeps with
 degree-splitting simplex-subdivision plans close all $42/42$ charts
 ($18$ direct, $12$ dense, $12$ hybrid), whence dominated convergence gives
 $\Delta_{\mathrm{cont},5}\ge 0$.  The full proof is kernel-verified in
-\LeanV{} / Mathlib~v4.36.0 across $5{,}100$ modules ($193{,}762$ lines;
-$36{,}844$ kernel environment constants) with no unproved steps, no
-computational-reflection axioms, and no external oracle; only the standard
-axioms $\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$
-are used.  General $(d,m)$ beyond $(3,5)$---including $d=3, m\ge 6$ and
+\LeanV{} / Mathlib~v4.36.0 across $2{,}318$ native modules ($130{,}222$ lines;
+$17{,}957$ theorem and lemma declarations; $4{,}620$ audited public
+declarations) with no unproved steps, no computational-reflection axioms, and
+no external oracle; only the standard axioms
+$\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$ are used.  General $(d,m)$ beyond $(3,5)$---including $d=3, m\ge 6$ and
 $d\ge 4$---remain open.
 \end{abstract}
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-Theorem~\ref{thm:main} is kernel-checked in Lean~4.36.0 with Mathlib~v4.36.0 across 5,100
-modules of the archived workspace of this study, with 36,844 kernel
-environment constants, zero unproved steps, zero computational-reflection axioms, and dependence only
+Theorem~\ref{thm:main} is kernel-checked in Lean~4.36.0 with Mathlib~v4.36.0 across 2,318
+native modules of the root library (\texttt{lean/FormalChemResearch/RefinedBMV/}),
+with 17,957 theorem and lemma declarations and 4,620 audited public declarations,
+zero unproved steps, zero computational-reflection axioms, and dependence only
 on $\mathrm{propext}$, $\mathrm{Classical.choice}$ and $\mathrm{Quot.sound}$; all $7\times 6=42$
-boundary charts are closed (42/42). The separate root-Lake companion development is independent and
-is not imported by the archived workspace; in particular its phase-monotonicity module proves
-phase-monotonicity statements for its own defect function under
-explicit positivity and basis hypotheses, and contains none of the four statements of
-Theorem~\ref{thm:main}.  The declaration correspondence and low-level certificate
+boundary charts are closed (42/42). The former archived workspace and companion modules are now
+folded into this single in-tree library; auxiliary phase-monotonicity and conditional/asymptotic
+results (for example \code{PhaseOrder.defect\_monotone\_phase} and
+\code{d3\_m5\_unconditional\_of\_sigma\_ge\_prod}) are not inputs to the headline declarations
+\code{refinedBMV\_E\_d3\_m5}, \code{refinedBMV\_L\_d3\_m5}, \code{refinedBMV\_L\_d3\_swap}, and
+\code{refinedBMV\_continuum\_d3\_m5}, which follow from \code{quintic\_all} in
+\code{Charts/\allowbreak Assembly.lean}.  The declaration correspondence and low-level certificate
 encodings are recorded in Appendix~\ref{app:encoding} and Appendix~\ref{app:decls}.
 \end{fcVerificationBox}
 
@@ -1019,142 +1022,102 @@ yields Theorem~\ref{thm:main}.
 The human-readable reductions of Sections~\ref{sec:reduction}--\ref{sec:tail} follow the same declaration chain: each analytic lemma corresponds to the kernel declarations listed in Appendix~\ref{app:encoding} and Appendix~\ref{app:decls}, and the finite arithmetic encodings are recorded in Appendix~\ref{app:encoding}.
 
 \paragraph{Toolchain and module inventory.}
-The standalone bare-module workspace \bmvdir{} in the FormalChem-Research
-repository (\RepoURL{}) builds against \textbf{\LeanV{}} and
-\textbf{Mathlib~v4.36.0} using the toolchain specification
-\code{ELAN\_\allowbreak TOOLCHAIN=\allowbreak leanprover/\allowbreak lean4:\allowbreak v4.36.0},
-invoking \code{lean} on every module under an isolated \code{LEAN\_PATH}
-(avoiding collisions between non-rooted names such as \code{Foundation},
-\code{AllN}, \code{Tail\allowbreak Remainder} and earlier \code{RefinedBMV} subdirectories)
-with strict flags:
-\begin{quote}\footnotesize\raggedright
-\code{-j1}\quad
-\code{-DautoImplicit=false}\quad
-\code{-DrelaxedAutoImplicit=false}\quad
-\code{-DwarningAsError=true}
-\end{quote}
-Table~\ref{tab:modules} inventories all \textbf{$5{,}100$ modules}
-($193{,}762$ lines: $1{,}334$ base, reduction, table, and fixed-order modules
-totaling $47{,}537$ lines, plus $3{,}766$ tail-completion modules totaling
-$146{,}225$ lines).
+The native development \bmvdir{} in the FormalChem-Research repository
+(\RepoURL{}) is part of the root Lake library and builds against
+\textbf{\LeanV{}}, \textbf{Mathlib~v4.36.0}, \textbf{\code{chemlib@v0.29.0}},
+and \textbf{\code{FormalChem@v0.6.3}} with the strict flags
+\code{-DautoImplicit=false}, \code{-DrelaxedAutoImplicit=false}, and
+\code{-DwarningAsError=true}.  The entry modules are \code{Main.lean} (the four
+headline declarations) and \code{Audit.lean} (the axiom audit, importing
+\code{Tail.Audit}, \code{Finite.Audit0}--\code{3}, and
+\code{Stream.Audit0}--\code{3}).  Table~\ref{tab:modules} inventories all
+\textbf{$2{,}318$ modules} ($130{,}222$ lines; $17{,}957$ theorem and lemma
+declarations; $4{,}620$ audited public declarations).
 
 \begin{table}[t]
 \centering
 \footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}rr>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}rr>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
 \toprule
 Module group & Modules & Lines & Key representatives \\
 \midrule
-Core foundations, ALT/continuum bridges, spectral/simplex/chart/Newton engines & $116$ & $12{,}612$ & \code{Foundation}, \code{ArakiLiebThirring}, \code{Walk}, \code{Comparison}, \code{Simplex}, \code{Charts}, \code{Newton}, \code{ThroughFifty}, \code{AllN} ($+$ $42$ \code{Grid*}) \\
-Fixed-order $1\le n\le 24$ certificates & $708$ & $11{,}094$ & $546$ \code{Check*}, $162$ \code{CheckOrders*} \\
-Fixed-order multiples of $5$ ($n=25,\dots,50$) & $252$ & $3{,}600$ & $252$ \code{Five*} \\
-Fixed-order envelopes ($26\le n\le 49, 5\nmid n$) & $132$ & $5{,}256$ & $132$ \code{Bound*} \\
-Per-chart tables ($42$ charts $\times$ $3$ families) & $126$ & $14{,}975$ & $42$ \code{Coeffs*}, $42$ \code{Rates*}, $42$ \code{Support*} \\
+Core reductions, ALT/continuum bridges, phase and spectral engines (root) & $43$ & $4{,}305$ & \code{Main}, \code{Golden}, \code{Continuum}, \code{Dagger4Refutation}, \code{Walks}, \code{Rows}, \code{Charts}, \code{QuinticPhase} \\
+Charts engine & $5$ & $422$ & \code{Assembly}, \code{Bridge}, \code{Divided}, \code{Expression}, \code{Normalize} \\
+Discrete words & $1$ & $57$ & \code{Discrete/Words} \\
+Phase-order analysis & $9$ & $815$ & \code{Master}, \code{Monotonicity}, \code{Boundary}, \code{Comparison}, \code{Series} \\
+Chart certificates and unit charts & $63$ & $9{,}004$ & \code{Assembly}, \code{Batch50}, \code{Moves*}, \code{Radix}, \code{Polynomial}, \code{UnitCharts} \\
+Fixed-order $1\le n\le 50$ certificates & $231$ & $13{,}855$ & \code{Order3Cone0}--\code{Order50Cone3}, \code{Grid00}--\code{Grid35}, \code{Prefix}, \code{Correction}, \code{Upper} \\
+Tail-completion engine and per-chart certificates & $806$ & $32{,}405$ & \code{Newton}, \code{Boundary}, \code{Spacing}, \code{Completion}, \code{Closure}, \code{Panel*}, \code{Special20}--\code{Special35} \\
+Stream completion shards & $1{,}160$ & $69{,}359$ & \code{All}, \code{Source}, \code{Suffix}, \code{End00}--\code{End25}, \code{Ready*}, \code{Row*} \\
 \midrule
-\textbf{Subtotal: base, reduction, tables, fixed-order} & \textbf{1,334} & \textbf{47,537} & $1\le n\le 50$ closed \\
-\midrule
-Tail-completion engine and assembly & $20$ & $2{,}031$ & \code{TailReduction}, \code{TailRemainder}, \code{TailSweep}, \code{TailTile}, \code{TailPlan}, \code{TailEndpoint}, \code{TailCompletion}, \code{TailBatch} \\
-Per-chart tail certificates ($42$ charts) & $3{,}746$ & $144{,}194$ & $42$ each of \code{Complete}, \code{Data}, \code{Facts}, \code{Identity}, \code{Words}; $24$ \code{Bands}, $30$ \code{Join}, $1$ \code{Direct}, $792$ \code{X*}, $1{,}135$ \code{Y*}, $1{,}554$ \code{E*} \\
-\midrule
-\textbf{Subtotal: tail-completion modules} & \textbf{3,766} & \textbf{146,225} & $42/42$ charts closed \\
-\midrule
-\textbf{Grand total} & \textbf{5,100} & \textbf{193,762} & zero \code{sorry}, zero \code{native\_decide} \\
+\textbf{Grand total} & \textbf{2,318} & \textbf{130,222} & $17{,}957$ theorems; $4{,}620$ audited declarations \\
 \bottomrule
 \end{tabular}
-\caption{Breakdown of the $5{,}100$ \LeanV{} modules in
-\bmvdir{}.  The $1{,}135$ \code{Y*} modules
-comprise $1{,}123$ stripe files and $12$ \code{Tail113Y*Part*} splits; the
-$1{,}554$ \code{E*} modules comprise $1{,}387$ row batches and $167$ individual
-cell witnesses.}
+\caption{Breakdown of the $2{,}318$ native \LeanV{} modules in
+\bmvdir{}.  All $42$ boundary charts are closed by the \code{Tail/} and
+\code{Stream/} certificates; there are zero \code{sorry}, zero
+\code{native\_decide}, and zero custom axioms.}
 \label{tab:modules}
 \end{table}
 
 \paragraph{Automated axiom audit and trusted computing base.}
-The harness \code{verify.py} compiles all $5{,}100$ modules topologically in a
-clean temporary directory and compiles a generated \code{Audit.lean} importing
-all $5{,}100$ modules.  Its metaprogram inspects \code{env.header.\allowbreak moduleNames}
-and \code{env.header.\allowbreak moduleData}, confirms that every local module is present,
-and calls \code{Lean.collectAxioms} on every kernel environment constant in
-\code{data.constNames}, aborting on any dependency outside
-$\{\code{propext},\,\code{Classical.choice},\,\code{Quot.sound}\}$.  On the audited build, \code{Audit.lean} reports $5{,}100$ local modules,
-$36{,}844$ declarations, and that the collected axiom set (sorted by
-\code{Name.lt} in \code{verify.py}) is
-$\{\code{Classical.choice},\,\code{Quot.sound},\,\code{propext}\}$, printing
-\code{nonstandard=0}.  The \code{nonstandard=0} field is a literal in
-\code{verify.py}; the actual guarantee is the \code{throwError} abort on any
-dependency outside the allowed set.
-Here \code{declarations=36844} counts all kernel environment constants
-(\code{data.\allowbreak constNames}) across the $5{,}100$ local modules (definitions,
-theorems, private helpers, and compiler-generated equation lemmas and
-recursors).  Static inspection across all $5{,}100$ files confirms:
+From the repository root, \code{lake build FormalChemResearch.RefinedBMV.Main FormalChemResearch.RefinedBMV.Audit}
+builds the library, and \code{python3 -B scripts/verify.py refined-bmv-d3-m5 --in-tree-only}
+rebuilds the two entry modules and checks every axiom report in
+\code{Audit.lean}.  The audit records \textbf{$4{,}620$ public declarations}
+across the study (including the \code{Tail.Audit}, \code{Finite.Audit0}--\code{3},
+and \code{Stream.Audit0}--\code{3} shards); every declaration depends only on
+axioms from $\{\code{propext},\,\code{Classical.choice},\,\code{Quot.sound}\}$
+(or on no axioms at all: $156$ declarations are axiom-free), with zero
+nonstandard axioms.  Static inspection across all $2{,}318$ files confirms:
 \begin{itemize}
 \item \textbf{Zero \code{sorry}}, \textbf{zero \code{admit}}, and
   \textbf{zero custom \code{axiom}} declarations;
 \item \textbf{Zero \code{native\_decide}} and \textbf{zero \code{ofReduceBool}}
   (every computational check executes inside the kernel via
-  \code{decide}, \code{decide +kernel}, or definitional reduction; static
-  scanning counts $15{,}009$ occurrences of \code{decide +kernel} and $15{,}440$
-  of \code{by decide} across $4{,}484$ files, with zero \code{native\_decide},
-  \code{ofReduceBool}, or \code{trustCompiler});
+  \code{decide}, \code{decide +kernel}, or definitional reduction);
 \item \textbf{Zero external numeric oracle}: the trusted computing base
-  consists solely of the \LeanV{} kernel, Mathlib~v4.36.0, and human semantic
-  review confirming that \code{ConjectureE}, \code{ConjectureL}, and
+  consists solely of the \LeanV{} kernel, Mathlib~v4.36.0,
+  \code{chemlib@v0.29.0}, \code{FormalChem@v0.6.3}, and human semantic review
+  confirming that \code{ConjectureE}, \code{ConjectureL}, and
   \code{continuousDefect} faithfully encode Definitions~\ref{def:discrete} and
   \ref{def:continuum}.
 \end{itemize}
 
-\paragraph{Root-Lake companion modules.}
-The directory \code{lean/Conjectures/RefinedBMV/} is an independent companion
-development that is \emph{not} imported by
-\code{workspaces/Phase7D3M5AllN/}; it contains none of the four statements of
-Theorem~\ref{thm:main}.  Aside from the two unconditional subcases noted in
-Section~\ref{sec:intro} (\code{refinedBMV\_E1m\_psd} for $n=1$ and
-\code{rankOne\_E} for rank-one~$B$), its remaining results are conditional or
-asymptotic.  In
-\code{Phase7AsymptoticAndD3M5/D3M5.lean}, the theorem named
-\code{d3\_m5\_unconditional\_of\_sigma\_ge\_prod} carries the nontrivial
-half-space hypothesis \code{diagProd (inBasis hA B)  $\le$  sigma (inBasis hA B)}
-and is conditional on it.  In \code{Phase7AsymptoticAndD3M5/Asymptotic.lean},
+\paragraph{Former companion and conditional results.}
+The former archived workspace and root-Lake companion development are now
+folded into the single native library \bmvdir{}.  Side results retained in the
+library remain conditional or asymptotic and are not inputs to the headline
+declarations: \code{d3\_m5\_unconditional\_of\_sigma\_ge\_prod}
+(\code{QuinticPhase.lean}) carries the hypothesis
+\code{diagProd (basisChange ... B) $\le$ sigma (basisChange ... B)};
 \code{defect\_asymptotic\_limit} and
-\code{conjectureE\_eventually\_of\_leading\_pos} are eventual statements (for
-$n\ge N$), requiring $0<M$ with $M$ the largest eigenvalue of $A$, $m\ge 2$,
-and $0<\code{leading hA M B m}$; \code{Spectral.lean}'s
-\code{leading\_pos\_of\_coupling} additionally requires
-\code{B.PosSemidef  or  (B.IsHermitian  $\wedge$  Even m)} and a nondegenerate
-coupling.  In \code{Phase6R1N1/RankOneAllDAllNAllM.lean}, the module name
-\code{RankOneAllDAllNAllM} should be read as rank-one $B=\sigma vv^\ast$, all
-$d$, all $n$, and all $m\ge 2$ with \code{Even m} or $0 \le \sigma$ (the
-binder \code{\_hn} is unused).
-
-The complex-phase comparison identity of Lemma~\ref{lem:comparison} is an exact ring identity
-inside the archived workspace (\code{comparison\_identity} in \code{Comparison.lean}). It is
-distinct from the root-Lake theorem \code{defect\_monotone\_phase} in
-\code{AllMPhaseMonotonicity.lean}, which is an independent phase-monotonicity statement for its
-own defect function under explicit hypotheses (nonnegative diagonal $a$, $B\succeq0$, representatives
-with equal off-diagonal modulus and ordered real parts of $z$, and $m\ge1$); that theorem is
-neither imported nor used by Theorem~\ref{thm:main}.
+\code{conjectureE\_eventually\_of\_leading\_pos} (\code{Asymptotic.lean}) are
+eventual statements (for $n\ge N$); \code{leading\_pos\_of\_coupling}
+(\code{Coupling.lean}) requires a nondegenerate coupling; \code{rankOne\_E}
+(\code{RankOne.lean}) covers rank-one $B=\sigma vv^\ast$ with \code{Even m} or
+$0 \le \sigma$; and \code{refinedBMV\_E1m\_psd} (\code{ALT.lean}) covers $n=1$.
+The complex-phase comparison identity of Lemma~\ref{lem:comparison} is
+\code{phase\_identity} in \code{Phase.lean} (together with
+\code{bonus\_nonneg} in the same module); it is distinct from the auxiliary
+phase-monotonicity theorem \code{PhaseOrder.defect\_monotone\_phase}
+(\code{PhaseOrder/\allowbreak Monotonicity.lean}), which is neither imported nor used by
+Theorem~\ref{thm:main}.
 
 \paragraph{Independent reproduction.}
-From a checkout of \RepoURL{} with Mathlib~v4.36.0 built in
-\code{.lake/\allowbreak packages/}, run
+From the repository root, run
 \begin{quote}\footnotesize\raggedright
-\code{python3 -B verify.py ../../../../.lake/packages [workers]}
+\code{lake build FormalChemResearch.RefinedBMV.Main FormalChemResearch.RefinedBMV.Audit}\\
+\code{python3 -B scripts/verify.py refined-bmv-d3-m5 --in-tree-only}
 \end{quote}
-inside \bmvdir{} (optional
-\code{[workers]}, default~$10$).  The harness rebuilds all $5{,}100$ modules
-under \code{-DwarningAsError=true} and runs \code{Audit.lean}, exiting with
-status~$0$ only when \code{nonstandard=0}.
+The build completes with exit code $0$ and $0$ warnings; the verifier checks
+every axiom report in \code{Audit.lean} against the allowed standard axioms.
 
-\paragraph{Archived workspace and data availability.}
-The workspace \bmvdir{} ($5{,}101$ files, $33$ MB) is not present in the current working tree;
-it is preserved in the git tag \code{v3.0-pre-overhaul-archive} and documented by the sibling
-pointer \code{studies/\allowbreak refined-bmv-d3-m5/\allowbreak workspaces/\allowbreak Phase7D3M5AllN.ARCHIVE.md}.
-Restore it before running the full all-$n$ verification with
-\begin{quote}\footnotesize\raggedright
-\code{git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN \&\& git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN}
-\end{quote}
-and check the full $5{,}101$-file set before invoking \code{verify.py}; a partial restore is
-rejected by the repository checks.
+\paragraph{Data availability.}
+All $2{,}318$ modules of the development are present in the working tree under
+\code{lean/FormalChemResearch/RefinedBMV/}; no archive restoration is required.
+The historical pre-overhaul workspace snapshot remains available in the git tag
+\code{v3.0-pre-overhaul-archive} for provenance only.
 
 % ===========================================================================
 \section{Scope Boundary and Open Problems}
@@ -1193,7 +1156,7 @@ expansions.
 \end{problem}
 
 A kernel-checked negative result in this repository is relevant here.
-In \code{lean/Conjectures/\allowbreak RefinedBMV/\allowbreak Phase6R1N1/\allowbreak Dagger4Refutation.lean},
+In \code{lean/\allowbreak FormalChemResearch/\allowbreak RefinedBMV/\allowbreak Dagger4Refutation.lean},
 \code{not\_continuous\_minimum} proves that for $d=5$, $m=4$, a Hermitian
 (not necessarily positive semidefinite) $B$, and $H=\mathrm{diag}(-\log 20^4,0,0,0,\log 20^4)$,
 the equal-weight point $c=(1/4,\dots,1/4)$ is \emph{not} the minimum over the
@@ -1231,8 +1194,8 @@ source cross-checking.
 \noindent\textbf{Machine verification versus human assertion.}  The \LeanV{}
 kernel verifies every logical inference from \code{ConjectureE},
 \code{ConjectureL}, and \code{continuousDefect} to Theorem~\ref{thm:main}, and
-\code{verify.py} confirms that all $36{,}844$ kernel constants across $5{,}100$
-modules depend strictly on \code{\{propext, Classical.choice, Quot.sound\}}.
+\code{Audit.lean} confirms that all $4{,}620$ audited public declarations
+across $2{,}318$ modules depend strictly on \code{\{propext, Classical.choice, Quot.sound\}}.
 That these definitions capture Open Quantum Problems~40 and that the prior-art
 discussion in Section~\ref{sec:intro} accurately reflects the literature are
 human judgements reviewed across models rather than machine-checked claims.
@@ -1260,111 +1223,114 @@ details is needed in the mathematical argument of the main text.
 \paragraph{Radix-packed bivariate polynomial verification.}
 For fixed $n$, write $X_0:=e^t-1>0$ and $Y_0:=e^u-1>0$.  A bivariate integer
 polynomial $P(X_0,Y_0)=\sum_{i<S,\,j<H}c_{i,j}X_0^i Y_0^j$ is packed in
-\code{RadixCore.lean} into a single integer \code{raw} at radix base
-$B=2^{w+1}$ and stride $S=\code{f.stride}$ via Kronecker substitution:
+\code{Certificates/\allowbreak Radix.lean} (\code{base}, \code{mask}, \code{unpack}) into a
+single integer \code{raw} at radix base $B=2^{w+1}$ and stride $S$ via
+Kronecker substitution:
 \begin{equation}
   \code{raw} \;=\; \sum_{i<S,\, j<H} c_{i,j}\, B^{\,i + S j},
   \label{eq:kronecker-pack}
 \end{equation}
-tracked with an upper bound \code{mass} on $\sum\abs{c_{i,j}}$
-(\code{Word.Valid}, \code{Form.run\_sound}).  Whenever $2\cdot\code{mass}<B$,
+tracked with an upper bound on $\sum\abs{c_{i,j}}$.  Whenever $2\cdot\code{mass}<B$,
 no carry crosses any lane boundary, so $c_{i,j}\ge 0$ for all $(i,j)$ reduces
 to two comparisons and one bitwise AND with the lane-positive mask
-$M_{B,SH}:=(2^w-1)\frac{B^{SH}-1}{B-1}$:
-$0\le\code{raw}\ \wedge\ (\code{raw.toNat}\ \texttt{\&\&\&}\ M_{B,SH})
-=\code{raw.toNat}$ (\code{Form.check}, \code{Form.check\_sound}).  When a
-homogeneous quintic in $(s,v,\omega)$ has negative interior coefficients, it is held
-as a $6\times 6$ triangular grid of packed polynomials and certified on
-$\R_{\ge 0}^3$ by recursively splitting $v\ge\omega$ (\code{high}) and $v\le\omega$
-(\code{low}), applying positive rational rescalings $(a,b)$ (\code{scaled}), or
-homogeneous factor lifts (\code{liftMatrix}, \code{patches}, \code{checkSlot}),
-executed entirely in the Lean kernel via \code{decide +kernel} or reflexivity.
+$M_{B,SH}:=(2^w-1)\frac{B^{SH}-1}{B-1}$.
+\code{Certificates/\allowbreak Polynomial.lean} (\code{value}, \code{check},
+\code{value\_nonneg}, \code{Proof.sound}, \code{chart\_bound}) certifies
+polynomial nonnegativity, and \code{Certificates/\allowbreak Bounds.lean},
+\code{Certificates/\allowbreak Enclosure.lean}, \code{Certificates/\allowbreak Direct.lean},
+\code{Certificates/\allowbreak Orders.lean}, \code{Finite/\allowbreak Six.lean},
+\code{Finite/\allowbreak Approx.lean}, and \code{Finite/\allowbreak Checker.lean}
+(\code{high}, \code{low}, \code{split\_sound}, \code{check\_sound},
+\code{direct\_chart}, \code{direct\_sound}) provide the cone-splitting and
+homogeneous-factor checks executed entirely in the Lean kernel via
+\code{decide +kernel} or reflexivity.
 
 \paragraph{Three arithmetic regimes (module inventory).}
-\code{ThroughFifty.lean} splits $1\le n\le 50$ according to the arithmetic of
-$n/5$:
+\code{Charts/\allowbreak Assembly.lean} splits $1\le n\le 50$ according to the arithmetic
+of $n/5$:
 \begin{enumerate}
-\item \textbf{Orders $1\le n\le 24$} (\code{Prefix.lean}, \code{Order6.lean},
-  \code{Direct\allowbreak Reduction.lean}): certified directly in $(X_0,Y_0)$ across all
-  $42$ charts (\code{checkedRows\_\allowbreak prefix}, \code{checkedRows6}), comprising
-  $546$ \code{Check*} and $162$ \code{Check\allowbreak Orders*} modules.
+\item \textbf{Orders $1\le n\le 24$} (\code{Finite/\allowbreak Prefix.lean},
+  \code{Finite/\allowbreak Six.lean}, \code{Finite/\allowbreak Checker.lean}): certified directly in
+  $(X_0,Y_0)$ across all $42$ charts (\code{fixed\_prefix}), with
+  \code{Finite/\allowbreak Transport.lean} (\code{transport}, \code{certify\_sound}) and
+  \code{Finite/\allowbreak Upper.lean} (\code{wide\_sound}) carrying the certificate
+  transport.
 \item \textbf{Multiples of $5$: $n\in\{25,30,35,40,45,50\}$}
-  (\code{Multiples.lean}, \code{Five\allowbreak Core.lean}, \code{Five\allowbreak Bridge.lean}): with
+  (\code{Certificates/\allowbreak Batch50.lean}, \code{Finite/\allowbreak Correction.lean}): with
   $n=5m$ ($5\le m\le 10$), $a_i^{n/5}=a_i^m$ is an exact integer power in
-  $(1+X_0)^5$ and $(1+Y_0)^5$, yielding $6\times 42=252$ exact \code{Five*}
-  modules (\code{fiveRows\_large}).
+  $(1+X_0)^5$ and $(1+Y_0)^5$, yielding the exact unit-chart instances
+  (\code{fixed\_units}, \code{Order*Cone*}) and the joint correction
+  (\code{adjusted\_le} in \code{Finite/\allowbreak Correction.lean}).
 \item \textbf{Non-multiples of $5$ in $26\le n\le 49$}
-  (\code{EnvelopeCore.lean}, \code{EnvelopeCharts.lean},
-  \code{ThroughFifty.lean}): in the shifted variables $U=e^{5t}-1=(1+X_0)^5-1$
-  and $V=e^{5u}-1=(1+Y_0)^5-1$, each bounded power has exponent numerator
-  $m=a n$ with $a\in\{1,\dots,5\}$; for $m=5q+r$ ($1\le r\le4$, $q\ge5$),
-  \code{bounds} extracts the exact polynomial factor
-  $(U+1)^{\lfloor m/5\rfloor-5}=(U+1)^{q-5}$ and multiplies it by
-  \code{bracket} at $r=m\bmod 5$, which brackets only the
-  residual power $(1+U)^{5+r/5}$ (exponent in $(5,5.8]$) by exact degree-$5$
-  lower and degree-$6$ upper generalized binomial polynomials cleared by
-  $\code{den}=11{,}250{,}000$.  The sign correction encoded in \code{majorant}
-  (proved in \code{EnvelopeComparison.lean}, archived in
-  \code{v3.0-pre-overhaul-archive}) uses $a_{\mathrm{hi}}b_{\mathrm{hi}}$ for
-  positive rows and $a_{\mathrm{hi}}b_{\mathrm{hi}}-(a_{\mathrm{hi}}-a_{\mathrm{lo}})
-  (b_{\mathrm{hi}}-b_{\mathrm{lo}})$ for negative rows in the mixed-error
-  comparison.  Sign-respecting
-  substitution gives a strict polynomial lower bound for each $R_k$, certified
-  across all $42$ charts by $132$ \code{Bound*} modules
-  (\code{Envelope.strictRows\_finite}).
+  (\code{Certificates/\allowbreak Enclosure.lean}, \code{Certificates/\allowbreak Bounds.lean},
+  \code{Finite/\allowbreak Approx.lean}, \code{Charts/\allowbreak Assembly.lean}): in the shifted
+  variables $U=e^{5t}-1=(1+X_0)^5-1$ and $V=e^{5u}-1=(1+Y_0)^5-1$, each
+  bounded power has exponent numerator $m=a n$ with $a\in\{1,\dots,5\}$; for
+  $m=5q+r$ ($1\le r\le4$, $q\ge5$), the enclosure extracts the exact polynomial
+  factor $(U+1)^{q-5}$ and brackets only the residual power
+  $(1+U)^{5+r/5}$ (exponent in $(5,5.8]$) by exact degree-$5$ lower and
+  degree-$6$ upper generalized binomial polynomials cleared by
+  $\code{den}=11{,}250{,}000$.  Sign-respecting substitution gives a strict
+  polynomial lower bound for each boundary row, certified across all $42$
+  charts (\code{quintic\_prefix} in \code{Charts/\allowbreak Assembly.lean}).
 \end{enumerate}
-Together these give \code{strictRows\_through\_fifty}, so
-\code{TailReduction.lean} (\code{claims\_of\_tail}) reduces Theorem~\ref{thm:main}
-to the real-parameterized tail $n=51+M$ for all $M\ge 0$.
+Together these give \code{quintic\_prefix}, and
+\code{Charts/\allowbreak Assembly.lean} (\code{quintic\_of\_residuals},
+\code{quintic\_of\_interior}, \code{quintic\_of\_inner\_bounds},
+\code{quintic\_all}) reduces Theorem~\ref{thm:main} to the real-parameterized
+tail $n=51+M$ for all $M\ge 0$.
 
 \paragraph{Bidirectional radix-packed Newton sweeps.}
 To avoid symbolic cell-by-cell evaluation on grids up to $83\times 154$,
-\code{TailSweep.lean}, \code{TailSweep\allowbreak Sound.lean}, \code{Tail\allowbreak Projection.lean},
-and \code{TailEndpoint.lean} run a two-stage bidirectional Newton projection in
+\code{Tail/\allowbreak Projection.lean}, \code{Tail/\allowbreak Spectra.lean},
+\code{Tail/\allowbreak Uniqueness.lean}, \code{Tail/\allowbreak Packet.lean}, and
+\code{Stream/\allowbreak Decode.lean} run a two-stage bidirectional Newton projection in
 radix-packed integer arithmetic:
 \begin{enumerate}
-\item Each affine rate $r=(r_1,r_0)$ is encoded as
-  $\code{rate}\ B\ r := r_1 B + r_0$, representing $r_1 M+r_0$ in $M\ge 0$
-  (\code{Bound.affine}, \code{Bound.falling}).
-\item Each boundary row matches its symbolic expansion (\code{matchesRow},
-  \code{of\_fragments}, \code{pivot\_eq}) and is stored as a sparse table of
-  $21$-monomial slices with total mass $\code{weight}\ t<2^{39}$.
-\item Along $x$, \code{accumulate} and \code{parts} separate signs and build
-  running falling products $\prod_{p<i}(a-x_p)$ once per slice into horizontal
-  \code{bands} (\code{line\_bound}, \code{slice\_bound}), tracking the exact
-  no-carry bound $\code{weight}(t)\cdot 52^{10}\cdot 1024^i\cdot 1024^j$.
-\item Along $y$, \code{scan} projects each column $i$ across all $j$ into
-  packed integer streams within formal budget
-  $\code{budget}(i,j):=2^{39}\cdot 52^{10}\cdot 1024^i\cdot 1024^j$
-  (\code{scan\_bound}).
+\item Each affine rate $r=(r_1,r_0)$ is encoded in
+  \code{Stream/\allowbreak Bounds.lean} (\code{affine}, \code{rate}), representing
+  $r_1 M+r_0$ in $M\ge 0$.
+\item Each boundary row matches its symbolic expansion
+  (\code{Stream/\allowbreak Source.lean}, \code{match\_sound}) and is stored as a sparse
+  table of monomial slices with total mass bounded by the packed budget.
+\item Along $x$, \code{Tail/\allowbreak Projection.lean} (\code{project},
+  \code{block\_rep}) and \code{Tail/\allowbreak Spectra.lean} (\code{slice\_sum}) separate
+  signs and build running falling products once per slice into horizontal
+  bands, tracking the exact no-carry bound.
+\item Along $y$, \code{Stream/\allowbreak Decode.lean} and \code{Tail/\allowbreak Packet.lean}
+  (\code{remainder\_encodes}) project each column across all rows into packed
+  integer streams within the formal budget.
 \end{enumerate}
 
-\code{TailCompletion.lean} and \code{TailBatch.lean} close all $42$ stage-$51$
-charts via three certified theorems assembled in \code{TailRemainder.lean}
-(\code{all\_closed}, Table~\ref{tab:tail-charts}):
+\code{Tail/\allowbreak Completion.lean} (\code{units}), \code{Tail/\allowbreak Closure.lean}
+(\code{chart\_sound}), \code{Tail/\allowbreak Panel.lean} (\code{panel\_sound}),
+\code{Tail/\allowbreak Tile.lean} (\code{pass\_sound}), \code{Tail/\allowbreak Area.lean}
+(\code{area\_sound}), \code{Tail/\allowbreak Prune.lean} (\code{sparse\_area}),
+\code{Tail/\allowbreak Scale.lean} (\code{interior\_box}), \code{Tail/\allowbreak Charges.lean}
+(\code{remove\_funded}), \code{Tail/\allowbreak Special20}--\code{Special35}, and
+\code{Tail/\allowbreak Remaining.lean} close all $42$ stage-$51$ charts via three
+certified families assembled in \code{Stream/\allowbreak All.lean} (\code{completion})
+(Table~\ref{tab:tail-charts}):
 \begin{itemize}
-\item \textbf{Direct stripe closure (\code{close\_simple}, $18$ charts:
-  \code{c201}, \code{c210}, \code{c021}).}  Zero donors ($\code{skip}=0$);
-  every monomial slice at $i,j\ge 4$ is certified nonnegative directly by
-  bitwise masking of the projected radix integer (\code{Stripe},
-  \code{direct\_nonneg}, \code{regular\_nonneg}), with no $(s,v,\omega)$-subdivision.
-\item \textbf{Dense endpoint-sweep closure (\code{close\_dense}, $12$ charts:
+\item \textbf{Direct stripe closure ($18$ charts:
+  \code{c201}, \code{c210}, \code{c021}).}  Zero donors; every monomial slice
+  at $i,j\ge 4$ is certified nonnegative directly by bitwise masking of the
+  projected radix integer (\code{Tail/\allowbreak Closed0}--\code{Closed5}), with no
+  $(s,v,\omega)$-subdivision.
+\item \textbf{Dense endpoint-sweep closure ($12$ charts:
   \code{first}, \code{second}).}  Zero donors, with interior $(s,v,\omega)$
-  cancellation.  Interior cells ($i,j\ge 4$) are verified in row batches
-  (\code{batch}, \code{batch\_done}) by \code{verifyAt}: \code{runPlan} splits
-  the $M$-degree range by balanced division (\code{Plan.cut}, \code{Poly.split}
-  via \code{bmod}/\code{bdiv} in \code{TailCell.lean}) and certifies each slice
-  on $\R_{\ge 0}^3$ using $6\times 6$ packed-cell Bernstein-simplex tiling
-  (\code{TailTile.lean}, \code{TailTileSound.lean}, \code{slot\_sound},
-  \code{plan\_sound}, \code{verified}).
-\item \textbf{Hybrid stripe-plus-endpoint closure (\code{close\_chart}, $12$
-  charts: \code{c102}, \code{c120}).}  A bitmask \code{skip} flags all cells
-  touched by the $659$ stage-$51$ donors (\code{flaggedMoves}) or requiring
-  subdivision.  Unflagged cells have zero donor charge (\code{residual\_eq})
-  and close via \code{Stripe} / \code{regular\_nonneg}; flagged cells are
-  discharged by \code{verifyAt} after combining the projected stream with
-  radix-encoded donor charges (\code{encodeCharge}, \code{charge\_bound}) and
-  any homogeneous rescaling (\code{scaledRaw}, \code{Represents.nonneg}).
+  cancellation.  Interior cells ($i,j\ge 4$) are verified in row batches by
+  \code{Tail/\allowbreak Panel.lean} (\code{panel\_sound}) and \code{Tail/\allowbreak Tile.lean}
+  (\code{pass\_sound}), using packed-cell Bernstein-simplex tiling and
+  degree-splitting plans (\code{Tail/\allowbreak Area.lean}, \code{Tail/\allowbreak Scale.lean}).
+\item \textbf{Hybrid stripe-plus-endpoint closure ($12$ charts:
+  \code{c102}, \code{c120}).}  A bitmask flags all cells touched by the $659$
+  stage-$51$ donors or requiring subdivision.  Unflagged cells have zero donor
+  charge and close via the direct stripe checks; flagged cells are discharged
+  by \code{Tail/\allowbreak Panel.lean} / \code{Tail/\allowbreak Tile.lean} after combining the
+  projected stream with radix-encoded donor charges (\code{Tail/\allowbreak Charges.lean},
+  \code{Tail/\allowbreak Prune.lean}) and any homogeneous rescaling
+  (\code{Tail/\allowbreak Scale.lean}).
 \end{itemize}
 
 \begin{table}[t]
@@ -1376,40 +1342,42 @@ charts via three certified theorems assembled in \code{TailRemainder.lean}
 Chart family & Charts & $\abs{xs}$ (st.\ 51) & $\abs{ys}$ (st.\ 51)
   & Donors (all) & Donors (st.\ 51) & Closing \\
 \midrule
-\code{first}  (\code{\_0})   &  6 & $38$--$67$ & $99$--$100$  &     $0$ &   $0$ & \code{close\_dense} \\
-\code{second} (\code{\_1})   &  6 & $38$--$67$ & $99$--$100$  &     $0$ &   $0$ & \code{close\_dense} \\
-\code{c102}   (\code{\_102}) &  6 & $53$--$83$ & $151$--$154$ & $5{,}195$ & $551$ & \code{close\_chart} \\
-\code{c120}   (\code{\_120}) &  6 & $53$--$83$ & $48$--$71$   &   $108$ & $108$ & \code{close\_chart} \\
-\code{c201}   (\code{\_201}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
-\code{c210}   (\code{\_210}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
-\code{c021}   (\code{\_021}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & \code{close\_simple} \\
+\code{first}  (\code{\_0})   &  6 & $38$--$67$ & $99$--$100$  &     $0$ &   $0$ & dense \\
+\code{second} (\code{\_1})   &  6 & $38$--$67$ & $99$--$100$  &     $0$ &   $0$ & dense \\
+\code{c102}   (\code{\_102}) &  6 & $53$--$83$ & $151$--$154$ & $5{,}195$ & $551$ & hybrid \\
+\code{c120}   (\code{\_120}) &  6 & $53$--$83$ & $48$--$71$   &   $108$ & $108$ & hybrid \\
+\code{c201}   (\code{\_201}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & direct \\
+\code{c210}   (\code{\_210}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & direct \\
+\code{c021}   (\code{\_021}) &  6 & $33$--$53$ & $33$--$53$   &     $0$ &   $0$ & direct \\
 \midrule
 \textbf{Total} & \textbf{42} & --- & --- & \textbf{5,303} & \textbf{659} & \textbf{12/12/18} \\
 \bottomrule
 \end{tabular}
 \caption{Stage-$51$ grid dimensions, donor counts across all $42$ rate tables
-(\code{Rates*.lean}), and closing theorems in \code{TailRemainder.lean}
-(\code{all\_closed}): $12$ \code{close\_dense}, $12$ \code{close\_chart}, and
-$18$ \code{close\_simple}.}
+(\code{Tail/\allowbreak Axes.lean}), and closing families in \code{Stream/\allowbreak All.lean}
+(\code{completion}) and \code{Tail/\allowbreak Remaining.lean}: $12$ dense, $12$ hybrid,
+and $18$ direct closures.}
 \label{tab:tail-charts}
 \end{table}
 
 \paragraph{Top-level declaration correspondence.}
-The four assertions of Theorem~\ref{thm:main} are exported by the workspace
-\code{AllN.lean} (\code{namespace RefinedBMV.Phase7H}).
+The four assertions of Theorem~\ref{thm:main} are exported by \code{Main.lean}
+(\code{namespace FormalChemResearch.\allowbreak RefinedBMV}) from \code{quintic\_all} in
+\code{Charts/\allowbreak Assembly.lean}; the corresponding declarations are listed in
+Table~\ref{tab:main-decls}.
 
 \begin{table}[t]
 \centering
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
 \toprule
-Declaration (\code{AllN.lean}) & Exact kernel type (\code{namespace RefinedBMV.Phase7H}) \\
+Declaration (\code{Main.lean}) & Exact kernel type (\code{namespace FormalChemResearch.\allowbreak RefinedBMV}) \\
 \midrule
-\code{quinticClaims} & \code{QuinticClaims} (conjunction of the four claims below) \\
-\code{conjectureE\_d3\_all\_n\_5} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureE 3 n 5} \\
-\code{conjectureL\_d3\_all\_n\_5} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureL 3 n 5} \\
-\code{conjectureL\_d3\_5\_all\_n} & \code{(n : $\N$) (hn : 1 $\le$ n) : RefinedBMV.ConjectureL 3 5 n} \\
-\code{continuum\_d3\_m5} & \code{(H B : Mat 3) (hH : H.IsHermitian) (hB : B.PosSemidef) : 0 $\le$ continuousDefect 5 H B} \\
+\code{quintic\_all} (\code{Charts/\allowbreak Assembly.lean}) & conjunction of the four claims below \\
+\code{refinedBMV\_E\_d3\_m5} & \code{(n : $\N$) (hn : 0 < n) : ConjectureE 3 n 5} \\
+\code{refinedBMV\_L\_d3\_m5} & \code{(n : $\N$) (hn : 0 < n) : ConjectureL 3 n 5} \\
+\code{refinedBMV\_L\_d3\_swap} & \code{(n : $\N$) (hn : 0 < n) : ConjectureL 3 5 n} \\
+\code{refinedBMV\_continuum\_d3\_m5} & \code{(H B : Mat 3) (hh : H.IsHermitian) (hb : B.PosSemidef) : 0 $\le$ continuousDefect 5 H B} \\
 \bottomrule
 \end{tabular}
 \caption{Zero-hypothesis top-level declarations exported by \bmvalln{}.}
@@ -1419,12 +1387,13 @@ Declaration (\code{AllN.lean}) & Exact kernel type (\code{namespace RefinedBMV.P
 The analytic reductions of Sections~\ref{sec:reduction}--\ref{sec:tail} are
 formalized by the declaration chain indexed in Appendix~\ref{app:decls};
 in particular Lemma~\ref{lem:comparison} corresponds to
-\code{comparison\_identity} and \code{bonus\_nonneg} in \code{Comparison.lean},
-the simplex identity to \code{simplex\_identity} in \code{Simplex.lean}, the
-cone cover to \code{chart\_cover} in \code{Charts.lean}, the Newton expansion
-to \code{two\_axes} and \code{pivot} in \code{Newton.lean}, and the donor
-calculus to \code{donor\_sound} and \code{series\_of\_residuals} in
-\code{Transfers.lean} and \code{Ledger.lean}.
+\code{phase\_identity} and \code{bonus\_nonneg} in \code{Phase.lean}, the
+simplex identity to \code{simplex\_identity} in \code{Rows.lean}, the cone
+cover to \code{chart\_cover} in \code{Charts.lean}, the Newton expansion to
+\code{two\_axes} and \code{pivot} in \code{Tail/\allowbreak Newton.lean}, and the donor
+calculus to \code{regular\_adjacent} and \code{regular\_transfer} in
+\code{Donor.lean} and \code{Tail/\allowbreak Transfer.lean}, with the boundary reduction
+\code{residuals\_of\_interior} in \code{Tail/\allowbreak Boundary.lean}.
 
 % ===========================================================================
 \section{Declaration Index}
@@ -1432,7 +1401,7 @@ calculus to \code{donor\_sound} and \code{series\_of\_residuals} in
 % ===========================================================================
 
 Table~\ref{tab:decl-index} indexes the principal kernel declarations cited in
-the text, relative to \bmvdir{}.
+the text, relative to the directory \bmvdir{}.
 
 \begin{table}[htbp]
 \centering
@@ -1443,32 +1412,34 @@ the text, relative to \bmvdir{}.
 \toprule
 Declaration & Module & Role \\
 \midrule
-\code{quinticClaims}, \code{conjectureE\_d3\_all\_n\_5}, \code{conjectureL\_d3\_all\_n\_5}, \code{conjectureL\_d3\_5\_all\_n}, \code{continuum\_d3\_m5} & \code{AllN.lean} & Unconditional $d=3,m=5$ theorem bundle: $(E_{n,5})$, $(L_{n,5})$, $(L_{5,n})$ ($\forall n\ge 1$), and $(\mathcal{C}_5)$ \\
-\code{ConjectureE}, \code{wordAvg\_eq\_compAvg}, \code{path\_expansion\_re}, \code{deltaKernel\_nonneg} & \code{Foundation.lean} & Discrete statement, composition \& path expansions \\
-\code{ConjectureL}, \code{conjectureL\_symm}, \code{trace\_pow\_two\_mul\_le}, \code{lie\_trotter}, \code{conjectureE\_implies\_conjectureL} & \code{ArakiLiebThirring.lean} & Self-contained ALT \& Lie--Trotter bridge \\
-\code{coeff}, \code{continuousDefect} & \code{Interfaces.lean} & Continuum defect definition \\
-\code{coeff\_series} & \code{TraceSeries.lean} & Analytic power series of $\Tr e^{H+tB}$ \\
-\code{wordAvg\_limit}, \code{defect\_limit} & \code{ContinuumLimit.lean} & Dominated convergence $n\to\infty$ \\
-\code{walk\_sum}, \code{paths\_eq\_quintic} & \code{Walk.lean} & $243$ walks $\to 5\cdot\code{orbitSum}$ \\
-\code{comparison\_identity}, \code{bonus\_nonneg}, \code{orbit\_of\_rows} & \code{Comparison.lean} & Complex-phase reduction ($L\ge 1$) \\
-\code{row113}--\code{row311}, \code{simplex\_identity}, \code{real\_comparison} & \code{Simplex.lean} & $40$-monomial simplex reduction \\
-\code{conjectureE\_of\_strictRows}, \code{continuum\_of\_finite}, \code{claims\_of\_strictRows} & \code{MatrixReduction.lean} & Master reduction to \code{StrictRows} \\
-\code{basis\_values}, \code{strictRows\_of\_cleared} & \code{Source.lean} & Divided-difference spectral clearing \\
-\code{Chart.atGaps}, \code{chart\_cover}, \code{rows\_of\_charts} & \code{Charts.lean} & $7$-cone ($42$-chart) covering \\
-\code{strictRows\_through\_fifty} & \code{ThroughFifty.lean} & Fixed-order closure $1\le n\le 50$ \\
-\code{claims\_of\_tail} & \code{TailReduction.lean} & Joins $n\le 50$ with stage $51+M$ \\
-\code{J}, \code{basis}, \code{two\_axes}, \code{pivot} & \code{Newton.lean} & Two-axis Newton exponential basis \\
-\code{pivot\_zero}, \code{residual\_zero} & \code{AxisBoundary.lean} & Fourth-order axis vanishing ($i<4$ or $j<4$) \\
-\code{basis\_regular}, \code{adjacent}, \code{initial\_bound} & \code{EqualSpacing.lean} & Regular-spacing log-concavity \\
-\code{donor\_sound}, \code{suffix\_bound} & \code{Transfers.lean} & AM--GM transfer soundness \\
-\code{weighted\_charge}, \code{series\_of\_residuals} & \code{Ledger.lean} & Residual positivity implies series $\ge 0$ \\
-\code{tables}, \code{valid\_tables}, \code{rescale} & \code{CertifiedData.lean} & $42$ rate/donor tables ($5{,}303$ moves) \\
-\code{project\_at}, \code{check\_nonneg} & \code{TailSweepSound.lean} & Radix-packed Newton sweep soundness \\
-\code{scan\_bound}, \code{verifyAt}, \code{verified} & \code{TailEndpoint.lean} & Endpoint verification with mass budget \\
-\code{slot\_sound}, \code{plan\_sound} & \code{TailTileSound.lean}, \code{TailPlan.lean} & Degree-split Bernstein-simplex tiling \\
-\code{close\_chart}, \code{stage\_of\_closed} & \code{TailCompletion.lean} & Hybrid chart closure \& stage assembly \\
-\code{close\_dense}, \code{close\_simple} & \code{TailBatch.lean} & Dense \& direct-stripe chart closures \\
-\code{all\_closed} & \code{TailRemainder.lean} & Closure of all $42/42$ boundary charts \\
+\code{refinedBMV\_E\_d3\_m5}, \code{refinedBMV\_L\_d3\_m5}, \code{refinedBMV\_L\_d3\_swap}, \code{refinedBMV\_continuum\_d3\_m5} & \code{Main.lean} & Unconditional $d=3,m=5$ theorem bundle: $(E_{n,5})$, $(L_{n,5})$, $(L_{5,n})$ ($\forall n\ge 1$), and $(\mathcal{C}_5)$ \\
+\code{quintic\_all}, \code{quintic\_of\_inner\_bounds}, \code{quintic\_of\_residuals} & \code{Charts/\allowbreak Assembly.lean} & Assembly from fixed orders and tail closure \\
+\code{ConjectureE}, \code{ConjectureL}, \code{continuousDefect}, \code{wordSum} & \code{Words.lean} & Discrete and continuum statements \\
+\code{wordSum\_eq\_powersetCard\_sum} & \code{Discrete/\allowbreak Words.lean} & Word positions as powerset-cardinality sum \\
+\code{conjectureL\_swap} & \code{Words.lean} & Symmetry of $(L_{n,m})$ \\
+\code{golden\_thompson}, \code{lie\_trotter}, \code{conjectureL\_of\_E} & \code{Golden.lean} & Golden--Thompson, Lie--Trotter, and $(E)\Rightarrow(L)$ bridge \\
+\code{continuum\_of\_E}, \code{word\_average\_limit} & \code{Continuum.lean}, \code{TraceLimit.lean} & Dominated convergence $n\to\infty$ \\
+\code{walks\_identity}, \code{walks\_of\_charts} & \code{Walks.lean} & $243$ walks $\to$ orbit sum \\
+\code{phase\_identity}, \code{bonus\_nonneg}, \code{real\_slice} & \code{Phase.lean} & Complex-phase reduction ($L\ge 1$) \\
+\code{simplex\_identity}, \code{simplex\_nonneg}, \code{rows\_of\_charts} & \code{Rows.lean} & $40$-monomial simplex reduction \\
+\code{determinant\_bound}, \code{psd\_orbit\_of\_charts} & \code{MatrixReduction.lean} & PSD determinant constraint and chart reduction \\
+\code{chart\_cover}, \code{charts} & \code{Charts.lean}, \code{Charts/\allowbreak Bridge.lean} & $7$-cone ($42$-chart) covering \\
+\code{conjectureE\_of\_strictCharts}, \code{quintic\_of\_charts} & \code{SpectralReduction.lean} & Master reduction to \code{StrictCharts} \\
+\code{quintic\_prefix}, \code{quintic\_L\_prefix}, \code{quintic\_L\_swap\_prefix} & \code{Charts/\allowbreak Assembly.lean} & Fixed-order closure $1\le n\le 50$ \\
+\code{fixed\_prefix} & \code{Finite/\allowbreak Prefix.lean} & $1\le n\le 50$ prefix certificates (cones $1$--$4$) \\
+\code{fixed\_units} & \code{Certificates/\allowbreak Batch50.lean} & Unit-chart certificates (cones $5$--$7$) \\
+\code{adjusted\_le}, \code{transport}, \code{certify\_sound}, \code{wide\_sound} & \code{Finite/\allowbreak Correction.lean}, \code{Finite/\allowbreak Transport.lean}, \code{Finite/\allowbreak Upper.lean} & Correction, transport, and upper-envelope soundness \\
+\code{two\_axes}, \code{pivot}, \code{regular\_basis} & \code{Tail/\allowbreak Newton.lean} & Two-axis Newton exponential basis \\
+\code{residuals\_of\_interior}, \code{boundary\_cell}, \code{expression\_divides} & \code{Tail/\allowbreak Boundary.lean} & Fourth-order axis vanishing ($i<4$ or $j<4$) \\
+\code{regular\_adjacent}, \code{regular\_transfer} & \code{Donor.lean} & Regular-spacing log-concavity and AM--GM transfer \\
+\code{J\_transfer}, \code{diagonal\_transfer} & \code{Tail/\allowbreak Transfer.lean} & Donor transfer soundness \\
+\code{project}, \code{block\_rep}, \code{slice\_sum} & \code{Tail/\allowbreak Projection.lean}, \code{Tail/\allowbreak Spectra.lean} & Radix-packed Newton projection \\
+\code{chart\_sound}, \code{panel\_sound}, \code{pass\_sound}, \code{area\_sound} & \code{Tail/\allowbreak Closure.lean}, \code{Tail/\allowbreak Panel.lean}, \code{Tail/\allowbreak Tile.lean}, \code{Tail/\allowbreak Area.lean} & Endpoint verification and simplex tiling \\
+\code{units}, \code{completion} & \code{Tail/\allowbreak Completion.lean}, \code{Stream/\allowbreak All.lean} & Closure of all $42/42$ boundary charts \\
+\code{dagger4\_discrete\_false}, \code{dagger4\_continuous\_false}, \code{not\_discrete\_minimum}, \code{not\_continuous\_minimum} & \code{Dagger4Refutation.lean} & $d=5,m=4$ Hermitian-$B$ counterexample \\
+\code{quintic\_phase\_mono}, \code{d3\_m5\_unconditional\_of\_sigma\_ge\_prod} & \code{QuinticPhase.lean} & Auxiliary conditional phase results \\
+\code{defect\_asymptotic\_limit}, \code{conjectureE\_eventually\_of\_leading\_pos} & \code{Asymptotic.lean} & Auxiliary asymptotic results \\
+\code{rankOne\_E}, \code{refinedBMV\_E1m\_psd} & \code{RankOne.lean}, \code{ALT.lean} & Rank-one and $n=1$ unconditional subcases \\
 \bottomrule
 \end{tabular}
 \caption{Principal kernel declarations in \bmvdir{}.}

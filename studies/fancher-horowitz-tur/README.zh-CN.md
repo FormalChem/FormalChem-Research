@@ -1,10 +1,10 @@
 # Fancher–Horowitz 非平衡响应猜想体系：尖锐阈值、伴随对偶、猜想 C 与机器验证
 
-> **一句话核心结论**：本文把 Fancher–Horowitz 非平衡稳态对数响应猜想的完整谱系整合为一部统一长文：Part I 确立纯速率层级 $\mathrm{A}_{\mathrm{dom}}\implies(\mathrm{A}\iff\mathrm{B})\subsetneq\mathrm{C}'\implies(\mathrm{C}\iff\text{Eq.\,(8)})$、状态数（$N\le4$ vs.\ $N\ge5$）与图子式（无 $K_4$ 子式 vs.\ 含 $K_4$ 子式）两条尖锐阈值、$Q_3$ 最小灵敏度勘误（$1/4$ 而非 $3/4$）与全 $N$ SI Theorem 1（$\mathcal{U}(G)=\mathcal{D}(G)$、支撑界 $|\operatorname{supp}(\sigma)|\le2N-2$、$642/642$ 逐根整数内核证书）；Part II 给出固定 $(W,d)$ 猜想 C 的完整理论——伴随三线性坍缩、全 $N$ 二值切割层次、环流极小极大对偶与 $\le2N-2$ 弧稀疏归约、有界头归约 $\mathrm{MixedAt}\,k\iff\mathrm{BoundedHead}\,k\,(4k-3)$ 与 Gate 2、600 行零权子图汇分量归纳（全 $N$ 全部 $2^N-2$ 个二值切割，$53{,}717\to0$ 模板）、完整五状态解决（$34{,}059$ 带标号 / $306$ 轨道 / $10$ 奇异 / $62/62$ 有效轨道）及严格维度分离（纯速率 A/B 在 $N=5$ 失效，而固定 $(W,d)$ 猜想 C 在全部 $N\le5$ 无条件成立），以及全 $N$ 循环对齐、单源共同边际、单非常值行与局部支撑界；Part III 清晰隔离六状态外部精确算术证据并给出统一验证附录（**126 个 `.lean` 模块、40,832 行、1,006 个行首 `theorem` 声明（含属性前缀共 1,023 个公开 `theorem` 声明）**，标准三公理 `{propext, Classical.choice, Quot.sound}`，0 `sorry`、0 `native_decide`、0 自定义公理）。
+> **一句话核心结论**：本文把 Fancher–Horowitz 非平衡稳态对数响应猜想的完整谱系整合为一部统一长文：Part I 确立纯速率层级 $\mathrm{A}_{\mathrm{dom}}\implies(\mathrm{A}\iff\mathrm{B})\subsetneq\mathrm{C}'\implies(\mathrm{C}\iff\text{Eq.\,(8)})$、状态数（$N\le4$ vs.\ $N\ge5$）与图子式（无 $K_4$ 子式 vs.\ 含 $K_4$ 子式）两条尖锐阈值、$Q_3$ 最小灵敏度勘误（$1/4$ 而非 $3/4$）与全 $N$ SI Theorem 1（$\mathcal{U}(G)=\mathcal{D}(G)$、支撑界 $|\operatorname{supp}(\sigma)|\le2N-2$、$642/642$ 逐根整数内核证书）；Part II 给出固定 $(W,d)$ 猜想 C 的完整理论——伴随三线性坍缩、全 $N$ 二值切割层次、环流极小极大对偶与 $\le2N-2$ 弧稀疏归约、有界头归约 $\mathrm{MixedAt}\,k\iff\mathrm{BoundedHead}\,k\,(4k-3)$ 与 Gate 2、600 行零权子图汇分量归纳（全 $N$ 全部 $2^N-2$ 个二值切割，$53{,}717\to0$ 模板）、完整五状态解决（$34{,}059$ 带标号 / $306$ 轨道 / $10$ 奇异 / $62/62$ 有效轨道）及严格维度分离（纯速率 A/B 在 $N=5$ 失效，而固定 $(W,d)$ 猜想 C 在全部 $N\le5$ 无条件成立），以及全 $N$ 循环对齐、单源共同边际、单非常值行与局部支撑界；Part III 清晰隔离六状态外部精确算术证据并给出统一验证附录（**141 个 `.lean` 模块、27,072 行、1,282 条定理/引理声明**，`Audit.lean` 审计 **349 条公开声明**，标准三公理 `{propext, Classical.choice, Quot.sound}`，0 `sorry`、0 `native_decide`、0 自定义公理）。
 
 - **英文原题**：*The Fancher–Horowitz Nonequilibrium Response Conjecture System: Sharp Thresholds, Adjoint Duality, Conjecture C, and Machine-Checked Verification*
-- **论文全文（44 页 PDF）**：[`paper/main.pdf`](paper/main.pdf)（源码 [`paper/main.tex`](paper/main.tex)、参考文献 [`paper/references.bib`](paper/references.bib)）
-- **Lean 4 形式化目录**：[`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)
+- **论文全文（41 页 PDF）**：[`paper/main.pdf`](paper/main.pdf)（源码 [`paper/main.tex`](paper/main.tex)、参考文献 [`paper/references.bib`](paper/references.bib)）
+- **Lean 4 形式化目录**：[`lean/FormalChemResearch/FancherHorowitz/`](../../lean/FormalChemResearch/FancherHorowitz/)（入口 [`Main.lean`](../../lean/FormalChemResearch/FancherHorowitz/Main.lean) 与 [`Audit.lean`](../../lean/FormalChemResearch/FancherHorowitz/Audit.lean)）
 - **配套研究脚本**：[`studies/fancher-horowitz-tur/tools/`](tools/README.md)（`fh_d2_conjc_gpu/` 与 `fh_d2_si1_search/`，保持原样）
 - **整合来源**：本文深度整合并取代此前两篇 FormalChem Research Series 预印本 Study #20（aiXiv:2612.09698）与 Study #26（aiXiv:2612.10254）；整合前快照存于 git 标签 `v3.1-pre-consolidation-archive`。
 - **目录索引**：[`docs/CATALOG.md`](../../docs/CATALOG.md)
@@ -39,7 +39,7 @@ $$
 | **状态数尖锐阈值（$4\mid 5$）** | 所有强连通多重图满足 A、B 当且仅当 $N\le 4$（$K_4$：$93$ 个三次单项式以单位整数权分解入 $78$ 个 $\mathcal{D}$ 族）；对一切 $N\ge 5$，完全双有向图 $K_N$ 存在正速率反例 | Sec. 2.2–2.3, Thm. 2.2–2.3 | Lean 4 内核 |
 | **最小反例 $G_{5,8}$ 与严格分离** | $5$ 态 $8$ 弧图 $G_{5,8}$（根树数 $(1,4,5,2,7)$，$\lvert\mathcal{U}\rvert=12$）在 $W_{\mathrm{n5}}\in\{1,2\}^8$ 处推翻 A、B（$L_{\mathrm{n5}}=1438/1425$，归一化间隔 $13/7125$），却对一切 $W>0, d\in\mathbb{R}^8$ 恒满足 $\mathrm{C}'$ 与 C；类级猜想 C 在 $H_{5,8}$ 处被证伪（间隔 $2/13$） | Sec. 2.3–2.4, Thm. 2.4, Rem. 2.5 | Lean 4 内核（类级反例为精确有理数） |
 | **图子式 / 树宽阈值（$2\mid 3$）** | 任意规模 $K_4$-minor-free（树宽 $\mathrm{tw}\le 2$ / 串并联）强连通多重图无条件满足 $\mathrm{A}_{\mathrm{dom}}$、A、B、C 与 Eq.\,(8)；失效即刻发生在 $\mathrm{tw}=3$ 的 $G_{5,8}$（底层 $4$-轮 $W_4$ 含 $K_4$ 子式）。独立覆盖 $C_N$（$\lvert\mathcal{U}\rvert=2^{N+1}-N-2$）、仙人掌图、$\Theta(a_1,\dots,a_k)$、$K_{2,k}$、单分支 / 双圈（$\beta_1\le 2$）与细致平衡网络；树宽 $\le 2$ 与无 $K_4$ 子式的等价经显式树分解在 Lean 中证明 | Sec. 3.1–3.6, Thm. 3.1–3.4 | Lean 4 内核 |
-| **Gibbs 类结构与边界射线** | 精确分解 $F(W,d)=\sum_m \nu_m(W)\bar s_m(d)$；所有 $\lvert C\rvert\ge 2$ 类均非 $\operatorname{Newt}(\mathcal{Z})$ 极点/严格顶点；对数线性射线 $W_t=e^{t\ell}$ 收敛到暴露面均匀平均；类级充分条件与 $\mathcal{U}(G)=\mathcal{F}(G)\implies\mathrm{C}$ | Sec. 4, Prop. 4.1–4.3, Thm. 4.4 | Lean 4 内核（`FixedWDAndSI1/`） |
+| **Gibbs 类结构与边界射线** | 精确分解 $F(W,d)=\sum_m \nu_m(W)\bar s_m(d)$；所有 $\lvert C\rvert\ge 2$ 类均非 $\operatorname{Newt}(\mathcal{Z})$ 极点/严格顶点；对数线性射线 $W_t=e^{t\ell}$ 收敛到暴露面均匀平均；类级充分条件与 $\mathcal{U}(G)=\mathcal{F}(G)\implies\mathrm{C}$ | Sec. 4, Prop. 4.1–4.3, Thm. 4.4 | Lean 4 内核（`Gibbs.lean`） |
 | **SI Theorem 1（$\mathcal{U}=\mathcal{D}$）** | 逐根严格主导与多重集严格暴露同法向量完全等价；$5$ 个基准图（$G_{5,8}, H_{5,8}, K_4, C_6+3\text{弦}, K_{2,3}$）全部 $642/642$ 唯一族获逐根整数内核证书（$319{,}464$ 个树族）；全 $N$ 定理：$\mathcal{U}(G)=\mathcal{D}(G)\iff$ cyclic-swap-free，且 $\lvert\operatorname{supp}(\sigma)\rvert\le 2N-2$ | Sec. 4, Thm. 4.5–4.6, Tab. 2 | Lean 4 内核（$642/642$ 为内核证书） |
 | **$Q_3$ 最小敏感度勘误** | Gray 码有向 $8$-圈主导族在 $\pi_{000}=\pi_{111}=1/2$ 处给出 $G_{000}=3, G_{111}=4$、协方差 $1/4 < 3/4$，且严格正有限速率任意逼近 $1/4$（整速率见证达 $0.25490$）；$384^2$ 全枚举显示额外边不相交筛选（$726$ 对）会复现原 $3/4$ 界（因未获取原脚本，原文实际筛选方式未经验证） | Sec. 5, Thm. 5.1, Fig. 5 | Lean 4 内核（$384^2$ 枚举为外部精确算术） |
 | **伴随对偶与全 $N$ 二值切割** | 无行列式坍缩 $(u^\top P)_{a\to b}=q_{a\to b}(v_b-v_a)$；平衡拉普拉斯满射到 $\mathbf{1}^\perp$ 且 $\mathrm{C}\iff\text{Eq.\,(8)}$；单主导族覆盖双侧/单侧强连通割、一切单点割、$\min(\lvert L\rvert,\lvert R\rvert)=2$ 纯二分割、Voronoi 强连通割及 $N\le 5$ 双有向图全部割；$K_{2,2}$ 证伪逐点 GCS（裕度 $\le -2$） | Sec. 6.1–6.3, Thm. 6.1–6.3, Prop. 6.4 | Lean 4 内核（障碍分析为精确有理数） |
@@ -75,114 +75,50 @@ $$
 
 ## 4. Lean 4 形式化与诚信边界
 
-- **总体规模**：`lean/Conjectures/FancherHorowitz/` 共 **126 个 `.lean` 文件、40,832 行、1,006 个行首 `theorem` 声明（含属性前缀共 1,023 个公开 `theorem` 声明）**：
-  - **此前 60 文件套件（25,018 行，476 个公开定理；其中 462 个行首 `theorem` 声明与 14 个带 `@[simp]`/`@[ext]` 属性的公开声明）**：26 文件基础库（20,663 行，243 个公开定理；63 项主定理登记于 [`registry/formalization.yaml`](../../registry/formalization.yaml) 的 20 个模块）、33 文件 `FixedWDAndSI1/` 扩展（3,427 行，224 个公开定理，含 $642/642$ 逐根 SI-1 证书与全 $N$ SI Theorem 1 `all_N_si1` / `all_N_multiSI1`）、独立模块 `BipartiteCutAllN.lean`（928 行，9 个公开定理，不被 `Main.lean` 导入）；新增两个桥接模块 `MarkovTreeBridge.lean`（200 行、12 个公开定理）与 `TreewidthEquivalence.lean`（409 行、7 个公开定理）。
-  - **新增 66 个模块（5 批、15,814 行、544 个行首 `theorem` 声明；含 3 个 `@[simp] theorem` 属性前缀声明，共 547 个公开定理）**：
-    - Batch 1（5 文件、1,051 行）：`FixedWDAndSI1/QAdaptive.lean` + `QAdaptive/{Flow,Cycle,Sparse,Reduction}.lean`；
-    - Batch 2（11 文件、1,953 行）：`BipartiteCutMin3.lean` + `BipartiteGate2/{Dual,Certificates,Embedding,Transfer,Localization,Thin,Completion,Transport,Bounded,Relay}.lean`；
-    - Batch 3（5 文件、600 行）：`BipartiteCutMin3Complete.lean` + `BipartiteGate2/FiniteCover3/{TightExit,Shift,Potential,Relabel}.lean`；
-    - Batch 4（38 文件、11,213 行）：`FixedWDAndSI1/N5CompleteC.lean` + `N5CompleteC/*.lean`；
-    - Batch 5（7 文件、997 行）：`AllNConjectureC.lean` + `AllNConjectureC/{Paths,Harmonic,Marginals,LevelShift,Aligned,LocalSupport}.lean`。
-- **内核审计与标准公理**：全部文件满足 **`0 sorry`、`0 admit`、`0 native_decide`、`0` 自定义公理、`0 unsafe/implemented_by/extern`、`0 _private.` 前缀引用**，开启 `autoImplicit=false` 与 `relaxedAutoImplicit=false`；最终批次实时审计行记录为 `Lean.collectAxioms modules=126 unique=7883 AllNConjectureC=62 union=[Quot.sound, Classical.choice, propext] nonstandard=0`（forbidden-hits $0$，statement locks $19/19$）。
-- **125 与 126 模块审计口径**：七个入口模块（`Main`、`FixedWDAndSI1`、`BipartiteCutAllN`、`BipartiteCutMin3`、`BipartiteCutMin3Complete`、`FixedWDAndSI1.N5CompleteC`、`AllNConjectureC`）覆盖 **125 个模块与 7,883 个声明**；再加审计模块 `FixedWDAndSI1.Audit` 后模块数为 **126**，而声明并集仍为 **7,883**。仅导入 `AllNConjectureC` 覆盖其依赖闭包 46 个模块与 3,083 个声明；`FixedWDAndSI1/Audit.lean` 仅导入 `FixedWDAndSI1` 汇总模块并按该前缀过滤声明，故完整 126 模块 / 7,883 声明口径需要显式多入口导入并加 `FixedWDAndSI1.Audit`。
-- **外部证据边界**：六状态普查（$2{,}201/2{,}764$ 全正速率外部证书、局部界排除 $844$、$563$ 个未决十弧类）、$100{,}768+14{,}136$ 次精确复核，以及九弧类 $1722$（底层 $K_{3,3}$）$7{,}200$ 路径三能级障碍，均为**仓外精确整数/有理数计算结果**，不是 Lean 内核定理，相关脚本也未随仓库分发；项目记录状态为 `partial`，且不得写成 Lean 已证。Part I 的 $K_5$ 外部普查（$21{,}589/21{,}589$）与 $N=4\text{--}12$ 普查同样为外部精确算术交叉验证，SI Theorem 1 本身已由内核 `all_N_si1` / `all_N_multiSI1` 无条件覆盖。
+- **总体规模**：原生 v4 库位于 [`lean/FormalChemResearch/FancherHorowitz/`](../../lean/FormalChemResearch/FancherHorowitz/)，基于 **Lean 4.36.0**、**Mathlib v4.36.0**、**`chemlib@v0.29.0`** 与 **`FormalChem@v0.6.3`**，共 **141 个 `.lean` 模块、27,072 行、1,282 条定理/引理声明**：顶层 112 个模块（22,458 行）加 29 个模块的 `Certificates/` 目录（4,614 行）。库直接消费上游 `Chemlib.Foundations.MatrixTree`、`Chemlib.StatisticalMechanics.BoltzmannGibbs`、`FormalChem.Foundations.BirkhoffVonNeumann` 与 `FormalChem.Composition.MarkovComposition.Processes`。
+  - **模块分组**：(1) 核心层级、尖锐阈值、$G_{5,8}$ 与 $K_4$ 子式理论：30 模块、7,305 行（`Spanning`、`FourMixture`、`Uncentered`、`FiveSeparator`、`FiveState`、`Minor`、`MinorThreshold`、`Theta`、`ChannelLift`、`PairContraction`、`Suppression` 等）；(2) CTMC、树宽与响应界：8 模块、1,166 行（`MarkovTree`、`MasterEquation`、`Response`、`Reversible`、`Width`、`WidthResponse`、`RowBridge`、`ClassCenter`）；(3) Part II 猜想 C、极小极大、稀疏归约、二值切割与五状态装配：32 模块、5,915 行；(4) SI Theorem 1、Gibbs 类、暴露与 $Q_3$ 勘误：12 模块、2,322 行（`Gibbs`、`Exchange`、`IntegerExposure`、`SI1`、`Benchmarks`、`Cube`、`Gray`、`Erratum` 等）；(5) 五状态证书表与审计：30 模块、5,750 行（`OrbitTable`、`OrbitFilter`、`Profiles0`–`7`、`Chamber52`–`Chamber305`、`CaseCover`、`ExposedPoints`、`OrthantBounds`、`Main`、`Audit`）。
+  - **`Certificates/`（29 模块、4,614 行）**：`Exposure`、`SI1`、`G5`、`H58`、`K4`、`Cycle6`、`K23`（$642/642$ 逐根证书）；`Chamber`、`Chart`、`Assembly`、`Charts0`–`Charts7`、`Weights0`–`Weights7`（$78$ 族 $K_4$ 图卡与压缩有理权）；`Convolution`、`Orthants`、`Census`。
+- **内核审计与标准公理**：全部文件满足 **`0 sorry`、`0 admit`、`0 native_decide`、`0` 自定义公理、`0 unsafe/implemented_by/extern`**，开启 `autoImplicit=false` 与 `relaxedAutoImplicit=false`；[`Audit.lean`](../../lean/FormalChemResearch/FancherHorowitz/Audit.lean) 记录 **349 条 `#print axioms` 指令**，全部声明仅依赖 `{propext, Classical.choice, Quot.sound}`，非标准公理数为 0。
+- **外部证据边界**：六状态普查（$2{,}201/2{,}764$ 全正速率外部证书、局部界排除 $844$、$563$ 个未决十弧类）、$100{,}768+14{,}136$ 次精确复核，以及九弧类 $1722$（底层 $K_{3,3}$）$7{,}200$ 路径三能级障碍，均为**仓外精确整数/有理数计算结果**，不是 Lean 内核定理，相关脚本也未随仓库分发；项目记录状态为 `partial`，且不得写成 Lean 已证。Part I 的 $K_5$ 外部普查（$21{,}589/21{,}589$）与 $N=4\text{--}12$ 普查同样为外部精确算术交叉验证，SI Theorem 1 本身已由内核 `all_n_si1` 无条件覆盖。
 - **开放前沿**：一般强连通图的固定 $(W,d)$ 猜想 C 在 $N\ge6$ 仍开放（超出全 $N$ 二值切割、循环对齐势、单源边际与单非常值行类以及 $N\le5$ 内核定理）；六状态剩余的 $563$ 个十弧类尚未被内核覆盖。$\mathrm{C}'$ 是否与 C 分离亦未决。
 
 ### 复现命令
 
 ```bash
-# 构建此前套件与独立模块（仅 CPU；Lean 4.36.0 / Mathlib v4.36.0）
-lake build Conjectures.FancherHorowitz.Main \
-  Conjectures.FancherHorowitz.FixedWDAndSI1 \
-  Conjectures.FancherHorowitz.BipartiteCutAllN
-
-# 构建五个新批次（仅 CPU）
-lake build Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive \
-  Conjectures.FancherHorowitz.BipartiteCutMin3 \
-  Conjectures.FancherHorowitz.BipartiteCutMin3Complete \
-  Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC \
-  Conjectures.FancherHorowitz.AllNConjectureC
-
-# 桥接模块公理审计（定义模块与 FancherHorowitz 命名空间）
-bash scripts/verify_axioms.sh --profile standard_only Conjectures.FancherHorowitz.MarkovTreeBridge \
-  FancherHorowitz.generator_row_sum FancherHorowitz.generator_offDiag FancherHorowitz.treeSum_balance \
-  FancherHorowitz.steadyState_generator FancherHorowitz.partition_pos_of_tree \
-  FancherHorowitz.steadyState_probability FancherHorowitz.markov_tree FancherHorowitz.treeSum_hasDerivAt \
-  FancherHorowitz.logResponse_hasDerivAt FancherHorowitz.ctmc_logResponse \
-  FancherHorowitz.stationary_logResponse FancherHorowitz.scaleEdge_logResponse
-bash scripts/verify_axioms.sh --profile standard_only Conjectures.FancherHorowitz.TreewidthEquivalence \
-  FancherHorowitz.hasTreewidthLeTwo_imp_k4MinorFree FancherHorowitz.k4MinorFree_imp_hasTreewidthLeTwo \
-  FancherHorowitz.hasTreewidthLeTwo_iff_k4MinorFree FancherHorowitz.hasTreewidthLeTwo_underlyingUndir_iff \
-  FancherHorowitz.conjectures_treewidthLeTwo FancherHorowitz.observable_bound_treewidthLeTwo \
-  FancherHorowitz.ctmc_observable_bound_treewidthLeTwo
-
-# 猜想 C 与多能级审计（按声明所属模块分组）
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive \
-  FancherHorowitz.FixedWDAndSI1.conjectureC_iff_forall_circulation_single_family \
-  FancherHorowitz.FixedWDAndSI1.minimax_theta_phi_of_forall_circulation
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.FixedWDAndSI1.QAdaptive.Reduction \
-  FancherHorowitz.FixedWDAndSI1.exists_sparse_strong_counterexample \
-  FancherHorowitz.FixedWDAndSI1.conjectureC_of_sparse_strong_cases
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.BipartiteGate2.Bounded \
-  FancherHorowitz.BipartiteGate2.mixed_iff_bounded_head
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.BipartiteCutMin3 \
-  FancherHorowitz.bipartite_three_mixed_iff_nine \
-  FancherHorowitz.bipartite_unique_in_eq8
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.BipartiteCutMin3Complete \
-  FancherHorowitz.bounded_head_three_nine_unconditional \
-  FancherHorowitz.mixed_at_three_unconditional \
-  FancherHorowitz.bipartite_three_eq8_unconditional
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC \
-  FancherHorowitz.FixedWDAndSI1.conjectureC_all_n5_stronglyConnected \
-  FancherHorowitz.FixedWDAndSI1.conjectureC_all_le5_stronglyConnected \
-  FancherHorowitz.FixedWDAndSI1.globalAdjointBound_all_n5_stronglyConnected \
-  FancherHorowitz.FixedWDAndSI1.eq8_all_n5_stronglyConnected
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.AllNConjectureC \
-  FancherHorowitz.all_n_all_binary_cuts_eq8 \
-  FancherHorowitz.all_n_cycle_aligned_eq8 \
-  FancherHorowitz.conjectureC_all_N_one_row
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.AllNConjectureC.Marginals \
-  FancherHorowitz.AllNConjectureC.source_marginals
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.FancherHorowitz.AllNConjectureC.LocalSupport \
-  FancherHorowitz.AllNConjectureC.local_support_bound
+# 从仓库根目录构建与核验（仅 CPU；Lean 4.36.0 / Mathlib v4.36.0 / chemlib@v0.29.0 / FormalChem@v0.6.3）
+lake build FormalChemResearch.FancherHorowitz.Main FormalChemResearch.FancherHorowitz.Audit
+python3 -B scripts/verify.py fancher-horowitz-tur --in-tree-only
 ```
+
+`verify.py` 检查 `Audit.lean` 中全部 349 条公理报告（零非标准公理）。
 
 ---
 
-## 5. 页面导读（44 页 PDF）
+## 5. 页面导读（41 页 PDF）
 
 | 内容 | 页码 |
 |---|---|
 | 标题、摘要、验证框 | 1–2 |
 | Section 1（引言、逻辑层级、主结果）；Figure 1；Table 1；Figure 2 | 2–6（Figure 1 p.4、Table 1 p.5、Figure 2 p.6） |
 | Part I；Section 2（状态数阈值、$G_{5,8}$、严格分离）；Figure 3 | 4–8（Figure 3 p.8） |
-| Section 3（无限正类、$K_4$ 子式阈值）；Figure 4 | 8–12（Figure 4 p.11） |
-| Section 4（Gibbs 类、暴露等价、SI Theorem 1）；Table 2 | 13–15（Table 2 p.15） |
-| Section 5（$Q_3$ 勘误）；Figure 5 | 15–17（Figure 5 p.16） |
-| Part II；Section 6（伴随对偶、二值切割、排除路径）；Figure 6 | 17–21（Figure 6 p.18） |
-| Section 7（环流极小极大、循环射线、稀疏归约） | 21–25 |
+| Section 3（无限正类、$K_4$ 子式阈值）；Figure 4 | 9–12（Figure 4 p.12） |
+| Section 4（Gibbs 类、暴露等价、SI Theorem 1）；Table 2 | 13–16（Table 2 p.15） |
+| Section 5（$Q_3$ 勘误）；Figure 5 | 16–17（Figure 5 p.16） |
+| Part II；Section 6（伴随对偶、二值切割、排除路径）；Figure 6 | 17–20（Figure 6 p.18） |
+| Section 7（环流极小极大、循环射线、稀疏归约） | 21–24 |
 | Section 8（有界头归约、Gate 2） | 25–27 |
 | Section 9（零权汇分量归纳、全 $N$ 二值切割） | 27–29 |
-| Section 10（五状态解决、维度分离）；Figure 7 | 29–31（Figure 7 p.30） |
+| Section 10（五状态解决、维度分离）；Figure 7 | 29–32（Figure 7 p.30） |
 | Section 11（循环对齐、单源边际、单行、局部支撑界） | 32–33 |
-| Part III；Section 12（六状态外部证据）；Figure 8 | 33–35（Figure 8 p.34） |
-| Section 13（统一验证；Tables 3–8） | 35–42（Tables 3–8 位于 p.37–42） |
-| Section 14（讨论、开放问题、致谢） | 43–44 |
-| 参考文献 | 44 |
+| Part III；Section 12（六状态外部证据）；Figure 8 | 34–35（Figure 8 p.34） |
+| Section 13（统一验证；Tables 3–8） | 35–40（Tables 3–8 位于 p.37–40） |
+| Section 14（讨论、开放问题、致谢） | 38–41 |
+| 参考文献 | 41 |
 
 ---
 
 ## 6. 参见
 
-- Lean 源码：[`lean/Conjectures/FancherHorowitz/`](../../lean/Conjectures/FancherHorowitz/)
+- Lean 源码：[`lean/FormalChemResearch/FancherHorowitz/`](../../lean/FormalChemResearch/FancherHorowitz/)
 - 仓库总览：[`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - 整合来源快照：git 标签 `v3.1-pre-consolidation-archive`（原 Study #20 / aiXiv:2612.09698 与 Study #26 / aiXiv:2612.10254 的独立版本）

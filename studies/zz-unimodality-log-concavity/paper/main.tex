@@ -123,19 +123,18 @@ for all graphs on $\le 24$ vertices and all linear acenes, the one-sided Darroch
 products of clique factors $1+m_i(1+X)$, an exact infinite pericondensed family
 $\ZZ(\mathrm{pinned}_n;X)=(3+2X)^{2}(2+X)^{n}$ with $V_1/\mu_1\nearrow 1/2$, and two finite posets
 with non-unimodal cube polynomials. Unimodality for \emph{general pericondensed} benzenoids remains
-open. Everything is kernel-checked in Lean~4.36.0 / Mathlib~v4.36.0 across $179$ root-buildable
-modules ($84$ modules in the core suite plus $95$ modules in the unconditional catacondensed closure,
-comprising $3\,373$ lines and $1\,713$ non-\emph{unsafe} constants audited by the kernel axiom
-collector), with zero \emph{sorry}, zero custom axioms, zero \emph{native\_decide}, and axioms
+open. Everything is kernel-checked in Lean~4.36.0 / Mathlib~v4.36.0 across $130$ native
+modules ($16{,}047$ lines; $718$ theorem and lemma declarations; $615$ audited public
+declarations), with zero \emph{sorry}, zero custom axioms, zero \emph{native\_decide}, and axioms
 strictly within $\{\mathrm{propext},\mathrm{Classical.choice},\mathrm{Quot.sound}\}$.
 \end{abstract}
 \clearpage
 
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
-All results are kernel-checked in Lean~4.36.0 / Mathlib~v4.36.0 across $179$ root-buildable
-modules ($84$ modules in the core suite plus $95$ modules in the unconditional catacondensed closure,
-comprising $3{,}373$ lines and $1{,}713$ non-unsafe constants audited), with zero \emph{sorry},
-zero custom axioms, zero \emph{native\_decide}, and axioms strictly within
+All results are kernel-checked in Lean~4.36.0 / Mathlib~v4.36.0 across $130$ native
+modules ($16{,}047$ lines; $718$ theorem and lemma declarations; $615$ audited public
+declarations), with zero \emph{sorry}, zero custom axioms, zero \emph{native\_decide}, and
+axioms strictly within
 $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$. Unconditional weak
 unimodality for every catacondensed benzenoid is proved with zero size cap and zero hypotheses.
 Every $\mathrm{comb}_k$ is weakly unimodal and right-half antitonic while its log-concavity defect
@@ -534,8 +533,8 @@ For each $0<k$ with $2k+1<d$ it certifies a weight $w\in\{0,\ldots,64\}$ making 
 bound positive. This excludes a nonincrease followed by an increase at $k$; when $d\le2k+1$,
 Theorem~\ref{thm:antitone} excludes the increase directly. The no-reascent criterion now gives
 weak unimodality. Theorem~\ref{thm:blockgraph} transfers it to $H$ since $|V(B)|=|H|$. The Lean
-reduction uses \leanm{graph\_fiber\_expansion} and \leanm{uniform\_fiber\_witness} in the
-\leanm{ShiftedUnimodality} module family.
+reduction uses \leanm{graph\_fiber\_expansion} and \leanm{uniform\_fiber\_witness} in
+\leanm{Analysis/SmallGraphs.lean}.
 \end{proof}
 
 \begin{theorem}[Acenes]\label{thm:acenes}
@@ -737,19 +736,19 @@ For $P=I(B(H);X)$, let $m(s)=s\mu_{1+s}(P)/(1+s)$ be the mean after marking and
 $c_k=[X^k]P(X+1)$. It suffices to rule out $c_k\le c_{k-1}$ followed by $c_{k+1}>c_k$.
 When $k\le m(1/3)=\mu_{4/3}(P)/4$, the marked prefix bound applies: in the Lean
 statement \leanm{marked\_prefix\_strict} (verified in
-\leanm{Catacondensed/Prefix.lean} and exported by
-\leanm{ZZCatacondensedUnimod.Statements}), the hypotheses are $P\ne0$ and the
+\leanm{Analysis/Moments.lean} and exported by
+\leanm{FormalChemResearch.ZZ.Analysis}), the hypotheses are $P\ne0$ and the
 full-interval variance bound $V_t(P)\le\mu_t(P)$ for every $t\in[1,4/3]$, together
 with the integer boundary $(j+1)\le\mu_{4/3}(P)/4$ at the index $j$; it concludes
 $[X^j]P(X+1)<[X^{j+1}]P(X+1)$. Applied at $j=k-1$ under $k\le\mu_{4/3}(P)/4$ this
 yields $c_{k-1}<c_k$ (while \leanm{marked\_prefix\_upper} is the underlying
 antitone bound $\mu_{4/3}(P)/4\le\mu_1(P)/3$). At the other end let $h$ be the
 first mode of the comparison polynomial $\prod_i(1+m_i(1+X))$ from a minimum-price
-clique partition with block sizes $m_i$ (definitions \leanm{linearFactor} in
-\leanm{Catacondensed/RankOrder.lean} and \leanm{comparisonPoly} in
-\leanm{Catacondensed/CliqueTail.lean}). The clique rank
+clique partition with block sizes $m_i$ (definitions \leanm{cliqueFactor} in
+\leanm{Analysis/Cliques.lean} and \leanm{comparison} in
+\leanm{Darroch.lean}). The clique rank
 comparison supplies $c_{k+1}\le c_k$ for $k\ge h$ through two declarations of
-\leanm{ZZCatacondensedUnimod.Statements}: \leanm{clique\_partition\_rank\_ratio}
+\leanm{Analysis/Cliques.lean}: \leanm{clique\_partition\_rank\_ratio}
 gives, for a clique partition of the block graph, $b_j\le v_j$ and
 $b_{j+1}v_j\le b_jv_{j+1}$ for $b_j=[X^j]I(G;X+1)=c_j$ and the comparison
 coefficients $v_j=[X^j]\prod_i(1+m_i(1+X))$; and
@@ -1041,11 +1040,12 @@ incoming \leanm{keep} excluded, the two column templates (one for each parity of
 the same singleton boundary state on the next seam; each has profile $2+X$. Thus gluing
 gives $F_{n+1}=(2+X)F_n$. With incoming \leanm{keep} excluded, the right cap finishes the
 cover with weight $3+2X$, giving the stated product. The seam split is \leanm{join\_cells}
-in \leanm{DarrochAndPinned/Pools.lean}; the template counts are in
-\leanm{DarrochAndPinned/Templates.lean}, and the induction is \leanm{prefix\_profile} in
-\leanm{DarrochAndPinned/Pinned.lean}. The exported declarations \leanm{pinnedSystem\_first\_principles}
-and \leanm{pinnedSystem\_zzPoly} are in \leanm{DarrochAndPinned/Statements.lean}; the cell set is
-\leanm{pinnedSystem} in \leanm{PericondensedPoset/PinnedGeometry.lean}.
+in \leanm{Examples/TileSums.lean}; the template counts are in
+\leanm{Examples/PinnedTiles.lean}, and the induction is \leanm{prefix\_profile} in
+\leanm{Examples/PinnedTiles.lean}. The exported declarations \leanm{pinnedSystem\_first\_principles}
+and \leanm{pinnedSystem\_zzPoly} are in \leanm{Examples/Pinned.lean} and
+\leanm{Examples/PinnedTiles.lean}; the cell set is
+\leanm{pinnedSystem} in \leanm{Examples/PinnedGeometry.lean}.
 
 The pinned poset is the disjoint union of two two-element chains and an $n$-element antichain.
 Its antichain polynomial $(1+2X)^2(1+X)^n$ shifts to the same cube polynomial.
@@ -1137,8 +1137,8 @@ $C_P(X)=(X+2)^9+3073(X+1)+\sum_{j=0}^7(X+1)(X+2)^j$; expanding the first four co
 $(6401,6400,7168)$ (constant $3840$). These explicit expansions are also computed in the kernel
 (\leanm{antichainPoly\_C2305A9}, \leanm{antichainPoly\_combTree3073}, \leanm{cubePoly\_C2305A9\_coeffs},
 \leanm{cubePoly\_combTree3073\_coeffs}). The comb-tree order is \leanm{posetCombTree3073}
-in \leanm{PericondensedPoset/Examples.lean}, using \leanm{Spine.rel} in
-\leanm{PericondensedPoset/Spine.lean}.
+in \leanm{Examples/Posets.lean}, using \leanm{spineOrder} in
+\leanm{Examples/Posets.lean}.
 \end{proof}
 
 Neither poset is claimed to arise from a benzenoid system or to satisfy the $\N^{3}$-filter
@@ -1201,36 +1201,41 @@ Figure~\ref{fig:zz_architecture} summarizes the two proof pipelines: the uncondi
 
 \subsection{Architecture, axiom audit, and reproduction}
 
-The full library comprises $179$ root-buildable \textbf{Lean~4.36.0} modules ($24\,720$ lines), namely the $84$-module core suite together with the $95$-module unconditional catacondensed closure,
-against \textbf{Mathlib v4.36.0} under the root entry module:
+The native library under \leanfile{lean/FormalChemResearch/ZZUnimodality/} comprises
+$130$ \textbf{Lean~4.36.0} modules ($16{,}047$ lines; $718$ theorem and lemma declarations;
+$615$ audited public declarations) on Lean~4.36.0, Mathlib~v4.36.0,
+\texttt{chemlib@v0.29.0}, and \texttt{FormalChem@v0.6.3}, with root entry modules
+\leanfile{Main.lean} and \leanfile{Audit.lean}:
 \begin{itemize}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
-\item \emph{Core suite ($84$ modules, $21\,347$ lines):} $424$ non-private theorem declarations
-($739$ total including $315$ private auxiliary theorems) and $240$ public
-definition/structure/inductive/abbreviation declarations ($207$ definitions, $10$ structures, $6$
-inductives, $17$ abbreviations, plus $11$ public instances). Ten entry modules export the $86$
-registered catalog declarations pinned by the registry (four frozen statement interfaces
-comprising $70$ declarations plus the block-graph identity, unbounded log-concavity family,
-Clar-cover bijection, weighted-forest obstruction, benzenoid primitives, and right-half lemma).
-\item \emph{Unconditional catacondensed closure ($95$ modules, $3\,373$ lines):} located in the
-unconditional catacondensed sublibrary, this closure discharges both certificates to export the
-unconditional unimodality theorem. Source-level declarations total $157$ theorems ($109$ public,
-$48$ private), $114$ definitions/types ($78$ public and $24$ private definitions, $9$ structures,
-$1$ inductive, $2$ abbreviations), $9$ public instances, and $1$ tactic elaborator. Across $91$
-kernel-level \emph{run\_cmd} invocations, it emits $978$ kernel-checked certificate theorems ($90$
-top-level per-panel bucket theorems across $18\times 5$ buckets plus $888$ intermediate split
-theorems) and $40$ decoded enclosure-data definitions.
+\item \emph{Root modules ($31$ modules, $3{,}134$ lines):} lattice model, Clar
+  covers, matching and marked-cover bijections, dual-tree characterization,
+  block-graph identity, right-half antitonicity, Darroch mode bound, comb family,
+  transfer, and log-concavity failure.
+\item \emph{Analysis ($13$ modules, $3{,}686$ lines):} Darroch/LVZ windows, activity
+  tables, low ranks and upper ranks, moments, propagation, clique partitions,
+  small graphs, and activity zones.
+\item \emph{Blocks ($6$ modules, $2{,}210$ lines):} block decomposition, growth
+  grammar, block-graph identity, interfaces, packing, and tiles.
+\item \emph{Certificates ($71$ modules, $4{,}942$ lines):} $18$ panel data modules,
+  closure and bridge, signed sheets, slabs, extrema, search, rules, real bounds,
+  and the $9{,}727$-cell block-enclosure certificate.
+\item \emph{Examples ($9$ modules, $2{,}075$ lines):} pinned family and geometry,
+  posets, Sellitto's $C_{52}$, forest obstruction, and tile sums.
 \end{itemize}
 
-Under the root entry point, the kernel axiom collector audits all $1\,713$ non-unsafe theorem and
-definition environment constants attributed to the unconditional closure ($1\,364$ theorems, $345$
-safe definitions, and $4$ compiler-generated partial recursive auxiliaries---i.e.\ $1\,709$
-strictly safe constants covering source declarations, $978$ certificate theorems, $40$ data
-definitions, and $425$ compiler-generated auxiliaries such as equation lemmas, proof abstractions,
-matchers, and projections; out of $1\,745$ total environment constants including $10$ inductives,
-$11$ constructors, $10$ recursors, and one unsafe compiler auxiliary). Across both the $84$-module
-core suite and the $95$-module unconditional closure, the axiom union is strictly
-$\{\le\text{propext},\text{Classical.choice},\text{Quot.sound}\}$ ($\text{nonstandard}=0$), with
-zero \emph{sorry}, zero custom axioms, and zero \emph{native\_decide}.
+The library directly consumes upstream \texttt{Chemlib.Structure.SachsTheorem},
+\texttt{Chemlib.Structure.MatchingPolynomial},
+\texttt{Chemlib.Structure.AutomorphismActions},
+\texttt{FormalChem.Structure.CanonicalLabelling}, and
+\texttt{FormalChem.Structure.HosoyaIndex}.
+
+\paragraph{Axiom audit.}
+The root entry \leanfile{Audit.lean} records $615$ \texttt{\#print axioms}
+directives across the development; every declaration depends only on axioms from
+$\{\text{propext},\text{Classical.choice},\text{Quot.sound}\}$ ($23$ declarations
+are axiom-free and $592$ use standard axioms), with zero nonstandard axioms, zero
+\emph{sorry}, zero custom axioms, and zero \emph{native\_decide}.  Static scans
+across all $130$ files confirm no forbidden proof escapes.
 
 Key engineering patterns include: (i)~kernel-checked finite verification by decision procedures
 and kernel conversion without \emph{native\_decide} (Remark~\ref{rem:finite}); (ii)~adaptive
@@ -1239,68 +1244,47 @@ witnesses for comb geometry; and (iv)~compact top-two degree/coefficient propaga
 Theorem~\ref{thm:combtail}.
 
 \paragraph{Reproduction.}
-From the public repository \url{https://github.com/FormalChem/FormalChem-Research} (toolchain
-Lean~v4.36.0), both targets compile cleanly under the standard-axiom audit with flags
+From the repository root, both commands complete with exit code $0$ under
 \emph{-DwarningAsError=true}, \emph{-DautoImplicit=false}, and
 \emph{-DrelaxedAutoImplicit=false}:
 \begin{center}\small
-\texttt{lake build Conjectures.ZZUnimodality.Main}\quad ($179$ modules),\\
-\texttt{lake build Conjectures.ZZUnimodality.UnconditionalCatacondensed.Main}.
+\texttt{lake build FormalChemResearch.ZZUnimodality.Main FormalChemResearch.ZZUnimodality.Audit}\\
+\texttt{python3 -B scripts/verify.py zz-unimodality-log-concavity --in-tree-only}
 \end{center}
-The local reproduction audit additionally runs
-\texttt{python3 -B scripts/check\_statement\_hashes.py} and
-\texttt{python3 -B scripts/check\_repo.py} (without
-\texttt{--skip-axioms}, this invokes
-\texttt{scripts/verify\_axioms.sh --all-registered}).
-\emph{Scope of that command:} it audits the registered catalog
-declarations across the repository (for this study, the $10$ entry modules
-exporting $86$ declarations in \texttt{registry/formalization.yaml}); it does
-not iterate over the closure environment constants.  The $1\,713$-constant closure figure in
-this section comes instead from a separate local full-environment
-\texttt{Lean.collectAxioms} sweep under the root import
-\texttt{Conjectures.ZZUnimodality.Main}, covering every non-unsafe
-theorem/definition environment constant attributed to
-\texttt{UnconditionalCatacondensed/} (source-level declarations, the $978$
-kernel-emitted certificate theorems, and the $40$ decoded enclosure-data
-definitions); the sweep's counts and standard-axiom outcome are recorded in
-\texttt{lean/Conjectures/ZZUnimodality/README.md}.  The repository's GitHub
-Actions workflow (\texttt{.github/workflows/ci.yml}) runs only
-\texttt{check\_statement\_hashes.py}, \texttt{check\_repo.py --skip-axioms},
-and \texttt{scripts/verify.py --list}; it runs neither \texttt{lake build} nor
-either axiom audit, so the kernel build and both axiom audits reported here
-are reproduced locally rather than in CI.
+The verifier checks every axiom report in \leanfile{Audit.lean} against the allowed
+standard axioms; the registry entry in \texttt{registry/formalization.yaml} registers
+the audit module \texttt{FormalChemResearch.ZZUnimodality.Audit}.
 
 \begin{table}[htbp]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \caption{Theorem-to-declaration correspondence. Module paths are relative to
-\leanfile{lean/Conjectures/ZZUnimodality/}.}
+\leanfile{lean/FormalChemResearch/ZZUnimodality/}.}
 \label{tab:theorem-map}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 Result & Principal declaration(s) & Module(s) \\
 \midrule
-Theorem~\ref{thm:dualtree} & \leanm{catacondensedTree\_iff\_dual\_isTree}, \leanm{IsCatacondensedTree.dual\_isTree} & \leanm{HexagonalSystems/HexSystem.lean} \\
-Theorem~\ref{thm:counts} & \leanm{IsCatacondensedTree.counts}, \leanm{IsCatacondensedTree.isBenzenoid}, \leanm{no\_three\_at\_vertex} & \leanm{HexagonalSystems/HexSystem.lean} \\
-Proposition~\ref{prop:benzene} & \leanm{zzPoly\_benzene} & \leanm{HexagonalSystems/HexSystem.lean} \\
-Theorem~\ref{thm:bijection} & \leanm{clarCoverPairEquiv}, \leanm{clarCoverEquiv}, \leanm{zzPoly\_eq\_indepPoly\_shift} & \leanm{HexagonalSystems/CatacondensedBijection.lean} \\
-Theorem~\ref{thm:blockgraph} & \leanm{catacondensed\_grammar\_complete} & \leanm{BlockGraph/CatacondensedGrammar.lean} \\
- & \leanm{catacondensed\_shape\_identity}, \leanm{catacondensed\_zzPoly\_eq\_blockGraph\_indepPoly\_shift} & \leanm{BlockGraph/BlockGraphIdentity.lean} \\
-Theorem~\ref{thm:antitone}, Corollary~\ref{cor:cata-antitone} & \leanm{coeff\_shift}, \leanm{weighted\_shift\_coeff\_le}, \leanm{right\_half\_antitone} & \leanm{HexagonalSystems/RightHalfMonotone.lean} \\
- & \leanm{catacondensed\_right\_half\_antitone} & \leanm{Catacondensed/Applications.lean} \\
-Theorem~\ref{thm:smallgraph}, \ref{thm:acenes} & \leanm{small\_graph\_unimodal} & \leanm{ShiftedUnimodality/Statements.lean} \\
- & \leanm{catacondensed\_small\_unimodal}, \leanm{catacondensed\_small\_no\_valley}, \leanm{acene\_zzPoly\_unimodal} & \leanm{Catacondensed/Statements.lean} \\
-Theorem~\ref{thm:darroch} & \leanm{darrochModeBound\_holds} & \leanm{DarrochAndPinned/Statements.lean} \\
-Theorem~\ref{thm:cata-unconditional} & \leanm{catacondensed\_zzPoly\_unimodal\_unconditional} & \leanm{UnconditionalCatacondensed/Main.lean} \\
- & \leanm{general\_catacondensed\_zzPoly\_unimodal\_two\_hypotheses} & \leanm{DarrochAndPinned/Statements.lean} \\
-Theorem~\ref{thm:cert-holds} & \leanm{blockEnclosureCertificateHolds}, \leanm{panel0\_closed}--\leanm{panel17\_closed} & \leanm{UnconditionalCatacondensed/Certificate.lean} \\
-Theorem~\ref{thm:lvz-holds} & \leanm{lvzGeneralTheorem56\_holds}, \leanm{gap\_identity} & \leanm{UnconditionalCatacondensed/LVZ.lean} \\
-Proposition~\ref{prop:boxes} & \leanm{rank\_boxes\_cover}, \leanm{lvz\_table\_checks}, \leanm{activity\_row\_moments} & \leanm{Catacondensed/Statements.lean} \\
-Theorem~\ref{thm:combtail} & \leanm{zzPoly\_comb}, \leanm{armStates}, \leanm{combTransfer\_tail}, \leanm{zzPoly\_comb\_tail} & \leanm{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-Theorems~\ref{thm:unbounded}, \ref{thm:defect}, \ref{thm:comb-antitone} & \leanm{zz\_log\_concavity\_unbounded\_failure}, \leanm{zzPoly\_comb\_exponential\_bound}, \leanm{combSystem\_right\_half\_antitone} & \leanm{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-Theorem~\ref{thm:pinned}, \ref{thm:ratio} & \leanm{pinnedSystem\_first\_principles}, \leanm{pinnedSystem\_zzPoly}, \leanm{pinnedSystem\_ratio\_tendsto} & \leanm{DarrochAndPinned/Statements.lean} \\
-Theorems~\ref{thm:cube}, \ref{thm:nonuni} & \leanm{cubePoly\_eq\_antichainPoly\_shift}, \leanm{not\_weaklyUnimodal\_cubePoly\_C2305A9}, \leanm{not\_weaklyUnimodal\_cubePoly\_combTree3073} & \leanm{PericondensedPoset/Statements.lean} \\
+Theorem~\ref{thm:dualtree} & \leanm{catacondensed\_iff\_tree}, \leanm{dual\_tree}, \leanm{of\_dual\_tree} & \leanm{DualTree.lean} \\
+Theorem~\ref{thm:counts} & \leanm{counts}, \leanm{benzenoid}, \leanm{Catacondensed.no\_three\_at\_vertex} & \leanm{Geometry.lean}, \leanm{Examples/PinnedGeometry.lean} \\
+Proposition~\ref{prop:benzene} & \leanm{zzPoly\_benzene} & \leanm{Benzene.lean} \\
+Theorem~\ref{thm:bijection} & \leanm{markedEquiv}, \leanm{marked\_card}, \leanm{alternating\_marked\_bijection}, \leanm{zz\_coeff} & \leanm{Bijection.lean}, \leanm{MarkedCovers.lean}, \leanm{ClarCover.lean} \\
+Theorem~\ref{thm:blockgraph} & \leanm{catacondensed\_grammar\_complete}, \leanm{catacondensed\_shape\_identity}, \leanm{catacondensed\_zzPoly\_eq\_blockGraph\_indepPoly\_shift} & \leanm{Blocks/Growth.lean}, \leanm{Blocks/Identity.lean} \\
+ & \leanm{zz\_packed} & \leanm{Blocks/Packing.lean} \\
+Theorem~\ref{thm:antitone}, Corollary~\ref{cor:cata-antitone} & \leanm{right\_half}, \leanm{shifted\_right\_half}, \leanm{alternating\_right\_half}, \leanm{catacondensed\_right\_half\_antitone} & \leanm{BlockGraph.lean}, \leanm{Translation.lean}, \leanm{Certificates/Bridge.lean} \\
+Theorem~\ref{thm:smallgraph}, \ref{thm:acenes} & \leanm{small\_graph\_unimodal}, \leanm{acene\_shift}, \leanm{acene\_unimodal} & \leanm{Analysis/SmallGraphs.lean}, \leanm{BlockGraph.lean} \\
+Theorem~\ref{thm:darroch} & \leanm{darroch}, \leanm{darroch\_list}, \leanm{DarrochModeBound} & \leanm{Darroch.lean}, \leanm{Analysis/Window.lean} \\
+Theorem~\ref{thm:cata-unconditional} & \leanm{catacondensed\_zzPoly\_unimodal\_unconditional} & \leanm{Unconditional.lean} \\
+ & \leanm{unimodal\_of\_two\_interfaces}, \leanm{unimodal\_of\_enclosure} & \leanm{Certificates/Bridge.lean} \\
+Theorem~\ref{thm:cert-holds} & \leanm{blockEnclosureCertificateHolds}, \leanm{all\_sheets\_closed}, \leanm{panel\_closed}, \leanm{exact\_enclosure} & \leanm{Unconditional.lean} \\
+ & \leanm{panels}, \leanm{counts}, \leanm{allChecked}, \leanm{floors}; \leanm{panel0}--\leanm{panel17} & \leanm{Certificates/Assembly.lean}, \leanm{Certificates/Data0.lean}--\leanm{Data8.lean} \\
+Theorem~\ref{thm:lvz-holds} & \leanm{lvzGeneralTheorem56\_holds}, \leanm{gap\_identity} & \leanm{Analysis/LVZ.lean}, \leanm{Gap.lean} \\
+Proposition~\ref{prop:boxes} & \leanm{rank\_boxes\_cover}, \leanm{lvz\_table\_checks}, \leanm{activity\_row\_moments} & \leanm{Analysis/LowRanks.lean}, \leanm{Analysis/Activity.lean} \\
+Theorem~\ref{thm:combtail} & \leanm{zz\_comb}, \leanm{zz\_tail}, \leanm{zz\_defect}, \leanm{transfer}, \leanm{arm\_transfer} & \leanm{CombTheorems.lean}, \leanm{Transfer.lean}, \leanm{ArmGraph.lean} \\
+Theorems~\ref{thm:unbounded}, \ref{thm:defect}, \ref{thm:comb-antitone} & \leanm{unbounded\_log\_concavity\_failure}, \leanm{not\_log\_concave}, \leanm{right\_half\_comb}, \leanm{shifted\_unbounded} & \leanm{CombTheorems.lean}, \leanm{CombGraph.lean} \\
+Theorem~\ref{thm:pinned}, \ref{thm:ratio} & \leanm{pinnedSystem\_first\_principles}, \leanm{pinnedSystem\_zzPoly}, \leanm{pinnedSystem\_ratio\_tendsto} & \leanm{Examples/Pinned.lean}, \leanm{Examples/PinnedTiles.lean} \\
+Theorems~\ref{thm:cube}, \ref{thm:nonuni} & \leanm{cubePoly\_eq\_antichainPoly\_shift}, \leanm{not\_weaklyUnimodal\_cubePoly\_C2305A9}, \leanm{not\_weaklyUnimodal\_cubePoly\_combTree3073} & \leanm{Examples/Posets.lean} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1312,7 +1296,7 @@ Theorems~\ref{thm:cube}, \ref{thm:nonuni} & \leanm{cubePoly\_eq\_antichainPoly\_
 {\footnotesize
 \renewcommand{\arraystretch}{0.94}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
-\caption{Declaration index. Modules are relative to \leanfile{lean/Conjectures/ZZUnimodality/}; names
+\caption{Declaration index. Modules are relative to \leanfile{lean/FormalChemResearch/ZZUnimodality/}; names
 are short forms unique within the development.}\label{tab:decls}\\
 \toprule
 Declaration & Module \\
@@ -1329,68 +1313,71 @@ Declaration & Module \\
 \bottomrule
 \endlastfoot
 \multicolumn{2}{@{}l}{\emph{Lattice model and ZZ polynomial}}\\
-\leanm{Cell}, \leanm{dir}, \leanm{corner}, \leanm{side}, \leanm{faceVerts}, \leanm{faceEdges} & \leanfile{HexagonalSystems/HexSystem.lean} \\
-\leanm{verts}, \leanm{edges}, \leanm{Adj}, \leanm{dualGraph}, \leanm{IsBenzenoid}, \leanm{IsCatacondensedTree} & \leanfile{HexagonalSystems/HexSystem.lean} \\
-\leanm{IsClarCover}, \leanm{clarCovers}, \leanm{zzPoly}, \leanm{zzPoly\_coeff}, \leanm{IsKekulean} & \leanfile{HexagonalSystems/HexSystem.lean} \\
-\leanm{adj\_of\_common\_vertex}, \leanm{adj\_shared\_edges}, \leanm{shared\_vertices\_side} & \leanfile{HexagonalSystems/HexSystem.lean} \\
-\leanm{adj\_shared\_verts}, \leanm{faceVerts\_card}, \leanm{adj\_iff\_bounds}, \leanm{zzPoly\_benzene} & \leanfile{HexagonalSystems/HexSystem.lean} \\
-\leanm{not\_isBenzenoid\_sixCoronoid}, \leanm{IsCatacondensedTree.counts}, \leanm{IsCatacondensedTree.isBenzenoid} & \leanfile{HexagonalSystems/HexSystem.lean} \\
-\leanm{catacondensedTree\_iff\_dual\_isTree}, \leanm{no\_three\_at\_vertex} & \leanfile{HexagonalSystems/HexSystem.lean} \\
+\leanm{Cell}, \leanm{Vertex}, \leanm{Edge}, \leanm{System}, \leanm{dir}, \leanm{corner}, \leanm{side}, \leanm{vertices}, \leanm{edges} & \leanfile{Geometry.lean} \\
+\leanm{Adj}, \leanm{adj\_iff\_bounds}, \leanm{dualGraph}, \leanm{IsBenzenoid}, \leanm{Catacondensed} & \leanfile{Geometry.lean}, \leanfile{HexagonalSystem.lean} \\
+\leanm{counts}, \leanm{benzenoid}, \leanm{corner\_injective}, \leanm{six\_vertices} & \leanfile{Geometry.lean} \\
+\leanm{zzPoly}, \leanm{zz\_coeff}, \leanm{zz\_constant}, \leanm{sachs\_constant}, \leanm{residual\_matching\_eval} & \leanfile{ClarCover.lean} \\
+\leanm{zzPoly\_benzene}, \leanm{singleCorner}, \leanm{benzeneIso}, \leanm{two\_matchings}, \leanm{empty\_matching} & \leanfile{Benzene.lean} \\
+\leanm{dual\_tree}, \leanm{of\_dual\_tree}, \leanm{catacondensed\_iff\_tree} & \leanfile{DualTree.lean} \\
+\leanm{markedEquiv}, \leanm{marked\_card}, \leanm{reconstruct}, \leanm{selected\_matchingOf} & \leanfile{Bijection.lean} \\
+\leanm{alternating\_marked\_bijection}, \leanm{matchingTransport}, \leanm{translated\_sextets} & \leanfile{MarkedCovers.lean} \\
+\leanm{perfect\_iso}, \leanm{perfect\_count}, \leanm{matching\_generating\_coeff}, \leanm{dimers\_coeff} & \leanfile{Matching.lean} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Block-graph identity and right-half antitonicity}}\\
-\leanm{clarCoverPairEquiv}, \leanm{clarCoverEquiv}, \leanm{zzPoly\_eq\_indepPoly\_shift}, \leanm{clarCoverPairEquiv\_marks} & \leanfile{HexagonalSystems/CatacondensedBijection.lean} \\
-\leanm{catacondensed\_shape\_identity}, \leanm{catacondensed\_zzPoly\_eq\_blockGraph\_indepPoly\_shift} & \leanfile{BlockGraph/BlockGraphIdentity.lean} \\
-\leanm{avoiding\_disjSum}, \leanm{avoiding\_joinMarked}, \leanm{acene\_zzPoly}, \leanm{anthracene\_zzPoly} & \leanfile{BlockGraph/BlockGraphIdentity.lean} \\
-\leanm{hex6\_zzPoly}, \leanm{no\_positive\_weighted\_forest\_for\_hex6} & \leanfile{BlockGraph/WeightedForestCounterexample.lean} \\
-\leanm{coeff\_shift}, \leanm{weighted\_shift\_coeff\_le}, \leanm{right\_half\_antitone} & \leanfile{HexagonalSystems/RightHalfMonotone.lean} \\
-\leanm{catacondensed\_right\_half\_antitone} & \leanfile{Catacondensed/Applications.lean} \\
+\leanm{catacondensed\_grammar\_complete}, \leanm{Growth}, \leanm{grow\_branch}, \leanm{rooted\_grammar\_at\_leaf} & \leanfile{Blocks/Growth.lean} \\
+\leanm{catacondensed\_shape\_identity}, \leanm{catacondensed\_zzPoly\_eq\_blockGraph\_indepPoly\_shift}, \leanm{acene}, \leanm{acene\_succ} & \leanfile{Blocks/Identity.lean} \\
+\leanm{zz\_packed}, \leanm{flatten}, \leanm{toDimers}, \leanm{edge\_fiber} & \leanfile{Blocks/Packing.lean} \\
+\leanm{BlockGraph}, \leanm{incidenceGraph}, \leanm{isBlockGraph\_of\_incidence}, \leanm{unique\_bag} & \leanfile{Blocks/Decomposition.lean} \\
+\leanm{right\_half}, \leanm{shifted\_right\_half}, \leanm{acene\_shift}, \leanm{acene\_unimodal}, \leanm{Unimodal}, \leanm{LogConcave} & \leanfile{BlockGraph.lean} \\
+\leanm{alternating\_right\_half}, \leanm{alternating\_identity}, \leanm{tr\_zz} & \leanfile{Translation.lean} \\
+\leanm{hex6\_zzPoly}, \leanm{no\_positive\_weighted\_forest\_for\_hex6}, \leanm{coeff\_one\_weightedIndepPoly} & \leanfile{Examples/Forest.lean} \\
 \midrule
-\multicolumn{2}{@{}l}{\emph{Unimodality: base interfaces}}\\
-\leanm{small\_graph\_unimodal}, \leanm{centered\_reserve\_of\_box\_certificate} & \leanfile{ShiftedUnimodality/Statements.lean} \\
-\leanm{forest\_shift\_unimodal}, \leanm{catacondensed\_unimodal} & \leanfile{ShiftedUnimodality/Statements.lean} \\
-\leanm{sellitto\_C52\_unimodal} (under the forest-route hypotheses), \leanm{sellitto\_C52\_counts} (unconditional): Sellitto's published log-concavity counterexample~\cite{Sellitto2026} ($52$ hexagons, $210$ vertices, $261$ edges) & \leanfile{ShiftedUnimodality/Statements.lean} \\
-\leanm{catacondensed\_small\_unimodal}, \leanm{catacondensed\_small\_no\_valley}, \leanm{acene\_zzPoly\_unimodal} & \leanfile{Catacondensed/Statements.lean} \\
-\leanm{rank\_boxes\_cover} & \leanfile{Catacondensed/Statements.lean} \\
-\leanm{box\_band} & \leanfile{Catacondensed/BoxBands.lean} \\
-\leanm{RankBox.Valid} & \leanfile{Catacondensed/Box.lean} \\
-\leanm{RankBox.pointwise} & \leanfile{Catacondensed/Pointwise.lean} \\
-\leanm{lvz\_table\_checks}, \leanm{activity\_row\_moments}, \leanm{low\_rank\_real\_unimodal\_step} & \leanfile{Catacondensed/Statements.lean} \\
-\leanm{certified\_variance}, \leanm{certified\_tail\_price} & \leanfile{Catacondensed/Statements.lean} \\
-\leanm{general\_catacondensed\_zzPoly\_unimodal\_two\_hypotheses}, \leanm{darrochModeBound\_holds} & \leanfile{DarrochAndPinned/Statements.lean} \\
+\multicolumn{2}{@{}l}{\emph{Unimodality: base interfaces and certificates}}\\
+\leanm{small\_graph\_unimodal}, \leanm{graph\_fiber\_expansion}, \leanm{uniform\_fiber\_witness} & \leanfile{Analysis/SmallGraphs.lean} \\
+\leanm{darroch}, \leanm{comparison}, \leanm{falls\_comparison}, \leanm{rise\_price} & \leanfile{Darroch.lean} \\
+\leanm{DarrochModeBound}, \leanm{LVZGeneralTheorem56}, \leanm{darroch\_list}, \leanm{shift\_unimodal\_of\_variance\_and\_price} & \leanfile{Analysis/Window.lean} \\
+\leanm{cliqueFactor}, \leanm{linearFactor\_logConcave}, \leanm{clique\_partition\_rank\_ratio}, \leanm{clique\_partition\_mode\_tail} & \leanfile{Analysis/Cliques.lean} \\
+\leanm{marked\_prefix\_upper}, \leanm{marked\_prefix\_strict}, \leanm{band\_variance\_le\_mean} & \leanfile{Analysis/Moments.lean} \\
+\leanm{rank\_boxes\_cover}, \leanm{lowRankTable}, \leanm{pointwise} & \leanfile{Analysis/LowRanks.lean} \\
+\leanm{checked4}--\leanm{checked8} & \leanfile{Analysis/Ranks4To8.lean} \\
+\leanm{checked9}--\leanm{checked13} & \leanfile{Analysis/Ranks9To13.lean} \\
+\leanm{largeTable}, \leanm{largeChecked}, \leanm{real\_box}, \leanm{quadratic\_bound}, \leanm{peak\_bound} & \leanfile{Analysis/UpperRanks.lean} \\
+\leanm{lvz\_table\_checks}, \leanm{activity\_row\_moments}, \leanm{varianceIntervals} & \leanfile{Analysis/Activity.lean} \\
+\leanm{zones}, \leanm{zone\_exists}, \leanm{select}, \leanm{checked} & \leanfile{Analysis/Zones.lean} \\
+\leanm{certified\_variance}, \leanm{certified\_tail\_price} & \leanfile{Analysis/Propagation.lean} \\
 \midrule
-\multicolumn{2}{@{}l}{\emph{Unconditional catacondensed closure (\leanfile{UnconditionalCatacondensed/})}}\\
-\leanm{catacondensed\_zzPoly\_unimodal\_unconditional} & \leanfile{UnconditionalCatacondensed/Main.lean} \\
-\leanm{blockEnclosureCertificateHolds}, \leanm{panel0\_closed}--\leanm{panel17\_closed} & \leanfile{UnconditionalCatacondensed/Certificate.lean} \\
-\leanm{published\_eq}, \leanm{certificate\_iff} & \leanfile{UnconditionalCatacondensed/Published.lean} \\
-\leanm{panels}, \leanm{counts}, \leanm{positive}, \leanm{coverage}, \leanm{tail\_coverage} & \leanfile{UnconditionalCatacondensed/Metadata.lean} \\
-\leanm{assemble} & \leanfile{UnconditionalCatacondensed/Assembly.lean} \\
-\leanm{local\_step} & \leanfile{UnconditionalCatacondensed/Local.lean} \\
-\leanm{box}, \leanm{bisectT}, \leanm{bisectL} & \leanfile{UnconditionalCatacondensed/Rules.lean} \\
-\leanm{lvzGeneralTheorem56\_holds}, \leanm{gap\_identity} & \leanfile{UnconditionalCatacondensed/LVZ.lean} \\
-\leanm{zones}, \leanm{zone\_exists}, \leanm{select}, \leanm{checked} & \leanfile{UnconditionalCatacondensed/ActivityCover.lean} \\
-\leanm{checked4}--\leanm{checked13} & \leanfile{UnconditionalCatacondensed/Rank4.lean}--\leanfile{Rank13.lean} \\
-\leanm{largeTable}, \leanm{largeChecked}, \leanm{real\_box} & \leanfile{UnconditionalCatacondensed/LargeCover.lean} \\
-\leanm{quadratic\_bound}, \leanm{gap} & \leanfile{UnconditionalCatacondensed/Quadratic.lean} \\
-\leanm{peak\_bound} & \leanfile{UnconditionalCatacondensed/Binomial.lean} \\
+\multicolumn{2}{@{}l}{\emph{Unconditional catacondensed closure}}\\
+\leanm{catacondensed\_zzPoly\_unimodal\_unconditional}, \leanm{blockEnclosureCertificateHolds}, \leanm{all\_sheets\_closed}, \leanm{panel\_closed}, \leanm{exact\_enclosure} & \leanfile{Unconditional.lean} \\
+\leanm{unimodal\_of\_enclosure}, \leanm{unimodal\_of\_two\_interfaces}, \leanm{catacondensed\_right\_half\_antitone} & \leanfile{Certificates/Bridge.lean} \\
+\leanm{panels}, \leanm{variance}, \leanm{counts}, \leanm{allChecked}, \leanm{floors} & \leanfile{Certificates/Assembly.lean} \\
+\leanm{assemble}, \leanm{leaves\_output}, \leanm{State}, \leanm{ClosedAt}, \leanm{SlabClosed} & \leanfile{Certificates/Closure.lean} \\
+\leanm{panel0}, \leanm{checked0}--\leanm{panel17}, \leanm{checked17} & \leanfile{Certificates/Data0.lean}--\leanfile{Data8.lean} \\
+\leanm{Panel}, \leanm{Panel.cells}, \leanm{valid}, \leanm{checked}, \leanm{positive} & \leanfile{Certificates/Panels.lean} \\
+\leanm{local\_step}, \leanm{containsBox}, \leanm{inputOK}, \leanm{within}, \leanm{envelops} & \leanfile{Certificates/Rules.lean} \\
+\leanm{proveRange}, \leanm{proveRectangle}, \leanm{findRegion}, \leanm{readSheet} & \leanfile{Certificates/Search.lean} \\
+\leanm{Bounds}, \leanm{Sheet}, \leanm{sheets}, \leanm{sheetOf}, \leanm{boundsOf} & \leanfile{Certificates/Signed.lean} \\
+\leanm{chain\_sound}, \leanm{coverage}, \leanm{Slab}, \leanm{partition} & \leanfile{Certificates/Slabs.lean} \\
+\leanm{allTiles}, \leanm{tile}, \leanm{joinLengths} & \leanfile{Certificates/AllTiles.lean} \\
+\leanm{checked4}--\leanm{checked13} & \leanfile{Certificates/Check0L0.lean}--\leanfile{Check17L8.lean} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{The comb family}}\\
-\leanm{combSystem}, \leanm{combCell}, \leanm{armCell}, \leanm{rotated}, \leanm{combSystem\_card} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-\leanm{combSystem\_catacondensed}, \leanm{combSystem\_benzenoid}, \leanm{combSystem\_alternating} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-\leanm{combSystem\_kekulean}, \leanm{comb\_triple}, \leanm{triple\_dir}, \leanm{prefix\_tree}, \leanm{older\_neighbor} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-\leanm{armStates}, \leanm{combTransfer}, \leanm{zzPoly\_comb}, \leanm{arm\_step}, \leanm{firstWeight}, \leanm{secondWeight} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-\leanm{excludedFirst}, \leanm{excludedSecond}, \leanm{arm\_top}, \leanm{TopTwo}, \leanm{TopTwo.add}, \leanm{TopTwo.mul}, \leanm{TopTwo.cube} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-\leanm{combTransfer\_tail}, \leanm{zzPoly\_comb\_tail}, \leanm{combTransfer\_unbounded} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-\leanm{zz\_log\_concavity\_unbounded\_failure}, \leanm{zz\_log\_concavity\_false} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
-\leanm{zzPoly\_comb\_exponential\_bound}, \leanm{zzPoly\_comb\_recurrence}, \leanm{combSystem\_right\_half\_antitone} & \leanfile{HexagonalSystems/UnboundedLogConcavityFailure.lean} \\
+\leanm{comb}, \leanm{comb\_card}, \leanm{comb\_catacondensed}, \leanm{arm}, \leanm{rot} & \leanfile{CombFamily.lean} \\
+\leanm{arms}, \leanm{arms\_product}, \leanm{shifted\_comb}, \leanm{shifted\_unbounded} & \leanfile{CombGraph.lean} \\
+\leanm{zz\_comb}, \leanm{zz\_tail}, \leanm{zz\_defect}, \leanm{right\_half\_comb} & \leanfile{CombTheorems.lean} \\
+\leanm{unbounded\_log\_concavity\_failure}, \leanm{not\_log\_concave}, \leanm{sextet\_free}, \leanm{marked\_sum} & \leanfile{CombTheorems.lean} \\
+\leanm{arm\_transfer}, \leanm{segment\_step}, \leanm{segment\_delete}, \leanm{filtered\_segment} & \leanfile{ArmGraph.lean} \\
+\leanm{Top}, \leanm{Peak}, \leanm{transfer}, \leanm{model}, \leanm{leading}, \leanm{tail}, \leanm{defect}, \leanm{unbounded} & \leanfile{Transfer.lean} \\
+\leanm{TopTwo} & \leanfile{Recurrence.lean} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Pinned family and posets}}\\
-\leanm{pinnedSystem\_first\_principles}, \leanm{pinnedSystem\_zzPoly}, \leanm{pinnedSystem\_cubePoly} & \leanfile{DarrochAndPinned/Statements.lean} \\
-\leanm{pinnedSystem\_reverse\_shift}, \leanm{pinnedSystem\_roots}, \leanm{pinnedSystem\_variance\_ratio} & \leanfile{DarrochAndPinned/Statements.lean} \\
-\leanm{pinnedSystem\_ratio\_tendsto}, \leanm{pinnedSystem\_ratio\_500} & \leanfile{DarrochAndPinned/Statements.lean} \\
-\leanm{cubePoly\_eq\_antichainPoly\_shift}, \leanm{antichainPoly\_coeff}, \leanm{cubePoly\_coeff} & \leanfile{PericondensedPoset/Statements.lean} \\
-\leanm{cubePoly\_right\_half\_strict\_anti}, \leanm{not\_weaklyUnimodal\_cubePoly\_C2305A9} & \leanfile{PericondensedPoset/Statements.lean} \\
-\leanm{not\_weaklyUnimodal\_cubePoly\_combTree3073}, \leanm{principalFilter\_orderIso} & \leanfile{PericondensedPoset/Statements.lean} \\
-\leanm{upper\_cover\_degree\_le\_three}, \leanm{closedInterval\_product\_of\_chains}, \leanm{no\_order\_convex\_ordinal\_sum\_iso} & \leanfile{PericondensedPoset/Statements.lean} \\
+\leanm{pinnedSystem\_first\_principles}, \leanm{pinnedSystem\_ratio\_tendsto}, \leanm{pinnedSystem\_ratio\_500}, \leanm{pinnedSystem\_variance\_ratio} & \leanfile{Examples/Pinned.lean} \\
+\leanm{pinnedSystem\_zzPoly}, \leanm{pinned\_cells}, \leanm{prefix\_step}, \leanm{join\_cells} & \leanfile{Examples/PinnedTiles.lean}, \leanfile{Examples/TileSums.lean} \\
+\leanm{pinnedSystem}, \leanm{pinnedSystem\_cubePoly}, \leanm{pinnedPoset\_cubePoly}, \leanm{pinned\_ratio\_tendsto} & \leanfile{Examples/PinnedGeometry.lean}, \leanfile{Examples/PinnedPolynomial.lean} \\
+\leanm{cubePoly\_eq\_antichainPoly\_shift}, \leanm{antichainPoly\_coeff}, \leanm{cubePoly\_coeff} & \leanfile{Examples/Posets.lean} \\
+\leanm{cubePoly\_right\_half\_strict\_anti}, \leanm{not\_weaklyUnimodal\_cubePoly\_C2305A9}, \leanm{not\_weaklyUnimodal\_cubePoly\_combTree3073} & \leanfile{Examples/Posets.lean} \\
+\leanm{posetC2305A9}, \leanm{posetCombTree3073}, \leanm{spineOrder}, \leanm{SpinedOrder} & \leanfile{Examples/Posets.lean} \\
+\leanm{sellitto\_C52\_counts}, \leanm{sellitto\_geometry} & \leanfile{Examples/Sellitto.lean} \\
+\leanm{sellitto\_not\_log\_concave}, \leanm{sellitto\_coeff}, \leanm{sellitto\_tail} & \leanfile{Examples/SellittoCensus.lean} \\
 \end{longtable}
 }
 
