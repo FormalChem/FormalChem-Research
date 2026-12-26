@@ -3,8 +3,8 @@
 > **一句话核心结论**：在任意维度 $d \ge 1$ 的有限**下端向（lower-endotactic）**实复合物反应网络中，只要一条正 Carathéodory 轨迹具有先验上界且可测时变速率落在正紧盒内，所有物种浓度便拥有一个对初值、可测速率历史与时间均**一致**的正下界（Theorem 1）；同时，一个显式 7 反应三维网络 $N_{3\mathrm{D}}$（Theorem 2 / Proposition 7）与一个二维全局无界反例 $N_{\mathrm{c}}$（Proposition 1）共同表明，先验上界假设在结构上不可移除。
 
 - **英文原题**：*Uniform Persistence of Bounded Trajectories in Arbitrary-Dimension Lower-Endotactic Reaction Networks*
-- **论文全文**：[main.pdf](paper/main.pdf)（21 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
-- **Lean 4 形式化目录**：[`lean/Conjectures/LowerEndotacticPersistence/`](../../lean/Conjectures/LowerEndotacticPersistence/)（12 个模块，2,012 行代码，零 `sorry`）
+- **论文全文**：[main.pdf](paper/main.pdf)（20 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
+- **Lean 4 形式化目录**：[`lean/FormalChemResearch/LowerEndotacticPersistence/`](../../lean/FormalChemResearch/LowerEndotacticPersistence/)（21 个模块，2,245 行代码，108 条公开定理全部经公理审计，零 `sorry`；基于 `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0` / Mathlib `v4.36.0` 原生构建，无第三方库依赖）
 
 ---
 
@@ -83,37 +83,22 @@ flowchart TD
 
 ## 四、Lean 4 形式化与严格信任边界
 
-> **构建与审计**：目标目录实测 12 个 `.lean` 模块、2,012 行，零 `sorry`。核心开发在 Lean 4.36.0 / Mathlib 4.36.0 中。四项新增闭环证明分别位于 `Examples/Escape2D.lean`、`Examples/Stability3D.lean`、`Examples/Bounds3D.lean` 与 `Examples/Explosion3D.lean`。原 14 项注册声明仍为目录登记范围；新增结果的 `verify_axioms.sh` 命令必须按定义模块分别运行，不能把声明交给错误模块。
+> **构建与审计**：目标目录实测 21 个 `.lean` 模块、2,245 行，零 `sorry`。核心开发在 Lean 4.36.0 / Mathlib 4.36.0 中，基于 `chemlib@v0.29.0` + `FormalChem@v0.6.3` 原生构建，零警告、零错误。v4 已彻底移除第三方 `GAC.Persistence` 依赖：Result 149 的单边仿射证书在开发内原生构造（`Levels.lean`、`Certificate.lean`：`Affine.exists_family`、`Affine.chain`、`Affine.join`、`Affine.smallPower`），边界与漂移估计在 `Geometry.lean`、`Comparison.lean`、`Drift.lean` 中原生证明。四项分析补充证明分别位于 `Escape.lean`、`Stability.lean`、`Bounds.lean` 与 `Explosion.lean`（另有 `Attraction.lean`、`Continuation.lean` 覆盖局部稳定性、开吸引盆与最大解延拓）。
 
 ```bash
-scripts/verify_axioms.sh \
-  Conjectures.LowerEndotacticPersistence.Examples.Escape2D \
-  LowerEndotacticPersistence.escape2D_massAction \
-  LowerEndotacticPersistence.escape2D_isLowerEndotactic \
-  LowerEndotacticPersistence.escape2D_global
-scripts/verify_axioms.sh \
-  Conjectures.LowerEndotacticPersistence.Examples.Stability3D \
-  LowerEndotacticPersistence.blowup3D_linearization \
-  LowerEndotacticPersistence.blowup3D_characteristic \
-  LowerEndotacticPersistence.blowup3D_hurwitz
-scripts/verify_axioms.sh \
-  Conjectures.LowerEndotacticPersistence.Examples.Bounds3D \
-  LowerEndotacticPersistence.blowup3D_lower_box \
-  LowerEndotacticPersistence.blowup3D_z_growth \
-  LowerEndotacticPersistence.blowup3D_upper_box \
-  LowerEndotacticPersistence.blowup3D_uniform_compact
-scripts/verify_axioms.sh \
-  Conjectures.LowerEndotacticPersistence.Examples.Explosion3D \
-  LowerEndotacticPersistence.blowup3D_exists_maximal \
-  LowerEndotacticPersistence.blowup3D_explosion
+lake build FormalChemResearch.LowerEndotacticPersistence.Main FormalChemResearch.LowerEndotacticPersistence.Audit
+python3 -B scripts/verify.py lower-endotactic-persistence --in-tree-only
 ```
 
-- 二维反例由 `escape2D_massAction`、`escape2D_isLowerEndotactic`、`escape2D_global` 形式化：$0<x(t)\le 1/2$、$x(t)\to0$、$y(t)=2+t\to\infty$。
-- 三维稳定性由 `blowup3D_linearization`、`blowup3D_characteristic`、`blowup3D_hurwitz` 形式化，结论止于线性化矩阵的精确特征多项式与全部复特征值实部严格为负；没有形式化非线性 Lyapunov 间接法的局部渐近稳定定理，也没有形式化吸引盆开放性。
-- 统一紧盒界由 `blowup3D_lower_box`、`blowup3D_z_growth`、`blowup3D_upper_box`、`blowup3D_uniform_compact` 形式化：任意紧正初值集上的全局正解共用同一正紧盒。论文 Corollary 3 对紧初值集的论证用到轨迹进入正向不变邻域 $V$ 的内部。`Bounds3D.lean` 不使用吸引域或连续依赖性，而是对指定速率下的全局正解直接估计坐标上下界。
-- 极大解存在与有限时爆破由 `blowup3D_exists_maximal`、`blowup3D_explosion` 形式化：$0<T\le1/4$ 且 $z(t)\to+\infty$（$t\uparrow T$），通过 Mathlib Picard–Lindelöf 局部存在唯一性及重叠区间拼接。论文 Lemma 8 的闭区间估计是严格的 $T<1/4$；取这些闭区间端点的上确界得到 Lean 陈述的非严格最大端点上界。
+`Main.lean` 导入完整持久性开发、示例（`Examples`、`Escape`、`Stability`、`Bounds`、`Explosion`）、Regime 2A 结果（`Regime`、`GMAS`）以及分析补充（`Attraction`、`Continuation`）。`Audit.lean` 对全部 108 条公开定理输出 `#print axioms`，全部严格落于标准三条公理 `{propext, Classical.choice, Quot.sound}`，源码目录中无 `private` 声明、无 `sorry`/`admit`/`native_decide`/自定义 `axiom`。
 
-论文其余主定理、Regime 2A 结果及既有网络结构结论仍按声明对应表说明；形式化结果只代表 Lean 内核检查过的精确声明，不自动推出论文中未形式化的更强结论。
+- 二维反例由 `escape2D_massAction`、`escape2D_isLowerEndotactic`（`Examples.lean`）与 `escape2D_global`（`Escape.lean`）形式化：$0<x(t)\le 1/2$、$x(t)\to0$、$y(t)=2+t\to\infty$。
+- 三维稳定性由 `blowup3D_linearization`、`blowup3D_characteristic`、`blowup3D_hurwitz`（`Stability.lean`）形式化，结论止于线性化矩阵的精确特征多项式与全部复特征值实部严格为负；没有形式化非线性 Lyapunov 间接法的局部渐近稳定定理，也没有形式化吸引盆开放性。
+- 统一紧盒界由 `blowup3D_lower_box`、`blowup3D_z_growth`、`blowup3D_upper_box`、`blowup3D_uniform_compact`（`Bounds.lean`）形式化：任意紧正初值集上的全局正解共用同一正紧盒。论文 Corollary 3 对紧初值集的论证用到轨迹进入正向不变邻域 $V$ 的内部。`Bounds.lean` 不使用吸引域或连续依赖性，而是对指定速率下的全局正解直接估计坐标上下界。
+- 极大解存在与有限时爆破由 `blowup3D_exists_maximal`、`blowup3D_explosion`（`Explosion.lean`）形式化：$0<T\le1/4$ 且 $z(t)\to+\infty$（$t\uparrow T$），通过 Mathlib Picard–Lindelöf 局部存在唯一性及重叠区间拼接。论文 Lemma 8 的闭区间估计是严格的 $T<1/4$；取这些闭区间端点的上确界得到 Lean 陈述的非严格最大端点上界。
+
+论文其余主定理、Regime 2A 结果及既有网络结构结论均按声明对应表说明；形式化结果只代表 Lean 内核检查过的精确声明，不自动推出论文中未形式化的更强结论。
+
 ---
 
 ## 五、意义、开放问题与快速导读路线
@@ -130,14 +115,15 @@ Theorem 1 精准划定了“有界性”与“持久性”之间的结构分界�
 
 | 阅读目标 | 论文对应章节与页码（[main.pdf](paper/main.pdf)） | 对应 Lean 4 模块 |
 | :--- | :--- | :--- |
-| 快速把握动机、文献定位与双边/单边几何对比 | §1（pp. 2–4，Table 1、Figure 1） | — |
-| 形式定义、Carathéodory 解与下端向等价见证 | §2（pp. 4–6，Defs. 1–5、Lemma 1 等） | `Defs.lean`, `LowerEndotactic.lean` |
-| 主定理与单边屏障完整证明 | §3（pp. 6–11，Thm. 1、Prop. 3、Lemmas 2–6、Cors. 1–2） | `CaratheodoryMono.lean`, `OneSidedBarrier.lean`, `Persistence.lean`, `Main.lean` |
-| 二维全局逃逸反例 | §3（p. 6，Proposition 1） | `Examples/Escape2D.lean` |
-| 7 反应三维网络与结构结论 | §4（pp. 11–14，Table 2 在 p. 11、Fig. 2 在 p. 14、Lemma 7–8、Thm. 2、Props. 4–7、Cor. 3） | `Examples/BlowUp3D.lean` |
-| 三维线性 Hurwitz 谱与特征多项式 | §4（p. 12，Proposition 6） | `Examples/Stability3D.lean` |
-| 三维统一紧盒界 | §4（p. 13，Corollary 3） | `Examples/Bounds3D.lean` |
-| 极大正解与有限时爆破 | §4（p. 13，Proposition 7） | `Examples/Explosion3D.lean` |
-| Regime 2A 广义质量作用与负抑制阶三维示例 | §5（pp. 14–16，Thm. 3、Cor. 4、Example 1） | `GMASRegime2A.lean` |
-| 机器核验架构与声明对应表 | Appendix B（表 3 在 p. 19；表 4 在 pp. 19–20） | `scripts/verify_axioms.sh` |
-| 开放问题、AI 贡献披露、单边仿射证书构造梗概与参考文献 | §6–§7、Appendix A（pp. 16–17）；References（pp. 20–21） | 只读 vendor 证书库（71 模块） |
+| 快速把握动机、文献定位与双边/单边几何对比 | §1（pp. 2–4，Table 1 在 p. 3、Figure 1 在 p. 4） | — |
+| 形式定义、Carathéodory 解与下端向等价见证 | §2（pp. 4–6，Defs. 1–5、Lemma 1 等） | `Model.lean`, `Geometry.lean` |
+| 主定理与单边屏障完整证明 | §3（pp. 6–11，Thm. 1、Prop. 3、Lemmas 2–6、Cors. 1–2） | `Levels.lean`, `Certificate.lean`, `Minimum.lean`, `Drift.lean`, `Comparison.lean`, `Integral.lean`, `Persistence.lean` |
+| 二维全局逃逸反例 | §3（p. 6，Proposition 1） | `Escape.lean`（配合 `Examples.lean` 中的 `escape2D_*`） |
+| 7 反应三维网络与结构结论 | §4（pp. 11–14，Table 2 在 p. 11、Fig. 2 在 p. 14、Lemma 7–8、Thm. 2、Props. 4–7、Cor. 3） | `Examples.lean`, `Bounds.lean`, `Explosion.lean` |
+| 三维线性 Hurwitz 谱与特征多项式 | §4（p. 12，Proposition 6） | `Stability.lean` |
+| 三维统一紧盒界 | §4（p. 13，Corollary 3） | `Bounds.lean` |
+| 极大正解与有限时爆破 | §4（p. 13，Proposition 7） | `Explosion.lean` |
+| 局部稳定性、开吸引盆与最大解延拓 | §4（p. 12，§4.2–4.3） | `Attraction.lean`, `Continuation.lean` |
+| Regime 2A 广义质量作用与负抑制阶三维示例 | §5（pp. 14–15，Thm. 3、Cor. 4、Example 1） | `Regime.lean`, `GMAS.lean` |
+| 机器核验架构与声明对应表 | Appendix B（pp. 17–19，表 3 在 p. 18；表 4 在 p. 19） | `Main.lean`, `Audit.lean` |
+| 开放问题、AI 贡献披露、单边仿射证书构造梗概与参考文献 | §6–§7、Appendix A（pp. 16–17）；References（p. 20） | `Certificate.lean`, `Levels.lean` |

@@ -23,9 +23,9 @@ preprints is retained; cross-preprint notation is reconciled in
 
 - **Domain (chemlib):** `Electrochemistry`
 - **Verification:** Full Lean Kernel
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) (71 pages) · [`paper/main.tex`](paper/main.tex)
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) (72 pages) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/ElectrocatalysisGlobalLimits/`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/) · [`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/) · [`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)
+- **Lean sources:** [`lean/FormalChemResearch/ElectrocatalysisLimits/`](../../lean/FormalChemResearch/ElectrocatalysisLimits/) ([`Main.lean`](../../lean/FormalChemResearch/ElectrocatalysisLimits/Main.lean), [`Audit.lean`](../../lean/FormalChemResearch/ElectrocatalysisLimits/Audit.lean))
 - **Tools:** [`tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/) · [`tools/mechanism_falsify/`](tools/mechanism_falsify/)
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
@@ -33,7 +33,11 @@ preprints is retained; cross-preprint notation is reconciled in
 
 All core theorem statements are formalized without gaps in Lean 4.36.0 on
 Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
-`[propext, Classical.choice, Quot.sound]`.
+`[propext, Classical.choice, Quot.sound]`. The monograph is consolidated into a
+single native suite, `FormalChemResearch.ElectrocatalysisLimits`: 48 modules,
+18,442 lines, 911 theorems and lemmas, of which 197 public declarations are
+audited by `Audit.lean` (`#print axioms`), built on `chemlib@v0.29.0` +
+`FormalChem@v0.6.3` + `Lean 4.36.0` / Mathlib `v4.36.0` with zero warnings.
 
 - **Part I — static limits (51 top-level declarations).** For any ideal $m$-step
   unicyclic mechanism, the Christiansen denominator is a Gibbs exponential
@@ -44,9 +48,10 @@ Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
   ideal unicyclic Langmuir mechanism, and a tight competition-number ceiling
   $R<2\chi/(1+\sqrt{1+8\chi})$ with elastic compression
   $(1+\gamma_{\rm nl})^{-1}\in(\tfrac12,1)$ for a bimolecular
-  $\mathrm{CO_2RR}(\mathrm{C_1}/\mathrm{C_2})/\mathrm{HER}$ network. The six
-  modules total 4,826 lines; `Statement.lean` exports 51 declarations.
-- **Part II — periodic driving (6 modules, 2,934 lines, 77 aliases).**
+  $\mathrm{CO_2RR}(\mathrm{C_1}/\mathrm{C_2})/\mathrm{HER}$ network. The eight
+  `Part1*` modules total 4,294 lines (plus the shared `Common.lean`, 408 lines);
+  `Main.lean` exports 51 top-level statements.
+- **Part II — periodic driving (8 `Part2*` modules, 3,229 lines, 9 dynamic aliases in `Main.lean`).**
   Theorem II.U bounds any periodic occupation measure by the static unicyclic
   flux at the pointwise rate envelope, for any waveform, period, frequency, and
   step count. Corollary II.1 is a pure-potential pulsing no-go with Sabatier and
@@ -57,9 +62,8 @@ Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
   II.D2/II.D2b give electrolyzer efficiency and galvanic net-power frequency
   cutoffs. The five-species CO$_2$RR/HER periodic-shooting map and the D1–D8
   experimental atlas are numerical evidence outside the kernel.
-- **Part III — parameter-free falsification (ten-module directory, 6,728 lines,
-  314 source declarations; `Statement.lean` closure: nine modules, 6,657 lines,
-  310 declarations).** Theorem III.A proves
+- **Part III — parameter-free falsification (17 `Part3*` modules and 12
+  `TreeKernel*` modules, 29 modules, 9,866 lines, 418 theorems and lemmas).** Theorem III.A proves
   $\mathrm{d}^2\ln j/\mathrm{d}\eta^2\le0$ for every ideal reversible single
   cycle coupled to first-order multi-species Nernst boundary layers and
   $R_u\ge0$, with the smooth boundary-layer theorem and the one-sided M7 ohmic
@@ -73,18 +77,15 @@ Mathlib with zero `sorry`, zero `native_decide`, and only the standard axioms
   RDS-free cone $r_-\alpha_{\rm app}\le p_k\le r_+\alpha_{\rm app}$, the
   parallel selectivity box and curvature escape, and spanning-tree response
   boxes with a ray-variance identity for arbitrary linear networks. The
-  `Statement.lean` barrel imports the eight content modules of the original
-  nine-module tree (plus itself), while `ChannelSelectivity.lean` (71 lines,
-  3 theorems + 1 structure) is a separate tenth module that `Statement.lean`
-  does not import and is built/audited separately.
+  single-step detailed-balance results live in `Part3ChannelSelectivity.lean`
+  (78 lines, 3 theorems) and are imported by `Main.lean` and audited together
+  with the rest of the suite.
 
 ## Verify
 
 ```bash
-lake build Conjectures.ElectrocatalysisGlobalLimits.Statement
-lake build Conjectures.DynamicElectrocatalysis.Statement
-lake build Conjectures.MechanismFalsification.Statement
-lake build Conjectures.MechanismFalsification.ChannelSelectivity
+lake build FormalChemResearch.ElectrocatalysisLimits.Main FormalChemResearch.ElectrocatalysisLimits.Audit
+python3 -B scripts/verify.py electrocatalysis-limits --in-tree-only
 ```
 
 Optional axiom audits (standard axiom profile only; each invocation supplies a
@@ -92,17 +93,9 @@ module and at least one declaration, as required by `scripts/verify_axioms.sh`):
 
 ```bash
 ./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.ElectrocatalysisGlobalLimits.Statement thm1a_sabatier_global_ceiling
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.DynamicElectrocatalysis.Statement universal_dynamic_envelope_bound
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.MechanismFalsification.CTMCTreeBridge \
-  markovChainTree stationary_response rayScore_bounds
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.MechanismFalsification.Statement \
-  Conjectures.MechanismFalsification.CTMCTreeBridge.c3_excludes_response
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.MechanismFalsification.ChannelSelectivity \
+  FormalChemResearch.ElectrocatalysisLimits.Main \
+  thm1a_sabatier_global_ceiling universal_dynamic_envelope_bound \
+  markovChainTree stationary_response rayScore_bounds c3_excludes_response \
   log_rate_ratio_slope fitted_slope_constraint rate_difference_response
 ```
 
@@ -151,9 +144,9 @@ module and at least one declaration, as required by `scripts/verify_axioms.sh`):
   III.C1 cone requires $n_i>0$, $0<\alpha_i\le1$,
   $\varsigma_{i,k}\ge0$, $u>0$; the III.C3 box concerns linear networks and the
   dominant-family limit is not asserted to attain a box endpoint. The
-  `Statement.lean` closure audits the original nine-module tree (6,657 lines,
-  310 declarations); `ChannelSelectivity.lean` is a separate tenth module and
-  is not part of that closure.
+  `Audit.lean` audits all 197 headline declarations across Parts I–III; the
+  single-step detailed-balance module `Part3ChannelSelectivity.lean` is part of
+  the same native suite.
 - **Kernel versus numerical/statistical layer.** Decimal substitutions of
   certified closed forms, all plotted curves, Monte Carlo scans, synthetic
   validation scenarios, and literature feature demonstrations lie outside the
@@ -165,7 +158,7 @@ module and at least one declaration, as required by `scripts/verify_axioms.sh`):
   labelled explicitly, and the three literature entries are feature-level
   demonstrations (`raw_curve_digitized=false`).
 
-## Page guide (`paper/main.pdf`, 71 pages)
+## Page guide (`paper/main.pdf`, 72 pages)
 
 - p. 1 Title, abstract, verification box; p. 4 Introduction (provenance and
   organization); p. 7 Unified models and notation (Table 1, notation
@@ -192,14 +185,14 @@ module and at least one declaration, as required by `scripts/verify_axioms.sh`):
   AI assistance and availability.
 - **Appendices:** p. 57 Centered OER exponent matrix; p. 57 Numerical
   parameters and static audit (Tables 11–12, p. 58); p. 58 Static Lean 4
-  declaration index (51 declarations); p. 59 Dynamic Lean 4 modules and
-  correspondence (Tables 13–14, pp. 61–62); p. 60 Mechanism-falsification
-  modules and theorem inventory (Tables 15–17, pp. 64–66); p. 63 Code/data
-  availability; References p. 67.
+  declaration index (51 statements); p. 59 Dynamic Lean 4 modules and
+  correspondence (Tables 13–14, pp. 61–62); p. 62 Mechanism-falsification
+  modules and theorem inventory (Tables 15–17, pp. 65–67); p. 64 Code/data
+  availability; References p. 68.
 
 ## Contents
 
-- `paper/` — 71-page consolidated manuscript source (`main.tex` and section
+- `paper/` — 72-page consolidated manuscript source (`main.tex` and section
   files), unified `figures/` (9 PDFs plus the three PGFPlots sources), `data/`,
   merged `references.bib`, byte-identical `formalchem-paper.sty`, and compiled
   `main.pdf`.
@@ -212,6 +205,6 @@ module and at least one declaration, as required by `scripts/verify_axioms.sh`):
 
 ## See also
 
-- Lean sources: [`lean/Conjectures/ElectrocatalysisGlobalLimits/`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/), [`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/), [`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/).
+- Lean sources: [`lean/FormalChemResearch/ElectrocatalysisLimits/`](../../lean/FormalChemResearch/ElectrocatalysisLimits/).
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

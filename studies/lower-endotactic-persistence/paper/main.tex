@@ -95,8 +95,9 @@ global solutions. We also extend uniform persistence to generalized mass-action 
 linkage-class scaling, positive diagonal rescaling, and arbitrary real kinetic shifts
 (Regime~2A), permitting negative inhibitory kinetic orders. All core persistence theorems, the
 structural and non-existence properties of the three-dimensional network, and the Regime~2A
-results and four analytical complements are formalized in Lean~4 with Mathlib (12 modules,
-$2{,}012$ lines, no \texttt{sorry}; checked with warnings as errors during development, though the repository build configuration does not enforce this flag). The nonlinear Lyapunov indirect theorem and openness of the attraction basin remain outside the formalization.
+results and four analytical complements are formalized in Lean~4 with Mathlib (21 modules,
+$2{,}245$ lines, $108$ audited public theorems, no \texttt{sorry}; built natively on
+\texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} + Lean~4.36.0 / Mathlib~v4.36.0, with no third-party library dependency). The nonlinear Lyapunov indirect theorem and openness of the attraction basin remain outside the formalization.
 \end{abstract}
 
 \medskip
@@ -110,13 +111,16 @@ solutions; measurable rates; generalized mass action; formal verification.
 All core persistence theorems, the structural and non-existence results for
 $N_{3\mathrm{D}}$, and the Regime~2A results marked ``yes'' in
 Table~\ref{tab:correspondence} are verified in Lean~4.36.0 with
-Mathlib~4.36.0 across 12 modules ($2{,}012$ lines), with no \texttt{sorry}
-and the 14 registered declarations depending only on
-\texttt{\{propext, Classical.choice, Quot.sound\}}. The four newly formalized analytical
+Mathlib~4.36.0 across 21 modules ($2{,}245$ lines), with no \texttt{sorry}
+and all 108 public declarations audited by \texttt{Audit.lean} depending only on
+\texttt{\{propext, Classical.choice, Quot.sound\}}. The development builds natively on
+\texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} + Lean~4.36.0 / Mathlib~v4.36.0 with no
+third-party library dependency: the one-sided affine certificate of Result~149 is constructed
+inside the development itself. The four newly formalized analytical
 results are the 2D global escape, the 3D linear Hurwitz spectrum, uniform compact bounds,
 and maximal-solution finite-time explosion. Linear Hurwitz stability is formalized exactly;
 the nonlinear Lyapunov indirect theorem and openness of the attraction basin are not.
-The development was checked with warnings as errors during development, although the repository build configuration does not enforce that flag.
+The native build compiles with zero warnings and zero errors.
 \end{fcVerificationBox}
 
 \section{Introduction}\label{sec:intro}
@@ -255,8 +259,8 @@ rescaling, and arbitrary real shifts, allowing negative inhibitory kinetic order
 \item \emph{Lean~4 verification and trust boundary} (Section~\ref{sec:lean}). All core
 persistence theorems, the structural classification and non-existence of global solutions from
 $(1,1,4)$ for $N_{3\mathrm{D}}$, and the Regime~2A theorems are verified in Lean~4 with Mathlib
-($12$ modules, $2{,}012$ lines, zero \texttt{sorry}; checked with
-warnings-as-errors during development, though the repository build configuration does not enforce this flag). The four former paper-only analytical complements are now formalized; the nonlinear Lyapunov indirect theorem and attraction-basin openness remain outside the kernel.
+($21$ modules, $2{,}245$ lines, $108$ audited public theorems, zero \texttt{sorry}; built natively
+on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} + Lean~4.36.0 / Mathlib~v4.36.0). The four former paper-only analytical complements are now formalized; the nonlinear Lyapunov indirect theorem and attraction-basin openness remain outside the kernel.
 \end{enumerate}
 
 \emph{Why the one-sided regime is structurally distinct.} Two-sided permanence arguments
@@ -598,12 +602,14 @@ with $\delta\le\tfrac12$ is the paper statement.
 
 \subsection{One-sided affine certificates on the cube}\label{sec:certificate}
 
-The external ingredients in the proof of Theorem~\ref{thm:main} are the affine
+The ingredients in the proof of Theorem~\ref{thm:main} are the affine
 approximation theorem of \cite{openai2026} (Result~149), instantiated at $[a,b]=[0,1]$
 (Proposition~\ref{prop:certificate}), the helper estimates of
-Lemma~\ref{lem:margin}, the vendor-library declarations underlying
-Lemma~\ref{lem:boundary}, and the vendor helper lemmas
-listed in Table~\ref{tab:correspondence}.
+Lemma~\ref{lem:margin}, the helper estimates underlying
+Lemma~\ref{lem:boundary}, and the auxiliary lemmas
+listed in Table~\ref{tab:correspondence}. All of these are proved natively inside the
+development (\texttt{Levels.lean}, \texttt{Certificate.lean}, \texttt{Geometry.lean},
+\texttt{Comparison.lean}, \texttt{Drift.lean}); no third-party library is imported.
 
 \begin{definition}[One-sided certificate]\label{def:certificate}
 Let $d\ge1$, $a<b$, and $\rho\colon\R^d\to(0,\infty)$. An \emph{$(a,b;\rho)$-certificate} is a
@@ -1412,7 +1418,7 @@ every statement, and bears full responsibility for its content. The following la
 model systems assisted as tools: \textbf{Gemini} (Google) for the literature audit in
 Section~\ref{sec:intro} and proof design; \textbf{Claude} (Anthropic) for independent design
 and code auditing of the Lean~4 development and manuscript drafting/revision; and \textbf{GPT}
-(OpenAI) for Lean~4 proof engineering across the 12 modules of Section~\ref{sec:lean} and
+(OpenAI) for Lean~4 proof engineering across the 21 modules of Section~\ref{sec:lean} and
 independent mathematical auditing of the formalization and manuscript (including
 Theorem~\ref{thm:main}, Proposition~\ref{prop:counterexample}, and the classical complements in
 \S\ref{sec:blowup-classical}). The Lean~4 development was checked mechanically and the
@@ -1424,12 +1430,14 @@ assigned scholarly responsibility.
 \section{The one-sided affine certificate}\label{app:certificate}
 
 Proposition~\ref{prop:certificate} is the affine approximation theorem of \cite{openai2026}
-(Result~149, commit \texttt{1581d4c}, Apache~2.0), accessed through the vendor library of
-\S\ref{sec:lean}. A \emph{label} $L=(r,c)$ with slope $r\in\R^d$ and offset
+(Result~149, commit \texttt{1581d4c}, Apache~2.0). In this repository it is proved natively,
+with no third-party library dependency, in \texttt{Levels.lean} and \texttt{Certificate.lean}
+(\texttt{Affine.exists\_family}, \texttt{Affine.chain}, \texttt{Affine.join},
+\texttt{Affine.smallPower}). A \emph{label} $L=(r,c)$ with slope $r\in\R^d$ and offset
 $c\colon(0,\infty)\to\R$ evaluates to $r\cdot x+c(h)$ and is \emph{active} at $(x,h)$ when it
 minimizes this value over a finite nonempty family $\cL$. In Lean~4,
-\texttt{FullCertificate d a b E} carries \texttt{Cube a b L.slope}, forcing $r_\lambda\in[a,b]^d$
-(property~(C1)). Instantiating at $[a,b]=[0,1]$ confines every slope to $\R^d_{\ge0}$ (matching
+\texttt{Affine.Family E a} carries a \texttt{bounds} field requiring $L.r_i\in[a,1]$ for every
+$L\in A$ and every coordinate $i$, forcing $r_\lambda\in[a,b]^d$ (property~(C1)) at $a=0,\ b=1$. Instantiating at $[a,b]=[0,1]$ confines every slope to $\R^d_{\ge0}$ (matching
 lower endotacticity) while resolving $p\in[0,1]^d$, i.e.\ $h^p\in[h,1]^d$, whereas $[-1,1]$
 introduces negative slopes requiring ordinary endotacticity.
 
@@ -1455,89 +1463,67 @@ on $\abs{\cL}$ enters except through the finite minimum $C_{\min}$ of Lemma~\ref
 \subsection{Architecture and verification procedure}
 
 Table~\ref{tab:correspondence} records the Lean coverage of the persistence, structural,
-example, and Regime~2A results, distinguishing registered declarations, additional audited
-example declarations, and inline estimates. The development uses Lean~4.36.0 with Mathlib~4.36.0 inside
-\path{lean/Conjectures/LowerEndotacticPersistence} of the FormalChem repository, atop a read-only
-vendor library of $71$ modules under the Apache License~2.0 (the formalization of
-\cite{openai2026} at commit \texttt{1581d4c}, adapted by
-BitMiracle-AI/detailed-balance-gac at commit \texttt{c0598eb}, Apache-2.0; see
-\path{vendor/openai-math-persistence/ATTRIBUTION.md}, with renamed paths and intact
-mathematics, supplying Proposition~\ref{prop:certificate}, the helper estimates of
-Lemma~\ref{lem:margin}, and the vendor declarations behind
-Lemma~\ref{lem:boundary}; Table~\ref{tab:correspondence}). Our
-development spans $12$ modules and $2{,}012$ lines (Table~\ref{tab:modules}), contains no
+example, and Regime~2A results. The development uses Lean~4.36.0 with Mathlib~4.36.0 and is
+built natively on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} inside
+\path{lean/FormalChemResearch/LowerEndotacticPersistence} of the FormalChem repository; no
+third-party library is imported. The one-sided affine certificate of Result~149 is constructed
+natively in \texttt{Levels.lean} and \texttt{Certificate.lean}, and the structural and drift
+estimates of Lemmas~\ref{lem:margin} and~\ref{lem:boundary} are proved natively in
+\texttt{Comparison.lean}, \texttt{Drift.lean}, and \texttt{Geometry.lean}
+(Table~\ref{tab:correspondence}). Our
+development spans $21$ modules and $2{,}245$ lines (Table~\ref{tab:modules}), contains no
 \texttt{sorry}, and compiles under \path{-DautoImplicit=false} and
-\path{-DrelaxedAutoImplicit=false}; it was checked with warnings-as-errors
-during development, although the repository build configuration does not enforce that flag.
-From the repository root, build the following targets (the first is a dependency of the second).
-\texttt{Main} directly imports all five \texttt{Examples} modules;
-\texttt{GMASRegime2A} is not imported by \texttt{Main} and must be built explicitly.
+\path{-DrelaxedAutoImplicit=false} with warnings treated as errors by the repository build
+configuration (\texttt{warningAsError = true}). From the repository root, build and verify the
+following targets; \texttt{Main} imports the full persistence development, the examples, the
+Regime~2A results, and the analytical complements:
 \begin{verbatim}
-lake build Conjectures.LowerEndotacticPersistence.Main
-lake build Conjectures.LowerEndotacticPersistence.GMASRegime2A
+lake build FormalChemResearch.LowerEndotacticPersistence.Main \
+  FormalChemResearch.LowerEndotacticPersistence.Audit
+python3 -B scripts/verify.py lower-endotactic-persistence --in-tree-only
 \end{verbatim}
 
-The existing registry entry records $14$ declarations; the new results are audited by
-module-specific invocations of \path{scripts/verify_axioms.sh} (run from the repository root):
-\begin{verbatim}
-scripts/verify_axioms.sh \
-  Conjectures.LowerEndotacticPersistence.Examples.Escape2D \
-  LowerEndotacticPersistence.escape2D_massAction \
-  LowerEndotacticPersistence.escape2D_isLowerEndotactic \
-  LowerEndotacticPersistence.escape2D_global
-scripts/verify_axioms.sh \
-  Conjectures.LowerEndotacticPersistence.Examples.Stability3D \
-  LowerEndotacticPersistence.blowup3D_linearization \
-  LowerEndotacticPersistence.blowup3D_characteristic \
-  LowerEndotacticPersistence.blowup3D_hurwitz
-scripts/verify_axioms.sh \
-  Conjectures.LowerEndotacticPersistence.Examples.Bounds3D \
-  LowerEndotacticPersistence.blowup3D_lower_box \
-  LowerEndotacticPersistence.blowup3D_z_growth \
-  LowerEndotacticPersistence.blowup3D_upper_box \
-  LowerEndotacticPersistence.blowup3D_uniform_compact
-scripts/verify_axioms.sh \
-  Conjectures.LowerEndotacticPersistence.Examples.Explosion3D \
-  LowerEndotacticPersistence.blowup3D_exists_maximal \
-  LowerEndotacticPersistence.blowup3D_explosion
-\end{verbatim}
-Each invocation uses the exact defining module, as required by the script's ownership check.
-Helper declarations marked $^{\dagger}$ are \texttt{private} and entered only via audited exports.
+\texttt{Audit.lean} prints \texttt{\#print axioms} for all $108$ public theorems; every
+declaration in Table~\ref{tab:correspondence} marked ``yes'' is audited by that module
+(\path{scripts/verify_axioms.sh} can also be invoked per module, with the exact defining
+module as required by the script's ownership check). No declaration in the development is
+\texttt{private}.
 
 \begin{table}[t]
 \centering
-\caption{The twelve Lean~4 modules in \texttt{lean/Conjectures/LowerEndotacticPersistence}.
-Imports are direct: local names omit \texttt{Conjectures.LowerEndotacticPersistence.},
-with \texttt{Examples/} denoting the example namespace; vendor names are relative to
-\texttt{GAC.Persistence}.}
+\caption{The $21$ Lean~4 modules ($2{,}245$ lines) in
+\texttt{lean/FormalChemResearch/LowerEndotacticPersistence}. Local module names omit
+\texttt{FormalChemResearch.LowerEndotacticPersistence.}.}
 \label{tab:modules}
 \footnotesize
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}p{3.7cm} >{\raggedright\arraybackslash}p{3.4cm} r >{\raggedright\arraybackslash}p{7.2cm}@{}}
+\begin{tabular}{@{}p{2.4cm} >{\raggedright\arraybackslash}p{5.3cm} r >{\raggedright\arraybackslash}p{6.3cm}@{}}
 \toprule
-Module & Role in the paper & Lines & Imports \\
+Module & Role in the paper & Lines & Imports (local) \\
 \midrule
-\texttt{Defs} & Definitions and basic estimates & 186
-  & \path{Mathlib}; vendor: \path{Model.Network}, \path{Model.Smoothness} \\
-\texttt{LowerEndotactic} & Directional endotacticity & 68 & \path{Defs} \\
-\texttt{CaratheodoryMono} & Finite-minimum monotonicity & 135
-  & \path{Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun},
-    \path{Mathlib.Analysis.Calculus.LocalExtr.Basic}; vendor: \path{Model.Network} \\
-\texttt{OneSidedBarrier} & Barrier and normalized bounds & 350
-  & \path{Defs}, \path{LowerEndotactic}, \path{CaratheodoryMono}; vendor:
-    \path{Approximation.Gluing.FullExistence},
-    \path{Approximation.Uniform.FromFullCertificates},
-    \path{Asymptotics.SignMargins}, \path{Barrier.ConstantBranch}, \path{Barrier.Construction} \\
-\texttt{Main} & Thm.~\ref{thm:main}, Cors.~\ref{cor:classical}, \ref{cor:liminf} & 66 & All five \path{Examples} modules listed below \\
-\texttt{Persistence} & Persistence interfaces & 36 & \path{OneSidedBarrier} \\
-\path{Examples/BlowUp3D} & 3D network & 223 & \path{Persistence} \\
-\path{Examples/Bounds3D} & Uniform compact bounds & 160 & \path{Examples/BlowUp3D} \\
-\path{Examples/Escape2D} & Global escape & 145 & \path{LowerEndotactic} \\
-\path{Examples/Explosion3D} & Maximal solution & 178 & \path{Examples/Bounds3D} \\
-\path{Examples/Stability3D} & Linear Hurwitz spectrum & 55 & \path{Examples/BlowUp3D} \\
-\texttt{GMASRegime2A} & Regime 2A persistence and example & 410 & \path{Main} \\
+\texttt{Model} & Network, field, endotacticity, witness & 92 & \path{Mathlib}, \path{Chemlib}, \path{FormalChem} \\
+\texttt{Levels} & Affine certificate: levels and gluing & 167 & \texttt{Model} \\
+\texttt{Certificate} & Affine certificate: induction on dimension & 174 & \texttt{Levels} \\
+\texttt{Geometry} & One-sided certificate and boundary lemmas & 69 & \texttt{Comparison} \\
+\texttt{Minimum} & Finite-minimum monotonicity & 82 & \texttt{Levels} \\
+\texttt{Drift} & Margin and drift budget & 109 & \texttt{Certificate} \\
+\texttt{Comparison} & Sign margins and ratio budget & 123 & \texttt{Classical} \\
+\texttt{Integral} & Normalization and integral solution & 90 & \texttt{Drift}, \texttt{Comparison} \\
+\texttt{Persistence} & Theorem~\ref{thm:main} (Carath\'eodory) & 126 & \texttt{Drift}, \texttt{Minimum} \\
+\texttt{Classical} & Classical embeddings and corollaries & 97 & \texttt{Model}, \texttt{Persistence} \\
+\texttt{Regime} & Regime~2A fiber-summed isomorphism & 136 & \texttt{Persistence} \\
+\texttt{GMAS} & Regime~2A persistence and example & 89 & \texttt{Regime} \\
+\texttt{Examples} & 2D escape and 3D network definitions & 92 & \texttt{Classical} \\
+\texttt{Escape} & 2D global escape trajectory & 90 & \texttt{Classical} \\
+\texttt{Stability} & 3D linear Hurwitz spectrum & 64 & \texttt{Classical} \\
+\texttt{Bounds} & Uniform compact bounds and non-existence & 176 & \texttt{Examples} \\
+\texttt{Explosion} & Maximal solution and finite-time blow-up & 54 & \texttt{Bounds} \\
+\texttt{Attraction} & Local stability and open basin & 113 & \texttt{Continuation} \\
+\texttt{Continuation} & Maximal continuation and compactness & 135 & \texttt{Examples} \\
+\texttt{Main} & Entry point and main corollaries & 53 & \texttt{Geometry}, \texttt{Integral}, \texttt{GMAS}, \texttt{Escape}, \texttt{Explosion}, \texttt{Stability}, \texttt{Attraction} \\
+\texttt{Audit} & \texttt{\#print axioms} for 108 theorems & 114 & \texttt{Main} \\
 \midrule
-\textbf{Total} & & \textbf{2{,}012} & \\
+\textbf{Total} & & \textbf{2{,}245} & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1551,14 +1537,14 @@ characteristic polynomial, and strict Hurwitz spectrum at $p=(1,1,1)$ (Propositi
 (Corollary~\ref{cor:3dpersist}); and (4) existence of a non-extendable maximal positive solution
 and finite-time explosion (Proposition~\ref{prop:explosion}). The formalized stability claim is
 precisely linear Hurwitz stability; the nonlinear Lyapunov indirect theorem and openness of the
-attraction basin are not formalized. For Corollary~\ref{cor:3dpersist}, \texttt{Bounds3D}
+attraction basin are not formalized. For Corollary~\ref{cor:3dpersist}, \texttt{Bounds}
 derives the uniform bounds directly from coordinate estimates for global positive solutions
 at the rates in \eqref{eq:3dode}; it does not use continuous dependence or entry into $V$.
 
 Two fidelity properties deserve note. First, the formalized main theorem carries the exact
 hypotheses of Theorem~\ref{thm:main}, including $d\ge1$ and the a priori upper bound
 \eqref{eq:apriori} explicitly (no hidden boundedness assumption). Second, in
-\texttt{BlowUp3D} the vector field \eqref{eq:3dode} and scores \eqref{eq:3dscores} are derived
+\texttt{Examples} the vector field \eqref{eq:3dode} and scores \eqref{eq:3dscores} are derived
 by expanding \eqref{eq:field} rather than postulated, and Theorem~\ref{thm:3dblowup} is proved
 directly from Mathlib's derivative-sign monotonicity without appealing to maximal ODE
 existence.
@@ -1569,11 +1555,11 @@ existence.
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.95cm}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}p{6.10cm}r c@{}}
 \caption{Correspondence between numbered statements and verified Lean~4 declarations.
-Declarations marked $^{\dagger}$ are \texttt{private}. Line numbers refer to the module in the
-same row; in the ``Audited'' column, ``yes'' marks the $14$ registered declarations and
-``B.1'' the $12$ additional declarations audited by the commands in Appendix~B.1. Both use
-the \texttt{standard\_only} axiom profile. Example module names omit \texttt{Examples/}. Vendor rows cite the file under
-\texttt{vendor/openai-math-persistence/lean/GAC/Persistence/}. The Lean declaration for
+Line numbers refer to the module in the same row. Every declaration marked ``yes'' is audited
+by \texttt{Audit.lean} under the \texttt{standard\_only} axiom profile (the remaining rows
+are definitions or structures). All modules are native to
+\texttt{lean/FormalChemResearch/LowerEndotacticPersistence/}; no third-party library is
+imported. The Lean declaration for
 Lemma~\ref{lem:monotone} provides \texttt{MonotoneOn}; the a.e.\ affine derivative identity
 is not exported. Lemma~\ref{lem:singleclass} is formalized in
 one direction only (lower-endotactic $\Rightarrow$ classwise lower-endotactic).}
@@ -1590,119 +1576,127 @@ Statement & Module & Declaration & Line & Audited \\
 \bottomrule
 \endfoot
 Defs.~\ref{def:network} and~\ref{def:field}
-  & \texttt{Defs} & \texttt{RealReactionNetwork, realMassAction} & 13, 74 & -- \\
+  & \texttt{Model} & \texttt{Network}, \texttt{Network.field} & 14, 27 & -- \\
 Defs.~\ref{def:rate} and~\ref{def:carath}
-  & \texttt{Defs} & \texttt{IsAdmissibleRateHistory, IsCaratheodorySolution} & 78, 101 & -- \\
+  & \texttt{Model} & \texttt{Solution}, \texttt{RateBox} & 68, 75 & -- \\
 Lemma~\ref{lem:margin}
-  & \texttt{Defs} & \texttt{realMonomial\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}exponent\_\allowbreak{}gap} & 48 & -- \\
+  & \texttt{Drift} & \texttt{margin} & 92 & yes \\
 Lemma~\ref{lem:scaling} (normalization)
-  & \texttt{OneSidedBarrier} & \texttt{scaled\_\allowbreak{}solution}$^{\dagger}$ & 49 & -- \\
+  & \texttt{Integral} & \texttt{scaled\_\allowbreak{}solution} & 62 & yes \\
 Cor.~\ref{cor:classical} (embedding)
-  & \texttt{Defs} & \texttt{IsGlobalForwardSolution.toCaratheodory} & 153 & -- \\
+  & \texttt{Classical} & \texttt{toCaratheodory} & 68 & yes \\
 Prop.~\ref{prop:certificate}
-  & vendor (\texttt{Approximation/\allowbreak{}Gluing/\allowbreak{}FullExistence}) & \texttt{exists\_\allowbreak{}full\_\allowbreak{}certificate} & 15 & vendor \\
-Lemma~\ref{lem:margin}
-  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{exists\_\allowbreak{}sign\_\allowbreak{}margin\_\allowbreak{}function} & 102 & vendor \\
-Lemma~\ref{lem:margin}
-  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{exists\_\allowbreak{}uniform\_\allowbreak{}sign\_\allowbreak{}gap} & 87 & vendor \\
-Helper (drift)
-  & vendor (\texttt{Asymptotics/\allowbreak{}SignMargins}) & \texttt{finite\_\allowbreak{}positive\_\allowbreak{}lower\_\allowbreak{}bound} & 71 & vendor \\
-Helper (limit)
-  & vendor (\texttt{Asymptotics/\allowbreak{}ParameterChoice}) & \texttt{tendsto\_\allowbreak{}positive\_\allowbreak{}rpow\_\allowbreak{}nhdsGT\_\allowbreak{}zero} & 82 & vendor \\
+  & \texttt{Certificate} & \texttt{Affine.\allowbreak{}exists\_\allowbreak{}family} & 153 & yes \\
+Prop.~\ref{prop:certificate} (one-sided form)
+  & \texttt{Geometry} & \texttt{exists\_\allowbreak{}one\_\allowbreak{}sided\_\allowbreak{}certificate} & 34 & yes \\
+Helper (sign margin)
+  & \texttt{Comparison} & \texttt{sign\_\allowbreak{}margin} & 14 & yes \\
+Helper (sign gap)
+  & \texttt{Comparison} & \texttt{sign\_\allowbreak{}gap} & 45 & yes \\
+Helper (monomial dominance)
+  & \texttt{Comparison} & \texttt{dominance} & 59 & yes \\
+Helper (ratio budget)
+  & \texttt{Comparison} & \texttt{ratio\_\allowbreak{}budget} & 67 & yes \\
+Helper (monomial on point)
+  & \texttt{Drift} & \texttt{mon\_\allowbreak{}point} & 14 & yes \\
+Helper (drift budget)
+  & \texttt{Drift} & \texttt{drift\_\allowbreak{}budget} & 24 & yes \\
 Helper (active branch)
-  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{exists\_\allowbreak{}affineActive} & 19 & vendor \\
+  & \texttt{Geometry} & \texttt{initial\_\allowbreak{}active} & 43 & yes \\
 Lemma~\ref{lem:boundary}
-  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{affineActive\_\allowbreak{}slope\_\allowbreak{}eq\_\allowbreak{}zero} & 28 & vendor \\
-Lemma~\ref{lem:boundary}
-  & vendor (\texttt{Barrier/\allowbreak{}ConstantBranch}) & \texttt{constant\_\allowbreak{}branch\_\allowbreak{}not\_\allowbreak{}active\_\allowbreak{}on\_\allowbreak{}boundary} & 55 & vendor \\
+  & \texttt{Geometry} & \texttt{boundary\_\allowbreak{}inactive} & 61 & yes \\
 Def.~\ref{def:direndo}
-  & \texttt{LowerEndotactic} & \texttt{IsDirEndotactic, IsLowerEndotactic, IsOrdinaryEndotactic} & 10, 15, 18 & -- \\
+  & \texttt{Model} & \texttt{Network.directional, IsLowerEndotactic, IsOrdinaryEndotactic} & 30, 35, 36 & -- \\
 Lemma~\ref{lem:witness}(a), fixed $r$
-  & \texttt{LowerEndotactic} & \texttt{isDirEndotactic\_\allowbreak{}iff\_\allowbreak{}witness} & 41 & -- \\
+  & \texttt{Model} & \texttt{Network.isDirEndotactic\_\allowbreak{}iff\_\allowbreak{}witness} & 49 & yes \\
 Lemma~\ref{lem:witness}(b)
-  & \texttt{LowerEndotactic} & \texttt{isLowerEndotactic\_\allowbreak{}iff\_\allowbreak{}witness} & 54 & yes \\
+  & \texttt{Model} & \texttt{Network.isLowerEndotactic\_\allowbreak{}iff\_\allowbreak{}witness} & 62 & yes \\
 Lemma~\ref{lem:witness}(c)
-  & \texttt{LowerEndotactic} & \texttt{exists\_\allowbreak{}single\_\allowbreak{}strict\_\allowbreak{}witness\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 61 & yes \\
+  & \texttt{Model} & \texttt{Network.common\_\allowbreak{}witness} & 38 & yes \\
 Lemma~\ref{lem:monotone}
-  & \texttt{CaratheodoryMono} & \texttt{ac\_\allowbreak{}finset\_\allowbreak{}inf'} & 34 & -- \\
+  & \texttt{Minimum} & \texttt{ac\_\allowbreak{}minimum} & 11 & yes \\
 Lemma~\ref{lem:monotone}
-  & \texttt{CaratheodoryMono} & \texttt{caratheodory\_\allowbreak{}finset\_\allowbreak{}inf'\_\allowbreak{}monotoneOn} & 46 & -- \\
+  & \texttt{Minimum} & \texttt{caratheodory\_\allowbreak{}finset\_\allowbreak{}inf'\_\allowbreak{}monotoneOn} & 33 & yes \\
 Lemma~\ref{lem:monotone}
-  & \texttt{CaratheodoryMono} & \texttt{caratheodory\_\allowbreak{}affineMinimum\_\allowbreak{}monotoneOn} & 97 & yes \\
+  & \texttt{Minimum} & \texttt{ac\_\allowbreak{}score} & 63 & yes \\
+Lemma~\ref{lem:monotone}
+  & \texttt{Minimum} & \texttt{deriv\_\allowbreak{}score} & 75 & yes \\
 Lemma~\ref{lem:scaling}
-  & \texttt{OneSidedBarrier} & \texttt{scaled\_\allowbreak{}rate\_\allowbreak{}box}$^{\dagger}$ & 25 & -- \\
+  & \texttt{Integral} & \texttt{scaled\_\allowbreak{}rate\_\allowbreak{}box} & 51 & yes \\
 Lemma~\ref{lem:budget}
-  & \texttt{OneSidedBarrier} & \texttt{exists\_\allowbreak{}drift\_\allowbreak{}ratio}$^{\dagger}$ & 100 & -- \\
+  & \texttt{Drift} & \texttt{drift\_\allowbreak{}budget} & 24 & yes \\
 Lemma~\ref{lem:boundary} (inline)
-  & \texttt{OneSidedBarrier} & inline in \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
+  & \texttt{Geometry} & \texttt{boundary\_\allowbreak{}inactive} & 61 & yes \\
 Prop.~\ref{prop:normalized} (normalized)
-  & \texttt{OneSidedBarrier} & \texttt{normalized\_\allowbreak{}persistence}$^{\dagger}$ & 221 & -- \\
+  & \texttt{Integral} & \texttt{normalized\_\allowbreak{}persistence} & 80 & yes \\
 Prop.~\ref{prop:normalized} (unscaled $M$)
-  & \texttt{OneSidedBarrier} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory\_\allowbreak{}aux} & 319 & -- \\
+  & \texttt{Persistence} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 40 & yes \\
 Theorem~\ref{thm:main}
-  & \texttt{Main} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 11 & yes \\
+  & \texttt{Main} & \texttt{uniform\_\allowbreak{}persistence\_\allowbreak{}integral} & 18 & yes \\
 Cor.~\ref{cor:classical}
-  & \texttt{Main} & \texttt{bounded\_\allowbreak{}persistent\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 55 & yes \\
+  & \texttt{Classical} & \texttt{bounded\_\allowbreak{}persistent\_\allowbreak{}of\_\allowbreak{}lowerEndotactic} & 80 & yes \\
 Cor.~\ref{cor:liminf}
-  & \texttt{Main} & \texttt{liminf\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 36 & yes \\
+  & \texttt{Classical} & \texttt{liminf\_\allowbreak{}pos\_\allowbreak{}of\_\allowbreak{}lowerEndotactic\_\allowbreak{}caratheodory} & 36 & yes \\
 Lemma~\ref{lem:3dfield}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}massAction} & 76 & -- \\
+  & \texttt{Examples} & \texttt{blowup3D\_\allowbreak{}massAction} & 43 & yes \\
 Prop.~\ref{prop:3dlower}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}isLowerEndotactic} & 97 & yes \\
+  & \texttt{Examples} & \texttt{blowup3D\_\allowbreak{}isLowerEndotactic} & 48 & yes \\
 Prop.~\ref{prop:3dnot}\textup{(i)}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}ordinaryEndotactic} & 116 & yes \\
+  & \texttt{Examples} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}ordinaryEndotactic} & 62 & yes \\
 Prop.~\ref{prop:3dnot}\textup{(ii)}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}weaklyReversible} & 130 & yes \\
+  & \texttt{Examples} & \texttt{blowup3D\_\allowbreak{}not\_\allowbreak{}weaklyReversible} & 68 & yes \\
 Theorem~\ref{thm:3dblowup}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & yes \\
-Lemma~\ref{lem:blowupest} (related inline estimate)
-  & \texttt{BlowUp3D} & inline in \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 138 & -- \\
+  & \texttt{Bounds} & \texttt{blowup3D\_\allowbreak{}no\_\allowbreak{}global\_\allowbreak{}positive\_\allowbreak{}solution\_\allowbreak{}from\_\allowbreak{}blowup\_\allowbreak{}seed} & 130 & yes \\
+Lemma~\ref{lem:blowupest} (related estimate)
+  & \texttt{Bounds} & \texttt{reciprocal\_\allowbreak{}bound} & 70 & yes \\
+Lemma~\ref{lem:blowupest} (closed-interval form)
+  & \texttt{Main} & \texttt{blowup\_\allowbreak{}estimate} & 31 & yes \\
 Prop.~\ref{prop:3deq} (eq.), Cor.~\ref{cor:3dpersist}
-  & \texttt{BlowUp3D} & \texttt{blowup3D\_\allowbreak{}has\_\allowbreak{}bounded\_\allowbreak{}solution\_\allowbreak{}and\_\allowbreak{}persistent} & 195 & yes \\
+  & \texttt{Examples} & \texttt{blowup3D\_\allowbreak{}has\_\allowbreak{}bounded\_\allowbreak{}solution\_\allowbreak{}and\_\allowbreak{}persistent} & 81 & yes \\
 Prop.~\ref{prop:counterexample} (field)
-  & \texttt{Escape2D} & \texttt{escape2D\_\allowbreak{}massAction} & 50 & B.1 \\
+  & \texttt{Examples} & \texttt{escape2D\_\allowbreak{}massAction} & 15 & yes \\
 Prop.~\ref{prop:counterexample} (structure)
-  & \texttt{Escape2D} & \texttt{escape2D\_\allowbreak{}isLowerEndotactic} & 60 & B.1 \\
+  & \texttt{Examples} & \texttt{escape2D\_\allowbreak{}isLowerEndotactic} & 21 & yes \\
 Prop.~\ref{prop:counterexample} (trajectory)
-  & \texttt{Escape2D} & \texttt{escape2D\_\allowbreak{}global} & 77 & B.1 \\
+  & \texttt{Escape} & \texttt{escape2D\_\allowbreak{}global} & 52 & yes \\
 Prop.~\ref{prop:3deq} (linearization)
-  & \texttt{Stability3D} & \texttt{blowup3D\_\allowbreak{}linearization} & 12 & B.1 \\
+  & \texttt{Stability} & \texttt{blowup3D\_\allowbreak{}linearization} & 15 & yes \\
 Prop.~\ref{prop:3deq} (characteristic polynomial)
-  & \texttt{Stability3D} & \texttt{blowup3D\_\allowbreak{}characteristic} & 36 & B.1 \\
+  & \texttt{Stability} & \texttt{blowup3D\_\allowbreak{}characteristic} & 34 & yes \\
 Prop.~\ref{prop:3deq} (Hurwitz spectrum)
-  & \texttt{Stability3D} & \texttt{blowup3D\_\allowbreak{}hurwitz} & 42 & B.1 \\
+  & \texttt{Stability} & \texttt{blowup3D\_\allowbreak{}hurwitz} & 41 & yes \\
 Cor.~\ref{cor:3dpersist} (lower box)
-  & \texttt{Bounds3D} & \texttt{blowup3D\_\allowbreak{}lower\_\allowbreak{}box} & 12 & B.1 \\
+  & \texttt{Bounds} & \texttt{blowup3D\_\allowbreak{}lower\_\allowbreak{}box} & 26 & yes \\
 Cor.~\ref{cor:3dpersist} ($z$ growth estimate)
-  & \texttt{Bounds3D} & \texttt{blowup3D\_\allowbreak{}z\_\allowbreak{}growth} & 57 & B.1 \\
+  & \texttt{Bounds} & \texttt{blowup3D\_\allowbreak{}z\_\allowbreak{}growth} & 95 & yes \\
 Cor.~\ref{cor:3dpersist} (upper box)
-  & \texttt{Bounds3D} & \texttt{blowup3D\_\allowbreak{}upper\_\allowbreak{}box} & 96 & B.1 \\
+  & \texttt{Bounds} & \texttt{blowup3D\_\allowbreak{}upper\_\allowbreak{}box} & 51 & yes \\
 Cor.~\ref{cor:3dpersist} (uniform bounds)
-  & \texttt{Bounds3D} & \texttt{blowup3D\_\allowbreak{}uniform\_\allowbreak{}compact} & 123 & B.1 \\
+  & \texttt{Bounds} & \texttt{blowup3D\_\allowbreak{}uniform\_\allowbreak{}compact} & 148 & yes \\
 Prop.~\ref{prop:explosion} (existence)
-  & \texttt{Explosion3D} & \texttt{blowup3D\_\allowbreak{}exists\_\allowbreak{}maximal} & 63 & B.1 \\
+  & \texttt{Explosion} & \texttt{blowup3D\_\allowbreak{}exists\_\allowbreak{}maximal} & 19 & yes \\
 Prop.~\ref{prop:explosion} ($T_{\max}\le\tfrac14$, $z\to+\infty$)
-  & \texttt{Explosion3D} & \texttt{blowup3D\_\allowbreak{}explosion} & 144 & B.1 \\
+  & \texttt{Explosion} & \texttt{blowup3D\_\allowbreak{}explosion} & 24 & yes \\
 Lemma~\ref{lem:fiber}
-  & \texttt{GMASRegime2A} & \texttt{Regime2A.massAction\_\allowbreak{}eq} & 173 & -- \\
+  & \texttt{Regime} & \texttt{Regime.\allowbreak{}fiber\_\allowbreak{}sum} & 89 & yes \\
 Lemma~\ref{lem:preserve}
-  & \texttt{GMASRegime2A} & \texttt{Regime2A.lowerEndotactic} & 205 & -- \\
+  & \texttt{Regime} & \texttt{Regime.\allowbreak{}lowerEndotactic} & 71 & yes \\
 Lemma~\ref{lem:transfer}\textup{(i)}
-  & \texttt{GMASRegime2A} & \texttt{Regime2A.admissible\_\allowbreak{}rate\_\allowbreak{}box} & 142 & -- \\
+  & \texttt{Regime} & \texttt{Regime.\allowbreak{}rate\_\allowbreak{}transfer} & 113 & yes \\
 Lemma~\ref{lem:transfer}\textup{(ii)}
-  & \texttt{GMASRegime2A} & \texttt{Regime2A.solution\_\allowbreak{}iff} & 226 & -- \\
+  & \texttt{GMAS} & \texttt{Regime.\allowbreak{}solution\_\allowbreak{}iff} & 12 & yes \\
 Theorem~\ref{thm:gmas}
-  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}linkage\_\allowbreak{}persistence} & 266 & yes \\
+  & \texttt{GMAS} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}linkage\_\allowbreak{}persistence} & 43 & yes \\
 Cor.~\ref{cor:gmas-global}
-  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}global\_\allowbreak{}persistence} & 294 & yes \\
+  & \texttt{GMAS} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}global\_\allowbreak{}persistence} & 59 & yes \\
 Ex.~\ref{ex:inhibitory}, negative orders
-  & \texttt{GMASRegime2A} & \texttt{Inhibitory3D.inhibitory\_\allowbreak{}orders} & 353 & -- \\
+  & \texttt{GMAS} & \texttt{Inhibitory.\allowbreak{}gmas\_\allowbreak{}regime2A\_\allowbreak{}3D\_\allowbreak{}example} & 83 & yes \\
 Ex.~\ref{ex:inhibitory}, classwise
-  & \texttt{GMASRegime2A} & \texttt{Inhibitory3D.classwiseLowerEndotactic} & 359 & -- \\
+  & \texttt{GMAS} & \texttt{Inhibitory.\allowbreak{}classwise} & 75 & yes \\
 Ex.~\ref{ex:inhibitory}, persistence
-  & \texttt{GMASRegime2A} & \texttt{gmas\_\allowbreak{}regime2A\_\allowbreak{}3D\_\allowbreak{}example} & 391 & yes \\
+  & \texttt{GMAS} & \texttt{Inhibitory.\allowbreak{}gmas\_\allowbreak{}regime2A\_\allowbreak{}3D\_\allowbreak{}example} & 83 & yes \\
 Lemma~\ref{lem:singleclass} (one direction only)
-  & \texttt{GMASRegime2A} & \texttt{isClasswiseLowerEndotactic\_\allowbreak{}of\_\allowbreak{}single\_\allowbreak{}class} & 51 & -- \\
+  & \texttt{Regime} & \texttt{single\_\allowbreak{}class} & 28 & yes \\
 \end{longtable}
 }
 
