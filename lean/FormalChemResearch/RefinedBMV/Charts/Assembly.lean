@@ -1,7 +1,7 @@
 module
 
 public import FormalChemResearch.RefinedBMV.TwoLetters
-public import FormalChemResearch.RefinedBMV.Tail.Remaining
+public import FormalChemResearch.RefinedBMV.Stream.All
 public import FormalChemResearch.RefinedBMV.Certificates.Batch50
 public import FormalChemResearch.RefinedBMV.SignedALT
 public import FormalChemResearch.RefinedBMV.Finite.Prefix
@@ -96,5 +96,12 @@ theorem quintic_of_inner_bounds (h : Sweep.Remaining) :
   have hl (n : ℕ) (hn : 0 < n) := conjectureL_of_E (by decide : 0 < 5) (he n hn)
   exact ⟨he,hl,fun n hn => conjectureL_swap (hl n hn),
     fun _ _ => continuum_of_E (by decide) ((eventually_gt_atTop 0).mono he)⟩
+
+theorem quintic_all :
+    (∀ n : ℕ, 0 < n → ConjectureE 3 n 5) ∧
+    (∀ n : ℕ, 0 < n → ConjectureL 3 n 5) ∧
+    (∀ n : ℕ, 0 < n → ConjectureL 3 5 n) ∧
+    (∀ H B : Mat 3, H.IsHermitian → B.PosSemidef → 0 ≤ continuousDefect 5 H B) :=
+  quintic_of_inner_bounds Stream.completion
 
 end FormalChemResearch.RefinedBMV

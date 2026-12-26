@@ -40,4 +40,18 @@ theorem walks_of_certificates {B : Mat 3} (hb : B.PosSemidef) {w : Weight}
       row (scale w p.1 p.2.1 p.2.2) i) : 0 ≤ (walks B w).re :=
   walks_of_charts hb ha hc hd hw (g := g) fun q i => chart_bound (cert q i)
 
+theorem refinedBMV_E_d3_m5 (n : ℕ) (hn : 0 < n) : ConjectureE 3 n 5 :=
+  quintic_all.1 n hn
+
+theorem refinedBMV_L_d3_m5 (n : ℕ) (hn : 0 < n) : ConjectureL 3 n 5 :=
+  quintic_all.2.1 n hn
+
+theorem refinedBMV_L_d3_swap (n : ℕ) (hn : 0 < n) : ConjectureL 3 5 n :=
+  quintic_all.2.2.1 n hn
+
+open scoped ComplexOrder MatrixOrder in
+theorem refinedBMV_continuum_d3_m5 (H B : Mat 3) (hh : H.IsHermitian) (hb : B.PosSemidef) :
+    0 ≤ continuousDefect 5 H B :=
+  quintic_all.2.2.2 H B hh hb
+
 end FormalChemResearch.RefinedBMV

@@ -8,6 +8,11 @@ public import FormalChemResearch.RefinedBMV.Finite.Audit1
 public import FormalChemResearch.RefinedBMV.Finite.Audit2
 public import FormalChemResearch.RefinedBMV.Finite.Audit3
 
+public import FormalChemResearch.RefinedBMV.Stream.Audit0
+public import FormalChemResearch.RefinedBMV.Stream.Audit1
+public import FormalChemResearch.RefinedBMV.Stream.Audit2
+public import FormalChemResearch.RefinedBMV.Stream.Audit3
+
 public section
 open FormalChemResearch.RefinedBMV
 
@@ -652,3 +657,8 @@ open FormalChemResearch.RefinedBMV
 #print axioms quintic_L_prefix
 #print axioms quintic_L_swap_prefix
 #print axioms quintic_of_inner_bounds
+#print axioms quintic_all
+#print axioms refinedBMV_E_d3_m5
+#print axioms refinedBMV_L_d3_m5
+#print axioms refinedBMV_L_d3_swap
+#print axioms refinedBMV_continuum_d3_m5
