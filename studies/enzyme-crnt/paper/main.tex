@@ -147,8 +147,8 @@ submanifold is not formalized. The band certificate is checked in the kernel
 by the binary \texttt{Tree.join} decomposition \texttt{envChecked}
 (\texttt{RegionCheck.lean}) of kernel-checked Horner subtrees over $160$ region
 shards, $218$ ray shards, $8$ envelope shards, $4$ gap slices, $2$ leaf modules,
-and $8$ plane modules; \texttt{Audit.lean} audits $810$ public theorems and
-\texttt{ShardAudit.lean} audits the shard-level certificates.
+and $8$ plane modules; \texttt{Audit.lean} (importing \texttt{ShardAudit.lean})
+audits all $810$ public theorems, including the shard-level certificates.
 \end{fcVerificationBox}
 
 % ===========================================================================
@@ -1126,9 +1126,10 @@ python3 -B scripts/verify.py enzyme-crnt {-}{-}in-tree-only\\[2pt]
 \hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.monotone\_cycle\_hurwitz \textbackslash\\
 \hspace*{1em}FormalChemResearch.EnzymeCRNT.Dual.realized\_conjecture
 \end{flushleft}
-\texttt{Audit.lean} prints \texttt{\#print axioms} for all $810$ public theorems
-and \texttt{ShardAudit.lean} audits the shard-level certificates; every
-declaration depends only on \texttt{\{propext, Classical.choice, Quot.sound\}}.
+\texttt{Audit.lean} carries $442$ \texttt{\#print axioms} directives and imports
+\texttt{ShardAudit.lean}, which carries $368$ more ($810$ in total, covering all
+public theorems and the shard-level certificates); every declaration depends
+only on \texttt{\{propext, Classical.choice, Quot.sound\}}.
 Equivalently, all $480$ proof modules and their dependencies build in one step:
 \begin{flushleft}\scriptsize\ttfamily
 lake build FormalChemResearch.EnzymeCRNT.Main FormalChemResearch.EnzymeCRNT.Audit \textbackslash\\
@@ -1148,8 +1149,9 @@ modifying shared libraries or build manifests; the repository Lake manifest sets
 \texttt{warningAsError = true} for all modules. Tables~\ref{tab:modules}--\ref{tab:axioms}
 summarize the verified module counts, exported declarations (checked verbatim
 against source files), and the transitive axiom audit produced by
-\texttt{Audit.lean} ($810$ public theorems) and \texttt{ShardAudit.lean} (shard-level
-certificates). The development comprises $480$ proof modules and $22{,}664$ lines:
+\texttt{Audit.lean} ($442$ directives) and its import \texttt{ShardAudit.lean}
+($368$ shard-certificate directives; $810$ public theorems in total). The
+development comprises $480$ proof modules and $22{,}664$ lines:
 $30$ modules and $2{,}987$ lines in the closure of the Joshi--Nguyen headline
 theorem, $445$ modules and $18{,}822$ lines in the closure of the Vassena headline
 theorem (including the $19$-module network bridge), and the entry and audit modules
@@ -1250,7 +1252,7 @@ binary \texttt{Tree.join} certificate (\texttt{envChecked},
     Entry modules outside both closures & 4 & 90 &
       \texttt{BandEdge}, \texttt{BandOrigin}, \texttt{Main}, \texttt{Turnover} \\
     Audit modules & 2 & 822 &
-      \texttt{Audit} ($810$ public theorems), \texttt{ShardAudit} (shard certificates) \\
+      \texttt{Audit} ($442$ directives) importing \texttt{ShardAudit} ($368$ shard-certificate directives) \\
     \midrule
     \textbf{Proof modules} & \textbf{480} & \textbf{22{,}664} &
       Complete kernel-verified suite (zero \texttt{sorry}, zero custom axioms) \\
@@ -1293,7 +1295,7 @@ binary \texttt{Tree.join} certificate (\texttt{envChecked},
       Unconditional $16$D Hurwitz stability of $g^+(s)$ \\
     \lean{StabilityReduction}, \lean{Pointwise}, \lean{Interlacing} & \lean{stability\_reduction}, \lean{imaginary\_exclusion}, \lean{no\_imaginary\_frequency}, \lean{cubic\_sign} &
       Global $16$D slope/gap inequalities; root localization $u_+ < \omega^2 < \cfrak{3}/\cfrak{1}$; divided-difference sign argument on the cubic \\
-    \lean{Homotopy}, \lean{Determinant}, \lean{Cubic} & \lean{hurwitz\_of\_no\_imaginary}, \lean{homotopy\_det\_pos}, \lean{cubic\_product\_R\_uPlus\_ge\_four\_N6} &
+    \lean{Homotopy}, \lean{Determinant}, \lean{Cubic} & \lean{hurwitz\_of\_no\_imaginary}, \lean{homotopy\_det\_pos}, \lean{cubic\_leaf} &
       $v_6$-homotopy; cubic leaf $4N_6 \le R(u_+)$ \\
     \lean{Certified}, \lean{HalfTree}, \lean{RayData}, \lean{Recession} & \lean{certified65535}--\lean{certified47741}, \lean{band47981}, \lean{ray\_bound}, \lean{ray\_sign} &
       $9$ half-tree ray certificates (incl.\ exceptional \lean{face47741}) \\
@@ -1319,7 +1321,8 @@ binary \texttt{Tree.join} certificate (\texttt{envChecked},
   \footnotesize
   \renewcommand{\arraystretch}{0.95}
   \caption{Kernel axiom audit of top-level theorems via \texttt{Audit.lean}
-  ($810$ public theorems) and \texttt{ShardAudit.lean} (shard certificates).
+  ($442$ directives) and its import \texttt{ShardAudit.lean} ($368$
+  shard-certificate directives; $810$ public theorems in total).
   ``Standard~3'' denotes exactly
   \lean{[propext, Classical.choice, Quot.sound]} with zero custom assumptions.}
   \label{tab:axioms}
@@ -1385,10 +1388,10 @@ Lean kernel by a binary \texttt{Tree.join} decomposition:
 \texttt{envelope\_nonneg envChecked} and combines it with the ray and leaf
 certificates to establish \texttt{vassena\_conjecture\_3\_1\_R\_uPlus\_ge\_N6},
 \texttt{vassena\_conjecture\_3\_1}, and
-\texttt{vassena\_conjecture\_3\_1\_eigenvalue}. \texttt{Audit.lean} prints
-\texttt{\#print axioms} for all $810$ public theorems and
-\texttt{ShardAudit.lean} audits the shard-level certificates; every declaration
-depends only on the three standard axioms.
+\texttt{vassena\_conjecture\_3\_1\_eigenvalue}. \texttt{Audit.lean}
+($442$ directives) together with its import \texttt{ShardAudit.lean} ($368$
+shard-certificate directives) prints \texttt{\#print axioms} for all $810$
+public theorems; every declaration depends only on the three standard axioms.
 
 \subsection{Statement-to-declaration correspondence}
 \label{sec:decl-corr}
@@ -1505,7 +1508,7 @@ Section~\ref{sec:v31-reduction}, Proposition~\ref{prop:homotopy}
    \lean{hurwitz\_of\_upper\_bound}, \lean{Homotopy.lean},
    \lean{hurwitz\_of\_no\_imaginary}, \lean{hurwitz\_path}, \lean{eigenvalue\_iff},
    \lean{Determinant.lean}, \lean{homotopy\_det\_pos}, \lean{scaleV6},
-   \lean{Cubic.lean}, \lean{cubic\_leaf}, \lean{cubic\_product\_R\_uPlus\_ge\_four\_N6},
+   \lean{Cubic.lean}, \lean{cubic\_leaf},
    \lean{Companion.lean}, \lean{deform\_eval}, \lean{deform\_imaginary},
    \lean{Pointwise.lean}, \lean{hurwitz\_of\_pointwise\_upper},
    \lean{hurwitz\_of\_nonnegative\_D\textsubscript{0}}, \lean{hurwitz\_of\_nonnegative\_H} \\

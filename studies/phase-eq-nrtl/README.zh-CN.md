@@ -78,7 +78,7 @@ flowchart TD
 固定列 $i$ 时，平移函数 $r\mapsto \operatorname{osc}_k\bigl(G_{ki}(\tau_{ki}-r)\bigr)$ 是仿射函数的最大值与最小值之差，因而关于 $r$ 为凸函数，必在闭区间 $[\min_k\tau_{ki},\max_k\tau_{ki}]$ 的两个端点取最大。`Columns.lean` 中的 `nrtl_bound_of_column_oscillation` 已将从显式列振幅到 `NRTLConvexityBound` 的桥接内核化（`Stability.lean` 中的 `nrtl_no_phase_split_of_column_oscillation` 与 `nrtl_no_common_tangent_of_column_oscillation` 给出对应推论），对任意正 $G$、任意非空 `Fin n` 成立，不要求对称。对组成权重 $x_m$ 与 $G_{mi}x_m$ 分别加权平均后，分母变化率 $|D_i^{(v)}/D_i|\le d\|v\|_1$ 与平移分子变化率 $|(N_i^{(v)}-r_i D_i^{(v)})/D_i|\le b\|v\|_1$ 精确解耦，合并给出 $|\mathcal{E}(x,v)|\le 2(1+d)b\|v\|_1^2$（定理 3.3）。当 $2(1+d)b<1$ 时，总二阶导数在每个非零切方向上严格为正，结合开单纯形凸性与定理 2.6，即对所有相数 $k$ 同步排除分相。
 
 ### 3. 可分退化与纯解析三元 LLLE 构造（第 5.1 节）
-取 $\alpha=1/5,\ \tau=5\log 2$，非对角元 $G_{ij}=e^{-\log 2}=1/2$ 恰好令分母化为 $D_i(x)=(1+x_i)/2$，使 $g^{\mathrm{NRTL}}(x)$ 精确坍缩为三个一维函数之和（命题 5.1）。证明无需任何数值输入：先由紧致性取闭单纯形上的全局极小点；再通过边界微扰下降（`edge_descent`）证明极小点必落于开单纯形内部；借助 $\log 3<\log 4$ 排除等摩尔中心点（`nonconstant_min`）；最后利用内部极小点的拉格朗日驻点条件 $\mu_i=\text{const}$（`contact_at_min`）与三元轮换对称性，得到三个互异相、化学势相等且全域 $\mathrm{TPD}\ge 0$ 的严格三液相平衡（定理 5.2）。
+取 $\alpha=1/5,\ \tau=5\log 2$，非对角元 $G_{ij}=e^{-\log 2}=1/2$ 恰好令分母化为 $D_i(x)=(1+x_i)/2$，使 $g^{\mathrm{NRTL}}(x)$ 精确坍缩为三个一维函数之和（命题 5.1）。证明无需任何数值输入：先由紧致性（`closedCompact`）取闭单纯形上的全局极小点；再由 `sep_cont` 与私有引理 `interior_minimum` 经边界微扰下降（`entropy_descent`）证明极小点必落于开单纯形内部；借助 `rich_lower`（$\log 3<\log 4$）排除等摩尔中心点；最后利用内部极小点的拉格朗日驻点条件（`potential_at_minimum`）与三元轮换对称性，得到三个互异相、化学势相等且全域 $\mathrm{TPD}\ge 0$ 的严格三液相平衡（定理 5.2，`nrtl_symmetric_strict_LLLE`）。
 
 ---
 

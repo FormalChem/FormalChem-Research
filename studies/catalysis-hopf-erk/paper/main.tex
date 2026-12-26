@@ -245,7 +245,7 @@ x_7 = a_1x_5. \label{eq:rel3}
 \end{lemma}
 
 \begin{proof}
-All divisions below are by strictly positive rate sums. Directly from $\dot x_4=\dot x_6=\dot x_8=\dot x_{11}=0$ we obtain $a_{12}x_3x_{12}=x_4$, $a_{13}x_3x_9=x_6$, $a_{11}x_2x_{10}=x_8$, and $a_{10}x_1x_2=x_{11}$. Combining $\dot x_6=0$ with $\dot x_9=0$ yields $\koff x_7 = \kon x_2x_9+n_3x_6$, i.e.\ $a_9x_7=a_8x_2x_9+x_6$; symmetrically $\dot x_8=0$ with $\dot x_{10}=0$ gives $\loff x_5=\lon x_3x_{10}+m_3x_8$, i.e.\ $a_7x_5=a_6x_3x_{10}+x_8$. Substituting this into $\dot x_5=0$ ($l_3x_4=(\lcat+\loff)x_5-\lon x_3x_{10}$) gives $l_3x_4=\lcat x_5+m_3x_8$, i.e.\ $a_3x_4=x_5+a_2x_8$. Next, $\dot x_{12}=0$ and $\dot x_4=0$ give $\kcat x_7+m_3x_8=l_3x_4$; comparing with $l_3x_4=\lcat x_5+m_3x_8$ cancels $m_3x_8$ and yields the catalytic balance $\kcat x_7=\lcat x_5$, i.e.\ $x_7=a_1x_5$. Finally, adding $\dot x_7=0$ and $\dot x_9=0$ with $\dot x_6=0$ yields $k_3x_{11}=n_3x_6+\kcat x_7$, i.e.\ $a_5x_{11}=a_4x_6+x_7$. (Formalized as \texttt{KineticRelations\_of\_ODE}.)
+All divisions below are by strictly positive rate sums. Directly from $\dot x_4=\dot x_6=\dot x_8=\dot x_{11}=0$ we obtain $a_{12}x_3x_{12}=x_4$, $a_{13}x_3x_9=x_6$, $a_{11}x_2x_{10}=x_8$, and $a_{10}x_1x_2=x_{11}$. Combining $\dot x_6=0$ with $\dot x_9=0$ yields $\koff x_7 = \kon x_2x_9+n_3x_6$, i.e.\ $a_9x_7=a_8x_2x_9+x_6$; symmetrically $\dot x_8=0$ with $\dot x_{10}=0$ gives $\loff x_5=\lon x_3x_{10}+m_3x_8$, i.e.\ $a_7x_5=a_6x_3x_{10}+x_8$. Substituting this into $\dot x_5=0$ ($l_3x_4=(\lcat+\loff)x_5-\lon x_3x_{10}$) gives $l_3x_4=\lcat x_5+m_3x_8$, i.e.\ $a_3x_4=x_5+a_2x_8$. Next, $\dot x_{12}=0$ and $\dot x_4=0$ give $\kcat x_7+m_3x_8=l_3x_4$; comparing with $l_3x_4=\lcat x_5+m_3x_8$ cancels $m_3x_8$ and yields the catalytic balance $\kcat x_7=\lcat x_5$, i.e.\ $x_7=a_1x_5$. Finally, adding $\dot x_7=0$ and $\dot x_9=0$ with $\dot x_6=0$ yields $k_3x_{11}=n_3x_6+\kcat x_7$, i.e.\ $a_5x_{11}=a_4x_6+x_7$. (Formalized as \texttt{stationary\_iff} and \texttt{scale\_balance}.)
 \end{proof}
 
 \begin{lemma}[one-dimensional parametrization]\label{lem:param}
@@ -275,7 +275,7 @@ x_{11} &= r_{11}(u)\,y, &
 x_{12} &= \frac{r_4(u)\,y}{a_{12}z}.
 \end{aligned}
 \end{equation}
-Conversely, for every $u,z,y>0$ the point \eqref{eq:lift} is positive and satisfies \eqref{eq:rel1}--\eqref{eq:rel3}, which are equivalent to the steady-state equations (\texttt{ode\_of\_kineticRelations}); hence \eqref{eq:lift} is a positive steady state of \eqref{eq:ode}, and membership in a given compatibility class depends only on its totals \eqref{eq:totals}.
+Conversely, for every $u,z,y>0$ the point \eqref{eq:lift} is positive and satisfies \eqref{eq:rel1}--\eqref{eq:rel3}, which are equivalent to the steady-state equations (\texttt{assembled\_balance} and \texttt{stationary\_iff}); hence \eqref{eq:lift} is a positive steady state of \eqref{eq:ode}, and membership in a given compatibility class depends only on its totals \eqref{eq:totals}.
 \end{lemma}
 
 \begin{proof}
@@ -330,7 +330,7 @@ $P$ is a nonzero polynomial with positive leading coefficient, of degree $7$ whe
 \end{lemma}
 
 \begin{proof}
-Write $\rho=a_8/a_{13}$. Exact polynomial expansion of \eqref{eq:eliminant} (formalized as \texttt{degree\_full} and \texttt{degree\_zero}) yields degree $7$ when $a_8>0$ with leading coefficient
+Write $\rho=a_8/a_{13}$. Exact polynomial expansion of \eqref{eq:eliminant} (formalized as \texttt{RatesCurve.regular} with the top-term certificates \texttt{TopTerm (A k) 1} and \texttt{TopTerm (A (insertZero k)) 0}, together with \texttt{Curve.Regular.degree}) yields degree $7$ when $a_8>0$ with leading coefficient
 \[
 \Big(\frac{\rho\,(1+a_2a_7)}{a_3a_{12}}\Big)
 \Big(\rho+\frac{\rho\,(1+a_2a_7)}{a_3}\Big)>0,
@@ -405,7 +405,7 @@ where $x(u)$ is the point \eqref{eq:lift} on the physical branch. Explicitly, $C
 \end{lemma}
 
 \begin{proof}
-Take the $12$-column frame on $\R^{12}$ formed by the three tangent columns---$\frac{d}{du}x(u)$ along the physical branch at fixed $(c_1,c_3)$, together with $\partial_z x$ and $\partial_y x$ from \eqref{eq:lift}---and the $9$ standard coordinate-basis columns for the dependent species. Evaluating the $3$ conservation functionals $(c_1,c_2,c_3)$ first and the $9$ kinetic ODE components next renders the matrix upper block triangular, with a $3\times 3$ total block $T(u)$ and the $9\times 9$ kinetic minor $K(u)$. Because $(c_1,c_3)$ are constant along $\frac{d}{du}x(u)$, the first column of $T(u)$ is $(0,E_+'(u),0)^\top$, yielding $\Det T(u)=E_+'(u)\,\big[\tfrac{Hy}{z^2}B+A+B+\tfrac{H}{z}\big]$. Direct evaluation of the mass-action Jacobian of the nine non-conserved species gives $\Det K(u)<0$; dividing by the frame determinant $z>0$ gives \eqref{eq:slope}. (Formalized as \texttt{determinant\_slope}.)
+Take the $12$-column frame on $\R^{12}$ formed by the three tangent columns---$\frac{d}{du}x(u)$ along the physical branch at fixed $(c_1,c_3)$, together with $\partial_z x$ and $\partial_y x$ from \eqref{eq:lift}---and the $9$ standard coordinate-basis columns for the dependent species. Evaluating the $3$ conservation functionals $(c_1,c_2,c_3)$ first and the $9$ kinetic ODE components next renders the matrix upper block triangular, with a $3\times 3$ total block $T(u)$ and the $9\times 9$ kinetic minor $K(u)$. Because $(c_1,c_3)$ are constant along $\frac{d}{du}x(u)$, the first column of $T(u)$ is $(0,E_+'(u),0)^\top$, yielding $\Det T(u)=E_+'(u)\,\big[\tfrac{Hy}{z^2}B+A+B+\tfrac{H}{z}\big]$. Direct evaluation of the mass-action Jacobian of the nine non-conserved species gives $\Det K(u)<0$; dividing by the frame determinant $z>0$ gives \eqref{eq:slope}. (Formalized through the secant identity \texttt{Slope.secant} and the determinant sign theorem \texttt{Slope.hurwitz\_det}.)
 \end{proof}
 
 \begin{lemma}[Hurwitz stability forces negative determinant]\label{lem:hurwitzdet}

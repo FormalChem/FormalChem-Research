@@ -4,7 +4,7 @@
 
 - **英文原题**：*Machine-Checked Resolutions of Two Open Conjectures in Enzymatic Chemical Reaction Network Theory: Arbitrary-Length Transformation Cycles and the Unconstrained 16-Parameter Dual Futile Cycle*
 - **论文全文**：[main.pdf](paper/main.pdf)（19 页） · [main.tex](paper/main.tex) · [references.bib](paper/references.bib)
-- **Lean 4 形式化源码**：[`lean/FormalChemResearch/EnzymeCRNT/`](../../lean/FormalChemResearch/EnzymeCRNT/)（480 个证明模块，22,664 行代码；810 条公开定理经 `Audit.lean` 公理审计，另有 6,599 条私有辅助定理；零自定义公理；基于 `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0` / Mathlib `v4.36.0` 原生构建）
+- **Lean 4 形式化源码**：[`lean/FormalChemResearch/EnzymeCRNT/`](../../lean/FormalChemResearch/EnzymeCRNT/)（480 个证明模块，22,664 行代码；810 条公开定理经 `Audit.lean`（442 条指令）与其导入的 `ShardAudit.lean`（368 条指令）公理审计，另有 6,599 条私有辅助定理；零自定义公理；基于 `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0` / Mathlib `v4.36.0` 原生构建）
 
 ---
 
@@ -96,8 +96,8 @@ flowchart TD
 
 全部源码位于 [`lean/FormalChemResearch/EnzymeCRNT/`](../../lean/FormalChemResearch/EnzymeCRNT/)，基于 `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `leanprover/lean4:v4.36.0` 与 Mathlib `v4.36.0` 原生构建，未改动任何共享库或构建清单；仓库 Lake 清单对全部模块设置 `autoImplicit = false`、`relaxedAutoImplicit = false` 与 `warningAsError = true`（§4 p. 11，Appendix B pp. 13–17）：
 
-- **模块与代码规模（Table 1，p. 14）**：开发共 **480 个证明模块、22,664 行**（810 条公开定理经 `Audit.lean` 的 `#print axioms` 审计，另有 6,599 条私有辅助定理）。其中 Joshi–Nguyen 头部定理 `joshi_nguyen_conjecture_9_1_iff` 的导入闭包为 30 个模块（2,987 行）；Vassena 头部定理 `vassena_conjecture_3_1` 的导入闭包为 445 个模块（18,822 行），含 400 个证书分片模块（15,071 行：160 个 `Region*`、218 个 `Rays*`、8 个 `Envelope*`、4 个 `GapSlice*`、2 个 `Leaf*`、8 个 `Plane*`）与 19 个网络桥接模块（1,577 行）；另有 4 个入口模块（`BandEdge`、`BandOrigin`、`Main`、`Turnover`，90 行）以及 `Audit`（448 行）与 `ShardAudit`（374 行）。
-- **核心导出声明与公理审计（Tables 2–3，pp. 14–15）**：经 `Audit.lean`（810 条 `#print axioms` 指令）与 `ShardAudit.lean`（分片级证书）审计，全部 4 条顶层定理——`joshi_nguyen_conjecture_9_1_iff`、`vassena_conjecture_3_1`、`vassena_conjecture_3_1_eigenvalue`、`vassena_conjecture_3_1_R_uPlus_ge_N6`——以及网络桥接模块的定理（`Dual.lean`、`Response.lean`、`Steady.lean`、`Power.lean`、`NetworkStability.lean` 中的 `jacobian_eq`、`mass_steady_iff`、`cycle_hurwitz`、`realized_conjecture` 等）均严格仅依赖 Lean 标准三条公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`，零自定义模型公理。
+- **模块与代码规模（Table 1，p. 14）**：开发共 **480 个证明模块、22,664 行**（810 条公开定理经 `Audit.lean`（442 条）与其导入的 `ShardAudit.lean`（368 条）共 810 条 `#print axioms` 指令审计，另有 6,599 条私有辅助定理）。其中 Joshi–Nguyen 头部定理 `joshi_nguyen_conjecture_9_1_iff` 的导入闭包为 30 个模块（2,987 行）；Vassena 头部定理 `vassena_conjecture_3_1` 的导入闭包为 445 个模块（18,822 行），含 400 个证书分片模块（15,071 行：160 个 `Region*`、218 个 `Rays*`、8 个 `Envelope*`、4 个 `GapSlice*`、2 个 `Leaf*`、8 个 `Plane*`）与 19 个网络桥接模块（1,577 行）；另有 4 个入口模块（`BandEdge`、`BandOrigin`、`Main`、`Turnover`，90 行）以及 `Audit`（448 行）与 `ShardAudit`（374 行）。
+- **核心导出声明与公理审计（Tables 2–3，pp. 14–15）**：经 `Audit.lean`（442 条 `#print axioms` 指令）与由其导入的 `ShardAudit.lean`（368 条 `#print axioms` 指令，覆盖分片级证书）审计，合计 810 条指令，全部 4 条顶层定理——`joshi_nguyen_conjecture_9_1_iff`、`vassena_conjecture_3_1`、`vassena_conjecture_3_1_eigenvalue`、`vassena_conjecture_3_1_R_uPlus_ge_N6`——以及网络桥接模块的定理（`Dual.lean`、`Response.lean`、`Steady.lean`、`Power.lean`、`NetworkStability.lean` 中的 `jacobian_eq`、`mass_steady_iff`、`cycle_hurwitz`、`realized_conjecture` 等）均严格仅依赖 Lean 标准三条公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`，零自定义模型公理。
 - **编译器选项与明确信任边界（Appendix A p. 12，Appendix B.3 p. 17）**：
   1. 仓库 Lake 清单统一设置 `autoImplicit = false`、`relaxedAutoImplicit = false` 与 `warningAsError = true`，开发中无模块覆盖这些设置。
   2. 证书与稳定性模块（如 `BandEdge.lean:8–10`、`Envelope*.lean:8–10`、`GapSlice*.lean:8–10`）设置 `set_option Elab.async false`、`maxRecDepth 32768`（或 `8192`）与 `maxHeartbeats 30000000`；区域与射线分片（如 `Region0000000.lean:11`、`Rays43885P000000.lean:10`）同样设置 `maxHeartbeats 30000000`，用于内核 `decide +kernel` 叶检查。
