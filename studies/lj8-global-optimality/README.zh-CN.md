@@ -1,4 +1,4 @@
-# 三维 Lennard–Jones 团簇 LJ8 与 LJ9 的精确全局最优性与唯一性：无条件 Lean 4 内核证明与全盒精确有理重放导读（合并版 v5）
+# 三维 Lennard–Jones 团簇 LJ8 与 LJ9 的精确全局最优性与唯一性：无条件 Lean 4 内核证明与全盒精确有理重放导读（合并版 v4.0.0）
 
 本专著把三维 Lennard–Jones 团簇 $N=8$ 与 $N=9$ 的精确全局最优性与唯一性纳入同一套五层验证架构，并严格区分两层验证口径：
 
@@ -13,9 +13,9 @@
   \]
   内，中心值约为 $-24.113360433647181097\ldots$。Lean 侧是**条件健全性总装**：主定理显式接收 `Replay Y R K basis` 前提，**Lean 内核内没有构造 `Replay` 项**；五层数值算术由公开、无求解器、纯 Python 标准库的精确有理全盒验证器 `verify_lj9.py` 基于 Zenodo 归档完成。
 
-**合并后的关键数学闭环。** 在原独立 $\mathrm{LJ}_9$ 预印本中，唯一上游数学前提是保守界 $L_8\ge -19821489193/10^9$。在本合并旗舰中，Part I 的 100% 纯 Lean 4 无条件 $\mathrm{LJ}_8$ 定理（认证能量下端点 $-19.821489192154760636\ldots > -19.821489193$，裕度约 $8.45239\times10^{-10}$）连同已由纯 Lean 4 证毕的 $L_5,L_6,L_7$，**在数学证明与 Python 重放所用常数层面消除了原 $\mathrm{LJ}_9$ 唯一上游前提 $L_8$**，从而使整篇论文的 $\mathrm{LJ}_8$ 与 $\mathrm{LJ}_9$ 均实现**零外部数学前提**。这不是 Lean 内核中的跨模块实例化：`LJ9.lean` 不导入任何 `Pure3DLJ8` 或 `UnconditionalSubclusters` 模块，其 `deletion_bound` 仍以显式前提 `hl` 接收子团簇下界（`deletion_bound_with_lj8` 把 Part I 总装结论作为显式参数 `hLJ8` 接收，只在外部重放入口 `Unconditional.lj9_deletion_bound_v4_unconditional` 中消去），内核中也不构造 `Replay` 项。两层验证口径绝不可混淆：Part I 是完整内核证明；Part II 仍是 Lean 条件总装加不嵌入内核的精确有理重放——**严禁把 $\mathrm{LJ}_9$ 写成纯 Lean 内核证明。**
+**合并后的关键数学闭环。** 在原独立 $\mathrm{LJ}_9$ 预印本中，唯一上游数学前提是保守界 $L_8\ge -19821489193/10^9$。在本合并旗舰中，Part I 的 100% 纯 Lean 4 无条件 $\mathrm{LJ}_8$ 定理（认证能量下端点 $-19.821489192154760636\ldots > -19.821489193$，裕度约 $8.45239\times10^{-10}$）连同已由纯 Lean 4 证毕的 $L_5,L_6,L_7$ 消除了原 $\mathrm{LJ}_9$ 唯一上游前提 $L_8$，从而使整篇论文的 $\mathrm{LJ}_8$ 与 $\mathrm{LJ}_9$ 均实现**零外部数学前提**。这一闭环分两层：5 个文件的迁移 `Unconditional/LJ9/` 层（命名空间 `LJ9GlobalMin`）不导入 Part I 模块，其 `deletion_bound` 仍以显式前提 `hl` 接收子团簇下界；顶层 `LJ9.lean`（命名空间 `FormalChemResearch.LJ9GlobalMin`）导入 Part I 的 `Assembly` 与 `SubclusterFloors`（经由后者传递导入 `UnconditionalSubclusters`），由 `lj8_floor_of_assembly` 导出 `lj9_l8_floor`，并在 `deletion_bound_with_lj8` 中用 Part I 的 $|S|=1,2,3$ 界消去 `hl`。模板入口 `Replay/Unconditional.lean.in` 再经 `lj9_deletion_bound_v4_unconditional` 在 Lean 内直接无下界前提关闭删除上界 $4,8,10$（其 `hLJ8` 参数由 `lj8_global_optimality_and_uniqueness_v4_unconditional` 提供）。删除上界之外的 $N=9$ 候选/重放层仍采用显式 `Replay` 接口，内核中不构造 `Replay` 项。两层验证口径绝不可混淆：Part I 是完整内核证明；Part II 仍是 Lean 条件总装加不嵌入内核的精确有理重放——**严禁把 $\mathrm{LJ}_9$ 写成纯 Lean 内核证明。**
 
-[论文 PDF](paper/main.pdf)（共 57 页） · [TeX 源码](paper/main.tex) · [English guide](README.md) · [v4 Lean 源码](../../lean/FormalChemResearch/LJ8GlobalMin/)（LJ8 与 LJ9 同属一个包：465 模块 / 150,043 行 / 1,860 定理 / 89 条 `#print axioms` 条目；`chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0`） · [LJ9 模块](../../lean/FormalChemResearch/LJ8GlobalMin/Unconditional/LJ9/)
+[论文 PDF](paper/main.pdf)（共 58 页） · [TeX 源码](paper/main.tex) · [English guide](README.md) · [v4 Lean 源码](../../lean/FormalChemResearch/LJ8GlobalMin/)（LJ8 与 LJ9 同属一个包：465 模块 / 150,043 行 / 1,860 定理 / 89 条 `#print axioms` 条目；`chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0`） · [LJ9 模块](../../lean/FormalChemResearch/LJ8GlobalMin/Unconditional/LJ9/)
 
 ## 整合来源
 
@@ -94,12 +94,12 @@ Li (2026, arXiv:2611.37098v1) 在小团簇能量界与直径端点方法上的�
 
 ### Lean 4.36 健全性总装
 
-v4 的 Part II Lean 套件位于 `FormalChemResearch.LJ8GlobalMin` 包内：顶层 `LJ9.lean`（350 行，15 条定理，命名空间 `FormalChemResearch.LJ9GlobalMin`）与迁移的 `Unconditional/LJ9/` 层（5 个模块，760 行，49 条定理，命名空间 `LJ9GlobalMin`）：`LJ9UpperAndWitness.lean`（89 行，6 条定理）、`RouteS2Separation.lean`（414 行，28 条定理）、`LJ9WeakGraph.lean`（141 行，11 条定理）、`LJ9AttainmentAndAssembly.lean`（108 行，4 条定理）、`Main.lean`（8 行，0 条定理）。源码不含 `sorry`、`native_decide` 或公理声明；包级 `Audit.lean` 含 89 条 `#print axioms` 条目（其中顶层 `LJ9.lean` 主定理 6 条、迁移 `Unconditional/LJ9/` 主定理 12 条），要求每条声明仅依赖 `{propext, Classical.choice, Quot.sound}`。编译与审计整包：`lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit` 或 `python3 -B scripts/verify.py lj8-global-optimality --in-tree-only`。
+v4 的 Part II Lean 套件位于 `FormalChemResearch.LJ8GlobalMin` 包内：顶层 `LJ9.lean`（350 行，14 条定理，命名空间 `FormalChemResearch.LJ9GlobalMin`）与迁移的 `Unconditional/LJ9/` 层（5 个模块，760 行，49 条定理，命名空间 `LJ9GlobalMin`）：`LJ9UpperAndWitness.lean`（89 行，6 条定理）、`RouteS2Separation.lean`（414 行，28 条定理）、`LJ9WeakGraph.lean`（141 行，11 条定理）、`LJ9AttainmentAndAssembly.lean`（108 行，4 条定理）、`Main.lean`（8 行，0 条定理）。源码不含 `sorry`、`native_decide` 或公理声明；包级 `Audit.lean` 含 89 条 `#print axioms` 条目（其中顶层 `LJ9.lean` 主定理 6 条、迁移 `Unconditional/LJ9/` 主定理 12 条），要求每条声明仅依赖 `{propext, Classical.choice, Quot.sound}`。编译与审计整包：`lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit` 或 `python3 -B scripts/verify.py lj8-global-optimality --in-tree-only`。
 
 **严格边界（不可夸大）：**
 
 - 主定理 `lj9_global_optimality_and_uniqueness` 形式为 `Replay Y R K basis → …`；Lean 内核内**没有构造 `Replay` 项**。独立纯 Python 标准库验证器核验用于满足这些字段的数学证书，Lean 内核核验的是蕴含关系。
-- `LJ9.lean` 不导入任何 `Pure3DLJ8` 或 `UnconditionalSubclusters` 模块；弱图删点定理 `deletion_bound` 仍以显式子团簇下界前提 `hl` 为条件，`deletion_bound_with_lj8` 从迁移的无条件子团簇下界消去 `L7`/`L6`，并把 Part I 总装结论作为显式参数 `hLJ8` 接收（只在外部重放入口 `Unconditional.lj9_deletion_bound_v4_unconditional` 中消去）。$L_5,L_6,L_7,L_8$ 是 Part I 中的纯 Lean 定理，用于数学论证与 Python 重放，并未在 LJ9 的 Lean 模块中实例化。
+- 5 个文件的迁移 `Unconditional/LJ9/` 层（命名空间 `LJ9GlobalMin`）不导入 Part I 模块；弱图删点定理 `deletion_bound` 仍以显式子团簇下界前提 `hl` 为条件，`deletion_bound_with_lj8` 从迁移的 Part I 子团簇下界消去 `hl`，并把 Part I 总装结论作为显式参数 `hLJ8` 接收。顶层 `LJ9.lean`（命名空间 `FormalChemResearch.LJ9GlobalMin`）导入 Part I 的 `Assembly` 与 `SubclusterFloors`（传递导入 `UnconditionalSubclusters`），由 `lj8_floor_of_assembly` 导出 `lj9_l8_floor` 并在 `deletion_bound_with_lj8` 中消去 `hl`；模板入口 `Replay/Unconditional.lean.in` 经 `lj9_deletion_bound_v4_unconditional` 在 Lean 内无条件关闭删除上界 $4,8,10$。删除上界之外，$L_5,L_6,L_7,L_8$ 也用于数学论证与 Python 重放。
 - `Bounds` 量词覆盖原点钉扎（等价于中心化）无碰撞**整个子水平集**，不只驻点集。紧致性可使用纯能量一致间距 $q_{ij}>1/2$ 与纯能量直径界 $D_9=623/256$；更紧的驻点分离 $r_{\min}=4479/5000$ 是第 1 层驻点结果，不是全子水平集界，只用于排除层。
 - 区域能量下界 $-24.103360433662242\ldots$（分离排除分支）与 $-24.11310786046397\ldots$（直径违例区域）是被排除区域上构型的能量下界，不是 $E_9$ 的全局下界；它们严格大于 $U_9$，故排除相应区域。
 - 真实驻点 $Y$ 的点群独立于见证坐标认证：在规范标号下，由 $\sigma_1=(0\,1)(2\,3)(6\,7)$ 与 $\sigma_2=(0\,2)(1\,3)(4\,5)$ 生成的 4 个图自同构全部通过 `core/localization.py` 的有序作用包含检查（重排后的距离区间落入以 160-bit 中心为中心、半宽 $2^{-40}$ 的 Krawczyk 盒）；固定三元组 $\{4,5,8\}$ 与 $\{6,7,8\}$ 不共线且 $|\operatorname{Aut}(G)|=4$，故点群恰为阶 4 的 $C_{2v}$。
@@ -121,25 +121,25 @@ v4 的 Part II Lean 套件位于 `FormalChemResearch.LJ8GlobalMin` 包内：顶�
 
 ### $\mathrm{LJ}_9$ 信任边界与 $L_8$ 闭环
 
-$N\le7$ 的三个子团簇下界 $L_5\ge-71123847/7812500$、$L_6=-3267/257$、$L_7\ge-165053841681/10^{10}$ 已在 Part I 的 `FormalChemResearch.LJ8GlobalMin`（`Unconditional/` 层：`Pure3DSubclusters`、`Pure3DLJ6`、`Pure3DLJ7`、`UnconditionalSubclusters`）中由纯 Lean 无条件证毕；不再依赖 Li (2026) 的任何小团簇常数。原独立 $\mathrm{LJ}_9$ 论文唯一的上游数学前提 $L_8\ge-19821489193/10^9$，现已在数学证明与 Python 重放所用常数层面由 Part I 的纯 Lean 定理消除：认证下端点 $-19.821489192154760636229140601244399040831505628955$ 比 $L_8=-19.821489193$ 高约 $8.45239\times10^{-10}$（合并版定理 2.1）。因此 $\mathrm{LJ}_8$ 与 $\mathrm{LJ}_9$ 均零外部数学前提。`LJ9` 模块不导入或实例化 Part I 的 `Pure3DLJ8` 或 `UnconditionalSubclusters` 模块，删点界仍以显式前提 `hl` 为条件，且内核不构造 `Replay` 项；Part II 的信任边界仍是 Lean 4.36 条件总装加精确有理重放。
+$N\le7$ 的三个子团簇下界 $L_5\ge-71123847/7812500$、$L_6=-3267/257$、$L_7\ge-165053841681/10^{10}$ 已在 Part I 的 `FormalChemResearch.LJ8GlobalMin`（`Unconditional/` 层：`Pure3DSubclusters`、`Pure3DLJ6`、`Pure3DLJ7`、`UnconditionalSubclusters`）中由纯 Lean 无条件证毕；不再依赖 Li (2026) 的任何小团簇常数。原独立 $\mathrm{LJ}_9$ 论文唯一的上游数学前提 $L_8\ge-19821489193/10^9$，现由 Part I 的纯 Lean 定理消除：认证下端点 $-19.821489192154760636229140601244399040831505628955$ 比 $L_8=-19.821489193$ 高约 $8.45239\times10^{-10}$（合并版定理 2.1）。因此 $\mathrm{LJ}_8$ 与 $\mathrm{LJ}_9$ 均零外部数学前提。顶层 `LJ9.lean` 导入 Part I 的 `Assembly` 与 `SubclusterFloors`（传递导入 `UnconditionalSubclusters`），并在 Lean 内关闭删除上界 $4,8,10$（`lj9_l8_floor`、`deletion_bound_with_lj8` 与 `Replay/Unconditional.lean.in` 中的 `lj9_deletion_bound_v4_unconditional`）；5 个文件的 `Unconditional/LJ9/` 层不导入 Part I，删点界仍以显式前提 `hl` 为条件。内核不构造 `Replay` 项；Part II 的信任边界仍是 Lean 4.36 条件总装加精确有理重放。
 
 ## 目录内容
 
-- `paper/main.tex` — 合并版论文源码（共 57 页）；`paper/main.pdf` — 编译 PDF；`paper/references.bib` — 合并去重后的参考文献。
+- `paper/main.tex` — 合并版论文源码（共 58 页）；`paper/main.pdf` — 编译 PDF；`paper/references.bib` — 合并去重后的参考文献。
 - `paper/formalchem-paper.sty` — 与 `templates/formalchem-paper.sty` 逐字节一致的样式副本。
-- `paper/figures/` — 两篇合并的全部图源：`fig_unified_architecture.tex`（统一五层架构）、`fig_lj8_architecture.tex`（Part I 架构）、`fig_lj9_architecture.tex`（Part II 架构，$L_8$ 标为由 Part I 证明并在数学/重放常数层面消除外部前提；主定理以「Lean 条件总装 + Python 精确有理重放」组合样式标示）。
+- `paper/figures/` — 两篇合并的全部图源：`fig_unified_architecture.tex`（统一五层架构）、`fig_lj8_architecture.tex`（Part I 架构）、`fig_lj9_architecture.tex`（Part II 架构，$L_8$ 标为由 Part I 证明并由顶层 `LJ9.lean` 经 `lj9_l8_floor` 与 `lj9_deletion_bound_v4_unconditional` 在 Lean 内关闭删除上界；主定理以「Lean 条件总装 + Python 精确有理重放」组合样式标示）。
 - `README.md`、`README.zh-CN.md` — 本导读与英文导读。
 - [`../../lean/FormalChemResearch/LJ8GlobalMin/`](../../lean/FormalChemResearch/LJ8GlobalMin/) — v4 Lean 包（Stage 1 根模块、`Unconditional/`、`Replay/`、`tools/`、`Audit.lean`）。
 - [`../../lean/FormalChemResearch/LJ8GlobalMin/LJ9.lean`](../../lean/FormalChemResearch/LJ8GlobalMin/LJ9.lean) 与 [`Unconditional/LJ9/`](../../lean/FormalChemResearch/LJ8GlobalMin/Unconditional/LJ9/) — Part II Lean 模块（`LJ9.lean`、`LJ9UpperAndWitness.lean`、`RouteS2Separation.lean`、`LJ9WeakGraph.lean`、`LJ9AttainmentAndAssembly.lean`、`Main.lean`）。
 
 ## 按问题阅读正文
 
-以下页码按最终编译 PDF（共 57 页）实测。
+以下页码按最终编译 PDF（共 58 页）实测。
 
 - **为什么需要五层架构、主定理是什么、$L_8$ 闭环如何消除外部前提？** §1（第 6–11 页），定理 1.1、图 1（第 8 页）、表 1（第 9 页）、表 2（第 10 页）、§1.3 $L_8$ 闭环；§1.5 来源与路线图第 9–11 页。
 - **Part I — $\mathrm{LJ}_8$：** Part I 摘要与 §2 主定理与证明架构（图 2，第 14 页）第 12–15 页；§3 设定、存在性与形式总装第 15–16 页；§4 第 1 层见证、刚性与精确能量（表 3，第 17 页）第 16–20 页；§5 第 2 层分离与直径第 20–23 页；§6 第 3 层弱图普查第 23 页；§7 第 4 层非候选排除（表 4，第 25 页）第 24–26 页；§8 第 5 层候选外域与总装第 26 页；§9 形式验证、信任边界、审计与复现（表 5–7，第 27–29 页）第 26–31 页；§10 讨论第 31 页。
 - **Part II — $\mathrm{LJ}_9$：** Part II 摘要与 §11 主定理与证明架构（图 3，第 35 页）第 32–35 页；§12 设定、存在性与 Lean 总装接口第 35–38 页；§13 验证总览与信任边界（表 8–9，第 38–40 页）第 38–39 页；§14 第 1 层分离与直径（表 10，第 41 页）第 39–41 页；§15 第 2 层弱图普查（表 11，第 42 页）第 41–42 页；§16 第 3 层候选局部化、Krawczyk 区间、21 维刚性切片与粘合（表 12–13，第 43–44 页）第 42–45 页；§17 L4–L5 精确排除与阈值细化（表 14–15，第 46–47 页）第 45–47 页；§18 Lean 4 形式验证（表 16，第 48 页）第 47–49 页；§19 复现、归档与讨论第 49–50 页。
-- **附录：** A $\mathrm{LJ}_8$ 精确有理数据第 51 页；B $\mathrm{LJ}_8$ Lean 声明清单第 51–53 页；C $\mathrm{LJ}_9$ 精确有理数据第 53 页；D $\mathrm{LJ}_9$ 源码目录与重放映射第 53–55 页（表 17，第 54 页）；E $\mathrm{LJ}_9$ Lean 声明清单第 55–56 页；参考文献第 56–57 页。
+- **附录：** A $\mathrm{LJ}_8$ 精确有理数据第 52 页；B $\mathrm{LJ}_8$ Lean 声明清单第 52–53 页；C $\mathrm{LJ}_9$ 精确有理数据第 54 页；D $\mathrm{LJ}_9$ 源码目录与重放映射第 54–55 页（表 17，第 55 页）；E $\mathrm{LJ}_9$ Lean 声明清单第 56 页；参考文献第 57–58 页。
 
 ## 复现
 

@@ -73,7 +73,7 @@ An Unconditional Lean~4 Kernel Proof\\ and a Certified Whole-Box Replay}}
 \small \PaperAffiliation\\[2pt]
 \small \texttt{\PaperEmail}}
 
-\date{Consolidated edition (Version 5)}
+\date{Consolidated edition (v4.0.0)}
 
 \fcPaperMeta{
   slug=lj8-global-optimality,
@@ -145,18 +145,23 @@ certificates and a $41$-node candidate exterior tree, with $0$ failures and
 $0$ open leaves in $1{,}714.8$~s wall-clock (28 min 34.8 s, $15.049$ CPU
 hours, $32$ CPU workers, $0$ GPU). Crucially, the sole upstream mathematical
 premise of the standalone $N=9$ paper---the conservative bound
-$L_8\ge-19821489193/10^9$---is now eliminated at the level of the
-mathematical proof and of the constants used by the replay: Part~I's
+$L_8\ge-19821489193/10^9$---is now eliminated: Part~I's
 pure-Lean theorem proves the stronger certified energy lower endpoint
 $-19.821489192154760636\ldots$, exceeding $-19.821489193$ by
 $8.45239\ldots\times10^{-10}$, together with the pure-Lean bounds
-$L_5,L_6,L_7$. Hence both clusters are proved with zero external mathematical
-premises. The two parts retain distinct, explicitly separated verification
-tiers: Part~I is a 100\% kernel-checked proof, whereas Part~II is a
-kernel-checked soundness assembly coupled to an exact-rational replay that is
-not embedded in the kernel; the \code{LJ9GlobalMin} modules do not import or
-instantiate the Part~I Lean development, and no \code{Replay} term is
-constructed in the kernel.
+$L_5,L_6,L_7$; the top-level \code{LJ9.lean} imports Part~I's
+\code{Assembly} and \code{SubclusterFloors} (hence transitively
+\code{UnconditionalSubclusters}) and closes the deletion bound in Lean via
+\code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8} and the replay entry
+\code{Unconditional.lj9\_deletion\_bound\_v4\_unconditional}. Hence both
+clusters are proved with zero external mathematical premises. The two parts
+retain distinct, explicitly separated verification tiers: Part~I is a 100\%
+kernel-checked proof, whereas Part~II is a kernel-checked soundness assembly
+coupled to an exact-rational replay that is not embedded in the kernel; the
+five-file migrated \code{Unconditional/LJ9/} layer (namespace
+\code{LJ9GlobalMin}) does not import Part~I, the $N=9$ candidate and replay
+layers beyond the deletion bound keep an explicit \code{Replay} interface, and
+no \code{Replay} term is constructed in the kernel.
 
 \smallskip
 \noindent\textbf{Keywords:} Lennard--Jones clusters $\cdot$ exact global
@@ -200,14 +205,18 @@ a sublevel-wide bound (\code{Bounds} uses the energy-only separation
 $q_{ij}>1/2$ and diameter $D_9=623/256$); the separation-exclusion and
 diameter-violation region energy lower bounds exclude those violated regions
 rather than bounding $E_9$ globally. The former upstream premise
-$L_8\ge-19821489193/10^9$ is eliminated at the mathematical-proof and
-replay-constant level by Part~I's pure-Lean theorem (certified lower endpoint
+$L_8\ge-19821489193/10^9$ is eliminated by Part~I's pure-Lean theorem
+(certified lower endpoint
 $-19.821489192154760636\ldots>-19.821489193$), together with the pure-Lean
-bounds $L_5,L_6,L_7$; thus no external mathematical premise remains for
-either cluster, while the Tier~II boundary remains Lean conditional assembly
-plus exact-rational replay. The \code{LJ9GlobalMin} Lean modules do not import
-or instantiate the Part~I \code{LJ8GlobalMin} development, and no
-\code{Replay} term is constructed in the kernel.
+bounds $L_5,L_6,L_7$; the top-level \code{LJ9.lean} imports Part~I's
+\code{Assembly} and \code{SubclusterFloors} (transitively
+\code{UnconditionalSubclusters}) and discharges the deletion bound in Lean
+(\code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8}, and
+\code{Unconditional.lj9\_deletion\_bound\_v4\_unconditional}). Thus no
+external mathematical premise remains for either cluster, while the Tier~II
+boundary remains Lean conditional assembly plus exact-rational replay. The
+five-file migrated \code{Unconditional/LJ9/} layer does not import Part~I, and
+no \code{Replay} term is constructed in the kernel.
 \end{fcVerificationBox}
 
 \tableofcontents
@@ -423,22 +432,36 @@ $L_5=-71123847/7812500$, $L_6=-3267/257$ and
 $L_7=-165053841681/10^{10}$, proved in \code{FormalChemResearch.LJ8GlobalMin} and
 re-exported by \code{UnconditionalSubclusters}. These constants are the ones
 used by the mathematical argument and by the Python replay of Part~II.
-Crucially, this is a \emph{mathematical and replay-constant} elimination, not
-a cross-module Lean proof: the \code{LJ9} development does not
-import or instantiate \code{Pure3DLJ8} or \code{UnconditionalSubclusters};
-its weak-graph deletion theorem \code{deletion\_bound} still takes the
-subcluster floor as an explicit hypothesis \code{hl}, and no \code{Replay}
-term is constructed in the kernel. Thus no external mathematical premise
-enters either part, and the two verification tiers remain exactly as
-described.
+This elimination is carried out at two levels.  In the five-file migrated
+\code{Unconditional/LJ9/} layer (namespace \code{LJ9GlobalMin}) no Part~I
+module is imported and no Part~I theorem is instantiated; its weak-graph
+deletion theorem \code{deletion\_bound} takes the subcluster floor as an
+explicit hypothesis \code{hl}.  In the top-level \code{LJ9.lean} (namespace
+\code{FormalChemResearch.LJ9GlobalMin}) Part~I is imported directly: it
+imports \code{LJ8GlobalMin.Assembly} and \code{LJ8GlobalMin.SubclusterFloors}
+(which imports \code{Unconditional.UnconditionalSubclusters}), derives
+\code{lj9\_l8\_floor} from \code{lj8\_floor\_of\_assembly}, and uses Part~I's
+$|S|=1,2,3$ bounds in \code{deletion\_bound\_with\_lj8} to discharge the
+\code{hl} hypothesis of \code{deletion\_bound}.  The template entry
+\code{Replay/Unconditional.lean.in} then closes the deletion caps $4,8,10$
+unconditionally inside Lean via
+\code{lj9\_deletion\_bound\_v4\_unconditional}, whose argument
+\code{hLJ8} is supplied by
+\code{lj8\_global\_optimality\_and\_uniqueness\_v4\_unconditional}.  Beyond
+the deletion bound, the $N=9$ candidate and replay layers keep the explicit
+\code{Replay} interface, and no \code{Replay} term is constructed in the
+kernel.  Thus no external mathematical premise enters either part, and the
+two verification tiers remain exactly as described.
 
 This closure does \emph{not} change the verification tier of Part~II.
 Eliminating $L_8$ removes the last non-Lean mathematical premise, but the
 $N=9$ numerical layers remain verified by the public pure-Python
 standard-library exact-rational replay, and the Lean kernel still checks only
 the conditional assembly with an explicit \code{Replay} hypothesis; no
-\code{Replay} term is constructed in the kernel, and the \code{LJ9} modules do
-not import the Part~I Lean development. Likewise, the Layer~1
+\code{Replay} term is constructed in the kernel.  Only the five-file
+\code{Unconditional/LJ9/} layer avoids importing Part~I, whereas the top-level
+\code{LJ9.lean} imports \code{Assembly} and \code{SubclusterFloors} and
+discharges the deletion bound in Lean. Likewise, the Layer~1
 stationary separation $r_{\min}>4479/5000$ is not a sublevel-wide bound:
 \code{Bounds} quantifies over the whole collision-free sublevel set and uses
 the energy-only separation $q_{ij}>1/2$ and diameter $D_9=623/256$, while the
@@ -488,7 +511,7 @@ weak-graph census & $24{,}821{,}333$ labelled / $1{,}501$ classes $\to1{,}056$ (
 non-candidate exclusion & $1{,}055$ kernel-checked trees; $8{,}597$ nodes; $4{,}826$ leaves & $8{,}863$ graphs $=8{,}790+73$; $109{,}176$ certificates \\
 candidate exterior & $248$ splits, $249$ leaves, $0$ open; mask $153240326$ & $41$ nodes, $20$ splits, $20+1$ leaves, $0$ open; mask \code{78223701} \\
 verification tier & \textbf{100\% Full Lean Kernel} (zero Python trust) & \textbf{Lean~4.36 soundness assembly + pure-stdlib exact-rational replay} \\
-external mathematical premises & none & none ($L_5,L_6,L_7,L_8$ pure Lean in Part~I; mathematical/replay-constant elimination, no cross-module Lean import) \\
+external mathematical premises & none & none ($L_5,L_6,L_7,L_8$ pure Lean in Part~I; deletion bound discharged in Lean by top-level \code{LJ9.lean} importing Part~I; remaining $N=9$ layers via explicit \code{Replay} interface) \\
 public archive & Zenodo DOI \ReplayDOI{} (\code{lj8\_certificates\_v2.tar.gz}) & Zenodo DOI \LJnineDOI{} (\code{lj9\_certificates\_v1.tar.gz}) \\
 \bottomrule
 \end{tabularx}
@@ -507,12 +530,12 @@ tiers are distinct and neither upgrades the other.}
 \toprule
 aspect & Part~I: $\mathrm{LJ}_8$ (\emph{Full Lean Kernel}) & Part~II: $\mathrm{LJ}_9$ (\emph{Lean assembly + replay}) \\
 \midrule
-trusted base & Lean~4.36.0 kernel, Mathlib v4.36.0, in-repository Lean sources; generated tree-shard terms are compiled and re-checked by the same kernel & Lean~4.36.0 kernel (conditional assembly), the six-module development, and the public pure-Python standard-library exact-rational verifier \\
+trusted base & Lean~4.36.0 kernel, Mathlib v4.36.0, in-repository Lean sources; generated tree-shard terms are compiled and re-checked by the same kernel & Lean~4.36.0 kernel (conditional assembly), the top-level \code{LJ9.lean} plus five-file \code{Unconditional/LJ9/} layer, and the public pure-Python standard-library exact-rational verifier \\
 what the kernel handles & all five layers: witness, Krawczyk/Banach stationarity, $C_s$ symmetry, energy interval, rigidity; separation and diameter; census and deletion; all $1{,}055$ trees and $249$ candidate-exterior leaves; end-to-end theorem & rational witness and \code{DifferentiableAt} at collision-free points; existence/compactness conditional on \code{Bounds}; stationary force/virial, dilation, shifted-floor algebra; weak-graph equivariance, weak-edge cap $13$, deletion caps $(4,8,10)$ conditional on floors; conditional assembly \texttt{Replay Y R K basis} $\to$ conclusion \\
 external computation & untrusted Python generator emits Lean proof terms from Zenodo v2 archive; independent Python cross-check ($434.69$~s, $0$ failures, $0$ open leaves) is evidence only, never a premise & whole-box pure-Python replay of L1--L5: $8{,}863/8{,}863$ graphs, $109{,}176$ certificates, $0$ failures, $0$ open leaves, $1{,}714.798$~s wall-clock, $32$ workers, $0$ GPU; no sampling, no floating-point decision \\
 is a \code{Replay} term built in the kernel? & not applicable & \textbf{no}; \code{lj9\_global\_optimality\_and\_uniqueness} is \texttt{Replay Y R K basis $\to\ldots$}, and the kernel checks only the implication \\
 scope caveats & uniqueness is for global minimisers, not the whole sublevel; energy is certified by interval, not closed-form coordinates & Layer~1 $r_{\min}>4479/5000$ is stationary, not sublevel-wide; \code{Bounds} uses energy-only $q_{ij}>1/2$ and $D_9=623/256$; region energy lower bounds exclude violated regions, not global lower bounds on $E_9$ \\
-external mathematical premises & none & none; the former upstream $L_8\ge-19821489193/10^9$ is eliminated at the mathematical/replay-constant level by Part~I's pure-Lean theorem, with $L_5,L_6,L_7$ pure Lean; \code{LJ9GlobalMin} does not import \code{LJ8GlobalMin} \\
+external mathematical premises & none & none; the former upstream $L_8\ge-19821489193/10^9$ is eliminated by Part~I's pure-Lean theorem, with $L_5,L_6,L_7$ pure Lean, and the deletion bound is discharged in Lean by top-level \code{LJ9.lean} (which imports Part~I); the five-file \code{Unconditional/LJ9/} layer does not import Part~I \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -534,12 +557,14 @@ snapshot of both standalone studies is preserved at git tag
 consolidated monograph is hosted in the study directory
 \code{studies/lj8-global-optimality/}. Relative to the standalone papers, the
 substantive new contribution is the elimination of the former sole upstream
-premise $L_8$ of Part~II, at the mathematical-proof and replay-constant
-level, via \cref{eq:consolidated-L8-closure}: Part~I's unconditional kernel
-proof proves a strictly stronger lower bound, so both clusters are now
-established with zero external mathematical premises. The \code{LJ9GlobalMin}
-Lean modules still do not import the Part~I development and construct no
-\code{Replay} term.
+premise $L_8$ of Part~II via \cref{eq:consolidated-L8-closure}: Part~I's
+unconditional kernel proof proves a strictly stronger lower bound, the
+top-level \code{LJ9.lean} imports Part~I's \code{Assembly} and
+\code{SubclusterFloors} and closes the deletion bound in Lean, and the
+remaining $N=9$ replay layers keep the explicit \code{Replay} interface; both
+clusters are now established with zero external mathematical premises. The
+five-file \code{Unconditional/LJ9/} layer does not import Part~I, and no
+\code{Replay} term is constructed in the kernel.
 
 \paragraph{Relation to prior work.}
 Rigorous finite-cluster results are recent. \citet{kuznetsov2025} improved
@@ -568,8 +593,9 @@ discussion. Part~II
 main theorem and architecture; setting, existence, and the Lean assembly
 interface; verification summary and trust boundary; Layer~1 separation and
 diameter; Layer~2 census; Layer~3 the unique $C_{2v}$ candidate and gluing;
-Layers~L4--L5 individual-graph exclusion and threshold refinement; the six
-Lean modules and what the kernel does and does not check; and reproduction,
+Layers~L4--L5 individual-graph exclusion and threshold refinement; the
+top-level \code{LJ9.lean} and the five-file \code{Unconditional/LJ9/} layer
+and what the kernel does and does not check; and reproduction,
 archival package, and discussion. Appendices~\ref{lj8:app:data}--\ref{lj9:app:lean}
 collect exact rational data, archive-path mappings, and declaration
 inventories for both parts.
@@ -599,19 +625,22 @@ of width $2\times10^{-48}$.
 The proof has no external mathematical premises. Every layer is discharged by
 the Lean~4.36.0 kernel with no \texttt{sorry}, no \texttt{native\_decide}, no
 custom axioms, and only the three standard axioms. The in-repository
-development comprises $118$ core $\LJ_8$ modules ($125{,}722$ lines), $85$
-unconditional three-dimensional subcluster modules ($11{,}404$ lines), and
-the four registered core modules; a further $1{,}636$ tree-shard modules and
-$27$ summary batches are generated from the public Zenodo certificate data by
-an untrusted script and are then compiled and audited by the real Lean~4.36.0
-kernel, which checks every row, scalar bound, and residual. A clean full build
-of all $1{,}779$ modules took $19.021$ CPU hours, $1$~h~$31$~min~$24$~s
-wall-clock on $16$ cores, with $0$ GPU, and audited $156{,}995$ declarations
-with $1{,}055/1{,}055$ trees and zero non-standard dependencies. A subsequent
-mainline audit (commit \texttt{126a6621}), reusing the trees and assembly
-cache and adding the $22$-line unconditional entry module, audits $1{,}854$
-modules and $165{,}310$ declarations; the end-to-end theorem depends on
-$163{,}187$ project declarations and only the three standard axioms. The
+v4.0.0 development comprises $465$ modules ($150{,}043$ lines,
+$1{,}860$ theorem/lemma declarations): $17$ Stage~1 root modules
+($4{,}510$ lines), $444$ migrated unconditional modules under
+\code{Unconditional/} ($145{,}057$ lines, including \code{Pure3DLJ8} with
+$331$ modules), $3$ replay-framework modules under \code{Replay/}
+($461$ lines), and one pilot module under \code{tools/}; the package
+\code{Audit.lean} carries $89$ \texttt{\#print axioms} entries. In the v4
+replay verification, all $1{,}055/1{,}055$ trees were regenerated and
+re-checked by the Lean~4.36.0 kernel from the public Zenodo certificate data
+by an untrusted script, and the combined audit covered $2{,}061$ modules and
+$166{,}688$ declarations with zero non-standard dependencies. Earlier v3
+audit records are retained for provenance: a clean full build of $1{,}779$
+modules in $19.021$ CPU hours ($1$~h~$31$~min~$24$~s wall-clock on $16$
+cores, $0$ GPU) auditing $156{,}995$ declarations, and a mainline audit
+(commit \texttt{126a6621}) of $1{,}854$ modules and $165{,}310$
+declarations. The
 public Zenodo v2 archive and its standard-library Python verifier
 ($434.69$~s) are retained as the certificate input dataset and as an
 independent cross-check; they are not part of the trust base. Prior work of Li
@@ -2182,7 +2211,7 @@ $-24.113360433647181097\ldots$.
 
 The proof combines a conditional Lean~4.36.0 assembly with a public,
 solver-free whole-box replay. The v4 Lean suite is the top-level
-\code{LJ9.lean} ($350$ lines, $15$ theorems) together with the migrated
+\code{LJ9.lean} ($350$ lines, $14$ theorems) together with the migrated
 \code{Unconditional/LJ9/} layer ($5$ modules, $760$ lines, $49$ theorems), both
 inside \code{lean/FormalChemResearch/LJ8GlobalMin/}: a rational collision-free
 witness $\code{c2vConfig}$ with $\Enine<\Unine=-24113360433/10^9$,
@@ -2211,16 +2240,21 @@ $L_5,L_6,L_7$ are kernel-verified in pure Lean in the companion
 \code{LJ8GlobalMin} development (Part~I) and use only
 \texttt{[propext, Classical.choice, Quot.sound]}; the eight-particle bound
 $L_8\ge-19821489193/10^9$, which was the sole upstream premise of the
-standalone $\mathrm{LJ}_9$ paper, is now eliminated at the mathematical-proof
-and replay-constant level by Part~I's pure-Lean theorem (whose certified energy
-lower endpoint
+standalone $\mathrm{LJ}_9$ paper, is now eliminated by Part~I's pure-Lean
+theorem (whose certified energy lower endpoint
 $-19.821489192154760636229140601244399040831505628955$ exceeds $L_8$ by
 $\approx8.45239\times10^{-10}$). Thus no external mathematical premise remains.
-The \code{LJ9GlobalMin} Lean modules do not import or instantiate
-\code{LJ8GlobalMin} (their deletion theorem still takes its floor as an
-explicit hypothesis \code{hl}), and no \code{Replay} term is constructed in the
-kernel; the Part~II trust boundary remains the Lean~4.36 conditional assembly
-together with the exact-rational five-layer replay.
+The five-file migrated \code{Unconditional/LJ9/} layer (namespace
+\code{LJ9GlobalMin}) does not import Part~I and its deletion theorem still
+takes its floor as an explicit hypothesis \code{hl}; the top-level
+\code{LJ9.lean} (namespace \code{FormalChemResearch.LJ9GlobalMin}) imports
+Part~I's \code{Assembly} and \code{SubclusterFloors} (transitively
+\code{UnconditionalSubclusters}) and closes the deletion bound $4,8,10$ in
+Lean via \code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8} and
+\code{lj9\_deletion\_bound\_v4\_unconditional} in
+\code{Replay/Unconditional.lean.in}. No \code{Replay} term is constructed in
+the kernel; the Part~II trust boundary remains the Lean~4.36 conditional
+assembly together with the exact-rational five-layer replay.
 
 \section{Main Theorem and Proof Architecture for \texorpdfstring{$\mathrm{LJ}_9$}{LJ9}}
 \label{lj9:sec:intro}
@@ -2265,15 +2299,18 @@ In contrast with the standalone $N=8$ proof, the subcluster bounds
 $L_5,L_6,L_7$ are kernel-verified in pure Lean in the
 \code{FormalChemResearch.LJ8GlobalMin} development of Part~I, and the conservative
 eight-particle lower bound $L_8$ extracted from the $\mathrm{LJ}_8$ theorem
-is likewise eliminated at the mathematical-proof and replay-constant level by
-Part~I's pure-Lean theorem (\cref{lj8:thm:main}).  Consequently no external
-mathematical premise enters the $N=9$ proof either: the
-\code{LJ9} development does not import or instantiate
-the Part~I \code{Pure3DLJ8} or \code{UnconditionalSubclusters} modules, its
-deletion theorem remains conditional on an explicit floor hypothesis, and no
-\code{Replay} term is constructed in the kernel; the $N=9$ trust boundary consists of the Lean~4.36 conditional
-assembly and the exact-rational five-layer replay, not of any unproved
-analytic input.
+is likewise eliminated by Part~I's pure-Lean theorem
+(\cref{lj8:thm:main}).  Consequently no external mathematical premise enters
+the $N=9$ proof either: the top-level \code{LJ9.lean} imports Part~I's
+\code{Assembly} and \code{SubclusterFloors} (transitively
+\code{UnconditionalSubclusters}) and discharges the deletion bound in Lean
+via \code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8} and
+\code{lj9\_deletion\_bound\_v4\_unconditional}; the five-file migrated
+\code{Unconditional/LJ9/} layer does not import Part~I and its
+\code{deletion\_bound} remains conditional on the explicit floor hypothesis
+\code{hl}; and no \code{Replay} term is constructed in the kernel.  The $N=9$
+trust boundary consists of the Lean~4.36 conditional assembly and the
+exact-rational five-layer replay, not of any unproved analytic input.
 
 \begin{theorem}[Global optimality and uniqueness for $\LJ_9$]
 \label{lj9:thm:main}
@@ -2507,16 +2544,21 @@ lower bounds
 \end{equation}
 The first three are proved unconditionally in pure Lean in
 \code{FormalChemResearch.LJ8GlobalMin} (see \cref{lj9:sec:trust}), and $L_8$ is the
-conservative bound $L_8\ge-19821489193/10^9$ eliminated at the
-mathematical-proof and replay-constant level by Part~I's pure-Lean theorem
-(\cref{lj8:thm:main}; its certified energy lower endpoint
+conservative bound $L_8\ge-19821489193/10^9$ supplied by Part~I's pure-Lean
+theorem (\cref{lj8:thm:main}; its certified energy lower endpoint
 $-19.821489192154760636\ldots$ exceeds $-19.821489193$ by
 $8.45239\ldots\times10^{-10}$).  Thus all four floors are supplied by
 pure-Lean theorems (L5,L6,L7 directly in \code{LJ8GlobalMin}; L8 via Part~I)
-and no external premise remains.  The \code{LJ9GlobalMin} Lean modules do not
-import or instantiate these Part~I theorems; \code{deletion\_bound} consumes
-the floor as an explicit hypothesis in the Lean kernel, while the concrete
-constants are used in the mathematical argument and the Python replay.  Up to
+and no external premise remains.  In the Lean development, the five-file
+\code{Unconditional/LJ9/} layer does not import Part~I and its
+\code{deletion\_bound} consumes the floor as an explicit hypothesis
+\code{hl}; the top-level \code{LJ9.lean} imports Part~I's \code{Assembly} and
+\code{SubclusterFloors} and discharges \code{hl} in
+\code{deletion\_bound\_with\_lj8}, and the template entry
+\code{Replay/Unconditional.lean.in} closes the deletion bound $4,8,10$
+unconditionally in Lean (\code{lj9\_deletion\_bound\_v4\_unconditional}),
+while the concrete constants also enter the mathematical argument and the
+Python replay.  Up to
 $k\leftrightarrow 9-k$, the four
 partition types $k\in\{1,2,3,4\}$ give
 \begin{equation}
@@ -2699,21 +2741,24 @@ and $15.049$ CPU hours on 32 workers.
 \renewcommand{\arraystretch}{1.1}
 \caption{Trust boundary of Part~II.  The numerical arithmetic of Layers
 L1--L5 is outside Lean but entirely inside exact rational Python arithmetic
-(stdlib only).  The former upstream premise $L_8$ is eliminated at the
-mathematical-proof and replay-constant level by Part~I's pure-Lean theorem,
-together with all $N\le7$ floors; no external mathematical premise remains.
-The Lean kernel still checks only the conditional assembly with an explicit
-\code{Replay} hypothesis; the \code{LJ9GlobalMin} modules do not import or
-instantiate \code{LJ8GlobalMin}, and the deletion caps remain conditional on
-the floor hypothesis \code{hl}.}
+(stdlib only).  The former upstream premise $L_8$ is eliminated by Part~I's
+pure-Lean theorem, together with all $N\le7$ floors; the top-level
+\code{LJ9.lean} imports Part~I's \code{Assembly} and \code{SubclusterFloors}
+and discharges the deletion caps $4,8,10$ in Lean
+(\code{deletion\_bound\_with\_lj8} and
+\code{lj9\_deletion\_bound\_v4\_unconditional}), so no external mathematical
+premise remains.  The five-file \code{Unconditional/LJ9/} layer does not
+import Part~I and keeps the floor hypothesis \code{hl}, and the Lean kernel
+still checks the main theorem only conditionally with an explicit
+\code{Replay} hypothesis.}
 \label{lj9:tab:trust}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.55cm}@{}}
 \toprule
 Component & What is checked & Limits and relation to replay \\
 \midrule
-(A) Lean 4.36.0 kernel (\code{LJ9.lean} $350$ lines / $15$ theorems; migrated \code{Unconditional/LJ9/} $5$ modules, $760$ lines, $49$ theorems) & Rational witness \code{c2vConfig} collision-free and below $\Unine$; existence/compactness (\code{attain}, \code{sublevel\_compact}) conditional on \code{Bounds}; symmetry invariance; \code{DifferentiableAt} (\code{lj9\_diff}); stationary force/virial algebra; dilation and shifted floors; weak-graph equivariance/canonicalisation; weak-edge cap $13$; vertex-deletion caps $(4,8,10)$ conditional on floors; conditional assembly \code{lj9\_global\_optimality\_and\_uniqueness}, which takes an explicit \code{Replay} hypothesis; \code{deletion\_bound\_with\_lj8} takes the Part~I assembly conclusion \code{hLJ8} as an explicit argument & Does not construct a \code{Replay} term, the stationary point, Krawczyk/Hessian certificates, or the weak-graph census; does not check the $8{,}863$ non-candidate weak graphs ($109{,}176$ exclusion certificates in the non-candidate replay layers).  Every audited declaration depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\code{Audit.lean}); source contains no \texttt{sorry}, \texttt{native\_decide}, or axiom declarations. \\
+(A) Lean 4.36.0 kernel (\code{LJ9.lean} $350$ lines / $14$ theorems; migrated \code{Unconditional/LJ9/} $5$ modules, $760$ lines, $49$ theorems) & Rational witness \code{c2vConfig} collision-free and below $\Unine$; existence/compactness (\code{attain}, \code{sublevel\_compact}) conditional on \code{Bounds}; symmetry invariance; \code{DifferentiableAt} (\code{lj9\_diff}); stationary force/virial algebra; dilation and shifted floors; weak-graph equivariance/canonicalisation; weak-edge cap $13$; vertex-deletion caps $(4,8,10)$, discharged in Lean via \code{deletion\_bound\_with\_lj8} from Part~I's $|S|=1,2,3$ bounds and \code{lj9\_l8\_floor} (top-level \code{LJ9.lean} imports Part~I's \code{Assembly} and \code{SubclusterFloors}) and unconditionally via \code{lj9\_deletion\_bound\_v4\_unconditional} in \code{Replay/Unconditional.lean.in}; conditional assembly \code{lj9\_global\_optimality\_and\_uniqueness}, which takes an explicit \code{Replay} hypothesis & Does not construct a \code{Replay} term, the stationary point, Krawczyk/Hessian certificates, or the weak-graph census; does not check the $8{,}863$ non-candidate weak graphs ($109{,}176$ exclusion certificates in the non-candidate replay layers).  Every audited declaration depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\code{Audit.lean}); source contains no \texttt{sorry}, \texttt{native\_decide}, or axiom declarations. \\
 (B) Exact rational replay (stdlib Python, \code{verify\_lj9.py}) & Layers L1--L5: separation/diameter boxes, graph census, Krawczyk + rigidity certificates, $109{,}176$ dual/Farkas certificates, whole-tree coverage, strict margins; no floating-point decision; no sampling & Archive \code{lj9\_certificates\_v1}: $27{,}382$ files ($\approx7.09$~GiB), \code{manifest\_sha256.json} covers $27{,}377$ core inputs and scripts; replay does not import Clarabel, NumPy or SciPy (\code{clarabel\_imported=false}), \code{sha256\_verified=true}; reference run: 0 failures, 0 open leaves, 32 workers, $1{,}714.798$~s ($15.049$ CPU h). \\
-(C) $N=8$ floor $L_8$ (proved in Part~I) & $L_8\ge -19821489193/10^9$, conservative by $\approx8.45239\times10^{-10}$ from the Part~I energy lower endpoint \code{-19.821489192154760636229140601244399040831505628955} & Proved unconditionally inside the Lean kernel by Part~I (\cref{lj8:thm:main}); eliminated as an external premise at the mathematical-proof and replay-constant level; \code{LJ9GlobalMin} does not import or instantiate it, and the deletion caps remain conditional on \code{hl}. Used here for the deletion floor of one-vertex subsets, diameter lower bound, and existence split.  No $\mathrm{LJ}_9$ certificate is imported. \\
+(C) $N=8$ floor $L_8$ (proved in Part~I) & $L_8\ge -19821489193/10^9$, conservative by $\approx8.45239\times10^{-10}$ from the Part~I energy lower endpoint \code{-19.821489192154760636229140601244399040831505628955} & Proved unconditionally inside the Lean kernel by Part~I (\cref{lj8:thm:main}); discharged in the top-level \code{LJ9.lean} via \code{lj9\_l8\_floor} from Part~I's \code{lj8\_floor\_of\_assembly} (imported through \code{Assembly} and \code{SubclusterFloors}), and used to close the deletion caps $4,8,10$ unconditionally in \code{Replay/Unconditional.lean.in} (\code{lj9\_deletion\_bound\_v4\_unconditional}); the five-file \code{Unconditional/LJ9/} layer does not import Part~I and keeps \code{hl}. Used here for the deletion floor of one-vertex subsets, diameter lower bound, and existence split.  No $\mathrm{LJ}_9$ certificate is imported. \\
 (D) Pure Lean $N\le7$ floors (Part~I) & $L_5\ge-71123847/7812500$, $L_6=-3267/257$, $L_7\ge-165053841681/10^{10}$ & \code{Unconditional/Pure3DSubclusters}, \code{Pure3DLJ6}, \code{Pure3DLJ7}, \code{UnconditionalSubclusters}; no \texttt{sorry}/\texttt{native\_decide}; standard axioms only.  No Li~(2026) premise is used. \\
 \bottomrule
 \end{tabularx}
@@ -2724,14 +2769,14 @@ emphasis.  First, the Lean kernel proves the rational witness and the
 conditional assembly, and also proves the general force, virial, dilation,
 weak-graph and deletion algebra; it does not embed the replay arithmetic of
 the 109,176 certificates.  Second, the former non-Lean mathematical premise
-$L_8\ge-19821489193/10^9$ is now eliminated at the mathematical-proof and
-replay-constant level by Part~I's pure-Lean theorem, together with the $N\le7$
-floors $L_5,L_6,L_7$; no external mathematical premise remains for $N=9$,
-while the exact-rational replay remains the authority for the five numerical
-layers (the Lean kernel verifies only the conditional assembly and does not
-embed those certificates, and the \code{LJ9GlobalMin} modules do not import or
-instantiate the Part~I development; \code{deletion\_bound} still takes its
-floor as an explicit hypothesis \code{hl}).  Third, the weak-graph census, the candidate localisation,
+$L_8\ge-19821489193/10^9$ is now eliminated by Part~I's pure-Lean theorem,
+together with the $N\le7$ floors $L_5,L_6,L_7$; the top-level \code{LJ9.lean}
+imports Part~I's \code{Assembly} and \code{SubclusterFloors} and closes the
+deletion caps in Lean, while the five-file \code{Unconditional/LJ9/} layer
+does not import Part~I and keeps the floor hypothesis \code{hl}.  No external
+mathematical premise remains for $N=9$, while the exact-rational replay
+remains the authority for the five numerical layers (the Lean kernel verifies
+only the conditional assembly and does not embed those certificates).  Third, the weak-graph census, the candidate localisation,
 and the exclusion trees are verified whole-box: every split and every
 terminal box is checked, never sampled.
 
@@ -3383,7 +3428,7 @@ $73$ residual graphs is complete after this phase.
 
 The v4 Lean~4.36.0 development of Part~II lives inside the
 \code{FormalChemResearch.LJ8GlobalMin} package: the top-level \code{LJ9.lean}
-($350$ lines, $15$ theorems, namespace
+($350$ lines, $14$ theorems, namespace
 \code{FormalChemResearch.LJ9GlobalMin}) and the migrated
 \code{Unconditional/LJ9/} layer ($5$ modules, $760$ lines, $49$ theorems,
 namespace \code{LJ9GlobalMin}):
@@ -3391,16 +3436,25 @@ namespace \code{LJ9GlobalMin}):
 \code{RouteS2Separation} ($414$ lines, $28$ theorems),
 \code{LJ9WeakGraph} ($141$ lines, $11$ theorems),
 \code{LJ9AttainmentAndAssembly} ($108$ lines, $4$ theorems), and \code{Main}
-($8$ lines, $0$ theorems). The top-level \code{LJ9.lean} imports the shared
-foundation \code{FormalChemResearch.Common.Clusters} and the Part~I
-\code{SubclusterFloors} transport lemmas; it imports no \code{Pure3DLJ8} or
-\code{UnconditionalSubclusters} module. Its \code{deletion\_bound} takes the
-floor as an explicit hypothesis \code{hl}, and \code{deletion\_bound\_with\_lj8}
-discharges \code{L7}/\code{L6} from the migrated unconditional subcluster
-bounds while taking the Part~I assembly conclusion as an explicit argument
-\code{hLJ8}; that argument is eliminated only in the external replay entry
-\code{Unconditional.lj9\_deletion\_bound\_v4\_unconditional}. The package
-commands \code{lake build FormalChemResearch.LJ8GlobalMin.Main
+($8$ lines, $0$ theorems). The top-level \code{LJ9.lean} imports
+\code{FormalChemResearch.LJ8GlobalMin.Assembly} and
+\code{FormalChemResearch.LJ8GlobalMin.SubclusterFloors}; the latter imports
+\code{Unconditional.UnconditionalSubclusters}, so Part~I's
+\code{lj5}/\code{lj6}/\code{lj7\_energy\_lower\_bound} and
+\code{lj8\_floor\_of\_assembly} are available to it transitively. Its
+\code{deletion\_bound} takes the floor as an explicit hypothesis \code{hl};
+\code{lj9\_l8\_floor} derives $L_8\ge-19821489193/10^9$ from
+\code{lj8\_floor\_of\_assembly}, and \code{deletion\_bound\_with\_lj8}
+discharges \code{hl} from Part~I's $|S|=1,2,3$ bounds (using
+\code{lj8\_floor\_of\_assembly}, \code{lj7\_energy\_lower\_bound} and
+\code{lj6\_energy\_lower\_bound}) while taking the Part~I assembly conclusion
+as an explicit argument \code{hLJ8}; that argument is eliminated inside Lean
+in the template entry \code{Replay/Unconditional.lean.in}, where
+\code{lj9\_deletion\_bound\_v4\_unconditional} supplies it from
+\code{lj8\_global\_optimality\_and\_uniqueness\_v4\_unconditional}. By
+contrast, the five-file \code{Unconditional/LJ9/} layer imports no Part~I
+module. The package commands \code{lake build
+FormalChemResearch.LJ8GlobalMin.Main
 FormalChemResearch.LJ8GlobalMin.Audit} build and audit the whole package,
 including \code{LJ9.lean}; the package \code{Audit.lean} carries $89$
 \texttt{\#print axioms} entries covering both parts, including $6$ for the
@@ -3422,14 +3476,14 @@ theorem/lemma declarations (source-keyword counts).}
 \toprule
 module & lines & content and theorems \\
 \midrule
-\texttt{LJ9.lean} (top-level) & 350 & namespace \texttt{FormalChemResearch.LJ9GlobalMin}; $\Unine$, rational witness \code{c2vConfig}, \code{sublevel}, \code{Bounds}, \code{WeakGraph9}, \code{tauWeakGraph}, \code{orbit}, \code{canonical}, \code{Replay}, \code{deletionFloor}; 15 theorems including \code{c2v\_witness}, \code{sublevel\_nonempty}, \code{sublevel\_compact}, \code{attain}, \code{orbit\_relabel}, \code{canonical\_relabel}, \code{lj9\_global\_optimality\_and\_uniqueness}, \code{deletion\_bound}, \code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8} \\
+\texttt{LJ9.lean} (top-level) & 350 & namespace \texttt{FormalChemResearch.LJ9GlobalMin}; imports \code{LJ8GlobalMin.Assembly} and \code{LJ8GlobalMin.SubclusterFloors}; $\Unine$, rational witness \code{c2vConfig}, \code{sublevel}, \code{Bounds}, \code{WeakGraph9}, \code{tauWeakGraph}, \code{orbit}, \code{canonical}, \code{Replay}, \code{deletionFloor}; 14 theorems including \code{c2v\_witness}, \code{sublevel\_nonempty}, \code{sublevel\_compact}, \code{attain}, \code{orbit\_relabel}, \code{canonical\_relabel}, \code{lj9\_global\_optimality\_and\_uniqueness}, \code{deletion\_bound}, \code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8} \\
 \texttt{Unconditional/LJ9/}\newline\texttt{LJ9UpperAndWitness.lean} & 89 & $\Unine$, rational witness \code{c2vConfig}; \code{c2v\_witness}, \code{energy\_half\_sum}, \code{lj9\_invariant}, \code{lj9\_diff} (6) \\
 \texttt{Unconditional/LJ9/}\newline\texttt{RouteS2Separation.lean} & 414 & stationary force, virial, shift and dilation; \code{short\_root}, \code{weak\_long}; axial/transverse balance; Schur distance; block floors and seven-particle decomposition; 28 theorems \\
 \texttt{Unconditional/LJ9/}\newline\texttt{LJ9WeakGraph.lean} & 141 & weak graph, relabelling, canonical representative, \code{weak\_max} ($\le13$), \code{deletionFloor}, \code{retained\_floor}, \code{deletion\_bound} (4,8,10); 11 theorems \\
 \texttt{Unconditional/LJ9/}\newline\texttt{LJ9AttainmentAndAssembly.lean} & 108 & \code{sublevel}, \code{Bounds}, \code{Replay}; \newline \code{sublevel\_nonempty}, \code{sublevel\_compact}, \newline \code{attain}, \code{lj9\_global\_optimality\_and\_uniqueness} (4) \\
 \texttt{Unconditional/LJ9/}\newline\texttt{Main.lean} & 8 & import entry point for the migrated LJ9 layer \\
 \midrule
-total & 1,110 & 64 theorems (top-level 15 + migrated 49) \\
+total & 1,110 & 63 theorems (top-level 14 + migrated 49) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -3492,11 +3546,20 @@ constants are proved in pure Lean in Part~I: $L_5,L_6,L_7$ by
 \code{UnconditionalSubclusters.lj3d\_n5\_energy\_lower\_bound},
 \code{lj3d\_n6\_energy\_lower\_bound}, and
 \code{lj3d\_n7\_energy\_lower\_bound}, and $L_8$ by the $\mathrm{LJ}_8$
-theorem; no Li~(2026) premise is used.  They are \emph{not} instantiated
-inside the \code{LJ9GlobalMin} Lean modules: \code{Main.lean} imports no
-\code{LJ8GlobalMin} module, \code{deletion\_bound} receives the floor as an
-explicit hypothesis \code{hl}, and the concrete constants enter through the
-mathematical argument and the Python replay.  The
+theorem; no Li~(2026) premise is used.  The five-file migrated
+\code{Unconditional/LJ9/} layer imports no Part~I module: its \code{Main.lean}
+imports only \code{RouteS2Separation} and \code{LJ9AttainmentAndAssembly},
+and its \code{deletion\_bound} receives the floor as an explicit hypothesis
+\code{hl}.  The top-level \code{LJ9.lean} instead imports Part~I's
+\code{Assembly} and \code{SubclusterFloors} (transitively
+\code{UnconditionalSubclusters}) and discharges the floor in Lean:
+\code{lj9\_l8\_floor} applies \code{lj8\_floor\_of\_assembly}, and
+\code{deletion\_bound\_with\_lj8} discharges \code{hl} from the Part~I
+$|S|=1,2,3$ bounds; the template entry \code{Replay/Unconditional.lean.in}
+then closes the deletion caps $4,8,10$ unconditionally in Lean via
+\code{lj9\_deletion\_bound\_v4\_unconditional}.  Beyond the deletion bound,
+the concrete constants also enter the mathematical argument and the Python
+replay.  The
 final theorem \code{lj9\_global\_optimality\_and\_uniqueness} is stated in
 \cref{lj9:thm:assembly}; it takes an explicit \texttt{Replay Y R K basis}
 hypothesis and consumes its abstract fields without inspecting the numerical
@@ -3508,12 +3571,25 @@ the $109{,}176$ exclusion certificates; those are checked by the exact
 rational replay and are the subject of \cref{lj9:sec:layer-sep}--\ref{lj9:sec:layer-threshold}.
 
 \paragraph{Axiom audit.}
-\code{Audit.lean} inspects the namespaces \code{FormalChemResearch.LJ9GlobalMin}
-and \code{LJ9GlobalMin} and every declaration of the Part~II suite, allows only
-\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and
-fails if any other dependency appears.  Source inspection confirms no
-\texttt{sorry}, \texttt{native\_decide}, or axiom declaration in the six
-modules.
+The package-level \code{LJ8GlobalMin/Audit.lean} carries the Part~II axiom
+audit; there is no separate Part~II \code{Audit.lean} (the
+\code{Unconditional/LJ9/} layer contains exactly five files).  It inspects
+the namespaces \code{FormalChemResearch.LJ9GlobalMin} and \code{LJ9GlobalMin}
+and every declaration of the Part~II suite, allows only \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}, and fails if any other
+dependency appears.  It contains $18$ Part~II \texttt{\#print axioms}
+declarations: $6$ for the top-level \code{FormalChemResearch.LJ9GlobalMin.*}
+headlines (\code{c2v\_witness}, \code{attain},
+\code{lj9\_global\_optimality\_and\_uniqueness}, \code{deletion\_bound},
+\code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8}) and $12$ for the
+migrated \code{LJ9GlobalMin.*} layer (\code{c2v\_witness}, \code{attain},
+\code{weak\_max}, \code{deletion\_bound},
+\code{lj9\_global\_optimality\_and\_uniqueness}, \code{stationary\_force},
+\code{stationary\_virial\_zero}, \code{shifted\_floor}, \code{block\_floor},
+\code{seven\_bounds}, \code{lj9\_invariant}, \code{energy\_half\_sum}).
+Source inspection confirms no \texttt{sorry}, \texttt{native\_decide}, or
+axiom declaration in the top-level \code{LJ9.lean} and the five
+\code{Unconditional/LJ9/} files.
 
 % ===========================================================================
 \section{Reproduction, Archival Package, and Discussion}
@@ -3580,12 +3656,17 @@ mathematical proof.  The $N\le7$ floors are checked in the pure Lean modules
 \code{Unconditional/Pure3DSubclusters}, \code{Unconditional/Pure3DLJ6},
 \code{Unconditional/Pure3DLJ7}, and \code{Unconditional/UnconditionalSubclusters}
 (Part~I); the $N=8$ floor $L_8$ is supplied by Part~I's pure-Lean theorem
-(\cref{lj8:thm:main}), eliminating the former upstream premise at the
-mathematical-proof and replay-constant level.  The \code{LJ9} Lean modules do
-not import or instantiate these Part~I modules: the floor is an explicit
-hypothesis of \code{deletion\_bound} (\code{hl}) or an explicit argument of
-\code{deletion\_bound\_with\_lj8} (\code{hLJ8}), and a concrete constant in
-the replay.
+(\cref{lj8:thm:main}), eliminating the former upstream premise.  The top-level
+\code{LJ9.lean} imports \code{LJ8GlobalMin.Assembly} and
+\code{LJ8GlobalMin.SubclusterFloors} (transitively
+\code{UnconditionalSubclusters}), discharges the floor in Lean via
+\code{lj9\_l8\_floor} and \code{deletion\_bound\_with\_lj8}, and the template
+entry \code{Replay/Unconditional.lean.in} closes the deletion caps $4,8,10$
+unconditionally via \code{lj9\_deletion\_bound\_v4\_unconditional}.  The
+five-file \code{Unconditional/LJ9/} layer imports no Part~I module: there the
+floor is an explicit hypothesis of \code{deletion\_bound} (\code{hl}) or an
+explicit argument of \code{deletion\_bound\_with\_lj8} (\code{hLJ8}), and a
+concrete constant in the replay.
 
 \subsection{Discussion, limitations, and outlook}
 
@@ -3611,12 +3692,13 @@ interval, not by closed-form coordinates.  Second, the Lean kernel checks
 the conditional assembly, existence/compactness, rational witness, and
 weak-graph/deletion algebra; the arithmetic of the five numerical layers
 remains in the stdlib Python verifier.  Third, the former upstream premise
-$L_8\ge -19821489193/10^9$ is now eliminated at the mathematical-proof and
-replay-constant level by Part~I's pure-Lean theorem, together with the
-$N\le7$ subcluster bounds $L_5,L_6,L_7$; no external mathematical premise
-remains for $\mathrm{LJ}_9$, while the \code{LJ9GlobalMin} Lean modules do not
-import or instantiate the Part~I development and the deletion bound remains
-conditional on its floor hypothesis.
+$L_8\ge -19821489193/10^9$ is now eliminated by Part~I's pure-Lean theorem,
+together with the $N\le7$ subcluster bounds $L_5,L_6,L_7$; no external
+mathematical premise remains for $\mathrm{LJ}_9$, the top-level
+\code{LJ9.lean} imports Part~I and closes the deletion bound $4,8,10$ in
+Lean, and the remaining $N=9$ layers stay conditional on the explicit
+\code{Replay} interface (the five-file \code{Unconditional/LJ9/} layer does
+not import Part~I and keeps its floor hypothesis).
 No Li~(2026) subcluster or diameter constant is used as a premise for
 $\mathrm{LJ}_9$.
 
@@ -3757,8 +3839,12 @@ All four floors are pure-Lean theorems in Part~I; in particular $L_8$ is
 supplied by Part~I's unconditional $\mathrm{LJ}_8$ theorem
 (\cref{lj8:thm:main}), whose certified lower endpoint (displayed in
 \cref{lj8:eq:cert-energy}) exceeds $L_8=-19.821489193$ by
-$8.45239\ldots\times10^{-10}$.  The part~II Lean modules do not import or
-instantiate these Part~I theorems; the constants are used by the
+$8.45239\ldots\times10^{-10}$.  The top-level \code{LJ9.lean} imports
+Part~I's \code{Assembly} and \code{SubclusterFloors} and discharges these
+floors in Lean (\code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8}, and
+\code{lj9\_deletion\_bound\_v4\_unconditional} in
+\code{Replay/Unconditional.lean.in}); the five-file \code{Unconditional/LJ9/}
+layer does not import Part~I, and the constants are also used by the
 mathematical argument and the Python replay.
 The stationary energy interval is
 \begin{align*}
@@ -3817,7 +3903,7 @@ archive path & mathematical phase and principal files \\
 \code{threshold.py}, \code{non\_cand/stage10/shards/}, \code{non\_cand/stage10/parts/} & threshold refinement (L5): 16,793 threshold subproblems, 1,766 continuation parts and 21,784 certificates \\
 \code{manifest\_sha256.json}, \code{verify\_summary.json}, \code{SHA256SUMS.txt}, \code{README.md}, \code{LICENSE} & integrity manifests, reference replay summary and documentation \\
 \code{lean/FormalChemResearch/LJ8GlobalMin/LJ9.lean} and \code{Unconditional/LJ9/} (repository-relative) & Lean kernel suite: top-level \code{LJ9.lean} and migrated \code{LJ9UpperAndWitness}, \code{RouteS2Separation}, \code{LJ9WeakGraph}, \code{LJ9AttainmentAndAssembly}, \code{Main} \\
-\code{lean/FormalChemResearch/LJ8GlobalMin/Unconditional/} (repository-relative) & pure Lean $N\le8$ floors (Part~I): \code{Pure3DSubclusters}, \code{Pure3DLJ6}, \code{Pure3DLJ7}, \code{UnconditionalSubclusters}, and the unconditional $\mathrm{LJ}_8$ theorem supplying $L_8$ (not imported by the \code{LJ9} modules) \\
+\code{lean/FormalChemResearch/LJ8GlobalMin/Unconditional/} (repository-relative) & pure Lean $N\le8$ floors (Part~I): \code{Pure3DSubclusters}, \code{Pure3DLJ6}, \code{Pure3DLJ7}, \code{UnconditionalSubclusters}, and the unconditional $\mathrm{LJ}_8$ theorem supplying $L_8$ (imported by top-level \code{LJ9.lean} via \code{Assembly} and \code{SubclusterFloors}; not imported by the five-file \code{Unconditional/LJ9/} layer) \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
@@ -3868,18 +3954,36 @@ The public theorems and principal definitions of the v4 Part~II modules (the top
         \code{lj9\_global\_optimality\_and\_uniqueness}.
   \item \code{Main.lean}: imports \code{RouteS2Separation} and
         \code{LJ9AttainmentAndAssembly}.
-  \item \code{Audit.lean}: \code{run\_cmd} axiom audit; checks the five
-        suite modules are imported and every declaration depends only on
-        \texttt{[propext, Classical.choice, Quot.sound]}.
 \end{itemize}
+The migrated \code{Unconditional/LJ9/} layer consists of exactly these five
+files; it has no separate Part~II \code{Audit.lean}.  The Part~II axiom audit
+is part of the package-level \code{LJ8GlobalMin/Audit.lean}, which carries
+$18$ Part~II \texttt{\#print axioms} declarations: $6$ for the top-level
+\code{FormalChemResearch.LJ9GlobalMin.*} headlines
+(\code{c2v\_witness}, \code{attain},
+\code{lj9\_global\_optimality\_and\_uniqueness}, \code{deletion\_bound},
+\code{lj9\_l8\_floor}, \code{deletion\_bound\_with\_lj8}) and $12$ for the
+migrated \code{LJ9GlobalMin.*} headlines (\code{c2v\_witness}, \code{attain},
+\code{weak\_max}, \code{deletion\_bound},
+\code{lj9\_global\_optimality\_and\_uniqueness}, \code{stationary\_force},
+\code{stationary\_virial\_zero}, \code{shifted\_floor}, \code{block\_floor},
+\code{seven\_bounds}, \code{lj9\_invariant}, \code{energy\_half\_sum}).
+
 The pure Lean $N\le7$ theorems proved in the Part~I development
 are \code{UnconditionalSubclusters.lj3d\_n5\_energy\_lower\_bound},
 \code{lj3d\_n6\_energy\_lower\_bound}, and
 \code{lj3d\_n7\_energy\_lower\_bound}; the $N=8$ floor $L_8$ is supplied by
-Part~I's pure-Lean theorem (\cref{lj8:thm:main}).  These theorems are not
-imported or instantiated by \code{LJ9GlobalMin}; their constants enter the
-mathematical argument and the Python replay, while \code{deletion\_bound}
-keeps the floor as an explicit hypothesis \code{hl}.
+Part~I's pure-Lean theorem (\cref{lj8:thm:main}).  The top-level
+\code{LJ9.lean} imports Part~I's \code{Assembly} and \code{SubclusterFloors}
+(transitively \code{UnconditionalSubclusters}) and discharges the floor in
+Lean: \code{lj9\_l8\_floor} applies \code{lj8\_floor\_of\_assembly},
+\code{deletion\_bound\_with\_lj8} discharges \code{hl} from the Part~I
+$|S|=1,2,3$ bounds, and \code{lj9\_deletion\_bound\_v4\_unconditional} in
+\code{Replay/Unconditional.lean.in} closes the deletion caps $4,8,10$
+unconditionally.  The five-file \code{Unconditional/LJ9/} layer does not
+import Part~I; its \code{deletion\_bound} keeps the floor as an explicit
+hypothesis \code{hl}, and the constants also enter the mathematical argument
+and the Python replay.
 
 
 \clearpage
