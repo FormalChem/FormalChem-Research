@@ -46,7 +46,7 @@ $$
 | **环流极小极大对偶** | 固定 $(v,d)$：全局伴随界 $\iff$ 环流单纯形上的自适应单族界 $\iff$ 存在与速率无关的 $\theta\in\Delta(\mathcal{U}(G))$ 与 Bellman–Ford 势 $\varphi$ 满足弧障碍不等式；对固定 $(q,v)$，对所有 $d$ 成立等价于存在依赖 $(q,v)$ 的弧级混合权 $\theta(q,v)$ 消除 $d$ | Sec. 7.1, Thm. 7.3–7.4 | Lean 4 内核 |
 | **循环射线零能量族** | 每条简单有向圈 $C$ 存在一个 $\alpha\in\mathcal{U}(G)\cap\mathcal{D}(G)$，使所有 $t,v,d$ 下 $\mathcal{E}_\alpha(t\cdot\mathrm{cyc}_C;v,d)=0$ | Sec. 7.2, Thm. 7.5 | Lean 4 内核 |
 | **$2N-2$ 稀疏归约** | 若存在反例，则可在某个强连通生成子图上构造新的稀疏正环流 $p$（正弧数 $\le2N-2$，具独立流支撑）作为反例；结合 $K_4$ 子式定理，该稀疏反例必含 $K_4$ 子式 | Sec. 7.3, Thm. 7.8, Lem. 7.6–7.7 | Lean 4 内核 |
-| **有界头归约与 Gate 2** | 任意 $k$：$\mathrm{MixedAt}\,k\iff\mathrm{BoundedHead}\,k\,(4k-3)$；$k=3$：$9$ 顶点障碍等价、组合形状与环路覆盖筛选；跨顶点集 `embed_winner` 后再同顶点集 `transfer`；唯一前驱时单族无条件成立 | Sec. 8, Thm. 8.2, Cor. 8.3, Thm. 8.4 | Lean 4 内核 |
+| **有界头归约与 Gate 2** | 任意 $k$：$\mathrm{MixedAt}\,k\iff\mathrm{BoundedHead}\,k\,(4k-3)$；$k=3$：$9$ 顶点障碍等价、组合形状与环路覆盖筛选；由 `BoundedHead.lean` 的 `bounded_head`、`all_sides` 与全 $N$ 二值切割定理 `binary_cuts`（`BinaryCuts.lean`）证明；唯一前驱时单族无条件成立（`Relay.lean` 的 `unique_in_potential`、`bipartite_unique_in_eq8`） | Sec. 8, Thm. 8.2, Cor. 8.3, Thm. 8.4 | Lean 4 内核 |
 | **零权子图汇分量归纳** | 对任意无自环强连通图、任意割 $S$、任意 $d$：存在与速率无关的 $(\theta,\psi)$ 满足混合二值切割势；全部 $2^N-2$ 个非平凡二值切割无条件成立；$53{,}717\to0$ 模板 | Sec. 9, Thm. 9.4, Cor. 9.5–9.6 | Lean 4 内核 |
 | **五状态完整定理** | 任意 $N\le5$ 无自环强连通图：猜想 C、全局伴随界与 Eq.\,(8) 无条件成立；$34{,}059$ 带标号 / $306$ 轨道 / $10$ 奇异 / $62/62$ 有效轨道（含 $293$、$300$；$305$ 正则） | Sec. 10, Thm. 10.1, Prop. 10.2, Cor. 10.3 | Lean 4 内核 |
 | **严格维度分离** | A/B 在 $N=5$ 失效（$G_{5,8}$），但固定 $(W,d)$ C 在全部 $N\le5$ 无条件成立 | Sec. 10, Cor. 10.3 | Lean 4 内核 |

@@ -28,10 +28,10 @@ $$
 
 | 研究对象与结论 | 精确数学陈述与关键常数 | 对应正文位置与 Lean 声明 |
 |---|---|---|
-| 梳状族对数凹性无界失效 | $\mathrm{comb}_k$ 含 $18k+4$ 个六边形、次数 $9k+3$；$c_{9k+1}c_{9k+3}/c_{9k+2}^2 \ge 2^k/2025$，对任意 $M$ 存在 $H, m>0$ 使 $c_{m-1}c_{m+1} > M c_m^2$ | 第 5 节（Thms. 5.5, 5.6, 5.8, Cor. 5.7）；`zz_log_concavity_unbounded_failure` |
+| 梳状族对数凹性无界失效 | $\mathrm{comb}_k$ 含 $18k+4$ 个六边形、次数 $9k+3$；$c_{9k+1}c_{9k+3}/c_{9k+2}^2 \ge 2^k/2025$，对任意 $M$ 存在 $H, m>0$ 使 $c_{m-1}c_{m+1} > M c_m^2$ | 第 5 节（Thms. 5.5, 5.6, 5.8, Cor. 5.7）；`unbounded_log_concavity_failure` |
 | 任意链状苯系烃无条件弱单峰 | 对一切链状苯系烃 $H$（无规模上限、零外部假设），$\mathrm{ZZ}(H;X)$ 弱单峰；在内核完整证明 18 面板 / 9,727 单元块包络证书与零偏移 LVZ 定理 5.6 | 第 4.2 节（Thms. 4.4, 4.6, 4.7）；`catacondensed_zzPoly_unimodal_unconditional` |
 | 链状块图恒等式与右半段单调非增 | 任意链状 $H$ 满足 $\mathrm{ZZ}(H;X)=I(B;X+1)$（$|V(B)|=|H|$）；对一切 $\deg \mathrm{ZZ}(H;\cdot) \le 2k+1$ 有 $c_{k+1} \le c_k$ | 第 3 节（Thm. 3.2, Thm. 3.5, Cor. 3.6）；`catacondensed_zzPoly_eq_blockGraph_indepPoly_shift` |
-| 小阶图、并苯族与 Darroch 众数界 | 任意 $|V(G)|\le 24$ 的简单图 $I(G;X+1)$ 弱单峰（含一切 $\le 24$ 六边形链状系统）；全部线性并苯 $\mathrm{ZZ}(\mathrm{acene}_n;X)=(n+1)+nX$ 单峰；单侧 Darroch 众数界（团因子 $1+m_i(1+X)$ 之积）内核成立 | 第 4.1 节（Thms. 4.1–4.3）；`small_graph_unimodal`、`acene_zzPoly_unimodal`、`darrochModeBound_holds` |
+| 小阶图、并苯族与 Darroch 众数界 | 任意 $|V(G)|\le 24$ 的简单图 $I(G;X+1)$ 弱单峰（含一切 $\le 24$ 六边形链状系统）；全部线性并苯 $\mathrm{ZZ}(\mathrm{acene}_n;X)=(n+1)+nX$ 单峰；单侧 Darroch 众数界（团因子 $1+m_i(1+X)$ 之积）内核成立 | 第 4.1 节（Thms. 4.1–4.3）；`small_graph_unimodal`、`acene_unimodal`、`darroch_list` |
 | 周稠合钉扎族与偏序集边界 | 周稠合族 $\mathrm{pinned}_n$（$2n+6$ 个六边形）满足 $\mathrm{ZZ}=(3+2X)^2(2+X)^n$ 且 $V_1/\mu_1 \nearrow 1/2$；两个显式有限偏序集（$C_{2305}\oplus A_9$ 与梳树偏序集）的立方体多项式非单峰 | 第 6 节（Thms. 6.1–6.4, Remark 6.5）；`pinnedSystem_zzPoly`、`not_weaklyUnimodal_cubePoly_C2305A9` |
 
 主反例的精确解析表达为（第 5.2 节 Theorem 5.5）：
