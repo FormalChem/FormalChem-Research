@@ -3,7 +3,10 @@ module
 public import FormalChemResearch.RefinedBMV.Tail.Remaining
 
 public import FormalChemResearch.RefinedBMV.Tail.Special30.Audit
+public import FormalChemResearch.RefinedBMV.Tail.Special31.Audit
 public import FormalChemResearch.RefinedBMV.Tail.Special32.Audit
+public import FormalChemResearch.RefinedBMV.Tail.Special33.Audit
+public import FormalChemResearch.RefinedBMV.Tail.Special34.Audit
 public import FormalChemResearch.RefinedBMV.Tail.Special35.Audit
 public import FormalChemResearch.RefinedBMV.Tail.Special20.Audit
 public import FormalChemResearch.RefinedBMV.Tail.Special21.Audit
@@ -285,3 +288,4 @@ open FormalChemResearch.RefinedBMV
 #print axioms Sweep.outside_charge
 #print axioms Sweep.remove_funded
 #print axioms Sweep.Remaining.assemble
+#print axioms Sweep.tail_cones
