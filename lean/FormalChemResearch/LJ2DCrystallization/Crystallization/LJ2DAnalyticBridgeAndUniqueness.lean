@@ -1,0 +1,6 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJ2DAnalyticBridgeAndUniqueness.Part1
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJ2DAnalyticBridgeAndUniqueness.Part2
+
+@[expose] public section
