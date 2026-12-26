@@ -1,0 +1,60 @@
+module
+
+public import FormalChemResearch.RefinedBMV.Stream.Cache
+public import FormalChemResearch.RefinedBMV.Stream.Ready13
+meta import FormalChemResearch.RefinedBMV.Stream.Ready13
+meta import Mathlib.Tactic.Eval
+
+public section
+namespace FormalChemResearch.RefinedBMV.Stream.Table13.Row50
+open Newton Sweep Radix
+
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 48000
+set_option Elab.async false
+
+private def plan : ℕ → Cut
+  | 6 => ⟨1,4,3,false⟩
+  | 7 => ⟨1,4,3,false⟩
+  | 8 => ⟨1,3,2,false⟩
+  | 9 => ⟨1,4,3,false⟩
+  | 10 => ⟨1,4,3,false⟩
+  | 11 => ⟨1,4,3,false⟩
+  | 12 => ⟨1,4,3,false⟩
+  | 13 => ⟨1,4,3,false⟩
+  | 14 => ⟨1,4,3,false⟩
+  | 15 => ⟨1,4,3,false⟩
+  | 16 => ⟨1,4,3,false⟩
+  | 17 => ⟨1,4,3,false⟩
+  | 18 => ⟨1,4,3,false⟩
+  | 19 => ⟨1,2,2,false⟩
+  | 20 => ⟨1,2,2,false⟩
+  | 21 => ⟨1,2,2,false⟩
+  | 22 => ⟨1,2,2,false⟩
+  | 23 => ⟨1,2,2,false⟩
+  | 24 => ⟨1,2,2,false⟩
+  | 25 => ⟨1,2,2,false⟩
+  | _ => ⟨1,1,1,false⟩
+
+private noncomputable def batch : Batch := eval% materialize rates4 panel13Y 50 data
+
+private theorem snapshot : (materialize rates4 panel13Y 50 data == batch) = true := by decide +kernel
+
+private theorem part0 : part rates4 panel13Y 50 14 (partition batch)[0]! = true := by decide +kernel
+private theorem part1 : part rates4 panel13Y 50 14 (partition batch)[1]! = true := by decide +kernel
+private theorem part2 : part rates4 panel13Y 50 14 (partition batch)[2]! = true := by decide +kernel
+private theorem part3 : part rates4 panel13Y 50 14 (partition batch)[3]! = true := by decide +kernel
+private theorem part4 : part rates4 panel13Y 50 14 (partition batch)[4]! = true := by decide +kernel
+private theorem part5 : part rates4 panel13Y 50 14 (partition batch)[5]! = true := by decide +kernel
+
+theorem closed : Done rates4 panel13Y panel13 (fun _ _ => false) 50 :=
+  prepared.partitioned (k := 14) (plan := plan) snapshot rfl (by decide +kernel) <|
+    parts.cons part0 <|
+    parts.cons part1 <|
+    parts.cons part2 <|
+    parts.cons part3 <|
+    parts.cons part4 <|
+    parts.cons part5 <|
+    (show parts rates4 panel13Y 50 14 [] = true from rfl)
+
+end FormalChemResearch.RefinedBMV.Stream.Table13.Row50

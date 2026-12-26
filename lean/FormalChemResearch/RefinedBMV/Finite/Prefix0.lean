@@ -1,0 +1,396 @@
+module
+
+public import FormalChemResearch.RefinedBMV.Finite.Order3Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order4Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order5Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order6Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order7Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order8Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order9Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order10Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order11Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order12Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order13Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order14Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order15Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order16Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order17Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order18Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order19Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order20Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order21Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order22Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order23Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order24Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order25Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order26Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order27Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order28Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order29Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order30Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order31Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order32Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order33Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order34Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order35Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order36Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order37Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order38Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order39Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order40Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order41Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order42Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order43Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order44Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order45Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order46Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order47Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order48Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order49Cone0
+public import FormalChemResearch.RefinedBMV.Finite.Order50Cone0
+
+public section
+namespace FormalChemResearch.RefinedBMV.Finite
+
+set_option maxHeartbeats 10000000 in
+theorem prefix0 (n : ℕ) (hn : 3 ≤ n) (hN : n ≤ 50) (i : Fin 6) :
+    Clearing.ClearedBound n 0 i := by
+  interval_cases n
+  · fin_cases i
+    · exact fixed0_3_0
+    · exact fixed0_3_1
+    · exact fixed0_3_2
+    · exact fixed0_3_3
+    · exact fixed0_3_4
+    · exact fixed0_3_5
+  · fin_cases i
+    · exact fixed0_4_0
+    · exact fixed0_4_1
+    · exact fixed0_4_2
+    · exact fixed0_4_3
+    · exact fixed0_4_4
+    · exact fixed0_4_5
+  · fin_cases i
+    · exact fixed0_5_0
+    · exact fixed0_5_1
+    · exact fixed0_5_2
+    · exact fixed0_5_3
+    · exact fixed0_5_4
+    · exact fixed0_5_5
+  · fin_cases i
+    · exact fixed0_6_0
+    · exact fixed0_6_1
+    · exact fixed0_6_2
+    · exact fixed0_6_3
+    · exact fixed0_6_4
+    · exact fixed0_6_5
+  · fin_cases i
+    · exact fixed0_7_0
+    · exact fixed0_7_1
+    · exact fixed0_7_2
+    · exact fixed0_7_3
+    · exact fixed0_7_4
+    · exact fixed0_7_5
+  · fin_cases i
+    · exact fixed0_8_0
+    · exact fixed0_8_1
+    · exact fixed0_8_2
+    · exact fixed0_8_3
+    · exact fixed0_8_4
+    · exact fixed0_8_5
+  · fin_cases i
+    · exact fixed0_9_0
+    · exact fixed0_9_1
+    · exact fixed0_9_2
+    · exact fixed0_9_3
+    · exact fixed0_9_4
+    · exact fixed0_9_5
+  · fin_cases i
+    · exact fixed0_10_0
+    · exact fixed0_10_1
+    · exact fixed0_10_2
+    · exact fixed0_10_3
+    · exact fixed0_10_4
+    · exact fixed0_10_5
+  · fin_cases i
+    · exact fixed0_11_0
+    · exact fixed0_11_1
+    · exact fixed0_11_2
+    · exact fixed0_11_3
+    · exact fixed0_11_4
+    · exact fixed0_11_5
+  · fin_cases i
+    · exact fixed0_12_0
+    · exact fixed0_12_1
+    · exact fixed0_12_2
+    · exact fixed0_12_3
+    · exact fixed0_12_4
+    · exact fixed0_12_5
+  · fin_cases i
+    · exact fixed0_13_0
+    · exact fixed0_13_1
+    · exact fixed0_13_2
+    · exact fixed0_13_3
+    · exact fixed0_13_4
+    · exact fixed0_13_5
+  · fin_cases i
+    · exact fixed0_14_0
+    · exact fixed0_14_1
+    · exact fixed0_14_2
+    · exact fixed0_14_3
+    · exact fixed0_14_4
+    · exact fixed0_14_5
+  · fin_cases i
+    · exact fixed0_15_0
+    · exact fixed0_15_1
+    · exact fixed0_15_2
+    · exact fixed0_15_3
+    · exact fixed0_15_4
+    · exact fixed0_15_5
+  · fin_cases i
+    · exact fixed0_16_0
+    · exact fixed0_16_1
+    · exact fixed0_16_2
+    · exact fixed0_16_3
+    · exact fixed0_16_4
+    · exact fixed0_16_5
+  · fin_cases i
+    · exact fixed0_17_0
+    · exact fixed0_17_1
+    · exact fixed0_17_2
+    · exact fixed0_17_3
+    · exact fixed0_17_4
+    · exact fixed0_17_5
+  · fin_cases i
+    · exact fixed0_18_0
+    · exact fixed0_18_1
+    · exact fixed0_18_2
+    · exact fixed0_18_3
+    · exact fixed0_18_4
+    · exact fixed0_18_5
+  · fin_cases i
+    · exact fixed0_19_0
+    · exact fixed0_19_1
+    · exact fixed0_19_2
+    · exact fixed0_19_3
+    · exact fixed0_19_4
+    · exact fixed0_19_5
+  · fin_cases i
+    · exact fixed0_20_0
+    · exact fixed0_20_1
+    · exact fixed0_20_2
+    · exact fixed0_20_3
+    · exact fixed0_20_4
+    · exact fixed0_20_5
+  · fin_cases i
+    · exact fixed0_21_0
+    · exact fixed0_21_1
+    · exact fixed0_21_2
+    · exact fixed0_21_3
+    · exact fixed0_21_4
+    · exact fixed0_21_5
+  · fin_cases i
+    · exact fixed0_22_0
+    · exact fixed0_22_1
+    · exact fixed0_22_2
+    · exact fixed0_22_3
+    · exact fixed0_22_4
+    · exact fixed0_22_5
+  · fin_cases i
+    · exact fixed0_23_0
+    · exact fixed0_23_1
+    · exact fixed0_23_2
+    · exact fixed0_23_3
+    · exact fixed0_23_4
+    · exact fixed0_23_5
+  · fin_cases i
+    · exact fixed0_24_0
+    · exact fixed0_24_1
+    · exact fixed0_24_2
+    · exact fixed0_24_3
+    · exact fixed0_24_4
+    · exact fixed0_24_5
+  · fin_cases i
+    · exact fixed0_25_0
+    · exact fixed0_25_1
+    · exact fixed0_25_2
+    · exact fixed0_25_3
+    · exact fixed0_25_4
+    · exact fixed0_25_5
+  · fin_cases i
+    · exact fixed0_26_0
+    · exact fixed0_26_1
+    · exact fixed0_26_2
+    · exact fixed0_26_3
+    · exact fixed0_26_4
+    · exact fixed0_26_5
+  · fin_cases i
+    · exact fixed0_27_0
+    · exact fixed0_27_1
+    · exact fixed0_27_2
+    · exact fixed0_27_3
+    · exact fixed0_27_4
+    · exact fixed0_27_5
+  · fin_cases i
+    · exact fixed0_28_0
+    · exact fixed0_28_1
+    · exact fixed0_28_2
+    · exact fixed0_28_3
+    · exact fixed0_28_4
+    · exact fixed0_28_5
+  · fin_cases i
+    · exact fixed0_29_0
+    · exact fixed0_29_1
+    · exact fixed0_29_2
+    · exact fixed0_29_3
+    · exact fixed0_29_4
+    · exact fixed0_29_5
+  · fin_cases i
+    · exact fixed0_30_0
+    · exact fixed0_30_1
+    · exact fixed0_30_2
+    · exact fixed0_30_3
+    · exact fixed0_30_4
+    · exact fixed0_30_5
+  · fin_cases i
+    · exact fixed0_31_0
+    · exact fixed0_31_1
+    · exact fixed0_31_2
+    · exact fixed0_31_3
+    · exact fixed0_31_4
+    · exact fixed0_31_5
+  · fin_cases i
+    · exact fixed0_32_0
+    · exact fixed0_32_1
+    · exact fixed0_32_2
+    · exact fixed0_32_3
+    · exact fixed0_32_4
+    · exact fixed0_32_5
+  · fin_cases i
+    · exact fixed0_33_0
+    · exact fixed0_33_1
+    · exact fixed0_33_2
+    · exact fixed0_33_3
+    · exact fixed0_33_4
+    · exact fixed0_33_5
+  · fin_cases i
+    · exact fixed0_34_0
+    · exact fixed0_34_1
+    · exact fixed0_34_2
+    · exact fixed0_34_3
+    · exact fixed0_34_4
+    · exact fixed0_34_5
+  · fin_cases i
+    · exact fixed0_35_0
+    · exact fixed0_35_1
+    · exact fixed0_35_2
+    · exact fixed0_35_3
+    · exact fixed0_35_4
+    · exact fixed0_35_5
+  · fin_cases i
+    · exact fixed0_36_0
+    · exact fixed0_36_1
+    · exact fixed0_36_2
+    · exact fixed0_36_3
+    · exact fixed0_36_4
+    · exact fixed0_36_5
+  · fin_cases i
+    · exact fixed0_37_0
+    · exact fixed0_37_1
+    · exact fixed0_37_2
+    · exact fixed0_37_3
+    · exact fixed0_37_4
+    · exact fixed0_37_5
+  · fin_cases i
+    · exact fixed0_38_0
+    · exact fixed0_38_1
+    · exact fixed0_38_2
+    · exact fixed0_38_3
+    · exact fixed0_38_4
+    · exact fixed0_38_5
+  · fin_cases i
+    · exact fixed0_39_0
+    · exact fixed0_39_1
+    · exact fixed0_39_2
+    · exact fixed0_39_3
+    · exact fixed0_39_4
+    · exact fixed0_39_5
+  · fin_cases i
+    · exact fixed0_40_0
+    · exact fixed0_40_1
+    · exact fixed0_40_2
+    · exact fixed0_40_3
+    · exact fixed0_40_4
+    · exact fixed0_40_5
+  · fin_cases i
+    · exact fixed0_41_0
+    · exact fixed0_41_1
+    · exact fixed0_41_2
+    · exact fixed0_41_3
+    · exact fixed0_41_4
+    · exact fixed0_41_5
+  · fin_cases i
+    · exact fixed0_42_0
+    · exact fixed0_42_1
+    · exact fixed0_42_2
+    · exact fixed0_42_3
+    · exact fixed0_42_4
+    · exact fixed0_42_5
+  · fin_cases i
+    · exact fixed0_43_0
+    · exact fixed0_43_1
+    · exact fixed0_43_2
+    · exact fixed0_43_3
+    · exact fixed0_43_4
+    · exact fixed0_43_5
+  · fin_cases i
+    · exact fixed0_44_0
+    · exact fixed0_44_1
+    · exact fixed0_44_2
+    · exact fixed0_44_3
+    · exact fixed0_44_4
+    · exact fixed0_44_5
+  · fin_cases i
+    · exact fixed0_45_0
+    · exact fixed0_45_1
+    · exact fixed0_45_2
+    · exact fixed0_45_3
+    · exact fixed0_45_4
+    · exact fixed0_45_5
+  · fin_cases i
+    · exact fixed0_46_0
+    · exact fixed0_46_1
+    · exact fixed0_46_2
+    · exact fixed0_46_3
+    · exact fixed0_46_4
+    · exact fixed0_46_5
+  · fin_cases i
+    · exact fixed0_47_0
+    · exact fixed0_47_1
+    · exact fixed0_47_2
+    · exact fixed0_47_3
+    · exact fixed0_47_4
+    · exact fixed0_47_5
+  · fin_cases i
+    · exact fixed0_48_0
+    · exact fixed0_48_1
+    · exact fixed0_48_2
+    · exact fixed0_48_3
+    · exact fixed0_48_4
+    · exact fixed0_48_5
+  · fin_cases i
+    · exact fixed0_49_0
+    · exact fixed0_49_1
+    · exact fixed0_49_2
+    · exact fixed0_49_3
+    · exact fixed0_49_4
+    · exact fixed0_49_5
+  · fin_cases i
+    · exact fixed0_50_0
+    · exact fixed0_50_1
+    · exact fixed0_50_2
+    · exact fixed0_50_3
+    · exact fixed0_50_4
+    · exact fixed0_50_5
+
+end FormalChemResearch.RefinedBMV.Finite

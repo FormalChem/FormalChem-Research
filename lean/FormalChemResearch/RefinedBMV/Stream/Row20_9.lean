@@ -1,0 +1,70 @@
+module
+
+public import FormalChemResearch.RefinedBMV.Stream.Suffix
+public import FormalChemResearch.RefinedBMV.Stream.Ready20
+meta import FormalChemResearch.RefinedBMV.Stream.Ready20
+meta import Mathlib.Tactic.Eval
+
+public section
+namespace FormalChemResearch.RefinedBMV.Stream.Table20.Row9
+open Newton Sweep Radix
+
+set_option maxHeartbeats 300000000
+set_option maxRecDepth 48000
+set_option Elab.async false
+
+private def plan : ℕ → Cut
+  | _ => ⟨1,1,1,false⟩
+
+private noncomputable def batch : Batch := eval% materialize rates6 panel20Y 9 data
+
+private theorem snapshot : (materialize rates6 panel20Y 9 data == batch) = true := by decide +kernel
+
+private theorem tail0 : straight rates6 panel20Y 9 4 batch[0]! = true := by decide +kernel
+private theorem tail1 : straight rates6 panel20Y 9 4 batch[1]! = true := by decide +kernel
+private theorem tail2 : straight rates6 panel20Y 9 4 batch[2]! = true := by decide +kernel
+private theorem tail3 : straight rates6 panel20Y 9 4 batch[3]! = true := by decide +kernel
+private theorem tail4 : straight rates6 panel20Y 9 4 batch[4]! = true := by decide +kernel
+private theorem tail5 : straight rates6 panel20Y 9 4 batch[5]! = true := by decide +kernel
+private theorem tail6 : straight rates6 panel20Y 9 4 batch[6]! = true := by decide +kernel
+private theorem tail7 : straight rates6 panel20Y 9 4 batch[7]! = true := by decide +kernel
+private theorem tail8 : straight rates6 panel20Y 9 4 batch[8]! = true := by decide +kernel
+private theorem tail9 : straight rates6 panel20Y 9 4 batch[9]! = true := by decide +kernel
+private theorem tail10 : straight rates6 panel20Y 9 4 batch[10]! = true := by decide +kernel
+private theorem tail11 : straight rates6 panel20Y 9 4 batch[11]! = true := by decide +kernel
+private theorem tail12 : straight rates6 panel20Y 9 4 batch[12]! = true := by decide +kernel
+private theorem tail13 : straight rates6 panel20Y 9 4 batch[13]! = true := by decide +kernel
+private theorem tail14 : straight rates6 panel20Y 9 4 batch[14]! = true := by decide +kernel
+private theorem tail15 : straight rates6 panel20Y 9 4 batch[15]! = true := by decide +kernel
+private theorem tail16 : straight rates6 panel20Y 9 4 batch[16]! = true := by decide +kernel
+private theorem tail17 : straight rates6 panel20Y 9 4 batch[17]! = true := by decide +kernel
+private theorem tail18 : straight rates6 panel20Y 9 4 batch[18]! = true := by decide +kernel
+private theorem tail19 : straight rates6 panel20Y 9 4 batch[19]! = true := by decide +kernel
+private theorem tail20 : straight rates6 panel20Y 9 4 batch[20]! = true := by decide +kernel
+
+theorem closed : Done rates6 panel20Y panel20 Special20.touched 9 :=
+  prepared.split (k := 4) (plan := plan) snapshot (by decide +kernel) <|
+    strong.cons tail0 <|
+    strong.cons tail1 <|
+    strong.cons tail2 <|
+    strong.cons tail3 <|
+    strong.cons tail4 <|
+    strong.cons tail5 <|
+    strong.cons tail6 <|
+    strong.cons tail7 <|
+    strong.cons tail8 <|
+    strong.cons tail9 <|
+    strong.cons tail10 <|
+    strong.cons tail11 <|
+    strong.cons tail12 <|
+    strong.cons tail13 <|
+    strong.cons tail14 <|
+    strong.cons tail15 <|
+    strong.cons tail16 <|
+    strong.cons tail17 <|
+    strong.cons tail18 <|
+    strong.cons tail19 <|
+    strong.cons tail20 <|
+    (show strong rates6 panel20Y 9 4 [] = true from rfl)
+
+end FormalChemResearch.RefinedBMV.Stream.Table20.Row9
