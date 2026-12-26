@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part III: end-to-end two-step Frumkin threshold and peak-curvature inversion.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part3FrumkinCurvature
 public import Chemlib.Electrochemistry.TafelIdentifiability.FrumkinModel

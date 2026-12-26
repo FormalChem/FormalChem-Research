@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Part I: general `m`-step Sabatier ceilings, dual-diagonal heterogeneous
 harmonic ceilings and single-term truncation bounds.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Common
 public import Mathlib.Algebra.Order.Field.GeomSum

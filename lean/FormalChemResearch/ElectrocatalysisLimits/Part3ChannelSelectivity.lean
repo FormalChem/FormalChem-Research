@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part III: local detailed balance for a single elementary step of a unicyclic mechanism.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part3Selectivity
 public import Chemlib.Kinetics.ReversibleClass

@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Part I: five-species CO2RR(C1/C2)/HER mass-action network, unique positive
 steady state, and tight chi-controlled C2/C1 selectivity bounds.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Common
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv

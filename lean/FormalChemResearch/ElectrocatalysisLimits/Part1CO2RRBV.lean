@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Part I: Butler-Volmer parameterization of the CO2RR/HER network and its
 potential-derivative bookkeeping.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part1CO2RRCore
 

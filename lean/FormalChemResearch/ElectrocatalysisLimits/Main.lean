@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Main entry point of the electrocatalysis-limits monograph: unified statement
 index for Parts I-III, including the legacy theorem-index aliases.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Common
 public import FormalChemResearch.ElectrocatalysisLimits.Part1CompatOER

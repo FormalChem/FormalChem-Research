@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd -- "$(dirname -- "$0")/.."
 repo_real="$(pwd -P)"
-store="${FORMALCHEM_V4_CACHE:-/mnt/nvme01/hkq/workspaces/.formalchem-research-meta/v4_shared_packages}"
+store="${FORMALCHEM_V4_CACHE:-/mnt/nvme01/hkq/workspaces/.formalchem-research-meta/v4_shared_packages_v029}"
 store_real="$(realpath -- "$store")"
 
 for file in chemlib/.lake/build/lib/lean/Chemlib.olean \

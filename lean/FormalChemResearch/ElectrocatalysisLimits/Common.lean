@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,7 +7,6 @@ Shared foundations for the electrocatalysis-limits monograph:
 the Christiansen (Gibbs) exponential family of an ideal `m`-step unicyclic
 mechanism and its steady-state occupation/flux laws.
 -/
-module
 
 public import Chemlib.Electrochemistry.ButlerVolmer
 public import Chemlib.Electrochemistry.InterfaceKinetics

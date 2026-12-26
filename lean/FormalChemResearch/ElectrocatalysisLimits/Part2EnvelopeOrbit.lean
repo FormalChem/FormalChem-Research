@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Part II: continuous-time C1 periodic orbits, general-n pulsing no-go and the
 general-n Sabatier ceiling.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part2Envelope
 

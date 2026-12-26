@@ -26,11 +26,8 @@ LINK_FILES = (
     "studies/README.md",
     "studies/*/README*.md",
     "docs/*.md",
-    "lean/Conjectures/README*.md",
-    "lean/Conjectures/*/README*.md",
-    "lean/Conjectures/*/DERIVATION.md",
-    "lean/Papers/*/README*.md",
-    "lean/ComparatorChallenges/README*.md",
+    "lean/FormalChemResearch/**/README*.md",
+    "lean/FormalChemResearch/**/DERIVATION.md",
 )
 TEX_SUFFIXES = (".aux", ".bbl", ".blg", ".log", ".fls", ".fdb_latexmk", ".out", ".toc",
                 ".synctex.gz", ".lof", ".lot", ".bcf", ".run.xml", ".nav", ".snm", ".vrb")
@@ -328,6 +325,53 @@ def study_registry_problems(studies):
     return problems
 
 
+def native_registry_problems(studies, workspaces, catalog, lock):
+    """Cross-check Lake targets, study commands, audit modules and the entry lock."""
+    root = ROOT / "lean/FormalChemResearch"
+    expected = {"upstream-audit": "FormalChemResearch.UpstreamAudit",
+                "common": "FormalChemResearch.Common.Audit"}
+    mains = set()
+    verifiers = {row["manuscript_slug"]: row for row in workspaces["rooted_verifiers"]}
+    if len(verifiers) != len(workspaces["rooted_verifiers"]) or set(verifiers) != {s["slug"] for s in studies}:
+        yield "expected one rooted verifier per study"
+    for study in studies:
+        slug = study["slug"]
+        main = study.get("lean_root", "")
+        if not re.fullmatch(r"FormalChemResearch\.[A-Za-z0-9_]+\.Main", main):
+            yield f"{slug}: invalid lean_root {main!r}"
+            continue
+        base = main.removesuffix(".Main")
+        path = "lean/" + base.replace(".", "/")
+        audit = base + ".Audit"
+        expected[slug] = audit
+        mains.add(path + "/Main.lean")
+        cmd = f"lake build {main} {audit}"
+        if study.get("lean_targets") != [path] or study.get("audit_module") != audit:
+            yield f"{slug}: inconsistent Lean targets"
+        commands = study.get("verify_commands", [])
+        if (study.get("verify_cmd") != cmd or study.get("workspace_verify_cmd") != cmd
+                or commands[:1] != [cmd]):
+            yield f"{slug}: expected {cmd}"
+        verifier = verifiers.get(slug, {})
+        if verifier.get("path") != path or verifier.get("commands") != commands:
+            yield f"{slug}: workspace verifier mismatch"
+    disk = {p.relative_to(ROOT).as_posix() for p in root.glob("*/Main.lean") if p.parent.name != "Common"}
+    if len(mains) != len(studies) or mains != disk or mains != set(lock):
+        yield "study Main modules, source directories and entry-point lock disagree"
+    entries = catalog["entries"]
+    if len(entries) != len(expected) or {e["id"]: e["audit_module"] for e in entries} != expected:
+        yield "audit catalog must cover UpstreamAudit, Common and every study"
+    for entry in entries:
+        path = "lean/" + entry["audit_module"].replace(".", "/") + ".lean"
+        if entry.get("path") != path or entry.get("axioms") != "standard_only":
+            yield f"{entry['id']}: incorrect audit path or profile"
+    imports = re.findall(r"^public import (\S+)", root.with_suffix(".lean").read_text(), re.M)
+    required = ["FormalChemResearch.UpstreamAudit", "FormalChemResearch.Common.Main"]
+    required.extend(sorted(s.get("lean_root", "") for s in studies))
+    if imports != required:
+        yield "root public imports disagree with the study registry"
+
+
 def v3_paper_problems(studies):
     problems = []
     template = ROOT / "templates" / "formalchem-paper.sty"
@@ -396,9 +440,9 @@ def main():
 
     lock = json.loads((ROOT / "registry/statement_hashes.json").read_text())
     if len(lock) != 19:
-        errors.append(f"expected 19 locked statements, found {len(lock)}")
+        errors.append(f"expected 19 locked entry points, found {len(lock)}")
     if subprocess.call([sys.executable, "-B", "scripts/check_statement_hashes.py"], cwd=ROOT):
-        errors.append("statement lock verification failed")
+        errors.append("entry-point lock verification failed")
 
     catalog = yaml.safe_load((ROOT / "registry/formalization.yaml").read_text())
     workspaces = json.loads((ROOT / "registry/workspaces.json").read_text())
@@ -412,6 +456,7 @@ def main():
         archive_issues.extend(archive_problems(entry))
     check("archived paths", archive_issues)
     check("study registry", study_registry_problems(studies))
+    check("native modules", native_registry_problems(studies, workspaces, catalog, lock))
     check("case collisions", collisions())
     check("tracked cache files", tracked_cache_files())
     if not args.skip_links:

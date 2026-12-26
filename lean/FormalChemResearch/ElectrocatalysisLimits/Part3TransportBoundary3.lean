@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part III: coupled boundary-layer curvature identities and the smooth curvature no-go.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part3TransportBoundary2
 

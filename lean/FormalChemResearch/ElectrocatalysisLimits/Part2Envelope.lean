@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Part II: Universal Dynamic Envelope Bound (Theorem U), pure-potential pulsing
 no-go (Corollary 1) and binding-energy modulation envelope (Corollary 2).
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part2Defs
 public import Chemlib.SurfaceAndCatalysis.CatalyticCycle

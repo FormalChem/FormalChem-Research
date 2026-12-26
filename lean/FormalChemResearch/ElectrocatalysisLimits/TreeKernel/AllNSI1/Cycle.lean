@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 All-N SI-1: cycle structure and acyclic preference digraphs.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.TreeKernel.Dominant
 

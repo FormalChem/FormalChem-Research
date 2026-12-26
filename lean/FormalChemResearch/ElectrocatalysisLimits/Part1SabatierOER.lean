@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part I: four-step OER linear-scaling kinetic ceilings and single-term truncation error.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part1Sabatier
 
