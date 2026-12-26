@@ -6,7 +6,7 @@ A five-minute path from opening the repository to verifying a result.
 
 Each directory under [`studies/`](../studies/) is one self-contained research study:
 
-- `paper/main.pdf` — the compiled manuscript (643 pages across all 19 studies; each paper uses the unified `templates/formalchem-paper.sty` template).
+- `paper/main.pdf` — the compiled manuscript (647 pages across all 19 studies; each paper uses the unified `templates/formalchem-paper.sty` template).
 - `README.md` — a one-page English landing page with the key result and verification command.
 - `README.zh-CN.md` — a Chinese deep-dive guide.
 - `evidence/` and `tools/` — verification artifacts and study-scoped Python tools, where present.
@@ -104,7 +104,7 @@ Every formalized result is checked with zero `sorry` and the standard axiom set
 boundary (what is kernel-checked, what is certified by exact-arithmetic replay, and what is
 proved analytically).
 
-The repository tracks 7,438 files in total; `studies/` holds 566 files / 39.5 MB (Git tracked blob
+The repository tracks 7,438 files in total; `studies/` holds 566 files / 39.6 MB (Git tracked blob
 size), and the tree contains 6,827 `.lean` files (6,823 under `lean/` and 4 generator sources under
 `studies/morse8-global-optimality/evidence/m8_engine/Lean/`). The v3 tree with the former
 `lean/Papers/`, `lean/ComparatorChallenges/`, `lean/Conjectures/`, `vendor/`, and per-study
