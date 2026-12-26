@@ -1,0 +1,6 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJLocalRigidityAndVacancy.Part1
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJLocalRigidityAndVacancy.Part2
+
+@[expose] public section

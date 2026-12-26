@@ -1,0 +1,7 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJMod36Spectral.Part1
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJMod36Spectral.Part2
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJMod36Spectral.Part3
+
+@[expose] public section
