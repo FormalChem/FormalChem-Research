@@ -58,7 +58,7 @@
 
 ### 其他代表性成果
 
-- **Perdew–Sun 精确交换上界** —— 对全部有限秩、迹类与紧单粒子约化密度矩阵无条件证毕全局 Perdew–Sun 精确交换上界：$C < 1.091839549855 < 1.091840$、$C/2^{1/3} < 0.867$ 与 $F_x < 1.173357712963 < 1.174$，并证毕精确双电子常数 $C_2 = C_1 > 1.091817185$。[研究主页](studies/perdew-sun-exact-exchange/) · [PDF](studies/perdew-sun-exact-exchange/paper/main.pdf) · [中文解读](studies/perdew-sun-exact-exchange/README.zh-CN.md)
+- **Perdew–Sun 精确交换上界** —— 对全部有限秩、迹类与紧单粒子约化密度矩阵，v4 根库无条件证毕全局 Perdew–Sun 精确交换上界（$D=128$）：$C < 1.091996806736$、$C/2^{1/3} < 0.866718439880 < 0.867$ 与 $F_x < 1.173526710847 < 1.174$，并证毕精确双电子常数 $C_2 = C_1 > 1.091817185$。更紧的 $D=512$ 常数（$C < 1.091839549855$、$F_x < 1.173357712963$）为归档于 `v3.0-pre-overhaul-archive` 的 v3 高分辨率伴随件，v4 未重跑。[研究主页](studies/perdew-sun-exact-exchange/) · [PDF](studies/perdew-sun-exact-exchange/paper/main.pdf) · [中文解读](studies/perdew-sun-exact-exchange/README.zh-CN.md)
 - **精细 Bessis–Moussa–Villani 猜想 $d = 3, m = 5$** —— 对一切阶数 $n \ge 1$ 及五次连续极限的无条件证明。[研究主页](studies/refined-bmv-d3-m5/) · [PDF](studies/refined-bmv-d3-m5/paper/main.pdf) · [中文解读](studies/refined-bmv-d3-m5/README.zh-CN.md)
 - **酶促化学反应网络理论** —— 两项公开猜想的机器验证解答：任意环长的 Joshi–Nguyen 猜想 9.1，以及全 16 参数正象限上的 Vassena 猜想 3.1。[研究主页](studies/enzyme-crnt/) · [PDF](studies/enzyme-crnt/paper/main.pdf) · [中文解读](studies/enzyme-crnt/README.zh-CN.md)
 - **Mohar 中位数特征值猜想** —— 对最大度不超过 $d$ 的任意图及任意整数 $d \ge 2$，证明 $|\lambda_h|, |\lambda_l| \le \sqrt{d-1}$，并给出平均度松弛的反例与定量谱隙。[研究主页](studies/mohar-median-eigenvalues/) · [PDF](studies/mohar-median-eigenvalues/paper/main.pdf) · [中文解读](studies/mohar-median-eigenvalues/README.zh-CN.md)
@@ -90,7 +90,7 @@
 | [`coupled-cluster-ccd`](studies/coupled-cluster-ccd/) · [PDF](studies/coupled-cluster-ccd/paper/main.pdf) · [中文](studies/coupled-cluster-ccd/README.zh-CN.md) | 纯 Lean 内核 | CCD + CCSD 合并旗舰（48 页）：截断 CCD 与 CCSD 簇流形的完全交分类（6 对 CCD、4 对 CCSD）、五电子整数秩证书与特征零域推广 |
 | [`coulomb-hk-vrep`](studies/coulomb-hk-vrep/) · [PDF](studies/coulomb-hk-vrep/paper/main.pdf) · [中文](studies/coulomb-hk-vrep/README.zh-CN.md) | Lean 证书 + 论文解析 | 三维库仑系统的定量 Hohenberg–Kohn 反演 |
 | [`muller-q2-atomic`](studies/muller-q2-atomic/) · [PDF](studies/muller-q2-atomic/paper/main.pdf) · [中文](studies/muller-q2-atomic/README.zh-CN.md) | Lean 证书 + 论文解析 | 物理自旋 $q = 2$ 下 Müller 下界猜想的条件性单核反例（依赖外部 $Z^0$ 端点）、CHF 双侧失效与 He 类（$N = 2$）临界指数 $\alpha_c = 1/2$ |
-| [`perdew-sun-exact-exchange`](studies/perdew-sun-exact-exchange/) · [PDF](studies/perdew-sun-exact-exchange/paper/main.pdf) · [中文](studies/perdew-sun-exact-exchange/README.zh-CN.md) | 纯 Lean 内核 | 全局 Perdew–Sun 精确交换上界 $C < 1.091839549855 < 1.091840$、$F_x < 1.173357712963 < 1.174$ 与 $C_2 = C_1 > 1.091817185$ |
+| [`perdew-sun-exact-exchange`](studies/perdew-sun-exact-exchange/) · [PDF](studies/perdew-sun-exact-exchange/paper/main.pdf) · [中文](studies/perdew-sun-exact-exchange/README.zh-CN.md) | 纯 Lean 内核 | 全局 Perdew–Sun 精确交换上界 $C < 1.091996806736$、$C/2^{1/3} < 0.866718439880 < 0.867$、$F_x < 1.173526710847 < 1.174$ 与 $C_2 = C_1 > 1.091817185$（v4 根库 $D=128$ 结果；更紧的 $D=512$ 常数 $C < 1.091839549855$、$F_x < 1.173357712963$ 为归档于 `v3.0-pre-overhaul-archive` 的 v3 伴随件，v4 未重跑） |
 | [`universal-ionization-67`](studies/universal-ionization-67/) · [PDF](studies/universal-ionization-67/paper/main.pdf) · [中文](studies/universal-ionization-67/README.zh-CN.md) | 纯 Lean 内核 | 对一切核电荷 $Z \ge 1$ 的 $N_c(Z) \le Z + 160\,Z^{6/7}$ |
 
 ### Structure（3）
@@ -99,7 +99,7 @@
 |---|---|---|
 | [`lj8-global-optimality`](studies/lj8-global-optimality/) · [PDF](studies/lj8-global-optimality/paper/main.pdf) · [中文](studies/lj8-global-optimality/README.zh-CN.md) | 纯 Lean 内核（LJ8）+ Lean 内核与精确有理重放（LJ9） | 三维 $\mathrm{LJ}_8$ + $\mathrm{LJ}_9$ 合并旗舰（55 页）：纯 Lean 4 证毕 $\mathrm{LJ}_8$ 的全局最优性与 $E(3) \times S_8$ 唯一性（$C_s$ 帽五角双锥；能量宽度 $2 \times 10^{-48}$；零外部前提）与 $\mathrm{LJ}_9$ 的精确全局最优性与 $E(3) \times S_9$ 唯一性（$C_{2v}$ 三帽三棱柱；能量宽度 $795/2^{157}$；Zenodo `10.5281/zenodo.25597237` 纯标准库重放） |
 | [`mohar-median-eigenvalues`](studies/mohar-median-eigenvalues/) · [PDF](studies/mohar-median-eigenvalues/paper/main.pdf) · [中文](studies/mohar-median-eigenvalues/README.zh-CN.md) | 纯 Lean 内核 | Mohar 中位数特征值猜想的解决与定量谱隙 |
-| [`morse8-global-optimality`](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文](studies/morse8-global-optimality/README.zh-CN.md) | 纯 Lean 内核 | 三维八粒子 Morse 团簇在 $\rho = 3$ 处的全局最优性与唯一性 |
+| [`morse8-global-optimality`](studies/morse8-global-optimality/) · [PDF](studies/morse8-global-optimality/paper/main.pdf) · [中文](studies/morse8-global-optimality/README.zh-CN.md) | 纯 Lean 内核 | 三维八粒子 Morse 团簇在 $\rho = 3$ 处的全局最优性与唯一性；v4 树内验证覆盖 111 模块核心、113 个动态覆盖分片以及归档分片样本 `7_0.json` / `8_390.json`，完整 10.7 GB Zenodo 数据集重放（9,194 分片，`--full-replay`）未在 v4 重跑（原始完整重放记录保留于 v3 归档） |
 
 ### Kinetics（3）
 

@@ -155,7 +155,7 @@ lake build FormalChemResearch.<Study>.Main FormalChemResearch.<Study>.Audit
 
 ### 1. Morse 8-Particle Global Optimality (`Morse8GlobalMin`)
 
-- **In-tree verification** (default; compiles the in-tree modules plus generated separation/Gram/fine covers and the 45 in-tree projection coefficient groups, then audits):
+- **In-tree verification** (default; compiles the in-tree 111-module core plus generated separation/Gram/fine covers and the 45 in-tree projection coefficient groups, then audits):
 
   ```bash
   lake build FormalChemResearch.Morse8GlobalMin.Main FormalChemResearch.Morse8GlobalMin.Audit
@@ -164,9 +164,9 @@ lake build FormalChemResearch.<Study>.Main FormalChemResearch.<Study>.Audit
   PYTHONDONTWRITEBYTECODE=1 python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py --jobs 8
   ```
 
-  `--sample-orbit PATH` emits and compiles one archived orbit JSON (for example `7_0.json`) as a semantic exclusion shard.
+  In v4 this in-tree path has been verified with 113 generated dynamic cover shards and with the archived orbit shard samples `7_0.json` (19 modules) and `8_390.json` (chunked subtree `Orbit8_390_RRRLLLLLR`), which were compiled and audited. `--sample-orbit PATH` emits and compiles one archived orbit JSON as a semantic exclusion shard.
 
-- **Full 9,280-module regeneration (`--full-replay`):** rebuilds `Morse8.unique_unconditional` end to end in the Lean kernel (all 9,194 shards regenerated; 9,280 modules in total). It requires:
+- **Full 9,280-module regeneration (`--full-replay`):** rebuilds `Morse8.unique_unconditional` end to end in the Lean kernel (all 9,194 shards regenerated; 9,280 modules in total). **Execution status in v4: `not_run`** — the full 10.7 GB Zenodo dataset replay (`doi:10.5281/zenodo.25580820`) has not been rerun in this v4 release; the original full replay record is retained in the v3 archive, and no end-to-end `unique_unconditional` claim is made for v4. The v4 replay entry point is implemented and pre-checks its inputs. It requires:
   1. The open-access (CC-BY-4.0) Zenodo dataset **`10.5281/zenodo.25580820`**, `morse8_certificates_v1.tar.zst` (10,710,694,065 bytes, about 10.7 GB; 1,093 files: 545 M8 certificate archives, 48 cluster files, the 385 orbit files, sources, and generators);
   2. The archived orbit directory `studies/morse8-global-optimality/evidence/morse8_data/orbits/` (385 files), restored from the immutable tag `v3.0-pre-overhaul-archive`:
 
@@ -192,7 +192,7 @@ lake build FormalChemResearch.<Study>.Main FormalChemResearch.<Study>.Audit
 
 - **In-tree verification:** `lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit` builds the full LJ8 kernel development (`Pure3DLJ8`) and the LJ9 conditional soundness assembly. Part II (`LJ9`) takes an explicit `Replay` hypothesis; no `Replay` term is constructed in the kernel.
 
-- **Part I independent 1,055-tree replay (`Replay/verify.py`):** the untrusted generator emits Lean proof terms from the public CC-BY-4.0 Zenodo archive **`10.5281/zenodo.25583006`** (`lj8_certificates_v2.tar.gz`, 177,329,224 bytes, 1,080 files including `README.md`, `LICENSE`, and `SHA256SUMS.txt`), and the real Lean 4.36.0 kernel re-checks every generated row, scalar bound, residual, split, and leaf. Requires Python 3.10+, NumPy, SciPy, and Lean `v4.36.0`:
+- **Part I independent 1,055-tree replay (`Replay/verify.py`):** the untrusted generator emits Lean proof terms from the public CC-BY-4.0 Zenodo archive **`10.5281/zenodo.25583006`** (`lj8_certificates_v2.tar.gz`, 177,329,224 bytes, 1,080 files including `README.md`, `LICENSE`, and `SHA256SUMS.txt`), and the real Lean 4.36.0 kernel re-checks every generated row, scalar bound, residual, split, and leaf. **In v4 this replay has been run end to end and passed:** coverage **1,055/1,055** trees (8,597 nodes, 4,826 leaves, 3,771 splits), 2,034 source modules in the clean replay root (1,636 tree shards plus batches, `AllNonCandidate`, `Unconditional`, and `Audit`), and an incremental audit of the combined v4 entries reports **2,061 modules / 166,688 declarations** with standard axioms only (`{propext, Classical.choice, Quot.sound}`) and zero runtime dependencies. This is Part I (3D LJ8) only and is kept strictly separate from Part II. Requires Python 3.10+, NumPy, SciPy, and Lean `v4.36.0`:
 
   ```bash
   PYTHONDONTWRITEBYTECODE=1 python3 -B lean/FormalChemResearch/LJ8GlobalMin/Replay/verify.py \
@@ -203,7 +203,7 @@ lake build FormalChemResearch.<Study>.Main FormalChemResearch.<Study>.Audit
 
   The reference independent cross-check on the unpacked Zenodo archive uses `python3 -B -I -S verify_lj8_all.py` (pure Python standard library; 434.69 s with 16 workers, 0 failures, 0 open leaves).
 
-- **Part II LJ9 pure-stdlib exact-rational replay:** the public Zenodo archive **`10.5281/zenodo.25597237`** (`lj9_certificates_v1.tar.gz`, 7,614,244,977 bytes, about 7.09 GiB, distributed as 29 parts of 256 MiB plus a SHA-256 file; 27,382 extracted files; 109,176 certificates) is discharged by `verify_lj9.py`, which requires only Python 3.10+ on a Unix-like system with assertions enabled (no NumPy, SciPy, Clarabel, GPU, or network access):
+- **Part II LJ9 pure-stdlib exact-rational replay:** Part II remains a separate tier. The Lean `LJ9.lean` theorem `lj9_global_optimality_and_uniqueness` explicitly takes the `Replay` interface as its premise; no `Replay` term is constructed in the kernel. The dense exact-rational certificates are checked outside the kernel by the public Zenodo archive **`10.5281/zenodo.25597237`** (`lj9_certificates_v1.tar.gz`, 7,614,244,977 bytes, about 7.09 GiB, distributed as 29 parts of 256 MiB plus a SHA-256 file; 27,382 extracted files; 109,176 certificates), discharged by `verify_lj9.py`, which requires only Python 3.10+ on a Unix-like system with assertions enabled (no NumPy, SciPy, Clarabel, GPU, or network access):
 
   ```bash
   env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
@@ -221,13 +221,13 @@ lake build FormalChemResearch.<Study>.Main FormalChemResearch.<Study>.Audit
 
 ### 3. Perdew–Sun Exact-Exchange (`PerdewSunFx`)
 
-- **In-tree verification:** the v4 `FormalChemResearch.PerdewSunFx` tree contains 1,235 modules (87,134 lines, 6,905 theorems, 6,781 `#print axioms` reports, 9 axiom-free) covering the `D=128`, `D=512`, and two-electron sharp-constant developments together with `Main.lean` and `Audit.lean`:
+- **In-tree verification:** the v4 `FormalChemResearch.PerdewSunFx` tree contains 1,235 modules (87,134 lines, 6,905 theorems, 6,781 `#print axioms` reports, 9 axiom-free). The v4 root-library unconditional result is the **$D=128$** bound: $C < 1.091996806736$, $C/2^{1/3} < 0.866718439880 < 0.867$, $F_x < 1.173526710847 < 1.174$, together with the exact two-electron sharp constant $C_2 = C_1 > 1.091817185$:
 
   ```bash
   lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit
   ```
 
-- **Archived v3 `Stage8Universal` workspace:** the v3 3,585-module `D=512` closure and its `verify.py` / `verify_d512.py` drivers are archived in the immutable tag `v3.0-pre-overhaul-archive` (3,768 files / 92 MB). The verification records remain in tree at `studies/perdew-sun-exact-exchange/evidence/Stage8Universal/Verification.txt` (`D=128`) and `Verification.D512.txt` (`D=512`). Restore first if replaying the v3 workspace:
+- **Archived v3 `Stage8Universal` workspace (tighter $D=512$ companion):** the tighter $D=512$ constants ($C < 1.091839549855$, $F_x < 1.173357712963$) are the v3 high-resolution companion, archived in the immutable tag `v3.0-pre-overhaul-archive` (3,585-module closure, 3,768 files / 92 MB; the archived D512 module set is 3,555 modules) and **not replayed in v4** (`v4_replay: not_run`). The verification records remain in tree at `studies/perdew-sun-exact-exchange/evidence/Stage8Universal/Verification.txt` (`D=128`) and `Verification.D512.txt` (`D=512`). Restore first if replaying the v3 workspace:
 
   ```bash
   git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal
