@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part III: master-equation stationary response, tree response boxes and exclusion.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part3TreeResponse
 public import FormalChemResearch.ElectrocatalysisLimits.TreeKernel.Markov

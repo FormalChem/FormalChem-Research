@@ -52,11 +52,18 @@ if args.all_registered:
         parser.error("--all-registered takes no positional arguments")
     import yaml
     catalog = yaml.safe_load(Path("registry/formalization.yaml").read_text())
+    import sys
+    sys.path.insert(0, "scripts")
+    from verify import ROOT, build_and_audit
+    targets = []
     for entry in catalog["entries"]:
-        for group in entry.get("verified_declarations", []):
-            register(group["module"], group["declarations"])
-    if not rows:
-        parser.error("empty declaration registry")
+        if entry["axioms"] != args.profile:
+            parser.error(f"incorrect axiom profile: {entry['id']}")
+        targets.append(identifier(entry["audit_module"]))
+    if not targets:
+        parser.error("empty audit registry")
+    sources = list((ROOT / "lean").rglob("*.lean"))
+    raise SystemExit(build_and_audit(["lake", "--wfail", "build", "FormalChemResearch", *targets], sources))
 else:
     if not args.module:
         parser.error("expected MODULE DECL [DECL ...]")
@@ -101,6 +108,10 @@ run_meta do
   for row in (AUDIT_ROWS : String).splitOn "\n" do
     auditOne row
 """
+# Manual audits must not inspect a stale .olean after an edit.
+built = subprocess.run(["lake", "--wfail", "-q", "build", *sorted(imports)])
+if built.returncode:
+    raise SystemExit(built.returncode)
 source = "import Lean\n" + "".join(f"import {mod}\n" for mod in sorted(imports))
 source += audit.replace("AUDIT_ROWS", json.dumps("\n".join(rows), ensure_ascii=False))
 result = subprocess.run(["lake", "env", "lean", "--stdin"], input=source, text=True)

@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part III: reaction-order and apparent-transfer-coefficient Gibbs representations.
 -/
-module
 
 public import Chemlib.Electrochemistry.TafelIdentifiability.Foundations
 public import Mathlib.Algebra.BigOperators.Field

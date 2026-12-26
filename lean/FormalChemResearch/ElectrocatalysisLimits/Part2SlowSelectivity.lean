@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -7,7 +8,6 @@ Faradaic-efficiency bound (II.C1) and the slow-modulation averaging limit to
 continuous periodic orbits and to families of continuous orbits with diverging
 periods.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part2Selectivity
 public import FormalChemResearch.ElectrocatalysisLimits.Part2SlowModulation

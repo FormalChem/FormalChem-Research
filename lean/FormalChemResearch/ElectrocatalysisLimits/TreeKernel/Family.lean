@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Family weights, multiset classes and the exposed-class uniqueness criterion.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.TreeKernel.Defs
 public import Mathlib.Data.Fintype.BigOperators

@@ -37,6 +37,7 @@ potential bridges, and the native upstream interfaces. -/
 #print axioms FinalStage4CrystallizationTheorem.lj2d_lattice_palm_so2_eq_o2
 #print axioms LJ1DExactZeroGap.lj1d_exact_lower_bound
 #print axioms LJ1DExactZeroGap.F1D_zero
+#print axioms LJ1DExactZeroGap.latticeChain_energy_per_particle_tendsto
 
 #print axioms FormalChemResearch.LJ2DCrystallization.ljPaper_energy_eq_ljPair
 #print axioms FormalChemResearch.LJ2DCrystallization.ljPotential_eq_ljPaper

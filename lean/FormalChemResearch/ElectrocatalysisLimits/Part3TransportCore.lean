@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part III: Koutecky-Levich and constant-reaction-order transport curvature bounds.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part3Defs
 public import Chemlib.Electrochemistry.TafelIdentifiability.Foundations

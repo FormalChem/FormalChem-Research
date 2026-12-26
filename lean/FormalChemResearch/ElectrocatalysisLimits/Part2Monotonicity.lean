@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Part II: monotonicity of the unicyclic flux, slow-pulse no-go (Theorem A1),
 fast-limit ceiling and convexity threshold (Theorem A2/A2').
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part2EnvelopeOrbit
 public import Mathlib.Analysis.Convex.Deriv

@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part III: exact maximum of the Frumkin peak-curvature envelope and unique inversion.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part3FrumkinThreshold
 

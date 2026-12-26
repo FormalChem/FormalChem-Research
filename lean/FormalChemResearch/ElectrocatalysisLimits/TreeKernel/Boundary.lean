@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Exposed faces on a log-linear ray and the singleton-face response limit.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.TreeKernel.Family
 public import Mathlib.Analysis.SpecialFunctions.Exp

@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 All-N SI-1: unique constructability is equivalent to dominance for every finite
 directed graph.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.TreeKernel.AllNSI1.Finite
 

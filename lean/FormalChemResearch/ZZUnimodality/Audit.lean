@@ -426,6 +426,7 @@ public section
 #print axioms FormalChemResearch.ZZ.Pinned.pinnedSystem_cubePoly
 #print axioms FormalChemResearch.ZZ.Pinned.pinnedSystem_reverse_shift
 #print axioms FormalChemResearch.ZZ.Pinned.pinnedSystem_roots
+#print axioms FormalChemResearch.ZZ.Pinned.ratio_eq
 #print axioms FormalChemResearch.ZZ.Pinned.pinnedSystem_variance_ratio
 #print axioms FormalChemResearch.ZZ.Pinned.pinnedSystem_ratio_tendsto
 #print axioms FormalChemResearch.ZZ.Pinned.pinnedSystem_ratio_500

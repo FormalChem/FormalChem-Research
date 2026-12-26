@@ -1,10 +1,10 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 
 Part III: parallel-pathway selectivity slope box and curvature escape.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part1TafelParallel
 public import FormalChem.Composition.MultiPointFalsification

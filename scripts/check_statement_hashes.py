@@ -1,18 +1,8 @@
 #!/usr/bin/env python3
-"""Verify the statement-lock SHA-256 hashes for FormalChem-Research.
+"""Check the byte-for-byte SHA-256 lock for the 19 v4 Main.lean entry points.
 
-The lock file ``registry/statement_hashes.json`` maps each registered statement
-file (relative to the repository root) to its expected SHA-256 digest. This
-checker recomputes every digest and compares it byte-for-byte, so a reader can
-confirm that the exact statement sources reviewed by the semantic audit are the
-ones present in this checkout.
-
-Usage (from the repository root, or any directory):
-
-    python3 -B scripts/check_statement_hashes.py
-
-Exit status is 0 when every locked file is present and matches, and 1 otherwise.
-The checker is read-only and uses only the Python standard library.
+The existing lock covers the entry files themselves. Imported declarations
+are checked separately by the build and the registered axiom audits.
 """
 
 from __future__ import annotations
@@ -73,11 +63,11 @@ def main() -> int:
     total = len(lock)
     passed = total - len(failures)
     print()
-    print(f"{passed}/{total} statement hashes matched")
+    print(f"{passed}/{total} entry-point hashes matched")
     if failures:
-        print(f"FAILED: {len(failures)} file(s) did not match the statement lock", file=sys.stderr)
+        print(f"FAILED: {len(failures)} file(s) did not match the entry-point lock", file=sys.stderr)
         return 1
-    print(f"All statement-lock digests verified against {manifest.name}.")
+    print(f"All entry-point digests verified against {manifest.name}.")
     return 0
 
 

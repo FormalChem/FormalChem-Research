@@ -47,7 +47,7 @@ def geometricRatio (n : ℕ) : ℝ :=
   let P := ((zzPoly (pinnedSystem n)).map (Nat.castRingHom ℝ)).comp (X-1)
   varianceAtOne P / meanAtOne P
 
-private theorem ratio_eq (n : ℕ) : geometricRatio n = pinnedRatio n := by
+theorem ratio_eq (n : ℕ) : geometricRatio n = pinnedRatio n := by
   simp only [geometricRatio,pinnedSystem_reverse_shift,pinnedRatio,pinnedBase]
 
 theorem pinnedSystem_variance_ratio (n : ℕ) :

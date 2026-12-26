@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Part II: slow-pulse CO2RR selectivity no-go (Theorem C1) and capacitive
 efficiency / galvanic power frequency cutoffs (Theorem D2/D2b).
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.Part2Monotonicity
 public import FormalChemResearch.ElectrocatalysisLimits.Part1CO2RRBV

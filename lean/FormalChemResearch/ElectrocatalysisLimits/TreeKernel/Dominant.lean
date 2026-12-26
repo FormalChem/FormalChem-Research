@@ -1,3 +1,4 @@
+module
 /-
 Copyright (c) 2026 Keqin Hu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -5,7 +6,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Dominant tree families: the integer-certificate definition and the implication
 to unique constructability.
 -/
-module
 
 public import FormalChemResearch.ElectrocatalysisLimits.TreeKernel.Family
 public import Mathlib.Analysis.SpecialFunctions.Exp

@@ -1,24 +1,12 @@
 #!/usr/bin/env python3
-"""List and verify the 23 self-contained research studies under studies/<slug>/.
-
-Every study is described in ``registry/studies.json``. This helper gives a
-uniform entry point for readers:
+"""List and verify the 19 native FormalChemResearch studies.
 
     python3 -B scripts/verify.py --list
-    python3 -B scripts/verify.py <study-slug> --dry-run
-    python3 -B scripts/verify.py <study-slug>
-    python3 -B scripts/verify.py <study-slug> --in-tree-only
+    python3 -B scripts/verify.py <study-slug> [--dry-run] [--in-tree-only]
     python3 -B scripts/verify.py morse8-global-optimality --full-replay
 
-``--list`` prints all 23 studies grouped by the official FormalChem/chemlib
-domain names together with their in-tree verification commands, archived
-dependencies and restore guidance. ``--dry-run`` prints the exact command(s)
-and archive requirements without executing them. Without ``--dry-run`` the
-commands are executed from the repository root and the exit status is
-propagated. When a study depends on an archived directory (``archived_in_tag``)
-the complete archived file set is checked before the first command runs; a
-missing or partially restored directory exits non-zero with the restore
-command and never prints ``PASS``. Only the Python standard library is used.
+Commands run at the repository root. Full replay also checks the registered
+archives and external directories before starting the first command.
 """
 
 from __future__ import annotations
@@ -26,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shlex
 import subprocess
 import sys
@@ -58,7 +47,50 @@ def load_studies() -> list[dict]:
 
 
 def in_tree_commands(study: dict) -> list[str]:
-    return list(study.get("verify_commands") or [study["workspace_verify_cmd"]])
+    return list(study.get("verify_commands") or [study["verify_cmd"]])
+
+
+def audit_results(output: str, sources: list[Path]) -> dict[tuple[str, int], set[str]]:
+    """Match each Lean report to its directive, including imported audit shards."""
+    expected = {}
+    for path in sources:
+        for no, line in enumerate(path.read_text().splitlines(), 1):
+            if match := re.match(r"\s*#print\s+axioms\s+(\S+)", line):
+                expected[path.relative_to(ROOT).as_posix(), no] = match[1]
+    if not expected:
+        raise SystemExit("empty axiom audit")
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    reports = {}
+    # Lean wraps longer dependency lists across multiple lines.
+    pattern = (r"^info: (lean/[^:\n]+\.lean):(\d+):\d+: '(.+?)' "
+               r"(?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])$")
+    for path, line, decl, deps in re.findall(pattern, output, re.MULTILINE):
+        key = (path, int(line))
+        axioms = {a.strip() for a in deps.split(",") if a.strip()}
+        if axioms - allowed:
+            raise SystemExit(f"{path}:{line}: {decl} uses nonstandard axioms {sorted(axioms - allowed)}")
+        if key not in expected:
+            continue  # A single study may import other studies.
+        if key in reports or not ("." + decl).endswith("." + expected[key]):
+            raise SystemExit(f"{path}:{line}: unexpected or duplicate report for {decl}")
+        reports[key] = axioms
+    missing = expected.keys() - reports.keys()
+    if missing:
+        raise SystemExit(f"missing {len(missing)} axiom reports, including {sorted(missing)[:3]}")
+    return reports
+
+
+def build_and_audit(command: list[str], sources: list[Path]) -> int:
+    result = subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT)
+    if result.returncode:
+        print(result.stdout, file=sys.stderr, end="")
+        return result.returncode
+    reports = audit_results(result.stdout, sources)
+    free = sum(not axioms for axioms in reports.values())
+    print(f"{len(reports)} axiom reports verified ({free} axiom-free, "
+          f"{len(reports) - free} standard only)")
+    return 0
 
 
 def archived_commands(study: dict) -> list[str]:
@@ -202,6 +234,7 @@ def main() -> int:
     if args.in_tree_only and args.full_replay:
         parser.error("--in-tree-only and --full-replay are mutually exclusive")
 
+    os.environ["PATH"] += os.pathsep + str(Path.home() / ".elan/bin")
     studies = load_studies()
     if args.list:
         return cmd_list(studies)
@@ -287,10 +320,14 @@ def main() -> int:
 
     for cmd in commands:
         print(f"$ {cmd}", flush=True)
-        result = subprocess.run(cmd, shell=True, cwd=ROOT)
-        if result.returncode != 0:
-            print(f"error: verification command failed with exit code {result.returncode}", file=sys.stderr)
-            return result.returncode
+        if cmd == study["verify_cmd"]:
+            sources = [p for target in study["lean_targets"] for p in (ROOT / target).rglob("*.lean")]
+            status = build_and_audit(shlex.split(cmd), sources)
+        else:
+            status = subprocess.call(cmd, shell=True, cwd=ROOT)
+        if status:
+            print(f"error: verification command failed with exit code {status}", file=sys.stderr)
+            return status
     print(f"PASS: {study['slug']} verification commands completed")
     return 0
 
