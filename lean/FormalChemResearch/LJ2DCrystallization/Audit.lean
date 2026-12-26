@@ -1,0 +1,72 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.Main
+
+public section
+
+/-! Axiom audit for every headline theorem across Parts I–III, the shared
+potential bridges, and the native upstream interfaces. -/
+
+#print axioms MorseAnd2DLJ.lj4_global_minimizer_exists
+#print axioms MorseAnd2DLJ.lj4_global_minimizer_unique
+#print axioms MorseAnd2DLJ.lj5_global_minimizer_exists
+#print axioms MorseAnd2DLJ.lj5_global_minimizer_unique
+#print axioms MorseAnd2DLJ.lj6_global_minimizer_exists
+#print axioms MorseAnd2DLJ.lj6_global_minimizer_unique
+#print axioms MorseAnd2DLJ.lj7_global_minimizer_exists
+#print axioms MorseAnd2DLJ.lj7_global_minimizer_unique
+#print axioms MorseAnd2DLJ.lj7_hexagon_global_minimizer
+#print axioms MorseAnd2DLJ.lj7_hexagon_energy
+#print axioms MorseAnd2DLJ.lj7_energy_lower_bound
+
+#print axioms LJStage5.lj2d_exact_a2_patch_surface_energy_lower
+#print axioms LJStage5.lj2d_exact_a2_patch_pure_sqrt_lower
+#print axioms LJStage5.nearest_surface_rational
+#print axioms LJStage5.lj2d_lattice_sites_surface_energy_lower
+#print axioms LJStage5.lj2d_proposition_s
+
+#print axioms FinalUnconditionalTheorem.lj2d_unconditional_strict_certificate
+#print axioms FinalUnconditionalTheorem.lj2d_unconditional_exact_crystallization
+#print axioms FinalUnconditionalTheorem.lj2d_unconditional_periodic_global_uniqueness
+#print axioms FinalStage4CrystallizationTheorem.lj2d_unconditional_pair_excess_concentration
+#print axioms FinalStage4CrystallizationTheorem.lj2d_unconditional_pair_excess_tendsto_zero
+#print axioms FinalStage4CrystallizationTheorem.lj2d_unconditional_local_crystallization_nonshell
+#print axioms FinalStage4CrystallizationTheorem.lj2d_unconditional_local_crystallization_collar
+#print axioms FinalStage4CrystallizationTheorem.lj2d_unconditional_palm_o2_invariant
+#print axioms FinalStage4CrystallizationTheorem.lj2d_unconditional_palm_so2_averaged
+#print axioms FinalStage4CrystallizationTheorem.lj2d_lattice_palm_so2_eq_o2
+#print axioms LJ1DExactZeroGap.lj1d_exact_lower_bound
+#print axioms LJ1DExactZeroGap.F1D_zero
+#print axioms LJ1DExactZeroGap.latticeChain_energy_per_particle_tendsto
+
+#print axioms FormalChemResearch.LJ2DCrystallization.ljPaper_energy_eq_ljPair
+#print axioms FormalChemResearch.LJ2DCrystallization.ljPotential_eq_ljPaper
+#print axioms FormalChemResearch.LJ2DCrystallization.pairSum_eq_ljEnergy
+#print axioms FormalChemResearch.LJ2DCrystallization.ljEnergy_eq_pairSum
+#print axioms FormalChemResearch.LJ2DCrystallization.ljEnergy_rigid
+#print axioms FormalChemResearch.LJ2DCrystallization.ljEnergy_permute
+#print axioms FormalChemResearch.LJ2DCrystallization.ljEnergy_point2_rigid
+#print axioms FormalChemResearch.LJ2DCrystallization.ljEnergy_point2_permute
+
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.lj3D_force_equivariant
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.lj3D_sum_force_zero
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.planar_gram_det_nonneg
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.planar_pair_independent_iff
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.row_gram_det_nonneg
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.reciprocal_pairing
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.reciprocal_spacing_pos
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.fcc_packing_exceeds_sc
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.fcc_contact_diagonal
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.structure_factor_fourier_formula
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.zero_pressure_limit
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.zero_pressure_convex
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.zero_stable
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.lj12_6_rescaled
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.ljPaper_minimum_value
+#print axioms FormalChemResearch.LJ2DCrystallization.Upstream.lj12_6_minimum_value
+#print axioms FormalChemResearch.LJ2DCrystallization.Shared.ljPaper_interval_sound
+#print axioms FormalChemResearch.LJ2DCrystallization.Shared.ljPair_interval_sound
+#print axioms FormalChemResearch.LJ2DCrystallization.Shared.ljPaper_nonpos_on_Icc_one_two
+#print axioms FormalChemResearch.LJ2DCrystallization.Shared.energyLeafCheck_sound
+#print axioms FormalChemResearch.LJ2DCrystallization.Shared.unitTree_check
+#print axioms FormalChemResearch.LJ2DCrystallization.Shared.ljPaper_nonpos_via_replay

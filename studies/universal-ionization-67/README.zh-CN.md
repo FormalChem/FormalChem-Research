@@ -4,7 +4,7 @@
 
 - **英文原题：** *Unconditional Asymptotic Neutrality with an Explicit Excess: $N_c(Z)\le Z+160\,Z^{6/7}$ for Every Nuclear Charge, Machine-Checked in Lean 4*
 - **论文 PDF：** [main.pdf](paper/main.pdf)（16 页；源文件 [main.tex](paper/main.tex)）
-- **Lean 4 形式化目录：** [`lean/Conjectures/UniversalIonization/Stage9Unconditional67/`](../../lean/Conjectures/UniversalIonization/Stage9Unconditional67/)
+- **Lean 4 形式化目录：** [`lean/FormalChemResearch/UniversalIonization/`](../../lean/FormalChemResearch/UniversalIonization/)（入口 [`Main.lean`](../../lean/FormalChemResearch/UniversalIonization/Main.lean) 与 [`Audit.lean`](../../lean/FormalChemResearch/UniversalIonization/Audit.lean)；15 个 Stage 9 模块位于 [`Neutrality/`](../../lean/FormalChemResearch/UniversalIonization/Neutrality/)）
 
 ---
 
@@ -84,23 +84,23 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-整个开发在 Lean 4.36.0 与 Mathlib 上以严格选项（`-DwarningAsError=true`、`-DautoImplicit=false`、`-DrelaxedAutoImplicit=false`）构建，位于 [`lean/Conjectures/UniversalIonization/Stage9Unconditional67/`](../../lean/Conjectures/UniversalIonization/Stage9Unconditional67/)，共 15 个模块、1,655 行、182 个声明。其中前 6 个模块（`Scales`、`Near`、`Far`、`Box`、`Critical`、`Main`，共 86 个声明）承载主定理的无条件证明；后 9 个模块保留了一条独立的条件型自适应壳层 Thomas–Fermi 路线作为指数 $6/7$ 的交叉检验。
+整个开发在 **Lean 4.36.0**、**Mathlib v4.36.0**、**`chemlib@v0.29.0`** 与 **`FormalChem@v0.6.3`** 上以严格选项（`-DwarningAsError=true`、`-DautoImplicit=false`、`-DrelaxedAutoImplicit=false`）构建，原生位于 [`lean/FormalChemResearch/UniversalIonization/`](../../lean/FormalChemResearch/UniversalIonization/)，共 **727 个模块、229,326 行、9,133 条定理/引理声明**，入口为 [`Main.lean`](../../lean/FormalChemResearch/UniversalIonization/Main.lean) 与 [`Audit.lean`](../../lean/FormalChemResearch/UniversalIonization/Audit.lean)。库直接消费上游 `Chemlib.QuantumChemistry.Operators.HamiltonianClass`、`Chemlib.QuantumChemistry.HydrogenSpectrum` 与 `FormalChem.QuantumChemistry.VirialTheorem`（以及 `Chemlib.QuantumChemistry.VariationalPrinciple`、`FormalChem.QuantumChemistry.CoordinateScaling.Dilation`、`FormalChem.QuantumChemistry.ThomasFermi.Energy`）。15 个 Stage 9 模块位于 [`Neutrality/`](../../lean/FormalChemResearch/UniversalIonization/Neutrality/)（1,687 行、93 个声明）：其中前 6 个模块（`Scales`、`Near`、`Far`、`Box`、`Critical`、`Main`，共 45 个声明）承载主定理的无条件证明；后 9 个模块保留了一条独立的条件型自适应壳层 Thomas–Fermi 路线作为指数 $6/7$ 的交叉检验。
 
 主定理的无条件签名不含任何解析假设或自定义结构参数：
 
-- `W4Ionization.Unconditional.universal_ionization_67_refined`：仅以 `(Z : ℕ)` 与 `(hz : 1 ≤ Z)` 为前提，证得 `(criticalNumber E Z : ℝ) ≤ Z + 160 * (Z : ℝ)^((6:ℝ)/7)`；
-- `W4Ionization.Unconditional.real_asymptotic_neutrality_67_from_stage7`：逆否形式，给定 `Z + 160 * Z^(6/7) < N` 推出 `E Z N = E Z (N - 1) ∧ ¬ HasEigenLeThreshold Z N`。
+- `UniversalIonization.universal_ionization_67_refined`：仅以 `(Z : ℕ)` 与 `(hz : 1 ≤ Z)` 为前提，证得 `(ionizationNumber Z : ℝ) ≤ Z + 160 * (Z : ℝ)^((6:ℝ)/7)`；
+- `UniversalIonization.nonbinding`：逆否形式，给定 `Z + 160 * Z^(6/7) < N` 推出 `E Z N = E Z (N - 1) ∧ ¬ HasEigenLeThreshold Z N`；\n- 同入口还导出 `UniversalIonization.threshold_bound`（本征值界）与 `UniversalIonization.universal_ionization_67`（常数 $16077/100$）。
 
-**公理审计与信任边界：** 仓库验证脚本 `lean/Conjectures/UniversalIonization/Stage9Unconditional67/verify.py` 在 6 核并行下用时 144.3 s 完整重放 15 个模块（0 警告），并对涵盖 224 个前置谱库模块与 5 个接口模块在内的全部 244 个模块、9,872 个声明执行 `Lean.collectAxioms`，结果显示公理并集恰好为标准三公理：
+**公理审计与信任边界：** 从仓库根目录执行 `lake build FormalChemResearch.UniversalIonization.Main FormalChemResearch.UniversalIonization.Audit` 与 `python3 -B scripts/verify.py universal-ionization-67 --in-tree-only`，即可重编入口模块并检查 [`Audit.lean`](../../lean/FormalChemResearch/UniversalIonization/Audit.lean) 中的 238 条 `#print axioms` 指令。审计结果显示公理并集恰好为标准三公理：
 
 $$[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}],$$
 
-非标准公理数为 0，源码中无任何 `sorry`、`admit`、`axiom`、`native_decide` 或 `ofReduceBool`。HVZ 定理、多体极小极大原理、库仑二次型定义域与 IMS 局域化已在同仓库被审计的 244 模块传递闭包内证明，未作为公理引入。
+非标准公理数为 0，源码中无任何 `sorry`、`admit`、`axiom`、`native_decide` 或 `ofReduceBool`。HVZ 定理、多体极小极大原理、库仑二次型定义域与 IMS 局域化已在同一 727 模块库内证明，未作为公理引入。
 
 必须明确区分以下三层边界：
 
 1. **条件型路线与主定理严格隔离：** 第 7.3 节记录的 Thomas–Fermi 路线（`critical_via_tf`，常数 $16077/100$）依赖 9 项尚未消去的解析输入（含 Thomas–Fermi 密度可容许性、局部方程、Sommerfeld 尾界、屏蔽势 Dirichlet 界、`FrameLower`、维里恒等式与相干态估计等）；这些对象均未进入 Theorem 1.1 的证明链。
-2. **形式化与物理语义的人类审计边界：** Lean 内核保证了全部逻辑推演与三公理闭合性，但不能自动担保形式定义 `W4Ionization.RealHamiltonian.E`、`HasEigenLeThreshold`、`criticalNumber` 与物理文献中的 Hartree 单位库仑哈密顿量定义一致，亦不能核验 Table 1 中的文献归属；这两项由人工与跨模型复核承担。
+2. **形式化与物理语义的人类审计边界：** Lean 内核保证了全部逻辑推演与三公理闭合性，但不能自动担保形式定义 `AtomicIonization.RealHamiltonian.E`、`HasEigenLeThreshold`、`criticalNumber` 与物理文献中的 Hartree 单位库仑哈密顿量定义一致，亦不能核验 Table 1 中的文献归属；这两项由人工与跨模型复核承担。
 3. **诚实开放边界：** 本机制下近远两分支均保留 $Z$ 的正幂次，无法触及电离猜想 $N_c(Z) \le Z + 1$ 或 $Z + O(1)$；要将显式 Lean 界推进到 $Z + C Z^{5/7}$，需先形式化带精确 Weyl 首项系数与显式余项的一体迹界及 $O(Z^{5/3})$ 阶 Scott 抵消；有限轻核如 $\mathrm{Be}^{2-}$（$N_c(4) \le 5$）亦未解决（同项目独立工作目前证明了 $N_c(4) \le 6$，并记录了四面体逃逸通道障碍 $3\sqrt{6}-8<0$）。
 
 ---

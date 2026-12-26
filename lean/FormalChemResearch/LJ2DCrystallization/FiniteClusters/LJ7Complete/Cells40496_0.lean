@@ -1,0 +1,223 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ7Complete.Order
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ7Complete.Ranges
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ7Complete.Tensor
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ7Complete.Check
+
+@[expose] public section
+
+set_option synthInstance.maxSize 100000
+
+open GeneralSoundnessKernel LJ2DSeparationAndWitness GeneralRigidityUniqueness
+namespace MorseAnd2DLJ.Seven.Replay
+open Pilot Five.Replay
+noncomputable section
+set_option maxHeartbeats 55000000
+set_option maxRecDepth 32768
+
+theorem leaf40496_0 {X : Config 2 7} (c : Context X)
+    (b0 : Range 80066 269101 (sqDist X 0 1))
+    (b1 : Range 80066 269101 (sqDist X 0 2))
+    (b2 : Range 80066 269101 (sqDist X 0 3))
+    (b3 : Range 80066 269101 (sqDist X 0 4))
+    (b4 : Range 269100 576000 (sqDist X 0 5))
+    (b5 : Range 269100 576000 (sqDist X 0 6))
+    (b6 : Range 80066 269101 (sqDist X 1 2))
+    (b7 : Range 80066 269101 (sqDist X 1 3))
+    (b8 : Range 80066 269101 (sqDist X 1 4))
+    (b9 : Range 269100 576000 (sqDist X 1 5))
+    (b10 : Range 269100 576000 (sqDist X 1 6))
+    (b11 : Range 269100 576000 (sqDist X 2 3))
+    (b12 : Range 269100 576000 (sqDist X 2 4))
+    (b13 : Range 80066 269101 (sqDist X 2 5))
+    (b14 : Range 80066 269101 (sqDist X 2 6))
+    (b15 : Range 269100 576000 (sqDist X 3 4))
+    (b16 : Range 80066 269101 (sqDist X 3 5))
+    (b17 : Range 80066 269101 (sqDist X 3 6))
+    (b18 : Range 80066 269101 (sqDist X 4 5))
+    (b19 : Range 80066 269101 (sqDist X 4 6))
+    (b20 : Range 80066 269101 (sqDist X 5 6))
+    (ord0_20 : 0 ≤ eval X ⟨0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1⟩)
+    (ord1_2 : 0 ≤ eval X ⟨0,0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩)
+    (ord1_3 : 0 ≤ eval X ⟨0,0,1,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩)
+    (ord1_6 : 0 ≤ eval X ⟨0,0,1,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩)
+    (ord1_7 : 0 ≤ eval X ⟨0,0,1,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0⟩)
+    (ord1_8 : 0 ≤ eval X ⟨0,0,1,0,0,0,0,0,0,-1,0,0,0,0,0,0,0,0,0,0,0,0⟩)
+    (ord2_3 : 0 ≤ eval X ⟨0,0,0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩)
+    (ord4_5 : 0 ≤ eval X ⟨0,0,0,0,0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩)
+    : False := by
+  have hg := (Valid.add (Valid.add (Valid.add (Valid.add (Valid.add (Valid.add (tensor_ok X (-9359883488) (-16835375464) (-25640618687) (-147057601) 3291030069 3398188688 (-7479896375) (-11736592549) 8327051837 (-911677894) (-5471835218) 12685222108 (-7478895091) (-3051847163) (-1593638792) (-1885213058) (-7830173605) (-4992032391) 12458743084 13767862693 4703871114)
+    (Valid.add (tensor_ok X 2951695474 9812409610 (-10421997735) 14020834915 2508327187 6428084527 23064913754 6229000980 13975082626 (-7774277125) (-8054959058) (-1068905003) (-13207221050) (-4206323209) (-4817427879) 6797744220 (-21578806978) (-23034299287) (-10924981437) (-13517787590) (-16792676252))
+    (tensor_ok X (-14848805509) 14536234603 (-864001784) 12484005092 (-11850330376) (-11307996685) (-12995002573) (-38845312921) (-31672802085) 9784329075 9601825342 (-3052129473) (-6633321685) 9095461357 9165124105 12930342863 (-14087740823) (-14132746156) (-6419369611) (-6504442072) (-4368117376))))
+    (Valid.add (Valid.add (tensor_ok X 14580704494 830735058 21940405826 45349658169 (-6294159621) (-10425489261) (-20017879200) (-1453761638) 9560031900 13016943272 8301209588 22754428026 9482185468 (-27798625331) (-20305461569) (-17571668792) (-7170758644) 937379903 5606806083 12897224582 (-17053223788))
+    (tensor_ok X 3785010017 7509970503 1123047666 13224630285 (-23994749290) 21873243336 (-1712932398) (-350962308) 5925143910 (-15817292906) 20129915522 5708080107 (-5713632140) 29671149364 (-20503692357) 797716147 29688102612 (-23474133188) 39727738872 (-16864518389) 4984377430))
+    (Valid.add (tensor_ok X (-4463971964) (-35023793386) (-6267369654) (-30029761199) (-11145787869) 2289112114 (-14812628308) (-3638532727) (-18144365535) (-7205635431) 4328789934 (-6409428829) 19680209492 (-20405224972) (-38038715310) (-15909020178) (-210006863) (-18166841954) (-16406208294) (-33830806738) (-21148135374))
+    (tensor_ok X (-20517238467) (-1858907669) (-654151203) 9745014479 (-47630469335) (-46961809819) 2586960089 6109961631 (-1448416052) (-22985688909) (-27310277031) (-71642006504) (-68924628672) 5209989 2037302410 (-85505344713) 6555139298 9851197914 14344532750 17063173375 (-14319828036)))))
+    (Valid.add (Valid.add (Valid.add (square X ⟨7724242015,-2527700236,1099375767,-1760476720,-3525566733,9359798354,-8122869875,-401340327,-2884660351,-1565223535,9455918555,-3985621471,570083003,-584917642,40221953944,-42789939648,1155031303,30065634467,-34258144533,30694644875,-32275282632,-3681179861⟩)
+    (square X ⟨-40494746587,-25198525432,-75490823646,-17126437323,145656708,-4763834790,-17852813142,-25006226800,18230200100,22221120723,-4990052880,-7661693558,-18962317808,-1419732124,16644943746,6637234307,363047160,39771105956,34759528065,53418742479,49379215229,35533695793⟩))
+    (Valid.add (square X ⟨70316527591,-30754010692,8284803652,1095703048,-12951768157,2774785420,16048191859,-93295931214,-80122638367,-94675781076,5362297903,16086331430,13344636458,16615939788,2521877416,9985054964,-2050186373,22579082727,28643197530,16350561081,24123160471,17185937326⟩)
+    (square X ⟨26539089926,13601576623,-17733603590,65361665960,75211356008,1716109329,5267007389,-68635583050,38021950467,33461918320,970319374,2346615825,4122200448,9895643371,-100826940067,-101727578281,4000366569,8471655419,7845755402,7951585333,6729484606,-21481660366⟩)))
+    (Valid.add (Valid.add (square X ⟨-12714024619,869854578,-27215994906,111591218646,-120644711901,-5822736965,-7980485466,1984835965,60838385615,-35374447995,1029558469,2021466192,22117409561,-25581845893,-1238675077,-3821975120,-3357981025,78279542347,76699339447,-61593596144,-63196104750,564659196⟩)
+    ((positive (low0 b0) (low3 b3)).mul 861247075482))
+    (Valid.add ((positive (low0 b0) (low4 b4)).mul 1316148626465)
+    ((positive (low0 b0) (low5 b5)).mul 1404187481444)))))
+    (Valid.add (Valid.add (Valid.add (Valid.add ((positive (low0 b0) (low9 b9)).mul 1611340846751)
+    ((positive (low0 b0) (low10 b10)).mul 1609161863033))
+    (Valid.add ((positive (low0 b0) (low11 b11)).mul 914297053994)
+    ((positive (low0 b0) (low12 b12)).mul 729662215242)))
+    (Valid.add (Valid.add ((positive (low0 b0) (low15 b15)).mul 666002414858)
+    ((positive (low0 b0) (low16 b16)).mul 103701904833))
+    (Valid.add ((positive (low0 b0) (low17 b17)).mul 71079302416)
+    ((positive (low1 b1) (low5 b5)).mul 48622914986))))
+    (Valid.add (Valid.add (Valid.add ((positive (high1 b1) (high13 b13)).mul 2797904665349)
+    ((positive (high1 b1) (high14 b14)).mul 2436580240084))
+    (Valid.add ((positive (high1 b1) ord1_2).mul 203717970217213792)
+    ((positive (high1 b1) ord1_3).mul 445070922045912384)))
+    (Valid.add (Valid.add ((positive (high2 b2) (high16 b16)).mul 985858936979)
+    ((positive (high2 b2) (high17 b17)).mul 768721987112))
+    (Valid.add ((positive (high2 b2) ord2_3).mul 312782515379875200)
+    ((positive (low3 b3) (low11 b11)).mul 144910131081))))))
+    (Valid.add (Valid.add (Valid.add (Valid.add (Valid.add ((positive (low3 b3) (low12 b12)).mul 490910656543)
+    ((positive (low3 b3) (low15 b15)).mul 475518794640))
+    (Valid.add ((positive (low3 b3) (low18 b18)).mul 637872812877)
+    ((positive (low3 b3) (low19 b19)).mul 676265729928)))
+    (Valid.add (Valid.add ((positive (low3 b3) (low20 b20)).mul 128478041304)
+    ((positive (low3 b3) ord2_3).mul 11876569219678152))
+    (Valid.add ((positive (low4 b4) (low6 b6)).mul 234066011628)
+    ((positive (low4 b4) (low8 b8)).mul 88905483075))))
+    (Valid.add (Valid.add (Valid.add ((positive (low4 b4) (low9 b9)).mul 377523260976)
+    ((positive (low4 b4) (low11 b11)).mul 1472137261808))
+    (Valid.add ((positive (low4 b4) (low12 b12)).mul 1125966072296)
+    ((positive (low4 b4) (low13 b13)).mul 879060124172)))
+    (Valid.add (Valid.add ((positive (low4 b4) (low15 b15)).mul 1785113587632)
+    ((positive (low4 b4) (low16 b16)).mul 108779833054))
+    (Valid.add ((positive (low4 b4) (low17 b17)).mul 225005389144)
+    ((positive (low4 b4) (low19 b19)).mul 152122952281)))))
+    (Valid.add (Valid.add (Valid.add (Valid.add ((positive (low4 b4) (low20 b20)).mul 1841114643666)
+    ((positive (low4 b4) ord1_2).mul 10152575110766674))
+    (Valid.add ((positive (high4 b4) ord4_5).mul 23569125333855436)
+    ((positive (low5 b5) (low6 b6)).mul 467699250644)))
+    (Valid.add (Valid.add ((positive (low5 b5) (low7 b7)).mul 273751716843)
+    ((positive (low5 b5) (low8 b8)).mul 459150963291))
+    (Valid.add ((positive (low5 b5) (low10 b10)).mul 417789269393)
+    ((positive (low5 b5) (low11 b11)).mul 1265919070681))))
+    (Valid.add (Valid.add (Valid.add ((positive (low5 b5) (low12 b12)).mul 860289752515)
+    ((positive (low5 b5) (low14 b14)).mul 1025330419089))
+    (Valid.add ((positive (low5 b5) (low15 b15)).mul 1575155212994)
+    ((positive (low5 b5) (low16 b16)).mul 312145170709)))
+    (Valid.add (Valid.add ((positive (low5 b5) (low17 b17)).mul 291781288421)
+    ((positive (low5 b5) (low18 b18)).mul 129705928015))
+    (Valid.add ((positive (low5 b5) (low20 b20)).mul 1925384275888)
+    ((positive (low5 b5) ord1_2).mul 4007001411278671)))))))
+    (Valid.add (Valid.add (Valid.add (Valid.add (Valid.add (Valid.add ((positive (low5 b5) ord4_5).mul 43877778160556344)
+    ((positive (low6 b6) (low9 b9)).mul 16506850728))
+    (Valid.add ((positive (low6 b6) (low10 b10)).mul 285617712239)
+    ((positive (low6 b6) (low12 b12)).mul 965931459769)))
+    (Valid.add (Valid.add ((positive (low6 b6) (low13 b13)).mul 32042144649)
+    ((positive (low6 b6) ord0_20).mul 3241065402250415))
+    (Valid.add ((positive (low6 b6) ord1_6).mul 70338286852105568)
+    ((positive (high6 b6) (high7 b7)).mul 1221821059823))))
+    (Valid.add (Valid.add (Valid.add ((positive (high6 b6) (high8 b8)).mul 416728277879)
+    ((positive (high6 b6) (high14 b14)).mul 225991166542))
+    (Valid.add ((positive (low7 b7) (low9 b9)).mul 266031511455)
+    ((positive (low7 b7) (low10 b10)).mul 426093150804)))
+    (Valid.add (Valid.add ((positive (low7 b7) (low15 b15)).mul 892285239071)
+    ((positive (low7 b7) ord1_7).mul 24196757293525096))
+    (Valid.add ((positive (high7 b7) (high8 b8)).mul 560017608831)
+    ((positive (high7 b7) (high16 b16)).mul 452680994893)))))
+    (Valid.add (Valid.add (Valid.add (Valid.add ((positive (high7 b7) (high17 b17)).mul 737210510339)
+    ((positive (low8 b8) (low9 b9)).mul 232163655656))
+    (Valid.add ((positive (low8 b8) (low10 b10)).mul 434263200214)
+    ((positive (low8 b8) (low11 b11)).mul 678989874581)))
+    (Valid.add (Valid.add ((positive (low8 b8) (low20 b20)).mul 136917930406)
+    ((positive (high8 b8) (high18 b18)).mul 381883980797))
+    (Valid.add ((positive (high8 b8) (high19 b19)).mul 603176898529)
+    ((positive (low9 b9) (low10 b10)).mul 461487151276))))
+    (Valid.add (Valid.add (Valid.add ((positive (low9 b9) (low11 b11)).mul 859712493009)
+    ((positive (low9 b9) (low12 b12)).mul 767126108704))
+    (Valid.add ((positive (low9 b9) (low13 b13)).mul 143247556829)
+    ((positive (low9 b9) (low15 b15)).mul 629347855567)))
+    (Valid.add (Valid.add ((positive (low9 b9) (low18 b18)).mul 508262551436)
+    ((positive (low9 b9) (low20 b20)).mul 1082502372040))
+    (Valid.add ((positive (low9 b9) ord4_5).mul 13001693005752912)
+    ((positive (low10 b10) (low11 b11)).mul 844196422026))))))
+    (Valid.add (Valid.add (Valid.add (Valid.add (Valid.add ((positive (low10 b10) (low12 b12)).mul 760947385191)
+    ((positive (low10 b10) (low14 b14)).mul 276172019396))
+    (Valid.add ((positive (low10 b10) (low15 b15)).mul 697728758125)
+    ((positive (low10 b10) (low16 b16)).mul 10191613880)))
+    (Valid.add (Valid.add ((positive (low10 b10) (low19 b19)).mul 578031535580)
+    ((positive (low10 b10) (low20 b20)).mul 923603043492))
+    (Valid.add ((positive (low11 b11) (low12 b12)).mul 5720300636610)
+    ((positive (low11 b11) (low15 b15)).mul 3892080280417))))
+    (Valid.add (Valid.add (Valid.add ((positive (low11 b11) (low20 b20)).mul 790723273381)
+    ((positive (low12 b12) (low15 b15)).mul 4351333104789))
+    (Valid.add ((positive (low12 b12) (low20 b20)).mul 442024790992)
+    ((positive (low13 b13) (low15 b15)).mul 696971440901)))
+    (Valid.add (Valid.add ((positive (low13 b13) (low16 b16)).mul 1711988093475)
+    ((positive (low13 b13) (low20 b20)).mul 419405684628))
+    (Valid.add ((positive (high13 b13) (high18 b18)).mul 909539655646)
+    ((positive (low14 b14) (low15 b15)).mul 859448698065)))))
+    (Valid.add (Valid.add (Valid.add (Valid.add ((positive (low14 b14) (low17 b17)).mul 1630609870155)
+    ((positive (low14 b14) (low20 b20)).mul 449282784146))
+    (Valid.add ((positive (high14 b14) (high19 b19)).mul 787233936343)
+    ((positive (high14 b14) ord4_5).mul 5422414338100465)))
+    (Valid.add (Valid.add ((positive (low15 b15) (low20 b20)).mul 859464582398)
+    ((positive (high16 b16) (high18 b18)).mul 2985334237613))
+    (Valid.add ((positive (high16 b16) ord1_2).mul 10293427791215398)
+    ((positive (high16 b16) ord1_7).mul 9123447155209012))))
+    (Valid.add (Valid.add (Valid.add ((positive (high17 b17) (high19 b19)).mul 2876623188136)
+    ((positive (high17 b17) ord1_2).mul 14786064347380778))
+    (Valid.add ((positive (high17 b17) ord1_7).mul 14786424929922872)
+    ((positive (high18 b18) ord1_8).mul 54266665001961192)))
+    (Valid.add (Valid.add ((positive (high18 b18) ord2_3).mul 5843062352571233)
+    ((positive (high18 b18) ord4_5).mul 21984825331215448))
+    (Valid.add ((positive (high19 b19) ord1_8).mul 59216006018788584)
+    ((positive ord1_2 ord2_3).mul 22785572529643691442176))))))))
+  have s0 := scalar ⟨-167363653442812109651968,232207040284846159036416,-32475270720531655032832,10000000000000000000000,11137647351709187440640⟩
+    [] c.p0 b0 (by decide +kernel)
+  have s1 := scalar ⟨113771197693086949965824,-71809633812888852365312,13766809091591523794944,10000000000000000000000,11137647351709187440640⟩
+    [] c.p1 b1 (by decide +kernel)
+  have s2 := scalar ⟨19662509938509860569088,18037991690096586260480,-6677845776336793108480,10000000000000000000000,11137647351709187440640⟩
+    [] c.p2 b2 (by decide +kernel)
+  have s3 := scalar ⟨-150369845361157976621056,247740711825948169732096,-68542411204547953295360,10000000000000000000000,11137647351709187440640⟩
+    [] c.p3 b3 (by decide +kernel)
+  have s4 := scalar ⟨-273322583025126222069760,160100464447631443099648,-19016431344597799534592,10000000000000000000000,11137647351709187440640⟩
+    [] c.p4 b4 (by decide +kernel)
+  have s5 := scalar ⟨-278962359116121455460352,163175384186994806489088,-19380284115547764817920,10000000000000000000000,11137647351709187440640⟩
+    [] c.p5 b5 (by decide +kernel)
+  have s6 := scalar ⟨-52862446738024639234048,112602678198670593097728,-31802837988025619709952,10000000000000000000000,11137647351709187440640⟩
+    [] c.p6 b6 (by decide +kernel)
+  have s7 := scalar ⟨-78030612662614149300224,146787293474327902552064,-41037530896928069386240,10000000000000000000000,11137647351709187440640⟩
+    [] c.p7 b7 (by decide +kernel)
+  have s8 := scalar ⟨-78801852836747436621824,147843127854986394861568,-41323322691994695761920,10000000000000000000000,11137647351709187440640⟩
+    [] c.p8 b8 (by decide +kernel)
+  have s9 := scalar ⟨-186692519802842751434752,112868005963395005153280,-13427452714563856760832,10000000000000000000000,11137647351709187440640⟩
+    [] c.p9 b9 (by decide +kernel)
+  have s10 := scalar ⟨-198145349931052440748032,119112320048891571470336,-14166337353750455255040,10000000000000000000000,11137647351709187440640⟩
+    [] c.p10 b10 (by decide +kernel)
+  have s11 := scalar ⟨-704840715243384278614016,395372860086907169669120,-46856023953612277284864,10000000000000000000000,11137647351709187440640⟩
+    [] c.p11 b11 (by decide +kernel)
+  have s12 := scalar ⟨-682193998139057644765184,383025410373018177241088,-45394960042150709952512,10000000000000000000000,11137647351709187440640⟩
+    [] c.p12 b12 (by decide +kernel)
+  have s13 := scalar ⟨-94226570230069117059072,169047516038784173998080,-47062899640690393743360,10000000000000000000000,11137647351709187440640⟩
+    [] c.p13 b13 (by decide +kernel)
+  have s14 := scalar ⟨-96897193729975073636352,172735356850836818886656,-48061119695501073055744,10000000000000000000000,11137647351709187440640⟩
+    [] c.p14 b14 (by decide +kernel)
+  have s15 := scalar ⟨-683240127196996575428608,383595781029484742836224,-45462451537138092605440,10000000000000000000000,11137647351709187440640⟩
+    [] c.p15 b15 (by decide +kernel)
+  have s16 := scalar ⟨-77680254790697176006656,146307791869963501830144,-40907739883437111115776,10000000000000000000000,11137647351709187440640⟩
+    [] c.p16 b16 (by decide +kernel)
+  have s17 := scalar ⟨-77686671303000960532480,146316574521615930359808,-40910118452535429693440,10000000000000000000000,11137647351709187440640⟩
+    [] c.p17 b17 (by decide +kernel)
+  have s18 := scalar ⟨-70813055206136595087360,136927387429780865417216,-38368663910050519056384,10000000000000000000000,11137647351709187440640⟩
+    [] c.p18 b18 (by decide +kernel)
+  have s19 := scalar ⟨-72354915289156739399680,139030504312015643738112,-38937932923454636425216,10000000000000000000000,11137647351709187440640⟩
+    [] c.p19 b19 (by decide +kernel)
+  have s20 := scalar ⟨-156988735582175580127232,222135265723565826113536,-33753256133484898942976,10000000000000000000000,11137647351709187440640⟩
+    [] c.p20 b20 (by decide +kernel)
+  exact finish c hg s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 s19 s20 (by decide +kernel)
+
+
+end
+end MorseAnd2DLJ.Seven.Replay

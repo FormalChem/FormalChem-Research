@@ -1,0 +1,23 @@
+module
+
+public import FormalChemResearch.UpstreamAudit
+public import FormalChemResearch.Common.Main
+public import FormalChemResearch.BeIonization.Main
+public import FormalChemResearch.CatalysisHopfERK.Main
+public import FormalChemResearch.CoulombHKVRep.Main
+public import FormalChemResearch.CoupledCluster.Main
+public import FormalChemResearch.ElectrocatalysisLimits.Main
+public import FormalChemResearch.EnzymeCRNT.Main
+public import FormalChemResearch.FancherHorowitz.Main
+public import FormalChemResearch.LJ2DCrystallization.Main
+public import FormalChemResearch.LJ8GlobalMin.Main
+public import FormalChemResearch.LowerEndotacticPersistence.Main
+public import FormalChemResearch.MLIPFaithfulness.Main
+public import FormalChemResearch.MoharMedians.Main
+public import FormalChemResearch.Morse8GlobalMin.Main
+public import FormalChemResearch.MullerQ2Atomic.Main
+public import FormalChemResearch.PerdewSunFx.Main
+public import FormalChemResearch.PhaseEqNRTL.Main
+public import FormalChemResearch.RefinedBMV.Main
+public import FormalChemResearch.UniversalIonization.Main
+public import FormalChemResearch.ZZUnimodality.Main

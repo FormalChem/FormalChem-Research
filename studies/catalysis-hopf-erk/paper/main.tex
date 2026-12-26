@@ -61,7 +61,7 @@ Lean~4 formalization}
 
 \begin{abstract}
 \noindent
-Dual-site phosphorylation of ERK by MEK and dephosphorylation by MKP3 is the canonical disordered (random-order), partially processive modification cycle. For its full mass-action model---$12$ species, $14$ complexes, $18$ reactions, and $3$ conservation laws---Obatake, Shiu, Tang, and Torres (\emph{J.~Math.~Biol.} 79:1515--1549, 2019, Conjecture~5.10) conjectured that every compatibility class contains at most $3$ positive steady states, at most $2$ of them stable, both for the full network and after deleting the rebinding channel $\kon$. We disprove both assertions for the full network and confirm both for the $\kon=0$ subnetwork. For explicit rational rates and totals $(c_1,c_2,c_3)=(107/25,37/10,1)$, the full network admits exactly $5$ positive steady states in one compatibility class, $3$ of which are Hurwitz stable, interlacing as stable--saddle--stable--saddle--stable along the one-dimensional steady-state branch (the three saddles (two in the full network, $u_2,u_4$, and one in the $\kon=0$ subnetwork, $u_2$) have rigorously proved `IndexOne` spectra: exactly one eigenvalue with positive real part, no eigenvalue on the imaginary axis, and eight eigenvalues with negative real part, all counted with algebraic multiplicity). Matching upper bounds show that $(5,3)$ is the exact maximum, settling the questions left open by Correia (2026) and establishing tristability in a single dual-site cycle without cascade feedback. For the $17$-reaction $\kon=0$ subnetwork we likewise give an explicit $(3,2)$ witness with matching upper bounds. All steady-state counts, stability upper bounds, Hurwitz stability of the designated stable witnesses, and the three saddle `IndexOne` spectra are formalized in Lean~4.36.0 with Mathlib ($37$ ERK modules, $11$ exported ERK theorems, no \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only).
+Dual-site phosphorylation of ERK by MEK and dephosphorylation by MKP3 is the canonical disordered (random-order), partially processive modification cycle. For its full mass-action model---$12$ species, $14$ complexes, $18$ reactions, and $3$ conservation laws---Obatake, Shiu, Tang, and Torres (\emph{J.~Math.~Biol.} 79:1515--1549, 2019, Conjecture~5.10) conjectured that every compatibility class contains at most $3$ positive steady states, at most $2$ of them stable, both for the full network and after deleting the rebinding channel $\kon$. We disprove both assertions for the full network and confirm both for the $\kon=0$ subnetwork. For explicit rational rates and totals $(c_1,c_2,c_3)=(107/25,37/10,1)$, the full network admits exactly $5$ positive steady states in one compatibility class, $3$ of which are Hurwitz stable, interlacing as stable--saddle--stable--saddle--stable along the one-dimensional steady-state branch (the three saddles (two in the full network, $u_2,u_4$, and one in the $\kon=0$ subnetwork, $u_2$) have rigorously proved `IndexOne` spectra: exactly one eigenvalue with positive real part, no eigenvalue on the imaginary axis, and eight eigenvalues with negative real part, all counted with algebraic multiplicity). Matching upper bounds show that $(5,3)$ is the exact maximum, settling the questions left open by Correia (2026) and establishing tristability in a single dual-site cycle without cascade feedback. For the $17$-reaction $\kon=0$ subnetwork we likewise give an explicit $(3,2)$ witness with matching upper bounds. All steady-state counts, stability upper bounds, Hurwitz stability of the designated stable witnesses, and the three saddle `IndexOne` spectra are formalized in Lean~4.36.0 with Mathlib ($69$ ERK modules, $5{,}258$ lines, $239$ theorem and lemma declarations of which $237$ public theorems are audited and $2$ are private, $11$ exported ERK theorems, no \texttt{sorry}, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only), built natively on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} + Lean~4.36.0 / Mathlib~\texttt{v4.36.0}.
 \end{abstract}
 
 \vspace{0.3em}
@@ -83,7 +83,7 @@ We resolve Conjecture~5.10 completely (Table~\ref{tab:results}):
 \begin{itemize}
 \item \textbf{Full $18$-reaction network: exact maximum $(5,3)$ (both assertions disproved).} At the rational rate vector \eqref{eq:kappa} and totals $(107/25,37/10,1)$, the compatibility class contains exactly $5$ positive steady states, $3$ of which are Hurwitz stable (Theorem~\ref{thm:main}). Matching universal upper bounds (Theorems~\ref{thm:upper} and~\ref{thm:stable}) establish that no compatibility class can exceed $5$ positive or $3$ stable steady states, proving that a single disordered dual-site cycle is tristable without cascade feedback (Corollary~\ref{cor:tristable}).
 \item \textbf{$17$-reaction $\kon=0$ subnetwork: exact maximum $(3,2)$ (both assertions confirmed).} An explicit rational witness at totals $(5,7/5,1)$ attains $3$ positive steady states ($2$ Hurwitz stable), matching the general upper bounds (Theorem~\ref{thm:konzero}).
-\item \textbf{Complete Lean~4 formalization.} All counting bounds, witnesses, and Hurwitz stability certificates are machine-checked in Lean~4.36.0 with Mathlib across $37$ ERK modules and $11$ exported ERK theorems, with no \texttt{sorry} and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, certifying stability via exact integer interval Gershgorin discs rather than floating-point eigenvalues (Section~\ref{sec:formal}).
+\item \textbf{Complete Lean~4 formalization.} All counting bounds, witnesses, and Hurwitz stability certificates are machine-checked in Lean~4.36.0 with Mathlib across $69$ ERK modules ($5{,}258$ lines; $237$ audited public theorems, $2$ private helpers) and $11$ exported ERK theorems, with no \texttt{sorry} and only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, certifying stability via exact integer interval Gershgorin discs rather than floating-point eigenvalues (Section~\ref{sec:formal}).
 \end{itemize}
 
 \paragraph{Relation to prior work.}
@@ -245,7 +245,7 @@ x_7 = a_1x_5. \label{eq:rel3}
 \end{lemma}
 
 \begin{proof}
-All divisions below are by strictly positive rate sums. Directly from $\dot x_4=\dot x_6=\dot x_8=\dot x_{11}=0$ we obtain $a_{12}x_3x_{12}=x_4$, $a_{13}x_3x_9=x_6$, $a_{11}x_2x_{10}=x_8$, and $a_{10}x_1x_2=x_{11}$. Combining $\dot x_6=0$ with $\dot x_9=0$ yields $\koff x_7 = \kon x_2x_9+n_3x_6$, i.e.\ $a_9x_7=a_8x_2x_9+x_6$; symmetrically $\dot x_8=0$ with $\dot x_{10}=0$ gives $\loff x_5=\lon x_3x_{10}+m_3x_8$, i.e.\ $a_7x_5=a_6x_3x_{10}+x_8$. Substituting this into $\dot x_5=0$ ($l_3x_4=(\lcat+\loff)x_5-\lon x_3x_{10}$) gives $l_3x_4=\lcat x_5+m_3x_8$, i.e.\ $a_3x_4=x_5+a_2x_8$. Next, $\dot x_{12}=0$ and $\dot x_4=0$ give $\kcat x_7+m_3x_8=l_3x_4$; comparing with $l_3x_4=\lcat x_5+m_3x_8$ cancels $m_3x_8$ and yields the catalytic balance $\kcat x_7=\lcat x_5$, i.e.\ $x_7=a_1x_5$. Finally, adding $\dot x_7=0$ and $\dot x_9=0$ with $\dot x_6=0$ yields $k_3x_{11}=n_3x_6+\kcat x_7$, i.e.\ $a_5x_{11}=a_4x_6+x_7$. (Formalized as \texttt{KineticRelations\_of\_ODE}.)
+All divisions below are by strictly positive rate sums. Directly from $\dot x_4=\dot x_6=\dot x_8=\dot x_{11}=0$ we obtain $a_{12}x_3x_{12}=x_4$, $a_{13}x_3x_9=x_6$, $a_{11}x_2x_{10}=x_8$, and $a_{10}x_1x_2=x_{11}$. Combining $\dot x_6=0$ with $\dot x_9=0$ yields $\koff x_7 = \kon x_2x_9+n_3x_6$, i.e.\ $a_9x_7=a_8x_2x_9+x_6$; symmetrically $\dot x_8=0$ with $\dot x_{10}=0$ gives $\loff x_5=\lon x_3x_{10}+m_3x_8$, i.e.\ $a_7x_5=a_6x_3x_{10}+x_8$. Substituting this into $\dot x_5=0$ ($l_3x_4=(\lcat+\loff)x_5-\lon x_3x_{10}$) gives $l_3x_4=\lcat x_5+m_3x_8$, i.e.\ $a_3x_4=x_5+a_2x_8$. Next, $\dot x_{12}=0$ and $\dot x_4=0$ give $\kcat x_7+m_3x_8=l_3x_4$; comparing with $l_3x_4=\lcat x_5+m_3x_8$ cancels $m_3x_8$ and yields the catalytic balance $\kcat x_7=\lcat x_5$, i.e.\ $x_7=a_1x_5$. Finally, adding $\dot x_7=0$ and $\dot x_9=0$ with $\dot x_6=0$ yields $k_3x_{11}=n_3x_6+\kcat x_7$, i.e.\ $a_5x_{11}=a_4x_6+x_7$. (Formalized as \texttt{stationary\_iff} and \texttt{scale\_balance}.)
 \end{proof}
 
 \begin{lemma}[one-dimensional parametrization]\label{lem:param}
@@ -275,7 +275,7 @@ x_{11} &= r_{11}(u)\,y, &
 x_{12} &= \frac{r_4(u)\,y}{a_{12}z}.
 \end{aligned}
 \end{equation}
-Conversely, for every $u,z,y>0$ the point \eqref{eq:lift} is positive and satisfies \eqref{eq:rel1}--\eqref{eq:rel3}, which are equivalent to the steady-state equations (\texttt{ode\_of\_kineticRelations}); hence \eqref{eq:lift} is a positive steady state of \eqref{eq:ode}, and membership in a given compatibility class depends only on its totals \eqref{eq:totals}.
+Conversely, for every $u,z,y>0$ the point \eqref{eq:lift} is positive and satisfies \eqref{eq:rel1}--\eqref{eq:rel3}, which are equivalent to the steady-state equations (\texttt{assembled\_balance} and \texttt{stationary\_iff}); hence \eqref{eq:lift} is a positive steady state of \eqref{eq:ode}, and membership in a given compatibility class depends only on its totals \eqref{eq:totals}.
 \end{lemma}
 
 \begin{proof}
@@ -330,7 +330,7 @@ $P$ is a nonzero polynomial with positive leading coefficient, of degree $7$ whe
 \end{lemma}
 
 \begin{proof}
-Write $\rho=a_8/a_{13}$. Exact polynomial expansion of \eqref{eq:eliminant} (formalized as \texttt{degree\_full} and \texttt{degree\_zero}) yields degree $7$ when $a_8>0$ with leading coefficient
+Write $\rho=a_8/a_{13}$. Exact polynomial expansion of \eqref{eq:eliminant} (formalized as \texttt{RatesCurve.regular} with the top-term certificates \texttt{TopTerm (A k) 1} and \texttt{TopTerm (A (insertZero k)) 0}, together with \texttt{Curve.Regular.degree}) yields degree $7$ when $a_8>0$ with leading coefficient
 \[
 \Big(\frac{\rho\,(1+a_2a_7)}{a_3a_{12}}\Big)
 \Big(\rho+\frac{\rho\,(1+a_2a_7)}{a_3}\Big)>0,
@@ -405,7 +405,7 @@ where $x(u)$ is the point \eqref{eq:lift} on the physical branch. Explicitly, $C
 \end{lemma}
 
 \begin{proof}
-Take the $12$-column frame on $\R^{12}$ formed by the three tangent columns---$\frac{d}{du}x(u)$ along the physical branch at fixed $(c_1,c_3)$, together with $\partial_z x$ and $\partial_y x$ from \eqref{eq:lift}---and the $9$ standard coordinate-basis columns for the dependent species. Evaluating the $3$ conservation functionals $(c_1,c_2,c_3)$ first and the $9$ kinetic ODE components next renders the matrix upper block triangular, with a $3\times 3$ total block $T(u)$ and the $9\times 9$ kinetic minor $K(u)$. Because $(c_1,c_3)$ are constant along $\frac{d}{du}x(u)$, the first column of $T(u)$ is $(0,E_+'(u),0)^\top$, yielding $\Det T(u)=E_+'(u)\,\big[\tfrac{Hy}{z^2}B+A+B+\tfrac{H}{z}\big]$. Direct evaluation of the mass-action Jacobian of the nine non-conserved species gives $\Det K(u)<0$; dividing by the frame determinant $z>0$ gives \eqref{eq:slope}. (Formalized as \texttt{determinant\_slope}.)
+Take the $12$-column frame on $\R^{12}$ formed by the three tangent columns---$\frac{d}{du}x(u)$ along the physical branch at fixed $(c_1,c_3)$, together with $\partial_z x$ and $\partial_y x$ from \eqref{eq:lift}---and the $9$ standard coordinate-basis columns for the dependent species. Evaluating the $3$ conservation functionals $(c_1,c_2,c_3)$ first and the $9$ kinetic ODE components next renders the matrix upper block triangular, with a $3\times 3$ total block $T(u)$ and the $9\times 9$ kinetic minor $K(u)$. Because $(c_1,c_3)$ are constant along $\frac{d}{du}x(u)$, the first column of $T(u)$ is $(0,E_+'(u),0)^\top$, yielding $\Det T(u)=E_+'(u)\,\big[\tfrac{Hy}{z^2}B+A+B+\tfrac{H}{z}\big]$. Direct evaluation of the mass-action Jacobian of the nine non-conserved species gives $\Det K(u)<0$; dividing by the frame determinant $z>0$ gives \eqref{eq:slope}. (In Lean, the stability crossing bound avoids differentiating the branch by instead formalizing the finite-difference secant identity \texttt{Slope.secant} in \texttt{Secant.lean} and the resulting local crossing direction \texttt{Slope.Path.cross} in \texttt{Cross.lean}.)
 \end{proof}
 
 \begin{lemma}[Hurwitz stability forces negative determinant]\label{lem:hurwitzdet}
@@ -413,7 +413,7 @@ If $x$ is Hurwitz stable, then $\Det J_{\mathrm{red}}(x)<0$.
 \end{lemma}
 
 \begin{proof}
-The characteristic polynomial $\chi(\lambda)=\prod_{i=1}^9(\lambda-\lambda_i)$ of the real $9\times 9$ matrix $J_{\mathrm{red}}(x)$ satisfies $\chi(0)=\prod_i(-\lambda_i)>0$ (real eigenvalues are negative and non-real ones occur in conjugate pairs). Since $\chi(0)=\Det(-J_{\mathrm{red}})=(-1)^9\Det J_{\mathrm{red}}$, we obtain $\Det J_{\mathrm{red}}<0$.
+The characteristic polynomial $\chi(\lambda)=\prod_{i=1}^9(\lambda-\lambda_i)$ of the real $9\times 9$ matrix $J_{\mathrm{red}}(x)$ satisfies $\chi(0)=\prod_i(-\lambda_i)>0$ (real eigenvalues are negative and non-real ones occur in conjugate pairs). Since $\chi(0)=\Det(-J_{\mathrm{red}})=(-1)^9\Det J_{\mathrm{red}}$, we obtain $\Det J_{\mathrm{red}}<0$. (Formalized as \texttt{Slope.hurwitz\_det} in \texttt{Signs.lean}.)
 \end{proof}
 
 \begin{lemma}[crossing count]\label{lem:cross}
@@ -492,7 +492,7 @@ $6$ & $(4.090005487610,\,4.090005487611)$ & $4.0900054876$ & stable ($u_5$)\\
 
 \subsection{Eigenvalues, branch geometry, and main theorem}
 
-Table~\ref{tab:eigen} lists all $5\times 9=45$ approximate eigenvalues of the reduced Jacobians, and Table~\ref{tab:summary} summarizes their stability invariants. The three stable states $u_1,u_3,u_5$ have all $9$ eigenvalues in the open left half-plane. The two full-network saddles $u_2,u_4$ have kernel-proved \texttt{IndexOne} spectra: exactly one eigenvalue with positive real part, no eigenvalue on the imaginary axis, and eight eigenvalues with negative real part, all counted with algebraic multiplicity. These two full-network saddle results are exported as the Lean theorems \texttt{full\_saddle2\_index\_one} and \texttt{full\_saddle4\_index\_one} (in \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}); their proofs use exact interval refinement, an integer similarity transform, separated Gershgorin discs, and homotopy invariance of the right-half-plane root count on the compact ordered-factorization quotient (Section~\ref{sec:formal}).
+Table~\ref{tab:eigen} lists all $5\times 9=45$ approximate eigenvalues of the reduced Jacobians, and Table~\ref{tab:summary} summarizes their stability invariants. The three stable states $u_1,u_3,u_5$ have all $9$ eigenvalues in the open left half-plane. The two full-network saddles $u_2,u_4$ have kernel-proved \texttt{IndexOne} spectra: exactly one eigenvalue with positive real part, no eigenvalue on the imaginary axis, and eight eigenvalues with negative real part, all counted with algebraic multiplicity. These two full-network saddle results are exported as the Lean theorems \texttt{full\_saddle2\_index\_one} and \texttt{full\_saddle4\_index\_one} (in \texttt{FormalChemResearch.\allowbreak CatalysisHopfERK.\allowbreak Main}); their proofs use exact interval refinement, an integer similarity transform, separated Gershgorin discs, and homotopy invariance of the right-half-plane root count on the compact ordered-factorization quotient (Section~\ref{sec:formal}).
 
 \begin{table}[htb]
 \centering
@@ -556,7 +556,7 @@ u_1\in\Big(\tfrac{27785215080}{10^{12}},\tfrac{27785215081}{10^{12}}\Big),\quad
 u_2\in\Big(\tfrac{20}{100},\tfrac{21}{100}\Big),\quad
 u_3\in\Big(\tfrac{544035028682}{10^{12}},\tfrac{544035028683}{10^{12}}\Big),
 \]
-approximated by $0.0277852151$, $0.2072077517$, and $0.5440350287$. Lifting via \eqref{eq:lift} gives the three positive steady states of Table~\ref{tab:konzero} with totals $(5,7/5,1)$ and reduced-Jacobian eigenvalues in Table~\ref{tab:konzero-eigen}. The two stable states $u_1,u_3$ are Hurwitz stable by exact integer interval Gershgorin certificates in Lean; the saddle $u_2$ has a kernel-proved \texttt{IndexOne} spectrum, with exactly one eigenvalue of positive real part, no imaginary-axis eigenvalue, and eight eigenvalues of negative real part, all counted with algebraic multiplicity. This is exported as \texttt{konZero\_saddle2\_index\_one} (in \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}) and proved by the same exact interval refinement, integer similarity transform, separated Gershgorin, and root-count homotopy method.
+approximated by $0.0277852151$, $0.2072077517$, and $0.5440350287$. Lifting via \eqref{eq:lift} gives the three positive steady states of Table~\ref{tab:konzero} with totals $(5,7/5,1)$ and reduced-Jacobian eigenvalues in Table~\ref{tab:konzero-eigen}. The two stable states $u_1,u_3$ are Hurwitz stable by exact integer interval Gershgorin certificates in Lean; the saddle $u_2$ has a kernel-proved \texttt{IndexOne} spectrum, with exactly one eigenvalue of positive real part, no imaginary-axis eigenvalue, and eight eigenvalues of negative real part, all counted with algebraic multiplicity. This is exported as \texttt{konZero\_saddle2\_index\_one} (in \texttt{FormalChemResearch.\allowbreak CatalysisHopfERK.\allowbreak Main}) and proved by the same exact interval refinement, integer similarity transform, separated Gershgorin, and root-count homotopy method.
 
 \begin{table}[htb]
 \centering
@@ -592,8 +592,8 @@ Identical to Theorem~\ref{thm:main}, using $m=3$ from Theorems~\ref{thm:upper} a
 \begin{fcVerificationBox}[Trust boundary and scope of verification]
 All steady-state count bounds, both witnesses, the stability upper bounds, and
 the Hurwitz stability of the three full-network and two $\kon=0$ stable states
-are kernel-checked in Lean~4.36.0 with Mathlib ($37$ ERK modules, $11$ exported
-ERK theorems, zero \texttt{sorry}) via exact integer interval Gershgorin
+are kernel-checked in Lean~4.36.0 with Mathlib ($69$ ERK modules, $5{,}258$ lines,
+$237$ audited public theorems, $11$ exported ERK theorems, zero \texttt{sorry}) via exact integer interval Gershgorin
 certificates on rational brackets of width $10^{-12}$. The three saddle
 spectra are also kernel-checked as `IndexOne`: exactly one eigenvalue has
 positive real part, none lies on the imaginary axis, and eight have negative
@@ -608,23 +608,23 @@ ordered-factorization quotient. The exported saddle declarations are
 
 \subsection{Architecture and exact stability certificates}
 
-Every theorem above is formalized in Lean~4.36.0 (\path{leanprover/lean4:v4.36.0}) with Mathlib~\texttt{v4.36.0} across $37$ ERK modules in six layers under \path{lean/Conjectures/CatalysisHopfERK/ERK/} (Table~\ref{tab:modules}); sources are archived at \url{https://github.com/FormalChem/FormalChem-Research}. Two formal bridges carry the analysis: identifying the Fr\'echet derivative of the mass-action vector field with the explicit Jacobian (yielding $J_{\mathrm{red}}$), and proving that \eqref{eq:lift} is a bijection between positive steady states and positive triples $(u,z,y)$ matching the totals.
+Every theorem above is formalized in Lean~4.36.0 (\path{leanprover/lean4:v4.36.0}) with Mathlib~\texttt{v4.36.0} across $69$ ERK modules in six layers under \path{lean/FormalChemResearch/CatalysisHopfERK/} (Table~\ref{tab:modules}), built natively on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} with zero \texttt{sorry} and only the standard three axioms; sources are archived at \url{https://github.com/FormalChem/FormalChem-Research}. Two formal bridges carry the analysis: identifying the Fr\'echet derivative of the mass-action vector field with the explicit Jacobian (yielding $J_{\mathrm{red}}$), and proving that \eqref{eq:lift} is a bijection between positive steady states and positive triples $(u,z,y)$ matching the totals.
 
 \begin{table}[htb]
 \centering
 \small
-\caption{The $37$ Lean~4 modules of the formalization under \texttt{lean/\allowbreak Conjectures/\allowbreak CatalysisHopfERK/\allowbreak ERK/}.}
+\caption{The $69$ Lean~4 modules ($5{,}258$ lines) of the formalization under \texttt{lean/\allowbreak FormalChemResearch/\allowbreak CatalysisHopfERK/}.}
 \label{tab:modules}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.72\textwidth}@{}}
 \toprule
 Layer & Modules\\
 \midrule
-Network definition & \texttt{Defs}, \texttt{ODE}, \texttt{Stoichiometry}\\
-Reduction & \texttt{Reduction}, \texttt{Elimination}, \texttt{Degree}, \texttt{Quadratic}\\
-Branch geometry & \texttt{PhysicalBranch}, \texttt{CurveDifferentiation}, \texttt{NegativeBranch}, \texttt{Nonphysical}, \texttt{RootIntervals}, \texttt{RootCount}, \texttt{SaddleInterval}\\
-Jacobian \& stability & \texttt{Jacobian}, \texttt{JacobianEntries}, \texttt{Frames}, \texttt{Gershgorin}, \texttt{IntervalMatrix}, \texttt{KineticMinor}, \texttt{StabilitySign}, \texttt{Tangents}, \texttt{Slope}, \texttt{StableCount}\\
-Witnesses \& certificates & \texttt{WitnessFull}, \texttt{FullPolynomialMatrix}, \texttt{FullStability}, \texttt{FullSaddle2}, \texttt{FullSaddle4}, \texttt{WitnessKonZero}, \texttt{KonZeroPolynomialMatrix}, \texttt{KonZeroStability}, \texttt{KonZeroSaddle2}, \texttt{StableWitnesses}\\
-Assembly & \texttt{Sharpness}, \texttt{UpperBound}, \texttt{Statement}\\
+Network definition \& kinetics & \texttt{Network}, \texttt{Channels}, \texttt{VelocityFull}, \texttt{VelocityKonZero}, \texttt{CompatFull}, \texttt{CompatKonZero}, \texttt{Conservation}, \texttt{Kinetics}, \texttt{Coordinates}\\
+Reduction \& counting & \texttt{Reduction}, \texttt{Elimination}, \texttt{Counting}, \texttt{Ghost}, \texttt{Injective}, \texttt{Upper}, \texttt{Bound}, \texttt{Profile}, \texttt{Parameters}, \texttt{Interlace}, \texttt{Cross}, \texttt{Signs}, \texttt{Secant}, \texttt{Orientation}, \texttt{Border}, \texttt{Counts}, \texttt{StableCount}\\
+Branch geometry \& witness lifts & \texttt{Branch}, \texttt{Continuity}, \texttt{LiftFull}, \texttt{LiftKonZero}, \texttt{RootsFull}, \texttt{RootsKonZero}\\
+Jacobian \& stability certificates & \texttt{Jacobian}, \texttt{Spectrum}, \texttt{Intervals}, \texttt{Transform}, \texttt{Verify}, \texttt{MatrixFull}, \texttt{MatrixKonZero}, \texttt{CertFull1}--\texttt{CertFull5}, \texttt{CertKonZero1}--\texttt{CertKonZero3}\\
+Companion suite & \texttt{Rates}, \texttt{Examples}, \texttt{Factors}, \texttt{Field4}, \texttt{Field5}, \texttt{FieldLV}, \texttt{Ranks}, \texttt{Exclusions}, \texttt{Imaginary}, \texttt{Hopf4}, \texttt{Hopf5}, \texttt{Planar}, \texttt{PlanarSpectrum}, \texttt{Reweight}, \texttt{Containment}, \texttt{Companion}, \texttt{Jets}, \texttt{Lyapunov4}, \texttt{Lyapunov5}, \texttt{Counterexamples}\\
+Assembly \& audit & \texttt{Main}, \texttt{Audit}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -641,11 +641,15 @@ Bounding each entry of $q^7\,B\,M(u)\,T$ over $[l/q,h/q]$ by integers row by row
 
 \subsection{Exported theorems, reproduction, and axiom audit}
 
-The eleven exported theorems---eight in \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak ERK.\allowbreak Statement} and three saddle \texttt{IndexOne} theorems in \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}, all in namespace \texttt{CatalysisHopfERK.\allowbreak ERK}---are listed in Table~\ref{tab:theorems}. Once the \texttt{chemlib} dependency (v0.20.0) is built, all $37$ ERK modules (with the companion \texttt{FeliuKaihnsa} suite) compile directly in-tree via \texttt{lake build} \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main}; the repository audit harness invokes \path{scripts/check_repo.py} and \path{scripts/verify_axioms.sh} (both bundled in this repository together with \path{scripts/check_statement_hashes.py}):
+The eleven exported theorems---\texttt{erkFull\_five\_posEquilibria} in \texttt{RootsFull}, \texttt{erkKonZero\_three\_posEquilibria} in \texttt{RootsKonZero}, the two upper bounds \texttt{erkFull\_atMost\_five\_posEquilibria} and \texttt{erkKonZero\_atMost\_three\_posEquilibria} in \texttt{Counts}, the two stability bounds \texttt{erkFull\_atMost\_three\_stable\_posEquilibria} and \texttt{erkKonZero\_atMost\_two\_stable\_posEquilibria} in \texttt{StableCount}, and the two explicit witness theorems \texttt{erkFull\_disproves\_conjecture\_5\_10}, \texttt{erkKonZero\_attains\_three\_posEquilibria\_two\_stable} together with the three saddle \texttt{IndexOne} theorems in \texttt{Main}, all in namespace \texttt{CatalysisHopfERK.\allowbreak ERK}---are listed in Table~\ref{tab:theorems}. Once the \texttt{chemlib} dependency (v0.29.0) and \texttt{FormalChem} (v0.6.3) are built, all $69$ ERK modules compile directly in-tree via \texttt{lake build} \texttt{FormalChemResearch.\allowbreak CatalysisHopfERK.\allowbreak Main} \texttt{FormalChemResearch.\allowbreak CatalysisHopfERK.\allowbreak Audit}; the repository audit harness invokes \path{scripts/check_repo.py} and \path{python3 -B scripts/verify.py catalysis-hopf-erk --in-tree-only} (both bundled in this repository together with \path{scripts/verify_axioms.sh} and \path{scripts/check_statement_hashes.py}):
 {\footnotesize
 \begin{verbatim}
+lake build FormalChemResearch.CatalysisHopfERK.Main \
+  FormalChemResearch.CatalysisHopfERK.Audit
+python3 -B scripts/verify.py catalysis-hopf-erk --in-tree-only
+
 bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.CatalysisHopfERK.ERK.Statement \
+  FormalChemResearch.CatalysisHopfERK.Main \
   CatalysisHopfERK.ERK.erkFull_five_posEquilibria \
   CatalysisHopfERK.ERK.erkFull_atMost_five_posEquilibria \
   CatalysisHopfERK.ERK.erkFull_atMost_three_stable_posEquilibria \
@@ -653,21 +657,18 @@ bash scripts/verify_axioms.sh --profile standard_only \
   CatalysisHopfERK.ERK.erkKonZero_three_posEquilibria \
   CatalysisHopfERK.ERK.erkKonZero_atMost_three_posEquilibria \
   CatalysisHopfERK.ERK.erkKonZero_atMost_two_stable_posEquilibria \
-  CatalysisHopfERK.ERK.erkKonZero_attains_three_posEquilibria_two_stable
-
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.CatalysisHopfERK.Main \
+  CatalysisHopfERK.ERK.erkKonZero_attains_three_posEquilibria_two_stable \
   CatalysisHopfERK.ERK.full_saddle2_index_one \
   CatalysisHopfERK.ERK.full_saddle4_index_one \
   CatalysisHopfERK.ERK.konZero_saddle2_index_one
 \end{verbatim}
 }%
-Under \texttt{--profile standard\_only}, the script builds the target module, verifies that each named declaration is a theorem in that module, prints \texttt{[standard\_only]} with its transitive axiom set, and fails if any axiom lies outside \texttt{\{propext, Classical.choice, Quot.sound\}}. All eleven declarations pass with exit status~$0$ and print only \texttt{[propext, Classical.choice, Quot.sound]}; the directory contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom \texttt{axiom}. Note that the eight exported theorems in \texttt{ERK.Statement} assume or exhibit \texttt{PosRates} $k$ (all rates strictly positive), whereas the \texttt{Admissible} hypothesis $k_4\ge0$ appears only in the internal theorems \texttt{equilibrium\_count} (\texttt{UpperBound.lean:59}) and \texttt{stable\_count} (\texttt{StableCount.lean:8}), which are not exported; the three saddle \texttt{IndexOne} theorems in \texttt{Main.lean} evaluate at the fixed rational witness rates under each saddle's root bracket and $P(u)=0$.
+Under \texttt{--profile standard\_only}, the script builds the target module, verifies that each named declaration is a theorem in that module, prints \texttt{[standard\_only]} with its transitive axiom set, and fails if any axiom lies outside \texttt{\{propext, Classical.choice, Quot.sound\}}. All eleven declarations pass with exit status~$0$ and print only \texttt{[propext, Classical.choice, Quot.sound]}; the directory contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom \texttt{axiom}. The \texttt{Audit.lean} module prints \texttt{\#print axioms} for all $237$ public theorems. Note that the eight count and witness theorems assume or exhibit \texttt{PosRates} $k$ (all rates strictly positive), whereas the \texttt{Active} hypothesis $k_4\ge0$ appears only in the internal theorems \texttt{class\_count} (\texttt{Bound.lean:34}) and \texttt{stable\_count} (\texttt{StableCount.lean:16}), which are not exported; the three saddle \texttt{IndexOne} theorems in \texttt{Main.lean} evaluate at the fixed rational witness rates under each saddle's root bracket and $P(u)=0$.
 
 \begin{table}[htb]
 \centering
 \small
-\caption{The eleven exported theorems in namespace \texttt{CatalysisHopfERK.ERK}: the first eight are declared in \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak ERK.\allowbreak Statement} (assuming or exhibiting \texttt{PosRates} $k$, with all $18$, respectively $17$, rates strictly positive; the \texttt{Admissible} form $k_4\ge0$ is proved only in internal theorems \texttt{equilibrium\_count} and \texttt{stable\_count}), and the last three are declared in \texttt{Conjectures.\allowbreak CatalysisHopfERK.\allowbreak Main} at the fixed positive rational witness rates.}
+\caption{The eleven exported theorems in namespace \texttt{CatalysisHopfERK.ERK}: the first eight are declared in \texttt{RootsFull}, \texttt{RootsKonZero}, \texttt{Counts}, \texttt{StableCount}, and \texttt{Main} (assuming or exhibiting \texttt{PosRates} $k$, with all $18$, respectively $17$, rates strictly positive; the \texttt{Active} form $k_4\ge0$ is proved only in internal theorems \texttt{class\_count} and \texttt{stable\_count}), and the last three are declared in \texttt{FormalChemResearch.\allowbreak CatalysisHopfERK.\allowbreak Main} at the fixed positive rational witness rates.}
 \label{tab:theorems}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
 \toprule
@@ -692,7 +693,7 @@ Lean declaration & Mathematical statement\\
 
 The Lean proofs are completely self-contained: witness rates, rational brackets, and integer similarity certificates are encoded directly in Lean, and root existence in each bracket is proved by exact sign changes of $P$ and the intermediate value theorem. The three saddle spectra are fully proved in Lean~4.36.0 by the exported \texttt{IndexOne} theorems, each under its corresponding original steady-state root interval and the hypothesis $P(u)=0$: two for the full network ($u_2,u_4$) and one for the $\kon=0$ subnetwork ($u_2$). Each has exactly one eigenvalue with positive real part, no imaginary-axis eigenvalue, and eight with negative real part, all counted with algebraic multiplicity. The proofs combine exact interval refinement, integer similarity transforms, separated Gershgorin discs, and homotopy invariance of the right-half-plane root count on the compact ordered-factorization quotient. The following auxiliary material lies outside the Lean kernel:
 \begin{enumerate}
-\item Exploratory Python scripts used during witness discovery and display-table/figure generation (\path{scripts/erk_steady_states/search.py}, \path{certify.py}, \path{make_tables.py}, \path{make_figures.py}) are not bundled in \path{lean/Conjectures/CatalysisHopfERK/}, and the decimal display tables and $100$-digit residuals are not premises of any formal proof. All $37$ Lean proof modules are distributed and directly buildable in-tree; the axiom-audit harness (\path{scripts/verify_axioms.sh}, \path{scripts/check_repo.py}) is bundled at the repository root (and any standard Lean~4 \texttt{\#print axioms} check reproduces the same three-axiom footprint).
+\item Exploratory Python scripts used during witness discovery and display-table/figure generation (\path{scripts/erk_steady_states/search.py}, \path{certify.py}, \path{make_tables.py}, \path{make_figures.py}) are not bundled in \path{lean/FormalChemResearch/CatalysisHopfERK/}, and the decimal display tables and $100$-digit residuals are not premises of any formal proof. All $69$ Lean proof modules are distributed and directly buildable in-tree; the axiom-audit harness (\path{scripts/verify.py}, \path{scripts/verify_axioms.sh}, \path{scripts/check_repo.py}) is bundled at the repository root (and any standard Lean~4 \texttt{\#print axioms} check reproduces the same three-axiom footprint).
 \end{enumerate}
 
 \section{Discussion}\label{sec:discussion}
@@ -713,7 +714,7 @@ The rational witnesses demonstrate network capacity rather than measured physiol
 \end{enumerate}
 
 \paragraph{Acknowledgments and AI-assisted research statement.}
-This work was developed within the FormalChem project (\url{https://github.com/FormalChem/FormalChem-Research}) with substantial collaborative assistance from the AI models \textbf{Gemini, Claude, and GPT}: Gemini coordinated task decomposition and verification workflows, GPT carried out symbolic elimination, numerical witness discovery, Lean~4.36.0 proof engineering, and independent manuscript auditing, and Claude performed independent cross-model Lean~4 semantic auditing and manuscript drafting. All steady-state and stability count bounds together with the Hurwitz stability certificates for the designated stable states (the three Hurwitz-stable states of the full network and the two Hurwitz-stable states of the $\kon=0$ subnetwork in \path{ERK/Statement.lean}) are independently machine-checked by the Lean~4.36.0 kernel with standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The three saddle \texttt{IndexOne} spectra are established inside the Lean kernel by the theorems listed in Section~\ref{sec:formal}. Project supervision and full academic responsibility for the correctness, integrity, and presentation of this work rest with Keqin Hu (Oasis Era, \CorrespondingEmail).
+This work was developed within the FormalChem project (\url{https://github.com/FormalChem/FormalChem-Research}) with substantial collaborative assistance from the AI models \textbf{Gemini, Claude, and GPT}: Gemini coordinated task decomposition and verification workflows, GPT carried out symbolic elimination, numerical witness discovery, Lean~4.36.0 proof engineering, and independent manuscript auditing, and Claude performed independent cross-model Lean~4 semantic auditing and manuscript drafting. All steady-state and stability count bounds together with the Hurwitz stability certificates for the designated stable states (the three Hurwitz-stable states of the full network and the two Hurwitz-stable states of the $\kon=0$ subnetwork in \path{lean/FormalChemResearch/CatalysisHopfERK/Main.lean}) are independently machine-checked by the Lean~4.36.0 kernel with standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The three saddle \texttt{IndexOne} spectra are established inside the Lean kernel by the theorems listed in Section~\ref{sec:formal}. Project supervision and full academic responsibility for the correctness, integrity, and presentation of this work rest with Keqin Hu (Oasis Era, \CorrespondingEmail).
 
 \bibliographystyle{abbrvnat}
 {\footnotesize

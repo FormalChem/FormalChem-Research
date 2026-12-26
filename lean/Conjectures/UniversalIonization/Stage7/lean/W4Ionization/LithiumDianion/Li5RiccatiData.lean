@@ -1,4 +1,0 @@
-import Conjectures.UniversalIonization.Stage7.lean.W4Ionization.LithiumDianion.Li5RiccatiDataS0
-import Conjectures.UniversalIonization.Stage7.lean.W4Ionization.LithiumDianion.Li5RiccatiDataS1
-import Conjectures.UniversalIonization.Stage7.lean.W4Ionization.LithiumDianion.Li5RiccatiDataS2
-import Conjectures.UniversalIonization.Stage7.lean.W4Ionization.LithiumDianion.Li5RiccatiDataP0

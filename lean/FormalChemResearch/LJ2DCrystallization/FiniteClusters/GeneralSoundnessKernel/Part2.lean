@@ -1,0 +1,15 @@
+module
+
+public import FormalChemResearch.Common.Clusters.GeneralSoundnessKernel.Part2
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.GeneralSoundnessKernel.Part1
+
+@[expose] public section
+noncomputable section
+namespace GeneralSoundnessKernel
+
+alias _ljp_Conjectures_MorseAnd2DLJ_GeneralSoundnessKernel_unordered_pairs_card_real := GeneralSoundnessKernel.unordered_pairs_card_real
+alias _ljp_Conjectures_MorseAnd2DLJ_GeneralSoundnessKernel_sum_ge_weak_count := GeneralSoundnessKernel.sum_ge_weak_count
+alias _ljp_Conjectures_MorseAnd2DLJ_GeneralSoundnessKernel_pairEnergy_ge_neg_one := GeneralSoundnessKernel.pairEnergy_ge_neg_one
+
+end GeneralSoundnessKernel
+end

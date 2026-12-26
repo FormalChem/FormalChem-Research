@@ -13,9 +13,9 @@ The collision-free global minimisers of the three-dimensional Lennard–Jones en
   \]
   around $-24.113360433647181097\ldots$. The Lean suite is a conditional soundness assembly: its main theorem takes an explicit `Replay Y R K basis` hypothesis and constructs no `Replay` term in the kernel. The five numerical layers are discharged by a public, solver-free, pure-Python standard-library exact-rational whole-box replay (`verify_lj9.py`) over a Zenodo archive.
 
-**Consolidation highlight.** In the standalone $\mathrm{LJ}_9$ preprint the unique upstream mathematical premise was the conservative bound $L_8\ge -19821489193/10^9$. In this consolidated monograph the 100 % pure-Lean $\mathrm{LJ}_8$ theorem of Part I (energy lower bound $-19.821489192154760636\ldots>-19.821489193$) eliminates that premise at the level of the mathematical proof and of the constants used by the replay, together with the already pure-Lean bounds $L_5,L_6,L_7$. Both clusters therefore have **zero external mathematical premises**. This is not a cross-module Lean instantiation: `Conjectures.LJ9GlobalMin` imports no `Conjectures.LJ8GlobalMin` module, its `deletion_bound` still takes the floor as an explicit hypothesis `hl`, and no `Replay` term is constructed in the kernel. The two verification tiers remain strictly separated and must not be conflated: Part I is a full kernel proof, whereas Part II is a Lean conditional assembly coupled to an exact-rational replay that is not embedded in the kernel.
+**Consolidation highlight.** In the standalone $\mathrm{LJ}_9$ preprint the unique upstream mathematical premise was the conservative bound $L_8\ge -19821489193/10^9$. In this consolidated monograph the 100 % pure-Lean $\mathrm{LJ}_8$ theorem of Part I (energy lower bound $-19.821489192154760636\ldots>-19.821489193$) eliminates that premise at the level of the mathematical proof and of the constants used by the replay, together with the already pure-Lean bounds $L_5,L_6,L_7$. Both clusters therefore have **zero external mathematical premises**. This is not a cross-module Lean instantiation: `LJ9.lean` imports no `Pure3DLJ8` or `UnconditionalSubclusters` module, its `deletion_bound` still takes the floor as an explicit hypothesis `hl` (`deletion_bound_with_lj8` takes the Part I assembly conclusion as an explicit argument `hLJ8`, eliminated only in the external replay entry `Unconditional.lj9_deletion_bound_v4_unconditional`), and no `Replay` term is constructed in the kernel. The two verification tiers remain strictly separated and must not be conflated: Part I is a full kernel proof, whereas Part II is a Lean conditional assembly coupled to an exact-rational replay that is not embedded in the kernel.
 
-[Paper (PDF)](paper/main.pdf) (55 pages) · [TeX source](paper/main.tex) · [中文导读](README.zh-CN.md) · [LJ8 Lean sources](../../lean/Conjectures/LJ8GlobalMin/) · [LJ9 Lean sources](../../lean/Conjectures/LJ9GlobalMin/) · [Catalogue](../../docs/CATALOG.md)
+[Paper (PDF)](paper/main.pdf) (57 pages) · [TeX source](paper/main.tex) · [中文导读](README.zh-CN.md) · [v4 Lean sources](../../lean/FormalChemResearch/LJ8GlobalMin/) (LJ8 and LJ9 in one package: 465 modules, 150,043 lines, 1,860 theorems, 89 `#print axioms` entries; `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0`) · [LJ9 modules](../../lean/FormalChemResearch/LJ8GlobalMin/Unconditional/LJ9/) · [Catalogue](../../docs/CATALOG.md)
 
 ## Provenance
 
@@ -28,19 +28,19 @@ The pre-consolidation snapshot of both standalone studies is preserved at git ta
 
 ## Part I: $\mathrm{LJ}_8$ — what is verified (100 % Full Lean Kernel)
 
-The in-repository source inventory is 208 modules / 140,826 lines (excluding the 5-line pure-import `Main.lean`; the full `lean/Conjectures/LJ8GlobalMin/` directory has 209 `.lean` files / 140,831 lines):
+The v4 in-repository package `lean/FormalChemResearch/LJ8GlobalMin/` contains **465 modules / 150,043 lines / 1,860 theorem/lemma declarations**, built against `chemlib@v0.29.0`, `FormalChem@v0.6.3`, `mathlib@v4.36.0` and Lean 4.36.0; its `Audit.lean` carries **89 `#print axioms` entries** (all standard axioms only). The shared foundation `FormalChemResearch.Common.Clusters` (9 modules / 3,593 lines / 243 theorems) is shared with the LJ2D and Morse8 studies.
 
-- **4 registered core modules** (`LJ8SoundnessKernel`, `LJ8UpperAndSeparation`, `LJ8SparseGraphExclusion`, `LJ8RigidityUniqueness`), 3,634 lines, exporting 78 kernel-verified theorems.
-- **85 unconditional 3D subcluster modules** (`Pure3DSubclusters` 15 / 1,271 lines, `Pure3DLJ6` 14 / 1,789 lines, `Pure3DLJ7` 56 / 8,344 lines; 11,404 lines total; 0.703 CPUh) plus `UnconditionalSubclusters.lean` (66 lines), proving $L_5,L_6,L_7$ and the sublevel separation bounds inside the kernel.
-- **118 core `Pure3DLJ8` modules**, 125,722 lines: `Diameter`, `Attainment`, `StationarySeparation` and six companion modules, `Deletion`, `Rigidity` (16 modules), `Census` (16), `OutsideRow`, `CandidateFull` (35), `Assembly`, and shared replay infrastructure.
+- **17 Stage 1 modules at the package root** (`Model`, `PairBounds`, `Forces`, `Cuts`, `Lift`, `Scalar`, `Graph`, `Witness`, `Sublevel`, `Checker`, `Rigidity`, `Assembly`, `SubclusterFloors`, `Bridge`, `LJ9`, `Main`, `Audit`), 4,510 lines, 216 theorems.
+- **444 migrated unconditional modules under `Unconditional/`**, 145,057 lines, 1,579 theorems: `Pure3DSubclusters` (14 / 1,297 / 81), `Pure3DLJ6` (13 / 1,812 / 110), `Pure3DLJ7` (57 / 8,563 / 202), `Pure3DLJ8` (331 / 128,904 / 876), `LJ8SoundnessKernel`, `LJ8UpperAndSeparation`, `LJ8SparseGraphExclusion`, `LJ8RigidityUniqueness`, `UnconditionalSubclusters`, `Support`, `LJ9` and top-level exports.
+- **3 replay-framework modules under `Replay/`**, 461 lines, 65 theorems (`CompactReplay`, `OrderRows`, `Weights`), the template `Unconditional.lean.in`, and six Python scripts (`verify.py`, `generate.py`, `geometry.py`, `refit.py`, `build.py`, `audit.py`); plus one pilot module under `tools/` (15 lines).
 
-The `Pure3DLJ8.Assembly` import closure contains **90 `Pure3DLJ8` modules** and **186 `Conjectures` modules in total**: it adds the four core modules, the 85 subcluster modules, the export module, and six `MorseAnd2DLJ` support modules. The remaining `Pure3DLJ8` source modules are the in-tree pilot trees and shared replay infrastructure not imported by the assembly.
+The non-candidate trees are replayed as Lean proof terms generated from the public Zenodo v2 certificate archive by the untrusted script `lean/FormalChemResearch/LJ8GlobalMin/Replay/verify.py`. The generator is **not** trusted: the real Lean 4.36.0 kernel compiles and re-checks every generated row, scalar bound, residual, split, and leaf. The generator may filter, re-quantize, absorb residuals, and refit archived weights; the archived $2^{-44}$ and $2^{-88}$ scalings are generator conventions, not kernel constants. The candidate exterior uses a fixed outward-rounded rational row proved valid in Lean for every configuration with reference error at least $D_{\max}$.
 
-The non-candidate trees are replayed as Lean proof terms generated from the public Zenodo v2 certificate archive by the untrusted script `studies/lj8-global-optimality/workspaces/Pure3DLJ8Replay/verify.py`. The generator is **not** trusted: the real Lean 4.36.0 kernel compiles and re-checks every generated row, scalar bound, residual, split, and leaf. The generator may filter, re-quantize, absorb residuals, and refit archived weights; the archived $2^{-44}$ and $2^{-88}$ scalings are generator conventions, not kernel constants. The candidate exterior uses a fixed outward-rounded rational row proved valid in Lean for every configuration with reference error at least $D_{\max}$.
+**v4 end-to-end 1,055-tree replay (`Replay/verify.py`):** the v4 replay driver was run end to end from a clean external replay root: **1,055/1,055** archived trees regenerated and kernel-checked (8,597 nodes, 4,826 leaves = 4,785 dual + 22 Farkas + 19 order contradictions, 3,771 splits; 0 forbidden constructs, 0 non-standard axioms, 0 runtime dependencies; 26.33 CPU hours, wall 6,580 s at 32 jobs). The combined v4 audit covered **2,061 modules / 166,688 declarations**, and all four targets (`AllNonCandidate.all_1055_non_candidate_excluded`, `Unconditional.lj8_global_optimality_and_uniqueness_unconditional`, `Unconditional.lj8_global_optimality_and_uniqueness_v4_unconditional`, `Unconditional.lj9_deletion_bound_v4_unconditional`) report `trees=1055`, `runtime_dependencies=0`, `nonstandard=0` and axioms `[propext, Classical.choice, Quot.sound]`.
 
-Two audit configurations are reported separately and their numbers are not interchangeable.
+Two earlier v3 audit configurations are retained as provenance; their numbers are not interchangeable with the v4 figures above.
 
-**Full 1,055-tree independent compile (commit `c9133c97`):**
+**v3 full 1,055-tree independent compile (commit `c9133c97`):**
 
 | Verification item | Result |
 |---|---|
@@ -54,12 +54,12 @@ Two audit configurations are reported separately and their numbers are not inter
 | Non-standard axioms / forbidden hits | **0** / **0** |
 | Audit axiom line | `Lean.collectAxioms modules=1778 declarations=156995 trees=1055 axioms=#[propext, Classical.choice, Quot.sound] nonstandard=0` |
 
-**Mainline unconditional-entry audit (commit `126a6621`):**
+**v3 mainline unconditional-entry audit (commit `126a6621`):**
 
 | Verification item | Result |
 |---|---|
 | Workspace | `Pure3DLJ8Replay/` has **11 files / 1,285 lines**, including the 22-line `Unconditional.lean` |
-| Closure staged | `Assembly` import closure: 90 `Pure3DLJ8` modules, 186 `Conjectures` modules in total |
+| Closure staged | v3 `Assembly` import closure: 90 `Pure3DLJ8` modules, 186 modules in total |
 | Reused artifacts | Existing tree `.olean` files and `Assembly` cache; compile `Unconditional.lean` 4.35 s, run audit 67.95 s |
 | Modules audited / declarations | **1,854** / **165,310** |
 | Theorem dependencies | non-candidate theorem **155,026**; unconditional theorem **163,187** |
@@ -92,12 +92,12 @@ The rational cutoff is $U_9=-24113360433/10^9=-24.113360433$. The rational witne
 
 ### Lean 4.36 soundness assembly
 
-`lean/Conjectures/LJ9GlobalMin/` has **6 modules / 782 lines / 38 public theorem declarations** (plus 12 private lemmas): `LJ9UpperAndWitness.lean` (84), `RouteS2Separation.lean` (416), `LJ9WeakGraph.lean` (136), `LJ9AttainmentAndAssembly.lean` (103), `Main.lean` (2), `Audit.lean` (41). The source contains no `sorry`, `native_decide`, or axiom declarations; `Audit.lean` is configured to require every declaration to depend only on `{propext, Classical.choice, Quot.sound}`. Build with `lake build Conjectures.LJ9GlobalMin.Main` (the five LJ9 suite modules imported by the entry point, all except `Audit.lean`) and `lake build Conjectures.LJ9GlobalMin.Audit` (adds the sixth module `Audit.lean` and audits all six).
+The v4 Part II Lean suite lives inside the `FormalChemResearch.LJ8GlobalMin` package: the top-level `LJ9.lean` (350 lines, 15 theorems, namespace `FormalChemResearch.LJ9GlobalMin`) and the migrated `Unconditional/LJ9/` layer (5 modules, 760 lines, 49 theorems, namespace `LJ9GlobalMin`): `LJ9UpperAndWitness.lean` (89 lines, 6 theorems), `RouteS2Separation.lean` (414 lines, 28 theorems), `LJ9WeakGraph.lean` (141 lines, 11 theorems), `LJ9AttainmentAndAssembly.lean` (108 lines, 4 theorems), `Main.lean` (8 lines, 0 theorems). The source contains no `sorry`, `native_decide`, or axiom declarations; the package `Audit.lean` carries 89 `#print axioms` entries (including 6 for the top-level `LJ9.lean` headlines and 12 for the migrated `Unconditional/LJ9/` headlines) and requires every declaration to depend only on `{propext, Classical.choice, Quot.sound}`. Build and audit the whole package with `lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit` or `python3 -B scripts/verify.py lj8-global-optimality --in-tree-only`.
 
 **Strict scope boundaries (do not overstate):**
 
 - The main theorem `lj9_global_optimality_and_uniqueness` is of the form `Replay Y R K basis → …`; **no `Replay` term is constructed inside the Lean kernel**. The independent pure-Python stdlib verifier checks the mathematical certificates that discharge its fields; the kernel checks the implication.
-- `Conjectures.LJ9GlobalMin` imports no module from `Conjectures.LJ8GlobalMin`; the weak-graph deletion theorem `deletion_bound` remains conditional on an explicit floor hypothesis `hl`. The concrete floors $L_5,L_6,L_7,L_8$ are pure-Lean theorems in Part I used by the mathematical argument and the Python replay; they are not instantiated inside the LJ9 Lean modules.
+- `LJ9.lean` imports no `Pure3DLJ8` or `UnconditionalSubclusters` module; the weak-graph deletion theorem `deletion_bound` remains conditional on an explicit floor hypothesis `hl`, and `deletion_bound_with_lj8` discharges `L7`/`L6` from the migrated unconditional subcluster bounds while taking the Part I assembly conclusion as an explicit argument `hLJ8` (eliminated only in the external replay entry `Unconditional.lj9_deletion_bound_v4_unconditional`). The concrete floors $L_5,L_6,L_7,L_8$ are pure-Lean theorems in Part I used by the mathematical argument and the Python replay; they are not instantiated inside the LJ9 Lean modules.
 - `Bounds` quantifies over the entire origin-pinned (equivalently centred) collision-free sublevel set, not only over stationary points. For compactness one may use the energy-only uniform separation $q_{ij}>1/2$ and energy-only diameter $D_9=623/256$. The sharper stationary separation $r_{\min}=4479/5000$ is a Layer 1 stationary result used in the exclusion layers, not a sublevel-wide bound.
 - The region energy lower bounds $-24.103360433662242\ldots$ (separation-exclusion branches) and $-24.11310786046397\ldots$ (diameter-violation region) are lower bounds on configurations in the violated regions, not global lower bounds on $E_9$; each exceeds $U_9$ and therefore excludes that region.
 - The point group of the true stationary point $Y$ is certified independently of the witness coordinates: the four graph automorphisms (generated by $\sigma_1=(0\,1)(2\,3)(6\,7)$ and $\sigma_2=(0\,2)(1\,3)(4\,5)$) pass the ordered-action containment check of `core/localization.py` against the Krawczyk box of half-width $2^{-40}$ around the 160-bit centre; their fixed triples $\{4,5,8\}$ and $\{6,7,8\}$ are noncollinear and $|\operatorname{Aut}(G)|=4$, so the point group is exactly $C_{2v}$ of order 4.
@@ -119,47 +119,40 @@ Whole-box checking is used throughout: every split is interior, every terminal b
 
 ### $\mathrm{LJ}_9$ trust boundary and the $L_8$ closure
 
-The three subcluster lower bounds are kernel-verified unconditionally in pure Lean in `Conjectures.LJ8GlobalMin` (Part I): $L_5\ge-71123847/7812500$ (`Pure3DSubclusters.lj3d_n5_energy_lower_bound`), $L_6=-3267/257$ (`Pure3DLJ6.lj3d_n6_energy_lower_bound`), and $L_7\ge-165053841681/10^{10}$ (`Pure3DLJ7.lj3d_n7_energy_lower_bound`), re-exported by `UnconditionalSubclusters`. No Li (2026) subcluster constant is used. In the standalone $\mathrm{LJ}_9$ paper the sole upstream premise was $L_8\ge-19821489193/10^9$. In this consolidated monograph that premise is **eliminated at the mathematical-proof and replay-constant level by Part I's pure-Lean theorem**: the certified $\mathrm{LJ}_8$ lower endpoint $-19.821489192154760636229140601244399040831505628955$ exceeds $L_8=-19.821489193$ by $8.45239\times10^{-10}$ (Theorem 2.1 of the consolidated paper). Hence both clusters have zero external mathematical premises. The `LJ9GlobalMin` Lean modules do not import or instantiate `LJ8GlobalMin`, `deletion_bound` still takes the floor as an explicit hypothesis `hl`, and no `Replay` term is constructed in the kernel; the Part II trust boundary remains the Lean 4.36 conditional assembly plus the exact-rational replay.
+The three subcluster lower bounds are kernel-verified unconditionally in pure Lean in `FormalChemResearch.LJ8GlobalMin` (Part I, `Unconditional/` layer): $L_5\ge-71123847/7812500$ (`Pure3DSubclusters.lj3d_n5_energy_lower_bound`), $L_6=-3267/257$ (`Pure3DLJ6.lj3d_n6_energy_lower_bound`), and $L_7\ge-165053841681/10^{10}$ (`Pure3DLJ7.lj3d_n7_energy_lower_bound`), re-exported by `UnconditionalSubclusters`. No Li (2026) subcluster constant is used. In the standalone $\mathrm{LJ}_9$ paper the sole upstream premise was $L_8\ge-19821489193/10^9$. In this consolidated monograph that premise is **eliminated at the mathematical-proof and replay-constant level by Part I's pure-Lean theorem**: the certified $\mathrm{LJ}_8$ lower endpoint $-19.821489192154760636229140601244399040831505628955$ exceeds $L_8=-19.821489193$ by $8.45239\times10^{-10}$ (Theorem 2.1 of the consolidated paper). Hence both clusters have zero external mathematical premises. The `LJ9` Lean modules do not import or instantiate the Part I `Pure3DLJ8` or `UnconditionalSubclusters` modules, `deletion_bound` still takes the floor as an explicit hypothesis `hl`, and no `Replay` term is constructed in the kernel; the Part II trust boundary remains the Lean 4.36 conditional assembly plus the exact-rational replay.
 
 ## Contents
 
-- `paper/main.tex` — consolidated manuscript source (55 pages); `paper/main.pdf` — compiled PDF; `paper/references.bib` — merged, deduplicated bibliography.
+- `paper/main.tex` — consolidated manuscript source (57 pages); `paper/main.pdf` — compiled PDF; `paper/references.bib` — merged, deduplicated bibliography.
 - `paper/formalchem-paper.sty` — byte-identical copy of `templates/formalchem-paper.sty`.
 - `paper/figures/` — all figure sources merged from both papers: `fig_unified_architecture.tex` (unified five-layer architecture), `fig_lj8_architecture.tex` (Part I architecture), `fig_lj9_architecture.tex` (Part II architecture, with $L_8$ marked as proved by Part I and eliminated as an external premise at the mathematical/replay-constant level; the main theorem is shown as the combined Lean conditional assembly plus Python replay).
 - `README.md`, `README.zh-CN.md` — this guide and its Chinese deep-dive.
-- `../../lean/Conjectures/LJ8GlobalMin/` — Part I Lean sources (core, 85 subcluster modules, `Pure3DLJ8`, `Assembly`, `UnconditionalSubclusters`).
-- `../../lean/Conjectures/LJ9GlobalMin/` — Part II Lean sources (six modules: `LJ9UpperAndWitness.lean`, `RouteS2Separation.lean`, `LJ9WeakGraph.lean`, `LJ9AttainmentAndAssembly.lean`, `Main.lean`, `Audit.lean`).
+- [`../../lean/FormalChemResearch/LJ8GlobalMin/`](../../lean/FormalChemResearch/LJ8GlobalMin/) — the v4 Lean package (Stage 1 root, `Unconditional/`, `Replay/`, `tools/`, `Audit.lean`).
+- [`../../lean/FormalChemResearch/LJ8GlobalMin/LJ9.lean`](../../lean/FormalChemResearch/LJ8GlobalMin/LJ9.lean) and [`Unconditional/LJ9/`](../../lean/FormalChemResearch/LJ8GlobalMin/Unconditional/LJ9/) — Part II Lean modules (`LJ9.lean`, `LJ9UpperAndWitness.lean`, `RouteS2Separation.lean`, `LJ9WeakGraph.lean`, `LJ9AttainmentAndAssembly.lean`, `Main.lean`).
 
 ## Reading guide by section
 
-Page bounds measured from the final compiled PDF (55 pages).
+Page bounds measured from the final compiled PDF (57 pages).
 
-- §1 Introduction and consolidated results (Theorem 1.1; unified architecture Figure 1, p. 7; Tables 1–2, pp. 8–9; §1.3 $L_8$ closure p. 7): pp. 5–10; provenance and roadmap pp. 8–10.
-- **Part I — $\mathrm{LJ}_8$**: part summary and §2 Main theorem and proof architecture (Figure 2, p. 13): pp. 11–14; §3 Setting, existence, formal assembly: pp. 14–15; §4 Layer 1 witness, rigidity, exact energy (Table 3, p. 16): pp. 15–19; §5 Layer 2 separation and diameter: pp. 19–21; §6 Layer 3 census: p. 22; §7 Layer 4 non-candidate exclusion (Table 4, p. 24): pp. 23–24; §8 Layer 5 candidate exterior and assembly: p. 25; §9 Formal verification, trust boundary, audits, reproduction (Tables 5–7, pp. 26–28): pp. 25–28; §10 Discussion: p. 29.
-- **Part II — $\mathrm{LJ}_9$**: part summary and §11 Main theorem and proof architecture (Figure 3, p. 33): pp. 30–33; §12 Setting, existence, Lean assembly interface: pp. 33–36; §13 Verification summary and trust boundary (Tables 8–9, pp. 36–37): pp. 36–37; §14 Layer 1 separation and diameter (Table 10, p. 39): pp. 38–39; §15 Layer 2 weak-graph census (Table 11, p. 40): pp. 39–40; §16 Layer 3 candidate localisation, Krawczyk interval, 21-dimensional rigid slice and gluing (Tables 12–13, pp. 40–42): pp. 40–42; §17 Layers L4–L5 exact exclusion and threshold refinement (Tables 14–15, pp. 43–44): pp. 42–45; §18 Formal verification in Lean 4 (Table 16, p. 45): pp. 45–46; §19 Reproduction, archival package, discussion: pp. 46–48.
-- Appendices: A exact rational data for $\mathrm{LJ}_8$ p. 49; B Lean declaration inventory for $\mathrm{LJ}_8$ pp. 49–50; C exact rational data for $\mathrm{LJ}_9$ p. 51; D source-directory and replay mapping for $\mathrm{LJ}_9$ pp. 51–52 (Table 17, p. 52); E Lean declaration inventory for $\mathrm{LJ}_9$ pp. 53–54; references pp. 54–55.
+- §1 Introduction and consolidated results (Theorem 1.1; unified architecture Figure 1, p. 8; Tables 1–2, pp. 9–10; §1.3 $L_8$ closure): pp. 6–11; provenance and roadmap pp. 9–11.
+- **Part I — $\mathrm{LJ}_8$**: part summary and §2 Main theorem and proof architecture (Figure 2, p. 14): pp. 12–15; §3 Setting, existence, formal assembly: pp. 15–16; §4 Layer 1 witness, rigidity, exact energy (Table 3, p. 17): pp. 16–20; §5 Layer 2 separation and diameter: pp. 20–23; §6 Layer 3 census: p. 23; §7 Layer 4 non-candidate exclusion (Table 4, p. 25): pp. 24–26; §8 Layer 5 candidate exterior and assembly: p. 26; §9 Formal verification, trust boundary, audits, reproduction (Tables 5–7, pp. 27–29): pp. 26–31; §10 Discussion: p. 31.
+- **Part II — $\mathrm{LJ}_9$**: part summary and §11 Main theorem and proof architecture (Figure 3, p. 35): pp. 32–35; §12 Setting, existence, Lean assembly interface: pp. 35–38; §13 Verification summary and trust boundary (Tables 8–9, pp. 38–40): pp. 38–39; §14 Layer 1 separation and diameter (Table 10, p. 41): pp. 39–41; §15 Layer 2 weak-graph census (Table 11, p. 42): pp. 41–42; §16 Layer 3 candidate localisation, Krawczyk interval, 21-dimensional rigid slice and gluing (Tables 12–13, pp. 43–44): pp. 42–45; §17 Layers L4–L5 exact exclusion and threshold refinement (Tables 14–15, pp. 46–47): pp. 45–47; §18 Formal verification in Lean 4 (Table 16, p. 48): pp. 47–49; §19 Reproduction, archival package, discussion: pp. 49–50.
+- Appendices: A exact rational data for $\mathrm{LJ}_8$ p. 51; B Lean declaration inventory for $\mathrm{LJ}_8$ pp. 51–53; C exact rational data for $\mathrm{LJ}_9$ p. 53; D source-directory and replay mapping for $\mathrm{LJ}_9$ pp. 53–55 (Table 17, p. 54); E Lean declaration inventory for $\mathrm{LJ}_9$ pp. 55–56; references pp. 56–57.
 
 ## Reproduction
 
 ```bash
-# Part I: in-repository Lean build
-lake build Conjectures.LJ8GlobalMin.Main
-lake build Conjectures.LJ8GlobalMin.Pure3DLJ8.Assembly
+# v4 package: in-repository Lean build and axiom audit (chemlib@v0.29.0 + FormalChem@v0.6.3 + Lean 4.36.0)
+lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit
+python3 -B scripts/verify.py lj8-global-optimality --in-tree-only
 
 # Part I: full replay closure (untrusted generator + real Lean 4.36.0 kernel + audit)
-python3 -B -u studies/lj8-global-optimality/workspaces/Pure3DLJ8Replay/verify.py \
+python3 -B -u lean/FormalChemResearch/LJ8GlobalMin/Replay/verify.py \
   /path/to/lj8_certificates_v2 /fresh/external/path \
   --packages /path/to/checkout/.lake/packages --core-jobs 2 -j 16
 
 # Part I: independent Python cross-check from the unpacked Zenodo archive
 python3 -B -I -S verify_lj8_all.py
-
-# Part II: Lean suite and axiom audit
-lake build Conjectures.LJ9GlobalMin.Main
-lake build Conjectures.LJ9GlobalMin.Audit
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.LJ9GlobalMin.LJ9AttainmentAndAssembly \
-  LJ9GlobalMin.lj9_global_optimality_and_uniqueness
 
 # Part II: release archive (merge parts, verify, extract, then replay)
 cat lj9_certificates_v1.tar.gz.part* > lj9_certificates_v1.tar.gz
@@ -170,7 +163,7 @@ sha256sum --quiet -c SHA256SUMS.txt
 env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
 ```
 
-The Part I replay workspace contains only lightweight driver, generator, and audit scripts plus the end-to-end entry module `Unconditional.lean` (eleven files, 1,285 lines at mainline commit `126a6621`); no certificate bodies are committed. Part II's `verify_lj9.py` requires only Python 3.10+ on a Unix-like system with assertions enabled (no NumPy, SciPy, Clarabel, GPU, or network access).
+The v4 replay framework lives in `lean/FormalChemResearch/LJ8GlobalMin/Replay/` (three Lean modules, the template `Unconditional.lean.in`, six Python scripts); no certificate bodies are committed. Part II's `verify_lj9.py` requires only Python 3.10+ on a Unix-like system with assertions enabled (no NumPy, SciPy, Clarabel, GPU, or network access).
 
 ## Prior work and context
 

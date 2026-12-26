@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "description": "The 19 self-contained research studies under studies/<slug>/ (consolidated from 26 studies via 5 unified flagship monographs; pre-consolidation 26-study snapshot preserved in git tag v3.1-pre-consolidation-archive), tagged with official FormalChem/chemlib domain names.",
   "studies": [
     {
@@ -13,16 +13,15 @@
       "paper_pages": 70,
       "zh_guide": "studies/lj2d-crystallization/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/LJCrystallization/Lean",
-        "lean/Conjectures/LJCrystallization/Stage5SurfaceEnergy",
-        "lean/Conjectures/MorseAnd2DLJ"
+        "lean/FormalChemResearch/LJ2DCrystallization"
       ],
-      "workspace_verify_cmd": "bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild",
+      "workspace_verify_cmd": "lake build FormalChemResearch.LJ2DCrystallization.Main FormalChemResearch.LJ2DCrystallization.Audit",
       "verify_commands": [
-        "bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild",
-        "lake build Conjectures.LJCrystallization.Stage5SurfaceEnergy.Unconditional",
-        "lake build Conjectures.MorseAnd2DLJ.Main"
-      ]
+        "lake build FormalChemResearch.LJ2DCrystallization.Main FormalChemResearch.LJ2DCrystallization.Audit"
+      ],
+      "lean_root": "FormalChemResearch.LJ2DCrystallization.Main",
+      "audit_module": "FormalChemResearch.LJ2DCrystallization.Audit",
+      "verify_cmd": "lake build FormalChemResearch.LJ2DCrystallization.Main FormalChemResearch.LJ2DCrystallization.Audit"
     },
     {
       "slug": "perdew-sun-exact-exchange",
@@ -32,35 +31,18 @@
       "verification_level": "Full Lean Kernel",
       "summary": "Unconditional kernel proof of the global Perdew-Sun exact-exchange bounds for all finite-rank, trace-class, and compact positive contractions (the compact case is via a Lean-proved spectral representation and is stated in extended-real ENNReal form; no finite-trace or finite Bochner functional is asserted without the stated integrability hypotheses): Stage 8 universal D=512 bound C < 1.091839549855 < 1.091840 (F_x < 1.173357712963 < 1.174, 3,585-module closure, 248,610 audited declarations), D=128 bound C < 1.091996806736 and exact two-electron constant C_2 = C_1 > 1.091817185 (Stage8N2Sharp).",
       "paper_pdf": "studies/perdew-sun-exact-exchange/paper/main.pdf",
-      "paper_pages": 28,
+      "paper_pages": 30,
       "zh_guide": "studies/perdew-sun-exact-exchange/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/PerdewSunFx",
-        "studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp"
+        "lean/FormalChemResearch/PerdewSunFx"
       ],
-      "workspace_verify_cmd": "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages",
+      "workspace_verify_cmd": "lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit",
       "verify_commands": [
-        "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages"
+        "lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit"
       ],
-      "archived_lean_targets": [
-        {
-          "path": "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal",
-          "archive_status": "archived_in_tag",
-          "archive_tag": "v3.0-pre-overhaul-archive",
-          "archive_pointer": "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal.ARCHIVE.md",
-          "archive_restore_cmd": "git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal",
-          "archive_expected_file_count": 3768,
-          "archive_sentinel_files": [
-            "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py",
-            "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py",
-            "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/Main.lean"
-          ]
-        }
-      ],
-      "archived_verify_commands": [
-        "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages",
-        "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6"
-      ]
+      "lean_root": "FormalChemResearch.PerdewSunFx.Main",
+      "audit_module": "FormalChemResearch.PerdewSunFx.Audit",
+      "verify_cmd": "lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit"
     },
     {
       "slug": "coulomb-hk-vrep",
@@ -73,12 +55,15 @@
       "paper_pages": 59,
       "zh_guide": "studies/coulomb-hk-vrep/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/CoulombHKVRep"
+        "lean/FormalChemResearch/CoulombHKVRep"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.CoulombHKVRep.W4_5_Stage7UnconditionalCarlemanAndOpenVRep",
+      "workspace_verify_cmd": "lake build FormalChemResearch.CoulombHKVRep.Main FormalChemResearch.CoulombHKVRep.Audit",
       "verify_commands": [
-        "lake build Conjectures.CoulombHKVRep.W4_5_3DCoulombCertificates Conjectures.CoulombHKVRep.W4_5_AlgebraicWitnesses Conjectures.CoulombHKVRep.W4_5_BanachFredholmHK Conjectures.CoulombHKVRep.W4_5_BregmanCarlemanOT Conjectures.CoulombHKVRep.W4_5_SpectralBandAndBlowup Conjectures.CoulombHKVRep.W4_5_Stage3GlobalAndOpenR3 Conjectures.CoulombHKVRep.W4_5_Stage4InteractingGlobal Conjectures.CoulombHKVRep.W4_5_Stage5InteractingPureVsEnsemble Conjectures.CoulombHKVRep.W4_5_Stage6OpenR3GlobalVRep Conjectures.CoulombHKVRep.W4_5_Stage7UnconditionalCarlemanAndOpenVRep"
-      ]
+        "lake build FormalChemResearch.CoulombHKVRep.Main FormalChemResearch.CoulombHKVRep.Audit"
+      ],
+      "lean_root": "FormalChemResearch.CoulombHKVRep.Main",
+      "audit_module": "FormalChemResearch.CoulombHKVRep.Audit",
+      "verify_cmd": "lake build FormalChemResearch.CoulombHKVRep.Main FormalChemResearch.CoulombHKVRep.Audit"
     },
     {
       "slug": "muller-q2-atomic",
@@ -91,9 +76,15 @@
       "paper_pages": 33,
       "zh_guide": "studies/muller-q2-atomic/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/MullerQ2Atomic"
+        "lean/FormalChemResearch/MullerQ2Atomic"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.MullerQ2Atomic.Main"
+      "workspace_verify_cmd": "lake build FormalChemResearch.MullerQ2Atomic.Main FormalChemResearch.MullerQ2Atomic.Audit",
+      "lean_root": "FormalChemResearch.MullerQ2Atomic.Main",
+      "audit_module": "FormalChemResearch.MullerQ2Atomic.Audit",
+      "verify_cmd": "lake build FormalChemResearch.MullerQ2Atomic.Main FormalChemResearch.MullerQ2Atomic.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.MullerQ2Atomic.Main FormalChemResearch.MullerQ2Atomic.Audit"
+      ]
     },
     {
       "slug": "universal-ionization-67",
@@ -106,10 +97,15 @@
       "paper_pages": 16,
       "zh_guide": "studies/universal-ionization-67/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/UniversalIonization",
-        "lean/Conjectures/UniversalIonization/Stage9Unconditional67"
+        "lean/FormalChemResearch/UniversalIonization"
       ],
-      "workspace_verify_cmd": "python3 -B lean/Conjectures/UniversalIonization/Stage9Unconditional67/verify.py ."
+      "workspace_verify_cmd": "lake build FormalChemResearch.UniversalIonization.Main FormalChemResearch.UniversalIonization.Audit",
+      "lean_root": "FormalChemResearch.UniversalIonization.Main",
+      "audit_module": "FormalChemResearch.UniversalIonization.Audit",
+      "verify_cmd": "lake build FormalChemResearch.UniversalIonization.Main FormalChemResearch.UniversalIonization.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.UniversalIonization.Main FormalChemResearch.UniversalIonization.Audit"
+      ]
     },
     {
       "slug": "be-ionization",
@@ -122,9 +118,15 @@
       "paper_pages": 24,
       "zh_guide": "studies/be-ionization/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/BeIonization"
+        "lean/FormalChemResearch/BeIonization"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.BeIonization.Main"
+      "workspace_verify_cmd": "lake build FormalChemResearch.BeIonization.Main FormalChemResearch.BeIonization.Audit",
+      "lean_root": "FormalChemResearch.BeIonization.Main",
+      "audit_module": "FormalChemResearch.BeIonization.Audit",
+      "verify_cmd": "lake build FormalChemResearch.BeIonization.Main FormalChemResearch.BeIonization.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.BeIonization.Main FormalChemResearch.BeIonization.Audit"
+      ]
     },
     {
       "slug": "coupled-cluster-ccd",
@@ -137,14 +139,15 @@
       "paper_pages": 48,
       "zh_guide": "studies/coupled-cluster-ccd/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/CoupledCluster/Stage10Closure",
-        "lean/Conjectures/CoupledCluster/Stage11CCSD"
+        "lean/FormalChemResearch/CoupledCluster"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete Conjectures.CoupledCluster.Stage10Closure.Z411SupportClosure Conjectures.CoupledCluster.Stage10Closure.QuarticCCSDBifurcation Conjectures.CoupledCluster.Stage11CCSD.Complete",
+      "workspace_verify_cmd": "lake build FormalChemResearch.CoupledCluster.Main FormalChemResearch.CoupledCluster.Audit",
       "verify_commands": [
-        "lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete Conjectures.CoupledCluster.Stage10Closure.Z411SupportClosure Conjectures.CoupledCluster.Stage10Closure.QuarticCCSDBifurcation Conjectures.CoupledCluster.Stage11CCSD.Complete",
-        "bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh"
-      ]
+        "lake build FormalChemResearch.CoupledCluster.Main FormalChemResearch.CoupledCluster.Audit"
+      ],
+      "lean_root": "FormalChemResearch.CoupledCluster.Main",
+      "audit_module": "FormalChemResearch.CoupledCluster.Audit",
+      "verify_cmd": "lake build FormalChemResearch.CoupledCluster.Main FormalChemResearch.CoupledCluster.Audit"
     },
     {
       "slug": "morse8-global-optimality",
@@ -154,19 +157,20 @@
       "verification_level": "Full Lean Kernel",
       "summary": "Morse8.unique_unconditional: the 3D untruncated eight-particle Morse cluster at rho = 3 has its unique global minimum at the D2d snub disphenoid.",
       "paper_pdf": "studies/morse8-global-optimality/paper/main.pdf",
-      "paper_pages": 24,
+      "paper_pages": 25,
       "zh_guide": "studies/morse8-global-optimality/README.zh-CN.md",
       "lean_targets": [
-        "studies/morse8-global-optimality/workspaces/Morse8Lean",
-        "lean/Conjectures/MorseAnd2DLJ"
+        "lean/FormalChemResearch/Morse8GlobalMin"
       ],
-      "workspace_verify_cmd": "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages",
-      "verification_note": "Core-only verification runs the hand-written core modules and separation/Gram covers and does not generate CombinedResult or check unique_unconditional. Full verification of Morse8.unique_unconditional additionally requires the archived orbit data (studies/morse8-global-optimality/evidence/morse8_data/orbits, 385 files, archived in tag v3.0-pre-overhaul-archive; see orbits.ARCHIVE.md) and the external morse3d archive directories: python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives <results_m8_rho3>/archives --clusters <morse3d> -j 8 (see studies/morse8-global-optimality/README.md).",
+      "workspace_verify_cmd": "lake build FormalChemResearch.Morse8GlobalMin.Main FormalChemResearch.Morse8GlobalMin.Audit",
+      "verification_note": "Main and Audit check the in-tree modules. Full replay additionally requires the orbit data and both external directories.",
       "verify_commands": [
-        "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages"
+        "lake build FormalChemResearch.Morse8GlobalMin.Main FormalChemResearch.Morse8GlobalMin.Audit",
+        "python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py"
       ],
       "full_replay_commands": [
-        "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives \"$MORSE8_ARCHIVES\" --clusters \"$MORSE3D_ROOT\" -j 8"
+        "lake build FormalChemResearch.Morse8GlobalMin.Main FormalChemResearch.Morse8GlobalMin.Audit",
+        "python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py --full-replay --archives \"$MORSE8_ARCHIVES\" --clusters \"$MORSE3D_ROOT\" --jobs 8"
       ],
       "full_replay_requires_env": [
         "MORSE8_ARCHIVES",
@@ -185,7 +189,10 @@
             "studies/morse8-global-optimality/evidence/morse8_data/orbits/7_0.json"
           ]
         }
-      ]
+      ],
+      "lean_root": "FormalChemResearch.Morse8GlobalMin.Main",
+      "audit_module": "FormalChemResearch.Morse8GlobalMin.Audit",
+      "verify_cmd": "lake build FormalChemResearch.Morse8GlobalMin.Main FormalChemResearch.Morse8GlobalMin.Audit"
     },
     {
       "slug": "lj8-global-optimality",
@@ -195,14 +202,18 @@
       "verification_level": "Full Lean Kernel (LJ8) + Lean Kernel & Exact-Rational Replay (LJ9)",
       "summary": "Unified monograph consolidating 3D LJ8 and 3D LJ9 (aiXiv:2612.09670, 2612.10218) with clearly separated trust layers. Part I (LJ8, 100% Full Lean Kernel): unconditional global optimality and E(3) x S_8 uniqueness of the C_s capped pentagonal bipyramid with zero external premises and energy width 2e-48 (208 in-tree modules excluding 5-line Main.lean / 140,826 lines + all 1,055/1,055 non-candidate trees compiled by Lean 4.36.0 via untrusted Pure3DLJ8Replay/verify.py; mainline unconditional-entry audit 1,854 modules / 165,310 declarations / 163,187 deps; independent Zenodo cross-check DOI 10.5281/zenodo.25583006). Part II (LJ9, Lean 4.36 conditional assembly + stdlib exact-rational replay): global optimality and E(3) x S_9 uniqueness of the C_{2v} tricapped trigonal prism (width 795/2^157 ~ 4.3517e-45), combining 6-module LJ9GlobalMin (5 suite modules in Main + Audit, 782 lines, 38 public theorems) with Zenodo DOI 10.5281/zenodo.25597237 (8,863/8,863 graphs, 109,176 certificates, 41-node candidate tree, 28m34.8s / 32 cores / 0 GPU), with the sole upstream constant L8 >= -19821489193/10^9 mathematically discharged by Part I's pure-Lean LJ8 lower bound (no cross-module Lean import).",
       "paper_pdf": "studies/lj8-global-optimality/paper/main.pdf",
-      "paper_pages": 55,
+      "paper_pages": 57,
       "zh_guide": "studies/lj8-global-optimality/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/LJ8GlobalMin",
-        "lean/Conjectures/LJ9GlobalMin",
-        "studies/lj8-global-optimality/workspaces/Pure3DLJ8Replay"
+        "lean/FormalChemResearch/LJ8GlobalMin"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.LJ8GlobalMin.Main Conjectures.LJ8GlobalMin.Pure3DLJ8.Assembly Conjectures.LJ9GlobalMin.Audit"
+      "workspace_verify_cmd": "lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit",
+      "lean_root": "FormalChemResearch.LJ8GlobalMin.Main",
+      "audit_module": "FormalChemResearch.LJ8GlobalMin.Audit",
+      "verify_cmd": "lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit"
+      ]
     },
     {
       "slug": "mohar-median-eigenvalues",
@@ -215,9 +226,15 @@
       "paper_pages": 25,
       "zh_guide": "studies/mohar-median-eigenvalues/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/Mohar"
+        "lean/FormalChemResearch/MoharMedians"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.Mohar.General.MoharAllD Conjectures.Mohar.General.MoharTheorem Conjectures.Mohar.D4.Main Conjectures.Mohar.Extensions.Conjecture64Disproof Conjectures.Mohar.Extensions.Conjecture64Connected Conjectures.Mohar.Extensions.Conjecture62Girth Conjectures.Mohar.Extensions.Conjecture62Extensions Conjectures.Mohar.Extensions.NonProjectivePlaneGaps"
+      "workspace_verify_cmd": "lake build FormalChemResearch.MoharMedians.Main FormalChemResearch.MoharMedians.Audit",
+      "lean_root": "FormalChemResearch.MoharMedians.Main",
+      "audit_module": "FormalChemResearch.MoharMedians.Audit",
+      "verify_cmd": "lake build FormalChemResearch.MoharMedians.Main FormalChemResearch.MoharMedians.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.MoharMedians.Main FormalChemResearch.MoharMedians.Audit"
+      ]
     },
     {
       "slug": "lower-endotactic-persistence",
@@ -227,12 +244,18 @@
       "verification_level": "Full Lean Kernel",
       "summary": "Persistence bounds uniform in the initial state, rate history, and time for every dimension d >= 1 and measurable time-varying rates.",
       "paper_pdf": "studies/lower-endotactic-persistence/paper/main.pdf",
-      "paper_pages": 21,
+      "paper_pages": 20,
       "zh_guide": "studies/lower-endotactic-persistence/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/LowerEndotacticPersistence"
+        "lean/FormalChemResearch/LowerEndotacticPersistence"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.LowerEndotacticPersistence.Main Conjectures.LowerEndotacticPersistence.GMASRegime2A Conjectures.LowerEndotacticPersistence.Examples.BlowUp3D"
+      "workspace_verify_cmd": "lake build FormalChemResearch.LowerEndotacticPersistence.Main FormalChemResearch.LowerEndotacticPersistence.Audit",
+      "lean_root": "FormalChemResearch.LowerEndotacticPersistence.Main",
+      "audit_module": "FormalChemResearch.LowerEndotacticPersistence.Audit",
+      "verify_cmd": "lake build FormalChemResearch.LowerEndotacticPersistence.Main FormalChemResearch.LowerEndotacticPersistence.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.LowerEndotacticPersistence.Main FormalChemResearch.LowerEndotacticPersistence.Audit"
+      ]
     },
     {
       "slug": "enzyme-crnt",
@@ -245,9 +268,15 @@
       "paper_pages": 19,
       "zh_guide": "studies/enzyme-crnt/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/EnzymeCRNT"
+        "lean/FormalChemResearch/EnzymeCRNT"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.EnzymeCRNT.JoshiNguyenConj91Full Conjectures.EnzymeCRNT.VassenaConj31"
+      "workspace_verify_cmd": "lake build FormalChemResearch.EnzymeCRNT.Main FormalChemResearch.EnzymeCRNT.Audit",
+      "lean_root": "FormalChemResearch.EnzymeCRNT.Main",
+      "audit_module": "FormalChemResearch.EnzymeCRNT.Audit",
+      "verify_cmd": "lake build FormalChemResearch.EnzymeCRNT.Main FormalChemResearch.EnzymeCRNT.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.EnzymeCRNT.Main FormalChemResearch.EnzymeCRNT.Audit"
+      ]
     },
     {
       "slug": "catalysis-hopf-erk",
@@ -257,12 +286,18 @@
       "verification_level": "Full Lean Kernel",
       "summary": "Explicit rational rates give five positive steady states in one compatibility class of the full 18-reaction ERK network, three with negative spectral abscissa (Hurwitz stable, certified by exact integer interval Gershgorin certificates), refuting Conjecture 5.10; matching upper bounds prove the exact maximum is (5,3), and the k_on=0 subnetwork attains (3,2). Saddle spectral index counts rest on outward-rounded rational interval Routh certificates not distributed with the repository; the companion Feliu-Kaihnsa suite gives spectral counterexamples to the catalytic reverse-step deletion conjecture.",
       "paper_pdf": "studies/catalysis-hopf-erk/paper/main.pdf",
-      "paper_pages": 15,
+      "paper_pages": 16,
       "zh_guide": "studies/catalysis-hopf-erk/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/CatalysisHopfERK"
+        "lean/FormalChemResearch/CatalysisHopfERK"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.CatalysisHopfERK.Main"
+      "workspace_verify_cmd": "lake build FormalChemResearch.CatalysisHopfERK.Main FormalChemResearch.CatalysisHopfERK.Audit",
+      "lean_root": "FormalChemResearch.CatalysisHopfERK.Main",
+      "audit_module": "FormalChemResearch.CatalysisHopfERK.Audit",
+      "verify_cmd": "lake build FormalChemResearch.CatalysisHopfERK.Main FormalChemResearch.CatalysisHopfERK.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.CatalysisHopfERK.Main FormalChemResearch.CatalysisHopfERK.Audit"
+      ]
     },
     {
       "slug": "electrocatalysis-limits",
@@ -272,17 +307,21 @@
       "verification_level": "Full Lean Kernel",
       "summary": "Unified pure Lean 4.36.0 theory of nonequilibrium multi-step electrocatalysis consolidating three prior preprints (aiXiv:2612.09682, 2612.09695, 2612.09700): Part I static Sabatier/linear-scaling ceilings, Tafel-curvature no-go, and competition-number selectivity (6 modules, 4,826 lines, 51 top-level declarations); Part II periodic pulsed-electrocatalysis envelopes, pure-potential no-go against J_ss(eta_max), binding-energy-modulation envelope, slow-pulse selectivity under explicit ContinuousPeriodicOrbit families, and capacitive frequency cutoffs (6 modules, 2,934 lines); Part III parameter-free mechanism falsification from macroscopic polarization curves with smooth boundary-layer curvature no-go, two-step Frumkin thresholds under global stability 0 < Gamma(gamma_1+gamma_2) < 4, exact B3 peak-curvature inversion, RDS-free order-alpha cones, and spanning-tree response boxes (9-module Statement closure, 6,657 lines, plus standalone ChannelSelectivity.lean). Includes migrated Python calculators and diagnostic tools under tools/.",
       "paper_pdf": "studies/electrocatalysis-limits/paper/main.pdf",
-      "paper_pages": 71,
+      "paper_pages": 72,
       "zh_guide": "studies/electrocatalysis-limits/README.zh-CN.md",
       "tools_paths": [
         "studies/electrocatalysis-limits/tools"
       ],
       "lean_targets": [
-        "lean/Conjectures/ElectrocatalysisGlobalLimits",
-        "lean/Conjectures/DynamicElectrocatalysis",
-        "lean/Conjectures/MechanismFalsification"
+        "lean/FormalChemResearch/ElectrocatalysisLimits"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.ElectrocatalysisGlobalLimits.Statement Conjectures.DynamicElectrocatalysis.Statement Conjectures.MechanismFalsification.Statement Conjectures.MechanismFalsification.ChannelSelectivity"
+      "workspace_verify_cmd": "lake build FormalChemResearch.ElectrocatalysisLimits.Main FormalChemResearch.ElectrocatalysisLimits.Audit",
+      "lean_root": "FormalChemResearch.ElectrocatalysisLimits.Main",
+      "audit_module": "FormalChemResearch.ElectrocatalysisLimits.Audit",
+      "verify_cmd": "lake build FormalChemResearch.ElectrocatalysisLimits.Main FormalChemResearch.ElectrocatalysisLimits.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.ElectrocatalysisLimits.Main FormalChemResearch.ElectrocatalysisLimits.Audit"
+      ]
     },
     {
       "slug": "refined-bmv-d3-m5",
@@ -295,29 +334,15 @@
       "paper_pages": 18,
       "zh_guide": "studies/refined-bmv-d3-m5/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/RefinedBMV"
+        "lean/FormalChemResearch/RefinedBMV"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.RefinedBMV.AllMPhaseMonotonicity Conjectures.RefinedBMV.Phase7AsymptoticAndD3M5.D3M5",
-      "archived_lean_targets": [
-        {
-          "path": "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN",
-          "archive_status": "archived_in_tag",
-          "archive_tag": "v3.0-pre-overhaul-archive",
-          "archive_pointer": "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN.ARCHIVE.md",
-          "archive_restore_cmd": "git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN",
-          "archive_expected_file_count": 5101,
-          "archive_sentinel_files": [
-            "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py",
-            "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/AllN.lean"
-          ]
-        }
-      ],
+      "workspace_verify_cmd": "lake build FormalChemResearch.RefinedBMV.Main FormalChemResearch.RefinedBMV.Audit",
       "verify_commands": [
-        "lake build Conjectures.RefinedBMV.AllMPhaseMonotonicity Conjectures.RefinedBMV.Phase7AsymptoticAndD3M5.D3M5"
+        "lake build FormalChemResearch.RefinedBMV.Main FormalChemResearch.RefinedBMV.Audit"
       ],
-      "archived_verify_commands": [
-        "python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/packages"
-      ]
+      "lean_root": "FormalChemResearch.RefinedBMV.Main",
+      "audit_module": "FormalChemResearch.RefinedBMV.Audit",
+      "verify_cmd": "lake build FormalChemResearch.RefinedBMV.Main FormalChemResearch.RefinedBMV.Audit"
     },
     {
       "slug": "fancher-horowitz-tur",
@@ -327,15 +352,21 @@
       "verification_level": "Full Lean Kernel",
       "summary": "Unified pure Lean 4.36.0 monograph consolidating rate-only and fixed-(W,d) Fancher-Horowitz response theory (aiXiv:2612.09698, 2612.10254; 126 modules, 40,832 lines, 1,006 line-initial / 1,023 public theorem declarations, standard axioms only; 63 registered base declarations, 125 seven-entry / 126+Audit = 7,883 audited declarations): sharp state-count (N <= 4 vs N >= 5 via G_{5,8}) and K4-minor thresholds, Q3 erratum, all-N SI Theorem 1 (642/642 per-root certificates), adjoint trilinear collapse, fixed-circulation reverse minimax duality and <= 2N-2 sparse reduction, bounded-head reduction MixedAt k <-> BoundedHead k (4k-3), 600-line zero-weight sink-component induction proving all 2^N-2 binary cuts for every N, complete unconditional five-state solution (34,059 labelled / 306 orbits / 62/62 eligible) establishing strict dimensional separation at N = 5, and all-N multilevel bounds; clearly separated external six-state evidence (2,201/2,764 certified, 563 ten-arc open, class 1722 7,200-path obstruction).",
       "paper_pdf": "studies/fancher-horowitz-tur/paper/main.pdf",
-      "paper_pages": 44,
+      "paper_pages": 41,
       "zh_guide": "studies/fancher-horowitz-tur/README.zh-CN.md",
       "tools_paths": [
         "studies/fancher-horowitz-tur/tools"
       ],
       "lean_targets": [
-        "lean/Conjectures/FancherHorowitz"
+        "lean/FormalChemResearch/FancherHorowitz"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.FancherHorowitz.Main Conjectures.FancherHorowitz.FixedWDAndSI1 Conjectures.FancherHorowitz.BipartiteCutAllN Conjectures.FancherHorowitz.BipartiteCutMin3 Conjectures.FancherHorowitz.BipartiteCutMin3Complete Conjectures.FancherHorowitz.FixedWDAndSI1.N5CompleteC Conjectures.FancherHorowitz.AllNConjectureC"
+      "workspace_verify_cmd": "lake build FormalChemResearch.FancherHorowitz.Main FormalChemResearch.FancherHorowitz.Audit",
+      "lean_root": "FormalChemResearch.FancherHorowitz.Main",
+      "audit_module": "FormalChemResearch.FancherHorowitz.Audit",
+      "verify_cmd": "lake build FormalChemResearch.FancherHorowitz.Main FormalChemResearch.FancherHorowitz.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.FancherHorowitz.Main FormalChemResearch.FancherHorowitz.Audit"
+      ]
     },
     {
       "slug": "phase-eq-nrtl",
@@ -345,12 +376,18 @@
       "verification_level": "Full Lean Kernel",
       "summary": "For every n >= 1 (Lean premise [Nonempty (Fin n)]) and every entrywise positive G, with no symmetry assumption, Lean 4.36 proves the explicit column-oscillation bridge to NRTLConvexityBound and, under 2(1+d)b < 1, strict convexity, no finite phase split, and no interior common tangent; the thermodynamic phase-equilibrium discussion naturally uses n >= 2. Six independent 160-bit numerical interval tables remain outside Lean.",
       "paper_pdf": "studies/phase-eq-nrtl/paper/main.pdf",
-      "paper_pages": 16,
+      "paper_pages": 17,
       "zh_guide": "studies/phase-eq-nrtl/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/PhaseEqThermo"
+        "lean/FormalChemResearch/PhaseEqNRTL"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.PhaseEqThermo.Main"
+      "workspace_verify_cmd": "lake build FormalChemResearch.PhaseEqNRTL.Main FormalChemResearch.PhaseEqNRTL.Audit",
+      "lean_root": "FormalChemResearch.PhaseEqNRTL.Main",
+      "audit_module": "FormalChemResearch.PhaseEqNRTL.Audit",
+      "verify_cmd": "lake build FormalChemResearch.PhaseEqNRTL.Main FormalChemResearch.PhaseEqNRTL.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.PhaseEqNRTL.Main FormalChemResearch.PhaseEqNRTL.Audit"
+      ]
     },
     {
       "slug": "zz-unimodality-log-concavity",
@@ -363,9 +400,15 @@
       "paper_pages": 22,
       "zh_guide": "studies/zz-unimodality-log-concavity/README.zh-CN.md",
       "lean_targets": [
-        "lean/Conjectures/ZZUnimodality"
+        "lean/FormalChemResearch/ZZUnimodality"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.ZZUnimodality.Main Conjectures.ZZUnimodality.UnconditionalCatacondensed.Main"
+      "workspace_verify_cmd": "lake build FormalChemResearch.ZZUnimodality.Main FormalChemResearch.ZZUnimodality.Audit",
+      "lean_root": "FormalChemResearch.ZZUnimodality.Main",
+      "audit_module": "FormalChemResearch.ZZUnimodality.Audit",
+      "verify_cmd": "lake build FormalChemResearch.ZZUnimodality.Main FormalChemResearch.ZZUnimodality.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.ZZUnimodality.Main FormalChemResearch.ZZUnimodality.Audit"
+      ]
     },
     {
       "slug": "mlip-mechanism-faithfulness",
@@ -381,9 +424,15 @@
         "studies/mlip-mechanism-faithfulness/tools"
       ],
       "lean_targets": [
-        "lean/Conjectures/MLIPFaithfulness"
+        "lean/FormalChemResearch/MLIPFaithfulness"
       ],
-      "workspace_verify_cmd": "lake build Conjectures.MLIPFaithfulness.Main"
+      "workspace_verify_cmd": "lake build FormalChemResearch.MLIPFaithfulness.Main FormalChemResearch.MLIPFaithfulness.Audit",
+      "lean_root": "FormalChemResearch.MLIPFaithfulness.Main",
+      "audit_module": "FormalChemResearch.MLIPFaithfulness.Audit",
+      "verify_cmd": "lake build FormalChemResearch.MLIPFaithfulness.Main FormalChemResearch.MLIPFaithfulness.Audit",
+      "verify_commands": [
+        "lake build FormalChemResearch.MLIPFaithfulness.Main FormalChemResearch.MLIPFaithfulness.Audit"
+      ]
     }
   ]
 }

@@ -1,0 +1,10 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.GeneralSoundnessKernel
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.GeneralRigidityUniqueness
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.LJ2DSeparationAndWitness
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.MorseSeparationAndTransition
+
+@[expose] public section
+
+set_option synthInstance.maxSize 100000

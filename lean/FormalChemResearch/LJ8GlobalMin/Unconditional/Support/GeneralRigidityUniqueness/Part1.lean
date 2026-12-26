@@ -1,0 +1,3 @@
+module
+
+public import FormalChemResearch.Common.Clusters.GeneralRigidityUniqueness.Part1

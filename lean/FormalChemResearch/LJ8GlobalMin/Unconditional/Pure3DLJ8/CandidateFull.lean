@@ -1,0 +1,43 @@
+module
+
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.First
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Tight
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group00
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group01
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group02
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group03
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group04
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group05
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group06
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group07
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group08
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group09
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group10
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group11
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group12
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group13
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group14
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group15
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group16
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group17
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group18
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group19
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group20
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group21
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group22
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group23
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group24
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group25
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group26
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group27
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group28
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group29
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Group30
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.Symmetry398
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.Candidate123
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Part1
+public import FormalChemResearch.LJ8GlobalMin.Unconditional.Pure3DLJ8.CandidateFull.Part2
+
+/-! All 248 splits in the candidate archive. Each pair of children
+overlaps at the split, including when the cut is rounded outwards. -/
+

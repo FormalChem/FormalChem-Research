@@ -122,59 +122,67 @@ energies $G_i^0$.
 
 All core theorem statements of this monograph are formalized and kernel-verified
 in Lean~4.36.0 \cite{lean4} on Mathlib, mirroring the paper's modular layout and
-re-exported through a single \texttt{Statement.lean} per suite for single-command
-axiom auditing. Table~\ref{tab:audit-all} summarizes the three developments.
+re-exported through the single \texttt{Main.lean} index for single-command
+axiom auditing (\texttt{Audit.lean}, 197 \texttt{\#print axioms} directives).
+Table~\ref{tab:audit-all} summarizes the unified development.
 
 \begin{table}[t]
 \centering
 \small
-\caption{\textbf{Machine-verification audit across the three Lean~4.36 suites.}
-All modules compile with \texttt{-DwarningAsError=true}, zero \texttt{sorry},
+\caption{\textbf{Machine-verification audit of the unified Lean~4.36 suite.}
+All modules compile with \texttt{warningAsError = true}, zero \texttt{sorry},
 zero \protect\path{native_decide}, and standard axioms only
-(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Line counts
-are from the current repository tree; declaration counts are source-keyword
-counts aligned with Appendices~\ref{app:static-lean}--\ref{app:mech-lean}.}
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The suite
+is native and builds on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} +
+Lean~4.36.0 / Mathlib~v4.36.0. Line and declaration counts are from the current
+repository tree; declaration counts are source-keyword counts aligned with
+Appendices~\ref{app:static-lean}--\ref{app:mech-lean}.}
 \label{tab:audit-all}
 \begin{tabularx}{\textwidth}{@{}l r r Y@{}}
 \toprule
-Suite & Modules & Lines & Exported / source declarations \\
+Component & Modules & Lines & Exported / source declarations \\
 \midrule
-\texttt{ElectrocatalysisGlobalLimits} & 6 & 4{,}826 & 51 top-level declarations exported by \texttt{Statement.lean} \\
-\texttt{DynamicElectrocatalysis} & 6 & 2{,}934 & 77 aliases in \texttt{Statement.lean} \\
-\texttt{MechanismFalsification} & 10 (9 closure + 1 separate) & 6{,}728 & 314 source declarations (229 \texttt{theorem}, 6 \texttt{lemma}, 74 \texttt{def}, 4 \texttt{structure}, 1 \texttt{abbrev}); \texttt{Statement.lean} closure: 9 modules, 6{,}657 lines, 310 declarations \\
+\texttt{Part1*} (static) & 8 & 4{,}294 & 51 top-level statements re-exported by \texttt{Main.lean} \\
+\texttt{Part2*} (dynamic) & 8 & 3{,}229 & 9 dynamic aliases in \texttt{Main.lean} \\
+\texttt{Part3*} (mechanism, core) & 17 & 7{,}263 & 253 theorems/lemmas \\
+\texttt{TreeKernel*} (mechanism, trees) & 12 & 2{,}603 & 165 theorems/lemmas \\
+\texttt{Common} (shared) & 1 & 408 & 38 theorems/lemmas \\
+\texttt{Main} (statement index) & 1 & 433 & 51 theorems (static exports and dynamic aliases) \\
+\texttt{Audit} & 1 & 212 & 197 \texttt{\#print axioms} directives \\
 \midrule
-Total & 22 & 14{,}488 & --- \\
+Total & 48 & 18{,}442 & 911 theorems/lemmas; 197 audited public declarations \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{Part I audit.}
-The static suite exports 51 top-level declarations
-(Table~\ref{tab:audit}): \texttt{Core} (5), \texttt{CompatOER} (3),
-\texttt{SabatierLSR} (18), \texttt{TafelNoGo} (16), and
-\texttt{NonlinearCO2RR} (9), summing to $5+3+18+16+9=51$. All quantitative
+The static suite (\texttt{Part1*}, 8 modules, 4{,}294 lines) exports 51
+top-level statements through \texttt{Main.lean} (Table~\ref{tab:audit}):
+\texttt{Common} supplies I.C0--I.C2 (8 exported statements),
+\texttt{Part1CompatOER} I.C3 (3), \texttt{Part1Sabatier} and
+\texttt{Part1SabatierOER} Theorem I.1 (21 and 10), \texttt{Part1TafelCore} and
+\texttt{Part1TafelParallel} Theorem I.2 (14 and 2), and
+\texttt{Part1CO2RRCore}, \texttt{Part1CO2RRBV},
+\texttt{Part1CO2RRBVElasticity} Theorem I.3 (5 and 4 each), matching the 51 rows
+of the index table in Appendix~\ref{app:static-lean}. All quantitative
 inequalities are universally quantified over continuous real parameter spaces
 with explicit sign and interval hypotheses ($n_i\ge0$,
 $\alpha_i\in[0,1]$ where required) and contain no fitted constants.
 
 \paragraph{Part II audit.}
-The dynamic suite consists of six modules totaling 2{,}934 lines
-(\texttt{Defs.lean} 202, \texttt{EnvelopeNoGo.lean} 1{,}472,
-\texttt{MonotonicityAndLimits.lean} 736,
-\texttt{SelectivityAndCapacitive.lean} 176, \texttt{SlowModulation.lean} 173,
-\texttt{Statement.lean} 175 with 77 aliases), built with
-\texttt{leanprover/lean4:v4.36.0}, \texttt{chemlib v0.20.0}, and
-\texttt{mathlib v4.36.0}. The earlier five-module read-only environment audit
-enumerated 422 environment constants and source-keyword counts of 115
-\texttt{theorem}/\texttt{lemma}, 31 \texttt{def}, 4 \texttt{structure}, and 76
-\texttt{alias}; these are historical baseline figures predating the new module;
-the elaborated environment also includes structure projections, constructors,
-equation lemmas, and the private helper \path{christiansenTerm_smul}. There are
+The dynamic suite (\texttt{Part2*}, 8 modules, 3{,}229 lines) consists of
+\texttt{Part2Defs.lean} (253), \texttt{Part2Envelope.lean} (769),
+\texttt{Part2EnvelopeOrbit.lean} (483), \texttt{Part2EnvelopeGenHet.lean} (334),
+\texttt{Part2Monotonicity.lean} (730), \texttt{Part2Selectivity.lean} (174),
+\texttt{Part2SlowModulation.lean} (183), and \texttt{Part2SlowSelectivity.lean}
+(303), built with \texttt{leanprover/lean4:v4.36.0}, \texttt{chemlib@v0.29.0},
+\texttt{FormalChem@v0.6.3}, and \texttt{mathlib v4.36.0}; \texttt{Main.lean}
+re-exports the 9 dynamic aliases. There are
 zero \texttt{sorry} occurrences and zero \path{native_decide} uses. The axiom
 audit reports 0 nonstandard dependencies, 0 unsafe or partial declarations, and
-0 new axioms; every theorem depends only on the three standard axioms. The
-locked \path{Conjectures.ElectrocatalysisGlobalLimits} modules are imported
-read-only and are not modified.
+0 new axioms; every theorem depends only on the three standard axioms. All
+modules are native to the suite; no shared library or build manifest is
+modified.
 
 The trust boundary is explicit. Lean does not formalize existence or uniqueness
 of periodic solutions of non-autonomous ODEs (nor Floquet theory). Instead,
@@ -197,34 +205,30 @@ call the locked static development. The explicit rational-function derivative
 calculation of Lemma~\ref{lem:II-M} corresponds to the Lean monotonicity proofs
 \path{unicyclicNetFlux_strictMono_kFwd} and
 \path{unicyclicNetFlux_strictAnti_kRev} at
-\texttt{MonotonicityAndLimits.lean:160}, \texttt{:173}, which prove the same
+\texttt{Part2Monotonicity.lean:158}, \texttt{:171}, which prove the same
 strict monotonicity through the Christiansen-denominator decomposition and
-include the $m=1$ boundary check at \texttt{:185}. The slow-pulse CO$_2$RR
+include the $m=1$ boundary check at \texttt{:183}. The slow-pulse CO$_2$RR
 selectivity bound \path{slow_pulse_co2rr_fe_nogo_bv} assumes nonnegative total
 electron flux in every pulse phase, and the II.D2 cutoff assumes the ideal
 no-recovery square-wave capacitance model with
 $\epsilon_{\rm e,t}<E_{\mathrm{thermo}}/E_{\mathrm{cell}}$.
 
 \paragraph{Part III audit.}
-The mechanism-falsification directory contains ten modules totaling 6{,}728
-lines and 314 source declarations (229 \texttt{theorem}, 6 \texttt{lemma},
-74 \texttt{def}, 4 \texttt{structure}, 1 \texttt{abbrev}; including
-\texttt{private} and \texttt{noncomputable} declarations). The
-\path{Statement.lean} barrel imports the eight content modules of the original
-nine-module tree and defines the III.B3 inversion and III.C3 exclusion
-statements, so the \path{Statement.lean} closure covers nine modules, 6{,}657
-lines and 310 source declarations (226 \texttt{theorem}, 6 \texttt{lemma},
-74 \texttt{def}, 3 \texttt{structure}, 1 \texttt{abbrev}; 232
-\texttt{theorem}/\texttt{lemma}). The remaining module,
-\path{ChannelSelectivity.lean} (71 lines; 3 \texttt{theorem} and 1
-\texttt{structure}), is a single-step local detailed-balance module that
-\path{Statement.lean} does not import; it is built and audited separately. The
-axiom audit checks every declaration with \texttt{Lean.collectAxioms} and
-rejects anything outside \texttt{\{propext, Classical.choice, Quot.sound\}};
-the result recorded for the integrated module is \texttt{NONSTANDARD=0}. No
-existing development was modified: \texttt{ElectrocatalysisGlobalLimits},
-\texttt{FrumkinMultistationarity}, \texttt{FancherHorowitz}, and
-\texttt{chemlib} are imported read-only.
+The mechanism-falsification development consists of seventeen \texttt{Part3*}
+modules (7{,}263 lines, 253 theorems/lemmas) and twelve \texttt{TreeKernel*}
+modules (2{,}603 lines, 165 theorems/lemmas), $29$ modules totalling $9{,}866$
+lines and $418$ theorems/lemmas (including \texttt{private} and
+\texttt{noncomputable} declarations). \texttt{Main.lean} imports every content
+module and defines the III.B3 inversion and III.C3 exclusion statements; the
+single-step local detailed-balance module \path{Part3ChannelSelectivity.lean}
+(78 lines; 3 \texttt{theorem}) records
+\Lean{log_rate_ratio_slope}, \Lean{fitted_slope_constraint}, and
+\Lean{rate_difference_response}. The axiom audit checks every declaration with
+\texttt{Lean.collectAxioms} and rejects anything outside
+\texttt{\{propext, Classical.choice, Quot.sound\}}; the result recorded for the
+integrated module is \texttt{NONSTANDARD=0}. All modules are native to this
+repository and built on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3};
+no shared library or build manifest is modified.
 
 Three trust-boundary distinctions govern how the audit should be read. First,
 all declarations are universally quantified over continuous model parameters
@@ -304,10 +308,10 @@ and gratefully acknowledge the collaborative AI assistance of \textbf{Gemini},
 \textbf{Claude}, and \textbf{GPT} within the bounded roles above.
 
 \paragraph{Data and code availability.}
-The formal Lean~4 developments are archived in
-\path{lean/Conjectures/ElectrocatalysisGlobalLimits/} (static),
-\path{lean/Conjectures/DynamicElectrocatalysis/} (dynamic), and
-\path{lean/Conjectures/MechanismFalsification/} (mechanism falsification). The
+The formal Lean~4 development is the unified native suite in
+\path{lean/FormalChemResearch/ElectrocatalysisLimits/} (48 modules, 18{,}442
+lines): \texttt{Part1*} (static), \texttt{Part2*} (dynamic), and
+\texttt{Part3*} plus \texttt{TreeKernel*} (mechanism falsification). The
 open-source Python toolkits are archived under
 \path{studies/electrocatalysis-limits/tools/dynamic_electrocatalysis/} and
 \path{studies/electrocatalysis-limits/tools/mechanism_falsify/}; both are pure

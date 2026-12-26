@@ -1,0 +1,11 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJOperatorWitnessData.Part1
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJOperatorWitnessData.Part2
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJOperatorWitnessData.Part3
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJOperatorWitnessData.Part4
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJOperatorWitnessData.Part5
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJOperatorWitnessData.Part6
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJOperatorWitnessData.Part7
+
+@[expose] public section

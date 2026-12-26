@@ -82,7 +82,10 @@ kernel-checked ternary liquid--liquid--liquid equilibrium witness at physical
 parameters (\(\alpha=1/5,\ \tau=5\log 2\)) where the criterion provably fails,
 alongside companion formalisations of the Wilson, Tsuboka--Katayama, and regular
 ternary solution models and independent \(160\)-bit interval certificates. The
-suite comprises \(109\) public Lean~4.36.0 theorems across six modules (including \texttt{Main.lean}) with zero \texttt{sorry},
+suite comprises \(209\) audited public Lean~4.36.0 theorems across \(33\) modules
+(\(3{,}917\) source lines; \(218\) theorem and lemma declarations including \(9\)
+private helpers), built natively on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3}
++ Lean~4.36.0 / Mathlib~v4.36.0, with zero \texttt{sorry},
 zero \texttt{native\_decide}, and only the standard axioms
 \texttt{\{propext, Classical.choice, Quot.sound\}}.
 \end{abstract}
@@ -158,9 +161,9 @@ of \(\DsimplexThree\).
 ternary-centre spinodals, and prove that as \(\alpha\to 0\) the criterion's open
 supremum coincides with the exact binary demixing threshold \(t=1\).
 \item \textbf{Machine verification and ternary LLLE witness}
-(Sections~\ref{sec:llle}--\ref{sec:verification}): \(109\) public Lean~4.36.0
-theorems (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms
-only) verify the general column-oscillation bridge to the certified predicate and criterion, a ternary liquid--liquid--liquid equilibrium
+(Sections~\ref{sec:llle}--\ref{sec:verification}): \(209\) audited public Lean~4.36.0
+theorems across \(33\) modules (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms
+only, native build on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3}) verify the general column-oscillation bridge to the certified predicate and criterion, a ternary liquid--liquid--liquid equilibrium
 existence theorem at physical parameters (\(\alpha=1/5,\ \tau=5\log 2\)) where
 the criterion fails, and companion models, supplemented by \(160\)-bit
 directed-rounding interval certificates.
@@ -172,7 +175,7 @@ sufficient condition \(2(1+d)b<1\) for strict convexity of general \(n\)-compone
 asymmetric NRTL, together with its Lean~4 formalisation (the kernel implication
 from the per-entry curvature predicate and \(2(1+d)b<1\)) on the
 open simplex \(\Dsimplex\) with strict inequality and no converse. The unified
-\(109\)-theorem formalisation suite across six modules and reproducible harness are engineering
+\(209\)-theorem formalisation suite across \(33\) modules and reproducible harness are engineering
 deliverables; classical results formalised therein are explicitly credited:
 global convexity of the Wilson equation \citep{wilson1964,privat2024}, the
 Tsuboka--Katayama volume correction and its equal-volume degeneracy
@@ -978,15 +981,32 @@ interior point lies strictly below the energy at the centre).
 \section{Verification architecture and evidence layers}\label{sec:verification}
 % ===========================================================================
 
-The Lean~4.36.0 formalisation spans six modules: \texttt{Defs} (4 public theorems), \texttt{Wilson} (23, including an \texttt{@[simp]} theorem), \texttt{TsubokaKatayama} (14), \texttt{RegularSolution} (40), \texttt{NRTL} (25), and \texttt{Main} (3). Together these contain 109 public theorems; private declarations are excluded. Three verification guarantees hold across all six files:
+The Lean~4.36.0 formalisation spans \(33\) modules (\(3{,}917\) source lines) under
+\path{lean/FormalChemResearch/PhaseEqNRTL/}, built natively on
+\texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} + Lean~4.36.0 / Mathlib~v4.36.0.
+The modules are grouped by topic: domain and NRTL model (\texttt{Domain}, \texttt{Model},
+\texttt{Differential}, \texttt{Curvature}, \texttt{Gradient}, \texttt{Perspective}),
+column-oscillation bridge and criterion (\texttt{Columns}, \texttt{Stability},
+\texttt{Bridges}), symmetric cross-section and binary calibration (\texttt{Symmetric},
+\texttt{BinaryRegular}, \texttt{BinarySupport}), the ternary LLLE witness
+(\texttt{Witness}, \texttt{Coexistence}), the Wilson and Tsuboka--Katayama companions
+(\texttt{Wilson}, \texttt{WilsonStability}, \texttt{TsubokaKatayama}, \texttt{BinaryTK}),
+the regular-solution companion (\texttt{Regular}, \texttt{RegularStability}, \texttt{Faces},
+\texttt{Parameters}, \texttt{LargePairs}, \texttt{FourPhase}, \texttt{Exclusion},
+\texttt{Strip}), geometric and motion helpers (\texttt{Motion}, \texttt{Transverse},
+\texttt{Planes}, \texttt{Profile}, \texttt{Companions}), and the entry and audit
+modules (\texttt{Main}, \texttt{Audit}). Together these contain 218 theorem and lemma
+declarations, of which 209 public theorems are audited; 9 private helper lemmas are
+excluded. Three verification guarantees hold across all 33 modules:
 (1)~\textbf{no placeholders}: a textual scan finds zero occurrences of
 \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide};
 (2)~\textbf{per-theorem axiom audit}: every public theorem's transitive axiom set
 is individually checked to be a subset of
 \texttt{\{propext, Classical.choice, Quot.sound\}}; and
-(3)~\textbf{repository build}: the modules are built by the repository's main
-manifest (\texttt{Conjectures.PhaseEqThermo.+}) into the shared
-\texttt{.lake/build} output directory, and the axiom audit runs against compiled
+(3)~\textbf{repository build}: the modules are built by the repository's Lake
+manifest (\texttt{FormalChemResearch.PhaseEqNRTL.+}) into the shared
+\texttt{.lake/build} output directory, and the axiom audit (\texttt{Audit.lean},
+209 \texttt{\#print axioms} directives) runs against compiled
 \texttt{.olean} artefacts.
 
 Three distinct evidence layers are kept strictly separated throughout this paper:
@@ -1059,20 +1079,21 @@ subject to its three exact qualifiers (open simplex \(\Dsimplex\), strict
 inequality, sufficient not necessary) and the clear boundary between the
 Lean~4.36.0 kernel-proved general bridge from explicit column oscillations to the per-entry predicate (without symmetry assumptions). Paired with exact \(\alpha\to 0\) binary tightness, a
 kernel-checked ternary LLLE witness at \(\alpha=1/5,\ \tau=5\log 2\), and six
-\(160\)-bit interval certificates, the \(109\)-theorem suite establishes an
+\(160\)-bit interval certificates, the \(209\)-theorem suite establishes an
 auditable mathematical foundation for multicomponent phase-stability screening.
 
 % ===========================================================================
 \section*{Data and code availability}
 % ===========================================================================
 
-All Lean~4.36.0 sources reside under \path{lean/Conjectures/PhaseEqThermo/}
+All Lean~4.36.0 sources reside under \path{lean/FormalChemResearch/PhaseEqNRTL/}
 and the interval certificates under
 \path{studies/phase-eq-nrtl/evidence/certificates/} at \CodeArchiveURL:
 \begin{itemize}[leftmargin=1.6em,itemsep=0.15em,topsep=0.2em]
-\item \textbf{Lean modules:} the six files \texttt{Defs}, \texttt{Wilson}, \texttt{TsubokaKatayama}, \texttt{RegularSolution}, \texttt{NRTL}, and \texttt{Main} (3,509 source lines total; 109 public theorems), built as
-root Lake modules under \texttt{Conjectures.PhaseEqThermo} and depending only
-on Mathlib and the three standard axioms.
+\item \textbf{Lean modules:} 33 files (3,917 source lines total; 218 theorem and lemma declarations, of which 209 public theorems are audited and 9 are private helpers), built as
+Lake modules under \texttt{FormalChemResearch.PhaseEqNRTL} on \texttt{chemlib@v0.29.0}
++ \texttt{FormalChem@v0.6.3} + Lean~4.36.0 / Mathlib~v4.36.0 and depending only
+on the three standard axioms.
 \item {\sloppy\textbf{Interval certificates:}
 \path{studies/phase-eq-nrtl/evidence/certificates/nrtl_llle_cert.json} and
 \path{studies/phase-eq-nrtl/evidence/certificates/regular_llle_analysis.json}
@@ -1080,9 +1101,10 @@ on Mathlib and the three standard axioms.
 standard-library directed-rounding interval arithmetic (\texttt{decimal},
 \texttt{json}, \texttt{fractions}; zero external dependencies).\par}
 \item \textbf{Reproduction:} from the repository root,
-\path{lake build Conjectures.PhaseEqThermo.Main} compiles all six modules, and
-\path{scripts/verify_axioms.sh --all-registered} audits the transitive axioms of
-every registered declaration against the compiled \texttt{.olean} artefacts.
+\path{lake build FormalChemResearch.PhaseEqNRTL.Main FormalChemResearch.PhaseEqNRTL.Audit}
+compiles all 33 modules, and
+\path{python3 -B scripts/verify.py phase-eq-nrtl --in-tree-only} audits the transitive axioms of
+every public declaration against the compiled \texttt{.olean} artefacts.
 \end{itemize}
 
 % ===========================================================================
@@ -1130,10 +1152,11 @@ paper are confined to this appendix).
 \caption{Lean~4 declarations underlying the results of this paper, grouped by
 module. All rows are public theorems audited for their transitive axiom set
 (Section~\ref{sec:verification}), except \Lean{NRTLConvexityBound} which is a
-\emph{definition} (Definition~\ref{def:bound}). Private helper lemmas cited in
-the text---\Lean{edge\_descent}, \Lean{min\_interior}, \Lean{nonconstant\_min},
-\Lean{contact\_at\_min} (Section~\ref{sec:llle}) and \Lean{entropy\_endpoint}
-(Section~\ref{sec:companion})---are internal and not counted among the \(109\)
+\emph{definition} (Definition~\ref{def:bound}). Private helper lemmas used in
+the proofs---nine in total, including \Lean{sep\_cont}, \Lean{interior\_minimum}
+(Section~\ref{sec:llle}) and \Lean{wilson\_gap}, \Lean{pair\_split},
+\Lean{between}, \Lean{average\_small\_pair} (Section~\ref{sec:companion})---are
+internal and not counted among the \(209\)
 public theorems; other cited public theorems such as
 \Lean{perspective\_log\_convex} are omitted from the table for brevity.}
 \label{tab:index}
@@ -1141,20 +1164,25 @@ public theorems; other cited public theorems such as
 \toprule
 Paper statement & Lean declaration \\
 \midrule
-\multicolumn{2}{@{}l}{\textit{Defs (4)}}\\
+\multicolumn{2}{@{}l}{\textit{Domain (3)}}\\
 Prop.~\ref{prop:convex} & \Lean{convex\_openSimplex} \\
 Prop.~\ref{prop:tpd-equiv} & \Lean{tpdFromGrad\_eq\_tpdFromChemPot} \\
 Thm.~\ref{thm:no-split} & \Lean{StrictConvexOn\_no\_phase\_split} \\
 \midrule
-\multicolumn{2}{@{}l}{\textit{NRTL (25)}}\\
+\multicolumn{2}{@{}l}{\textit{Model, Differential, Curvature}}\\
 Prop.~\ref{prop:homog} & \Lean{nrtlGmix\_homogeneous}, \Lean{nrtlGmix\_simplex} \\
 Prop.~\ref{prop:euler} & \Lean{nrtl\_euler}, \Lean{nrtl\_hasFDerivAt} \\
 Thm.~\ref{thm:d2} & \Lean{nrtl\_second\_deriv} \\
 Thm.~\ref{thm:l1} & \Lean{nrtl\_ideal\_curvature\_lower}, \Lean{nrtl\_ideal\_curvature\_sharp} \\
 Thm.~\ref{thm:excess} & \Lean{nrtl\_excess\_curvature\_bound} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Columns, Stability, Symmetric, Witness, Coexistence}}\\
 Def.~\ref{def:bound} & \Lean{NRTLConvexityBound} \\
 Thm.~\ref{thm:main} & \Lean{nrtlGmix\_strictConvexOn\_of\_bound} \\
 Cor.~\ref{cor:nosplit} & \Lean{nrtl\_no\_phase\_split\_of\_bound}, \Lean{nrtl\_no\_common\_tangent\_of\_bound} \\
+General column bridge & \Lean{nrtl\_bound\_of\_column\_oscillation} \\
+Column-oscillation no split & \Lean{nrtl\_no\_phase\_split\_of\_column\_oscillation} \\
+Column-oscillation no common tangent & \Lean{nrtl\_no\_common\_tangent\_of\_column\_oscillation} \\
 Thm.~\ref{thm:symparams} & \Lean{nrtl\_symmetric\_curvature\_parameters} \\
 \S\ref{sec:calibration}, \(\tau=3/4\) & \Lean{nrtl\_ternary\_three\_quarters\_strictConvex} \\
 \S\ref{sec:calibration}, \(\tau=3/4\) no split & \Lean{nrtl\_ternary\_three\_quarters\_no\_phase\_split} \\
@@ -1162,22 +1190,17 @@ Prop.~\ref{prop:separable} & \Lean{nrtl\_LLLE\_simplex\_formula} \\
 Thm.~\ref{thm:llle} & \Lean{nrtl\_symmetric\_strict\_LLLE} \\
 Thm.~\ref{thm:negtpd} & \Lean{nrtl\_LLLE\_negative\_tpd}, \Lean{nrtl\_LLLE\_not\_convex} \\
 \midrule
-\multicolumn{2}{@{}l}{\textit{Main (3)}}\\
-General column bridge & \Lean{nrtl\_bound\_of\_column\_oscillation} \\
-Column-oscillation no split & \Lean{nrtl\_no\_phase\_split\_of\_column\_oscillation} \\
-Column-oscillation no common tangent & \Lean{nrtl\_no\_common\_tangent\_of\_column\_oscillation} \\
-\midrule
-\multicolumn{2}{@{}l}{\textit{Wilson (23)}}\\
+\multicolumn{2}{@{}l}{\textit{Wilson, WilsonStability}}\\
 \S\ref{sec:companion}, nonnegative \(\Lambda\) & \Lean{wilsonGmix\_convexOn\_posOrthant\_of\_nonneg} \\
 \S\ref{sec:companion}, strict convexity & \Lean{wilsonGmix\_strictConvexOn\_openSimplex}, \Lean{wilsonGmix\_eq\_iff\_ray} \\
 Closed-form TPD & \Lean{wilson\_tpd\_closed}, \Lean{wilson\_tpd\_nonneg}, \Lean{wilson\_tpd\_zero\_iff} \\
 No phase split & \Lean{wilson\_no\_phase\_split} \\
 \midrule
-\multicolumn{2}{@{}l}{\textit{TsubokaKatayama (14)}}\\
+\multicolumn{2}{@{}l}{\textit{TsubokaKatayama, BinaryTK}}\\
 Equal volumes & \Lean{tkWilson\_no\_phase\_split\_equal\_volumes} \\
 Binary nonconvexity & \Lean{tkWilson\_binary\_not\_convex}, \Lean{tkWilson\_binary\_common\_tangent} \\
 \midrule
-\multicolumn{2}{@{}l}{\textit{RegularSolution (40)}}\\
+\multicolumn{2}{@{}l}{\textit{Regular, RegularStability, Faces, Parameters, LargePairs, FourPhase, Exclusion}}\\
 Spinodal identity & \Lean{regHessDet\_spinodal} \\
 Global positive definiteness & \Lean{regGlobal\_posDef\_iff}, \Lean{regGlobal\_posDef\_discriminant\_iff} \\
 Meijering island & \Lean{regIsland\_spinodal}, \Lean{regIsland\_not\_convex} \\
@@ -1190,7 +1213,7 @@ Tilted support \& ordering & \Lean{regTilted\_support\_below\_center}, \Lean{reg
 \end{tabular}
 \end{table}
 
-For Theorem~\ref{thm:excess}, the Lean theorem \Lean{nrtl\_excess\_curvature\_bound} (\path{NRTL.lean}) still accepts the bundled \Lean{NRTLConvexityBound} hypothesis directly. The explicit column-oscillation bridge to that predicate is kernel-proved by \Lean{nrtl\_bound\_of\_column\_oscillation}; the corresponding no-phase-split and no-common-tangent declarations are listed in Table~\ref{tab:index}.
+For Theorem~\ref{thm:excess}, the Lean theorem \Lean{nrtl\_excess\_curvature\_bound} (\path{Curvature.lean}) still accepts the bundled \Lean{NRTLConvexityBound} hypothesis directly. The explicit column-oscillation bridge to that predicate is kernel-proved by \Lean{nrtl\_bound\_of\_column\_oscillation}; the corresponding no-phase-split and no-common-tangent declarations are listed in Table~\ref{tab:index}.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

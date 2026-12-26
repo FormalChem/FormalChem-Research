@@ -6,9 +6,8 @@ Unified kernel-verified classification of the CCD and CCSD truncated cluster var
 - **Verification:** Full Lean Kernel
 - **Paper:** [`paper/main.pdf`](paper/main.pdf) (48 pages) · [`paper/main.tex`](paper/main.tex) · [`paper/references.bib`](paper/references.bib)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:**
-  - CCD: [`lean/Conjectures/CoupledCluster/Stage10Closure/`](../../lean/Conjectures/CoupledCluster/Stage10Closure/) (33 production modules), [`Stage13CCdegProof.lean`](../../lean/Conjectures/CoupledCluster/Stage13CCdegProof.lean), [`Stage13TruncationBridge.lean`](../../lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean)
-  - CCSD: [`lean/Conjectures/CoupledCluster/Stage11CCSD/`](../../lean/Conjectures/CoupledCluster/Stage11CCSD/) (43 modules)
+- **Lean sources:** [`lean/FormalChemResearch/CoupledCluster/`](../../lean/FormalChemResearch/CoupledCluster/) (unified v4 development: 135 modules, 35,745 lines, 1,467 theorem and lemma declarations including 240 private auxiliary declarations (1,227 public), 135 audited declarations) — CCD: top-level modules, `Boundary/`, `Exterior/`, `Incidence/`, `Support/`; CCSD: `SD/` (39 modules); truncation bridge: `Small.lean`, `Truncation.lean`, `Projective.lean`, `Graph.lean`, `Intersection.lean`; audit: `Audit.lean`
+- **Toolchain and upstream libraries:** Lean 4.36.0 · Mathlib v4.36.0 · `chemlib@v0.29.0` · `FormalChem@v0.6.3`
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
@@ -23,33 +22,21 @@ Unified kernel-verified classification of the CCD and CCSD truncated cluster var
 
 ## Verify
 
-CCD development:
+Unified v4 development (135 modules, 35,745 lines, 1,467 theorem and lemma declarations, 135 audited declarations):
 
 ```bash
-lake build Conjectures.CoupledCluster.Stage10Closure.CCGeneralClassificationComplete
-bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh
-lake build Conjectures.CoupledCluster.Stage13TruncationBridge
-lake build Conjectures.CoupledCluster.Stage13CCdegProof
-# Stage13TruncationBridge: lines, public theorems, public definitions/abbreviations, private
-# (expected: 1027, 59, 29, 11)
-F=lean/Conjectures/CoupledCluster/Stage13TruncationBridge.lean; \
-wc -l < "$F"; \
-grep -cE '^theorem ' "$F"; \
-grep -cE '^(def|abbrev|structure|instance) ' "$F"; \
-grep -cE '^private ' "$F"
+lake build FormalChemResearch.CoupledCluster.Main FormalChemResearch.CoupledCluster.Audit
+python3 -B scripts/verify.py coupled-cluster-ccd --in-tree-only
+# module and declaration counts
+find lean/FormalChemResearch/CoupledCluster -name '*.lean' | wc -l   # 135
+cat $(find lean/FormalChemResearch/CoupledCluster -name '*.lean') | wc -l   # 35745
+grep -c '#print axioms' lean/FormalChemResearch/CoupledCluster/Audit.lean   # 135
 ```
 
-CCSD development:
+Evidence scripts (CCD benchmark certificates):
 
 ```bash
-lake build Conjectures.CoupledCluster.Stage11CCSD.Complete
-# Module, line and declaration counts (expected: 43, 5916, 394, 57, 24)
-D=lean/Conjectures/CoupledCluster/Stage11CCSD; \
-ls "$D"/*.lean | wc -l; \
-cat "$D"/*.lean | wc -l; \
-cat "$D"/*.lean | grep -cE '^(@\[[^]]*\] )?(theorem|lemma|def|abbrev|instance|structure) '; \
-cat "$D"/*.lean | grep -cE '^private (theorem|lemma|def|abbrev|instance|structure) '; \
-grep -cE '^(theorem|lemma|def|abbrev|instance|structure) ' "$D"/LocalGeometryBridge.lean
+bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh
 ```
 
 Paper build (Tectonic; pdflatex-compatible source):
@@ -61,12 +48,12 @@ cd studies/coupled-cluster-ccd/paper
 
 ## Trust boundary
 
-All kernel-anchored algebraic statements are formalised in Lean 4.36.0 with Mathlib v4.36.0, with no unfinished proof and no native evaluation, depending only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The CCD development (`Stage10Closure`, 33 modules; 622 public theorem declarations, 1,443 theorem/lemma declarations including private, 399 public definitions/structures/abbreviations; `Stage13TruncationBridge.lean` 1,027 lines, 88 public declarations, all passing `standard_only`) kernel-checks the Krull-dimension classification, formal Fulton–Segre power-series arithmetic and exact integers. For four-electron CCD the identification $\Delta_{\mathrm{FS}}=\mathrm{CCdeg}$ is conditional on the graph/CC-degree interfaces of `Stage13CCdegProof.lean` (FGN Conjectures 4.2–4.3); `Stage13TruncationBridge.lean` discharges them fully only at $Z(2,4)$, proves $Z(2,5)$ and $Z(3,6)$ counts under spectral hypotheses, and proves regularity/saturation/closure at $Z(4,8)$ while the 73-root count remains conditional on `FultonBridge` and the root-count identification. The FGN Conjecture 2.8 homogeneous equivalence is a classical algebraic-geometry argument on top of the kernel-checked affine classification, not a separate Lean declaration. The CCSD development (`Stage11CCSD`, 43 modules, 5,916 lines, 394 non-private declarations, 57 private; `Audit.lean` reports the three standard axioms for 36 declarations; `LocalGeometryBridge.lean` has 24 public declarations) checks the classification under characteristic zero and algebraic closure, the rank strata and fibres (Lean parameter pairs $(d,v)$ with $v=n-d$), the $(4,8)$ local geometry and separation of two minimal primes (at least two components, not exactly two), and the two integral rank certificates. The base-change extension of the two certificates to every field of characteristic zero is immediate from the kernel-checked integer certificate and is not a separate Lean declaration. The value $\mathrm{CCdeg}=55$ at $(3,6)$ is external and not formalised. Positive characteristic is not treated for CCSD.
+All kernel-anchored algebraic statements are formalised in Lean 4.36.0 with Mathlib v4.36.0, `chemlib@v0.29.0` and `FormalChem@v0.6.3`, with no unfinished proof and no native evaluation, depending only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The unified v4 development (`lean/FormalChemResearch/CoupledCluster/`, 135 modules, 35,745 lines, 1,467 theorem and lemma declarations including 240 private auxiliary declarations (1,227 public); `Audit.lean` reports the three standard axioms for 135 declarations) kernel-checks the Krull-dimension classification, formal Fulton–Segre power-series arithmetic and exact integers. For four-electron CCD the identification $\Delta_{\mathrm{FS}}=\mathrm{CCdeg}$ is conditional on the graph/CC-degree interfaces of `Graph.lean`, `Intersection.lean` and `Projective.lean` (FGN Conjectures 4.2–4.3); `Small.lean` and `Projective.lean` discharge them fully only at $Z(2,4)$, prove $Z(2,5)$ and $Z(3,6)$ counts under spectral hypotheses, and prove regularity/saturation/closure at $Z(4,8)$ while the 73-root count remains conditional on `FultonBridge` and the root-count identification. The FGN Conjecture 2.8 homogeneous equivalence is a classical algebraic-geometry argument on top of the kernel-checked affine classification, not a separate Lean declaration. The CCSD part (`SD/`, 39 modules, 5,395 lines) checks the classification under characteristic zero and algebraic closure, the rank strata and fibres (Lean parameter pairs $(d,v)$ with $v=n-d$), the $(4,8)$ local geometry and separation of two minimal primes (at least two components, not exactly two), and the two integral rank certificates. The base-change extension of the two certificates to every field of characteristic zero is immediate from the kernel-checked integer certificate and is not a separate Lean declaration. The value $\mathrm{CCdeg}=55$ at $(3,6)$ is external and not formalised. Positive characteristic is not treated for CCSD.
 
 ## Contents
 
 - `paper/` — 48-page manuscript source (`main.tex`), merged bibliography (`references.bib`), style file, and compiled `main.pdf`; `paper/figures/` contains both source figures (`fig1_ccd_classification_and_trichotomy.pdf`, `fig2_ccsd_classification_and_strata.pdf`).
-- `evidence/` — unchanged CCD verifier `scripts/verify_all.sh` and benchmark data; superseded Stage 1–9 `CC*.lean` modules and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive`.
+- `evidence/` — unchanged CCD verifier `scripts/verify_all.sh` and benchmark data; superseded pre-v4 `CC*.lean` modules (Stage 1–9, `Stage10Closure`, `Stage11CCSD`, `Stage13*`) and `paper_archive/` drafts are preserved in the tag `v2.0-pre-cleanup-archive` / `v3.2-legacy-archive`.
 
 ## See also
 

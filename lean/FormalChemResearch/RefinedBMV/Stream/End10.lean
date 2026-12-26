@@ -1,0 +1,140 @@
+module
+
+public import FormalChemResearch.RefinedBMV.Stream.Row10_4
+public import FormalChemResearch.RefinedBMV.Stream.Row10_5
+public import FormalChemResearch.RefinedBMV.Stream.Row10_6
+public import FormalChemResearch.RefinedBMV.Stream.Row10_7
+public import FormalChemResearch.RefinedBMV.Stream.Row10_8
+public import FormalChemResearch.RefinedBMV.Stream.Row10_9
+public import FormalChemResearch.RefinedBMV.Stream.Row10_10
+public import FormalChemResearch.RefinedBMV.Stream.Row10_11
+public import FormalChemResearch.RefinedBMV.Stream.Row10_12
+public import FormalChemResearch.RefinedBMV.Stream.Row10_13
+public import FormalChemResearch.RefinedBMV.Stream.Row10_14
+public import FormalChemResearch.RefinedBMV.Stream.Row10_15
+public import FormalChemResearch.RefinedBMV.Stream.Row10_16
+public import FormalChemResearch.RefinedBMV.Stream.Row10_17
+public import FormalChemResearch.RefinedBMV.Stream.Row10_18
+public import FormalChemResearch.RefinedBMV.Stream.Row10_19
+public import FormalChemResearch.RefinedBMV.Stream.Row10_20
+public import FormalChemResearch.RefinedBMV.Stream.Row10_21
+public import FormalChemResearch.RefinedBMV.Stream.Row10_22
+public import FormalChemResearch.RefinedBMV.Stream.Row10_23
+public import FormalChemResearch.RefinedBMV.Stream.Row10_24
+public import FormalChemResearch.RefinedBMV.Stream.Row10_25
+public import FormalChemResearch.RefinedBMV.Stream.Row10_26
+public import FormalChemResearch.RefinedBMV.Stream.Row10_27
+public import FormalChemResearch.RefinedBMV.Stream.Row10_28
+public import FormalChemResearch.RefinedBMV.Stream.Row10_29
+public import FormalChemResearch.RefinedBMV.Stream.Row10_30
+public import FormalChemResearch.RefinedBMV.Stream.Row10_31
+public import FormalChemResearch.RefinedBMV.Stream.Row10_32
+public import FormalChemResearch.RefinedBMV.Stream.Row10_33
+public import FormalChemResearch.RefinedBMV.Stream.Row10_34
+public import FormalChemResearch.RefinedBMV.Stream.Row10_35
+public import FormalChemResearch.RefinedBMV.Stream.Row10_36
+public import FormalChemResearch.RefinedBMV.Stream.Row10_37
+public import FormalChemResearch.RefinedBMV.Stream.Row10_38
+public import FormalChemResearch.RefinedBMV.Stream.Row10_39
+public import FormalChemResearch.RefinedBMV.Stream.Row10_40
+public import FormalChemResearch.RefinedBMV.Stream.Row10_41
+public import FormalChemResearch.RefinedBMV.Stream.Row10_42
+public import FormalChemResearch.RefinedBMV.Stream.Row10_43
+public import FormalChemResearch.RefinedBMV.Stream.Row10_44
+public import FormalChemResearch.RefinedBMV.Stream.Row10_45
+public import FormalChemResearch.RefinedBMV.Stream.Row10_46
+public import FormalChemResearch.RefinedBMV.Stream.Row10_47
+public import FormalChemResearch.RefinedBMV.Stream.Row10_48
+public import FormalChemResearch.RefinedBMV.Stream.Row10_49
+public import FormalChemResearch.RefinedBMV.Stream.Row10_50
+public import FormalChemResearch.RefinedBMV.Stream.Row10_51
+public import FormalChemResearch.RefinedBMV.Stream.Row10_52
+public import FormalChemResearch.RefinedBMV.Stream.Row10_53
+public import FormalChemResearch.RefinedBMV.Stream.Row10_54
+public import FormalChemResearch.RefinedBMV.Stream.Row10_55
+public import FormalChemResearch.RefinedBMV.Stream.Row10_56
+public import FormalChemResearch.RefinedBMV.Stream.Row10_57
+public import FormalChemResearch.RefinedBMV.Stream.Row10_58
+public import FormalChemResearch.RefinedBMV.Stream.Row10_59
+public import FormalChemResearch.RefinedBMV.Stream.Row10_60
+public import FormalChemResearch.RefinedBMV.Stream.Row10_61
+public import FormalChemResearch.RefinedBMV.Stream.Row10_62
+public import FormalChemResearch.RefinedBMV.Stream.Row10_63
+public import FormalChemResearch.RefinedBMV.Stream.Row10_64
+public import FormalChemResearch.RefinedBMV.Stream.Row10_65
+public import FormalChemResearch.RefinedBMV.Stream.Row10_66
+
+public section
+namespace FormalChemResearch.RefinedBMV.Stream.Table10
+open Newton Sweep
+
+set_option maxHeartbeats 5000000 in
+theorem outside : Outside rates0 panel10Y panel10 (fun _ _ => false) := by
+  intro i hi lo
+  have he : i < 67 := hi
+  interval_cases i
+  · exact Row4.closed
+  · exact Row5.closed
+  · exact Row6.closed
+  · exact Row7.closed
+  · exact Row8.closed
+  · exact Row9.closed
+  · exact Row10.closed
+  · exact Row11.closed
+  · exact Row12.closed
+  · exact Row13.closed
+  · exact Row14.closed
+  · exact Row15.closed
+  · exact Row16.closed
+  · exact Row17.closed
+  · exact Row18.closed
+  · exact Row19.closed
+  · exact Row20.closed
+  · exact Row21.closed
+  · exact Row22.closed
+  · exact Row23.closed
+  · exact Row24.closed
+  · exact Row25.closed
+  · exact Row26.closed
+  · exact Row27.closed
+  · exact Row28.closed
+  · exact Row29.closed
+  · exact Row30.closed
+  · exact Row31.closed
+  · exact Row32.closed
+  · exact Row33.closed
+  · exact Row34.closed
+  · exact Row35.closed
+  · exact Row36.closed
+  · exact Row37.closed
+  · exact Row38.closed
+  · exact Row39.closed
+  · exact Row40.closed
+  · exact Row41.closed
+  · exact Row42.closed
+  · exact Row43.closed
+  · exact Row44.closed
+  · exact Row45.closed
+  · exact Row46.closed
+  · exact Row47.closed
+  · exact Row48.closed
+  · exact Row49.closed
+  · exact Row50.closed
+  · exact Row51.closed
+  · exact Row52.closed
+  · exact Row53.closed
+  · exact Row54.closed
+  · exact Row55.closed
+  · exact Row56.closed
+  · exact Row57.closed
+  · exact Row58.closed
+  · exact Row59.closed
+  · exact Row60.closed
+  · exact Row61.closed
+  · exact Row62.closed
+  · exact Row63.closed
+  · exact Row64.closed
+  · exact Row65.closed
+  · exact Row66.closed
+
+end FormalChemResearch.RefinedBMV.Stream.Table10

@@ -1,10 +1,10 @@
 # 精致 BMV 下界猜想在 $d=3, m=5$ 全阶数 $n\ge 1$ 及五次连续极限的无条件证明
 
-> **一句话核心结论**：尽管 Cha 与 Lee（2026）已在 $3\times 3$ 矩阵与 $(n,m)=(5,5)$ 处否证了精致 Bessis–Moussa–Villani（BMV）猜想的配套上界，本文无条件证明了在 $d=3, m=5$ 整条射线上，均匀分布词不等式 $(E_{n,5})$、指数下界 $(L_{n,5})$ 与对称指数下界 $(L_{5,n})$ 对所有整数 $n\ge 1$ 成立，并由控制收敛定理推出完整的五次连续极限不等式 $0\le \Delta_{\mathrm{cont},5}(H,B)$；全部证明在 Lean 4.36.0 中跨越 5,100 个模块、36,844 个内核环境常量完成形式化验证，仅依赖三条标准公理。
+> **一句话核心结论**：尽管 Cha 与 Lee（2026）已在 $3\times 3$ 矩阵与 $(n,m)=(5,5)$ 处否证了精致 Bessis–Moussa–Villani（BMV）猜想的配套上界，本文无条件证明了在 $d=3, m=5$ 整条射线上，均匀分布词不等式 $(E_{n,5})$、指数下界 $(L_{n,5})$ 与对称指数下界 $(L_{5,n})$ 对所有整数 $n\ge 1$ 成立，并由控制收敛定理推出完整的五次连续极限不等式 $0\le \Delta_{\mathrm{cont},5}(H,B)$；全部证明在 Lean 4.36.0 中跨越 2,318 个原生模块（130,222 行、17,957 条定理/引理声明、4,620 条公理审计公开声明）完成形式化验证，仅依赖三条标准公理。
 
 - **英文原题**：*Unconditional Resolution of the Refined Bessis–Moussa–Villani Lower-Bound Conjecture at $d=3$, $m=5$ for All Orders $n\ge 1$ and the Quintic Continuum Limit, Machine-Checked in Lean 4*（FormalChem Collaboration，Preprint，18 pp.）
 - **论文正文**：[`main.pdf`](paper/main.pdf)（LaTeX 源码 [`main.tex`](paper/main.tex)，参考文献 [`refs.bib`](paper/refs.bib)）
-- **Lean 4 形式化目录**：`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`（5,101 文件、33 MB；已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Phase7D3M5AllN.ARCHIVE.md`](workspaces/Phase7D3M5AllN.ARCHIVE.md)；归档内含零假设顶层导出 `AllN.lean` 与一键复现与公理审计脚本 `verify.py`）
+- **Lean 4 形式化目录**：[`lean/FormalChemResearch/RefinedBMV/`](../../lean/FormalChemResearch/RefinedBMV/)（入口 [`Main.lean`](../../lean/FormalChemResearch/RefinedBMV/Main.lean) 与 [`Audit.lean`](../../lean/FormalChemResearch/RefinedBMV/Audit.lean)；全部 2,318 个模块直接纳入根库）
 
 ---
 
@@ -38,14 +38,14 @@ $$
 
 本文主定理（**定理 2.3**，见 `main.pdf` 第 4 页）与两条自包含桥接命题（**命题 2.4–2.5**，第 4 页）将 $d=3, m=5$ 射线上的离散与连续结论一并无条件确立：
 
-| 结论编号与地位 | 精确数学陈述（复 $3\times 3$ 矩阵） | 对应 Lean 4 声明（`AllN.lean` 等） |
+| 结论编号与地位 | 精确数学陈述（复 $3\times 3$ 矩阵） | 对应 Lean 4 声明（`Main.lean` 等） |
 |---|---|---|
-| **定理 2.3 (i)**<br>全阶均匀词不等式 $(E_{n,5})$ | 对所有整数 $n\ge 1$ 与 $A,B\in\mathrm{PSD}_3(\mathbb{C})$，$\operatorname{Tr}((A^{n/5}B)^5)\le \mathcal{A}_{n,5}(A,B)$ | `conjectureE_d3_all_n_5`<br>（类型 `RefinedBMV.ConjectureE 3 n 5`） |
-| **定理 2.3 (ii)**<br>全阶指数下界 $(L_{n,5})$ | 对所有整数 $n\ge 1$ 与 $\alpha,\beta\in\mathrm{Herm}_3(\mathbb{C})$，$\operatorname{Tr}(e^{n\alpha+5\beta})\le \mathcal{A}_{n,5}(e^\alpha,e^\beta)$（含上界失效点 $n=5$） | `conjectureL_d3_all_n_5`<br>（类型 `RefinedBMV.ConjectureL 3 n 5`） |
-| **定理 2.3 (iii)**<br>对称指数下界 $(L_{5,n})$ | 对所有整数 $n\ge 1$ 与 $\alpha,\beta\in\mathrm{Herm}_3(\mathbb{C})$，$\operatorname{Tr}(e^{5\alpha+n\beta})\le \mathcal{A}_{5,n}(e^\alpha,e^\beta)$ | `conjectureL_d3_5_all_n`<br>（类型 `RefinedBMV.ConjectureL 3 5 n`） |
-| **定理 2.3 (iv)**<br>五次连续极限 $(\mathcal{C}_5)$ | 对所有 $H\in\mathrm{Herm}_3(\mathbb{C})$ 与 $B\in\mathrm{PSD}_3(\mathbb{C})$，$0\le \Delta_{\mathrm{cont},5}(H,B)$ | `continuum_d3_m5`<br>（类型 `0 ≤ continuousDefect 5 H B`） |
-| **命题 2.4**<br>ALT–Lie–Trotter 桥接 | 对任意 $d,n\in\mathbb{N}, m\ge 1$，$(E_{n,m})\Rightarrow (L_{n,m})\Leftrightarrow (L_{m,n})$，完全从 Schur 三角化与局域指数逆自证 | `conjectureE_implies_conjectureL`、`conjectureL_symm`（`ArakiLiebThirring.lean`） |
-| **命题 2.5**<br>离散至连续桥接 | 若 $(E_{n,5})$ 对所有 $n\ge 1$ 成立，取 $A_n=e^{H/n}$ 并结合二项移位与控制收敛定理即得 $(\mathcal{C}_5)$ | `continuum_of_finite`（`MatrixReduction.lean:79`），其输入 `defect_limit` 来自 `ContinuumLimit.lean:69` |
+| **定理 2.3 (i)**<br>全阶均匀词不等式 $(E_{n,5})$ | 对所有整数 $n\ge 1$ 与 $A,B\in\mathrm{PSD}_3(\mathbb{C})$，$\operatorname{Tr}((A^{n/5}B)^5)\le \mathcal{A}_{n,5}(A,B)$ | `refinedBMV_E_d3_m5`<br>（类型 `FormalChemResearch.RefinedBMV.ConjectureE 3 n 5`） |
+| **定理 2.3 (ii)**<br>全阶指数下界 $(L_{n,5})$ | 对所有整数 $n\ge 1$ 与 $\alpha,\beta\in\mathrm{Herm}_3(\mathbb{C})$，$\operatorname{Tr}(e^{n\alpha+5\beta})\le \mathcal{A}_{n,5}(e^\alpha,e^\beta)$（含上界失效点 $n=5$） | `refinedBMV_L_d3_m5`<br>（类型 `FormalChemResearch.RefinedBMV.ConjectureL 3 n 5`） |
+| **定理 2.3 (iii)**<br>对称指数下界 $(L_{5,n})$ | 对所有整数 $n\ge 1$ 与 $\alpha,\beta\in\mathrm{Herm}_3(\mathbb{C})$，$\operatorname{Tr}(e^{5\alpha+n\beta})\le \mathcal{A}_{5,n}(e^\alpha,e^\beta)$ | `refinedBMV_L_d3_swap`<br>（类型 `FormalChemResearch.RefinedBMV.ConjectureL 3 5 n`） |
+| **定理 2.3 (iv)**<br>五次连续极限 $(\mathcal{C}_5)$ | 对所有 $H\in\mathrm{Herm}_3(\mathbb{C})$ 与 $B\in\mathrm{PSD}_3(\mathbb{C})$，$0\le \Delta_{\mathrm{cont},5}(H,B)$ | `refinedBMV_continuum_d3_m5`<br>（类型 `0 ≤ continuousDefect 5 H B`） |
+| **命题 2.4**<br>ALT–Lie–Trotter 桥接 | 对任意 $d,n\in\mathbb{N}, m\ge 1$，$(E_{n,m})\Rightarrow (L_{n,m})\Leftrightarrow (L_{m,n})$，完全从 Schur 三角化与局域指数逆自证 | `conjectureL_of_E`（`Golden.lean`）、`conjectureL_swap`（`Words.lean`） |
+| **命题 2.5**<br>离散至连续桥接 | 若 $(E_{n,5})$ 对所有 $n\ge 1$ 成立，取 $A_n=e^{H/n}$ 并结合二项移位与控制收敛定理即得 $(\mathcal{C}_5)$ | `continuum_of_E`（`Continuum.lean:38`），其输入 `word_average_limit` 来自 `TraceLimit.lean:79` |
 
 ---
 
@@ -64,14 +64,14 @@ flowchart TD
     F --> H["一致尾部 n = 51 + M (M >= 0): 双轴 Newton 指数基 + 四阶轴消去 (第 6.1 节)"]
     H --> I["定期距对数凹性与 5,303 条供体转移 (阶段 51 活跃 659 条, 引理 6.1)"]
     I --> J["双向基数扫描 + Bernstein 单纯形分块关闭 42/42 图卡 (18 直接 / 12 稠密 / 12 混合)"]
-    G --> K["合并得到全阶数 ConjectureE 3 n 5 (AllN.lean)"]
+    G --> K["合并得到全阶数 ConjectureE 3 n 5 (Charts/Assembly.lean, Main.lean)"]
     J --> K
     K --> L["ALT-Lie-Trotter 桥接 -> (L_(n,5)) 与 (L_(5,n)) (命题 2.4)"]
     K --> M["控制收敛定理 n -> infinity -> 五次连续极限 (C_5) (命题 2.5)"]
 ```
 
 ### 1. 游走轨道归并、正增益复相位消除与 40 项单纯形分解（第 3 节）
-利用同时酉共轭不变性将 $A$ 对角化为 $\operatorname{diag}(a_0,a_1,a_2)$ 后，迹差展开为 $243$ 条闭 $5$-游走的加权和，其中谱核 $\delta_{n,5}\ge 0$ 由对称加权 AM–GM 保证非负并在单色游走上为零。按顶点重数将 $243$ 条游走归并为 $18$ 个非负权重 $w_{\alpha_0\alpha_1\alpha_2}$，可将整个和精确写作 $5\,\Omega(w;x,y,z,p,q,r,t)$，仅依赖 $B$ 的 $7$ 个实不变量。当 $t\ge 0$ 时各项显然非负；当 $t<0$ 时，令 $L:=pqr/t^2\ge 1$ 与 $(a,b,c):=(-t/p,-t/q,-t/r)$，**引理 3.1**（`comparison_identity`）给出精确多项式恒等式：
+利用同时酉共轭不变性将 $A$ 对角化为 $\operatorname{diag}(a_0,a_1,a_2)$ 后，迹差展开为 $243$ 条闭 $5$-游走的加权和，其中谱核 $\delta_{n,5}\ge 0$ 由对称加权 AM–GM 保证非负并在单色游走上为零。按顶点重数将 $243$ 条游走归并为 $18$ 个非负权重 $w_{\alpha_0\alpha_1\alpha_2}$，可将整个和精确写作 $5\,\Omega(w;x,y,z,p,q,r,t)$，仅依赖 $B$ 的 $7$ 个实不变量。当 $t\ge 0$ 时各项显然非负；当 $t<0$ 时，令 $L:=pqr/t^2\ge 1$ 与 $(a,b,c):=(-t/p,-t/q,-t/r)$，**引理 3.1**（`phase_identity` 与 `bonus_nonneg`，`Phase.lean`）给出精确多项式恒等式：
 $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\,\mathcal{B}(w;x,y,z,a,b,c),$$
 其中由 $2\times 2$ 主子式与 AM–GM 可知增益项 $\mathcal{B}\ge 0$。这一步无损消去了全部复相位余量 $L-1\ge 0$，将问题压回实相位切片。随后引入缩放因子 $(X,Y,Z)=(x+a,y+b,z+c)$ 与标准 $3$-单纯形坐标 $(s,\tau,u,v)\in\Delta_3$（$XYZ\cdot v\ge 0$ 精确编码 $3\times 3$ 行列式约束），将 $\Omega$ 展开为 $40$ 项齐次五次式（`simplex_identity`）：其中 $30$ 项系数为 $w^{(X,Y,Z)}$ 的正整数线性组合，$6$ 项边界面系数恰为符号线性形式 $R_{113},\dots,R_{311}$，余下 $4$ 项内部系数均为这 $6$ 条边界行的正有理线性组合（式 (3.14)）。结合特征值排序与连续性即得主归约命题（**命题 3.2**）。
 
@@ -82,29 +82,29 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 令 $X_0=e^t-1>0$、$Y_0=e^u-1>0$，将二元整系数多项式通过 Kronecker 代换按基数 $B=2^{w+1}$ 打包为单个整数 `raw` 并维护严格无进位质量界 $2\cdot\mathrm{mass}<B$，即可用一次位与掩码在内核中判定全部系数非负（`Form.check_sound`）。据此按 $n/5$ 的算术结构分三段完成 $1\le n\le 50$：
 - $1\le n\le 24$：直接在 $(X_0,Y_0)$ 中完成 42 图卡认证（546 个 `Check*` 与 162 个 `CheckOrders*` 模块）；
 - $5$ 的倍数 $n\in\{25,30,35,40,45,50\}$：$a_i^{n/5}=a_i^m$ 为精确整次幂，无需包络（252 个 `Five*` 模块）；
-- 其余非 $5$ 倍数 $26\le n\le 49$：在移位五次幂变量 $U=e^{5t}-1=(1+X_0)^5-1$、$V=e^{5u}-1=(1+Y_0)^5-1$（故 $1+U=a_1=(1+X_0)^5$、$1+V=c=(1+Y_0)^5$）中处理；每个误差项的指数分子为 $m=an$（$a\in\{1,\dots,5\}$）。$5\mid m$ 时为精确整次幂；否则写 $m=5q+r$（$1\le r\le4$，$q=\lfloor m/5\rfloor\ge5$），精确提取 $(1+U)^{q-5}$，仅用公共分母 $\mathrm{den}=11\,250\,000$ 的 5 次下界与 6 次上界广义二项多项式夹逼残余幂 $(1+U)^{5+r/5}$（指数 $5<5+r/5\le5.8<6$），按符号代入构造严格下界多项式（132 个 `Bound*` 模块；`EnvelopeCore.lean` 的 `bracket` 表由 `EnvelopeBounds.lean` 验证）。
+- 其余非 $5$ 倍数 $26\le n\le 49$：在移位五次幂变量 $U=e^{5t}-1=(1+X_0)^5-1$、$V=e^{5u}-1=(1+Y_0)^5-1$（故 $1+U=a_1=(1+X_0)^5$、$1+V=c=(1+Y_0)^5$）中处理；每个误差项的指数分子为 $m=an$（$a\in\{1,\dots,5\}$）。$5\mid m$ 时为精确整次幂；否则写 $m=5q+r$（$1\le r\le4$，$q=\lfloor m/5\rfloor\ge5$），精确提取 $(1+U)^{q-5}$，仅用公共分母 $\mathrm{den}=11\,250\,000$ 的 5 次下界与 6 次上界广义二项多项式夹逼残余幂 $(1+U)^{5+r/5}$（指数 $5<5+r/5\le5.8<6$），按符号代入构造严格下界多项式（132 个 `Bound*` 模块；`Certificates/Enclosure.lean` 的 `bracket` 表由 `fifth_bounds` 与 `enclose` 验证）。
 
 ### 4. 全阶尾部 $n=51+M$（$M\ge 0$）的 Newton 指数基、供体转移与连续极限（第 6 节）
 令连续实参数 $M\ge 0$ 且 $n=51+M$，每条边界行成为关于 $(t,u)$ 的二元指数和，其指数率为仿射函数 $r_1 M+r_0$（$0\le r_1\le 10$，$0\le r_0\le 600$）。借助保非负积分算子 $(J_r f)(t)=e^{rt}\int_0^t e^{-ru}f(u)\,\mathrm{d}u$ 构造双轴 Newton 指数基 $\phi_i(xs;t)\phi_j(ys;u)\ge 0$，可将指数和精确展开为枢轴加权和（式 (6.4)–(6.5)）。因去分母因子含 $D^4$，所有 $i<4$ 或 $j<4$ 的边界枢轴恒为零（四阶轴消去，式 (6.6)）。
 
 在 `c102` 与 `c120` 图卡上，部分内部枢轴自身并非逐点非负。**引理 6.1**证明：当率列表前段为等差数列时，Newton 基满足精确对数凹关系 $(k+1)\phi_{k+1}^2=(k+2)\phi_k\phi_{k+2}$，且二次不等式 $\phi_{\mathrm{mid}}^2\le 2\phi_{\mathrm{left}}\phi_{\mathrm{right}}$ 可通过 $J_r$ 向任意前缀与对角步长传播；由此构造出合法的 AM–GM **供体转移（donor transfer）**，从左右相邻格点借出正质量吸收中心负枢轴。全部 42 张率表共包含 **5,303 条**经内核核验的供体转移（`c102` 占 5,195 条、`c120` 占 108 条，其余 30 张图卡为 0 条），其中 stage 51 活跃 **659 条**（`c102` 551 条、`c120` 108 条），并在 23 个特定格点上执行保正齐次缩放 `rescale` 以齐平 $(51+M)$ 幂次。
 
-随后在最大 $83\times 154$ 的网格上执行双向基数打包 Newton 投影扫描（总质量界 $\mathrm{weight}(t)<2^{39}$，正式预算 $2^{39}\cdot 52^{10}\cdot 1024^i\cdot 1024^j$），以三种互补策略全部关闭 **42/42 张图卡**（表 3）：18 张直接条带掩码关闭（`close_simple`，`c201`/`c210`/`c021`）、12 张稠密行批端点扫描加次数劈分 Bernstein 单纯形分块关闭（`close_dense`，`first`/`second`）、12 张混合条带加供体端点关闭（`close_chart`，`c102`/`c120`）。最后将 $n\le 50$ 与 $n=51+M$ 拼接得到对一切 $n\ge 1$ 成立的 $(E_{n,5})$，再由命题 2.4–2.5 自动导出 $(L_{n,5})$、$(L_{5,n})$ 与五次连续极限 $(\mathcal{C}_5)$。
+随后在最大 $83\times 154$ 的网格上执行双向基数打包 Newton 投影扫描（总质量界 $\mathrm{weight}(t)<2^{39}$，正式预算 $2^{39}\cdot 52^{10}\cdot 1024^i\cdot 1024^j$），以三种互补策略全部关闭 **42/42 张图卡**（表 3）：18 张直接条带掩码关闭（`Tail/Closed0`–`Closed5` 调用 `Tail/Closure.lean` 的 `chart_sound` 与 `Tail/Packet.lean` 的 `direct`，`c201`/`c210`/`c021`）、12 张稠密行批端点扫描加次数劈分 Bernstein 单纯形分块关闭（`panel_sound`、`pass_sound`、`area_sound`，`first`/`second`）、12 张混合条带加供体端点关闭（`remove_funded`、`sparse_area`、`interior_box`，`c102`/`c120`）。最后将 $n\le 50$ 与 $n=51+M$ 拼接得到对一切 $n\ge 1$ 成立的 $(E_{n,5})$，再由命题 2.4–2.5 自动导出 $(L_{n,5})$、$(L_{5,n})$ 与五次连续极限 $(\mathcal{C}_5)$。
 
 ---
 
 ## 四、Lean 4 形式化与信任边界
 
-整个证明以独立工作区归档于 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`（已归档于标签 `v3.0-pre-overhaul-archive`，见同级指针 [`workspaces/Phase7D3M5AllN.ARCHIVE.md`](workspaces/Phase7D3M5AllN.ARCHIVE.md)），基于 **Lean 4.36.0** 与 **Mathlib v4.36.0** 编译，每模块均开启严格选项 `-j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true` 并保持隔离 `LEAN_PATH`：
+整个证明原生位于 [`lean/FormalChemResearch/RefinedBMV/`](../../lean/FormalChemResearch/RefinedBMV/)（入口 [`Main.lean`](../../lean/FormalChemResearch/RefinedBMV/Main.lean) 与 [`Audit.lean`](../../lean/FormalChemResearch/RefinedBMV/Audit.lean)），基于 **Lean 4.36.0**、**Mathlib v4.36.0**、**`chemlib@v0.29.0`** 与 **`FormalChem@v0.6.3`** 编译，每模块均开启严格选项 `-DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true`：
 
-- **规模统计（表 2）**：共 **5,100 个 Lean 模块**、**193,762 行源码**，分为两部分：基础定义、桥接、谱/单纯形/图卡/Newton 引擎、42 张率表与 $1\le n\le 50$ 有限阶证书共 **1,334 个模块**（47,537 行）；全阶尾部引擎（20 模块）与 42 张图卡尾部证书（3,746 模块）共 **3,766 个模块**（146,225 行）。
-- **自动化公理审计**：运行 `verify.py` 会在干净临时目录按拓扑序重编全部 5,100 个模块并生成 `Audit.lean` 导入所有模块，对全部本地模块的 `data.constNames` 逐一执行 `Lean.collectAxioms`，审计输出为：
-  `Lean.collectAxioms modules=5100 declarations=36844 axioms=#[Classical.choice, propext, Quot.sound] nonstandard=0`。
+- **规模统计（表 2）**：共 **2,318 个 Lean 模块**、**130,222 行源码**、**17,957 条定理/引理声明**、**4,620 条公理审计公开声明**：根目录核心约化/桥接/相位与谱引擎 43 模块（4,305 行）、`Charts/` 5 模块（422 行）、`Discrete/` 1 模块（57 行）、`PhaseOrder/` 9 模块（815 行）、`Certificates/` 63 模块（9,004 行）、`Finite/` 231 模块（13,855 行）、`Tail/` 806 模块（32,405 行）、`Stream/` 1,160 模块（69,359 行）。
+- **自动化公理审计**：从仓库根目录执行 `lake build FormalChemResearch.RefinedBMV.Main FormalChemResearch.RefinedBMV.Audit` 与 `python3 -B scripts/verify.py refined-bmv-d3-m5 --in-tree-only`；`Audit.lean`（含 `Tail.Audit`、`Finite.Audit0`–`3`、`Stream.Audit0`–`3` 分片）记录 **4,620 条 `#print axioms` 指令**，全部声明仅依赖 `{propext, Classical.choice, Quot.sound}` 的子集（其中 156 条完全不依赖公理），非标准公理数为 0。
+  所有 2,318 个模块均在根库中，无需恢复归档工作区。
 - **零捷径承诺**：全仓零 `sorry`、零 `admit`、零自定义 `axiom`、零 `native_decide`、零 `ofReduceBool`；全部基数打包计算均通过内核 `decide +kernel` 或定义归约完成，**不包含任何外部数值预言机**。
 
 ### 信任边界与诚实开放边界
 
-1. **机检范围 vs. 人工核对范围**：Lean 4.36.0 内核严格保证了从 `ConjectureE`、`ConjectureL`、`continuousDefect` 的形式化定义到定理 2.3 四项结论之间每一步推理的逻辑正确性（其中 `SpecDefeq.lean` 还以纯 `rfl` 确认镜像接口与冻结定义在定义上相等）；但形式化定义本身是否忠实对应 Open Quantum Problems 第 40 题的数学对象，以及第 1 节文献综述的准确性，属于跨模型审查下的人工语义判断，而非内核证明。
+1. **机检范围 vs. 人工核对范围**：Lean 4.36.0 内核严格保证了从 `ConjectureE`、`ConjectureL`、`continuousDefect` 的形式化定义到定理 2.3 四项结论之间每一步推理的逻辑正确性；但形式化定义本身是否忠实对应 Open Quantum Problems 第 40 题的数学对象，以及第 1 节文献综述的准确性，属于跨模型审查下的人工语义判断，而非内核证明。
 2. **尚未解决的开放问题（第 8 节，不在此主张）**：
    - **问题 8.1（$d=3$ 更高阶 $m\ge 6$）**：从 $m=6$ 起，$3^6=729$ 条闭游走引入 Bargmann 不变量 $t$ 的高次乘积及其虚部，本文机制尚未覆盖；
    - **问题 8.2（更高维度 $d\ge 4$ 与 $m\ge 3$）**：在 $d=4$ 时 $\mathrm{PSD}_4(\mathbb{C})$ 存在多条独立循环相位不变量（4 个 $3$-圈与 3 个 $4$-圈），单不变量比较分解（引理 3.1）不再直接适用；
@@ -119,26 +119,21 @@ $$\Omega(w;x,y,z,Lbc,Lac,Lab,-Labc) = L\,\Omega(w;x,y,z,bc,ac,ab,-abc) + L(L-1)\
 
 ### 独立复现与快速导读路线（对应 18 页 `main.pdf`）
 
-现地可直接构建独立的根 Lake 伴随模块（不导入归档工作区）：
+全部 2,318 个模块直接位于根库，无需恢复任何归档工作区；从仓库根目录运行：
 
 ```bash
-lake build Conjectures.RefinedBMV.AllMPhaseMonotonicity Conjectures.RefinedBMV.Phase7AsymptoticAndD3M5.D3M5
+lake build FormalChemResearch.RefinedBMV.Main FormalChemResearch.RefinedBMV.Audit
+python3 -B scripts/verify.py refined-bmv-d3-m5 --in-tree-only
 ```
 
-`studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/`（5,101 文件、33 MB）已归档于标签 `v3.0-pre-overhaul-archive`，完整重放前需先恢复：
-
-```bash
-git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN
-```
-
-在已构建 Mathlib v4.36.0（位于 `.lake/packages/`）的仓库检出中，进入 `studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/` 执行 `python3 -B verify.py ../../../../.lake/packages [workers]`（默认 10 进程），即可完整重编全部 5,100 个模块并重跑 `Audit.lean` 公理审计（`verify.py` 输出中的 `nonstandard=0` 为字面量，真正的保证是遇到非允许公理即 `throwError` 中止；成功时退出码 `0`）。`scripts/verify.py refined-bmv-d3-m5` 会在启动前校验完整 5,101 文件集合，缺失或部分恢复时非零退出并打印恢复命令；`--in-tree-only` 仅运行现地 `lake build` 命令。
+即可重编两个入口模块并检查 `Audit.lean` 中的全部 4,620 条公理报告（成功时退出码 `0`）。历史快照仍保留在 git 标签 `v3.0-pre-overhaul-archive` 中，仅作溯源用途。
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键结果与对应 Lean 模块 |
 |---|---|---|
 | 5 分钟掌握主结论与问题定位 | 摘要（p. 1）、第 1 节（pp. 2–3）、第 8 节（pp. 13–14） | 定理 2.3 概览；开放问题 8.1–8.3 |
-| 核对形式化陈述与两条自证桥接 | 第 2 节（pp. 3–4）：定义 2.1–2.2、定理 2.3、命题 2.4–2.5；附录 A 表 4（p. 16） | `AllN.lean`、`Foundation.lean`、`ArakiLiebThirring.lean`、`ContinuumLimit.lean` |
-| 精读复相位消除与 40 项单纯形归约 | 第 3 节（pp. 5–7）：引理 3.1、式 (3.13)–(3.14)、命题 3.2 | `Walk.lean`、`Comparison.lean`、`Simplex.lean`、`MatrixReduction.lean` |
-| 了解指数谱去分母与 42 图卡构造 | 第 4 节（pp. 7–8）：表 1（p. 8）、引理 4.1 | `Spectrum.lean`、`Source.lean`、`Charts.lean` |
-| 精读 $1\le n\le 50$ 三区间基数打包认证 | 第 5 节（pp. 8–9） | `RadixCore.lean`、`ThroughFifty.lean`、`EnvelopeCore.lean` |
-| 精读 $n\ge 51$ 双轴 Newton 基与供体转移 | 第 6 节（pp. 9–12）：引理 6.1、图 2（p. 11）、表 3（p. 16） | `Newton.lean`、`EqualSpacing.lean`、`Transfers.lean`、`TailRemainder.lean` |
-| 核查 5,100 模块清单、公理审计与声明索引 | 第 7 节（pp. 12–13，表 2 在 p. 12）、第 9 节（p. 14）、附录 A（pp. 14–16，表 4 在 p. 16）、附录 B（pp. 16–17，表 5 在 p. 17） | `verify.py`、`Audit.lean`（36,844 常量审计） |
+| 核对形式化陈述与两条自证桥接 | 第 2 节（pp. 3–4）：定义 2.1–2.2、定理 2.3、命题 2.4–2.5；附录 A 表 4（p. 16） | `Main.lean`、`Words.lean`、`Golden.lean`、`Continuum.lean`、`TraceLimit.lean` |
+| 精读复相位消除与 40 项单纯形归约 | 第 3 节（pp. 5–7）：引理 3.1、式 (3.13)–(3.14)、命题 3.2 | `Walks.lean`、`Phase.lean`、`Rows.lean`、`MatrixReduction.lean` |
+| 了解指数谱去分母与 42 图卡构造 | 第 4 节（pp. 7–8）：表 1（p. 8）、引理 4.1 | `Charts.lean`、`Charts/Divided.lean`、`Charts/Bridge.lean` |
+| 精读 $1\le n\le 50$ 三区间基数打包认证 | 第 5 节（pp. 8–9） | `Certificates/Radix.lean`、`Finite/Prefix.lean`、`Certificates/Enclosure.lean`、`Charts/Assembly.lean` |
+| 精读 $n\ge 51$ 双轴 Newton 基与供体转移 | 第 6 节（pp. 9–12）：引理 6.1、图 2（p. 11）、表 3（p. 16） | `Tail/Newton.lean`、`Tail/Spacing.lean`、`Tail/Transfer.lean`、`Tail/Boundary.lean` |
+| 核查 2,318 模块清单、公理审计与声明索引 | 第 7 节（pp. 12–13，表 2 在 p. 12）、第 9 节（p. 14）、附录 A（pp. 14–16，表 4 在 p. 16）、附录 B（pp. 16–17，表 5 在 p. 17） | `Main.lean`、`Audit.lean`（4,620 条声明审计） |

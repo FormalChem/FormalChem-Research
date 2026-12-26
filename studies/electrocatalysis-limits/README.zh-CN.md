@@ -1,14 +1,11 @@
 # 非平衡多步电催化中的严格全局极限：静态天花板、周期脉冲包络与宏观极化曲线无参排伪
 
-> **一句话核心结论**：对任意理想 $m$ 步单环电催化机理，Christiansen 分母本质上是关于过电位的 Gibbs 指数族；由此可证明三套相互印证的全局极限与诊断理论——静态 Sabatier/线性标度/Tafel 曲率/竞争数选择性极限（Part I）、周期脉冲包络与纯电势 No-Go、结合能调控、平均极限与电容频率截止（Part II）、以及从宏观极化曲线无参排伪机理族的输运耦合 Tafel 曲率、Frumkin 阈值与端到端两步反演、无 RDS 阶数–传递系数锥与生成树响应盒（Part III）。全部核心定理均在 Lean 4.36.0 中通过内核验证。
+> **一句话核心结论**：对任意理想 $m$ 步单环电催化机理，Christiansen 分母本质上是关于过电位的 Gibbs 指数族；由此可证明三套相互印证的全局极限与诊断理论——静态 Sabatier/线性标度/Tafel 曲率/竞争数选择性极限（Part I）、周期脉冲包络与纯电势 No-Go、结合能调控、平均极限与电容频率截止（Part II）、以及从宏观极化曲线无参排伪机理族的输运耦合 Tafel 曲率、Frumkin 阈值与端到端两步反演、无 RDS 阶数–传递系数锥与生成树响应盒（Part III）。全部核心定理均在 Lean 4.36.0 中通过内核验证；本长文整合为单一原生套件 `FormalChemResearch.ElectrocatalysisLimits`（48 个模块、18,442 行、911 条定理/引理，其中 197 条公开声明由 `Audit.lean` 逐条经 `#print axioms` 审计），基于 `chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0` / Mathlib `v4.36.0` 原生构建，零警告。
 
 - **英文原题**：*Strict Global Limits in Nonequilibrium Multi-Step Electrocatalysis: Static Ceilings, Periodic Envelopes, and Parameter-Free Mechanism Falsification from Macroscopic Polarization Curves*
 - **整合来源**：本综合长文整合原三篇独立预印本 aiXiv `2612.09682`（静态极限，Part I）、`2612.09695`（周期动态极限，Part II）、`2612.09700`（宏观曲线无参排伪，Part III）；三篇分篇快照完整保留于不可变标签 `v3.1-pre-consolidation-archive`。全部核心定理、精确常数、量词前提与信任边界均予保留，跨篇记号统一见 `paper/sec_models.tex`（PDF 表 1，p. 12）。
-- **论文正文**：[`main.pdf`](paper/main.pdf)（71 页，A4；源码入口 [`main.tex`](paper/main.tex)）
-- **三套 Lean 4 形式化源码**：
-  - [`lean/Conjectures/ElectrocatalysisGlobalLimits/`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/)（Part I，顶层审计入口 [`Statement.lean`](../../lean/Conjectures/ElectrocatalysisGlobalLimits/Statement.lean)）
-  - [`lean/Conjectures/DynamicElectrocatalysis/`](../../lean/Conjectures/DynamicElectrocatalysis/)（Part II，[`Statement.lean`](../../lean/Conjectures/DynamicElectrocatalysis/Statement.lean)）
-  - [`lean/Conjectures/MechanismFalsification/`](../../lean/Conjectures/MechanismFalsification/)（Part III，[`Statement.lean`](../../lean/Conjectures/MechanismFalsification/Statement.lean)）
+- **论文正文**：[`main.pdf`](paper/main.pdf)（72 页，A4；源码入口 [`main.tex`](paper/main.tex)）
+- **Lean 4 形式化源码**：[`lean/FormalChemResearch/ElectrocatalysisLimits/`](../../lean/FormalChemResearch/ElectrocatalysisLimits/)（单一原生套件；入口 [`Main.lean`](../../lean/FormalChemResearch/ElectrocatalysisLimits/Main.lean) 与审计 [`Audit.lean`](../../lean/FormalChemResearch/ElectrocatalysisLimits/Audit.lean)：`Part1*` 覆盖 Part I，`Part2*` 覆盖 Part II，`Part3*` 与 `TreeKernel*` 覆盖 Part III，`Common.lean` 为共享基础设施）
 - **工具包**：[`tools/dynamic_electrocatalysis/`](tools/dynamic_electrocatalysis/)（8 个文件）与 [`tools/mechanism_falsify/`](tools/mechanism_falsify/)（9 个文件），说明见 [`tools/README.md`](tools/README.md)
 
 ---
@@ -23,7 +20,7 @@
 
 ---
 
-## 二、核心结论速览（对应 71 页 `main.pdf`）
+## 二、核心结论速览（对应 72 页 `main.pdf`）
 
 | 部分与定理 | 核心数学结论 | 物理化学含义与关键定量常数 |
 |---|---|---|
@@ -78,16 +75,19 @@ flowchart TD
 
 ## 四、Lean 4 形式化与信任边界
 
-全部核心定理在 **Lean 4.36.0 + Mathlib** 中形式化，三套套件均以 `Statement.lean` 统一导出供单命令公理审计；全程开启 `-DwarningAsError=true`，零 `sorry`、零 `native_decide`、零自定义公理，全部声明仅依赖标准三条公理 `propext`、`Classical.choice`、`Quot.sound`。
+全部核心定理在 **Lean 4.36.0 + Mathlib** 中形式化并整合为单一原生套件 `FormalChemResearch.ElectrocatalysisLimits`，以 `Main.lean` 统一导出、以 `Audit.lean`（197 条 `#print axioms` 指令）逐条审计；构建开启 `warningAsError = true`，零 `sorry`、零 `native_decide`、零自定义公理，全部声明仅依赖标准三条公理 `propext`、`Classical.choice`、`Quot.sound`。
 
-| 套件 | 模块数 | 总行数 | 声明数 / 导出方式 |
+| 组件 | 模块数 | 总行数 | 声明数 / 导出方式 |
 |---|---:|---:|---|
-| `ElectrocatalysisGlobalLimits`（Part I） | 6 | 4,826 | `Statement.lean` 导出 51 条顶层声明（Core 5、CompatOER 3、SabatierLSR 18、TafelNoGo 16、NonlinearCO2RR 9） |
-| `DynamicElectrocatalysis`（Part II） | 6 | 2,934 | `Statement.lean` 含 77 个别名（Defs 202、EnvelopeNoGo 1,472、MonotonicityAndLimits 736、SelectivityAndCapacitive 176、SlowModulation 173、Statement 175） |
-| `MechanismFalsification`（Part III） | 10（`Statement` 闭包 9 + 独立模块 1） | 6,728 | 目录共 314 条源声明（229 `theorem`、6 `lemma`、74 `def`、4 `structure`、1 `abbrev`）；`Statement.lean` 闭包为 9 模块 6,657 行 310 条声明（226 `theorem`、6 `lemma`、74 `def`、3 `structure`、1 `abbrev`；232 条 theorem/lemma）；`ChannelSelectivity.lean` 为独立第 10 模块（71 行，3 条定理 + 1 个结构） |
+| `Part1*`（Part I，静态） | 8 | 4,294 | 51 条顶层陈述由 `Main.lean` 转导出（I.C0–I.C3、I.1A、I.1A-het、I.1B、I.2A–I.2C、I.3A–I.3C）；`Common.lean`（408 行、38 条）提供共享基础设施 |
+| `Part2*`（Part II，动态） | 8 | 3,229 | `Main.lean` 转导出 9 条动态别名（Part2Defs 253、Part2Envelope 769、Part2EnvelopeOrbit 483、Part2EnvelopeGenHet 334、Part2Monotonicity 730、Part2Selectivity 174、Part2SlowModulation 183、Part2SlowSelectivity 303） |
+| `Part3*`（Part III，机理） | 17 | 7,263 | 253 条定理/引理（含 Part3Transport* 7 模块、Part3Frumkin* 3 模块、Part3ReactantOrders* 2 模块、Part3Selectivity、Part3TreeResponse、Part3CTMCTreeBridge、Part3Defs、Part3ChannelSelectivity） |
+| `TreeKernel*`（Part III，树核） | 12 | 2,603 | 165 条定理/引理（含 `AllNSI1` 子模块与 `all_N_si1`） |
+| `Main` / `Audit` | 2 | 645 | 51 条顶层静态定理与 9 条动态别名导出；197 条公理审计指令 |
+| **合计** | **48** | **18,442** | **911 条定理/引理；197 条公开声明经审计** |
 
-- **声明–定理对照**：附录 C（pp. 58–59）逐条列出 Part I 的 51 条声明；附录 D（pp. 59–61）列出 Part II 模块与声明对照（表 13–14）；附录 E（pp. 60–63；表 15–17 在 pp. 64–66）列出 Part III 模块架构与定理清单。全部标识符与行号已与当前 `.lean` 源码逐条核对。
-- **相对原预印本的源码更新**：Part III 目录当前为 **10 个模块 6,728 行 314 条声明**；其中 `Statement.lean` 导入原九模块树的 8 个内容模块并自身定义 2 条定理，其闭包为 **9 个模块 6,657 行 310 条声明**。第 10 个模块 `ChannelSelectivity.lean`（71 行，3 条定理 + 1 个结构）未被 `Statement.lean` 导入，单独构建与审计，用于单步局域细致平衡与选择性斜率；原九模块内容与标识符不变。
+- **声明–定理对照**：附录 C（p. 58 起）逐条列出 Part I 的 51 条陈述（全部位于 `Main.lean`，证明内容位于 `Part1*` 与 `Common` 模块）；附录 D（p. 59 起；表 13–14 在 pp. 61–62）列出 Part II 模块与 `Part2*` 声明对照；附录 E（p. 62 起；表 15–17 在 pp. 65–67）列出 Part III 模块架构与 `Part3*`/`TreeKernel*` 定理清单。全部标识符与行号已与当前 `.lean` 源码逐条核对。
+- **相对原预印本的源码更新**：原三套独立目录（`ElectrocatalysisGlobalLimits`、`DynamicElectrocatalysis`、`MechanismFalsification`）已合并为单一原生套件 `lean/FormalChemResearch/ElectrocatalysisLimits/`（48 个模块，18,442 行）；原 `Statement.lean` 索引由 `Main.lean` + `Audit.lean` 取代，原 `ChannelSelectivity.lean` 成为 `Part3ChannelSelectivity.lean`（78 行，3 条定理），由 `Main.lean` 导入并纳入同一审计。
 
 ### 清晰的信任边界（什么已被内核证明，什么在内核之外）
 
@@ -130,30 +130,20 @@ python3 -B -m mechanism_falsify.validate \
   --mc-trials 30 --zero-curv-trials 200
 ```
 
-三大 Lean 套件验证命令：
+Lean 形式化验证命令：
 
 ```bash
-lake build Conjectures.ElectrocatalysisGlobalLimits.Statement
-lake build Conjectures.DynamicElectrocatalysis.Statement
-lake build Conjectures.MechanismFalsification.Statement
-lake build Conjectures.MechanismFalsification.ChannelSelectivity
+lake build FormalChemResearch.ElectrocatalysisLimits.Main FormalChemResearch.ElectrocatalysisLimits.Audit
+python3 -B scripts/verify.py electrocatalysis-limits --in-tree-only
 ```
 
 可选公理审计（标准公理配置；`scripts/verify_axioms.sh` 要求给出模块与至少一个声明名）：
 
 ```bash
 ./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.ElectrocatalysisGlobalLimits.Statement thm1a_sabatier_global_ceiling
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.DynamicElectrocatalysis.Statement universal_dynamic_envelope_bound
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.MechanismFalsification.CTMCTreeBridge \
-  markovChainTree stationary_response rayScore_bounds
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.MechanismFalsification.Statement \
-  Conjectures.MechanismFalsification.CTMCTreeBridge.c3_excludes_response
-./scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.MechanismFalsification.ChannelSelectivity \
+  FormalChemResearch.ElectrocatalysisLimits.Main \
+  thm1a_sabatier_global_ceiling universal_dynamic_envelope_bound \
+  markovChainTree stationary_response rayScore_bounds c3_excludes_response \
   log_rate_ratio_slope fitted_slope_constraint rate_difference_response
 ```
 
@@ -167,24 +157,24 @@ lake build Conjectures.MechanismFalsification.ChannelSelectivity
 
 ---
 
-## 七、页码导读（71 页 `main.pdf`）
+## 七、页码导读（72 页 `main.pdf`）
 
 | 阅读目标 | 推荐章节与页码（`main.pdf`） | 关键图表 / 对应 Lean 模块 |
 |---|---|---|
 | 10 分钟把握统一动机、三部分结构与溯源 | 第 1 节（pp. 4–7） | — |
 | 统一模型与跨篇记号调和 | 第 2 节（pp. 7–12）；表 1（p. 12） | — |
-| Part I：通用指数族与 OER 基准兼容 | 第 3 节（pp. 11–13）：引理 I.C0、定理 I.C1–I.C3 | `ElectrocatalysisGlobalLimits/Core.lean`、`CompatOER.lean` |
-| Part I：Sabatier 上限、≈1/670 折损与截断误差 | 第 4 节（pp. 13–17）：定理 I.1A、I.1A-het、I.1B；附录 A（p. 57） | 图 1（p. 17）；`SabatierLSR.lean` |
-| Part I：Tafel 负方差禁行与并联逃逸 | 第 5 节（pp. 16–20）：定理 I.2A–I.2C | 图 2（p. 20）；`TafelNoGo.lean` |
-| Part I：七步 CO$_2$RR/HER 竞争数与弹性压缩 | 第 6 节（pp. 19–22）：定理 I.3A–I.3C | 图 3（p. 22）；`NonlinearCO2RR.lean` |
+| Part I：通用指数族与 OER 基准兼容 | 第 3 节（pp. 11–13）：引理 I.C0、定理 I.C1–I.C3 | `Common.lean`、`Part1CompatOER.lean` |
+| Part I：Sabatier 上限、≈1/670 折损与截断误差 | 第 4 节（pp. 13–17）：定理 I.1A、I.1A-het、I.1B；附录 A（p. 57） | 图 1（p. 17）；`Part1Sabatier.lean`、`Part1SabatierOER.lean` |
+| Part I：Tafel 负方差禁行与并联逃逸 | 第 5 节（pp. 16–20）：定理 I.2A–I.2C | 图 2（p. 20）；`Part1TafelCore.lean`、`Part1TafelParallel.lean` |
+| Part I：七步 CO$_2$RR/HER 竞争数与弹性压缩 | 第 6 节（pp. 19–22）：定理 I.3A–I.3C | 图 3（p. 22）；`Part1CO2RRCore.lean`、`Part1CO2RRBV.lean`、`Part1CO2RRBVElasticity.lean` |
 | Part II：动态设定、No-Go 定位与三问 | 第 7 节（pp. 22–24） | — |
-| Part II：通用包络、纯电势 No-Go 与结合能包络 | 第 8 节（pp. 24–28）：引理 II.L、定理 II.U、推论 II.1–II.2、命题 II.1 | 图 4（p. 33）；`EnvelopeNoGo.lean`、`SlowModulation.lean` |
-| Part II：平均极限、慢脉冲选择性与电容截止 | 第 9–10 节（pp. 28–32）：定理 II.A1–II.A3、II.C1、II.D2–II.D2b | 表 2（p. 32）；`MonotonicityAndLimits.lean`、`SelectivityAndCapacitive.lean` |
+| Part II：通用包络、纯电势 No-Go 与结合能包络 | 第 8 节（pp. 24–28）：引理 II.L、定理 II.U、推论 II.1–II.2、命题 II.1 | 图 4（p. 33）；`Part2Envelope.lean`、`Part2EnvelopeOrbit.lean`、`Part2EnvelopeGenHet.lean`、`Part2SlowModulation.lean` |
+| Part II：平均极限、慢脉冲选择性与电容截止 | 第 9–10 节（pp. 28–32）：定理 II.A1–II.A3、II.C1、II.D2–II.D2b | 表 2（p. 32）；`Part2Monotonicity.lean`、`Part2Selectivity.lean`、`Part2SlowSelectivity.lean` |
 | Part II：D1–D8 图谱与周期打靶 | 第 11 节（pp. 32–37） | 图 5–6（pp. 33, 35）；表 3（p. 34） |
 | Part III：模型、记号与定理清单 | 第 12 节（pp. 37–38） | — |
-| Part III：输运耦合曲率 No-Go 与 M7 | 第 13 节（pp. 38–41）：定理 III.A1–III.A4、III.A3$'$ | `Transport.lean` |
-| Part III：Frumkin 阈值与端到端两步反演 | 第 14 节（pp. 41–43）：定理 III.B1–III.B3、III.B2$'$ | 表 4（p. 43）、图 7（p. 44）；`FrumkinCurvature.lean`、`FrumkinEnvelope.lean` |
-| Part III：阶数–$\alpha$ 锥、并联盒与生成树响应 | 第 15 节（pp. 43–47）：定理 III.C1–III.C3 | 图 9（p. 51）；`ReactantOrders.lean`、`Selectivity.lean`、`TreeResponse.lean`、`CTMCTreeBridge.lean`、`ChannelSelectivity.lean` |
+| Part III：输运耦合曲率 No-Go 与 M7 | 第 13 节（pp. 38–41）：定理 III.A1–III.A4、III.A3$'$ | `Part3TransportCore.lean`、`Part3TransportCalculus.lean`、`Part3TransportBoundary1–3.lean`、`Part3TransportSigned.lean`、`Part3TransportOhmic.lean` |
+| Part III：Frumkin 阈值与端到端两步反演 | 第 14 节（pp. 41–43）：定理 III.B1–III.B3、III.B2$'$ | 表 4（p. 43）、图 7（p. 44）；`Part3FrumkinCurvature.lean`、`Part3FrumkinThreshold.lean`、`Part3FrumkinEnvelope.lean` |
+| Part III：阶数–$\alpha$ 锥、并联盒与生成树响应 | 第 15 节（pp. 43–47）：定理 III.C1–III.C3 | 图 9（p. 51）；`Part3ReactantOrdersCore.lean`、`Part3ReactantOrdersBounds.lean`、`Part3Selectivity.lean`、`Part3TreeResponse.lean`、`Part3CTMCTreeBridge.lean`、`Part3ChannelSelectivity.lean`、`TreeKernel/` |
 | Part III：诊断架构、合成验证与文献演示 | 第 16 节（pp. 47–49）；第 17 节（pp. 49–52）；第 18 节（p. 52） | 表 5–9（pp. 47–50）、图 8（p. 49） |
 | 综合设计规则、代理约束与三套件审计 | 第 19 节（pp. 53–56）；第 20 节（p. 56） | 表 10（p. 55） |
-| 声明索引与附录 | 附录 A–F（pp. 57–63） | 表 11–12（p. 58）、表 13–14（pp. 61–62）、表 15–17（pp. 64–66）；参考文献 p. 67 |
+| 声明索引与附录 | 附录 A–F（pp. 57–64） | 表 11–12（p. 58）、表 13–14（pp. 61–62）、表 15–17（pp. 65–67）；参考文献 p. 68 |

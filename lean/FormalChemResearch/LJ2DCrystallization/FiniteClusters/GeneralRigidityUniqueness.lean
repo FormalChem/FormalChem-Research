@@ -1,0 +1,6 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.GeneralRigidityUniqueness.Part1
+public import FormalChemResearch.LJ2DCrystallization.FiniteClusters.GeneralRigidityUniqueness.Part2
+
+@[expose] public section

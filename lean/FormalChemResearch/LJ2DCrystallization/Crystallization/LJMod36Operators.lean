@@ -1,0 +1,8 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJMod36Operators.Part1
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJMod36Operators.Part2
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJMod36Operators.Part3
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJMod36Operators.Part4
+
+@[expose] public section

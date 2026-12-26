@@ -42,32 +42,31 @@ that produced it; the evidence is built in four tiers of sharply different stren
    $Z_0(3/5)=48{,}010{,}279{,}012{,}118{,}003$;\\
    FLSS Prop.~12 endpoint external};
 \node[box, text width=6.0cm] (modshell) at (9.0,11.1)
-  {\textbf{\codepath{MullerQ2ShellMechanism.lean}}\\
-   556 lines, 28 theorems\\
-   monopole deficit and ratio $2K-1$;\\
-   resolvent identities; Sylvester/centrifugal; Slater--Condon table};
+  {\textbf{\codepath{Shell.lean}, \codepath{Angular.lean}}\\
+   96 + 35 lines, 6 + 2 theorems\\
+   monopole deficit and ratio $2K-1$; Li FCI energy;\\
+   Slater--Condon table; angular tail $10201/224450000$};
 \node[acc, text width=6.0cm] (modneon) at (9.0,8.2)
-  {\textbf{\codepath{MullerQ2NeonContinuum.lean}}\\
-   1,387 lines, 43 theorems\\
+  {\textbf{\codepath{Localization.lean}, \codepath{Reduction.lean},\\
+   \codepath{Endpoints.lean}, \codepath{Main.lean}}\\
+   88 + 165 + 75 + 50 lines, 4 + 8 + 5 + 3 theorems\\
    all 18 chain implications; $c_{\rm M}$, $c_{\rm exact}$,\\
-   $Z_{\min}$, $Z_0$; non-vacuity witness;\\
-   literal rational Sturmian endpoints};
+   $Z_{\min}$, $Z_0$; literal Sturmian endpoints};
 \node[box, text width=6.0cm] (modchf) at (9.0,5.5)
-  {\textbf{\codepath{CHFContinuumDisproof.lean}}\\
-   683 lines, 43 theorems\\
+  {\textbf{\codepath{Hydrogen.lean}}\\
+   140 lines, 10 theorems\\
    IMS partition identity and rational lower bound;\\
    $\mathrm{H}_2^+$ / H / $\mathrm{H}_2$ CHF disproofs};
 \node[box, text width=6.0cm] (modpower) at (9.0,2.8)
-  {\textbf{\codepath{PowerFunctional}}\\
-   \textbf{\codepath{SharpThreshold.lean}}\\
-   981 lines, 35 theorems\\
-   natural-orbital rounding; Young minimum;\\
-   $d=112/6561$, $g=1568/129140163$; four thresholds};
+  {\textbf{\codepath{Helium.lean}, \codepath{Young.lean},\\
+   \codepath{Thresholds.lean}, \codepath{Witness.lean}}\\
+   184 + 69 + 54 + 110 lines, 10 + 4 + 6 + 2 theorems\\
+   rounding; Young minimum; $d=112/6561$, $g=1568/129140163$;\\
+   four thresholds; non-vacuity witnesses};
 \node[tbox, text width=4.3cm] (tierA) at (16.0,11.1)
   {\textbf{Tier A: Lean 4.36.0 kernel}\\
-   149 theorems, 3,607 lines;\\
-   standard axioms (two projection\\
-   identities: \texttt{propext} only);\\
+   68 theorems, 1,214 lines (13 modules);\\
+   66 audited declarations, standard axioms;\\
    conditional on continuum interfaces};
 \node[box, text width=4.3cm] (tierB) at (16.0,8.3)
   {\textbf{Tier B: directed intervals}\\
@@ -102,57 +101,76 @@ interfaces, and the FLSS Proposition~12 endpoint is an external Tier~C input.}
 \end{figure}
 
 \subsection{Tier A: kernel-checked proofs in Lean~4}
-The formalisation uses \texttt{leanprover/lean4:v4.36.0} with the repository's
-compilation flags across four modules.
+The formalisation lives in \texttt{lean/FormalChemResearch/MullerQ2Atomic/} and uses
+\texttt{leanprover/lean4:v4.36.0} against Mathlib v4.36.0, \texttt{chemlib@v0.29.0} and
+\texttt{FormalChem@v0.6.3}, with the repository's compilation flags across thirteen
+modules (including \texttt{Audit.lean}).
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Tier A: the Lean~4.36.0 formalisation. ``Thms'' counts public theorem declarations
-audited across the four modules; \texttt{scripts/verify\_axioms.sh} exits $0$ for all.}
+\caption{Tier A: the Lean~4.36.0 formalisation. ``Thms'' counts theorem declarations in
+each module; $66$ declarations are audited by \texttt{\#print axioms} in \texttt{Audit.lean}
+and \texttt{python3 -B scripts/verify.py muller-q2-atomic --in-tree-only} exits $0$.}
 \label{tab:lean}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}rr>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}rr>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
 \toprule
 Module & Lines & Thms & Content \\
 \midrule
-\texttt{MullerQ2Shell\-Mechanism.lean} & 556 & 28
-  & monopole deficit and ratio $2K-1$, resolvent identities,
-    Sylvester/centrifugal comparison, Slater--Condon table \\
-\texttt{CHFContinuum\-Disproof.lean} & 683 & 43
+\texttt{Angular.lean} & 35 & 2
+  & angular tail sum $\le10201/224450000$ \\
+\texttt{Endpoints.lean} & 75 & 5
+  & literal Sturmian endpoints, \texttt{Regions}, \texttt{Excitations}, \texttt{Hylleraas} \\
+\texttt{Orbitals.lean} & 73 & 8
+  & spin count, Slater antisymmetry, \texttt{interaction}, \texttt{Spectrum} infimum rules \\
+\texttt{Shell.lean} & 96 & 6
+  & monopole deficit and ratio $2K-1$, Li FCI energy, Slater--Condon table \\
+\texttt{Localization.lean} & 88 & 4
+  & \texttt{Defect} fields, spectral gap, norms, prelocalisation, ten-electron pair bound \\
+\texttt{Reduction.lean} & 165 & 8
+  & \texttt{Localized}, \texttt{NeonContinuumModel}, 18-step assembly, main disproof \\
+\texttt{Main.lean} & 50 & 3
+  & \texttt{neon\_core\_energy}, \texttt{rational\_gap}, \texttt{neon\_eventually} \\
+\texttt{Hydrogen.lean} & 140 & 10
   & IMS partition identity and rational lower bound,
     $\mathrm{H}_2^+$ / H / $\mathrm{H}_2$ CHF disproofs \\
-\texttt{PowerFunctional\-SharpThreshold.lean} & 981 & 35
-  & natural-orbital rounding, Young minimum,
-    $d=112/6561$, $g=1568/129140163$, four thresholds \\
-\texttt{MullerQ2Neon\-Continuum.lean} & 1{,}387 & 43
-  & all 18 chain implications, $c_{\mathrm M}$, $c_{\mathrm{exact}}$,
-    $Z_{\min}$, $Z_{0}$, non-vacuity witness \\
+\texttt{Helium.lean} & 184 & 10
+  & natural-orbital rounding, coherent reference, pair gain,
+    He-like CHF and power thresholds \\
+\texttt{Young.lean} & 69 & 4
+  & Young minimum, $d=112/6561$, $g=1568/129140163$, threshold cutoff \\
+\texttt{Thresholds.lean} & 54 & 6
+  & four integer thresholds, \texttt{power\_gap\_nat} \\
+\texttt{Witness.lean} & 110 & 2
+  & degenerate non-vacuity witnesses \\
+\texttt{Audit.lean} & 75 & 0
+  & $66$ \texttt{\#print axioms} directives \\
 \midrule
-\textbf{Total} & \textbf{3{,}607} & \textbf{149} & \\
+\textbf{Total} & \textbf{1{,}214} & \textbf{68} & thirteen modules \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Cleanliness and axiom audit.} The four modules contain no \texttt{sorry},
+\paragraph{Cleanliness and axiom audit.} The thirteen modules contain no \texttt{sorry},
 \texttt{admit}, \texttt{axiom}, \texttt{opaque}, \texttt{unsafe}, \texttt{implemented\_by},
 \texttt{extern}, \texttt{native\_decide}, \texttt{partial}, \texttt{\#eval}, or
-\texttt{set\_option}. Under \texttt{--profile standard\_only},
-\texttt{scripts/verify\_axioms.sh} builds the target module, verifies each requested
-declaration's transitive axioms stay inside Lean's standard three, prints one
-\texttt{[standard\_only] <decl> <axioms>} line, checks every declaration was audited, and
-exits $0$. Across all $149$ public theorems ($43+43+28+35$), every entry reports
-\texttt{[propext, Classical.choice, Quot.sound]}, except
-\texttt{virtual\_projection\_identity} and \texttt{singles\_projection\_identity}, using
-only \texttt{[propext]}.
+\texttt{set\_option}. \texttt{lake build FormalChemResearch.MullerQ2Atomic.Main
+FormalChemResearch.MullerQ2Atomic.Audit} and
+\texttt{python3 -B scripts/verify.py muller-q2-atomic --in-tree-only} audit the $66$
+declarations listed in \texttt{Audit.lean}: every entry reports
+\texttt{[propext, Classical.choice, Quot.sound]} (no axiom-free declaration). The script
+\texttt{scripts/verify\_axioms.sh} remains available for per-declaration checks.
 
 \paragraph{What Tier A covers.} The modules formalise (i) the mechanism of
-Section~\ref{sec:mechanism}; (ii) the abstract CHF/IMS/neutral-H/neutral-$\mathrm{H}_2$
-assembly of Section~\ref{sec:chf} (with $-\tfrac12\Delta-1/|\mathbf r|\ge-\tfrac12$ as an
-interface field); (iii) rounding and power thresholds of Section~\ref{sec:power}, including
-$P^{\alpha}=P$, monotonicity on $[1/2,1]$ and non-vacuity---the FLSS Proposition~12
-endpoint is an external Tier~C input; (iv) the 18-step arithmetic and threshold assembly
-of Section~\ref{sec:main}, taking Sturmian endpoints and Sobolev/Hardy bounds as interface
-fields. The modules do not formalise Schr\"odinger-operator theory; those inputs appear as
+Section~\ref{sec:mechanism} (\texttt{Shell.lean}, \texttt{Angular.lean}); (ii) the abstract
+CHF/IMS/neutral-H/neutral-$\mathrm{H}_2$ assembly of Section~\ref{sec:chf}
+(\texttt{Hydrogen.lean}); (iii) rounding, Young minimisation and power thresholds of
+Section~\ref{sec:power} (\texttt{Young.lean}, \texttt{Helium.lean},
+\texttt{Thresholds.lean}) and non-vacuity---the FLSS Proposition~12 endpoint is an external
+Tier~C input; (iv) the 18-step arithmetic and threshold assembly of Section~\ref{sec:main}
+(\texttt{Endpoints.lean}, \texttt{Localization.lean}, \texttt{Reduction.lean},
+\texttt{Main.lean}, \texttt{Witness.lean}), taking Sturmian endpoints and Sobolev/Hardy
+bounds as interface fields. The modules do not formalise Schr\"odinger-operator theory; those inputs appear as
 interface hypotheses carried by Sections~\ref{sec:sturmian}--\ref{sec:chain} and the present section.
 
 \subsection{Declaration correspondence}
@@ -172,76 +190,69 @@ the named declarations below.
 Mathematical statement & Lean declaration(s) \\
 \midrule
 Proposition~\ref{prop:deficit} (monopole deficit, ratio $2K-1$) &
-\texttt{monopole\_muller\_minus\_mp2}, \texttt{monopole\_mp2\_ratio},
-\texttt{monopole\_gap\_zero\_at\_K1}, \texttt{monopole\_gap\_pos\_of\_two\_le},
-\texttt{mullerMonopole\_minimum}; closed-shell arithmetic
-\texttt{neon\_first\_order\_energy\_exact}, \texttt{neon\_closed\_shell\_agrees} \\
+\texttt{shell\_minimum}, \texttt{shell\_deficit}, \texttt{neon\_first\_order},
+\texttt{li\_fci\_ground\_energy}, \texttt{li\_muller\_strictly\_below\_fci} \\
 Steps~\ref{st:gap}--\ref{st:separation} (18-step chain) &
-\texttt{spectral\_gap}, \texttt{localization\_norms}, \texttt{core\_coulomb},
-\texttt{prelocalization}, \texttt{localized\_quadratic\_loss},
-\texttt{localized\_spectral\_cut}, \texttt{rounding},
-\texttt{rounding\_norms}, \texttt{exchange\_monotonicity},
-\texttt{virtual\_projection}, \texttt{virtual\_remainder},
-\texttt{virtual\_square\_completion}, \texttt{singles\_projection},
-\texttt{singles\_remainder}, \texttt{singles\_square\_completion},
-\texttt{muller\_lower}, \texttt{exact\_trial\_certificate},
-\texttt{exact\_trial\_rayleigh\_upper},
-\texttt{exact\_trial\_interaction\_bound}, \texttt{exact\_upper},
-\texttt{muller\_q2\_neon\_continuum\_disproof} \\
+\texttt{Defect.spectral\_gap}, \texttt{Defect.norms}, \texttt{Defect.pre},
+\texttt{Localized.small}, \texttt{Localized.virtual\_bound},
+\texttt{Localized.singles\_bound}, \texttt{Localized.lower},
+\texttt{ten\_electron\_pair\_bound}, \texttt{exact\_remainder},
+\texttt{neon\_envelope}, \texttt{muller\_q2\_neon\_continuum\_asymptotic},
+\texttt{muller\_q2\_neon\_continuum\_disproof\_nat} \\
 Lemma~\ref{lem:z0} (threshold $Z_0$) &
-\texttt{finite\_charge\_cutoff} \\
+\texttt{rational\_gap}, \texttt{threshold\_minimal}, \texttt{certified\_positive} \\
 Theorem~\ref{thm:lean-main} (formalised main theorem) &
-\texttt{muller\_q2\_neon\_continuum\_disproof} \\
+\texttt{neon\_eventually}, \texttt{muller\_q2\_neon\_continuum\_disproof\_nat} \\
 Non-vacuity witness (Section~\ref{sec:main}) &
 \texttt{neon\_continuum\_model\_nonvacuous} \\
 Theorem~\ref{thm:h2plus}, \eqref{eq:ims-bound} &
-\texttt{hydrogen\_ims\_lower}, \texttt{ims\_rational\_lower},
-\texttt{pi\_lt\_twenty\_two\_sevenths},
-\texttt{chf\_h2plus\_continuum\_upper\_bound\_disproof} \\
+\texttt{ims\_lower}, \texttt{ims\_rational\_radii}, \texttt{sto\_upper},
+\texttt{ims\_all\_radii},
+\texttt{chf\_h2plus\_continuum\_upper\_bound\_disproof},
+\texttt{h2plus\_twenty}, \texttt{h2plus\_sixty\_four} \\
 Single neutral hydrogen atom (Section~\ref{sec:chf}) &
-\texttt{neutral\_hydrogen\_trial\_strict\_upper},
-\texttt{neutral\_hydrogen\_exact\_ground},
-\texttt{chf\_neutral\_hydrogen\_upper\_bound\_disproof} \\
+\texttt{site\_upper}, \texttt{chf\_hydrogen\_disproof} \\
 Theorem~\ref{thm:h2-neutral} &
-\texttt{hydrogen\_coupling\_gt\_one\_sixty\_fourth},
-\texttt{hydrogen\_cutoff\_tail\_bounds}, \texttt{hydrogen\_cutoff\_errors},
-\texttt{cutoff\_hydrogen\_site\_upper}, \texttt{neutral\_h2\_intersite\_kernel},
-\texttt{chf\_neutral\_h2\_continuum\_upper\_bound\_disproof},
-\texttt{neutral\_h2\_gap\_positive} \\
+\texttt{chf\_neutral\_h2\_continuum\_upper\_bound\_disproof} \\
 Theorem~\ref{thm:he-chf} (He-like CHF lower bound) &
-\texttt{chf\_eq\_hf}, \texttt{chf\_he\_like\_gap\_positive},
-\texttt{chf\_he\_like\_lower\_bound\_disproof} \\
+\texttt{Rounding.lower}, \texttt{chf\_natural\_orbital\_rounding},
+\texttt{hf\_square\_completion}, \texttt{pair\_gain}, \texttt{chf\_eq\_hf},
+\texttt{hf\_separation}, \texttt{chf\_he\_like\_lower\_bound\_disproof} \\
 Theorem~\ref{thm:power}, Table~\ref{tab:power} &
-\texttt{chargeThreshold}; interface fields \texttt{power\_projection},
-\texttt{power\_bounded}, \texttt{power\_mono}; derived energy monotonicity
-\texttt{power\_inf\_mono}, \texttt{power\_le\_hf},
-\texttt{muller\_le\_power\_and\_hf},
-\texttt{power\_functional\_alpha\_three\_quarters},
-\texttt{power\_functional\_alpha\_two\_thirds},
-\texttt{power\_functional\_alpha\_three\_fifths},
-\texttt{power\_functional\_alpha\_one}, \texttt{pair\_drop\_exact} \\
+\texttt{power\_functional\_sharp\_threshold\_general}, \texttt{sharp\_half},
+\texttt{cutoff\_three\_quarters}, \texttt{cutoff\_two\_thirds},
+\texttt{cutoff\_three\_fifths}, \texttt{cutoff\_one}, \texttt{power\_gap\_nat},
+\texttt{threshold\_loss}, \texttt{cutoff\_base}, \texttt{gain\_values},
+\texttt{young\_minimum}, \texttt{power\_rounding} \\
 Non-vacuity witness for power functional &
-\texttt{heLikeContinuumModel\_nonempty} \\
+\texttt{heLike\_nonvacuous} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Literal constants and unformalized interfaces.} The $105$-digit Sturmian interval
-endpoints in \texttt{MullerQ2NeonContinuum.lean} are literal rationals; Lean contains no
+endpoints in \texttt{Endpoints.lean} (\texttt{Regions}, \texttt{Hylleraas},
+\texttt{certified}, \texttt{upperOffset}) are literal rationals; Lean contains no
 proposition linking them to the Sturmian computation, and \texttt{sturmian.py} with
-\texttt{sturmian\_o1\_certified.json} is not distributed with this repository. In the interface \texttt{ExactSturmianData}, \texttt{hylleraas} is an equality
-\emph{field}, $A=d_{\mathrm{1b}}+\texttt{cross}$ with \texttt{cross} twice the real Coulomb
-overlap, which a physical model must supply; only the degenerate non-vacuity witness defines
-\texttt{cross} as the difference of the upper endpoints, so that there the field holds by
-\texttt{ring}. That the endpoints force $-A_{i}-d_{i}>0$ in both sectors (so the trials are
-not exact stationary points; Section~\ref{sec:sturmian}) is a numerical fact about the
-literal rationals, not a Lean theorem. On the CHF side, the six interface
-structures (\texttt{HydrogenIMSData}, \texttt{HydrogenSTOData}, \texttt{HydrogenCutoffData},
-\texttt{HydrogenTransitionData}, \texttt{CutoffHydrogenSite}, \texttt{NeutralH2TrialData})
-have no \texttt{Nonempty} witness in Lean; their satisfiability rests entirely on the
-analytic text. The Lean implication \texttt{chf\_h2plus\_continuum\_upper\_bound\_disproof}
-does not carry an explicit hypothesis $2L<R$ (Lean's division convention makes it true even
-where $R/2-L\le0$); the five certified instances $R\in\{20,24,32,48,64\}$ satisfy $2L<R$.
+\texttt{sturmian\_o1\_certified.json} is not distributed with this repository. The continuum
+interface structures \texttt{Modes}, \texttt{Regions}, \texttt{Excitations}, \texttt{Hylleraas}
+(\texttt{Endpoints.lean}) and \texttt{Defect}, \texttt{Localized},
+\texttt{NeonContinuumModel} (\texttt{Localization.lean}, \texttt{Reduction.lean}) carry the
+analytic inputs as fields; the degenerate witness \texttt{synthetic} in \texttt{Witness.lean}
+supplies one consistent instantiation (\texttt{neon\_continuum\_model\_nonvacuous}), so it
+shows satisfiability of the interfaces, not that a physical continuum model satisfies them.
+That the endpoints force $-A_{i}-d_{i}>0$ in both sectors (so the trials are not exact
+stationary points; Section~\ref{sec:sturmian}) is a numerical fact about the literal
+rationals, not a Lean theorem. On the CHF side, the interface structures \texttt{IMS} and
+\texttt{Site} (\texttt{Hydrogen.lean}), \texttt{Rounding}, \texttt{Coherent},
+\texttt{PairTrial}, \texttt{HeLike} (\texttt{Helium.lean}) and the power structures have no
+\texttt{Nonempty} witness other than the degenerate \texttt{syntheticHeLike}
+(\texttt{heLike\_nonvacuous}); their satisfiability rests on the analytic text. The Lean
+implication \texttt{chf\_h2plus\_continuum\_upper\_bound\_disproof} does not carry an
+explicit hypothesis $2L<R$ (Lean's division convention makes it true even where
+$R/2-L\le0$); the five certified instances $R\in\{20,24,32,48,64\}$ satisfy $2L<R$ and are
+recorded in \texttt{ims\_rational\_radii}, \texttt{h2plus\_twenty} and
+\texttt{h2plus\_sixty\_four}.
 
 \subsection{\texorpdfstring{Tier B: $105$-digit directed interval arithmetic}{Tier B:
 105-digit directed interval arithmetic}}
@@ -322,8 +333,10 @@ Treat as illustration only (scan scripts not distributed) \\
 \end{table}
 
 Three boundaries must be stated plainly. (1) \textbf{Tier A is conditional, not
-unconditional.} Its hypothesis structures (\texttt{MullerSturmianData},
-\texttt{ExactSturmianData}, \texttt{HydrogenIMSData}, \texttt{CoreCoulombData}) absorb
+unconditional.} Its hypothesis structures (\texttt{Modes}, \texttt{Regions},
+\texttt{Hylleraas}, \texttt{Excitations}, \texttt{Defect}, \texttt{Localized},
+\texttt{NeonContinuumModel}, \texttt{IMS}, \texttt{Site}, \texttt{Rounding},
+\texttt{Coherent}, \texttt{PairTrial}, \texttt{HeLike}) absorb
 Tier B data and Tier C standard theorems; their strength is ``given these interfaces, the
 conclusion follows'', supported by Tier B (externally reported interval endpoints, not distributed and not
 replayed here) and Tier C (cited

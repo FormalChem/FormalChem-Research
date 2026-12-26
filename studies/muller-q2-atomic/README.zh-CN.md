@@ -4,13 +4,14 @@
 
 **伴随结果**：修正 Hartree–Fock（CHF）泛函在连续谱中既非上界也非下界。对两电子单核 He 类原子（$N=2$，$M_{\mathrm{nuc}}=1$），幂泛函族的临界指数为 $\alpha_c=1/2$，且该阈值是尖锐的。这与 $N=10$ 时 $\alpha=1/2$（即 Müller 泛函）违反下界并不矛盾。
 
-**Lean 4 层面**：主定理是从显式连续谱接口假设与有理端点假设出发、经内核核验的蕴含定理。非空性见证是退化模型，只说明接口没有逻辑矛盾，并非物理原子的构造（见论文第 7 节与 Lean 目录 README）。
+**Lean 4 层面**：主定理是从显式连续谱接口假设与有理端点假设出发、经内核核验的蕴含定理。非空性见证是退化模型，只说明接口没有逻辑矛盾，并非物理原子的构造（见论文第 7 节）。
 
 **英文原题**：*A conditional single-nucleus counterexample to the Müller lower-bound conjecture at physical spin $q=2$, two-sided continuum failure of CHF, and the sharp He-like exponent $\alpha_c=1/2$*
 
 **论文与代码**：
 - 完整论文：[main.pdf](paper/main.pdf)（33 页，含全部定理、常数与信任边界说明）
-- Lean 4 形式化目录：[`lean/Conjectures/MullerQ2Atomic/`](../../lean/Conjectures/MullerQ2Atomic/)
+- Lean 4 形式化目录：[`lean/FormalChemResearch/MullerQ2Atomic/`](../../lean/FormalChemResearch/MullerQ2Atomic/)
+- **工具链与上游库：** Lean 4.36.0 · Mathlib v4.36.0 · `chemlib@v0.29.0` · `FormalChem@v0.6.3`
 
 ---
 
@@ -138,8 +139,8 @@ flowchart TD
 
 论文对形式化的定位非常克制，明确指出**连续算子链证明在正文中完成，Lean 内核核验的是有限维不等式层与代数/阈值组装**：
 
-- 四个 Lean 4 模块共 149 条公开定理、3,607 行代码：`MullerQ2ShellMechanism.lean`（28 条，机制恒等式）、`CHFContinuumDisproof.lean`（43 条，IMS 与 CHF 反例组装）、`PowerFunctionalSharpThreshold.lean`（35 条，舍入、Young 极小与四个阈值）、`MullerQ2NeonContinuum.lean`（43 条，18 步蕴含、$c_{\mathrm M}$、$c_{\mathrm{exact}}$、$Z_{\min}$、$Z_0$ 与非空性见证）。
-- 完整文本搜索无 `sorry`、`admit`、`axiom`、`native_decide` 等；全部定理的传递公理集都在 `[propext, Classical.choice, Quot.sound]` 内（两条纯代数恒等式只用 `[propext]`），并由 `scripts/verify_axioms.sh` 以退出码 0 审核。
+- v4 根库 `lean/FormalChemResearch/MullerQ2Atomic/` 共 13 个模块（含 `Audit.lean`）、1,214 行、68 条定理声明；`Audit.lean` 对 66 条声明执行 `#print axioms`，全部仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`。模块分工：`Shell.lean`（6 条，机制恒等式与 Slater–Condon 表）、`Angular.lean`（2 条，角向尾和）、`Hydrogen.lean`（10 条，IMS 与 CHF 反例组装）、`Helium.lean`（10 条，舍入、相干参考与 He 类阈值）、`Young.lean`（4 条，Young 极小与常数）、`Thresholds.lean`（6 条，四个整数阈值）、`Endpoints.lean`（5 条，字面 Sturmian 端点与接口记录）、`Localization.lean`（4 条，缺陷、范数与预局域化）、`Reduction.lean`（8 条，18 步链装配与主反例）、`Main.lean`（3 条，主定理与有理间隙）、`Orbitals.lean`（8 条，自旋与变分接口）、`Witness.lean`（2 条，退化非空性见证）、`Audit.lean`（0 条，66 条公理审计）。
+- 完整文本搜索无 `sorry`、`admit`、`axiom`、`native_decide` 等；`lake build FormalChemResearch.MullerQ2Atomic.Main FormalChemResearch.MullerQ2Atomic.Audit` 与 `python3 -B scripts/verify.py muller-q2-atomic --in-tree-only` 以退出码 0 审核全部 66 条审计声明。
 - 连续 PDE/算子输入——平移 Hardy 不等式、Ky Fan 原理、Müller 凸性、自然轨道对 Coulomb 正性、球平均——以显式接口假设的形式出现，由正文的解析证明承载；Region I–II 的 $Z^0$ 数值端点来自未随仓分发的外部 105 位区间计算，在 Lean 中是字面有理数，作为显式条件性假设列出，本仓无法独立重算；FLSS 的 Proposition 12（$\alpha=1/2$ 端点）是外部 Tier C 文献输入，未在 Lean 中重证。
 - 数值回放（277 个密度矩阵 × 79 条可数值检验的不等式，0 违例）被明确标为 Tier C 的合理性检查，**不是**连续谱证明。探索性有限基计算（1,182 个几何、250 次基组丰富，$N\le6$ 下未发现正间隙）被隔离为 Tier D，不参与任何定理的真值。
 
@@ -165,4 +166,4 @@ flowchart TD
 - **第 7 节（Verification）**：Table 4、Table 5 与 Table 6 是验证与信任边界总览，务必读 7.6 节的三条边界说明。
 - **第 8 节（Exploratory）**：只作为机制与阈值大小由来的说明；所有数字均为 Tier D。
 - **第 9–10 节**：范围、开放问题、AI 使用披露与数据/代码可用性。
-- **关键文件**：Lean 源码位于 [`lean/Conjectures/MullerQ2Atomic/`](../../lean/Conjectures/MullerQ2Atomic/)；仓库级校验可运行 `lake build Conjectures.MullerQ2Atomic.Main`、`bash scripts/verify_axioms.sh` 与 `python3 -B scripts/check_repo.py`。
+- **关键文件**：Lean 源码位于 [`lean/FormalChemResearch/MullerQ2Atomic/`](../../lean/FormalChemResearch/MullerQ2Atomic/)；仓库级校验可运行 `lake build FormalChemResearch.MullerQ2Atomic.Main FormalChemResearch.MullerQ2Atomic.Audit`、`python3 -B scripts/verify.py muller-q2-atomic --in-tree-only` 与 `python3 -B scripts/check_repo.py`。

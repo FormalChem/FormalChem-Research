@@ -4,277 +4,147 @@ Resolution of Mohar's median eigenvalue conjecture, disproof of the average-degr
 
 - **Domain (chemlib):** `Structure`
 - **Verification:** Full Lean Kernel
-- **Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex)
+- **Paper:** [`paper/main.pdf`](paper/main.pdf) (25 pages) · [`paper/main.tex`](paper/main.tex)
 - **Chinese guide:** [`README.zh-CN.md`](README.zh-CN.md)
-- **Lean sources:** [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/)
+- **Lean sources:** [`lean/FormalChemResearch/MoharMedians/`](../../lean/FormalChemResearch/MoharMedians/) (entry points [`Main.lean`](../../lean/FormalChemResearch/MoharMedians/Main.lean) and [`Audit.lean`](../../lean/FormalChemResearch/MoharMedians/Audit.lean))
 - **Catalog:** [`docs/CATALOG.md`](../../docs/CATALOG.md)
 
 ## Key result
 
-Lean 4.36.0 checks the 64 baseline exports and 45 additional `standard_only` public theorems. The local upgrade adds 17 modules (4,449 source lines), bringing the source tree to 69 modules and 17,008 lines. The integration commit `4a4e7449` adds `LocalCertificates.lean` and completes the primal checks; the earlier local modules were introduced by preceding commits.
+The native v4 library under `lean/FormalChemResearch/MoharMedians/` comprises **76 modules, 17,521 source lines, and 683 theorem/lemma declarations** on Lean 4.36.0, Mathlib v4.36.0, `chemlib@v0.29.0`, and `FormalChem@v0.6.3` (root 4 modules / 480 lines; `D4/` 8 / 2,675; `Extensions/` 23 / 8,084; `General/` 41 / 6,282). `Audit.lean` records **109 audited public declarations** (64 baseline exports plus 45 local theorems), all using only the standard axioms `{propext, Classical.choice, Quot.sound}`. The library directly consumes upstream `Chemlib.Structure.AdjacencySpectrum.*`, `Chemlib.Foundations.CourantFischer.courant_fischer_min_max`, and `FormalChem.Foundations.{WeylInequalities.weyl_upper, SylvesterInertia.inertia_congruence, AlgebraicConnectivity.laplacian_energy}`.
 
 - Theorem 1.2(c–e): minimum absolute eigenvalue bound and real-parameter bipartite corollary; integer-parameter median bounds for large independent sets; both simple star-bridge models (external singleton hub and internal block hub) and the 250-entry rational multiset.
-- Theorems 1.3(b–c) and 4.3: weighted Laplacian identity and two defect bounds, exact low-triangle gaps, and two high-triangle dual certificates, kernel-checked as `MoharGeneral.mohar_d7_high_triangle_gap` (`lean/Conjectures/Mohar/Extensions/HighTriangle7.lean`) and `MoharGeneral.mohar_d11_high_triangle_gap` (`lean/Conjectures/Mohar/Extensions/HighTriangle11.lean`) via `MoharGeneral.Reflective.high_sound` (`Extensions/HighTriangle.lean`). The Lean duals check 89 leaves (48 left + 41 right) for $d=7$ and 43 (18 + 25) for $d=11$; 78 and 38 refer to the historical certificates. The basic-pool intervals are kernel-checked by `MoharGeneral.Primal.mid_triangle_7` and `mid_triangle_11` in `Extensions/Primal7.lean` and `Extensions/Primal11.lean`; each directly combines `lower7_feasible`/`upper7_feasible` (respectively `lower11_feasible`/`upper11_feasible`) through `feasible_interval` and `check_sound` (`Extensions/Primal.lean`). The `interior7_feasible`/`interior11_feasible` declarations are independent interior witnesses verified only against the smaller original pools (`smallPool7`, `smallPool11`) and are not inputs to `mid_triangle_7/11`. The full augmented-pool interval theorems `augmented_interval_7` and `augmented_interval_11` were proved separately in `Extensions/BoundedPool7.lean` and `Extensions/BoundedPool11.lean` using `add_bounded` (`Extensions/PrimalPool.lean`) and the bounded-polynomial certificates `bounded7_properties`/`bounded11_properties` (via `bounded_sound`); they are distinct from the basic-pool statements. The near-boundary spectral-mass percentages (0.6609% at $d=7$, 2.5214% at $d=11$) are exact-rational consequences of the same dual data and are not a separate Lean declaration in this checkout.
-- The explicit 78-vertex graph uses the original adjacency table (`MoharExtensions.quartic78` in `lean/Conjectures/Mohar/Extensions/Quartic78.lean`). Lean checks degree 4 (`quartic78_regular`), cardinality 78 (`quartic78_card`), connectivity (`quartic78_connected`), non-bipartiteness (`quartic78_nonbipartite`), girth exactly 6 (`quartic78_girth`, `quartic78_six_cycle`), and all nine spectral moments (`quartic78_moments`) against the prior certificate. The matching-measure and polynomial-obstruction statements are `degreeEight_moment_matching_tail_obstruction` and `no_degreeEight_tail_majorant` in `Extensions/Conjecture62Extensions.lean`, with the packaged export `MoharExtensions.quartic78_matching_measures` in `lean/Conjectures/Mohar/LocalCertificates.lean` (which also exports `MoharGeneral.sixth_moment_defects`).
+- Theorems 1.3(b–c) and 4.3: weighted Laplacian identity and two defect bounds, exact low-triangle gaps, and two high-triangle dual certificates, kernel-checked as `FormalChemResearch.MoharMedians.mohar_d7_high_triangle_gap` ([`Extensions/HighTriangle7.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/HighTriangle7.lean)) and `FormalChemResearch.MoharMedians.mohar_d11_high_triangle_gap` ([`Extensions/HighTriangle11.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/HighTriangle11.lean)) via `FormalChemResearch.MoharMedians.Reflective.high_sound` ([`Extensions/HighTriangle.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/HighTriangle.lean)). The Lean duals check 89 leaves (48 left + 41 right) for $d=7$ and 43 (18 + 25) for $d=11$; 78 and 38 refer to the historical certificates. The basic-pool intervals are kernel-checked by `FormalChemResearch.MoharMedians.Primal.mid_triangle_7` and `mid_triangle_11` in [`Extensions/Primal7.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal7.lean) and [`Extensions/Primal11.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal11.lean); each directly combines `lower7_feasible`/`upper7_feasible` (respectively `lower11_feasible`/`upper11_feasible`) through `feasible_interval` and `check_sound` ([`Extensions/Primal.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal.lean)). The `interior7_feasible`/`interior11_feasible` declarations are independent interior witnesses verified only against the smaller original pools (`smallPool7`, `smallPool11`) and are not inputs to `mid_triangle_7/11`. The full augmented-pool interval theorems `augmented_interval_7` and `augmented_interval_11` were proved separately in [`Extensions/BoundedPool7.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/BoundedPool7.lean) and [`Extensions/BoundedPool11.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/BoundedPool11.lean) using `add_bounded` ([`Extensions/PrimalPool.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/PrimalPool.lean)) and the bounded-polynomial certificates `bounded7_properties`/`bounded11_properties` (via `bounded_sound`); they are distinct from the basic-pool statements. The near-boundary spectral-mass percentages (0.6609% at $d=7$, 2.5214% at $d=11$) are exact-rational consequences of the same dual data and are not a separate Lean declaration in this checkout.
+- The explicit 78-vertex graph uses the original adjacency table (`FormalChemResearch.MoharMedians.Extensions.quartic78` in [`Extensions/Quartic78.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean)). Lean checks degree 4 (`quartic78_regular`), cardinality 78 (`quartic78_card`), connectivity (`quartic78_connected`), non-bipartiteness (`quartic78_nonbipartite`), girth exactly 6 (`quartic78_girth`, `quartic78_six_cycle`), and all nine spectral moments (`quartic78_moments`) against the prior certificate. The matching-measure and polynomial-obstruction statements are `degreeEight_moment_matching_tail_obstruction` and `no_degreeEight_tail_majorant` in [`Extensions/Conjecture62Extensions.lean`](../../lean/FormalChemResearch/MoharMedians/Extensions/Conjecture62Extensions.lean), with the packaged export `FormalChemResearch.MoharMedians.Extensions.quartic78_matching_measures` in [`LocalCertificates.lean`](../../lean/FormalChemResearch/MoharMedians/LocalCertificates.lean) (which also exports `FormalChemResearch.MoharMedians.sixth_moment_defects`).
 - The $d=11$ non-projective-plane gaps retain the explicit external premise `¬ HasProjectivePlane 10` (Lam–Thiel–Swiercz); the high-triangle bound does not require it. AJZ Conjecture 6.2 remains open in general.
 
 ## Verify
 
 ```bash
-lake build Conjectures.Mohar.General.MoharAllD Conjectures.Mohar.General.MoharTheorem Conjectures.Mohar.D4.Main Conjectures.Mohar.Extensions.Conjecture64Disproof Conjectures.Mohar.Extensions.Conjecture64Connected Conjectures.Mohar.Extensions.Conjecture62Girth Conjectures.Mohar.Extensions.Conjecture62Extensions Conjectures.Mohar.Extensions.NonProjectivePlaneGaps \
-  Conjectures.Mohar.LocalCertificates
+lake build FormalChemResearch.MoharMedians.Main FormalChemResearch.MoharMedians.Audit
+python3 -B scripts/verify.py mohar-median-eigenvalues --in-tree-only
 ```
 
 ### Local theorem audit
 
-Run these from the repository root after building. Each audit uses the module that owns the declaration; importing it through `LocalCertificates` does not change ownership.
+All 109 audited declarations are recorded in [`Audit.lean`](../../lean/FormalChemResearch/MoharMedians/Audit.lean). The 45 local public theorems are listed below by module with source links; paths are relative to `lean/FormalChemResearch/MoharMedians/`.
 
 <details>
-<summary>Extensions/AverageDegree.lean — 5 public theorems</summary>
+<summary>Extensions/AverageDegree.lean — 5 public theorem(s)</summary>
 
-[fourMoment_obstruction](../../lean/Conjectures/Mohar/Extensions/AverageDegree.lean#L18) · [exists_small_eigenvalue](../../lean/Conjectures/Mohar/Extensions/AverageDegree.lean#L95) · [min_abs_le_average](../../lean/Conjectures/Mohar/Extensions/AverageDegree.lean#L183) · [bipartite_average_medians](../../lean/Conjectures/Mohar/Extensions/AverageDegree.lean#L222) · [independent_average_medians](../../lean/Conjectures/Mohar/Extensions/AverageDegree.lean#L253)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.AverageDegree \
-  MoharExtensions.fourMoment_obstruction \
-  MoharExtensions.exists_small_eigenvalue \
-  MoharExtensions.min_abs_le_average \
-  MoharExtensions.bipartite_average_medians \
-  MoharExtensions.independent_average_medians
-```
+[fourMoment_obstruction](../../lean/FormalChemResearch/MoharMedians/Extensions/AverageDegree.lean#L22) · [exists_small_eigenvalue](../../lean/FormalChemResearch/MoharMedians/Extensions/AverageDegree.lean#L99) · [min_abs_le_average](../../lean/FormalChemResearch/MoharMedians/Extensions/AverageDegree.lean#L187) · [bipartite_average_medians](../../lean/FormalChemResearch/MoharMedians/Extensions/AverageDegree.lean#L202) · [independent_average_medians](../../lean/FormalChemResearch/MoharMedians/Extensions/AverageDegree.lean#L233)
 
 </details>
 
 <details>
-<summary>Extensions/BoundedPool11.lean — 2 public theorems</summary>
+<summary>Extensions/BoundedPool11.lean — 2 public theorem(s)</summary>
 
-[bounded11_properties](../../lean/Conjectures/Mohar/Extensions/BoundedPool11.lean#L118) · [augmented_interval_11](../../lean/Conjectures/Mohar/Extensions/BoundedPool11.lean#L121)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.BoundedPool11 \
-  MoharGeneral.Primal.bounded11_properties \
-  MoharGeneral.Primal.augmented_interval_11
-```
+[bounded11_properties](../../lean/FormalChemResearch/MoharMedians/Extensions/BoundedPool11.lean#L122) · [augmented_interval_11](../../lean/FormalChemResearch/MoharMedians/Extensions/BoundedPool11.lean#L125)
 
 </details>
 
 <details>
-<summary>Extensions/BoundedPool7.lean — 2 public theorems</summary>
+<summary>Extensions/BoundedPool7.lean — 2 public theorem(s)</summary>
 
-[bounded7_properties](../../lean/Conjectures/Mohar/Extensions/BoundedPool7.lean#L131) · [augmented_interval_7](../../lean/Conjectures/Mohar/Extensions/BoundedPool7.lean#L134)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.BoundedPool7 \
-  MoharGeneral.Primal.bounded7_properties \
-  MoharGeneral.Primal.augmented_interval_7
-```
+[bounded7_properties](../../lean/FormalChemResearch/MoharMedians/Extensions/BoundedPool7.lean#L135) · [augmented_interval_7](../../lean/FormalChemResearch/MoharMedians/Extensions/BoundedPool7.lean#L138)
 
 </details>
 
 <details>
-<summary>Extensions/CombinedDefect.lean — 3 public theorems</summary>
+<summary>Extensions/CombinedDefect.lean — 3 public theorem(s)</summary>
 
-[sixth_combined](../../lean/Conjectures/Mohar/Extensions/CombinedDefect.lean#L513) · [mohar_d7_low_triangle_gaps](../../lean/Conjectures/Mohar/Extensions/CombinedDefect.lean#L542) · [mohar_d11_low_triangle_gaps](../../lean/Conjectures/Mohar/Extensions/CombinedDefect.lean#L553)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.CombinedDefect \
-  MoharGeneral.Laplacian.sixth_combined \
-  MoharGeneral.mohar_d7_low_triangle_gaps \
-  MoharGeneral.mohar_d11_low_triangle_gaps
-```
+[sixth_combined](../../lean/FormalChemResearch/MoharMedians/Extensions/CombinedDefect.lean#L513) · [mohar_d7_low_triangle_gaps](../../lean/FormalChemResearch/MoharMedians/Extensions/CombinedDefect.lean#L542) · [mohar_d11_low_triangle_gaps](../../lean/FormalChemResearch/MoharMedians/Extensions/CombinedDefect.lean#L553)
 
 </details>
 
 <details>
-<summary>Extensions/HighTriangle.lean — 1 public theorem</summary>
+<summary>Extensions/HighTriangle.lean — 1 public theorem(s)</summary>
 
-[high_sound](../../lean/Conjectures/Mohar/Extensions/HighTriangle.lean#L66)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.HighTriangle \
-  MoharGeneral.Reflective.high_sound
-```
+[high_sound](../../lean/FormalChemResearch/MoharMedians/Extensions/HighTriangle.lean#L67)
 
 </details>
 
 <details>
-<summary>Extensions/HighTriangle11.lean — 1 public theorem</summary>
+<summary>Extensions/HighTriangle11.lean — 1 public theorem(s)</summary>
 
-[mohar_d11_high_triangle_gap](../../lean/Conjectures/Mohar/Extensions/HighTriangle11.lean#L64)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.HighTriangle11 \
-  MoharGeneral.mohar_d11_high_triangle_gap
-```
+[mohar_d11_high_triangle_gap](../../lean/FormalChemResearch/MoharMedians/Extensions/HighTriangle11.lean#L68)
 
 </details>
 
 <details>
-<summary>Extensions/HighTriangle7.lean — 1 public theorem</summary>
+<summary>Extensions/HighTriangle7.lean — 1 public theorem(s)</summary>
 
-[mohar_d7_high_triangle_gap](../../lean/Conjectures/Mohar/Extensions/HighTriangle7.lean#L115)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.HighTriangle7 \
-  MoharGeneral.mohar_d7_high_triangle_gap
-```
+[mohar_d7_high_triangle_gap](../../lean/FormalChemResearch/MoharMedians/Extensions/HighTriangle7.lean#L119)
 
 </details>
 
 <details>
-<summary>Extensions/LaplacianBound.lean — 1 public theorem</summary>
+<summary>Extensions/LaplacianBound.lean — 1 public theorem(s)</summary>
 
-[sixth_trace_lower](../../lean/Conjectures/Mohar/Extensions/LaplacianBound.lean#L315)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.LaplacianBound \
-  MoharGeneral.Laplacian.sixth_trace_lower
-```
+[sixth_trace_lower](../../lean/FormalChemResearch/MoharMedians/Extensions/LaplacianBound.lean#L319)
 
 </details>
 
 <details>
-<summary>Extensions/Primal.lean — 2 public theorems</summary>
+<summary>Extensions/Primal.lean — 2 public theorem(s)</summary>
 
-[check_sound](../../lean/Conjectures/Mohar/Extensions/Primal.lean#L229) · [feasible_interval](../../lean/Conjectures/Mohar/Extensions/Primal.lean#L279)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.Primal \
-  MoharGeneral.Primal.check_sound \
-  MoharGeneral.Primal.feasible_interval
-```
+[check_sound](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal.lean#L232) · [feasible_interval](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal.lean#L282)
 
 </details>
 
 <details>
-<summary>Extensions/Primal11.lean — 4 public theorems</summary>
+<summary>Extensions/Primal11.lean — 4 public theorem(s)</summary>
 
-[interior11_feasible](../../lean/Conjectures/Mohar/Extensions/Primal11.lean#L162) · [upper11_feasible](../../lean/Conjectures/Mohar/Extensions/Primal11.lean#L278) · [lower11_feasible](../../lean/Conjectures/Mohar/Extensions/Primal11.lean#L395) · [mid_triangle_11](../../lean/Conjectures/Mohar/Extensions/Primal11.lean#L399)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.Primal11 \
-  MoharGeneral.Primal.interior11_feasible \
-  MoharGeneral.Primal.upper11_feasible \
-  MoharGeneral.Primal.lower11_feasible \
-  MoharGeneral.Primal.mid_triangle_11
-```
+[interior11_feasible](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal11.lean#L166) · [upper11_feasible](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal11.lean#L282) · [lower11_feasible](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal11.lean#L399) · [mid_triangle_11](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal11.lean#L403)
 
 </details>
 
 <details>
-<summary>Extensions/Primal7.lean — 4 public theorems</summary>
+<summary>Extensions/Primal7.lean — 4 public theorem(s)</summary>
 
-[interior7_feasible](../../lean/Conjectures/Mohar/Extensions/Primal7.lean#L192) · [upper7_feasible](../../lean/Conjectures/Mohar/Extensions/Primal7.lean#L326) · [lower7_feasible](../../lean/Conjectures/Mohar/Extensions/Primal7.lean#L456) · [mid_triangle_7](../../lean/Conjectures/Mohar/Extensions/Primal7.lean#L460)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.Primal7 \
-  MoharGeneral.Primal.interior7_feasible \
-  MoharGeneral.Primal.upper7_feasible \
-  MoharGeneral.Primal.lower7_feasible \
-  MoharGeneral.Primal.mid_triangle_7
-```
+[interior7_feasible](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal7.lean#L196) · [upper7_feasible](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal7.lean#L330) · [lower7_feasible](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal7.lean#L460) · [mid_triangle_7](../../lean/FormalChemResearch/MoharMedians/Extensions/Primal7.lean#L464)
 
 </details>
 
 <details>
-<summary>Extensions/PrimalPool.lean — 2 public theorems</summary>
+<summary>Extensions/PrimalPool.lean — 2 public theorem(s)</summary>
 
-[bounded_sound](../../lean/Conjectures/Mohar/Extensions/PrimalPool.lean#L22) · [add_bounded](../../lean/Conjectures/Mohar/Extensions/PrimalPool.lean#L38)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.PrimalPool \
-  MoharGeneral.Primal.bounded_sound \
-  MoharGeneral.Primal.add_bounded
-```
+[bounded_sound](../../lean/FormalChemResearch/MoharMedians/Extensions/PrimalPool.lean#L25) · [add_bounded](../../lean/FormalChemResearch/MoharMedians/Extensions/PrimalPool.lean#L41)
 
 </details>
 
 <details>
-<summary>Extensions/Quartic78.lean — 8 public theorems</summary>
+<summary>Extensions/Quartic78.lean — 8 public theorem(s)</summary>
 
-[quartic78_regular](../../lean/Conjectures/Mohar/Extensions/Quartic78.lean#L109) · [quartic78_card](../../lean/Conjectures/Mohar/Extensions/Quartic78.lean#L173) · [quartic78_girth](../../lean/Conjectures/Mohar/Extensions/Quartic78.lean#L175) · [quartic78_nonbipartite](../../lean/Conjectures/Mohar/Extensions/Quartic78.lean#L201) · [quartic78_moments](../../lean/Conjectures/Mohar/Extensions/Quartic78.lean#L216) · [quartic78_no_majorant](../../lean/Conjectures/Mohar/Extensions/Quartic78.lean#L230) · [quartic78_connected](../../lean/Conjectures/Mohar/Extensions/Quartic78.lean#L242) · [quartic78_six_cycle](../../lean/Conjectures/Mohar/Extensions/Quartic78.lean#L253)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.Quartic78 \
-  MoharExtensions.quartic78_regular \
-  MoharExtensions.quartic78_card \
-  MoharExtensions.quartic78_girth \
-  MoharExtensions.quartic78_nonbipartite \
-  MoharExtensions.quartic78_moments \
-  MoharExtensions.quartic78_no_majorant \
-  MoharExtensions.quartic78_connected \
-  MoharExtensions.quartic78_six_cycle
-```
+[quartic78_regular](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean#L113) · [quartic78_card](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean#L177) · [quartic78_girth](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean#L179) · [quartic78_nonbipartite](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean#L205) · [quartic78_moments](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean#L220) · [quartic78_no_majorant](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean#L234) · [quartic78_connected](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean#L246) · [quartic78_six_cycle](../../lean/FormalChemResearch/MoharMedians/Extensions/Quartic78.lean#L257)
 
 </details>
 
 <details>
-<summary>Extensions/SixthDefect.lean — 5 public theorems</summary>
+<summary>Extensions/SixthDefect.lean — 5 public theorem(s)</summary>
 
-[sixth_weighted_laplacian](../../lean/Conjectures/Mohar/Extensions/SixthDefect.lean#L43) · [fourthSlack_nonneg](../../lean/Conjectures/Mohar/Extensions/SixthDefect.lean#L152) · [lower_gap_of_sixth_combined](../../lean/Conjectures/Mohar/Extensions/SixthDefect.lean#L205) · [d7_gaps_of_sixth_combined](../../lean/Conjectures/Mohar/Extensions/SixthDefect.lean#L259) · [d11_gaps_of_sixth_combined](../../lean/Conjectures/Mohar/Extensions/SixthDefect.lean#L308)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.SixthDefect \
-  MoharGeneral.sixth_weighted_laplacian \
-  MoharGeneral.fourthSlack_nonneg \
-  MoharGeneral.lower_gap_of_sixth_combined \
-  MoharGeneral.d7_gaps_of_sixth_combined \
-  MoharGeneral.d11_gaps_of_sixth_combined
-```
+[sixth_weighted_laplacian](../../lean/FormalChemResearch/MoharMedians/Extensions/SixthDefect.lean#L45) · [fourthSlack_nonneg](../../lean/FormalChemResearch/MoharMedians/Extensions/SixthDefect.lean#L154) · [lower_gap_of_sixth_combined](../../lean/FormalChemResearch/MoharMedians/Extensions/SixthDefect.lean#L207) · [d7_gaps_of_sixth_combined](../../lean/FormalChemResearch/MoharMedians/Extensions/SixthDefect.lean#L261) · [d11_gaps_of_sixth_combined](../../lean/FormalChemResearch/MoharMedians/Extensions/SixthDefect.lean#L310)
 
 </details>
 
 <details>
-<summary>Extensions/StarBridges.lean — 1 public theorem</summary>
+<summary>Extensions/StarBridges.lean — 1 public theorem(s)</summary>
 
-[star_bridge_exclusion](../../lean/Conjectures/Mohar/Extensions/StarBridges.lean#L300)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.StarBridges \
-  MoharExtensions.Star.star_bridge_exclusion
-```
+[star_bridge_exclusion](../../lean/FormalChemResearch/MoharMedians/Extensions/StarBridges.lean#L302)
 
 </details>
 
 <details>
-<summary>Extensions/StarInertia.lean — 1 public theorem</summary>
+<summary>Extensions/StarInertia.lean — 1 public theorem(s)</summary>
 
-[star_count](../../lean/Conjectures/Mohar/Extensions/StarInertia.lean#L186)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.Extensions.StarInertia \
-  MoharExtensions.Star.star_count
-```
+[star_count](../../lean/FormalChemResearch/MoharMedians/Extensions/StarInertia.lean#L188)
 
 </details>
 
 <details>
-<summary>LocalCertificates.lean — 2 public theorems</summary>
+<summary>LocalCertificates.lean — 2 public theorem(s)</summary>
 
-[sixth_moment_defects](../../lean/Conjectures/Mohar/LocalCertificates.lean#L16) · [quartic78_matching_measures](../../lean/Conjectures/Mohar/LocalCertificates.lean#L34)
-
-```bash
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.Mohar.LocalCertificates \
-  MoharGeneral.sixth_moment_defects \
-  MoharExtensions.quartic78_matching_measures
-```
+[sixth_moment_defects](../../lean/FormalChemResearch/MoharMedians/LocalCertificates.lean#L20) · [quartic78_matching_measures](../../lean/FormalChemResearch/MoharMedians/LocalCertificates.lean#L38)
 
 </details>
 
@@ -296,6 +166,6 @@ bash scripts/verify_axioms.sh --profile standard_only \
 
 ## See also
 
-Lean sources: [`lean/Conjectures/Mohar/`](../../lean/Conjectures/Mohar/).
+- Lean sources: [`lean/FormalChemResearch/MoharMedians/`](../../lean/FormalChemResearch/MoharMedians/)
 - Repository overview: [`README.md`](../../README.md) · [`README.zh-CN.md`](../../README.zh-CN.md)
 - Architecture and reproducibility: [`docs/ARCHITECTURE.md`](../../docs/ARCHITECTURE.md) · [`docs/REPRODUCIBILITY.md`](../../docs/REPRODUCIBILITY.md)

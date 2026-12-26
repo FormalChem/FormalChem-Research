@@ -86,18 +86,23 @@ parameters; the decimal evaluations are outside the Lean kernel.}
 \toprule
 Module & Content & Declarations & Status\\
 \midrule
-\texttt{Core} & Lemma I.C0, Theorems I.C1--I.C2, parametrization & 5 & verified\\
-\texttt{CompatOER} & Theorem I.C3 and four-step OER bridge & 3 & verified\\
-\texttt{SabatierLSR} & Theorems I.1A, I.1A-het, I.1B & 18 & verified\\
-\texttt{TafelNoGo} & Theorems I.2A, I.2B, I.2C & 16 & verified\\
-\texttt{NonlinearCO2RR} & Theorems I.3A, I.3B, I.3C & 9 & verified\\
+\texttt{Common} & I.C0--I.C2, shared unicyclic and Christiansen infrastructure & 38 & verified\\
+\texttt{Part1CompatOER} & Theorem I.C3 and four-step OER bridge & 4 & verified\\
+\texttt{Part1Sabatier} & Theorems I.1A, I.1A-het & 32 & verified\\
+\texttt{Part1SabatierOER} & Theorem I.1B & 21 & verified\\
+\texttt{Part1TafelCore} & Theorems I.2A, I.2B & 52 & verified\\
+\texttt{Part1TafelParallel} & Theorem I.2C & 18 & verified\\
+\texttt{Part1CO2RRCore} & Theorems I.3A, I.3B & 47 & verified\\
+\texttt{Part1CO2RRBV} & Theorem I.3C (Butler--Volmer rates) & 41 & verified\\
+\texttt{Part1CO2RRBVElasticity} & Theorem I.3C (elasticity identity) & 45 & verified\\
 \midrule
-\texttt{Statement} & Top-level index (single audit target) & 51 & verified\\
+\texttt{Main} & Top-level statement index (51 exports; single audit target) & 51 & verified\\
 \bottomrule
 \end{tabular}
 \caption{\textbf{Machine-verification audit of Part~I.} All 51 top-level
-declarations in \texttt{Statement.lean} ($5+3+18+16+9=51$) compile with
-\texttt{-DwarningAsError=true}, zero \texttt{sorry}/\texttt{admitAx}, and
+statements in \texttt{Main.lean} ($8+3+8+8+4+8+4+8$ for the five theorem
+families and the compatibility statements, re-exported from the \texttt{Part1*}
+modules) compile with \texttt{warningAsError = true}, zero \texttt{sorry}/\texttt{admitAx}, and
 standard axioms only (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}). ``Verified'' applies to the formal statements and proofs;
 numerical curves in Figs.~\ref{fig:I-1}--\ref{fig:I-3} are computed separately
@@ -105,18 +110,23 @@ in double precision from the certified closed forms.}
 \label{tab:audit}
 \end{table}
 
-The index file \texttt{Statement.lean} (in
-\path{lean/Conjectures/ElectrocatalysisGlobalLimits/}) re-exports all 51
-top-level declarations under namespace
-\path{Conjectures.ElectrocatalysisGlobalLimits.Statement} (prefix omitted below).
-Auditing via \path{scripts/verify_axioms.sh} confirms compilation in
-Lean~4.36.0 on Mathlib with \texttt{-DwarningAsError=true}, zero \texttt{sorry}
+The index module \texttt{Main.lean} (in
+\path{lean/FormalChemResearch/ElectrocatalysisLimits/}) re-exports all 51
+top-level statements under namespace
+\path{FormalChemResearch.ElectrocatalysisLimits} (prefix omitted below).
+Auditing via \path{Audit.lean} (197 \texttt{\#print axioms} directives) and
+\path{python3 -B scripts/verify.py electrocatalysis-limits --in-tree-only} confirms compilation in
+Lean~4.36.0 on Mathlib with \texttt{warningAsError = true}, zero \texttt{sorry}
 or \texttt{admitAx}, and sole axiom footprint
-\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. The six
-modules of this suite total 4{,}826 lines: \texttt{Core.lean} (337),
-\texttt{CompatOER.lean} (71), \texttt{SabatierLSR.lean} (1{,}014),
-\texttt{TafelNoGo.lean} (1{,}076), \texttt{NonlinearCO2RR.lean} (1{,}946), and
-\texttt{Statement.lean} (382).
+\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. The suite
+is built natively on \texttt{chemlib@v0.29.0} + \texttt{FormalChem@v0.6.3} +
+Lean~4.36.0 / Mathlib~v4.36.0. The eight \texttt{Part1*} modules total 4{,}294
+lines: \texttt{Part1CO2RRBV.lean} (575), \texttt{Part1CO2RRBVElasticity.lean}
+(689), \texttt{Part1CO2RRCore.lean} (719), \texttt{Part1CompatOER.lean} (119),
+\texttt{Part1Sabatier.lean} (488), \texttt{Part1SabatierOER.lean} (562),
+\texttt{Part1TafelCore.lean} (716), and \texttt{Part1TafelParallel.lean} (426);
+the shared \texttt{Common.lean} (408 lines) supplies I.C0--I.C2, and
+\texttt{Main.lean} (433 lines) holds the 51 exported statements.
 
 {\footnotesize
 \renewcommand{\arraystretch}{0.88}

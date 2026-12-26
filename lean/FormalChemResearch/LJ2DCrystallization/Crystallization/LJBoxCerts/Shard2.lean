@@ -1,0 +1,14 @@
+module
+
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part1
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part2
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part3
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part4
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part5
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part6
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part7
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part8
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part9
+public import FormalChemResearch.LJ2DCrystallization.Crystallization.LJBoxCerts.Shard2.Part10
+
+@[expose] public section

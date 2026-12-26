@@ -13,9 +13,9 @@
   \]
   内，中心值约为 $-24.113360433647181097\ldots$。Lean 侧是**条件健全性总装**：主定理显式接收 `Replay Y R K basis` 前提，**Lean 内核内没有构造 `Replay` 项**；五层数值算术由公开、无求解器、纯 Python 标准库的精确有理全盒验证器 `verify_lj9.py` 基于 Zenodo 归档完成。
 
-**合并后的关键数学闭环。** 在原独立 $\mathrm{LJ}_9$ 预印本中，唯一上游数学前提是保守界 $L_8\ge -19821489193/10^9$。在本合并旗舰中，Part I 的 100% 纯 Lean 4 无条件 $\mathrm{LJ}_8$ 定理（认证能量下端点 $-19.821489192154760636\ldots > -19.821489193$，裕度约 $8.45239\times10^{-10}$）连同已由纯 Lean 4 证毕的 $L_5,L_6,L_7$，**在数学证明与 Python 重放所用常数层面消除了原 $\mathrm{LJ}_9$ 唯一上游前提 $L_8$**，从而使整篇论文的 $\mathrm{LJ}_8$ 与 $\mathrm{LJ}_9$ 均实现**零外部数学前提**。这不是 Lean 内核中的跨模块实例化：`Conjectures.LJ9GlobalMin` 不导入 `Conjectures.LJ8GlobalMin`，其 `deletion_bound` 仍以显式前提 `hl` 接收子团簇下界，内核中也不构造 `Replay` 项。两层验证口径绝不可混淆：Part I 是完整内核证明；Part II 仍是 Lean 条件总装加不嵌入内核的精确有理重放——**严禁把 $\mathrm{LJ}_9$ 写成纯 Lean 内核证明。**
+**合并后的关键数学闭环。** 在原独立 $\mathrm{LJ}_9$ 预印本中，唯一上游数学前提是保守界 $L_8\ge -19821489193/10^9$。在本合并旗舰中，Part I 的 100% 纯 Lean 4 无条件 $\mathrm{LJ}_8$ 定理（认证能量下端点 $-19.821489192154760636\ldots > -19.821489193$，裕度约 $8.45239\times10^{-10}$）连同已由纯 Lean 4 证毕的 $L_5,L_6,L_7$，**在数学证明与 Python 重放所用常数层面消除了原 $\mathrm{LJ}_9$ 唯一上游前提 $L_8$**，从而使整篇论文的 $\mathrm{LJ}_8$ 与 $\mathrm{LJ}_9$ 均实现**零外部数学前提**。这不是 Lean 内核中的跨模块实例化：`LJ9.lean` 不导入任何 `Pure3DLJ8` 或 `UnconditionalSubclusters` 模块，其 `deletion_bound` 仍以显式前提 `hl` 接收子团簇下界（`deletion_bound_with_lj8` 把 Part I 总装结论作为显式参数 `hLJ8` 接收，只在外部重放入口 `Unconditional.lj9_deletion_bound_v4_unconditional` 中消去），内核中也不构造 `Replay` 项。两层验证口径绝不可混淆：Part I 是完整内核证明；Part II 仍是 Lean 条件总装加不嵌入内核的精确有理重放——**严禁把 $\mathrm{LJ}_9$ 写成纯 Lean 内核证明。**
 
-[论文 PDF](paper/main.pdf)（共 55 页） · [TeX 源码](paper/main.tex) · [English guide](README.md) · [LJ8 Lean 4 源码](../../lean/Conjectures/LJ8GlobalMin/) · [LJ9 Lean 4 源码](../../lean/Conjectures/LJ9GlobalMin/)
+[论文 PDF](paper/main.pdf)（共 57 页） · [TeX 源码](paper/main.tex) · [English guide](README.md) · [v4 Lean 源码](../../lean/FormalChemResearch/LJ8GlobalMin/)（LJ8 与 LJ9 同属一个包：465 模块 / 150,043 行 / 1,860 定理 / 89 条 `#print axioms` 条目；`chemlib@v0.29.0` + `FormalChem@v0.6.3` + `Lean 4.36.0`） · [LJ9 模块](../../lean/FormalChemResearch/LJ8GlobalMin/Unconditional/LJ9/)
 
 ## 整合来源
 
@@ -28,17 +28,19 @@
 
 ## Part I：$\mathrm{LJ}_8$（100% Full Lean Kernel）验证内容
 
-主仓源码库存为 208 个模块 / 140,826 行（不含 5 行纯 import 的 `Main.lean`；`lean/Conjectures/LJ8GlobalMin/` 全目录共 209 个 `.lean` 文件 / 140,831 行）：
+v4 仓内包 `lean/FormalChemResearch/LJ8GlobalMin/` 共 **465 个模块 / 150,043 行 / 1,860 条定理与引理**，构建于 `chemlib@v0.29.0`、`FormalChem@v0.6.3`、`mathlib@v4.36.0` 与 Lean 4.36.0；`Audit.lean` 含 **89 条 `#print axioms` 条目**（全部仅标准公理）。共享底座 `FormalChemResearch.Common.Clusters`（9 模块 / 3,593 行 / 243 定理）与 LJ2D、Morse8 研究共用。
 
-- **4 个登记核心模块**（`LJ8SoundnessKernel`、`LJ8UpperAndSeparation`、`LJ8SparseGraphExclusion`、`LJ8RigidityUniqueness`），3,634 行，导出 78 条经内核验证的定理。
-- **85 个无条件三维子团簇模块**（`Pure3DSubclusters` 15 个 / 1,271 行，`Pure3DLJ6` 14 个 / 1,789 行，`Pure3DLJ7` 56 个 / 8,344 行；合计 11,404 行，0.703 CPUh）以及 `UnconditionalSubclusters.lean`（66 行），在内核中证明 $L_5,L_6,L_7$ 与次水平集分离界。
-- **118 个 `Pure3DLJ8` 核心模块**，125,722 行：`Diameter`、`Attainment`、`StationarySeparation` 及 6 个配套模块、`Deletion`、`Rigidity`（16 个模块）、`Census`（16 个）、`OutsideRow`、`CandidateFull`（35 个）、`Assembly` 与共享重放基础设施。
+- **包根 17 个 Stage 1 模块**（`Model`、`PairBounds`、`Forces`、`Cuts`、`Lift`、`Scalar`、`Graph`、`Witness`、`Sublevel`、`Checker`、`Rigidity`、`Assembly`、`SubclusterFloors`、`Bridge`、`LJ9`、`Main`、`Audit`），4,510 行，216 条定理。
+- **`Unconditional/` 下 444 个迁移的无条件模块**，145,057 行，1,579 条定理：`Pure3DSubclusters`（14 / 1,297 / 81）、`Pure3DLJ6`（13 / 1,812 / 110）、`Pure3DLJ7`（57 / 8,563 / 202）、`Pure3DLJ8`（331 / 128,904 / 876）、`LJ8SoundnessKernel`、`LJ8UpperAndSeparation`、`LJ8SparseGraphExclusion`、`LJ8RigidityUniqueness`、`UnconditionalSubclusters`、`Support`、`LJ9` 与顶层导出。
+- **`Replay/` 下 3 个重放框架模块**，461 行，65 条定理（`CompactReplay`、`OrderRows`、`Weights`），模板 `Unconditional.lean.in`，以及六个 Python 脚本（`verify.py`、`generate.py`、`geometry.py`、`refit.py`、`build.py`、`audit.py`）；另有 `tools/` 下一个试点模块（15 行）。
 
-`Pure3DLJ8.Assembly` 导入闭包含 **90 个 `Pure3DLJ8` 模块**，`Conjectures` 总闭包 **186 个模块**：另含 4 个核心模块、85 个子团簇模块、1 个导出模块与 6 个 `MorseAnd2DLJ` 支持模块。其余 `Pure3DLJ8` 源码模块为主仓内试点树与共享重放基础设施，不被总装导入。
-
-非候选树由不可信的生成脚本 `studies/lj8-global-optimality/workspaces/Pure3DLJ8Replay/verify.py` 基于公开 Zenodo v2 证书归档生成 Lean 证明项，再由真实 Lean 4.36.0 内核独立编译并逐项复核每个行、标量界、残差、分裂与叶。生成器**不可信**：它会对归档权重执行筛选、重新量化、残差吸收与 LP 重拟合；归档的 $2^{-44}$、$2^{-88}$ 缩放只是生成器约定，不是内核常数。候选外域使用固定的向外舍入有理行，其在参考误差至少为 $D_{\max}$ 的每个构型上的有效性由 Lean 直接证明。
+非候选树由不可信的生成脚本 `lean/FormalChemResearch/LJ8GlobalMin/Replay/verify.py` 基于公开 Zenodo v2 证书归档生成 Lean 证明项，再由真实 Lean 4.36.0 内核独立编译并逐项复核每个行、标量界、残差、分裂与叶。生成器**不可信**：它会对归档权重执行筛选、重新量化、残差吸收与 LP 重拟合；归档的 $2^{-44}$、$2^{-88}$ 缩放只是生成器约定，不是内核常数。候选外域使用固定的向外舍入有理行，其在参考误差至少为 $D_{\max}$ 的每个构型上的有效性由 Lean 直接证明。
 
 两组审计数据严格分列，不可混写。
+
+**v4 端到端 1,055 树重放（`Replay/verify.py`）：** v4 重放驱动已在干净外部重放根上端到端实跑：**1,055/1,055** 棵归档树全部重新生成并经内核复核（8,597 节点、4,826 叶 = 4,785 dual + 22 Farkas + 19 序矛盾、3,771 次分裂；0 禁止构造、0 非标准公理、0 运行期依赖；26.33 CPU 小时，墙钟 6,580 s，32 路并行）。v4 合并审计覆盖 **2,061 个模块 / 166,688 条声明**，四个目标（`AllNonCandidate.all_1055_non_candidate_excluded`、`Unconditional.lj8_global_optimality_and_uniqueness_unconditional`、`Unconditional.lj8_global_optimality_and_uniqueness_v4_unconditional`、`Unconditional.lj9_deletion_bound_v4_unconditional`）均报告 `trees=1055`、`runtime_dependencies=0`、`nonstandard=0`，公理为 `[propext, Classical.choice, Quot.sound]`。
+
+以下两组 v3 审计数据仅作沿革保留，数值不可与 v4 数据混写。
 
 **完整 1,055 树独立编译（commit `c9133c97`）：**
 
@@ -54,12 +56,12 @@
 | 非标准公理 / 禁止构造 | **0** / **0** |
 | 审计公理行 | `Lean.collectAxioms modules=1778 declarations=156995 trees=1055 axioms=#[propext, Classical.choice, Quot.sound] nonstandard=0` |
 
-**主干无条件入口审计（commit `126a6621`）：**
+**v3 主干无条件入口审计（commit `126a6621`）：**
 
 | 验证项 | 结果 |
 |---|---|
 | 工作区 | `Pure3DLJ8Replay/` 共 **11 个文件 / 1,285 行**，含 22 行的 `Unconditional.lean` |
-| 暂存闭包 | `Assembly` 导入闭包：90 个 `Pure3DLJ8` 模块，`Conjectures` 总闭包 186 个模块 |
+| 暂存闭包 | v3 `Assembly` 导入闭包：90 个 `Pure3DLJ8` 模块，共 186 个模块 |
 | 复用产物 | 复用既有树 `.olean` 与 `Assembly` 缓存；编译 `Unconditional.lean` 4.35 s，运行审计 67.95 s |
 | 审计模块 / 声明 | **1,854** 个模块 / **165,310** 条声明 |
 | 定理依赖 | 非候选定理 **155,026**；无条件定理 **163,187** |
@@ -92,12 +94,12 @@ Li (2026, arXiv:2611.37098v1) 在小团簇能量界与直径端点方法上的�
 
 ### Lean 4.36 健全性总装
 
-`lean/Conjectures/LJ9GlobalMin/` 共 **6 个模块 / 782 行 / 38 条公开定理声明**（另有 12 条私有引理）：`LJ9UpperAndWitness.lean`（84 行）、`RouteS2Separation.lean`（416 行）、`LJ9WeakGraph.lean`（136 行）、`LJ9AttainmentAndAssembly.lean`（103 行）、`Main.lean`（2 行）、`Audit.lean`（41 行）。源码不含 `sorry`、`native_decide` 或公理声明；`Audit.lean` 要求每条声明仅依赖 `{propext, Classical.choice, Quot.sound}`。编译命令：`lake build Conjectures.LJ9GlobalMin.Main`（构建入口导入的 5 个 LJ9 套件模块，即除 `Audit.lean` 外的全部套件模块）与 `lake build Conjectures.LJ9GlobalMin.Audit`（加入第 6 个模块 `Audit.lean`，审计全部 6 个模块）。
+v4 的 Part II Lean 套件位于 `FormalChemResearch.LJ8GlobalMin` 包内：顶层 `LJ9.lean`（350 行，15 条定理，命名空间 `FormalChemResearch.LJ9GlobalMin`）与迁移的 `Unconditional/LJ9/` 层（5 个模块，760 行，49 条定理，命名空间 `LJ9GlobalMin`）：`LJ9UpperAndWitness.lean`（89 行，6 条定理）、`RouteS2Separation.lean`（414 行，28 条定理）、`LJ9WeakGraph.lean`（141 行，11 条定理）、`LJ9AttainmentAndAssembly.lean`（108 行，4 条定理）、`Main.lean`（8 行，0 条定理）。源码不含 `sorry`、`native_decide` 或公理声明；包级 `Audit.lean` 含 89 条 `#print axioms` 条目（其中顶层 `LJ9.lean` 主定理 6 条、迁移 `Unconditional/LJ9/` 主定理 12 条），要求每条声明仅依赖 `{propext, Classical.choice, Quot.sound}`。编译与审计整包：`lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit` 或 `python3 -B scripts/verify.py lj8-global-optimality --in-tree-only`。
 
 **严格边界（不可夸大）：**
 
 - 主定理 `lj9_global_optimality_and_uniqueness` 形式为 `Replay Y R K basis → …`；Lean 内核内**没有构造 `Replay` 项**。独立纯 Python 标准库验证器核验用于满足这些字段的数学证书，Lean 内核核验的是蕴含关系。
-- `Conjectures.LJ9GlobalMin` 不导入 `Conjectures.LJ8GlobalMin` 的任何模块；弱图删点定理 `deletion_bound` 仍以显式子团簇下界前提 `hl` 为条件。$L_5,L_6,L_7,L_8$ 是 Part I 中的纯 Lean 定理，用于数学论证与 Python 重放，并未在 LJ9 的 Lean 模块中实例化。
+- `LJ9.lean` 不导入任何 `Pure3DLJ8` 或 `UnconditionalSubclusters` 模块；弱图删点定理 `deletion_bound` 仍以显式子团簇下界前提 `hl` 为条件，`deletion_bound_with_lj8` 从迁移的无条件子团簇下界消去 `L7`/`L6`，并把 Part I 总装结论作为显式参数 `hLJ8` 接收（只在外部重放入口 `Unconditional.lj9_deletion_bound_v4_unconditional` 中消去）。$L_5,L_6,L_7,L_8$ 是 Part I 中的纯 Lean 定理，用于数学论证与 Python 重放，并未在 LJ9 的 Lean 模块中实例化。
 - `Bounds` 量词覆盖原点钉扎（等价于中心化）无碰撞**整个子水平集**，不只驻点集。紧致性可使用纯能量一致间距 $q_{ij}>1/2$ 与纯能量直径界 $D_9=623/256$；更紧的驻点分离 $r_{\min}=4479/5000$ 是第 1 层驻点结果，不是全子水平集界，只用于排除层。
 - 区域能量下界 $-24.103360433662242\ldots$（分离排除分支）与 $-24.11310786046397\ldots$（直径违例区域）是被排除区域上构型的能量下界，不是 $E_9$ 的全局下界；它们严格大于 $U_9$，故排除相应区域。
 - 真实驻点 $Y$ 的点群独立于见证坐标认证：在规范标号下，由 $\sigma_1=(0\,1)(2\,3)(6\,7)$ 与 $\sigma_2=(0\,2)(1\,3)(4\,5)$ 生成的 4 个图自同构全部通过 `core/localization.py` 的有序作用包含检查（重排后的距离区间落入以 160-bit 中心为中心、半宽 $2^{-40}$ 的 Krawczyk 盒）；固定三元组 $\{4,5,8\}$ 与 $\{6,7,8\}$ 不共线且 $|\operatorname{Aut}(G)|=4$，故点群恰为阶 4 的 $C_{2v}$。
@@ -119,47 +121,40 @@ Li (2026, arXiv:2611.37098v1) 在小团簇能量界与直径端点方法上的�
 
 ### $\mathrm{LJ}_9$ 信任边界与 $L_8$ 闭环
 
-$N\le7$ 的三个子团簇下界 $L_5\ge-71123847/7812500$、$L_6=-3267/257$、$L_7\ge-165053841681/10^{10}$ 已在 Part I 的 `Conjectures.LJ8GlobalMin`（`Pure3DSubclusters`、`Pure3DLJ6`、`Pure3DLJ7`、`UnconditionalSubclusters`）中由纯 Lean 无条件证毕；不再依赖 Li (2026) 的任何小团簇常数。原独立 $\mathrm{LJ}_9$ 论文唯一的上游数学前提 $L_8\ge-19821489193/10^9$，现已在数学证明与 Python 重放所用常数层面由 Part I 的纯 Lean 定理消除：认证下端点 $-19.821489192154760636229140601244399040831505628955$ 比 $L_8=-19.821489193$ 高约 $8.45239\times10^{-10}$（合并版定理 2.1）。因此 $\mathrm{LJ}_8$ 与 $\mathrm{LJ}_9$ 均零外部数学前提。`LJ9GlobalMin` 不导入或实例化 `LJ8GlobalMin`，删点界仍以显式前提 `hl` 为条件，且内核不构造 `Replay` 项；Part II 的信任边界仍是 Lean 4.36 条件总装加精确有理重放。
+$N\le7$ 的三个子团簇下界 $L_5\ge-71123847/7812500$、$L_6=-3267/257$、$L_7\ge-165053841681/10^{10}$ 已在 Part I 的 `FormalChemResearch.LJ8GlobalMin`（`Unconditional/` 层：`Pure3DSubclusters`、`Pure3DLJ6`、`Pure3DLJ7`、`UnconditionalSubclusters`）中由纯 Lean 无条件证毕；不再依赖 Li (2026) 的任何小团簇常数。原独立 $\mathrm{LJ}_9$ 论文唯一的上游数学前提 $L_8\ge-19821489193/10^9$，现已在数学证明与 Python 重放所用常数层面由 Part I 的纯 Lean 定理消除：认证下端点 $-19.821489192154760636229140601244399040831505628955$ 比 $L_8=-19.821489193$ 高约 $8.45239\times10^{-10}$（合并版定理 2.1）。因此 $\mathrm{LJ}_8$ 与 $\mathrm{LJ}_9$ 均零外部数学前提。`LJ9` 模块不导入或实例化 Part I 的 `Pure3DLJ8` 或 `UnconditionalSubclusters` 模块，删点界仍以显式前提 `hl` 为条件，且内核不构造 `Replay` 项；Part II 的信任边界仍是 Lean 4.36 条件总装加精确有理重放。
 
 ## 目录内容
 
-- `paper/main.tex` — 合并版论文源码（共 55 页）；`paper/main.pdf` — 编译 PDF；`paper/references.bib` — 合并去重后的参考文献。
+- `paper/main.tex` — 合并版论文源码（共 57 页）；`paper/main.pdf` — 编译 PDF；`paper/references.bib` — 合并去重后的参考文献。
 - `paper/formalchem-paper.sty` — 与 `templates/formalchem-paper.sty` 逐字节一致的样式副本。
 - `paper/figures/` — 两篇合并的全部图源：`fig_unified_architecture.tex`（统一五层架构）、`fig_lj8_architecture.tex`（Part I 架构）、`fig_lj9_architecture.tex`（Part II 架构，$L_8$ 标为由 Part I 证明并在数学/重放常数层面消除外部前提；主定理以「Lean 条件总装 + Python 精确有理重放」组合样式标示）。
 - `README.md`、`README.zh-CN.md` — 本导读与英文导读。
-- `../../lean/Conjectures/LJ8GlobalMin/` — Part I Lean 4 源码（核心模块、85 个子团簇模块、`Pure3DLJ8`、`Assembly`、`UnconditionalSubclusters`）。
-- `../../lean/Conjectures/LJ9GlobalMin/` — Part II Lean 4 源码（六个模块：`LJ9UpperAndWitness.lean`、`RouteS2Separation.lean`、`LJ9WeakGraph.lean`、`LJ9AttainmentAndAssembly.lean`、`Main.lean`、`Audit.lean`）。
+- [`../../lean/FormalChemResearch/LJ8GlobalMin/`](../../lean/FormalChemResearch/LJ8GlobalMin/) — v4 Lean 包（Stage 1 根模块、`Unconditional/`、`Replay/`、`tools/`、`Audit.lean`）。
+- [`../../lean/FormalChemResearch/LJ8GlobalMin/LJ9.lean`](../../lean/FormalChemResearch/LJ8GlobalMin/LJ9.lean) 与 [`Unconditional/LJ9/`](../../lean/FormalChemResearch/LJ8GlobalMin/Unconditional/LJ9/) — Part II Lean 模块（`LJ9.lean`、`LJ9UpperAndWitness.lean`、`RouteS2Separation.lean`、`LJ9WeakGraph.lean`、`LJ9AttainmentAndAssembly.lean`、`Main.lean`）。
 
 ## 按问题阅读正文
 
-以下页码按最终编译 PDF（共 55 页）实测。
+以下页码按最终编译 PDF（共 57 页）实测。
 
-- **为什么需要五层架构、主定理是什么、$L_8$ 闭环如何消除外部前提？** §1（第 5–10 页），定理 1.1、图 1（第 7 页）、表 1（第 8 页）、表 2（第 9 页）、§1.3 $L_8$ 闭环（第 7 页）；§1.5 来源与路线图第 8–10 页。
-- **Part I — $\mathrm{LJ}_8$：** Part I 摘要与 §2 主定理与证明架构（图 2，第 13 页）第 11–14 页；§3 设定、存在性与形式总装第 14–15 页；§4 第 1 层见证、刚性与精确能量（表 3，第 16 页）第 15–19 页；§5 第 2 层分离与直径第 19–21 页；§6 第 3 层弱图普查第 22 页；§7 第 4 层非候选排除（表 4，第 24 页）第 23–24 页；§8 第 5 层候选外域与总装第 25 页；§9 形式验证、信任边界、审计与复现（表 5–7，第 26–28 页）第 25–28 页；§10 讨论第 29 页。
-- **Part II — $\mathrm{LJ}_9$：** Part II 摘要与 §11 主定理与证明架构（图 3，第 33 页）第 30–33 页；§12 设定、存在性与 Lean 总装接口第 33–36 页；§13 验证总览与信任边界（表 8–9，第 36–37 页）第 36–37 页；§14 第 1 层分离与直径（表 10，第 39 页）第 38–39 页；§15 第 2 层弱图普查（表 11，第 40 页）第 39–40 页；§16 第 3 层候选局部化、Krawczyk 区间、21 维刚性切片与粘合（表 12–13，第 40–42 页）第 40–42 页；§17 L4–L5 精确排除与阈值细化（表 14–15，第 43–44 页）第 42–45 页；§18 Lean 4 形式验证（表 16，第 45 页）第 45–46 页；§19 复现、归档与讨论第 46–48 页。
-- **附录：** A $\mathrm{LJ}_8$ 精确有理数据第 49 页；B $\mathrm{LJ}_8$ Lean 声明清单第 49–50 页；C $\mathrm{LJ}_9$ 精确有理数据第 51 页；D $\mathrm{LJ}_9$ 源码目录与重放映射第 51–52 页（表 17，第 52 页）；E $\mathrm{LJ}_9$ Lean 声明清单第 53–54 页；参考文献第 54–55 页。
+- **为什么需要五层架构、主定理是什么、$L_8$ 闭环如何消除外部前提？** §1（第 6–11 页），定理 1.1、图 1（第 8 页）、表 1（第 9 页）、表 2（第 10 页）、§1.3 $L_8$ 闭环；§1.5 来源与路线图第 9–11 页。
+- **Part I — $\mathrm{LJ}_8$：** Part I 摘要与 §2 主定理与证明架构（图 2，第 14 页）第 12–15 页；§3 设定、存在性与形式总装第 15–16 页；§4 第 1 层见证、刚性与精确能量（表 3，第 17 页）第 16–20 页；§5 第 2 层分离与直径第 20–23 页；§6 第 3 层弱图普查第 23 页；§7 第 4 层非候选排除（表 4，第 25 页）第 24–26 页；§8 第 5 层候选外域与总装第 26 页；§9 形式验证、信任边界、审计与复现（表 5–7，第 27–29 页）第 26–31 页；§10 讨论第 31 页。
+- **Part II — $\mathrm{LJ}_9$：** Part II 摘要与 §11 主定理与证明架构（图 3，第 35 页）第 32–35 页；§12 设定、存在性与 Lean 总装接口第 35–38 页；§13 验证总览与信任边界（表 8–9，第 38–40 页）第 38–39 页；§14 第 1 层分离与直径（表 10，第 41 页）第 39–41 页；§15 第 2 层弱图普查（表 11，第 42 页）第 41–42 页；§16 第 3 层候选局部化、Krawczyk 区间、21 维刚性切片与粘合（表 12–13，第 43–44 页）第 42–45 页；§17 L4–L5 精确排除与阈值细化（表 14–15，第 46–47 页）第 45–47 页；§18 Lean 4 形式验证（表 16，第 48 页）第 47–49 页；§19 复现、归档与讨论第 49–50 页。
+- **附录：** A $\mathrm{LJ}_8$ 精确有理数据第 51 页；B $\mathrm{LJ}_8$ Lean 声明清单第 51–53 页；C $\mathrm{LJ}_9$ 精确有理数据第 53 页；D $\mathrm{LJ}_9$ 源码目录与重放映射第 53–55 页（表 17，第 54 页）；E $\mathrm{LJ}_9$ Lean 声明清单第 55–56 页；参考文献第 56–57 页。
 
 ## 复现
 
 ```bash
-# Part I：主仓 Lean 构建
-lake build Conjectures.LJ8GlobalMin.Main
-lake build Conjectures.LJ8GlobalMin.Pure3DLJ8.Assembly
+# v4 整包：主仓 Lean 构建与公理审计（chemlib@v0.29.0 + FormalChem@v0.6.3 + Lean 4.36.0）
+lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit
+python3 -B scripts/verify.py lj8-global-optimality --in-tree-only
 
 # Part I：完整重放闭包（不可信生成器 + 真实 Lean 4.36.0 内核 + 审计）
-python3 -B -u studies/lj8-global-optimality/workspaces/Pure3DLJ8Replay/verify.py \
+python3 -B -u lean/FormalChemResearch/LJ8GlobalMin/Replay/verify.py \
   /path/to/lj8_certificates_v2 /fresh/external/path \
   --packages /path/to/checkout/.lake/packages --core-jobs 2 -j 16
 
 # Part I：在解压的 Zenodo 归档目录中运行独立 Python 交叉核验
 python3 -B -I -S verify_lj8_all.py
-
-# Part II：Lean 套件与公理审计
-lake build Conjectures.LJ9GlobalMin.Main
-lake build Conjectures.LJ9GlobalMin.Audit
-bash scripts/verify_axioms.sh --profile standard_only \
-  Conjectures.LJ9GlobalMin.LJ9AttainmentAndAssembly \
-  LJ9GlobalMin.lj9_global_optimality_and_uniqueness
 
 # Part II：发布归档（合并分片、校验、解压、重放）
 cat lj9_certificates_v1.tar.gz.part* > lj9_certificates_v1.tar.gz
@@ -170,7 +165,7 @@ sha256sum --quiet -c SHA256SUMS.txt
 env -i CUDA_VISIBLE_DEVICES="" /usr/bin/python3 -B -I -S verify_lj9.py --workers 32
 ```
 
-Part I 重放工作区仅含轻量驱动、生成与审计脚本以及端到端入口模块 `Unconditional.lean`（主干 commit `126a6621` 下共 11 个文件、1,285 行），不提交任何证书主体。Part II 的 `verify_lj9.py` 仅使用 Python 标准库（Python 3.10+，Unix-like 系统，保持断言开启；无需 NumPy、SciPy、Clarabel、GPU 或网络）。
+v4 重放框架位于 `lean/FormalChemResearch/LJ8GlobalMin/Replay/`（3 个 Lean 模块、模板 `Unconditional.lean.in`、6 个 Python 脚本），不提交任何证书主体。Part II 的 `verify_lj9.py` 仅使用 Python 标准库（Python 3.10+，Unix-like 系统，保持断言开启；无需 NumPy、SciPy、Clarabel、GPU 或网络）。
 
 ## 先驱工作与背景
 

@@ -1,3 +1,0 @@
-import Conjectures.UniversalIonization.Stage7.lean.W4Ionization.LithiumDianion.Li5BartaForm
-import Conjectures.UniversalIonization.Stage7.lean.W4Ionization.LithiumDianion.Li5Tree
-import Conjectures.UniversalIonization.Stage7.lean.W4Ionization.LithiumDianion.Li5Witness

@@ -1,0 +1,415 @@
+module
+
+public import FormalChemResearch.FancherHorowitz.Main
+
+public section
+
+#print axioms FormalChemResearch.FancherHorowitz.adjoint_trilinear
+#print axioms FormalChemResearch.FancherHorowitz.energy_identity
+#print axioms FormalChemResearch.FancherHorowitz.conjectureC_iff_eq8
+#print axioms FormalChemResearch.FancherHorowitz.reversible_steady
+#print axioms FormalChemResearch.FancherHorowitz.gibbs_edge_balance
+
+#print axioms FormalChemResearch.FancherHorowitz.residual_pair
+#print axioms FormalChemResearch.FancherHorowitz.arc_mixture_iff
+#print axioms FormalChemResearch.FancherHorowitz.sparse_criterion
+
+#print axioms FormalChemResearch.FancherHorowitz.sink_optimizer
+#print axioms FormalChemResearch.FancherHorowitz.signed_optimizer
+#print axioms FormalChemResearch.FancherHorowitz.row_cost
+#print axioms FormalChemResearch.FancherHorowitz.translate
+#print axioms FormalChemResearch.FancherHorowitz.binary_cuts
+
+#print axioms FormalChemResearch.FancherHorowitz.all_sides
+#print axioms FormalChemResearch.FancherHorowitz.bounded_head
+#print axioms FormalChemResearch.FancherHorowitz.cut_count
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.chart_coverage
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Census.labelled_and_orbits
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Census.split_counts
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Chamber.decomposition
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.exposed0
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.exposed1
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.exposed2
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.exposed3
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.exposed4
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.exposed5
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.exposed6
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.exposed7
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Cycle6.per_root
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.check_sound
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.per_root_642
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.G5.per_root
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.H58.per_root
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.K23.per_root
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.K4.per_root
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.corners293_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.corners293_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.corners300_0
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel52_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel55_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel57_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel61_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel63_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel65_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel113_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel116_0
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel135_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel141_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel144_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel150_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel155_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel156_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel158_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel160_0
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel171_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel172_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel173_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel173_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel174_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel175_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel176_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel177_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel179_0
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel181_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel231_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel231_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel236_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel236_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel239_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel239_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel244_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel244_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel251_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel252_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel253_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel253_1
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel254_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel256_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel262_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel265_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel269_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel276_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel279_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel280_0
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel281_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel282_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel285_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel286_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel287_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel288_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel289_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel290_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel290_1
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel291_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel291_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel292_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel292_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_2
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_3
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_4
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_5
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_6
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_7
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_8
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel293_9
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel294_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel294_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel294_2
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel295_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel295_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel296_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel297_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel299_0
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel300_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel301_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel301_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel302_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel302_1
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel303_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel304_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel305_0
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.Five.cancel305_1
+
+#print axioms FormalChemResearch.FancherHorowitz.potential_of_circulations
+#print axioms FormalChemResearch.FancherHorowitz.reverse_minimax
+
+#print axioms FormalChemResearch.FancherHorowitz.adjoint_onto
+#print axioms FormalChemResearch.FancherHorowitz.fixed_iff_adjoint
+#print axioms FormalChemResearch.FancherHorowitz.all_rates_iff_mixed
+
+#print axioms FormalChemResearch.FancherHorowitz.Cube.balance
+#print axioms FormalChemResearch.FancherHorowitz.Cube.mass_sum
+#print axioms FormalChemResearch.FancherHorowitz.Cube.law_sum
+#print axioms FormalChemResearch.FancherHorowitz.Cube.law_deriv
+#print axioms FormalChemResearch.FancherHorowitz.Cube.rate_deriv
+
+#print axioms FormalChemResearch.FancherHorowitz.cycle_telescope
+#print axioms FormalChemResearch.FancherHorowitz.cycle_exists
+#print axioms FormalChemResearch.FancherHorowitz.cycles_suffice
+
+#print axioms FormalChemResearch.FancherHorowitz.route_comp
+#print axioms FormalChemResearch.FancherHorowitz.edge_route
+#print axioms FormalChemResearch.FancherHorowitz.unit_flux_dissipation
+
+#print axioms FormalChemResearch.FancherHorowitz.constant_of_zero_power
+#print axioms FormalChemResearch.FancherHorowitz.balanced_treeSum
+#print axioms FormalChemResearch.FancherHorowitz.adjoint_gap
+#print axioms FormalChemResearch.FancherHorowitz.global_iff_adaptive
+#print axioms FormalChemResearch.FancherHorowitz.global_iff_mixed
+#print axioms FormalChemResearch.FancherHorowitz.binary_adjoint
+
+#print axioms FormalChemResearch.FancherHorowitz.Cube.stationary_curve
+#print axioms FormalChemResearch.FancherHorowitz.Cube.observable_deriv
+#print axioms FormalChemResearch.FancherHorowitz.Cube.quarter
+#print axioms FormalChemResearch.FancherHorowitz.Cube.finite_rate_limit
+#print axioms FormalChemResearch.FancherHorowitz.Cube.refutes_three_quarters
+
+#print axioms FormalChemResearch.FancherHorowitz.rescale_mass
+#print axioms FormalChemResearch.FancherHorowitz.rescale_treeSum
+#print axioms FormalChemResearch.FancherHorowitz.exit_invariance
+#print axioms FormalChemResearch.FancherHorowitz.flux_gauge
+
+#print axioms FormalChemResearch.FancherHorowitz.Cube.channels
+#print axioms FormalChemResearch.FancherHorowitz.Cube.loopless
+#print axioms FormalChemResearch.FancherHorowitz.Cube.gray_tree
+#print axioms FormalChemResearch.FancherHorowitz.Cube.gray_weight
+#print axioms FormalChemResearch.FancherHorowitz.Cube.other_channels
+#print axioms FormalChemResearch.FancherHorowitz.Cube.gray_dominant
+#print axioms FormalChemResearch.FancherHorowitz.Cube.gray_margin
+#print axioms FormalChemResearch.FancherHorowitz.Cube.gray_counts
+#print axioms FormalChemResearch.FancherHorowitz.Cube.gray_covariance
+
+#print axioms FormalChemResearch.FancherHorowitz.same_weights
+#print axioms FormalChemResearch.FancherHorowitz.marginal_response
+#print axioms FormalChemResearch.FancherHorowitz.ratesA_response
+#print axioms FormalChemResearch.FancherHorowitz.uncentered_to_C
+#print axioms FormalChemResearch.FancherHorowitz.ratesA_to_C
+#print axioms FormalChemResearch.FancherHorowitz.dominant_unique
+
+#print axioms FormalChemResearch.FancherHorowitz.strong_iff_reachable
+#print axioms FormalChemResearch.FancherHorowitz.aggregate
+#print axioms FormalChemResearch.FancherHorowitz.unique_iff_counts
+
+#print axioms FormalChemResearch.FancherHorowitz.fixed_iff_eq8
+#print axioms FormalChemResearch.FancherHorowitz.cycle_aligned_bound
+#print axioms FormalChemResearch.FancherHorowitz.sparse_obstruction
+
+#print axioms FormalChemResearch.FancherHorowitz.tree_rows
+#print axioms FormalChemResearch.FancherHorowitz.augment
+#print axioms FormalChemResearch.FancherHorowitz.delete_mark
+#print axioms FormalChemResearch.FancherHorowitz.mark_telescoping
+#print axioms FormalChemResearch.FancherHorowitz.treeSum_pos
+#print axioms FormalChemResearch.FancherHorowitz.kirchhoff
+
+#print axioms FormalChemResearch.FancherHorowitz.aligned_neg
+#print axioms FormalChemResearch.FancherHorowitz.delta_neg
+#print axioms FormalChemResearch.FancherHorowitz.aligned_shift
+#print axioms FormalChemResearch.FancherHorowitz.multilevel
+
+#print axioms FormalChemResearch.FancherHorowitz.exit_lower
+#print axioms FormalChemResearch.FancherHorowitz.optimum
+#print axioms FormalChemResearch.FancherHorowitz.penalty
+#print axioms FormalChemResearch.FancherHorowitz.unique_optimum
+
+#print axioms FormalChemResearch.FancherHorowitz.permutation_flux
+#print axioms FormalChemResearch.FancherHorowitz.permutation_energy
+
+#print axioms FormalChemResearch.FancherHorowitz.local_support
+#print axioms FormalChemResearch.FancherHorowitz.sparse_reduction
+
+#print axioms FormalChemResearch.FancherHorowitz.weight_deriv
+#print axioms FormalChemResearch.FancherHorowitz.tree_deriv
+#print axioms FormalChemResearch.FancherHorowitz.tree_flux
+#print axioms FormalChemResearch.FancherHorowitz.tree_adjoint
+#print axioms FormalChemResearch.FancherHorowitz.total_pos
+#print axioms FormalChemResearch.FancherHorowitz.log_response
+#print axioms FormalChemResearch.FancherHorowitz.generator_valid
+#print axioms FormalChemResearch.FancherHorowitz.stationary
+
+#print axioms FormalChemResearch.FancherHorowitz.sink
+#print axioms FormalChemResearch.FancherHorowitz.choose_shift
+
+#print axioms FormalChemResearch.FancherHorowitz.descent
+
+#print axioms FormalChemResearch.FancherHorowitz.prune
+#print axioms FormalChemResearch.FancherHorowitz.drains_univ
+#print axioms FormalChemResearch.FancherHorowitz.repair
+
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.G5.gap_exact
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.G5.enumeration
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.G5.separator
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.G5.no_centered_mixture
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.G5.no_mixture
+#print axioms FormalChemResearch.FancherHorowitz.Exchange.all_n_si1
+#print axioms FormalChemResearch.FancherHorowitz.Exchange.csf_induction
+#print axioms FormalChemResearch.FancherHorowitz.all_n_si1
+#print axioms FormalChemResearch.FancherHorowitz.all_n_support_card_le
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.benchmarks_si1
+#print axioms FormalChemResearch.FancherHorowitz.edge_adjoint
+#print axioms FormalChemResearch.FancherHorowitz.single_source_marginals
+#print axioms FormalChemResearch.FancherHorowitz.conjectureC_all_N_one_source
+#print axioms FormalChemResearch.FancherHorowitz.strong_support
+#print axioms FormalChemResearch.FancherHorowitz.sparse_strong_counterexample
+#print axioms FormalChemResearch.FancherHorowitz.sparse_minor_obstruction
+#print axioms FormalChemResearch.FancherHorowitz.conjectureC_le_five
+#print axioms FormalChemResearch.FancherHorowitz.global_adjoint_le_five
+#print axioms FormalChemResearch.FancherHorowitz.five_state_separation
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.profile_si1
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.noK4Minor_exists_deg_le_two
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.G_n5_hasK4Minor
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureADom_noK4Minor
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.multiConjectureADom_of_underlying
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureADom_K4
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.balanced_flux_normal_form_K4
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.small_state_hulls
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.sharp_state_threshold
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureA_of_spanning_supergraph
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.subgraph_witness_lift_succ
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.G_n5_strongly_connected
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.treeFamilies_G_n5_card
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.L_n5_P_mat_G_n5
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.L_n5_separation_gap
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.L_n5_M_mat_le_one
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.not_conjectureA_G_n5
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.not_conjectureB_G_n5
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.not_conjectureB_completeGraph_all_ge_five
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.Cover.exhaust
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.checked
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.extracted
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.classify
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.singular
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.rank_obstruction
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.Witness.sound
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.reduce_data
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.winning
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.certified
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.solve
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.losses293
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.losses300
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.solve293
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.solve300
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.all_eligible
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.sparse_win
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.simple_support
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.matrix_independent
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.hull_wins
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.OrderFive.lift_winner
+#print axioms FormalChemResearch.FancherHorowitz.Certificates.benchmark_totals
+#print axioms FormalChemResearch.FancherHorowitz.eq8_le_five
+#print axioms FormalChemResearch.FancherHorowitz.channel_dominance
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.strict_forget
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.native_hull
+#print axioms FormalChemResearch.FancherHorowitz.multigraph_threshold
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.balancedFlux_conjectureADom_noK4Minor
+#print axioms FormalChemResearch.FancherHorowitz.channel_si1
+#print axioms FormalChemResearch.FancherHorowitz.eq8_noK4Minor
+
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.F_vec_eq_sum_familyProb
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.sum_classMass
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.F_vec_eq_sum_classMass
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.not_isVertex_of_class_card_ge_two
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.not_mem_extremePoints_of_class_card_ge_two
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.unique_of_exposed_class
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.tendsto_F_vec_faceAverage
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.face_singleton_of_one_class
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.tendsto_F_vec_singleton
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.faceAverage_mem_convexHull_of_one_class
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.conjectureC_of_classwise_mod_const
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.conjectureC_of_classwise
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.conjectureC_of_all_unique
+
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.gap_identity
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.binaryCutBound_of_potential
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.oneSidedBinaryCut_conjectureC_all_N
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.bipartite_minSideTwo_potential
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.bipartite_minSideTwo_conjectureC_all_N
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.lift_contracted_potential
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.bidirected_twoComponent_potential
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.bidirected_twoComponent_binaryCut_all_N
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.bidirected_cardTwo_binaryCut_all_N
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.bidirected_allCuts_N_le_five
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.not_gcs_K22_all_families
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.unique_in_potential
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.cut_eq8
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Cuts.bipartite_unique_in_eq8
+
+#print axioms FormalChemResearch.FancherHorowitz.exists_unique_maximizer
+#print axioms FormalChemResearch.FancherHorowitz.uniqueFamilies_finite_nonempty
+#print axioms FormalChemResearch.FancherHorowitz.exists_zero_energy_on_cycle
+
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Five.conjectureC_prime_G_n5
+
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.symFamily_isDominant
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.reversible_boltzmann
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureADom_detailedBalance
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureA_detailedBalance
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureB_detailedBalance
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureC_detailedBalance
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.singleBranching_minorFree
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureADom_singleBranching
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.noMinor_twoPoles
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.glue_minorFree
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.cactus_minorFree
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectures_cactus_spanning_subgraph
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureADom_of_cactus_blocks
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.theta_connected
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.theta_minorFree
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectures_generalizedTheta
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureADom_generalizedTheta
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectures_theta_spanning_subgraph
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectures_K2k
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.cycle_blocks
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.bidirCycle_connected
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectures_bidirCycle
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureADom_bidirCycle
+
+#print axioms FormalChemResearch.FancherHorowitz.multiConjectures_singleBranching
+#print axioms FormalChemResearch.FancherHorowitz.multiConjectures_bicyclic
+
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.hasTreewidthLeTwo_imp_k4MinorFree
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.k4MinorFree_imp_hasTreewidthLeTwo
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.hasTreewidthLeTwo_iff_k4MinorFree
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.hasTreewidthLeTwo_underlyingUndir_iff
+
+#print axioms FormalChemResearch.FancherHorowitz.markov_tree
+#print axioms FormalChemResearch.FancherHorowitz.logResponse_hasDerivAt
+#print axioms FormalChemResearch.FancherHorowitz.ctmc_logResponse
+#print axioms FormalChemResearch.FancherHorowitz.stationary_logResponse
+#print axioms FormalChemResearch.FancherHorowitz.scaleEdge_logResponse
+#print axioms FormalChemResearch.FancherHorowitz.conjectures_treewidthLeTwo
+#print axioms FormalChemResearch.FancherHorowitz.observable_bound_treewidthLeTwo
+#print axioms FormalChemResearch.FancherHorowitz.ctmc_observable_bound_treewidthLeTwo
+
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.Gibbs.ClassBound.toConjectureC
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.CactusOn.properties
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectures_cactus_blocks
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.allHulls_minorFree
+#print axioms FormalChemResearch.FancherHorowitz.FiniteGraph.conjectureADom_of_blockForest

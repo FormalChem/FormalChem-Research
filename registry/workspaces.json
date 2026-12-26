@@ -1,179 +1,218 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "root_libraries": [
     {
-      "name": "GACPersistence",
-      "path": "vendor/openai-math-persistence/lean",
+      "name": "FormalChemResearch",
+      "path": "lean/FormalChemResearch",
       "build_mode": "lake",
       "commands": [
-        "lake build GACPersistence"
-      ]
-    },
-    {
-      "name": "Papers",
-      "path": "lean/Papers",
-      "build_mode": "lake",
-      "commands": [
-        "lake build Papers"
-      ]
-    },
-    {
-      "name": "ComparatorChallenges",
-      "path": "lean/ComparatorChallenges",
-      "build_mode": "lake",
-      "commands": [
-        "lake build ComparatorChallenges"
-      ]
-    },
-    {
-      "name": "Conjectures",
-      "path": "lean/Conjectures",
-      "build_mode": "lake",
-      "commands": [
-        "lake build Conjectures"
+        "lake build FormalChemResearch"
       ]
     }
   ],
-  "workspaces": [
+  "workspaces": [],
+  "rooted_verifiers": [
     {
-      "name": "SchurPSD",
-      "path": "studies/perdew-sun-exact-exchange/workspaces/SchurPSD/lean",
-      "build_mode": "audit_prebuilt",
+      "name": "LJ2DCrystallization",
+      "path": "lean/FormalChemResearch/LJ2DCrystallization",
+      "build_mode": "lake",
       "commands": [
-        "bash studies/perdew-sun-exact-exchange/workspaces/SchurPSD/lean/verify_all.sh --log .lake/schur-audit.log"
+        "lake build FormalChemResearch.LJ2DCrystallization.Main FormalChemResearch.LJ2DCrystallization.Audit"
       ],
-      "manuscript_slug": "perdew-sun-exact-exchange",
-      "manuscript_path": "studies/perdew-sun-exact-exchange/paper",
-      "evidence_path": "studies/perdew-sun-exact-exchange/evidence/SchurPSD/lean_audit_patterns.txt"
+      "manuscript_slug": "lj2d-crystallization",
+      "manuscript_path": "studies/lj2d-crystallization/paper"
     },
     {
-      "name": "Stage8N2Sharp",
-      "path": "studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp",
-      "build_mode": "isolated_lean_path",
+      "name": "PerdewSunFx",
+      "path": "lean/FormalChemResearch/PerdewSunFx",
+      "build_mode": "lake",
       "commands": [
-        "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/verify.py .lake/packages"
+        "lake build FormalChemResearch.PerdewSunFx.Main FormalChemResearch.PerdewSunFx.Audit"
       ],
-      "verification_record_path": "studies/perdew-sun-exact-exchange/workspaces/Stage8N2Sharp/Verification.txt",
       "manuscript_slug": "perdew-sun-exact-exchange",
       "manuscript_path": "studies/perdew-sun-exact-exchange/paper"
     },
     {
-      "name": "Stage8Universal",
-      "path": "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal",
-      "build_mode": "isolated_lean_path",
+      "name": "CoulombHKVRep",
+      "path": "lean/FormalChemResearch/CoulombHKVRep",
+      "build_mode": "lake",
       "commands": [
-        "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py .lake/packages",
-        "python3 -B studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py .lake/packages -j 6"
+        "lake build FormalChemResearch.CoulombHKVRep.Main FormalChemResearch.CoulombHKVRep.Audit"
       ],
-      "verification_record_d128_path": "studies/perdew-sun-exact-exchange/evidence/Stage8Universal/Verification.txt",
-      "verification_record_d512_path": "studies/perdew-sun-exact-exchange/evidence/Stage8Universal/Verification.D512.txt",
-      "manuscript_slug": "perdew-sun-exact-exchange",
-      "manuscript_path": "studies/perdew-sun-exact-exchange/paper",
-      "verification_record_archive_note": "Verification.txt (D=128) and Verification.D512.txt (D=512) are preserved in studies/perdew-sun-exact-exchange/evidence/Stage8Universal/; the workspace sources are archived in tag v3.0-pre-overhaul-archive.",
-      "archive_status": "archived_in_tag",
-      "archive_tag": "v3.0-pre-overhaul-archive",
-      "archive_pointer": "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal.ARCHIVE.md",
-      "archive_restore_cmd": "git checkout v3.0-pre-overhaul-archive -- studies/perdew-sun-exact-exchange/workspaces/Stage8Universal && git restore --staged studies/perdew-sun-exact-exchange/workspaces/Stage8Universal",
-      "archive_expected_file_count": 3768,
-      "archive_sentinel_files": [
-        "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify.py",
-        "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/verify_d512.py",
-        "studies/perdew-sun-exact-exchange/workspaces/Stage8Universal/Main.lean"
-      ]
+      "manuscript_slug": "coulomb-hk-vrep",
+      "manuscript_path": "studies/coulomb-hk-vrep/paper"
     },
     {
-      "name": "Phase7D3M5AllN",
-      "path": "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN",
-      "build_mode": "isolated_lean_path",
+      "name": "MullerQ2Atomic",
+      "path": "lean/FormalChemResearch/MullerQ2Atomic",
+      "build_mode": "lake",
       "commands": [
-        "python3 -B studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py .lake/packages"
+        "lake build FormalChemResearch.MullerQ2Atomic.Main FormalChemResearch.MullerQ2Atomic.Audit"
       ],
-      "manuscript_slug": "refined-bmv-d3-m5",
-      "manuscript_path": "studies/refined-bmv-d3-m5/paper",
-      "archive_status": "archived_in_tag",
-      "archive_tag": "v3.0-pre-overhaul-archive",
-      "archive_pointer": "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN.ARCHIVE.md",
-      "archive_restore_cmd": "git checkout v3.0-pre-overhaul-archive -- studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN && git restore --staged studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN",
-      "archive_expected_file_count": 5101,
-      "archive_sentinel_files": [
-        "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/verify.py",
-        "studies/refined-bmv-d3-m5/workspaces/Phase7D3M5AllN/AllN.lean"
-      ]
-    }
-  ],
-  "rooted_verifiers": [
-    {
-      "name": "Morse8Lean",
-      "path": "studies/morse8-global-optimality/workspaces/Morse8Lean",
-      "build_mode": "generate_and_replay",
-      "commands": [
-        "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages",
-        "python3 -B studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py .lake/packages --archives \"$MORSE8_ARCHIVES\" --clusters \"$MORSE3D_ROOT\""
-      ],
-      "manuscript_slug": "morse8-global-optimality",
-      "manuscript_path": "studies/morse8-global-optimality/paper",
-      "evidence_path": "studies/morse8-global-optimality/evidence/morse8_data",
-      "full_replay_archives": [
-        "morse3d"
-      ],
-      "archived_paths": [
-        {
-          "path": "studies/morse8-global-optimality/evidence/morse8_data/orbits",
-          "archive_status": "archived_in_tag",
-          "archive_tag": "v3.0-pre-overhaul-archive",
-          "archive_pointer": "studies/morse8-global-optimality/evidence/morse8_data/orbits.ARCHIVE.md",
-          "archive_restore_cmd": "git checkout v3.0-pre-overhaul-archive -- studies/morse8-global-optimality/evidence/morse8_data/orbits && git restore --staged studies/morse8-global-optimality/evidence/morse8_data/orbits",
-          "archive_expected_file_count": 385,
-          "archive_sentinel_files": [
-            "studies/morse8-global-optimality/evidence/morse8_data/orbits/8_390.json",
-            "studies/morse8-global-optimality/evidence/morse8_data/orbits/7_0.json"
-          ]
-        }
-      ]
+      "manuscript_slug": "muller-q2-atomic",
+      "manuscript_path": "studies/muller-q2-atomic/paper"
     },
     {
-      "name": "Stage9Unconditional67",
-      "path": "lean/Conjectures/UniversalIonization/Stage9Unconditional67",
-      "build_mode": "isolated_lean_path",
+      "name": "UniversalIonization",
+      "path": "lean/FormalChemResearch/UniversalIonization",
+      "build_mode": "lake",
       "commands": [
-        "python3 -B lean/Conjectures/UniversalIonization/Stage9Unconditional67/verify.py ."
+        "lake build FormalChemResearch.UniversalIonization.Main FormalChemResearch.UniversalIonization.Audit"
       ],
       "manuscript_slug": "universal-ionization-67",
       "manuscript_path": "studies/universal-ionization-67/paper"
     },
     {
-      "name": "LJCrystallization",
-      "path": "lean/Conjectures/LJCrystallization/Lean",
-      "build_mode": "rebuild_and_audit",
+      "name": "BeIonization",
+      "path": "lean/FormalChemResearch/BeIonization",
+      "build_mode": "lake",
       "commands": [
-        "bash studies/lj2d-crystallization/evidence/scripts/verify_all.sh --rebuild"
+        "lake build FormalChemResearch.BeIonization.Main FormalChemResearch.BeIonization.Audit"
       ],
-      "manuscript_slug": "lj2d-crystallization",
-      "manuscript_path": "studies/lj2d-crystallization/paper",
-      "verifier_path": "studies/lj2d-crystallization/evidence/scripts/verify_all.sh"
+      "manuscript_slug": "be-ionization",
+      "manuscript_path": "studies/be-ionization/paper"
     },
     {
       "name": "CoupledCluster",
-      "path": "lean/Conjectures/CoupledCluster/Stage10Closure",
-      "build_mode": "incremental_build_and_audit",
+      "path": "lean/FormalChemResearch/CoupledCluster",
+      "build_mode": "lake",
       "commands": [
-        "bash studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh"
+        "lake build FormalChemResearch.CoupledCluster.Main FormalChemResearch.CoupledCluster.Audit"
       ],
       "manuscript_slug": "coupled-cluster-ccd",
-      "manuscript_path": "studies/coupled-cluster-ccd/paper",
-      "stages": [
-        10
+      "manuscript_path": "studies/coupled-cluster-ccd/paper"
+    },
+    {
+      "name": "Morse8GlobalMin",
+      "path": "lean/FormalChemResearch/Morse8GlobalMin",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.Morse8GlobalMin.Main FormalChemResearch.Morse8GlobalMin.Audit",
+        "python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py"
       ],
-      "verifier_path": "studies/coupled-cluster-ccd/evidence/scripts/verify_all.sh"
+      "manuscript_slug": "morse8-global-optimality",
+      "manuscript_path": "studies/morse8-global-optimality/paper"
+    },
+    {
+      "name": "LJ8GlobalMin",
+      "path": "lean/FormalChemResearch/LJ8GlobalMin",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.LJ8GlobalMin.Main FormalChemResearch.LJ8GlobalMin.Audit"
+      ],
+      "manuscript_slug": "lj8-global-optimality",
+      "manuscript_path": "studies/lj8-global-optimality/paper"
+    },
+    {
+      "name": "MoharMedians",
+      "path": "lean/FormalChemResearch/MoharMedians",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.MoharMedians.Main FormalChemResearch.MoharMedians.Audit"
+      ],
+      "manuscript_slug": "mohar-median-eigenvalues",
+      "manuscript_path": "studies/mohar-median-eigenvalues/paper"
+    },
+    {
+      "name": "LowerEndotacticPersistence",
+      "path": "lean/FormalChemResearch/LowerEndotacticPersistence",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.LowerEndotacticPersistence.Main FormalChemResearch.LowerEndotacticPersistence.Audit"
+      ],
+      "manuscript_slug": "lower-endotactic-persistence",
+      "manuscript_path": "studies/lower-endotactic-persistence/paper"
+    },
+    {
+      "name": "EnzymeCRNT",
+      "path": "lean/FormalChemResearch/EnzymeCRNT",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.EnzymeCRNT.Main FormalChemResearch.EnzymeCRNT.Audit"
+      ],
+      "manuscript_slug": "enzyme-crnt",
+      "manuscript_path": "studies/enzyme-crnt/paper"
+    },
+    {
+      "name": "CatalysisHopfERK",
+      "path": "lean/FormalChemResearch/CatalysisHopfERK",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.CatalysisHopfERK.Main FormalChemResearch.CatalysisHopfERK.Audit"
+      ],
+      "manuscript_slug": "catalysis-hopf-erk",
+      "manuscript_path": "studies/catalysis-hopf-erk/paper"
+    },
+    {
+      "name": "ElectrocatalysisLimits",
+      "path": "lean/FormalChemResearch/ElectrocatalysisLimits",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.ElectrocatalysisLimits.Main FormalChemResearch.ElectrocatalysisLimits.Audit"
+      ],
+      "manuscript_slug": "electrocatalysis-limits",
+      "manuscript_path": "studies/electrocatalysis-limits/paper"
+    },
+    {
+      "name": "RefinedBMV",
+      "path": "lean/FormalChemResearch/RefinedBMV",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.RefinedBMV.Main FormalChemResearch.RefinedBMV.Audit"
+      ],
+      "manuscript_slug": "refined-bmv-d3-m5",
+      "manuscript_path": "studies/refined-bmv-d3-m5/paper"
+    },
+    {
+      "name": "FancherHorowitz",
+      "path": "lean/FormalChemResearch/FancherHorowitz",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.FancherHorowitz.Main FormalChemResearch.FancherHorowitz.Audit"
+      ],
+      "manuscript_slug": "fancher-horowitz-tur",
+      "manuscript_path": "studies/fancher-horowitz-tur/paper"
+    },
+    {
+      "name": "PhaseEqNRTL",
+      "path": "lean/FormalChemResearch/PhaseEqNRTL",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.PhaseEqNRTL.Main FormalChemResearch.PhaseEqNRTL.Audit"
+      ],
+      "manuscript_slug": "phase-eq-nrtl",
+      "manuscript_path": "studies/phase-eq-nrtl/paper"
+    },
+    {
+      "name": "ZZUnimodality",
+      "path": "lean/FormalChemResearch/ZZUnimodality",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.ZZUnimodality.Main FormalChemResearch.ZZUnimodality.Audit"
+      ],
+      "manuscript_slug": "zz-unimodality-log-concavity",
+      "manuscript_path": "studies/zz-unimodality-log-concavity/paper"
+    },
+    {
+      "name": "MLIPFaithfulness",
+      "path": "lean/FormalChemResearch/MLIPFaithfulness",
+      "build_mode": "lake",
+      "commands": [
+        "lake build FormalChemResearch.MLIPFaithfulness.Main FormalChemResearch.MLIPFaithfulness.Audit"
+      ],
+      "manuscript_slug": "mlip-mechanism-faithfulness",
+      "manuscript_path": "studies/mlip-mechanism-faithfulness/paper"
     }
   ],
   "external_archives": [
     {
       "name": "morse3d",
-      "path": "studies/morse8-global-optimality/workspaces/Morse8Lean/verify.py",
+      "path": "lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py",
       "build_mode": "full_regeneration",
-      "commands": [],
+      "commands": [
+        "python3 -B lean/FormalChemResearch/Morse8GlobalMin/scripts/verify.py --full-replay --archives \"$MORSE8_ARCHIVES\" --clusters \"$MORSE3D_ROOT\" --jobs 8"
+      ],
       "manuscript_slug": "morse8-global-optimality",
       "manuscript_path": "studies/morse8-global-optimality/paper",
       "requires": [
